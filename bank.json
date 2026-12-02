@@ -1,0 +1,2625 @@
+{
+"meta": {
+"programa": "Anexo V · BOE-A-2026-24839 (26-11-2026)",
+"temas": {
+"I": [
+"Constitución Española de 1978",
+"Cortes Generales, Tribunal Constitucional y Defensor del Pueblo",
+"El Gobierno",
+"TREBEP, transparencia y Agenda 2030",
+"Igualdad, violencia de género, LGTBI y discapacidad",
+"Sociedad de la información, firma electrónica y DNIe",
+"Protección de datos, derechos digitales y Reglamento de IA",
+"Acceso electrónico, ENS e interoperabilidad",
+"Sedes, canales e identificación electrónica"
+],
+"II": [
+"Arquitectura de equipos y periféricos",
+"Estructuras de datos, ficheros y algoritmos",
+"Sistemas operativos",
+"Inteligencia artificial, BI, OLTP y OLAP"
+],
+"III": [
+"Modelado de datos y normalización",
+"Lenguajes de programación",
+"SQL, procedimientos y disparadores",
+"POO, patrones de diseño y UML",
+"Java EE / Jakarta EE y .NET",
+"Cliente/servidor, servicios web, versiones y pruebas",
+"Desarrollo web front-end y servidor",
+"Accesibilidad, usabilidad y seguridad en el desarrollo",
+"Repositorios, ágiles e integración continua"
+],
+"IV": [
+"Administración del sistema operativo",
+"Administración de BBDD, almacenamiento, backup y virtualización",
+"Correo, contenedores, microservicios y cloud",
+"Administración de redes de área local",
+"Seguridad de los sistemas de información",
+"Medios de transmisión y redes (incl. inalámbricas)",
+"Modelos OSI y TCP/IP",
+"Internet, HTTP, HTTPS y TLS",
+"Seguridad perimetral, acceso remoto y VPN",
+"Redes locales: tipología e interconexión"
+]
+},
+"aviso": "Preguntas de elaboración propia para practicar. No son preguntas oficiales."
+},
+"preguntas": [
+{
+"id": "P001",
+"b": "I",
+"t": 1,
+"q": "¿Cuántos artículos tiene la Constitución Española de 1978?",
+"o": [
+"159",
+"169",
+"179",
+"196"
+],
+"c": 1,
+"e": "La CE tiene 169 artículos, un título preliminar y diez títulos.",
+"src": "propia"
+},
+{
+"id": "P002",
+"b": "I",
+"t": 1,
+"q": "La revisión total de la Constitución o una parcial que afecte al Título preliminar se tramita por el procedimiento del artículo:",
+"o": [
+"166",
+"167",
+"168",
+"169"
+],
+"c": 2,
+"e": "El art. 168 regula el procedimiento agravado: mayoría de 2/3 de cada Cámara, disolución, ratificación por las nuevas Cámaras y referéndum.",
+"src": "propia"
+},
+{
+"id": "P003",
+"b": "I",
+"t": 1,
+"q": "El recurso de amparo ante el Tribunal Constitucional protege los derechos de los artículos:",
+"o": [
+"1 a 9",
+"10 a 38",
+"14 a 29 y la objeción de conciencia del 30.2",
+"39 a 52"
+],
+"c": 2,
+"e": "Art. 53.2 CE: amparo para el art. 14, la Sección 1.ª del Capítulo II (arts. 15-29) y la objeción de conciencia del art. 30.",
+"src": "propia"
+},
+{
+"id": "P004",
+"b": "I",
+"t": 1,
+"q": "La Corona se regula en el Título:",
+"o": [
+"Preliminar",
+"I",
+"II",
+"III"
+],
+"c": 2,
+"e": "Título II, arts. 56 a 65.",
+"src": "propia"
+},
+{
+"id": "P005",
+"b": "I",
+"t": 1,
+"q": "Según el art. 12 CE, los españoles son mayores de edad a los:",
+"o": [
+"16 años",
+"17 años",
+"18 años",
+"21 años"
+],
+"c": 2,
+"e": "Art. 12: la mayoría de edad se alcanza a los 18 años.",
+"src": "propia"
+},
+{
+"id": "P006",
+"b": "I",
+"t": 2,
+"q": "¿Cuántos miembros componen el Tribunal Constitucional?",
+"o": [
+"9",
+"10",
+"12",
+"15"
+],
+"c": 2,
+"e": "Art. 159 CE: 12 miembros nombrados por el Rey (4 Congreso, 4 Senado, 2 Gobierno, 2 CGPJ) por 9 años.",
+"src": "propia"
+},
+{
+"id": "P007",
+"b": "I",
+"t": 2,
+"q": "El Congreso de los Diputados se compone, según la Constitución, de:",
+"o": [
+"Exactamente 350 diputados",
+"Un mínimo de 300 y un máximo de 400",
+"Un mínimo de 250 y un máximo de 350",
+"Un máximo de 300"
+],
+"c": 1,
+"e": "Art. 68.1 CE: entre 300 y 400. La LOREG fija 350.",
+"src": "propia"
+},
+{
+"id": "P008",
+"b": "I",
+"t": 2,
+"q": "El Defensor del Pueblo es designado por las Cortes Generales por un periodo de:",
+"o": [
+"4 años",
+"5 años",
+"6 años",
+"9 años"
+],
+"c": 1,
+"e": "LO 3/1981: mandato de 5 años, como alto comisionado de las Cortes (art. 54 CE).",
+"src": "propia"
+},
+{
+"id": "P009",
+"b": "I",
+"t": 2,
+"q": "Los magistrados del Tribunal Constitucional se renuevan:",
+"o": [
+"Por mitades cada 4 años",
+"Por terceras partes cada 3 años",
+"Íntegramente cada 9 años",
+"Por cuartas partes cada 2 años"
+],
+"c": 1,
+"e": "Art. 159.3 CE: renovación por terceras partes cada tres años.",
+"src": "propia"
+},
+{
+"id": "P010",
+"b": "I",
+"t": 3,
+"q": "La moción de censura debe ser propuesta, como mínimo, por:",
+"o": [
+"Una quinta parte de los diputados",
+"La décima parte de los diputados",
+"Dos grupos parlamentarios",
+"La mayoría absoluta del Congreso"
+],
+"c": 1,
+"e": "Art. 113.2 CE: al menos la décima parte de los diputados, con un candidato a la Presidencia.",
+"src": "propia"
+},
+{
+"id": "P011",
+"b": "I",
+"t": 3,
+"q": "Para la aprobación de una moción de censura se exige:",
+"o": [
+"Mayoría simple",
+"Mayoría absoluta del Congreso",
+"Mayoría de 3/5",
+"Mayoría de 2/3"
+],
+"c": 1,
+"e": "Art. 113.1 CE: mayoría absoluta del Congreso.",
+"src": "propia"
+},
+{
+"id": "P012",
+"b": "I",
+"t": 3,
+"q": "La cuestión de confianza se entiende otorgada cuando vote a favor:",
+"o": [
+"La mayoría absoluta",
+"La mayoría simple de los diputados",
+"Tres quintos de la Cámara",
+"La mayoría del Senado"
+],
+"c": 1,
+"e": "Art. 112 CE: mayoría simple.",
+"src": "propia"
+},
+{
+"id": "P013",
+"b": "I",
+"t": 3,
+"q": "La ley que regula la organización y funcionamiento del Gobierno es la:",
+"o": [
+"Ley 40/2015",
+"Ley 50/1997",
+"Ley 39/2015",
+"LO 2/1979"
+],
+"c": 1,
+"e": "Ley 50/1997, de 27 de noviembre, del Gobierno.",
+"src": "propia"
+},
+{
+"id": "P014",
+"b": "I",
+"t": 4,
+"q": "Según el TREBEP, para acceder al subgrupo C1 se exige el título de:",
+"o": [
+"Graduado en ESO",
+"Bachiller o Técnico",
+"Técnico Superior exclusivamente",
+"Grado universitario"
+],
+"c": 1,
+"e": "Art. 76 TREBEP: C1, título de Bachiller o Técnico.",
+"src": "propia"
+},
+{
+"id": "P015",
+"b": "I",
+"t": 4,
+"q": "¿Cuál NO es una clase de personal recogida en el art. 8 del TREBEP?",
+"o": [
+"Funcionario interino",
+"Personal laboral",
+"Personal eventual",
+"Personal autónomo colaborador"
+],
+"c": 3,
+"e": "Art. 8: funcionarios de carrera, interinos, personal laboral y personal eventual.",
+"src": "propia"
+},
+{
+"id": "P016",
+"b": "I",
+"t": 4,
+"q": "El plazo general para resolver una solicitud de acceso a información pública (Ley 19/2013) es de:",
+"o": [
+"10 días",
+"15 días",
+"Un mes",
+"Tres meses"
+],
+"c": 2,
+"e": "Art. 20.1: un mes, ampliable por otro mes.",
+"src": "propia"
+},
+{
+"id": "P017",
+"b": "I",
+"t": 4,
+"q": "La Agenda 2030 de Naciones Unidas contiene:",
+"o": [
+"10 objetivos",
+"12 objetivos",
+"17 objetivos",
+"21 objetivos"
+],
+"c": 2,
+"e": "17 Objetivos de Desarrollo Sostenible y 169 metas.",
+"src": "propia"
+},
+{
+"id": "P018",
+"b": "I",
+"t": 4,
+"q": "El órgano independiente que vela por la transparencia en la AGE es:",
+"o": [
+"La AEPD",
+"El Consejo de Transparencia y Buen Gobierno",
+"El Defensor del Pueblo",
+"La Oficina de Conflictos de Intereses"
+],
+"c": 1,
+"e": "Creado por la Ley 19/2013.",
+"src": "propia"
+},
+{
+"id": "P019",
+"b": "I",
+"t": 5,
+"q": "La Ley Orgánica de medidas de protección integral contra la violencia de género es la:",
+"o": [
+"LO 3/2007",
+"LO 1/2004",
+"LO 10/2022",
+"Ley 4/2023"
+],
+"c": 1,
+"e": "LO 1/2004, de 28 de diciembre.",
+"src": "propia"
+},
+{
+"id": "P020",
+"b": "I",
+"t": 5,
+"q": "Según la LO 3/2007, la composición equilibrada implica que cada sexo no supere ni baje de:",
+"o": [
+"50 % / 50 %",
+"60 % / 40 %",
+"70 % / 30 %",
+"75 % / 25 %"
+],
+"c": 1,
+"e": "DA 1.ª LO 3/2007: ni más del 60 % ni menos del 40 %.",
+"src": "propia"
+},
+{
+"id": "P021",
+"b": "I",
+"t": 5,
+"q": "La Ley para la igualdad real y efectiva de las personas trans y para la garantía de los derechos LGTBI es la:",
+"o": [
+"Ley 15/2022",
+"Ley 4/2023",
+"LO 3/2007",
+"Ley 39/2006"
+],
+"c": 1,
+"e": "Ley 4/2023, de 28 de febrero.",
+"src": "propia"
+},
+{
+"id": "P022",
+"b": "I",
+"t": 5,
+"q": "La Ley de promoción de la autonomía personal y atención a las personas en situación de dependencia es la:",
+"o": [
+"Ley 39/2006",
+"Ley 51/2003",
+"RDL 1/2013",
+"Ley 13/1982"
+],
+"c": 0,
+"e": "Ley 39/2006, de 14 de diciembre.",
+"src": "propia"
+},
+{
+"id": "P023",
+"b": "I",
+"t": 6,
+"q": "El reglamento europeo de identificación electrónica y servicios de confianza es conocido como:",
+"o": [
+"RGPD",
+"eIDAS",
+"NIS2",
+"DORA"
+],
+"c": 1,
+"e": "Reglamento (UE) 910/2014 (eIDAS), modificado por el Reglamento (UE) 2024/1183 (cartera de identidad digital europea).",
+"src": "propia"
+},
+{
+"id": "P024",
+"b": "I",
+"t": 6,
+"q": "Según eIDAS, la firma electrónica que tiene un efecto jurídico equivalente al de la firma manuscrita es la:",
+"o": [
+"Simple",
+"Avanzada",
+"Cualificada",
+"Biométrica"
+],
+"c": 2,
+"e": "Art. 25.2 eIDAS: la firma electrónica cualificada.",
+"src": "propia"
+},
+{
+"id": "P025",
+"b": "I",
+"t": 6,
+"q": "En España, la ley que regula determinados aspectos de los servicios electrónicos de confianza es la:",
+"o": [
+"Ley 59/2003",
+"Ley 6/2020",
+"Ley 11/2007",
+"Ley 34/2002"
+],
+"c": 1,
+"e": "Ley 6/2020, que sustituyó a la Ley 59/2003 de firma electrónica.",
+"src": "propia"
+},
+{
+"id": "P026",
+"b": "I",
+"t": 6,
+"q": "El DNI electrónico incorpora en su chip, entre otros:",
+"o": [
+"Solo un certificado de firma",
+"Certificados de autenticación y de firma",
+"Únicamente la fotografía digital",
+"Un certificado de cifrado de correo"
+],
+"c": 1,
+"e": "El DNIe contiene certificado de autenticación y de firma, además de datos biométricos.",
+"src": "propia"
+},
+{
+"id": "P027",
+"b": "I",
+"t": 7,
+"q": "El plazo para notificar a la autoridad de control una violación de seguridad de datos personales es:",
+"o": [
+"24 horas",
+"48 horas",
+"72 horas",
+"Una semana"
+],
+"c": 2,
+"e": "Art. 33 RGPD: sin dilación indebida y, a más tardar, en 72 horas.",
+"src": "propia"
+},
+{
+"id": "P028",
+"b": "I",
+"t": 7,
+"q": "En España, la edad a partir de la cual un menor puede consentir el tratamiento de sus datos es:",
+"o": [
+"13 años",
+"14 años",
+"16 años",
+"18 años"
+],
+"c": 1,
+"e": "Art. 7 LOPDGDD: 14 años.",
+"src": "propia"
+},
+{
+"id": "P029",
+"b": "I",
+"t": 7,
+"q": "Los derechos digitales se regulan en el Título X de la:",
+"o": [
+"Ley 39/2015",
+"LO 3/2018 (LOPDGDD)",
+"Ley 34/2002 (LSSI)",
+"Ley 40/2015"
+],
+"c": 1,
+"e": "LOPDGDD, Título X: garantía de los derechos digitales.",
+"src": "propia"
+},
+{
+"id": "P030",
+"b": "I",
+"t": 7,
+"q": "El Reglamento (UE) 2024/1689 de Inteligencia Artificial clasifica los sistemas según su:",
+"o": [
+"Coste",
+"Nivel de riesgo",
+"Tamaño del modelo",
+"País de origen"
+],
+"c": 1,
+"e": "Enfoque basado en riesgo: inaceptable (prohibido), alto, limitado (transparencia) y mínimo.",
+"src": "propia"
+},
+{
+"id": "P031",
+"b": "I",
+"t": 7,
+"q": "La autoridad española de supervisión de la inteligencia artificial es la:",
+"o": [
+"AEPD",
+"AESIA",
+"CNMC",
+"INCIBE"
+],
+"c": 1,
+"e": "Agencia Española de Supervisión de la Inteligencia Artificial, con sede en A Coruña.",
+"src": "propia"
+},
+{
+"id": "P032",
+"b": "I",
+"t": 8,
+"q": "¿Cuál de estos sujetos NO está obligado a relacionarse electrónicamente con las AAPP según el art. 14.2 de la Ley 39/2015?",
+"o": [
+"Personas jurídicas",
+"Personas físicas en general",
+"Profesionales con colegiación obligatoria",
+"Empleados públicos en trámites por su condición"
+],
+"c": 1,
+"e": "Las personas físicas pueden elegir, salvo que se les obligue reglamentariamente.",
+"src": "propia"
+},
+{
+"id": "P033",
+"b": "I",
+"t": 8,
+"q": "El Esquema Nacional de Seguridad vigente está regulado por el:",
+"o": [
+"RD 3/2010",
+"RD 311/2022",
+"RD 4/2010",
+"RD 203/2021"
+],
+"c": 1,
+"e": "RD 311/2022, de 3 de mayo.",
+"src": "propia"
+},
+{
+"id": "P034",
+"b": "I",
+"t": 8,
+"q": "Las categorías de seguridad de un sistema según el ENS son:",
+"o": [
+"Baja, media y alta",
+"Básica, media y alta",
+"Nivel 1, 2 y 3",
+"Pública, interna y reservada"
+],
+"c": 1,
+"e": "Categorías BÁSICA, MEDIA y ALTA.",
+"src": "propia"
+},
+{
+"id": "P035",
+"b": "I",
+"t": 8,
+"q": "¿Cuál NO es una dimensión de seguridad del ENS?",
+"o": [
+"Trazabilidad",
+"Autenticidad",
+"Disponibilidad",
+"Escalabilidad"
+],
+"c": 3,
+"e": "Dimensiones: confidencialidad, integridad, trazabilidad, autenticidad y disponibilidad.",
+"src": "propia"
+},
+{
+"id": "P036",
+"b": "I",
+"t": 8,
+"q": "El Esquema Nacional de Interoperabilidad se regula en el:",
+"o": [
+"RD 4/2010",
+"RD 311/2022",
+"RD 1720/2007",
+"RD 203/2021"
+],
+"c": 0,
+"e": "RD 4/2010, de 8 de enero.",
+"src": "propia"
+},
+{
+"id": "P037",
+"b": "I",
+"t": 8,
+"q": "Una notificación electrónica se entiende rechazada cuando transcurren sin acceder a su contenido:",
+"o": [
+"5 días hábiles",
+"10 días naturales",
+"15 días hábiles",
+"Un mes"
+],
+"c": 1,
+"e": "Art. 43.2 Ley 39/2015: diez días naturales desde su puesta a disposición.",
+"src": "propia"
+},
+{
+"id": "P038",
+"b": "I",
+"t": 9,
+"q": "El Reglamento de actuación y funcionamiento del sector público por medios electrónicos es el:",
+"o": [
+"RD 203/2021",
+"RD 311/2022",
+"RD 4/2010",
+"RD 1671/2009"
+],
+"c": 0,
+"e": "RD 203/2021, de 30 de marzo.",
+"src": "propia"
+},
+{
+"id": "P039",
+"b": "I",
+"t": 9,
+"q": "El Punto de Acceso General Electrónico de la AGE es:",
+"o": [
+"sede.gob.es",
+"administracion.gob.es",
+"clave.gob.es",
+"060.es exclusivamente"
+],
+"c": 1,
+"e": "PAGe: administracion.gob.es, que integra la Carpeta Ciudadana.",
+"src": "propia"
+},
+{
+"id": "P040",
+"b": "I",
+"t": 9,
+"q": "Cl@ve es:",
+"o": [
+"Un certificado cualificado de firma",
+"Un sistema de identificación electrónica común para las AAPP",
+"Un registro electrónico",
+"Un protocolo de cifrado"
+],
+"c": 1,
+"e": "Plataforma común de identificación y firma (Cl@ve PIN, Cl@ve permanente, firma en la nube).",
+"src": "propia"
+},
+{
+"id": "P041",
+"b": "I",
+"t": 9,
+"q": "Si se presenta un documento en el registro electrónico en día inhábil, se entiende realizado:",
+"o": [
+"El mismo día",
+"A la primera hora del primer día hábil siguiente",
+"A las 0:00 del día anterior",
+"No se admite"
+],
+"c": 1,
+"e": "Art. 31.2.b Ley 39/2015.",
+"src": "propia"
+},
+{
+"id": "P042",
+"b": "I",
+"t": 9,
+"q": "La sede electrónica se define y regula en el artículo 38 de la:",
+"o": [
+"Ley 39/2015",
+"Ley 40/2015",
+"Ley 19/2013",
+"LOPDGDD"
+],
+"c": 1,
+"e": "Art. 38 Ley 40/2015 (Régimen Jurídico del Sector Público).",
+"src": "propia"
+},
+{
+"id": "P043",
+"b": "II",
+"t": 1,
+"q": "En la arquitectura Von Neumann, datos e instrucciones:",
+"o": [
+"Usan memorias y buses separados",
+"Comparten la misma memoria",
+"Se almacenan solo en caché",
+"Se procesan sin unidad de control"
+],
+"c": 1,
+"e": "Von Neumann: memoria única para datos e instrucciones; Harvard las separa.",
+"src": "propia"
+},
+{
+"id": "P044",
+"b": "II",
+"t": 1,
+"q": "¿Qué memoria es volátil?",
+"o": [
+"ROM",
+"Flash NAND",
+"DRAM",
+"EEPROM"
+],
+"c": 2,
+"e": "La DRAM pierde su contenido sin alimentación y necesita refresco.",
+"src": "propia"
+},
+{
+"id": "P045",
+"b": "II",
+"t": 1,
+"q": "NVMe es:",
+"o": [
+"Un tipo de memoria RAM",
+"Un protocolo de acceso a almacenamiento sobre PCIe",
+"Un estándar de vídeo",
+"Un bus de impresoras"
+],
+"c": 1,
+"e": "NVMe aprovecha PCIe para SSD con baja latencia y muchas colas.",
+"src": "propia"
+},
+{
+"id": "P046",
+"b": "II",
+"t": 1,
+"q": "Un monitor de 3840×2160 píxeles tiene resolución:",
+"o": [
+"Full HD",
+"QHD",
+"4K UHD",
+"8K"
+],
+"c": 2,
+"e": "3840×2160 es 4K UHD.",
+"src": "propia"
+},
+{
+"id": "P047",
+"b": "II",
+"t": 1,
+"q": "El valor hexadecimal FF equivale en decimal a:",
+"o": [
+"15",
+"128",
+"255",
+"256"
+],
+"c": 2,
+"e": "F=15: 15×16+15 = 255.",
+"src": "propia"
+},
+{
+"id": "P048",
+"b": "II",
+"t": 2,
+"q": "Una pila (stack) sigue la política:",
+"o": [
+"FIFO",
+"LIFO",
+"Por prioridad",
+"Aleatoria"
+],
+"c": 1,
+"e": "Último en entrar, primero en salir.",
+"src": "propia"
+},
+{
+"id": "P049",
+"b": "II",
+"t": 2,
+"q": "La complejidad de la búsqueda binaria sobre un vector ordenado de n elementos es:",
+"o": [
+"O(1)",
+"O(log n)",
+"O(n)",
+"O(n log n)"
+],
+"c": 1,
+"e": "Divide el espacio de búsqueda a la mitad en cada paso.",
+"src": "propia"
+},
+{
+"id": "P050",
+"b": "II",
+"t": 2,
+"q": "¿Qué algoritmo de ordenación tiene complejidad O(n log n) en el caso peor?",
+"o": [
+"Burbuja",
+"Quicksort",
+"Mergesort",
+"Inserción"
+],
+"c": 2,
+"e": "Mergesort es O(n log n) siempre; quicksort es O(n²) en el peor caso.",
+"src": "propia"
+},
+{
+"id": "P051",
+"b": "II",
+"t": 2,
+"q": "En una organización de ficheros indexada:",
+"o": [
+"Solo se accede secuencialmente",
+"Un índice permite acceder directamente a los registros",
+"No existen claves",
+"Los registros se ordenan aleatoriamente"
+],
+"c": 1,
+"e": "El índice relaciona claves con posiciones de registros.",
+"src": "propia"
+},
+{
+"id": "P052",
+"b": "II",
+"t": 2,
+"q": "Un árbol binario de búsqueda equilibrado garantiza operaciones de búsqueda en:",
+"o": [
+"O(1)",
+"O(log n)",
+"O(n)",
+"O(n²)"
+],
+"c": 1,
+"e": "Al estar equilibrado, la altura es log n (p. ej. AVL, rojo-negro).",
+"src": "propia"
+},
+{
+"id": "P053",
+"b": "II",
+"t": 3,
+"q": "En Linux, el permiso 754 equivale a:",
+"o": [
+"rwxr-xr--",
+"rwxrwxr--",
+"rw-r-xr--",
+"rwxr--r-x"
+],
+"c": 0,
+"e": "7=rwx, 5=r-x, 4=r--.",
+"src": "propia"
+},
+{
+"id": "P054",
+"b": "II",
+"t": 3,
+"q": "El planificador que asigna un tiempo fijo de CPU a cada proceso de forma rotatoria es:",
+"o": [
+"FCFS",
+"SJF",
+"Round Robin",
+"Por prioridades estáticas"
+],
+"c": 2,
+"e": "Round Robin usa un quantum de tiempo.",
+"src": "propia"
+},
+{
+"id": "P055",
+"b": "II",
+"t": 3,
+"q": "¿Qué comando de Linux muestra los procesos en ejecución de forma interactiva?",
+"o": [
+"ls",
+"top",
+"df",
+"grep"
+],
+"c": 1,
+"e": "top (o htop) muestra procesos y consumo en tiempo real.",
+"src": "propia"
+},
+{
+"id": "P056",
+"b": "II",
+"t": 3,
+"q": "El sistema de archivos nativo de las versiones modernas de Windows es:",
+"o": [
+"ext4",
+"NTFS",
+"APFS",
+"HFS+"
+],
+"c": 1,
+"e": "NTFS (y ReFS en servidores).",
+"src": "propia"
+},
+{
+"id": "P057",
+"b": "II",
+"t": 3,
+"q": "Android se basa en un núcleo:",
+"o": [
+"Windows NT",
+"Linux",
+"XNU",
+"FreeBSD"
+],
+"c": 1,
+"e": "Android usa el kernel Linux; iOS usa XNU.",
+"src": "propia"
+},
+{
+"id": "P058",
+"b": "II",
+"t": 4,
+"q": "OLTP se caracteriza por:",
+"o": [
+"Consultas analíticas complejas sobre históricos",
+"Muchas transacciones cortas de lectura/escritura",
+"Estructuras en estrella",
+"Cargas por lotes nocturnas exclusivamente"
+],
+"c": 1,
+"e": "OLTP: procesamiento transaccional en línea.",
+"src": "propia"
+},
+{
+"id": "P059",
+"b": "II",
+"t": 4,
+"q": "Un cubo OLAP permite principalmente:",
+"o": [
+"Gestionar transacciones bancarias",
+"Analizar datos multidimensionalmente",
+"Cifrar bases de datos",
+"Replicar servidores"
+],
+"c": 1,
+"e": "Operaciones de roll-up, drill-down, slice y dice.",
+"src": "propia"
+},
+{
+"id": "P060",
+"b": "II",
+"t": 4,
+"q": "En un modelo en estrella de un data warehouse, la tabla central es la de:",
+"o": [
+"Dimensiones",
+"Hechos",
+"Metadatos",
+"Auditoría"
+],
+"c": 1,
+"e": "Tabla de hechos rodeada de tablas de dimensiones.",
+"src": "propia"
+},
+{
+"id": "P061",
+"b": "II",
+"t": 4,
+"q": "El aprendizaje supervisado se caracteriza por:",
+"o": [
+"No usar datos",
+"Entrenar con ejemplos etiquetados",
+"Aprender solo por recompensas",
+"Agrupar datos sin etiquetas"
+],
+"c": 1,
+"e": "Clasificación y regresión con datos etiquetados.",
+"src": "propia"
+},
+{
+"id": "P062",
+"b": "II",
+"t": 4,
+"q": "La técnica que combina un LLM con la recuperación de documentos propios para responder se denomina:",
+"o": [
+"ETL",
+"RAG",
+"OCR",
+"CRUD"
+],
+"c": 1,
+"e": "Retrieval-Augmented Generation.",
+"src": "propia"
+},
+{
+"id": "P063",
+"b": "II",
+"t": 4,
+"q": "Un cuadro de mando integral (balanced scorecard) sirve para:",
+"o": [
+"Programar servidores",
+"Monitorizar indicadores clave de la organización",
+"Cifrar comunicaciones",
+"Normalizar bases de datos"
+],
+"c": 1,
+"e": "Muestra KPI alineados con la estrategia.",
+"src": "propia"
+},
+{
+"id": "P064",
+"b": "III",
+"t": 1,
+"q": "Una tabla está en 2FN si está en 1FN y:",
+"o": [
+"No tiene dependencias transitivas",
+"Todo atributo no clave depende de toda la clave primaria",
+"No tiene claves ajenas",
+"Todos los atributos son atómicos"
+],
+"c": 1,
+"e": "2FN elimina dependencias parciales de la clave.",
+"src": "propia"
+},
+{
+"id": "P065",
+"b": "III",
+"t": 1,
+"q": "La 3FN elimina:",
+"o": [
+"Grupos repetitivos",
+"Dependencias parciales",
+"Dependencias transitivas",
+"Claves candidatas"
+],
+"c": 2,
+"e": "Un atributo no clave no puede depender de otro no clave.",
+"src": "propia"
+},
+{
+"id": "P066",
+"b": "III",
+"t": 1,
+"q": "En el modelo E/R, una relación N:M se transforma en el modelo relacional en:",
+"o": [
+"Un atributo multivaluado",
+"Una nueva tabla con las claves de ambas entidades",
+"Una clave ajena en una de ellas",
+"Una vista"
+],
+"c": 1,
+"e": "La relación N:M genera una tabla intermedia.",
+"src": "propia"
+},
+{
+"id": "P067",
+"b": "III",
+"t": 1,
+"q": "La restricción que garantiza que una clave ajena apunte a una fila existente es la integridad:",
+"o": [
+"De entidad",
+"Referencial",
+"De dominio",
+"Semántica"
+],
+"c": 1,
+"e": "Integridad referencial.",
+"src": "propia"
+},
+{
+"id": "P068",
+"b": "III",
+"t": 2,
+"q": "Un lenguaje interpretado:",
+"o": [
+"Se traduce completo a código máquina antes de ejecutarse",
+"Se ejecuta instrucción a instrucción mediante un intérprete",
+"No admite funciones",
+"Solo se usa en móviles"
+],
+"c": 1,
+"e": "Ejemplos: Python, JavaScript (aunque usen JIT).",
+"src": "propia"
+},
+{
+"id": "P069",
+"b": "III",
+"t": 2,
+"q": "El paso de parámetros por referencia implica que:",
+"o": [
+"Se copia el valor",
+"La función puede modificar la variable original",
+"No se puede pasar objetos",
+"Solo funciona con constantes"
+],
+"c": 1,
+"e": "Se pasa la dirección de la variable.",
+"src": "propia"
+},
+{
+"id": "P070",
+"b": "III",
+"t": 2,
+"q": "Una función recursiva necesita obligatoriamente:",
+"o": [
+"Un bucle for",
+"Un caso base",
+"Variables globales",
+"Punteros"
+],
+"c": 1,
+"e": "Sin caso base la recursión no termina.",
+"src": "propia"
+},
+{
+"id": "P071",
+"b": "III",
+"t": 2,
+"q": "¿Cuál es un lenguaje fuertemente tipado y compilado a bytecode?",
+"o": [
+"Bash",
+"Java",
+"HTML",
+"CSS"
+],
+"c": 1,
+"e": "Java compila a bytecode que ejecuta la JVM.",
+"src": "propia"
+},
+{
+"id": "P072",
+"b": "III",
+"t": 3,
+"q": "¿Qué sentencia SQL pertenece al DDL?",
+"o": [
+"SELECT",
+"UPDATE",
+"ALTER TABLE",
+"GRANT"
+],
+"c": 2,
+"e": "DDL: CREATE, ALTER, DROP. GRANT es DCL.",
+"src": "propia"
+},
+{
+"id": "P073",
+"b": "III",
+"t": 3,
+"q": "La cláusula que filtra grupos después de un GROUP BY es:",
+"o": [
+"WHERE",
+"HAVING",
+"ORDER BY",
+"DISTINCT"
+],
+"c": 1,
+"e": "HAVING actúa sobre los grupos; WHERE sobre las filas.",
+"src": "propia"
+},
+{
+"id": "P074",
+"b": "III",
+"t": 3,
+"q": "Un LEFT JOIN devuelve:",
+"o": [
+"Solo las filas coincidentes",
+"Todas las filas de la tabla izquierda y las coincidentes de la derecha",
+"Todas las filas de ambas tablas",
+"El producto cartesiano"
+],
+"c": 1,
+"e": "Las no coincidentes de la derecha aparecen con NULL.",
+"src": "propia"
+},
+{
+"id": "P075",
+"b": "III",
+"t": 3,
+"q": "Un disparador (trigger) es:",
+"o": [
+"Una vista materializada",
+"Código que se ejecuta automáticamente ante un evento",
+"Un índice",
+"Un usuario de la BD"
+],
+"c": 1,
+"e": "Se activa con INSERT, UPDATE o DELETE.",
+"src": "propia"
+},
+{
+"id": "P076",
+"b": "III",
+"t": 3,
+"q": "La propiedad ACID que asegura que una transacción se ejecuta entera o no se ejecuta es la:",
+"o": [
+"Atomicidad",
+"Consistencia",
+"Aislamiento",
+"Durabilidad"
+],
+"c": 0,
+"e": "Atomicidad: todo o nada.",
+"src": "propia"
+},
+{
+"id": "P077",
+"b": "III",
+"t": 4,
+"q": "La capacidad de un objeto de adoptar varias formas según el contexto es el:",
+"o": [
+"Encapsulamiento",
+"Polimorfismo",
+"Acoplamiento",
+"Agregación"
+],
+"c": 1,
+"e": "Polimorfismo.",
+"src": "propia"
+},
+{
+"id": "P078",
+"b": "III",
+"t": 4,
+"q": "El patrón que garantiza una única instancia de una clase es:",
+"o": [
+"Factory",
+"Observer",
+"Singleton",
+"Adapter"
+],
+"c": 2,
+"e": "Singleton.",
+"src": "propia"
+},
+{
+"id": "P079",
+"b": "III",
+"t": 4,
+"q": "¿Qué diagrama UML es de comportamiento?",
+"o": [
+"Clases",
+"Componentes",
+"Secuencia",
+"Despliegue"
+],
+"c": 2,
+"e": "Secuencia, casos de uso y actividad son de comportamiento.",
+"src": "propia"
+},
+{
+"id": "P080",
+"b": "III",
+"t": 4,
+"q": "El patrón Observer:",
+"o": [
+"Crea objetos sin indicar su clase",
+"Notifica a varios objetos cuando otro cambia de estado",
+"Convierte una interfaz en otra",
+"Garantiza una única instancia"
+],
+"c": 1,
+"e": "Patrón de comportamiento publicador-suscriptor.",
+"src": "propia"
+},
+{
+"id": "P081",
+"b": "III",
+"t": 5,
+"q": "Jakarta EE es la evolución de:",
+"o": [
+"Java SE",
+"Java EE",
+"Spring",
+"Kotlin"
+],
+"c": 1,
+"e": "Java EE pasó a la Eclipse Foundation como Jakarta EE.",
+"src": "propia"
+},
+{
+"id": "P082",
+"b": "III",
+"t": 5,
+"q": "En .NET, el entorno de ejecución que gestiona memoria y código es el:",
+"o": [
+"JVM",
+"CLR",
+"IIS",
+"WSGI"
+],
+"c": 1,
+"e": "Common Language Runtime.",
+"src": "propia"
+},
+{
+"id": "P083",
+"b": "III",
+"t": 5,
+"q": "La especificación de Jakarta EE para persistencia objeto-relacional es:",
+"o": [
+"JPA",
+"JMS",
+"JAX-RS",
+"CDI"
+],
+"c": 0,
+"e": "Jakarta Persistence (JPA).",
+"src": "propia"
+},
+{
+"id": "P084",
+"b": "III",
+"t": 5,
+"q": "Un fichero WAR contiene:",
+"o": [
+"Una aplicación web Java",
+"Un contenedor Docker",
+"Una librería .NET",
+"Una base de datos"
+],
+"c": 0,
+"e": "Web Application Archive.",
+"src": "propia"
+},
+{
+"id": "P085",
+"b": "III",
+"t": 6,
+"q": "REST utiliza habitualmente para actualizar completamente un recurso el método HTTP:",
+"o": [
+"GET",
+"POST",
+"PUT",
+"OPTIONS"
+],
+"c": 2,
+"e": "PUT reemplaza el recurso; PATCH lo modifica parcialmente.",
+"src": "propia"
+},
+{
+"id": "P086",
+"b": "III",
+"t": 6,
+"q": "SOAP define los mensajes en formato:",
+"o": [
+"JSON",
+"YAML",
+"XML",
+"CSV"
+],
+"c": 2,
+"e": "SOAP usa sobres XML y se describe con WSDL.",
+"src": "propia"
+},
+{
+"id": "P087",
+"b": "III",
+"t": 6,
+"q": "Las pruebas que verifican de forma aislada una unidad de código son las:",
+"o": [
+"De integración",
+"Unitarias",
+"De aceptación",
+"De carga"
+],
+"c": 1,
+"e": "Pruebas unitarias.",
+"src": "propia"
+},
+{
+"id": "P088",
+"b": "III",
+"t": 6,
+"q": "En Git, el comando para incorporar los cambios de una rama en la actual es:",
+"o": [
+"git clone",
+"git merge",
+"git init",
+"git status"
+],
+"c": 1,
+"e": "git merge (o rebase).",
+"src": "propia"
+},
+{
+"id": "P089",
+"b": "III",
+"t": 6,
+"q": "Una arquitectura en tres capas separa:",
+"o": [
+"Presentación, lógica de negocio y datos",
+"Hardware, red y software",
+"Cliente, proxy y firewall",
+"Desarrollo, pruebas y producción"
+],
+"c": 0,
+"e": "Modelo multicapa clásico.",
+"src": "propia"
+},
+{
+"id": "P090",
+"b": "III",
+"t": 7,
+"q": "El lenguaje que define el estilo visual de una página web es:",
+"o": [
+"HTML",
+"CSS",
+"SQL",
+"XML"
+],
+"c": 1,
+"e": "CSS.",
+"src": "propia"
+},
+{
+"id": "P091",
+"b": "III",
+"t": 7,
+"q": "El objeto que representa la estructura de una página y que JavaScript manipula es el:",
+"o": [
+"DOM",
+"JSON",
+"CSSOM",
+"AJAX"
+],
+"c": 0,
+"e": "Document Object Model.",
+"src": "propia"
+},
+{
+"id": "P092",
+"b": "III",
+"t": 7,
+"q": "La política del navegador que impide por defecto peticiones entre orígenes distintos se flexibiliza mediante:",
+"o": [
+"CSRF",
+"CORS",
+"XSS",
+"SSO"
+],
+"c": 1,
+"e": "Cross-Origin Resource Sharing.",
+"src": "propia"
+},
+{
+"id": "P093",
+"b": "III",
+"t": 7,
+"q": "¿Qué etiqueta HTML5 es semántica?",
+"o": [
+"<div>",
+"<span>",
+"<article>",
+"<b>"
+],
+"c": 2,
+"e": "article, section, nav, header, footer son semánticas.",
+"src": "propia"
+},
+{
+"id": "P094",
+"b": "III",
+"t": 8,
+"q": "En España, la accesibilidad de sitios web y apps del sector público se regula en el:",
+"o": [
+"RD 1112/2018",
+"RD 311/2022",
+"RD 4/2010",
+"RD 203/2021"
+],
+"c": 0,
+"e": "RD 1112/2018, que traspone la Directiva (UE) 2016/2102.",
+"src": "propia"
+},
+{
+"id": "P095",
+"b": "III",
+"t": 8,
+"q": "El nivel de conformidad WCAG exigido habitualmente al sector público es:",
+"o": [
+"A",
+"AA",
+"AAA",
+"Ninguno"
+],
+"c": 1,
+"e": "Norma UNE-EN 301549, equivalente a WCAG 2.1 nivel AA.",
+"src": "propia"
+},
+{
+"id": "P096",
+"b": "III",
+"t": 8,
+"q": "Introducir código JavaScript malicioso que se ejecuta en el navegador de otros usuarios es un ataque:",
+"o": [
+"SQL injection",
+"XSS",
+"CSRF",
+"DoS"
+],
+"c": 1,
+"e": "Cross-Site Scripting; se previene escapando la salida.",
+"src": "propia"
+},
+{
+"id": "P097",
+"b": "III",
+"t": 8,
+"q": "La mejor defensa contra la inyección SQL es:",
+"o": [
+"Ocultar los errores",
+"Consultas parametrizadas",
+"Usar HTTPS",
+"Cambiar el puerto de la BD"
+],
+"c": 1,
+"e": "Sentencias preparadas con parámetros.",
+"src": "propia"
+},
+{
+"id": "P098",
+"b": "III",
+"t": 8,
+"q": "La lista de referencia de los riesgos más críticos en aplicaciones web la publica:",
+"o": [
+"NIST",
+"OWASP",
+"IETF",
+"W3C"
+],
+"c": 1,
+"e": "OWASP Top 10.",
+"src": "propia"
+},
+{
+"id": "P099",
+"b": "III",
+"t": 9,
+"q": "En Scrum, el periodo de trabajo de duración fija se denomina:",
+"o": [
+"Backlog",
+"Sprint",
+"Kanban",
+"Release"
+],
+"c": 1,
+"e": "Sprint, normalmente de 1 a 4 semanas.",
+"src": "propia"
+},
+{
+"id": "P100",
+"b": "III",
+"t": 9,
+"q": "La integración continua consiste en:",
+"o": [
+"Desplegar una vez al año",
+"Integrar y verificar automáticamente el código con frecuencia",
+"Eliminar las pruebas",
+"Trabajar sin repositorio"
+],
+"c": 1,
+"e": "Cada cambio dispara compilación y pruebas automáticas.",
+"src": "propia"
+},
+{
+"id": "P101",
+"b": "III",
+"t": 9,
+"q": "El rol de Scrum responsable de maximizar el valor del producto es el:",
+"o": [
+"Scrum Master",
+"Product Owner",
+"Developer",
+"Stakeholder"
+],
+"c": 1,
+"e": "Product Owner gestiona el Product Backlog.",
+"src": "propia"
+},
+{
+"id": "P102",
+"b": "III",
+"t": 9,
+"q": "Una herramienta típica de integración continua es:",
+"o": [
+"Jenkins",
+"Wireshark",
+"Nmap",
+"Excel"
+],
+"c": 0,
+"e": "Jenkins, GitLab CI, GitHub Actions.",
+"src": "propia"
+},
+{
+"id": "P103",
+"b": "IV",
+"t": 1,
+"q": "En Linux, el fichero que define los sistemas de ficheros que se montan al arrancar es:",
+"o": [
+"/etc/passwd",
+"/etc/fstab",
+"/etc/hosts",
+"/etc/shadow"
+],
+"c": 1,
+"e": "/etc/fstab.",
+"src": "propia"
+},
+{
+"id": "P104",
+"b": "IV",
+"t": 1,
+"q": "El servicio de directorio de Microsoft para gestionar usuarios y equipos de un dominio es:",
+"o": [
+"DNS",
+"Active Directory",
+"DHCP",
+"IIS"
+],
+"c": 1,
+"e": "Active Directory Domain Services.",
+"src": "propia"
+},
+{
+"id": "P105",
+"b": "IV",
+"t": 1,
+"q": "En sistemas con systemd, el comando para arrancar un servicio es:",
+"o": [
+"service start",
+"systemctl start",
+"initctl run",
+"chkconfig on"
+],
+"c": 1,
+"e": "systemctl start <servicio>.",
+"src": "propia"
+},
+{
+"id": "P106",
+"b": "IV",
+"t": 1,
+"q": "Las contraseñas cifradas de los usuarios en Linux se guardan en:",
+"o": [
+"/etc/passwd",
+"/etc/shadow",
+"/etc/group",
+"/var/log/auth.log"
+],
+"c": 1,
+"e": "/etc/shadow solo es legible por root.",
+"src": "propia"
+},
+{
+"id": "P107",
+"b": "IV",
+"t": 1,
+"q": "Las directivas de grupo (GPO) en Windows sirven para:",
+"o": [
+"Gestionar la configuración de usuarios y equipos de forma centralizada",
+"Hacer copias de seguridad",
+"Particionar discos",
+"Monitorizar la red"
+],
+"c": 0,
+"e": "Group Policy Objects.",
+"src": "propia"
+},
+{
+"id": "P108",
+"b": "IV",
+"t": 2,
+"q": "Un RAID 1:",
+"o": [
+"Reparte datos sin redundancia",
+"Duplica los datos en espejo",
+"Usa paridad distribuida",
+"Necesita al menos 5 discos"
+],
+"c": 1,
+"e": "Mirroring.",
+"src": "propia"
+},
+{
+"id": "P109",
+"b": "IV",
+"t": 2,
+"q": "RAID 5 requiere como mínimo:",
+"o": [
+"2 discos",
+"3 discos",
+"4 discos",
+"6 discos"
+],
+"c": 1,
+"e": "Paridad distribuida, tolera el fallo de un disco.",
+"src": "propia"
+},
+{
+"id": "P110",
+"b": "IV",
+"t": 2,
+"q": "Una copia incremental guarda:",
+"o": [
+"Todos los datos",
+"Los cambios desde la última copia de cualquier tipo",
+"Los cambios desde la última copia completa",
+"Solo la configuración"
+],
+"c": 1,
+"e": "La diferencial guarda los cambios desde la última completa.",
+"src": "propia"
+},
+{
+"id": "P111",
+"b": "IV",
+"t": 2,
+"q": "La regla 3-2-1 de copias de seguridad recomienda:",
+"o": [
+"3 copias, 2 soportes distintos, 1 fuera del sitio",
+"3 discos en RAID, 2 servidores, 1 nube",
+"3 días, 2 semanas, 1 mes",
+"3 usuarios con 2 claves y 1 administrador"
+],
+"c": 0,
+"e": "Buena práctica de resiliencia.",
+"src": "propia"
+},
+{
+"id": "P112",
+"b": "IV",
+"t": 2,
+"q": "Un hipervisor de tipo 1 (bare metal) es:",
+"o": [
+"VirtualBox",
+"VMware ESXi",
+"VMware Workstation",
+"Parallels Desktop"
+],
+"c": 1,
+"e": "Se ejecuta directamente sobre el hardware (ESXi, Hyper-V, KVM).",
+"src": "propia"
+},
+{
+"id": "P113",
+"b": "IV",
+"t": 2,
+"q": "Una SAN se caracteriza por ofrecer almacenamiento:",
+"o": [
+"A nivel de fichero mediante NFS/SMB",
+"A nivel de bloque por una red dedicada",
+"Solo local",
+"Solo en cinta"
+],
+"c": 1,
+"e": "SAN: bloque (FC, iSCSI); NAS: fichero.",
+"src": "propia"
+},
+{
+"id": "P114",
+"b": "IV",
+"t": 3,
+"q": "El protocolo que se utiliza para enviar correo entre servidores es:",
+"o": [
+"POP3",
+"IMAP",
+"SMTP",
+"SNMP"
+],
+"c": 2,
+"e": "SMTP (puerto 25; 587 envío autenticado).",
+"src": "propia"
+},
+{
+"id": "P115",
+"b": "IV",
+"t": 3,
+"q": "El registro DNS que indica el servidor de correo de un dominio es el:",
+"o": [
+"A",
+"MX",
+"CNAME",
+"PTR"
+],
+"c": 1,
+"e": "Mail eXchanger.",
+"src": "propia"
+},
+{
+"id": "P116",
+"b": "IV",
+"t": 3,
+"q": "SPF, DKIM y DMARC sirven para:",
+"o": [
+"Comprimir correos",
+"Autenticar el origen del correo y combatir la suplantación",
+"Cifrar el buzón",
+"Acelerar la entrega"
+],
+"c": 1,
+"e": "Mecanismos de autenticación de correo.",
+"src": "propia"
+},
+{
+"id": "P117",
+"b": "IV",
+"t": 3,
+"q": "Kubernetes es:",
+"o": [
+"Un hipervisor",
+"Un orquestador de contenedores",
+"Un lenguaje de programación",
+"Un sistema de copias"
+],
+"c": 1,
+"e": "Orquesta contenedores: despliegue, escalado y recuperación.",
+"src": "propia"
+},
+{
+"id": "P118",
+"b": "IV",
+"t": 3,
+"q": "En el modelo cloud, IaaS proporciona:",
+"o": [
+"Aplicaciones listas para usar",
+"Infraestructura (máquinas, red, almacenamiento)",
+"Solo plataformas de desarrollo",
+"Únicamente correo"
+],
+"c": 1,
+"e": "IaaS: infraestructura; PaaS: plataforma; SaaS: software.",
+"src": "propia"
+},
+{
+"id": "P119",
+"b": "IV",
+"t": 3,
+"q": "La diferencia principal entre un contenedor y una máquina virtual es que el contenedor:",
+"o": [
+"Incluye su propio sistema operativo completo",
+"Comparte el kernel del anfitrión",
+"No se puede aislar",
+"Solo funciona en Windows"
+],
+"c": 1,
+"e": "Más ligeros al compartir kernel.",
+"src": "propia"
+},
+{
+"id": "P120",
+"b": "IV",
+"t": 4,
+"q": "El protocolo que asigna automáticamente direcciones IP a los equipos es:",
+"o": [
+"DNS",
+"DHCP",
+"ARP",
+"ICMP"
+],
+"c": 1,
+"e": "Dynamic Host Configuration Protocol.",
+"src": "propia"
+},
+{
+"id": "P121",
+"b": "IV",
+"t": 4,
+"q": "Una VLAN permite:",
+"o": [
+"Aumentar la velocidad del cable",
+"Segmentar lógicamente una red física",
+"Cifrar el tráfico",
+"Sustituir al router"
+],
+"c": 1,
+"e": "Separa dominios de difusión (IEEE 802.1Q).",
+"src": "propia"
+},
+{
+"id": "P122",
+"b": "IV",
+"t": 4,
+"q": "El protocolo de gestión y monitorización de dispositivos de red es:",
+"o": [
+"SNMP",
+"SMTP",
+"FTP",
+"NTP"
+],
+"c": 0,
+"e": "Simple Network Management Protocol.",
+"src": "propia"
+},
+{
+"id": "P123",
+"b": "IV",
+"t": 4,
+"q": "El estándar de control de acceso a la red basado en puertos es:",
+"o": [
+"802.3",
+"802.1X",
+"802.11ac",
+"802.1D"
+],
+"c": 1,
+"e": "802.1X con RADIUS.",
+"src": "propia"
+},
+{
+"id": "P124",
+"b": "IV",
+"t": 5,
+"q": "El cifrado simétrico se caracteriza por:",
+"o": [
+"Usar un par de claves pública/privada",
+"Usar la misma clave para cifrar y descifrar",
+"No necesitar claves",
+"Ser siempre más lento que el asimétrico"
+],
+"c": 1,
+"e": "Ej.: AES.",
+"src": "propia"
+},
+{
+"id": "P125",
+"b": "IV",
+"t": 5,
+"q": "¿Cuál es un algoritmo de cifrado asimétrico?",
+"o": [
+"AES",
+"3DES",
+"RSA",
+"ChaCha20"
+],
+"c": 2,
+"e": "RSA, ECC.",
+"src": "propia"
+},
+{
+"id": "P126",
+"b": "IV",
+"t": 5,
+"q": "Una función hash criptográfica segura actual es:",
+"o": [
+"MD5",
+"SHA-1",
+"SHA-256",
+"CRC32"
+],
+"c": 2,
+"e": "MD5 y SHA-1 se consideran rotas para usos de seguridad.",
+"src": "propia"
+},
+{
+"id": "P127",
+"b": "IV",
+"t": 5,
+"q": "En una firma digital, el emisor cifra el resumen del mensaje con:",
+"o": [
+"La clave pública del receptor",
+"Su clave privada",
+"La clave pública propia",
+"Una clave simétrica compartida"
+],
+"c": 1,
+"e": "Cualquiera verifica con su clave pública.",
+"src": "propia"
+},
+{
+"id": "P128",
+"b": "IV",
+"t": 5,
+"q": "Un SAI (UPS) en un CPD protege frente a:",
+"o": [
+"Malware",
+"Cortes y fluctuaciones de corriente",
+"Incendios",
+"Accesos no autorizados"
+],
+"c": 1,
+"e": "Sistema de alimentación ininterrumpida.",
+"src": "propia"
+},
+{
+"id": "P129",
+"b": "IV",
+"t": 5,
+"q": "El principio que concede a cada usuario solo los permisos imprescindibles es el de:",
+"o": [
+"Defensa en profundidad",
+"Mínimo privilegio",
+"Segregación física",
+"No repudio"
+],
+"c": 1,
+"e": "Least privilege.",
+"src": "propia"
+},
+{
+"id": "P130",
+"b": "IV",
+"t": 6,
+"q": "La fibra óptica monomodo, frente a la multimodo:",
+"o": [
+"Alcanza menores distancias",
+"Alcanza mayores distancias",
+"Usa señales eléctricas",
+"Tiene núcleo más grueso"
+],
+"c": 1,
+"e": "Núcleo más fino, menor dispersión, más alcance.",
+"src": "propia"
+},
+{
+"id": "P131",
+"b": "IV",
+"t": 6,
+"q": "El estándar Wi-Fi 6 corresponde a:",
+"o": [
+"802.11n",
+"802.11ac",
+"802.11ax",
+"802.11be"
+],
+"c": 2,
+"e": "Wi-Fi 6 = 802.11ax; Wi-Fi 7 = 802.11be.",
+"src": "propia"
+},
+{
+"id": "P132",
+"b": "IV",
+"t": 6,
+"q": "El protocolo de seguridad Wi-Fi más reciente es:",
+"o": [
+"WEP",
+"WPA",
+"WPA2",
+"WPA3"
+],
+"c": 3,
+"e": "WPA3 usa SAE en lugar de PSK.",
+"src": "propia"
+},
+{
+"id": "P133",
+"b": "IV",
+"t": 6,
+"q": "Un cable de par trenzado Cat 6A soporta 10 Gbps hasta:",
+"o": [
+"55 m",
+"100 m",
+"200 m",
+"1 km"
+],
+"c": 1,
+"e": "Cat 6A: 10GBASE-T hasta 100 m.",
+"src": "propia"
+},
+{
+"id": "P134",
+"b": "IV",
+"t": 7,
+"q": "¿En qué capa OSI trabaja un router?",
+"o": [
+"Física",
+"Enlace",
+"Red",
+"Transporte"
+],
+"c": 2,
+"e": "Capa 3.",
+"src": "propia"
+},
+{
+"id": "P135",
+"b": "IV",
+"t": 7,
+"q": "¿Cuántas capas tiene el modelo OSI?",
+"o": [
+"4",
+"5",
+"7",
+"9"
+],
+"c": 2,
+"e": "Física, enlace, red, transporte, sesión, presentación y aplicación.",
+"src": "propia"
+},
+{
+"id": "P136",
+"b": "IV",
+"t": 7,
+"q": "El protocolo que traduce direcciones IP a direcciones MAC es:",
+"o": [
+"DNS",
+"ARP",
+"RARP",
+"DHCP"
+],
+"c": 1,
+"e": "Address Resolution Protocol.",
+"src": "propia"
+},
+{
+"id": "P137",
+"b": "IV",
+"t": 7,
+"q": "TCP, a diferencia de UDP, es:",
+"o": [
+"No orientado a conexión",
+"Orientado a conexión y fiable",
+"Más rápido siempre",
+"Sin control de flujo"
+],
+"c": 1,
+"e": "TCP: 3-way handshake, ACK, control de flujo y congestión.",
+"src": "propia"
+},
+{
+"id": "P138",
+"b": "IV",
+"t": 7,
+"q": "Una dirección IPv6 tiene una longitud de:",
+"o": [
+"32 bits",
+"64 bits",
+"128 bits",
+"256 bits"
+],
+"c": 2,
+"e": "128 bits en notación hexadecimal.",
+"src": "propia"
+},
+{
+"id": "P139",
+"b": "IV",
+"t": 7,
+"q": "¿Cuántas direcciones de host utilizables tiene una subred /26?",
+"o": [
+"30",
+"62",
+"64",
+"126"
+],
+"c": 1,
+"e": "2^6 = 64 direcciones − 2 (red y difusión) = 62.",
+"src": "propia"
+},
+{
+"id": "P140",
+"b": "IV",
+"t": 7,
+"q": "¿Qué rango es privado según la RFC 1918?",
+"o": [
+"172.16.0.0/12",
+"100.64.0.0/10",
+"169.254.0.0/16",
+"8.8.8.0/24"
+],
+"c": 0,
+"e": "Privados: 10/8, 172.16/12 y 192.168/16.",
+"src": "propia"
+},
+{
+"id": "P141",
+"b": "IV",
+"t": 8,
+"q": "El puerto por defecto de HTTPS es:",
+"o": [
+"80",
+"443",
+"8080",
+"22"
+],
+"c": 1,
+"e": "HTTP 80, HTTPS 443.",
+"src": "propia"
+},
+{
+"id": "P142",
+"b": "IV",
+"t": 8,
+"q": "Un código de estado HTTP 404 significa:",
+"o": [
+"Error interno del servidor",
+"Recurso no encontrado",
+"Acceso prohibido",
+"Redirección permanente"
+],
+"c": 1,
+"e": "404 Not Found; 403 Forbidden; 500 error interno; 301 redirección permanente.",
+"src": "propia"
+},
+{
+"id": "P143",
+"b": "IV",
+"t": 8,
+"q": "La versión de TLS que elimina el intercambio de claves RSA estático y reduce el handshake es:",
+"o": [
+"SSL 3.0",
+"TLS 1.0",
+"TLS 1.2",
+"TLS 1.3"
+],
+"c": 3,
+"e": "TLS 1.3 solo admite intercambios con secreto perfecto hacia adelante.",
+"src": "propia"
+},
+{
+"id": "P144",
+"b": "IV",
+"t": 8,
+"q": "HSTS obliga al navegador a:",
+"o": [
+"Usar siempre HTTPS con ese dominio",
+"Guardar cookies cifradas",
+"Bloquear JavaScript",
+"Usar HTTP/1.0"
+],
+"c": 0,
+"e": "HTTP Strict Transport Security.",
+"src": "propia"
+},
+{
+"id": "P145",
+"b": "IV",
+"t": 8,
+"q": "HTTP/3 funciona sobre:",
+"o": [
+"TCP",
+"QUIC (UDP)",
+"SCTP",
+"ICMP"
+],
+"c": 1,
+"e": "QUIC sobre UDP.",
+"src": "propia"
+},
+{
+"id": "P146",
+"b": "IV",
+"t": 9,
+"q": "Una DMZ es:",
+"o": [
+"Una red interna sin restricciones",
+"Una zona perimetral que aloja servicios expuestos a Internet",
+"Un tipo de antivirus",
+"Un protocolo VPN"
+],
+"c": 1,
+"e": "Zona desmilitarizada entre Internet y la red interna.",
+"src": "propia"
+},
+{
+"id": "P147",
+"b": "IV",
+"t": 9,
+"q": "IPsec en modo túnel:",
+"o": [
+"Cifra solo la carga útil",
+"Encapsula el paquete IP completo en uno nuevo",
+"No cifra",
+"Solo funciona con IPv6"
+],
+"c": 1,
+"e": "Modo túnel: usado en VPN sitio a sitio.",
+"src": "propia"
+},
+{
+"id": "P148",
+"b": "IV",
+"t": 9,
+"q": "Un IDS, a diferencia de un IPS:",
+"o": [
+"Bloquea el tráfico automáticamente",
+"Detecta y alerta sin bloquear",
+"No analiza tráfico",
+"Solo actúa en el equipo final"
+],
+"c": 1,
+"e": "El IPS está en línea y puede bloquear.",
+"src": "propia"
+},
+{
+"id": "P149",
+"b": "IV",
+"t": 9,
+"q": "El protocolo seguro para administrar remotamente servidores por consola es:",
+"o": [
+"Telnet",
+"SSH",
+"FTP",
+"RDP sin cifrar"
+],
+"c": 1,
+"e": "SSH, puerto 22.",
+"src": "propia"
+},
+{
+"id": "P150",
+"b": "IV",
+"t": 9,
+"q": "Un cortafuegos de inspección de estado (stateful):",
+"o": [
+"Filtra sin tener en cuenta las conexiones",
+"Mantiene una tabla de conexiones y valida los paquetes según su estado",
+"Solo trabaja en capa 7",
+"No usa reglas"
+],
+"c": 1,
+"e": "Recuerda el estado de cada sesión.",
+"src": "propia"
+},
+{
+"id": "P151",
+"b": "IV",
+"t": 10,
+"q": "El método de acceso al medio de Ethernet clásico es:",
+"o": [
+"CSMA/CA",
+"CSMA/CD",
+"Token passing",
+"TDMA"
+],
+"c": 1,
+"e": "CSMA/CD; Wi-Fi usa CSMA/CA.",
+"src": "propia"
+},
+{
+"id": "P152",
+"b": "IV",
+"t": 10,
+"q": "Un switch toma decisiones de reenvío basándose en:",
+"o": [
+"Direcciones IP",
+"Direcciones MAC",
+"Puertos TCP",
+"Nombres DNS"
+],
+"c": 1,
+"e": "Switch de capa 2: tabla MAC.",
+"src": "propia"
+},
+{
+"id": "P153",
+"b": "IV",
+"t": 10,
+"q": "El protocolo que evita bucles en redes conmutadas es:",
+"o": [
+"STP",
+"OSPF",
+"BGP",
+"VRRP"
+],
+"c": 0,
+"e": "Spanning Tree Protocol (802.1D) y sus variantes RSTP/MSTP.",
+"src": "propia"
+},
+{
+"id": "P154",
+"b": "IV",
+"t": 10,
+"q": "La topología en la que todos los equipos se conectan a un nodo central es la:",
+"o": [
+"Bus",
+"Anillo",
+"Estrella",
+"Malla"
+],
+"c": 2,
+"e": "Topología en estrella.",
+"src": "propia"
+},
+{
+"id": "P155",
+"b": "IV",
+"t": 10,
+"q": "El estándar IEEE de Ethernet es el:",
+"o": [
+"802.3",
+"802.5",
+"802.11",
+"802.15"
+],
+"c": 0,
+"e": "802.3 Ethernet; 802.11 Wi-Fi; 802.15 Bluetooth/WPAN.",
+"src": "propia"
+}
+],
+"supuestos": [
+{
+"id": "S4-1",
+"b": "IV",
+"titulo": "Supuesto de Sistemas · Migración de una sede ministerial",
+"contexto": "Una Subdirección General con 180 puestos va a renovar su infraestructura. Dispone de dos servidores físicos con Windows Server que se virtualizarán, un NAS para ficheros, una red plana 192.168.10.0/24 y una conexión a Internet con un único cortafuegos. Se pide segmentar la red, asegurar las copias, publicar una aplicación web interna para ciudadanos y permitir el teletrabajo de 60 personas, cumpliendo el ENS en categoría MEDIA.",
+"preguntas": [
+{
+"id": "S4-1-1",
+"q": "Para separar puestos, servidores, impresoras y gestión en la misma infraestructura física se usarán:",
+"o": [
+"Hubs",
+"VLAN 802.1Q",
+"Repetidores",
+"Cables cruzados"
+],
+"c": 1,
+"e": "Las VLAN segmentan lógicamente."
+},
+{
+"id": "S4-1-2",
+"q": "Si se divide 192.168.10.0/24 en 4 subredes iguales, la máscara será:",
+"o": [
+"/25",
+"/26",
+"/27",
+"/28"
+],
+"c": 1,
+"e": "4 subredes = 2 bits más: /26, con 62 hosts cada una."
+},
+{
+"id": "S4-1-3",
+"q": "La dirección de difusión de la subred 192.168.10.64/26 es:",
+"o": [
+"192.168.10.127",
+"192.168.10.128",
+"192.168.10.95",
+"192.168.10.255"
+],
+"c": 0,
+"e": "Rango .64–.127; difusión .127."
+},
+{
+"id": "S4-1-4",
+"q": "Para que los equipos de distintas VLAN se comuniquen se necesita:",
+"o": [
+"Un switch de capa 2 sin más",
+"Un router o switch de capa 3",
+"Un punto de acceso",
+"Un SAI"
+],
+"c": 1,
+"e": "Enrutamiento entre VLAN."
+},
+{
+"id": "S4-1-5",
+"q": "El hipervisor adecuado para virtualizar los servidores en producción es de tipo:",
+"o": [
+"2, sobre Windows 10",
+"1 (bare metal)",
+"Emulador",
+"Contenedor Docker"
+],
+"c": 1,
+"e": "Tipo 1: ESXi, Hyper-V, KVM."
+},
+{
+"id": "S4-1-6",
+"q": "La aplicación web para ciudadanos debe ubicarse en:",
+"o": [
+"La VLAN de usuarios",
+"Una DMZ",
+"La VLAN de gestión",
+"El NAS"
+],
+"c": 1,
+"e": "Servicios expuestos en la DMZ."
+},
+{
+"id": "S4-1-7",
+"q": "El certificado del servidor web público debe garantizar como mínimo:",
+"o": [
+"HTTP en el puerto 80",
+"TLS 1.2 o superior",
+"SSL 3.0",
+"FTP anónimo"
+],
+"c": 1,
+"e": "Protocolos obsoletos deshabilitados."
+},
+{
+"id": "S4-1-8",
+"q": "Para el teletrabajo seguro de 60 personas la solución más adecuada es:",
+"o": [
+"Abrir RDP a Internet",
+"Una VPN con autenticación multifactor",
+"Telnet",
+"Compartir el NAS por HTTP"
+],
+"c": 1,
+"e": "VPN + MFA."
+},
+{
+"id": "S4-1-9",
+"q": "La cabecera que obliga a los navegadores a usar siempre HTTPS con el portal es:",
+"o": [
+"CORS",
+"HSTS",
+"ETag",
+"Cache-Control"
+],
+"c": 1,
+"e": "Strict-Transport-Security."
+},
+{
+"id": "S4-1-10",
+"q": "Con copias completas los domingos y diferenciales el resto de días, para restaurar el jueves se necesita:",
+"o": [
+"Solo la del jueves",
+"La completa del domingo y la diferencial del jueves",
+"Todas las diferenciales",
+"La del miércoles"
+],
+"c": 1,
+"e": "La diferencial acumula desde la completa."
+},
+{
+"id": "S4-1-11",
+"q": "Para proteger las copias frente a ransomware se recomienda:",
+"o": [
+"Guardarlas en el mismo servidor",
+"Una copia inmutable o desconectada (offline)",
+"No cifrarlas",
+"Borrarlas cada día"
+],
+"c": 1,
+"e": "Inmutabilidad o air-gap."
+},
+{
+"id": "S4-1-12",
+"q": "La categoría MEDIA del ENS se determina:",
+"o": [
+"Por el número de usuarios",
+"Por el nivel más alto de las dimensiones de seguridad de la información y los servicios",
+"Por el presupuesto",
+"Libremente"
+],
+"c": 1,
+"e": "Se valora el impacto en cada dimensión."
+},
+{
+"id": "S4-1-13",
+"q": "El registro centralizado de eventos para detectar incidentes se realiza con un:",
+"o": [
+"SIEM",
+"CRM",
+"ERP",
+"CMS"
+],
+"c": 0,
+"e": "Security Information and Event Management."
+},
+{
+"id": "S4-1-14",
+"q": "El protocolo para sincronizar la hora de todos los equipos (clave para la trazabilidad) es:",
+"o": [
+"NTP",
+"SNMP",
+"SMTP",
+"LDAP"
+],
+"c": 0,
+"e": "Network Time Protocol."
+},
+{
+"id": "S4-1-15",
+"q": "Para autenticar el acceso de los equipos a los puertos del switch se usa:",
+"o": [
+"802.1X con RADIUS",
+"WEP",
+"STP",
+"VRRP"
+],
+"c": 0,
+"e": "Control de acceso basado en puerto."
+},
+{
+"id": "S4-1-16",
+"q": "Para alta disponibilidad de la puerta de enlace entre dos routers se emplea:",
+"o": [
+"VRRP/HSRP",
+"ARP",
+"RIP v1",
+"ICMP"
+],
+"c": 0,
+"e": "Redundancia de primer salto."
+},
+{
+"id": "S4-1-17",
+"q": "Las contraseñas de las cuentas de servicio deben:",
+"o": [
+"Ser iguales en todos los servidores",
+"Ser robustas, únicas y gestionadas con un gestor de secretos",
+"No caducar nunca y compartirse",
+"Guardarse en un Excel"
+],
+"c": 1,
+"e": "Buenas prácticas y ENS."
+},
+{
+"id": "S4-1-18",
+"q": "Para que el NAS ofrezca recursos compartidos a equipos Windows se usa:",
+"o": [
+"NFS exclusivamente",
+"SMB",
+"iSCSI",
+"SNMP"
+],
+"c": 1,
+"e": "SMB/CIFS."
+},
+{
+"id": "S4-1-19",
+"q": "El sistema que distribuye actualizaciones de Windows de forma centralizada en la red local es:",
+"o": [
+"WSUS",
+"DHCP",
+"IIS",
+"DFS"
+],
+"c": 0,
+"e": "Windows Server Update Services."
+},
+{
+"id": "S4-1-20",
+"q": "Ante un incidente grave en un sistema del ENS, se debe notificar al:",
+"o": [
+"INCIBE-CERT",
+"CCN-CERT",
+"Defensor del Pueblo",
+"Consejo de Transparencia"
+],
+"c": 1,
+"e": "El CCN-CERT es el CERT gubernamental para el sector público."
+}
+]
+}
+]
+}

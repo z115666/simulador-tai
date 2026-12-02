@@ -1,0 +1,330 @@
+{
+  "titulo": "TAI LI 2025 extraordinario · Supuesto I (Bloque III · Desarrollo)",
+  "anio": "2025",
+  "contexto": "Usted forma parte de un grupo de funcionarios de nuevo ingreso que se acaban de incorporar a una Subdirección General de Tecnologías de la Información y Comunicaciones de un ministerio y una de las primeras tareas que se les encomienda es continuar el desarrollo de una aplicación que empezó un funcionario que ya no está en la subdirección. La aplicación se compone de un frontend desarrollado con Angular 21 que se comunica con dos APIs: • API de persistencia: Desarrollada en ASP.NET 10 con C# 14, expone servicios REST para realizar operaciones de consulta, escritura y borrado en una base de datos SQL Server 2025. Además, utiliza Nunit 3.0 para pruebas. • API de integración con servicios de la Agencia Estatal de Administración Digital (AEAD): Desarrollada en Java SE Development Kit (JDK) 8, expone servicios SOAP que están integrados con los servicios de GEISER. Se utiliza Git 2.43 como herramienta de control de versiones y las dos APIs están documentadas haciendo uso del estándar OpenAPI/Swagger 3.1.0. Usted forma parte del equipo técnico responsable del diseño, desarrollo, implantación y soporte de este proyecto y deberá responder a las cuestiones que se le plantean a continuación. Para responder a estas, suponga que tiene todos los permisos necesarios en las diferentes tecnologías empleadas y que, salvo que se especifique lo contrario, se utilizan las librerías nativas que ya han sido declaradas de cada lenguaje de programación utilizado.",
+  "preguntas": [
+    {
+      "q": "Se necesita establecer un enlace bidireccional entre un campo de entrada y una propiedad del componente de Angular. Señale la opción correcta para ello:",
+      "o": [
+        "<input type=\"text\" [ngModel]=\"email\" />",
+        "<input type=\"text\" (ngModel)=\"email\" />",
+        "<input type=\"text\" [(ngModel)]=\"email\" />",
+        "<input type=\"text\" ngModel=\"email\" />"
+      ],
+      "c": 2,
+      "e": "Pregunta oficial #1 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III"
+    },
+    {
+      "q": "Se quiere mostrar la fecha y hora en una parte de la aplicación. Esta información está en una propiedad del componente de Angular llamada fechaHora y un ejemplo del formato deseado es: 12/04/2026 19:32. ¿Cuál sería la opción correcta?",
+      "o": [
+        "<p>Fecha y hora: { fechaHora | date: dd/MM/YYYY hh:mm }</p>",
+        "<p>Fecha y hora: {{ fechaHora | date: 'dd/MM/yyyy HH:mm' }}</p>",
+        "<p> Fecha y hora: { fechaHora | date: 'DD/MM/yyyy hh:mm' }</p>",
+        "<p>Fecha y hora: {{ fechaHora | date: DD/MM/YYYY hh:mm }}</p>"
+      ],
+      "c": 1,
+      "e": "Pregunta oficial #2 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III"
+    },
+    {
+      "q": "Dada la siguiente clase CSS: div { text-align: center; font-weight: bold; border-radius: 20px; box-shadow: 4px 4px 4px black; background-color: limegreen; } ¿Qué pasará visualmente con el siguiente elemento HTML?: <div>Bienvenido</div>",
+      "o": [
+        "El texto se mostrará centrado, en negrita y con sombra negra sobre una caja rectangular de color verde lima y con borde redondo.",
+        "El texto se mostrará centrado y en negrita sobre una caja rectangular de color verde lima, con borde recto y con sombra negra aplicada a la caja.",
+        "El texto se mostrará centrado, en negrita y con sombra negra sobre una caja redonda de color verde lima.",
+        "El texto se mostrará centrado y en negrita sobre una caja rectangular de color verde lima, con borde redondo y con sombra negra aplicada a la caja."
+      ],
+      "c": 3,
+      "e": "Pregunta oficial #3 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III",
+      "t": 7
+    },
+    {
+      "q": "En una clase de TypeScript se definen los siguientes arrays: const menuAdministrador = [\"Usuarios\", \"Permisos\"]; const menuGestor = [\"Notificaciones\", \"Usuarios\", \"Asientos registrales\"]; En esa misma clase hay una función que ejecuta la siguiente operación: return […menuAdministrador, …menuGestor] ¿Qué hace esta operación?",
+      "o": [
+        "Sustituye el contenido de menuGestor por el de menuAdministrador.",
+        "Sustituye el contenido de menuAdministrador por el de menuGestor.",
+        "Genera un nuevo array que contiene únicamente los elementos comunes entre menuGestor y menuAdministrador.",
+        "Genera un nuevo array con el contenido de menuAdministrador y menuGestor."
+      ],
+      "c": 3,
+      "e": "Pregunta oficial #4 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III",
+      "t": 7
+    },
+    {
+      "q": "Necesita instalar Entity Framework en la API de .NET. ¿Con qué comando se puede hacer?",
+      "o": [
+        "dotnet package add Microsoft.EntityFrameworkCore",
+        "dotnet add package Microsoft.EntityFrameworkCore",
+        "dotnet add Microsoft.EntityFrameworkCore",
+        "dotnet package Microsoft.EntityFrameworkCore 2025 - TAI-L (EXTRAORDINARIO) Página 9 de 15"
+      ],
+      "c": 0,
+      "e": "Pregunta oficial #5 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III",
+      "t": 5
+    },
+    {
+      "q": "Se va a desarrollar una nueva consulta en la API de .NET para obtener todos los usuarios cuyo primer apellido contenga una cadena de texto almacenada en una variable llamada “texto”. ¿Cuál sería la forma correcta de hacerlo?",
+      "o": [
+        "await context.Usuarios.Where(u => u.Apellido1.Contains(texto)).ToListAsync();",
+        "await context.Usuarios.Where(u => u.Apellido1.Like(texto)).ToListAsync();",
+        "await context.Usuarios(u => u.Apellido1.Where(texto)).ToListAsync();",
+        "await context.Usuarios(u => u.Apellido1.Contains(texto)).ToListAsync();"
+      ],
+      "c": 0,
+      "e": "Pregunta oficial #6 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III"
+    },
+    {
+      "q": "Se está implementando un sistema de informes en la API de Java y uno de los datos a incluir es el total de asientos registrales recibidos en el año 2026. ¿Cuál es la forma correcta de hacerlo?",
+      "o": [
+        "asientos.collection().filter(n -> n.getAñoPresentacion() == 2026).sum();",
+        "asientos.stream().filter(n -> n.getAñoPresentacion() == 2026).count();",
+        "asientos.list().filter(n -> n.getAñoPresentacion() == 2026).sum();",
+        "asientos.set().filter(n -> n.getAñoPresentacion() == 2026).count();"
+      ],
+      "c": 1,
+      "e": "Pregunta oficial #7 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III"
+    },
+    {
+      "q": "Se desea añadir a la API de Java la integración con los servicios de Notifica. ¿Cómo podría, a partir del fichero notifica.wsdl, generar las clases Java para esos servicios web en un paquete llamado “notificaciones”?",
+      "o": [
+        "wsgen -d notificaciones notifica.wsdl",
+        "schemagen -p notificaciones notifica.wsdl",
+        "xjc -d notificaciones notifica.wsdl",
+        "wsimport -p notificaciones notifica.wsdl"
+      ],
+      "c": 3,
+      "e": "Pregunta oficial #8 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III",
+      "t": 6
+    },
+    {
+      "q": "Se necesita crear una vista en la base de datos SQL Server para saber cuántos expedientes ha tramitado cada usuario. ¿Cuál sería la forma correcta de crearla?",
+      "o": [
+        "CREATE VIEW ExpTramitados AS SELECT IdUsuarioTramitador, COUNT(IdExpediente) AS TotalExpedientes FROM Expedientes;",
+        "CREATE VIEW ExpTramitados AS SELECT IdUsuarioTramitador, IdExpediente FROM Expedientes GROUP BY IdUsuarioTramitador;",
+        "CREATE VIEW ExpTramitados AS SELECT IdUsuarioTramitador, COUNT(IdExpediente) FROM Expedientes GROUP BY IdUsuarioTramitador;",
+        "CREATE VIEW ExpTramitados AS SELECT IdUsuarioTramitador, SUM(IdExpediente) FROM Expedientes GROUP BY IdUsuarioTramitador;"
+      ],
+      "c": 2,
+      "e": "Pregunta oficial #9 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III",
+      "t": 3
+    },
+    {
+      "q": "Al acceder a la aplicación se quiere mostrar una serie de información para los administradores. ¿Qué sentencia de SQL Server es la correcta para obtener los últimos 10 usuarios dados de alta en una tabla de 100 usuarios?",
+      "o": [
+        "SELECT TOP(10) Nombre, Apellido1, Apellido2 FROM Usuarios ORDER BY FechaCreacion DESC;",
+        "SELECT TOP(10) Nombre, Apellido1, Apellido2 FROM Usuarios WHERE FechaCreacion > '2026-01-22T00:00:00';",
+        "SELECT TOP(10) Nombre, Apellido1, Apellido2 FROM Usuarios ORDER BY FechaCreacion ASC;",
+        "SELECT Nombre, Apellido1, Apellido2, TOP(10) FechaCreacion FROM Usuarios ORDER BY FechaCreacion;"
+      ],
+      "c": 0,
+      "e": "Pregunta oficial #10 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III",
+      "t": 3
+    },
+    {
+      "q": "Debido a unas pruebas realizadas en el entorno de preproducción, la secuencia de la identidad de una tabla de SQL Server se ha desajustado y necesita reiniciarla. ¿Cómo lo haría?",
+      "o": [
+        "DBCC RESETIDENT(‘TablaPruebas’);",
+        "DBCC CHECKIDENT(‘TablaPruebas’);",
+        "DBCC RESETIDENT(‘TablaPruebas, NORESEED);",
+        "DBCC CHECKIDENT(‘TablaPruebas’, NORESEED);"
+      ],
+      "c": 1,
+      "e": "Pregunta oficial #11 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III",
+      "t": 3
+    },
+    {
+      "q": "Para evitar ataques XSS mediante rastreo MIME se va a añadir una cabecera a las respuestas de las dos APIs al frontend. ¿De qué cabecera se trata?",
+      "o": [
+        "X-Frame-Options: DENY",
+        "X-Content-Type-Options: nosniff",
+        "X-XSS-Protection: 0",
+        "Content-Security-Policy: default-src https:"
+      ],
+      "c": 1,
+      "e": "Pregunta oficial #12 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III",
+      "t": 8
+    },
+    {
+      "q": "En las peticiones a la API de persistencia observa que se incluye la cabecera: Authorization: Bearer eyJhbG.eyJzdW.KMUFsI ¿De qué tipo de autenticación se trata?",
+      "o": [
+        "Básica.",
+        "A través de una API Key.",
+        "A través de una cookie.",
+        "A través de un JWT (JSON Web Token)."
+      ],
+      "c": 3,
+      "e": "Pregunta oficial #13 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III",
+      "t": 7
+    },
+    {
+      "q": "Revisando el código HTML del apartado de gestión de usuarios de la aplicación ha detectado un problema de accesibilidad web: <h1>Gestión de usuarios</h1> <span><strong>Seleccione un usuario para ver acciones</strong></span> <h3>Administradores</h3> Indique cuál es:",
+      "o": [
+        "Se está usando <strong>, en lugar de <b>, para dar mayor importancia semántica al texto.",
+        "Se está usando <span>, en lugar de <p>, para mostrar un texto.",
+        "Hay un salto en la jerarquía de encabezados, de <h1> a <h3>, sin pasar por <h2>.",
+        "Falta un elemento <div> para contener a todos los demás elementos. 2025 - TAI-L (EXTRAORDINARIO) Página 10 de 15"
+      ],
+      "c": 2,
+      "e": "Pregunta oficial #14 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III",
+      "t": 7
+    },
+    {
+      "q": "En la API de persistencia encuentra una clase con el siguiente método: public void crearExpediente() { this.expediente.crearCarpetas(); this.expediente.crearDocumentos(); this.expediente.crearIndice(); } ¿Qué patrón de diseño se está utilizando?",
+      "o": [
+        "Abstract factory.",
+        "Composite.",
+        "Factory method.",
+        "Builder."
+      ],
+      "c": 3,
+      "e": "Pregunta oficial #15 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III",
+      "t": 4
+    },
+    {
+      "q": "Se va a proceder a realizar pruebas unitarias en la API de persistencia con la herramienta Nunit 3.0. ¿Cuál de las siguientes opciones es una definición correcta de una clase de pruebas?",
+      "o": [
+        "[TestFixture] public sealed class Tests { [Test] public void Test() {} }",
+        "[TestFixture] public sealed class Tests { [TestSample] public void Test() {} }",
+        "[TestGroup] public sealed class Tests { [TestCase] public void Test() {} }",
+        "[TestCaseSource] public sealed class Tests { [TestCase] public void Test() {} }"
+      ],
+      "c": 0,
+      "e": "Pregunta oficial #16 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III",
+      "t": 6
+    },
+    {
+      "q": "Uno de sus compañeros ha desarrollado un servicio REST que recibe un JSON y le ha pedido ayuda para probar su funcionamiento, para lo cual va a utilizar la herramienta Postman versión 12. ¿Con qué tipo de dato debería enviar el cuerpo de la petición?",
+      "o": [
+        "none",
+        "GraphQL",
+        "raw",
+        "x-www-form-urlencoded"
+      ],
+      "c": 2,
+      "e": "Pregunta oficial #17 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III",
+      "t": 6
+    },
+    {
+      "q": "Se ha detectado un error en una de las últimas subidas de código a la rama develop del repositorio. Tras una fase de investigación, sospecha que el error está en un commit concreto. ¿Con qué operación de Git puede incorporar ese commit a una rama aparte para continuar su investigación?",
+      "o": [
+        "git banana-pick",
+        "git cherry-pick",
+        "git berry-pick",
+        "git grape-pick"
+      ],
+      "c": 1,
+      "e": "Pregunta oficial #18 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III",
+      "t": 3
+    },
+    {
+      "q": "Un compañero le consulta por los formatos en los que puede generar la documentación de OpenAPI/Swagger. ¿Cuáles son?",
+      "o": [
+        "YAML y HTML.",
+        "JSON y XML.",
+        "YAML y JSON.",
+        "HTML y XML."
+      ],
+      "c": 2,
+      "e": "Pregunta oficial #19 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III",
+      "t": 7
+    },
+    {
+      "q": "Para evitar ataques de denegación de servicio se ha decidido implementar un control de peticiones máximas en un periodo de tiempo concreto (rate limiting). ¿Qué código HTTP deberá devolverse cuando un usuario alcance el límite establecido?",
+      "o": [
+        "425",
+        "429",
+        "502",
+        "503"
+      ],
+      "c": 1,
+      "e": "Pregunta oficial #20 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III"
+    },
+    {
+      "q": "¿Con qué tipo de fichero debe trabajar si desea implementar pruebas unitarias en un componente del frontend?",
+      "o": [
+        "component.ts",
+        "test.ts",
+        "module.ts",
+        "spec.ts"
+      ],
+      "c": 3,
+      "e": "Pregunta de reserva #1 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III",
+      "t": 6,
+      "reserva": true
+    },
+    {
+      "q": "En uno de los componentes del frontend detecta la siguiente expresión regular para controlar el campo de entrada del teléfono: [\\+34|34]*[ -]*(3)[0-9]{8} ¿Cuál de las siguientes opciones cumple la expresión regular?",
+      "o": [
+        "641992011",
+        "641 992 011",
+        "+34 641992011",
+        "+34641992011 2025 - TAI-L (EXTRAORDINARIO) Página 11 de 15"
+      ],
+      "c": 3,
+      "e": "Pregunta de reserva #2 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III",
+      "reserva": true
+    },
+    {
+      "q": "Le consultan si conoce alguna herramienta para formatear el código de la aplicación. ¿Cuál de las siguientes es una opción válida para ello?",
+      "o": [
+        "SonarQube.",
+        "Prettier.",
+        "Quokka.",
+        "PMD."
+      ],
+      "c": 1,
+      "e": "Pregunta de reserva #3 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III",
+      "reserva": true
+    },
+    {
+      "q": "En la Subdirección se han sustituido los ordenadores utilizados para desarrollar aplicaciones, y por tanto, debe clonarse el repositorio de código de la aplicación para continuar su trabajo. ¿Con qué comando de Git puede hacerlo?",
+      "o": [
+        "git clone",
+        "git init",
+        "git add",
+        "git create"
+      ],
+      "c": 0,
+      "e": "Pregunta de reserva #4 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III",
+      "t": 9,
+      "reserva": true
+    },
+    {
+      "q": "Tras realizar una modificación en la API de Java se necesita aumentar el número de versión de la API. ¿Qué fichero deberá modificar para ello, suponiendo que se usa Maven 3.9?",
+      "o": [
+        "package.json",
+        "pom.xml",
+        ".csproj",
+        "package-lock.json 2025 - TAI-L (EXTRAORDINARIO) Página 12 de 15"
+      ],
+      "c": 1,
+      "e": "Pregunta de reserva #5 (TAI LI 2025 extraordinario · Supuesto I).",
+      "b": "III",
+      "t": 7,
+      "reserva": true
+    }
+  ]
+}

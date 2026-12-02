@@ -1,0 +1,315 @@
+{
+  "titulo": "TAI LI 2019 · Supuesto I (Bloque III · Desarrollo)",
+  "anio": "2019",
+  "contexto": "En el departamento TIC, al que usted se acaba de incorporar, quiere desarrollar para la Subdirección de Selección un sistema integral de información para la gestión de los procesos selectivos y convocatorias de oposiciones de la Administración General del Estado. El sistema incluirá, entre otras, las siguientes funcionalidades: - Gestión de solicitudes de inscripción de aspirantes al proceso selectivo. - Gestión de colaboradores. - Generación de listados, estadísticas y cuadros de mando. - Generación de certificados para aspirantes y colaboradores. Dada la envergadura del proyecto, y para aprovechar las aplicaciones ya implantadas en la Subdirección y la experiencia profesional del personal, van a convivir diferentes lenguajes de programación, entre otros, Java, C# o Python, así como distintos gestores de Bases de Datos. Como repositorio de código se utiliza Git. A continuación se muestra un diagrama simplificado de clases que describe parte del sistema: Solicitud Opositor +IdSolicitud Present ada por +IdOpositor +IdOpositor 1..N 1 +NIF +IdProceso 1..N Pertenece a 1 Proceso Ejerc icio +IdProceso Con sta +IdEjercicio +IdFormaAcceso 1 1..N +IdProceso +Duracion Salvo que el enunciado diga lo contrario, se asume que aquellas preguntas que contengan un fragmento de código tendrán declaradas correctamente todas las clases, librerías y variables que no aparezcan explícitamente. Del mismo modo sí se trata de lenguaje HTML, se da por supuesto que éste será HTML5 y será ejecutado en navegadores que soporten dicha versión. Las sentencias SQL que aparecen se encuentran dentro del estándar ANSI SQL. Como metodología de base el organismo aplica Métrica v3.",
+  "preguntas": [
+    {
+      "q": "Se necesita presentar una estadística utilizando HTML5 mediante una tabla en la que una de sus columnas contendrá la descripción de cada Proceso Selectivo. Suponiendo que a dicha columna la denominamos \"Proceso\", ¿qué etiqueta deberá utilizar para definir la celda de encabezado de la tabla para dicha columna, con un formato de letra diferenciado?",
+      "o": [
+        "<th>Proceso</th>",
+        "<tableheader>Proceso</tableheader>",
+        "<theader>Proceso</theader>",
+        "<tableh>Proceso</tableh>"
+      ],
+      "c": 0,
+      "e": "Pregunta oficial #1 (TAI LI 2019 · Supuesto I).",
+      "b": "III",
+      "t": 7
+    },
+    {
+      "q": "Le indican que debe presentar también una lista de opositores con las notas correspondientes a los dos primeros ejercicios. Las notas se representarán como una lista anidada para cada opositor, debiendo ser el resultado a obtener: • Opositor ◦ Nota 1 ◦ Nota 2 ¿Cuál es el código HTML5 correcto si presentamos un solo opositor?",
+      "o": [
+        "<ul><li>Opositor<ul><li>Nota 1</li><li>Nota 2</li></ul></li></ul>",
+        "<ul><li>Opositor</li></ul><ul><li>Nota 1</li><li>Nota 2</li></ul>",
+        "<ul><li1>Opositor</li1><li2>Nota 1</li2><li2>Nota 2</li2></ul>",
+        "<ul><li>Opositor<li>Nota 1</li><li>Nota 2</li></li></ul> 2019 – TAI - LI Página 8 de 14"
+      ],
+      "c": 0,
+      "e": "Pregunta oficial #2 (TAI LI 2019 · Supuesto I).",
+      "b": "III",
+      "t": 7
+    },
+    {
+      "q": "En el formulario web de inscripción se le pide forzar a la introducción del nombre del opositor como campo obligatorio. Para desarrollar esta petición, de entre las siguientes opciones de código, ¿cuál debería utilizar para incorporarlo en el fragmento de código marcado como [---------------------------------------] ? <form> <label for=\"username\">Nombre de Opositor:</label> [---------------------------------------] <input type=\"submit\" value=\"Confirmar\"/> </form>",
+      "o": [
+        "<input type=\"text\" name=\"username\" required/>",
+        "<input type=\"text\" name=\"username\" enforced/>",
+        "<input type=\"text\" name=\"username\" mandatory/>",
+        "<input type=\"text\" name=\"username\" compulsory/>"
+      ],
+      "c": 0,
+      "e": "Pregunta oficial #3 (TAI LI 2019 · Supuesto I).",
+      "b": "III"
+    },
+    {
+      "q": "En la página web a la que accederán los aspirantes, se quiere aplicar el color verde a todos los elementos que tengan etiqueta <a> que sean hijos de un elemento con etiqueta <li> ¿Cuál es el código CSS adecuado?",
+      "o": [
+        "div#principal {display: flex;}",
+        "div#principal {display: flexbox;}",
+        "div#principal {display: flex-container;}",
+        "div#principal {display:flexible;}"
+      ],
+      "c": 1,
+      "e": "Pregunta oficial #4 (TAI LI 2019 · Supuesto I).",
+      "b": "III",
+      "t": 7
+    },
+    {
+      "q": "Se han detectado varios errores en la exportación a XML de los diferentes listados de notas y le solicitan su ayuda. Sin tener en cuenta si la información está bien representada, ¿cuál de los siguientes XML está bien formado?",
+      "o": [
+        "<Opositor>Winston Churchill<Nota1>95</nota1><Nota2>65</nota2></opositor>",
+        "<Opositor>Winston Churchill<Nota1>95</Nota1><Nota2>65</Opositor></Nota2>",
+        "<Opositor>Winston Churchill<Nota1/>95<Nota2/>65</Opositor>",
+        "<Opositor>Winston Churchill<Nota1>95</><Nota2>65</></>"
+      ],
+      "c": 2,
+      "e": "Pregunta oficial #6 (TAI LI 2019 · Supuesto I).",
+      "b": "III",
+      "t": 7
+    },
+    {
+      "q": "En su Subdirección van a usar JSON para realizar intercambio de datos, y le preguntan, de entre los siguientes, cuál sería un fichero JSON válido.",
+      "o": [
+        "{\"nombre\": \"Juana\", \"apellido\": \"Ruiz\"}",
+        "{'nombre': 'Juana', 'apellido': 'Ruiz'}",
+        "{nombre: \"Juana\", apellido: \"Ruiz\"}",
+        "{nombre: \"Juana\"; apellido: \"Ruiz\"}"
+      ],
+      "c": 0,
+      "e": "Pregunta oficial #7 (TAI LI 2019 · Supuesto I).",
+      "b": "III",
+      "t": 7
+    },
+    {
+      "q": "Dentro de las tecnologías para el desarrollo web utilizadas en su unidad, se contempla utilizar javascript. ¿Qué valor devuelve la siguiente función javascript? Function prueba() { var i = 1; var j = 0; while (i < 7) { j += i; i += 2; } return j; }",
+      "o": [
+        "2",
+        "9",
+        "6",
+        "0"
+      ],
+      "c": 1,
+      "e": "Pregunta oficial #8 (TAI LI 2019 · Supuesto I).",
+      "b": "III",
+      "t": 7
+    },
+    {
+      "q": "Utilizando el lenguaje Python, a continuación se muestra la variable opositor, en la que se almacena el nombre y las puntuaciones de tres ejercicios por orden: opositor = {'nombre': 'Sandra Gomez', 'notas': [27, 36, 12]} ¿Cómo asignaría a una variable llamada notaSegundoEjercicio el valor 36?",
+      "o": [
+        "notaSegundoEjercicio = opositor.notas.Value.Item2",
+        "notaSegundoEjercicio = opositor['notas'][1]",
+        "notaSegundoEjercicio = opositor.Key[notas].Value[1]",
+        "notaSegundoEjercicio = opositor(notas(2))"
+      ],
+      "c": 1,
+      "e": "Pregunta oficial #9 (TAI LI 2019 · Supuesto I).",
+      "b": "III"
+    },
+    {
+      "q": "Se está valorando la realización de otros desarrollos de Machine Learning para Python y le preguntan cuál de las siguientes podría ser una librería válida para ello.",
+      "o": [
+        "Keras",
+        "Yum",
+        "Mahotas",
+        "Openpyxl"
+      ],
+      "c": 0,
+      "e": "Pregunta oficial #10 (TAI LI 2019 · Supuesto I).",
+      "b": "III"
+    },
+    {
+      "q": "Le piden opinión porque en uno de los módulos Java se detecta un bucle que concatena una cantidad muy elevada de cadenas de texto, penalizando el rendimiento. ¿Qué clase de java.lang habría que utilizar para mejorar la eficiencia?",
+      "o": [
+        "StringConcat",
+        "StringConstruct",
+        "StringBuilder",
+        "StringCreator"
+      ],
+      "c": 2,
+      "e": "Pregunta oficial #11 (TAI LI 2019 · Supuesto I).",
+      "b": "III"
+    },
+    {
+      "q": "¿Cómo debe definir el equipo de desarrollo en Java una clase llamada Ejercicio si quiere impedir que se pueda heredar de la misma?",
+      "o": [
+        "closed class Ejercicio",
+        "final class Ejercicio",
+        "private class Ejercicio",
+        "immutable class Ejercicio 2019 – TAI - LI Página 9 de 14"
+      ],
+      "c": 1,
+      "e": "Pregunta oficial #12 (TAI LI 2019 · Supuesto I).",
+      "b": "III"
+    },
+    {
+      "q": "En C# debe crear un objeto de tipo SqlConnection y que se llame al método Dispose, para así liberar recursos al final del bloque de código que aparece entre llaves. ¿Qué instrucción debemos utilizar?",
+      "o": [
+        "using (SqlConnection conn = new SqlConnection(connString)) {conn.Open();}",
+        "scope (SqlConnection conn = new SqlConnection(connString)) {conn.Open();}",
+        "dispose (SqlConnection conn = new SqlConnection(connString)) {conn.Open();}",
+        "internal (SqlConnection conn = new SqlConnection(connString)) {conn.Open();}"
+      ],
+      "c": 0,
+      "e": "Pregunta oficial #13 (TAI LI 2019 · Supuesto I).",
+      "b": "III"
+    },
+    {
+      "q": "Para cumplir el cometido que le ha sido asignado va a tener que definir arrays. ¿Cuál es la forma correcta de definir un array de enteros en C#?",
+      "o": [
+        "int[] arrayEnteros = new {1, 2, 3};",
+        "int arrayEnteros[] = new() {1, 2, 3};",
+        "int[] arrayEnteros = new[] {1, 2, 3};",
+        "int arrayEnteros[] = new {1, 2, 3};"
+      ],
+      "c": 2,
+      "e": "Pregunta oficial #14 (TAI LI 2019 · Supuesto I).",
+      "b": "III"
+    },
+    {
+      "q": "Su equipo está estudiando la información existente dispersa en distintas fuentes de datos con el fin de consolidarla. En una base de datos antigua, hay una tabla que contiene el siguiente registro: NIF: 12345678Z Nombre: Emilia PrimerApellido: Pardo SegundoApellido: Bazán Direccion: Atocha 106 Telefonos: 916666666;917777777 ¿En qué forma normal está la tabla?",
+      "o": [
+        "En primera forma normal.",
+        "En segunda forma normal.",
+        "En tercera forma normal.",
+        "No está en ninguna forma normal."
+      ],
+      "c": 3,
+      "e": "Pregunta oficial #15 (TAI LI 2019 · Supuesto I).",
+      "b": "III"
+    },
+    {
+      "q": "En la base de datos, el campo \"IdFormaAcceso\" de la tabla \"Proceso\" es de tipo char(1) y puede tomar los valores \"L\" (Ingreso Libre) y \"P\" (Promocion Interna). ¿Qué instrucción deberá utilizar para obtener un listado de todos los IdProceso de forma que aparezca el nombre descriptivo de la correspondiente Forma de Acceso?",
+      "o": [
+        "SELECT IdProceso, IF IdFormaAcceso = 'L' THEN 'Ingreso Libre' ELSE 'Promocion Interna' ENDIF AS FormaAcceso FROM Proceso",
+        "SELECT IdProceso, CASE IdFormaAcceso WHEN 'L' THEN 'Ingreso Libre' WHEN 'P' THEN 'Promocion Interna' END AS FormaAcceso FROM Proceso",
+        "SELECT IdProceso, SWITCH IdFormaAcceso ('L' = 'Ingreso Libre', 'P' = 'Promocion Interna') AS FormaAcceso FROM Proceso",
+        "SELECT IdProceso, IIF(IdFormaAcceso, 'L' = 'Ingreso Libre', 'P' = 'Promocion Interna') AS FormaAcceso FROM Proceso"
+      ],
+      "c": 1,
+      "e": "Pregunta oficial #16 (TAI LI 2019 · Supuesto I).",
+      "b": "III",
+      "t": 3
+    },
+    {
+      "q": "También le consultan sobre la sentencia SQL a utilizar para obtener el listado del identificador de los opositores (IdOpositor) que tienen más de una entrada en la tabla Solicitud.",
+      "o": [
+        "SELECT IdOpositor, COUNT(IdSolicitud) AS NumeroSolicitudes FROM Solicitud GROUP BY IdOpositor WHERE NumeroSolicitudes > 1",
+        "SELECT IdOpositor, IdSolicitud FROM Solicitud WHERE COUNT(IdSolicitud) > 1",
+        "SELECT IdOpositor, COUNT(IdSolicitud) FROM Solicitud WHERE COUNT(IdSolicitud) > 1 GROUP BY IdOpositor",
+        "SELECT IdOpositor, COUNT(IdSolicitud) FROM Solicitud GROUP BY IdOpositor HAVING COUNT(IdSolicitud) > 1"
+      ],
+      "c": 3,
+      "e": "Pregunta oficial #17 (TAI LI 2019 · Supuesto I).",
+      "b": "III",
+      "t": 3
+    },
+    {
+      "q": "¿Con qué instrucción ANSI SQL incrementaría un diez por ciento el valor de la columna Duracion para todos los registros de la tabla Ejercicio?",
+      "o": [
+        "UPDATE Duracion = Duracion + (0.10 * Duracion) FROM Ejercicio",
+        "UPDATE Ejercicio SET Duracion = Duracion * 1.1",
+        "UPDATE TABLE Ejercicio (Duracion = Duracion + 10%)",
+        "UPDATE SET Duracion *= 1.10 FROM Ejercicio"
+      ],
+      "c": 1,
+      "e": "Pregunta oficial #18 (TAI LI 2019 · Supuesto I).",
+      "b": "III",
+      "t": 3
+    },
+    {
+      "q": "Si el campo DNI de la tabla Opositor es de tipo char(9), ¿cuál es la instrucción SQL para obtener el listado de todos los registros de la tabla Opositor cuyo DNI empieza por 3?",
+      "o": [
+        "SELECT * FROM Opositor WHERE DNI = 3*",
+        "SELECT * FROM Opositor WHERE DNI IN ('3.')",
+        "SELECT * FROM Opositor WHERE DNI LIKE '3%'",
+        "SELECT DNI(3*) FROM Opositor"
+      ],
+      "c": 2,
+      "e": "Pregunta oficial #19 (TAI LI 2019 · Supuesto I).",
+      "b": "III",
+      "t": 3
+    },
+    {
+      "q": "Como repositorio de código en su unidad se utiliza Git, y le preguntan, ¿qué comando, de entre los siguientes, muestra una lista de los commits anteriores?",
+      "o": [
+        "git commit",
+        "git fetch",
+        "git status",
+        "git log"
+      ],
+      "c": 3,
+      "e": "Pregunta oficial #20 (TAI LI 2019 · Supuesto I).",
+      "b": "III",
+      "t": 3
+    },
+    {
+      "q": "Dentro del código de la página web a la que acceden los opositores, se encuentra el siguiente código HTML: <html><body><h1 id=\"titulo\">Primer ejercicio TAI</h1></body></html> ¿Cuál es el código javascript para obtener la cadena \"Primer ejercicio TAI\"?",
+      "o": [
+        "var titulo = document.getElementById(\"titulo\").firstChild.nodeValue;",
+        "var titulo = document.titulo.InnerHTML;",
+        "var titulo = document.getElement(\"h1\").InnerText;",
+        "var titulo = document.children[0].getValue(); 2019 – TAI - LI Página 10 de 14"
+      ],
+      "c": 0,
+      "e": "Pregunta de reserva #1 (TAI LI 2019 · Supuesto I).",
+      "b": "III",
+      "t": 7,
+      "reserva": true
+    },
+    {
+      "q": "El equipo de proyecto está estudiando varios framework para valorar su utilización. ¿Cuál es el propósito principal del framework de javascript Jest?",
+      "o": [
+        "Testeado de código.",
+        "Machine learning.",
+        "Animacion y efectos gráficos.",
+        "Funciones matemáticas y tratamiento de cadenas."
+      ],
+      "c": 0,
+      "e": "Pregunta de reserva #2 (TAI LI 2019 · Supuesto I).",
+      "b": "III",
+      "t": 7,
+      "reserva": true
+    },
+    {
+      "q": "Entre los lenguajes contemplados para el nuevo sistema de información se encuentra Python. De entre los siguientes, ¿cuál es un framework para desarrollo web en Python?",
+      "o": [
+        "Django",
+        "Keras",
+        "Pip",
+        "Numpy"
+      ],
+      "c": 0,
+      "e": "Pregunta de reserva #3 (TAI LI 2019 · Supuesto I).",
+      "b": "III",
+      "reserva": true
+    },
+    {
+      "q": "Se ha realizado un vídeo explicativo para los opositores y se ha publicado en una página web. ¿Qué mostrará el siguiente fragmento de código en un navegador que soporte HTML5?: <video width=\"320\" height=\"240\" controls><source src=\"movie.mp4\" type=\"video/mp4\"><source src=\"movie.ogg\" type=\"video/ogg\">No soportado</video>",
+      "o": [
+        "Se mostrarán los dos vídeos \"movie.mp4\" y \"movie.ogg\".",
+        "Se mostrará el mensaje \"No soportado\" en todos los casos.",
+        "Se mostrará el vídeo \"movie.mp4\" si el navegador soporta el formato mp4.",
+        "No se mostrará nada porque el código no está bien formado."
+      ],
+      "c": 2,
+      "e": "Pregunta de reserva #4 (TAI LI 2019 · Supuesto I).",
+      "b": "III",
+      "t": 7,
+      "reserva": true
+    },
+    {
+      "q": "Para intentar obtener información de la base de datos de aspirantes, un usuario malintencionado introduce la siguiente cadena en el campo \"Número de opositor\" de un formulario incluido en la página web de inscripciones al proceso: 100 OR 1=1 ¿Qué técnica está utilizando?",
+      "o": [
+        "Denial of Service.",
+        "Phishing",
+        "Malware attack.",
+        "SQL Injection. 2019 – TAI - LI Página 11 de 14"
+      ],
+      "c": 3,
+      "e": "Pregunta de reserva #5 (TAI LI 2019 · Supuesto I).",
+      "b": "III",
+      "t": 3,
+      "reserva": true
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#b3262e">
+<title>Temario Completo TAI (32 temas · Anexo V)</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#141313);--card:light-dark(#ffffff,#1d1b1b);--ink:light-dark(#1b1a19,#efece8);--mut:light-dark(#5f5a55,#a9a29b);--line:light-dark(#e4ddd4,#34302d);--red:light-dark(#b3262e,#ff6b6f);--redbg:light-dark(#fbe9e9,#3a1f20);--ok:light-dark(#1f7a4d,#5fd39a);--okbg:light-dark(#e6f4ec,#173226)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,14px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.band{padding:20px max(4vw,14px) 48px;max-width:1100px;margin:0 auto}
+h1{font-size:clamp(24px,4vw,38px);line-height:1.1;margin:0 0 6px;font-weight:800}
+h2.blq{margin:28px 0 12px;padding:8px 12px;background:var(--redbg);border-left:4px solid var(--red);color:var(--red);font-size:17px;border-radius:4px}
+.mut{color:var(--mut)}.small{font-size:13px}
+.btn{min-height:40px;padding:8px 14px;border-radius:6px;border:1.5px solid var(--red);background:var(--red);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--red)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px;align-items:center}
+.filters input{flex:1;min-width:200px;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+.chip{min-height:36px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:13px;font-weight:600}
+.chip.on{background:var(--red);color:#fff;border-color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:12px}
+.card.done{border-left:4px solid var(--ok)}
+.head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.head h3{margin:0;font-size:17px;line-height:1.3;flex:1}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;background:var(--redbg);color:var(--red);font-size:12px;font-weight:700;margin-right:6px}
+.norm{margin:8px 0;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;font-size:13.5px}
+.norm b{color:var(--red)}
+ul.pts{margin:8px 0 10px;padding-left:20px;font-size:14.5px}
+ul.pts li{margin-bottom:4px}
+.act{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px}
+.act label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.act input[type=checkbox]{width:18px;height:18px;accent-color:var(--ok)}
+.prog{font-weight:700;font-size:14px;color:var(--ok)}
+.hide{display:none!important}
+@media print{
+  :root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#000;--mut:#444;--line:#ccc;--red:#8b1e24;--redbg:#f6ecec;--ok:#1f7a4d}
+  body{font-size:10.5pt;line-height:1.4;background:#fff;color:#000}
+  .no-print,.top,.filters,.act{display:none!important}
+  .band{padding:0;max-width:none}
+  .card{break-inside:avoid;border:1px solid #bbb;margin-bottom:8pt;padding:10pt}
+  h2.blq{break-after:avoid;margin-top:14pt}
+}
+</style>
+</head>
+<body>
+<div class="top no-print">
+  <a class="btn ghost" href="index.html">← Volver al Simulador</a>
+  <strong style="flex:1">Temario Oficial TAI · 32 temas</strong>
+  <span class="prog" id="progTxt"></span>
+  <button class="btn" id="btnPrint" type="button">Imprimir / Guardar PDF</button>
+</div>
+
+<main class="band">
+  <h1>Temario Completo TAI (Subgrupo C1)</h1>
+  <p class="mut small">Programa oficial del Anexo V (Resolución de 24/11/2026, BOE-A-2026-24839). Guía de estudio y repaso rápido de los 32 temas con normativa vigente, conceptos clave y acceso directo al test de cada tema.</p>
+
+  <div class="filters no-print">
+    <input id="qSearch" type="search" placeholder="Buscar norma, artículo o concepto (ej. ENS, SQL, 168, RAID, TLS)..." aria-label="Buscar en el temario">
+    <button class="chip on" data-blq="ALL" type="button">Todos (32)</button>
+    <button class="chip" data-blq="I" type="button">Bloque I (9)</button>
+    <button class="chip" data-blq="II" type="button">Bloque II (4)</button>
+    <button class="chip" data-blq="III" type="button">Bloque III (9)</button>
+    <button class="chip" data-blq="IV" type="button">Bloque IV (10)</button>
+  </div>
+
+  <div id="content"></div>
+</main>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'tai_temario_check';
+let checked = {};
+try { checked = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(checked)); } catch(e) {} };
+
+const BLOQUES = {
+  I: 'Bloque I · Organización del Estado y Administración electrónica (9 temas)',
+  II: 'Bloque II · Tecnología básica (4 temas)',
+  III: 'Bloque III · Desarrollo de sistemas (9 temas)',
+  IV: 'Bloque IV · Sistemas y comunicaciones (10 temas)'
+};
+
+const TEMARIO = [
+  // BLOQUE I
+  {b:'I',t:1,tit:'La Constitución Española de 1978',norm:'CE 1978 (169 arts., Título Preliminar + 10 Títulos). Reformas: 1992 (art. 13.2), 2011 (art. 135), 2024 (art. 49).',pts:[
+    'Valores superiores (art. 1.1): libertad, justicia, igualdad y pluralismo político. Forma política: Monarquía parlamentaria (art. 1.3).',
+    'Principios art. 9.3: legalidad, jerarquía normativa, publicidad, irretroactividad de sancionadoras no favorables, seguridad jurídica, responsabilidad e interdicción de la arbitrariedad.',
+    'Derechos fundamentales y amparo (art. 53.2): art. 14, Sección 1.ª Cap. II (arts. 15–29) y objeción de conciencia (art. 30.2).',
+    'La Corona (Título II, arts. 56–65): orden sucesorio (art. 57.1: línea anterior, grado más próximo, varón sobre mujer, mayor edad). Refrendo (art. 64).',
+    'Reforma constitucional (Título X): ordinaria (art. 167: 3/5 cada Cámara) y agravada (art. 168: 2/3, disolución, ratificación 2/3 y referéndum obligatorio).'
+  ]},
+  {b:'I',t:2,tit:'Cortes Generales, Tribunal Constitucional y Defensor del Pueblo',norm:'CE Título III (arts. 66–96), Título IX (arts. 159–165), art. 54; LO 2/1979 (LOTC); LO 3/1981 (Defensor del Pueblo).',pts:[
+    'Cortes Generales (art. 66): Congreso (300–400 diputados en CE; 350 en LOREG) y Senado (representación territorial). Mandato: 4 años.',
+    'Diputación Permanente (art. 78): mínimo 21 miembros en cada Cámara, vela por los poderes cuando no están reunidas o disueltas.',
+    'Leyes orgánicas (art. 81): mayoría absoluta del Congreso en votación final sobre el conjunto. Decreto-ley (art. 86): extraordinaria y urgente necesidad, convalidación en 30 días.',
+    'Tribunal Constitucional (art. 159): 12 magistrados por 9 años (4 Congreso 3/5, 4 Senado 3/5, 2 Gobierno, 2 CGPJ), renovación por tercios cada 3 años.',
+    'Defensor del Pueblo (art. 54, LO 3/1981): alto comisionado de las Cortes elegido por 5 años (3/5 Congreso y 3/5 Senado).'
+  ]},
+  {b:'I',t:3,tit:'El Gobierno y la Administración',norm:'CE Título IV (arts. 97–107); Ley 50/1997 del Gobierno; Ley 40/2015 (LRJSP).',pts:[
+    'El Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa (art. 97 CE). Composición: Presidente, Vicepresidentes y Ministros.',
+    'Investidura (art. 99 CE): mayoría absoluta en 1.ª votación o mayoría simple a las 48 h. Si pasan 2 meses sin investidura, el Rey disuelve las Cámaras.',
+    'Cuestión de confianza (art. 112): planteada por el Presidente, se otorga por mayoría simple. Moción de censura (art. 113): propuesta por ≥ 1/10 de diputados, constructiva, exige mayoría absoluta.',
+    'Gobierno en funciones (art. 21 Ley 50/1997): limita su gestión al despacho ordinario; no puede aprobar Proyecto de PGE ni presentar proyectos de ley.',
+    'Organización de la AGE (Ley 40/2015): órganos superiores (Ministros y Secretarios de Estado) y directivos (Subsecretarios, Secretarios Generales, Directores Generales, Subdirectores Generales).'
+  ]},
+  {b:'I',t:4,tit:'TREBEP, Ley 19/2013 de Transparencia y Agenda 2030',norm:'RDL 5/2015 (TREBEP); Ley 19/2013 de transparencia, acceso a la información pública y buen gobierno; Agenda 2030 ONU.',pts:[
+    'Clases de empleados públicos (art. 8 TREBEP): funcionarios de carrera, funcionarios interinos, personal laboral (fijo, indefinido o temporal) y personal eventual.',
+    'Grupos de clasificación (art. 76 TREBEP): A (A1/A2, Grado), B (Técnico Superior), C (C1 Bachiller o Técnico; C2 ESO).',
+    'Acceso (art. 55): igualdad, mérito y capacidad. Sistemas: oposición, concurso-oposición y (excepcionalmente por ley) concurso.',
+    'Ley 19/2013: publicidad activa y derecho de acceso (resolución en 1 mes, ampliable 1 mes; silencio negativo). Órgano garante: Consejo de Transparencia y Buen Gobierno.',
+    'Agenda 2030: 17 Objetivos de Desarrollo Sostenible (ODS) y 169 metas aprobados por la Asamblea General de la ONU en 2015.'
+  ]},
+  {b:'I',t:5,tit:'Igualdad, violencia de género, LGTBI y discapacidad',norm:'LO 3/2007 (Igualdad); LO 1/2004 (Violencia de Género); Ley 4/2023 (Trans/LGTBI); Ley 39/2006 (Dependencia); RDL 1/2013 (Discapacidad).',pts:[
+    'LO 3/2007: presencia o composición equilibrada (DA 1.ª) = ni más del 60 % ni menos del 40 % de cada sexo. Planes de igualdad obligatorios en empresas de ≥ 50 trabajadores.',
+    'LO 1/2004: medidas de sensibilización, prevención, protección integral y derechos laborales/funcionariales (movilidad, excedencia, reducción de jornada) para víctimas de violencia de género.',
+    'Ley 4/2023: igualdad real y efectiva de las personas trans y garantía de los derechos de las personas LGTBI.',
+    'RDL 1/2013: Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social. Reserva de plazas en OEP (art. 59 TREBEP: cupo mínimo 7 %, al menos 2 % intelectual).',
+    'Ley 39/2006 (LAPAD): Sistema para la Autonomía y Atención a la Dependencia (SAAD); grados I (moderada), II (severa) y III (gran dependencia).'
+  ]},
+  {b:'I',t:6,tit:'Sociedad de la información, identidad y firma electrónica, DNIe y Agenda Digital',norm:'Reglamento (UE) 910/2014 (eIDAS) y modif. (UE) 2024/1183 (eIDAS 2.0); Ley 6/2020 (servicios de confianza); Ley 34/2002 (LSSI); RD 1553/2005 (DNIe).',pts:[
+    'Niveles de seguridad de identificación eIDAS (art. 8): bajo, sustancial y alto. Cartera Europea de Identidad Digital (eIDAS 2.0).',
+    'Tipos de firma (eIDAS): simple, avanzada (vinculada de manera única al firmante, detecta modificaciones) y cualificada (creada con dispositivo cualificado + certificado cualificado = efecto equivalente a manuscrita, art. 25.2).',
+    'Ley 6/2020 sustituye a la derogada Ley 59/2003: vigencia máxima de certificados cualificados de 5 años; sellos electrónicos para personas jurídicas.',
+    'DNIe: chip criptográfico con certificados de autenticación y de firma electrónica cualificada + datos biométricos; zona pública, privada y de seguridad.',
+    'España Digital 2026: ejes de conectividad, 5G, ciberseguridad, digitalización de AAPP y competencias digitales.'
+  ]},
+  {b:'I',t:7,tit:'Protección de datos, derechos digitales y Reglamento europeo de IA',norm:'Reglamento (UE) 2016/679 (RGPD); LO 3/2018 (LOPDGDD); Reglamento (UE) 2024/1689 (AI Act).',pts:[
+    'Principios RGPD (art. 5): licitud/lealtad/transparencia, limitación de finalidad, minimización, exactitud, limitación del plazo, integridad y confidencialidad, responsabilidad proactiva.',
+    'Derechos (arts. 15–22 RGPD): acceso, rectificación, supresión («olvido»), limitación, portabilidad, oposición y no ser objeto de decisiones automatizadas.',
+    'Brechas de seguridad (art. 33 RGPD): notificar a la autoridad de control (AEPD) sin dilación indebida y a más tardar en 72 horas.',
+    'LOPDGDD: edad de consentimiento de menores en España = 14 años (art. 7). Título X: garantía de los derechos digitales (desconexión digital, intimidad, testamento digital). DPD obligatorio en AAPP.',
+    'Reglamento europeo de IA (UE) 2024/1689: enfoque basado en riesgo (inaceptable/prohibido, alto riesgo, riesgo limitado/transparencia, mínimo). Autoridad española: AESIA (A Coruña).'
+  ]},
+  {b:'I',t:8,tit:'Acceso electrónico, ENS e interoperabilidad',norm:'Ley 39/2015 (LPACAP); Ley 40/2015 (LRJSP); RD 311/2022 (ENS); RD 4/2010 (ENI).',pts:[
+    'Art. 14.2 Ley 39/2015: obligados a relacionarse electrónicamente (personas jurídicas, entidades sin personalidad, colegiados, representantes de obligados y empleados públicos).',
+    'Notificaciones electrónicas (art. 43.2 Ley 39/2015): se entienden rechazadas si pasan 10 días naturales desde la puesta a disposición sin acceder.',
+    'ENS (RD 311/2022, sustituye al RD 3/2010): 5 dimensiones (Confidencialidad, Integridad, Trazabilidad, Autenticidad, Disponibilidad), 3 categorías (BÁSICA, MEDIA, ALTA). Auditoría ordinaria cada 2 años. Notificación de incidentes al CCN-CERT.',
+    'ENI (RD 4/2010): dimensiones organizativa, semántica y técnica. Normas Técnicas de Interoperabilidad (NTI): documento electrónico, expediente, digitalización, política de firma, reutilización.',
+    'Registro electrónico (art. 31 Ley 39/2015): funciona 24×7; presentación en día inhábil se entiende realizada a primera hora del primer día hábil siguiente.'
+  ]},
+  {b:'I',t:9,tit:'Sedes, canales, puntos de acceso, identificación y autenticación',norm:'RD 203/2021 (Reglamento de actuación del sector público por medios electrónicos); Ley 40/2015 (arts. 38–46).',pts:[
+    'Sede electrónica (art. 38 Ley 40/2015): dirección electrónica titularidad de una AAPP que garantiza integridad, veracidad y actualización. Portal de internet (art. 39): acceso a información.',
+    'PAGe (administracion.gob.es): Punto de Acceso General electrónico de la AGE; integra Carpeta Ciudadana, DEHú (Dirección Electrónica Habilitada única) y Registro Electrónico General.',
+    'Identificación y firma (arts. 9–10 Ley 39/2015): certificados cualificados, Cl@ve (Cl@ve Móvil/PIN, Cl@ve Permanente, Cl@ve Firma en la nube).',
+    'Infraestructuras comunes AGE: Red SARA, SIR (Sistema de Interconexión de Registros), DIR3 (Directorio Común), FACe (factura electrónica), @firma y VALIDe.',
+    'Actuación administrativa automatizada (art. 41 Ley 40/2015): sello electrónico de órgano o Código Seguro de Verificación (CSV).'
+  ]},
+
+  // BLOQUE II
+  {b:'II',t:1,tit:'Arquitectura de equipos, componentes y periféricos',norm:'Conceptos fundamentales de arquitectura de computadores y hardware.',pts:[
+    'Von Neumann (memoria única para datos e instrucciones, cuello de botella) vs. Harvard (memorias y buses separados).',
+    'Jerarquía de memoria: registros → caché (L1, L2, L3, SRAM) → RAM principal (DRAM, volátil) → almacenamiento secundario (SSD NVMe sobre PCIe, HDD).',
+    'Buses: datos (bidireccional), direcciones (unidireccional, determina memoria direccionable: 2^n) y control. Interrupciones y DMA.',
+    'Representación de la información: binario, octal, hexadecimal (0xFF = 255), complemento a dos, IEEE 754 (coma flotante), ASCII y UTF-8.',
+    'Periféricos y estándares: USB-C/USB4, DisplayPort/HDMI, RAID hardware, GPU, resoluciones (Full HD 1920×1080, 4K UHD 3840×2160).'
+  ]},
+  {b:'II',t:2,tit:'Tipos abstractos, estructuras de datos, ficheros y algoritmos',norm:'Estructuras de datos, organización de ficheros y análisis de complejidad.',pts:[
+    'Estructuras lineales: arrays (acceso O(1)), listas enlazadas (inserción O(1)), pilas/stacks (LIFO), colas/queues (FIFO).',
+    'Estructuras no lineales: árboles binarios de búsqueda (AVL, rojo-negro: O(log n)), árboles B/B+ (bases de datos), grafos (BFS/DFS, Dijkstra), tablas hash (O(1) promedio).',
+    'Ordenación: Burbuja/Inserción/Selección O(n²); Mergesort y Heapsort O(n log n) siempre; Quicksort O(n log n) medio y O(n²) peor caso.',
+    'Búsqueda: secuencial O(n); binaria O(log n) requiere colección ordenada.',
+    'Organización de ficheros: secuencial, directa/relativa (hashing) e indexada (secuencial indexada, B+).'
+  ]},
+  {b:'II',t:3,tit:'Sistemas operativos (Windows, Unix/Linux, móviles)',norm:'Arquitectura de SO: procesos, memoria, ficheros y plataformas.',pts:[
+    'Gestión de procesos e hilos: estados (nuevo, listo, ejecución, bloqueado, terminado). Planificación: FCFS, SJF, Round Robin (quantum), colas multinivel. Interbloqueo (condiciones de Coffman).',
+    'Gestión de memoria: paginación, segmentación, memoria virtual, fallos de página, algoritmos de reemplazo (FIFO, LRU, Óptimo), thrashing.',
+    'Sistemas de archivos: NTFS y ReFS (Windows), ext4 / XFS / Btrfs (Linux), APFS (macOS/iOS). Permisos POSIX (r=4, w=2, x=1; SUID/SGID/Sticky bit).',
+    'SO móviles: Android (kernel Linux, ART, APK/AAB) vs. iOS (kernel XNU/Darwin, sandboxing estricto).',
+    'Comandos clave Linux/Windows: ps/top/htop, df/du, chmod/chown, grep/awk/sed, tasklist, PowerShell Get-Process/Get-Service.'
+  ]},
+  {b:'II',t:4,tit:'Fundamentos de IA, BI, cuadros de mando, OLTP y OLAP',norm:'Inteligencia Artificial, Business Intelligence y analítica de datos.',pts:[
+    'OLTP (transaccional: muchas operaciones cortas R/W, normalizado 3FN) vs. OLAP (analítico: consultas complejas sobre históricos, desnormalizado).',
+    'Data Warehouse y Data Mart: procesos ETL/ELT; esquemas en estrella (tabla de hechos central + dimensiones) y copo de nieve. Operaciones OLAP: drill-down, roll-up, slice, dice, pivot.',
+    'Business Intelligence: KPIs, cuadros de mando integrales (Balanced Scorecard), Data Lake y arquitectura Lakehouse.',
+    'Machine Learning: supervisado (clasificación, regresión), no supervisado (clustering, reducción dimensional) y por refuerzo. Overfitting vs. underfitting.',
+    'IA generativa y LLMs: Transformers, atención, embeddings, fine-tuning y RAG (Retrieval-Augmented Generation).'
+  ]},
+
+  // BLOQUE III
+  {b:'III',t:1,tit:'Modelado de datos y normalización',norm:'Modelo Entidad-Relación (E/R), modelo relacional y formas normales.',pts:[
+    'Modelo E/R (Chen): entidades fuertes/débiles, atributos, relaciones y cardinalidades (1:1, 1:N, N:M → tabla intermedia con claves de ambas).',
+    'Modelo relacional (Codd): clave primaria, candidata, alternativa y ajena (foránea). Integridad de entidad (PK no nula) e integridad referencial.',
+    'Normalización: 1FN (atributos atómicos, sin grupos repetitivos), 2FN (sin dependencias parciales de clave compuesta), 3FN (sin dependencias transitivas entre no-claves), BCNF (todo determinante es clave candidata).'
+  ]},
+  {b:'III',t:2,tit:'Lenguajes de programación',norm:'Paradigmas, traducción, tipos y estructuras de control.',pts:[
+    'Paradigmas: imperativo/estructurado, orientado a objetos, funcional, declarativo/lógico y orientado a eventos.',
+    'Compilados (C/C++/Go/Rust) vs. interpretados (Python/Bash) vs. intermedios/bytecode + JIT (Java JVM, C# CLR).',
+    'Tipado estático vs. dinámico; fuerte vs. débil. Paso de parámetros por valor vs. por referencia.',
+    'Recursividad (requiere caso base + llamada recursiva), manejo de excepciones, concurrencia (hilos, async/await).'
+  ]},
+  {b:'III',t:3,tit:'SQL, procedimientos almacenados y disparadores',norm:'Estándar ANSI SQL: DDL, DML, DCL, TCL y programación en SGBD.',pts:[
+    'Sublenguajes: DDL (CREATE, ALTER, DROP, TRUNCATE), DML (SELECT, INSERT, UPDATE, DELETE), DCL (GRANT, REVOKE), TCL (COMMIT, ROLLBACK, SAVEPOINT).',
+    'Orden lógico de consulta: FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT.',
+    'JOINs: INNER, LEFT, RIGHT, FULL OUTER, CROSS. UNION (sin duplicados) vs. UNION ALL (con duplicados).',
+    'Propiedades ACID: Atomicidad, Consistencia, Aislamiento (niveles: Read Uncommitted, Read Committed, Repeatable Read, Serializable) y Durabilidad.',
+    'Vistas, índices (B-Tree, Hash), procedimientos almacenados, funciones y triggers (BEFORE/AFTER INSERT/UPDATE/DELETE).'
+  ]},
+  {b:'III',t:4,tit:'POO, patrones de diseño y UML',norm:'Orientación a objetos, principios SOLID, GoF y UML 2.5.',pts:[
+    'Pilares POO: encapsulamiento, herencia, polimorfismo y abstracción. Acoplamiento bajo y cohesión alta. Principios SOLID.',
+    'Patrones GoF: Creacionales (Singleton, Factory Method, Abstract Factory, Builder), Estructurales (Adapter, Facade, Decorator, Proxy), Comportamiento (Observer, Strategy, Command, Iterator).',
+    'UML 2.5: diagramas estructurales (clases, objetos, componentes, despliegue, paquetes) vs. comportamiento (casos de uso, secuencia, actividad, estados).'
+  ]},
+  {b:'III',t:5,tit:'Java EE / Jakarta EE y .NET',norm:'Plataformas empresariales de desarrollo de aplicaciones.',pts:[
+    'Jakarta EE (evolución de Java EE en Eclipse Foundation): Servlets, JSP/JSF, CDI, EJB, JPA (Hibernate), JAX-RS (REST), JMS. Empaquetado: JAR, WAR (web), EAR (empresarial).',
+    'Ecosistema .NET: CLR (Common Language Runtime), CIL/MSIL, C#, ASP.NET Core, Entity Framework Core, NuGet.',
+    'Servidores de aplicaciones Java (WildFly, Payara/GlassFish, Tomcat como contenedor de servlets) e IIS/Kestrel en .NET.'
+  ]},
+  {b:'III',t:6,tit:'Cliente/servidor, servicios web, control de versiones, metodologías y pruebas',norm:'Arquitecturas multicapa, APIs, Git y QA.',pts:[
+    'Arquitecturas: 2 capas, 3 capas (presentación, lógica de negocio, datos), N capas, MVC/MVVM, microservicios.',
+    'SOAP (XML, WSDL, WS-Security) vs. REST (HTTP: GET, POST, PUT, PATCH, DELETE; JSON; stateless; OpenAPI/Swagger). GraphQL y gRPC.',
+    'Control de versiones: centralizado (SVN) vs. distribuido (Git: clone, fetch, pull, commit, branch, merge, rebase, stash).',
+    'Pruebas: unitarias, integración, sistema, regresión, aceptación, carga/estrés. Caja blanca (cobertura de código) vs. caja negra (clases de equivalencia, valores límite). Métrica v3.'
+  ]},
+  {b:'III',t:7,tit:'Desarrollo web front-end y servidor',norm:'Estándares W3C: HTML5, CSS3, JavaScript, DOM, XML/JSON.',pts:[
+    'HTML5 semántico (header, nav, main, article, section, footer), formularios y APIs (localStorage, sessionStorage, Service Workers, WebSockets).',
+    'CSS3: modelo de caja, Flexbox, Grid, media queries (responsive), especificidad de selectores.',
+    'JavaScript/DOM: manipulación de nodos, eventos, Fetch API, Promesas/async-await, Same-Origin Policy y CORS.',
+    'XML (DTD, XSD, XPath, XSLT) vs. JSON. Desarrollo servidor: Node.js, PHP, Python, Java, .NET.'
+  ]},
+  {b:'III',t:8,tit:'Accesibilidad, usabilidad y seguridad en el desarrollo',norm:'RD 1112/2018; Norma UNE-EN 301549 (WCAG 2.1 AA); OWASP Top 10.',pts:[
+    'Accesibilidad sector público (RD 1112/2018): nivel WCAG 2.1 AA. 4 principios POUR: Perceptible, Operable, Comprensible y Robusto. WAI-ARIA.',
+    'Usabilidad: heurísticas de Nielsen, diseño centrado en el usuario, arquitectura de la información.',
+    'Seguridad en el desarrollo (OWASP Top 10): prevención de SQL Injection (consultas parametrizadas), XSS (escapado de salida + CSP), CSRF (tokens anti-CSRF + SameSite), control de acceso roto, contraseñas con Argon2/bcrypt.'
+  ]},
+  {b:'III',t:9,tit:'Repositorios, documentación, ágiles, integración continua y colaboración',norm:'Scrum, Kanban, DevOps y CI/CD.',pts:[
+    'Manifiesto Ágil: 4 valores y 12 principios. Scrum: roles (Product Owner, Scrum Master, Developers), eventos (Sprint, Planning, Daily, Review, Retrospective), artefactos (Product Backlog, Sprint Backlog, Incremento).',
+    'Kanban: tablero visual, limitación de WIP (Work In Progress), flujo continuo y lead time.',
+    'CI/CD: Integración Continua (build + tests automáticos en cada commit), Entrega Continua y Despliegue Continuo (Jenkins, GitHub Actions, GitLab CI).',
+    'Calidad y documentación: análisis estático (SonarQube), Javadoc/OpenAPI, gestión de incidencias (Jira/Redmine).'
+  ]},
+
+  // BLOQUE IV
+  {b:'IV',t:1,tit:'Administración del sistema operativo y software de base',norm:'Administración Windows Server (AD, GPO) y Linux (systemd, ficheros clave).',pts:[
+    'Windows Server: Active Directory Domain Services (bosques, dominios, OU, LDAP, Kerberos), GPO (Directivas de Grupo), WSUS, IIS, PowerShell.',
+    'Linux: /etc/passwd, /etc/shadow, /etc/group, /etc/fstab, /etc/hosts, /etc/resolv.conf. Gestión de servicios con systemd (systemctl start/enable/status, journalctl).',
+    'Automatización: cron/crontab, timers de systemd, Bash y PowerShell. Monitorización de rendimiento y logs.'
+  ]},
+  {b:'IV',t:2,tit:'Administración de BBDD, almacenamiento, backup y virtualización',norm:'SGBD, RAID, SAN/NAS, copias de seguridad e hipervisores.',pts:[
+    'RAID: 0 (striping, sin redundancia), 1 (mirroring), 5 (paridad distribuida, mín. 3 discos, tolera 1 fallo), 6 (doble paridad, mín. 4, tolera 2), 10 (1+0, mín. 4).',
+    'Almacenamiento: DAS (directo), NAS (nivel fichero: SMB/CIFS, NFS), SAN (nivel bloque: Fibre Channel, iSCSI).',
+    'Backup: completa, incremental (desde la última de cualquier tipo; restaura lenta) y diferencial (desde la última completa; restaura solo 2 cintas/sets). Regla 3-2-1 y copias inmutables/offline frente a ransomware. RPO y RTO.',
+    'Virtualización: hipervisor Tipo 1 / bare-metal (ESXi, Hyper-V, KVM) vs. Tipo 2 (VirtualBox, Workstation). Snapshots, migración en caliente.'
+  ]},
+  {b:'IV',t:3,tit:'Correo, contenedores, microservicios y cloud',norm:'Protocolos de correo, Docker/Kubernetes y modelos cloud (NIST).',pts:[
+    'Correo electrónico: SMTP (25/587 envío), IMAP (143/993 sincronizado), POP3 (110/995 descarga). DNS MX + autenticación SPF, DKIM y DMARC.',
+    'Contenedores (Docker/OCI): comparten el kernel del host (más ligeros que VMs); Dockerfile, imágenes, volúmenes. Orquestación: Kubernetes (Pods, Nodes, Deployments, Services, Ingress).',
+    'Cloud computing: modelos de servicio IaaS, PaaS, SaaS (y FaaS/serverless); modelos de despliegue pública, privada, híbrida y comunitaria.'
+  ]},
+  {b:'IV',t:4,tit:'Administración de redes de área local',norm:'Servicios esenciales de red y gestión/monitorización LAN.',pts:[
+    'DHCP (DORA: Discover, Offer, Request, Ack; puertos UDP 67/68). DNS (UDP/TCP 53; registros A, AAAA, CNAME, MX, TXT, PTR, NS, SOA; DNSSEC).',
+    'VLAN (IEEE 802.1Q: etiquetado de 4 bytes, separa dominios de difusión; enrutamiento inter-VLAN con router/L3).',
+    'Gestión y acceso: SNMP (v3 con cifrado/autenticación; UDP 161/162), NTP (UDP 123, clave para trazabilidad ENS), Syslog (514), SIEM, 802.1X + RADIUS/TACACS+.'
+  ]},
+  {b:'IV',t:5,tit:'Seguridad de los SI: física, lógica, criptografía y firma digital',norm:'ISO/IEC 27001, criptografía moderna, PKI y seguridad física CPD.',pts:[
+    'Seguridad física en CPD: control de acceso, SAI/UPS, climatización, detección y extinción de incendios (gases limpios), redundancia eléctrica.',
+    'Criptografía: simétrica (AES, ChaCha20; misma clave), asimétrica (RSA, ECC; clave pública/privada), hash (SHA-256/SHA-3; MD5 y SHA-1 rotos).',
+    'Firma digital: el emisor cifra el hash con su clave privada; cualquiera verifica con la pública (integridad, autenticidad y no repudio). PKI: CA, RA, certificados X.509, CRL y OCSP.',
+    'Seguridad lógica: mínimo privilegio, defensa en profundidad, Zero Trust, gestión de vulnerabilidades, respuesta a incidentes (CCN-CERT / INCIBE-CERT).'
+  ]},
+  {b:'IV',t:6,tit:'Medios de transmisión y redes, incluidas las inalámbricas',norm:'Cableado estructurado, fibra óptica y estándares inalámbricos IEEE.',pts:[
+    'Par trenzado (UTP/STP): Cat 5e (1 Gbps), Cat 6 (10G hasta 55 m), Cat 6A (10GBASE-T hasta 100 m), conector RJ-45, normas T568A/T568B.',
+    'Fibra óptica: monomodo (núcleo ~9 µm, láser, largas distancias) vs. multimodo (50/62,5 µm, LED/VCSEL, distancias cortas). Conectores LC, SC.',
+    'Wi-Fi (IEEE 802.11): ac (Wi-Fi 5), ax (Wi-Fi 6/6E), be (Wi-Fi 7). Seguridad: WPA2 (AES-CCMP) y WPA3 (SAE). Acceso al medio: CSMA/CA. Otras: Bluetooth (802.15), 4G/LTE, 5G.'
+  ]},
+  {b:'IV',t:7,tit:'Modelos TCP/IP y OSI',norm:'Capas OSI (7) y TCP/IP (4), direccionamiento IP y enrutamiento.',pts:[
+    'OSI: 1 Física, 2 Enlace (trama, MAC, switch), 3 Red (paquete, IP, router), 4 Transporte (segmento, TCP/UDP), 5 Sesión, 6 Presentación, 7 Aplicación.',
+    'TCP (orientado a conexión, 3-way handshake SYN/SYN-ACK/ACK, fiable, control de flujo y congestión) vs. UDP (sin conexión, baja latencia).',
+    'IPv4 (32 bits, RFC 1918 privados: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16; subnetting CIDR: hosts = 2^(32−n) − 2) e IPv6 (128 bits, sin NAT, SLAAC, multicast).',
+    'Protocolos auxiliares y routing: ARP (IP→MAC), ICMP (ping/traceroute), NAT/PAT. Enrutamiento: RIP (distancia), OSPF (estado de enlace, IGP), BGP (vector de rutas, EGP).'
+  ]},
+  {b:'IV',t:8,tit:'Internet, HTTP, HTTPS y SSL/TLS',norm:'Protocolos web, códigos de estado y seguridad en transporte.',pts:[
+    'HTTP/1.1 (texto, TCP), HTTP/2 (binario, multiplexado, TCP), HTTP/3 (sobre QUIC/UDP). Métodos: GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS.',
+    'Códigos HTTP: 2xx éxito (200, 201, 204), 3xx redirección (301, 302, 304), 4xx error cliente (400, 401, 403, 404, 429), 5xx error servidor (500, 502, 503, 504).',
+    'HTTPS (puerto 443) sobre TLS: SSL 3.0 y TLS 1.0/1.1 obsoletos; usar TLS 1.2/1.3 (TLS 1.3 garantiza Forward Secrecy y handshake 1-RTT). Cabecera HSTS.',
+    'Servidores web y proxy inverso: Apache HTTP Server, Nginx, IIS; balanceo de carga y terminación TLS.'
+  ]},
+  {b:'IV',t:9,tit:'Seguridad perimetral, acceso remoto y VPN',norm:'Arquitecturas perimetrales, cortafuegos, IDS/IPS y VPN.',pts:[
+    'DMZ (zona desmilitarizada): aísla los servicios públicos (web, correo) de la red interna; arquitecturas de 1 o 2 firewalls.',
+    'Cortafuegos: filtrado de paquetes (stateless), inspección de estado (stateful), NGFW (inspección L7/aplicación) y WAF (protección HTTP/apps web).',
+    'IDS (detecta y alerta en pasivo) vs. IPS (en línea, detecta y bloquea). Honeypots y proxies.',
+    'VPN y acceso remoto: IPsec (AH integridad, ESP cifrado+integridad; modo transporte vs. modo túnel sitio a sitio), TLS/SSL VPN, WireGuard. Administración segura: SSH (22) + MFA, nunca Telnet (23) ni RDP expuesto.'
+  ]},
+  {b:'IV',t:10,tit:'Redes locales: tipología, transmisión, acceso e interconexión',norm:'Estándares IEEE 802, Ethernet, conmutación y alta disponibilidad.',pts:[
+    'Topologías: estrella (actual), bus, anillo, malla, árbol. Estándar Ethernet: IEEE 802.3; acceso al medio clásico CSMA/CD (en full-duplex moderno no hay colisiones).',
+    'Dispositivos: hub (capa 1, 1 dominio de colisión y difusión), switch (capa 2, tabla MAC, separa dominios de colisión), router (capa 3, separa dominios de difusión).',
+    'Prevención de bucles L2: STP (802.1D), RSTP (802.1w), MSTP (802.1s). Agregación de enlaces: LACP (802.3ad).',
+    'Alta disponibilidad de puerta de enlace (FHRP): VRRP (estándar) y HSRP (Cisco).'
+  ]}
+];
+
+let activeBlq = 'ALL';
+
+function render() {
+  const q = ($('#qSearch').value || '').trim().toLowerCase();
+  const root = $('#content');
+  let html = '';
+  let doneCount = 0;
+  TEMARIO.forEach(item => { if (checked[item.b + '-' + item.t]) doneCount++; });
+  $('#progTxt').textContent = `${doneCount} / ${TEMARIO.length} estudiados`;
+
+  for (const b of ['I','II','III','IV']) {
+    if (activeBlq !== 'ALL' && activeBlq !== b) continue;
+    const list = TEMARIO.filter(x => {
+      if (x.b !== b) return false;
+      if (!q) return true;
+      const hay = (x.tit + ' ' + x.norm + ' ' + x.pts.join(' ')).toLowerCase();
+      return hay.includes(q);
+    });
+    if (!list.length) continue;
+    html += `<h2 class="blq">${esc(BLOQUES[b])}</h2>`;
+    for (const x of list) {
+      const k = x.b + '-' + x.t;
+      const isDone = !!checked[k];
+      html += `<article class="card${isDone ? ' done' : ''}">
+        <div class="head">
+          <h3><span class="tag">Tema ${x.b}.${x.t}</span>${esc(x.tit)}</h3>
+        </div>
+        <div class="norm"><b>Marco / referencia:</b> ${esc(x.norm)}</div>
+        <ul class="pts">${x.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+        <div class="act no-print">
+          <label><input type="checkbox" data-chk="${k}" ${isDone ? 'checked' : ''}> Estudiado / Repasado</label>
+          <a class="btn ghost" style="min-height:34px;padding:4px 10px;font-size:13px" href="index.html#tema=${k}">Practicar test de este tema →</a>
+        </div>
+      </article>`;
+    }
+  }
+  root.innerHTML = html || '<p class="mut">No hay temas que coincidan con esa búsqueda.</p>';
+}
+
+const $ = s => document.querySelector(s);
+document.addEventListener('click', e => {
+  const ch = e.target.closest('.chip');
+  if (ch) {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+    ch.classList.add('on');
+    activeBlq = ch.dataset.blq;
+    render();
+  }
+});
+document.addEventListener('change', e => {
+  const cb = e.target.closest('[data-chk]');
+  if (cb) {
+    checked[cb.dataset.chk] = cb.checked;
+    save();
+    render();
+  }
+});
+$('#qSearch').addEventListener('input', render);
+$('#btnPrint').addEventListener('click', () => window.print());
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+render();
+}
+</script>
+</body>
+</html>

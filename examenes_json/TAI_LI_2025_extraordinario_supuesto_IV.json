@@ -1,0 +1,331 @@
+{
+  "titulo": "TAI LI 2025 extraordinario · Supuesto II (Bloque IV · Sistemas)",
+  "anio": "2025",
+  "contexto": "La Subdirección General de Tecnologías de la Información y Comunicaciones del Ministerio donde usted trabaja (en adelante SGTIC), se encuentra actualmente en un proceso continuo de modernización y mejora de su infraestructura tecnológica, incorporando progresivamente nuevas soluciones y sustituyendo aquellas que han quedado más obsoletas, por lo que coexisten soluciones tradicionales con otras más actuales. No obstante, algunas de estas herramientas continúan siendo funcionales y válidas en los entornos descritos, por lo que es necesario seguir gestionándolas y manteniéndolas. Se le ha encargado la administración de ciertos servidores que alojan diversas bases de datos y aplicaciones web. Entre los servidores de bases de datos se encuentran 2 servidores SQL Server 2019 en clúster que funcionan bajo Windows Server 2019. Como servidores web que publican las aplicaciones web, tenemos: - 2 servidores IIS 10.0 - 2 servidores Tomcat 9 Los servidores con IIS funcionan bajo Windows Server 2019 y los servidores con Tomcat funcionan bajo Linux RedHat Enterprise Linux 8 (en adelante RHEL), donde el servicio Tomcat 9 está registrado como tomcat9.service Como servicio de correo se utiliza Exchange Online de Microsoft 365, en cuyo tenant usted tiene permisos de administración global. En el organismo, además, usted tiene que gestionar switches Cisco IOS 15.x para poder hacer verificaciones post configuración, y la DMZ aloja, entre otros servicios, el servidor web01 (Nginx). Entre sus tareas como integrante del Servicio de Sistemas, Comunicaciones y Seguridad Informática de la SGTIC también se encuentra el mantenimiento y operación de los distintos elementos que conforman la infraestructura tecnológica de la SGTIC, así como el diagnóstico y resolución de las incidencias que afecten a dichos elementos. Salvo indicación expresa, usted dispone de los permisos necesarios para realizar todas las operaciones requeridas y se encuentra en los directorios o lugares adecuados para realizar las consultas que se le indican. A continuación, se le solicita que responda a las siguientes cuestiones relacionadas con su trabajo en el organismo referidas a la infraestructura anteriormente especificada:",
+  "preguntas": [
+    {
+      "q": "En el servidor RHEL se tiene un fichero script.sh con permisos -rw-r--r--, ¿qué comando permite hacerlo ejecutable solo por el propietario, sin modificar los permisos de grupo ni otros usuarios?",
+      "o": [
+        "chmod +x script.sh",
+        "chmod 755 script.sh",
+        "chmod u+x script.sh",
+        "chmod a+x script.sh"
+      ],
+      "c": 2,
+      "e": "Pregunta oficial #1 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV",
+      "t": 1
+    },
+    {
+      "q": "También necesita saber en RHEL cuál de los siguientes comandos se utiliza para crear un nuevo directorio en la ubicación actual:",
+      "o": [
+        "mkdir nuevo_directorio",
+        "md nuevo_directorio",
+        "touch nuevo_directorio",
+        "create nuevo_directorio"
+      ],
+      "c": 0,
+      "e": "Pregunta oficial #2 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV"
+    },
+    {
+      "q": "Le han asignado una incidencia referida a un sistema Linux y le preguntan qué muestra el comando hostname -f",
+      "o": [
+        "Muestra la forma abreviada del nombre del equipo.",
+        "Muestra el formato del nombre del sistema.",
+        "Muestra la función de resolución del nombre del equipo.",
+        "Muestra el nombre completo cualificado (FQDN) del equipo."
+      ],
+      "c": 3,
+      "e": "Pregunta oficial #3 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV"
+    },
+    {
+      "q": "En los servidores Windows 2019 Standard del organismo se le solicita comprobar con netsh advfirewall el estado del perfil activo del Firewall de Windows. Indique cómo debería realizarlo desde la línea de comandos:",
+      "o": [
+        "netsh advfirewall get currentprofile",
+        "netsh advfirewall show currentprofile",
+        "netsh advfirewall show profile",
+        "netsh advfirewall show currentprofile status"
+      ],
+      "c": 1,
+      "e": "Pregunta oficial #4 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV",
+      "t": 9
+    },
+    {
+      "q": "También se necesita activar el Firewall de Windows para el perfil actual con netsh advfirewall. ¿Qué comando utilizaría?",
+      "o": [
+        "netsh advfirewall enable currentprofile",
+        "netsh advfirewall set state on currentprofile",
+        "netsh advfirewall set currentprofile on",
+        "netsh advfirewall set currentprofile state on 2025 - TAI-L (EXTRAORDINARIO) Página 13 de 15"
+      ],
+      "c": 3,
+      "e": "Pregunta oficial #5 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV",
+      "t": 9
+    },
+    {
+      "q": "En un servidor con IIS 10 sobre Windows Server 2019, se necesita crear una copia de seguridad manual de la configuración actual del servidor utilizando AppCmd, a la que debe llamar \"BackupManual\". ¿Qué comando utilizaría?",
+      "o": [
+        "appcmd create backup \"BackupManual\"",
+        "appcmd backup add \"BackupManual\"",
+        "appcmd add backup \"BackupManual\"",
+        "appcmd new backup \"BackupManual\""
+      ],
+      "c": 2,
+      "e": "Pregunta oficial #6 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV",
+      "t": 2
+    },
+    {
+      "q": "Y, ¿qué comando utilizaría para conocer todas las copias de seguridad de configuración del IIS?",
+      "o": [
+        "appcmd show backup",
+        "appcmd list backup",
+        "appcmd get backup",
+        "appcmd enumerate backup"
+      ],
+      "c": 1,
+      "e": "Pregunta oficial #7 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV",
+      "t": 2
+    },
+    {
+      "q": "En el organismo se están planteando cambiar el sistema de copias de seguridad. ¿Con qué sistema se podrían eliminar las cintas?",
+      "o": [
+        "VTL",
+        "VDL",
+        "VDI",
+        "CDI"
+      ],
+      "c": 0,
+      "e": "Pregunta oficial #8 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV"
+    },
+    {
+      "q": "Está en una reunión de comunicaciones sobre TLS 1.3, cuando un servidor negocia la comunicación, recibe el mensaje \"ClientHello\" y acepta los parámetros propuestos, ¿qué ocurre en un flujo válido?",
+      "o": [
+        "Se termina la conexión y se recibe el mensaje o alerta \"reset\".",
+        "El servidor manda el mensaje ServerHello.",
+        "Se termina la conexión y se recibe el mensaje o alerta \"end\".",
+        "Se continúa la comunicación con un mensaje \"ack\"."
+      ],
+      "c": 1,
+      "e": "Pregunta oficial #9 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV",
+      "t": 8
+    },
+    {
+      "q": "En los servidores que funcionan con Tomcat 9 se le solicita reiniciar el servicio de Tomcat, ¿cómo lo haría?",
+      "o": [
+        "systemctl restart tomcat9",
+        "systemctl restart tomcat",
+        "systemctl start -r tomcat",
+        "sudo -i systemctl tomcat -r"
+      ],
+      "c": 0,
+      "e": "Pregunta oficial #10 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV",
+      "t": 1
+    },
+    {
+      "q": "En el organismo se usa como servicio de correo Microsoft 365, y se quiere configurar una aplicación para que envíe correos de manera segura. ¿Cuál es el puerto que se debería usar para poder utilizar el SMTP autenticado con STARTTLS?",
+      "o": [
+        "995",
+        "993",
+        "587",
+        "143"
+      ],
+      "c": 2,
+      "e": "Pregunta oficial #11 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV",
+      "t": 3
+    },
+    {
+      "q": "También, para el servidor Windows 2019 Standard que contiene el DA (Directorio Activo), le preguntan cuál sería el comando cmdlet de PowerShell para crear un nuevo sitio llamado PLANI:",
+      "o": [
+        "New-ADSite PLANI",
+        "New-ADReplicationSite PLANI",
+        "New-ADReplication PLANI",
+        "Set-ADReplication PLANI"
+      ],
+      "c": 1,
+      "e": "Pregunta oficial #12 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV",
+      "t": 1
+    },
+    {
+      "q": "En un puerto de un switch Cisco se quiere conectar un PC de la VLAN de usuarios, denominada VLAN 10, ¿con qué sentencia/s se configura correctamente?",
+      "o": [
+        "\"switchport mode trunk\" y \"switchport trunk access vlan 10\"",
+        "\"switchport mode access\" y \"switchport access vlan 10\"",
+        "\"switchport mode dynamic desirable\"",
+        "\"switchport mode trunk\" y \"switchport trunk allowed vlan 10\""
+      ],
+      "c": 1,
+      "e": "Pregunta oficial #13 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV",
+      "t": 4
+    },
+    {
+      "q": "Le solicitan revisar rápidamente las 50 últimas líneas del registro del servicio nginx usando el journal, ¿qué orden es correcta?",
+      "o": [
+        "journalctl -u nginx --last=50",
+        "journalctl nginx -t 50",
+        "tail -n 50 /var/log/messages",
+        "journalctl -u nginx -n 50"
+      ],
+      "c": 3,
+      "e": "Pregunta oficial #14 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV",
+      "t": 8
+    },
+    {
+      "q": "Se ha observado que el servicio nginx del servidor web01 no arranca y el log indica un error “permission denied” al acceder a /var/www/html. El sistema tiene configurado SELinux en modo enforcing. ¿Qué herramienta permite analizar la causa concreta del bloqueo?",
+      "o": [
+        "semange",
+        "getsebool",
+        "restorecon",
+        "sealert"
+      ],
+      "c": 3,
+      "e": "Pregunta oficial #15 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV",
+      "t": 8
+    },
+    {
+      "q": "En el organismo se quiere disponer de un sistema de vigilancia de la red y se ha optado por la sonda SAT INET del CCN- CERT. Según su arquitectura, ¿cómo se realizan las comunicaciones de la sonda con el sistema central?",
+      "o": [
+        "Por medio de un túnel cifrado se inicia desde la sonda hacia el sistema central.",
+        "Por medio de un túnel cifrado se inicia desde el sistema central hacia la sonda.",
+        "Por medio de un túnel cifrado siempre que la comunicación se efectúe por Internet.",
+        "Por medio de un túnel cifrado que discurre siempre a través del AC del organismo. 2025 - TAI-L (EXTRAORDINARIO) Página 14 de 15"
+      ],
+      "c": 0,
+      "e": "Pregunta oficial #16 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV"
+    },
+    {
+      "q": "El organismo dispone de una red con dirección 192.168.1.0/24 y necesita dividirla en subredes de modo que cada subred disponga de al menos 100 hosts utilizables. ¿Cuál de las siguientes máscaras sería la más adecuada?",
+      "o": [
+        "/25",
+        "/26",
+        "/27",
+        "/28"
+      ],
+      "c": 0,
+      "e": "Pregunta oficial #17 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV",
+      "t": 7
+    },
+    {
+      "q": "Le preguntan cuál de los siguientes prefijos de dirección IPv6 define direcciones de tipo Multicast:",
+      "o": [
+        "FF00::/8",
+        "FEC0::/10",
+        "FE80::/10",
+        "FC00::/7"
+      ],
+      "c": 0,
+      "e": "Pregunta oficial #18 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV",
+      "t": 7
+    },
+    {
+      "q": "Su organismo dispone de un sistema Docker en uno de los servidores RHEL. ¿Qué comando permite listar todos los contenedores, incluidos los detenidos independientemente de su estado?",
+      "o": [
+        "docker ls -a",
+        "docker ps -a",
+        "docker container ls",
+        "docker list -a"
+      ],
+      "c": 1,
+      "e": "Pregunta oficial #19 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV",
+      "t": 3
+    },
+    {
+      "q": "Se necesita obtener los nombres de los servicios que están en ejecución en un sistema Windows mediante PowerShell. ¿Cuál de los siguientes comandos devuelve ese resultado?",
+      "o": [
+        "Get-Service | Where-Object {$_.Status -eq \"Enabled\"} | Select-Object Name",
+        "Get-Service | Where-Object {$_.Status -eq \"Running\"} | Select-Object Name",
+        "Get-Service | Where-Object {$_.Status -eq \"Started\"} | Select-Object Name",
+        "Get-Service | Where-Object {$_.Status -eq \"Active\"} | Select-Object Name"
+      ],
+      "c": 1,
+      "e": "Pregunta oficial #20 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV",
+      "t": 1
+    },
+    {
+      "q": "Señale la respuesta correcta acerca de la técnica de multiplexación CDMA:",
+      "o": [
+        "Separa ortogonalmente las subportadoras en el espectro del tiempo.",
+        "Define pequeños intervalos de guarda de frecuencia para acomodar las diferentes variaciones en los slots de transmisión.",
+        "Verifica la ausencia de señal antes de transmitir en un medio compartido.",
+        "Utiliza una secuencia de bits (chips) de modo que permite que diferentes señales compartan una misma banda de frecuencia."
+      ],
+      "c": 3,
+      "e": "Pregunta de reserva #1 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV",
+      "reserva": true
+    },
+    {
+      "q": "Si en el organismo se desea desplegar una red inalámbrica de nueva generación basada en WiFi 6, ¿qué estándar IEEE corresponde a esta tecnología?",
+      "o": [
+        "802.11an",
+        "802.11ax",
+        "802.11ac",
+        "802.11be"
+      ],
+      "c": 1,
+      "e": "Pregunta de reserva #2 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV",
+      "reserva": true
+    },
+    {
+      "q": "En SNMP, el conjunto de OID (Object IDentifier) que tiene disponible un dispositivo se conoce como:",
+      "o": [
+        "MIB (Management Information Base).",
+        "MIR (Management Information Repository).",
+        "OID Database.",
+        "OID Group."
+      ],
+      "c": 0,
+      "e": "Pregunta de reserva #3 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV",
+      "t": 4,
+      "reserva": true
+    },
+    {
+      "q": "En el servidor de Base de Datos SQL Server del organismo, ¿qué puerto por defecto usa el Motor de base de datos (instancia predeterminada)?",
+      "o": [
+        "UDP 5430",
+        "TCP 5431",
+        "TCP 1433",
+        "UDP 2000"
+      ],
+      "c": 2,
+      "e": "Pregunta de reserva #4 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV",
+      "t": 7,
+      "reserva": true
+    },
+    {
+      "q": "¿Qué registro DNS dirige el correo entrante al servidor del dominio?",
+      "o": [
+        "A",
+        "CNAME",
+        "MX",
+        "TXT 2025 - TAI-L (EXTRAORDINARIO) Página 15 de 15"
+      ],
+      "c": 2,
+      "e": "Pregunta de reserva #5 (TAI LI 2025 extraordinario · Supuesto II).",
+      "b": "IV",
+      "t": 4,
+      "reserva": true
+    }
+  ]
+}
