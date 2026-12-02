@@ -12,7 +12,7 @@
         "<tableh>Proceso</tableh>"
       ],
       "c": 0,
-      "e": "Pregunta oficial #1 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta oficial #1 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7
     },
@@ -25,7 +25,7 @@
         "<ul><li>Opositor<li>Nota 1</li><li>Nota 2</li></li></ul> 2019 – TAI - LI Página 8 de 14"
       ],
       "c": 0,
-      "e": "Pregunta oficial #2 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta oficial #2 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7
     },
@@ -38,7 +38,7 @@
         "<input type=\"text\" name=\"username\" compulsory/>"
       ],
       "c": 0,
-      "e": "Pregunta oficial #3 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta oficial #3 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «<input type=\"text\" name=\"username\" required/>».",
       "b": "III"
     },
     {
@@ -50,7 +50,7 @@
         "div#principal {display:flexible;}"
       ],
       "c": 1,
-      "e": "Pregunta oficial #4 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta oficial #4 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7
     },
@@ -63,7 +63,7 @@
         "<Opositor>Winston Churchill<Nota1>95</><Nota2>65</></>"
       ],
       "c": 2,
-      "e": "Pregunta oficial #6 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta oficial #6 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7
     },
@@ -76,7 +76,7 @@
         "{nombre: \"Juana\"; apellido: \"Ruiz\"}"
       ],
       "c": 0,
-      "e": "Pregunta oficial #7 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta oficial #7 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7
     },
@@ -89,7 +89,7 @@
         "0"
       ],
       "c": 1,
-      "e": "Pregunta oficial #8 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta oficial #8 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7
     },
@@ -102,7 +102,7 @@
         "notaSegundoEjercicio = opositor(notas(2))"
       ],
       "c": 1,
-      "e": "Pregunta oficial #9 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta oficial #9 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «notaSegundoEjercicio = opositor['notas'][1]».",
       "b": "III"
     },
     {
@@ -114,7 +114,7 @@
         "Openpyxl"
       ],
       "c": 0,
-      "e": "Pregunta oficial #10 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta oficial #10 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «Keras».",
       "b": "III"
     },
     {
@@ -126,7 +126,7 @@
         "StringCreator"
       ],
       "c": 2,
-      "e": "Pregunta oficial #11 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta oficial #11 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «StringBuilder».",
       "b": "III"
     },
     {
@@ -138,7 +138,7 @@
         "immutable class Ejercicio 2019 – TAI - LI Página 9 de 14"
       ],
       "c": 1,
-      "e": "Pregunta oficial #12 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta oficial #12 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «final class Ejercicio».",
       "b": "III"
     },
     {
@@ -150,7 +150,7 @@
         "internal (SqlConnection conn = new SqlConnection(connString)) {conn.Open();}"
       ],
       "c": 0,
-      "e": "Pregunta oficial #13 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta oficial #13 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «using (SqlConnection conn = new SqlConnection(connString)) {conn.Open();}».",
       "b": "III"
     },
     {
@@ -162,7 +162,7 @@
         "int arrayEnteros[] = new {1, 2, 3};"
       ],
       "c": 2,
-      "e": "Pregunta oficial #14 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta oficial #14 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «int[] arrayEnteros = new[] {1, 2, 3};».",
       "b": "III"
     },
     {
@@ -174,7 +174,7 @@
         "No está en ninguna forma normal."
       ],
       "c": 3,
-      "e": "Pregunta oficial #15 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta oficial #15 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «No está en ninguna forma normal.».",
       "b": "III"
     },
     {
@@ -186,7 +186,7 @@
         "SELECT IdProceso, IIF(IdFormaAcceso, 'L' = 'Ingreso Libre', 'P' = 'Promocion Interna') AS FormaAcceso FROM Proceso"
       ],
       "c": 1,
-      "e": "Pregunta oficial #16 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta oficial #16 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "III",
       "t": 3
     },
@@ -199,7 +199,7 @@
         "SELECT IdOpositor, COUNT(IdSolicitud) FROM Solicitud GROUP BY IdOpositor HAVING COUNT(IdSolicitud) > 1"
       ],
       "c": 3,
-      "e": "Pregunta oficial #17 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta oficial #17 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "III",
       "t": 3
     },
@@ -212,7 +212,7 @@
         "UPDATE SET Duracion *= 1.10 FROM Ejercicio"
       ],
       "c": 1,
-      "e": "Pregunta oficial #18 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta oficial #18 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "III",
       "t": 3
     },
@@ -225,7 +225,7 @@
         "SELECT DNI(3*) FROM Opositor"
       ],
       "c": 2,
-      "e": "Pregunta oficial #19 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta oficial #19 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "III",
       "t": 3
     },
@@ -238,7 +238,7 @@
         "git log"
       ],
       "c": 3,
-      "e": "Pregunta oficial #20 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta oficial #20 (TAI LI 2019 · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
       "t": 3
     },
@@ -251,7 +251,7 @@
         "var titulo = document.children[0].getValue(); 2019 – TAI - LI Página 10 de 14"
       ],
       "c": 0,
-      "e": "Pregunta de reserva #1 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta de reserva #1 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7,
       "reserva": true
@@ -265,7 +265,7 @@
         "Funciones matemáticas y tratamiento de cadenas."
       ],
       "c": 0,
-      "e": "Pregunta de reserva #2 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta de reserva #2 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7,
       "reserva": true
@@ -279,7 +279,7 @@
         "Numpy"
       ],
       "c": 0,
-      "e": "Pregunta de reserva #3 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta de reserva #3 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «Django».",
       "b": "III",
       "reserva": true
     },
@@ -292,7 +292,7 @@
         "No se mostrará nada porque el código no está bien formado."
       ],
       "c": 2,
-      "e": "Pregunta de reserva #4 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta de reserva #4 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7,
       "reserva": true
@@ -306,7 +306,7 @@
         "SQL Injection. 2019 – TAI - LI Página 11 de 14"
       ],
       "c": 3,
-      "e": "Pregunta de reserva #5 (TAI LI 2019 · Supuesto I).",
+      "e": "Pregunta de reserva #5 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "III",
       "t": 3,
       "reserva": true

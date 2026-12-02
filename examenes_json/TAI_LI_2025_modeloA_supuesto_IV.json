@@ -12,7 +12,7 @@
         "10.30.16.0 y 10.30.16.127"
       ],
       "c": 3,
-      "e": "Pregunta oficial #1 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #1 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.",
       "b": "IV",
       "t": 4
     },
@@ -25,7 +25,7 @@
         "8190"
       ],
       "c": 2,
-      "e": "Pregunta oficial #2 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #2 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «4094».",
       "b": "IV"
     },
     {
@@ -37,7 +37,7 @@
         "10.30.28.0/24 En un momento determinado, la web del Ministerio deja de estar accesible. A continuación, deberá comprobar posibles problemas de servicio, rutas, puertos y/o filtrado entre máquinas."
       ],
       "c": 2,
-      "e": "Pregunta oficial #3 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #3 (TAI LI 2025 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
       "b": "IV",
       "t": 7
     },
@@ -50,7 +50,7 @@
         "relay dhcp 10.30.20.5"
       ],
       "c": 0,
-      "e": "Pregunta oficial #4 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #4 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.",
       "b": "IV",
       "t": 4
     },
@@ -63,7 +63,7 @@
         "tracert -r"
       ],
       "c": 2,
-      "e": "Pregunta oficial #5 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #5 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «ip route show».",
       "b": "IV"
     },
     {
@@ -75,7 +75,7 @@
         "systemctl run nginx -onboot"
       ],
       "c": 0,
-      "e": "Pregunta oficial #6 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #6 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.",
       "b": "IV",
       "t": 1
     },
@@ -88,7 +88,7 @@
         "docker block 3f7"
       ],
       "c": 0,
-      "e": "Pregunta oficial #7 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #7 (TAI LI 2025 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
       "b": "IV",
       "t": 3
     },
@@ -101,7 +101,7 @@
         "docker excise 3f7 2025 - TAI-L (MODELO A) Página 12 de 14"
       ],
       "c": 1,
-      "e": "Pregunta oficial #8 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #8 (TAI LI 2025 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
       "b": "IV",
       "t": 3
     },
@@ -114,7 +114,7 @@
         "docker pull ImagenA"
       ],
       "c": 3,
-      "e": "Pregunta oficial #9 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #9 (TAI LI 2025 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
       "b": "IV",
       "t": 3
     },
@@ -127,7 +127,7 @@
         "iptables -L -n nat"
       ],
       "c": 0,
-      "e": "Pregunta oficial #10 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #10 (TAI LI 2025 modelo A · Supuesto II). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.",
       "b": "IV",
       "t": 7
     },
@@ -140,7 +140,7 @@
         "ip route net 10.30.20.30"
       ],
       "c": 1,
-      "e": "Pregunta oficial #11 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #11 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «ip route get 10.30.20.30».",
       "b": "IV"
     },
     {
@@ -152,7 +152,7 @@
         "ping 10.30.20.30 -p 3306"
       ],
       "c": 1,
-      "e": "Pregunta oficial #12 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #12 (TAI LI 2025 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
       "b": "IV",
       "t": 7
     },
@@ -165,7 +165,7 @@
         "ss -ltn En los servidores RHEL 8.8 se usa RAID por hardware y LVM para la gestión de volúmenes de datos. Para la gestión de copias de seguridad se usa el producto Veeam Backup y se sigue la política de copias 3-2-1, usando estrategias basadas en snapshots y backups. Los servidores RHEL deberán seguir las recomendaciones de seguridad del CCN-CERT."
       ],
       "c": 3,
-      "e": "Pregunta oficial #13 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #13 (TAI LI 2025 modelo A · Supuesto II). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.",
       "b": "IV",
       "t": 2
     },
@@ -178,7 +178,7 @@
         "3 copias de los datos, en 2 soportes distintos, con 1 copia cifrada."
       ],
       "c": 2,
-      "e": "Pregunta oficial #14 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #14 (TAI LI 2025 modelo A · Supuesto II). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.",
       "b": "IV",
       "t": 2
     },
@@ -191,7 +191,7 @@
         "auditd"
       ],
       "c": 3,
-      "e": "Pregunta oficial #16 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #16 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «auditd».",
       "b": "IV"
     },
     {
@@ -203,7 +203,7 @@
         "993"
       ],
       "c": 3,
-      "e": "Pregunta oficial #17 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #17 (TAI LI 2025 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
       "b": "IV",
       "t": 3
     },
@@ -216,7 +216,7 @@
         "Administrador de certificados (certmgr.msc) del equipo."
       ],
       "c": 0,
-      "e": "Pregunta oficial #18 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #18 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.",
       "b": "IV",
       "t": 1
     },
@@ -229,7 +229,7 @@
         "New-ADDomainService -IncludeManagementTools"
       ],
       "c": 2,
-      "e": "Pregunta oficial #19 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #19 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.",
       "b": "IV",
       "t": 1
     },
@@ -242,7 +242,7 @@
         "Copy-Path “C:\\DirectorioA\\*” -Destination “C:\\DirectorioB” -Recursive 2025 - TAI-L (MODELO A) Página 13 de 14"
       ],
       "c": 2,
-      "e": "Pregunta oficial #20 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #20 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.",
       "b": "IV",
       "t": 1
     },
@@ -255,7 +255,7 @@
         "firewall-cmd --permanent --zone=public --add-rich-rule='rule family=\"ipv4\" source address=\"172.19.50.0/27\" port protocol=\"tcp\" port=\"3306\" accept'"
       ],
       "c": 3,
-      "e": "Pregunta de reserva #1 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta de reserva #1 (TAI LI 2025 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
       "b": "IV",
       "t": 7,
       "reserva": true
@@ -269,7 +269,7 @@
         "Activar net.ipv4.conf.all.accept_ra=1"
       ],
       "c": 1,
-      "e": "Pregunta de reserva #2 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta de reserva #2 (TAI LI 2025 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
       "b": "IV",
       "t": 7,
       "reserva": true
@@ -283,7 +283,7 @@
         "netsh advfirewall firewall add rule name=\"Puerto8443\" dir=in action=allow protocol=TCP localport=8443"
       ],
       "c": 3,
-      "e": "Pregunta de reserva #3 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta de reserva #3 (TAI LI 2025 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
       "b": "IV",
       "t": 9,
       "reserva": true
@@ -297,7 +297,7 @@
         "nltest /sc_verify"
       ],
       "c": 2,
-      "e": "Pregunta de reserva #4 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta de reserva #4 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «repadmin /replsummary».",
       "b": "IV",
       "reserva": true
     },
@@ -310,7 +310,7 @@
         "Añadir un PV nuevo al grupo vg_datos y ejecutar fsck sobre /contenido antes de ampliar el sistema de ficheros. 2025 - TAI-L (MODELO A) Página 14 de 14"
       ],
       "c": 2,
-      "e": "Pregunta de reserva #5 (TAI LI 2025 modelo A · Supuesto II).",
+      "e": "Pregunta de reserva #5 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «Extender el volumen lógico a 600 GiB y, a continuación, ampliar en línea el sistema de ficheros XFS sobre /con».",
       "b": "IV",
       "reserva": true
     }

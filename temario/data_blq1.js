@@ -5,223 +5,254 @@ window.TAI_TEMARIO.I = [
     tit: 'La Constitución Española de 1978',
     peso_inap: 'Muy alto (28+ preguntas en 2019–2025)',
     normas: [
-      { nombre: 'Constitución Española de 1978 (texto consolidado)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229' }
+      { nombre: 'Constitución Española de 1978 (texto consolidado BOE)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229' }
     ],
-    resumen: 'Norma suprema del ordenamiento jurídico español. Aprobada por las Cortes el 31/10/1978, ratificada en referéndum el 06/12/1978, sancionada el 27/12/1978 y publicada en el BOE el 29/12/1978. Consta de 169 artículos organizados en un Título Preliminar y 10 Títulos, más disposiciones adicionales (4), transitorias (9), derogatoria (1) y final (1).',
+    resumen: 'Norma suprema del ordenamiento jurídico español. Aprobada por las Cortes el 31/10/1978, ratificada en referéndum el 06/12/1978, sancionada por el Rey el 27/12/1978 y publicada y en vigor el 29/12/1978. Consta de Preámbulo, 169 artículos (Título Preliminar + 10 Títulos), 4 Disposiciones Adicionales, 9 Transitorias, 1 Derogatoria y 1 Final.',
     secciones: [
       {
-        h: '1. Estructura, valores superiores y principios constitucionales',
-        p: 'El Título Preliminar (arts. 1 a 9) fija los pilares del Estado social y democrático de Derecho, cuya soberanía nacional reside en el pueblo español y cuya forma política es la Monarquía parlamentaria. Los cuatro valores superiores son libertad, justicia, igualdad y pluralismo político.',
+        h: '1. Estructura completa de los Títulos y Título Preliminar (arts. 1–9)',
+        p: 'Conocer el número y nombre de cada Título resuelve preguntas directas de localización.',
         tabla: {
-          cols: ['Elemento', 'Artículo', 'Contenido clave para examen'],
+          cols: ['Título', 'Artículos', 'Materia regulada'],
           rows: [
-            ['Valores superiores', 'Art. 1.1', 'Libertad, justicia, igualdad y pluralismo político'],
-            ['Unidad y autonomías', 'Art. 2', 'Indisoluble unidad de la Nación + derecho a la autonomía y solidaridad'],
-            ['Lenguas', 'Art. 3', 'Castellano oficial en todo el Estado (deber de conocerlo y derecho a usarlo); demás lenguas cooficiales en sus CCAA'],
-            ['Principios del ordenamiento', 'Art. 9.3', 'Legalidad, jerarquía normativa, publicidad, irretroactividad de sancionadoras no favorables, seguridad jurídica, responsabilidad e interdicción de la arbitrariedad']
+            ['Preliminar', '1–9', 'Estado social y democrático de Derecho, valores superiores, soberanía nacional, Monarquía parlamentaria, unidad/autonomía, lenguas, bandera, capital (Madrid), partidos, sindicatos, FFAA y principios del art. 9.3'],
+            ['Título I', '10–55', 'De los derechos y deberes fundamentales (5 capítulos)'],
+            ['Título II', '56–65', 'De la Corona'],
+            ['Título III', '66–96', 'De las Cortes Generales'],
+            ['Título IV', '97–107', 'Del Gobierno y de la Administración'],
+            ['Título V', '108–116', 'Relaciones entre el Gobierno y las Cortes Generales (moción, confianza, estados de alarma/excepción/sitio)'],
+            ['Título VI', '117–127', 'Del Poder Judicial (CGPJ, Ministerio Fiscal, Tribunal Supremo)'],
+            ['Título VII', '128–136', 'Economía y Hacienda (estabilidad presupuestaria art. 135, Tribunal de Cuentas art. 136)'],
+            ['Título VIII', '137–158', 'Organización Territorial del Estado (Municipios, Provincias, CCAA)'],
+            ['Título IX', '159–165', 'Del Tribunal Constitucional'],
+            ['Título X', '166–169', 'De la reforma constitucional']
           ]
-        }
-      },
-      {
-        h: '2. Derechos y deberes fundamentales (Título I, arts. 10 a 55)',
-        p: 'El nivel de protección jurídica varía según la ubicación del derecho dentro del Título I. Esta clasificación es una de las preguntas más repetidas en el TAI.',
-        tabla: {
-          cols: ['Ubicación', 'Derechos incluidos', 'Garantías principales (art. 53)'],
-          rows: [
-            ['Art. 14 + Cap. II, Sec. 1.ª (arts. 15–29) + art. 30.2', 'Igualdad, vida, libertad ideológica, intimidad, tutela judicial, huelga, educación, objeción de conciencia', 'Desarrollo por Ley Orgánica (15–29), procedimiento preferente y sumario ante tribunales ordinarios y Recurso de Amparo ante el TC'],
-            ['Cap. II, Sec. 2.ª (arts. 30–38)', 'Defensa, deber tributario, matrimonio, propiedad privada, trabajo, libertad de empresa', 'Vinculan a poderes públicos, reserva de ley ordinaria, respeto al contenido esencial. NO tienen recurso de amparo (salvo 30.2)'],
-            ['Cap. III (arts. 39–52)', 'Principios rectores de la política social y económica (salud, vivienda, medio ambiente, art. 49 discapacidad)', 'Informan legislación y práctica judicial; solo alegables ante la jurisdicción según las leyes que los desarrollen']
-          ]
-        }
-      },
-      {
-        h: '3. Suspensión de derechos (art. 55) y La Corona (Título II, arts. 56–65)',
-        p: 'En estado de excepción o de sitio pueden suspenderse determinados derechos (libertad personal art. 17, inviolabilidad de domicilio y secreto de comunicaciones art. 18.2-3, circulación art. 19, expresión art. 20.1.a/d y 20.5, reunión art. 21, huelga art. 28.2 y conflicto colectivo art. 37.2). Ojo: el art. 17.3 (asistencia de abogado al detenido) solo puede suspenderse en estado de sitio, nunca en excepción.',
+        },
         lista: [
-          'La Corona (arts. 56–65): el Rey es Jefe del Estado, símbolo de unidad y permanencia. Sus actos requieren refrendo (art. 64), salvo el nombramiento de miembros civiles y militares de su Casa (art. 65.2).',
-          'Orden sucesorio (art. 57.1): primogenitura y representación; se prefiere siempre la línea anterior a las posteriores; en la misma línea, el grado más próximo al más remoto; en el mismo grado, el varón a la mujer; y en el mismo sexo, la persona de más edad a la de menos.',
-          'Reforma constitucional (Título X): tres reformas hasta hoy — 1992 (art. 13.2), 2011 (art. 135) y febrero de 2024 (art. 49, derechos de personas con discapacidad).',
-          'Procedimiento ordinario (art. 167): 3/5 de cada Cámara (o mayoría absoluta Senado + 2/3 Congreso); referéndum facultativo si lo solicita 1/10 de cualquier Cámara en 15 días.',
-          'Procedimiento agravado (art. 168 — revisión total o Título Preliminar, Cap. II Sec. 1.ª del T. I o T. II): 2/3 de cada Cámara, disolución inmediata, nuevas Cámaras ratifican por 2/3 y referéndum obligatorio.'
+          'Art. 1.1: valores superiores = libertad, justicia, igualdad y pluralismo político.',
+          'Art. 9.3: garantiza legalidad, jerarquía normativa, publicidad de las normas, irretroactividad de disposiciones sancionadoras no favorables o restrictivas de derechos individuales, seguridad jurídica, responsabilidad e interdicción de la arbitrariedad de los poderes públicos.'
+        ]
+      },
+      {
+        h: '2. Derechos y deberes fundamentales (Título I, arts. 10–55) y garantías (art. 53)',
+        p: 'El Título I se divide en 5 capítulos. El nivel de protección del art. 53 es uno de los temas más preguntados del examen.',
+        tabla: {
+          cols: ['Capítulo / Sección', 'Artículos', 'Ejemplos clave', 'Protección (art. 53)'],
+          rows: [
+            ['Cap. I', '11–13', 'Nacionalidad, mayoría de edad (art. 12: 18 años), extranjeros y sufragio municipal (art. 13.2)', 'Reserva de ley'],
+            ['Cap. II · Art. 14 + Sec. 1.ª', '14 y 15–29', 'Igualdad, vida, libertad ideológica, libertad personal (72 h detención máx.), intimidad/datos (18.4), domicilio, expresión, reunión, asociación, tutela judicial (24), educación (27), sindicación/huelga (28), petición (29)', 'Desarrollo por Ley Orgánica (15–29), procedimiento preferente y sumario ante tribunales ordinarios y Recurso de Amparo ante el TC (también art. 30.2 objeción de conciencia)'],
+            ['Cap. II · Sec. 2.ª', '30–38', 'Defensa/objeción (30), deber tributario (31), matrimonio (32), propiedad privada (33), fundaciones (34), trabajo (35), colegios profesionales (36), negociación colectiva (37), libertad de empresa (38)', 'Vinculan a poderes públicos, reserva de ley ordinaria, respeto contenido esencial. NO recurso de amparo (salvo 30.2)'],
+            ['Cap. III', '39–52', 'Principios rectores: familia, Seguridad Social (41), salud (43), medio ambiente (45), vivienda (47), discapacidad (49, reformado 2024), consumidores (51)', 'Informan legislación y práctica judicial; solo alegables conforme a las leyes que los desarrollen']
+          ]
+        }
+      },
+      {
+        h: '3. Estados excepcionales (arts. 55 y 116), La Corona (arts. 56–65) y Reforma (arts. 166–169)',
+        p: 'Las diferencias entre los tres estados del art. 116 y los dos procedimientos de reforma caen constantemente.',
+        tabla: {
+          cols: ['Estado (art. 116 / LO 4/1981)', 'Quién lo declara y plazo', '¿Suspende derechos (art. 55)?'],
+          rows: [
+            ['Alarma', 'Gobierno mediante decreto del Consejo de Ministros (máx. 15 días; prórroga exige autorización del Congreso)', 'NO suspende derechos fundamentales (solo limita circulación/actividades)'],
+            ['Excepción', 'Gobierno previa autorización del Congreso (máx. 30 días, prorrogable otros 30)', 'SÍ: arts. 17 (salvo 17.3), 18.2 y 3, 19, 20.1.a/d y 20.5, 21, 28.2 y 37.2'],
+            ['Sitio', 'Mayoría absoluta del Congreso a propuesta exclusiva del Gobierno', 'SÍ: los mismos que excepción + art. 17.3 (derechos del detenido / abogado)']
+          ]
+        },
+        lista: [
+          'La Corona (arts. 56–65): el Rey arbitra y modera el funcionamiento regular de las instituciones. Actos refrendados (art. 64) por Presidente, Ministros o Presidente del Congreso (en propuesta/nombramiento del Presidente y disolución del art. 99.5). Excepción sin refrendo: nombramiento de miembros civiles y militares de su Casa (art. 65.2).',
+          'Orden sucesorio (art. 57.1): línea anterior sobre posteriores → en misma línea, grado más próximo sobre más remoto → en mismo grado, varón sobre mujer → en mismo sexo, mayor edad sobre menor.',
+          'Reformas realizadas (3): 1992 (art. 13.2, sufragio pasivo UE), 2011 (art. 135, estabilidad presupuestaria) y febrero 2024 (art. 49, personas con discapacidad).',
+          'Reforma ordinaria (art. 167): 3/5 cada Cámara (si no hay acuerdo, comisión paritaria; si sigue sin aprobarse, mayoría absoluta Senado + 2/3 Congreso). Referéndum facultativo si lo pide 1/10 de cualquier Cámara en 15 días.',
+          'Reforma agravada (art. 168 — revisión total o Título Preliminar, Cap. II Sec. 1.ª del T. I o Título II): 2/3 cada Cámara → disolución inmediata → nuevas Cámaras ratifican por 2/3 → referéndum OBLIGATORIO. Prohibido iniciar reforma en tiempo de guerra o estados del art. 116 (art. 169).'
         ]
       }
     ],
     trampas: [
       'La propiedad privada (art. 33) está en la Sección 2.ª: NO es derecho fundamental de la Sección 1.ª ni tiene recurso de amparo.',
-      'El art. 9.3 garantiza la IRRETROACTIVIDAD de disposiciones sancionadoras NO favorables (nunca la retroactividad de no favorables).',
-      'La mayoría de edad está en el art. 12 (18 años), fuera de la Sección 1.ª.',
-      'La Constitución se ha reformado TRES veces (1992, 2011 y 2024), no dos.'
+      'El art. 17.3 (asistencia letrada al detenido) NO puede suspenderse en estado de excepción, solo en estado de sitio.',
+      'El plazo máximo de detención preventiva (art. 17.2) es de 72 horas.',
+      'La Constitución se ha reformado TRES veces (1992, 2011 y 2024).'
     ]
   },
   {
     b: 'I', t: 2,
     tit: 'Cortes Generales, Tribunal Constitucional y Defensor del Pueblo',
-    peso_inap: 'Medio-Alto (preguntas recurrentes sobre quórums y mandatos)',
+    peso_inap: 'Alto (quórums, decretos-leyes, composición y renovación del TC)',
     normas: [
       { nombre: 'CE Títulos III y IX, art. 54', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229' },
       { nombre: 'LO 2/1979 del Tribunal Constitucional', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1979-23709' },
       { nombre: 'LO 3/1981 del Defensor del Pueblo', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1981-10325' }
     ],
-    resumen: 'Estudia el poder legislativo bicameral, la producción normativa (leyes orgánicas, decretos-leyes, decretos legislativos), el intérprete supremo de la Constitución y el alto comisionado para la defensa de los derechos del Título I.',
+    resumen: 'Organización bicameral del poder legislativo, tipos de normas con rango de ley, funcionamiento del Tribunal Constitucional y papel del Defensor del Pueblo.',
     secciones: [
       {
-        h: '1. Las Cortes Generales (Título III CE, arts. 66–96)',
-        p: 'Representan al pueblo español y ejercen la potestad legislativa, aprueban los Presupuestos y controlan la acción del Gobierno. Son bicamerales (Congreso y Senado), inviolables y sus miembros no están ligados por mandato imperativo (art. 67.2).',
+        h: '1. Congreso, Senado y órganos internos (arts. 66–80)',
+        p: 'Las Cortes Generales son inviolables y ejercen la potestad legislativa, aprueban Presupuestos y controlan al Gobierno. Prohibición de mandato imperativo (art. 67.2).',
         tabla: {
-          cols: ['Órgano / Concepto', 'Regla constitucional', 'Detalle clave'],
+          cols: ['Órgano / Regla', 'Art. CE', 'Detalle exacto'],
           rows: [
-            ['Congreso de los Diputados', 'Art. 68 CE', 'Entre 300 y 400 diputados (la LOREG fija 350). Circunscripción: provincia. Mandato: 4 años'],
-            ['Senado', 'Art. 69 CE', 'Cámara de representación territorial: 4 por provincia peninsular (3 islas mayores, 1 menores, 2 Ceuta, 2 Melilla) + designados por CCAA (1 + 1 por cada millón hab.)'],
-            ['Diputación Permanente', 'Art. 78 CE', 'Mínimo 21 miembros en cada Cámara, proporcionales a grupos parlamentarios. Presidida por el Presidente de la Cámara'],
-            ['Periodos ordinarios', 'Art. 73 CE', 'Dos al año: septiembre–diciembre y febrero–junio']
+            ['Congreso', 'Art. 68', 'Mínimo 300, máximo 400 diputados (LOREG fija 350). Circunscripción provincial (Ceuta y Melilla 1 cada una). Representación proporcional (D’Hondt). Mandato 4 años'],
+            ['Senado', 'Art. 69', 'Cámara de representación territorial: 4 por provincia peninsular (3 islas mayores, 1 menores, 2 Ceuta, 2 Melilla) + autonómicos (1 por CCAA + 1 más por cada millón de hab.)'],
+            ['Prerrogativas parlamentarias', 'Art. 71', 'Inviolabilidad por opiniones en ejercicio del cargo; inmunidad (solo detenidos en flagrante delito; procesamiento requiere suplicatorio); fuero ante Sala Penal del Tribunal Supremo'],
+            ['Sesiones ordinarias', 'Art. 73', 'Dos periodos: 1.º septiembre–diciembre; 2.º febrero–junio'],
+            ['Diputación Permanente', 'Art. 78', 'Mínimo 21 miembros en cada Cámara, presidida por el Presidente de la Cámara respectiva. Vela por los poderes cuando las Cámaras no están reunidas o están disueltas']
           ]
         }
       },
       {
-        h: '2. Tipos de normas con rango de ley',
-        p: 'Es esencial distinguir qué materias exige cada norma y qué mayoría o trámite requiere.',
+        h: '2. Elaboración de leyes y normas con rango de ley (arts. 81–92)',
+        p: 'Iniciativa legislativa (art. 87): Gobierno (proyectos de ley), Congreso y Senado (proposiciones de ley), Asambleas de CCAA e Iniciativa Legislativa Popular (mínimo 500.000 firmas acreditadas; excluida en materias orgánicas, tributarias, internacionales o prerrogativa de gracia).',
         tabla: {
-          cols: ['Norma', 'Art. CE', 'Quién la aprueba y requisito'],
+          cols: ['Norma', 'Art. CE', 'Aprobación, límites y plazos'],
           rows: [
-            ['Ley Orgánica', 'Art. 81', 'Cortes Generales. Mayoría absoluta del Congreso en votación final sobre el conjunto. Materias: derechos fundamentales, Estatutos, LOREG y demás previstas en CE'],
-            ['Ley Ordinaria', 'Art. 87–90', 'Cortes Generales. Mayoría simple. El Senado tiene 2 meses (20 días naturales si urgente) para vetar o enmendar'],
-            ['Decreto Legislativo', 'Art. 82–85', 'Gobierno por delegación expresa de las Cortes (ley de bases para textos articulados; ley ordinaria para textos refundidos)'],
-            ['Decreto-ley', 'Art. 86', 'Gobierno en caso de extraordinaria y urgente necesidad. Convalidación o derogación por el Congreso en 30 días. No puede afectar a instituciones básicas, derechos del T. I, régimen CCAA ni derecho electoral']
+            ['Ley Orgánica', 'Art. 81', 'Aprobación, modificación o derogación exige MAYORÍA ABSOLUTA del Congreso en votación final sobre el conjunto. Materias: derechos fundamentales, Estatutos, LOREG y demás previstas en CE'],
+            ['Ley Ordinaria', 'Arts. 87–91', 'Mayoría simple. Senado tiene 2 meses para vetar (por mayoría absoluta) o enmendar (20 días naturales si urgente). El Rey sanciona en 15 días'],
+            ['Decreto Legislativo', 'Arts. 82–85', 'Norma del Gobierno por delegación expresa de las Cortes (no subdelegable, no materias orgánicas). Ley de bases → texto articulado; ley ordinaria → texto refundido'],
+            ['Decreto-ley', 'Art. 86', 'Extraordinaria y urgente necesidad. Sometido a debate y votación de totalidad en el CONGRESO en 30 días siguientes a su promulgación. No puede afectar a instituciones básicas, derechos del T. I, régimen CCAA ni derecho electoral']
           ]
         }
       },
       {
-        h: '3. Tribunal Constitucional y Defensor del Pueblo',
-        p: 'Dos instituciones de control independientes del poder judicial ordinario.',
+        h: '3. Tribunal Constitucional (arts. 159–165) y Defensor del Pueblo (art. 54)',
+        p: 'El TC es el intérprete supremo de la Constitución (independiente del Poder Judicial).',
         lista: [
-          'Tribunal Constitucional (arts. 159–165, LO 2/1979): 12 magistrados nombrados por el Rey por 9 años (4 a propuesta del Congreso por 3/5, 4 del Senado por 3/5, 2 del Gobierno y 2 del CGPJ). Se renuevan por terceras partes cada 3 años.',
-          'Presidente del TC: elegido por el Pleno entre sus miembros por 3 años, reelegible una sola vez.',
-          'Competencias TC: recurso de inconstitucionalidad (plazo general 3 meses), cuestión de inconstitucionalidad (jueces), recurso de amparo y conflictos de competencia.',
-          'Defensor del Pueblo (art. 54, LO 3/1981): alto comisionado de las Cortes para defender los derechos del Título I supervisando la Administración. Elegido por 5 años (mayoría de 3/5 en Congreso y 3/5 en Senado).'
+          'Composición TC (art. 159): 12 magistrados nombrados por el Rey: 4 a propuesta del Congreso (3/5), 4 del Senado (3/5), 2 del Gobierno y 2 del CGPJ. Juristas de reconocida competencia con > 15 años de ejercicio.',
+          'Mandato TC: 9 años, renovación por terceras partes (4 magistrados) cada 3 años. Presidente elegido por el Pleno por 3 años (reelegible 1 vez).',
+          'Recurso de inconstitucionalidad (art. 162.1.a): legitimados Presidente del Gobierno, Defensor del Pueblo, 50 diputados, 50 senadores, ejecutivos y asambleas de CCAA. Plazo general: 3 meses.',
+          'Recurso de amparo (art. 162.1.b): legitimados toda persona con interés legítimo, Defensor del Pueblo y Ministerio Fiscal.',
+          'Defensor del Pueblo (art. 54, LO 3/1981): elegido por las Cortes por 5 años (mayoría de 3/5 en Congreso y 3/5 en Senado). Supervisa la actividad de la Administración y da cuenta a las Cortes.'
         ]
       }
     ],
     trampas: [
-      'No confundir el mínimo/máximo constitucional del Congreso (300–400, art. 68 CE) con la cifra exacta de la LOREG (350).',
-      'El plazo de convalidación de un Decreto-ley (30 días) corresponde SOLO al Congreso de los Diputados, no al Senado.',
-      'El mandato del Defensor del Pueblo es de 5 años, mientras que el de los magistrados del TC es de 9 años (renovables por tercios cada 3).'
+      'La ILP exige 500.000 firmas acreditadas y NO cabe en materias de Ley Orgánica, tributarias ni internacionales.',
+      'El plazo del Rey para sancionar leyes (art. 91) es de 15 días.',
+      'El Decreto-ley lo convalida en 30 días SOLO el Congreso (no el Senado).'
     ]
   },
   {
     b: 'I', t: 3,
     tit: 'El Gobierno y la Administración General del Estado',
-    peso_inap: 'Medio (investidura, censura, confianza y órganos AGE)',
+    peso_inap: 'Medio-Alto (investidura, moción, cuestión de confianza, órganos AGE)',
     normas: [
-      { nombre: 'CE Título IV (arts. 97–107)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229' },
+      { nombre: 'CE Títulos IV y V', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229' },
       { nombre: 'Ley 50/1997, del Gobierno', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1997-25336' },
       { nombre: 'Ley 40/2015, LRJSP', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566' }
     ],
-    resumen: 'Regula el poder ejecutivo (funciones, composición, nombramiento, cese y gobierno en funciones), los mecanismos de control parlamentario y la estructura administrativa estatal.',
+    resumen: 'Estructura y funciones del Gobierno, mecanismos de exigencia de responsabilidad política y organización central y periférica de la AGE.',
     secciones: [
       {
-        h: '1. Composición, funciones e investidura',
-        p: 'El Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado, y ejerce la función ejecutiva y la potestad reglamentaria (art. 97 CE). Se compone de Presidente, Vicepresidentes (en su caso) y Ministros.',
+        h: '1. El Gobierno: funciones, investidura y control parlamentario',
+        p: 'El Gobierno se compone de Presidente, Vicepresidentes (en su caso) y Ministros (art. 98 CE). Responde solidariamente en su gestión política ante el Congreso (art. 108).',
         tabla: {
-          cols: ['Procedimiento', 'Art. CE', 'Requisitos y mayorías'],
+          cols: ['Mecanismo', 'Art. CE', 'Requisitos, plazos y mayorías'],
           rows: [
-            ['Investidura', 'Art. 99', '1.ª votación: mayoría absoluta del Congreso. Si no, 2.ª votación a las 48 h: mayoría simple. Límite 2 meses desde 1.ª votación → disolución'],
-            ['Cuestión de confianza', 'Art. 112', 'Planteada por el Presidente (previa deliberación Consejo Ministros). Se entiende otorgada por MAYORÍA SIMPLE'],
-            ['Moción de censura', 'Art. 113', 'Constructiva (debe incluir candidato). Propuesta al menos por 1/10 de diputados. No se vota hasta 5 días después. Exige MAYORÍA ABSOLUTA']
+            ['Investidura', 'Art. 99', 'Propuesta del Rey tras consultar grupos. 1.ª votación: mayoría absoluta. 2.ª votación (48 h después): mayoría simple. Si pasan 2 meses sin investidura → disolución de ambas Cámaras'],
+            ['Cuestión de confianza', 'Art. 112', 'Planteada por el Presidente (previa deliberación Consejo de Ministros) sobre su programa o declaración política. Otorgada por MAYORÍA SIMPLE'],
+            ['Moción de censura', 'Art. 113', 'Constructiva (incluye candidato). Propuesta por ≥ 1/10 de diputados. No se vota hasta 5 días después (mociones alternativas en los 2 primeros días). Aprobada por MAYORÍA ABSOLUTA. Si fracasa, firmantes no pueden presentar otra en el mismo periodo de sesiones'],
+            ['Disolución anticipada', 'Art. 115', 'Presidente (previa deliberación Consejo Ministros). No cabe si está en trámite moción de censura, en estados del art. 116 o antes de 1 año desde la anterior disolución (salvo art. 99.5)']
           ]
         }
       },
       {
-        h: '2. Gobierno en funciones y organización de la AGE',
-        p: 'Tras elecciones, pérdida de confianza, dimisión o fallecimiento del Presidente, el Gobierno cesa y continúa en funciones hasta la toma de posesión del nuevo (art. 101 CE y art. 21 Ley 50/1997).',
+        h: '2. Gobierno en funciones y organización de la AGE (Ley 40/2015)',
+        p: 'El art. 103 CE fija los principios de actuación de la Administración: eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho.',
+        tabla: {
+          cols: ['Nivel AGE (art. 55 Ley 40/2015)', 'Órganos incluidos', 'Nombramiento / Notas'],
+          rows: [
+            ['Órganos Superiores (central)', 'Ministros y Secretarios de Estado', 'Dirigen y fijan objetivos; no requieren condición de funcionario'],
+            ['Órganos Directivos (central)', 'Subsecretarios, Secretarios Generales, Secretarios Generales Técnicos, Directores Generales, Subdirectores Generales', 'Salvo excepciones tasadas (S.G. y D.G. si así lo prevé el RD), funcionarios de carrera del subgrupo A1'],
+            ['Organización Territorial (periférica)', 'Delegados del Gobierno en CCAA (rango Subsecretario) y Subdelegados del Gobierno en provincias (rango Subdirector General)', 'Los Subdelegados son nombrados por el Delegado del Gobierno por libre designación entre funcionarios A1'],
+            ['AGE en el Exterior', 'Embajadores y representantes permanentes ante organizaciones internacionales', 'Órganos directivos en el exterior']
+          ]
+        },
         lista: [
-          'Límites del Gobierno en funciones: solo despacho ordinario de asuntos públicos; NO puede aprobar el Proyecto de Presupuestos Generales del Estado ni presentar proyectos de ley al Congreso ni proponer disolución de Cámaras o referéndum consultivo.',
-          'Órganos superiores de la AGE (art. 55 Ley 40/2015): Ministros y Secretarios de Estado.',
-          'Órganos directivos de la AGE (servicios centrales): Subsecretarios, Secretarios Generales, Secretarios Generales Técnicos, Directores Generales y Subdirectores Generales.',
-          'Administración periférica: Delegados del Gobierno en las CCAA (rango de Subsecretario) y Subdelegados del Gobierno en las provincias (rango de Subdirector General, funcionarios A1).',
-          'Consejo de Estado (art. 107 CE): supremo órgano consultivo del Gobierno.'
+          'Gobierno en funciones (art. 21 Ley 50/1997): limita su gestión al despacho ordinario; NO puede aprobar el Proyecto de PGE, ni presentar proyectos de ley, ni proponer disolución de Cámaras, cuestión de confianza o referéndum consultivo.',
+          'Jerarquía normativa reglamentaria (art. 24 Ley 50/1997): Reales Decretos del Presidente / Consejo de Ministros > Órdenes Ministeriales.'
         ]
       }
     ],
     trampas: [
-      'Cuestión de confianza = mayoría SIMPLE; Moción de censura = mayoría ABSOLUTA.',
-      'Los Secretarios de Estado son órganos SUPERIORES (no directivos); los Subsecretarios y Directores Generales son órganos DIRECTIVOS.',
-      'Los decretos acordados en Consejo de Ministros los expide el Rey (art. 62.f CE).'
+      'Los Secretarios de Estado son órganos SUPERIORES; los Subsecretarios y Directores Generales son DIRECTIVOS.',
+      'La cuestión de confianza exige mayoría SIMPLE; la moción de censura exige mayoría ABSOLUTA y 1/10 de diputados.'
     ]
   },
   {
     b: 'I', t: 4,
     tit: 'TREBEP, Ley 19/2013 de Transparencia y Agenda 2030',
-    peso_inap: 'Alto (clases de personal, grupos, acceso y plazos transparencia)',
+    peso_inap: 'Alto (8+ preguntas: personal, grupos, permisos, transparencia y ODS)',
     normas: [
       { nombre: 'RDL 5/2015 (TREBEP)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11719' },
       { nombre: 'Ley 19/2013, de transparencia y buen gobierno', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887' }
     ],
-    resumen: 'Régimen básico de los empleados públicos (donde se encuadra el cuerpo TAI como subgrupo C1), el derecho de acceso a la información pública y los Objetivos de Desarrollo Sostenible.',
+    resumen: 'Régimen jurídico básico del empleo público, clasificación de cuerpos, acceso, derechos/deberes, régimen disciplinario, transparencia pública y ODS.',
     secciones: [
       {
-        h: '1. Empleados públicos y clasificación profesional (TREBEP)',
-        p: 'El art. 8 del TREBEP clasifica a los empleados públicos en cuatro categorías: funcionarios de carrera, funcionarios interinos, personal laboral (fijo, indefinido o temporal) y personal eventual (confianza/asesoramiento especial).',
+        h: '1. TREBEP: empleados públicos, grupos, acceso y situaciones',
+        p: 'El art. 8 clasifica al personal en: funcionarios de carrera, funcionarios interinos (plazas vacantes máx. 3 años, sustitución, programas temporales máx. 3 años ampliable 12 meses, exceso/acumulación máx. 9 meses en 18), personal laboral y personal eventual.',
         tabla: {
-          cols: ['Grupo / Subgrupo', 'Titulación exigida (art. 76)', 'Ejemplo en informática AGE'],
+          cols: ['Grupo / Subgrupo (art. 76)', 'Titulación exigida', 'Ejemplo'],
           rows: [
-            ['Grupo A (A1 y A2)', 'Título universitario de Grado', 'CSSTIAE (A1) · GSI (A2)'],
-            ['Grupo B', 'Título de Técnico Superior', 'Cuerpos específicos grupo B'],
-            ['Subgrupo C1', 'Título de Bachiller o Técnico', 'TAI — Técnicos Auxiliares de Informática'],
-            ['Subgrupo C2', 'Título de Graduado en ESO', 'Auxiliar Administrativo']
+            ['A1 y A2', 'Título universitario de Grado', 'CSSTIAE (A1) · GSI (A2)'],
+            ['B', 'Título de Técnico Superior', 'Técnicos Superiores Grupo B'],
+            ['C1', 'Título de Bachiller o Técnico', 'TAI (Técnicos Auxiliares de Informática)'],
+            ['C2', 'Título de Graduado en ESO', 'Auxiliar Administrativo']
           ]
-        }
+        },
+        lista: [
+          'Principios de acceso (art. 55): igualdad, mérito y capacidad (+ publicidad, transparencia, imparcialidad, agilidad). Sistemas (art. 61): oposición, concurso-oposición y (excepcional por ley) concurso.',
+          'Reserva discapacidad (art. 59): mínimo 7 % de vacantes (al menos 2 % para discapacidad intelectual).',
+          'Situaciones administrativas (art. 85): servicio activo, servicios especiales, servicio en otras AAPP, excedencia (voluntaria interés particular, agrupación familiar, cuidado familiares, violencia de género/terrorista) y suspensión de funciones.',
+          'Faltas disciplinarias (art. 95): muy graves (prescriben a los 3 años), graves (2 años) y leves (6 meses). Vacaciones mínimas: 22 días hábiles al año (art. 50).'
+        ]
       },
       {
-        h: '2. Acceso, derechos, situaciones y Ley 19/2013 + Agenda 2030',
-        p: 'El acceso al empleo público se rige por los principios constitucionales de igualdad, mérito y capacidad (art. 55 TREBEP).',
+        h: '2. Ley 19/2013 de Transparencia y Agenda 2030',
+        p: 'La Ley 19/2013 obliga a la publicidad activa (institucional, económica, contratos, subvenciones) y reconoce el derecho de acceso a la información pública sin necesidad de motivar la solicitud.',
         lista: [
-          'Sistemas selectivos (art. 61): oposición y concurso-oposición; el concurso solo tiene carácter excepcional en virtud de ley.',
-          'Cupo de discapacidad (art. 59 TREBEP): reserva no inferior al 7 % de las vacantes (al menos 2 % para discapacidad intelectual).',
-          'Situaciones administrativas (art. 85): servicio activo, servicios especiales, servicio en otras AAPP, excedencia y suspensión de funciones.',
-          'Ley 19/2013 de Transparencia: regula la publicidad activa (Portal de Transparencia) y el derecho de acceso. Plazo de resolución: 1 mes (ampliable 1 mes por volumen/complejidad). Silencio administrativo: desestimatorio (negativo).',
-          'Consejo de Transparencia y Buen Gobierno: organismo independiente que resuelve reclamaciones potestativas (plazo de interposición: 1 mes; resolución: 3 meses).',
-          'Agenda 2030 (ONU, 2015): 17 Objetivos de Desarrollo Sostenible (ODS) y 169 metas.'
+          'Plazo de resolución de acceso (art. 20.1): 1 mes desde la recepción (ampliable 1 mes más por volumen/complejidad). Silencio administrativo: DESESTIMATORIO (negativo).',
+          'Reclamación potestativa ante el Consejo de Transparencia y Buen Gobierno (art. 24): plazo de interposición 1 mes; plazo de resolución 3 meses (silencio negativo).',
+          'Agenda 2030 (ONU, 2015): 17 Objetivos de Desarrollo Sostenible (ODS) y 169 metas con horizonte 2030.'
         ]
       }
     ],
     trampas: [
-      'Para el subgrupo C1 (TAI) el art. 76 TREBEP exige Bachiller o Técnico (NO exige Técnico Superior exclusivamente, aunque sirve).',
-      'En la Ley 19/2013, si la Administración no contesta en 1 mes a una solicitud de información pública, el silencio es NEGATIVO.',
-      'El TREBEP actual es el Real Decreto Legislativo 5/2015 (sustituyó a la Ley 7/2007).'
+      'Subgrupo C1 exige Bachiller o Técnico (NO exige Técnico Superior).',
+      'Prescripción de faltas TREBEP: muy graves 3 años, graves 2 años, leves 6 meses.',
+      'En Ley 19/2013 el silencio administrativo es NEGATIVO (desestimatorio).'
     ]
   },
   {
     b: 'I', t: 5,
     tit: 'Igualdad, violencia de género, LGTBI y discapacidad',
-    peso_inap: 'Muy alto (14 preguntas en 2019–2025: una mina de puntos fáciles)',
+    peso_inap: 'Muy alto (14 preguntas en 2019–2025: altísima rentabilidad)',
     normas: [
-      { nombre: 'LO 3/2007, igualdad efectiva de mujeres y hombres', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2007-6115' },
+      { nombre: 'LO 3/2007, igualdad efectiva', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2007-6115' },
       { nombre: 'LO 1/2004, violencia de género', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2004-21760' },
-      { nombre: 'Ley 4/2023, igualdad personas trans y LGTBI', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366' },
-      { nombre: 'RDL 1/2013, derechos personas con discapacidad', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2013-12632' },
-      { nombre: 'Ley 39/2006, dependencia (LAPAD)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2006-21990' }
+      { nombre: 'Ley 4/2023, personas trans y LGTBI', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366' },
+      { nombre: 'RDL 1/2013, discapacidad', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2013-12632' },
+      { nombre: 'Ley 39/2006, dependencia', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2006-21990' }
     ],
-    resumen: 'Bloque social transversal muy preguntado en todos los procesos selectivos de la AGE. Conocer las cifras exactas y el número de cada ley permite asegurar varias preguntas directas.',
+    resumen: 'Normativa estatal de igualdad, lucha contra la violencia de género, derechos LGTBI/trans, discapacidad y dependencia.',
     secciones: [
       {
-        h: '1. Mapa normativo esencial',
-        p: 'Aprende a asociar cada materia con su norma exacta y su concepto central.',
+        h: '1. Comparativa completa de las 5 leyes clave',
+        p: 'Aprende las cifras, definiciones y órganos de cada norma.',
         tabla: {
-          cols: ['Norma', 'Objeto principal', 'Datos clave de examen'],
+          cols: ['Norma', 'Conceptos y cifras clave', 'Órganos / Medidas'],
           rows: [
-            ['LO 3/2007', 'Igualdad efectiva de mujeres y hombres', 'Composición equilibrada (DA 1.ª): 60 % / 40 %. Planes de igualdad obligatorios en empresas de ≥ 50 personas. Medidas de fomento para PYMES (art. 49)'],
-            ['LO 1/2004', 'Protección integral contra la violencia de género', 'Delegación del Gobierno contra la Violencia de Género, Observatorio Estatal, Juzgados de Violencia sobre la Mujer, derechos laborales y funcionariales (movilidad, excedencia sin tiempo mínimo de servicio)'],
-            ['Ley 4/2023', 'Igualdad real y efectiva de personas trans y garantía derechos LGTBI', 'Prohibición de terapias de conversión, rectificación registral de mención de sexo, protocolo frente al acoso en empresas > 50 trabajadores'],
-            ['RDL 1/2013', 'Texto Refundido derechos personas con discapacidad', 'Accesibilidad universal, diseño para todas las personas, ajustes razonables, reserva del 2 % en empresas de ≥ 50 trabajadores'],
-            ['Ley 39/2006', 'Autonomía personal y atención a la dependencia (LAPAD)', 'Crea el SAAD. Tres grados: Grado I (moderada), Grado II (severa) y Grado III (gran dependencia)']
+            ['LO 3/2007 (Igualdad)', 'Composición equilibrada (DA 1.ª): 60 % / 40 %. Discriminación directa e indirecta, acoso sexual y por razón de sexo. Planes de igualdad obligatorios en empresas de ≥ 50 personas (art. 45). Fomento planes voluntarios en PYMES (art. 49)', 'Comisión Interministerial de Igualdad, Unidades de Igualdad en Ministerios, Consejo de Participación de la Mujer, Distintivo «Igualdad en la Empresa»'],
+            ['LO 1/2004 (Violencia de Género)', 'Violencia ejercida sobre mujeres por quienes sean o hayan sido cónyuges o ligados por análoga relación de afectividad (aun sin convivencia). Derechos funcionariales: reducción/reordenación jornada, movilidad geográfica, excedencia sin tiempo mínimo de servicio (2 primeros meses retribuidos íntegros)', 'Delegación del Gobierno contra la Violencia de Género, Observatorio Estatal, Juzgados de Violencia sobre la Mujer, Sistema VioGén'],
+            ['Ley 4/2023 (Trans y LGTBI)', 'Rectificación registral de mención de sexo (autodeterminación desde 16 años sin requisitos médicos; 14–16 asistidos; 12–14 autorización judicial). Prohibición de terapias de conversión. Protocolo antiacoso LGTBI obligatorio en empresas de > 50 personas', 'Consejo de Participación de las Personas LGTBI, Autoridad Independiente para la Igualdad de Trato (Ley 15/2022)'],
+            ['RDL 1/2013 (Discapacidad)', 'Reconocimiento discapacidad ≥ 33 %. Principios: vida independiente, normalización, accesibilidad universal, diseño para todas las personas, ajustes razonables. Cuota reserva 2 % en empresas de ≥ 50 trabajadores', 'Consejo Nacional de la Discapacidad, Observatorio Estatal de la Discapacidad'],
+            ['Ley 39/2006 (Dependencia)', 'Crea el SAAD. Tres grados: Grado I (dependencia moderada), Grado II (severa) y Grado III (gran dependencia)', 'Consejo Territorial de Servicios Sociales y del SAAD']
           ]
         }
       }
     ],
     trampas: [
-      'Composición equilibrada (LO 3/2007): ni más del 60 % ni menos del 40 % (no es 50/50 ni 70/30).',
-      'En el art. 49 de la LO 3/2007, las medidas de fomento del Gobierno para planes voluntarios se dirigen especialmente a PYMES (pequeñas y medianas empresas) — preguntado literalmente en el TAI 2025 Extraordinario.',
-      'No confundir Ley 15/2022 (igualdad de trato y no discriminación) con Ley 4/2023 (personas trans y LGTBI).'
+      'Composición equilibrada LO 3/2007 = máximo 60 %, mínimo 40 %.',
+      'Art. 49 LO 3/2007: las medidas de fomento del Gobierno para planes voluntarios se dirigen especialmente a PYMES.',
+      'Excedencia por violencia de género (art. 89.5 TREBEP): NO exige haber prestado un tiempo mínimo de servicios previos.'
     ]
   },
   {
@@ -229,85 +260,93 @@ window.TAI_TEMARIO.I = [
     tit: 'Sociedad de la información, identidad y firma electrónica, DNIe y Agenda Digital',
     peso_inap: 'Muy alto (15 preguntas en 2019–2025: eIDAS, Ley 6/2020 y DNIe)',
     normas: [
-      { nombre: 'Reglamento (UE) 910/2014 (eIDAS) consolidado', url: 'https://eur-lex.europa.eu/eli/reg/2014/910/oj' },
+      { nombre: 'Reglamento (UE) 910/2014 (eIDAS)', url: 'https://eur-lex.europa.eu/eli/reg/2014/910/oj' },
+      { nombre: 'Reglamento (UE) 2024/1183 (eIDAS 2.0)', url: 'https://eur-lex.europa.eu/eli/reg/2024/1183/oj' },
       { nombre: 'Ley 6/2020, servicios electrónicos de confianza', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2020-14046' },
       { nombre: 'Ley 34/2002 (LSSI-CE)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758' }
     ],
-    resumen: 'Base jurídica y técnica de la identidad digital en la UE y España: niveles de seguridad eIDAS, tipos de firma, sellos electrónicos, DNIe y actualización a eIDAS 2.0 (Reglamento UE 2024/1183).',
+    resumen: 'Regulación europea y española de identificación electrónica, firmas, sellos, sellos de tiempo, prestadores de servicios de confianza, DNIe y LSSI.',
     secciones: [
       {
-        h: '1. Reglamento eIDAS (910/2014 y reforma 2024/1183) y Ley 6/2020',
-        p: 'eIDAS establece un marco común europeo para la identificación electrónica y los servicios de confianza. La reforma de 2024 (eIDAS 2.0) introduce la Cartera Europea de Identidad Digital (EUDI Wallet). En España la Ley 6/2020 complementa eIDAS y deroga la antigua Ley 59/2003.',
+        h: '1. Reglamento eIDAS, reforma eIDAS 2.0 (2024/1183) y Ley 6/2020',
+        p: 'eIDAS regula la identificación electrónica transfronteriza y los servicios de confianza. eIDAS 2.0 crea la Cartera Europea de Identidad Digital (EUDI Wallet) y declaraciones electrónicas de atributos.',
         tabla: {
-          cols: ['Tipo / Concepto', 'Definición clave', 'Efecto jurídico / Detalle'],
+          cols: ['Concepto', 'Requisitos / Niveles', 'Efecto jurídico / Referencia'],
           rows: [
-            ['Niveles identificación (art. 8 eIDAS)', 'Bajo, Sustancial y Alto', 'Determinan el grado de confianza en la identidad declarada'],
-            ['Firma electrónica simple', 'Datos electrónicos lógicamente asociados a otros para firmar', 'No puede denegarse su admisibilidad como prueba solo por ser electrónica'],
-            ['Firma electrónica avanzada (art. 26)', 'Vinculada de manera única al firmante, permite identificarlo, bajo su control exclusivo y detecta cambios posteriores', 'Alto valor probatorio, pero no equivale automáticamente a manuscrita'],
-            ['Firma electrónica cualificada (art. 25.2)', 'Firma avanzada creada con dispositivo cualificado (QSCD) basada en certificado cualificado', 'Efecto jurídico EQUIVALENTE al de una firma manuscrita en toda la UE'],
-            ['Sello electrónico', 'Equivalente de la firma para PERSONAS JURÍDICAS (órganos, empresas)', 'Garantiza origen e integridad de un documento. Anexo III eIDAS regula el contenido de certificados cualificados de sello']
+            ['Niveles identificación (art. 8 eIDAS)', 'Bajo · Sustancial · Alto', 'Reconocimiento mutuo obligatorio entre Estados miembros'],
+            ['Firma simple', 'Datos electrónicos asociados a otros para firmar', 'No puede negarse su efecto legal o admisibilidad como prueba solo por ser electrónica (art. 25.1)'],
+            ['Firma avanzada (art. 26)', '1) Vinculada de manera única al firmante; 2) Permite identificarlo; 3) Creada con datos bajo su control exclusivo; 4) Vinculada a datos firmados para detectar cambios', 'Mayor fuerza probatoria'],
+            ['Firma cualificada (art. 25.2)', 'Firma avanzada + Dispositivo Cualificado de Creación de Firma (QSCD) + Certificado Cualificado', 'Efecto jurídico EQUIVALENTE a la firma manuscrita en toda la UE'],
+            ['Sello electrónico (arts. 35–40)', 'Para PERSONAS JURÍDICAS (garantiza origen e integridad). Anexo III detalla contenido de certificados cualificados de sello', 'Sello cualificado disfruta de presunción de integridad y corrección del origen'],
+            ['Ley 6/2020 (España)', 'Deroga Ley 59/2003. Vigencia máxima certificados cualificados: 5 años. Conservación de registros de prestadores cualificados: mínimo 15 años', 'Supervisión: Ministerio para la Transformación Digital']
           ]
         }
       },
       {
-        h: '2. El DNI electrónico (DNIe) y la LSSI-CE',
-        p: 'El DNIe (RD 1553/2005) acredita física y electrónicamente la identidad y permite firmar documentos con validez legal.',
+        h: '2. DNI electrónico (DNIe), formatos de firma y LSSI-CE',
+        p: 'El DNIe (RD 1553/2005) tiene soporte físico con chip criptográfico (interfaz con contacto y NFC en DNIe 3.0/4.0).',
         lista: [
-          'Zonas del chip del DNIe: zona pública (certificados CA intermedia, datos de filiación), zona privada (certificado de autenticación y certificado de firma/no repudio, protegidos por PIN) y zona de seguridad (datos biométricos y foto, accesible en Puntos de Actualización del DNIe).',
-          'Vigencia máxima de certificados cualificados en la Ley 6/2020: 5 años.',
-          'Otros servicios de confianza eIDAS: sellado de tiempo electrónico (timestamping), entrega electrónica certificada y autenticación de sitios web (QWAC).',
-          'LSSI-CE (Ley 34/2002): obligaciones de prestadores de servicios de la sociedad de la información, comunicaciones comerciales (consentimiento previo) y cookies.'
+          'Zonas del chip del DNIe: Zona pública (certificado CA intermedia, datos de filiación); Zona privada (accesible con PIN: certificado de Autenticación y certificado de Firma/No repudio); Zona de seguridad (datos biométricos y foto, accesible en Puntos de Actualización del DNIe).',
+          'Formatos avanzados de firma electrónica: XAdES (XML), CAdES (CMS/binario), PAdES (PDF) y ASiC (contenedores). Niveles: B (básico), T (timestamp), LT (validación largo plazo), LTA (archivo).',
+          'LSSI-CE (Ley 34/2002): deber de información del prestador (art. 10), prohibición de spam sin consentimiento previo (art. 21) y consentimiento informado de cookies (art. 22.2).',
+          'Agenda Digital (España Digital 2026): conectividad 100 % banda ancha, 5G, ciberseguridad, IA, digitalización de AAPP y PYMES.'
         ]
       }
     ],
     trampas: [
-      'La Ley 59/2003 de firma electrónica está DEROGADA; la vigente es la Ley 6/2020.',
-      'Solo la firma CUALIFICADA (no la avanzada) tiene efecto jurídico equivalente a la firma manuscrita (art. 25.2 eIDAS).',
-      'Las personas físicas usan FIRMA electrónica; las personas jurídicas usan SELLO electrónico.'
+      'La Ley 59/2003 está DEROGADA por la Ley 6/2020.',
+      'Solo la firma CUALIFICADA equivale legalmente a la manuscrita (art. 25.2 eIDAS).',
+      'PAdES es para PDF, XAdES para XML, CAdES para CMS/binarios.'
     ]
   },
   {
     b: 'I', t: 7,
     tit: 'Protección de datos, derechos digitales y Reglamento europeo de IA',
-    peso_inap: 'Alto (RGPD, LOPDGDD y novedad clave de 2026: AI Act y AESIA)',
+    peso_inap: 'Alto (RGPD, LOPDGDD y Reglamento UE 2024/1689 de IA / AESIA)',
     normas: [
       { nombre: 'Reglamento (UE) 2016/679 (RGPD)', url: 'https://www.boe.es/doue/2016/119/L00001-00088.pdf' },
       { nombre: 'LO 3/2018 (LOPDGDD)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673' },
-      { nombre: 'Reglamento (UE) 2024/1689 (IA)', url: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj' }
+      { nombre: 'Reglamento (UE) 2024/1689 (AI Act)', url: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj' }
     ],
-    resumen: 'Marco europeo y español de privacidad (RGPD + LOPDGDD), garantía de derechos digitales (Título X) y la regulación europea de Inteligencia Artificial basada en niveles de riesgo.',
+    resumen: 'Régimen integral de protección de datos personales, derechos digitales del Título X LOPDGDD y nueva regulación europea de Inteligencia Artificial.',
     secciones: [
       {
-        h: '1. RGPD y LOPDGDD: principios, derechos y obligaciones',
-        p: 'El RGPD es de aplicación directa en toda la UE desde mayo de 2018 y se adapta al ordenamiento español mediante la LO 3/2018 (LOPDGDD).',
+        h: '1. RGPD y LOPDGDD: principios, bases jurídicas, derechos y DPD',
+        p: 'El RGPD protege a las personas físicas vivas en el tratamiento de datos personales. Responsable decide fines y medios; Encargado trata datos por cuenta del responsable.',
         tabla: {
-          cols: ['Aspecto', 'Regla exacta', 'Referencia'],
+          cols: ['Bloque RGPD/LOPDGDD', 'Contenido clave de examen'],
           rows: [
-            ['Principios (6 + 1)', 'Licitud/lealtad/transparencia, limitación finalidad, minimización, exactitud, limitación plazo conservación, integridad/confidencialidad + responsabilidad proactiva', 'Art. 5 RGPD'],
-            ['Derechos (ARSULIPO)', 'Acceso, Rectificación, Supresión («olvido»), Limitación, Portabilidad, Oposición y no decisiones automatizadas', 'Arts. 15–22 RGPD'],
-            ['Plazo notificación brecha', 'Sin dilación indebida y a más tardar en 72 horas a la AEPD', 'Art. 33 RGPD'],
-            ['Edad consentimiento menores', '14 años en España (el RGPD permite fijarla entre 13 y 16)', 'Art. 7 LOPDGDD'],
-            ['Delegado de Protección de Datos (DPD)', 'Obligatorio en autoridades y organismos públicos (salvo tribunales en función judicial)', 'Art. 37 RGPD / Art. 34 LOPDGDD'],
-            ['Derechos digitales', 'Neutralidad de la red, acceso universal, desconexión digital laboral, intimidad frente a videovigilancia, testamento digital', 'Título X LOPDGDD (arts. 79–97)']
+            ['Principios (art. 5 RGPD)', 'Licitud/lealtad/transparencia · Limitación finalidad · Minimización · Exactitud · Limitación plazo conservación · Integridad y confidencialidad · Responsabilidad proactiva (accountability)'],
+            ['Bases de licitud (art. 6 RGPD)', 'Consentimiento · Ejecución contrato · Obligación legal · Intereses vitales · Interés público/poderes públicos · Interés legítimo (NO aplicable a autoridades públicas en ejercicio de funciones)'],
+            ['Categorías especiales (art. 9)', 'Origen étnico, opiniones políticas, convicciones religiosas, afiliación sindical, datos genéticos, biométricos identificativos, salud, vida/orientación sexual (prohibidos salvo excepciones tasadas)'],
+            ['Derechos (arts. 15–22)', 'Acceso, Rectificación, Supresión (olvido), Limitación, Portabilidad, Oposición y no decisiones individuales automatizadas. Plazo respuesta: 1 mes (prorrogable 2 meses)'],
+            ['Brechas de seguridad (arts. 33–34)', 'Notificar a AEPD en máx. 72 h (salvo improbable riesgo). Comunicar al interesado sin dilación si entraña ALTO riesgo'],
+            ['LOPDGDD (LO 3/2018)', 'Edad consentimiento menores: 14 años (art. 7). DPD obligatorio en AAPP y entidades del art. 34. Título X (arts. 79–97): derechos digitales (desconexión digital art. 88, videovigilancia art. 89, testamento digital art. 96)']
           ]
         }
       },
       {
-        h: '2. Reglamento Europeo de Inteligencia Artificial (UE) 2024/1689',
-        p: 'Primera gran regulación integral de IA en el mundo. Clasifica los sistemas de IA en cuatro niveles de riesgo con obligaciones proporcionales.',
+        h: '2. Reglamento Europeo de IA (UE) 2024/1689 y AESIA',
+        p: 'Primera ley integral de IA con enfoque basado en riesgo y aplicación progresiva (prohibiciones desde feb. 2025, GPAI ago. 2025, alto riesgo ago. 2026).',
+        tabla: {
+          cols: ['Nivel de riesgo', 'Ejemplos', 'Régimen jurídico'],
+          rows: [
+            ['Inaceptable (Prohibido)', 'Puntuación social, manipulación subliminal, categorización biométrica sensible, scraping masivo facial, reconocimiento emocional en trabajo/escuelas, biometría remota tiempo real en espacios públicos (salvo excepciones tasadas)', 'PROHIBIDOS en la UE'],
+            ['Alto riesgo', 'Infraestructuras críticas, educación/evaluación, selección de personal/RRHH, acceso a servicios públicos esenciales, justicia, migración, biometría permitida', 'Gestión de riesgos, gobernanza de datos, documentación técnica, registro logs, supervisión humana, marcado CE y registro UE'],
+            ['Riesgo limitado', 'Chatbots, generación de contenido sintético / deepfakes', 'Obligaciones de transparencia (informar al usuario)'],
+            ['Riesgo mínimo', 'Filtros de spam, videojuegos', 'Sin obligaciones específicas adicionales']
+          ]
+        },
         lista: [
-          'Riesgo inaceptable (PROHIBIDOS): puntuación social (social scoring), manipulación subliminal, explotación de vulnerabilidades, categorización biométrica sensible, identificación biométrica remota en tiempo real en espacios públicos (salvo excepciones tasadas).',
-          'Alto riesgo: sistemas en infraestructuras críticas, educación, empleo/RRHH, acceso a servicios públicos esenciales, justicia y aplicación de la ley. Exigen evaluación de conformidad, gestión de riesgos, calidad de datos, trazabilidad y supervisión humana.',
-          'Riesgo limitado: obligaciones de transparencia (avisar al usuario de que interactúa con un chatbot o contenido generado/deepfake).',
-          'Riesgo mínimo o nulo: filtros de spam, videojuegos (sin obligaciones adicionales).',
-          'Autoridad española de supervisión: AESIA (Agencia Española de Supervisión de la Inteligencia Artificial), con sede en A Coruña.'
+          'Modelos de IA de uso general (GPAI / LLMs): obligaciones de documentación técnica, cumplimiento de derechos de autor y transparencia de datos de entrenamiento; los de riesgo sistémico tienen evaluaciones adversarias y notificación de incidentes.',
+          'Gobernanza: Oficina Europea de IA (Comisión Europea) y en España la AESIA (Agencia Española de Supervisión de la Inteligencia Artificial, sede en A Coruña).'
         ]
       }
     ],
     trampas: [
-      'En España la edad mínima de consentimiento digital es 14 años (art. 7 LOPDGDD), NO 16 ni 13.',
-      'Notificación de brechas a la AEPD: 72 horas (art. 33 RGPD), no 24 ni 48 horas.',
-      'La autoridad española de IA es la AESIA (no la AEPD ni INCIBE).'
+      'Las Administraciones Públicas NO pueden ampararse en el «interés legítimo» (art. 6.1.f RGPD) en el ejercicio de sus funciones públicas.',
+      'Consentimiento de menores en España = 14 años (art. 7 LOPDGDD); notificación de brecha a AEPD = 72 horas (art. 33 RGPD).',
+      'Plazo para responder a un ejercicio de derechos RGPD = 1 mes (ampliable 2 meses más).'
     ]
   },
   {
@@ -316,78 +355,72 @@ window.TAI_TEMARIO.I = [
     peso_inap: 'Muy alto (Ley 39/2015, RD 311/2022 ENS y RD 4/2010 ENI)',
     normas: [
       { nombre: 'Ley 39/2015 (LPACAP)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565' },
-      { nombre: 'RD 311/2022 (Esquema Nacional de Seguridad)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191' },
-      { nombre: 'RD 4/2010 (Esquema Nacional de Interoperabilidad)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331' }
+      { nombre: 'RD 311/2022 (ENS vigente)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191' },
+      { nombre: 'RD 4/2010 (ENI)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331' }
     ],
-    resumen: 'Núcleo de la Administración Electrónica y la ciberseguridad pública: derechos y obligados en la Ley 39/2015, el ENS vigente (RD 311/2022) y el ENI (RD 4/2010).',
+    resumen: 'Procedimiento administrativo electrónico, cómputo de plazos, notificaciones, Esquema Nacional de Seguridad (RD 311/2022) y Esquema Nacional de Interoperabilidad (RD 4/2010).',
     secciones: [
       {
-        h: '1. Relación electrónica y notificaciones (Ley 39/2015)',
-        p: 'La Ley 39/2015 consagra la tramitación electrónica como funcionamiento habitual de las AAPP.',
+        h: '1. Ley 39/2015: obligados, plazos, registro y notificaciones',
+        p: 'Puntos de la Ley 39/2015 que se preguntan año tras año en el TAI:',
         lista: [
-          'Obligados a relacionarse electrónicamente (art. 14.2): personas jurídicas, entidades sin personalidad jurídica, profesionales con colegiación obligatoria (en ejercicio de su actividad), representantes de obligados y empleados públicos (para trámites por su condición). Las personas físicas pueden elegir.',
-          'Registro electrónico (art. 31): disponible 24 horas todos los días del año. Presentación en día inhábil se entiende hecha a primera hora del primer día hábil siguiente.',
-          'Notificaciones electrónicas (art. 43): se practican mediante comparecencia en sede o en la DEHú. Se entienden RECHAZADAS cuando transcurren 10 días naturales desde su puesta a disposición sin acceder a su contenido.'
+          'Obligados a relacionarse electrónicamente (art. 14.2): personas jurídicas, entidades sin personalidad jurídica, profesionales con colegiación obligatoria (notarios, registradores, etc.), representantes de obligados y empleados públicos en trámites por su condición.',
+          'Cómputo de plazos (art. 30): cuando se señalen por días, se entienden HÁBILES (excluyendo sábados, domingos y festivos), salvo que se indique naturales. Plazos por horas: hábiles todas las de días hábiles, máx. 24 h.',
+          'Registro electrónico (art. 31): funciona 24×7. Si se presenta en día inhábil, se entiende realizado en la primera hora del primer día hábil siguiente.',
+          'Notificaciones electrónicas (art. 43): se practican por comparecencia en sede o DEHú. Se entienden RECHAZADAS a los 10 días NATURALES desde su puesta a disposición sin acceso.'
         ]
       },
       {
         h: '2. Esquema Nacional de Seguridad (RD 311/2022) e Interoperabilidad (RD 4/2010)',
-        p: 'El ENS (RD 311/2022, que deroga el RD 3/2010) establece la política de seguridad en la utilización de medios electrónicos en el sector público.',
+        p: 'El RD 311/2022 sustituye al derogado RD 3/2010 y adapta el ENS al entorno cloud, cadena de suministro y perfiles de cumplimiento específicos.',
         tabla: {
-          cols: ['Concepto ENS / ENI', 'Valores exactos'],
+          cols: ['Elemento ENS / ENI', 'Detalle exacto'],
           rows: [
-            ['5 Dimensiones de seguridad (ENS)', 'Confidencialidad (C), Integridad (I), Trazabilidad (T), Autenticidad (A) y Disponibilidad (D)'],
-            ['3 Categorías de seguridad (ENS)', 'BÁSICA, MEDIA y ALTA (según el nivel más alto alcanzado en cualquiera de las 5 dimensiones)'],
-            ['3 Grupos de medidas (Anexo II ENS)', 'Marco Organizativo (org), Marco Operacional (op) y Medidas de Protección (mp)'],
-            ['Auditoría ordinaria ENS', 'Cada 2 años (sistemas MEDIA y ALTA; en BÁSICA basta autoevaluación)'],
-            ['Notificación de incidentes ENS', 'Al CCN-CERT (Centro Criptológico Nacional)'],
-            ['Dimensiones ENI (RD 4/2010)', 'Organizativa, Semántica y Técnica + Normas Técnicas de Interoperabilidad (NTI)']
+            ['5 Dimensiones ENS', 'Confidencialidad (C), Integridad (I), Trazabilidad (T), Autenticidad (A) y Disponibilidad (D)'],
+            ['3 Categorías ENS', 'BÁSICA, MEDIA y ALTA (determinada por el nivel más alto de cualquiera de las 5 dimensiones: Bajo/Medio/Alto)'],
+            ['3 Bloques de medidas (Anexo II)', 'Marco Organizativo (org: política, normativa, procedimientos) · Marco Operacional (op: planificación, acceso, explotación, nube, continuidad, monitorización) · Medidas de Protección (mp: instalaciones, personal, equipos, comunicaciones, soportes, aplicaciones, información)'],
+            ['Auditoría y conformidad ENS', 'Auditoría ordinaria cada 2 años (sistemas MEDIA y ALTA → Certificación de Conformidad). En BÁSICA basta autoevaluación → Declaración de Conformidad'],
+            ['Incidentes ENS', 'Notificación al CCN-CERT (y soporte mediante guías CCN-STIC, herramienta INES y LUCIA)'],
+            ['ENI (RD 4/2010)', 'Dimensiones: Organizativa, Semántica y Técnica. Normas Técnicas de Interoperabilidad (NTI): documento electrónico, expediente, digitalización, política de firma, catálogo de estándares, reutilización, protocolo de intermediación']
           ]
         }
       }
     ],
     trampas: [
-      'El ENS vigente es el RD 311/2022 (el RD 3/2010 está derogado). El ENI sigue siendo el RD 4/2010.',
-      'Notificación electrónica rechazada = 10 días NATURALES (no hábiles).',
-      'En el ENS las categorías son BÁSICA, MEDIA y ALTA (no «baja»).'
+      'Los SÁBADOS son inhábiles en la Ley 39/2015 (art. 30.2).',
+      'Notificación rechazada = 10 días NATURALES (no hábiles).',
+      'ENS vigente = RD 311/2022 (RD 3/2010 derogado). Categorías = BÁSICA, MEDIA, ALTA (no «baja»).'
     ]
   },
   {
     b: 'I', t: 9,
     tit: 'Sedes, canales, puntos de acceso, identificación y autenticación',
-    peso_inap: 'Medio-Alto (RD 203/2021, PAGe, Cl@ve y servicios comunes AGE)',
+    peso_inap: 'Medio-Alto (RD 203/2021, Ley 40/2015 y servicios comunes AGE)',
     normas: [
-      { nombre: 'RD 203/2021, Reglamento actuación sector público medios electrónicos', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032' },
+      { nombre: 'RD 203/2021 (Reglamento medios electrónicos)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032' },
       { nombre: 'Ley 40/2015 (arts. 38–46)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566' }
     ],
-    resumen: 'Reglamento de desarrollo de las Leyes 39 y 40/2015 (RD 203/2021) y las infraestructuras compartidas de la Administración General del Estado.',
+    resumen: 'Desarrollo reglamentario del funcionamiento electrónico del sector público: sedes, portales, PAGe, Carpeta Ciudadana, Cl@ve y servicios comunes.',
     secciones: [
       {
-        h: '1. Sede electrónica, Portal de internet y PAGe',
-        p: 'El RD 203/2021 desarrolla los canales electrónicos, la identificación y el expediente electrónico.',
+        h: '1. Sedes, portales y sistemas de identificación/firma',
+        p: 'La Ley 40/2015 (arts. 38–46) y el RD 203/2021 regulan toda la arquitectura de canales públicos.',
         tabla: {
-          cols: ['Infraestructura / Concepto', 'Función principal'],
+          cols: ['Concepto / Plataforma', 'Base legal y función exacta'],
           rows: [
-            ['Sede electrónica (art. 38 Ley 40/2015)', 'Dirección electrónica titularidad de una AAPP que responde de la integridad, veracidad y actualización de la información y servicios. Usa certificado cualificado de sede'],
-            ['Portal de internet (art. 39 Ley 40/2015)', 'Punto de acceso electrónico que permite acceso a información publicada y, en su caso, a la sede'],
-            ['PAGe (administracion.gob.es)', 'Punto de Acceso General electrónico de la AGE; integra Carpeta Ciudadana, Registro Electrónico General y DEHú'],
-            ['Cl@ve', 'Plataforma común de identificación y firma: Cl@ve Móvil/PIN (uso esporádico), Cl@ve Permanente (usuario+contraseña+OTP) y Cl@ve Firma (certificado centralizado en la nube)'],
-            ['Servicios comunes AGE', 'Red SARA (red privada interadministrativa), SIR (interconexión de registros), DIR3 (directorio común de unidades), FACe (facturas electrónicas), @firma y VALIDe (validación de certificados/firmas)']
+            ['Sede electrónica', 'Art. 38 Ley 40/2015: dirección titularidad de una AAPP que garantiza integridad, veracidad y actualización. Se identifica con certificado cualificado de sede'],
+            ['Portal de internet', 'Art. 39 Ley 40/2015: punto de acceso electrónico titularidad de una AAPP que da acceso a información publicada y, en su caso, a la sede'],
+            ['PAGe (administracion.gob.es)', 'Punto de Acceso General electrónico de la AGE; incluye Carpeta Ciudadana, Registro Electrónico General (REG-AGE) y DEHú'],
+            ['Cl@ve', 'Identificación común AAPP: Cl@ve Móvil / PIN (código temporal), Cl@ve Permanente (usuario+contraseña+2FA) y Cl@ve Firma (certificado centralizado en la nube)'],
+            ['Actuación automatizada', 'Arts. 41–42 Ley 40/2015: sin intervención humana directa; se firma con Sello electrónico de órgano o Código Seguro de Verificación (CSV)'],
+            ['Infraestructuras comunes AGE', 'Red SARA (interconexión segura entre AAPP), SIR (interconexión de registros), DIR3 (directorio común de unidades y oficinas), FACe (facturas electrónicas), @firma/VALIDe, Apodera (REA), Carpeta Ciudadana, PID (Intermediación de Datos)']
           ]
         }
-      },
-      {
-        h: '2. Actuación administrativa automatizada y expediente electrónico',
-        p: 'La actuación administrativa automatizada (art. 41 Ley 40/2015) se realiza íntegramente por medios electrónicos sin intervención directa de un empleado público en cada acto.',
-        lista: [
-          'Sistemas de firma admitidos para actuación automatizada (art. 42 Ley 40/2015): Sello electrónico de Administración Pública / órgano, o Código Seguro de Verificación (CSV) que permita comprobar la integridad accediendo a la sede.',
-          'Expediente electrónico (art. 70 Ley 39/2015 y RD 203/2021): conjunto ordenado de documentos + índice electrónico firmado + metadatos obligatorios.'
-        ]
       }
     ],
     trampas: [
-      'La sede electrónica se regula en la Ley 40/2015 (art. 38), NO en la Ley 39/2015.',
-      'El reglamento de medios electrónicos vigente es el RD 203/2021 (derogó al antiguo RD 1671/2009).'
+      'Sede electrónica y Portal de internet se regulan en la Ley 40/2015 (arts. 38 y 39), NO en la Ley 39/2015.',
+      'El RD 203/2021 derogó al antiguo RD 1671/2009.'
     ]
   }
 ];

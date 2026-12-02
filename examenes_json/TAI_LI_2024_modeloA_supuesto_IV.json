@@ -12,7 +12,7 @@
         "65536"
       ],
       "c": 0,
-      "e": "Pregunta oficial #1 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #1 (TAI LI 2024 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
       "b": "IV",
       "t": 7
     },
@@ -25,7 +25,7 @@
         "checkdisk /dev/sda8"
       ],
       "c": 1,
-      "e": "Pregunta oficial #2 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #2 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «fsck -y /dev/sda8».",
       "b": "IV"
     },
     {
@@ -37,7 +37,7 @@
         "Disponer del puerto TCP/80, configurando el servidor web para que lleve a cabo una redirección automática de HTTP a HTTPS."
       ],
       "c": 3,
-      "e": "Pregunta oficial #3 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #3 (TAI LI 2024 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
       "b": "IV",
       "t": 8
     },
@@ -50,7 +50,7 @@
         "Disrupción."
       ],
       "c": 0,
-      "e": "Pregunta oficial #4 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #4 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «Tailgating o piggybacking.».",
       "b": "IV"
     },
     {
@@ -62,7 +62,7 @@
         "Un repetidor (repeater)."
       ],
       "c": 1,
-      "e": "Pregunta oficial #5 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #5 (TAI LI 2024 modelo A · Supuesto II). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.",
       "b": "IV",
       "t": 9
     },
@@ -75,7 +75,7 @@
         "FTP es un protocolo de usuario y DNS es un protocolo de soporte. 2024 - TAI-L – MODELO A Página 11 de 14"
       ],
       "c": 3,
-      "e": "Pregunta oficial #6 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #6 (TAI LI 2024 modelo A · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.",
       "b": "IV",
       "t": 4
     },
@@ -88,7 +88,7 @@
         "Asignar todos los hosts conectados a cualquier puerto del switch a la VLAN 1."
       ],
       "c": 0,
-      "e": "Pregunta oficial #7 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #7 (TAI LI 2024 modelo A · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.",
       "b": "IV",
       "t": 4
     },
@@ -101,7 +101,7 @@
         "A la trazabilidad, porque no podremos averiguar lo que ha pasado por mucho que nos esforcemos, la seguridad es así."
       ],
       "c": 0,
-      "e": "Pregunta oficial #8 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #8 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «A la disponibilidad porque no está accesible la base de datos y la integridad porque el fichero de la base de ».",
       "b": "IV"
     },
     {
@@ -113,7 +113,7 @@
         "A que el cable del dispositivo es coaxial y no Ethernet."
       ],
       "c": 1,
-      "e": "Pregunta oficial #9 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #9 (TAI LI 2024 modelo A · Supuesto II). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.",
       "b": "IV",
       "t": 4
     },
@@ -126,7 +126,7 @@
         "kexec -l"
       ],
       "c": 1,
-      "e": "Pregunta oficial #10 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #10 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «uname -r».",
       "b": "IV"
     },
     {
@@ -138,7 +138,7 @@
         "FTPS no contiene comandos estandarizados para manipular directorios o listar atributos, mientras que SFTP sí."
       ],
       "c": 1,
-      "e": "Pregunta oficial #11 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #11 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial verificada «SFTP usa autenticación con certificado (clave pública) mientras que FTPS usa autenticación con usuario y contr» (repasar Tema IV.8 en el Manual).",
       "b": "IV",
       "t": 8
     },
@@ -151,7 +151,7 @@
         "Es un ataque masivo a una organización ocurrido por un fallo que no se había advertido hasta ese momento y, por tanto, no se cuenta con la salvaguarda o parche para prevenirlo."
       ],
       "c": 2,
-      "e": "Pregunta oficial #12 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #12 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial verificada «Es un ataque selectivo de ciberespionaje o cibersabotaje llevado a cabo bajo el auspicio o la dirección de un » (repasar Tema IV.5 en el Manual).",
       "b": "IV",
       "t": 5
     },
@@ -164,7 +164,7 @@
         "UDP (por defecto) y TCP."
       ],
       "c": 0,
-      "e": "Pregunta oficial #13 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #13 (TAI LI 2024 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
       "b": "IV",
       "t": 3
     },
@@ -177,7 +177,7 @@
         "Formatear a fábrica todos los dispositivos móviles."
       ],
       "c": 0,
-      "e": "Pregunta oficial #14 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #14 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «Emparejar, en el sistema MDM (Mobile Device Management) de la organización, a cada usuario con su móvil.».",
       "b": "IV"
     },
     {
@@ -189,7 +189,7 @@
         "El hash es la firma del CCN de la página web donde se presenta la herramienta que estamos intentando descargar y es una medida para evitar que los hackers puedan manipular la página y subir otro fichero en vez del que se pretende descargar."
       ],
       "c": 1,
-      "e": "Pregunta oficial #16 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #16 (TAI LI 2024 modelo A · Supuesto II). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.",
       "b": "IV",
       "t": 5
     },
@@ -202,7 +202,7 @@
         "La CPU del ordenador es insuficiente y provoca estos problemas."
       ],
       "c": 1,
-      "e": "Pregunta oficial #17 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #17 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial verificada «La salida a Internet está empleando NAT.» (repasar Tema IV.7 en el Manual).",
       "b": "IV",
       "t": 7
     },
@@ -215,7 +215,7 @@
         "Con POP3, si los usuarios organizan sus correos electrónicos en un dispositivo mediante carpetas, ya no tendrán que hacerlo en el resto de dispositivos porque se replica la organización en carpetas."
       ],
       "c": 3,
-      "e": "Pregunta oficial #18 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #18 (TAI LI 2024 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
       "b": "IV",
       "t": 3
     },
@@ -228,7 +228,7 @@
         "sudo mysql -u root -p"
       ],
       "c": 2,
-      "e": "Pregunta oficial #19 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #19 (TAI LI 2024 modelo A · Supuesto II). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "IV"
     },
     {
@@ -240,7 +240,7 @@
         "Relaciones de confianza entre el Directorio Activo actual y el dominio de seguridad del grupo de usuarios Profesores."
       ],
       "c": 0,
-      "e": "Pregunta oficial #20 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta oficial #20 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial verificada «Una Unidad Organizativa (OU) para el grupo de usuarios Profesores.» (repasar Tema IV.1 en el Manual).",
       "b": "IV",
       "t": 1
     },
@@ -253,7 +253,7 @@
         "Editando el parámetro $helo_name en /etc/postfix/main.cf y reiniciando posteriormente el servidor Postfix."
       ],
       "c": 3,
-      "e": "Pregunta de reserva #1 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta de reserva #1 (TAI LI 2024 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
       "b": "IV",
       "t": 3,
       "reserva": true
@@ -267,7 +267,7 @@
         "Una contraseña de 192 bits usando el algoritmo GMCP-256."
       ],
       "c": 2,
-      "e": "Pregunta de reserva #2 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta de reserva #2 (TAI LI 2024 modelo A · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.",
       "b": "IV",
       "t": 4,
       "reserva": true
@@ -281,7 +281,7 @@
         "CREATE TABLE ProfesoresIngles (nombre, apellido); 2024 - TAI-L – MODELO A Página 13 de 14"
       ],
       "c": 0,
-      "e": "Pregunta de reserva #3 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta de reserva #3 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «CREATE TABLE ProfesoresIngles (id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, nombre VARCHAR(30), apellido1 VARCH».",
       "b": "IV",
       "reserva": true
     },
@@ -294,7 +294,7 @@
         "https://profesores.es nagios"
       ],
       "c": 0,
-      "e": "Pregunta de reserva #4 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta de reserva #4 (TAI LI 2024 modelo A · Supuesto II). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.",
       "b": "IV",
       "t": 1,
       "reserva": true
@@ -308,7 +308,7 @@
         "La versión mínima aceptable es la 1.1 y se recomienda usar la 1.3 2024 - TAI-L – MODELO A Página 14 de 14"
       ],
       "c": 2,
-      "e": "Pregunta de reserva #5 (TAI LI 2024 modelo A · Supuesto II).",
+      "e": "Pregunta de reserva #5 (TAI LI 2024 modelo A · Supuesto II). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.",
       "b": "IV",
       "t": 8,
       "reserva": true

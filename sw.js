@@ -1,4 +1,4 @@
-const CACHE = 'tai-sim-v2026-12-02-b';
+const CACHE = 'tai-sim-v2026-12-02-c';
 const ASSETS = [
   './',
   './index.html',

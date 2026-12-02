@@ -257,7 +257,7 @@ function draw(){
  $('#qbox').innerHTML=`<p class="small mut">Pregunta ${ex.i+1} de ${ex.qs.length}${q.parte?` · ${q.parte===1?'Primera parte':'Segunda parte'}`:''}${q.b&&q.t?` · Tema ${q.b}.${q.t}`:(q.b?` · Bloque ${q.b}`:'')}${q.src&&q.src!=='propia'?' · '+esc(q.src):''}</p><h3>${esc(q.q)}</h3>`+
   (q.leg_aviso?`<div class="warn">⚠ ${esc(q.leg_aviso)}</div>`:'')+
   q.o.map((o,k)=>`<button class="opt${a===k?' sel':''}${shown&&k===q.c?' ok':''}${shown&&a===k&&k!==q.c?' ko':''}" data-k="${k}" ${shown?'disabled':''}><span class="bub">${L[k].toLowerCase()}</span><span>${esc(o)}</span></button>`).join('')+
-  (shown?`<div class="exp"><b>${a===q.c?'Correcta.':'Incorrecta.'}</b> La respuesta es la ${L[q.c].toLowerCase()}). ${esc(q.e||'')}</div>`:'');
+  (shown?`<div class="exp"><b>${a===q.c?'Correcta.':'Incorrecta.'}</b> La respuesta es la ${L[q.c].toLowerCase()}). ${esc(q.e||'')}${q.b&&q.t?` <a href="temario.html#t-${esc(q.b)}-${esc(q.t)}" target="_blank" rel="noopener noreferrer" style="color:var(--red);font-weight:700">Ver Tema ${esc(q.b)}.${esc(q.t)} en el Manual →</a>`:''}</div>`:'');
  $('#nav').innerHTML=ex.qs.map((_,k)=>`<button class="${ex.ans[k]!==null?'a':''} ${k===ex.i?'cur':''} ${ex.flag[k]?'flag':''} ${ex.doubt[k]?'doubt':''}" data-n="${k}" aria-label="Pregunta ${k+1}">${k+1}</button>`).join('');
  $('#flag').textContent=ex.flag[ex.i]?'Quitar marca':'Marcar para revisar';
  $('#doubt').textContent=ex.doubt[ex.i]?'Quitar dudosa':'Dudosa (−1/3)';
@@ -314,7 +314,7 @@ function finish(){
   h+=`<div class="warn"><b>Estrategia en dudosas (−1/3):</b> arriesgaste en ${dIdx.length} preguntas dudosas (${dA} aciertos, ${dE} fallos) → balance neto de <b>${dNet>=0?'+':''}${dNet.toFixed(2)} puntos</b>. ${dNet>=0?'Tu criterio de descarte suma puntos.':'Te conviene dejar en blanco cuando no descartes al menos 2 opciones.'}</div>`;
  }
  h+=`<div class="ctl"><button class="btn" id="again">Volver al inicio</button></div><h2 style="margin-top:28px">Revisión</h2>`+
-  ex.qs.map((q,k)=>{const a=ex.ans[k];return `<div class="q" style="margin-bottom:12px"><p class="small mut">${k+1}${q.b&&q.t?' · Tema '+q.b+'.'+q.t:''} · ${a===null?'En blanco':a===q.c?'<span class="pass">Acierto</span>':'<span class="fail">Fallo</span>'}${ex.doubt[k]?' · (Dudosa)':''}</p><h3>${esc(q.q)}</h3>${q.o.map((o,j)=>`<div class="opt ${j===q.c?'ok':''} ${a===j&&j!==q.c?'ko':''}"><span class="bub">${L[j].toLowerCase()}</span><span>${esc(o)}</span></div>`).join('')}<div class="exp">${esc(q.e||'')}</div></div>`}).join('');
+  ex.qs.map((q,k)=>{const a=ex.ans[k];return `<div class="q" style="margin-bottom:12px"><p class="small mut">${k+1}${q.b&&q.t?' · Tema '+q.b+'.'+q.t:''} · ${a===null?'En blanco':a===q.c?'<span class="pass">Acierto</span>':'<span class="fail">Fallo</span>'}${ex.doubt[k]?' · (Dudosa)':''}</p><h3>${esc(q.q)}</h3>${q.o.map((o,j)=>`<div class="opt ${j===q.c?'ok':''} ${a===j&&j!==q.c?'ko':''}"><span class="bub">${L[j].toLowerCase()}</span><span>${esc(o)}</span></div>`).join('')}<div class="exp">${esc(q.e||'')}${q.b&&q.t?` <a href="temario.html#t-${esc(q.b)}-${esc(q.t)}" target="_blank" rel="noopener noreferrer" style="color:var(--red);font-weight:700">Ver Tema ${esc(q.b)}.${esc(q.t)} en el Manual →</a>`:''}</div></div>`}).join('');
  $('#resBox').innerHTML=h;$('#exam').classList.add('hide');$('#result').classList.remove('hide');scrollTo(0,0);
  $('#again').onclick=()=>{home();scrollTo(0,0)};
 }

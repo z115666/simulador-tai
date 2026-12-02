@@ -226,6 +226,12 @@ $('#btnPrintOne').onclick=()=>{const prev=showAll;showAll=false;render();setTime
 $('#btnPrintAll').onclick=()=>{const prev=showAll,prevB=activeBlq;showAll=true;activeBlq='ALL';render();setTimeout(()=>{window.print();showAll=prev;activeBlq=prevB;render()},120)};
 
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
+function openFromHash(){
+ const m=location.hash.match(/^#t-([IV]+)-(\d{1,2})$/);
+ if(m){const idx=ALL.findIndex(x=>x.b===m[1]&&String(x.t)===m[2]);if(idx>=0){curIdx=idx;showAll=false}}
+}
+window.addEventListener('hashchange',()=>{openFromHash();render();scrollTo(0,0)});
+openFromHash();
 render();
 }
 </script>

@@ -11,7 +11,7 @@
         "En el mismo grado, la línea posterior a las anteriores."
       ],
       "c": 2,
-      "e": "Pregunta oficial #1 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #1 (TAI LI 2025 modelo A). Clave: CE Título II (art. 57.1): línea anterior > grado más próximo > varón > mayor edad.",
       "b": "I",
       "t": 1
     },
@@ -24,7 +24,7 @@
         "La irretroactividad de disposiciones sancionadoras favorables o restrictivas de derechos colectivos."
       ],
       "c": 2,
-      "e": "Pregunta oficial #2 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #2 (TAI LI 2025 modelo A). Clave: CE art. 9.3: garantiza legalidad, jerarquía, publicidad, irretroactividad de sancionadoras no favorables, seguridad jurídica, responsabilidad e interdicción de la arbitrariedad.",
       "b": "I",
       "t": 1
     },
@@ -37,7 +37,7 @@
         "La Diputación Permanente solo puede ejercer sus funciones durante los períodos entre sesiones ordinarias, quedando suspendidas en caso de disolución de las Cámaras."
       ],
       "c": 2,
-      "e": "Pregunta oficial #3 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #3 (TAI LI 2025 modelo A). Clave: CE art. 78: mínimo 21 miembros en cada Cámara, proporcionales a grupos parlamentarios, presidida por el Presidente de la Cámara.",
       "b": "I",
       "t": 1
     },
@@ -50,7 +50,7 @@
         "Ejercer la potestad legislativa del Estado, nombrar al Defensor del Pueblo y elegir a los magistrados del Tribunal Supremo."
       ],
       "c": 0,
-      "e": "Pregunta oficial #4 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #4 (TAI LI 2025 modelo A). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.",
       "b": "I",
       "t": 1
     },
@@ -63,7 +63,7 @@
         "Limitar su gestión al despacho ordinario de los asuntos públicos."
       ],
       "c": 3,
-      "e": "Pregunta oficial #5 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #5 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Limitar su gestión al despacho ordinario de los asuntos públicos.» (repasar Tema I.2 en el Manual).",
       "b": "I",
       "t": 2
     },
@@ -76,7 +76,7 @@
         "Mayoría de dos tercios del Congreso de los Diputados."
       ],
       "c": 1,
-      "e": "Pregunta oficial #6 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #6 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Mayoría absoluta del Congreso de los Diputados.» (repasar Tema I.1 en el Manual).",
       "b": "I",
       "t": 1
     },
@@ -89,7 +89,7 @@
         "Erradicación de la pobreza."
       ],
       "c": 3,
-      "e": "Pregunta oficial #7 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #7 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Erradicación de la pobreza.» (repasar Tema I.4 en el Manual).",
       "b": "I",
       "t": 4
     },
@@ -102,7 +102,7 @@
         "Publicidad."
       ],
       "c": 1,
-      "e": "Pregunta oficial #8 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #8 (TAI LI 2025 modelo A). Clave: CE art. 78: mínimo 21 miembros en cada Cámara, proporcionales a grupos parlamentarios, presidida por el Presidente de la Cámara.",
       "b": "I",
       "t": 4
     },
@@ -115,7 +115,7 @@
         "Un representante de la Agencia Estatal de Administración Tributaria."
       ],
       "c": 0,
-      "e": "Pregunta oficial #9 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #9 (TAI LI 2025 modelo A). Clave: CE art. 54 y LO 3/1981: alto comisionado de las Cortes elegido por 5 años (3/5 Congreso y 3/5 Senado).",
       "b": "I",
       "t": 2
     },
@@ -128,7 +128,7 @@
         "Las Universidades incluirán y fomentarán en todos los ámbitos académicos la formación, docencia e investigación en igualdad de género y no discriminación de forma transversal."
       ],
       "c": 3,
-      "e": "Pregunta oficial #10 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #10 (TAI LI 2025 modelo A). Clave: LO 1/2004: protección integral, medidas laborales/funcionariales y Juzgados de Violencia sobre la Mujer.",
       "b": "I",
       "t": 5
     },
@@ -141,7 +141,7 @@
         "38 por ciento. 2025 - TAI-L (MODELO A) Página 1 de 14"
       ],
       "c": 1,
-      "e": "Pregunta oficial #11 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #11 (TAI LI 2025 modelo A). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).",
       "b": "I",
       "t": 5
     },
@@ -154,7 +154,7 @@
         "La imagen de la fotografía."
       ],
       "c": 3,
-      "e": "Pregunta oficial #12 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #12 (TAI LI 2025 modelo A). Clave: DNIe (RD 1553/2005): zona pública (CA intermedia), privada con PIN (autenticación y firma) y de seguridad (biometría/foto en PAD).",
       "b": "I",
       "t": 6
     },
@@ -167,7 +167,7 @@
         "Para personas físicas: al menos el nombre de la persona a la que se expida el certificado, o un seudónimo; si se usara un seudónimo, se indicará claramente."
       ],
       "c": 1,
-      "e": "Pregunta oficial #13 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #13 (TAI LI 2025 modelo A). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.",
       "b": "I",
       "t": 6
     },
@@ -180,7 +180,7 @@
         "Solo los certificados de sello electrónico de persona jurídica admiten pseudónimo."
       ],
       "c": 2,
-      "e": "Pregunta oficial #14 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #14 (TAI LI 2025 modelo A). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.",
       "b": "I",
       "t": 4
     },
@@ -193,7 +193,7 @@
         "A la supresión automática y obligatoria de los datos personales del fallecido."
       ],
       "c": 1,
-      "e": "Pregunta oficial #15 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #15 (TAI LI 2025 modelo A). Clave: RGPD (UE) 2016/679 y LO 3/2018: brechas en 72 h a AEPD (art. 33), menores 14 años (art. 7 LOPDGDD), derechos ARSULIPO (plazo 1 mes) y Título X derechos digitales.",
       "b": "I",
       "t": 7
     },
@@ -206,7 +206,7 @@
         "Se aplican en Internet solo si así lo establece un desarrollo reglamentario posterior."
       ],
       "c": 2,
-      "e": "Pregunta oficial #16 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #16 (TAI LI 2025 modelo A). Clave: RGPD (UE) 2016/679 y LO 3/2018: brechas en 72 h a AEPD (art. 33), menores 14 años (art. 7 LOPDGDD), derechos ARSULIPO (plazo 1 mes) y Título X derechos digitales.",
       "b": "I",
       "t": 7
     },
@@ -219,7 +219,7 @@
         "Norma Técnica de Interoperabilidad de Sistema de Referencia de documentos y repositorios de confianza."
       ],
       "c": 1,
-      "e": "Pregunta oficial #17 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #17 (TAI LI 2025 modelo A). Clave: ENI (RD 4/2010): dimensiones organizativa, semántica y técnica + Normas Técnicas de Interoperabilidad (NTI).",
       "b": "I",
       "t": 8
     },
@@ -232,7 +232,7 @@
         "Categoría de seguridad de un sistema."
       ],
       "c": 2,
-      "e": "Pregunta oficial #18 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #18 (TAI LI 2025 modelo A). Clave: ENS (RD 311/2022): 5 dimensiones (C, I, T, A, D), 3 categorías (BÁSICA, MEDIA, ALTA), auditoría cada 2 años, incidentes al CCN-CERT.",
       "b": "I",
       "t": 8
     },
@@ -245,7 +245,7 @@
         "Al responsable de la seguridad."
       ],
       "c": 0,
-      "e": "Pregunta oficial #19 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #19 (TAI LI 2025 modelo A). Clave: ENS (RD 311/2022): 5 dimensiones (C, I, T, A, D), 3 categorías (BÁSICA, MEDIA, ALTA), auditoría cada 2 años, incidentes al CCN-CERT.",
       "b": "I",
       "t": 8
     },
@@ -258,7 +258,7 @@
         "Consulta de títulos no universitarios por documentación. 2025 - TAI-L (MODELO A) Página 2 de 14"
       ],
       "c": 2,
-      "e": "Pregunta oficial #21 (TAI LI 2025 modelo A)."
+      "e": "Pregunta oficial #21 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Consulta de datos de patrimonio.»."
     },
     {
       "q": "Según el artículo 2 del Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos, el principio de personalización y proactividad se entiende como la capacidad de las Administraciones Públicas para:",
@@ -269,7 +269,7 @@
         "Verificar la identidad del usuario mediante múltiples factores de autenticación personalizados en función del riesgo del trámite."
       ],
       "c": 0,
-      "e": "Pregunta oficial #22 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #22 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Proporcionar servicios precumplimentados y anticiparse a las posibles necesidades del usuario final, partiendo» (repasar Tema I.9 en el Manual).",
       "b": "I",
       "t": 9
     },
@@ -282,7 +282,7 @@
         "Caché L4."
       ],
       "c": 0,
-      "e": "Pregunta oficial #23 (TAI LI 2025 modelo A)."
+      "e": "Pregunta oficial #23 (TAI LI 2025 modelo A). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe."
     },
     {
       "q": "En relación con los componentes de un ordenador, ¿cuál es la función principal del bus del sistema?",
@@ -293,7 +293,7 @@
         "Transferir datos, direcciones y señales de control entre la CPU, la memoria y los periféricos."
       ],
       "c": 3,
-      "e": "Pregunta oficial #24 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #24 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Transferir datos, direcciones y señales de control entre la CPU, la memoria y los periféricos.» (repasar Tema II.1 en el Manual).",
       "b": "II",
       "t": 1
     },
@@ -306,7 +306,7 @@
         "Requiere cabezales de lectura mecánicos para acceder a los datos almacenados."
       ],
       "c": 2,
-      "e": "Pregunta oficial #25 (TAI LI 2025 modelo A)."
+      "e": "Pregunta oficial #25 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Es un dispositivo para almacenar datos en memoria no volátil sin partes móviles.»."
     },
     {
       "q": "¿Cuál es el ancho de banda máximo de la especificación HDMI 2.1?",
@@ -317,7 +317,7 @@
         "48 Gbps."
       ],
       "c": 3,
-      "e": "Pregunta oficial #26 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #26 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «48 Gbps.» (repasar Tema II.1 en el Manual).",
       "b": "II",
       "t": 1
     },
@@ -330,7 +330,7 @@
         "Tres fallos de dispositivo."
       ],
       "c": 1,
-      "e": "Pregunta oficial #27 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #27 (TAI LI 2025 modelo A). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.",
       "b": "IV",
       "t": 2
     },
@@ -343,7 +343,7 @@
         "Un estándar de conexión física para impresoras mediante cable USB."
       ],
       "c": 0,
-      "e": "Pregunta oficial #28 (TAI LI 2025 modelo A)."
+      "e": "Pregunta oficial #28 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Una colección de estándares abiertos que define un protocolo de impresión en red de alto nivel.»."
     },
     {
       "q": "En el formato de ficheros CSV, descrito en RFC 4180, ¿qué regla es correcta?",
@@ -354,7 +354,7 @@
         "El tipo MIME registrado para CSV es “application/csv”."
       ],
       "c": 1,
-      "e": "Pregunta oficial #29 (TAI LI 2025 modelo A)."
+      "e": "Pregunta oficial #29 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Cada registro va en una línea separada por CRLF; y los campos que contengan caracteres coma, comillas o saltos»."
     },
     {
       "q": "Según la definición estándar de JSON, RFC 8259, un valor JSON debe pertenecer a uno de estos tipos o literales. ¿Cuál es el conjunto correcto?",
@@ -365,7 +365,7 @@
         "object, array, number, string, boolean y NaN."
       ],
       "c": 2,
-      "e": "Pregunta oficial #30 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #30 (TAI LI 2025 modelo A). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7
     },
@@ -378,7 +378,7 @@
         "Microkernel L4."
       ],
       "c": 2,
-      "e": "Pregunta oficial #31 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #31 (TAI LI 2025 modelo A). Clave: SO: Round Robin usa quantum; deadlock exige 4 condiciones de Coffman; Linux permisos r=4, w=2, x=1; Android usa kernel Linux.",
       "b": "II",
       "t": 3
     },
@@ -391,7 +391,7 @@
         "Hypervisioning."
       ],
       "c": 0,
-      "e": "Pregunta oficial #32 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #32 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Sandboxing.» (repasar Tema II.3 en el Manual).",
       "b": "II",
       "t": 3
     },
@@ -404,7 +404,7 @@
         "Neo4j."
       ],
       "c": 3,
-      "e": "Pregunta oficial #33 (TAI LI 2025 modelo A)."
+      "e": "Pregunta oficial #33 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Neo4j.»."
     },
     {
       "q": "En el contexto de las bases de datos orientadas a objetos, ¿cuál de los siguientes NO es considerado un constructor de tipo de colección?",
@@ -415,7 +415,7 @@
         "Lista."
       ],
       "c": 0,
-      "e": "Pregunta oficial #34 (TAI LI 2025 modelo A)."
+      "e": "Pregunta oficial #34 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Columna.»."
     },
     {
       "q": "En el contexto de las bases de datos orientadas a objetos, y en relación con el identificador de objeto único (OID), ¿cuál de las siguientes opciones es correcta?",
@@ -426,7 +426,7 @@
         "Está almacenado en el programa de aplicación que declara el objeto."
       ],
       "c": 2,
-      "e": "Pregunta oficial #35 (TAI LI 2025 modelo A)."
+      "e": "Pregunta oficial #35 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Está generado por el sistema.»."
     },
     {
       "q": "Indique cuál de las siguientes opciones se corresponde con tipos de bases de datos NoSQL:",
@@ -437,7 +437,7 @@
         "Grafos y metodológicas. 2025 - TAI-L (MODELO A) Página 3 de 14"
       ],
       "c": 2,
-      "e": "Pregunta oficial #36 (TAI LI 2025 modelo A)."
+      "e": "Pregunta oficial #36 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Documentales y clave-valor.»."
     },
     {
       "q": "En el modelo de datos dimensional de Kimball, una dimensión outrigger es:",
@@ -448,7 +448,7 @@
         "Una tabla de hechos enlazada en una tabla de dimensión."
       ],
       "c": 1,
-      "e": "Pregunta oficial #37 (TAI LI 2025 modelo A)."
+      "e": "Pregunta oficial #37 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Una tabla de dimensión enlazada en otra tabla de dimensión.»."
     },
     {
       "q": "En una entidad de base de datos con 4 columnas y 7 filas:",
@@ -459,7 +459,7 @@
         "El dominio es 4 y la cardinalidad 7."
       ],
       "c": 0,
-      "e": "Pregunta oficial #38 (TAI LI 2025 modelo A)."
+      "e": "Pregunta oficial #38 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «El grado es 4 y la cardinalidad 7.»."
     },
     {
       "q": "Un atributo representado con una elipse discontinua en un diagrama entidad-relación significa que es un atributo:",
@@ -470,7 +470,7 @@
         "Derivado."
       ],
       "c": 3,
-      "e": "Pregunta oficial #39 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #39 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Derivado.» (repasar Tema III.1 en el Manual).",
       "b": "III",
       "t": 1
     },
@@ -483,7 +483,7 @@
         "9"
       ],
       "c": 0,
-      "e": "Pregunta oficial #40 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #40 (TAI LI 2025 modelo A). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7
     },
@@ -496,7 +496,7 @@
         "La raíz es un nodo negro."
       ],
       "c": 3,
-      "e": "Pregunta oficial #41 (TAI LI 2025 modelo A)."
+      "e": "Pregunta oficial #41 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «La raíz es un nodo negro.»."
     },
     {
       "q": "¿A qué tipo de comandos SQL pertenece la instrucción DENY en Transact-SQL?",
@@ -507,7 +507,7 @@
         "TCL."
       ],
       "c": 0,
-      "e": "Pregunta oficial #42 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #42 (TAI LI 2025 modelo A). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "III",
       "t": 3
     },
@@ -520,7 +520,7 @@
         "RETURNBACK"
       ],
       "c": 2,
-      "e": "Pregunta oficial #43 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #43 (TAI LI 2025 modelo A). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "III",
       "t": 3
     },
@@ -533,7 +533,7 @@
         "CREATE TRIGGER Validar_cambio BEFORE UPDATE ON Departamento"
       ],
       "c": 3,
-      "e": "Pregunta oficial #44 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #44 (TAI LI 2025 modelo A). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "III",
       "t": 3
     },
@@ -546,7 +546,7 @@
         "Factory Method."
       ],
       "c": 1,
-      "e": "Pregunta oficial #45 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #45 (TAI LI 2025 modelo A). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).",
       "b": "III",
       "t": 4
     },
@@ -559,7 +559,7 @@
         "Agregación (Aggregating)."
       ],
       "c": 2,
-      "e": "Pregunta oficial #46 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #46 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Sobrescritura (Overriding).» (repasar Tema III.4 en el Manual).",
       "b": "III",
       "t": 4
     },
@@ -572,7 +572,7 @@
         "El SDK (Software Development Kit)."
       ],
       "c": 2,
-      "e": "Pregunta oficial #47 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #47 (TAI LI 2025 modelo A). Clave: Plataformas: Jakarta EE (JVM, JPA, JAX-RS, WAR/EAR) y .NET (CLR, C#, ASP.NET Core, Entity Framework).",
       "b": "III",
       "t": 5
     },
@@ -585,7 +585,7 @@
         "NuGet."
       ],
       "c": 2,
-      "e": "Pregunta oficial #48 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #48 (TAI LI 2025 modelo A). Clave: Plataformas: Jakarta EE (JVM, JPA, JAX-RS, WAR/EAR) y .NET (CLR, C#, ASP.NET Core, Entity Framework).",
       "b": "III",
       "t": 5
     },
@@ -598,7 +598,7 @@
         "Solo se cargan en memoria si son necesarios. Si no se usan, no se cargan."
       ],
       "c": 3,
-      "e": "Pregunta oficial #49 (TAI LI 2025 modelo A)."
+      "e": "Pregunta oficial #49 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Solo se cargan en memoria si son necesarios. Si no se usan, no se cargan.»."
     },
     {
       "q": "¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?",
@@ -609,7 +609,7 @@
         "Ser un protocolo de comunicación bidireccional con “handshake” y “framing” sobre TCP para tiempo real."
       ],
       "c": 0,
-      "e": "Pregunta oficial #50 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #50 (TAI LI 2025 modelo A). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
       "t": 6
     },
@@ -622,7 +622,7 @@
         "CONNECT 2025 - TAI-L (MODELO A) Página 4 de 14"
       ],
       "c": 2,
-      "e": "Pregunta oficial #51 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #51 (TAI LI 2025 modelo A). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.",
       "b": "IV",
       "t": 8
     },
@@ -635,7 +635,7 @@
         "Al inicio del elemento <body>, antes de cualquier contenido visible."
       ],
       "c": 0,
-      "e": "Pregunta oficial #52 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #52 (TAI LI 2025 modelo A). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7
     },
@@ -648,7 +648,7 @@
         "Solo uno: el elemento raíz, cuyas etiquetas de apertura y cierre no se encuentran dentro del contenido de ningún otro elemento."
       ],
       "c": 3,
-      "e": "Pregunta oficial #53 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #53 (TAI LI 2025 modelo A). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7
     },
@@ -661,7 +661,7 @@
         "La cumplimentación de procesos de identificación, autenticación, firma y pago no están incluidos, por gestionarse generalmente a través de sistemas de terceros."
       ],
       "c": 1,
-      "e": "Pregunta oficial #54 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #54 (TAI LI 2025 modelo A). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.",
       "b": "III",
       "t": 8
     },
@@ -674,7 +674,7 @@
         "Tarjeta de identificación + Reconocimiento facial."
       ],
       "c": 1,
-      "e": "Pregunta oficial #55 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #55 (TAI LI 2025 modelo A). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.",
       "b": "IV",
       "t": 5
     },
@@ -687,7 +687,7 @@
         "OneTrust."
       ],
       "c": 3,
-      "e": "Pregunta oficial #56 (TAI LI 2025 modelo A)."
+      "e": "Pregunta oficial #56 (TAI LI 2025 modelo A). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación."
     },
     {
       "q": "En el contexto de una plataforma de desarrollo colaborativo, ¿qué describe mejor una “pull request”?",
@@ -698,7 +698,7 @@
         "Un mecanismo para que un desarrollador solicite retirar (“pull”) la versión de código actualmente en producción y volver a la versión anterior estable."
       ],
       "c": 1,
-      "e": "Pregunta oficial #57 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #57 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Una propuesta para fusionar un conjunto de cambios de una rama en otra.» (repasar Tema III.9 en el Manual).",
       "b": "III",
       "t": 9
     },
@@ -711,7 +711,7 @@
         "Las pruebas circunstanciales examinan las interfaces entre grupos de componentes o subsistemas para asegurar que son llamados en las circunstancias adecuadas y que los datos o mensajes que se transmiten son los requeridos."
       ],
       "c": 0,
-      "e": "Pregunta oficial #58 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #58 (TAI LI 2025 modelo A). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
       "t": 6
     },
@@ -724,7 +724,7 @@
         "tail -u"
       ],
       "c": 0,
-      "e": "Pregunta oficial #59 (TAI LI 2025 modelo A)."
+      "e": "Pregunta oficial #59 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «tail -r»."
     },
     {
       "q": "Una tarea en el Crontab de Linux con la especificación de tiempo 0 5 8 11 * se ejecutará:",
@@ -735,7 +735,7 @@
         "A las 00:05 del día 8 de noviembre."
       ],
       "c": 1,
-      "e": "Pregunta oficial #61 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #61 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «A las 05:00 del día 8 de noviembre.» (repasar Tema IV.1 en el Manual).",
       "b": "IV",
       "t": 1
     },
@@ -748,7 +748,7 @@
         "Limitar la ejecución a una única máquina virtual por host. 2025 - TAI-L (MODELO A) Página 5 de 14"
       ],
       "c": 1,
-      "e": "Pregunta oficial #62 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #62 (TAI LI 2025 modelo A). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.",
       "b": "IV",
       "t": 2
     },
@@ -761,7 +761,7 @@
         "Un snapshot es una captura del estado completo de un sistema o conjunto de datos en un momento específico, mientras que un backup consiste en crear una réplica exacta de los datos originales con el propósito de restaurarlos en caso de pérdida, daño o error."
       ],
       "c": 3,
-      "e": "Pregunta oficial #63 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #63 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Un snapshot es una captura del estado completo de un sistema o conjunto de datos en un momento específico, mie» (repasar Tema IV.2 en el Manual).",
       "b": "IV",
       "t": 2
     },
@@ -774,7 +774,7 @@
         "docker play"
       ],
       "c": 0,
-      "e": "Pregunta oficial #64 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #64 (TAI LI 2025 modelo A). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
       "b": "IV",
       "t": 3
     },
@@ -787,7 +787,7 @@
         "kube-controller-manager"
       ],
       "c": 2,
-      "e": "Pregunta oficial #65 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #65 (TAI LI 2025 modelo A). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
       "b": "IV",
       "t": 3
     },
@@ -800,7 +800,7 @@
         "Account Lockout Controller (ALC)."
       ],
       "c": 0,
-      "e": "Pregunta oficial #66 (TAI LI 2025 modelo A)."
+      "e": "Pregunta oficial #66 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Password Settings Object (PSO).»."
     },
     {
       "q": "Dentro de la administración de seguridad en switches, ¿en qué consiste una dirección MAC de tipo \"sticky\"?",
@@ -811,7 +811,7 @@
         "Es una dirección que permite al puerto del switch entrar en modo \"forwarding\" ignorando el protocolo Spanning Tree."
       ],
       "c": 0,
-      "e": "Pregunta oficial #67 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #67 (TAI LI 2025 modelo A). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.",
       "b": "IV",
       "t": 10
     },
@@ -824,7 +824,7 @@
         "SCAP."
       ],
       "c": 0,
-      "e": "Pregunta oficial #68 (TAI LI 2025 modelo A)."
+      "e": "Pregunta oficial #68 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «NVD.»."
     },
     {
       "q": "De acuerdo con las recomendaciones del CCN-CERT, un requisito para una contraseña robusta es:",
@@ -835,7 +835,7 @@
         "Apuntar la contraseña en un papel guardado en un bolso o cartera personal."
       ],
       "c": 2,
-      "e": "Pregunta oficial #69 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #69 (TAI LI 2025 modelo A). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.",
       "b": "IV",
       "t": 5
     },
@@ -848,7 +848,7 @@
         "IDA (Intermediate Distribution Area)."
       ],
       "c": 1,
-      "e": "Pregunta oficial #70 (TAI LI 2025 modelo A)."
+      "e": "Pregunta oficial #70 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «EDA (Equipment Distribution Area).»."
     },
     {
       "q": "Dentro del modelo de referencia OSI, ¿qué capa tiene como función principal la negociación de la sintaxis de transferencia y la aplicación de transformaciones de datos tales como el cifrado y la compresión?",
@@ -859,7 +859,7 @@
         "Capa de transporte."
       ],
       "c": 1,
-      "e": "Pregunta oficial #71 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #71 (TAI LI 2025 modelo A). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.",
       "b": "IV",
       "t": 7
     },
@@ -872,7 +872,7 @@
         "Los datos se almacenan en los nodos intermedios antes de ser reenviados."
       ],
       "c": 2,
-      "e": "Pregunta oficial #72 (TAI LI 2025 modelo A)."
+      "e": "Pregunta oficial #72 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Se establece un camino físico o lógico dedicado y exclusivo entre los nodos durante la comunicación.»."
     },
     {
       "q": "Dada la red 10.0.0.0/8, se necesitan crear 600 subredes. ¿Cuál es la máscara de subred mínima que satisface este requisito?",
@@ -883,7 +883,7 @@
         "/19"
       ],
       "c": 1,
-      "e": "Pregunta oficial #73 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #73 (TAI LI 2025 modelo A). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
       "b": "IV",
       "t": 7
     },
@@ -896,7 +896,7 @@
         "Identificar el tipo de cabecera de extensión que sigue a la cabecera fija."
       ],
       "c": 1,
-      "e": "Pregunta oficial #74 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #74 (TAI LI 2025 modelo A). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
       "b": "IV",
       "t": 7
     },
@@ -909,7 +909,7 @@
         "Permite completar el handshake en un solo viaje de ida y vuelta (1-RTT), reduciendo la latencia."
       ],
       "c": 3,
-      "e": "Pregunta oficial #75 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #75 (TAI LI 2025 modelo A). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.",
       "b": "IV",
       "t": 7
     },
@@ -922,7 +922,7 @@
         "Códigos 5xx 2025 - TAI-L (MODELO A) Página 6 de 14"
       ],
       "c": 2,
-      "e": "Pregunta oficial #76 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #76 (TAI LI 2025 modelo A). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.",
       "b": "IV",
       "t": 8
     },
@@ -935,7 +935,7 @@
         "En el uso de técnicas de ingeniería social telefónica con las que se suplanta la identidad de una empresa, organización o persona de confianza, con el fin de obtener información personal y sensible."
       ],
       "c": 0,
-      "e": "Pregunta oficial #77 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #77 (TAI LI 2025 modelo A). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.",
       "b": "IV",
       "t": 4
     },
@@ -948,7 +948,7 @@
         "La asignación de direcciones IP públicas directamente a los terminales de los usuarios internos."
       ],
       "c": 1,
-      "e": "Pregunta oficial #78 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #78 (TAI LI 2025 modelo A). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.",
       "b": "IV",
       "t": 9
     },
@@ -961,7 +961,7 @@
         "Cifrar el tráfico para que no sea interceptado."
       ],
       "c": 1,
-      "e": "Pregunta oficial #79 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #79 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Absorber la energía de la señal al final de la transmisión y evitar interferencias causadas por la reflexión d» (repasar Tema IV.10 en el Manual).",
       "b": "IV",
       "t": 10
     },
@@ -974,7 +974,7 @@
         "TPID (Tag Protocol Identifier)."
       ],
       "c": 2,
-      "e": "Pregunta oficial #80 (TAI LI 2025 modelo A).",
+      "e": "Pregunta oficial #80 (TAI LI 2025 modelo A). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.",
       "b": "IV",
       "t": 4
     },
@@ -987,7 +987,7 @@
         "Actúa en dos dimensiones fundamentales: infraestructuras y tecnología, y servicios públicos."
       ],
       "c": 1,
-      "e": "Pregunta de reserva #1 (TAI LI 2025 modelo A).",
+      "e": "Pregunta de reserva #1 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Una de las prioridades de la Estrategia de Tecnologías Cuánticas de España es demostrar el impacto de la sensó».",
       "reserva": true
     },
     {
@@ -999,7 +999,7 @@
         "256 bits."
       ],
       "c": 2,
-      "e": "Pregunta de reserva #2 (TAI LI 2025 modelo A).",
+      "e": "Pregunta de reserva #2 (TAI LI 2025 modelo A). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.",
       "b": "IV",
       "t": 5,
       "reserva": true
@@ -1013,7 +1013,7 @@
         "La victimización secundaria, entendida como el incumplimiento por parte de las Administraciones públicas de las obligaciones de atención previstas en esta ley que den lugar a un nuevo daño psicológico para la víctima."
       ],
       "c": 0,
-      "e": "Pregunta de reserva #3 (TAI LI 2025 modelo A).",
+      "e": "Pregunta de reserva #3 (TAI LI 2025 modelo A). Clave: Ley 4/2023: igualdad real y efectiva de personas trans y garantía de los derechos LGTBI.",
       "b": "I",
       "t": 5,
       "reserva": true
@@ -1027,7 +1027,7 @@
         "Quicksort."
       ],
       "c": 2,
-      "e": "Pregunta de reserva #4 (TAI LI 2025 modelo A).",
+      "e": "Pregunta de reserva #4 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Radix.» (repasar Tema II.2 en el Manual).",
       "b": "II",
       "t": 2,
       "reserva": true
@@ -1041,7 +1041,7 @@
         "40 canales. 2025 - TAI-L (MODELO A) Página 7 de 14"
       ],
       "c": 3,
-      "e": "Pregunta de reserva #5 (TAI LI 2025 modelo A).",
+      "e": "Pregunta de reserva #5 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «40 canales. 2025 - TAI-L (MODELO A) Página 7 de 14» (repasar Tema IV.6 en el Manual).",
       "b": "IV",
       "t": 6,
       "reserva": true

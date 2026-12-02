@@ -92,6 +92,19 @@ window.TAI_TEMARIO.III = [
           'Propiedades ACID: Atomicidad (todo o nada), Consistencia (estado válido), Aislamiento (transacciones concurrentes no interfieren), Durabilidad (cambios confirmados persisten tras fallos).',
           'Procedimiento almacenado (invocado explícitamente con CALL/EXEC) vs. Disparador/Trigger (se ejecuta AUTOMÁTICAMENTE ante un evento INSERT, UPDATE o DELETE, BEFORE o AFTER).'
         ]
+      },
+      {
+        h: '3. Ejemplos resueltos de SQL típicos de examen INAP',
+        p: 'Patrones exactos que caen en la 1.ª parte y en supuestos de Desarrollo:',
+        tabla: {
+          cols: ['Consulta ejemplo', 'Qué hace / Regla clave'],
+          rows: [
+            ['SELECT dept, COUNT(*) FROM emp WHERE activo=1 GROUP BY dept HAVING COUNT(*) > 5 ORDER BY 2 DESC;', 'Filtra filas activas (WHERE), agrupa por dept, filtra grupos >5 (HAVING) y ordena descendente'],
+            ['SELECT a.id FROM A a LEFT JOIN B b ON a.id=b.a_id WHERE b.a_id IS NULL;', 'Anti-join: devuelve filas de A que NO tienen coincidencia en B'],
+            ['SELECT COALESCE(tel, \'Sin teléfono\') FROM clientes;', 'COALESCE devuelve el primer valor NO NULL de la lista (estándar ANSI SQL)'],
+            ['Nivel aislamiento Serializable vs. Read Committed', 'Read Uncommitted permite lecturas sucias; Read Committed las evita; Repeatable Read evita lecturas no repetibles; Serializable evita también lecturas fantasma']
+          ]
+        }
       }
     ],
     trampas: [

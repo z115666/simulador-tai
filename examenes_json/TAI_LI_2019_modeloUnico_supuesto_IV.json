@@ -12,7 +12,7 @@
         "23"
       ],
       "c": 2,
-      "e": "Pregunta oficial #1 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta oficial #1 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial verificada «25» (repasar Tema IV.7 en el Manual).",
       "b": "IV",
       "t": 7
     },
@@ -25,7 +25,7 @@
         "Clase D."
       ],
       "c": 0,
-      "e": "Pregunta oficial #2 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta oficial #2 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «Clase A.».",
       "b": "IV"
     },
     {
@@ -37,7 +37,7 @@
         "256"
       ],
       "c": 1,
-      "e": "Pregunta oficial #3 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta oficial #3 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «2046».",
       "b": "IV"
     },
     {
@@ -49,7 +49,7 @@
         "10.0.0.1 - 10.0.7.254"
       ],
       "c": 3,
-      "e": "Pregunta oficial #4 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta oficial #4 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «10.0.0.1 - 10.0.7.254».",
       "b": "IV"
     },
     {
@@ -61,7 +61,7 @@
         "mv /etc/redhat-release"
       ],
       "c": 2,
-      "e": "Pregunta oficial #5 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta oficial #5 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «cat /etc/redhat-release».",
       "b": "IV"
     },
     {
@@ -73,7 +73,7 @@
         "route add -static -net 10.0.5.0/24 -gateway 10.0.5.150"
       ],
       "c": 0,
-      "e": "Pregunta oficial #6 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta oficial #6 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial verificada «route -p add -net 10.0.5.0/24 -gateway 10.0.5.150» (repasar Tema IV.7 en el Manual).",
       "b": "IV",
       "t": 7
     },
@@ -86,7 +86,7 @@
         "/etc/groups"
       ],
       "c": 2,
-      "e": "Pregunta oficial #7 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta oficial #7 (TAI LI 2019 · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.",
       "b": "IV"
     },
     {
@@ -98,7 +98,7 @@
         "SELECT * FROM V$VERSIONTABLE"
       ],
       "c": 0,
-      "e": "Pregunta oficial #8 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta oficial #8 (TAI LI 2019 · Supuesto II). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "IV"
     },
     {
@@ -110,7 +110,7 @@
         "tar -cjf /home/opositor/temas/ TEMAS.tar.gz"
       ],
       "c": 0,
-      "e": "Pregunta oficial #9 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta oficial #9 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial verificada «tar -czf TEMAS.tar.gz /home/opositor/temas/» (repasar Tema IV.2 en el Manual).",
       "b": "IV",
       "t": 2
     },
@@ -123,7 +123,7 @@
         "net localgroup administradores 2019 – TAI - LI Página 12 de 14"
       ],
       "c": 3,
-      "e": "Pregunta oficial #10 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta oficial #10 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «net localgroup administradores 2019 – TAI - LI Página 12 de 14».",
       "b": "IV"
     },
     {
@@ -135,7 +135,7 @@
         "net accounts"
       ],
       "c": 3,
-      "e": "Pregunta oficial #11 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta oficial #11 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «net accounts».",
       "b": "IV"
     },
     {
@@ -147,7 +147,7 @@
         "30 TB"
       ],
       "c": 1,
-      "e": "Pregunta oficial #12 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta oficial #12 (TAI LI 2019 · Supuesto II). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.",
       "b": "IV",
       "t": 2
     },
@@ -160,7 +160,7 @@
         "docker start run SW2008"
       ],
       "c": 0,
-      "e": "Pregunta oficial #13 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta oficial #13 (TAI LI 2019 · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
       "b": "IV",
       "t": 3
     },
@@ -173,7 +173,7 @@
         "docker list-container -all"
       ],
       "c": 1,
-      "e": "Pregunta oficial #14 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta oficial #14 (TAI LI 2019 · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
       "b": "IV",
       "t": 3
     },
@@ -186,7 +186,7 @@
         "Si, mediante PoE IEEE 802.3dt"
       ],
       "c": 2,
-      "e": "Pregunta oficial #15 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta oficial #15 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «Si, mediante PoE IEEE 802.3bt».",
       "b": "IV"
     },
     {
@@ -198,7 +198,7 @@
         "Categoría 8."
       ],
       "c": 3,
-      "e": "Pregunta oficial #16 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta oficial #16 (TAI LI 2019 · Supuesto II). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.",
       "b": "IV",
       "t": 10
     },
@@ -211,7 +211,7 @@
         "netsh advfirewall set allprofiles on"
       ],
       "c": 1,
-      "e": "Pregunta oficial #17 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta oficial #17 (TAI LI 2019 · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.",
       "b": "IV",
       "t": 9
     },
@@ -224,7 +224,7 @@
         "HIPS"
       ],
       "c": 2,
-      "e": "Pregunta oficial #18 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta oficial #18 (TAI LI 2019 · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.",
       "b": "IV",
       "t": 9
     },
@@ -237,7 +237,7 @@
         "425"
       ],
       "c": 1,
-      "e": "Pregunta oficial #19 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta oficial #19 (TAI LI 2019 · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
       "b": "IV",
       "t": 3
     },
@@ -250,7 +250,7 @@
         "ifconfig /cleardns"
       ],
       "c": 1,
-      "e": "Pregunta oficial #20 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta oficial #20 (TAI LI 2019 · Supuesto II). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.",
       "b": "IV",
       "t": 4
     },
@@ -263,7 +263,7 @@
         "netsh advfirewall firewall new rule name= \"Inventariado\" dir=in action=allow protocol=TCP localport=4433"
       ],
       "c": 2,
-      "e": "Pregunta de reserva #1 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta de reserva #1 (TAI LI 2019 · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
       "b": "IV",
       "t": 9,
       "reserva": true
@@ -277,7 +277,7 @@
         "nc -v 10.0.4.22:422 2019 – TAI - LI Página 13 de 14"
       ],
       "c": 1,
-      "e": "Pregunta de reserva #2 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta de reserva #2 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «nc -v 10.0.4.22 422».",
       "b": "IV",
       "reserva": true
     },
@@ -290,7 +290,7 @@
         "La clave de sesión."
       ],
       "c": 1,
-      "e": "Pregunta de reserva #3 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta de reserva #3 (TAI LI 2019 · Supuesto II). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.",
       "b": "IV",
       "reserva": true
     },
@@ -303,7 +303,7 @@
         "Es indiferente."
       ],
       "c": 2,
-      "e": "Pregunta de reserva #4 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta de reserva #4 (TAI LI 2019 · Supuesto II). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.",
       "b": "IV",
       "t": 2,
       "reserva": true
@@ -317,7 +317,7 @@
         "22 2019 – TAI - LI Página 14 de 14"
       ],
       "c": 3,
-      "e": "Pregunta de reserva #5 (TAI LI 2019 · Supuesto II).",
+      "e": "Pregunta de reserva #5 (TAI LI 2019 · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.",
       "b": "IV",
       "t": 9,
       "reserva": true

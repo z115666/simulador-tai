@@ -12,7 +12,7 @@
         "<input type=\"text\" ngModel=\"email\" />"
       ],
       "c": 2,
-      "e": "Pregunta oficial #1 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta oficial #1 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «<input type=\"text\" [(ngModel)]=\"email\" />».",
       "b": "III"
     },
     {
@@ -24,7 +24,7 @@
         "<p>Fecha y hora: {{ fechaHora | date: DD/MM/YYYY hh:mm }}</p>"
       ],
       "c": 1,
-      "e": "Pregunta oficial #2 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta oficial #2 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «<p>Fecha y hora: {{ fechaHora | date: 'dd/MM/yyyy HH:mm' }}</p>».",
       "b": "III"
     },
     {
@@ -36,7 +36,7 @@
         "El texto se mostrará centrado y en negrita sobre una caja rectangular de color verde lima, con borde redondo y con sombra negra aplicada a la caja."
       ],
       "c": 3,
-      "e": "Pregunta oficial #3 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta oficial #3 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7
     },
@@ -49,7 +49,7 @@
         "Genera un nuevo array con el contenido de menuAdministrador y menuGestor."
       ],
       "c": 3,
-      "e": "Pregunta oficial #4 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta oficial #4 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial verificada «Genera un nuevo array con el contenido de menuAdministrador y menuGestor.» (repasar Tema III.7 en el Manual).",
       "b": "III",
       "t": 7
     },
@@ -62,7 +62,7 @@
         "dotnet package Microsoft.EntityFrameworkCore 2025 - TAI-L (EXTRAORDINARIO) Página 9 de 15"
       ],
       "c": 0,
-      "e": "Pregunta oficial #5 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta oficial #5 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial verificada «dotnet package add Microsoft.EntityFrameworkCore» (repasar Tema III.5 en el Manual).",
       "b": "III",
       "t": 5
     },
@@ -75,7 +75,7 @@
         "await context.Usuarios(u => u.Apellido1.Contains(texto)).ToListAsync();"
       ],
       "c": 0,
-      "e": "Pregunta oficial #6 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta oficial #6 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «await context.Usuarios.Where(u => u.Apellido1.Contains(texto)).ToListAsync();».",
       "b": "III"
     },
     {
@@ -87,7 +87,7 @@
         "asientos.set().filter(n -> n.getAñoPresentacion() == 2026).count();"
       ],
       "c": 1,
-      "e": "Pregunta oficial #7 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta oficial #7 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «asientos.stream().filter(n -> n.getAñoPresentacion() == 2026).count();».",
       "b": "III"
     },
     {
@@ -99,7 +99,7 @@
         "wsimport -p notificaciones notifica.wsdl"
       ],
       "c": 3,
-      "e": "Pregunta oficial #8 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta oficial #8 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
       "t": 6
     },
@@ -112,7 +112,7 @@
         "CREATE VIEW ExpTramitados AS SELECT IdUsuarioTramitador, SUM(IdExpediente) FROM Expedientes GROUP BY IdUsuarioTramitador;"
       ],
       "c": 2,
-      "e": "Pregunta oficial #9 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta oficial #9 (TAI LI 2025 extraordinario · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "III",
       "t": 3
     },
@@ -125,7 +125,7 @@
         "SELECT Nombre, Apellido1, Apellido2, TOP(10) FechaCreacion FROM Usuarios ORDER BY FechaCreacion;"
       ],
       "c": 0,
-      "e": "Pregunta oficial #10 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta oficial #10 (TAI LI 2025 extraordinario · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "III",
       "t": 3
     },
@@ -138,7 +138,7 @@
         "DBCC CHECKIDENT(‘TablaPruebas’, NORESEED);"
       ],
       "c": 1,
-      "e": "Pregunta oficial #11 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta oficial #11 (TAI LI 2025 extraordinario · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "III",
       "t": 3
     },
@@ -151,7 +151,7 @@
         "Content-Security-Policy: default-src https:"
       ],
       "c": 1,
-      "e": "Pregunta oficial #12 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta oficial #12 (TAI LI 2025 extraordinario · Supuesto I). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.",
       "b": "III",
       "t": 8
     },
@@ -164,7 +164,7 @@
         "A través de un JWT (JSON Web Token)."
       ],
       "c": 3,
-      "e": "Pregunta oficial #13 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta oficial #13 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7
     },
@@ -177,7 +177,7 @@
         "Falta un elemento <div> para contener a todos los demás elementos. 2025 - TAI-L (EXTRAORDINARIO) Página 10 de 15"
       ],
       "c": 2,
-      "e": "Pregunta oficial #14 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta oficial #14 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7
     },
@@ -190,7 +190,7 @@
         "Builder."
       ],
       "c": 3,
-      "e": "Pregunta oficial #15 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta oficial #15 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial verificada «Builder.» (repasar Tema III.4 en el Manual).",
       "b": "III",
       "t": 4
     },
@@ -203,7 +203,7 @@
         "[TestCaseSource] public sealed class Tests { [TestCase] public void Test() {} }"
       ],
       "c": 0,
-      "e": "Pregunta oficial #16 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta oficial #16 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
       "t": 6
     },
@@ -216,7 +216,7 @@
         "x-www-form-urlencoded"
       ],
       "c": 2,
-      "e": "Pregunta oficial #17 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta oficial #17 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
       "t": 6
     },
@@ -229,7 +229,7 @@
         "git grape-pick"
       ],
       "c": 1,
-      "e": "Pregunta oficial #18 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta oficial #18 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
       "t": 3
     },
@@ -242,7 +242,7 @@
         "HTML y XML."
       ],
       "c": 2,
-      "e": "Pregunta oficial #19 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta oficial #19 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7
     },
@@ -255,7 +255,7 @@
         "503"
       ],
       "c": 1,
-      "e": "Pregunta oficial #20 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta oficial #20 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.",
       "b": "III"
     },
     {
@@ -267,7 +267,7 @@
         "spec.ts"
       ],
       "c": 3,
-      "e": "Pregunta de reserva #1 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta de reserva #1 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
       "t": 6,
       "reserva": true
@@ -281,7 +281,7 @@
         "+34641992011 2025 - TAI-L (EXTRAORDINARIO) Página 11 de 15"
       ],
       "c": 3,
-      "e": "Pregunta de reserva #2 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta de reserva #2 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «+34641992011 2025 - TAI-L (EXTRAORDINARIO) Página 11 de 15».",
       "b": "III",
       "reserva": true
     },
@@ -294,7 +294,7 @@
         "PMD."
       ],
       "c": 1,
-      "e": "Pregunta de reserva #3 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta de reserva #3 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «Prettier.».",
       "b": "III",
       "reserva": true
     },
@@ -307,7 +307,7 @@
         "git create"
       ],
       "c": 0,
-      "e": "Pregunta de reserva #4 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta de reserva #4 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
       "t": 9,
       "reserva": true
@@ -321,7 +321,7 @@
         "package-lock.json 2025 - TAI-L (EXTRAORDINARIO) Página 12 de 15"
       ],
       "c": 1,
-      "e": "Pregunta de reserva #5 (TAI LI 2025 extraordinario · Supuesto I).",
+      "e": "Pregunta de reserva #5 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7,
       "reserva": true

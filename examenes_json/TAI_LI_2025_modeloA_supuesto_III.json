@@ -12,7 +12,7 @@
         "CREATE VIEW v_alumno AS SELECT DISTINCT dni FROM ALUMNO;"
       ],
       "c": 1,
-      "e": "Pregunta oficial #1 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta oficial #1 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial verificada «ALTER TABLE ALUMNO ADD CONSTRAINT dni_unique UNIQUE (dni);» (repasar Tema III.3 en el Manual).",
       "b": "III",
       "t": 3
     },
@@ -25,7 +25,7 @@
         "SELECT * FROM MATRICULA WHERE ALUMNO.id_alumno = MATRICULA.id_alumno; 2025 - TAI-L (MODELO A) Página 8 de 14"
       ],
       "c": 1,
-      "e": "Pregunta oficial #2 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta oficial #2 (TAI LI 2025 modelo A · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "III",
       "t": 3
     },
@@ -38,7 +38,7 @@
         "SELECT id_programa, SUM(*) FROM MATRICULA GROUP BY id_programa;"
       ],
       "c": 2,
-      "e": "Pregunta oficial #3 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta oficial #3 (TAI LI 2025 modelo A · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "III",
       "t": 3
     },
@@ -51,7 +51,7 @@
         "@Rest public class AlumnoController {}"
       ],
       "c": 0,
-      "e": "Pregunta oficial #4 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta oficial #4 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
       "t": 6
     },
@@ -64,7 +64,7 @@
         "@Test void testException() { assertThrows(Exception.class); }"
       ],
       "c": 1,
-      "e": "Pregunta oficial #5 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta oficial #5 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «@Test void testException() { AlumnoService service = new AlumnoService(); assertThrows(IllegalArgumentExceptio».",
       "b": "III"
     },
     {
@@ -76,7 +76,7 @@
         "Se producirá error porque el método equals() solo funciona en Java 18 o superior."
       ],
       "c": 0,
-      "e": "Pregunta oficial #6 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta oficial #6 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
       "t": 6
     },
@@ -89,7 +89,7 @@
         "mvn launch spring-boot 2025 - TAI-L (MODELO A) Página 9 de 14"
       ],
       "c": 2,
-      "e": "Pregunta oficial #7 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta oficial #7 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «mvn spring-boot:run».",
       "b": "III"
     },
     {
@@ -101,7 +101,7 @@
         "logger.Error(“Ejecución del método incorrecta”);"
       ],
       "c": 2,
-      "e": "Pregunta oficial #8 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta oficial #8 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III"
     },
     {
@@ -113,7 +113,7 @@
         "await int DevolverDato()"
       ],
       "c": 1,
-      "e": "Pregunta oficial #9 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta oficial #9 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «async Task DevolverDato()».",
       "b": "III"
     },
     {
@@ -125,7 +125,7 @@
         "<!HTML5><body><div id=\"alumnos\"></div></body>"
       ],
       "c": 1,
-      "e": "Pregunta oficial #10 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta oficial #10 (TAI LI 2025 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7
     },
@@ -138,7 +138,7 @@
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?><alumno><id_alumno>10</id_alumno><nombre>Juan Pérez</id_alumno> </alumno>"
       ],
       "c": 1,
-      "e": "Pregunta oficial #11 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta oficial #11 (TAI LI 2025 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7
     },
@@ -151,7 +151,7 @@
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?><alumno>id_alumno=\"10\"<nombre>Juan Pérez</nombre></alumno>"
       ],
       "c": 2,
-      "e": "Pregunta oficial #12 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta oficial #12 (TAI LI 2025 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7
     },
@@ -164,7 +164,7 @@
         "request.fetch(\"/alumnos\");"
       ],
       "c": 0,
-      "e": "Pregunta oficial #13 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta oficial #13 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
       "t": 6
     },
@@ -177,7 +177,7 @@
         "using tensorflow"
       ],
       "c": 0,
-      "e": "Pregunta oficial #14 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta oficial #14 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «import tensorflow as tf».",
       "b": "III"
     },
     {
@@ -189,7 +189,7 @@
         "JavaScript ECMAScript 2022"
       ],
       "c": 3,
-      "e": "Pregunta oficial #15 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta oficial #15 (TAI LI 2025 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 3
     },
@@ -202,7 +202,7 @@
         "202 Accepted"
       ],
       "c": 1,
-      "e": "Pregunta oficial #16 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta oficial #16 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
       "t": 6
     },
@@ -215,7 +215,7 @@
         "Utilizar únicamente estilos CSS para definir visualmente la estructura del contenido."
       ],
       "c": 2,
-      "e": "Pregunta oficial #17 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta oficial #17 (TAI LI 2025 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
       "t": 7
     },
@@ -228,7 +228,7 @@
         "tabindex=\"1\" 2025 - TAI-L (MODELO A) Página 10 de 14"
       ],
       "c": 0,
-      "e": "Pregunta oficial #18 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta oficial #18 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «aria-expanded=\"true\"».",
       "b": "III"
     },
     {
@@ -240,7 +240,7 @@
         "Descarga objetos y referencias del remoto y actualiza las ramas de seguimiento remoto, registrando lo obtenido en .git/FETCH_HEAD, sin integrar cambios en la rama actual."
       ],
       "c": 3,
-      "e": "Pregunta oficial #19 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta oficial #19 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
       "t": 7
     },
@@ -253,7 +253,7 @@
         "Almacenar los datos únicamente en Oracle Database 19c."
       ],
       "c": 0,
-      "e": "Pregunta oficial #20 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta oficial #20 (TAI LI 2025 modelo A · Supuesto I). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.",
       "b": "III",
       "t": 8
     },
@@ -266,7 +266,7 @@
         "En .git/workflows y con extensión .yaml"
       ],
       "c": 1,
-      "e": "Pregunta de reserva #1 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta de reserva #1 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial verificada «En .github/workflows y con extensión .yml o .yaml» (repasar Tema III.7 en el Manual).",
       "b": "III",
       "t": 7,
       "reserva": true
@@ -280,7 +280,7 @@
         "File, Directory, Commit y Branch."
       ],
       "c": 0,
-      "e": "Pregunta de reserva #3 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta de reserva #3 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
       "t": 3,
       "reserva": true
@@ -294,7 +294,7 @@
         "Resuelve el problema dividiéndolo en subproblemas pequeños y combinando sus soluciones."
       ],
       "c": 1,
-      "e": "Pregunta de reserva #4 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta de reserva #4 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «Siempre toma la decisión que parece más buena en el momento.».",
       "b": "III",
       "reserva": true
     },
@@ -307,7 +307,7 @@
         "CREATE USER EDUCA_USER IDENTIFIED BY password123; 2025 - TAI-L (MODELO A) Página 11 de 14"
       ],
       "c": 3,
-      "e": "Pregunta de reserva #5 (TAI LI 2025 modelo A · Supuesto I).",
+      "e": "Pregunta de reserva #5 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «CREATE USER EDUCA_USER IDENTIFIED BY password123; 2025 - TAI-L (MODELO A) Página 11 de 14».",
       "b": "III",
       "reserva": true
     }

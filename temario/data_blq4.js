@@ -31,6 +31,29 @@ window.TAI_TEMARIO.IV = [
           'WSUS (Windows Server Update Services): distribución centralizada y controlada de parches Windows en la LAN.',
           'PowerShell: administración por cmdlets orientados a objetos (Verbo-Sustantivo, ej. Get-ADUser, Restart-Service).'
         ]
+      },
+      {
+        h: '3. Tabla maestra de puertos TCP/UDP imprescindibles (Bloque IV)',
+        p: 'Memoriza esta tabla: resuelve preguntas tanto del test como del supuesto práctico.',
+        tabla: {
+          cols: ['Puerto', 'Protocolo', 'Servicio / Notas'],
+          rows: [
+            ['20 / 21', 'TCP', 'FTP (20 datos, 21 control; sin cifrar)'],
+            ['22', 'TCP', 'SSH / SFTP / SCP (administración remota segura)'],
+            ['23', 'TCP', 'Telnet (texto plano, prohibido en ENS)'],
+            ['25 / 587', 'TCP', 'SMTP (25 servidor-servidor, 587 envío autenticado)'],
+            ['53', 'UDP / TCP', 'DNS (UDP consultas estándar; TCP transferencias de zona y DNSSEC grandes)'],
+            ['67 / 68', 'UDP', 'DHCP (67 servidor, 68 cliente)'],
+            ['80 / 443', 'TCP (y UDP 443 QUIC)', 'HTTP (80) / HTTPS (443)'],
+            ['88', 'TCP / UDP', 'Kerberos (autenticación Active Directory)'],
+            ['123', 'UDP', 'NTP (sincronización horaria)'],
+            ['161 / 162', 'UDP', 'SNMP (161 consultas, 162 traps)'],
+            ['389 / 636', 'TCP', 'LDAP (389) / LDAPS sobre TLS (636)'],
+            ['445', 'TCP', 'SMB/CIFS (recursos compartidos Windows)'],
+            ['514', 'UDP', 'Syslog (envío centralizado de logs)'],
+            ['3389', 'TCP', 'RDP (Escritorio remoto Windows; nunca exponer directo a Internet)']
+          ]
+        }
       }
     ],
     trampas: [
@@ -237,6 +260,16 @@ window.TAI_TEMARIO.IV = [
             ['/30', '255.255.255.252', '4', '2 (enlaces punto a punto)']
           ]
         }
+      },
+      {
+        h: '3. Método rápido de Subnetting CIDR (para el Supuesto Práctico)',
+        p: 'Ejemplo real de examen: dividir 192.168.10.0/24 en 4 subredes iguales.',
+        lista: [
+          'Paso 1 (bits prestados): para 4 subredes necesito 2^2 = 4 → tomo 2 bits de host → nueva máscara /24 + 2 = /26 (255.255.255.192).',
+          'Paso 2 (salto de subred): 256 − 192 = 64 direcciones por subred → hosts útiles = 64 − 2 = 62.',
+          'Paso 3 (rangos exactos): Subred 1: .0–.63 (red .0, hosts .1–.62, broadcast .63) · Subred 2: .64–.127 (broadcast .127) · Subred 3: .128–.191 · Subred 4: .192–.255.',
+          'Protocolos de enrutamiento: RIP (vector distancia, métrica saltos máx. 15, IGP), OSPF (estado de enlace, algoritmo Dijkstra, IGP), BGP (vector de rutas / AS, TCP 179, EGP entre sistemas autónomos).'
+        ]
       }
     ],
     trampas: [
