@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#b3262e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:;">
 <title>Simulador TAI 2027 · Exámenes Oficiales INAP</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -79,6 +80,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
    <div class="kpis" id="kpis"></div>
    <div class="hero-act">
     <a class="btn" href="temario.html">📖 Temario completo (32 temas · online / imprimir)</a>
+    <button class="btn ghost" id="btnTheme" type="button" aria-label="Cambiar modo claro u oscuro">🌙 Oscuro</button>
     <button class="btn ghost" id="btnExpProg" type="button">Exportar progreso</button>
     <button class="btn ghost" id="btnImpProg" type="button">Importar progreso</button>
     <input type="file" id="fileImpProg" accept=".json,application/json" class="hide">
@@ -387,6 +389,16 @@ function checkHash(){
  if(m){$('#selTema').value=m[1];start('tema',m[1]);history.replaceState(null,'',location.pathname)}
 }
 window.addEventListener('hashchange',checkHash);
+function applyTheme(t){
+ if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;try{localStorage.setItem('tai_theme',t)}catch(e){}}
+ const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+ if($('#btnTheme'))$('#btnTheme').textContent=cur==='dark'?'☀ Claro':'🌙 Oscuro';
+}
+applyTheme(localStorage.getItem('tai_theme')||'');
+if($('#btnTheme'))$('#btnTheme').onclick=()=>{
+ const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+ applyTheme(cur==='dark'?'light':'dark');
+};
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
 sheet();home();checkHash();
 }

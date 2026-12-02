@@ -34,7 +34,8 @@ Descargados exclusivamente de la Sede Electrónica del INAP (`sede.inap.gob.es`)
 
 ## 3. Archivos creados o modificados
 - `D:\Examen_TAI\index.html`: App mejorada (conserva `#bank` original y claves `tai_*`; añade exámenes oficiales 2019–2025, 11 supuestos, práctica por bloque y tema, repetición espaciada `tai_srs`, botón «Dudosa (−1/3)» con cálculo de balance neto, ritmo s/pregunta, gráfica SVG, exportar/importar progreso JSON, deep-link `#tema=`, PWA y responsive a 360 px).
-- `D:\Examen_TAI\temario.html`: Temario completo de los 32 temas (Anexo V) con normativa vigente, buscador, filtro por bloque, checklist (`tai_temario_check`), enlace directo a tests por tema y vista imprimible (`@media print` / PDF).
+- `D:\Examen_TAI\temario.html` + `D:\Examen_TAI\temario\data_blq1.js`..`data_blq4.js`: Manual completo desarrollado de los **32 temas** (Anexo V, BOE-A-2026-24839) con tablas comparativas, enlaces directos al texto consolidado del BOE, peso en exámenes INAP 2019–2025, trampas típicas del tribunal, buscador, modo tema-a-tema o completo, modo claro/oscuro sincronizado (`tai_theme`), checklist (`tai_temario_check`), CSP estricta y botones **Imprimir tema** e **Imprimir todo** (`@media print` optimizado).
+- **Publicado en GitHub Pages**: `https://z115666.github.io/simulador-tai/` y `https://z115666.github.io/simulador-tai/temario.html` (`github.com/z115666/simulador-tai`).
 - `D:\Examen_TAI\manifest.json`, `icon.svg`, `sw.js`, `.nojekyll`: Soporte PWA instalable/offline y GitHub Pages.
 - `D:\Examen_TAI\scripts\download_official_exams.py`, `convert_tai_exams.py`, `qa_validate.py`, `plantillas_2025_verificadas.json`.
 - `D:\Examen_TAI\README.md`: Instrucciones de publicación en GitHub Pages (`github.com/z115666`).

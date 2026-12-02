@@ -52,10 +52,12 @@ bank = json.loads(m.group(1))
 assert len(bank["preguntas"]) == 155, f"Expected 155 own questions, got {len(bank['preguntas'])}"
 assert "eval(" not in html, "Found eval() in index.html"
 
-# Validate temario.html has all 32 topics
-tem = open(os.path.join(ROOT, "temario.html"), encoding="utf-8").read()
-t_count = len(re.findall(r"\{b:'[IV]+',t:\d+,tit:", tem))
-assert t_count == 32, f"Expected 32 topics in temario.html, got {t_count}"
+# Validate temario/data_blq*.js has all 32 topics
+t_count = 0
+for b in ("1", "2", "3", "4"):
+    txt = open(os.path.join(ROOT, "temario", f"data_blq{b}.js"), encoding="utf-8").read()
+    t_count += len(re.findall(r"b:\s*'[IV]+',\s*t:\s*\d+", txt))
+assert t_count == 32, f"Expected 32 topics across temario/data_blq*.js, got {t_count}"
 
 print(f"QA OK! Official questions validated: {total_q}, own questions: {len(bank['preguntas'])}, syllabus topics: {t_count}, errors: {len(errors)}")
 if errors:

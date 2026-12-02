@@ -1,4 +1,4 @@
-const CACHE = 'tai-sim-v2026-12-02';
+const CACHE = 'tai-sim-v2026-12-02-b';
 const ASSETS = [
   './',
   './index.html',
@@ -6,6 +6,10 @@ const ASSETS = [
   './manifest.json',
   './icon.svg',
   './examenes_json/catalogo_oficiales.js',
+  './temario/data_blq1.js',
+  './temario/data_blq2.js',
+  './temario/data_blq3.js',
+  './temario/data_blq4.js',
   './bank.json'
 ];
 
