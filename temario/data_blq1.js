@@ -58,19 +58,28 @@ window.TAI_TEMARIO.I = [
           ]
         },
         lista: [
-          'La Corona (arts. 56–65): el Rey arbitra y modera el funcionamiento regular de las instituciones. Actos refrendados (art. 64) por Presidente, Ministros o Presidente del Congreso (en propuesta/nombramiento del Presidente y disolución del art. 99.5). Excepción sin refrendo: nombramiento de miembros civiles y militares de su Casa (art. 65.2).',
+          'La Corona (arts. 56–65): el Rey arbitra y modera el funcionamiento regular de las instituciones. Funciones clave (art. 62): sancionar y promulgar leyes, convocar y disolver Cortes, convocar referéndum en los casos previstos en la CE (sin autorización previa de las Cortes), proponer/nombrar Presidente del Gobierno, expedir los decretos acordados en el Consejo de Ministros, mando supremo de las FFAA y derecho de gracia (no indultos generales).',
+          'Refrendo (art. 64): los actos del Rey son refrendados por el Presidente del Gobierno y, en su caso, por los Ministros competentes (la propuesta/nombramiento del Presidente y la disolución del art. 99.5 los refrenda el Presidente del Congreso). Excepción sin refrendo: nombramiento de miembros civiles y militares de su Casa (art. 65.2).',
           'Orden sucesorio (art. 57.1): línea anterior sobre posteriores → en misma línea, grado más próximo sobre más remoto → en mismo grado, varón sobre mujer → en mismo sexo, mayor edad sobre menor.',
-          'Reformas realizadas (3): 1992 (art. 13.2, sufragio pasivo UE), 2011 (art. 135, estabilidad presupuestaria) y febrero 2024 (art. 49, personas con discapacidad).',
+          'Deberes en catástrofe (art. 30.4): mediante ley podrán REGULARSE los deberes de los ciudadanos en los casos de grave riesgo, catástrofe o calamidad pública. La suspensión de derechos se regula en el Capítulo V del Título I (art. 55).',
+          'Reformas realizadas (4 hasta 2026): 1.ª (1992, art. 13.2 sufragio pasivo UE), 2.ª (2011, art. 135 estabilidad presupuestaria), 3.ª (febrero 2024, art. 49 personas con discapacidad) y 4.ª (mayo 2026, art. 69.3 senador propio para Formentera).',
           'Reforma ordinaria (art. 167): 3/5 cada Cámara (si no hay acuerdo, comisión paritaria; si sigue sin aprobarse, mayoría absoluta Senado + 2/3 Congreso). Referéndum facultativo si lo pide 1/10 de cualquier Cámara en 15 días.',
           'Reforma agravada (art. 168 — revisión total o Título Preliminar, Cap. II Sec. 1.ª del T. I o Título II): 2/3 cada Cámara → disolución inmediata → nuevas Cámaras ratifican por 2/3 → referéndum OBLIGATORIO. Prohibido iniciar reforma en tiempo de guerra o estados del art. 116 (art. 169).'
         ]
       }
     ],
+    flashcards: [
+      { f: '¿Cuántas veces se ha reformado la CE 1978 hasta 2026?', b: 'CUATRO veces: 1992 (art. 13.2), 2011 (art. 135), 2024 (art. 49) y mayo 2026 (art. 69.3, Formentera).' },
+      { f: '¿Dónde se regula la suspensión de derechos y libertades?', b: 'Capítulo V del Título I (art. 55 CE). En estado de excepción sí puede suspenderse el art. 20.1.d (información veraz), pero NO el 17.3 (abogado al detenido).' },
+      { f: 'Orden sucesorio a la Corona (art. 57.1 CE)', b: '1) Línea anterior > posterior · 2) Grado más próximo > remoto · 3) Varón > mujer · 4) Mayor edad > menor.' },
+      { f: '¿Quién expide los decretos acordados en el Consejo de Ministros?', b: 'El Rey (art. 62.f CE).' },
+      { f: 'Art. 30.4 CE en casos de grave riesgo, catástrofe o calamidad', b: 'Mediante ley podrán REGULARSE los deberes de los ciudadanos.' }
+    ],
     trampas: [
       'La propiedad privada (art. 33) está en la Sección 2.ª: NO es derecho fundamental de la Sección 1.ª ni tiene recurso de amparo.',
       'El art. 17.3 (asistencia letrada al detenido) NO puede suspenderse en estado de excepción, solo en estado de sitio.',
       'El plazo máximo de detención preventiva (art. 17.2) es de 72 horas.',
-      'La Constitución se ha reformado TRES veces (1992, 2011 y 2024).'
+      'La Constitución se ha reformado CUATRO veces (1992, 2011, 2024 y mayo de 2026 — art. 69.3).'
     ]
   },
   {
@@ -91,10 +100,11 @@ window.TAI_TEMARIO.I = [
           cols: ['Órgano / Regla', 'Art. CE', 'Detalle exacto'],
           rows: [
             ['Congreso', 'Art. 68', 'Mínimo 300, máximo 400 diputados (LOREG fija 350). Circunscripción provincial (Ceuta y Melilla 1 cada una). Representación proporcional (D’Hondt). Mandato 4 años'],
-            ['Senado', 'Art. 69', 'Cámara de representación territorial: 4 por provincia peninsular (3 islas mayores, 1 menores, 2 Ceuta, 2 Melilla) + autonómicos (1 por CCAA + 1 más por cada millón de hab.)'],
-            ['Prerrogativas parlamentarias', 'Art. 71', 'Inviolabilidad por opiniones en ejercicio del cargo; inmunidad (solo detenidos en flagrante delito; procesamiento requiere suplicatorio); fuero ante Sala Penal del Tribunal Supremo'],
+            ['Senado', 'Art. 69', 'Cámara de representación territorial: 4 por provincia peninsular; islas mayores 3 (Gran Canaria, Mallorca, Tenerife), islas menores 1 cada una (tras reforma 2026: Ibiza 1 y Formentera 1 independiente), 2 Ceuta, 2 Melilla + autonómicos (1 + 1 por cada millón hab.)'],
+            ['Prerrogativas parlamentarias', 'Art. 71', 'Inviolabilidad por opiniones en ejercicio del cargo; inmunidad (solo detenidos en flagrante delito; procesamiento requiere suplicatorio); fuero ante la Sala de lo Penal del Tribunal Supremo'],
+            ['Peticiones a las Cámaras', 'Art. 77', 'Pueden recibir peticiones individuales y colectivas, SIEMPRE POR ESCRITO, quedando prohibida la presentación directa por manifestaciones ciudadanas'],
             ['Sesiones ordinarias', 'Art. 73', 'Dos periodos: 1.º septiembre–diciembre; 2.º febrero–junio'],
-            ['Diputación Permanente', 'Art. 78', 'Mínimo 21 miembros en cada Cámara, presidida por el Presidente de la Cámara respectiva. Vela por los poderes cuando las Cámaras no están reunidas o están disueltas']
+            ['Diputación Permanente', 'Art. 78', 'Mínimo 21 miembros en cada Cámara, presidida por el Presidente de la Cámara respectiva. Expirado el mandato o disueltas las Cortes, siguen ejerciendo hasta la constitución de las nuevas Cortes Generales']
           ]
         }
       },
@@ -119,9 +129,16 @@ window.TAI_TEMARIO.I = [
           'Mandato TC: 9 años, renovación por terceras partes (4 magistrados) cada 3 años. Presidente elegido por el Pleno por 3 años (reelegible 1 vez).',
           'Recurso de inconstitucionalidad (art. 162.1.a): legitimados Presidente del Gobierno, Defensor del Pueblo, 50 diputados, 50 senadores, ejecutivos y asambleas de CCAA. Plazo general: 3 meses.',
           'Recurso de amparo (art. 162.1.b): legitimados toda persona con interés legítimo, Defensor del Pueblo y Ministerio Fiscal.',
-          'Defensor del Pueblo (art. 54, LO 3/1981): elegido por las Cortes por 5 años (mayoría de 3/5 en Congreso y 3/5 en Senado). Supervisa la actividad de la Administración y da cuenta a las Cortes.'
+          'Impugnación por el Gobierno ante el TC de disposiciones o resoluciones de CCAA (art. 161.2 CE): produce la SUSPENSIÓN inmediata de la disposición recurrida; el TC deberá ratificarla o levantarla en un plazo no superior a 5 meses.',
+          'Defensor del Pueblo (art. 54, LO 3/1981): alto comisionado de las Cortes regulado por Ley Orgánica, elegido por 5 años (3/5 Congreso y 3/5 Senado). Puede ser elegido cualquier español mayor de edad en pleno disfrute de sus derechos civiles y políticos.'
         ]
       }
+    ],
+    flashcards: [
+      { f: '¿Qué órgano conoce de las causas penales contra Diputados y Senadores?', b: 'La Sala de lo Penal del Tribunal Supremo (art. 71.3 CE).' },
+      { f: '¿Hasta cuándo actúa la Diputación Permanente tras disolverse las Cortes?', b: 'Hasta la constitución de las nuevas Cortes Generales (art. 78.3 CE).' },
+      { f: 'Impugnación del Gobierno ante el TC de una norma autonómica (art. 161.2)', b: 'Produce su SUSPENSIÓN; el TC debe ratificarla o levantarla en un plazo máx. de 5 meses.' },
+      { f: '¿Quién puede ser elegido Defensor del Pueblo (LO 3/1981)?', b: 'Cualquier español mayor de edad que se encuentre en el pleno disfrute de sus derechos civiles y políticos.' }
     ],
     trampas: [
       'La ILP exige 500.000 firmas acreditadas y NO cabe en materias de Ley Orgánica, tributarias ni internacionales.',
@@ -166,10 +183,17 @@ window.TAI_TEMARIO.I = [
           ]
         },
         lista: [
-          'Gobierno en funciones (art. 21 Ley 50/1997): limita su gestión al despacho ordinario; NO puede aprobar el Proyecto de PGE, ni presentar proyectos de ley, ni proponer disolución de Cámaras, cuestión de confianza o referéndum consultivo.',
+          'Cese del Gobierno (art. 101 CE): tras la celebración de elecciones generales, en los casos de pérdida de la confianza parlamentaria previstos en la Constitución, o por dimisión o fallecimiento de su Presidente.',
+          'Secretario del Consejo de Ministros (art. 18 Ley 50/1997): actúa como Secretario del Consejo de Ministros el Ministro de la Presidencia.',
+          'Gobierno en funciones (art. 21 Ley 50/1997): limita su gestión al despacho ordinario de los asuntos públicos; NO puede aprobar el Proyecto de PGE, ni presentar proyectos de ley, ni proponer disolución de Cámaras, cuestión de confianza o referéndum consultivo.',
           'Jerarquía normativa reglamentaria (art. 24 Ley 50/1997): Reales Decretos del Presidente / Consejo de Ministros > Órdenes Ministeriales.'
         ]
       }
+    ],
+    flashcards: [
+      { f: '¿Quién actúa como Secretario del Consejo de Ministros (art. 18 Ley 50/1997)?', b: 'El Ministro de la Presidencia.' },
+      { f: 'Causas de cese del Gobierno (art. 101 CE)', b: 'Elecciones generales, pérdida de confianza parlamentaria, dimisión o fallecimiento de su Presidente.' },
+      { f: 'Principios de la Administración Pública (art. 103.1 CE)', b: 'Eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho.' }
     ],
     trampas: [
       'Los Secretarios de Estado son órganos SUPERIORES; los Subsecretarios y Directores Generales son DIRECTIVOS.',
@@ -321,7 +345,7 @@ window.TAI_TEMARIO.I = [
             ['Categorías especiales (art. 9)', 'Origen étnico, opiniones políticas, convicciones religiosas, afiliación sindical, datos genéticos, biométricos identificativos, salud, vida/orientación sexual (prohibidos salvo excepciones tasadas)'],
             ['Derechos (arts. 15–22)', 'Acceso, Rectificación, Supresión (olvido), Limitación, Portabilidad, Oposición y no decisiones individuales automatizadas. Plazo respuesta: 1 mes (prorrogable 2 meses)'],
             ['Brechas de seguridad (arts. 33–34)', 'Notificar a AEPD en máx. 72 h (salvo improbable riesgo). Comunicar al interesado sin dilación si entraña ALTO riesgo'],
-            ['LOPDGDD (LO 3/2018)', 'Edad consentimiento menores: 14 años (art. 7). DPD obligatorio en AAPP y entidades del art. 34. Título X (arts. 79–97): derechos digitales (desconexión digital art. 88, videovigilancia art. 89, testamento digital art. 96)']
+            ['LOPDGDD (LO 3/2018)', 'Edad consentimiento menores: 14 años (art. 7). DPD obligatorio en AAPP y entidades del art. 34 (comunicar designación/cese a la AEPD en 10 días). Prescripción sanciones: ≤40.000 € (1 año), 40.001–300.000 € (2 años), >300.000 € (3 años). Herramienta FACILITA (AEPD) para tratamientos de bajo riesgo. Título X (arts. 79–97): derechos digitales plenamente aplicables en Internet (art. 79), desconexión digital laboral y empleados públicos (art. 88), testamento digital / acceso a contenidos de fallecidos (art. 96)']
           ]
         }
       },
@@ -365,14 +389,15 @@ window.TAI_TEMARIO.I = [
         p: 'Puntos de la Ley 39/2015 que se preguntan año tras año en el TAI:',
         lista: [
           'Obligados a relacionarse electrónicamente (art. 14.2): personas jurídicas, entidades sin personalidad jurídica, profesionales con colegiación obligatoria (notarios, registradores, etc.), representantes de obligados y empleados públicos en trámites por su condición.',
-          'Cómputo de plazos (art. 30): cuando se señalen por días, se entienden HÁBILES (excluyendo sábados, domingos y festivos), salvo que se indique naturales. Plazos por horas: hábiles todas las de días hábiles, máx. 24 h.',
+          'Uso obligatorio de firma (art. 11.2): SOLO para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir de acciones y renunciar a derechos (NO se exige firma para consultar el estado de tramitación).',
+          'Cómputo de plazos (art. 30): cuando se señalen por días, se entienden HÁBILES (excluyendo sábados, domingos y festivos), contados a partir del día siguiente al de la notificación o publicación. Plazos por horas: hábiles todas las de días hábiles, máx. 24 h.',
           'Registro electrónico (art. 31): funciona 24×7. Si se presenta en día inhábil, se entiende realizado en la primera hora del primer día hábil siguiente.',
-          'Notificaciones electrónicas (art. 43): se practican por comparecencia en sede o DEHú. Se entienden RECHAZADAS a los 10 días NATURALES desde su puesta a disposición sin acceso.'
+          'Notificaciones electrónicas (arts. 43 y 44): se practican por comparecencia en sede o DEHú; se entienden RECHAZADAS a los 10 días NATURALES sin acceso. Si los interesados son desconocidos o la notificación resulta infructuosa (art. 44), se practica mediante anuncio en el BOE.'
         ]
       },
       {
         h: '2. Esquema Nacional de Seguridad (RD 311/2022) e Interoperabilidad (RD 4/2010)',
-        p: 'El RD 311/2022 sustituye al derogado RD 3/2010 y adapta el ENS al entorno cloud, cadena de suministro y perfiles de cumplimiento específicos.',
+        p: 'El RD 311/2022 sustituye al derogado RD 3/2010 y define el «compromiso de la seguridad» (incidente que afecta a una o varias dimensiones) y los roles diferenciados del art. 13: Responsable de la Información (determina requisitos de la información), Responsable del Servicio (requisitos del servicio), Responsable de la Seguridad (determina decisiones para satisfacer requisitos de seguridad) y Responsable del Sistema (desarrolla, opera y mantiene el sistema).',
         tabla: {
           cols: ['Elemento ENS / ENI', 'Detalle exacto'],
           rows: [
@@ -380,7 +405,7 @@ window.TAI_TEMARIO.I = [
             ['3 Categorías ENS', 'BÁSICA, MEDIA y ALTA (determinada por el nivel más alto de cualquiera de las 5 dimensiones: Bajo/Medio/Alto)'],
             ['3 Bloques de medidas (Anexo II)', 'Marco Organizativo (org: política, normativa, procedimientos) · Marco Operacional (op: planificación, acceso, explotación, nube, continuidad, monitorización) · Medidas de Protección (mp: instalaciones, personal, equipos, comunicaciones, soportes, aplicaciones, información)'],
             ['Auditoría y conformidad ENS', 'Auditoría ordinaria cada 2 años (sistemas MEDIA y ALTA → Certificación de Conformidad). En BÁSICA basta autoevaluación → Declaración de Conformidad'],
-            ['Incidentes ENS', 'Notificación al CCN-CERT (y soporte mediante guías CCN-STIC, herramienta INES y LUCIA)'],
+            ['Incidentes ENS y herramientas CCN', 'Notificación al CCN-CERT. LUCIA = plataforma de ticketing para gestión de incidentes en el ámbito ENS; INES = informe del estado de seguridad; CLARA = auditoría de cumplimiento ENS'],
             ['ENI (RD 4/2010)', 'Dimensiones: Organizativa, Semántica y Técnica. Normas Técnicas de Interoperabilidad (NTI): documento electrónico, expediente, digitalización, política de firma, catálogo de estándares, reutilización, protocolo de intermediación']
           ]
         }
@@ -410,13 +435,19 @@ window.TAI_TEMARIO.I = [
           rows: [
             ['Sede electrónica', 'Art. 38 Ley 40/2015: dirección titularidad de una AAPP que garantiza integridad, veracidad y actualización. Se identifica con certificado cualificado de sede'],
             ['Portal de internet', 'Art. 39 Ley 40/2015: punto de acceso electrónico titularidad de una AAPP que da acceso a información publicada y, en su caso, a la sede'],
-            ['PAGe (administracion.gob.es)', 'Punto de Acceso General electrónico de la AGE; incluye Carpeta Ciudadana, Registro Electrónico General (REG-AGE) y DEHú'],
+            ['PAGe (administracion.gob.es)', 'Punto de Acceso General electrónico de la AGE; la Carpeta Ciudadana del sector público estatal es accesible a través de la sede electrónica del PAGe. Integra Registro Electrónico General (REG-AGE) y DEHú'],
+            ['Principios RD 203/2021 (art. 2)', 'Neutralidad tecnológica, interoperabilidad, accesibilidad, facilidad de uso, proporcionalidad y PROACTIVIDAD (proporcionar servicios precumplimentados y anticiparse a necesidades del usuario). Los registros deben ser plenamente interoperables entre AAPP'],
             ['Cl@ve', 'Identificación común AAPP: Cl@ve Móvil / PIN (código temporal), Cl@ve Permanente (usuario+contraseña+2FA) y Cl@ve Firma (certificado centralizado en la nube)'],
             ['Actuación automatizada', 'Arts. 41–42 Ley 40/2015: sin intervención humana directa; se firma con Sello electrónico de órgano o Código Seguro de Verificación (CSV)'],
             ['Infraestructuras comunes AGE', 'Red SARA (interconexión segura entre AAPP), SIR (interconexión de registros), DIR3 (directorio común de unidades y oficinas), FACe (facturas electrónicas), @firma/VALIDe, Apodera (REA), Carpeta Ciudadana, PID (Intermediación de Datos)']
           ]
         }
       }
+    ],
+    flashcards: [
+      { f: '¿Dónde se accede a la Carpeta Ciudadana del sector público estatal (RD 203/2021)?', b: 'A través de la sede electrónica del Punto de Acceso General electrónico (PAGe) de la AGE (administracion.gob.es).' },
+      { f: 'Principio de proactividad en el art. 2 del RD 203/2021', b: 'Proporcionar servicios precumplimentados y anticiparse a las posibles necesidades del usuario.' },
+      { f: '¿Qué sistemas de firma admite la actuación administrativa automatizada (art. 42 Ley 40/2015)?', b: 'Sello electrónico de Administración Pública/órgano o Código Seguro de Verificación (CSV).' }
     ],
     trampas: [
       'Sede electrónica y Portal de internet se regulan en la Ley 40/2015 (arts. 38 y 39), NO en la Ley 39/2015.',

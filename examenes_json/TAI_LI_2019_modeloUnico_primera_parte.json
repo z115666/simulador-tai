@@ -24,9 +24,9 @@
         "Al Presidente de la Mesa del Congreso."
       ],
       "c": 0,
-      "e": "Pregunta oficial #2 (TAI LI 2019). Clave: respuesta oficial verificada «Al Rey.» (repasar Tema I.1 en el Manual).",
+      "e": "Pregunta oficial #2 (TAI LI 2019). Clave: respuesta oficial verificada «Al Rey.» (repasar Tema I.3 en el Manual).",
       "b": "I",
-      "t": 1
+      "t": 3
     },
     {
       "q": "Según el artículo 159 de la Constitución Española, el Tribunal Constitucional se compone de:",
@@ -39,7 +39,7 @@
       "c": 1,
       "e": "Pregunta oficial #3 (TAI LI 2019). Clave: CE art. 159: 12 magistrados por 9 años (4 Congreso, 4 Senado, 2 Gobierno, 2 CGPJ), renovación por tercios cada 3 años.",
       "b": "I",
-      "t": 1
+      "t": 2
     },
     {
       "q": "Según el artículo 68 de la Constitución Española, indique de cuántos diputados se compone el Congreso:",
@@ -50,9 +50,9 @@
         "De un mínimo de 350 y de un máximo de 400."
       ],
       "c": 1,
-      "e": "Pregunta oficial #4 (TAI LI 2019). Clave: respuesta oficial verificada «De un mínimo de 300 y de un máximo de 400.» (repasar Tema I.1 en el Manual).",
+      "e": "Pregunta oficial #4 (TAI LI 2019). Clave: respuesta oficial verificada «De un mínimo de 300 y de un máximo de 400.» (repasar Tema I.2 en el Manual).",
       "b": "I",
-      "t": 1
+      "t": 2
     },
     {
       "q": "Según se expone en el artículo 113 de la Constitución Española, la moción de censura deberá ser propuesta por:",
@@ -65,7 +65,7 @@
       "c": 0,
       "e": "Pregunta oficial #5 (TAI LI 2019). Clave: CE arts. 112–113: confianza = mayoría simple; moción de censura = constructiva, 1/10 diputados y mayoría absoluta.",
       "b": "I",
-      "t": 1
+      "t": 3
     },
     {
       "q": "¿Cuál de los siguientes NO es uno de los 17 Objetivos de Desarrollo Sostenibles de la Agenda 2030?",
@@ -91,7 +91,7 @@
       "c": 1,
       "e": "Pregunta oficial #7 (TAI LI 2019). Clave: Ley 19/2013: acceso a información pública (plazo 1 mes, ampliable 1 mes; silencio negativo; reclama ante Consejo de Transparencia).",
       "b": "I",
-      "t": 2
+      "t": 4
     },
     {
       "q": "Indique cuál es el Título de la Constitución Española relativo a la Organización Territorial del Estado:",
@@ -115,9 +115,9 @@
         "Eficacia, jerarquía, descentralización, desconcentración y cooperación, con sometimiento pleno a la Ley y al Derecho."
       ],
       "c": 1,
-      "e": "Pregunta oficial #9 (TAI LI 2019). Clave: respuesta oficial verificada «Eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al » (repasar Tema I.1 en el Manual).",
+      "e": "Pregunta oficial #9 (TAI LI 2019). Clave: respuesta oficial verificada «Eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al » (repasar Tema I.3 en el Manual).",
       "b": "I",
-      "t": 1
+      "t": 3
     },
     {
       "q": "Según lo establecido en el artículo 82 de la Constitución Española, cuando se trate de refundir varios textos legales en uno solo, la delegación legislativa de las Cortes Generales en el Gobierno deberá otorgarse mediante:",
@@ -130,7 +130,7 @@
       "c": 2,
       "e": "Pregunta oficial #10 (TAI LI 2019). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.",
       "b": "I",
-      "t": 1
+      "t": 2
     },
     {
       "q": "En el artículo 51 de la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres, se definen criterios de actuación de las Administraciones públicas. ¿Cuál de los siguientes es uno de ellos?",
@@ -284,7 +284,9 @@
         "Expediente Electrónico."
       ],
       "c": 2,
-      "e": "Pregunta oficial #22 (TAI LI 2019). Clave: ENI (RD 4/2010): dimensiones organizativa, semántica y técnica + Normas Técnicas de Interoperabilidad (NTI)."
+      "e": "Pregunta oficial #22 (TAI LI 2019). Clave: ENI (RD 4/2010): dimensiones organizativa, semántica y técnica + Normas Técnicas de Interoperabilidad (NTI).",
+      "b": "I",
+      "t": 8
     },
     {
       "q": "Dentro de los servicios horizontales de Administración Electrónica, indique la afirmación correcta respecto a la funcionalidad principal del producto eVisor:",
@@ -308,7 +310,9 @@
         "NOMINAe"
       ],
       "c": 2,
-      "e": "Pregunta oficial #24 (TAI LI 2019). Clave: RDL 5/2015 (TREBEP): art. 8 clases de personal; art. 55 igualdad, mérito y capacidad; art. 76 grupos (C1: Bachiller o Técnico)."
+      "e": "Pregunta oficial #24 (TAI LI 2019). Clave: RDL 5/2015 (TREBEP): art. 8 clases de personal; art. 55 igualdad, mérito y capacidad; art. 76 grupos (C1: Bachiller o Técnico).",
+      "b": "I",
+      "t": 4
     },
     {
       "q": "¿Qué es la arquitectura ARM?",

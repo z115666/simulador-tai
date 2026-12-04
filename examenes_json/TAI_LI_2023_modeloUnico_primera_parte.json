@@ -11,9 +11,9 @@
         "El Presidente del Gobierno y, en su caso, por los Ministros competentes."
       ],
       "c": 3,
-      "e": "Pregunta oficial #1 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «El Presidente del Gobierno y, en su caso, por los Ministros competentes.» (repasar Tema I.1 en el Manual).",
+      "e": "Pregunta oficial #1 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «El Presidente del Gobierno y, en su caso, por los Ministros competentes.» (repasar Tema I.3 en el Manual).",
       "b": "I",
-      "t": 1
+      "t": 3
     },
     {
       "q": "La suspensión de los derechos y libertades se encuentra regulada en la CE en:",
@@ -198,7 +198,9 @@
         "Los intercambios de información se podrán implementar a través de servicios web."
       ],
       "c": 3,
-      "e": "Pregunta oficial #16 (TAI LI 2023 (OEP 2020-2022)). Clave: ENI (RD 4/2010): dimensiones organizativa, semántica y técnica + Normas Técnicas de Interoperabilidad (NTI)."
+      "e": "Pregunta oficial #16 (TAI LI 2023 (OEP 2020-2022)). Clave: ENI (RD 4/2010): dimensiones organizativa, semántica y técnica + Normas Técnicas de Interoperabilidad (NTI).",
+      "b": "I",
+      "t": 8
     },
     {
       "q": "Señale qué afirmación es correcta con respecto a las soluciones de Ciberseguridad proporcionadas por el Centro Criptológico Nacional (CCN):",
@@ -220,7 +222,9 @@
         "ENVIA es una aplicación que hace posible el envío de ficheros de gran volumen entre usuarios."
       ],
       "c": 1,
-      "e": "Pregunta oficial #18 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «CIRCAB poderosa herramienta de trabajo en grupo para intercambio de información y trabajo colaborativo.»."
+      "e": "Pregunta oficial #18 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «CIRCAB poderosa herramienta de trabajo en grupo para intercambio de información y trabajo colaborativo.» (repasar Tema I.4 en el Manual).",
+      "b": "I",
+      "t": 4
     },
     {
       "q": "La CE regula la institución del Defensor del Pueblo como:",
@@ -734,7 +738,9 @@
         "Permite un aprovechamiento mayor de la capacidad del hardware."
       ],
       "c": 1,
-      "e": "Pregunta oficial #63 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Requiere aumentar la inversión en hardware específico para la virtualización.»."
+      "e": "Pregunta oficial #63 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Requiere aumentar la inversión en hardware específico para la virtualización.» (repasar Tema I.7 en el Manual).",
+      "b": "I",
+      "t": 7
     },
     {
       "q": "Una copia de seguridad (backup) diferencial:",

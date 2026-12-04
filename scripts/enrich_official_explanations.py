@@ -15,7 +15,7 @@ EXPLAIN_RULES = [
     (r"\bconstitucion\b.*\bsucesion\b|\bcorona\b|\barticulo 57\b", "CE Título II (art. 57.1): línea anterior > grado más próximo > varón > mayor edad."),
     (r"\barticulo 9\b.*\bconstitucion\b|\barbitrariedad\b|\birretroactividad\b", "CE art. 9.3: garantiza legalidad, jerarquía, publicidad, irretroactividad de sancionadoras no favorables, seguridad jurídica, responsabilidad e interdicción de la arbitrariedad."),
     (r"\bdiputacion permanente\b|\barticulo 78\b", "CE art. 78: mínimo 21 miembros en cada Cámara, proporcionales a grupos parlamentarios, presidida por el Presidente de la Cámara."),
-    (r"\breforma.*constitucion\b|\barticulo 167\b|\barticulo 168\b", "CE Título X: 3 reformas (1992, 2011, 2024). Ordinaria art. 167 (3/5); agravada art. 168 (2/3, disolución, ratificación y referéndum obligatorio)."),
+    (r"\breforma.*constitucion\b|\barticulo 167\b|\barticulo 168\b", "CE Título X: 4 reformas (1992 art. 13.2, 2011 art. 135, 2024 art. 49 y mayo 2026 art. 69.3 Formentera). Ordinaria art. 167 (3/5); agravada art. 168 (2/3, disolución, ratificación y referéndum obligatorio)."),
     (r"\bestado de (?:alarma|excepcion|sitio)\b|\barticulo 55\b|\barticulo 116\b", "CE arts. 55 y 116: alarma (15 días, sin suspensión), excepción (30 días, suspende salvo art. 17.3), sitio (mayoría absoluta Congreso, incluye art. 17.3)."),
     (r"\bcortes generales\b|\barticulo 66\b|\bcongreso\b.*\bsenado\b", "CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno."),
     (r"\btribunal constitucional\b|\barticulo 159\b", "CE art. 159: 12 magistrados por 9 años (4 Congreso, 4 Senado, 2 Gobierno, 2 CGPJ), renovación por tercios cada 3 años."),

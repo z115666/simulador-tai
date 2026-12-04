@@ -13,16 +13,16 @@ os.makedirs(OUT_DIR, exist_ok=True)
 #    Only assigns (b, t) when a strong domain cue is present; otherwise ("", None)
 # ---------------------------------------------------------------------------
 TOPIC_RULES = [
-    # Bloque I: Organización del Estado y Administración electrónica
-    ("I", 1, r"\bconstitucion espanola\b|\barticulo\s+(?:1[0-6]?\d|[1-9]\d?)\s+de la constitucion\b|\btitulo\s+(?:preliminar|i|ii)\b|\brecurso de amparo\b|\bsucesion al trono\b|\bestado de (?:alarma|excepcion|sitio)\b|\bcorona\b"),
-    ("I", 2, r"\bcortes generales\b|\bcongreso de los diputados\b|\bsenado\b|\bdiputacion permanente\b|\btribunal constitucional\b|\bdefensor del pueblo\b|\blo 3/1981\b|\blo 2/1979\b"),
-    ("I", 3, r"\bley 50/1997\b|\bconsejo de ministros\b|\bmocion de censura\b|\bcuestion de confianza\b|\bpresidente del gobierno\b|\bsecretarios de estado\b|\bdelegados del gobierno\b"),
-    ("I", 4, r"\btrebep\b|\brdl 5/2015\b|\bestatuto basico del empleado publico\b|\bley 19/2013\b|\btransparencia\b|\bbuen gobierno\b|\bagenda 2030\b|\bods\b|\bfuncionario(?:s)? de carrera\b|\bsubgrupo c1\b"),
-    ("I", 5, r"\blo 3/2007\b|\blo 1/2004\b|\bviolencia de genero\b|\bigualdad efectiva\b|\bley 4/2023\b|\blgtbi\b|\bpersonas trans\b|\bley 39/2006\b|\bdependencia\b|\bdiscapacidad\b|\brdl 1/2013\b"),
-    ("I", 6, r"\beidas\b|\b910/2014\b|\b2024/1183\b|\bley 6/2020\b|\bley 59/2003\b|\bfirma electronica\b|\bsello electronico\b|\bdnie\b|\bdni electronico\b|\bley 34/2002\b|\blssi\b|\bagenda digital\b|\bservicios de confianza\b"),
-    ("I", 7, r"\brgpd\b|\b2016/679\b|\blopdgdd\b|\blo 3/2018\b|\bproteccion de datos\b|\baepd\b|\bdelegado de proteccion de datos\b|\bderechos digitales\b|\b2024/1689\b|\breglamento.*inteligencia artificial\b|\baesia\b"),
-    ("I", 8, r"\besquema nacional de seguridad\b|\bens\b|\brd 311/2022\b|\brd 3/2010\b|\besquema nacional de interoperabilidad\b|\beni\b|\brd 4/2010\b|\bnotificacion electronica\b|\bley 39/2015\b|\bley 40/2015\b|\bprocedimiento administrativo\b|\bregistro electronico\b"),
-    ("I", 9, r"\brd 203/2021\b|\bsede electronica\b|\bpunto de acceso general\b|\bcarpeta ciudadana\b|\bcl@ve\b|\bclave pin\b|\bclave permanente\b|\bportal de internet\b|\bdir3\b|\bface\b|\bsir\b|\bdehu\b"),
+    # Bloque I: Specific laws (I.4-I.9) BEFORE Cortes/TC (I.2), Gobierno (I.3), and generic CE (I.1)
+    ("I", 4, r"\btrebep\b|\brdl 5/2015\b|\bestatuto basico del empleado publico\b|\bley 19/2013\b|\btransparencia\b|\bbuen gobierno\b|\bagenda 2030\b|\bods\b|\bfuncionario(?:s)? de carrera\b|\bsubgrupo c1\b|\bempleado(?:s)? publico"),
+    ("I", 5, r"\blo 3/2007\b|\blo 1/2004\b|\bviolencia de genero\b|\bigualdad efectiva\b|\bley 4/2023\b|\blgtbi\b|\bpersonas trans\b|\bley 39/2006\b|\bdependencia\b|\bdiscapacidad\b|\brdl 1/2013\b|\bplanes de igualdad\b"),
+    ("I", 6, r"\beidas\b|\b910/2014\b|\b2024/1183\b|\bley 6/2020\b|\bley 59/2003\b|\bfirma electronica\b|\bsello electronico\b|\bdnie\b|\bdni electronico\b|\bley 34/2002\b|\blssi\b|\bagenda digital\b|\bservicios de confianza\b|\bautofirma\b|\bxades\b|\bpades\b|\bcades\b"),
+    ("I", 7, r"\brgpd\b|\b2016/679\b|\blopdgdd\b|\blo 3/2018\b|\bproteccion de datos\b|\baepd\b|\bdelegado de proteccion de datos\b|\bderechos digitales\b|\b2024/1689\b|\breglamento.*inteligencia artificial\b|\baesia\b|\bfacilita\b"),
+    ("I", 8, r"\besquema nacional de seguridad\b|\bens\b|\brd 311/2022\b|\brd 3/2010\b|\besquema nacional de interoperabilidad\b|\beni\b|\brd 4/2010\b|\bnotificacion(?:es)? electronica|\bley 39/2015\b|\bprocedimiento administrativo\b|\bregistro electronico\b|\blucia\b|\bines\b|\bnti\b|\bnorma(?:s)? tecnica(?:s)? de interoperabilidad\b"),
+    ("I", 9, r"\brd 203/2021\b|\bsede electronica\b|\bpunto de acceso general\b|\bcarpeta ciudadana\b|\bcl@ve\b|\bclave pin\b|\bclave permanente\b|\bportal de internet\b|\bdir3\b|\bface\b|\bsir\b|\bdehu\b|\bred sara\b|\bley 40/2015\b"),
+    ("I", 3, r"\bley 50/1997\b|\bconsejo de ministros\b|\bmocion de censura\b|\bcuestion de confianza\b|\bpresidente del gobierno\b|\bsecretarios de estado\b|\bdelegados del gobierno\b|\binvestidura\b|\bcese del gobierno\b|\barticulo\s*(?:9[7-9]|10[0-9]|11[0-5])\b.*constitucion"),
+    ("I", 2, r"\bcortes generales\b|\bcongreso de los diputados\b|\bsenado\b|\bdiputacion permanente\b|\btribunal constitucional\b|\bdefensor del pueblo\b|\blo 3/1981\b|\blo 2/1979\b|\bmandato imperativo\b|\barticulo\s*(?:54|6[6-9]|7[0-9]|8[0-9]|9[0-6]|159|16[0-5])\b.*constitucion|\bcausas contra diputados\b|\bpeticiones individuales y colectivas\b"),
+    ("I", 1, r"\bconstitucion espanola\b|\barticulo\s+(?:1[0-6]?\d|[1-9]\d?)\s+de la constitucion\b|\btitulo\s+(?:preliminar|i|ii)\b|\brecurso de amparo\b|\bsucesion al trono\b|\bestado de (?:alarma|excepcion|sitio)\b|\bcorona\b|\bderechos fundamentales\b"),
 
     # Bloque II: Tecnología básica
     ("II", 1, r"\bvon neumann\b|\bharvard\b|\bcpu\b|\balu\b|\bmemoria cache\b|\bdram\b|\bsram\b|\beprom\b|\bnvme\b|\bpcie\b|\bhdmi\b|\bdisplayport\b|\bhexadecimal\b|\bbinario\b|\bcomplemento a dos\b|\bperiferico\b"),

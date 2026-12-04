@@ -26,7 +26,7 @@
       "c": 2,
       "e": "Pregunta oficial #2 (TAI LI 2024 modelo A). Clave: CE art. 54 y LO 3/1981: alto comisionado de las Cortes elegido por 5 años (3/5 Congreso y 3/5 Senado).",
       "b": "I",
-      "t": 1
+      "t": 2
     },
     {
       "q": "Señale la respuesta INCORRECTA de acuerdo con el Título II, artículo 62 de la Constitución Española de 1978. Corresponde al Rey:",
@@ -39,7 +39,7 @@
       "c": 0,
       "e": "Pregunta oficial #3 (TAI LI 2024 modelo A). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.",
       "b": "I",
-      "t": 1
+      "t": 2
     },
     {
       "q": "¿Quién puede ser elegido Defensor del Pueblo, según la Ley Orgánica 3/1981, de 6 de abril?",
@@ -63,9 +63,9 @@
         "Sala de lo Civil del Tribunal Supremo."
       ],
       "c": 2,
-      "e": "Pregunta oficial #5 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Sala de lo Penal del Tribunal Supremo.» (repasar Tema I.1 en el Manual).",
+      "e": "Pregunta oficial #5 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Sala de lo Penal del Tribunal Supremo.» (repasar Tema I.2 en el Manual).",
       "b": "I",
-      "t": 1
+      "t": 2
     },
     {
       "q": "Según el Título III \"De las Cortes Generales\" de la Constitución Española de 1978, las Cámaras podrán:",
@@ -78,7 +78,7 @@
       "c": 0,
       "e": "Pregunta oficial #6 (TAI LI 2024 modelo A). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.",
       "b": "I",
-      "t": 1
+      "t": 2
     },
     {
       "q": "Según lo establecido en el artículo 159 de la Constitución Española de 1978, los miembros del Tribunal Constitucional serán designados por períodos de:",
@@ -91,7 +91,7 @@
       "c": 0,
       "e": "Pregunta oficial #7 (TAI LI 2024 modelo A). Clave: CE art. 159: 12 magistrados por 9 años (4 Congreso, 4 Senado, 2 Gobierno, 2 CGPJ), renovación por tercios cada 3 años.",
       "b": "I",
-      "t": 1
+      "t": 2
     },
     {
       "q": "El Gobierno se rige, en su organización y funcionamiento, entre otras, por la Ley:",
@@ -117,7 +117,7 @@
       "c": 3,
       "e": "Pregunta oficial #9 (TAI LI 2024 modelo A). Clave: CE arts. 112–113: confianza = mayoría simple; moción de censura = constructiva, 1/10 diputados y mayoría absoluta.",
       "b": "I",
-      "t": 1
+      "t": 3
     },
     {
       "q": "Señale la respuesta INCORRECTA sobre el uso obligatorio de firma requerida a los interesados por parte de las Administraciones Públicas que recoge el artículo 11 de Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas:",
@@ -838,8 +838,8 @@
       ],
       "c": 0,
       "e": "Pregunta oficial #68 (TAI LI 2024 modelo A). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.",
-      "b": "III",
-      "t": 7
+      "b": "I",
+      "t": 6
     },
     {
       "q": "Indique la respuesta correcta sobre tipos de ataque a un sistema de información:",

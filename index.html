@@ -358,7 +358,7 @@ $('#impOk').onclick=()=>{try{
 
 // Export / Import progreso (PC <-> móvil)
 $('#btnExpProg').onclick=()=>{
- const payload={version:1,fecha:new Date().toISOString(),stats,fallos,hist,srs,extra,temario_check:store.get('temario_check',{})};
+ const payload={version:1,fecha:new Date().toISOString(),stats,fallos,hist,srs,extra,temario_check:store.get('temario_check',{}),notas:store.get('notas',{})};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='progreso_tai_'+new Date().toISOString().slice(0,10)+'.json';a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
@@ -376,6 +376,7 @@ $('#fileImpProg').onchange=e=>{
   if(d.srs&&typeof d.srs==='object'){srs=d.srs;store.set('srs',srs)}
   if(Array.isArray(d.extra)){extra=d.extra;store.set('extra',extra)}
   if(d.temario_check&&typeof d.temario_check==='object'){store.set('temario_check',d.temario_check)}
+  if(d.notas&&typeof d.notas==='object'){store.set('notas',d.notas)}
   home();ask('Progreso importado correctamente.',null);
  }catch(err){ask('El archivo seleccionado no es un progreso TAI válido.',null)}};
  r.readAsText(f);e.target.value='';
