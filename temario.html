@@ -190,6 +190,14 @@ if(window.TAI_OFICIALES&&Array.isArray(window.TAI_OFICIALES.examenes)){
 const getLS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const setLS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let checked=getLS('tai_temario_check',{}), notas=getLS('tai_notas',{}), nbLinks=getLS('tai_nb_links',{});
+const DEFAULT_NB={
+  B1:'https://notebook.google.com/notebook/e4db027d-7b3c-4f5e-be12-3445f3c884ee',
+  B2:'https://notebook.google.com/notebook/e4db027d-7b3c-4f5e-be12-3445f3c884ee',
+  B3:'https://notebook.google.com/notebook/e4db027d-7b3c-4f5e-be12-3445f3c884ee',
+  B4:'https://notebook.google.com/notebook/e4db027d-7b3c-4f5e-be12-3445f3c884ee',
+  ALL:'https://notebook.google.com/notebook/e4db027d-7b3c-4f5e-be12-3445f3c884ee',
+  SUP:'https://notebook.google.com/notebook/50214aa6-5e95-4936-b822-d76b7640c15d'
+};
 const stats=getLS('tai_stats',{});
 
 function applyTheme(t){
@@ -313,7 +321,7 @@ function renderNotebookLM(){
       </div>
       <div class="nb-grid">
         ${packs.map(p=>{
-          const url=base+p.file, saved=nbLinks[p.id]||'';
+          const url=base+p.file, saved=nbLinks[p.id]||DEFAULT_NB[p.id]||'';
           return `<div class="nb-card">
             <h3 style="margin:0;font-size:15.5px">${esc(p.tit)}</h3>
             <p class="summary" style="font-size:13.2px;flex:1">${esc(p.desc)}</p>
