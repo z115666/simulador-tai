@@ -1,0 +1,849 @@
+# TAI 2027 · Supuestos Prácticos Oficiales INAP (2019–2025) y Práctica
+Incluye los supuestos prácticos de Bloque IV (Sistemas) y Bloque III (Desarrollo) con enunciado completo, preguntas y respuestas oficiales definitivas.
+
+## [IV] Supuesto de Sistemas · Migración de una sede ministerial
+
+**Enunciado / Contexto:** Una Subdirección General con 180 puestos va a renovar su infraestructura. Dispone de dos servidores físicos con Windows Server que se virtualizarán, un NAS para ficheros, una red plana 192.168.10.0/24 y una conexión a Internet con un único cortafuegos. Se pide segmentar la red, asegurar las copias, publicar una aplicación web interna para ciudadanos y permitir el teletrabajo de 60 personas, cumpliendo el ENS en categoría MEDIA.
+
+1. Para separar puestos, servidores, impresoras y gestión en la misma infraestructura física se usarán:
+   - **Respuesta correcta:** VLAN 802.1Q
+   - **Clave:** Las VLAN segmentan lógicamente.
+2. Si se divide 192.168.10.0/24 en 4 subredes iguales, la máscara será:
+   - **Respuesta correcta:** /26
+   - **Clave:** 4 subredes = 2 bits más: /26, con 62 hosts cada una.
+3. La dirección de difusión de la subred 192.168.10.64/26 es:
+   - **Respuesta correcta:** 192.168.10.127
+   - **Clave:** Rango .64–.127; difusión .127.
+4. Para que los equipos de distintas VLAN se comuniquen se necesita:
+   - **Respuesta correcta:** Un router o switch de capa 3
+   - **Clave:** Enrutamiento entre VLAN.
+5. El hipervisor adecuado para virtualizar los servidores en producción es de tipo:
+   - **Respuesta correcta:** 1 (bare metal)
+   - **Clave:** Tipo 1: ESXi, Hyper-V, KVM.
+6. La aplicación web para ciudadanos debe ubicarse en:
+   - **Respuesta correcta:** Una DMZ
+   - **Clave:** Servicios expuestos en la DMZ.
+7. El certificado del servidor web público debe garantizar como mínimo:
+   - **Respuesta correcta:** TLS 1.2 o superior
+   - **Clave:** Protocolos obsoletos deshabilitados.
+8. Para el teletrabajo seguro de 60 personas la solución más adecuada es:
+   - **Respuesta correcta:** Una VPN con autenticación multifactor
+   - **Clave:** VPN + MFA.
+9. La cabecera que obliga a los navegadores a usar siempre HTTPS con el portal es:
+   - **Respuesta correcta:** HSTS
+   - **Clave:** Strict-Transport-Security.
+10. Con copias completas los domingos y diferenciales el resto de días, para restaurar el jueves se necesita:
+   - **Respuesta correcta:** La completa del domingo y la diferencial del jueves
+   - **Clave:** La diferencial acumula desde la completa.
+11. Para proteger las copias frente a ransomware se recomienda:
+   - **Respuesta correcta:** Una copia inmutable o desconectada (offline)
+   - **Clave:** Inmutabilidad o air-gap.
+12. La categoría MEDIA del ENS se determina:
+   - **Respuesta correcta:** Por el nivel más alto de las dimensiones de seguridad de la información y los servicios
+   - **Clave:** Se valora el impacto en cada dimensión.
+13. El registro centralizado de eventos para detectar incidentes se realiza con un:
+   - **Respuesta correcta:** SIEM
+   - **Clave:** Security Information and Event Management.
+14. El protocolo para sincronizar la hora de todos los equipos (clave para la trazabilidad) es:
+   - **Respuesta correcta:** NTP
+   - **Clave:** Network Time Protocol.
+15. Para autenticar el acceso de los equipos a los puertos del switch se usa:
+   - **Respuesta correcta:** 802.1X con RADIUS
+   - **Clave:** Control de acceso basado en puerto.
+16. Para alta disponibilidad de la puerta de enlace entre dos routers se emplea:
+   - **Respuesta correcta:** VRRP/HSRP
+   - **Clave:** Redundancia de primer salto.
+17. Las contraseñas de las cuentas de servicio deben:
+   - **Respuesta correcta:** Ser robustas, únicas y gestionadas con un gestor de secretos
+   - **Clave:** Buenas prácticas y ENS.
+18. Para que el NAS ofrezca recursos compartidos a equipos Windows se usa:
+   - **Respuesta correcta:** SMB
+   - **Clave:** SMB/CIFS.
+19. El sistema que distribuye actualizaciones de Windows de forma centralizada en la red local es:
+   - **Respuesta correcta:** WSUS
+   - **Clave:** Windows Server Update Services.
+20. Ante un incidente grave en un sistema del ENS, se debe notificar al:
+   - **Respuesta correcta:** CCN-CERT
+   - **Clave:** El CCN-CERT es el CERT gubernamental para el sector público.
+
+## [III] TAI LI 2025 modelo A · Supuesto I (Desarrollo)
+
+**Enunciado / Contexto:** El Ministerio de Educación, Formación Profesional y Deportes ha puesto en marcha el proyecto EDUCA-DATA 2030, cuyo objetivo es diseñar, desarrollar e implantar un sistema integral para el seguimiento, análisis y toma de decisiones estratégicas sobre los diferentes programas educativos. El sistema permitirá la visualización de indicadores clave de rendimiento (KPI) relativos a centros educativos, programas formativos y alumnado, entre otros muchos. La solución se integrará con los sistemas corporativos existentes mediante servicios REST y procesamientos ETL, y almacenará la información en una base de datos Oracle Database 19c Enterprise Edition. El desarrollo se realizará utilizando Java SE Development Kit (JDK) 17, Spring Boot 3.2.2, Apache Maven 3.9.6, un servidor de aplicaciones Apache Tomcat 10.1.18 y un frontend basado en HTML5, CSS3 y JavaScript ECMAScript 2022. El control de versiones se realizará con Git 2.43 y la integración continua mediante Jenkins 2.426. Asimismo, el sistema incorporará funcionalidades de inteligencia artificial basadas en modelos de predicción implementados con Python 3.11 y TensorFlow 2.15 para anticipar riesgos de abandono escolar. Además, la aplicación se integrará con una aplicación desarrollada en C# 14 y .NET 10 para obtener otros indicadores relevantes para el sistema. Una propuesta de parte del modelo de datos de EDUCA-DATA 2030 es el siguiente: Usted forma parte del equipo técnico responsable del diseño, desarrollo, implantación y soporte de este proyecto y deberá responder a las cuestiones que se le plantean a continuación. Para responder a estas, suponga que tiene todos los permisos necesarios en las diferentes tecnologías empleadas y que, salvo que se especifique lo contrario, se utilizan las librerías nativas que ya han sido declaradas de cada lenguaje de programación utilizado.
+
+1. Se desea garantizar en la base de datos que el campo DNI de la tabla ALUMNO no contenga valores duplicados, conforme al modelo de datos definido y asegurando el máximo rendimiento en consultas de búsqueda por dicho campo. ¿Cuál es la sentencia correcta en Oracle?
+   - **Respuesta correcta:** ALTER TABLE ALUMNO ADD CONSTRAINT dni_unique UNIQUE (dni);
+   - **Clave:** Pregunta oficial #1 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial verificada «ALTER TABLE ALUMNO ADD CONSTRAINT dni_unique UNIQUE (dni);» (repasar Tema III.3 en el Manual).
+2. El equipo técnico desea consultar en la base de datos solamente los datos de todos los alumnos que tienen matrículas asociadas. ¿Cuál de las siguientes consultas SQL en Oracle es correcta conforme al modelo de datos?
+   - **Respuesta correcta:** SELECT * FROM ALUMNO INNER JOIN MATRICULA ON ALUMNO.id_alumno = MATRICULA.id_alumno;
+   - **Clave:** Pregunta oficial #2 (TAI LI 2025 modelo A · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+3. Se quiere obtener de la base de datos el número total de matrículas por programa formativo. ¿Cuál de las siguientes consultas SQL en Oracle cumple correctamente este requisito?
+   - **Respuesta correcta:** SELECT id_programa, COUNT(*) FROM MATRICULA GROUP BY id_programa;
+   - **Clave:** Pregunta oficial #3 (TAI LI 2025 modelo A · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+4. Se le solicita crear un controlador REST que permita obtener todos los alumnos registrados mediante HTTP GET en Spring Boot. ¿Cuál es la implementación correcta?
+   - **Respuesta correcta:** @RestController public class AlumnoController { @GetMapping("/alumnos") public List<Alumno> obtenerAlumnos() { return repository.findAll(); } }
+   - **Clave:** Pregunta oficial #4 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+5. El sistema incluye un método que lanza una excepción cuando se recibe un valor inválido desde el backend: public class AlumnoService { public int obtenerMatriculas(int matriculas) { if (matriculas < 0) { throw new IllegalArgumentException(); } return matriculas; } } Se le pide verificar mediante JUnit 6 que la excepción se lanza correctamente. ¿Cuál es la prueba correcta?
+   - **Respuesta correcta:** @Test void testException() { AlumnoService service = new AlumnoService(); assertThrows(IllegalArgumentException.class, () -> service.obtenerMatriculas(-1)); }
+   - **Clave:** Pregunta oficial #5 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «@Test void testException() { AlumnoService service = new AlumnoService(); assertThrows(IllegalArgumentExceptio».
+6. El equipo técnico implementa la siguiente clase Java para comparar el identificador de un alumno con un valor específico recibido desde un servicio REST: public class Alumno { private int idAlumno; public boolean esAlumno(int id) { if (idAlumno.equals(id)) { return true; } return false; } } ¿Qué ocurrirá al ejecutar el comando javac Alumno.java ?
+   - **Respuesta correcta:** Se producirá error de compilación porque el tipo int no tiene método equals().
+   - **Clave:** Pregunta oficial #6 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+7. Se necesita ejecutar la aplicación Spring Boot. ¿Cuál es el comando de Maven correcto?
+   - **Respuesta correcta:** mvn spring-boot:run
+   - **Clave:** Pregunta oficial #7 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «mvn spring-boot:run».
+8. En una primera fase de pruebas se detecta un comportamiento erróneo en la aplicación de .NET y se toma la decisión de incluir trazas en ella. ¿Cuál de las siguientes opciones sería la forma correcta de hacerlo?
+   - **Respuesta correcta:** logger.LogInformation(“Ejecución del método finalizada correctamente.”);
+   - **Clave:** Pregunta oficial #8 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+9. El equipo técnico ha decidido modificar la aplicación desarrollada en C# y .NET con métodos que empleen programación asíncrona. ¿Cuál sería la forma correcta de definir un método "DevolverDato"?
+   - **Respuesta correcta:** async Task DevolverDato()
+   - **Clave:** Pregunta oficial #9 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «async Task DevolverDato()».
+10. El equipo técnico necesita definir una estructura HTML5 válida que incluya un contenedor para mostrar el listado de alumnos, cumpliendo el estándar HTML5 W3C y asegurando compatibilidad con navegadores modernos utilizados en el Ministerio. ¿Cuál de las siguientes estructuras es correcta?
+   - **Respuesta correcta:** <!DOCTYPE html><html><head><title>EducaData</title></head><body><div id="alumnos"></div></body></html>
+   - **Clave:** Pregunta oficial #10 (TAI LI 2025 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+11. Se debe garantizar que los documentos XML generados estén bien formados conforme a la especificación XML 1.0 para permitir su procesamiento correcto por sistemas externos. ¿Cuál de los siguientes fragmentos XML está bien formado?
+   - **Respuesta correcta:** <?xml version="1.0" encoding="UTF-8"?><alumno><id_alumno>10</id_alumno><nombre>Juan Pérez</nombre></alumno>
+   - **Clave:** Pregunta oficial #11 (TAI LI 2025 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+12. También se le pide incluir un atributo id_alumno en el elemento <alumno>, garantizando que el documento XML sea válido. ¿Cuál de los siguientes fragmentos XML lo implementaría correctamente?
+   - **Respuesta correcta:** <?xml version="1.0" encoding="UTF-8"?><alumno id_alumno="10"><nombre>Juan Pérez</nombre></alumno>
+   - **Clave:** Pregunta oficial #12 (TAI LI 2025 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+13. Le piden ejecutar una llamada REST al backend Spring Boot utilizando JavaScript para obtener el listado de alumnos desde el endpoint "http://localhost:8080/alumnos". ¿Cuál es el código correcto?
+   - **Respuesta correcta:** fetch("http://localhost:8080/alumnos").then(response => response.json()).then(data => console.log(data));
+   - **Clave:** Pregunta oficial #13 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+14. Se necesita cargar la librería TensorFlow en Python para poder definir un modelo de red neuronal conforme al diseño del sistema. ¿Cuál es la instrucción correcta?
+   - **Respuesta correcta:** import tensorflow as tf
+   - **Clave:** Pregunta oficial #14 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «import tensorflow as tf».
+15. Se requiere mejorar la experiencia del usuario permitiendo interacción dinámica en EDUCA-DATA 2030. ¿Qué lenguaje permite implementar esta funcionalidad, de forma que los navegadores Google Chrome, Microsoft Edge y Mozilla Firefox la ejecuten de forma nativa?
+   - **Respuesta correcta:** JavaScript ECMAScript 2022
+   - **Clave:** Pregunta oficial #15 (TAI LI 2025 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+16. El sistema implementa un Web Service REST que permite registrar un nuevo alumno en la base de datos. Lo utiliza una aplicación administrativa que envía una solicitud al backend para crear el nuevo registro. Tras crear correctamente el recurso en la base de datos, el Web Service debe devolver el código HTTP adecuado conforme a los estándares REST. ¿Cuál es el código de estado HTTP que existe específicamente para responder a este caso?
+   - **Respuesta correcta:** 201 Created
+   - **Clave:** Pregunta oficial #16 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+17. Se debe implementar correctamente la estructura del contenido principal del aplicativo, garantizando accesibilidad a usuarios que utilizan tecnologías de asistencia como lectores de pantalla. ¿Qué actuación se recomienda en las pautas de accesibilidad WCAG 2.1?
+   - **Respuesta correcta:** Utilizar etiquetas semánticas HTML5 como <main>, <section> y <header> para estructurar el contenido.
+   - **Clave:** Pregunta oficial #17 (TAI LI 2025 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+18. Se quiere desarrollar un menú desplegable personalizado para el frontend de la aplicación. ¿Qué atributo es imprescindible para que un lector de pantalla informe al usuario de que el menú está desplegado?
+   - **Respuesta correcta:** aria-expanded="true"
+   - **Clave:** Pregunta oficial #18 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «aria-expanded="true"».
+19. Se ha incorporado un nuevo miembro al equipo y en la preparación de su entorno de desarrollo local, después de clonar el repositorio, ha ejecutado el comando git fetch. ¿Qué hace este comando?
+   - **Respuesta correcta:** Descarga objetos y referencias del remoto y actualiza las ramas de seguimiento remoto, registrando lo obtenido en .git/FETCH_HEAD, sin integrar cambios en la rama actual.
+   - **Clave:** Pregunta oficial #19 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+20. ¿Cuál de estas opciones recomienda OWASP para prevenir ataques XSS en la aplicación?
+   - **Respuesta correcta:** Validar y escapar correctamente los datos antes de mostrarlos en el navegador.
+   - **Clave:** Pregunta oficial #20 (TAI LI 2025 modelo A · Supuesto I). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
+21. Se ha optado por utilizar GitHub como repositorio de código, con vistas a usar workflows de GitHub Actions. ¿Dónde deben almacenarse los ficheros de workflows y qué extensión deben tener?
+   - **Respuesta correcta:** En .github/workflows y con extensión .yml o .yaml
+   - **Clave:** Pregunta de reserva #1 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial verificada «En .github/workflows y con extensión .yml o .yaml» (repasar Tema III.7 en el Manual).
+22. Se va a impartir un taller de formación de Git a los miembros que desconocen su estructura y funcionamiento. ¿Cuál de las siguientes opciones enumera correctamente los 4 tipos de datos que componen el modelo de datos de Git?
+   - **Respuesta correcta:** Objects, References, Index y Reflogs.
+   - **Clave:** Pregunta de reserva #3 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+23. Tras un debate sobre cómo resolver un problema en la aplicación, se ha optado por utilizar un algoritmo greedy (voraz). Este algoritmo:
+   - **Respuesta correcta:** Siempre toma la decisión que parece más buena en el momento.
+   - **Clave:** Pregunta de reserva #4 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «Siempre toma la decisión que parece más buena en el momento.».
+24. El equipo técnico necesita crear un usuario en Oracle llamado EDUCA_USER con contraseña segura, conforme a los requisitos del sistema, para que la aplicación pueda conectarse a la base de datos. ¿Cuál es la sentencia correcta en Oracle?
+   - **Respuesta correcta:** CREATE USER EDUCA_USER IDENTIFIED BY password123; 2025 - TAI-L (MODELO A) Página 11 de 14
+   - **Clave:** Pregunta de reserva #5 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «CREATE USER EDUCA_USER IDENTIFIED BY password123; 2025 - TAI-L (MODELO A) Página 11 de 14».
+
+## [IV] TAI LI 2025 modelo A · Supuesto II (Sistemas)
+
+**Enunciado / Contexto:** La Subdirección General de Tecnologías de la Información y Comunicaciones (en adelante SGTIC) del Ministerio al que usted se acaba de incorporar, mantiene un CPD principal que cuenta con la siguiente infraestructura física y lógica: - Servidores Windows Server 2019 para los servicios de Directorio Activo (AD), DNS y DHCP. - Servidores Linux Red Hat Enterprise Linux (RHEL) 8.8, basado en Systemd, para los servicios web, base de datos y correo electrónico. A nivel de comunicaciones la SGTIC cuenta con switches y routers Cisco IOS 15.x y firewalls de distintos fabricantes para realizar la segmentación de red. Se dispone de dos líneas redundadas para la conexión a Internet y otras dos líneas para la conexión a Red SARA. Los puestos de trabajo son Windows 11 Enterprise en versión 25H2. La SGTIC cuenta con dos grandes rangos de direccionamiento: - La red interna 10.30.16.0/20, que da servicio a usuarios y servidores internos. - La DMZ 172.19.50.0/27, que aloja, entre otros servicios, los servidores web01 (Nginx) y mail01 (Postfix). Entre otras, la SGTIC cuenta con una VLAN denominada VLAN 10 para usuarios y otra denominada VLAN 20 para servidores. El router de distribución integra DHCP relay hacia el servidor DHCP de la VLAN 20. Entre sus tareas como integrante del Servicio de Sistemas, Comunicaciones y Seguridad Informática de la SGTIC se encuentran el mantenimiento y operación de los distintos elementos que conforman la infraestructura tecnológica de la SGTIC, así como el diagnóstico y resolución de las incidencias que afecten a dichos elementos. Salvo indicación expresa, usted dispone de los permisos necesarios para realizar todas las operaciones requeridas y las siguientes preguntas están referidas a la infraestructura anteriormente especificada.
+
+1. Se le asigna la gestión de la red interna 10.30.16.0/20. Si la VLAN 10 usa la primera subred del rango de direccionamiento de esa red, con 25 bits de máscara de red, ¿cuáles son su dirección de red y broadcast, respectivamente?
+   - **Respuesta correcta:** 10.30.16.0 y 10.30.16.127
+   - **Clave:** Pregunta oficial #1 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+2. También se le solicita el número máximo de hosts disponibles de la red interna 10.30.16.0/20, indique la respuesta correcta:
+   - **Respuesta correcta:** 4094
+   - **Clave:** Pregunta oficial #2 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «4094».
+3. Se le pide segmentar la subred 10.30.24.0/21 en 4 subredes de igual tamaño. ¿Cuál será la dirección de red y la máscara de la tercera subred?
+   - **Respuesta correcta:** 10.30.28.0/23
+   - **Clave:** Pregunta oficial #3 (TAI LI 2025 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+4. En la SVI (Switched Virtual Interface) de la VLAN 10 del router de distribución, ¿qué comando de Cisco IOS 15.x habilita el DHCP relay hacia el servidor 10.30.20.5?
+   - **Respuesta correcta:** ip helper-address 10.30.20.5
+   - **Clave:** Pregunta oficial #4 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+5. También le preguntan qué comando usaría para ver la tabla de enrutamiento en el servidor web01 (RHEL):
+   - **Respuesta correcta:** ip route show
+   - **Clave:** Pregunta oficial #5 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «ip route show».
+6. Para habilitar el servicio nginx automáticamente en el arranque del servidor web01, ¿qué orden de systemd resulta adecuada?
+   - **Respuesta correcta:** systemctl enable nginx
+   - **Clave:** Pregunta oficial #6 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.
+7. En el servidor web01, un contenedor con ID "3f7" está consumiendo demasiados recursos y debe interrumpirse inmediatamente. ¿Cuál es el comando que debe ejecutar?
+   - **Respuesta correcta:** docker kill 3f7
+   - **Clave:** Pregunta oficial #7 (TAI LI 2025 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+8. Adicionalmente, habiendo comprobado que ya no es necesario, le solicitan eliminarlo también. ¿Cuál es el comando a ejecutar?
+   - **Respuesta correcta:** docker rm 3f7
+   - **Clave:** Pregunta oficial #8 (TAI LI 2025 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+9. Se necesita descargar una imagen desde Docker Hub, ¿qué comando utilizaría para descargar la imagen “ImagenA” al equipo local?
+   - **Respuesta correcta:** docker pull ImagenA
+   - **Clave:** Pregunta oficial #9 (TAI LI 2025 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+10. Se quiere comprobar si el servicio HTTPS está permitido en la zona pública del cortafuegos del servidor web01. ¿Qué comando ofrece la verificación correcta?
+   - **Respuesta correcta:** firewall-cmd --zone=public --list-services
+   - **Clave:** Pregunta oficial #10 (TAI LI 2025 modelo A · Supuesto II). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
+11. Desde web01 se le pide verificar qué ruta efectiva (interfaz/next hop) usa el kernel para llegar a db01 (10.30.20.30). ¿Qué orden sería la adecuada?
+   - **Respuesta correcta:** ip route get 10.30.20.30
+   - **Clave:** Pregunta oficial #11 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «ip route get 10.30.20.30».
+12. Le piden probar conectividad de capa 4 (TCP connect) desde web01 a db01 (10.30.20.30:3306) sin cliente MySQL. ¿Qué sonda simple es adecuada?
+   - **Respuesta correcta:** nc -vz 10.30.20.30 3306
+   - **Clave:** Pregunta oficial #12 (TAI LI 2025 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+13. Le solicitan listar rápidamente los puertos en escucha del sistema. En RHEL, ¿cuál indicaría que es un comando válido?
+   - **Respuesta correcta:** ss -ltn En los servidores RHEL 8.8 se usa RAID por hardware y LVM para la gestión de volúmenes de datos. Para la gestión de copias de seguridad se usa el producto Veeam Backup y se sigue la política de copias 3-2-1, usando estrategias basadas en snapshots y backups. Los servidores RHEL deberán seguir las recomendaciones de seguridad del CCN-CERT.
+   - **Clave:** Pregunta oficial #13 (TAI LI 2025 modelo A · Supuesto II). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
+14. ¿Qué opción refleja correctamente la estrategia 3-2-1?
+   - **Respuesta correcta:** 3 copias de los datos, en 2 soportes distintos, con 1 copia fuera de la sede.
+   - **Clave:** Pregunta oficial #14 (TAI LI 2025 modelo A · Supuesto II). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
+15. Para el cumplimiento de normativas de seguridad, en RHEL se quiere realizar una auditoría detallada que permita monitorizar accesos y modificaciones a archivos o directorios, basándose en reglas de auditoria preconfiguradas. ¿Qué componente del sistema diría que está diseñado para ello?
+   - **Respuesta correcta:** auditd
+   - **Clave:** Pregunta oficial #16 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «auditd».
+16. Se desea reforzar la seguridad en el correo. Para IMAP seguro (IMAPS), ¿qué puerto estándar, indicado por IANA, debe exponerse?
+   - **Respuesta correcta:** 993
+   - **Clave:** Pregunta oficial #17 (TAI LI 2025 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+17. En el servidor de Windows Server 2019, se quiere agregar un usuario a un grupo global desde el Controlador de Dominio (DC), ¿qué herramienta gráfica nativa usaría?
+   - **Respuesta correcta:** Active Directory Users and Computers (dsa.msc).
+   - **Clave:** Pregunta oficial #18 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.
+18. Se necesita instalar un nuevo controlador de dominio en un servidor Windows Server 2019, ¿qué comando cmdlet de PowerShell permite instalar el rol de Servicios de Dominio de Active Directory (AD)?
+   - **Respuesta correcta:** Install-WindowsFeature -name AD-Domain-Services -IncludeManagementTools
+   - **Clave:** Pregunta oficial #19 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.
+19. En Windows 11, le piden copiar todo el contenido de un directorio de origen, “C:\DirectorioA”, en un directorio de destino existente, “C:\DirectorioB”, de forma recursiva. ¿Qué comando cmdlet de PowerShell le permite hacer lo solicitado?
+   - **Respuesta correcta:** Copy-Item -Path “C:\DirectorioA\*” -Destination “C:\DirectorioB” -Recurse
+   - **Clave:** Pregunta oficial #20 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.
+20. En el servidor db01 (RHEL 8.8), se desea añadir de forma persistente una regla que permita el acceso al puerto 3306/TCP solo desde la DMZ 172.19.50.0/27. La zona efectiva del servidor es public. La activación en tiempo de ejecución se realizará posteriormente según el procedimiento estándar. ¿Qué comando añade la regla persistente correcta en la zona public?
+   - **Respuesta correcta:** firewall-cmd --permanent --zone=public --add-rich-rule='rule family="ipv4" source address="172.19.50.0/27" port protocol="tcp" port="3306" accept'
+   - **Clave:** Pregunta de reserva #1 (TAI LI 2025 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+21. ¿Qué ajuste de sysctl del kernel resulta adecuado para mitigar ataques de suplantación de IP (IP spoofing) mediante filtrado de ruta inversa en RHEL 8.8?
+   - **Respuesta correcta:** Configurar net.ipv4.conf.all.rp_filter=1
+   - **Clave:** Pregunta de reserva #2 (TAI LI 2025 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+22. En un equipo Windows 11 de la red de usuarios, necesita añadir una regla de firewall de Windows Defender llamada "Puerto8443" para permitir conexiones entrantes TCP al puerto 8443. ¿Cuál es el comando correcto que ejecutaría desde la línea de comandos con privilegios de administrador?
+   - **Respuesta correcta:** netsh advfirewall firewall add rule name="Puerto8443" dir=in action=allow protocol=TCP localport=8443
+   - **Clave:** Pregunta de reserva #3 (TAI LI 2025 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+23. Tras la instalación del nuevo controlador de dominio en Windows Server 2019, se observa que presenta errores de replicación. ¿Qué comando le permitiría obtener un resumen del estado de replicación entre controladores de dominio?
+   - **Respuesta correcta:** repadmin /replsummary
+   - **Clave:** Pregunta de reserva #4 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «repadmin /replsummary».
+24. En db01 (RHEL 8.8) existe un grupo de volúmenes LVM2 llamado vg_datos con 200 GiB libres. El volumen lógico lv_contenido (actualmente 500 GiB) contiene un sistema de ficheros XFS montado en /contenido. No hay snapshots activos. Se requiere ampliar la capacidad disponible en /contenido hasta 600 GiB, sin cambiar el punto de montaje ni la estructura del volumen y sin añadir discos nuevos. ¿Cuál es la secuencia de acciones correcta a nivel lógico para realizar la ampliación?
+   - **Respuesta correcta:** Extender el volumen lógico a 600 GiB y, a continuación, ampliar en línea el sistema de ficheros XFS sobre /contenido.
+   - **Clave:** Pregunta de reserva #5 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «Extender el volumen lógico a 600 GiB y, a continuación, ampliar en línea el sistema de ficheros XFS sobre /con».
+
+## [III] TAI LI 2025 extraordinario · Supuesto I (Desarrollo)
+
+**Enunciado / Contexto:** Usted forma parte de un grupo de funcionarios de nuevo ingreso que se acaban de incorporar a una Subdirección General de Tecnologías de la Información y Comunicaciones de un ministerio y una de las primeras tareas que se les encomienda es continuar el desarrollo de una aplicación que empezó un funcionario que ya no está en la subdirección. La aplicación se compone de un frontend desarrollado con Angular 21 que se comunica con dos APIs: • API de persistencia: Desarrollada en ASP.NET 10 con C# 14, expone servicios REST para realizar operaciones de consulta, escritura y borrado en una base de datos SQL Server 2025. Además, utiliza Nunit 3.0 para pruebas. • API de integración con servicios de la Agencia Estatal de Administración Digital (AEAD): Desarrollada en Java SE Development Kit (JDK) 8, expone servicios SOAP que están integrados con los servicios de GEISER. Se utiliza Git 2.43 como herramienta de control de versiones y las dos APIs están documentadas haciendo uso del estándar OpenAPI/Swagger 3.1.0. Usted forma parte del equipo técnico responsable del diseño, desarrollo, implantación y soporte de este proyecto y deberá responder a las cuestiones que se le plantean a continuación. Para responder a estas, suponga que tiene todos los permisos necesarios en las diferentes tecnologías empleadas y que, salvo que se especifique lo contrario, se utilizan las librerías nativas que ya han sido declaradas de cada lenguaje de programación utilizado.
+
+1. Se necesita establecer un enlace bidireccional entre un campo de entrada y una propiedad del componente de Angular. Señale la opción correcta para ello:
+   - **Respuesta correcta:** <input type="text" [(ngModel)]="email" />
+   - **Clave:** Pregunta oficial #1 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «<input type="text" [(ngModel)]="email" />».
+2. Se quiere mostrar la fecha y hora en una parte de la aplicación. Esta información está en una propiedad del componente de Angular llamada fechaHora y un ejemplo del formato deseado es: 12/04/2026 19:32. ¿Cuál sería la opción correcta?
+   - **Respuesta correcta:** <p>Fecha y hora: {{ fechaHora | date: 'dd/MM/yyyy HH:mm' }}</p>
+   - **Clave:** Pregunta oficial #2 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «<p>Fecha y hora: {{ fechaHora | date: 'dd/MM/yyyy HH:mm' }}</p>».
+3. Dada la siguiente clase CSS: div { text-align: center; font-weight: bold; border-radius: 20px; box-shadow: 4px 4px 4px black; background-color: limegreen; } ¿Qué pasará visualmente con el siguiente elemento HTML?: <div>Bienvenido</div>
+   - **Respuesta correcta:** El texto se mostrará centrado y en negrita sobre una caja rectangular de color verde lima, con borde redondo y con sombra negra aplicada a la caja.
+   - **Clave:** Pregunta oficial #3 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+4. En una clase de TypeScript se definen los siguientes arrays: const menuAdministrador = ["Usuarios", "Permisos"]; const menuGestor = ["Notificaciones", "Usuarios", "Asientos registrales"]; En esa misma clase hay una función que ejecuta la siguiente operación: return […menuAdministrador, …menuGestor] ¿Qué hace esta operación?
+   - **Respuesta correcta:** Genera un nuevo array con el contenido de menuAdministrador y menuGestor.
+   - **Clave:** Pregunta oficial #4 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial verificada «Genera un nuevo array con el contenido de menuAdministrador y menuGestor.» (repasar Tema III.7 en el Manual).
+5. Necesita instalar Entity Framework en la API de .NET. ¿Con qué comando se puede hacer?
+   - **Respuesta correcta:** dotnet package add Microsoft.EntityFrameworkCore
+   - **Clave:** Pregunta oficial #5 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial verificada «dotnet package add Microsoft.EntityFrameworkCore» (repasar Tema III.5 en el Manual).
+6. Se va a desarrollar una nueva consulta en la API de .NET para obtener todos los usuarios cuyo primer apellido contenga una cadena de texto almacenada en una variable llamada “texto”. ¿Cuál sería la forma correcta de hacerlo?
+   - **Respuesta correcta:** await context.Usuarios.Where(u => u.Apellido1.Contains(texto)).ToListAsync();
+   - **Clave:** Pregunta oficial #6 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «await context.Usuarios.Where(u => u.Apellido1.Contains(texto)).ToListAsync();».
+7. Se está implementando un sistema de informes en la API de Java y uno de los datos a incluir es el total de asientos registrales recibidos en el año 2026. ¿Cuál es la forma correcta de hacerlo?
+   - **Respuesta correcta:** asientos.stream().filter(n -> n.getAñoPresentacion() == 2026).count();
+   - **Clave:** Pregunta oficial #7 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «asientos.stream().filter(n -> n.getAñoPresentacion() == 2026).count();».
+8. Se desea añadir a la API de Java la integración con los servicios de Notifica. ¿Cómo podría, a partir del fichero notifica.wsdl, generar las clases Java para esos servicios web en un paquete llamado “notificaciones”?
+   - **Respuesta correcta:** wsimport -p notificaciones notifica.wsdl
+   - **Clave:** Pregunta oficial #8 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+9. Se necesita crear una vista en la base de datos SQL Server para saber cuántos expedientes ha tramitado cada usuario. ¿Cuál sería la forma correcta de crearla?
+   - **Respuesta correcta:** CREATE VIEW ExpTramitados AS SELECT IdUsuarioTramitador, COUNT(IdExpediente) FROM Expedientes GROUP BY IdUsuarioTramitador;
+   - **Clave:** Pregunta oficial #9 (TAI LI 2025 extraordinario · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+10. Al acceder a la aplicación se quiere mostrar una serie de información para los administradores. ¿Qué sentencia de SQL Server es la correcta para obtener los últimos 10 usuarios dados de alta en una tabla de 100 usuarios?
+   - **Respuesta correcta:** SELECT TOP(10) Nombre, Apellido1, Apellido2 FROM Usuarios ORDER BY FechaCreacion DESC;
+   - **Clave:** Pregunta oficial #10 (TAI LI 2025 extraordinario · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+11. Debido a unas pruebas realizadas en el entorno de preproducción, la secuencia de la identidad de una tabla de SQL Server se ha desajustado y necesita reiniciarla. ¿Cómo lo haría?
+   - **Respuesta correcta:** DBCC CHECKIDENT(‘TablaPruebas’);
+   - **Clave:** Pregunta oficial #11 (TAI LI 2025 extraordinario · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+12. Para evitar ataques XSS mediante rastreo MIME se va a añadir una cabecera a las respuestas de las dos APIs al frontend. ¿De qué cabecera se trata?
+   - **Respuesta correcta:** X-Content-Type-Options: nosniff
+   - **Clave:** Pregunta oficial #12 (TAI LI 2025 extraordinario · Supuesto I). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
+13. En las peticiones a la API de persistencia observa que se incluye la cabecera: Authorization: Bearer eyJhbG.eyJzdW.KMUFsI ¿De qué tipo de autenticación se trata?
+   - **Respuesta correcta:** A través de un JWT (JSON Web Token).
+   - **Clave:** Pregunta oficial #13 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+14. Revisando el código HTML del apartado de gestión de usuarios de la aplicación ha detectado un problema de accesibilidad web: <h1>Gestión de usuarios</h1> <span><strong>Seleccione un usuario para ver acciones</strong></span> <h3>Administradores</h3> Indique cuál es:
+   - **Respuesta correcta:** Hay un salto en la jerarquía de encabezados, de <h1> a <h3>, sin pasar por <h2>.
+   - **Clave:** Pregunta oficial #14 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+15. En la API de persistencia encuentra una clase con el siguiente método: public void crearExpediente() { this.expediente.crearCarpetas(); this.expediente.crearDocumentos(); this.expediente.crearIndice(); } ¿Qué patrón de diseño se está utilizando?
+   - **Respuesta correcta:** Builder.
+   - **Clave:** Pregunta oficial #15 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial verificada «Builder.» (repasar Tema III.4 en el Manual).
+16. Se va a proceder a realizar pruebas unitarias en la API de persistencia con la herramienta Nunit 3.0. ¿Cuál de las siguientes opciones es una definición correcta de una clase de pruebas?
+   - **Respuesta correcta:** [TestFixture] public sealed class Tests { [Test] public void Test() {} }
+   - **Clave:** Pregunta oficial #16 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+17. Uno de sus compañeros ha desarrollado un servicio REST que recibe un JSON y le ha pedido ayuda para probar su funcionamiento, para lo cual va a utilizar la herramienta Postman versión 12. ¿Con qué tipo de dato debería enviar el cuerpo de la petición?
+   - **Respuesta correcta:** raw
+   - **Clave:** Pregunta oficial #17 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+18. Se ha detectado un error en una de las últimas subidas de código a la rama develop del repositorio. Tras una fase de investigación, sospecha que el error está en un commit concreto. ¿Con qué operación de Git puede incorporar ese commit a una rama aparte para continuar su investigación?
+   - **Respuesta correcta:** git cherry-pick
+   - **Clave:** Pregunta oficial #18 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+19. Un compañero le consulta por los formatos en los que puede generar la documentación de OpenAPI/Swagger. ¿Cuáles son?
+   - **Respuesta correcta:** YAML y JSON.
+   - **Clave:** Pregunta oficial #19 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+20. Para evitar ataques de denegación de servicio se ha decidido implementar un control de peticiones máximas en un periodo de tiempo concreto (rate limiting). ¿Qué código HTTP deberá devolverse cuando un usuario alcance el límite establecido?
+   - **Respuesta correcta:** 429
+   - **Clave:** Pregunta oficial #20 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
+21. ¿Con qué tipo de fichero debe trabajar si desea implementar pruebas unitarias en un componente del frontend?
+   - **Respuesta correcta:** spec.ts
+   - **Clave:** Pregunta de reserva #1 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+22. En uno de los componentes del frontend detecta la siguiente expresión regular para controlar el campo de entrada del teléfono: [\+34|34]*[ -]*(3)[0-9]{8} ¿Cuál de las siguientes opciones cumple la expresión regular?
+   - **Respuesta correcta:** +34641992011 2025 - TAI-L (EXTRAORDINARIO) Página 11 de 15
+   - **Clave:** Pregunta de reserva #2 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «+34641992011 2025 - TAI-L (EXTRAORDINARIO) Página 11 de 15».
+23. Le consultan si conoce alguna herramienta para formatear el código de la aplicación. ¿Cuál de las siguientes es una opción válida para ello?
+   - **Respuesta correcta:** Prettier.
+   - **Clave:** Pregunta de reserva #3 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «Prettier.».
+24. En la Subdirección se han sustituido los ordenadores utilizados para desarrollar aplicaciones, y por tanto, debe clonarse el repositorio de código de la aplicación para continuar su trabajo. ¿Con qué comando de Git puede hacerlo?
+   - **Respuesta correcta:** git clone
+   - **Clave:** Pregunta de reserva #4 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+25. Tras realizar una modificación en la API de Java se necesita aumentar el número de versión de la API. ¿Qué fichero deberá modificar para ello, suponiendo que se usa Maven 3.9?
+   - **Respuesta correcta:** pom.xml
+   - **Clave:** Pregunta de reserva #5 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+
+## [IV] TAI LI 2025 extraordinario · Supuesto II (Sistemas)
+
+**Enunciado / Contexto:** La Subdirección General de Tecnologías de la Información y Comunicaciones del Ministerio donde usted trabaja (en adelante SGTIC), se encuentra actualmente en un proceso continuo de modernización y mejora de su infraestructura tecnológica, incorporando progresivamente nuevas soluciones y sustituyendo aquellas que han quedado más obsoletas, por lo que coexisten soluciones tradicionales con otras más actuales. No obstante, algunas de estas herramientas continúan siendo funcionales y válidas en los entornos descritos, por lo que es necesario seguir gestionándolas y manteniéndolas. Se le ha encargado la administración de ciertos servidores que alojan diversas bases de datos y aplicaciones web. Entre los servidores de bases de datos se encuentran 2 servidores SQL Server 2019 en clúster que funcionan bajo Windows Server 2019. Como servidores web que publican las aplicaciones web, tenemos: - 2 servidores IIS 10.0 - 2 servidores Tomcat 9 Los servidores con IIS funcionan bajo Windows Server 2019 y los servidores con Tomcat funcionan bajo Linux RedHat Enterprise Linux 8 (en adelante RHEL), donde el servicio Tomcat 9 está registrado como tomcat9.service Como servicio de correo se utiliza Exchange Online de Microsoft 365, en cuyo tenant usted tiene permisos de administración global. En el organismo, además, usted tiene que gestionar switches Cisco IOS 15.x para poder hacer verificaciones post configuración, y la DMZ aloja, entre otros servicios, el servidor web01 (Nginx). Entre sus tareas como integrante del Servicio de Sistemas, Comunicaciones y Seguridad Informática de la SGTIC también se encuentra el mantenimiento y operación de los distintos elementos que conforman la infraestructura tecnológica de la SGTIC, así como el diagnóstico y resolución de las incidencias que afecten a dichos elementos. Salvo indicación expresa, usted dispone de los permisos necesarios para realizar todas las operaciones requeridas y se encuentra en los directorios o lugares adecuados para realizar las consultas que se le indican. A continuación, se le solicita que responda a las siguientes cuestiones relacionadas con su trabajo en el organismo referidas a la infraestructura anteriormente especificada:
+
+1. En el servidor RHEL se tiene un fichero script.sh con permisos -rw-r--r--, ¿qué comando permite hacerlo ejecutable solo por el propietario, sin modificar los permisos de grupo ni otros usuarios?
+   - **Respuesta correcta:** chmod u+x script.sh
+   - **Clave:** Pregunta oficial #1 (TAI LI 2025 extraordinario · Supuesto II). Clave: SO: Round Robin usa quantum; deadlock exige 4 condiciones de Coffman; Linux permisos r=4, w=2, x=1; Android usa kernel Linux.
+2. También necesita saber en RHEL cuál de los siguientes comandos se utiliza para crear un nuevo directorio en la ubicación actual:
+   - **Respuesta correcta:** mkdir nuevo_directorio
+   - **Clave:** Pregunta oficial #2 (TAI LI 2025 extraordinario · Supuesto II). Clave: respuesta oficial definitiva verificada «mkdir nuevo_directorio».
+3. Le han asignado una incidencia referida a un sistema Linux y le preguntan qué muestra el comando hostname -f
+   - **Respuesta correcta:** Muestra el nombre completo cualificado (FQDN) del equipo.
+   - **Clave:** Pregunta oficial #3 (TAI LI 2025 extraordinario · Supuesto II). Clave: respuesta oficial definitiva verificada «Muestra el nombre completo cualificado (FQDN) del equipo.».
+4. En los servidores Windows 2019 Standard del organismo se le solicita comprobar con netsh advfirewall el estado del perfil activo del Firewall de Windows. Indique cómo debería realizarlo desde la línea de comandos:
+   - **Respuesta correcta:** netsh advfirewall show currentprofile
+   - **Clave:** Pregunta oficial #4 (TAI LI 2025 extraordinario · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.
+5. También se necesita activar el Firewall de Windows para el perfil actual con netsh advfirewall. ¿Qué comando utilizaría?
+   - **Respuesta correcta:** netsh advfirewall set currentprofile state on 2025 - TAI-L (EXTRAORDINARIO) Página 13 de 15
+   - **Clave:** Pregunta oficial #5 (TAI LI 2025 extraordinario · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.
+6. En un servidor con IIS 10 sobre Windows Server 2019, se necesita crear una copia de seguridad manual de la configuración actual del servidor utilizando AppCmd, a la que debe llamar "BackupManual". ¿Qué comando utilizaría?
+   - **Respuesta correcta:** appcmd add backup "BackupManual"
+   - **Clave:** Pregunta oficial #6 (TAI LI 2025 extraordinario · Supuesto II). Clave: respuesta oficial verificada «appcmd add backup "BackupManual"» (repasar Tema IV.2 en el Manual).
+7. Y, ¿qué comando utilizaría para conocer todas las copias de seguridad de configuración del IIS?
+   - **Respuesta correcta:** appcmd list backup
+   - **Clave:** Pregunta oficial #7 (TAI LI 2025 extraordinario · Supuesto II). Clave: respuesta oficial verificada «appcmd list backup» (repasar Tema IV.2 en el Manual).
+8. En el organismo se están planteando cambiar el sistema de copias de seguridad. ¿Con qué sistema se podrían eliminar las cintas?
+   - **Respuesta correcta:** VTL
+   - **Clave:** Pregunta oficial #8 (TAI LI 2025 extraordinario · Supuesto II). Clave: respuesta oficial definitiva verificada «VTL».
+9. Está en una reunión de comunicaciones sobre TLS 1.3, cuando un servidor negocia la comunicación, recibe el mensaje "ClientHello" y acepta los parámetros propuestos, ¿qué ocurre en un flujo válido?
+   - **Respuesta correcta:** El servidor manda el mensaje ServerHello.
+   - **Clave:** Pregunta oficial #9 (TAI LI 2025 extraordinario · Supuesto II). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
+10. En los servidores que funcionan con Tomcat 9 se le solicita reiniciar el servicio de Tomcat, ¿cómo lo haría?
+   - **Respuesta correcta:** systemctl restart tomcat9
+   - **Clave:** Pregunta oficial #10 (TAI LI 2025 extraordinario · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.
+11. En el organismo se usa como servicio de correo Microsoft 365, y se quiere configurar una aplicación para que envíe correos de manera segura. ¿Cuál es el puerto que se debería usar para poder utilizar el SMTP autenticado con STARTTLS?
+   - **Respuesta correcta:** 587
+   - **Clave:** Pregunta oficial #11 (TAI LI 2025 extraordinario · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+12. También, para el servidor Windows 2019 Standard que contiene el DA (Directorio Activo), le preguntan cuál sería el comando cmdlet de PowerShell para crear un nuevo sitio llamado PLANI:
+   - **Respuesta correcta:** New-ADReplicationSite PLANI
+   - **Clave:** Pregunta oficial #12 (TAI LI 2025 extraordinario · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.
+13. En un puerto de un switch Cisco se quiere conectar un PC de la VLAN de usuarios, denominada VLAN 10, ¿con qué sentencia/s se configura correctamente?
+   - **Respuesta correcta:** "switchport mode access" y "switchport access vlan 10"
+   - **Clave:** Pregunta oficial #13 (TAI LI 2025 extraordinario · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+14. Le solicitan revisar rápidamente las 50 últimas líneas del registro del servicio nginx usando el journal, ¿qué orden es correcta?
+   - **Respuesta correcta:** journalctl -u nginx -n 50
+   - **Clave:** Pregunta oficial #14 (TAI LI 2025 extraordinario · Supuesto II). Clave: respuesta oficial verificada «journalctl -u nginx -n 50» (repasar Tema IV.8 en el Manual).
+15. Se ha observado que el servicio nginx del servidor web01 no arranca y el log indica un error “permission denied” al acceder a /var/www/html. El sistema tiene configurado SELinux en modo enforcing. ¿Qué herramienta permite analizar la causa concreta del bloqueo?
+   - **Respuesta correcta:** sealert
+   - **Clave:** Pregunta oficial #15 (TAI LI 2025 extraordinario · Supuesto II). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+16. En el organismo se quiere disponer de un sistema de vigilancia de la red y se ha optado por la sonda SAT INET del CCN- CERT. Según su arquitectura, ¿cómo se realizan las comunicaciones de la sonda con el sistema central?
+   - **Respuesta correcta:** Por medio de un túnel cifrado se inicia desde la sonda hacia el sistema central.
+   - **Clave:** Pregunta oficial #16 (TAI LI 2025 extraordinario · Supuesto II). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
+17. El organismo dispone de una red con dirección 192.168.1.0/24 y necesita dividirla en subredes de modo que cada subred disponga de al menos 100 hosts utilizables. ¿Cuál de las siguientes máscaras sería la más adecuada?
+   - **Respuesta correcta:** /25
+   - **Clave:** Pregunta oficial #17 (TAI LI 2025 extraordinario · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+18. Le preguntan cuál de los siguientes prefijos de dirección IPv6 define direcciones de tipo Multicast:
+   - **Respuesta correcta:** FF00::/8
+   - **Clave:** Pregunta oficial #18 (TAI LI 2025 extraordinario · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+19. Su organismo dispone de un sistema Docker en uno de los servidores RHEL. ¿Qué comando permite listar todos los contenedores, incluidos los detenidos independientemente de su estado?
+   - **Respuesta correcta:** docker ps -a
+   - **Clave:** Pregunta oficial #19 (TAI LI 2025 extraordinario · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+20. Se necesita obtener los nombres de los servicios que están en ejecución en un sistema Windows mediante PowerShell. ¿Cuál de los siguientes comandos devuelve ese resultado?
+   - **Respuesta correcta:** Get-Service | Where-Object {$_.Status -eq "Running"} | Select-Object Name
+   - **Clave:** Pregunta oficial #20 (TAI LI 2025 extraordinario · Supuesto II). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+21. Señale la respuesta correcta acerca de la técnica de multiplexación CDMA:
+   - **Respuesta correcta:** Utiliza una secuencia de bits (chips) de modo que permite que diferentes señales compartan una misma banda de frecuencia.
+   - **Clave:** Pregunta de reserva #1 (TAI LI 2025 extraordinario · Supuesto II). Clave: respuesta oficial definitiva verificada «Utiliza una secuencia de bits (chips) de modo que permite que diferentes señales compartan una misma banda de ».
+22. Si en el organismo se desea desplegar una red inalámbrica de nueva generación basada en WiFi 6, ¿qué estándar IEEE corresponde a esta tecnología?
+   - **Respuesta correcta:** 802.11ax
+   - **Clave:** Pregunta de reserva #2 (TAI LI 2025 extraordinario · Supuesto II). Clave: respuesta oficial definitiva verificada «802.11ax».
+23. En SNMP, el conjunto de OID (Object IDentifier) que tiene disponible un dispositivo se conoce como:
+   - **Respuesta correcta:** MIB (Management Information Base).
+   - **Clave:** Pregunta de reserva #3 (TAI LI 2025 extraordinario · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+24. En el servidor de Base de Datos SQL Server del organismo, ¿qué puerto por defecto usa el Motor de base de datos (instancia predeterminada)?
+   - **Respuesta correcta:** TCP 1433
+   - **Clave:** Pregunta de reserva #4 (TAI LI 2025 extraordinario · Supuesto II). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+25. ¿Qué registro DNS dirige el correo entrante al servidor del dominio?
+   - **Respuesta correcta:** MX
+   - **Clave:** Pregunta de reserva #5 (TAI LI 2025 extraordinario · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+
+## [III] TAI LI 2024 modelo A · Supuesto I (Desarrollo)
+
+**Enunciado / Contexto:** El organismo en el que usted presta servicios es el órgano competente para la concesión de unas becas para personas opositoras y, por tanto, ha surgido la necesidad de desarrollar un sistema de información que cubra todas las fases que se producen en la concesión de las becas. A continuación, se expone parte del modelo de datos del sistema, donde los atributos señalados en negrita son claves primarias y los señalados en cursiva, claves foráneas: El sistema, en su parte frontend, permitirá la firma y presentación de solicitudes, subsanaciones y alegaciones por parte de los interesados una vez se autentiquen. También permitirá la descarga de los distintos listados que se publiquen por parte de los empleados públicos del organismo que tramita estas becas. Por otra parte, el backend dará el servicio necesario al frontend y, además, permitirá a los empleados públicos del organismo, desde una aplicación de gestión, visualizar la información y documentación de las solicitudes, subsanaciones y alegaciones presentadas, así como la publicación de los listados mencionados anteriormente. Para el desarrollo del frontend se utilizará un framework de desarrollo web con JavaScript, HTML5 y CSS3, mientras que el backend podrá desarrollarse con .NET o Java, dependiendo de la experiencia y conocimientos de los desarrolladores del organismo. También se ha decidido usar GitHub (plataforma de desarrollo colaborativo para alojar proyectos utilizando el sistema de control de versiones Git) para poder compartir el trabajo entre los desarrolladores en la cual se puede almacenar, compartir y trabajar de forma conjunta en el código. De esta forma se permite seguir y administrar los cambios en el código a lo largo del tiempo. Adicionalmente, se utilizará un gestor documental para la gestión de la documentación aportada en cada uno de los trámites por los interesados, así como los respectivos servicios del Catálogo de Servicios de Administración Digital que puedan reutilizarse.
+
+1. ¿Qué elemento HTML utilizaría para impedir que el e-mail exceda los 100 caracteres cuando el interesado lo cumplimente?
+   - **Respuesta correcta:** <input type=''email'' id=''email'' name=''email'' maxlength=''100''>
+   - **Clave:** Pregunta oficial #1 (TAI LI 2024 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+2. ¿Qué ORM podría utilizar, en función de la solución de backend escogida?
+   - **Respuesta correcta:** Entity Framework en .NET e Hibernate en Java.
+   - **Clave:** Pregunta oficial #2 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial verificada «Entity Framework en .NET e Hibernate en Java.» (repasar Tema III.5 en el Manual).
+3. ¿Qué sentencia habría que ejecutar si se quiere añadir un nuevo registro a la tabla “CuerpoBecado”?
+   - **Respuesta correcta:** INSERT INTO CuerpoBecado (Codigo, Denominacion) VALUES ('TAI', 'Técnico Auxiliar de Informática');
+   - **Clave:** Pregunta oficial #3 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «INSERT INTO CuerpoBecado (Codigo, Denominacion) VALUES ('TAI', 'Técnico Auxiliar de Informática');».
+4. ¿Qué tipo de correspondencia hay entre las tablas “SolicitudBeca” y “FicheroAdjunto”?
+   - **Respuesta correcta:** Un registro de SolicitudBeca puede tener N registros de FicheroAdjunto.
+   - **Clave:** Pregunta oficial #4 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «Un registro de SolicitudBeca puede tener N registros de FicheroAdjunto.».
+5. A este sistema le es de aplicación la normativa vigente de accesibilidad de sitios web. ¿Qué herramienta automatizada utilizaría para probar que la aplicación cumple con los estándares de accesibilidad?
+   - **Respuesta correcta:** QualWeb.
+   - **Clave:** Pregunta oficial #5 (TAI LI 2024 modelo A · Supuesto I). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
+6. El formulario de solicitud será extenso y tendrá muchas consultas de datos. ¿Qué utilizaría para renderizar la página en el servidor?
+   - **Respuesta correcta:** Server Side Rendering.
+   - **Clave:** Pregunta oficial #6 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial verificada «Server Side Rendering.» (repasar Tema III.7 en el Manual).
+7. El proceso de presentación de solicitud implica la autenticación del usuario, la firma de la solicitud, el guardado en base de datos, la generación de un asiento registral y la generación de un justificante de presentación. ¿Qué diagrama UML utilizaría para representar las acciones implicadas en este flujo?
+   - **Respuesta correcta:** Diagrama de secuencia.
+   - **Clave:** Pregunta oficial #7 (TAI LI 2024 modelo A · Supuesto I). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).
+8. En caso de utilizar Java para el backend, ¿qué tecnología puede utilizar para generar un cliente de servicios web?
+   - **Respuesta correcta:** Apache CXF.
+   - **Clave:** Pregunta oficial #8 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «Apache CXF.».
+9. En un entorno de desarrollo Java, ¿qué utilizaría para mapear elementos XML a clases?
+   - **Respuesta correcta:** JAXB.
+   - **Clave:** Pregunta oficial #9 (TAI LI 2024 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+10. Está escogiendo herramientas que le permitan analizar y mejorar la calidad del código. ¿Cuál de las siguientes NO le será de ayuda?
+   - **Respuesta correcta:** Mercurial.
+   - **Clave:** Pregunta oficial #10 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial verificada «Mercurial.» (repasar Tema III.7 en el Manual).
+11. Necesita controlar el plazo de presentación de solicitudes. Suponiendo que utiliza Java en el backend, ¿qué clase nativa de Java puede utilizar para trabajar con una fecha y hora simultáneamente?
+   - **Respuesta correcta:** LocalDateTime.
+   - **Clave:** Pregunta oficial #11 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «LocalDateTime.».
+12. Para que la aplicación de gestión pueda interactuar con esta aplicación, se va a exponer una capa de servicios web. ¿Cuál de las siguientes opciones NO es válida para documentar dichos servicios?
+   - **Respuesta correcta:** REST.
+   - **Clave:** Pregunta oficial #12 (TAI LI 2024 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+13. Se desea añadir una tabla “Subsanacion” con las columnas numéricas IdSubsanacion e IdSolicitudBeca y la columna alfanumérica de 2000 caracteres TextoFundamento. ¿Cuál de las siguientes sentencias sería la correcta?
+   - **Respuesta correcta:** CREATE TABLE Subsanacion (IdSubsanacion bigint, IdSolicitudBeca bigint, TextoFundamento varchar(2000));
+   - **Clave:** Pregunta oficial #13 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «CREATE TABLE Subsanacion (IdSubsanacion bigint, IdSolicitudBeca bigint, TextoFundamento varchar(2000));».
+14. Se espera un alto volumen de concurrencia en el sistema. ¿Qué nivel de aislamiento de base de datos debería configurar para que no se produzcan lecturas sucias ni lecturas no repetibles, pero sí lecturas fantasmas?
+   - **Respuesta correcta:** Repeatable read.
+   - **Clave:** Pregunta oficial #14 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «Repeatable read.».
+15. Se ha determinado que es necesaria la integración de la aplicación con GEISER, cuyos servicios web son de naturaleza SOAP. ¿Con qué firmará las peticiones generadas por la aplicación?
+   - **Respuesta correcta:** WS-Security.
+   - **Clave:** Pregunta oficial #15 (TAI LI 2024 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+16. Se quiere utilizar la librería iText de .NET para generar un documento PDF que sirva como justificante de presentación al interesado. ¿Con qué comando instalaría el paquete NuGet?
+   - **Respuesta correcta:** dotnet add package iText.
+   - **Clave:** Pregunta oficial #16 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «dotnet add package iText.».
+17. Según “Técnicas y Practicas” de Métrica v3, si se quisiera optimizar el modelo físico de datos para reducir o simplificar el número de accesos a la base de datos, ¿cuál de las siguientes acciones se aplicaría?
+   - **Respuesta correcta:** Introducir elementos redundantes.
+   - **Clave:** Pregunta oficial #17 (TAI LI 2024 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+18. Suponiendo que se utilizara la metodología ágil SCRUM, si durante un sprint, se da cuenta de que se está aplicando una mala práctica que puede enlentecer el proyecto, ¿en qué reunión comentará esa mala práctica, para buscar la mejora continua y evitar aplicarla en los siguientes sprints?
+   - **Respuesta correcta:** En la Sprint Retrospective.
+   - **Clave:** Pregunta oficial #18 (TAI LI 2024 modelo A · Supuesto I). Clave: Ágiles/CI-CD: Scrum (PO, SM, Developers; Sprint 1–4 sem.); Kanban limita WIP; CI/CD automatiza build, pruebas y despliegue.
+19. También el sistema se integrará con la PID (Plataforma de Intermediación de Datos), cuya plataforma actual se define como una arquitectura orientada a servicios (SOA). ¿Cuáles son los componentes principales de esta arquitectura?
+   - **Respuesta correcta:** Servicio, Proveedor de servicios, Consumidor de servicios y Registro de servicios. 2024 - TAI-L – MODELO A Página 9 de 14
+   - **Clave:** Pregunta oficial #19 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «Servicio, Proveedor de servicios, Consumidor de servicios y Registro de servicios. 2024 - TAI-L – MODELO A Pág».
+20. Tras estudiar varias opciones se ha decidido utilizar .NET con C# para desarrollar el backend, ¿cómo puede indicar la opcionalidad de un tipo de dato?
+   - **Respuesta correcta:** int? Telefono
+   - **Clave:** Pregunta oficial #20 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «int? Telefono».
+21. Para diseñar el estilo de los campos de entrada obligatorios del formulario de solicitud se va a hacer uso del siguiente selector CSS: “input:required”. ¿Cuál es su especificidad?
+   - **Respuesta correcta:** 0-1-1.
+   - **Clave:** Pregunta de reserva #1 (TAI LI 2024 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+22. Se quiere facilitar el uso de herramientas de asistencia en la página. ¿Qué atributo utilizaría para indicar que un elemento se actualizará?
+   - **Respuesta correcta:** aria-live.
+   - **Clave:** Pregunta de reserva #2 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «aria-live.».
+23. Para resolver una incidencia, necesita saber qué ficheros adjuntos de la solicitud del interesado con DNI 00000000T para el año 2024 no son PDF. ¿Cómo los obtendría?
+   - **Respuesta correcta:** SELECT * FROM FicheroAdjunto WHERE Denominacion NOT LIKE '%.pdf' AND IdSolicitudBeca = (SELECT IdSolicitudBeca FROM SolicitudBeca WHERE AñoConvocatoria = 2024 AND IdInteresado = (SELECT IdInteresado FROM Interesado WHERE DocumentoIdentidad = '00000000T'))
+   - **Clave:** Pregunta de reserva #3 (TAI LI 2024 modelo A · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+24. ¿Qué tendrá que configurar en el backend si quiere restringir que las únicas peticiones HTTP de origen cruzado iniciadas desde scripts que se acepten procedan del frontend?
+   - **Respuesta correcta:** CORS.
+   - **Clave:** Pregunta de reserva #4 (TAI LI 2024 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+25. Quiere facilitar la incorporación de otros desarrolladores al proyecto y para ello, en el repositorio de código, va a crear un fichero en el que incluirá, entre otra información, el propósito del proyecto y cómo arrancarlo localmente. Esa información se incluirá en el fichero:
+   - **Respuesta correcta:** README.MD.
+   - **Clave:** Pregunta de reserva #5 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «README.MD.».
+
+## [IV] TAI LI 2024 modelo A · Supuesto II (Sistemas)
+
+**Enunciado / Contexto:** El Ministerio de Educación, Formación Profesional y Deportes tiene una red asignada en el Plan de Direccionamiento de la AGE 10.9.0.0/16 y ha creado un organismo para la enseñanza online de formadores, OEOF (en adelante nos referiremos en este supuesto sólo como “organismo”), al que le ha correspondido la última de las subredes de las 16 en las que se ha dividido la red ministerial. El sistema de enseñanza online de formadores se fundamenta en un servidor de formación accesible también desde Internet en la URL https://www.profesores.es. Los servidores de este sistema (web, http, DNS, DHCP, LDAP), se van a instalar con sistema operativo Linux Ubuntu. El portal web está montado usando Apache Tomcat. El certificado del portal (SSL) estará asociado al dominio profesores.es. Para poder gestionar el correo de los profesores, se ha instalado un servidor de correo con tecnología Postfix. Los DNS se han instalado usando el software BIND así como la asignación dinámica de direcciones IP mediante DHCP. Hay un servidor llamado BIBLIOTECA que contiene un compendio de documentos e información de utilidad para los profesores. El acceso está permitido por RDP. En los elementos de configuración está permitido el acceso remoto para todos los usuarios que en el Directorio Activo estén en el Grupo de Profesores. El resto no podrán conectarse. No hay elementos de red que impidan la conexión libre por el puerto RDP 389 a dicho servidor, desde su misma VLAN. La base de datos de la biblioteca es MySQL. Además, sobre servidores Ubuntu, se han instalado herramientas de detección de vulnerabilidades (Tenable Nessus y Nmap) y de monitorización de sistemas y de aplicaciones web (Nagios). Los usuarios de la red (profesores) usan escritorios virtuales. Los switches para configurar las VLANs son CISCO (usan sistema operativo Cisco IOS). El CPD principal del organismo tiene un respaldo en un CPD secundario, pero no está configurado como activo-activo y los cambios de los servicios tienen que pasarse manualmente. Tiene redundancia de componentes y de suministro eléctrico y de red. El CPD es TIER III. Salvo que se indique lo contrario en el enunciado, se supone que usted posee permisos de administrador.
+
+1. ¿Cuántas direcciones hay disponibles para hosts en la subred del organismo?
+   - **Respuesta correcta:** 4094
+   - **Clave:** Pregunta oficial #1 (TAI LI 2024 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+2. Al arrancar el servidor donde se aloja la web de profesores, aparecen errores en la partición sda8. ¿Qué comando hay que usar para reparar de forma automática los errores en el sistema de ficheros correspondiente, que no ha podido montarse?
+   - **Respuesta correcta:** fsck -y /dev/sda8
+   - **Clave:** Pregunta oficial #2 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «fsck -y /dev/sda8».
+3. Analizando la seguridad del sistema, surge la duda de si abrir o no el puerto 80 en un servidor web expuesto mediante HTTPS. El Centro Criptológico Nacional recomienda:
+   - **Respuesta correcta:** Disponer del puerto TCP/80, configurando el servidor web para que lleve a cabo una redirección automática de HTTP a HTTPS.
+   - **Clave:** Pregunta oficial #3 (TAI LI 2024 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+4. El CPD donde está alojado el sistema tiene una puerta cuyo control de acceso es con tarjeta inteligente y PIN, que sólo conocen los operadores. Hace dos días, se supo que alguien no autorizado había entrado esperando agazapado a que alguien autorizado entrase, pasando detrás de él sin que éste advirtiera que tenía a un intruso detrás. Este incidente de ingeniería social en seguridad física se conoce con el nombre de:
+   - **Respuesta correcta:** Tailgating o piggybacking.
+   - **Clave:** Pregunta oficial #4 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «Tailgating o piggybacking.».
+5. El organismo tiene, para controlar la seguridad física del CPD, un circuito cerrado de televisión con cámaras que usa una red coaxial y se necesita interconectar esta red a la red local Ethernet para poder monitorizarlas. ¿Con qué dispositivo de red puede hacerlo?
+   - **Respuesta correcta:** Una pasarela (gateway).
+   - **Clave:** Pregunta oficial #5 (TAI LI 2024 modelo A · Supuesto II). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
+6. En el sistema se utilizan los protocolos DNS y FTP seguro. De acuerdo con el modelo TCP/IP, estos protocolos se diferencian en que:
+   - **Respuesta correcta:** FTP es un protocolo de usuario y DNS es un protocolo de soporte. 2024 - TAI-L – MODELO A Página 11 de 14
+   - **Clave:** Pregunta oficial #6 (TAI LI 2024 modelo A · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+7. En un switch Cisco que hay en la organización, se ejecuta el comando “switchport access vlan 1”. Esto permitirá:
+   - **Respuesta correcta:** Asignar un puerto a la VLAN 1.
+   - **Clave:** Pregunta oficial #7 (TAI LI 2024 modelo A · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+8. La base de datos se ha corrompido y además, los usuarios no pueden acceder a la información. Se tiene toda la información de cómo se produjo el incidente y cuál es la persona que lo ha causado y por qué, pero, este incidente, ¿a qué dimensión o dimensiones de la seguridad afecta?
+   - **Respuesta correcta:** A la disponibilidad porque no está accesible la base de datos y la integridad porque el fichero de la base de datos está corrupto.
+   - **Clave:** Pregunta oficial #8 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «A la disponibilidad porque no está accesible la base de datos y la integridad porque el fichero de la base de ».
+9. La red de área local está implementada con Gigabit Ethernet y, al conectar un nuevo dispositivo a la red, en su tarjeta, parpadea una luz de color naranja. ¿A qué puede deberse?
+   - **Respuesta correcta:** A que la tarjeta de red del dispositivo transmite a menor velocidad de la que permite la red.
+   - **Clave:** Pregunta oficial #9 (TAI LI 2024 modelo A · Supuesto II). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
+10. Nos anuncian que hay una vulnerabilidad que afecta a una determinada versión del kernel de Linux Ubuntu. ¿Con qué comando podemos saber qué versión del kernel tiene nuestro sistema operativo Ubuntu?
+   - **Respuesta correcta:** uname -r
+   - **Clave:** Pregunta oficial #10 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «uname -r».
+11. Para descargar algunos ficheros del servidor BIBLIOTECA, los administradores están sopesando entre el uso de SFTP y FTPS. Indique, de las siguientes afirmaciones, la INCORRECTA:
+   - **Respuesta correcta:** SFTP usa autenticación con certificado (clave pública) mientras que FTPS usa autenticación con usuario y contraseña.
+   - **Clave:** Pregunta oficial #11 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial verificada «SFTP usa autenticación con certificado (clave pública) mientras que FTPS usa autenticación con usuario y contr» (repasar Tema IV.8 en el Manual).
+12. Para la detección de malware complejo y movimiento lateral relacionado con APTs (Advanced Persistent Threats), se ha instalado en los PC de los profesores, la solución del CCN, CLAUDIA. ¿Cómo define el Centro Criptológico Nacional una APT?
+   - **Respuesta correcta:** Es un ataque selectivo de ciberespionaje o cibersabotaje llevado a cabo bajo el auspicio o la dirección de un país u organización adversaria, por razones que van más allá de las meramente financieras/delictivas o de protesta política.
+   - **Clave:** Pregunta oficial #12 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial verificada «Es un ataque selectivo de ciberespionaje o cibersabotaje llevado a cabo bajo el auspicio o la dirección de un » (repasar Tema IV.5 en el Manual).
+13. Para mejorar la escalabilidad del sistema, está estudiando implantar una arquitectura de microservicios con Kubernetes. ¿Qué protocolos para servicios pueden utilizarse con Kubernetes?
+   - **Respuesta correcta:** SCTP, TCP (por defecto) y UDP.
+   - **Clave:** Pregunta oficial #13 (TAI LI 2024 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+14. Para poder atender las llamadas de las guardias de sistemas, se han comprado veinte móviles. Su responsable le pide realizar el enrolamiento de estos móviles, pero, ¿en qué consiste esta tarea?
+   - **Respuesta correcta:** Emparejar, en el sistema MDM (Mobile Device Management) de la organización, a cada usuario con su móvil.
+   - **Clave:** Pregunta oficial #14 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «Emparejar, en el sistema MDM (Mobile Device Management) de la organización, a cada usuario con su móvil.».
+15. Se ha descargado del sitio web del CCN-CERT una herramienta de antimalware y justo debajo aparece un hash de comprobación. ¿Qué tipo de medida de seguridad es este hash en este contexto?
+   - **Respuesta correcta:** Una medida para asegurar la integridad del fichero de descarga, pues si al calcular nosotros el hash del fichero descargado no coincide con el que nos aparece en la página del CCN, el fichero descargado no sería válido para su uso.
+   - **Clave:** Pregunta oficial #16 (TAI LI 2024 modelo A · Supuesto II). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
+16. Se ha implantado una solución VoIP que usa el protocolo SIP pero, al establecer sesiones con usuarios de fuera del organismo, la llamada se corta o congela y después, se restablece. Este problema no sucede en sesiones entre usuarios internos del organismo, ¿por qué puede ser?
+   - **Respuesta correcta:** La salida a Internet está empleando NAT.
+   - **Clave:** Pregunta oficial #17 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial verificada «La salida a Internet está empleando NAT.» (repasar Tema IV.7 en el Manual).
+17. Se ha instalado un servidor de correo con Postfix y se está decidiendo si utilizar POP3 o IMAP en los clientes de correo. ¿Cuál de las siguientes opciones es INCORRECTA?
+   - **Respuesta correcta:** Con POP3, si los usuarios organizan sus correos electrónicos en un dispositivo mediante carpetas, ya no tendrán que hacerlo en el resto de dispositivos porque se replica la organización en carpetas.
+   - **Clave:** Pregunta oficial #18 (TAI LI 2024 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+18. Se necesita saber los usuarios que acceden a la base de datos de la biblioteca y desde qué host o IP. Para averiguarlo, en la consola de administración de la base de datos, ejecutará el comando:
+   - **Respuesta correcta:** mysql> SELECT user,host FROM mysql.user
+   - **Clave:** Pregunta oficial #19 (TAI LI 2024 modelo A · Supuesto II). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+19. Se quiere aplicar políticas de seguridad al grupo de usuarios Profesores utilizando Directorio Activo y GPOs. Una buena práctica es definir primero:
+   - **Respuesta correcta:** Una Unidad Organizativa (OU) para el grupo de usuarios Profesores.
+   - **Clave:** Pregunta oficial #20 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial verificada «Una Unidad Organizativa (OU) para el grupo de usuarios Profesores.» (repasar Tema IV.1 en el Manual).
+20. Como administrador de correo, quiere cambiar el mensaje HELO que aparece cuando se establecen conexiones al servidor SMTP. Actualmente aparece el nombre del servidor, pero quiere que muestre "CORREOBIBLIOTECA" y además, que el cambio se aplique en todos los servidores SMTP que existan, no solo en aquel en el que está trabajando. ¿Cómo lo haría?
+   - **Respuesta correcta:** Editando el parámetro $helo_name en /etc/postfix/main.cf y reiniciando posteriormente el servidor Postfix.
+   - **Clave:** Pregunta de reserva #1 (TAI LI 2024 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+21. Como no hay suficientes tomas Ethernet en la zona física donde están los profesores, se va a instalar una red WiFi con protocolo WPA3-Enterprise. En este caso, para acceder a la red WiFi habrá que utilizar:
+   - **Respuesta correcta:** Un servidor RADIUS o cualquier solución que permita EAP-TLS.
+   - **Clave:** Pregunta de reserva #2 (TAI LI 2024 modelo A · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+22. En la base de datos MySQL de Profesores, nos piden que añadamos una tabla de los profesores para el curso de INGLES BASICO, que se llamará "ProfesoresIngles" con sus nombres y apellidos. Para ello, y tras acceder como root a MYSQL, ingresaremos el comando:
+   - **Respuesta correcta:** CREATE TABLE ProfesoresIngles (id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, nombre VARCHAR(30), apellido1 VARCHAR(30), apellido2 VARCHAR(30));
+   - **Clave:** Pregunta de reserva #3 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «CREATE TABLE ProfesoresIngles (id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, nombre VARCHAR(30), apellido1 VARCH».
+23. Ha instalado el servicio Nagios para monitorizar los servidores y servicios en su sistema y quiere monitorizar, además, la URL de profesores (https://profesores.es), pero antes quiere comprobar que este servicio está configurado correctamente. Para ello, utilizará el comando:
+   - **Respuesta correcta:** nagios –v /usr/local/nagios/etc/nagios.cfg
+   - **Clave:** Pregunta de reserva #4 (TAI LI 2024 modelo A · Supuesto II). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
+24. Se ha instalado un servidor web con HTTPS y certificado SSL de servidor para proteger la conexión entre los clientes y el servidor, para lo cual la conexión usará TLS. Según las recomendaciones del Centro Criptológico Nacional, ¿cuál es la versión mínima y la recomendada a usar en TLS?
+   - **Respuesta correcta:** La versión mínima aceptable es la 1.2 y se recomienda usar la 1.3
+   - **Clave:** Pregunta de reserva #5 (TAI LI 2024 modelo A · Supuesto II). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
+
+## [III] TAI LI 2023 (OEP 2020-2022) · Supuesto I (Desarrollo)
+
+**Enunciado / Contexto:** Se va a desarrollar un sistema que permitirá a una persona (interesado) otorgar permiso a otra (representante) para que actúe en su nombre ante la Administración en un determinado trámite. El sistema contará con los siguientes módulos: • Un frontal web (Punto de Acceso General) que recoge todos los trámites de la Administración y donde el interesado puede otorgar la representación. • Un proceso que tramita las peticiones de representación, envía notificaciones PUSH a los representantes y recaba los consentimientos producidos. • Un módulo de gestión para el personal funcionario de atención al público. Cuando el interesado pulse el botón Otorgar representación en un trámite, el sistema generará un enlace único con caducidad, que será enviado por notificación PUSH al representante. En el momento en que el representante acceda al enlace tendrá disponible la acción Obtener PIN y deberá usar la aplicación móvil Cl@ve PIN para obtener un PIN válido. El funcionario, en el módulo de gestión, podrá comparar el PIN generado para la operación con el que le ofrece el representante, permitiendo el trámite si estos coinciden. Un interesado podrá solicitar representación para tantos trámites como considere y cada trámite podrá ser solicitado por un número cualquiera de interesados, pero una representación solo es válida para un trámite a la vez. Asimismo, cada representante podrá obtener permisos en cualquier número de trámites.
+
+1. En el diagrama de clases la relación existente entre “Solicitud Representación” y “Trámite”, ¿qué multiplicidades serían compatibles con los requisitos planteados en el enunciado?
+   - **Respuesta correcta:** ‘0..N’ en el recuadro “SR>T” y ‘1’ en el recuadro “T>SR”.
+   - **Clave:** Pregunta oficial #1 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial verificada «‘0..N’ en el recuadro “SR>T” y ‘1’ en el recuadro “T>SR”.» (repasar Tema III.4 en el Manual).
+2. En Java SE 17, ¿con qué visibilidad se deben generar los atributos de la clase Data Access Object Solicitudes si se quiere tener acceso directamente desde cualquier otro objeto, sin mediación de métodos?
+   - **Respuesta correcta:** Se usará el modificador "public".
+   - **Clave:** Pregunta oficial #2 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «Se usará el modificador "public".».
+3. En Java SE 17, ¿cuál de los siguientes tipos de colección no admite duplicados?
+   - **Respuesta correcta:** Set
+   - **Clave:** Pregunta oficial #3 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «Set».
+4. Para crear una tabla llamada Usuario, ¿qué sentencia SQL debemos ejecutar?
+   - **Respuesta correcta:** CREATE TABLE Usuario (idUsuario bigint PRIMARY KEY, nombre varchar(255));
+   - **Clave:** Pregunta oficial #4 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+5. Si fuese el motor de Base de Datos ORACLE, indique cuál de los siguientes es un lenguaje de procedimiento cuya sintaxis permite insertar sentencias SQL y se almacena compilado dentro de la base de datos:
+   - **Respuesta correcta:** PL/SQL
+   - **Clave:** Pregunta oficial #5 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+6. Se ha heredado una librería compilada que realiza la conexión a un importante servicio de comprobación de Cl@ve PIN, ¿qué patrón de diseño permite reutilizar este objeto?
+   - **Respuesta correcta:** Adaptador (Adapter)
+   - **Clave:** Pregunta oficial #6 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Ley 40/2015 (arts. 38–46) y RD 203/2021: sede electrónica, PAGe (administracion.gob.es), Cl@ve, sello/CSV y servicios comunes AGE (Red SARA, SIR, DIR3, FACe).
+7. La última versión del estándar de UML es:
+   - **Respuesta correcta:** 2.5
+   - **Clave:** Pregunta oficial #7 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).
+8. En UML un diagrama de componentes:
+   - **Respuesta correcta:** Describe cómo un sistema de software se divide en componentes y muestra las dependencias entre ellos.
+   - **Clave:** Pregunta oficial #8 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).
+9. ¿Qué framework se puede usar para aplicaciones de escritorio nativas .NET?
+   - **Respuesta correcta:** .NET MAUI
+   - **Clave:** Pregunta oficial #9 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «.NET MAUI».
+10. ¿Cuál es la normativa que define los requisitos de accesibilidad de los sitios web y aplicaciones móviles de los organismos del sector público?
+   - **Respuesta correcta:** Real Decreto 1112/2018, de 7 de septiembre.
+   - **Clave:** Pregunta oficial #10 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
+11. En nuestra aplicación Java, ¿qué paquetes usaríamos para establecer la conexión a la base de datos de NOTIFICACION?
+   - **Respuesta correcta:** javax.naming y javax.sql
+   - **Clave:** Pregunta oficial #11 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+12. Se quiere desarrollar un microservicio para que el personal funcionario pueda consultar el estado de una notificación enviada. ¿Qué especificación de la comunidad, alineada con Jakarta EE Core Profile, es la indicada para desarrollarlo?
+   - **Respuesta correcta:** Microprofile
+   - **Clave:** Pregunta oficial #12 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: RDL 5/2015 (TREBEP): art. 8 clases de personal; art. 55 igualdad, mérito y capacidad; art. 76 grupos (C1: Bachiller o Técnico).
+13. En el equipo de desarrollo se ha decidido usar Selenium WebDriver para:
+   - **Respuesta correcta:** Automatizar la ejecución de pruebas en el navegador.
+   - **Clave:** Pregunta oficial #13 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+14. ¿Cuál es una herramienta de análisis de seguridad y calidad de código?
+   - **Respuesta correcta:** SonarQube
+   - **Clave:** Pregunta oficial #14 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «SonarQube».
+15. ¿Qué tecnología de las siguientes es adecuada para implementar la recepción de notificaciones nativas en los teléfonos inteligentes del representante y del interesado?
+   - **Respuesta correcta:** Mobile push
+   - **Clave:** Pregunta oficial #16 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «Mobile push».
+16. ¿Cuál de los siguientes lenguajes de estilos emplearía si le piden modificar el color de un botón en el frontal web?
+   - **Respuesta correcta:** CSS
+   - **Clave:** Pregunta oficial #17 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+17. ¿Cómo se conoce el conjunto de pautas, componentes y herramientas que respaldan las mejores prácticas de diseño de la interfaz de usuario, perteneciente a Google?
+   - **Respuesta correcta:** Material Design
+   - **Clave:** Pregunta oficial #18 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial verificada «Material Design» (repasar Tema III.8 en el Manual).
+18. ¿A qué corresponde el ataque conocido por el acrónimo CSRF, que permite al atacante forzar al usuario a ejecutar acciones no deseadas en la aplicación web en la que está actualmente autenticado?
+   - **Respuesta correcta:** Cross Site Request Forgery
+   - **Clave:** Pregunta oficial #19 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
+19. Señale el software que permite automatizar la construcción y despliegue de un proyecto utilizando el concepto de pipelines:
+   - **Respuesta correcta:** Jenkins
+   - **Clave:** Pregunta oficial #20 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Ágiles/CI-CD: Scrum (PO, SM, Developers; Sprint 1–4 sem.); Kanban limita WIP; CI/CD automatiza build, pruebas y despliegue.
+20. ¿Qué característica o atributo de seguridad de las cookies, permite que el navegador solo envíe la cookie al servidor si ésta se originó en el mismo sitio web al que estamos intentando contactar?
+   - **Respuesta correcta:** SameSite
+   - **Clave:** Pregunta de reserva #2 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «SameSite».
+21. En PHP, señale qué variable de entorno se puede usar para almacenar datos del inicio de sesión de un usuario:
+   - **Respuesta correcta:** $_SESSION
+   - **Clave:** Pregunta de reserva #3 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial verificada «$_SESSION» (repasar Tema III.7 en el Manual).
+22. ¿Qué conjunto de herramientas de presentación y comportamiento ofrece componentes para trabajar en la parte dinámica del frontal web HTML?
+   - **Respuesta correcta:** Bootstrap
+   - **Clave:** Pregunta de reserva #4 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+23. ¿Qué método estático usaría para convertir una cadena JSON en un valor u objeto javascript?:
+   - **Respuesta correcta:** JSON.parse()
+   - **Clave:** Pregunta de reserva #5 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+
+## [IV] TAI LI 2023 (OEP 2020-2022) · Supuesto II (Sistemas)
+
+**Enunciado / Contexto:** La Subdirección General de Informática del Organismo en el que recientemente Vd. ha tomado posesión y a través de su departamento de Sistemas, Comunicaciones y Seguridad, ha decidido acometer un cambio de diseño en la infraestructura de la red informática del departamento y Vd. debe colaborar en su implantación. Se parte de la situación inicial donde hay una única red con el siguiente direccionamiento IP 10.20.30.0/24 donde residen: • Los equipos informáticos de los usuarios • Las aplicaciones informáticas • Las Bases de Datos Oracle y MySql • La conexión a Internet del departamento Todo reside en la misma red según el modelo que llamaremos Modelo A: Después de varios estudios se concluye que se debe realizar una segmentación de la red actual en cuatro subredes: ● Primera Subred para los PCs de usuario ● Segunda Subred para las Bases de Datos ● Tercera Subred para las Aplicaciones ● Cuarta Subred para utilizarla como DMZ Se instalará una pareja de Firewalls o Cortafuegos formando un clúster donde se implementarán las reglas necesarias para las conectividades y encaminamientos entre Subredes. 2022 - TAI-L Página 11 de 14 El modelo al que llamaremos Modelo B pasa a ser el siguiente: Nota aclaratoria: los PCs de Usuario tienen sistema operativo Windows 10 y tanto los servidores para Aplicaciones, Base de Datos y DMZ tienen sistema operativo Linux RedHat RHEL7.4
+
+1. En los PCs de los usuarios hay que purgar la memoria caché de la resolución DNS. ¿Cuál de los siguientes comandos habría que lanzar desde la consola de PowerShell?
+   - **Respuesta correcta:** ipconfig /flushdns
+   - **Clave:** Pregunta oficial #1 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.
+2. En todos los PCs de usuario existe un usuario local llamado Infocentro utilizado para labores de mantenimiento. ¿Qué comando utilizaríamos desde la línea de comandos de Windows PowerShell para ver más información sobre este usuario?
+   - **Respuesta correcta:** net user Infocentro
+   - **Clave:** Pregunta oficial #2 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.
+3. En el contexto de la administración del almacenamiento, ¿qué es el “Thin Provisioning”?
+   - **Respuesta correcta:** Es un método de virtualización de almacenamiento que permite asignar el espacio de almacenamiento de una manera flexible bajo demanda.
+   - **Clave:** Pregunta oficial #3 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial verificada «Es un método de virtualización de almacenamiento que permite asignar el espacio de almacenamiento de una maner» (repasar Tema IV.2 en el Manual).
+4. En uno de los servidores de la Subred de Aplicaciones del Modelo B se va a instalar un software de monitorización para Linux. Indique de entre los siguientes, cuál cumpliría esa función:
+   - **Respuesta correcta:** Check_MK
+   - **Clave:** Pregunta oficial #4 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+5. ¿Qué máscara deberá tener la red 10.20.30.0 del modelo A para que haya cuatro subredes como en el Modelo B?
+   - **Respuesta correcta:** 255.255.255.192
+   - **Clave:** Pregunta oficial #5 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial verificada «255.255.255.192» (repasar Tema IV.7 en el Manual).
+6. Necesitamos borrar la caché de las direcciones físicas (Mac Address) en uno de los servidores que ofrece la aplicación de Intranet de la Subred de Aplicaciones del Modelo B. ¿Cuál de los siguientes comandos utilizaría?
+   - **Respuesta correcta:** arp -d
+   - **Clave:** Pregunta oficial #6 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.
+7. Si tenemos en cuenta que la primera subred para PCs de Usuario del Modelo B es la 10.20.30.0/26, ¿cuáles son las direcciones de Red y Broadcast?
+   - **Respuesta correcta:** 10.20.30.0 y 10.20.30.63
+   - **Clave:** Pregunta oficial #7 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+8. Para optimizar el acceso a Internet, se opta por instalar un servidor proxy-caché que soporte los protocolos HTTP, HTTP/2, HTTPS. ¿Cuál de las siguientes soluciones puede realizar dicha función?
+   - **Respuesta correcta:** SQUID
+   - **Clave:** Pregunta oficial #8 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.
+9. Una vez implementado "teletrabajo" mediante VPN, se quiere dotar de mayor seguridad mediante el envío de un código por SMS al teléfono móvil del trabajador. ¿Cómo se denomina a este tipo de validación?
+   - **Respuesta correcta:** Doble factor de autenticación.
+   - **Clave:** Pregunta oficial #9 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.
+10. En la subred de DMZ del Modelo B se quiere implementar un servicio de correo seguro. Cuáles, de entre los siguientes, son los puertos seguros para los protocolos POP, SMTP e IMAP:
+   - **Respuesta correcta:** POP:995 / SMTP:465 / IMAP:993
+   - **Clave:** Pregunta oficial #10 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+11. Para la aplicacion AutoFirma 1.8.2 de las estaciones de trabajo de la organizacion, ¿qué algoritmo de huella para la firma se permite de los siguientes?
+   - **Respuesta correcta:** SHA384
+   - **Clave:** Pregunta oficial #11 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial verificada «SHA384» (repasar Tema IV.5 en el Manual).
+12. En la organización se están planteando instalar puntos de acceso WiFi. ¿Cuál de estos estándares puede funcionar a 2,4 GHz, 5 GHz y 6 GHz?
+   - **Respuesta correcta:** 802.11be
+   - **Clave:** Pregunta oficial #12 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial definitiva verificada «802.11be».
+13. Desde su equipo en la subred de PCs de Usuarios del Modelo B y como administrador de los equipos del resto de subredes, necesita conectarse mediante SSH y SCP. ¿Qué puerto o puertos estándares deberían tener abiertos en el firewall para realizar esta labor?
+   - **Respuesta correcta:** Puerto 22 tanto para SSH como SCP.
+   - **Clave:** Pregunta oficial #13 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+14. Si hubiese instalado un IIS, ¿qué comando utilizaría para reiniciarlo?
+   - **Respuesta correcta:** IISRESET
+   - **Clave:** Pregunta oficial #14 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial verificada «IISRESET» (repasar Tema IV.8 en el Manual).
+15. En uno de los servidores de la Subred de Aplicaciones del Modelo B se necesita realizar una captura del tráfico que pasa por la interfaz de red eth1 y guardarlo en fichero.out para su posterior análisis, ¿cuál de las siguientes sentencias es la correcta?
+   - **Respuesta correcta:** tcpdump -i eth1 -w fichero.out
+   - **Clave:** Pregunta oficial #15 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+16. En el servidor de la Subred de Aplicaciones que sirve las páginas de la intranet en el dominio intranet.sgi.es y que utiliza Apache 2.4, quieren servir páginas de otros dominios. ¿Cuál de las siguientes directivas debe utilizar?
+   - **Respuesta correcta:** VirtualHost
+   - **Clave:** Pregunta oficial #16 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+17. Se quiere crear una nueva vLAN en el organismo. ¿Qué opción de las vLAN hace que las tramas Ethernet incorporen la etiqueta "vLAN ID"?
+   - **Respuesta correcta:** tagged
+   - **Clave:** Pregunta oficial #17 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+18. Indique qué herramienta desarrollada por el CCN-CERT, es una plataforma de análisis avanzado de malware:
+   - **Respuesta correcta:** ADA
+   - **Clave:** Pregunta oficial #18 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
+19. En el clúster de Firewalls del modelo B se quiere implementar un módulo de seguridad para filtrar y monitorear el tráfico HTTP desde Internet a nuestros servidores WEB. ¿Cuál de los siguientes módulos debe implementarse para cumplir esta función?
+   - **Respuesta correcta:** WAF - Web Application Firewall
+   - **Clave:** Pregunta oficial #19 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
+20. En la Subred de PCs de Usuario del Modelo B, los PCs tienen el sistema operativo Windows 10. Necesitamos saber la tabla de enrutamiento de los equipos. ¿Cuál de los siguientes comandos permite ver esa información?
+   - **Respuesta correcta:** route print
+   - **Clave:** Pregunta oficial #20 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+21. ¿Qué comando muestra información del conjunto resultante de directivas (RSoP) para un usuario y equipo de destino en los equipos Windows 10 de la Subred de PCs de Usuario del Modelo B?
+   - **Respuesta correcta:** gpresult
+   - **Clave:** Pregunta de reserva #1 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+22. Una vez implementado el acceso telemático a la oficina o "teletrabajo" mediante VPN, en relación con esta tecnología, indique en qué RFC está definido el protocolo PPTP:
+   - **Respuesta correcta:** RFC 2637
+   - **Clave:** Pregunta de reserva #2 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.
+23. Los dispositivos de interconexión de redes de nuestro sistema, son compatibles con POE++. Señale la afirmación correcta con respecto a este término:
+   - **Respuesta correcta:** Se subdivide en dos tipos: Tipo 3 y Tipo 4.
+   - **Clave:** Pregunta de reserva #3 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial verificada «Se subdivide en dos tipos: Tipo 3 y Tipo 4.» (repasar Tema IV.10 en el Manual).
+24. Si fuese el motor de Base de Datos ORACLE, indique cuál de los siguientes comandos utilizaria para crear una copia de seguridad de la base de datos origen:
+   - **Respuesta correcta:** RMAN
+   - **Clave:** Pregunta de reserva #4 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial definitiva verificada «RMAN».
+25. Se ha decidido que la última IP válida de host para la Subred de Aplicaciones del Modelo B sea considerada como Puerta de Enlace o Default Gateway. Según este criterio, señale la opción correcta teniendo en cuenta que esta subred tiene el direccionamiento
+   - **Respuesta correcta:** 10.20.30.190
+   - **Clave:** Pregunta de reserva #5 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+
+## [III] TAI LI 2019 · Supuesto I (Desarrollo)
+
+**Enunciado / Contexto:** En el departamento TIC, al que usted se acaba de incorporar, quiere desarrollar para la Subdirección de Selección un sistema integral de información para la gestión de los procesos selectivos y convocatorias de oposiciones de la Administración General del Estado. El sistema incluirá, entre otras, las siguientes funcionalidades: - Gestión de solicitudes de inscripción de aspirantes al proceso selectivo. - Gestión de colaboradores. - Generación de listados, estadísticas y cuadros de mando. - Generación de certificados para aspirantes y colaboradores. Dada la envergadura del proyecto, y para aprovechar las aplicaciones ya implantadas en la Subdirección y la experiencia profesional del personal, van a convivir diferentes lenguajes de programación, entre otros, Java, C# o Python, así como distintos gestores de Bases de Datos. Como repositorio de código se utiliza Git. A continuación se muestra un diagrama simplificado de clases que describe parte del sistema: Solicitud Opositor +IdSolicitud Present ada por +IdOpositor +IdOpositor 1..N 1 +NIF +IdProceso 1..N Pertenece a 1 Proceso Ejerc icio +IdProceso Con sta +IdEjercicio +IdFormaAcceso 1 1..N +IdProceso +Duracion Salvo que el enunciado diga lo contrario, se asume que aquellas preguntas que contengan un fragmento de código tendrán declaradas correctamente todas las clases, librerías y variables que no aparezcan explícitamente. Del mismo modo sí se trata de lenguaje HTML, se da por supuesto que éste será HTML5 y será ejecutado en navegadores que soporten dicha versión. Las sentencias SQL que aparecen se encuentran dentro del estándar ANSI SQL. Como metodología de base el organismo aplica Métrica v3.
+
+1. Se necesita presentar una estadística utilizando HTML5 mediante una tabla en la que una de sus columnas contendrá la descripción de cada Proceso Selectivo. Suponiendo que a dicha columna la denominamos "Proceso", ¿qué etiqueta deberá utilizar para definir la celda de encabezado de la tabla para dicha columna, con un formato de letra diferenciado?
+   - **Respuesta correcta:** <th>Proceso</th>
+   - **Clave:** Pregunta oficial #1 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+2. Le indican que debe presentar también una lista de opositores con las notas correspondientes a los dos primeros ejercicios. Las notas se representarán como una lista anidada para cada opositor, debiendo ser el resultado a obtener: • Opositor ◦ Nota 1 ◦ Nota 2 ¿Cuál es el código HTML5 correcto si presentamos un solo opositor?
+   - **Respuesta correcta:** <ul><li>Opositor<ul><li>Nota 1</li><li>Nota 2</li></ul></li></ul>
+   - **Clave:** Pregunta oficial #2 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+3. En el formulario web de inscripción se le pide forzar a la introducción del nombre del opositor como campo obligatorio. Para desarrollar esta petición, de entre las siguientes opciones de código, ¿cuál debería utilizar para incorporarlo en el fragmento de código marcado como [---------------------------------------] ? <form> <label for="username">Nombre de Opositor:</label> [---------------------------------------] <input type="submit" value="Confirmar"/> </form>
+   - **Respuesta correcta:** <input type="text" name="username" required/>
+   - **Clave:** Pregunta oficial #3 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «<input type="text" name="username" required/>».
+4. En la página web a la que accederán los aspirantes, se quiere aplicar el color verde a todos los elementos que tengan etiqueta <a> que sean hijos de un elemento con etiqueta <li> ¿Cuál es el código CSS adecuado?
+   - **Respuesta correcta:** div#principal {display: flexbox;}
+   - **Clave:** Pregunta oficial #4 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+5. Se han detectado varios errores en la exportación a XML de los diferentes listados de notas y le solicitan su ayuda. Sin tener en cuenta si la información está bien representada, ¿cuál de los siguientes XML está bien formado?
+   - **Respuesta correcta:** <Opositor>Winston Churchill<Nota1/>95<Nota2/>65</Opositor>
+   - **Clave:** Pregunta oficial #6 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+6. En su Subdirección van a usar JSON para realizar intercambio de datos, y le preguntan, de entre los siguientes, cuál sería un fichero JSON válido.
+   - **Respuesta correcta:** {"nombre": "Juana", "apellido": "Ruiz"}
+   - **Clave:** Pregunta oficial #7 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+7. Dentro de las tecnologías para el desarrollo web utilizadas en su unidad, se contempla utilizar javascript. ¿Qué valor devuelve la siguiente función javascript? Function prueba() { var i = 1; var j = 0; while (i < 7) { j += i; i += 2; } return j; }
+   - **Respuesta correcta:** 9
+   - **Clave:** Pregunta oficial #8 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+8. Utilizando el lenguaje Python, a continuación se muestra la variable opositor, en la que se almacena el nombre y las puntuaciones de tres ejercicios por orden: opositor = {'nombre': 'Sandra Gomez', 'notas': [27, 36, 12]} ¿Cómo asignaría a una variable llamada notaSegundoEjercicio el valor 36?
+   - **Respuesta correcta:** notaSegundoEjercicio = opositor['notas'][1]
+   - **Clave:** Pregunta oficial #9 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «notaSegundoEjercicio = opositor['notas'][1]».
+9. Se está valorando la realización de otros desarrollos de Machine Learning para Python y le preguntan cuál de las siguientes podría ser una librería válida para ello.
+   - **Respuesta correcta:** Keras
+   - **Clave:** Pregunta oficial #10 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «Keras».
+10. Le piden opinión porque en uno de los módulos Java se detecta un bucle que concatena una cantidad muy elevada de cadenas de texto, penalizando el rendimiento. ¿Qué clase de java.lang habría que utilizar para mejorar la eficiencia?
+   - **Respuesta correcta:** StringBuilder
+   - **Clave:** Pregunta oficial #11 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «StringBuilder».
+11. ¿Cómo debe definir el equipo de desarrollo en Java una clase llamada Ejercicio si quiere impedir que se pueda heredar de la misma?
+   - **Respuesta correcta:** final class Ejercicio
+   - **Clave:** Pregunta oficial #12 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «final class Ejercicio».
+12. En C# debe crear un objeto de tipo SqlConnection y que se llame al método Dispose, para así liberar recursos al final del bloque de código que aparece entre llaves. ¿Qué instrucción debemos utilizar?
+   - **Respuesta correcta:** using (SqlConnection conn = new SqlConnection(connString)) {conn.Open();}
+   - **Clave:** Pregunta oficial #13 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «using (SqlConnection conn = new SqlConnection(connString)) {conn.Open();}».
+13. Para cumplir el cometido que le ha sido asignado va a tener que definir arrays. ¿Cuál es la forma correcta de definir un array de enteros en C#?
+   - **Respuesta correcta:** int[] arrayEnteros = new[] {1, 2, 3};
+   - **Clave:** Pregunta oficial #14 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «int[] arrayEnteros = new[] {1, 2, 3};».
+14. Su equipo está estudiando la información existente dispersa en distintas fuentes de datos con el fin de consolidarla. En una base de datos antigua, hay una tabla que contiene el siguiente registro: NIF: 12345678Z Nombre: Emilia PrimerApellido: Pardo SegundoApellido: Bazán Direccion: Atocha 106 Telefonos: 916666666;917777777 ¿En qué forma normal está la tabla?
+   - **Respuesta correcta:** No está en ninguna forma normal.
+   - **Clave:** Pregunta oficial #15 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «No está en ninguna forma normal.».
+15. En la base de datos, el campo "IdFormaAcceso" de la tabla "Proceso" es de tipo char(1) y puede tomar los valores "L" (Ingreso Libre) y "P" (Promocion Interna). ¿Qué instrucción deberá utilizar para obtener un listado de todos los IdProceso de forma que aparezca el nombre descriptivo de la correspondiente Forma de Acceso?
+   - **Respuesta correcta:** SELECT IdProceso, CASE IdFormaAcceso WHEN 'L' THEN 'Ingreso Libre' WHEN 'P' THEN 'Promocion Interna' END AS FormaAcceso FROM Proceso
+   - **Clave:** Pregunta oficial #16 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+16. También le consultan sobre la sentencia SQL a utilizar para obtener el listado del identificador de los opositores (IdOpositor) que tienen más de una entrada en la tabla Solicitud.
+   - **Respuesta correcta:** SELECT IdOpositor, COUNT(IdSolicitud) FROM Solicitud GROUP BY IdOpositor HAVING COUNT(IdSolicitud) > 1
+   - **Clave:** Pregunta oficial #17 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+17. ¿Con qué instrucción ANSI SQL incrementaría un diez por ciento el valor de la columna Duracion para todos los registros de la tabla Ejercicio?
+   - **Respuesta correcta:** UPDATE Ejercicio SET Duracion = Duracion * 1.1
+   - **Clave:** Pregunta oficial #18 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+18. Si el campo DNI de la tabla Opositor es de tipo char(9), ¿cuál es la instrucción SQL para obtener el listado de todos los registros de la tabla Opositor cuyo DNI empieza por 3?
+   - **Respuesta correcta:** SELECT * FROM Opositor WHERE DNI LIKE '3%'
+   - **Clave:** Pregunta oficial #19 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+19. Como repositorio de código en su unidad se utiliza Git, y le preguntan, ¿qué comando, de entre los siguientes, muestra una lista de los commits anteriores?
+   - **Respuesta correcta:** git log
+   - **Clave:** Pregunta oficial #20 (TAI LI 2019 · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+20. Dentro del código de la página web a la que acceden los opositores, se encuentra el siguiente código HTML: <html><body><h1 id="titulo">Primer ejercicio TAI</h1></body></html> ¿Cuál es el código javascript para obtener la cadena "Primer ejercicio TAI"?
+   - **Respuesta correcta:** var titulo = document.getElementById("titulo").firstChild.nodeValue;
+   - **Clave:** Pregunta de reserva #1 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+21. El equipo de proyecto está estudiando varios framework para valorar su utilización. ¿Cuál es el propósito principal del framework de javascript Jest?
+   - **Respuesta correcta:** Testeado de código.
+   - **Clave:** Pregunta de reserva #2 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+22. Entre los lenguajes contemplados para el nuevo sistema de información se encuentra Python. De entre los siguientes, ¿cuál es un framework para desarrollo web en Python?
+   - **Respuesta correcta:** Django
+   - **Clave:** Pregunta de reserva #3 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «Django».
+23. Se ha realizado un vídeo explicativo para los opositores y se ha publicado en una página web. ¿Qué mostrará el siguiente fragmento de código en un navegador que soporte HTML5?: <video width="320" height="240" controls><source src="movie.mp4" type="video/mp4"><source src="movie.ogg" type="video/ogg">No soportado</video>
+   - **Respuesta correcta:** Se mostrará el vídeo "movie.mp4" si el navegador soporta el formato mp4.
+   - **Clave:** Pregunta de reserva #4 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+24. Para intentar obtener información de la base de datos de aspirantes, un usuario malintencionado introduce la siguiente cadena en el campo "Número de opositor" de un formulario incluido en la página web de inscripciones al proceso: 100 OR 1=1 ¿Qué técnica está utilizando?
+   - **Respuesta correcta:** SQL Injection. 2019 – TAI - LI Página 11 de 14
+   - **Clave:** Pregunta de reserva #5 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+
+## [IV] TAI LI 2019 · Supuesto II (Sistemas)
+
+**Enunciado / Contexto:** Debido a la pandemia ocasionada por el SARS-CoV-2, más conocido como Coronavirus, las Administraciones Publicas se han visto obligadas a impulsar el teletrabajo y a cambiar su estrategia en el ámbito de las TIC. En este sentido ha sido asignado en la integración de dos organismos en su departamento, los cuales no tienen capacidad para asumir las nuevas demandas de servicios y conexiones. Uno de los centros es la Demarcación de Carreteras de Madrid (DCM) y el otro es la Confederación Hidrográfica del Tajo (CHT). La DCM tiene máquinas físicas RedHat Enterprise Linux (RHEL). Su estructura consiste en tres áreas y en cada una de ellas trabajan 20 personas. La CHT tiene máquinas físicas Solaris. Su estructura consiste en 5 áreas y en cada una de ellas trabajan 50 personas. Ambos organismos tienen bastantes máquinas Windows 10, además de equipamiento específico, para el desarrollo de sus actividades, que tendrá que ser trasladado a su CPD. Es crucial la salvaguarda de los datos, la pérdida o inconsistencia de los mismos durante el proceso es algo inasumible. Salvo que el enunciado de la propia pregunta diga lo contrario, debe suponer que dispone de los permisos adecuados, tanto a nivel de sistema operativo como de conexión de red.
+
+1. El equipo de comunicaciones le asigna la red 10.0.4.0 con la máscara 255.255.255.128 para el direccionamiento de la DCM. ¿Cuantos bits tiene la máscara de red?
+   - **Respuesta correcta:** 25
+   - **Clave:** Pregunta oficial #1 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial verificada «25» (repasar Tema IV.7 en el Manual).
+2. También le preguntan a qué Clase pertenece la red asignada (10.0.4.0).
+   - **Respuesta correcta:** Clase A.
+   - **Clave:** Pregunta oficial #2 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «Clase A.».
+3. Para la CHT los compañeros de redes le asignan el direccionamiento 10.0.0.0/21. ¿Cuál es el número máximo de hosts disponible?
+   - **Respuesta correcta:** 2046
+   - **Clave:** Pregunta oficial #3 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «2046».
+4. Dado el direccionamiento anterior (10.0.0.0/21) su responsable le pregunta cuál es el rango de hosts, para poder calcular si el direccionamiento es el adecuado.
+   - **Respuesta correcta:** 10.0.0.1 - 10.0.7.254
+   - **Clave:** Pregunta oficial #4 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «10.0.0.1 - 10.0.7.254».
+5. La DCM no es capaz de especificarle la versión de RHEL que tienen sus máquinas, por lo que debe decirles el comando a ejecutar. ¿Cuál de los siguientes sería?
+   - **Respuesta correcta:** cat /etc/redhat-release
+   - **Clave:** Pregunta oficial #5 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «cat /etc/redhat-release».
+6. Para poder tener conectividad, la CHT necesita poner una ruta persistente en una de sus máquinas Solaris a la red 10.0.5.0/24 con una máscara de red 255.255.255.0 y usando como puerta de enlace la dirección IP 10.0.5.150 ¿Cuál sería el comando correcto?
+   - **Respuesta correcta:** route -p add -net 10.0.5.0/24 -gateway 10.0.5.150
+   - **Clave:** Pregunta oficial #6 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial verificada «route -p add -net 10.0.5.0/24 -gateway 10.0.5.150» (repasar Tema IV.7 en el Manual).
+7. Se está realizando una auditoría de seguridad en uno de los servidores Linux y le preguntan dónde se están guardando las contraseñas encriptadas de los usuarios:
+   - **Respuesta correcta:** /etc/shadow
+   - **Clave:** Pregunta oficial #7 (TAI LI 2019 · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.
+8. Una pieza crucial en cualquier sistema informático son las BBDD. Le han informado que tanto la DCM como la CHT utilizan Oracle, pero no le han dicho la versión. ¿Qué consulta podría hacer en la base de datos para conocer esta información?
+   - **Respuesta correcta:** SELECT * FROM V$VERSION
+   - **Clave:** Pregunta oficial #8 (TAI LI 2019 · Supuesto II). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+9. Se le solicita crear un backup del directorio /home/opositor/temas/ comprimido con gzip en RHEL. Indique el comando correcto para realizarlo.
+   - **Respuesta correcta:** tar -czf TEMAS.tar.gz /home/opositor/temas/
+   - **Clave:** Pregunta oficial #9 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial verificada «tar -czf TEMAS.tar.gz /home/opositor/temas/» (repasar Tema IV.2 en el Manual).
+10. Le preguntan sobre las cuentas de usuario que pertenecen al grupo Administradores locales de una máquina, ¿qué comando de Windows debería utilizar?
+   - **Respuesta correcta:** net localgroup administradores 2019 – TAI - LI Página 12 de 14
+   - **Clave:** Pregunta oficial #10 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «net localgroup administradores 2019 – TAI - LI Página 12 de 14».
+11. También se le consulta sobre la configuración actual de las políticas de cuentas y contraseñas de una máquina local. ¿Qué comando de Windows muestra esa información?
+   - **Respuesta correcta:** net accounts
+   - **Clave:** Pregunta oficial #11 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «net accounts».
+12. Se están realizando en su unidad informes de las capacidades de los discos y requieren de su ayuda. Si se dispone de 5 discos duros de 6 TB, y se decide configurarlos en RAID 6, ¿qué capacidad neta de almacenamiento se obtendrá?
+   - **Respuesta correcta:** 18 TB
+   - **Clave:** Pregunta oficial #12 (TAI LI 2019 · Supuesto II). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
+13. En sus instalaciones no disponen de un Windows Server 2008, pero como tienen instalado Docker han decidido crear uno y arrancarlo a partir de una imagen llamada SW2008. ¿Con qué sentencia debería realizar esta petición?
+   - **Respuesta correcta:** docker run SW2008
+   - **Clave:** Pregunta oficial #13 (TAI LI 2019 · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+14. No está seguro de que el contenedor se haya arrancado correctamente. ¿Qué comando utilizaría para listar todos los contenedores, estén o no en marcha?
+   - **Respuesta correcta:** docker ps -a
+   - **Clave:** Pregunta oficial #14 (TAI LI 2019 · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+15. Están estudiando el traslado de algunos equipos de la CHT a su CPD y le informan de que tienen una sonda de alrededor de 70 watios que utilizan 1 hora a la semana y que debe permanecer apagada el resto del tiempo. Le indican que sería necesario poder encenderla remotamente por red. ¿Sería posible hacerlo?
+   - **Respuesta correcta:** Si, mediante PoE IEEE 802.3bt
+   - **Clave:** Pregunta oficial #15 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «Si, mediante PoE IEEE 802.3bt».
+16. La DCM le informa que tienen un acuerdo con la Dirección General de Tráfico y alojan en sus instalaciones un medidor de tráfico que requiere una conexión Ethernet de unos 30 Gbps. Según el estándar ANSI/TIA-568, ¿qué categoría de cableado sería necesitaría?
+   - **Respuesta correcta:** Categoría 8.
+   - **Clave:** Pregunta oficial #16 (TAI LI 2019 · Supuesto II). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
+17. Durante el proceso de creación de reglas, se da cuenta de un grave problema de seguridad. Algunos de los equipos Windows no tienen habilitado el firewall. ¿Qué comando utilizaría para habilitarlo?
+   - **Respuesta correcta:** netsh advfirewall set allprofiles state on
+   - **Clave:** Pregunta oficial #17 (TAI LI 2019 · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.
+18. Debido al creciente número de ataques, se decide implantar en su CPD un IPS que analice el comportamiento de la red y que examine el tráfico inusual para detectar posibles ataques DoS y malwares. ¿Qué tipo de IPS necesita?
+   - **Respuesta correcta:** NBA
+   - **Clave:** Pregunta oficial #18 (TAI LI 2019 · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.
+19. Un aspecto importante es el protocolo de correo que se va a utilizar para las comunicaciones vía email. En la DCM están preocupados y no les parece seguro usar SMTP por lo que usted rápidamente sugiere usar SMTPS. ¿Qué puerto por defecto tendrá que solicitar a los compañero de seguridad para este protocolo SMTPS?
+   - **Respuesta correcta:** 465
+   - **Clave:** Pregunta oficial #19 (TAI LI 2019 · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+20. Para evitar problemas de resolución de nombres en estos equipos Windows donde se está configurando el cliente de correo, han decidido limpiar la caché DNS. ¿Cuál sería el comando adecuado?
+   - **Respuesta correcta:** ipconfig /flushdns
+   - **Clave:** Pregunta oficial #20 (TAI LI 2019 · Supuesto II). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.
+21. Con el objetivo de recabar información sobre los equipos Windows, disponen de un software de inventariado que necesita acceso por el puerto 4433 (TCP) en los equipos destino. ¿Qué comando utilizaría en estos últimos para añadir la regla al firewall?
+   - **Respuesta correcta:** netsh advfirewall firewall add rule name= "Inventariado" dir=in action=allow protocol=TCP localport=4433
+   - **Clave:** Pregunta de reserva #1 (TAI LI 2019 · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+22. Desde la unidad responsable de la red, le indican que por motivos de seguridad van a realizar la conexión por el puerto 422. ¿Qué comando debería utilizar en sus equipos RHEL para comprobar que la comunicación ya está abierta, si la IP destino es la 10.0.4.22 ?
+   - **Respuesta correcta:** nc -v 10.0.4.22 422
+   - **Clave:** Pregunta de reserva #2 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «nc -v 10.0.4.22 422».
+23. Durante el proceso de traslado, uno de los equipos Windows más importantes de la DCM da problemas de corrupción de datos y han decidido restaurar la copia de seguridad. Le indican que el dispositivo está cifrado. ¿Qué necesita que le proporcionen para poder restaurar la copia?
+   - **Respuesta correcta:** La clave de BitLocker.
+   - **Clave:** Pregunta de reserva #3 (TAI LI 2019 · Supuesto II). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
+24. Desde su unidad también se está valorando el uso de RAID 10, ¿cuántos discos duros son necesarios para crearlo?
+   - **Respuesta correcta:** Al menos 4 discos duros.
+   - **Clave:** Pregunta de reserva #4 (TAI LI 2019 · Supuesto II). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
+25. Muchas de las comunicaciones se van a realizar mediante conexiones ssh y tiene que solicitar las reglas de firewall al equipo de comunicaciones. ¿Cuál es el puerto que debe solicitar?
+   - **Respuesta correcta:** 22 2019 – TAI - LI Página 14 de 14
+   - **Clave:** Pregunta de reserva #5 (TAI LI 2019 · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.
