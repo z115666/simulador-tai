@@ -12,7 +12,7 @@
         "‘1..N' en el recuadro \"SR>T\" y ‘0..N' en el recuadro \"T>SR\"."
       ],
       "c": 2,
-      "e": "Pregunta oficial #1 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial verificada «‘0..N’ en el recuadro “SR>T” y ‘1’ en el recuadro “T>SR”.» (repasar Tema III.4 en el Manual).",
+      "e": "Cada representación vale solo para un trámite (multiplicidad 1 en el extremo de Trámite) y un trámite puede tener cualquier número de solicitudes de representación (0..N en el extremo de Solicitud Representación). Según la plantilla oficial, eso corresponde a 0..N en «SR>T» y 1 en «T>SR».",
       "b": "III",
       "t": 4
     },
@@ -25,7 +25,7 @@
         "Se usará el modificador \"private\"."
       ],
       "c": 0,
-      "e": "Pregunta oficial #2 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «Se usará el modificador \"public\".».",
+      "e": "public permite acceder al atributo desde cualquier clase. protected limita el acceso al paquete y a las subclases, sin modificador queda en el paquete y private, en la propia clase.",
       "b": "III",
       "t": 4
     },
@@ -38,7 +38,7 @@
         "Set"
       ],
       "c": 3,
-      "e": "Pregunta oficial #3 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «Set».",
+      "e": "Set no admite elementos duplicados (HashSet, TreeSet…). List y Stack sí los admiten y Collection es la interfaz raíz, que no impone esa restricción.",
       "b": "III",
       "t": 5
     },
@@ -51,7 +51,7 @@
         "DROP TABLE Usuario (idUsuario bigint PRIMARY KEY, nombre varchar(255));"
       ],
       "c": 2,
-      "e": "Pregunta oficial #4 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
+      "e": "Las tablas se crean con CREATE TABLE. ALTER modifica una tabla existente, DROP la elimina e INSERT añade filas.",
       "b": "III",
       "t": 3
     },
@@ -64,7 +64,7 @@
         "COBOL"
       ],
       "c": 1,
-      "e": "Pregunta oficial #5 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
+      "e": "PL/SQL es el lenguaje procedimental de Oracle que incluye sentencias SQL. Los procedimientos, funciones, paquetes y triggers se guardan compilados en la base de datos. Transact-SQL es el equivalente de SQL Server.",
       "b": "III",
       "t": 3
     },
@@ -77,7 +77,7 @@
         "Iterador (Iterator)"
       ],
       "c": 0,
-      "e": "Pregunta oficial #6 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Ley 40/2015 (arts. 38–46) y RD 203/2021: sede electrónica, PAGe (administracion.gob.es), Cl@ve, sello/CSV y servicios comunes AGE (Red SARA, SIR, DIR3, FACe).",
+      "e": "El patrón Adaptador (Adapter) envuelve un componente que ya existe, como una librería compilada que no se puede modificar, para ofrecer la interfaz que espera nuestro sistema.",
       "b": "III",
       "t": 4
     },
@@ -90,7 +90,7 @@
         "3.0"
       ],
       "c": 0,
-      "e": "Pregunta oficial #7 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).",
+      "e": "De las opciones, la versión más reciente de UML es la 2.5; en concreto, la 2.5.1 de 2017. UML 3.0 no existe.",
       "b": "III",
       "t": 4
     },
@@ -103,7 +103,7 @@
         "Muestra una vista completa o parcial de la estructura de un sistema modelado en un momento específico."
       ],
       "c": 1,
-      "e": "Pregunta oficial #8 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).",
+      "e": "El diagrama de componentes muestra cómo se divide el software en componentes y las dependencias entre ellos. La a) describe el diagrama de clases, la c) el de despliegue y la d) el de objetos.",
       "b": "III",
       "t": 4
     },
@@ -116,7 +116,7 @@
         "WebView"
       ],
       "c": 0,
-      "e": "Pregunta oficial #9 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «.NET MAUI».",
+      "e": "Según la plantilla oficial, .NET MAUI, el framework multiplataforma de .NET para crear apps nativas de escritorio (Windows y macOS) y móviles. Blazor Hybrid muestra componentes web dentro de una app nativa y JavaFX es de Java.",
       "b": "III",
       "t": 5
     },
@@ -129,7 +129,7 @@
         "Real Decreto 1112/2018, de 7 de septiembre."
       ],
       "c": 3,
-      "e": "Pregunta oficial #10 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.",
+      "e": "El Real Decreto 1112/2018, de 7 de septiembre, regula la accesibilidad de los sitios web y las aplicaciones móviles del sector público. Traspone la Directiva (UE) 2016/2102.",
       "b": "III",
       "t": 8
     },
@@ -142,7 +142,7 @@
         "javax.servlet"
       ],
       "c": 1,
-      "e": "Pregunta oficial #11 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
+      "e": "En Java EE, la conexión a la base de datos suele obtenerse buscando un DataSource (javax.sql) mediante JNDI (javax.naming). En Jakarta EE, javax.naming y javax.sql se mantienen porque forman parte de Java SE.",
       "b": "III",
       "t": 5
     },
@@ -155,7 +155,7 @@
         "Jakarta Connectors"
       ],
       "c": 2,
-      "e": "Pregunta oficial #12 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: RDL 5/2015 (TREBEP): art. 8 clases de personal; art. 55 igualdad, mérito y capacidad; art. 76 grupos (C1: Bachiller o Técnico).",
+      "e": "MicroProfile es la especificación de la comunidad (Eclipse) para microservicios Java, alineada con el Core Profile de Jakarta EE: REST, configuración, health checks, métricas, JWT, etc.",
       "b": "III",
       "t": 5
     },
@@ -168,7 +168,7 @@
         "Diseñar páginas web adaptables."
       ],
       "c": 1,
-      "e": "Pregunta oficial #13 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
+      "e": "Selenium WebDriver controla el navegador desde el código para automatizar las pruebas funcionales de interfaces web.",
       "b": "III",
       "t": 9
     },
@@ -181,7 +181,7 @@
         "SonarSrc"
       ],
       "c": 0,
-      "e": "Pregunta oficial #14 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «SonarQube».",
+      "e": "SonarQube es una plataforma de análisis estático que mide la calidad y la seguridad del código: bugs, vulnerabilidades, code smells y cobertura. Las otras opciones no existen.",
       "b": "III",
       "t": 9
     },
@@ -194,7 +194,7 @@
         "Wi-Fi"
       ],
       "c": 1,
-      "e": "Pregunta oficial #16 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «Mobile push».",
+      "e": "Las notificaciones nativas en los móviles llegan por servicios push (APNs en iOS y FCM en Android). WebView es un componente para mostrar web y CDMA y Wi-Fi son tecnologías de comunicación.",
       "b": "III",
       "t": 7
     },
@@ -207,7 +207,7 @@
         "CSS"
       ],
       "c": 3,
-      "e": "Pregunta oficial #17 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
+      "e": "CSS es el lenguaje de estilos de las páginas web; el color de un botón se cambia, por ejemplo, con background-color. XSL sirve para transformar XML.",
       "b": "III",
       "t": 7
     },
@@ -220,7 +220,7 @@
         "Inclusive Design"
       ],
       "c": 2,
-      "e": "Pregunta oficial #18 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial verificada «Material Design» (repasar Tema III.8 en el Manual).",
+      "e": "Material Design es el sistema de diseño de Google, con pautas, componentes y herramientas para crear interfaces de usuario.",
       "b": "III",
       "t": 8
     },
@@ -233,7 +233,7 @@
         "Cross Send Request Forgery"
       ],
       "c": 0,
-      "e": "Pregunta oficial #19 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.",
+      "e": "CSRF (Cross-Site Request Forgery) hace que el navegador de un usuario autenticado envíe peticiones no deseadas a la aplicación. Se mitiga con tokens anti-CSRF y cookies SameSite.",
       "b": "III",
       "t": 8
     },
@@ -246,7 +246,7 @@
         "Subversion"
       ],
       "c": 0,
-      "e": "Pregunta oficial #20 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Ágiles/CI-CD: Scrum (PO, SM, Developers; Sprint 1–4 sem.); Kanban limita WIP; CI/CD automatiza build, pruebas y despliegue.",
+      "e": "Jenkins es un servidor de automatización CI/CD que define la construcción, las pruebas y el despliegue como pipelines (Jenkinsfile). RabbitMQ y Kafka son sistemas de mensajería y Subversion, control de versiones.",
       "b": "III",
       "t": 9
     },
@@ -260,7 +260,7 @@
       ],
       "reserva": true,
       "c": 1,
-      "e": "Pregunta de reserva #2 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «SameSite».",
+      "e": "El atributo SameSite (Strict o Lax) hace que la cookie no se envíe en peticiones iniciadas desde otros sitios, lo que mitiga el CSRF. Secure obliga a usar HTTPS y HttpOnly impide leer la cookie desde JavaScript.",
       "b": "III",
       "t": 7
     },
@@ -274,7 +274,7 @@
       ],
       "reserva": true,
       "c": 0,
-      "e": "Pregunta de reserva #3 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial verificada «$_SESSION» (repasar Tema III.7 en el Manual).",
+      "e": "$_SESSION es la superglobal de PHP para guardar los datos de la sesión del usuario (tras session_start()). La de variables globales es $GLOBALS.",
       "b": "III",
       "t": 7
     },
@@ -288,7 +288,7 @@
       ],
       "reserva": true,
       "c": 2,
-      "e": "Pregunta de reserva #4 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
+      "e": "Bootstrap ofrece componentes CSS y JavaScript (modales, desplegables, carruseles…) para el frontal web. NumPy y TensorFlow son librerías de Python y ActiveMQ es un broker de mensajería.",
       "b": "III",
       "t": 7
     },
@@ -302,7 +302,7 @@
       ],
       "reserva": true,
       "c": 0,
-      "e": "Pregunta de reserva #5 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
+      "e": "JSON.parse() convierte una cadena JSON en un valor u objeto de JavaScript y JSON.stringify() hace lo contrario.",
       "b": "III",
       "t": 7
     }

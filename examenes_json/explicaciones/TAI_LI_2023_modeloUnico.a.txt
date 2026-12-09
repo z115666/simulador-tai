@@ -1,0 +1,42 @@
+0|Según el art. 64.1 CE, los actos del Rey los refrenda el Presidente del Gobierno y, en su caso, los Ministros competentes. La propuesta y el nombramiento del Presidente del Gobierno y la disolución del art. 99 los refrenda el Presidente del Congreso.
+1|La suspensión de los derechos y libertades está en el Capítulo V del Título I (art. 55): suspensión general en los estados de excepción y de sitio, e individual en las investigaciones sobre bandas armadas o elementos terroristas.
+2|El art. 68.2 CE establece que la circunscripción electoral es la provincia. Ceuta y Melilla eligen un diputado cada una.
+3|El Ministro de la Presidencia actúa como Secretario del Consejo de Ministros, según la Ley 50/1997 del Gobierno.
+4|Según el art. 78.3 CE, las Diputaciones Permanentes siguen ejerciendo sus funciones hasta que se constituyan las nuevas Cortes Generales.
+5|Según el art. 24.4 de la Ley 19/2013, el plazo máximo para resolver la reclamación ante el CTBG es de tres meses. Pasado ese plazo, se entiende desestimada (silencio negativo).
+6|Según la plantilla oficial, «participación de los jóvenes en políticas públicas» no está entre los compromisos del IV Plan de Gobierno Abierto (2020-2024). Sí lo están, entre otros, la reforma del marco regulatorio, la huella normativa y la protección de denunciantes.
+7|Según el art. 18 de la Ley 53/1984, las resoluciones de compatibilidad se inscriben en los Registros de Personal correspondientes.
+8|Según el art. 30 de la Ley 39/2006, el grado de dependencia se puede revisar a instancia del interesado, a instancia de sus representantes o de oficio por las Administraciones competentes.
+9|Para impulsar los planes de igualdad voluntarios, el art. 49 de la LO 3/2007 prevé que el Gobierno establezca medidas de fomento, especialmente para las pequeñas y medianas empresas.
+10|Según el RD 1553/2005, el DNI tiene una validez de 2 años si el titular es menor de 5 años, de 5 años entre los 5 y los 30, de 10 años entre los 30 y los 70 y es permanente a partir de los 70.
+11|Según el art. 4 de la Ley 6/2020, los certificados cualificados tienen una vigencia máxima de cinco años.
+12|Según la plantilla oficial, la d). Los derechos al testamento digital, al olvido en redes sociales y a la desconexión digital en el ámbito laboral sí aparecen en el Título X de la LOPDGDD.
+13|Según el art. 34.3 LOPDGDD, la designación, el nombramiento y el cese del DPD se comunican a la AEPD (o a la autoridad autonómica) en un plazo de diez días.
+14|La criptografía protege principalmente la confidencialidad (también la integridad). La firma electrónica protege la integridad y la autenticidad, el registro de actividad la trazabilidad y el bloqueo de puesto el control de acceso.
+15|La NTI de Protocolos de Intermediación de Datos permite implementar los intercambios mediante servicios web. Exige que emisores y requirentes mantengan la trazabilidad, y el protocolo de referencia es SCSP v3, no la 2.0.
+16|ELENA es el simulador de técnicas de cibervigilancia del CCN. Las descripciones de las otras opciones no corresponden a esas herramientas; por ejemplo, CLARA comprueba el cumplimiento técnico del ENS en los equipos.
+17|CIRCABC es una herramienta colaborativa de la Comisión Europea, ofrecida también como servicio común, para que grupos de trabajo compartan documentos e información.
+18|El art. 54 CE define al Defensor del Pueblo como alto comisionado de las Cortes Generales, designado por ellas para defender los derechos del Título I.
+19|WCAG (Web Content Accessibility Guidelines) son las pautas de accesibilidad para el contenido web de la WAI del W3C. En España se aplican a través de la norma UNE-EN 301 549.
+20|Lightning es el conector propietario de Apple para carga y datos (2012). En los iPhone 15 y posteriores se sustituyó por USB-C.
+21|La afirmación incorrecta es la a): DELETE borra filas de una tabla. Los objetos como bases de datos, tablas o índices se eliminan con DROP.
+22|Los objetos básicos de Kubernetes son Pod, Service, Volume y Namespace. Deployment, Job o StatefulSet son controladores de nivel superior.
+23|La ALU (unidad aritmético-lógica) es una parte de la CPU, junto con la unidad de control y los registros.
+24|En CISC la microprogramación es esencial: las instrucciones complejas se ejecutan mediante microcódigo. Las opciones b), c) y d) describen RISC (por ejemplo, ARM en los móviles).
+25|La afirmación incorrecta es la d): RAID 4 reparte los datos en bloques con un único disco de paridad dedicado. Dos paridades son propias de RAID 6, que además las distribuye entre los discos.
+26|SATA (Serial ATA) es un bus serie. ATA (PATA) y el SCSI clásico son paralelos y DLT es una tecnología de cinta.
+27|La afirmación incorrecta es la a): USB Type-C es un tipo de conector, no una versión del estándar. Puede usarse con USB 2.0, 3.x o USB4.
+28|Dijkstra calcula los caminos más cortos desde un vértice origen a todos los demás en un grafo con pesos no negativos. Kruskal y Prim obtienen árboles de expansión mínima y Floyd-Warshall calcula los caminos entre todos los pares de vértices.
+29|La afirmación incorrecta es la d): el estándar para la preimpresión (artes finales para imprenta) es PDF/X. PDF/UA es para la accesibilidad, PDF/A para el archivo a largo plazo y PDF/E para documentos de ingeniería.
+30|El orden es Sierra (2016), Big Sur (2020), Monterey (2021) y Ventura (2022). De las opciones, la más reciente es Ventura.
+31|La afirmación incorrecta es la c): en Windows de 64 bits las RPC entre procesos de 32 y 64 bits funcionan tanto en el mismo equipo como entre equipos distintos. Lo que no se puede es cargar una DLL de otra arquitectura en un proceso.
+32|ACID son las siglas de Atomicidad, Consistencia, Aislamiento (Isolation) y Durabilidad, las propiedades de las transacciones.
+33|El Manifiesto de las BDOO exige un sistema de tipos extensible, en el que el usuario pueda definir nuevos tipos. Un conjunto de tipos fijo no es una característica obligatoria.
+34|Machine Learning Services permite ejecutar scripts de Python y R dentro de SQL Server, sobre los datos relacionales. La opción a) describe la replicación y la c), Data Quality Services.
+35|En el modelo E/R extendido de Métrica v3, una entidad es un objeto, real o abstracto, sobre el que se quiere almacenar información. Cada atributo se define sobre un único dominio y el dominio tiene existencia propia.
+36|La afirmación falsa es la c): un transpilador es un compilador de código fuente a código fuente, por ejemplo de TypeScript a JavaScript. No es un intérprete y compilador a la vez.
+37|La sobrecarga de funciones permite definir varias funciones con el mismo nombre en el mismo ámbito, siempre que sus parámetros sean distintos.
+38|Un array guarda elementos del mismo tipo en posiciones de memoria consecutivas. El bytecode de Java es un código intermedio para la JVM, no código máquina, C++ es un lenguaje de tercera generación y esa declaración del array es válida.
+39|Hay cuatro tipos de controladores JDBC: tipo 1 (puente JDBC-ODBC), tipo 2 (API nativa), tipo 3 (protocolo de red con middleware) y tipo 4 (Java puro con el protocolo del SGBD).
+40|Las anomalías de concurrencia son las lecturas sucias, las lecturas no repetibles y las lecturas fantasma. Las «lecturas hundidas» no existen.
+41|DELETE (sin WHERE) borra todas las filas pero mantiene la tabla; TRUNCATE hace lo mismo de forma más rápida. DROP TABLE elimina también la definición de la tabla.

@@ -1,0 +1,25 @@
+0|ipconfig /flushdns vacía la caché de resolución DNS de Windows; en PowerShell también existe Clear-DnsClientCache. ifconfig es de Unix y no tiene esa opción.
+1|net user <nombre> muestra la información de una cuenta local: grupos, último inicio de sesión, caducidad de la contraseña, etc. En PowerShell, el equivalente es Get-LocalUser.
+2|El thin provisioning asigna el espacio bajo demanda: el volumen se presenta con su tamaño lógico completo, pero solo ocupa espacio físico a medida que se escribe. Es lo contrario del thick provisioning.
+3|Checkmk (Check_MK) es una solución de monitorización para Linux basada originalmente en Nagios. Nagstamon es solo un monitor de escritorio para consultar el estado de Nagios, Redis es una base de datos en memoria y Jenkins, una herramienta de CI/CD.
+4|Para obtener cuatro subredes a partir de una /24 hacen falta 2 bits más: /26, es decir, 255.255.255.192. Cada subred tiene 64 direcciones (62 para equipos). Las otras máscaras no son válidas.
+5|arp -d elimina entradas de la caché ARP (IP→MAC). En los Linux modernos también se puede usar ip neigh flush.
+6|En la red 10.20.30.0/26 (bloques de 64 direcciones), la dirección de red es la .0, la de broadcast la .63 y los equipos van de la .1 a la .62.
+7|Squid es un proxy-caché web que soporta HTTP y HTTPS. InfluxDB es una base de datos de series temporales, Grafana una herramienta de visualización y Check_MK, de monitorización.
+8|Combinar la contraseña de la VPN (algo que se sabe) con un código SMS en el móvil (algo que se tiene) es autenticación de doble factor (2FA).
+9|Los puertos seguros (TLS implícito) son POP3S 995, SMTPS 465 e IMAPS 993. Para el envío también se usa el 587 con STARTTLS.
+10|AutoFirma usa como algoritmos de huella SHA-1, SHA-256, SHA-384 y SHA-512. MD5 no se admite por inseguro, y ECDSA y DSA no son algoritmos de huella, sino de firma.
+11|Según la plantilla oficial, 802.11be (Wi-Fi 7) es el estándar que funciona en las tres bandas: 2,4, 5 y 6 GHz. 802.11ax (Wi-Fi 6) trabaja en 2,4 y 5 GHz y solo su extensión Wi-Fi 6E añade los 6 GHz; 802.11ac solo usa 5 GHz.
+12|SCP y SFTP funcionan sobre SSH, así que basta con abrir el puerto 22. El 21 es el de control de FTP.
+13|iisreset detiene y reinicia los servicios de Internet Information Services.
+14|tcpdump -i eth1 -w fichero.out captura el tráfico de la interfaz eth1 y lo guarda en formato pcap. snoop es la herramienta de Solaris y -o no sirve para escribir la captura.
+15|En Apache, cada bloque <VirtualHost> define un sitio (ServerName/ServerAlias), de modo que un servidor puede servir varios dominios.
+16|Un puerto tagged (802.1Q) añade a las tramas la etiqueta con el VLAN ID; los puertos troncales llevan tráfico etiquetado de varias VLAN. Un puerto untagged envía las tramas sin etiqueta.
+17|ADA es la plataforma de análisis avanzado de malware del CCN-CERT. Las demás opciones no son herramientas del CCN.
+18|Un WAF (Web Application Firewall) inspecciona el tráfico HTTP/HTTPS hacia las aplicaciones web y bloquea ataques como inyección SQL o XSS (por ejemplo, con las reglas OWASP CRS).
+19|route print muestra la tabla de enrutamiento de Windows (también netstat -r). ip route es de Linux.
+20|gpresult muestra el conjunto resultante de directivas (RSoP) que se aplica a un usuario y a un equipo; por ejemplo, gpresult /r o /h informe.html.
+21|PPTP está definido en la RFC 2637. La RFC 2661 es L2TP y la 1661, PPP.
+22|PoE++ es el estándar IEEE 802.3bt y tiene dos tipos: el Tipo 3 (hasta 60 W en el PSE) y el Tipo 4 (hasta unos 90-100 W). 802.3at es PoE+, que entrega 25,5 W al dispositivo.
+23|RMAN (Recovery Manager) es la herramienta de Oracle para hacer y restaurar copias de seguridad de la base de datos.
+24|La subred de aplicaciones es la tercera /26: 10.20.30.128/26. Su broadcast es la .191, así que la última IP válida para equipos, y la puerta de enlace, es la 10.20.30.190.

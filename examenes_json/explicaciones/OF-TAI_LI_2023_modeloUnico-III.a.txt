@@ -1,0 +1,23 @@
+0|Cada representación vale solo para un trámite (multiplicidad 1 en el extremo de Trámite) y un trámite puede tener cualquier número de solicitudes de representación (0..N en el extremo de Solicitud Representación). Según la plantilla oficial, eso corresponde a 0..N en «SR>T» y 1 en «T>SR».
+1|public permite acceder al atributo desde cualquier clase. protected limita el acceso al paquete y a las subclases, sin modificador queda en el paquete y private, en la propia clase.
+2|Set no admite elementos duplicados (HashSet, TreeSet…). List y Stack sí los admiten y Collection es la interfaz raíz, que no impone esa restricción.
+3|Las tablas se crean con CREATE TABLE. ALTER modifica una tabla existente, DROP la elimina e INSERT añade filas.
+4|PL/SQL es el lenguaje procedimental de Oracle que incluye sentencias SQL. Los procedimientos, funciones, paquetes y triggers se guardan compilados en la base de datos. Transact-SQL es el equivalente de SQL Server.
+5|El patrón Adaptador (Adapter) envuelve un componente que ya existe, como una librería compilada que no se puede modificar, para ofrecer la interfaz que espera nuestro sistema.
+6|De las opciones, la versión más reciente de UML es la 2.5; en concreto, la 2.5.1 de 2017. UML 3.0 no existe.
+7|El diagrama de componentes muestra cómo se divide el software en componentes y las dependencias entre ellos. La a) describe el diagrama de clases, la c) el de despliegue y la d) el de objetos.
+8|Según la plantilla oficial, .NET MAUI, el framework multiplataforma de .NET para crear apps nativas de escritorio (Windows y macOS) y móviles. Blazor Hybrid muestra componentes web dentro de una app nativa y JavaFX es de Java.
+9|El Real Decreto 1112/2018, de 7 de septiembre, regula la accesibilidad de los sitios web y las aplicaciones móviles del sector público. Traspone la Directiva (UE) 2016/2102.
+10|En Java EE, la conexión a la base de datos suele obtenerse buscando un DataSource (javax.sql) mediante JNDI (javax.naming). En Jakarta EE, javax.naming y javax.sql se mantienen porque forman parte de Java SE.
+11|MicroProfile es la especificación de la comunidad (Eclipse) para microservicios Java, alineada con el Core Profile de Jakarta EE: REST, configuración, health checks, métricas, JWT, etc.
+12|Selenium WebDriver controla el navegador desde el código para automatizar las pruebas funcionales de interfaces web.
+13|SonarQube es una plataforma de análisis estático que mide la calidad y la seguridad del código: bugs, vulnerabilidades, code smells y cobertura. Las otras opciones no existen.
+14|Las notificaciones nativas en los móviles llegan por servicios push (APNs en iOS y FCM en Android). WebView es un componente para mostrar web y CDMA y Wi-Fi son tecnologías de comunicación.
+15|CSS es el lenguaje de estilos de las páginas web; el color de un botón se cambia, por ejemplo, con background-color. XSL sirve para transformar XML.
+16|Material Design es el sistema de diseño de Google, con pautas, componentes y herramientas para crear interfaces de usuario.
+17|CSRF (Cross-Site Request Forgery) hace que el navegador de un usuario autenticado envíe peticiones no deseadas a la aplicación. Se mitiga con tokens anti-CSRF y cookies SameSite.
+18|Jenkins es un servidor de automatización CI/CD que define la construcción, las pruebas y el despliegue como pipelines (Jenkinsfile). RabbitMQ y Kafka son sistemas de mensajería y Subversion, control de versiones.
+19|El atributo SameSite (Strict o Lax) hace que la cookie no se envíe en peticiones iniciadas desde otros sitios, lo que mitiga el CSRF. Secure obliga a usar HTTPS y HttpOnly impide leer la cookie desde JavaScript.
+20|$_SESSION es la superglobal de PHP para guardar los datos de la sesión del usuario (tras session_start()). La de variables globales es $GLOBALS.
+21|Bootstrap ofrece componentes CSS y JavaScript (modales, desplegables, carruseles…) para el frontal web. NumPy y TensorFlow son librerías de Python y ActiveMQ es un broker de mensajería.
+22|JSON.parse() convierte una cadena JSON en un valor u objeto de JavaScript y JSON.stringify() hace lo contrario.

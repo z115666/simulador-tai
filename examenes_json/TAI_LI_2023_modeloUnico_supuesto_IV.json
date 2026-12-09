@@ -12,7 +12,7 @@
         "ifconifg --clean dnscache"
       ],
       "c": 1,
-      "e": "Pregunta oficial #1 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.",
+      "e": "ipconfig /flushdns vacía la caché de resolución DNS de Windows; en PowerShell también existe Clear-DnsClientCache. ifconfig es de Unix y no tiene esa opción.",
       "b": "IV",
       "t": 1
     },
@@ -25,7 +25,7 @@
         "infouser Infocentro"
       ],
       "c": 0,
-      "e": "Pregunta oficial #2 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.",
+      "e": "net user <nombre> muestra la información de una cuenta local: grupos, último inicio de sesión, caducidad de la contraseña, etc. En PowerShell, el equivalente es Get-LocalUser.",
       "b": "IV",
       "t": 1
     },
@@ -38,7 +38,7 @@
         "Es un método por el que se asigna todo el espacio virtualizado disponible y se va a reduciendo (shrinking) a medida que el cliente lo descarta."
       ],
       "c": 2,
-      "e": "Pregunta oficial #3 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial verificada «Es un método de virtualización de almacenamiento que permite asignar el espacio de almacenamiento de una maner» (repasar Tema IV.2 en el Manual).",
+      "e": "El thin provisioning asigna el espacio bajo demanda: el volumen se presenta con su tamaño lógico completo, pero solo ocupa espacio físico a medida que se escribe. Es lo contrario del thick provisioning.",
       "b": "IV",
       "t": 2
     },
@@ -51,7 +51,7 @@
         "Nagstamon"
       ],
       "c": 0,
-      "e": "Pregunta oficial #4 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
+      "e": "Checkmk (Check_MK) es una solución de monitorización para Linux basada originalmente en Nagios. Nagstamon es solo un monitor de escritorio para consultar el estado de Nagios, Redis es una base de datos en memoria y Jenkins, una herramienta de CI/CD.",
       "b": "IV",
       "t": 7
     },
@@ -64,7 +64,7 @@
         "255.255.255.190"
       ],
       "c": 1,
-      "e": "Pregunta oficial #5 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial verificada «255.255.255.192» (repasar Tema IV.7 en el Manual).",
+      "e": "Para obtener cuatro subredes a partir de una /24 hacen falta 2 bits más: /26, es decir, 255.255.255.192. Cada subred tiene 64 direcciones (62 para equipos). Las otras máscaras no son válidas.",
       "b": "IV",
       "t": 7
     },
@@ -77,7 +77,7 @@
         "ip flush"
       ],
       "c": 1,
-      "e": "Pregunta oficial #6 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.",
+      "e": "arp -d elimina entradas de la caché ARP (IP→MAC). En los Linux modernos también se puede usar ip neigh flush.",
       "b": "IV",
       "t": 7
     },
@@ -90,7 +90,7 @@
         "10.20.30.64 y 10.20.30.127"
       ],
       "c": 2,
-      "e": "Pregunta oficial #7 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
+      "e": "En la red 10.20.30.0/26 (bloques de 64 direcciones), la dirección de red es la .0, la de broadcast la .63 y los equipos van de la .1 a la .62.",
       "b": "IV",
       "t": 7
     },
@@ -103,7 +103,7 @@
         "SQUID"
       ],
       "c": 3,
-      "e": "Pregunta oficial #8 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.",
+      "e": "Squid es un proxy-caché web que soporta HTTP y HTTPS. InfluxDB es una base de datos de series temporales, Grafana una herramienta de visualización y Check_MK, de monitorización.",
       "b": "IV",
       "t": 8
     },
@@ -116,7 +116,7 @@
         "Factor único de autenticación."
       ],
       "c": 2,
-      "e": "Pregunta oficial #9 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.",
+      "e": "Combinar la contraseña de la VPN (algo que se sabe) con un código SMS en el móvil (algo que se tiene) es autenticación de doble factor (2FA).",
       "b": "IV",
       "t": 9
     },
@@ -129,7 +129,7 @@
         "POP:965 / SMTP:495 / IMAP:993"
       ],
       "c": 2,
-      "e": "Pregunta oficial #10 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
+      "e": "Los puertos seguros (TLS implícito) son POP3S 995, SMTPS 465 e IMAPS 993. Para el envío también se usa el 587 con STARTTLS.",
       "b": "IV",
       "t": 3
     },
@@ -142,7 +142,7 @@
         "DSA"
       ],
       "c": 2,
-      "e": "Pregunta oficial #11 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial verificada «SHA384» (repasar Tema IV.5 en el Manual).",
+      "e": "AutoFirma usa como algoritmos de huella SHA-1, SHA-256, SHA-384 y SHA-512. MD5 no se admite por inseguro, y ECDSA y DSA no son algoritmos de huella, sino de firma.",
       "b": "IV",
       "t": 5
     },
@@ -155,7 +155,7 @@
         "802.11be"
       ],
       "c": 3,
-      "e": "Pregunta oficial #12 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial definitiva verificada «802.11be».",
+      "e": "Según la plantilla oficial, 802.11be (Wi-Fi 7) es el estándar que funciona en las tres bandas: 2,4, 5 y 6 GHz. 802.11ax (Wi-Fi 6) trabaja en 2,4 y 5 GHz y solo su extensión Wi-Fi 6E añade los 6 GHz; 802.11ac solo usa 5 GHz.",
       "b": "IV",
       "t": 6
     },
@@ -168,7 +168,7 @@
         "Puerto 22 tanto para SSH como SCP."
       ],
       "c": 3,
-      "e": "Pregunta oficial #13 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
+      "e": "SCP y SFTP funcionan sobre SSH, así que basta con abrir el puerto 22. El 21 es el de control de FTP.",
       "b": "IV",
       "t": 7
     },
@@ -181,7 +181,7 @@
         "RESETIIS"
       ],
       "c": 1,
-      "e": "Pregunta oficial #14 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial verificada «IISRESET» (repasar Tema IV.8 en el Manual).",
+      "e": "iisreset detiene y reinicia los servicios de Internet Information Services.",
       "b": "IV",
       "t": 1
     },
@@ -194,7 +194,7 @@
         "snoop -d any -o fichero.out"
       ],
       "c": 2,
-      "e": "Pregunta oficial #15 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
+      "e": "tcpdump -i eth1 -w fichero.out captura el tráfico de la interfaz eth1 y lo guarda en formato pcap. snoop es la herramienta de Solaris y -o no sirve para escribir la captura.",
       "b": "IV",
       "t": 7
     },
@@ -207,7 +207,7 @@
         "VirtualIp"
       ],
       "c": 2,
-      "e": "Pregunta oficial #16 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
+      "e": "En Apache, cada bloque <VirtualHost> define un sitio (ServerName/ServerAlias), de modo que un servidor puede servir varios dominios.",
       "b": "IV",
       "t": 7
     },
@@ -220,7 +220,7 @@
         "trunk"
       ],
       "c": 1,
-      "e": "Pregunta oficial #17 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.",
+      "e": "Un puerto tagged (802.1Q) añade a las tramas la etiqueta con el VLAN ID; los puertos troncales llevan tráfico etiquetado de varias VLAN. Un puerto untagged envía las tramas sin etiqueta.",
       "b": "IV",
       "t": 4
     },
@@ -233,7 +233,7 @@
         "SADA"
       ],
       "c": 2,
-      "e": "Pregunta oficial #18 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.",
+      "e": "ADA es la plataforma de análisis avanzado de malware del CCN-CERT. Las demás opciones no son herramientas del CCN.",
       "b": "IV",
       "t": 5
     },
@@ -246,7 +246,7 @@
         "WFL7 - Web Firewall Layer 7"
       ],
       "c": 1,
-      "e": "Pregunta oficial #19 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.",
+      "e": "Un WAF (Web Application Firewall) inspecciona el tráfico HTTP/HTTPS hacia las aplicaciones web y bloquea ataques como inyección SQL o XSS (por ejemplo, con las reglas OWASP CRS).",
       "b": "IV",
       "t": 8
     },
@@ -259,7 +259,7 @@
         "ip route print"
       ],
       "c": 2,
-      "e": "Pregunta oficial #20 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
+      "e": "route print muestra la tabla de enrutamiento de Windows (también netstat -r). ip route es de Linux.",
       "b": "IV",
       "t": 7
     },
@@ -273,7 +273,7 @@
       ],
       "reserva": true,
       "c": 2,
-      "e": "Pregunta de reserva #1 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
+      "e": "gpresult muestra el conjunto resultante de directivas (RSoP) que se aplica a un usuario y a un equipo; por ejemplo, gpresult /r o /h informe.html.",
       "b": "IV",
       "t": 1
     },
@@ -287,7 +287,7 @@
       ],
       "reserva": true,
       "c": 1,
-      "e": "Pregunta de reserva #2 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.",
+      "e": "PPTP está definido en la RFC 2637. La RFC 2661 es L2TP y la 1661, PPP.",
       "b": "IV",
       "t": 9
     },
@@ -301,7 +301,7 @@
       ],
       "reserva": true,
       "c": 3,
-      "e": "Pregunta de reserva #3 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial verificada «Se subdivide en dos tipos: Tipo 3 y Tipo 4.» (repasar Tema IV.10 en el Manual).",
+      "e": "PoE++ es el estándar IEEE 802.3bt y tiene dos tipos: el Tipo 3 (hasta 60 W en el PSE) y el Tipo 4 (hasta unos 90-100 W). 802.3at es PoE+, que entrega 25,5 W al dispositivo.",
       "b": "IV",
       "t": 10
     },
@@ -315,7 +315,7 @@
       ],
       "reserva": true,
       "c": 0,
-      "e": "Pregunta de reserva #4 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial definitiva verificada «RMAN».",
+      "e": "RMAN (Recovery Manager) es la herramienta de Oracle para hacer y restaurar copias de seguridad de la base de datos.",
       "b": "IV",
       "t": 2
     },
@@ -329,7 +329,7 @@
       ],
       "reserva": true,
       "c": 1,
-      "e": "Pregunta de reserva #5 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
+      "e": "La subred de aplicaciones es la tercera /26: 10.20.30.128/26. Su broadcast es la .191, así que la última IP válida para equipos, y la puerta de enlace, es la 10.20.30.190.",
       "b": "IV",
       "t": 7
     }

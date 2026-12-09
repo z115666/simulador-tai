@@ -1,0 +1,39 @@
+42|GRASP (General Responsibility Assignment Software Patterns), de Craig Larman, son patrones para asignar responsabilidades a las clases: Experto en información, Creador, Controlador, Bajo acoplamiento, Alta cohesión, etc.
+43|En Métrica v3, el diagrama de interacción (de secuencia o de colaboración) describe en detalle un escenario concreto de un caso de uso.
+44|Log4j, HttpClient (HttpComponents) y Commons IO son proyectos de la Apache Software Foundation. «Mockete» no existe; la librería de mocks conocida es Mockito, que no es de Apache.
+45|.NET es una plataforma gratuita, de código abierto y multiplataforma de Microsoft, gestionada por la .NET Foundation. Sirve para web, escritorio, móvil, nube, etc., y C# es su lenguaje principal.
+46|Según la plantilla oficial, la d). Un POCO (Plain Old CLR Object) es una clase sencilla que no depende de ningún framework: no hereda de clases ni implementa interfaces especiales y se centra en sus propiedades de datos.
+47|WS-SecureConversation (OASIS) establece y comparte contextos de seguridad entre las partes y deriva claves de esos contextos, para no repetir la autenticación en cada mensaje.
+48|WSIL (WS-Inspection Language) es un método alternativo a UDDI para descubrir servicios web, mediante documentos de inspección publicados en el propio sitio. La c) describe UDDI y la d), la organización WS-I.
+49|Gecko es el motor de renderizado de Mozilla, el que usa Firefox. WebKit es el de Safari y Blink, el de Chrome y Edge.
+50|XOP empaqueta los datos binarios de un documento XML fuera del infoset, en un «XOP Package» (normalmente MIME multipart, como en MTOM), y los referencia con xop:Include.
+51|JDBC es la API de Java para conectarse a bases de datos. Angular y React son frameworks o librerías de JavaScript y Bootstrap, un framework de CSS y JS.
+52|SAST, DAST y SCA son análisis de seguridad que se hacen durante el ciclo de vida. S-SDLC es el propio ciclo de vida de desarrollo seguro, no un tipo de análisis, y la expansión de la opción b) es inventada.
+53|El principio de operabilidad exige que los componentes de la interfaz y la navegación puedan utilizarse (teclado, tiempo suficiente, etc.). Los cuatro principios de WCAG son perceptible, operable, comprensible y robusto.
+54|Esa es la definición de las pruebas de integración en Métrica v3. Las pruebas del sistema verifican el sistema completo y las de regresión, que los cambios no introducen errores nuevos.
+55|Según la plantilla oficial, en la tarea de elaboración de los manuales de usuario de Métrica v3 participa el Equipo de Proyecto.
+56|JMeter es una herramienta de pruebas de carga y rendimiento. Subversion, Mercurial y Git son sistemas de control de versiones.
+57|La afirmación incorrecta es la c): el kernel es el núcleo del sistema operativo, no del procesador. Gestiona el hardware, la planificación de procesos y las llamadas al sistema.
+58|La afirmación incorrecta es la d): init (o systemd) es el primer proceso del sistema (PID 1), arrancado por el kernel, y de él descienden los demás. No es el arranque de un usuario.
+59|La afirmación falsa es la b): la virtualización suele reducir la inversión en hardware, porque consolida varias máquinas en un servidor físico, y no exige hardware específico.
+60|La copia diferencial guarda todo lo modificado desde la última copia completa. La incremental (opción c) guarda lo modificado desde la última copia de cualquier tipo y la a) describe un espejo.
+61|El campo metadata contiene los datos que identifican al objeto: name, namespace y uid. kind es el tipo de objeto y spec, el estado deseado.
+62|Outlook es un cliente de correo de Microsoft, no un protocolo. IMAP y POP3 sirven para acceder al buzón y SMTP para enviar correo.
+63|CMIP (Common Management Information Protocol) es el protocolo de gestión de red de OSI, equivalente a SNMP en TCP/IP.
+64|GetBulk (SNMPv2c y v3) recupera grandes bloques de datos de una tabla MIB en una sola petición, en lugar de encadenar GetNext.
+65|ECDSA (Elliptic Curve Digital Signature Algorithm) es un algoritmo de firma digital basado en curvas elípticas.
+66|La afirmación incorrecta es la d): PAdES significa PDF Advanced Electronic Signatures y es el formato de firma avanzada para documentos PDF (ETSI). No es un formato propietario de Microsoft Office.
+67|Los routers trabajan en la capa 3 (red). Los puentes y switches trabajan en la capa 2 y los hubs, en la capa 1.
+68|La afirmación incorrecta es la c): la fibra óptica plástica tiene un núcleo mayor (alrededor de 1 mm) que la fibra de vidrio, y por eso es más fácil de conectar y más flexible.
+69|FF00::/8 son las direcciones multicast de IPv6. ::1/128 es loopback, FC00::/7 las direcciones únicas locales y 224.0.0.0/4 es el multicast de IPv4.
+70|Un servicio confirmado usa las cuatro primitivas (Request, Indication, Response y Confirm) y uno no confirmado solo Request e Indication. El nivel N ofrece servicios al N+1, y no al revés.
+71|La UIT (ITU) es el organismo especializado de la ONU en telecomunicaciones: espectro, normas (ITU-T) y cooperación entre administraciones y operadores.
+72|El navegador solo necesita la clave pública que va en el certificado del servidor. La clave privada nunca sale del servidor. En TLS la clave pública sirve para verificar la identidad del servidor y para el intercambio de claves; los datos se cifran después con claves de sesión simétricas.
+73|Un portal cautivo es una página web que el usuario tiene que pasar (aceptar condiciones, iniciar sesión) antes de acceder a la red, algo habitual en las wifis públicas o de invitados.
+74|PPTP/MPPE, IPsec y L2TP/IPsec son protocolos de VPN (también OpenVPN, WireGuard o SSL VPN). «KSEC 1.1» no existe.
+75|CSMA/CD significa acceso múltiple con detección de portadora y detección de colisiones. Es el método de acceso del Ethernet clásico semidúplex.
+76|SOHO significa Small Office, Home Office: redes de oficinas pequeñas o domésticas.
+77|MIUI (Xiaomi), One UI (Samsung) y OriginOS (vivo) son capas de personalización de Android. PenPoint OS fue un sistema operativo para ordenadores con lápiz de los años 90.
+78|RevoScaleR es el paquete de R para transformar datos, hacer estadística, visualizar y modelar a escala en SQL Server ML Services. revoscalepy es su equivalente en Python y MicrosoftML aporta algoritmos de machine learning.
+79|Go es un lenguaje muy usado en el backend (servicios y APIs). Sass es un preprocesador CSS, XML un lenguaje de marcado y Angular, un framework de frontend.
+80|WPS contempla los métodos PIN, PBC (pulsar un botón), NFC y USB, este último ya en desuso. El método PIN es vulnerable a fuerza bruta.
