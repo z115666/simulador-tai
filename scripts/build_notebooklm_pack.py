@@ -99,6 +99,11 @@ def render_topic_md(x):
     lines.append("")
     lines.append(x.get("resumen", ""))
     lines.append("")
+    if x.get("clave"):
+        lines.append("### Ideas clave para el examen")
+        for k in x["clave"]:
+            lines.append(f"- {k}")
+        lines.append("")
     if x.get("normas"):
         lines.append("### Normativa y referencias oficiales")
         for n in x["normas"]:

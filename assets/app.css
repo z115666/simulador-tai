@@ -224,6 +224,8 @@ details[open] > summary::before { transform: rotate(90deg); }
 .callout.trap { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
 .callout.trap h2 { margin-top: 0; font-size: 1.05em; color: var(--warn); display: flex; align-items: center; gap: 8px; }
 .callout ul { margin-bottom: 0; }
+.callout.key { background: var(--info-soft); border-color: color-mix(in srgb, var(--info) 30%, transparent); }
+.callout.key h2 { margin-top: 0; font-size: 1.05em; color: var(--info); display: flex; align-items: center; gap: 8px; }
 .reader-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .reader-foot { display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; margin-top: 18px; }
 .fs-ctl { display: inline-flex; border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; }
@@ -347,6 +349,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .5); }
   #printArea a { color: #000; text-decoration: none; }
   #printArea .no-print { display: none !important; }
   #printArea .prose > * { max-width: none; }
+  #printArea .callout.key { background: #eef4fc !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   #printArea .callout.trap { background: #fff6e0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   #printArea th { background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

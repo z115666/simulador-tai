@@ -369,6 +369,7 @@
       if (s.lista) parts.push(...s.lista);
       out.push({ h: s.h, t: parts.join(' \n'), i });
     });
+    if (x.clave) out.push({ h: 'Ideas clave', t: x.clave.join(' \n') });
     if (x.trampas) out.push({ h: 'Trampas del tribunal', t: x.trampas.join(' \n') });
     if (x.flashcards) out.push({ h: 'Tarjetas', t: x.flashcards.map((c) => c.f + ' → ' + c.b).join(' \n') });
     return out;
@@ -406,6 +407,7 @@
       <div class="prose">
         <p class="lead">${esc(x.resumen || '')}</p>
         <div class="official"><b>Epígrafe oficial (resumen):</b> ${esc(tp.enun)} <span class="tiny muted">· Texto íntegro en el ${esc(PRG.boe)}.</span></div>
+        ${x.clave && x.clave.length ? `<aside class="callout key" id="sec-clave"><h2>${ico('target')} Ideas clave para el examen</h2><ul>${x.clave.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></aside>` : ''}
         ${x.normas && x.normas.length ? `<p class="label" style="margin-top:16px">Normativa y referencias</p><div class="normas">${x.normas.map((n) => safeUrl(n.url) ? `<a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener noreferrer">${esc(n.nombre)} ${print ? '' : ico('ext', 'sm')}</a>` : `<span>${esc(n.nombre)}</span>`).join('')}</div>` : ''}
         ${(x.secciones || []).map((s, i) => `<section id="sec-${i}"><h2>${esc(s.h)}</h2>${paras(s.p)}
           ${s.tabla ? `<div class="table-wrap"><table><thead><tr>${s.tabla.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.tabla.rows.map((r) => `<tr>${r.map((c, j) => j === 0 ? `<th scope="row" style="background:transparent;font-weight:700;color:var(--ink)">${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
@@ -454,6 +456,7 @@
         </div>
         <aside class="reader-toc" aria-label="Índice del tema">
           <p class="label">En este tema</p>
+          ${x && x.clave ? `<a href="#/temario/${k}/sec-clave" data-goto="sec-clave">Ideas clave</a>` : ''}
           ${(x && x.secciones || []).map((s, i) => `<a href="#/temario/${k}/sec-${i}" data-goto="sec-${i}">${esc(s.h)}</a>`).join('')}
           ${x && x.trampas ? `<a href="#/temario/${k}/sec-trampas" data-goto="sec-trampas">Trampas del tribunal</a>` : ''}
           <div class="card flat" style="margin-top:16px;padding:14px"><p class="small" style="margin:0 0 8px"><b>${esc(pesoLabel(k).t)}</b></p><p class="small muted" style="margin:0">${inapCount[k]} preguntas oficiales INAP de este tema en 2019-2025.</p></div>
