@@ -359,7 +359,7 @@
         "Las comillas dobles están prohibidas, solo se permiten comillas simples.",
         "Cada registro va en una línea separada por CRLF; y los campos que contengan caracteres coma, comillas o saltos de línea deben ir con comillas dobles.",
         "Los campos nunca pueden contener comas, aunque estén delimitados por comillas dobles.",
-        "El tipo MIME registrado para CSV es “application/csv”."
+        "El tipo MIME registrado para CSV es \"application/csv\"."
       ],
       "c": 1,
       "e": "Pregunta oficial #29 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Cada registro va en una línea separada por CRLF; y los campos que contengan caracteres coma, comillas o saltos».",
@@ -630,9 +630,9 @@
       "q": "¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?",
       "o": [
         "Ser un lenguaje XML para describir servicios web, permitiendo describir el servicio a partir de un modelo abstracto de lo que ofrece.",
-        "Ser un protocolo de mensajería que define un “envelope” y reglas de codificación para invocaciones remotas.",
+        "Ser un protocolo de mensajería que define un \"envelope\" y reglas de codificación para invocaciones remotas.",
         "Ser un protocolo de aplicación que define métodos (GET, POST, PUT, DELETE) y códigos de estado para operar sobre recursos.",
-        "Ser un protocolo de comunicación bidireccional con “handshake” y “framing” sobre TCP para tiempo real."
+        "Ser un protocolo de comunicación bidireccional con \"handshake\" y \"framing\" sobre TCP para tiempo real."
       ],
       "c": 0,
       "e": "Pregunta oficial #50 (TAI LI 2025 modelo A). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
@@ -718,12 +718,12 @@
       "t": 9
     },
     {
-      "q": "En el contexto de una plataforma de desarrollo colaborativo, ¿qué describe mejor una “pull request”?",
+      "q": "En el contexto de una plataforma de desarrollo colaborativo, ¿qué describe mejor una \"pull request\"?",
       "o": [
         "Un comando de Git que obtiene cambios remotos y los integra en la rama local actual.",
         "Una propuesta para fusionar un conjunto de cambios de una rama en otra.",
         "Un mecanismo de Git para crear una etiqueta que marque un punto concreto del historial.",
-        "Un mecanismo para que un desarrollador solicite retirar (“pull”) la versión de código actualmente en producción y volver a la versión anterior estable."
+        "Un mecanismo para que un desarrollador solicite retirar (\"pull\") la versión de código actualmente en producción y volver a la versión anterior estable."
       ],
       "c": 1,
       "e": "Pregunta oficial #57 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Una propuesta para fusionar un conjunto de cambios de una rama en otra.» (repasar Tema III.9 en el Manual).",
@@ -734,7 +734,7 @@
       "q": "Señala la respuesta correcta acerca de las pruebas de software:",
       "o": [
         "Las pruebas de regresión comprueban que los cambios sobre un componente de un sistema de información no introducen un comportamiento no deseado o errores adicionales en otros componentes no modificados.",
-        "Las pruebas de tipo “caja blanca” consideran exclusivamente las entradas y salidas del sistema sin preocuparse por la estructura interna del mismo.",
+        "Las pruebas de tipo \"caja blanca\" consideran exclusivamente las entradas y salidas del sistema sin preocuparse por la estructura interna del mismo.",
         "Las pruebas unitarias sirven para que el usuario del sistema determine su aceptación final, desde el punto de vista de su funcionalidad y rendimiento.",
         "Las pruebas circunstanciales examinan las interfaces entre grupos de componentes o subsistemas para asegurar que son llamados en las circunstancias adecuadas y que los datos o mensajes que se transmiten son los requeridos."
       ],
@@ -746,15 +746,28 @@
     {
       "q": "¿Qué formato de disco se puede usar de manera nativa tanto en sistemas operativos Windows, en volúmenes de más de 32 GB, como en macOS Tahoe?",
       "o": [
+        "ExFAT",
+        "APFS",
+        "HFS+",
+        "ReFS"
+      ],
+      "c": 0,
+      "e": "Respuesta según la plantilla definitiva del INAP: a) ExFAT",
+      "b": "II",
+      "t": 4
+    },
+    {
+      "q": "En Linux, para ver en tiempo real el contenido de un fichero de registro a medida que crece, se puede usar el comando:",
+      "o": [
         "tail -r",
         "tail -f",
         "tail -w",
         "tail -u"
       ],
-      "c": 0,
-      "e": "Pregunta oficial #59 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «tail -r».",
-      "b": "II",
-      "t": 4
+      "c": 1,
+      "e": "Respuesta según la plantilla definitiva del INAP: b) tail -f",
+      "b": "IV",
+      "t": 1
     },
     {
       "q": "Una tarea en el Crontab de Linux con la especificación de tiempo 0 5 8 11 * se ejecutará:",
@@ -1024,9 +1037,9 @@
         "La coordinación del Proyecto ALIA está a cargo de la Agencia Española de Supervisión de la Inteligencia Artificial.",
         "Actúa en dos dimensiones fundamentales: infraestructuras y tecnología, y servicios públicos."
       ],
+      "reserva": true,
       "c": 1,
       "e": "Pregunta de reserva #1 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Una de las prioridades de la Estrategia de Tecnologías Cuánticas de España es demostrar el impacto de la sensó».",
-      "reserva": true,
       "b": "I",
       "t": 6
     },
@@ -1038,11 +1051,11 @@
         "112 bits.",
         "256 bits."
       ],
+      "reserva": true,
       "c": 2,
       "e": "Pregunta de reserva #2 (TAI LI 2025 modelo A). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.",
       "b": "IV",
-      "t": 5,
-      "reserva": true
+      "t": 5
     },
     {
       "q": "De conformidad con el artículo 79 de la Ley 4/2023, de 28 de febrero, para la igualdad real y efectiva de las personas trans y para la garantía de los derechos de las personas LGTBI, ¿cuál de las siguientes infracciones se califica como grave?",
@@ -1052,11 +1065,11 @@
         "La elaboración, utilización o difusión en centros educativos de libros de texto y materiales didácticos que presenten a las personas como superiores o inferiores en dignidad humana en función de su orientación e identidad sexual, expresión de género o características sexuales.",
         "La victimización secundaria, entendida como el incumplimiento por parte de las Administraciones públicas de las obligaciones de atención previstas en esta ley que den lugar a un nuevo daño psicológico para la víctima."
       ],
+      "reserva": true,
       "c": 0,
       "e": "Pregunta de reserva #3 (TAI LI 2025 modelo A). Clave: Ley 4/2023: igualdad real y efectiva de personas trans y garantía de los derechos LGTBI.",
       "b": "I",
-      "t": 5,
-      "reserva": true
+      "t": 5
     },
     {
       "q": "¿Cuál de los siguientes algoritmos de ordenación se ejecuta en tiempo lineal?",
@@ -1066,11 +1079,11 @@
         "Radix.",
         "Quicksort."
       ],
+      "reserva": true,
       "c": 2,
       "e": "Pregunta de reserva #4 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Radix.» (repasar Tema II.2 en el Manual).",
       "b": "II",
-      "t": 3,
-      "reserva": true
+      "t": 3
     },
     {
       "q": "¿Cuántos canales Bluetooth Low Energy (LE) utiliza el mecanismo Extended Advertising introducido en Bluetooth Core 5.0?",
@@ -1080,11 +1093,11 @@
         "37 canales.",
         "40 canales."
       ],
+      "reserva": true,
       "c": 3,
       "e": "Pregunta de reserva #5 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «40 canales.» (repasar Tema IV.6 en el Manual).",
       "b": "IV",
-      "t": 6,
-      "reserva": true
+      "t": 6
     }
   ]
 }

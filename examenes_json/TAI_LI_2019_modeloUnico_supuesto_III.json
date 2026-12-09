@@ -30,7 +30,7 @@
       "t": 7
     },
     {
-      "q": "En el formulario web de inscripción se le pide forzar a la introducción del nombre del opositor como campo obligatorio. Para desarrollar esta petición, de entre las siguientes opciones de código, ¿cuál debería utilizar para incorporarlo en el fragmento de código marcado como [---------------------------------------] ? <form> <label for=\"username\">Nombre de Opositor:</label> [---------------------------------------] <input type=\"submit\" value=\"Confirmar\"/> </form>",
+      "q": "En el formulario web de inscripción se le pide forzar a la introducción del nombre del opositor como campo obligatorio. Para desarrollar esta petición, de entre las siguientes opciones de código, ¿cuál debería utilizar para incorporarlo en el fragmento de código marcado como [---------------------------------------] ?\n<form>\n<label for=\"username\">Nombre de Opositor:</label>\n[---------------------------------------]\n<input type=\"submit\" value=\"Confirmar\"/>\n</form>",
       "o": [
         "<input type=\"text\" name=\"username\" required/>",
         "<input type=\"text\" name=\"username\" enforced/>",
@@ -45,13 +45,26 @@
     {
       "q": "En la página web a la que accederán los aspirantes, se quiere aplicar el color verde a todos los elementos que tengan etiqueta <a> que sean hijos de un elemento con etiqueta <li> ¿Cuál es el código CSS adecuado?",
       "o": [
+        "li.a {color: green;}",
+        "li>a {color: green;}",
+        "li#a {color: green;}",
+        "li_a {color: green;}"
+      ],
+      "c": 1,
+      "e": "Respuesta según la plantilla definitiva del INAP: b) li>a {color: green;}",
+      "b": "III",
+      "t": 7
+    },
+    {
+      "q": "Un compañero le consulta la forma de aplicar el modelo de Diseño de Caja Flexible (o Flexbox) a un elemento div con id=\"principal\". De entre los siguientes, ¿cuál es el código CSS correcto que debería proponer?",
+      "o": [
         "div#principal {display: flex;}",
         "div#principal {display: flexbox;}",
         "div#principal {display: flex-container;}",
         "div#principal {display:flexible;}"
       ],
-      "c": 1,
-      "e": "Pregunta oficial #4 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
+      "c": 0,
+      "e": "Respuesta según la plantilla definitiva del INAP: a) div#principal {display: flex;}",
       "b": "III",
       "t": 7
     },
@@ -82,7 +95,7 @@
       "t": 7
     },
     {
-      "q": "Dentro de las tecnologías para el desarrollo web utilizadas en su unidad, se contempla utilizar javascript. ¿Qué valor devuelve la siguiente función javascript? Function prueba() { var i = 1; var j = 0; while (i < 7) { j += i; i += 2; } return j; }",
+      "q": "Dentro de las tecnologías para el desarrollo web utilizadas en su unidad, se contempla utilizar javascript. ¿Qué valor devuelve la siguiente función javascript?\nFunction prueba() {\nvar i = 1;\nvar j = 0;\nwhile (i < 7) {\nj += i;\ni += 2; }\nreturn j; }",
       "o": [
         "2",
         "9",
@@ -95,7 +108,7 @@
       "t": 7
     },
     {
-      "q": "Utilizando el lenguaje Python, a continuación se muestra la variable opositor, en la que se almacena el nombre y las puntuaciones de tres ejercicios por orden: opositor = {'nombre': 'Sandra Gomez', 'notas': [27, 36, 12]} ¿Cómo asignaría a una variable llamada notaSegundoEjercicio el valor 36?",
+      "q": "Utilizando el lenguaje Python, a continuación se muestra la variable opositor, en la que se almacena el nombre y las puntuaciones de tres ejercicios por orden:\nopositor = {'nombre': 'Sandra Gomez', 'notas': [27, 36, 12]}\n¿Cómo asignaría a una variable llamada notaSegundoEjercicio el valor 36?",
       "o": [
         "notaSegundoEjercicio = opositor.notas.Value.Item2",
         "notaSegundoEjercicio = opositor['notas'][1]",
@@ -173,7 +186,7 @@
       "t": 2
     },
     {
-      "q": "Su equipo está estudiando la información existente dispersa en distintas fuentes de datos con el fin de consolidarla. En una base de datos antigua, hay una tabla que contiene el siguiente registro: NIF: 12345678Z Nombre: Emilia PrimerApellido: Pardo SegundoApellido: Bazán Direccion: Atocha 106 Telefonos: 916666666;917777777 ¿En qué forma normal está la tabla?",
+      "q": "Su equipo está estudiando la información existente dispersa en distintas fuentes de datos con el fin de consolidarla. En una base de datos antigua, hay una tabla que contiene el siguiente registro:\nNIF: 12345678Z\nNombre: Emilia\nPrimerApellido: Pardo\nSegundoApellido: Bazán\nDireccion: Atocha 106\nTelefonos: 916666666;917777777\n¿En qué forma normal está la tabla?",
       "o": [
         "En primera forma normal.",
         "En segunda forma normal.",
@@ -251,18 +264,18 @@
       "t": 9
     },
     {
-      "q": "Dentro del código de la página web a la que acceden los opositores, se encuentra el siguiente código HTML: <html><body><h1 id=\"titulo\">Primer ejercicio TAI</h1></body></html> ¿Cuál es el código javascript para obtener la cadena \"Primer ejercicio TAI\"?",
+      "q": "Dentro del código de la página web a la que acceden los opositores, se encuentra el siguiente código HTML:\n<html><body><h1 id=\"titulo\">Primer ejercicio TAI</h1></body></html>\n¿Cuál es el código javascript para obtener la cadena \"Primer ejercicio TAI\"?",
       "o": [
         "var titulo = document.getElementById(\"titulo\").firstChild.nodeValue;",
         "var titulo = document.titulo.InnerHTML;",
         "var titulo = document.getElement(\"h1\").InnerText;",
         "var titulo = document.children[0].getValue();"
       ],
+      "reserva": true,
       "c": 0,
       "e": "Pregunta de reserva #1 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
-      "t": 7,
-      "reserva": true
+      "t": 7
     },
     {
       "q": "El equipo de proyecto está estudiando varios framework para valorar su utilización. ¿Cuál es el propósito principal del framework de javascript Jest?",
@@ -272,11 +285,11 @@
         "Animacion y efectos gráficos.",
         "Funciones matemáticas y tratamiento de cadenas."
       ],
+      "reserva": true,
       "c": 0,
       "e": "Pregunta de reserva #2 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
-      "t": 7,
-      "reserva": true
+      "t": 7
     },
     {
       "q": "Entre los lenguajes contemplados para el nuevo sistema de información se encuentra Python. De entre los siguientes, ¿cuál es un framework para desarrollo web en Python?",
@@ -286,25 +299,25 @@
         "Pip",
         "Numpy"
       ],
+      "reserva": true,
       "c": 0,
       "e": "Pregunta de reserva #3 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «Django».",
       "b": "III",
-      "reserva": true,
       "t": 2
     },
     {
-      "q": "Se ha realizado un vídeo explicativo para los opositores y se ha publicado en una página web. ¿Qué mostrará el siguiente fragmento de código en un navegador que soporte HTML5?: <video width=\"320\" height=\"240\" controls><source src=\"movie.mp4\" type=\"video/mp4\"><source src=\"movie.ogg\" type=\"video/ogg\">No soportado</video>",
+      "q": "Se ha realizado un vídeo explicativo para los opositores y se ha publicado en una página web. ¿Qué mostrará el siguiente fragmento de código en un navegador que soporte HTML5?:\n<video width=\"320\" height=\"240\" controls><source src=\"movie.mp4\" type=\"video/mp4\"><source src=\"movie.ogg\"\ntype=\"video/ogg\">No soportado</video>",
       "o": [
         "Se mostrarán los dos vídeos \"movie.mp4\" y \"movie.ogg\".",
         "Se mostrará el mensaje \"No soportado\" en todos los casos.",
         "Se mostrará el vídeo \"movie.mp4\" si el navegador soporta el formato mp4.",
         "No se mostrará nada porque el código no está bien formado."
       ],
+      "reserva": true,
       "c": 2,
       "e": "Pregunta de reserva #4 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
-      "t": 7,
-      "reserva": true
+      "t": 7
     },
     {
       "q": "Para intentar obtener información de la base de datos de aspirantes, un usuario malintencionado introduce la siguiente cadena en el campo \"Número de opositor\" de un formulario incluido en la página web de inscripciones al proceso: 100 OR 1=1 ¿Qué técnica está utilizando?",
@@ -314,11 +327,11 @@
         "Malware attack.",
         "SQL Injection."
       ],
+      "reserva": true,
       "c": 3,
       "e": "Pregunta de reserva #5 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "III",
-      "t": 3,
-      "reserva": true
+      "t": 3
     }
   ]
 }

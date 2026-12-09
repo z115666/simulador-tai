@@ -718,7 +718,7 @@
       "t": 9
     },
     {
-      "q": "Según establece METRICA v3, ¿qué participantes están presentes en la tarea de “Elaboración de los Manuales de Usuario”?",
+      "q": "Según establece METRICA v3, ¿qué participantes están presentes en la tarea de \"Elaboración de los Manuales de Usuario\"?",
       "o": [
         "Usuarios Expertos.",
         "Consultor de Sistemas de Información.",
@@ -998,9 +998,9 @@
         "Small Office, Home Office.",
         "Small Office, House Office."
       ],
+      "reserva": true,
       "c": 2,
       "e": "Pregunta de reserva #1 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Small Office, Home Office.».",
-      "reserva": true,
       "b": "IV",
       "t": 10
     },
@@ -1012,11 +1012,11 @@
         "One UI",
         "OriginOS"
       ],
+      "reserva": true,
       "c": 1,
       "e": "Pregunta de reserva #2 (TAI LI 2023 (OEP 2020-2022)). Clave: SO: Round Robin usa quantum; deadlock exige 4 condiciones de Coffman; Linux permisos r=4, w=2, x=1; Android usa kernel Linux.",
       "b": "II",
-      "t": 4,
-      "reserva": true
+      "t": 4
     },
     {
       "q": "Señale qué paquete R en SQL Server Machine Learning Services permite realizar transformaciones y manipulaciones de datos, resúmenes estadísticos, visualizaciones y muchas formas de modelado:",
@@ -1026,11 +1026,11 @@
         "Revoscaler",
         "SqlRutils"
       ],
+      "reserva": true,
       "c": 2,
       "e": "Pregunta de reserva #3 (TAI LI 2023 (OEP 2020-2022)). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "III",
-      "t": 3,
-      "reserva": true
+      "t": 3
     },
     {
       "q": "¿Cuál de los siguientes lenguajes está relacionado con el desarrollo en backend?",
@@ -1040,11 +1040,11 @@
         "XML",
         "ANGULAR"
       ],
+      "reserva": true,
       "c": 0,
       "e": "Pregunta de reserva #4 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «GO» (repasar Tema III.7 en el Manual).",
       "b": "III",
-      "t": 7,
-      "reserva": true
+      "t": 7
     },
     {
       "q": "Indique cuáles son los diferentes tipos de configuración contemplados para WPS:",
@@ -1054,9 +1054,9 @@
         "PIN, USB",
         "PIN, PBC, NFC, USB"
       ],
+      "reserva": true,
       "c": 3,
       "e": "Pregunta de reserva #5 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «PIN, PBC, NFC, USB».",
-      "reserva": true,
       "b": "IV",
       "t": 6
     }

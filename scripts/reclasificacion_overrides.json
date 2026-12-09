@@ -1,18 +1,18 @@
 {
  "_nota": "Correcciones manuales tras revisión humana de scripts/reclasificacion_informe.tsv. Clave: examen#índice (base 0).",
- "TAI_LI_2025_modeloA#64": [
+ "TAI_LI_2025_modeloA#65": [
   "IV",
   10
  ],
- "TAI_LI_2025_modeloA#68": [
+ "TAI_LI_2025_modeloA#69": [
   "IV",
   7
  ],
- "TAI_LI_2025_modeloA#74": [
+ "TAI_LI_2025_modeloA#75": [
   "IV",
   9
  ],
- "TAI_LI_2025_modeloA#78": [
+ "TAI_LI_2025_modeloA#79": [
   "I",
   6
  ],
@@ -196,11 +196,11 @@
   "IV",
   9
  ],
- "OF-TAI_LI_2025_modeloA-IV#21": [
+ "OF-TAI_LI_2025_modeloA-IV#22": [
   "IV",
   9
  ],
- "OF-TAI_LI_2025_modeloA-IV#23": [
+ "OF-TAI_LI_2025_modeloA-IV#24": [
   "IV",
   2
  ],
@@ -292,8 +292,12 @@
   "III",
   1
  ],
- "OF-TAI_LI_2019_modeloUnico-III#11": [
+ "OF-TAI_LI_2019_modeloUnico-III#12": [
   "III",
   5
+ ],
+ "TAI_LI_2024_modeloA#81": [
+  "III",
+  2
  ]
 }

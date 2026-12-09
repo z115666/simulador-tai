@@ -147,7 +147,7 @@ El art. 10 abre el Título: la dignidad de la persona y los derechos inviolables
 - **P:** Actos del Rey que no requieren refrendo **R:** Distribuir la asignación de su Casa y nombrar y relevar a los miembros civiles y militares de su Casa (art. 65).
 - **P:** Composición de una Regencia nombrada por las Cortes **R:** Una, tres o cinco personas (art. 59.3).
 
-### Preguntas oficiales reales INAP 2019-2025 (13 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (16 preguntas)
 1. **[2025]** En la Constitución Española de 1978, en relación con la sucesión al trono se prefiere siempre:
    - **Respuesta correcta:** En la misma línea, el grado más próximo al más remoto.
    - **Clave:** Pregunta oficial #1 (TAI LI 2025 modelo A). Clave: CE Título II (art. 57.1): línea anterior > grado más próximo > varón > mayor edad.
@@ -166,7 +166,7 @@ El art. 10 abre el Título: la dignidad de la persona y los derechos inviolables
 6. **[2024]** ¿Cuál de los siguientes derechos recogidos en el Capítulo Segundo del Título I de la Constitución Española NO forma parte de los Derechos Fundamentales y Libertades Públicas (Artículos 15 a 29)?
    - **Respuesta correcta:** Derecho a la propiedad privada.
    - **Clave:** Pregunta oficial #1 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Derecho a la propiedad privada.» (repasar Tema I.1 en el Manual).
-7. **[2024]** Según el Título I, Capítulo Cuarto, “De las garantías de las libertades y derechos fundamentales” de la Constitución Española de 1978, señale la opción correcta:
+7. **[2024]** Según el Título I, Capítulo Cuarto, "De las garantías de las libertades y derechos fundamentales" de la Constitución Española de 1978, señale la opción correcta:
    - **Respuesta correcta:** Una ley orgánica regulará la institución del Defensor del Pueblo.
    - **Clave:** Pregunta oficial #2 (TAI LI 2024 modelo A). Clave: CE art. 54 y LO 3/1981: alto comisionado de las Cortes elegido por 5 años (3/5 Congreso y 3/5 Senado).
 8. **[2024]** Señale la respuesta INCORRECTA de acuerdo con el Título II, artículo 62 de la Constitución Española de 1978. Corresponde al Rey:
@@ -187,6 +187,15 @@ El art. 10 abre el Título: la dignidad de la persona y los derechos inviolables
 13. **[2019]** Indique cuál es el Título de la Constitución Española relativo a la Organización Territorial del Estado:
    - **Respuesta correcta:** Título VIII.
    - **Clave:** Pregunta oficial #8 (TAI LI 2019). Clave: respuesta oficial verificada «Título VIII.» (repasar Tema I.1 en el Manual).
+14. **[2018]** ¿Cuál de los siguientes es uno de los derechos fundamentales y libertades públicas de la Sección 1.ª del Capítulo II del Título I de la Constitución?
+   - **Respuesta correcta:** El derecho de reunión pacífica y sin armas.
+   - **Clave:** La Sección 1.ª del Capítulo II del Título I (arts. 15-29) recoge los derechos fundamentales; el de reunión es el art. 21. Defender a España (art. 30), la propiedad (art. 33) y el trabajo (art. 35) están en la Sección 2.ª.
+15. **[2018]** En relación al artículo 64 de la Constitución, señale la correcta:
+   - **Respuesta correcta:** La propuesta y nombramiento del Presidente del Gobierno, y la disolución prevista en el artículo 99 serán refrendados por el Presidente del Congreso.
+   - **Clave:** Art. 64 CE: los actos del Rey los refrenda el Presidente del Gobierno y, en su caso, los Ministros; la propuesta y nombramiento del Presidente y la disolución del art. 99 los refrenda el Presidente del Congreso.
+16. **[2018]** La celebración de un tratado internacional que contenga estipulaciones contrarias a la Constitución:
+   - **Respuesta correcta:** Exigirá la previa revisión constitucional.
+   - **Clave:** Art. 95.1 CE: un tratado con estipulaciones contrarias a la Constitución exige la previa revisión constitucional. El Gobierno o cualquiera de las Cámaras pueden requerir al TC para que declare si existe contradicción.
 
 ## Tema I.2: Las Cortes Generales, el Tribunal Constitucional y el Defensor del Pueblo
 
@@ -304,7 +313,7 @@ Es el intérprete supremo de la Constitución, independiente de los demás órga
 - **P:** Materias excluidas de la competencia legislativa plena de las Comisiones **R:** Reforma constitucional, cuestiones internacionales, leyes orgánicas y de bases y Presupuestos Generales del Estado.
 - **P:** Senadores de Ibiza y Formentera tras la reforma de 2026 **R:** Uno cada isla (antes, uno para la agrupación Ibiza-Formentera).
 
-### Preguntas oficiales reales INAP 2019-2025 (14 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (17 preguntas)
 1. **[2025]** ¿Cuáles son las funciones que el artículo 66 de la Constitución Española de 1978 atribuye directamente a las Cortes Generales?
    - **Respuesta correcta:** Ejercer la potestad legislativa del Estado, aprobar los Presupuestos y controlar la acción del Gobierno.
    - **Clave:** Pregunta oficial #4 (TAI LI 2025 modelo A). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.
@@ -347,6 +356,15 @@ Es el intérprete supremo de la Constitución, independiente de los demás órga
 14. **[2019]** Según lo establecido en el artículo 82 de la Constitución Española, cuando se trate de refundir varios textos legales en uno solo, la delegación legislativa de las Cortes Generales en el Gobierno deberá otorgarse mediante:
    - **Respuesta correcta:** Una Ley Ordinaria.
    - **Clave:** Pregunta oficial #10 (TAI LI 2019). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.
+15. **[2018]** Señale la respuesta correcta según lo establecido en el artículo 161 de la Constitución:
+   - **Respuesta correcta:** El Tribunal Constitucional es competente para conocer del recurso de inconstitucionalidad contra leyes y disposiciones normativas con rango de ley.
+   - **Clave:** Art. 161.1.a) CE: el Tribunal Constitucional conoce del recurso de inconstitucionalidad contra leyes y disposiciones normativas con fuerza de ley.
+16. **[2018]** Conforme a lo establecido en el artículo 81 de la Constitución, la aprobación, modificación o derogación de las leyes orgánicas exigirá:
+   - **Respuesta correcta:** Mayoría absoluta del Congreso, en una votación final sobre el conjunto del proyecto.
+   - **Clave:** Art. 81.2 CE: las leyes orgánicas exigen mayoría absoluta del Congreso en una votación final sobre el conjunto del proyecto.
+17. **[2018]** El control de la potestad reglamentaria y la legalidad de la actuación administrativa, así como el sometimiento de ésta a los fines que la justifican, corresponde:
+   - **Respuesta correcta:** A los Tribunales.
+   - **Clave:** Art. 106.1 CE: los Tribunales controlan la potestad reglamentaria y la legalidad de la actuación administrativa.
 
 ## Tema I.3: El Gobierno, sus relaciones con las Cortes y la Administración General del Estado
 
@@ -454,7 +472,7 @@ Funciones y composición del Gobierno, investidura, nombramiento y cese, respons
 - **P:** Jerarquía de los reglamentos del Gobierno **R:** 1.º reales decretos del Presidente o acordados en Consejo de Ministros; 2.º órdenes ministeriales.
 - **P:** Supremo órgano consultivo del Gobierno **R:** El Consejo de Estado (art. 107 CE; LO 3/1980).
 
-### Preguntas oficiales reales INAP 2019-2025 (9 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (12 preguntas)
 1. **[2025]** Conforme al artículo 21 de la Ley 50/1997, de 27 de noviembre, del Gobierno, ¿cuál de las siguientes opciones es una función del Gobierno en funciones?
    - **Respuesta correcta:** Limitar su gestión al despacho ordinario de los asuntos públicos.
    - **Clave:** Pregunta oficial #5 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Limitar su gestión al despacho ordinario de los asuntos públicos.» (repasar Tema I.3 en el Manual).
@@ -482,6 +500,15 @@ Funciones y composición del Gobierno, investidura, nombramiento y cese, respons
 9. **[2019]** De acuerdo con el artículo 103.1 de la Constitución Española, la Administración Pública sirve con objetividad los intereses generales y actúa de acuerdo con los principios de:
    - **Respuesta correcta:** Eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho.
    - **Clave:** Pregunta oficial #9 (TAI LI 2019). Clave: respuesta oficial verificada «Eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al » (repasar Tema I.3 en el Manual).
+10. **[2018]** Según lo establecido en el artículo 98 de la Constitución:
+   - **Respuesta correcta:** El Gobierno se compone del Presidente, de los Vicepresidentes, en su caso, de los Ministros y de los demás miembros que establezca la ley.
+   - **Clave:** Art. 98.1 CE: el Gobierno se compone del Presidente, de los Vicepresidentes, en su caso, de los Ministros y de los demás miembros que establezca la ley. Los Secretarios de Estado no son miembros del Gobierno.
+11. **[2018]** Señale cuál de las siguientes NO es una causa de cese del Gobierno conforme al artículo 101 de la Constitución:
+   - **Respuesta correcta:** Por presentación de una moción de censura.
+   - **Clave:** Art. 101 CE: el Gobierno cesa tras elecciones generales, por pérdida de la confianza parlamentaria o por dimisión o fallecimiento de su Presidente. Presentar una moción de censura no lo hace cesar; solo su aprobación.
+12. **[2018]** Según la Ley 40/2015, de Régimen Jurídico del Sector Público, ¿cuál de los siguientes NO tiene la condición de alto cargo?
+   - **Respuesta correcta:** Un Subdirector general.
+   - **Clave:** Los subdirectores generales no son altos cargos (art. 55 Ley 40/2015 y Ley 3/2015). Sí lo son ministros, secretarios de Estado, subsecretarios, secretarios generales técnicos y directores generales.
 
 ## Tema I.4: El Estatuto Básico del Empleado Público, la Ley 19/2013 de transparencia, el Gobierno abierto y la Agenda 2030
 
@@ -592,7 +619,7 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 - El derecho de acceso no exige motivación; la falta de motivación no es causa de rechazo.
 - La Agenda 2030 tiene 17 ODS y 169 metas (no 169 objetivos).
 
-### Preguntas oficiales reales INAP 2019-2025 (11 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (23 preguntas)
 1. **[2025]** Dentro del marco de la Agenda 2030, señale cuál de los siguientes es el Objetivo de Desarrollo Sostenible número 1:
    - **Respuesta correcta:** Erradicación de la pobreza.
    - **Clave:** Pregunta oficial #7 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Erradicación de la pobreza.» (repasar Tema I.4 en el Manual).
@@ -626,6 +653,42 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 11. **[2019]** Según la Ley 19/2013, de transparencia, acceso a la información pública y buen gobierno, ¿cuál de los siguientes NO es miembro de la Comisión de Transparencia y Buen Gobierno?
    - **Respuesta correcta:** Un representante de la Subsecretaria de Estado de Administraciones Públicas.
    - **Clave:** Pregunta oficial #7 (TAI LI 2019). Clave: Ley 19/2013: acceso a información pública (plazo 1 mes, ampliable 1 mes; silencio negativo; reclama ante Consejo de Transparencia).
+12. **[2018]** ¿En qué año se aprobó la Agenda 2030 para el desarrollo sostenible?
+   - **Respuesta correcta:** 2015
+   - **Clave:** La Agenda 2030 y sus 17 Objetivos de Desarrollo Sostenible se aprobaron en la Asamblea General de la ONU en septiembre de 2015.
+13. **[2018]** El cumplimiento por la Administración General del Estado de las obligaciones de publicidad activa contenidas en el capítulo II de la Ley 19/2013, de transparencia, acceso a la información pública y buen gobierno, será objeto de control por parte de:
+   - **Respuesta correcta:** El Consejo de Transparencia y Buen Gobierno.
+   - **Clave:** El art. 9 de la Ley 19/2013 atribuye al Consejo de Transparencia y Buen Gobierno el control del cumplimiento de la publicidad activa por la AGE.
+14. **[2018]** Conforme a lo establecido en el Texto refundido del Estatuto Básico del Empleado Público, los empleados públicos se clasifican en:
+   - **Respuesta correcta:** Funcionarios de carrera, funcionarios interinos, personal laboral - ya sea fijo, por tiempo indefinido o temporal - y personal eventual.
+   - **Clave:** Art. 8 TREBEP: funcionarios de carrera, funcionarios interinos, personal laboral (fijo, por tiempo indefinido o temporal) y personal eventual.
+15. **[2025]** Dentro del marco de la Agenda 2030, señale cuál de los siguientes es el Objetivo de Desarrollo Sostenible número 1:
+   - **Respuesta correcta:** Erradicación de la pobreza.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Erradicación de la pobreza.
+16. **[2025]** Según establece la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, señale cuál de los siguientes es miembro de la Comisión de Transparencia y Buen Gobierno:
+   - **Respuesta correcta:** Un representante del Defensor del Pueblo.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Un representante del Defensor del Pueblo.
+17. **[2024]** Según el artículo 11 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, el Portal de la Transparencia contendrá información publicada de acuerdo con las prescripciones técnicas que se establezcan reglamentariamente, que deberán adecuarse a los siguientes principios:
+   - **Respuesta correcta:** Accesibilidad, interoperabilidad y reutilización.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Accesibilidad, interoperabilidad y reutilización.
+18. **[2022]** Según establece el artículo 24 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, el plazo máximo para resolver y notificar la resolución de una reclamación ante el Consejo de Transparencia y Buen Gobierno será de:
+   - **Respuesta correcta:** Tres meses, transcurrido el cual, la reclamación se entenderá desestimada.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Tres meses, transcurrido el cual, la reclamación se entenderá desestimada.
+19. **[2022]** Señale cuál de los siguientes NO es un compromiso del IV Plan de Gobierno Abierto de España:
+   - **Respuesta correcta:** Participación de los jóvenes en políticas públicas.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Participación de los jóvenes en políticas públicas.
+20. **[2019]** De acuerdo con el artículo 36.2 de la Ley 19/2013, de transparencia, acceso a la información pública y buen gobierno, formará parte de la Comisión de Transparencia y Buen Gobierno:
+   - **Respuesta correcta:** Un representante de la Autoridad Independiente de Responsabilidad Fiscal.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Un representante de la Autoridad Independiente de Responsabilidad Fiscal.
+21. **[2019]** ¿Qué número de Objetivos de Desarrollo Sostenible (ODS) se incluyen en la Agenda 2030?
+   - **Respuesta correcta:** 17
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) 17
+22. **[2018]** Según se establece en la Ley 19/2013, de Transparencia, Acceso a la Información Pública y Buen Gobierno, en su artículo 11 se establecen los principios a los que tendrá que adecuarse la información publicada en el Portal de Transparencia. Estos principios son:
+   - **Respuesta correcta:** Accesibilidad, reutilización e interoperabilidad.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Accesibilidad, reutilización e interoperabilidad.
+23. **[2018]** ¿En qué año se aprobó la Agenda 2030 para el desarrollo sostenible?
+   - **Respuesta correcta:** 2015
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) 2015
 
 ## Tema I.5: Igualdad de género, violencia de género, igualdad de las personas trans y LGTBI, discapacidad y dependencia
 
@@ -710,7 +773,7 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 - Las prestaciones de servicios son prioritarias; la prestación por cuidados en el entorno familiar es excepcional.
 - La reforma del art. 49 CE (2024) sustituye «disminuidos» por «personas con discapacidad».
 
-### Preguntas oficiales reales INAP 2019-2025 (10 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (22 preguntas)
 1. **[2025]** De conformidad con el artículo 4 de la Ley Orgánica 1/2004, de 28 de diciembre, de Medidas de Protección Integral contra la Violencia de Género, indique cuál de las siguientes opciones es correcta en relación con los principios y valores del sistema educativo:
    - **Respuesta correcta:** Las Universidades incluirán y fomentarán en todos los ámbitos académicos la formación, docencia e investigación en igualdad de género y no discriminación de forma transversal.
    - **Clave:** Pregunta oficial #10 (TAI LI 2025 modelo A). Clave: LO 1/2004: protección integral, medidas laborales/funcionariales y Juzgados de Violencia sobre la Mujer.
@@ -733,7 +796,7 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
    - **Respuesta correcta:** Medidas de fomento, especialmente dirigidas a las pequeñas y las medianas empresas.
    - **Clave:** Pregunta oficial #10 (TAI LI 2023 (OEP 2020-2022)). Clave: LO 3/2007: composición equilibrada 60/40 (DA 1.ª); planes obligatorios ≥50 trabajadores; fomento voluntario en PYMES (art. 49).
 8. **[2019]** En el artículo 51 de la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres, se definen criterios de actuación de las Administraciones públicas. ¿Cuál de los siguientes es uno de ellos?
-   - **Respuesta correcta:** Establecer medidas efectivas para eliminar cualquier discriminación retributiva, directa o indirecta, por razón de sexo. 2019 – TAI - LI Página 1 de 14
+   - **Respuesta correcta:** Establecer medidas efectivas para eliminar cualquier discriminación retributiva, directa o indirecta, por razón de sexo.
    - **Clave:** Pregunta oficial #11 (TAI LI 2019). Clave: LO 3/2007: composición equilibrada 60/40 (DA 1.ª); planes obligatorios ≥50 trabajadores; fomento voluntario en PYMES (art. 49).
 9. **[2019]** Según el artículo 8 de la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres, todo trato desfavorable a las mujeres relacionado con el embarazo o la maternidad constituye:
    - **Respuesta correcta:** Discriminación directa por razón de sexo.
@@ -741,6 +804,42 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 10. **[2019]** Según el artículo 26 de la Ley 39/2006, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, señale la opción correcta en relación a la clasificación de los grados de dependencia:
    - **Respuesta correcta:** Grado I. Dependencia moderada: cuando la persona necesita ayuda para realizar varias actividades básicas de la vida diaria, al menos una vez al día o tiene necesidades de apoyo intermitente o limitado para su autonomía personal.
    - **Clave:** Pregunta oficial #13 (TAI LI 2019). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).
+11. **[2018]** A los efectos de lo dispuesto en la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres, se entenderá por composición equilibrada:
+   - **Respuesta correcta:** La presencia de mujeres y hombres de forma que, en el conjunto a que se refiera, las personas de cada sexo no superen el sesenta por ciento ni sean menos del cuarenta por ciento.
+   - **Clave:** Disposición adicional primera de la LO 3/2007: composición equilibrada es la que no supera el 60 % ni baja del 40 % para cada sexo.
+12. **[2025]** De conformidad con el artículo 4.2 del Real Decreto Legislativo 1/2013, de 29 de noviembre, por el que se aprueba el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, a los efectos de esta ley, ¿cuál es el grado minimo reconocido a partir del cual se tiene la consideración de persona con discapacidad?
+   - **Respuesta correcta:** 33 por ciento.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) 33 por ciento.
+13. **[2025]** De conformidad con el artículo 6 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, indique la opción correcta:
+   - **Respuesta correcta:** Se considera discriminación directa por razón de sexo la situación en que se encuentra una persona que sea, haya sido o pudiera ser tratada, en atención a su sexo, de manera menos favorable que otra en situación comparable.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Se considera discriminación directa por razón de sexo la situación en que se encuentra una persona que sea, haya sido o pudiera ser tratada, en atención a su sexo, de manera menos favorable que otra en situación comparable.
+14. **[2025]** De conformidad con el artículo 79 de la Ley 4/2023, de 28 de febrero, para la igualdad real y efectiva de las personas trans y para la garantía de los derechos de las personas LGTBI, ¿cuál de las siguientes infracciones se califica como grave?
+   - **Respuesta correcta:** La obstrucción o negativa absoluta a la actuación de los servicios de inspección correspondientes en el cumplimiento de los mandatos establecidos en esta ley.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) La obstrucción o negativa absoluta a la actuación de los servicios de inspección correspondientes en el cumplimiento de los mandatos establecidos en esta ley.
+15. **[2024]** Según el artículo 45 de la Ley 4/2023, de 28 de febrero, para la igualdad real y efectiva de las personas trans y para la garantía de los derechos de las personas LGTBI, la autoridad competente para la tramitación del procedimiento de rectificación registral de la mención del sexo corresponderá a:
+   - **Respuesta correcta:** La persona encargada de la Oficina del Registro Civil en la que se hubiera presentado la solicitud.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) La persona encargada de la Oficina del Registro Civil en la que se hubiera presentado la solicitud.
+16. **[2024]** Según el Real Decreto Legislativo 1/2013, de 29 de noviembre, por el que se aprueba el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, es discriminación directa:
+   - **Respuesta correcta:** La situación en que se encuentra una persona con discapacidad cuando es tratada de manera menos favorable que otra en situación análoga por motivo de o por razón de su discapacidad.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) La situación en que se encuentra una persona con discapacidad cuando es tratada de manera menos favorable que otra en situación análoga por motivo de o por razón de su discapacidad.
+17. **[2022]** Según establece el artículo 9 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, cualquier trato adverso o efecto negativo que se produzca en una persona como consecuencia de la presentación por su parte de queja, reclamación, denuncia, demanda o recurso, de cualquier tipo, destinados a impedir su discriminación y a exigir el cumplimiento efectivo del principio de igualdad de trato entre mujeres y hombres, se considerará:
+   - **Respuesta correcta:** Discriminación por razón de sexo.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Discriminación por razón de sexo.
+18. **[2022]** De acuerdo con el artículo 30 de la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, el grado de dependencia será revisable:
+   - **Respuesta correcta:** Todas las respuestas anteriores son correctas.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Todas las respuestas anteriores son correctas.
+19. **[2019]** En relación a la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres. En el caso de las empresas, ¿cuándo se debe elaborar y aplicar un plan de igualdad?
+   - **Respuesta correcta:** En el caso de las empresas de cincuenta o más trabajadores o, adicionalmente, cuando así se establezca en el convenio colectivo que sea de aplicación en los términos previstos en el mismo.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) En el caso de las empresas de cincuenta o más trabajadores o, adicionalmente, cuando así se establezca en el convenio colectivo que sea de aplicación en los términos previstos en el mismo.
+20. **[2019]** Según el artículo 26 de la Ley 39/2006, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, señale la opción correcta en relación a la clasificación de los grados de dependencia:
+   - **Respuesta correcta:** Grado I. Dependencia moderada: cuando la persona necesita ayuda para realizar varias actividades básicas de la vida diaria, al menos una vez al día o tiene necesidades de apoyo intermitente o limitado para su autonomía personal.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Grado I. Dependencia moderada: cuando la persona necesita ayuda para realizar varias actividades básicas de la vida diaria, al menos una vez al día o tiene necesidades de apoyo intermitente o limitado para su autonomía personal.
+21. **[2018]** A los efectos de lo dispuesto en la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres, se entenderá por composición equilibrada:
+   - **Respuesta correcta:** La presencia de mujeres y hombres de forma que, en el conjunto a que se refiera, las personas de cada sexo no superen el sesenta por ciento ni sean menos del cuarenta por ciento.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) La presencia de mujeres y hombres de forma que, en el conjunto a que se refiera, las personas de cada sexo no superen el sesenta por ciento ni sean menos del cuarenta por ciento.
+22. **[2018]** Según la Ley de Dependencia, ésta se puede definir como:
+   - **Respuesta correcta:** Estado de carácter permanente en que se encuentran las personas que, por distintas razones y ligadas a la falta o a la pérdida de autonomía fisica, mental, intelectual o sensorial, precisan de la atención de otra u otras personas o ayudas importantes para realizar actividades básicas de la vida diaria.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Estado de carácter permanente en que se encuentran las personas que, por distintas razones y ligadas a la falta o a la pérdida de autonomía fisica, mental, intelectual o sensorial, precisan de la atención de otra u otras personas o ayudas importantes para realizar actividades básicas de la vida diaria.
 
 ## Tema I.6: La sociedad de la información, identidad y firma electrónica, el DNI electrónico y la Agenda Digital
 
@@ -827,7 +926,7 @@ El Reglamento (UE) 910/2014 (eIDAS), aplicable desde julio de 2016, establece un
 - LSSI: Ley 34/2002; servicios de confianza: Ley 6/2020; eIDAS: Reglamento 910/2014 (modificado por el 2024/1183).
 - La Carta de Derechos Digitales no tiene carácter normativo.
 
-### Preguntas oficiales reales INAP 2019-2025 (13 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (22 preguntas)
 1. **[2025]** ¿Qué información está almacenada en la zona de seguridad del DNI electrónico, accesible en lectura por el ciudadano en los Puntos de Actualización del DNIe?
    - **Respuesta correcta:** La imagen de la fotografía.
    - **Clave:** Pregunta oficial #12 (TAI LI 2025 modelo A). Clave: DNIe (RD 1553/2005): zona pública (CA intermedia), privada con PIN (autenticación y firma) y de seguridad (biometría/foto en PAD).
@@ -867,6 +966,33 @@ El Reglamento (UE) 910/2014 (eIDAS), aplicable desde julio de 2016, establece un
 13. **[2019]** ¿Qué algoritmos criptográficos soporta el DNIe v3.0?
    - **Respuesta correcta:** RSA, algoritmo de hash SHA-256 y cifrado simétrico Triple DES y AES.
    - **Clave:** Pregunta oficial #16 (TAI LI 2019). Clave: DNIe (RD 1553/2005): zona pública (CA intermedia), privada con PIN (autenticación y firma) y de seguridad (biometría/foto en PAD).
+14. **[2018]** En relación a la firma electrónica, indique el formato de firma que añade los certificados y la información de revocación de los mismos, para su validación a largo plazo:
+   - **Respuesta correcta:** AdES-XL
+   - **Clave:** En los formatos AdES, la forma -XL añade los certificados y la información de revocación para la validación a largo plazo; -A añade sellos de tiempo de archivo periódicos.
+15. **[2018]** ¿Cómo se llama el middleware que permite gestionar la conexión NFC entre dispositivos móviles Android y el DNIe?
+   - **Respuesta correcta:** DNIeDroid.
+   - **Clave:** DNIeDroid es el middleware que permite usar el DNIe por NFC en dispositivos Android.
+16. **[2025]** ¿Qué información está almacenada en la zona de seguridad del DNI electrónico, accesible en lectura por el ciudadano en los Puntos de Actualización del DNIe?
+   - **Respuesta correcta:** La imagen de la fotografía.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) La imagen de la fotografía.
+17. **[2024]** La Ley 56/2007, de 28 de diciembre, de Medidas de Impulso de la Sociedad de la Información, ¿qué establece sobre la factura electrónica en el artículo 1?
+   - **Respuesta correcta:** Los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas lenguas oficiales existentes, con la finalidad de garantizar los derechos de los usuarios.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas lenguas oficiales existentes, con la finalidad de garantizar los derechos de los usuarios.
+18. **[2022]** Con carácter general el documento nacional de identidad tendrá un período de validez, a contar desde la fecha de la expedición o de cada una de sus renovaciones, de:
+   - **Respuesta correcta:** Dos años cuando el solicitante no haya cumplido los cinco años de edad.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Dos años cuando el solicitante no haya cumplido los cinco años de edad.
+19. **[2022]** De acuerdo con el artículo 4 de la Ley 6/2020, de 11 de noviembre, reguladora de determinados aspectos de los servicios electrónicos de confianza, el periodo de vigencia de los certificados cualificados:
+   - **Respuesta correcta:** No será superior a 5 años.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) No será superior a 5 años.
+20. **[2022]** Seleccione la respuesta INCORRECTA sobre la firma electrónica.
+   - **Respuesta correcta:** El formato PAdES (Propietario Avanzado) es el formato propio utilizado por Microsoft Office, si bien existe una implementación abierta que se aplica en Open Office.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) El formato PAdES (Propietario Avanzado) es el formato propio utilizado por Microsoft Office, si bien existe una implementación abierta que se aplica en Open Office.
+21. **[2019]** Según el artículo 11 del Real Decreto 1553/2005, por el que se regula la expedición del documento nacional de identidad y sus certificados de firma electrónica, ¿cuáles son todos los tipos de certificados definidos que se incluyen en el chip incorporado a la tarjeta del DNI electrónico?
+   - **Respuesta correcta:** Certificados reconocidos de Autenticación y de Firma, y certificado electrónico de la autoridad emisora.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Certificados reconocidos de Autenticación y de Firma, y certificado electrónico de la autoridad emisora.
+22. **[2019]** La nueva Agenda Digital "España Digital 2025" recoge un conjunto de medidas, reformas e inversiones. ¿En cuántos ejes se articulan estas medidas?
+   - **Respuesta correcta:** 10
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) 10
 
 ## Tema I.7: Protección de datos personales, garantía de los derechos digitales y el Reglamento europeo de inteligencia artificial
 
@@ -972,7 +1098,7 @@ Es la primera norma integral sobre IA del mundo. Entró en vigor el 1-8-2024 y s
 - Reglamento de IA: los chatbots son de riesgo limitado (transparencia), no de alto riesgo.
 - La puntuación social y el reconocimiento de emociones en el trabajo están PROHIBIDOS.
 
-### Preguntas oficiales reales INAP 2019-2025 (9 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (21 preguntas)
 1. **[2025]** De conformidad con el artículo 96 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿a qué hace referencia el derecho al testamento digital?
    - **Respuesta correcta:** Al acceso a contenidos gestionados por prestadores de servicios de la sociedad de la información sobre personas fallecidas.
    - **Clave:** Pregunta oficial #15 (TAI LI 2025 modelo A). Clave: RGPD (UE) 2016/679 y LO 3/2018: brechas en 72 h a AEPD (art. 33), menores 14 años (art. 7 LOPDGDD), derechos ARSULIPO (plazo 1 mes) y Título X derechos digitales.
@@ -1000,6 +1126,42 @@ Es la primera norma integral sobre IA del mundo. Entró en vigor el 1-8-2024 y s
 9. **[2019]** ¿Cuál es la funcionalidad de la herramienta "FACILITA"?
    - **Respuesta correcta:** Una herramienta de la Agencia Española de Protección de Datos para el tratamiento de datos personales de escaso riesgo.
    - **Clave:** Pregunta de reserva #2 (TAI LI 2019). Clave: RGPD (UE) 2016/679 y LO 3/2018: brechas en 72 h a AEPD (art. 33), menores 14 años (art. 7 LOPDGDD), derechos ARSULIPO (plazo 1 mes) y Título X derechos digitales.
+10. **[2018]** Según el Reglamento (UE) 2016/679, Reglamento General de Protección de Datos, el derecho a recibir los datos personales que incumban al interesado, que haya facilitado a un responsable del tratamiento, en un formato estructurado, de uso común y lectura mecánica, y a transmitirlos a otro responsable del tratamiento, se denomina:
+   - **Respuesta correcta:** Derecho a la portabilidad de los datos.
+   - **Clave:** Art. 20 RGPD: derecho a la portabilidad de los datos.
+11. **[2025]** De conformidad con el artículo 96 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿a qué hace referencia el derecho al testamento digital?
+   - **Respuesta correcta:** Al acceso a contenidos gestionados por prestadores de servicios de la sociedad de la información sobre personas fallecidas.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Al acceso a contenidos gestionados por prestadores de servicios de la sociedad de la información sobre personas fallecidas.
+12. **[2025]** En España, según el artículo 7 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿a partir de qué edad puede un menor prestar por sí solo consentimiento para el tratamiento de sus datos personales?
+   - **Respuesta correcta:** 14 años.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) 14 años.
+13. **[2024]** ¿Qué principio relativo al tratamiento de datos personales definido en el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos) se refiere a que los datos serán adecuados, pertinentes y limitados a lo necesario en relación con los fines para los que son tratados?
+   - **Respuesta correcta:** Minimización de datos.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Minimización de datos.
+14. **[2024]** De acuerdo con el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos), el responsable y el encargado del tratamiento aplicarán medidas técnicas y organizativas apropiadas para garantizar un nivel de seguridad adecuado al riesgo, que en su caso incluya, entre otros:
+   - **Respuesta correcta:** La capacidad de garantizar la confidencialidad, integridad, disponibilidad y resiliencia permanentes de los sistemas y servicios de tratamiento.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) La capacidad de garantizar la confidencialidad, integridad, disponibilidad y resiliencia permanentes de los sistemas y servicios de tratamiento.
+15. **[2024]** Según establece la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales, ¿quién NO puede ponerse en contacto con los prestadores de servicios de la sociedad de la información para acceder a los contenidos de la persona fallecida?
+   - **Respuesta correcta:** En caso de personas fallecidas mayores de edad, estas facultades no podrán ejercerse por sus representantes legales o, en el marco de sus competencias, por el Ministerio Fiscal, que podrá actuar de oficio o a instancia de cualquier persona física o jurídica interesada.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) En caso de personas fallecidas mayores de edad, estas facultades no podrán ejercerse por sus representantes legales o, en el marco de sus competencias, por el Ministerio Fiscal, que podrá actuar de oficio o a instancia de cualquier persona física o jurídica interesada.
+16. **[2022]** Indique según el título X de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, cuál de los siguientes NO es un derecho digital:
+   - **Respuesta correcta:** Derecho a la igualdad y a la no discriminación en el entorno digital.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Derecho a la igualdad y a la no discriminación en el entorno digital.
+17. **[2022]** Según establece el artículo 34 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, los responsables y encargados de tratamiento comunicarán a la Agencia Española de Protección de Datos, las designaciones, nombramientos y ceses de los delegados de protección de datos en el plazo de:
+   - **Respuesta correcta:** 10 días.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) 10 días.
+18. **[2019]** Con respecto a la prescripción de las sanciones referidas a la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales, señale cuál de estas afirmaciones es correcta:
+   - **Respuesta correcta:** Las sanciones por importe igual o inferior a 40.000 euros, prescriben en el plazo de un año.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Las sanciones por importe igual o inferior a 40.000 euros, prescriben en el plazo de un año.
+19. **[2019]** Según la Ley Orgánica 3/2018, de Protección de Datos y garantía de los derechos digitales, en su Título III capítulo II, donde se trata el ejercicio de los derechos en materia de protección de datos, ¿cuál de los siguientes es un derecho que se puede ejercer?
+   - **Respuesta correcta:** Derecho de oposición.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Derecho de oposición.
+20. **[2018]** Según el Reglamento (UE) 2016/679 sobre tratamiento de datos personales (RGPD), ¿sigue siendo obligatoria la inscripción de ficheros a la AEPD?
+   - **Respuesta correcta:** No.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) No.
+21. **[2018]** Según la Ley Orgánica 3/2018, de Protección de Datos Personales y Garantía de los Derechos Digitales, ¿en cuál de los siguientes entidades los responsables y encargados del tratamiento NO están obligados a la designación de un Delegado de Protección de Datos?
+   - **Respuesta correcta:** Los profesionales de la salud que ejerzan su actividad a título individual.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Los profesionales de la salud que ejerzan su actividad a título individual.
 
 ## Tema I.8: Acceso electrónico a los servicios públicos, gestión electrónica de procedimientos, Esquema Nacional de Seguridad e Interoperabilidad
 
@@ -1103,7 +1265,7 @@ El ENS, previsto en el art. 156 de la Ley 40/2015, establece la política de seg
 - Las dimensiones del ENS son cinco: C, I, T, A y D (la trazabilidad está incluida).
 - El ENS vigente es el RD 311/2022 (el RD 3/2010 está derogado); el ENI es el RD 4/2010.
 
-### Preguntas oficiales reales INAP 2019-2025 (15 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (30 preguntas)
 1. **[2025]** ¿Cuál de las siguientes opciones NO está considerada una norma técnica de interoperabilidad a desarrollar, de obligado cumplimiento por parte de las Administraciones Públicas, según el Real Decreto 4/2010, de 8 de enero, por el que se regula el Esquema Nacional de Interoperabilidad en el ámbito de la Administración Electrónica?
    - **Respuesta correcta:** Norma Técnica de Interoperabilidad de Plan de Seguridad para gestión de ciberataques.
    - **Clave:** Pregunta oficial #17 (TAI LI 2025 modelo A). Clave: ENI (RD 4/2010): dimensiones organizativa, semántica y técnica + Normas Técnicas de Interoperabilidad (NTI).
@@ -1144,11 +1306,56 @@ El ENS, previsto en el art. 156 de la Ley 40/2015, establece la política de seg
    - **Respuesta correcta:** Días hábiles, contados a partir del día siguiente a aquel que tenga la notificación o publicación del acto de que se trate.
    - **Clave:** Pregunta oficial #20 (TAI LI 2019). Clave: Ley 39/2015: obligados art. 14.2; sábados inhábiles (art. 30); registro 24×7 (art. 31); notificación rechazada a los 10 días naturales (art. 43.2).
 14. **[2019]** La guía de auditoría, que identifica los requisitos a cumplir en conformidad con el Esquema Nacional de Interoperabilidad (ENI), contiene un conjunto de controles apropiados para evaluar el cumplimiento de lo previsto en el ENI, agrupados en tres categorías:
-   - **Respuesta correcta:** Marco organizativo, Marco operacional y Medidas técnicas. 2019 – TAI - LI Página 2 de 14
+   - **Respuesta correcta:** Marco organizativo, Marco operacional y Medidas técnicas.
    - **Clave:** Pregunta oficial #21 (TAI LI 2019). Clave: ENI (RD 4/2010): dimensiones organizativa, semántica y técnica + Normas Técnicas de Interoperabilidad (NTI).
 15. **[2019]** ¿Cuál de las siguientes NO es una Norma Técnica de Interoperabilidad?
    - **Respuesta correcta:** Protocolo de gestión de recursos de la Administración.
    - **Clave:** Pregunta oficial #22 (TAI LI 2019). Clave: ENI (RD 4/2010): dimensiones organizativa, semántica y técnica + Normas Técnicas de Interoperabilidad (NTI).
+16. **[2018]** De acuerdo con lo establecido en la Ley 40/2015, de Régimen Jurídico del Sector Público, podemos definir el Esquema Nacional de Interoperabilidad como:
+   - **Respuesta correcta:** El conjunto de criterios y recomendaciones en materia de seguridad, conservación y normalización de la información, de los formatos y de las aplicaciones que deberán ser tenidos en cuenta por las Administraciones Públicas para la toma de decisiones tecnológicas que garanticen la interoperabilidad.
+   - **Clave:** Art. 156.1 Ley 40/2015: el ENI comprende los criterios y recomendaciones de seguridad, conservación y normalización de la información, formatos y aplicaciones para garantizar la interoperabilidad. La opción b) describe el ENS.
+17. **[2018]** Conforme a la Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, las personas físicas que no estén obligadas a relacionarse a través de medios electrónicos con las Administraciones Públicas:
+   - **Respuesta correcta:** Podrán elegir en todo momento si se comunican con las Administraciones Públicas para el ejercicio de sus derechos y obligaciones a través de medios electrónicos o no, y modificar el medio elegido en cualquier momento del procedimiento.
+   - **Clave:** Art. 14.1 Ley 39/2015: las personas físicas no obligadas pueden elegir en todo momento si se comunican por medios electrónicos o no, y cambiar el medio en cualquier momento.
+18. **[2018]** Atendiendo a lo que establece el Esquema Nacional de Interoperabilidad en su Disposición Adicional Primera, señale cuál NO es una Norma Técnica de Interoperabilidad:
+   - **Respuesta correcta:** Política de Reutilización de Formatos utilizados por Gestores Documentales.
+   - **Clave:** Según la plantilla oficial, «Política de Reutilización de Formatos utilizados por Gestores Documentales» no es una NTI. Sí lo son, entre otras, el Catálogo de estándares, la Política de firma y certificados y la Reutilización de recursos de información.
+19. **[2025]** Con base en el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de disponibilidad?
+   - **Respuesta correcta:** Análisis de impacto.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Análisis de impacto.
+20. **[2025]** Con base en el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, indique qué se define como un incidente de seguridad en el que, debido a una violación de las medidas técnicas u organizativas de seguridad, una información o un servicio quedan expuestos, o potencialmente expuestos, a un acceso no autorizado.
+   - **Respuesta correcta:** Compromiso de la seguridad.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Compromiso de la seguridad.
+21. **[2025]** En Linux, para ver en tiempo real el contenido de un fichero de registro a medida que crece, se puede usar el comando:
+   - **Respuesta correcta:** tail -f
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) tail -f
+22. **[2024]** El artículo 6 del Real Decreto 4/2010, de 8 de enero, por el que se regula el Esquema Nacional de Interoperabilidad en el ámbito de la Administración Electrónica hace referencia al carácter multidimensional de la interoperabilidad. ¿Cuáles son las dimensiones que recoge este artículo?
+   - **Respuesta correcta:** Organizativa, semántica y técnica.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Organizativa, semántica y técnica.
+23. **[2024]** Indique cuál NO es uno de los 17 Objetivos de Desarrollo Sostenible:
+   - **Respuesta correcta:** Crecimiento de la producción y reducción del paro.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Crecimiento de la producción y reducción del paro.
+24. **[2024]** Señale la respuesta correcta respecto a las notificaciones según la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas:
+   - **Respuesta correcta:** Cuando los interesados en un procedimiento sean desconocidos, se ignore el lugar de la notificación o bien, intentada ésta, no se hubiese podido practicar, la notificación se hará por medio de un anuncio publicado en el BOE.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Cuando los interesados en un procedimiento sean desconocidos, se ignore el lugar de la notificación o bien, intentada ésta, no se hubiese podido practicar, la notificación se hará por medio de un anuncio publicado en el BOE.
+25. **[2024]** ¿Qué es la taxonomía de Flynn?
+   - **Respuesta correcta:** Una clasificación para las computadoras con arquitectura paralela atendiendo al flujo de datos e instrucciones en un sistema.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Una clasificación para las computadoras con arquitectura paralela atendiendo al flujo de datos e instrucciones en un sistema.
+26. **[2022]** ¿Qué es una red POLAN?
+   - **Respuesta correcta:** Es un tipo de red que utiliza fibra óptica pasiva para transportar señales de datos entre el equipamiento central y los dispositivos de usuario, eliminando la necesidad de equipos intermedios.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Es un tipo de red que utiliza fibra óptica pasiva para transportar señales de datos entre el equipamiento central y los dispositivos de usuario, eliminando la necesidad de equipos intermedios.
+27. **[2019]** La guía de auditoría, que identifica los requisitos a cumplir en conformidad con el Esquema Nacional de Interoperabilidad (ENI), contiene un conjunto de controles apropiados para evaluar el cumplimiento de lo previsto en el ENI, agrupados en tres categorías:
+   - **Respuesta correcta:** Marco organizativo, Marco operacional y Medidas técnicas.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Marco organizativo, Marco operacional y Medidas técnicas.
+28. **[2019]** Según el artículo 11 de la Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, éstas NO requerirán a los interesados el uso obligatorio de firma para:
+   - **Respuesta correcta:** Acceso a notificaciones.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Acceso a notificaciones.
+29. **[2019]** Según el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de Trazabilidad?
+   - **Respuesta correcta:** Sellos de tiempo.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Sellos de tiempo.
+30. **[2018]** Según el artículo 11 de la ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, ¿para cuál de los siguientes supuestos NO se requiere a los interesados el uso obligatorio de firma?
+   - **Respuesta correcta:** Consultar datos fiscales.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Consultar datos fiscales.
 
 ## Tema I.9: Sedes electrónicas, canales y puntos de acceso, identificación y autenticación, e infraestructuras y servicios comunes
 
@@ -1249,7 +1456,7 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 - **P:** Principio de proactividad (art. 2 RD 203/2021) **R:** Proporcionar servicios precumplimentados y anticiparse a las posibles necesidades del usuario.
 - **P:** Sistemas de firma de la actuación administrativa automatizada (art. 42 Ley 40/2015) **R:** Sello electrónico de Administración, órgano u organismo, o Código Seguro de Verificación (CSV).
 
-### Preguntas oficiales reales INAP 2019-2025 (12 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (14 preguntas)
 1. **[2025]** ¿Cuál de los siguientes NO es uno de los servicios de la Plataforma de Intermediación de Datos?
    - **Respuesta correcta:** Consulta de datos de patrimonio.
    - **Clave:** Pregunta oficial #21 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Consulta de datos de patrimonio.».
@@ -1286,3 +1493,9 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 12. **[2019]** ¿Qué solución común permite la gestión de la nómina de empleados públicos?
    - **Respuesta correcta:** NEDAES
    - **Clave:** Pregunta oficial #24 (TAI LI 2019). Clave: RDL 5/2015 (TREBEP): art. 8 clases de personal; art. 55 igualdad, mérito y capacidad; art. 76 grupos (C1: Bachiller o Técnico).
+13. **[2018]** Indique cuál es la solución que proporciona un inventario unificado y común de las unidades orgánicas y oficinas asociadas de las Administraciones públicas:
+   - **Respuesta correcta:** DIR3
+   - **Clave:** DIR3 es el Directorio Común de unidades orgánicas y oficinas de las Administraciones públicas.
+14. **[2018]** Con respecto a la solución horizontal Port@firmas AGE, señale la INCORRECTA:
+   - **Respuesta correcta:** La versión para clientes o aplicaciones móviles estará disponible a principios de 2020.
+   - **Clave:** Port@firmas es la solución de la AGE para firmar en flujos de trabajo e integrarse por servicios web. La afirmación sobre una versión móvil «a principios de 2020» es la incorrecta, según la plantilla oficial.

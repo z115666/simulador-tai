@@ -115,7 +115,7 @@ Arquitectura Von Neumann: programa almacenado en una memoria única compartida p
 - **P:** RISC frente a CISC **R:** RISC: instrucciones simples de longitud fija, muchos registros, load/store (ARM, RISC-V). CISC: instrucciones complejas de longitud variable (x86).
 - **P:** ¿Qué aporta UEFI frente a BIOS? **R:** Discos GPT mayores de 2 TiB, Secure Boot, arranque más rápido e interfaz gráfica.
 
-### Preguntas oficiales reales INAP 2019-2025 (11 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (22 preguntas)
 1. **[2025]** ¿Qué nivel de caché está integrado físicamente dentro del núcleo del procesador, es el más rápido y tiene la menor capacidad de almacenamiento?
    - **Respuesta correcta:** Caché L1.
    - **Clave:** Pregunta oficial #23 (TAI LI 2025 modelo A). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.
@@ -149,6 +149,39 @@ Arquitectura Von Neumann: programa almacenado en una memoria única compartida p
 11. **[2019]** La arquitectura de ordenadores Harvard:
    - **Respuesta correcta:** Tiene dos espacios de memoria separados, uno para datos y otro para instrucciones.
    - **Clave:** Pregunta de reserva #1 (TAI LI 2019). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.
+12. **[2018]** En relación con las funciones lógicas básicas. Suponiendo que a=0 y b=1, ¿cuál de las siguientes sentencias es INCORRECTA?
+   - **Respuesta correcta:** a NOR b = 1
+   - **Clave:** Con a=0 y b=1: XOR=1, XNOR=0, NOR=0 y NAND=1. Es incorrecta la que afirma que a NOR b = 1.
+13. **[2018]** Indique cuál de las siguientes unidades de medida de almacenamiento tiene mayor capacidad:
+   - **Respuesta correcta:** Yottabyte.
+   - **Clave:** Orden creciente: petabyte, exabyte, zettabyte y yottabyte (10²⁴ bytes).
+14. **[2018]** De entre los siguientes, ¿cuál NO es un componentes de la placa base de un ordenador?
+   - **Respuesta correcta:** Chip EAC.
+   - **Clave:** Zócalo, chipset y reloj son componentes de la placa base; «Chip EAC» no existe como componente.
+15. **[2018]** En cuanto al proceso de digitalización de la información, señale la información correcta:
+   - **Respuesta correcta:** En cuanto a la profundidad de color, si tenemos un 1 bit para describir el color de cada pixel podremos elegir 2 colores.
+   - **Clave:** Con 1 bit por píxel se representan 2¹ = 2 colores. HSB es tono, saturación y brillo; CMYK, cian, magenta, amarillo y negro; la resolución es la cantidad de píxeles, no su profundidad de color.
+16. **[2018]** En una transmisión se envían secuencialmente dos tramas (A:0111011 ; B:0011100). Para incorporar un mecanismo de detección de errores se va a añadir un bit de paridad impar a cada una. ¿Cuáles serían los bits de paridad impar en cada caso?
+   - **Respuesta correcta:** A:0 ; B:0
+   - **Clave:** Paridad impar: el total de unos debe ser impar. A tiene cinco unos (bit 0) y B tiene tres (bit 0).
+17. **[2024]** Según el estándar IEEE 754-2008, un número en coma flotante de doble precisión es:
+   - **Respuesta correcta:** Una aproximación de 64 bits de un número real.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Una aproximación de 64 bits de un número real.
+18. **[2024]** ¿Cuál de las siguientes respuestas se corresponden con el número 450 estando este representado en base decimal?
+   - **Respuesta correcta:** 111000010 en binario.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) 111000010 en binario.
+19. **[2022]** La unidad de medida de la potencia de un microprocesador, FLOPS, indica:
+   - **Respuesta correcta:** El número de operaciones de coma flotante por segundo que puede realizar.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) El número de operaciones de coma flotante por segundo que puede realizar.
+20. **[2022]** ¿Cómo se denomina a la agrupación de 4 bits?
+   - **Respuesta correcta:** Nibble
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Nibble
+21. **[2019]** La arquitectura de ordenadores Harvard:
+   - **Respuesta correcta:** Tiene dos espacios de memoria separados, uno para datos y otro para instrucciones.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Tiene dos espacios de memoria separados, uno para datos y otro para instrucciones.
+22. **[2018]** Indique qué ordenación es correcta respecto a la velocidad de acceso a los datos en distintos tipos de memoria de más rápida a menos rápida:
+   - **Respuesta correcta:** Registros de la CPU, Memoria Caché, Memoria Principal (RAM), Discos magnéticos.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Registros de la CPU, Memoria Caché, Memoria Principal (RAM), Discos magnéticos.
 
 ## Tema II.2: Periféricos, impresión, almacenamiento, visualización y videoconferencia
 
@@ -264,7 +297,7 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 - **P:** Panel LCD con mejor color y ángulos de visión **R:** IPS. TN es más rápido y barato; VA ofrece más contraste.
 - **P:** Límite de tamaño de fichero en FAT32 **R:** 4 GiB por fichero. exFAT lo supera y es nativo en Windows y macOS.
 
-### Preguntas oficiales reales INAP 2019-2025 (14 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (29 preguntas)
 1. **[2025]** ¿Cuál de las siguientes características describe correctamente una unidad de estado sólido (SSD)?
    - **Respuesta correcta:** Es un dispositivo para almacenar datos en memoria no volátil sin partes móviles.
    - **Clave:** Pregunta oficial #25 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Es un dispositivo para almacenar datos en memoria no volátil sin partes móviles.».
@@ -307,6 +340,51 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 14. **[2019]** En relación con el almacenamiento, ¿qué es un SSD?
    - **Respuesta correcta:** Solid State Drive. Es un dispositivo de almacenamiento de datos que utiliza memoria no volátil.
    - **Clave:** Pregunta oficial #28 (TAI LI 2019). Clave: respuesta oficial verificada «Solid State Drive. Es un dispositivo de almacenamiento de datos que utiliza memoria no volátil.» (repasar Tema IV.5 en el Manual).
+15. **[2018]** En cuanto a las características del formato de imagen JPEG original, señale la opción correcta:
+   - **Respuesta correcta:** Ofrece flexibilidad para ajustar el grado de compresión de la imagen.
+   - **Clave:** JPEG comprime con pérdidas y permite ajustar el grado de compresión (calidad). Admite millones de colores (24 bits) pero no transparencias.
+16. **[2018]** Indique cuál de las siguientes afirmaciones, respecto a los distintos tipos de conexión, es correcta:
+   - **Respuesta correcta:** FireWire sirve tanto para conectar videocámaras digitales como para conectar discos duros externos.
+   - **Clave:** FireWire (IEEE 1394) se usa para videocámaras digitales y discos externos. HDMI es digital y eSATA conecta almacenamiento externo.
+17. **[2018]** ¿Cuál de las siguientes respuestas NO es una interfaz de conexión válida para discos SSD?
+   - **Respuesta correcta:** DVI
+   - **Clave:** SAS, SATA y PCIe (NVMe) conectan discos SSD; DVI es una interfaz de vídeo.
+18. **[2018]** La tecnología Thunderbolt 3 permite transferencias de datos de hasta:
+   - **Respuesta correcta:** 40 Gbps.
+   - **Clave:** Thunderbolt 3 alcanza 40 Gbit/s sobre conector USB-C.
+19. **[2025]** ¿Cuál de las siguientes características describe correctamente una unidad de estado sólido (SSD)?
+   - **Respuesta correcta:** Es un dispositivo para almacenar datos en memoria no volátil sin partes móviles.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Es un dispositivo para almacenar datos en memoria no volátil sin partes móviles.
+20. **[2025]** En relación con los componentes de un ordenador, ¿cuál es la función principal del bus del sistema?
+   - **Respuesta correcta:** Transferir datos, direcciones y señales de control entre la CPU, la memoria y los periféricos.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Transferir datos, direcciones y señales de control entre la CPU, la memoria y los periféricos.
+21. **[2024]** Señale la respuesta correcta en relación con la digitalización de imágenes:
+   - **Respuesta correcta:** La resolución del escáner se mide en puntos por pulgada (ppp) o píxeles por pulgada (ppi).
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) La resolución del escáner se mide en puntos por pulgada (ppp) o píxeles por pulgada (ppi).
+22. **[2022]** ¿Cuál de estos tipos de cable NO ofrece ningún tipo de apantallamiento?
+   - **Respuesta correcta:** UTP
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) UTP
+23. **[2019]** ¿Cuál de los siguientes es un tipo de almacenamiento de datos volátil?
+   - **Respuesta correcta:** Memoria de acceso aleatorio dinámico.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Memoria de acceso aleatorio dinámico.
+24. **[2019]** Indique la velocidad máxima de transferencia del USB 4.0:
+   - **Respuesta correcta:** Hasta 40 Gbps.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Hasta 40 Gbps.
+25. **[2019]** En tecnologías de almacenamiento, el término SAS se corresponde con:
+   - **Respuesta correcta:** Serial Attached SCSI.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Serial Attached SCSI.
+26. **[2019]** En el contexto de HTML5, si queremos ocultar una parte de la pantalla hasta que un usuario haya hecho "log in", utilizaremos:
+   - **Respuesta correcta:** El atributo hidden.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) El atributo hidden.
+27. **[2018]** La especificación USB 3.2:
+   - **Respuesta correcta:** a NOR b = 1
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) a NOR b = 1
+28. **[2018]** En relación con las funciones lógicas básicas. Suponiendo que a=1 y b=1, ¿cuál de las siguientes sentencias es correcta?
+   - **Respuesta correcta:** aXxXNORb=1
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) aXxXNORb=1
+29. **[2018]** Cuál de los siguientes sistemas de archivos, especialmente diseñado para optimizar dispositivos con memorias SSD, es el sucesor de HFS+
+   - **Respuesta correcta:** APFS
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) APFS
 
 ## Tema II.3: Tipos abstractos, estructuras de datos, ficheros, algoritmos y formatos
 
@@ -426,7 +504,7 @@ La notación O grande expresa cómo crece el coste con el tamaño n. Orden de me
 - **P:** ¿Qué es AV1? **R:** Un códec de vídeo abierto y sin regalías de la Alliance for Open Media (2018).
 - **P:** Esquema algorítmico de Prim, Kruskal y Dijkstra **R:** Voraz (greedy).
 
-### Preguntas oficiales reales INAP 2019-2025 (13 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (29 preguntas)
 1. **[2025]** En el formato de ficheros CSV, descrito en RFC 4180, ¿qué regla es correcta?
    - **Respuesta correcta:** Cada registro va en una línea separada por CRLF; y los campos que contengan caracteres coma, comillas o saltos de línea deben ir con comillas dobles.
    - **Clave:** Pregunta oficial #29 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Cada registro va en una línea separada por CRLF; y los campos que contengan caracteres coma, comillas o saltos».
@@ -466,6 +544,54 @@ La notación O grande expresa cómo crece el coste con el tamaño n. Orden de me
 13. **[2019]** Si un árbol binario lo recorremos siguiendo el orden siguiente: raíz, subárbol izquierdo, subárbol derecho, ¿cuál de los siguientes tipos de recorrido estamos utilizando?
    - **Respuesta correcta:** Preorden
    - **Clave:** Pregunta oficial #30 (TAI LI 2019). Clave: Estructuras/algoritmos: pila LIFO, cola FIFO, búsqueda binaria y AVL O(log n), Mergesort O(n log n) siempre, Quicksort O(n²) peor caso.
+14. **[2018]** Dado un árbol binario no vacío, ¿cómo se denomina el recorrido que primero recorre el sub-árbol izquierdo, luego la raíz y, por último, el sub-árbol derecho?
+   - **Respuesta correcta:** Recorrido INORDEN.
+   - **Clave:** Inorden: subárbol izquierdo, raíz y subárbol derecho. En un árbol binario de búsqueda devuelve los elementos ordenados.
+15. **[2018]** ¿Cuál es el grado de un árbol binario lleno de 15 nodos?
+   - **Respuesta correcta:** 2
+   - **Clave:** El grado de un árbol es el máximo número de hijos de sus nodos; en un árbol binario, 2.
+16. **[2018]** En relación a las estructuras de datos, señale la INCORRECTA:
+   - **Respuesta correcta:** Los vectores no son estructuras de datos contiguas.
+   - **Clave:** Los vectores (arrays) sí son estructuras de datos contiguas en memoria.
+17. **[2025]** En el formato de ficheros CSV, descrito en RFC 4180, ¿qué regla es correcta?
+   - **Respuesta correcta:** Cada registro va en una línea separada por CRLF; y los campos que contengan caracteres coma, comillas o saltos de línea deben ir con comillas dobles.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Cada registro va en una línea separada por CRLF; y los campos que contengan caracteres coma, comillas o saltos de línea deben ir con comillas dobles.
+18. **[2025]** Según la definición estándar de JSON, RFC 8259, un valor JSON debe pertenecer a uno de estos tipos o literales. ¿Cuál es el conjunto correcto?
+   - **Respuesta correcta:** object, array, number, string, true, false y null.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) object, array, number, string, true, false y null.
+19. **[2025]** ¿Cuál de los siguientes algoritmos de ordenación se ejecuta en tiempo lineal?
+   - **Respuesta correcta:** Radix.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Radix.
+20. **[2024]** Señale la respuesta correcta referente al tipo abstracto de datos (TAD) Pila:
+   - **Respuesta correcta:** Se puede implementar usando arrays.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Se puede implementar usando arrays.
+21. **[2024]** Señale la respuesta INCORRECTA acerca de los tipos abstractos de datos (TAD):
+   - **Respuesta correcta:** En JAVA, una estructura de datos (interface) debe implementar todas las operaciones definidas en su TAD (class).
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) En JAVA, una estructura de datos (interface) debe implementar todas las operaciones definidas en su TAD (class).
+22. **[2022]** Cuál es la respuesta correcta con respecto al formato de imagen JPG:
+   - **Respuesta correcta:** Es un estándar internacional.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Es un estándar internacional.
+23. **[2022]** Cuál de las siguientes afirmaciones NO es correcta:
+   - **Respuesta correcta:** En una lista simple enlazada el primer y el último nodo están unidos juntos.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) En una lista simple enlazada el primer y el último nodo están unidos juntos.
+24. **[2022]** OpenDocument V.1.0 (ODF) fue aprobado por las organizaciones ISO e IEC como estándar internacional:
+   - **Respuesta correcta:** ISO/IEC 26300:2006
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) ISO/IEC 26300:2006
+25. **[2022]** Con respecto a los estándares PDF, señale qué afirmación NO es correcta:
+   - **Respuesta correcta:** PDF/I proporciona especificaciones para crear, ver e imprimir páginas finales listas para imprimir o listas para la prensa.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) PDF/I proporciona especificaciones para crear, ver e imprimir páginas finales listas para imprimir o listas para la prensa.
+26. **[2019]** Si un árbol binario lo recorremos siguiendo el orden siguiente: raíz, subárbol izquierdo, subárbol derecho, ¿cuál de los siguientes tipos de recorrido estamos utilizando?
+   - **Respuesta correcta:** Preorden
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Preorden
+27. **[2019]** El algoritmo de ordenación que consiste en comparar pares de elementos adyacentes e intercambiarlos entre sí, si no están en orden, hasta que todo el conjunto de elementos se encuentre ordenado, es conocido como:
+   - **Respuesta correcta:** Burbuja
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Burbuja
+28. **[2018]** En relación a la teoría de grafos, indique la afirmación correcta:
+   - **Respuesta correcta:** El grado de un nodo es el número de aristas que inciden a ese nodo.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) El grado de un nodo es el número de aristas que inciden a ese nodo.
+29. **[2018]** Un algoritmo de ordenación cuyo funcionamiento se basa en la elección de un elemento llamado pivote es:
+   - **Respuesta correcta:** Quicksort.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Quicksort.
 
 ## Tema II.4: Sistemas operativos: Windows, Unix/Linux y móviles
 
@@ -573,7 +699,7 @@ El sistema operativo gestiona los recursos del equipo (CPU, memoria, E/S, ficher
 - **P:** Requisitos de seguridad de hardware de Windows 11 **R:** UEFI con Secure Boot y TPM 2.0.
 - **P:** Versión de macOS de 2025 **R:** macOS 26 Tahoe (Apple numera por año).
 
-### Preguntas oficiales reales INAP 2019-2025 (18 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (39 preguntas)
 1. **[2025]** ¿Cuál es el kernel sobre el que se basa Android?
    - **Respuesta correcta:** Kernel de Linux.
    - **Clave:** Pregunta oficial #31 (TAI LI 2025 modelo A). Clave: SO: Round Robin usa quantum; deadlock exige 4 condiciones de Coffman; Linux permisos r=4, w=2, x=1; Android usa kernel Linux.
@@ -581,8 +707,8 @@ El sistema operativo gestiona los recursos del equipo (CPU, memoria, E/S, ficher
    - **Respuesta correcta:** Sandboxing.
    - **Clave:** Pregunta oficial #32 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Sandboxing.» (repasar Tema II.3 en el Manual).
 3. **[2025]** ¿Qué formato de disco se puede usar de manera nativa tanto en sistemas operativos Windows, en volúmenes de más de 32 GB, como en macOS Tahoe?
-   - **Respuesta correcta:** tail -r
-   - **Clave:** Pregunta oficial #59 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «tail -r».
+   - **Respuesta correcta:** ExFAT
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) ExFAT
 4. **[2025]** ¿Cuál de los siguientes algoritmos de planificación de CPU asigna un quantum de tiempo de CPU a cada proceso?
    - **Respuesta correcta:** Round Robin.
    - **Clave:** Pregunta oficial #25 (TAI LI 2025 extraordinario). Clave: SO: Round Robin usa quantum; deadlock exige 4 condiciones de Coffman; Linux permisos r=4, w=2, x=1; Android usa kernel Linux.
@@ -592,7 +718,7 @@ El sistema operativo gestiona los recursos del equipo (CPU, memoria, E/S, ficher
 6. **[2025]** En un sistema Linux, el directorio /etc contiene:
    - **Respuesta correcta:** Los ficheros de configuración del sistema.
    - **Clave:** Pregunta oficial #29 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Los ficheros de configuración del sistema.».
-7. **[2025]** En Linux si queremos renombrar el archivo denominado “PAGOS” con el nuevo nombre “RECIBOS”, ejecutaremos el comando:
+7. **[2025]** En Linux si queremos renombrar el archivo denominado "PAGOS" con el nuevo nombre "RECIBOS", ejecutaremos el comando:
    - **Respuesta correcta:** mv PAGOS RECIBOS
    - **Clave:** Pregunta oficial #30 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «mv PAGOS RECIBOS».
 8. **[2025]** El framework de Wi-Fi en Android 14 y superior tiene tres HAL de Wi-Fi. Señale cuál es uno de ellos:
@@ -628,6 +754,69 @@ El sistema operativo gestiona los recursos del equipo (CPU, memoria, E/S, ficher
 18. **[2023]** Dentro de los dispositivos Android, es posible encontrar un gran número de capas de personalización. Señale cuál NO es una de ellas:
    - **Respuesta correcta:** PenPoint OS
    - **Clave:** Pregunta de reserva #2 (TAI LI 2023 (OEP 2020-2022)). Clave: SO: Round Robin usa quantum; deadlock exige 4 condiciones de Coffman; Linux permisos r=4, w=2, x=1; Android usa kernel Linux.
+19. **[2018]** Indique cuál de las siguientes opciones NO corresponde con un identificador vinculado a información sobre un proceso en Linux:
+   - **Respuesta correcta:** TPID: identificador del hilo (thread) del proceso.
+   - **Clave:** Según la plantilla oficial, «TPID» no es un identificador de proceso. Linux usa PID, PPID, UID/GID y TID para los hilos.
+20. **[2018]** En un sistema operativo, indique el scheduler que decide qué proceso entra en el procesador para su ejecución:
+   - **Respuesta correcta:** Short term scheduler.
+   - **Clave:** El planificador a corto plazo (dispatcher) elige qué proceso listo pasa a la CPU; el de largo plazo admite trabajos y el de medio plazo gestiona la suspensión.
+21. **[2018]** La versión Pie de Android se corresponde con la versión:
+   - **Respuesta correcta:** 9.0
+   - **Clave:** Android 9 se llamó Pie (2018). Android 8 fue Oreo y Android 7, Nougat.
+22. **[2025]** ¿Cuál es el kernel sobre el que se basa Android?
+   - **Respuesta correcta:** Kernel de Linux.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Kernel de Linux.
+23. **[2025]** En el sistema operativo Linux, ¿cuál es la función principal del comando chmod?
+   - **Respuesta correcta:** Cambiar los permisos de acceso de un archivo o directorio.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Cambiar los permisos de acceso de un archivo o directorio.
+24. **[2024]** Señale la respuesta INCORRECTA sobre el lenguaje Swift:
+   - **Respuesta correcta:** Se utiliza exclusivamente para la construcción de aplicaciones para iOS.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Se utiliza exclusivamente para la construcción de aplicaciones para iOS.
+25. **[2024]** Señale la respuesta INCORRECTA. Android NDK:
+   - **Respuesta correcta:** No permite la reutilización de código, no pudiendo usar bibliotecas de otros desarrolladores.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) No permite la reutilización de código, no pudiendo usar bibliotecas de otros desarrolladores.
+26. **[2024]** Señale la opción correcta sobre la arquitectura de servicios web REST:
+   - **Respuesta correcta:** En la arquitectura REST, el servicio no almacena información sobre el estado del cliente entre peticiones.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) En la arquitectura REST, el servicio no almacena información sobre el estado del cliente entre peticiones.
+27. **[2024]** En sistemas operativos, cuando hablamos de Registro de Instrucción, ¿a qué nos estamos refiriendo?
+   - **Respuesta correcta:** Al registro que contiene la última instrucción leída.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Al registro que contiene la última instrucción leída.
+28. **[2022]** Entre las funciones de un Sistema Operativo NO se encuentra:
+   - **Respuesta correcta:** Constituir el conjunto de software y hardware necesario para el funcionamiento del ordenador.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Constituir el conjunto de software y hardware necesario para el funcionamiento del ordenador.
+29. **[2022]** ¿Cuál de los siguientes NO es un algoritmo de planificación utilizado en sistemas Windows y Linux?
+   - **Respuesta correcta:** Algoritmo de agrupación
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Algoritmo de agrupación
+30. **[2019]** ¿En Linux, qué tipo de proceso se corresponde con la característica de que, habiendo concluido, aún está presente en la tabla de procesos?
+   - **Respuesta correcta:** Proceso zombie.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Proceso zombie.
+31. **[2019]** En un entorno UNIX, tenemos los permisos "rwxr-x-r–" sobre un determinado fichero. ¿Qué acción o acciones puede hacer un usuario del grupo del propietario del fichero?
+   - **Respuesta correcta:** Sólo leer y ejecutar.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Sólo leer y ejecutar.
+32. **[2019]** ¿Qué comando se debe ejecutar para mostrar un listado de los servicios en ejecución en un ordenador con sistema operativo Windows 10?
+   - **Respuesta correcta:** Net start
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Net start
+33. **[2018]** La práctica de las notificaciones por medios electrónicos se realizará:
+   - **Respuesta correcta:** Mediante comparecencia en la sede electrónica de la Administración, a través de la dirección electrónica habilitada única o mediante ambos sistemas.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Mediante comparecencia en la sede electrónica de la Administración, a través de la dirección electrónica habilitada única o mediante ambos sistemas.
+34. **[2018]** Señale cuál de los siguientes formatos de archivo de configuración de inicialización de Windows 10:
+   - **Respuesta correcta:** .ini
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) .ini
+35. **[2018]** En Linux, el directorio /boot:
+   - **Respuesta correcta:** Es el directorio que incluye todos los ejecutables y archivos necesarios en el proceso de arranque del sistema.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Es el directorio que incluye todos los ejecutables y archivos necesarios en el proceso de arranque del sistema.
+36. **[2018]** La utilidad del comando 'tail' en UNIX es:
+   - **Respuesta correcta:** Permite ver las últimas líneas de un fichero.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Permite ver las últimas líneas de un fichero.
+37. **[2018]** La versión Pie de Android se corresponde con la versión:
+   - **Respuesta correcta:** 9.0
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) 9.0
+38. **[2018]** Respecto a la descomposición en niveles de un DFD podemos decir que:
+   - **Respuesta correcta:** El diagrama de contexto es el nivel más alto y delimita la frontera entre el sistema y el mundo exterior.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) El diagrama de contexto es el nivel más alto y delimita la frontera entre el sistema y el mundo exterior.
+39. **[2018]** El estándar de accesibilidad para productos y servicios TIC que aplica a las Administraciones Públicas españolas es:
+   - **Respuesta correcta:** UNE-EN 301549:2019
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) UNE-EN 301549:2019
 
 ## Tema II.5: Sistemas de gestión de bases de datos relacionales, orientados a objetos y NoSQL
 
@@ -724,7 +913,7 @@ NoSQL («not only SQL») agrupa SGBD no relacionales pensados para escalar horiz
 - **P:** Qué significa BASE en NoSQL **R:** Basically Available, Soft state, Eventual consistency.
 - **P:** Ejemplos de SGBD orientados a objetos **R:** ObjectDB, db4o, Versant, ObjectStore, GemStone; InterSystems IRIS/Caché es multimodelo.
 
-### Preguntas oficiales reales INAP 2019-2025 (11 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (14 preguntas)
 1. **[2025]** ¿Cuál de las siguientes bases de datos utiliza Cypher como lenguaje de consulta de información?
    - **Respuesta correcta:** Neo4j.
    - **Clave:** Pregunta oficial #33 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Neo4j.».
@@ -758,6 +947,15 @@ NoSQL («not only SQL») agrupa SGBD no relacionales pensados para escalar horiz
 11. **[2019]** ¿Cuál de las siguientes opciones NO se corresponde con una de las 12 Reglas de Codd?
    - **Respuesta correcta:** Dependencia de la distribución. Que la base de datos se almacene o gestione de forma distribuida en varios servidores afecta al uso de la misma y a la programación de las aplicaciones de usuario.
    - **Clave:** Pregunta oficial #34 (TAI LI 2019). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).
+12. **[2018]** ¿Cuál de las siguientes opciones NO es una Base de Datos NoSQL?
+   - **Respuesta correcta:** Aurora.
+   - **Clave:** Amazon Aurora es una base de datos relacional compatible con MySQL y PostgreSQL. Riak, DynamoDB y Redis son NoSQL.
+13. **[2018]** De entre las siguientes, señale cuál NO es una regla de CODD del modelo relacional de Bases de Datos:
+   - **Respuesta correcta:** Regla de la cardinalidad de las entidades.
+   - **Clave:** Entre las 12 reglas de Codd están el acceso garantizado, el tratamiento sistemático de nulos y la independencia de la distribución; la «cardinalidad de las entidades» no es una de ellas.
+14. **[2025]** En el contexto de las transacciones en bases de datos, la propiedad de aislamiento implica que:
+   - **Respuesta correcta:** Las transacciones concurrentes no deben interferir entre sí de forma que se comprometa la consistencia de los datos.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Las transacciones concurrentes no deben interferir entre sí de forma que se comprometa la consistencia de los datos.
 
 ## Tema II.6: Inteligencia artificial e inteligencia de negocio (cuadros de mando, OLTP y OLAP)
 

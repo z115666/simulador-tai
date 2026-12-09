@@ -56,7 +56,7 @@
       "t": 6
     },
     {
-      "q": "El sistema incluye un método que lanza una excepción cuando se recibe un valor inválido desde el backend: public class AlumnoService { public int obtenerMatriculas(int matriculas) { if (matriculas < 0) { throw new IllegalArgumentException(); } return matriculas; } } Se le pide verificar mediante JUnit 6 que la excepción se lanza correctamente. ¿Cuál es la prueba correcta?",
+      "q": "El sistema incluye un método que lanza una excepción cuando se recibe un valor inválido desde el backend:\npublic class AlumnoService {\npublic int obtenerMatriculas(int matriculas) {\nif (matriculas < 0) {\nthrow new IllegalArgumentException();\n}\nreturn matriculas;\n}\n}\nSe le pide verificar mediante JUnit 6 que la excepción se lanza correctamente. ¿Cuál es la prueba correcta?",
       "o": [
         "@Test void testException() { AlumnoService service = new AlumnoService(); assertEquals(IllegalArgumentException.class, service.obtenerMatriculas(-1)); }",
         "@Test void testException() { AlumnoService service = new AlumnoService(); assertThrows(IllegalArgumentException.class, () -> service.obtenerMatriculas(-1)); }",
@@ -69,7 +69,7 @@
       "t": 4
     },
     {
-      "q": "El equipo técnico implementa la siguiente clase Java para comparar el identificador de un alumno con un valor específico recibido desde un servicio REST: public class Alumno { private int idAlumno; public boolean esAlumno(int id) { if (idAlumno.equals(id)) { return true; } return false; } } ¿Qué ocurrirá al ejecutar el comando javac Alumno.java ?",
+      "q": "El equipo técnico implementa la siguiente clase Java para comparar el identificador de un alumno con un valor específico recibido desde un servicio REST:\npublic class Alumno {\nprivate int idAlumno;\npublic boolean esAlumno(int id) {\nif (idAlumno.equals(id)) {\nreturn true;\n}\nreturn false;\n}\n}\n¿Qué ocurrirá al ejecutar el comando javac Alumno.java ?",
       "o": [
         "Se producirá error de compilación porque el tipo int no tiene método equals().",
         "El código compilará correctamente y funcionará correctamente.",
@@ -97,10 +97,10 @@
     {
       "q": "En una primera fase de pruebas se detecta un comportamiento erróneo en la aplicación de .NET y se toma la decisión de incluir trazas en ella. ¿Cuál de las siguientes opciones sería la forma correcta de hacerlo?",
       "o": [
-        "logger.Log(“Ejecución del método finalizada”);",
-        "logger.LogWarn(“Ejecución del método finalizada con errores”);",
-        "logger.LogInformation(“Ejecución del método finalizada correctamente.”);",
-        "logger.Error(“Ejecución del método incorrecta”);"
+        "logger.Log(\"Ejecución del método finalizada\");",
+        "logger.LogWarn(\"Ejecución del método finalizada con errores\");",
+        "logger.LogInformation(\"Ejecución del método finalizada correctamente.\");",
+        "logger.Error(\"Ejecución del método incorrecta\");"
       ],
       "c": 2,
       "e": "Pregunta oficial #8 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
@@ -271,11 +271,11 @@
         "En workflows/ (raíz del repositorio) y con extensión .json",
         "En .git/workflows y con extensión .yaml"
       ],
+      "reserva": true,
       "c": 1,
       "e": "Pregunta de reserva #1 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial verificada «En .github/workflows y con extensión .yml o .yaml» (repasar Tema III.7 en el Manual).",
       "b": "III",
-      "t": 9,
-      "reserva": true
+      "t": 9
     },
     {
       "q": "Se va a impartir un taller de formación de Git a los miembros que desconocen su estructura y funcionamiento. ¿Cuál de las siguientes opciones enumera correctamente los 4 tipos de datos que componen el modelo de datos de Git?",
@@ -285,11 +285,11 @@
         "Objects, References, Trees y Tags.",
         "File, Directory, Commit y Branch."
       ],
+      "reserva": true,
       "c": 0,
       "e": "Pregunta de reserva #3 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
-      "t": 9,
-      "reserva": true
+      "t": 9
     },
     {
       "q": "Tras un debate sobre cómo resolver un problema en la aplicación, se ha optado por utilizar un algoritmo greedy (voraz). Este algoritmo:",
@@ -299,10 +299,10 @@
         "Solo se puede aplicar para resolver problemas de selección de actividades.",
         "Resuelve el problema dividiéndolo en subproblemas pequeños y combinando sus soluciones."
       ],
+      "reserva": true,
       "c": 1,
       "e": "Pregunta de reserva #4 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «Siempre toma la decisión que parece más buena en el momento.».",
       "b": "II",
-      "reserva": true,
       "t": 3
     },
     {
@@ -313,10 +313,10 @@
         "NEW USER EDUCA_USER IDENTIFIED password123;",
         "CREATE USER EDUCA_USER IDENTIFIED BY password123;"
       ],
+      "reserva": true,
       "c": 3,
       "e": "Pregunta de reserva #5 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «CREATE USER EDUCA_USER IDENTIFIED BY password123;».",
       "b": "III",
-      "reserva": true,
       "t": 3
     }
   ]

@@ -4,12 +4,12 @@
   "contexto": "Se va a desarrollar un sistema que permitirá a una persona (interesado) otorgar permiso a otra (representante) para que actúe en su nombre ante la Administración en un determinado trámite. El sistema contará con los siguientes módulos: • Un frontal web (Punto de Acceso General) que recoge todos los trámites de la Administración y donde el interesado puede otorgar la representación. • Un proceso que tramita las peticiones de representación, envía notificaciones PUSH a los representantes y recaba los consentimientos producidos. • Un módulo de gestión para el personal funcionario de atención al público. Cuando el interesado pulse el botón Otorgar representación en un trámite, el sistema generará un enlace único con caducidad, que será enviado por notificación PUSH al representante. En el momento en que el representante acceda al enlace tendrá disponible la acción Obtener PIN y deberá usar la aplicación móvil Cl@ve PIN para obtener un PIN válido. El funcionario, en el módulo de gestión, podrá comparar el PIN generado para la operación con el que le ofrece el representante, permitiendo el trámite si estos coinciden. Un interesado podrá solicitar representación para tantos trámites como considere y cada trámite podrá ser solicitado por un número cualquiera de interesados, pero una representación solo es válida para un trámite a la vez. Asimismo, cada representante podrá obtener permisos en cualquier número de trámites.",
   "preguntas": [
     {
-      "q": "En el diagrama de clases la relación existente entre “Solicitud Representación” y “Trámite”, ¿qué multiplicidades serían compatibles con los requisitos planteados en el enunciado?",
+      "q": "En el diagrama de clases la relación existente entre \"Solicitud Representación\" y \"Trámite\", ¿qué multiplicidades serían compatibles con los requisitos planteados en el enunciado?",
       "o": [
-        "‘1’ en el recuadro “SR>T” y ‘1’ en el recuadro “T>SR”.",
-        "‘1’ en el recuadro “SR>T” y ‘0..N’ en el recuadro “T>SR”.",
-        "‘0..N’ en el recuadro “SR>T” y ‘1’ en el recuadro “T>SR”.",
-        "‘1..N’ en el recuadro “SR>T” y ‘0..N’ en el recuadro “T>SR”."
+        "‘1' en el recuadro \"SR>T\" y ‘1' en el recuadro \"T>SR\".",
+        "‘1' en el recuadro \"SR>T\" y ‘0..N' en el recuadro \"T>SR\".",
+        "‘0..N' en el recuadro \"SR>T\" y ‘1' en el recuadro \"T>SR\".",
+        "‘1..N' en el recuadro \"SR>T\" y ‘0..N' en el recuadro \"T>SR\"."
       ],
       "c": 2,
       "e": "Pregunta oficial #1 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial verificada «‘0..N’ en el recuadro “SR>T” y ‘1’ en el recuadro “T>SR”.» (repasar Tema III.4 en el Manual).",
@@ -258,10 +258,10 @@
         "Secure",
         "HttpOnly"
       ],
+      "reserva": true,
       "c": 1,
       "e": "Pregunta de reserva #2 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «SameSite».",
       "b": "III",
-      "reserva": true,
       "t": 7
     },
     {
@@ -272,11 +272,11 @@
         "$_GLOBAL",
         "$GLOBAL"
       ],
+      "reserva": true,
       "c": 0,
       "e": "Pregunta de reserva #3 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial verificada «$_SESSION» (repasar Tema III.7 en el Manual).",
       "b": "III",
-      "t": 7,
-      "reserva": true
+      "t": 7
     },
     {
       "q": "¿Qué conjunto de herramientas de presentación y comportamiento ofrece componentes para trabajar en la parte dinámica del frontal web HTML?",
@@ -286,11 +286,11 @@
         "Bootstrap",
         "TensorFlow"
       ],
+      "reserva": true,
       "c": 2,
       "e": "Pregunta de reserva #4 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
-      "t": 7,
-      "reserva": true
+      "t": 7
     },
     {
       "q": "¿Qué método estático usaría para convertir una cadena JSON en un valor u objeto javascript?:",
@@ -300,11 +300,11 @@
         "let obj = JSON",
         "let obj = New JSON"
       ],
+      "reserva": true,
       "c": 0,
       "e": "Pregunta de reserva #5 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
-      "t": 7,
-      "reserva": true
+      "t": 7
     }
   ]
 }

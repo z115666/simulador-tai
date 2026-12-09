@@ -186,7 +186,7 @@
       "t": 1
     },
     {
-      "q": "Se ha observado que el servicio nginx del servidor web01 no arranca y el log indica un error “permission denied” al acceder a /var/www/html. El sistema tiene configurado SELinux en modo enforcing. ¿Qué herramienta permite analizar la causa concreta del bloqueo?",
+      "q": "Se ha observado que el servicio nginx del servidor web01 no arranca y el log indica un error \"permission denied\" al acceder a /var/www/html. El sistema tiene configurado SELinux en modo enforcing. ¿Qué herramienta permite analizar la causa concreta del bloqueo?",
       "o": [
         "semange",
         "getsebool",
@@ -271,10 +271,10 @@
         "Verifica la ausencia de señal antes de transmitir en un medio compartido.",
         "Utiliza una secuencia de bits (chips) de modo que permite que diferentes señales compartan una misma banda de frecuencia."
       ],
+      "reserva": true,
       "c": 3,
       "e": "Pregunta de reserva #1 (TAI LI 2025 extraordinario · Supuesto II). Clave: respuesta oficial definitiva verificada «Utiliza una secuencia de bits (chips) de modo que permite que diferentes señales compartan una misma banda de ».",
       "b": "IV",
-      "reserva": true,
       "t": 6
     },
     {
@@ -285,10 +285,10 @@
         "802.11ac",
         "802.11be"
       ],
+      "reserva": true,
       "c": 1,
       "e": "Pregunta de reserva #2 (TAI LI 2025 extraordinario · Supuesto II). Clave: respuesta oficial definitiva verificada «802.11ax».",
       "b": "IV",
-      "reserva": true,
       "t": 6
     },
     {
@@ -299,11 +299,11 @@
         "OID Database.",
         "OID Group."
       ],
+      "reserva": true,
       "c": 0,
       "e": "Pregunta de reserva #3 (TAI LI 2025 extraordinario · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.",
       "b": "IV",
-      "t": 4,
-      "reserva": true
+      "t": 4
     },
     {
       "q": "En el servidor de Base de Datos SQL Server del organismo, ¿qué puerto por defecto usa el Motor de base de datos (instancia predeterminada)?",
@@ -313,11 +313,11 @@
         "TCP 1433",
         "UDP 2000"
       ],
+      "reserva": true,
       "c": 2,
       "e": "Pregunta de reserva #4 (TAI LI 2025 extraordinario · Supuesto II). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "IV",
-      "t": 7,
-      "reserva": true
+      "t": 7
     },
     {
       "q": "¿Qué registro DNS dirige el correo entrante al servidor del dominio?",
@@ -327,11 +327,11 @@
         "MX",
         "TXT"
       ],
+      "reserva": true,
       "c": 2,
       "e": "Pregunta de reserva #5 (TAI LI 2025 extraordinario · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.",
       "b": "IV",
-      "t": 8,
-      "reserva": true
+      "t": 8
     }
   ]
 }

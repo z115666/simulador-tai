@@ -16,7 +16,7 @@
       "t": 1
     },
     {
-      "q": "Según el Título I, Capítulo Cuarto, “De las garantías de las libertades y derechos fundamentales” de la Constitución Española de 1978, señale la opción correcta:",
+      "q": "Según el Título I, Capítulo Cuarto, \"De las garantías de las libertades y derechos fundamentales\" de la Constitución Española de 1978, señale la opción correcta:",
       "o": [
         "Los derechos y libertades reconocidos no vinculan a todas las Administraciones Públicas.",
         "Sólo por ley orgánica podrá regularse el ejercicio de tales derechos y libertades.",
@@ -234,15 +234,14 @@
       "c": 3,
       "e": "Pregunta oficial #18 (TAI LI 2024 modelo A). ⚠ Revisar vigencia: eIDAS (910/2014) fue modificado por el Reglamento (UE) 2024/1183 (eIDAS 2.0). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.",
       "b": "I",
-      "t": 9,
-      "leg_aviso": "Revisar vigencia: eIDAS (910/2014) fue modificado por el Reglamento (UE) 2024/1183 (eIDAS 2.0)."
+      "t": 9
     },
     {
       "q": "¿Qué es la taxonomía de Flynn?",
       "o": [
         "Una clasificación de patrones de diseño para objetos de software, centrados en su creación, relación e interacción.",
         "Una clasificación para las computadoras con arquitectura paralela atendiendo al flujo de datos e instrucciones en un sistema.",
-        "Una clasificación que pretende clarificar los diferentes tipos de tecnologías, técnicas y mecanismos que abarca el concepto abstracto de “Inteligencia Artificial”.",
+        "Una clasificación que pretende clarificar los diferentes tipos de tecnologías, técnicas y mecanismos que abarca el concepto abstracto de \"Inteligencia Artificial\".",
         "Una clasificación de los tipos de controladores (drivers) JDBC."
       ],
       "c": 1,
@@ -446,7 +445,7 @@
       "t": 2
     },
     {
-      "q": "Suponga el siguiente programa escrito en un lenguaje de programación estándar: integer x=0; while x<100 do (x=x+1; print x; x=x-1;)",
+      "q": "Suponga el siguiente programa escrito en un lenguaje de programación estándar:\ninteger x=0; while x<100 do (x=x+1; print x; x=x-1;)",
       "o": [
         "Este programa imprime los números enteros del 1 al 100.",
         "Este programa imprime los números impares del 1 al 100.",
@@ -502,7 +501,7 @@
       "o": [
         "Implica que la subclase hereda las propiedades, el comportamiento y las relaciones de la superclase, a la vez que puede añadir sus propias propiedades, relaciones y comportamiento.",
         "Describe un conjunto de enlaces, que definen las interconexiones semánticas entre las instancias de las clases que participan en la relación.",
-        "Asume una subordinación conceptual del tipo “todo/parte”, o bien “tiene un”.",
+        "Asume una subordinación conceptual del tipo \"todo/parte\", o bien \"tiene un\".",
         "Se representa mediante una línea discontinua que une la superclase y subclase con un rectángulo al lado de la superclase."
       ],
       "c": 0,
@@ -524,7 +523,7 @@
       "t": 4
     },
     {
-      "q": "Señale la respuesta INCORRECTA. El patrón de diseño “Composite”:",
+      "q": "Señale la respuesta INCORRECTA. El patrón de diseño \"Composite\":",
       "o": [
         "Es un patrón de diseño estructural que permite componer objetos en estructuras de árbol.",
         "Sirve para construir objetos complejos a partir de otros más simples y similares entre sí.",
@@ -867,7 +866,7 @@
         "El sniffing es la generación de tráfico utilizando un origen falseado.",
         "El spoofing es la captura del tráfico que circula por una red.",
         "Denegacion de servicio distribuida (DDoS) es un ataque a varios objetivos desde un solo punto, con la finalidad de degradar total o parcialmente los servicios prestados por esos recursos a sus usuarios legítimos.",
-        "El barrido (“escaneo”) de puertos es un ataque que trata de obtener información básica acerca de qué servicios se ofrecen en un determinado sistema, así como otros detalles técnicos del mismo."
+        "El barrido (\"escaneo\") de puertos es un ataque que trata de obtener información básica acerca de qué servicios se ofrecen en un determinado sistema, así como otros detalles técnicos del mismo."
       ],
       "c": 3,
       "e": "Pregunta oficial #69 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «El barrido (“escaneo”) de puertos es un ataque que trata de obtener información básica acerca de qué servicios».",
@@ -1012,9 +1011,9 @@
         "WQHD - 2560 x 1440 píxeles.",
         "HD - 1920 × 1080 píxeles."
       ],
+      "reserva": true,
       "c": 2,
       "e": "Pregunta de reserva #1 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «WQHD - 2560 x 1440 píxeles.».",
-      "reserva": true,
       "b": "II",
       "t": 2
     },
@@ -1026,11 +1025,11 @@
         "TA (Twisted Alignment).",
         "PSI (Plane Switching Input)."
       ],
+      "reserva": true,
       "c": 0,
       "e": "Pregunta de reserva #2 (TAI LI 2024 modelo A). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.",
       "b": "IV",
-      "t": 9,
-      "reserva": true
+      "t": 9
     },
     {
       "q": "El protocolo de IEEE para Rapid Spanning Tree Protocol es:",
@@ -1040,11 +1039,11 @@
         "802.1D.",
         "802.1aq."
       ],
+      "reserva": true,
       "c": 0,
       "e": "Pregunta de reserva #3 (TAI LI 2024 modelo A). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.",
       "b": "IV",
-      "t": 10,
-      "reserva": true
+      "t": 10
     },
     {
       "q": "En CSS3, ¿cuál de las siguientes unidades de medida NO es relativa?",
@@ -1054,11 +1053,25 @@
         "ex",
         "ch"
       ],
+      "reserva": true,
       "c": 0,
       "e": "Pregunta de reserva #4 (TAI LI 2024 modelo A). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
-      "t": 7,
-      "reserva": true
+      "t": 7
+    },
+    {
+      "q": "Señale la respuesta correcta:",
+      "o": [
+        "Xcode es un IDE que contiene herramientas destinadas exclusivamente al desarrollo software para iOS.",
+        "Xcode Cloud no existe.",
+        "SwiftUI es un framework que facilita la creación de aplicaciones para cualquier dispositivo Apple.",
+        "iOS SDK permite el desarrollo de aplicaciones para macOS, iOS, watchOS y tvOS."
+      ],
+      "reserva": true,
+      "c": 2,
+      "e": "Respuesta según la plantilla definitiva del INAP: c) SwiftUI es un framework que facilita la creación de aplicaciones para cualquier dispositivo Apple.",
+      "b": "III",
+      "t": 2
     }
   ]
 }

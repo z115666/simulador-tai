@@ -271,11 +271,11 @@
         "netsh advfirewall firewall add rule name= \"Inventariado\" dir=in action=allow protocol=TCP localport=4433",
         "netsh advfirewall firewall new rule name= \"Inventariado\" dir=in action=allow protocol=TCP localport=4433"
       ],
+      "reserva": true,
       "c": 2,
       "e": "Pregunta de reserva #1 (TAI LI 2019 · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
       "b": "IV",
-      "t": 7,
-      "reserva": true
+      "t": 7
     },
     {
       "q": "Desde la unidad responsable de la red, le indican que por motivos de seguridad van a realizar la conexión por el puerto 422. ¿Qué comando debería utilizar en sus equipos RHEL para comprobar que la comunicación ya está abierta, si la IP destino es la 10.0.4.22 ?",
@@ -285,10 +285,10 @@
         "nc -v 422 10.0.4.22",
         "nc -v 10.0.4.22:422"
       ],
+      "reserva": true,
       "c": 1,
       "e": "Pregunta de reserva #2 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «nc -v 10.0.4.22 422».",
       "b": "IV",
-      "reserva": true,
       "t": 9
     },
     {
@@ -299,10 +299,10 @@
         "La clave privada.",
         "La clave de sesión."
       ],
+      "reserva": true,
       "c": 1,
       "e": "Pregunta de reserva #3 (TAI LI 2019 · Supuesto II). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.",
       "b": "IV",
-      "reserva": true,
       "t": 5
     },
     {
@@ -313,11 +313,11 @@
         "Al menos 4 discos duros.",
         "Es indiferente."
       ],
+      "reserva": true,
       "c": 2,
       "e": "Pregunta de reserva #4 (TAI LI 2019 · Supuesto II). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.",
       "b": "IV",
-      "t": 2,
-      "reserva": true
+      "t": 2
     },
     {
       "q": "Muchas de las comunicaciones se van a realizar mediante conexiones ssh y tiene que solicitar las reglas de firewall al equipo de comunicaciones. ¿Cuál es el puerto que debe solicitar?",
@@ -327,11 +327,11 @@
         "69",
         "22"
       ],
+      "reserva": true,
       "c": 3,
       "e": "Pregunta de reserva #5 (TAI LI 2019 · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.",
       "b": "IV",
-      "t": 9,
-      "reserva": true
+      "t": 9
     }
   ]
 }

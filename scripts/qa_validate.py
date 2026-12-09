@@ -61,7 +61,7 @@ for e in cat["examenes"]:
     seen = set()
     for i, q in enumerate(e["preguntas"]):
         check_q(q, f"{e['id']}#{i}"); n_of += 1
-        k = q["q"].strip().lower()
+        k = (q["q"].strip().lower(), tuple(o.strip().lower() for o in q["o"]))
         if k in seen: err(f"{e['id']}#{i}: pregunta duplicada")
         seen.add(k)
     main = sum(1 for q in e["preguntas"] if not q.get("reserva"))

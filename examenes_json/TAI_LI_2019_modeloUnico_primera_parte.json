@@ -770,7 +770,7 @@
       "t": 1
     },
     {
-      "q": "En el contexto de la administración del almacenamiento, ¿qué es el “Thin Provisioning”?",
+      "q": "En el contexto de la administración del almacenamiento, ¿qué es el \"Thin Provisioning\"?",
       "o": [
         "Es un mecanismo de despliegue de discos en red para clientes ligeros.",
         "Es método de virtualización de almacenamiento que permite que el espacio se asigne de forma justa y puntual.",
@@ -1050,11 +1050,11 @@
         "Es un tipo de arquitectura Von Neumann.",
         "Tiene tres espacios de memoria separados, uno para datos, otro para instrucciones y otro para la memoria no volátil."
       ],
+      "reserva": true,
       "c": 1,
       "e": "Pregunta de reserva #1 (TAI LI 2019). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.",
       "b": "II",
-      "t": 1,
-      "reserva": true
+      "t": 1
     },
     {
       "q": "¿Cuál es la funcionalidad de la herramienta \"FACILITA\"?",
@@ -1064,11 +1064,11 @@
         "Una aplicación de código abierto que ofrece la Administración General del Estado para que facilitar la visualización de contenidos multimedia.",
         "Una aplicación para móviles que ofrece la Agencia Estatal de Administración Tributaria para generar y presentar la declaración de la renta."
       ],
+      "reserva": true,
       "c": 0,
       "e": "Pregunta de reserva #2 (TAI LI 2019). Clave: RGPD (UE) 2016/679 y LO 3/2018: brechas en 72 h a AEPD (art. 33), menores 14 años (art. 7 LOPDGDD), derechos ARSULIPO (plazo 1 mes) y Título X derechos digitales.",
       "b": "I",
-      "t": 7,
-      "reserva": true
+      "t": 7
     },
     {
       "q": "En JAVA podemos utilizar el interface PreparedStatement para:",
@@ -1078,11 +1078,11 @@
         "Permitir ejecutar muchas veces una sentencia SQL.",
         "Administrar el consumo de memoria que utilizan los objetos creados."
       ],
+      "reserva": true,
       "c": 2,
       "e": "Pregunta de reserva #3 (TAI LI 2019). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "III",
-      "t": 3,
-      "reserva": true
+      "t": 3
     },
     {
       "q": "Para valorar el nivel de disponibilidad y seguridad de un CPD, el estándar ANSI EIA/TIA 942 estableció:",
@@ -1092,9 +1092,9 @@
         "Tres niveles, siendo TIER I el de menor disponibilidad y TIER III el de mayor.",
         "Cuatro niveles, siendo TIER I el de menor disponibilidad y TIER IV el de mayor."
       ],
+      "reserva": true,
       "c": 3,
       "e": "Pregunta de reserva #4 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Cuatro niveles, siendo TIER I el de menor disponibilidad y TIER IV el de mayor.».",
-      "reserva": true,
       "b": "IV",
       "t": 5
     },
@@ -1106,11 +1106,11 @@
         "Es débilmente tipado.",
         "Está basado en prototipos."
       ],
+      "reserva": true,
       "c": 1,
       "e": "Pregunta de reserva #5 (TAI LI 2019). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
-      "t": 7,
-      "reserva": true
+      "t": 7
     }
   ]
 }

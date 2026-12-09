@@ -102,31 +102,61 @@ Funciones del administrador de sistemas y software de base; administración de L
 - ipconfig /flushdns vacía la caché de resolución DNS; arp -d la caché de direcciones físicas.
 - net localgroup Administradores lista los miembros del grupo local de administradores.
 
-### Preguntas oficiales reales INAP 2019-2025 (8 preguntas)
-1. **[2025]** Una tarea en el Crontab de Linux con la especificación de tiempo 0 5 8 11 * se ejecutará:
+### Preguntas oficiales reales INAP 2019-2025 (18 preguntas)
+1. **[2025]** En Linux, para ver en tiempo real el contenido de un fichero de registro a medida que crece, se puede usar el comando:
+   - **Respuesta correcta:** tail -f
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) tail -f
+2. **[2025]** Una tarea en el Crontab de Linux con la especificación de tiempo 0 5 8 11 * se ejecutará:
    - **Respuesta correcta:** A las 05:00 del día 8 de noviembre.
    - **Clave:** Pregunta oficial #61 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «A las 05:00 del día 8 de noviembre.» (repasar Tema IV.1 en el Manual).
-2. **[2025]** Al administrar la seguridad de usuarios en Windows Server, ¿qué objeto de Directorio Activo (AD) permite aplicar políticas de contraseña diferentes a usuarios o grupos específicos dentro de un mismo dominio?
+3. **[2025]** Al administrar la seguridad de usuarios en Windows Server, ¿qué objeto de Directorio Activo (AD) permite aplicar políticas de contraseña diferentes a usuarios o grupos específicos dentro de un mismo dominio?
    - **Respuesta correcta:** Password Settings Object (PSO).
    - **Clave:** Pregunta oficial #66 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Password Settings Object (PSO).».
-3. **[2024]** El comando sfc /scannow:
+4. **[2024]** El comando sfc /scannow:
    - **Respuesta correcta:** Examina todos los archivos de sistema protegidos y reemplaza los archivos dañados con una copia en caché.
    - **Clave:** Pregunta oficial #56 (TAI LI 2024 modelo A). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.
-4. **[2019]** En una distribución Linux, ¿qué directorio contiene, entre otros, los ficheros de configuración tanto a nivel de componentes del sistema operativo en sí, como de los programas y aplicaciones instaladas a posteriori?
+5. **[2019]** En una distribución Linux, ¿qué directorio contiene, entre otros, los ficheros de configuración tanto a nivel de componentes del sistema operativo en sí, como de los programas y aplicaciones instaladas a posteriori?
    - **Respuesta correcta:** /etc
    - **Clave:** Pregunta oficial #31 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «/etc».
-5. **[2019]** En los sistemas Linux, si se ejecuta el comando chmod 640 para modificar los permisos de un archivo, ¿qué permisos estoy asignando?
+6. **[2019]** En los sistemas Linux, si se ejecuta el comando chmod 640 para modificar los permisos de un archivo, ¿qué permisos estoy asignando?
    - **Respuesta correcta:** Acceso de lectura y escritura al propietario, acceso de lectura al grupo, y ningún acceso al resto de usuarios.
    - **Clave:** Pregunta oficial #32 (TAI LI 2019). Clave: SO: Round Robin usa quantum; deadlock exige 4 condiciones de Coffman; Linux permisos r=4, w=2, x=1; Android usa kernel Linux.
-6. **[2019]** En Linux, ¿cuál de las siguientes opciones utilizaría para conocer qué puertos tiene abiertos un servidor?
+7. **[2019]** En Linux, ¿cuál de las siguientes opciones utilizaría para conocer qué puertos tiene abiertos un servidor?
    - **Respuesta correcta:** nmap
    - **Clave:** Pregunta oficial #58 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «nmap».
-7. **[2019]** En sistemas Debian, ¿cuál de los siguientes comandos permitiría descargar la información de los paquetes desde todas las fuentes configuradas?
+8. **[2019]** En sistemas Debian, ¿cuál de los siguientes comandos permitiría descargar la información de los paquetes desde todas las fuentes configuradas?
    - **Respuesta correcta:** apt update
    - **Clave:** Pregunta oficial #59 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «apt update».
-8. **[2019]** ¿Qué comando se debe ejecutar para mostrar un listado de los servicios en ejecución en un ordenador con sistema operativo Windows 10?
+9. **[2019]** ¿Qué comando se debe ejecutar para mostrar un listado de los servicios en ejecución en un ordenador con sistema operativo Windows 10?
    - **Respuesta correcta:** Net start
    - **Clave:** Pregunta oficial #64 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Net start».
+10. **[2018]** En Linux, ¿cuál de los siguientes comandos se debe utilizar para listar los ficheros contenidos en el archivo "fichero.tar"?
+   - **Respuesta correcta:** tar tvf fichero.tar
+   - **Clave:** tar -t lista el contenido; -x extrae y -c crea. v es modo detallado y f indica el fichero.
+11. **[2018]** En Debian GNU/Linux, ¿cómo se puede obtener la versión de Linux instalada?
+   - **Respuesta correcta:** lsb_release -a
+   - **Clave:** lsb_release -a muestra toda la información de la distribución (también cat /etc/os-release).
+12. **[2018]** En relación al framework PowerShell Core de administración y configuración de sistemas Windows, indique la afirmación correcta:
+   - **Respuesta correcta:** Es un proyecto open source y se encuentra disponible para Linux y macOS.
+   - **Clave:** PowerShell Core (PowerShell 7) es de código abierto y multiplataforma (Windows, Linux y macOS), y trabaja con objetos, no con texto.
+13. **[2018]** Desde línea de comandos, en Windows 10, con los privilegios adecuados, ¿cómo podemos cambiar la contraseña de un usuario llamado pepe?
+   - **Respuesta correcta:** net user pepe *
+   - **Clave:** net user pepe * pide la nueva contraseña de forma interactiva sin mostrarla.
+14. **[2019]** En los sistemas Linux, el comando pwd permite:
+   - **Respuesta correcta:** Mostrar el nombre del directorio de trabajo actual.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Mostrar el nombre del directorio de trabajo actual.
+15. **[2018]** En el lenguaje de script Powershell, indique qué comando (cmdlet) utilizaría si quisiera crear un alias de otro cmdlet:
+   - **Respuesta correcta:** set-alias
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) set-alias
+16. **[2018]** Indique cuál de las siguientes herramientas se utilizaría en caso de querer garantizar la confidencialidad de la información:
+   - **Respuesta correcta:** Cifrado.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Cifrado.
+17. **[2018]** En sistemas Linux, ¿qué comando muestra en pantalla por cada archivo el nombre de archivo, propietario y grupo, entre otra información?
+   - **Respuesta correcta:** getfacl
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) getfacl
+18. **[2018]** Indique cuál de los siguientes términos se corresponde con un servicio que permite a los administradores de tecnologías de la información implementar las actualizaciones de productos de Microsoft más recientes:
+   - **Respuesta correcta:** WSUS
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) WSUS
 
 ## Tema IV.2: Administración de bases de datos; sistemas de almacenamiento y su virtualización; copias de seguridad y recuperación; virtualización de sistemas y puestos
 
@@ -221,7 +251,7 @@ Funciones del administrador de bases de datos (DBA): instalación, arquitectura 
 - Los contenedores comparten el núcleo del anfitrión; las máquinas virtuales tienen su propio sistema operativo.
 - Puerto por defecto de SQL Server: 1433; MySQL: 3306; PostgreSQL: 5432; Oracle: 1521.
 
-### Preguntas oficiales reales INAP 2019-2025 (15 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (29 preguntas)
 1. **[2025]** En el ámbito de la virtualización de sistemas, un hipervisor de tipo 1 se caracteriza por:
    - **Respuesta correcta:** Ejecutarse directamente sobre el hardware físico sin necesidad de un sistema operativo anfitrión.
    - **Clave:** Pregunta oficial #62 (TAI LI 2025 modelo A). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
@@ -261,12 +291,54 @@ Funciones del administrador de bases de datos (DBA): instalación, arquitectura 
 13. **[2023]** Una copia de seguridad (backup) diferencial:
    - **Respuesta correcta:** Partiendo de una copia de backup completa, realiza una copia de todos los datos modificados desde que se hizo ese backup completo.
    - **Clave:** Pregunta oficial #64 (TAI LI 2023 (OEP 2020-2022)). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
-14. **[2019]** En el contexto de la administración del almacenamiento, ¿qué es el “Thin Provisioning”?
+14. **[2019]** En el contexto de la administración del almacenamiento, ¿qué es el "Thin Provisioning"?
    - **Respuesta correcta:** Es método de virtualización de almacenamiento que permite que el espacio se asigne de forma justa y puntual.
    - **Clave:** Pregunta oficial #60 (TAI LI 2019). Clave: respuesta oficial verificada «Es método de virtualización de almacenamiento que permite que el espacio se asigne de forma justa y puntual.» (repasar Tema IV.2 en el Manual).
 15. **[2019]** En relación a los sistemas RAID, indique qué configuración permite acceso independiente con paridad distribuida:
    - **Respuesta correcta:** RAID 5
    - **Clave:** Pregunta oficial #61 (TAI LI 2019). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
+16. **[2018]** En relación al gestor de base de datos ORACLE, señale la correcta:
+   - **Respuesta correcta:** Un tablespace es una unidad lógica de almacenamiento.
+   - **Clave:** En Oracle un tablespace es una unidad lógica de almacenamiento formada por uno o varios datafiles; cada datafile pertenece a un único tablespace. La unidad mínima es el bloque.
+17. **[2018]** En PostgreSQL 9.2, una vez conectado al terminal interactivo de PostgreSQL mediante el comando psql, ¿qué opción se puede ejecutar para obtener las bases de datos disponibles?
+   - **Respuesta correcta:** \list
+   - **Clave:** En psql, \list (o \l) lista las bases de datos. SHOW DATABASES es de MySQL.
+18. **[2018]** De entre las siguientes, señale cuál es una ventaja de las instantáneas de Base de Datos (snapshot) en SQLSERVER:
+   - **Respuesta correcta:** Permiten crear instantáneas de un momento temporal determinado permitiendo, entre otros, la generación de informes a partir de los datos contenidos en las mismas.
+   - **Clave:** Una instantánea de base de datos de SQL Server es una vista estática y de solo lectura de la base de datos en un momento dado, útil, por ejemplo, para informes.
+19. **[2018]** De las siguientes, ¿cuál es una solución de virtualización?
+   - **Respuesta correcta:** PowerVM
+   - **Clave:** PowerVM es la solución de virtualización de IBM para servidores Power. Roundcube es webmail y Mattermost, mensajería.
+20. **[2018]** Señale la respuesta INCORRECTA con respecto a los sistemas RAID:
+   - **Respuesta correcta:** RAID 0 es tolerante a fallos.
+   - **Clave:** RAID 0 reparte datos sin redundancia: no tolera fallos.
+21. **[2018]** En relación a la virtualización de escritorio, ¿qué opción NO es correcta?:
+   - **Respuesta correcta:** VDI en modo no persistente cada usuario tiene su propia imagen de escritorio, que mantiene su configuración una vez cerrada la sesión.
+   - **Clave:** En VDI no persistente el escritorio se descarta al cerrar la sesión; conservar la configuración es propio del modo persistente.
+22. **[2022]** Señale la opción FALSA respecto a la virtualización del escritorio:
+   - **Respuesta correcta:** Ofrece a los usuarios acceso remoto a escritorios completos, por lo que requiere acceder desde de un hardware potente para poder ejecutarlo.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Ofrece a los usuarios acceso remoto a escritorios completos, por lo que requiere acceder desde de un hardware potente para poder ejecutarlo.
+23. **[2022]** Una copia de seguridad (backup) diferencial:
+   - **Respuesta correcta:** Partiendo de una copia de backup completa, realiza una copia de todos los datos modificados desde que se hizo ese backup completo.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Partiendo de una copia de backup completa, realiza una copia de todos los datos modificados desde que se hizo ese backup completo.
+24. **[2019]** En Linux, ¿cuál de las siguientes opciones utilizaría para conocer qué puertos tiene abiertos un servidor?
+   - **Respuesta correcta:** nmap
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) nmap
+25. **[2019]** ¿Cuál de los siguientes NO es un tipo de backup?
+   - **Respuesta correcta:** Compartimental
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Compartimental
+26. **[2019]** En relación a los sistemas RAID, indique qué configuración permite acceso independiente con paridad distribuida:
+   - **Respuesta correcta:** RAID 5
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) RAID 5
+27. **[2018]** Conforme a la Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, las personas físicas que no estén obligadas a relacionarse a través de medios electrónicos con las Administraciones Públicas:
+   - **Respuesta correcta:** Podrán elegir en todo momento si se comunican con las Administraciones Públicas para el ejercicio de sus derechos y obligaciones a través de medios electrónicos o no, y modificar el medio elegido en cualquier momento del procedimiento.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Podrán elegir en todo momento si se comunican con las Administraciones Públicas para el ejercicio de sus derechos y obligaciones a través de medios electrónicos o no, y modificar el medio elegido en cualquier momento del procedimiento.
+28. **[2018]** En el contexto de la virtualización de sistemas, indique cuál de los siguientes hipervisores se comportaría como un programa más ejecutándose sobre el sistema operativo instalado sobre la máquina real:
+   - **Respuesta correcta:** Hipervisor tipo 2.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Hipervisor tipo 2.
+29. **[2018]** Seleccione, de entre los siguientes niveles de array de discos RAID, aquel que emplee códigos Hamming para la corrección de errores en disco:
+   - **Respuesta correcta:** RAID 2
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) RAID 2
 
 ## Tema IV.3: Administración de servidores de correo electrónico y sus protocolos; contenedores y microservicios; cloud computing
 
@@ -385,7 +457,7 @@ El NIST (SP 800-145) define la computación en la nube como un modelo que permit
 - Elasticidad rápida y servicio medido son características esenciales del NIST.
 - Nube comunitaria: compartida por organizaciones con intereses comunes.
 
-### Preguntas oficiales reales INAP 2019-2025 (11 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (26 preguntas)
 1. **[2025]** ¿Qué comando de Docker permite crear e iniciar un nuevo contenedor, descargando la imagen si es necesario, y ejecutar en el contenedor un comando especificado?
    - **Respuesta correcta:** docker run
    - **Clave:** Pregunta oficial #64 (TAI LI 2025 modelo A). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
@@ -419,6 +491,51 @@ El NIST (SP 800-145) define la computación en la nube como un modelo que permit
 11. **[2019]** En las arquitecturas de microservicios las funcionalidades se implementan mediante la composición de distintos microservicios. Existen dos estrategias para gestionar esta composición, que son:
    - **Respuesta correcta:** Coreografía y orquestación.
    - **Clave:** Pregunta oficial #63 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Coreografía y orquestación.».
+12. **[2018]** ¿Cuál es el puerto por defecto usado por IMAP sobre TLS?
+   - **Respuesta correcta:** 993
+   - **Clave:** IMAP sobre TLS implícito (IMAPS) usa el puerto 993; POP3S usa el 995.
+13. **[2018]** ¿Cuál de las siguientes opciones sobre el protocolo Exchange ActiveSync es FALSA?
+   - **Respuesta correcta:** Consigue un mayor rendimiento gracias al empleo de JSON para la reducción del peso de los mensajes.
+   - **Clave:** Exchange ActiveSync se basa en HTTP y en XML codificado en binario (WBXML), no en JSON.
+14. **[2018]** En el protocolo de correo electrónico POP3, el comando que permite obtener información acerca del número de mensajes del servidor y lo que ocupan en total en bytes es:
+   - **Respuesta correcta:** STAT
+   - **Clave:** STAT devuelve el número de mensajes y el tamaño total; RETR recupera un mensaje.
+15. **[2025]** ¿Qué comando de Docker permite crear e iniciar un nuevo contenedor, descargando la imagen si es necesario, y ejecutar en el contenedor un comando especificado?
+   - **Respuesta correcta:** docker run
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) docker run
+16. **[2025]** ¿Qué registro DNS permite a los propietarios de dominios firmar automáticamente los correos electrónicos de su dominio?
+   - **Respuesta correcta:** DKIM.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) DKIM.
+17. **[2024]** Indique cuál de los siguientes NO es un protocolo de acceso al correo electrónico:
+   - **Respuesta correcta:** SNTP.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) SNTP.
+18. **[2024]** Indique cuál NO es uno de los beneficios de la arquitectura de microservicios:
+   - **Respuesta correcta:** El enfoque de diseño único, sin posibilidad de elegir la tecnología.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) El enfoque de diseño único, sin posibilidad de elegir la tecnología.
+19. **[2022]** Señale la respuesta correcta acerca del concepto de Kubernetes:
+   - **Respuesta correcta:** No provee ni adopta un sistema exhaustivo de mantenimiento, administración o corrección automática de errores.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) No provee ni adopta un sistema exhaustivo de mantenimiento, administración o corrección automática de errores.
+20. **[2022]** ¿Cuál de los siguientes NO es un protocolo de correo electrónico?
+   - **Respuesta correcta:** Outlook
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Outlook
+21. **[2022]** En Linux, ¿qué es LXC?
+   - **Respuesta correcta:** Es una tecnología de virtualización en el nivel de sistema operativo para Linux.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Es una tecnología de virtualización en el nivel de sistema operativo para Linux.
+22. **[2019]** El protocolo SMTP es acrónimo de:
+   - **Respuesta correcta:** Simple Mail Transfer Protocol.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Simple Mail Transfer Protocol.
+23. **[2019]** Indique cuál de los siguientes es un protocolo orientado a la gestión de los dispositivos de una red:
+   - **Respuesta correcta:** SNMP
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) SNMP
+24. **[2018]** ¿A qué se corresponden las siglas del protocolo IMAP?
+   - **Respuesta correcta:** Internet Message Access Protocol.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Internet Message Access Protocol.
+25. **[2018]** Seleccione entre los protocolos siguientes aquel que se emplea en el envío de correos electrónicos entre servidores de correo:
+   - **Respuesta correcta:** SMTP
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) SMTP
+26. **[2018]** ¿Desde línea de comandos, en Windows 10, con los privilegios adecuados, cómo podemos cambiar la contraseña de un usuario llamado "pepe"?
+   - **Respuesta correcta:** net user pepe *
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) net user pepe *
 
 ## Tema IV.4: Administración de redes de área local; gestión de usuarios y de dispositivos; monitorización y control de tráfico
 
@@ -506,7 +623,7 @@ Tareas de administración de una LAN; configuración de conmutadores (VLAN, tron
 - Incidente ≠ problema: el problema es la causa de los incidentes.
 - Jamf es la solución de gestión de dispositivos exclusiva para Apple.
 
-### Preguntas oficiales reales INAP 2019-2025 (7 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (10 preguntas)
 1. **[2025]** Señale cuál de las siguientes es una plataforma integrada para monitorización y seguridad entre cuyos servicios está la monitorización del rendimiento de aplicaciones:
    - **Respuesta correcta:** Datadog.
    - **Clave:** Pregunta oficial #58 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Datadog.».
@@ -528,6 +645,15 @@ Tareas de administración de una LAN; configuración de conmutadores (VLAN, tron
 7. **[2019]** ¿Qué modalidad de gestión de dispositivos móviles se basa en permitir al usuario usar su propio dispositivo personal para tareas profesionales o educativas?
    - **Respuesta correcta:** BYOD
    - **Clave:** Pregunta oficial #76 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «BYOD».
+8. **[2018]** Señale la respuesta que refleja, de forma ordenada, la estructura jerárquica del Directorio Activo de Microsoft.
+   - **Respuesta correcta:** Bosque, árbol, dominio, unidad organizativa.
+   - **Clave:** Jerarquía de Active Directory: bosque, árbol, dominio y unidad organizativa.
+9. **[2018]** Dentro del protocolo SNMP v3, ¿cómo se denomina a los mensajes no solicitados por el administrador SNMP que remiten los agentes cuando ocurre algún evento inesperado?
+   - **Respuesta correcta:** Trap
+   - **Clave:** Los traps son notificaciones no solicitadas que envía el agente al gestor ante un evento.
+10. **[2019]** En el contexto de la gestión de dispositivos móviles, qué significan las siglas BYOD:
+   - **Respuesta correcta:** Bring Your Own Device.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Bring Your Own Device.
 
 ## Tema IV.5: Seguridad de los sistemas de información: seguridad física y lógica, amenazas, criptografía y firma digital, infraestructura del CPD, gestión de incidencias y control remoto
 
@@ -642,7 +768,7 @@ Conceptos y dimensiones de la seguridad, análisis y gestión de riesgos (MAGERI
 - LUCIA es la herramienta de gestión (ticketing) de ciberincidentes del CCN; PILAR, de análisis de riesgos.
 - MAGERIT es una metodología de análisis de riesgos; PRINCE2 no lo es.
 
-### Preguntas oficiales reales INAP 2019-2025 (20 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (49 preguntas)
 1. **[2025]** De acuerdo con el CCN-CERT, ¿cuál de los siguientes NO se considera un mecanismo de Autenticación Multi-Factor (MFA)?
    - **Respuesta correcta:** Escáner de Iris + Huella dactilar.
    - **Clave:** Pregunta oficial #55 (TAI LI 2025 modelo A). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
@@ -674,7 +800,7 @@ Conceptos y dimensiones de la seguridad, análisis y gestión de riesgos (MAGERI
    - **Respuesta correcta:** Es apropiado para firmar ficheros grandes, especialmente si la firma contiene el documento original.
    - **Clave:** Pregunta oficial #68 (TAI LI 2024 modelo A). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
 11. **[2024]** Indique la respuesta correcta sobre tipos de ataque a un sistema de información:
-   - **Respuesta correcta:** El barrido (“escaneo”) de puertos es un ataque que trata de obtener información básica acerca de qué servicios se ofrecen en un determinado sistema, así como otros detalles técnicos del mismo.
+   - **Respuesta correcta:** El barrido ("escaneo") de puertos es un ataque que trata de obtener información básica acerca de qué servicios se ofrecen en un determinado sistema, así como otros detalles técnicos del mismo.
    - **Clave:** Pregunta oficial #69 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «El barrido (“escaneo”) de puertos es un ataque que trata de obtener información básica acerca de qué servicios».
 12. **[2024]** ¿Cuál de los siguientes ataques consiste en suplantar a una entidad legítima por medio de llamadas telefónicas?
    - **Respuesta correcta:** Vishing.
@@ -703,6 +829,93 @@ Conceptos y dimensiones de la seguridad, análisis y gestión de riesgos (MAGERI
 20. **[2019]** Para valorar el nivel de disponibilidad y seguridad de un CPD, el estándar ANSI EIA/TIA 942 estableció:
    - **Respuesta correcta:** Cuatro niveles, siendo TIER I el de menor disponibilidad y TIER IV el de mayor.
    - **Clave:** Pregunta de reserva #4 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Cuatro niveles, siendo TIER I el de menor disponibilidad y TIER IV el de mayor.».
+21. **[2018]** Seleccione la respuesta adecuada respecto al uso de Bitlocker en Windows:
+   - **Respuesta correcta:** Característica de protección de la información que ayuda a mitigar el acceso no autorizado a datos mejorando las protecciones de archivo y de sistema.
+   - **Clave:** BitLocker es la característica de Windows que cifra volúmenes para impedir el acceso no autorizado a los datos.
+22. **[2018]** La herramienta del CCN-CERT dedicada al análisis automatizado de ficheros que puedan tener un comportamiento malicioso se llama:
+   - **Respuesta correcta:** MARTA
+   - **Clave:** MARTA es la plataforma del CCN-CERT de análisis automatizado de ficheros sospechosos (sandbox).
+23. **[2018]** ¿Cómo se llama la causa potencial de un incidente que puede causar daños a un sistema de información o a una organización?
+   - **Respuesta correcta:** Amenaza
+   - **Clave:** La amenaza es la causa potencial de un incidente; la vulnerabilidad es la debilidad que la amenaza puede explotar.
+24. **[2025]** De acuerdo con el artículo 3 del Real Decreto 1112/2018, de 7 de septiembre, sobre accesibilidad de los sitios web y aplicaciones para dispositivos móviles del sector público, indique la opción correcta acerca del contenido accesible de sitios web y apps móviles:
+   - **Respuesta correcta:** Incluye la información textual y no textual, documentos y formularios descargables, contenidos multimedia pregrabados, interacción bidireccional y la cumplimentación de procesos de identificación, autenticación, firma y pago.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Incluye la información textual y no textual, documentos y formularios descargables, contenidos multimedia pregrabados, interacción bidireccional y la cumplimentación de procesos de identificación, autenticación, firma y pago.
+25. **[2025]** De acuerdo con el CCN-CERT, ¿cuál de los siguientes NO se considera un mecanismo de Autenticación Multi-Factor (MFA)?
+   - **Respuesta correcta:** Escáner de Iris + Huella dactilar.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Escáner de Iris + Huella dactilar.
+26. **[2025]** Según el modelo de referencia para redes locales de la IEEE, la capa de enlace de datos se divide en dos subcapas. ¿Cuál de ellas se encarga de la sincronización de tramas, control de flujo y la detección de errores de transmisión independientemente del medio físico?
+   - **Respuesta correcta:** Subcapa de Control de Enlace Lógico (LLC).
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Subcapa de Control de Enlace Lógico (LLC).
+27. **[2025]** De acuerdo con las recomendaciones del CCN-CERT, un requisito para una contraseña robusta es:
+   - **Respuesta correcta:** Usar frases cortas sin sentido.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Usar frases cortas sin sentido.
+28. **[2025]** Según el estándar ANSI/TIA 942-B, la zona de un Centro de Procesamiento de Datos donde se ubican elementos finales, como un servidor o un mainframe, se denomina:
+   - **Respuesta correcta:** EDA (Equipment Distribution Area).
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) EDA (Equipment Distribution Area).
+29. **[2025]** De acuerdo con el CCN-CERT, solo se autorizan los métodos de Key Exchange que proporcionen una fortaleza de seguridad de, al menos:
+   - **Respuesta correcta:** 112 bits.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) 112 bits.
+30. **[2024]** ¿Qué término hace referencia a la realización de un análisis estático del código fuente de una aplicación para identificar vulnerabilidades de seguridad antes de que se implemente en un entorno de producción real?
+   - **Respuesta correcta:** SAST.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) SAST.
+31. **[2024]** ¿Cuál de los siguientes ataques consiste en suplantar a una entidad legítima por medio de llamadas telefónicas?
+   - **Respuesta correcta:** Vishing.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Vishing.
+32. **[2024]** Indique la respuesta correcta sobre el formato de firma digital CAdES:
+   - **Respuesta correcta:** Es apropiado para firmar ficheros grandes, especialmente si la firma contiene el documento original porque optimiza el espacio de la información.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Es apropiado para firmar ficheros grandes, especialmente si la firma contiene el documento original porque optimiza el espacio de la información.
+33. **[2024]** Indique la respuesta correcta sobre el instrumento para medir la eficiencia de los CPD, conocido como variable PUE (Power Usage Effectiveness):
+   - **Respuesta correcta:** Sirve para comparar el total de energía consumida por el CPD con la cantidad de energía que realmente consume el equipamiento de TI (tecnologías de la información).
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Sirve para comparar el total de energía consumida por el CPD con la cantidad de energía que realmente consume el equipamiento de TI (tecnologías de la información).
+34. **[2024]** Indique la respuesta correcta sobre el significado del conjunto de códigos de respuesta 3xx del protocolo HTTP:
+   - **Respuesta correcta:** Redirecciones: el cliente tiene que tomar una acción adicional para completar la petición.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Redirecciones: el cliente tiene que tomar una acción adicional para completar la petición.
+35. **[2024]** La herramienta del CCN que proporciona visibilidad y control sobre la red es:
+   - **Respuesta correcta:** EMMA.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) EMMA.
+36. **[2024]** La norma IEEE 802.11 se refiere a:
+   - **Respuesta correcta:** Redes inalámbricas.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Redes inalámbricas.
+37. **[2024]** La regla 3-2-1 de las copias de seguridad consiste en:
+   - **Respuesta correcta:** Conservar 3 copias de los datos, en 2 medios diferentes con 1 copia almacenada en un lugar externo a la organización.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Conservar 3 copias de los datos, en 2 medios diferentes con 1 copia almacenada en un lugar externo a la organización.
+38. **[2024]** Referente a la Infraestructura Convergente (CI), señale la respuesta correcta:
+   - **Respuesta correcta:** Es una solución definida por hardware que combina cómputo, redes, almacenamiento, administración de sistemas y software en un paquete preconfigurado que funciona como un sistema singular.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Es una solución definida por hardware que combina cómputo, redes, almacenamiento, administración de sistemas y software en un paquete preconfigurado que funciona como un sistema singular.
+39. **[2022]** Señale qué afirmación es correcta con respecto a las soluciones de Ciberseguridad proporcionadas por el Centro Criptológico Nacional (CCN):
+   - **Respuesta correcta:** ELENA, Simulador de Técnicas de Cibervigilancia.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) ELENA, Simulador de Técnicas de Cibervigilancia.
+40. **[2022]** Dentro de la topología de las redes de área local, aquella que se caracteriza por existir un enlace punto a punto directo entre los Equipos Terminal de Datos (DTE) vecinos que operan en un solo sentido, se denomina:
+   - **Respuesta correcta:** Topología de anillo.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Topología de anillo.
+41. **[2022]** Señale la respuesta INCORRECTA con respecto al ataque KRACK:
+   - **Respuesta correcta:** Distinta clave de cifrado es utilizada con valores NONCE que ya han sido utilizados en pasado.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Distinta clave de cifrado es utilizada con valores NONCE que ya han sido utilizados en pasado.
+42. **[2022]** ¿Cuál de las siguientes herramientas se utiliza para la detección y prevención de intrusiones (HIDS)?
+   - **Respuesta correcta:** OSSEC
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) OSSEC
+43. **[2019]** ¿Cuál de los siguientes protocolos está asociado al descubrimiento de servicios web?
+   - **Respuesta correcta:** UDDI (Universal Description Discovery and Integration).
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) UDDI (Universal Description Discovery and Integration).
+44. **[2019]** En relación a los riesgos de seguridad en aplicaciones, según OWASP, ¿qué tipo de fallo ocurre cuando datos no confiables son enviados a un intérprete como parte de un comando o consulta?
+   - **Respuesta correcta:** Inyección.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Inyección.
+45. **[2019]** ¿Qué tipo de ataque lleva a cabo el virus Ryuk?
+   - **Respuesta correcta:** Ransomware
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Ransomware
+46. **[2019]** ¿Cuál de los siguientes algoritmos de cifrado es de clave pública?
+   - **Respuesta correcta:** RSA
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) RSA
+47. **[2019]** ¿Cuál de las siguientes herramientas del CCN-CERT se utiliza para la detección de amenazas complejas en el puesto del usuario?
+   - **Respuesta correcta:** CLAUDIA
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) CLAUDIA
+48. **[2018]** ¿Cuál de los siguientes es un algoritmo de cifrado asimétrico?
+   - **Respuesta correcta:** ElGamal
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) ElGamal
+49. **[2018]** Según estándar ANSI/TIA 942, ¿a qué TIER debe corresponderse un CPD para cumplir con un grado de disponibilidad del 99,741%?
+   - **Respuesta correcta:** TIER 2
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) TIER 2
 
 ## Tema IV.6: Comunicaciones: medios de transmisión, modos de comunicación, equipos terminales y de interconexión, redes de conmutación y de difusión, comunicaciones móviles e inalámbricas
 
@@ -820,13 +1033,13 @@ Elementos de un sistema de comunicación, conceptos de señal (ancho de banda, v
 - Baudios = símbolos por segundo; no siempre coinciden con bit/s.
 - SOHO = Small Office / Home Office.
 
-### Preguntas oficiales reales INAP 2019-2025 (12 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (23 preguntas)
 1. **[2025]** En el contexto de las redes de comunicaciones, ¿cuál es una característica definitoria de la conmutación de circuitos frente a la conmutación de paquetes?
    - **Respuesta correcta:** Se establece un camino físico o lógico dedicado y exclusivo entre los nodos durante la comunicación.
    - **Clave:** Pregunta oficial #72 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Se establece un camino físico o lógico dedicado y exclusivo entre los nodos durante la comunicación.».
 2. **[2025]** ¿Cuántos canales Bluetooth Low Energy (LE) utiliza el mecanismo Extended Advertising introducido en Bluetooth Core 5.0?
-   - **Respuesta correcta:** 40 canales. 2025 - TAI-L (MODELO A) Página 7 de 14
-   - **Clave:** Pregunta de reserva #5 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «40 canales. 2025 - TAI-L (MODELO A) Página 7 de 14» (repasar Tema IV.6 en el Manual).
+   - **Respuesta correcta:** 40 canales.
+   - **Clave:** Pregunta de reserva #5 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «40 canales.» (repasar Tema IV.6 en el Manual).
 3. **[2025]** ¿Qué es la tecnología VPLS?
    - **Respuesta correcta:** Es una tecnología que permite unir redes Ethernet geográficamente dispersas haciendo que compartan un mismo dominio de difusión.
    - **Clave:** Pregunta oficial #69 (TAI LI 2025 extraordinario). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
@@ -846,8 +1059,8 @@ Elementos de un sistema de comunicación, conceptos de señal (ancho de banda, v
    - **Respuesta correcta:** ITU
    - **Clave:** Pregunta oficial #75 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «ITU».
 9. **[2023]** Indique cuáles son los diferentes tipos de configuración contemplados para WPS:
-   - **Respuesta correcta:** PIN, PBC, NFC, USB 2022 - TAI-L Página 7 de 14
-   - **Clave:** Pregunta de reserva #5 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «PIN, PBC, NFC, USB 2022 - TAI-L Página 7 de 14».
+   - **Respuesta correcta:** PIN, PBC, NFC, USB
+   - **Clave:** Pregunta de reserva #5 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «PIN, PBC, NFC, USB».
 10. **[2019]** Sobre redes inalámbricas, indique cuál de las siguientes afirmaciones es INCORRECTA:
    - **Respuesta correcta:** La seguridad del protocolo WEP es superior a la del protocolo WPA2.
    - **Clave:** Pregunta oficial #70 (TAI LI 2019). Clave: Medios/Wi-Fi: Cat 6A 10G a 100 m; monomodo mayor alcance (núcleo fino); Wi-Fi 6=802.11ax, Wi-Fi 7=802.11be, WPA3 (SAE), CSMA/CA.
@@ -857,6 +1070,39 @@ Elementos de un sistema de comunicación, conceptos de señal (ancho de banda, v
 12. **[2019]** ¿Qué es una red Scatternet?
    - **Respuesta correcta:** Es un grupo de Piconets.
    - **Clave:** Pregunta oficial #79 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Es un grupo de Piconets.».
+13. **[2018]** Señale la correcta en cuanto a los medios de transmisión:
+   - **Respuesta correcta:** En los medios de transmisión no guiados es necesario el uso de dispositivos que emitan o capten la señal.
+   - **Clave:** En los medios no guiados (radio, microondas, infrarrojos) hacen falta antenas o dispositivos que emitan y capten la señal; la señal no queda confinada.
+14. **[2018]** En relación con el segundo dividendo digital, ¿qué banda es la que necesitará ser liberada?
+   - **Respuesta correcta:** La banda de 700 MHz.
+   - **Clave:** El segundo dividendo digital liberó la banda de 700 MHz (694-790 MHz) de la TDT para su uso por la telefonía móvil 5G.
+15. **[2018]** ¿Cuál de los siguientes protocolos NO tiene relación directa con la telefonía IP?
+   - **Respuesta correcta:** NETCDF
+   - **Clave:** H.323, SIP y RTP son protocolos de VoIP; NetCDF es un formato de datos científicos.
+16. **[2025]** De conformidad con el artículo 17 del Real Decreto 209/2003, de 21 de febrero, por el que se regulan los registros y las notificaciones telemáticas, así como la utilización de medios telemáticos para la sustitución de la aportación de certificados por los ciudadanos, ¿cuándo podrá realizarse la presentación de solicitudes, escritos y comunicaciones en los registros telemáticos?
+   - **Respuesta correcta:** Durante las 24 horas de todos los días del año.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Durante las 24 horas de todos los días del año.
+17. **[2025]** ¿Cómo se denomina a la degradación de la señal que consiste en la pérdida de energía de la misma a medida que se propaga por el medio de transmisión?
+   - **Respuesta correcta:** Atenuación.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Atenuación.
+18. **[2025]** ¿Cuántos canales Bluetooth Low Energy (LE) utiliza el mecanismo Extended Advertising introducido en Bluetooth Core 5.0?
+   - **Respuesta correcta:** 40 canales.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) 40 canales.
+19. **[2019]** Sobre redes inalámbricas, indique cuál de las siguientes afirmaciones es INCORRECTA:
+   - **Respuesta correcta:** La seguridad del protocolo WEP es superior a la del protocolo WPA2.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) La seguridad del protocolo WEP es superior a la del protocolo WPA2.
+20. **[2019]** El estándar comercializado con el nombre de Wi-Fi 6 se corresponde con el estándar de IEEE:
+   - **Respuesta correcta:** 802.11ax
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) 802.11ax
+21. **[2018]** Indique qué longitudes de onda son las apropiadas para utilizar con fibra monomodo:
+   - **Respuesta correcta:** 1310 y 1550 nm.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) 1310 y 1550 nm.
+22. **[2018]** En una transmisión se envían secuencialmente dos tramas (A:0111011 ; B:0011100). Para incorporar un mecanismo de detección de errores se va a añadir un bit de paridad impar a cada una. ¿Cuáles serían los bits de paridad impar en cada caso?
+   - **Respuesta correcta:** A:0 ; B:0
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) A:0 ; B:0
+23. **[2018]** Señale la respuesta INCORRECTA en relación con la tecnología Bluetooth:
+   - **Respuesta correcta:** Los sistemas Bluetooth operan en la banda ISM de los 5 GHz.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Los sistemas Bluetooth operan en la banda ISM de los 5 GHz.
 
 ## Tema IV.7: El modelo TCP/IP y el modelo de referencia OSI de ISO; protocolos TCP/IP
 
@@ -991,7 +1237,7 @@ Las arquitecturas de comunicaciones dividen el problema en capas: cada capa ofre
 - ARP resuelve IP → MAC; DNS resuelve nombre → IP.
 - Las consultas DNS van por UDP 53; las transferencias de zona, por TCP 53.
 
-### Preguntas oficiales reales INAP 2019-2025 (20 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (44 preguntas)
 1. **[2025]** Dentro del modelo de referencia OSI, ¿qué capa tiene como función principal la negociación de la sintaxis de transferencia y la aplicación de transformaciones de datos tales como el cifrado y la compresión?
    - **Respuesta correcta:** Capa de presentación.
    - **Clave:** Pregunta oficial #71 (TAI LI 2025 modelo A). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
@@ -1052,6 +1298,78 @@ Las arquitecturas de comunicaciones dividen el problema en capas: cada capa ofre
 20. **[2019]** En relación a TCP y UDP indique cuál de las siguientes características NO es correcta:
    - **Respuesta correcta:** UDP obliga al nivel de red a verificar que el envío es correcto.
    - **Clave:** Pregunta oficial #80 (TAI LI 2019). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+21. **[2018]** Indique el protocolo que permite conocer la dirección IP asociada a una dirección MAC:
+   - **Respuesta correcta:** RARP
+   - **Clave:** RARP obtiene la IP a partir de la MAC; ARP hace lo contrario.
+22. **[2018]** Indique cuál de las siguientes afirmaciones sobre RIPng es verdadera:
+   - **Respuesta correcta:** Es un protocolo de enrutamiento para IPv6.
+   - **Clave:** RIPng (RFC 2080) es la versión de RIP para IPv6; usa UDP, puerto 521.
+23. **[2018]** En cuanto al modelo de interconexión de sistemas abiertos OSI, escoja la opción correcta:
+   - **Respuesta correcta:** La capa de presentación se encarga del formato de los datos que se van a intercambiar entre las aplicaciones.
+   - **Clave:** La capa de presentación da formato a los datos (sintaxis, cifrado y compresión). Cada capa presta servicios a la superior.
+24. **[2018]** Señale la opción INCORRECTA con respecto al protocolo IPv4:
+   - **Respuesta correcta:** Es orientado a conexión, por lo que los paquetes son tratados de forma conjunta.
+   - **Clave:** IPv4 no está orientado a conexión: cada datagrama se encamina de forma independiente.
+25. **[2018]** De entre las siguientes opciones de direcciones IPv4, ¿cuáles son dos direcciones asignables a dos host en distintas redes?
+   - **Respuesta correcta:** 213.45.128.8 y 213.45.126.74
+   - **Clave:** 213.45.128.8 y 213.45.126.74 son de clase C y pertenecen a redes distintas. 190.11.255.255 es una difusión, 19.x pertenecen a la misma red de clase A y 246.x es de clase E.
+26. **[2025]** ¿Qué dispositivo de interconexión de redes es capaz de segmentar los dominios de colisión, pero mantiene un único dominio de difusión?
+   - **Respuesta correcta:** Un switch.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Un switch.
+27. **[2025]** Dentro del modelo de referencia OSI, ¿qué capa tiene como función principal la negociación de la sintaxis de transferencia y la aplicación de transformaciones de datos tales como el cifrado y la compresión?
+   - **Respuesta correcta:** Capa de presentación.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Capa de presentación.
+28. **[2025]** En el saludo de tres vías (Three-way handshake) de TCP, ¿qué flag o flags se activan en el segundo paso?
+   - **Respuesta correcta:** SYN y ACK.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) SYN y ACK.
+29. **[2025]** Según establece la RFC 8200, ¿cuál es el propósito del campo "Hop Limit" en la cabecera fija de IPv6?
+   - **Respuesta correcta:** Indicar el número máximo de saltos que un paquete puede dar antes de ser descartado.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Indicar el número máximo de saltos que un paquete puede dar antes de ser descartado.
+30. **[2024]** ¿Qué mecanismo de solución a bucles de enrutamiento consiste en implementar un temporizador para que la distancia al destino deje de ser infinita y, en caso de que expirado el temporizador la distancia siga siendo infinita, eliminar la ruta de la tabla de enrutamiento?
+   - **Respuesta correcta:** Hold down.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Hold down.
+31. **[2024]** ¿Qué puerto utiliza Telnet?
+   - **Respuesta correcta:** 23
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) 23
+32. **[2024]** El fenómeno que se produce cuando la señal eléctrica transmitida por un par induce corrientes en otros pares vecinos, se conoce como:
+   - **Respuesta correcta:** Diafonía.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Diafonía.
+33. **[2024]** Indique la respuesta INCORRECTA:
+   - **Respuesta correcta:** La capa de acceso de red del modelo TCP/IP se corresponde con la capa de red del modelo OSI.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) La capa de acceso de red del modelo TCP/IP se corresponde con la capa de red del modelo OSI.
+34. **[2024]** Relativa al direccionamiento IPv4, indique la respuesta INCORRECTA:
+   - **Respuesta correcta:** Las direcciones 192.168.123.71 y 192.168.123.133 con máscara de subred 255.255.255.192 se encuentran en la misma red.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Las direcciones 192.168.123.71 y 192.168.123.133 con máscara de subred 255.255.255.192 se encuentran en la misma red.
+35. **[2024]** Sobre el protocolo RSVP, es correcto decir:
+   - **Respuesta correcta:** Desarrollado en la RFC 2205, es un protocolo de configuración de reserva de recursos diseñado para servicios integrados de Internet.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Desarrollado en la RFC 2205, es un protocolo de configuración de reserva de recursos diseñado para servicios integrados de Internet.
+36. **[2022]** De los siguientes protocolos, ¿cuál se utiliza para administrar dispositivos de una red?
+   - **Respuesta correcta:** CMIP
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) CMIP
+37. **[2022]** ¿Cuál de los siguientes NO es un protocolo de nivel de Red (OSI nivel 3)?
+   - **Respuesta correcta:** FTP
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) FTP
+38. **[2022]** ¿Cuál es la el prefijo de dirección de Multicast en IPv6?
+   - **Respuesta correcta:** FF00::/8
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) FF00::/8
+39. **[2022]** Señale cuál es el valor del campo Tipo del protocolo ICMPv6 cuyo mensaje de error es "Paquete demasiado Grande":
+   - **Respuesta correcta:** 2
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) 2
+40. **[2019]** ¿Cuál de los siguientes es un protocolo de nivel de transporte de TCP/IP?
+   - **Respuesta correcta:** UDP
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) UDP
+41. **[2019]** El orden ascendente que siguen las capas del modelo OSI es:
+   - **Respuesta correcta:** Física, Enlace, Red, Transporte, Sesión, Presentación y Aplicación.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Física, Enlace, Red, Transporte, Sesión, Presentación y Aplicación.
+42. **[2018]** En IPv6, el campo "Clase de Tráfico" tiene un tamaño de:
+   - **Respuesta correcta:** 8 bits.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) 8 bits.
+43. **[2018]** Según el modelo OSI, ¿en qué capa quedaría encuadrado el protocolo RPC?
+   - **Respuesta correcta:** Capa sesión.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Capa sesión.
+44. **[2018]** Indique cuál de las siguientes direcciones IPv4 es una dirección IP clase B asignable:
+   - **Respuesta correcta:** 183.45.33.12
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) 183.45.33.12
 
 ## Tema IV.8: Internet: arquitectura, origen, evolución y servicios; los protocolos HTTP, HTTPS y SSL/TLS
 
@@ -1161,7 +1479,7 @@ HTTP (HyperText Transfer Protocol) es un protocolo de aplicación cliente-servid
 - HSTS obliga al navegador a usar HTTPS.
 - FTP activo: el servidor inicia la conexión de datos; pasivo: la inicia el cliente.
 
-### Preguntas oficiales reales INAP 2019-2025 (9 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (18 preguntas)
 1. **[2025]** Según la categorización habitual de métodos HTTP, ¿cuál de los siguientes métodos es idempotente pero NO seguro?
    - **Respuesta correcta:** PUT
    - **Clave:** Pregunta oficial #51 (TAI LI 2025 modelo A). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
@@ -1189,6 +1507,33 @@ HTTP (HyperText Transfer Protocol) es un protocolo de aplicación cliente-servid
 9. **[2019]** ¿Cuál de los siguientes registros DNS proporciona información sobre las características básicas del dominio y de la zona en la que se encuentra?
    - **Respuesta correcta:** SOA
    - **Clave:** Pregunta oficial #75 (TAI LI 2019). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+10. **[2018]** ¿Cuál de las siguientes afirmaciones sobre HTTP/2 es correcta?
+   - **Respuesta correcta:** Es un protocolo binario, a diferencia de HTTP 1.1
+   - **Clave:** HTTP/2 (RFC 7540, hoy RFC 9113) es binario. h2 es HTTP/2 sobre TLS y h2c, en texto plano.
+11. **[2018]** De acuerdo al RFC 8446, ¿cuál de las siguientes opciones NO representa uno de los tipos de mensajes mediante los que TLS v 1.3 negocia los parámetros de seguridad de la conexión?
+   - **Respuesta correcta:** HelloRequest
+   - **Clave:** HelloRequest existía en TLS 1.2 y se eliminó en TLS 1.3.
+12. **[2025]** Dentro de la arquitectura de servicios de Internet, ¿cuál es la función técnica destacada del servicio DNS?
+   - **Respuesta correcta:** Traducir nombres de dominio legibles para humanos en direcciones IP numéricas que las máquinas pueden procesar.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Traducir nombres de dominio legibles para humanos en direcciones IP numéricas que las máquinas pueden procesar.
+13. **[2025]** En una interacción cliente-servidor mediante HTTP, ¿qué clase de códigos de estado indican que se ha producido un error por parte del cliente?
+   - **Respuesta correcta:** Códigos 4xx
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Códigos 4xx
+14. **[2022]** ¿Qué información NO contiene un certificado SSL/TLS?
+   - **Respuesta correcta:** La clave privada.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) La clave privada.
+15. **[2022]** ¿Qué parte de un certificado de sitio web necesita un navegador para establecer una conexión segura HTTPS?
+   - **Respuesta correcta:** La clave pública del certificado del sitio web, para que el navegador descifre los mensajes enviados por ese sitio web.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) La clave pública del certificado del sitio web, para que el navegador descifre los mensajes enviados por ese sitio web.
+16. **[2018]** ¿Qué puerto utiliza por defecto HTTPS?
+   - **Respuesta correcta:** 443
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) 443
+17. **[2018]** Señale cuál de las siguientes etiquetas ha sido eliminada en HTML5:
+   - **Respuesta correcta:** <big>
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) <big>
+18. **[2018]** En un protocolo de conexión TLS v1.3, ¿quién inicia la conexión en el proceso Handshake?
+   - **Respuesta correcta:** El cliente.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) El cliente.
 
 ## Tema IV.9: Seguridad en redes: seguridad perimetral, acceso remoto seguro, redes privadas virtuales (VPN) y seguridad en el puesto de usuario
 
@@ -1285,7 +1630,7 @@ Una VPN crea un canal seguro (túnel) sobre una red pública, proporcionando con
 - Zero Trust elimina la confianza implícita por ubicación en la red.
 - Pharming redirige a una web falsa aunque el usuario escriba bien la dirección.
 
-### Preguntas oficiales reales INAP 2019-2025 (7 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (22 preguntas)
 1. **[2025]** Dentro de las amenazas dirigidas al puesto del usuario, ¿en qué consiste la técnica de "Pharming" para la obtención ilícita de credenciales?
    - **Respuesta correcta:** En la alteración del proceso de resolución de nombres (fichero hosts o caché DNS) para redirigir al usuario a una página web falsa, incluso si este escribe la dirección correcta en el navegador.
    - **Clave:** Pregunta oficial #77 (TAI LI 2025 modelo A). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.
@@ -1307,6 +1652,51 @@ Una VPN crea un canal seguro (túnel) sobre una red pública, proporcionando con
 7. **[2019]** En relación con las VPN de nivel de enlace, ¿cuál de los siguientes protocolos NO se utiliza para la implementación de dicha VPN?
    - **Respuesta correcta:** P2TP (Point two Tunneling Protocol).
    - **Clave:** Pregunta oficial #78 (TAI LI 2019). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.
+8. **[2018]** De entre las siguientes afirmaciones relacionadas con el uso de cortafuegos, seleccione la afirmación correcta:
+   - **Respuesta correcta:** Un cortafuegos DPI permite una inspección profunda del contenido completo del paquete.
+   - **Clave:** La inspección profunda de paquetes (DPI) analiza el contenido completo. Los cortafuegos con estado sí guardan las sesiones y los de nueva generación integran NAT y VPN.
+9. **[2018]** ¿Cuál de las siguientes opciones es cierta con respecto a los protocolos IPSec, PPTP y OpenVPN?
+   - **Respuesta correcta:** El protocolo OpenVPN no es compatible con IPSec, IKE, PPTP y L2TP.
+   - **Clave:** Según la plantilla oficial, la opción correcta es b). La a) es errónea porque IPsec usa AH y ESP (no «ESK»), PPTP es el más débil y ninguno protege solo en nivel 2.
+10. **[2018]** ¿Cuál de las siguientes afirmaciones es correcta?
+   - **Respuesta correcta:** L2TP se refiere a Layer 2 Tunneling Protocol.
+   - **Clave:** L2TP significa Layer 2 Tunneling Protocol. IKE es Internet Key Exchange, ESP Encapsulating Security Payload y SSTP Secure Socket Tunneling Protocol.
+11. **[2025]** En el contexto de la seguridad del puesto de trabajo, ¿en qué consiste el principio de mínimo privilegio que debe aplicarse a los usuarios de un sistema informático según el Esquema Nacional de Seguridad (ENS) regulado en el Real Decreto 311/2022, de 3 de mayo?
+   - **Respuesta correcta:** En conceder a cada usuario únicamente los permisos estrictamente necesarios para el desempeño de sus funciones.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) En conceder a cada usuario únicamente los permisos estrictamente necesarios para el desempeño de sus funciones.
+12. **[2025]** En el diseño de una arquitectura de red segura, ¿qué configuración perimetral permite aislar los servidores que ofrecen servicios al exterior, impidiendo que una intrusión en estos comprometa directamente la red interna?
+   - **Respuesta correcta:** La creación de una zona desmilitarizada (DMZ) mediante el uso de cortafuegos que segmenten el tráfico.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) La creación de una zona desmilitarizada (DMZ) mediante el uso de cortafuegos que segmenten el tráfico.
+13. **[2025]** En relación con la Agenda España Digital 2026, indique la respuesta correcta:
+   - **Respuesta correcta:** Una de las prioridades de la Estrategia de Tecnologías Cuánticas de España es demostrar el impacto de la sensórica y metrología cuánticas.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Una de las prioridades de la Estrategia de Tecnologías Cuánticas de España es demostrar el impacto de la sensórica y metrología cuánticas.
+14. **[2024]** Indique la respuesta correcta sobre la vigencia que tienen los certificados electrónicos reconocidos incorporados al documento nacional de identidad, según la legislación vigente:
+   - **Respuesta correcta:** No podrá ser superior a cinco años.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) No podrá ser superior a cinco años.
+15. **[2024]** Referente a los comandos DML del lenguaje SQL, señale la respuesta correcta:
+   - **Respuesta correcta:** El comando SELECT es un comando DML.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) El comando SELECT es un comando DML.
+16. **[2024]** En Linux, ¿qué comando usaremos para ver la información relativa a una interfaz de red en particular (por ejemplo, 'eth0')?
+   - **Respuesta correcta:** ifconfig eth0
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) ifconfig eth0
+17. **[2022]** Señale la respuesta correcta referente a los servicios comunes en materia de administración electrónica:
+   - **Respuesta correcta:** CIRCAB poderosa herramienta de trabajo en grupo para intercambio de información y trabajo colaborativo.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) CIRCAB poderosa herramienta de trabajo en grupo para intercambio de información y trabajo colaborativo.
+18. **[2022]** En cuanto a las conexiones de acceso remoto, ¿cuál NO sería una recomendación para mitigar el riesgo?
+   - **Respuesta correcta:** Los privilegios de acceso remoto a recursos por parte del teletrabajador serán los mismos que cuando se trabaja en local.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Los privilegios de acceso remoto a recursos por parte del teletrabajador serán los mismos que cuando se trabaja en local.
+19. **[2022]** Los protocolos AAA se descomponen en tres procesos entrelazados. Señale la respuesta correcta:
+   - **Respuesta correcta:** Autenticación, Autorización, Contabilización.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Autenticación, Autorización, Contabilización.
+20. **[2022]** ¿Cuál de las siguientes Guias de Seguridad CCN-STIC trata sobre la "Seguridad en Redes Privadas Virtuales"?
+   - **Respuesta correcta:** 836
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) 836
+21. **[2022]** De los siguientes protocolos de seguridad, indique cuál es el más empleado por las VPN de nivel de transporte:
+   - **Respuesta correcta:** TLS
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) TLS
+22. **[2022]** Indique la respuesta correcta respecto a correspondencia entre los grupos de trabajo de la familia IEEE 802 y su nomenclatura:
+   - **Respuesta correcta:** 802.11 – Wireless LAN
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) 802.11 – Wireless LAN
 
 ## Tema IV.10: Redes locales: tipología, técnicas de transmisión, métodos de acceso y dispositivos de interconexión
 
@@ -1412,7 +1802,7 @@ Topología física (disposición del cableado) frente a lógica (cómo circula l
 - La topología física habitual de Ethernet es en estrella.
 - QSFP+ ofrece 40 Gbit/s agregados; SFP+, 10 Gbit/s.
 
-### Preguntas oficiales reales INAP 2019-2025 (11 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (15 preguntas)
 1. **[2025]** Dentro de la administración de seguridad en switches, ¿en qué consiste una dirección MAC de tipo "sticky"?
    - **Respuesta correcta:** Es una dirección aprendida dinámicamente que se convierte en parte de la configuración en ejecución y puede guardarse de forma permanente.
    - **Clave:** Pregunta oficial #67 (TAI LI 2025 modelo A). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
@@ -1446,3 +1836,15 @@ Topología física (disposición del cableado) frente a lógica (cómo circula l
 11. **[2023]** ¿A qué se corresponden las siglas de Red SOHO?
    - **Respuesta correcta:** Small Office, Home Office.
    - **Clave:** Pregunta de reserva #1 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Small Office, Home Office.».
+12. **[2018]** Seleccione cuál de las siguientes tecnologías Ethernet está basada exclusivamente en fibra óptica multimodo con una velocidad de transmisión de 1000 Mbps:
+   - **Respuesta correcta:** 1000BASE-SX.
+   - **Clave:** 1000BASE-SX usa fibra multimodo; LX admite multimodo y monomodo, ZX es monomodo de largo alcance y T usa cobre.
+13. **[2018]** De entre los siguientes, ¿qué dispositivo utiliza tablas de encaminamiento?
+   - **Respuesta correcta:** Un router.
+   - **Clave:** El router encamina en la capa 3 usando tablas de encaminamiento; el switch usa tablas MAC.
+14. **[2018]** ¿Cuál de las siguientes opciones representa el nombre de los paquetes que utiliza el protocolo STP para determinar la topología de la red y evitar la aparición de bucles en redes de datos?
+   - **Respuesta correcta:** BPDUs (Bridge Protocol Data Units)
+   - **Clave:** STP intercambia BPDU (Bridge Protocol Data Units) para elegir el puente raíz y bloquear enlaces redundantes.
+15. **[2024]** Indique la respuesta INCORRECTA respecto a PoE (Power over Ethernet):
+   - **Respuesta correcta:** El último estándar de PoE activo es el IEEE 802.3at.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) El último estándar de PoE activo es el IEEE 802.3at.

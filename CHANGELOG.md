@@ -1,5 +1,18 @@
 # Registro de cambios
 
+## 2026-12-10 · Todos los exámenes oficiales y supuestos con figuras
+- **Examen TAI LI OEP 2018** completo (primer ejercicio de 100 + 5 preguntas en 90 min y segundo ejercicio con dos supuestos de 30 + 5 en 70 min), transcrito del escaneo del INAP y revisado pregunta a pregunta contra el original, con explicación en todas las preguntas.
+- **Promoción interna 2018, 2019, 2020-2022, 2021-2024 y 2025** (50 + 5 preguntas y supuestos de 12 + 3; 90 min; −1/4 por error, que la app aplica en esos exámenes).
+- **Figuras de los supuestos** (modelos de datos, diagramas de clases y esquemas de red) extraídas de los PDF oficiales y mostradas en el enunciado, con texto alternativo. Antes los enunciados decían «es el siguiente:» y no había nada.
+- **Errores corregidos en exámenes oficiales** que ya estaban en la app (reconversión completa desde los PDF del INAP):
+  - 73 textos con el pie de página del PDF pegado («… 2019 – TAI - LI Página 11 de 14»).
+  - 2019 Supuesto I: faltaba la pregunta 5 y la 4 tenía las opciones de la 5 (marcaba «flexbox» como correcta).
+  - 2025 modelo A: faltaba la pregunta 59 y la 58 tenía opciones de otra pregunta; en su Supuesto II faltaba una pregunta y había texto del enunciado pegado a las opciones.
+  - 2024 modelo A: faltaba la quinta pregunta de reserva.
+  - Los textos intermedios de los supuestos («En un momento determinado…») se muestran ahora antes de la pregunta a la que acompañan.
+- El progreso guardado (fallos, repasos y tarjetas) de las preguntas que cambiaron de número se traslada automáticamente.
+- 4 supuestos de elaboración propia nuevos (2 de Desarrollo y 2 de Sistemas) con 20 + 5 preguntas y tema asignado; el simulacro puede elegirlos.
+
 ## 2026-12-09 (noche) · Banco de preguntas propio ampliado
 - 378 preguntas propias nuevas (de 155 a 533), con explicación en todas: cada tema tiene ahora al menos 30 preguntas entre oficiales y propias, y al menos 12 propias.
 - Revisadas para no repetir preguntas que ya estaban en el banco.

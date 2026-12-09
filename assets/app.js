@@ -97,6 +97,16 @@
     S.stats = remap(S.stats); S.check = remap(S.check); S.notas = remap(S.notas);
     save('stats', 'check', 'notas'); LS.set('schema', 2);
   })();
+  // Migración v2 → v3: la reconversión de 2026-12 recuperó preguntas oficiales que faltaban
+  // (2025 modelo A n.º 59, su Supuesto II n.º 15 y 2019 Supuesto I n.º 5); las posteriores cambian de índice.
+  (function migrate3() {
+    if (LS.get('schema', 1) >= 3) return;
+    const rules = [['OF-TAI_LI_2025_modeloA-', 58], ['OF-TAI_LI_2025_modeloA-IV-', 14], ['OF-TAI_LI_2019_modeloUnico-III-', 4]];
+    const fix = (id) => { for (const [p, from] of rules) { const m = id.match(new RegExp('^(Q:)?' + p.replace(/[-]/g, '\\-') + '(\\d+)$')); if (m && +m[2] >= from) return (m[1] || '') + p + (+m[2] + 1); } return id; };
+    const remap = (o) => { const n = {}; for (const [k, v] of Object.entries(o || {})) n[fix(k)] = v; return n; };
+    S.fallos = remap(S.fallos); S.srs = remap(S.srs); S.fc = remap(S.fc);
+    save('fallos', 'srs', 'fc'); LS.set('schema', 3);
+  })();
 
   // Exámenes importados por el usuario
   (S.extra || []).forEach((x) => (x.preguntas || []).forEach((p, i) => addQ({ ...p, id: `${x.id}-${i}`, origen: 'importada', src: x.titulo })));
@@ -531,7 +541,7 @@
 
       <div class="section-title"><h2>Supuestos prácticos</h2><span class="small muted">${ofs.length} oficiales + ${SUPS.length - ofs.length} de elaboración propia</span></div>
       <div class="list">
-        ${SUPS.map((s) => `<div class="list-item" style="flex-wrap:wrap">${blqPill(s.b)}<span class="grow"><span class="title">${esc(s.titulo)}</span><br><span class="small muted">${s.preguntas.length} preguntas · ${s.id.startsWith('OF-') ? 'oficial INAP' : 'elaboración propia'}</span></span><div class="row"><button class="btn ghost sm" type="button" data-act="supread" data-id="${esc(s.id)}">${ico('eye', 'sm')} Leer enunciado</button><button class="btn sm" type="button" data-act="sup" data-id="${esc(s.id)}">Practicar (${s.min || 30} min)</button></div></div>`).join('')}
+        ${SUPS.map((s) => `<div class="list-item" style="flex-wrap:wrap">${blqPill(s.b)}<span class="grow"><span class="title">${esc(s.titulo)}</span><br><span class="small muted">${s.preguntas.length} preguntas · ${s.id.startsWith('OF-') ? 'oficial INAP' : 'elaboración propia'}</span></span><div class="row"><button class="btn ghost sm" type="button" data-act="supread" data-id="${esc(s.id)}">${ico('eye', 'sm')} Leer enunciado</button><button class="btn sm" type="button" data-act="sup" data-id="${esc(s.id)}">Practicar (${s.min || Math.round((s.n || 20) * 1.5)} min)</button></div></div>`).join('')}
       </div>
 
       <details class="card" style="margin-top:24px"><summary>Importar un examen propio en formato JSON</summary>
@@ -566,10 +576,10 @@
     return main.map((q) => ({ ...q, parte, scored: true })).concat(res.map((q, i) => ({ ...q, parte, scored: i < need })));
   };
   const supQs = (s) => partSet(s.preguntas.map((p, i) => QMAP[p.id || `${s.id}-${i}`]).filter(Boolean), 2, s.n || 20);
-  const supImgs = (s) => (s.img || []).map((im) => `<figure class="sup-fig"><img src="${esc(im.src)}" alt="${esc(im.alt || '')}" loading="lazy"></figure>`).join('');
-  function launch({ tipo, tit, qs, secs = 0, inst = false, sups = [] }) {
+  const supImgs = (s) => (s.img || []).length ? `<p class="small muted" style="margin:12px 0 0">Figuras del enunciado original:</p>${s.img.map((im) => `<figure class="sup-fig"><img src="${esc(im.src)}" alt="${esc(im.alt || '')}"><figcaption class="tiny muted">${esc(im.alt || '')}</figcaption></figure>`).join('')}` : '';
+  function launch({ tipo, tit, qs, secs = 0, inst = false, sups = [], pen = 1 / 3 }) {
     if (!qs.length) { alertDlg('No hay preguntas disponibles con esa selección.'); return; }
-    EX = { tipo, tit, qs, ans: Array(qs.length).fill(null), flag: Array(qs.length).fill(false), doubt: Array(qs.length).fill(false), struck: qs.map(() => [false, false, false, false]), i: 0, inst, end: secs ? Date.now() + secs * 1000 : 0, secs, started: Date.now(), sups, shown: Array(qs.length).fill(false) };
+    EX = { tipo, tit, pen, qs, ans: Array(qs.length).fill(null), flag: Array(qs.length).fill(false), doubt: Array(qs.length).fill(false), struck: qs.map(() => [false, false, false, false]), i: 0, inst, end: secs ? Date.now() + secs * 1000 : 0, secs, started: Date.now(), sups, shown: Array(qs.length).fill(false) };
     openExam();
   }
   function persistNow() { clearTimeout(saveTmr); if (EX) LS.set('session', { ...EX, qs: EX.qs.map((q) => ({ id: q.id, parte: q.parte, scored: q.scored, ot: q.o })), saved: Date.now() }); }
@@ -665,7 +675,7 @@
   function score(ex, filter) {
     const idx = ex.qs.map((_, k) => k).filter((k) => filter(ex.qs[k]));
     const A = idx.filter((k) => ex.ans[k] === ex.qs[k].c).length, E = idx.filter((k) => ex.ans[k] !== null && ex.ans[k] !== ex.qs[k].c).length;
-    const n = idx.length, B = n - A - E, net = A - E / 3;
+    const n = idx.length, B = n - A - E, net = A - E * (ex.pen || 1 / 3);
     return { n, A, E, B, net, n50: n ? Math.max(0, (net / n) * 50) : 0, n10: n ? Math.max(0, (net / n) * 10) : 0 };
   }
   function showResults(ex, auto) {
@@ -690,13 +700,13 @@
       const big = hasP2 || ex.tipo === 'oficial1' ? `${p.n50.toFixed(2)} <small class="muted" style="font-size:1rem">/ 50</small>` : `${p.n10.toFixed(2)} <small class="muted" style="font-size:1rem">/ 10</small>`;
       if (ex.tipo === 'oficial1' || ex.tipo === 'sup') notaHist = { nota: p.n50 * 2, parcial: ex.tipo };
       head = `<div class="grid c3">
-        <div class="card kpi"><span>Nota${ex.inst ? '' : ' (con −1/3)'}</span><b>${big}</b><span>${p.A} aciertos · ${p.E} fallos · ${p.B} en blanco</span></div>
+        <div class="card kpi"><span>Nota${ex.inst ? '' : ` (con −1/${Math.round(1 / (ex.pen || 1 / 3))})`}</span><b>${big}</b><span>${p.A} aciertos · ${p.E} fallos · ${p.B} en blanco</span></div>
         <div class="card kpi"><span>Porcentaje de acierto</span><b>${p.n ? Math.round((p.A / p.n) * 100) : 0} %</b><span>Neto: ${p.net.toFixed(2)} de ${p.n}</span></div>
         <div class="card kpi"><span>Tiempo</span><b>${fmtDur(elapsed)}</b><span>${(elapsed / 1000 / Math.max(1, ex.qs.length)).toFixed(0)} s por pregunta</span></div></div>`;
     }
     if (notaHist && !ex.inst) { S.hist.push({ tipo: ex.tipo, tit: ex.tit, fecha: Date.now(), ...notaHist }); S.hist = S.hist.slice(-100); save('hist'); }
     const dIdx = ex.qs.map((_, k) => k).filter((k) => ex.doubt[k] && ex.ans[k] !== null);
-    const dA = dIdx.filter((k) => ex.ans[k] === ex.qs[k].c).length, dE = dIdx.length - dA, dNet = dA - dE / 3;
+    const dA = dIdx.filter((k) => ex.ans[k] === ex.qs[k].c).length, dE = dIdx.length - dA, dNet = dA - dE * (ex.pen || 1 / 3);
     const temaRows = TEMAS.map((t) => { const s = score(ex, (q) => q.b === t.b && String(q.t) === String(t.t)); return s.n ? { t, s } : null; }).filter(Boolean).sort((a, b) => a.s.A / a.s.n - b.s.A / b.s.n);
     const failed = ex.qs.filter((q, k) => ex.ans[k] !== null && ex.ans[k] !== q.c);
     el.innerHTML = `
@@ -745,11 +755,11 @@
   function startOficial(id, supB, onlyP1) {
     const e = EXAMS.find((x) => x.id === id); if (!e) return;
     const p1 = partSet(e.preguntas.map((_, i) => QMAP[`OF-${e.id}-${i}`]).filter(Boolean), 1, e.n1 || 80);
-    if (onlyP1) { launch({ tipo: 'oficial1', tit: `${e.titulo} · 1.ª parte`, qs: p1, secs: (e.min1 || 90) * 60 }); return; }
-    const s = SMAP[`OF-${e.id}-${supB}`] || SUPS.find((x) => x.b === supB);
-    launch({ tipo: 'oficial', tit: `${e.titulo} · examen completo`, qs: p1.concat(s ? supQs(s) : []), secs: (e.min1 && s && s.min ? e.min1 + s.min : PRG.examen.minutos) * 60, sups: s ? [s.id] : [] });
+    if (onlyP1) { launch({ tipo: 'oficial1', tit: `${e.titulo} · 1.ª parte`, pen: e.pen || 1 / 3, qs: p1, secs: (e.min1 || Math.round((e.n1 || 80) * 90 / 80)) * 60 }); return; }
+    const s = SMAP[`OF-${e.id}-${supB}`] || SUPS.find((x) => x.b === supB && (x.n || 20) === 20);
+    launch({ tipo: 'oficial', tit: `${e.titulo} · examen completo`, pen: e.pen || 1 / 3, qs: p1.concat(s ? supQs(s) : []), secs: (e.minTotal || (e.min1 && s && s.min ? e.min1 + s.min : PRG.examen.minutos)) * 60, sups: s ? [s.id] : [] });
   }
-  function startSupuesto(id) { const s = SMAP[id] || SUPS[0]; if (!s) return; launch({ tipo: 'sup', tit: s.titulo, qs: supQs(s), secs: (s.min || 30) * 60, sups: [s.id] }); }
+  function startSupuesto(id) { const s = SMAP[id] || SUPS[0]; if (!s) return; launch({ tipo: 'sup', tit: s.titulo, pen: s.pen || 1 / 3, qs: supQs(s), secs: (s.min || Math.round((s.n || 20) * 1.5)) * 60, sups: [s.id] }); }
   function startTema(k) { const qs = shuffle((byTema[k] || []).map((q) => ({ ...q, parte: undefined, scored: true }))); launch({ tipo: 'tema', tit: `Test · ${temaName(k)}`, qs, inst: true }); }
   function startRepaso() { const ids = new Set(dueIds()); const qs = shuffle(Q.filter((q) => ids.has(q.id))).slice(0, 30).map((q) => ({ ...q, parte: undefined, scored: true })); launch({ tipo: 'repaso', tit: 'Repaso inteligente', qs, inst: true }); }
   function startQuick() { const ids = new Set(dueIds()); const due = shuffle(Q.filter((q) => ids.has(q.id) && !q.sup)).slice(0, 8); const rest = shuffle(Q.filter((q) => !q.sup && !ids.has(q.id) && q.origen === 'oficial')).slice(0, 20 - due.length); launch({ tipo: 'quick', tit: 'Test rápido', qs: shuffle(due.concat(rest)).map((q) => ({ ...q, parte: undefined, scored: true })), inst: true }); }
@@ -906,7 +916,7 @@
 
   /* =========================================================== Copias de seguridad */
   function exportProg() {
-    const data = { app: 'tai-campus', version: 3, fecha: new Date().toISOString(), stats: S.stats, fallos: S.fallos, srs: S.srs, hist: S.hist, streak: S.streak, temario_check: S.check, notas: S.notas, fc: S.fc, fc_custom: S.fcCustom, act: S.act, extra: S.extra, cfg: S.cfg };
+    const data = { app: 'tai-campus', version: 4, fecha: new Date().toISOString(), stats: S.stats, fallos: S.fallos, srs: S.srs, hist: S.hist, streak: S.streak, temario_check: S.check, notas: S.notas, fc: S.fc, fc_custom: S.fcCustom, act: S.act, extra: S.extra, cfg: S.cfg };
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' })); a.download = `progreso_tai_${dayStr()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     toast('Copia exportada. Guárdala en la nube o pásala a tu otro dispositivo.');
   }
@@ -921,6 +931,7 @@
         if (obj(d.streak)) S.streak = d.streak; if (obj(d.temario_check)) S.check = d.temario_check; if (obj(d.notas)) S.notas = d.notas;
         if (obj(d.fc)) S.fc = d.fc; if (Array.isArray(d.fc_custom)) S.fcCustom = d.fc_custom; if (obj(d.act)) S.act = d.act; if (Array.isArray(d.extra)) S.extra = d.extra; if (obj(d.cfg)) S.cfg = Object.assign(S.cfg, d.cfg);
         if (!d.version || d.version < 3) LS.set('schema', 1); // copia antigua: se migra el Bloque II
+        else if (d.version < 4) LS.set('schema', 2); // copia anterior a la reconversión de exámenes
         save(...Object.keys(KEYS)); toast('Progreso restaurado.'); setTimeout(() => location.reload(), 600);
       } catch (e) { alertDlg('El archivo no es una copia de progreso válida.'); }
     };

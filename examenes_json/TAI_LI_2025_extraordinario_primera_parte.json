@@ -156,8 +156,7 @@
       "c": 2,
       "e": "Pregunta oficial #12 (TAI LI 2025 extraordinario). ⚠ Revisar vigencia: eIDAS (910/2014) fue modificado por el Reglamento (UE) 2024/1183 (eIDAS 2.0). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.",
       "b": "I",
-      "t": 6,
-      "leg_aviso": "Revisar vigencia: eIDAS (910/2014) fue modificado por el Reglamento (UE) 2024/1183 (eIDAS 2.0)."
+      "t": 6
     },
     {
       "q": "¿Cuál de las siguientes opciones NO se incluye entre los ejes estratégicos de la Agenda Digital \"España Digital 2026\"?",
@@ -381,7 +380,7 @@
       "t": 4
     },
     {
-      "q": "En Linux si queremos renombrar el archivo denominado “PAGOS” con el nuevo nombre “RECIBOS”, ejecutaremos el comando:",
+      "q": "En Linux si queremos renombrar el archivo denominado \"PAGOS\" con el nuevo nombre \"RECIBOS\", ejecutaremos el comando:",
       "o": [
         "rm PAGOS RECIBOS",
         "mv PAGOS RECIBOS",
@@ -511,7 +510,7 @@
       "t": 3
     },
     {
-      "q": "En el sistema gestor de base de datos Oracle, indique qué valor numérico devolverá la ejecución de la siguiente sentencia: SELECT INSTR('Corporate Floor','or', 3, 2) \"Prueba\" FROM DUAL;",
+      "q": "En el sistema gestor de base de datos Oracle, indique qué valor numérico devolverá la ejecución de la siguiente sentencia:\nSELECT INSTR('Corporate Floor','or', 3, 2) \"Prueba\" FROM DUAL;",
       "o": [
         "2",
         "5",
@@ -1051,11 +1050,11 @@
         ".dvk",
         ".dxk"
       ],
+      "reserva": true,
       "c": 0,
       "e": "Pregunta de reserva #1 (TAI LI 2025 extraordinario). Clave: SO: Round Robin usa quantum; deadlock exige 4 condiciones de Coffman; Linux permisos r=4, w=2, x=1; Android usa kernel Linux.",
       "b": "II",
-      "t": 4,
-      "reserva": true
+      "t": 4
     },
     {
       "q": "¿Cuál de los siguientes estándares NO está incluido en la Norma Técnica de Interoperabilidad de \"Catálogo de Estándares\" en la categoría de \"Formatos ficheros - Imagen y/o texto\"?",
@@ -1065,11 +1064,11 @@
         "TIFF.",
         "BMP."
       ],
+      "reserva": true,
       "c": 3,
       "e": "Pregunta de reserva #2 (TAI LI 2025 extraordinario). Clave: ENI (RD 4/2010): dimensiones organizativa, semántica y técnica + Normas Técnicas de Interoperabilidad (NTI).",
       "b": "I",
-      "t": 8,
-      "reserva": true
+      "t": 8
     },
     {
       "q": "Señale cuál es un estándar que especifica un conjunto de protocolos que proporcionan medidas de seguridad para la protección de los datos en la capa de enlace de redes de área local tipo Ethernet, conocido como MAC Security:",
@@ -1079,11 +1078,11 @@
         "IEEE 802.1AF",
         "IEEE 802.1AZ"
       ],
+      "reserva": true,
       "c": 0,
       "e": "Pregunta de reserva #3 (TAI LI 2025 extraordinario). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.",
       "b": "IV",
-      "t": 7,
-      "reserva": true
+      "t": 7
     },
     {
       "q": "¿Cuáles son los tipos de procedimientos almacenados que se pueden usar en SQL Server?",
@@ -1093,11 +1092,11 @@
         "Definidos por el usuario, locales, de sistema y almacenados.",
         "Definidos por el usuario, globales, de sistema y extendidos."
       ],
+      "reserva": true,
       "c": 0,
       "e": "Pregunta de reserva #4 (TAI LI 2025 extraordinario). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "III",
-      "t": 3,
-      "reserva": true
+      "t": 3
     },
     {
       "q": "En UML, ¿qué tipo de diagrama se utiliza para representar la interacción entre objetos o participantes mediante los mensajes que se intercambian entre ellos?",
@@ -1107,11 +1106,11 @@
         "Diagrama de despliegue.",
         "Diagrama de componentes."
       ],
+      "reserva": true,
       "c": 1,
       "e": "Pregunta de reserva #5 (TAI LI 2025 extraordinario). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).",
       "b": "III",
-      "t": 4,
-      "reserva": true
+      "t": 4
     }
   ]
 }

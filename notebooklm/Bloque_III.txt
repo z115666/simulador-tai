@@ -114,7 +114,7 @@ Hay dependencia funcional X → Y cuando cada valor de X determina un único val
 - La desnormalización es una decisión de diseño FÍSICO para ganar rendimiento.
 - Jerarquía total/parcial se refiere a la cobertura; exclusiva/solapada, a si una ocurrencia puede estar en varios subtipos.
 
-### Preguntas oficiales reales INAP 2019-2025 (13 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (36 preguntas)
 1. **[2025]** En una entidad de base de datos con 4 columnas y 7 filas:
    - **Respuesta correcta:** El grado es 4 y la cardinalidad 7.
    - **Clave:** Pregunta oficial #38 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «El grado es 4 y la cardinalidad 7.».
@@ -154,6 +154,75 @@ Hay dependencia funcional X → Y cuando cada valor de X determina un único val
 13. **[2019]** Según Métrica v3, en la teoría de la normalización se define el término de Dependencia Funcional como:
    - **Respuesta correcta:** Un atributo Y se dice que depende funcionalmente de otro X si, y sólo si, a cada valor de X le corresponde un único valor de Y.
    - **Clave:** Pregunta oficial #37 (TAI LI 2019). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).
+14. **[2018]** Según Métrica v3, en el modelo Entidad/Relación extendido las relaciones se definen por:
+   - **Respuesta correcta:** Cardinalidad, nombre, tipo de correspondencia.
+   - **Clave:** Según la plantilla oficial, en el modelo E/R extendido de Métrica v3 las relaciones se definen por su cardinalidad, su nombre y su tipo de correspondencia.
+15. **[2018]** En un Diagrama de Flujo de Datos (DFD), indique cuál de las siguientes afirmaciones es FALSA:
+   - **Respuesta correcta:** Un almacén no puede aparecer varias veces en el diagrama.
+   - **Clave:** En un DFD un almacén sí puede repetirse en el diagrama para mejorar su legibilidad.
+16. **[2018]** Señale la INCORRECTA con respecto a la comprobación de la consistencia de un DFD resultado de una explosión:
+   - **Respuesta correcta:** Las entidades externas deben descomponerse en cada explosión del DFD al igual que el resto de los elementos.
+   - **Clave:** Las entidades externas no se descomponen en las explosiones; solo se descomponen los procesos.
+17. **[2018]** En la teoría de normalización cuando una relación puede ser reconstruida sin pérdida de información a partir de una combinación de algunas de sus proyecciones se dice que tiene una:
+   - **Respuesta correcta:** Dependencia de reunión.
+   - **Clave:** La dependencia de reunión (base de la 5FN) se da cuando la relación puede reconstruirse sin pérdida a partir de algunas de sus proyecciones.
+18. **[2018]** En el contexto del modelo relacional, ¿qué regla de integridad determina que los atributos de la clave primaria de una relación no puedan tener valores nulos?
+   - **Respuesta correcta:** Integridad de entidad.
+   - **Clave:** La integridad de entidad impide valores nulos en la clave primaria; la referencial exige que las claves ajenas apunten a valores existentes.
+19. **[2025]** En una entidad de base de datos con 4 columnas y 7 filas:
+   - **Respuesta correcta:** El grado es 4 y la cardinalidad 7.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) El grado es 4 y la cardinalidad 7.
+20. **[2025]** Un atributo representado con una elipse discontinua en un diagrama entidad-relación significa que es un atributo:
+   - **Respuesta correcta:** Derivado.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Derivado.
+21. **[2025]** En una base de datos relacional, la regla de integridad referencial establece que:
+   - **Respuesta correcta:** Todo valor no nulo de la clave ajena debe existir en la clave referenciada.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Todo valor no nulo de la clave ajena debe existir en la clave referenciada.
+22. **[2024]** De acuerdo con Métrica v3, en el Modelo Entidad/Relación Extendido, ¿cuál es el término que representa la participación en la relación de cada una de las entidades afectadas?
+   - **Respuesta correcta:** Cardinalidad.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Cardinalidad.
+23. **[2024]** En CSS3, ¿cuál de las siguientes unidades de medida NO es relativa?
+   - **Respuesta correcta:** Q
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Q
+24. **[2024]** Señale la respuesta correcta sobre la normalización de bases de datos en Métrica v3:
+   - **Respuesta correcta:** Una entidad está en 2FN si está en 1FN y todos los atributos que no forman parte de las claves candidatas tienen dependencia funcional completa respecto de éstas.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Una entidad está en 2FN si está en 1FN y todos los atributos que no forman parte de las claves candidatas tienen dependencia funcional completa respecto de éstas.
+25. **[2022]** Según describe METRICA v3 referente al Modelo Entidad/Relación Extendido, el número máximo de ocurrencias de cada tipo de entidad que pueden intervenir en una ocurrencia de la relación que se está tratando se llama:
+   - **Respuesta correcta:** Tipo de correspondencia.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Tipo de correspondencia.
+26. **[2022]** Señale la respuesta correcta relativa al Modelo Entidad/Relación Extendido según establece METRICA v3:
+   - **Respuesta correcta:** La entidad es aquel objeto, real o abstracto, acerca del cual se desea almacenar información en la base de datos.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) La entidad es aquel objeto, real o abstracto, acerca del cual se desea almacenar información en la base de datos.
+27. **[2022]** Relacionado con las bases de datos, cuál es el significado del término CRUD:
+   - **Respuesta correcta:** Create, Read, Update and Delete.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Create, Read, Update and Delete.
+28. **[2019]** Entre las restricciones aplicables al modelo relacional de datos, "la integridad de la entidad" hace referencia a que:
+   - **Respuesta correcta:** Una clave primaria no puede ser nula, ni ninguno de los atributos que la componen.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Una clave primaria no puede ser nula, ni ninguno de los atributos que la componen.
+29. **[2019]** Según Métrica v3, en un diagrama de flujo de datos, ¿qué componente representa una funcionalidad que tiene que llevar a cabo el sistema para transformar o manipular datos?
+   - **Respuesta correcta:** Proceso.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Proceso.
+30. **[2019]** En diseño de bases de datos, al conjunto de valores que puede tomar un atributo se le denomina:
+   - **Respuesta correcta:** Dominio
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Dominio
+31. **[2019]** ¿Cuál es uno de los motivos para aplicar la desnormalización en una base de datos?
+   - **Respuesta correcta:** Mejorar el rendimiento.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Mejorar el rendimiento.
+32. **[2019]** Indique cuál de las siguientes NO es una de las Reglas de Codd:
+   - **Respuesta correcta:** Regla de la inserción, actualización y supresión de bajo nivel.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Regla de la inserción, actualización y supresión de bajo nivel.
+33. **[2018]** ¿Qué nombre recibe el proyecto europeo que supuso el establecimiento de una plataforma europea de interoperabilidad de identidades electrónicas?
+   - **Respuesta correcta:** STORK.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) STORK.
+34. **[2018]** Según Métrica v3, en el modelo Entidad/Relación extendido las relaciones se definen por:
+   - **Respuesta correcta:** Cardinalidad, nombre, tipo de correspondencia.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Cardinalidad, nombre, tipo de correspondencia.
+35. **[2018]** En un diagrama de flujo de datos, una entidad externa:
+   - **Respuesta correcta:** Representa un ente ajeno al sistema que proporciona o recibe información del mismo. Puede hacer referencia a departamentos, personas, máquinas, recursos u otros sistemas.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Representa un ente ajeno al sistema que proporciona o recibe información del mismo. Puede hacer referencia a departamentos, personas, máquinas, recursos u otros sistemas.
+36. **[2018]** Según Métrica v3, en el diagrama entidad relación extendido, para representar una jerarquía con subtipos que pueden solaparse, en el triángulo invertido hay que incluir el texto:
+   - **Respuesta correcta:** O
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) O
 
 ## Tema III.2: Lenguajes de programación: tipos de datos, operadores, estructuras de control, recursividad, subprogramas y estructura de un programa
 
@@ -268,7 +337,7 @@ Teorema de Böhm-Jacopini (1966): todo algoritmo puede expresarse con solo tres 
 - int vector2[] = {1,2,3}; es una declaración CORRECTA en C/C++.
 - Un array almacena datos homogéneos en posiciones consecutivas de memoria.
 
-### Preguntas oficiales reales INAP 2019-2025 (11 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (26 preguntas)
 1. **[2025]** En diseño modular de software, ¿qué tipo de acoplamiento se produce cuando varios módulos comparten una estructura global de datos?
    - **Respuesta correcta:** Acoplamiento común.
    - **Clave:** Pregunta oficial #41 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Acoplamiento común.».
@@ -278,30 +347,78 @@ Teorema de Böhm-Jacopini (1966): todo algoritmo puede expresarse con solo tres 
 3. **[2024]** Señale la respuesta correcta en relación con las funciones y los procedimientos:
    - **Respuesta correcta:** Los parámetros por referencia se pueden emplear como parámetros de entrada/salida.
    - **Clave:** Pregunta oficial #35 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Los parámetros por referencia se pueden emplear como parámetros de entrada/salida.» (repasar Tema III.2 en el Manual).
-4. **[2024]** Suponga el siguiente programa escrito en un lenguaje de programación estándar: integer x=0; while x<100 do (x=x+1; print x; x=x-1;)
+4. **[2024]** Suponga el siguiente programa escrito en un lenguaje de programación estándar:
+integer x=0; while x<100 do (x=x+1; print x; x=x-1;)
    - **Respuesta correcta:** Este programa es un bucle infinito.
    - **Clave:** Pregunta oficial #36 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Este programa es un bucle infinito.» (repasar Tema III.2 en el Manual).
-5. **[2023]** Cuál de las siguientes afirmaciones es FALSA:
+5. **[2024]** Señale la respuesta correcta:
+   - **Respuesta correcta:** SwiftUI es un framework que facilita la creación de aplicaciones para cualquier dispositivo Apple.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) SwiftUI es un framework que facilita la creación de aplicaciones para cualquier dispositivo Apple.
+6. **[2023]** Cuál de las siguientes afirmaciones es FALSA:
    - **Respuesta correcta:** Un transpilador es un programa que hace de intérprete y de compilador al mismo tiempo.
    - **Clave:** Pregunta oficial #38 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Un transpilador es un programa que hace de intérprete y de compilador al mismo tiempo.» (repasar Tema III.2 en el Manual).
-6. **[2023]** C++ permite especificar más de una función con el mismo nombre en el mismo ámbito. ¿Cómo se denominan estas funciones?
+7. **[2023]** C++ permite especificar más de una función con el mismo nombre en el mismo ámbito. ¿Cómo se denominan estas funciones?
    - **Respuesta correcta:** Funciones sobrecargadas.
    - **Clave:** Pregunta oficial #39 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Funciones sobrecargadas.».
-7. **[2023]** Indica, de las siguientes afirmaciones, cuál es verdadera:
+8. **[2023]** Indica, de las siguientes afirmaciones, cuál es verdadera:
    - **Respuesta correcta:** Un array o vector es un tipo de dato estructurado que permite almacenar un conjunto de datos homogéneo donde cada elemento se almacena de forma consecutiva en memoria.
    - **Clave:** Pregunta oficial #40 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Un array o vector es un tipo de dato estructurado que permite almacenar un conjunto de datos homogéneo donde c» (repasar Tema II.1 en el Manual).
-8. **[2019]** En el lenguaje C++, si hablamos de un bucle con estructura do…while:
+9. **[2019]** En el lenguaje C++, si hablamos de un bucle con estructura do…while:
    - **Respuesta correcta:** Se ejecuta una vez antes de evaluar la condición del bucle.
    - **Clave:** Pregunta oficial #38 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Se ejecuta una vez antes de evaluar la condición del bucle.».
-9. **[2019]** En JAVA, siendo x=6 e y=3 (ambas variables de tipo int), la operación x^y da como resultado:
+10. **[2019]** En JAVA, siendo x=6 e y=3 (ambas variables de tipo int), la operación x^y da como resultado:
    - **Respuesta correcta:** 5
    - **Clave:** Pregunta oficial #46 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «5».
-10. **[2019]** Indique, de entre las siguientes afirmaciones, cuál es relativa a Ruby on Rails (RoR):
+11. **[2019]** Indique, de entre las siguientes afirmaciones, cuál es relativa a Ruby on Rails (RoR):
    - **Respuesta correcta:** Es un framework de desarrollo de aplicaciones web basado en el patrón MVC.
    - **Clave:** Pregunta oficial #50 (TAI LI 2019). Clave: respuesta oficial verificada «Es un framework de desarrollo de aplicaciones web basado en el patrón MVC.» (repasar Tema III.2 en el Manual).
-11. **[2019]** En una sentencia "if" en el lenguaje de programación Python, ¿cómo se identifica el bloque de código a ejecutar si la condición se cumple?
+12. **[2019]** En una sentencia "if" en el lenguaje de programación Python, ¿cómo se identifica el bloque de código a ejecutar si la condición se cumple?
    - **Respuesta correcta:** Cada línea del bloque debe estar precedida por el mismo número de espacios en blanco, con la misma sangría.
    - **Clave:** Pregunta oficial #51 (TAI LI 2019). Clave: respuesta oficial verificada «Cada línea del bloque debe estar precedida por el mismo número de espacios en blanco, con la misma sangría.» (repasar Tema III.2 en el Manual).
+13. **[2018]** ¿Cuál de las siguientes opciones NO representa un tipo de datos primitivo de Java?
+   - **Respuesta correcta:** simple.
+   - **Clave:** Los tipos primitivos de Java son byte, short, int, long, float, double, char y boolean; simple no existe.
+14. **[2018]** En Java, una variable definida con el modificador de acceso protected, es accesible:
+   - **Respuesta correcta:** Desde la clase en la que se ha definido, sus subclases, y desde las clases dentro del mismo paquete.
+   - **Clave:** En Java, protected da acceso desde la propia clase, sus subclases y las clases del mismo paquete.
+15. **[2018]** En Python 3.7, indique qué resultado se obtiene al ejecutar print("Java"*4+"Linux")
+   - **Respuesta correcta:** JavaJavaJavaJavaLinux
+   - **Clave:** En Python, una cadena multiplicada por un entero se repite: "Java"*4 + "Linux" = "JavaJavaJavaJavaLinux".
+16. **[2018]** En Java, el operador == es:
+   - **Respuesta correcta:** Un operador relacional.
+   - **Clave:** == es un operador relacional (de igualdad). En objetos compara referencias; para comparar su contenido se usa equals().
+17. **[2025]** ¿Cómo se llama el bloque de un programa donde se incluyen instrucciones iterativas?
+   - **Respuesta correcta:** Control.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Control.
+18. **[2025]** El slice de un array es:
+   - **Respuesta correcta:** Una subestructura del array.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Una subestructura del array.
+19. **[2024]** Suponga el siguiente programa escrito en un lenguaje de programación estándar:
+integer x=0; while x<100 do (x=x+1; print x; x=x-1;)
+   - **Respuesta correcta:** Este programa es un bucle infinito.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Este programa es un bucle infinito.
+20. **[2024]** Indique la respuesta correcta respecto al lenguaje de programación F#:
+   - **Respuesta correcta:** La palabra clave let enlaza un nombre a un valor o función.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) La palabra clave let enlaza un nombre a un valor o función.
+21. **[2022]** Indique, de las siguientes afirmaciones, cuál es verdadera:
+   - **Respuesta correcta:** Un array o vector es un tipo de dato estructurado que permite almacenar un conjunto de datos homogéneo donde cada elemento se almacena de forma consecutiva en memoria.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Un array o vector es un tipo de dato estructurado que permite almacenar un conjunto de datos homogéneo donde cada elemento se almacena de forma consecutiva en memoria.
+22. **[2022]** Señale la respuesta INCORRECTA. Los tipos más corrientes de anomalías de base de datos son:
+   - **Respuesta correcta:** Lecturas hundidas.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Lecturas hundidas.
+23. **[2019]** En el lenguaje C++, si hablamos de un bucle con estructura do…while:
+   - **Respuesta correcta:** Se ejecuta una vez antes de evaluar la condición del bucle.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Se ejecuta una vez antes de evaluar la condición del bucle.
+24. **[2018]** Cuál de los siguientes NO es un lenguaje de programación orientado a objetos:
+   - **Respuesta correcta:** Pascal
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Pascal
+25. **[2018]** En PHP el operador de comparación ' === ' entre dos valores devuelve TRUE si:
+   - **Respuesta correcta:** Si ambos valores son iguales y son del mismo tipo.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Si ambos valores son iguales y son del mismo tipo.
+26. **[2018]** En el contexto del lenguaje C de ANSI, indique cuales serían los valores de "i" y "s" a la salida del siguiente bucle:
+int n,i,s; s=1;n=5; for (i=1; i<=n; i++) { s=s*i;}
+   - **Respuesta correcta:** i=6 ; s=120
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) i=6 ; s=120
 
 ## Tema III.3: Lenguajes de interrogación de bases de datos: estándar ANSI SQL, procedimientos almacenados, eventos y disparadores
 
@@ -423,7 +540,7 @@ Los SGBD amplían SQL con lenguajes procedimentales: PL/SQL (Oracle), T-SQL (SQL
 - INSTEAD OF se usa típicamente sobre vistas.
 - GRANT … WITH GRANT OPTION permite al receptor conceder el privilegio a otros.
 
-### Preguntas oficiales reales INAP 2019-2025 (16 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (30 preguntas)
 1. **[2025]** ¿A qué tipo de comandos SQL pertenece la instrucción DENY en Transact-SQL?
    - **Respuesta correcta:** DCL.
    - **Clave:** Pregunta oficial #42 (TAI LI 2025 modelo A). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
@@ -439,7 +556,8 @@ Los SGBD amplían SQL con lenguajes procedimentales: PL/SQL (Oracle), T-SQL (SQL
 5. **[2025]** En relación a los niveles de aislamiento de transacción que se definen mediante ANSI SQL, indique cuál de las siguientes sentencias es correcta:
    - **Respuesta correcta:** La lectura repetible protege contra la lectura sucia y la lectura no repetible, pero no contra la lectura fantasma.
    - **Clave:** Pregunta oficial #39 (TAI LI 2025 extraordinario). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
-6. **[2025]** En el sistema gestor de base de datos Oracle, indique qué valor numérico devolverá la ejecución de la siguiente sentencia: SELECT INSTR('Corporate Floor','or', 3, 2) "Prueba" FROM DUAL;
+6. **[2025]** En el sistema gestor de base de datos Oracle, indique qué valor numérico devolverá la ejecución de la siguiente sentencia:
+SELECT INSTR('Corporate Floor','or', 3, 2) "Prueba" FROM DUAL;
    - **Respuesta correcta:** 14
    - **Clave:** Pregunta oficial #40 (TAI LI 2025 extraordinario). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
 7. **[2025]** ¿Cuáles son los tipos de procedimientos almacenados que se pueden usar en SQL Server?
@@ -472,6 +590,50 @@ Los SGBD amplían SQL con lenguajes procedimentales: PL/SQL (Oracle), T-SQL (SQL
 16. **[2019]** En JAVA podemos utilizar el interface PreparedStatement para:
    - **Respuesta correcta:** Permitir ejecutar muchas veces una sentencia SQL.
    - **Clave:** Pregunta de reserva #3 (TAI LI 2019). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+17. **[2018]** Dada una tabla 'Personal' con una columna 'lugar', se quiere obtener el número de personas en cada lugar, cuando haya más de 10 personas en el mismo. Señale la sentencia SQL correcta:
+   - **Respuesta correcta:** SELECT lugar, Count(*) AS numPersonas FROM Personal GROUP BY lugar HAVING Count(*)>10
+   - **Clave:** El filtro sobre un agregado se hace con HAVING tras GROUP BY; WHERE no admite funciones de agregado.
+18. **[2018]** En relación a las sentencias utilizadas en SQL y su tipología, indique la afirmación INCORRECTA:
+   - **Respuesta correcta:** Las sentencias de tipo DCL permiten la definición de estructuras de datos mediante CREATE TABLE o DROP TABLE.
+   - **Clave:** CREATE y DROP son DDL (definición de datos); DCL son GRANT y REVOKE.
+19. **[2018]** Dado un procedimiento almacenado en SQL Server con la cabecera
+CREATE PROCEDURE getEmployees @LastName varchar(50), @FirstName nvarchar(50)
+¿Cuál NO sería una instrucción válida para ejecutar dicho procedimiento?
+   - **Respuesta correcta:** EXEC getEmployees @LastName = N'Rojas', N'Pilar';
+   - **Clave:** En T-SQL, si un parámetro se pasa por nombre (@param = valor), los siguientes también deben pasarse por nombre. Mezclarlos como en d) no es válido.
+20. **[2025]** Una cola se caracteriza por:
+   - **Respuesta correcta:** Tener cabecera y cola.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Tener cabecera y cola.
+21. **[2025]** En relación a SQL, indique cuál de los siguientes comandos permite asignar permisos a las tablas:
+   - **Respuesta correcta:** GRANT
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) GRANT
+22. **[2025]** En SQL, si se quiere restituir todas las modificaciones de datos realizadas desde el inicio de una transacción, o desde un punto de retorno, se debe usar la sentencia:
+   - **Respuesta correcta:** ROLLBACK
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) ROLLBACK
+23. **[2025]** En una base de datos relacional existe una tabla "Departamento". Si lo que se quiere validar es un cambio antes del evento, indique cuál sería una forma válida de comenzar la creación de un Trigger en el estándar ANSI SQL:
+   - **Respuesta correcta:** CREATE TRIGGER Validar_cambio BEFORE UPDATE ON Departamento
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) CREATE TRIGGER Validar_cambio BEFORE UPDATE ON Departamento
+24. **[2024]** Señale la respuesta INCORRECTA referente a los eventos en SQL:
+   - **Respuesta correcta:** Una vez que el evento se ha ejecutado hay que eliminarlo manualmente.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Una vez que el evento se ha ejecutado hay que eliminarlo manualmente.
+25. **[2022]** La cláusula que se utiliza para especificar el criterio de ordenación de la respuesta a una consulta en SQL es:
+   - **Respuesta correcta:** ORDER BY
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) ORDER BY
+26. **[2019]** En SQL, ¿cuál es la sentencia correcta para actualizar la columna 'City' de la tabla 'Customers' con el valor 'PARIS'?
+   - **Respuesta correcta:** UPDATE Customers SET City='PARIS'
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) UPDATE Customers SET City='PARIS'
+27. **[2019]** En relación al lenguaje SQL, ¿cuál de las siguientes afirmaciones es verdadera?
+   - **Respuesta correcta:** GRANT es una sentencia de Lenguaje de Control de Datos (DCL).
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) GRANT es una sentencia de Lenguaje de Control de Datos (DCL).
+28. **[2019]** Indique cuáles de las siguientes etiquetas NO fueron introducidas como novedad en HTML5.
+   - **Respuesta correcta:** <details> y <mark>
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) <details> y <mark>
+29. **[2018]** En el estándar ANSI SQL, la cláusula HAVING:
+   - **Respuesta correcta:** Permite incluir condiciones en las consultas a los grupos definidos.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Permite incluir condiciones en las consultas a los grupos definidos.
+30. **[2018]** En ANSI SQL. De entre los siguientes, ¿qué privilegio NO es posible asignar utilizando el comando GRANT?
+   - **Respuesta correcta:** RESOURCES
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) RESOURCES
 
 ## Tema III.4: Diseño y programación orientada a objetos, patrones de diseño y lenguaje de modelado unificado (UML)
 
@@ -600,7 +762,7 @@ UML (Unified Modeling Language) es un lenguaje gráfico estándar del OMG (tambi
 - Singleton es creacional; Adapter y Decorator, estructurales; Observer y Strategy, de comportamiento.
 - La D de SOLID es la inversión de dependencias (no la inyección, aunque esta la aplica).
 
-### Preguntas oficiales reales INAP 2019-2025 (13 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** ¿Qué patrón de diseño de comportamiento se utiliza para notificar automáticamente a múltiples objetos sobre los cambios de estado de un sujeto, manteniendo un acoplamiento débil?
    - **Respuesta correcta:** Observer.
    - **Clave:** Pregunta oficial #45 (TAI LI 2025 modelo A). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).
@@ -625,7 +787,7 @@ UML (Unified Modeling Language) es un lenguaje gráfico estándar del OMG (tambi
 8. **[2024]** Señale la respuesta INCORRECTA respecto al Lenguaje de Modelado Unificado (UML):
    - **Respuesta correcta:** Muestra únicamente el modelado estático de un sistema software, que puede utilizarse en las diferentes fases de su ciclo de desarrollo.
    - **Clave:** Pregunta oficial #41 (TAI LI 2024 modelo A). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).
-9. **[2024]** Señale la respuesta INCORRECTA. El patrón de diseño “Composite”:
+9. **[2024]** Señale la respuesta INCORRECTA. El patrón de diseño "Composite":
    - **Respuesta correcta:** Se recomienda su uso cuando se quiere añadir responsabilidades a objetos concretos de manera dinámica y transparente y sin afectar a otros objetos.
    - **Clave:** Pregunta oficial #42 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Se recomienda su uso cuando se quiere añadir responsabilidades a objetos concretos de manera dinámica y transp» (repasar Tema III.4 en el Manual).
 10. **[2023]** ¿Cuál de los siguientes términos hace referencia a patrones generales de software para asignación de responsabilidades en el diseño orientado a objetos?
@@ -640,6 +802,39 @@ UML (Unified Modeling Language) es un lenguaje gráfico estándar del OMG (tambi
 13. **[2019]** Cuál de las siguientes afirmaciones NO se corresponde con el lenguaje UML:
    - **Respuesta correcta:** Un tipo de asociación entre elementos estructurales es la dispersión.
    - **Clave:** Pregunta oficial #45 (TAI LI 2019). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).
+14. **[2018]** En UML 2.5, ¿cuál de los siguientes diagramas pertenece a la categoría de diagramas de estructura?
+   - **Respuesta correcta:** Diagrama de paquetes.
+   - **Clave:** El diagrama de paquetes es de estructura; secuencia, actividad y flujo de información son de comportamiento.
+15. **[2018]** ¿Cuál de los siguientes NO es una de las características del modelo orientado a objetos?
+   - **Respuesta correcta:** Durabilidad
+   - **Clave:** La durabilidad es una propiedad ACID de las transacciones, no una característica del modelo orientado a objetos.
+16. **[2018]** Indique cuál de los siguientes es un patrón de tipo creacional:
+   - **Respuesta correcta:** Singleton
+   - **Clave:** Singleton es creacional; Composite y Proxy son estructurales e Iterator es de comportamiento.
+17. **[2025]** En el contexto de la relación entre clases y objetos, ¿cuál es la definición técnica más precisa de una instancia?
+   - **Respuesta correcta:** Es un ejemplar concreto e individualizado de una clase que posee su propio estado.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Es un ejemplar concreto e individualizado de una clase que posee su propio estado.
+18. **[2024]** Señale la respuesta INCORRECTA respecto al Lenguaje de Modelado Unificado (UML):
+   - **Respuesta correcta:** Muestra únicamente el modelado estático de un sistema software, que puede utilizarse en las diferentes fases de su ciclo de desarrollo.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Muestra únicamente el modelado estático de un sistema software, que puede utilizarse en las diferentes fases de su ciclo de desarrollo.
+19. **[2024]** Señale la respuesta INCORRECTA. El patrón de diseño "Composite":
+   - **Respuesta correcta:** Se recomienda su uso cuando se quiere añadir responsabilidades a objetos concretos de manera dinámica y transparente y sin afectar a otros objetos.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Se recomienda su uso cuando se quiere añadir responsabilidades a objetos concretos de manera dinámica y transparente y sin afectar a otros objetos.
+20. **[2022]** ¿Cuál de las siguientes características NO se corresponde con el modelo orientado a objetos?
+   - **Respuesta correcta:** Durabilidad.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Durabilidad.
+21. **[2022]** ¿Cuál de los siguientes términos hace referencia a patrones generales de software para asignación de responsabilidades en el diseño orientado a objetos?
+   - **Respuesta correcta:** GRASP
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) GRASP
+22. **[2019]** En relación a la representación de los diagramas de casos de uso del Lenguaje de Modelado Unificado (UML), indique la correcta.
+   - **Respuesta correcta:** Los diagramas de casos de uso contienen actores, relaciones y casos de usos.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Los diagramas de casos de uso contienen actores, relaciones y casos de usos.
+23. **[2019]** En lo referente a los patrones de diseño GoF (Gang of Four), indique cuál de los siguientes se corresponde con un patrón de comportamiento:
+   - **Respuesta correcta:** Iterator
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Iterator
+24. **[2018]** El patrón de diseño que permite disponer de varios métodos y posibilita elegir cuál utilizar en tiempo de ejecución es:
+   - **Respuesta correcta:** Strategy
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Strategy
 
 ## Tema III.5: Arquitectura Java EE / Jakarta EE y plataforma .NET: componentes, persistencia, seguridad e interfaces
 
@@ -754,7 +949,7 @@ Java EE (antes J2EE) es el conjunto de especificaciones para aplicaciones empres
 - .NET MAUI es para interfaces multiplataforma nativas; Blazor para la web con C#.
 - Los lenguajes oficiales de .NET son C#, F# y Visual Basic.
 
-### Preguntas oficiales reales INAP 2019-2025 (17 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (29 preguntas)
 1. **[2025]** ¿Cuál es el componente encargado de compilar el código intermedio a código máquina en tiempo de ejecución en la arquitectura Java EE/Jakarta EE?
    - **Respuesta correcta:** El JIT (Just-In-Time Compiler).
    - **Clave:** Pregunta oficial #47 (TAI LI 2025 modelo A). Clave: Plataformas: Jakarta EE (JVM, JPA, JAX-RS, WAR/EAR) y .NET (CLR, C#, ASP.NET Core, Entity Framework).
@@ -806,6 +1001,42 @@ Java EE (antes J2EE) es el conjunto de especificaciones para aplicaciones empres
 17. **[2019]** Indique cuál de las siguientes opciones corresponde a una API de Java para el procesamiento de documentos en formato XML.
    - **Respuesta correcta:** StAX
    - **Clave:** Pregunta oficial #48 (TAI LI 2019). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+18. **[2018]** En el contexto de Java EE (ahora Jakarta EE), ¿en qué paquete se encuentran las clases e interfaces de Enterprise JavaBeans?
+   - **Respuesta correcta:** javax.ejb
+   - **Clave:** Las clases e interfaces EJB estaban en javax.ejb (en Jakarta EE 9 y posteriores, jakarta.ejb).
+19. **[2018]** ¿Cuál de las siguientes opciones sobre ADO.NET y los proveedores de datos del framework .NET es FALSA?
+   - **Respuesta correcta:** El objeto Operation permite invocar peticiones para recuperación y/o modificación de información sobre la fuente de datos.
+   - **Clave:** En ADO.NET el objeto que ejecuta peticiones contra la fuente de datos es Command; «Operation» no existe.
+20. **[2018]** Spring Boot es:
+   - **Respuesta correcta:** Una plataforma que permite el desarrollo de aplicaciones web "autocontenidas" que llevan embebido el contenedor de servlets.
+   - **Clave:** Spring Boot crea aplicaciones autocontenidas con el contenedor de servlets (Tomcat, Jetty…) embebido.
+21. **[2025]** Dentro de la plataforma .NET, ¿cómo se denomina el componente encargado de ejecutar el manejo de excepciones y la recolección de basura (Garbage Collection)?
+   - **Respuesta correcta:** CLR (Common Language Runtime).
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) CLR (Common Language Runtime).
+22. **[2024]** ¿Cuál es la última versión de .NET con soporte a largo plazo?
+   - **Respuesta correcta:** .NET 8.0
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) .NET 8.0
+23. **[2024]** ¿Qué hará el siguiente código de JavaScript console.log(10 === ‘10')?
+   - **Respuesta correcta:** Imprimirá false.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Imprimirá false.
+24. **[2024]** En el ámbito de ASP.NET Core, señale la respuesta correcta respecto a Razor:
+   - **Respuesta correcta:** Razor es la sintaxis de plantillas utilizada en ASP.NET Core para crear vistas dinámicas en aplicaciones web.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Razor es la sintaxis de plantillas utilizada en ASP.NET Core para crear vistas dinámicas en aplicaciones web.
+25. **[2022]** ¿Qué es ADO.NET?
+   - **Respuesta correcta:** Un componente del framework .NET para comunicación con bases de datos.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Un componente del framework .NET para comunicación con bases de datos.
+26. **[2022]** Indique la respuesta correcta relativa al lenguaje Java 2:
+   - **Respuesta correcta:** Los nombres de las variables pueden contener el carácter $
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Los nombres de las variables pueden contener el carácter $
+27. **[2019]** Indique cuál de las siguientes opciones corresponde a una API de Java para el procesamiento de documentos en formato XML.
+   - **Respuesta correcta:** StAX
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) StAX
+28. **[2019]** ¿Cuál es la funcionalidad de la herramienta "FACILITA"?
+   - **Respuesta correcta:** Una herramienta de la Agencia Española de Protección de Datos para el tratamiento de datos personales de escaso riesgo.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Una herramienta de la Agencia Española de Protección de Datos para el tratamiento de datos personales de escaso riesgo.
+29. **[2018]** En la plataforma .NET, ¿cuál es la unidad mínima de ejecución en el CLR?
+   - **Respuesta correcta:** Assembly
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Assembly
 
 ## Tema III.6: Arquitectura cliente/servidor y multicapa; arquitecturas de servicios web y protocolos asociados
 
@@ -918,7 +1149,7 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 - En tres capas, la presentación no accede directamente a los datos.
 - GraphQL usa un único punto final y el cliente define los campos de la respuesta.
 
-### Preguntas oficiales reales INAP 2019-2025 (8 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (16 preguntas)
 1. **[2025]** ¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?
    - **Respuesta correcta:** Ser un lenguaje XML para describir servicios web, permitiendo describir el servicio a partir de un modelo abstracto de lo que ofrece.
    - **Clave:** Pregunta oficial #50 (TAI LI 2025 modelo A). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
@@ -943,6 +1174,30 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 8. **[2019]** ¿Cuál NO es una característica de los servicios REST?
    - **Respuesta correcta:** Usa la especificación UDDI para publicar y encontrar información sobre los servicios web expuestos.
    - **Clave:** Pregunta oficial #49 (TAI LI 2019). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+9. **[2018]** En un documento WSDL, ¿cómo se denomina la operación que describe un servicio en el que se recibe un mensaje pero no se responde?
+   - **Respuesta correcta:** One-way.
+   - **Clave:** En WSDL 1.1 la operación one-way recibe un mensaje sin responder; notification es la inversa (el servicio envía sin recibir).
+10. **[2018]** En cuanto a la tecnología REST utilizada para la construcción de sistemas con arquitectura orientada a servicios, indique la opción INCORRECTA:
+   - **Respuesta correcta:** A pesar de la gran variedad de tipos de datos que podemos mandar con REST, no es posible utilizar el formato XML.
+   - **Clave:** REST es independiente del formato: puede usar JSON, XML u otros.
+11. **[2018]** ¿Cuál de los siguientes NO es un elemento en el esqueleto base de un mensaje SOAP 1.2?
+   - **Respuesta correcta:** Title
+   - **Clave:** Un mensaje SOAP tiene Envelope, Header (opcional) y Body (y Fault para errores); no existe Title.
+12. **[2025]** En una arquitectura microservicios con Jakarta EE, ¿qué especificación se utiliza para crear servicios REST?
+   - **Respuesta correcta:** Jakarta RESTful Web Services.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Jakarta RESTful Web Services.
+13. **[2022]** En una arquitectura cliente/servidor, cuál de las siguientes afirmaciones es INCORRECTA en el ámbito de las arquitecturas multinivel:
+   - **Respuesta correcta:** Menor coste de comunicaciones ya que consumen menos ancho de banda.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Menor coste de comunicaciones ya que consumen menos ancho de banda.
+14. **[2022]** Señale la afirmación correcta con respecto a WSIL:
+   - **Respuesta correcta:** Es un método alternativo al descubrimiento de servicios Web.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Es un método alternativo al descubrimiento de servicios Web.
+15. **[2018]** La API de Java para la implementación de servicios web RestFul es:
+   - **Respuesta correcta:** JAX-RS
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) JAX-RS
+16. **[2018]** De la pila de especificaciones de los servicios web, indique cuál de los siguientes lenguajes se utiliza para la descripción de los mismos:
+   - **Respuesta correcta:** WSDL
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) WSDL
 
 ## Tema III.7: Aplicaciones web de front-end y de servidor, multiplataforma y multidispositivo; HTML, XML, navegadores y lenguajes de script
 
@@ -1055,7 +1310,7 @@ Arquitectura de una aplicación web y modelos de renderizado; HTML5 (estructura,
 - Enlace bidireccional en Angular: [(ngModel)]; interpolación: {{ }}.
 - React es una biblioteca de código abierto de JavaScript para interfaces de usuario de front-end.
 
-### Preguntas oficiales reales INAP 2019-2025 (16 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (25 preguntas)
 1. **[2025]** En JavaScript, siendo a = 10, b = 4 y c = 4, la expresión condicional (a + b) % 2 == 0 ? c + 4 : c - 2 da como resultado:
    - **Respuesta correcta:** 8
    - **Clave:** Pregunta oficial #40 (TAI LI 2025 modelo A). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
@@ -1104,6 +1359,34 @@ Arquitectura de una aplicación web y modelos de renderizado; HTML5 (estructura,
 16. **[2019]** Indique cuál de las siguientes característica de JavaScript es INCORRECTA:
    - **Respuesta correcta:** Proporciona funciones de segunda clase.
    - **Clave:** Pregunta de reserva #5 (TAI LI 2019). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+17. **[2018]** Con respecto a JSON, señale la correcta:
+   - **Respuesta correcta:** Es un formato de intercambio de datos.
+   - **Clave:** JSON (JavaScript Object Notation) es un formato ligero de intercambio de datos, independiente del lenguaje.
+18. **[2018]** Señale cuál NO es una opción a la hora de desarrollar una aplicación móvil:
+   - **Respuesta correcta:** Desarrollo de aplicaciones web graduales.
+   - **Clave:** Las apps móviles pueden ser nativas, híbridas o web progresivas (PWA). «Web graduales» no existe.
+19. **[2018]** ¿Cuál de las siguientes opciones representa una de las nuevas etiquetas introducidas por HTML5?
+   - **Respuesta correcta:** <progress>
+   - **Clave:** <progress> es una etiqueta nueva de HTML5; <socialmedia>, <blog> y <navigation> no existen (la de navegación es <nav>).
+20. **[2018]** Considerando como premisa la existencia del archivo foto.jpg en la misma ubicación que el archivo que contiene el código HTML indicado a continuación, ¿qué mostraría en pantalla el siguiente código?
+<a href="https://www.boe.es"><img src="foto.jpg" alt="Acceso al BOE"/></a>
+   - **Respuesta correcta:** Mostraría la imagen foto.jpg siendo esta un hipervínculo a la página https://www.boe.es
+   - **Clave:** Si la imagen existe se muestra y actúa como enlace; el texto alt solo aparece si la imagen no carga o para tecnologías de apoyo.
+21. **[2022]** ¿Cuál de estos elementos permiten definir la presentación y estilos de una página web?
+   - **Respuesta correcta:** CSS
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) CSS
+22. **[2022]** Cuál es una de las restricciones básicas que introduce XHTML referente a la sintaxis de sus etiquetas:
+   - **Respuesta correcta:** Para elementos vacíos, se requieren etiquetas finales.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Para elementos vacíos, se requieren etiquetas finales.
+23. **[2019]** Señale la respuesta correcta en relación a las tecnologías y herramientas de desarrollo front-end:
+   - **Respuesta correcta:** Sass, Less y Stylus, son preprocesadores de CSS.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Sass, Less y Stylus, son preprocesadores de CSS.
+24. **[2019]** ¿Cuál de los siguientes registros DNS proporciona información sobre las características básicas del dominio y de la zona en la que se encuentra?
+   - **Respuesta correcta:** SOA
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) SOA
+25. **[2018]** Señale cuál de las siguientes es una plataforma para el desarrollo de apps multiplataforma de Microsoft:
+   - **Respuesta correcta:** Xamarin
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Xamarin
 
 ## Tema III.8: Accesibilidad, diseño universal y usabilidad; confidencialidad y disponibilidad en puestos de usuario; seguridad en el desarrollo
 
@@ -1215,7 +1498,7 @@ Las Pautas de Accesibilidad para el Contenido Web (WCAG) son la recomendación d
 - En OWASP 2021, XSS se agrupa dentro de A03 Inyección.
 - Las contraseñas se almacenan con funciones de derivación lentas y sal (bcrypt, Argon2), nunca con MD5 o SHA-1 a secas.
 
-### Preguntas oficiales reales INAP 2019-2025 (10 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (18 preguntas)
 1. **[2025]** De acuerdo con el artículo 3 del Real Decreto 1112/2018, de 7 de septiembre, sobre accesibilidad de los sitios web y aplicaciones para dispositivos móviles del sector público, indique la opción correcta acerca del contenido accesible de sitios web y apps móviles:
    - **Respuesta correcta:** Incluye la información textual y no textual, documentos y formularios descargables, contenidos multimedia pregrabados, interacción bidireccional y la cumplimentación de procesos de identificación, autenticación, firma y pago.
    - **Clave:** Pregunta oficial #54 (TAI LI 2025 modelo A). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
@@ -1246,6 +1529,30 @@ Las Pautas de Accesibilidad para el Contenido Web (WCAG) son la recomendación d
 10. **[2019]** Según las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.1, ¿cuál es el objetivo de que un contenido sea Distinguible?
    - **Respuesta correcta:** Facilitar a los usuarios ver y oír el contenido, incluyendo la separación entre el primer plano y el fondo.
    - **Clave:** Pregunta oficial #54 (TAI LI 2019). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
+11. **[2018]** Señale cuál NO es una pauta del Principio Perceptible de WCAG 2.1:
+   - **Respuesta correcta:** Ataques epilépticos: No diseñar contenido que pueda causar ataques epilépticos.
+   - **Clave:** El principio Perceptible tiene las pautas 1.1 Alternativas textuales, 1.2 Medios tempodependientes, 1.3 Adaptable y 1.4 Distinguible. «Convulsiones» (2.3) pertenece al principio Operable.
+12. **[2018]** Con respecto a SonarQube, señale la INCORRECTA:
+   - **Respuesta correcta:** Solución diseñada para realizar análisis dinámico del código fuente de manera automática.
+   - **Clave:** SonarQube hace análisis estático, no dinámico, del código fuente.
+13. **[2018]** Señale cuál de las siguientes descripciones se corresponde con la amenaza denominada "Clickjacking":
+   - **Respuesta correcta:** Un usuario malicioso secuestra las pulsaciones de ratón dirigidas a un sitio aparentemente inocente y las redirige a otro sitio, engañando a usuarios de Internet.
+   - **Clave:** El clickjacking oculta elementos de una web bajo otra aparentemente inocente para secuestrar los clics del usuario.
+14. **[2018]** El estándar de accesibilidad para productos y servicios TIC que aplica a las Administraciones Públicas españolas es:
+   - **Respuesta correcta:** UNE-EN 301549:2019
+   - **Clave:** La norma armonizada para la accesibilidad TIC es la UNE-EN 301 549, que recoge los requisitos de WCAG para la web.
+15. **[2024]** Uno de los expertos más reconocidos en usabilidad web, Jakob Nielsen, estableció 10 principios clave que todo diseñador web debe tener en cuenta. ¿Cuál de los siguientes NO es uno de ellos?
+   - **Respuesta correcta:** Reconocimiento después que recuerdo.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Reconocimiento después que recuerdo.
+16. **[2022]** Indique cuántos son los principios generales de usabilidad Web definidos por Jakob Nielsen:
+   - **Respuesta correcta:** 10
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) 10
+17. **[2019]** Según el WCAG 2.1, ¿qué pauta de las siguientes pertenece al principio Comprensible?
+   - **Respuesta correcta:** Predecible
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Predecible
+18. **[2019]** Las siglas UI y UX hacen referencia a:
+   - **Respuesta correcta:** Interfaz de usuario (User Interface) y experiencia de usuario (User eXperience).
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Interfaz de usuario (User Interface) y experiencia de usuario (User eXperience).
 
 ## Tema III.9: Repositorios y control de versiones, generación de código y documentación, metodologías de desarrollo, pruebas, integración continua y plataformas colaborativas
 
@@ -1366,11 +1673,11 @@ Sistemas de control de versiones (centralizados y distribuidos), Git (estados, c
 - Entrega continua: paso manual a producción; despliegue continuo: automático.
 - JMeter es de pruebas de carga; Selenium automatiza el navegador.
 
-### Preguntas oficiales reales INAP 2019-2025 (16 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (27 preguntas)
 1. **[2025]** ¿Cuál de los siguientes NO es un producto orientado a las pruebas de software?
    - **Respuesta correcta:** OneTrust.
    - **Clave:** Pregunta oficial #56 (TAI LI 2025 modelo A). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
-2. **[2025]** En el contexto de una plataforma de desarrollo colaborativo, ¿qué describe mejor una “pull request”?
+2. **[2025]** En el contexto de una plataforma de desarrollo colaborativo, ¿qué describe mejor una "pull request"?
    - **Respuesta correcta:** Una propuesta para fusionar un conjunto de cambios de una rama en otra.
    - **Clave:** Pregunta oficial #57 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Una propuesta para fusionar un conjunto de cambios de una rama en otra.» (repasar Tema III.9 en el Manual).
 3. **[2025]** Señala la respuesta correcta acerca de las pruebas de software:
@@ -1397,7 +1704,7 @@ Sistemas de control de versiones (centralizados y distribuidos), Git (estados, c
 10. **[2023]** Según METRICA v3, ¿qué tipo de pruebas son las que tienen como objetivo verificar el correcto ensamblaje entre los distintos componentes para comprobar que interactúan correctamente a través de sus interfaces, cubren la funcionalidad establecida y se ajustan a los requisitos no funcionales especificados?
    - **Respuesta correcta:** Pruebas de integración.
    - **Clave:** Pregunta oficial #58 (TAI LI 2023 (OEP 2020-2022)). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
-11. **[2023]** Según establece METRICA v3, ¿qué participantes están presentes en la tarea de “Elaboración de los Manuales de Usuario”?
+11. **[2023]** Según establece METRICA v3, ¿qué participantes están presentes en la tarea de "Elaboración de los Manuales de Usuario"?
    - **Respuesta correcta:** Equipo de Proyecto.
    - **Clave:** Pregunta oficial #59 (TAI LI 2023 (OEP 2020-2022)). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
 12. **[2023]** ¿Cuál de las siguientes herramientas NO es un software para el control de versiones?
@@ -1415,3 +1722,36 @@ Sistemas de control de versiones (centralizados y distribuidos), Git (estados, c
 16. **[2019]** Señale cuál de las siguientes herramientas de software libre se utiliza para realizar pruebas de carga y de estrés, permitiendo simular escenarios de concurrencia de usuarios:
    - **Respuesta correcta:** JMeter
    - **Clave:** Pregunta oficial #57 (TAI LI 2019). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+17. **[2018]** Las pruebas cuya finalidad es verificar que los distintos componentes del sistema interactúan correctamente a través de sus interfaces se denominan:
+   - **Respuesta correcta:** Pruebas de integración.
+   - **Clave:** Las pruebas de integración verifican que los componentes interactúan correctamente a través de sus interfaces.
+18. **[2018]** Dado un proyecto git, ¿con qué comando puedo listar las etiquetas?
+   - **Respuesta correcta:** git tag
+   - **Clave:** git tag sin argumentos lista las etiquetas del repositorio.
+19. **[2018]** La plataforma de control de versiones de Microsoft es:
+   - **Respuesta correcta:** Team Foundation Server
+   - **Clave:** Team Foundation Server (hoy Azure DevOps Server) es la plataforma de Microsoft. CVS es libre, ClearCase de IBM y Trello no es control de versiones.
+20. **[2018]** Con respecto a las pruebas de regresión, señale la INCORRECTA:
+   - **Respuesta correcta:** No es posible automatizar las pruebas de regresión.
+   - **Clave:** Las pruebas de regresión se pueden automatizar y conviene hacerlo.
+21. **[2025]** ¿Cuál de los siguientes NO es un producto orientado a las pruebas de software?
+   - **Respuesta correcta:** OneTrust.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) OneTrust.
+22. **[2025]** ¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?
+   - **Respuesta correcta:** Ser un lenguaje XML para describir servicios web, permitiendo describir el servicio a partir de un modelo abstracto de lo que ofrece.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Ser un lenguaje XML para describir servicios web, permitiendo describir el servicio a partir de un modelo abstracto de lo que ofrece.
+23. **[2025]** En el ámbito de los sistemas de control de versiones como Git, ¿qué se entiende por un repositorio?
+   - **Respuesta correcta:** Un espacio que contiene el conjunto de archivos de un proyecto y el historial completo de cambios de cada uno de ellos, permitiendo almacenar, versionar y gestionar su evolución a lo largo del tiempo.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Un espacio que contiene el conjunto de archivos de un proyecto y el historial completo de cambios de cada uno de ellos, permitiendo almacenar, versionar y gestionar su evolución a lo largo del tiempo.
+24. **[2025]** Según el HTML Living Standard de WHATWG, ¿en qué posición debe aparecer la declaración DOCTYPE dentro de la estructura de un documento HTML?
+   - **Respuesta correcta:** En la primera línea, antes del elemento raíz <html>.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) En la primera línea, antes del elemento raíz <html>.
+25. **[2024]** En el contexto de las metodologías de desarrollo de software, ¿cuál de los siguientes es un principio del Manifiesto Ágil?
+   - **Respuesta correcta:** Son bienvenidos los requisitos cambiantes, incluso si llegan tarde al desarrollo.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Son bienvenidos los requisitos cambiantes, incluso si llegan tarde al desarrollo.
+26. **[2024]** Indique la opción correcta sobre un "repositorio bare" en el sistema de control de versiones Git:
+   - **Respuesta correcta:** Un repositorio bare se suele usar para crear un repositorio central de Git remoto.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Un repositorio bare se suele usar para crear un repositorio central de Git remoto.
+27. **[2019]** ¿Cuál de los siguientes NO es un principio del Manifiesto Ágil?
+   - **Respuesta correcta:** El arte de maximizar la cantidad de trabajo realizado es esencial.
+   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) El arte de maximizar la cantidad de trabajo realizado es esencial.

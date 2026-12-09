@@ -30,7 +30,7 @@
       "t": 1
     },
     {
-      "q": "En el contexto de la administración del almacenamiento, ¿qué es el “Thin Provisioning”?",
+      "q": "En el contexto de la administración del almacenamiento, ¿qué es el \"Thin Provisioning\"?",
       "o": [
         "Es un mecanismo de despliegue de discos en red para clientes ligeros.",
         "Es una tecnología que permite agregar discos físicos en caliente a las cabinas de la SAN.",
@@ -271,11 +271,11 @@
         "gpresult",
         "gplist"
       ],
+      "reserva": true,
       "c": 2,
       "e": "Pregunta de reserva #1 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
       "b": "IV",
-      "t": 1,
-      "reserva": true
+      "t": 1
     },
     {
       "q": "Una vez implementado el acceso telemático a la oficina o \"teletrabajo\" mediante VPN, en relación con esta tecnología, indique en qué RFC está definido el protocolo PPTP:",
@@ -285,11 +285,11 @@
         "RFC 1661",
         "RFC 2472"
       ],
+      "reserva": true,
       "c": 1,
       "e": "Pregunta de reserva #2 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.",
       "b": "IV",
-      "t": 9,
-      "reserva": true
+      "t": 9
     },
     {
       "q": "Los dispositivos de interconexión de redes de nuestro sistema, son compatibles con POE++. Señale la afirmación correcta con respecto a este término:",
@@ -299,11 +299,11 @@
         "La alimentación real recibida es de 25,50 Watts.",
         "Se subdivide en dos tipos: Tipo 3 y Tipo 4."
       ],
+      "reserva": true,
       "c": 3,
       "e": "Pregunta de reserva #3 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial verificada «Se subdivide en dos tipos: Tipo 3 y Tipo 4.» (repasar Tema IV.10 en el Manual).",
       "b": "IV",
-      "t": 10,
-      "reserva": true
+      "t": 10
     },
     {
       "q": "Si fuese el motor de Base de Datos ORACLE, indique cuál de los siguientes comandos utilizaria para crear una copia de seguridad de la base de datos origen:",
@@ -313,10 +313,10 @@
         "ORACLE_BCK",
         "COPYDB"
       ],
+      "reserva": true,
       "c": 0,
       "e": "Pregunta de reserva #4 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial definitiva verificada «RMAN».",
       "b": "IV",
-      "reserva": true,
       "t": 2
     },
     {
@@ -327,11 +327,11 @@
         "10.20.30.193",
         "10.20.30.192"
       ],
+      "reserva": true,
       "c": 1,
       "e": "Pregunta de reserva #5 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
       "b": "IV",
-      "t": 7,
-      "reserva": true
+      "t": 7
     }
   ]
 }

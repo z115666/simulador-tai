@@ -1,0 +1,877 @@
+{
+  "id": "TAI_PI_2018",
+  "titulo": "TAI PI 2018",
+  "anio": "2018",
+  "fuente": "Cuestionario 18/TAI-PI escaneado (OCR revisado contra el original) y plantilla definitiva",
+  "partes": [
+    {
+      "seccion": "PRIMERA PARTE",
+      "contexto": "",
+      "preguntas": [
+        {
+          "q": "Según el artículo 11 de la ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, ¿para cuál de los siguientes supuestos NO se requiere a los interesados el uso obligatorio de firma?",
+          "o": [
+            "Formular solicitudes.",
+            "Interponer recursos.",
+            "Desistir de acciones.",
+            "Consultar datos fiscales."
+          ],
+          "c": 3
+        },
+        {
+          "q": "¿Qué nombre recibe el proyecto europeo que supuso el establecimiento de una plataforma europea de interoperabilidad de identidades electrónicas?",
+          "o": [
+            "sTESTA.",
+            "INSIDE.",
+            "STORK.",
+            "INSPIRE."
+          ],
+          "c": 2
+        },
+        {
+          "q": "Según el Reglamento (UE) 2016/679 sobre tratamiento de datos personales (RGPD), ¿sigue siendo obligatoria la inscripción de ficheros a la AEPD?",
+          "o": [
+            "Si.",
+            "No.",
+            "Solamente sigue siendo obligatoria en el caso de ficheros de responsables públicos.",
+            "Solamente sigue siendo obligatoria en el caso de ficheros de responsables privados."
+          ],
+          "c": 1
+        },
+        {
+          "q": "La práctica de las notificaciones por medios electrónicos se realizará:",
+          "o": [
+            "Mediante comparecencia en la sede electrónica de la Administración, a través de la dirección electrónica habilitada única o mediante ambos sistemas.",
+            "A través del dispositivo electrónico identificado por el interesado (fundamentalmente teléfono móvil).",
+            "A través de dirección de correo electrónico identificada por el interesado para el envío de los avisos.",
+            "A través de dispositivo electrónico o dirección de correo electrónico identificada por el interesado para el envío de los avisos."
+          ],
+          "c": 0
+        },
+        {
+          "q": "Conforme a la Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, las personas físicas que no estén obligadas a relacionarse a través de medios electrónicos con las Administraciones Públicas:",
+          "o": [
+            "Podrán elegir al principio de un procedimiento si desean comunicarse con las Administraciones Públicas para el ejercicio de sus derechos y obligaciones a través de medios electrónicos o no, y dicha opción se mantendrá necesariamente hasta el final del procedimiento.",
+            "Deberán comunicarse en todo caso con las Administraciones Públicas para el ejercicio de sus derechos y obligaciones a través de medios no electrónicos.",
+            "Podrán elegir en todo momento si se comunican con las Administraciones Públicas para el ejercicio de sus derechos y obligaciones a través de medios electrónicos o no, y modificar el medio elegido en cualquier momento del procedimiento.",
+            "No podrán comunicarse con las Administraciones Públicas para el ejercicio de sus derechos y obligaciones a través de medios electrónicos salvo que reglamentariamente se declare que pertenecen a un colectivo de personas físicas que por razón de su capacidad económica, técnica, dedicación profesional u otros motivos quede acreditado que tienen acceso y disponibilidad de los medios electrónicos necesarios."
+          ],
+          "c": 2
+        },
+        {
+          "q": "Según se establece en la Ley 19/2013, de Transparencia, Acceso a la Información Pública y Buen Gobierno, en su artículo 11 se establecen los principios a los que tendrá que adecuarse la información publicada en el Portal de Transparencia. Estos principios son:",
+          "o": [
+            "Accesibilidad, integridad e interoperabilidad.",
+            "Accesibilidad, reutilización e interoperabilidad.",
+            "Accesibilidad, disponibilidad y reutilización.",
+            "Accesibilidad, disponibilidad e integridad."
+          ],
+          "c": 1
+        },
+        {
+          "q": "¿En qué año se aprobó la Agenda 2030 para el desarrollo sostenible?",
+          "o": [
+            "2015",
+            "2016",
+            "2017",
+            "2018"
+          ],
+          "c": 0
+        },
+        {
+          "q": "A los efectos de lo dispuesto en la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres, se entenderá por composición equilibrada:",
+          "o": [
+            "La presencia de mujeres y hombres de forma que, en el conjunto a que se refiera, haya un cincuenta por ciento de cada sexo.",
+            "La presencia de mujeres y hombres de forma que, en el conjunto a que se refiera, las personas de cada sexo no superen el ochenta por ciento ni sean menos del veinte por ciento.",
+            "La presencia de mujeres y hombres de forma que, en el conjunto a que se refiera, ambos sexos estén suficientemente representados.",
+            "La presencia de mujeres y hombres de forma que, en el conjunto a que se refiera, las personas de cada sexo no superen el sesenta por ciento ni sean menos del cuarenta por ciento."
+          ],
+          "c": 3
+        },
+        {
+          "q": "Según la Ley de Dependencia, ésta se puede definir como:",
+          "o": [
+            "Estado de carácter permanente en que se encuentran las personas que, por distintas razones y ligadas a la falta o a la pérdida de autonomía fisica, mental, intelectual o sensorial, precisan de la atención de otra u otras personas o ayudas importantes para realizar actividades básicas de la vida diaria.",
+            "Estado de carácter permanente o temporal en que se encuentran las personas que, por razones de enfermedad, precisan de la atención de cuidados no profesionales para obtener información en términos comprensibles y accesibles.",
+            "Condición bajo la cual ciertas personas presentan alguna deficiencia física, mental, intelectual o sensorial, temporal o permanente.",
+            "Situación debida a enfermedad común o profesional y a accidente, sea o no de trabajo, durante el tiempo en que el trabajador reciba asistencia sanitaria de la Seguridad Social y esté impedido para el trabajo."
+          ],
+          "c": 0
+        },
+        {
+          "q": "Indique qué ordenación es correcta respecto a la velocidad de acceso a los datos en distintos tipos de memoria de más rápida a menos rápida:",
+          "o": [
+            "Registros de la CPU, Memoria Caché, Memoria Principal (RAM), Discos magnéticos.",
+            "Registros de la CPU, Memoria SSD, Memoria Caché, Discos magnéticos.",
+            "Memoria Principal (RAM), Registros de la CPU, Memoria Caché, Memoria SSD.",
+            "Registros de la CPU, Memoria Principal (RAM), Memoria SSD, Memoria Caché, Discos magnéticos."
+          ],
+          "c": 0
+        },
+        {
+          "q": "La especificación USB 3.2:",
+          "o": [
+            "a XNOR b = 1",
+            "a XOR b = 1",
+            "a NOR b = 1",
+            "a NAND b = 1"
+          ],
+          "c": 2
+        },
+        {
+          "q": "En relación con las funciones lógicas básicas. Suponiendo que a=1 y b=1, ¿cuál de las siguientes sentencias es correcta?",
+          "o": [
+            "aXxXNORb=1",
+            "aXxXORb=1",
+            "aNORb=1",
+            "aNANDb=1"
+          ],
+          "c": 0
+        },
+        {
+          "q": "En relación a la teoría de grafos, indique la afirmación correcta:",
+          "o": [
+            "El grado de un nodo es el número de aristas que inciden a ese nodo.",
+            "Un grafo es conectado si cada nodo del grafo es adyacente a todos los demás.",
+            "Un grafo es completo si no tiene bucles ni aristas múltiples.",
+            "Un grafo es dirigido si la arista está definida por un par no ordenado."
+          ],
+          "c": 0
+        },
+        {
+          "q": "Un algoritmo de ordenación cuyo funcionamiento se basa en la elección de un elemento llamado pivote es:",
+          "o": [
+            "Selección directa.",
+            "Bubble sort.",
+            "Quicksort.",
+            "Backtracking."
+          ],
+          "c": 2
+        },
+        {
+          "q": "Señale cuál de los siguientes formatos de archivo de configuración de inicialización de Windows 10:",
+          "o": [
+            ".ini",
+            ".conf",
+            ".msi",
+            ".wconf"
+          ],
+          "c": 0
+        },
+        {
+          "q": "En Linux, el directorio /boot:",
+          "o": [
+            "Es el directorio que almacena los archivos de configuración, tanto a nivel de componente como de las aplicaciones instaladas a posteriori.",
+            "Es el directorio que incluye todos los ejecutables y archivos necesarios en el proceso de arranque del sistema.",
+            "Es el directorio del superusuario 'root'.",
+            "Es el directorio que contiene información de los procesos y aplicaciones que se están ejecutando."
+          ],
+          "c": 1
+        },
+        {
+          "q": "La utilidad del comando 'tail' en UNIX es:",
+          "o": [
+            "Permite ver las últimas líneas de un fichero.",
+            "Busca en las últimas 10 líneas de un fichero un patrón dado.",
+            "Lista los últimos archivos creados en el directorio actual del usuario.",
+            "Realiza una búsqueda recursiva, comenzando por el directorio especificado y descendiendo por los subdirectorios."
+          ],
+          "c": 0
+        },
+        {
+          "q": "La versión Pie de Android se corresponde con la versión:",
+          "o": [
+            "7.0",
+            "8.0",
+            "9.0",
+            "10.0"
+          ],
+          "c": 2
+        },
+        {
+          "q": "Respecto a la descomposición en niveles de un DFD podemos decir que:",
+          "o": [
+            "Sigue una aproximación \"bottom-up\" en la que cada nivel proporciona una visión más detallada de una parte definida en el nivel anterior.",
+            "La descomposición se realiza en: diagrama de contexto y funciones primitivas (procesos primitivos).",
+            "El diagrama de contexto es el nivel más alto y delimita la frontera entre el sistema y el mundo exterior.",
+            "El almacén de datos representa el movimiento de los datos, y establece la comunicación entre los procesos y entidades externas."
+          ],
+          "c": 2
+        },
+        {
+          "q": "Según Métrica v3, en el modelo Entidad/Relación extendido las relaciones se definen por:",
+          "o": [
+            "Categoría, nombre, tipo de correspondencia.",
+            "Atributo, cardinalidad, nombre.",
+            "Atributo, dominio, nombre.",
+            "Cardinalidad, nombre, tipo de correspondencia."
+          ],
+          "c": 3
+        },
+        {
+          "q": "En un diagrama de flujo de datos, una entidad externa:",
+          "o": [
+            "Representa la información en reposo utilizada por el sistema independientemente del sistema de gestión de datos (por ejemplo un fichero, base de datos, archivador, etc.). Contiene la información necesaria para la ejecución del proceso.",
+            "Representa una funcionalidad que tiene que llevar a cabo el sistema para transformar o manipular datos.",
+            "Representa procesos que coordinan y sincronizan las actividades de otros procesos del diagrama de flujo de datos.",
+            "Representa un ente ajeno al sistema que proporciona o recibe información del mismo. Puede hacer referencia a departamentos, personas, máquinas, recursos u otros sistemas."
+          ],
+          "c": 3
+        },
+        {
+          "q": "Según Métrica v3, en el diagrama entidad relación extendido, para representar una jerarquía con subtipos que pueden solaparse, en el triángulo invertido hay que incluir el texto:",
+          "o": [
+            "D",
+            "O",
+            "U",
+            "Es_un"
+          ],
+          "c": 1
+        },
+        {
+          "q": "Cuál de los siguientes NO es un lenguaje de programación orientado a objetos:",
+          "o": [
+            "C++",
+            "Objetive-C",
+            "Oz",
+            "Pascal"
+          ],
+          "c": 3
+        },
+        {
+          "q": "En PHP el operador de comparación ' === ' entre dos valores devuelve TRUE si:",
+          "o": [
+            "Ambos valores son iguales.",
+            "Si ambos valores son iguales después de la manipulación de tipos.",
+            "Si ambos valores son iguales y son del mismo tipo.",
+            "Si ambos valores son iguales o son del mismo tipo."
+          ],
+          "c": 2
+        },
+        {
+          "q": "En el contexto del lenguaje C de ANSI, indique cuales serían los valores de \"i\" y \"s\" a la salida del siguiente bucle:\nint n,i,s; s=1;n=5; for (i=1; i<=n; i++) { s=s*i;}",
+          "o": [
+            "i=5 ; s=720",
+            "i=6 ; s=720",
+            "i=6 ; s=120",
+            "i=5 ; s=120"
+          ],
+          "c": 2
+        },
+        {
+          "q": "En el estándar ANSI SQL, la cláusula HAVING:",
+          "o": [
+            "Elimina los registros duplicados en los resultados de una consulta.",
+            "Permite emparejar filas de distintas tablas de forma más eficiente.",
+            "Es equivalente a la cláusula WHERE en caso de usar OUTER JOIN.",
+            "Permite incluir condiciones en las consultas a los grupos definidos."
+          ],
+          "c": 3
+        },
+        {
+          "q": "En ANSI SQL. De entre los siguientes, ¿qué privilegio NO es posible asignar utilizando el comando GRANT?",
+          "o": [
+            "EXECUTE",
+            "UPDATE",
+            "RESOURCES",
+            "REFERENCES"
+          ],
+          "c": 2
+        },
+        {
+          "q": "El patrón de diseño que permite disponer de varios métodos y posibilita elegir cuál utilizar en tiempo de ejecución es:",
+          "o": [
+            "Builder",
+            "Interpreter",
+            "Observer",
+            "Strategy"
+          ],
+          "c": 3
+        },
+        {
+          "q": "En la plataforma .NET, ¿cuál es la unidad mínima de ejecución en el CLR?",
+          "o": [
+            "Assembly",
+            "MSIL",
+            "Manifest",
+            "Entity"
+          ],
+          "c": 0
+        },
+        {
+          "q": "La API de Java para la implementación de servicios web RestFul es:",
+          "o": [
+            "JAX-RS",
+            "JTA",
+            "JPA",
+            "JSTL"
+          ],
+          "c": 0
+        },
+        {
+          "q": "De la pila de especificaciones de los servicios web, indique cuál de los siguientes lenguajes se utiliza para la descripción de los mismos:",
+          "o": [
+            "WSIJ",
+            "WSDL",
+            "SOAP",
+            "UDDI"
+          ],
+          "c": 1
+        },
+        {
+          "q": "Señale cuál de las siguientes es una plataforma para el desarrollo de apps multiplataforma de Microsoft:",
+          "o": [
+            "Xamarin",
+            "PhoneGap",
+            "Titanium",
+            "Ionic"
+          ],
+          "c": 0
+        },
+        {
+          "q": "En el lenguaje de script Powershell, indique qué comando (cmdlet) utilizaría si quisiera crear un alias de otro cmdlet:",
+          "o": [
+            "create-alias",
+            "show-alias",
+            "add-alias",
+            "set-alias"
+          ],
+          "c": 3
+        },
+        {
+          "q": "Indique cuál de las siguientes herramientas se utilizaría en caso de querer garantizar la confidencialidad de la información:",
+          "o": [
+            "Firma electrónica.",
+            "Código CSV.",
+            "Función HASH.",
+            "Cifrado."
+          ],
+          "c": 3
+        },
+        {
+          "q": "En sistemas Linux, ¿qué comando muestra en pantalla por cada archivo el nombre de archivo, propietario y grupo, entre otra información?",
+          "o": [
+            "file",
+            "gawk",
+            "getfacl",
+            "modprobe"
+          ],
+          "c": 2
+        },
+        {
+          "q": "Indique cuál de los siguientes términos se corresponde con un servicio que permite a los administradores de tecnologías de la información implementar las actualizaciones de productos de Microsoft más recientes:",
+          "o": [
+            "APT-GET",
+            "YUM",
+            "WSUS",
+            "MOJAVE"
+          ],
+          "c": 2
+        },
+        {
+          "q": "En el contexto de la virtualización de sistemas, indique cuál de los siguientes hipervisores se comportaría como un programa más ejecutándose sobre el sistema operativo instalado sobre la máquina real:",
+          "o": [
+            "Hipervisor tipo 2.",
+            "Hipervisor bare-metal.",
+            "Hipervisor unhosted.",
+            "Hipervisor nativo."
+          ],
+          "c": 0
+        },
+        {
+          "q": "¿A qué se corresponden las siglas del protocolo IMAP?",
+          "o": [
+            "Internet Mail Access Protocol.",
+            "Internet Mail Auth Protocol.",
+            "Internet Message Auth Protocol.",
+            "Internet Message Access Protocol."
+          ],
+          "c": 3
+        },
+        {
+          "q": "Seleccione entre los protocolos siguientes aquel que se emplea en el envío de correos electrónicos entre servidores de correo:",
+          "o": [
+            "POP3",
+            "SMTP",
+            "IMAP",
+            "MX"
+          ],
+          "c": 1
+        },
+        {
+          "q": "¿Desde línea de comandos, en Windows 10, con los privilegios adecuados, cómo podemos cambiar la contraseña de un usuario llamado \"pepe\"?",
+          "o": [
+            "net user --change pepe",
+            "net user --passwd pepe",
+            "net user pepe",
+            "net user pepe *"
+          ],
+          "c": 3
+        },
+        {
+          "q": "¿Cuál de los siguientes es un algoritmo de cifrado asimétrico?",
+          "o": [
+            "AES",
+            "Blowfish",
+            "ElGamal",
+            "TDES"
+          ],
+          "c": 2
+        },
+        {
+          "q": "Indique qué longitudes de onda son las apropiadas para utilizar con fibra monomodo:",
+          "o": [
+            "1310 y 1550 nm.",
+            "850 y 1310 nm.",
+            "850 y 1300 nm.",
+            "650 y 850 nm."
+          ],
+          "c": 0
+        },
+        {
+          "q": "En una transmisión se envían secuencialmente dos tramas (A:0111011 ; B:0011100). Para incorporar un mecanismo de detección de errores se va a añadir un bit de paridad impar a cada una. ¿Cuáles serían los bits de paridad impar en cada caso?",
+          "o": [
+            "A:0 ; B:0",
+            "A:1 ; B:0",
+            "A:0 ; B:1",
+            "A:1 ; B:1"
+          ],
+          "c": 0
+        },
+        {
+          "q": "Señale la respuesta INCORRECTA en relación con la tecnología Bluetooth:",
+          "o": [
+            "Se engloba dentro de las tecnologías WPAN.",
+            "Varios equipos Bluetooth conectados entre sí pueden formar una red piconet.",
+            "La pila de protocolos Bluetooth incluye, entre otros, LMP y L2CAP.",
+            "Los sistemas Bluetooth operan en la banda ISM de los 5 GHz."
+          ],
+          "c": 3
+        },
+        {
+          "q": "En IPv6, el campo \"Clase de Tráfico\" tiene un tamaño de:",
+          "o": [
+            "6 bits.",
+            "8 bits.",
+            "10 bits.",
+            "12 bits."
+          ],
+          "c": 1
+        },
+        {
+          "q": "Según el modelo OSI, ¿en qué capa quedaría encuadrado el protocolo RPC?",
+          "o": [
+            "Capa red.",
+            "Capa transporte.",
+            "Capa sesión.",
+            "Capa presentación."
+          ],
+          "c": 2
+        },
+        {
+          "q": "Indique cuál de las siguientes direcciones IPv4 es una dirección IP clase B asignable:",
+          "o": [
+            "10.16.7.2",
+            "192.168.25.34",
+            "172.16.256.22",
+            "183.45.33.12"
+          ],
+          "c": 3
+        },
+        {
+          "q": "¿Qué puerto utiliza por defecto HTTPS?",
+          "o": [
+            "25",
+            "80",
+            "143",
+            "443"
+          ],
+          "c": 3
+        },
+        {
+          "q": "Señale cuál de las siguientes etiquetas ha sido eliminada en HTML5:",
+          "o": [
+            "<big>",
+            "<div>",
+            "<article>",
+            "<a>"
+          ],
+          "c": 0
+        },
+        {
+          "q": "En un protocolo de conexión TLS v1.3, ¿quién inicia la conexión en el proceso Handshake?",
+          "o": [
+            "El servidor.",
+            "El cliente.",
+            "La puede iniciar tanto el cliente como el servidor.",
+            "El que tenga el certificado digital que acredita su identidad."
+          ],
+          "c": 1
+        },
+        {
+          "q": "Según la Ley Orgánica 3/2018, de Protección de Datos Personales y Garantía de los Derechos Digitales, ¿en cuál de los siguientes entidades los responsables y encargados del tratamiento NO están obligados a la designación de un Delegado de Protección de Datos?",
+          "o": [
+            "Los establecimientos financieros de crédito.",
+            "Los colegios profesionales.",
+            "Las federaciones deportivas cuando traten datos de menores de edad.",
+            "Los profesionales de la salud que ejerzan su actividad a título individual."
+          ],
+          "c": 3,
+          "reserva": true
+        },
+        {
+          "q": "Seleccione, de entre los siguientes niveles de array de discos RAID, aquel que emplee códigos Hamming para la corrección de errores en disco:",
+          "o": [
+            "RAID 1",
+            "RAID 2",
+            "RAID 4",
+            "RAID 5"
+          ],
+          "c": 1,
+          "reserva": true
+        },
+        {
+          "q": "El estándar de accesibilidad para productos y servicios TIC que aplica a las Administraciones Públicas españolas es:",
+          "o": [
+            "UNE-EN 301549:2019",
+            "UNE-EN 301341:2019",
+            "UNE-EN 301876:2019",
+            "UNE-EN 301803:2019"
+          ],
+          "c": 0,
+          "reserva": true
+        },
+        {
+          "q": "Cuál de los siguientes sistemas de archivos, especialmente diseñado para optimizar dispositivos con memorias SSD, es el sucesor de HFS+",
+          "o": [
+            "NTFS",
+            "APFS",
+            "Ext4",
+            "exFAT"
+          ],
+          "c": 1,
+          "reserva": true
+        },
+        {
+          "q": "Según estándar ANSI/TIA 942, ¿a qué TIER debe corresponderse un CPD para cumplir con un grado de disponibilidad del 99,741%?",
+          "o": [
+            "TIER 1",
+            "TIER 2",
+            "TIER 3",
+            "TIER 4"
+          ],
+          "c": 1,
+          "reserva": true
+        }
+      ]
+    },
+    {
+      "seccion": "SUPUESTO BLOQUE III",
+      "contexto": "Con la finalidad de informar a los ciudadanos acerca de la zona de estacionamiento regulado en todos los municipios de España, se propone la creación de un registro, donde los ayuntamientos deberán publicar su normativa al respecto reflejando para cada tramo de calle cual es la tipología de zona que le corresponde (verde/azul/..).\n\nPor otro lado también se deberá tener en cuenta las franjas horarias y la tarifa asociada a cada zona.\n\nA efectos de este supuesto se consideran las siguientes premisas:\n• Todos los días, incluyendo los festivos, el estacionamiento es regulado.\n• Cada tramo de calle está definido por la numeración que la delimita.\n• El SGBD utilizado será SQL Server.\n• El lenguaje de programación empleado en el desarrollo del sistema de información será orientado a objetos (JAVA).\n\nA continuación, se presenta un modelo Entidad Relación extendido inacabado, en lo sucesivo E/R, que representa parte del dominio de la información (ver figura).",
+      "preguntas": [
+        {
+          "q": "Indique el tipo de correspondencia necesaria para representar en el diagrama E/R la relación que falta entre los tipos de zona y los tramos de las calles.",
+          "o": [
+            "A través de una relación 0:1 entre TipoZona y TramoCalle.",
+            "A través de una relación N:M entre TipoZona y TramoCalle.",
+            "A través de una relación 1:1 entre TipoZona y TramoCalle.",
+            "A través de una relación 1:N entre TipoZona y TramoCalle."
+          ],
+          "c": 3
+        },
+        {
+          "q": "Si para un municipio, tenemos la zona Azul, definida por las franjas horarias de 9:00 a 15:00 y de 17:00 a 20:00, ¿qué tipo de correspondencia se debería emplear en la relación?",
+          "o": [
+            "Sería una relación 1:N entre TipoZona y FranjaHoraria.",
+            "Sería una relación 1:N entre FranjaHoraria y TipoZona.",
+            "Sería una relación 1:1 entre TipoZona y FranjaHoraria.",
+            "Sería una relación 1:0 entre TipoZona y FranjaHoraria."
+          ],
+          "c": 0
+        },
+        {
+          "q": "¿Cuál de las siguientes tablas se obtiene de transformar la entidad Calle del modelo E/R al modelo físico, teniendo en cuenta las asociaciones que tiene? (PK es Primary Key y FK es Foreign Key)",
+          "o": [
+            "calle(idCalle (PK), nombre)",
+            "calle(idCalle (PK), idTramoCalle (FK), nombre)",
+            "calle(idCalle (PK), idMunicipio (FK), nombre)",
+            "calle(idCalle (PK), idMunicipio (FK), idTramoCalle(FK), nombre)"
+          ],
+          "c": 2
+        },
+        {
+          "q": "Se ha podido cometer un error en el traspaso del diagrama E/R al modelo físico en relación a la cardinalidad de las entidades de las calles y sus tramos. Para ello se quiere realizar una comprobación básica entre ambas tablas. ¿Qué resultado obtendremos de la siguiente sentencia ejecutada en SQL Server?\nSELECT Calle.nombre, count(TramoCalle.idTramoCalle)\nFROM TramoCalle RIGHT JOIN Calle ON Calle.idCalle = TramoCalle.idCalle\nGROUP BY Calle.idCalle, Calle.nombre",
+          "o": [
+            "Una fila por cada tramo que tenga al menos una calle asignada. Y se mostrará el nombre de la calle y el número de tramos de dicho calle.",
+            "Una fila por cada tramo que tenga o no tenga calles asignadas. Y se mostrará el nombre de la calle y el número de tramos de dicho calle.",
+            "Una fila por cada calle, tenga o no tenga tramos asignados. Y se mostrará el nombre de la calle y el número de tramos de dicho calle.",
+            "Una fila por cada calle que tenga al menos un tramo asignado. Y se mostrará el nombre de la calle y el número de tramos de dicho calle."
+          ],
+          "c": 2
+        },
+        {
+          "q": "En el SGBD tiene que crear un procedimiento almacenado \"calcularTarifa\" cuyos parámetros de entrada sean tipo de zona (idZona) y el número de minutos (Minutos), ambos tipo entero. ¿Cuál de las siguientes declaraciones de cabecera sería correcta?",
+          "o": [
+            "CREATE PROCEDURE calcularTarifa @idZona int, @Minutos int",
+            "CREATE PROCEDURE calcularTarifa @idZona, @Minutos",
+            "CREATE PROCED calcularTarifa (@idZona int, @Minutos int)",
+            "CREATE PROCED calcularTarifa @TipoZona int, @Minutos int"
+          ],
+          "c": 0
+        },
+        {
+          "q": "Le piden que ejecute el anterior procedimiento que ha creado. ¿Cuál de las siguientes sentencias es INCORRECTA?",
+          "o": [
+            "EXECUTE calcularTarifa @idZona = 1, @Minutos = 50;",
+            "EXECUTE calcularTarifa @Minutos = 50, @idZona = 1;",
+            "EXECUTE calcularTarifa 1, 50;",
+            "EXECUTE calcularTarifa @Minutos = 50, 1;"
+          ],
+          "c": 3
+        },
+        {
+          "q": "Teniendo en cuenta que el SGBD es SQL Server sobre JAVA, debe realizar una conexión JDBC. ¿Cuál sería la URL correcta para establecer la conexión con la base de datos si el servidor se encuentra en la IP 10.10.1.124 y el puerto 3306?",
+          "o": [
+            "jdbc:sql://10.10.1.124:3306;user=MyUserName;password=*****;",
+            "sqlserver:jdbc://10.10.1.124:3306;user=MyUserName;password=*****;",
+            "sqlserver:ansi:10.10.124:3306;user=MyUserName;password=*****;",
+            "jdbc:sqlserver://10.10.1.124:3306;user=MyUserName;password=*****;"
+          ],
+          "c": 3
+        },
+        {
+          "q": "Le han pedido que elabore los esquemas de mensajes de respuesta de un servicio web. ¿Qué deben contener las etiquetas Z1 y Z2 en el siguiente párrafo del esquema para que los elementos Nombre de Calle (nc) y Número de Calle (numc) aparezcan en el XML en el mismo orden en el que han sido declarados?\n<xs:complexType>\n<Z1>\n  <xsd:element name=\"nc\" type=\"nc\">\n    <xsd:annotation>\n      <xsd:documentation>Nombre de Calle</xsd:documentation>\n    </xsd:annotation>\n  </xsd:element>\n  <xsd:element name=\"numc\" type=\"numc\">\n    <xsd:annotation>\n      <xsd:documentation>Numero de Calle</xsd:documentation>\n  </xsd:annotation>\n  </xsd:element>\n<Z2>\n</xs:complexType>",
+          "o": [
+            "Z1=xsd:grouptype ; Z2=/xsd:grouptype",
+            "Z1= xsd:sequence ; Z2=/xsd:sequence",
+            "Z1=xsd:elementLocation ; Z2=/xsd:elementLocation",
+            "Z1=xsd:elementOrder ; Z2=/xsd:elementOrder"
+          ],
+          "c": 1
+        },
+        {
+          "q": "Se quieren realizar modificaciones en el sistema para posibilitar la aplicación de bonificaciones a los vehículos menos contaminantes. Para ello se debe ampliar la funcionalidad, incorporando la matrícula como nuevo parámetro a un método ya existente. ¿Cómo añadiriamos este parámetro?",
+          "o": [
+            "Sobrecargando el método incorporando un parámetro más con la matrícula del vehículo.",
+            "Sobreescribiendo el método incorporando un parámetro más con la matrícula del vehículo.",
+            "Definiendo una nueva clase abstracta como pública donde se definirá un nuevo evento que envíe la matrícula al método que ya existe.",
+            "Remitiendo la matrícula en alguno de los parámetros ya definidos, e incorporando la lógica pertinente en el método para que si el formato de la cadena de texto encaja con el de una matrícula se tenga en cuenta dicha información."
+          ],
+          "c": 0
+        },
+        {
+          "q": "La herramienta empleada para realizar el control de versiones del proyecto será Apache Subversion. Si vamos a realizar un evolutivo con nuevas funcionalidades, sin haber finalizado el desarrollo del sistema actual, ¿qué elemento SVN utilizariamos para aislar el nuevo evolutivo del desarrollo principal?",
+          "o": [
+            "Aislaríamos los desarrollos a través de transacciones del SVN.",
+            "Se crearía un paquete con aquellos componentes a modificar y se marcarían a través de etiquetas \"modified\".",
+            "Se emplearía el concepto \"dependency\" que permite conocer las dependencias en el código fuente.",
+            "Se crearía una rama \"Branch\" paralela al \"Trunk\" que posteriormente sería mezclada."
+          ],
+          "c": 3
+        },
+        {
+          "q": "Nuestra aplicación deberá interactuar con otros sistemas de información, para ello hará uso de servicios web bajo el estándar Web Services Security. ¿Cuál de los siguientes mecanismos del estándar WS-Security podríamos utilizar para garantizar la identidad del actor?",
+          "o": [
+            "BinarySecurityToken, que describe cómo codificar certificados X.509 y tickets de Kerberos así como la inclusión de claves cifradas opacas.",
+            "CriptToken, que permite intercambiar tokens de identificación basados en usuario y contraseña.",
+            "El establecimiento de conexiones VPN que garantizan la identidad y autenticidad de los actores.",
+            "Gracias a que disponemos de la clave privada del actor, tenemos la certeza de la identidad de este."
+          ],
+          "c": 0
+        },
+        {
+          "q": "Para garantizar la persistencia, deberá utilizar alguna implementación de la especificación de JPA. ¿Cuál de los siguientes frameworks nos ofrecen una implementación de dicha especificación?",
+          "o": [
+            "DataSource.",
+            "Top ORM.",
+            "Java persistence implementation.",
+            "EclipseLink."
+          ],
+          "c": 3,
+          "reserva": true
+        },
+        {
+          "q": "Nuestro sistema de información estará formado por diversas capas, independizando la capa de presentación, de la lógica de negocio y de acceso a datos. ¿Qué elemento emplearemos para transferir los datos de una capa a otra?",
+          "o": [
+            "POJOO (Plain Old Java Object Oriented).",
+            "DTO (Data Transfer Object).",
+            "DAO (Data Access Object).",
+            "DCA (Data Connected Architecture)."
+          ],
+          "c": 1,
+          "reserva": true
+        },
+        {
+          "q": "Atendiendo al enunciado propuesto, en el diagrama de casos de uso del sistema, ¿cuáles serían los actores?",
+          "o": [
+            "Ayuntamiento, ciudadano, base de datos y sistemas móviles",
+            "Terminal móvil, antenas de telefonía móvil y parquímetro.",
+            "Ayuntamiento, ciudadano y administrador del sistema.",
+            "Sistema de geolocalización, base de datos del INE y librerías de componentes internas."
+          ],
+          "c": 2,
+          "reserva": true
+        }
+      ]
+    },
+    {
+      "seccion": "SUPUESTO BLOQUE IV",
+      "contexto": "Trabaja en la unidad de informática de una empresa pública que presta servicios para la administración electrónica y para ello cuenta con dos CPDs, uno principal dentro de las instalaciones de la empresa y otro de respaldo situado en un Ministerio cercano.\n\nEl edificio en el que se encuentra la empresa se ha quedado pequeño debido al crecimiento de la misma y se le ha comunicado que se va a proceder al traslado del personal y del CPD a otro edificio situado a una calle de distancia.\n\nAprovechando el traslado se quieren modernizar las infraestructuras y ampliar la capacidad de algunos de los sistemas.\n\nComo personal informático se le nombra parte del comité de traslado para la resolución de las cuestiones técnicas.",
+      "preguntas": [
+        {
+          "q": "En el nuevo CPD tenemos un servidor con Linux llamado \"servidor_del_traslado\" y se ha decidido crear un usuario específico que se llamará \"traslado\" con contraseña \"zzzz\", que pertenezca al grupo ya existente \"migracion\" y cuyo directorio principal (HOME_DIR) sea /traslado/respaldo ¿Cómo lo haría?",
+          "o": [
+            "useradd traslado -d /traslado/respaldo -p migracion -g zzzz",
+            "useradd -d /traslado/respaldo -g migracion -p zzzz traslado",
+            "useradd -g /traslado/respaldo -d migracion -p zzzz traslado",
+            "useradd -p /traslado/respaldo -g migracion -d zzzz traslado"
+          ],
+          "c": 1
+        },
+        {
+          "q": "Para ver que todo es correcto, compruebe remotamente el uid y el gid del usuario \"traslado\" en el \"servidor_del_traslado\", que se ha creado anteriormente.",
+          "o": [
+            "ssh servidor_del_traslado -l traslado id uid gid",
+            "ssh -host servidor_del_traslado -l traslado id",
+            "ssh servidor_del_traslado traslado id",
+            "ssh servidor_del_traslado -l traslado id"
+          ],
+          "c": 3
+        },
+        {
+          "q": "Le piden que en el servidor Linux añada una ruta que permita ir al destino 10.254.252.4 a través del gateway 10.253.1.254 que está conectado a un firewall. ¿Cómo lo haría?",
+          "o": [
+            "route new-net 10.254.252.4 netmask 255.255.255.0 gw 10.253.1.254",
+            "route add -net 10.254.252.4 netmask 255.255.255.0 gw via 10.253.1.254",
+            "route add -net 10.254.252.4 netmask 255.255.255.0 gw add 10.253.1.254",
+            "route add -net 10.254.252.4 netmask 255.255.255.0 gw 10.253.1.254"
+          ],
+          "c": 3
+        },
+        {
+          "q": "¿Cómo podría listar las rutas existentes y así cerciorarse de que la ruta anterior está bien añadida?",
+          "o": [
+            "ip route path",
+            "ip route list",
+            "ip show route",
+            "ip view route"
+          ],
+          "c": 1
+        },
+        {
+          "q": "Se va a dar un nuevo direccionamiento temporal para la migración. Se trata de la red 10.1.248.0 / 21. ¿Cuál es la dirección de broadcast?",
+          "o": [
+            "10.255.255.255",
+            "10.1.255.255",
+            "10.1.254.255",
+            "10.1.248.255"
+          ],
+          "c": 1
+        },
+        {
+          "q": "Parece que hay problemas a nivel 2 debido a unas MAC antiguas. ¿Qué parámetro del comando ARP hay que usar para mostrar la tabla ARP?",
+          "o": [
+            "arp -all",
+            "arp -i",
+            "arp -a",
+            "arp -g"
+          ],
+          "c": 2
+        },
+        {
+          "q": "Se va a instalar el protocolo SMTP en un servidor y debe indicar qué puerto por defecto debería abrirse en el firewall.",
+          "o": [
+            "53",
+            "110",
+            "25",
+            "138"
+          ],
+          "c": 2
+        },
+        {
+          "q": "En el nuevo CPD se está valorando la instalación de un Cloud Computing de software libre. ¿Cuál podría utilizarse?",
+          "o": [
+            "Openstack",
+            "Azure",
+            "Salesforce",
+            "AWS"
+          ],
+          "c": 0
+        },
+        {
+          "q": "Le han solicitado información sobre virtualización, ¿a qué se refieren las siglas VDI?",
+          "o": [
+            "Virtual Disk Infrastructure.",
+            "Virtual Definition Infraestructure.",
+            "Virtual Desktop Infrastructure.",
+            "Virtual Desktop Interface."
+          ],
+          "c": 2
+        },
+        {
+          "q": "Para evitar problemas debido a las latencias, se ha decidido aumentar en el Apache a 500 el número de segundos antes de que la sesión SSL expire en la Cache de Sesión. ¿Qué variable habría que modificar?",
+          "o": [
+            "SSLSessionCacheTimeout",
+            "SSLOCSessionCacheTimeout",
+            "SSLSessionTimeoutCache",
+            "SSLStaplingErrorCacheTimeout"
+          ],
+          "c": 0
+        },
+        {
+          "q": "Le informan de que se está obteniendo un código 405 al intentar conectarse a ciertos servicios migrados. ¿Qué significa ese código de estado de respuesta http?",
+          "o": [
+            "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+            "El cliente no posee los permisos necesarios para cierto contenido, por lo que el servidor está rechazando otorgar una respuesta apropiada.",
+            "El método solicitado es conocido por el servidor pero ha sido deshabilitado y no puede ser utilizado.",
+            "El cliente ha indicado pre-condiciones en sus encabezados la cual el servidor no cumple."
+          ],
+          "c": 2
+        },
+        {
+          "q": "Le han enviado una alerta de seguridad sobre un posible ataque de Fraggle. ¿En qué consiste?",
+          "o": [
+            "El atacante bloquea la pila TCP con peticiones de Ips.",
+            "El atacante envía peticiones RCK y el sistema operativo se desborda.",
+            "El atacante envía una gran cantidad de tráfico de solicitudes \"echo UDP\" a una dirección IP de Difusión.",
+            "El atacante bloquea el reloj de la placa base mediante peticiones de números aleatorios."
+          ],
+          "c": 2
+        },
+        {
+          "q": "Antes de comenzar a apagar servidores se quiere hacer, a modo de backup local, un tar.gz de las configuraciones de los servidores ubicadas en la carpeta /backup/tomcat ¿Cómo lo haría?",
+          "o": [
+            "tar.gz -czvf configuraciones.tar.gz /backup/tomcat/",
+            "tar -czvf /backup/tomcat/ configuraciones.tar.gz",
+            "tar -czvf configuraciones.tar.gz /backup/tomcat/",
+            "tar -xvf configuraciones.tar.gz /backup/tomcat/"
+          ],
+          "c": 2,
+          "reserva": true
+        },
+        {
+          "q": "Le indican que no se llega al servidor por el puerto 777 y las comunicaciones ya están comprobadas. ¿Cómo podría saber si el servidor está escuchando por el puerto 777?",
+          "o": [
+            "netstat -i :777",
+            "ip port :777",
+            "lsof -i :777",
+            "listen -i :777"
+          ],
+          "c": 2,
+          "reserva": true
+        },
+        {
+          "q": "La seguridad es clave y por ello le han dicho que hay que securizar las redes filtrando las conexiones por IP y puerto. ¿Qué hardware necesita?",
+          "o": [
+            "Host IDS.",
+            "Cortafuegos de capa de red.",
+            "Network PIDS.",
+            "Honeypot."
+          ],
+          "c": 1,
+          "reserva": true
+        }
+      ]
+    }
+  ]
+}

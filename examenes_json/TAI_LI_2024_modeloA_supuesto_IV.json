@@ -82,7 +82,7 @@
       "t": 7
     },
     {
-      "q": "En un switch Cisco que hay en la organización, se ejecuta el comando “switchport access vlan 1”. Esto permitirá:",
+      "q": "En un switch Cisco que hay en la organización, se ejecuta el comando \"switchport access vlan 1\". Esto permitirá:",
       "o": [
         "Asignar un puerto a la VLAN 1.",
         "Asignar el puerto 1 del switch a la VLAN donde estamos situados en la consola del switch.",
@@ -258,11 +258,11 @@
         "Editando el parámetro smtp_helo en el fichero /etc/postfix/master.cf y reiniciando posteriormente el servidor Postfix.",
         "Editando el parámetro $helo_name en /etc/postfix/main.cf y reiniciando posteriormente el servidor Postfix."
       ],
+      "reserva": true,
       "c": 3,
       "e": "Pregunta de reserva #1 (TAI LI 2024 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
       "b": "IV",
-      "t": 3,
-      "reserva": true
+      "t": 3
     },
     {
       "q": "Como no hay suficientes tomas Ethernet en la zona física donde están los profesores, se va a instalar una red WiFi con protocolo WPA3-Enterprise. En este caso, para acceder a la red WiFi habrá que utilizar:",
@@ -272,11 +272,11 @@
         "Un servidor RADIUS o cualquier solución que permita EAP-TLS.",
         "Una contraseña de 192 bits usando el algoritmo GMCP-256."
       ],
+      "reserva": true,
       "c": 2,
       "e": "Pregunta de reserva #2 (TAI LI 2024 modelo A · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.",
       "b": "IV",
-      "t": 6,
-      "reserva": true
+      "t": 6
     },
     {
       "q": "En la base de datos MySQL de Profesores, nos piden que añadamos una tabla de los profesores para el curso de INGLES BASICO, que se llamará \"ProfesoresIngles\" con sus nombres y apellidos. Para ello, y tras acceder como root a MYSQL, ingresaremos el comando:",
@@ -286,10 +286,10 @@
         "CREAR TABLA ProfesoresIngles KEY apellidos, nombre;",
         "CREATE TABLE ProfesoresIngles (nombre, apellido);"
       ],
+      "reserva": true,
       "c": 0,
       "e": "Pregunta de reserva #3 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «CREATE TABLE ProfesoresIngles (id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, nombre VARCHAR(30), apellido1 VARCH».",
       "b": "IV",
-      "reserva": true,
       "t": 2
     },
     {
@@ -300,11 +300,11 @@
         "systemctl status nagios",
         "https://profesores.es nagios"
       ],
+      "reserva": true,
       "c": 0,
       "e": "Pregunta de reserva #4 (TAI LI 2024 modelo A · Supuesto II). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.",
       "b": "IV",
-      "t": 4,
-      "reserva": true
+      "t": 4
     },
     {
       "q": "Se ha instalado un servidor web con HTTPS y certificado SSL de servidor para proteger la conexión entre los clientes y el servidor, para lo cual la conexión usará TLS. Según las recomendaciones del Centro Criptológico Nacional, ¿cuál es la versión mínima y la recomendada a usar en TLS?",
@@ -314,11 +314,11 @@
         "La versión mínima aceptable es la 1.2 y se recomienda usar la 1.3",
         "La versión mínima aceptable es la 1.1 y se recomienda usar la 1.3"
       ],
+      "reserva": true,
       "c": 2,
       "e": "Pregunta de reserva #5 (TAI LI 2024 modelo A · Supuesto II). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.",
       "b": "IV",
-      "t": 8,
-      "reserva": true
+      "t": 8
     }
   ]
 }

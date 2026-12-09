@@ -30,7 +30,7 @@
       "t": 5
     },
     {
-      "q": "¿Qué sentencia habría que ejecutar si se quiere añadir un nuevo registro a la tabla “CuerpoBecado”?",
+      "q": "¿Qué sentencia habría que ejecutar si se quiere añadir un nuevo registro a la tabla \"CuerpoBecado\"?",
       "o": [
         "INSERT INTO CuerpoBecado (Codigo, Denominacion) VALUES ('TAI, 'Técnico Auxiliar de Informática');",
         "INSERT INTO CuerpoBecado (Codigo, Denominacion) VALUES (TAI, Técnico Auxiliar de Informática);",
@@ -43,7 +43,7 @@
       "t": 3
     },
     {
-      "q": "¿Qué tipo de correspondencia hay entre las tablas “SolicitudBeca” y “FicheroAdjunto”?",
+      "q": "¿Qué tipo de correspondencia hay entre las tablas \"SolicitudBeca\" y \"FicheroAdjunto\"?",
       "o": [
         "Un registro de SolicitudBeca puede tener N registros de FicheroAdjunto.",
         "Un registro de SolicitudBeca puede tener como máximo un registro de FicheroAdjunto.",
@@ -160,7 +160,7 @@
       "t": 6
     },
     {
-      "q": "Se desea añadir una tabla “Subsanacion” con las columnas numéricas IdSubsanacion e IdSolicitudBeca y la columna alfanumérica de 2000 caracteres TextoFundamento. ¿Cuál de las siguientes sentencias sería la correcta?",
+      "q": "Se desea añadir una tabla \"Subsanacion\" con las columnas numéricas IdSubsanacion e IdSolicitudBeca y la columna alfanumérica de 2000 caracteres TextoFundamento. ¿Cuál de las siguientes sentencias sería la correcta?",
       "o": [
         "CREATE TABLE Subsanacion (IdSubsanacion bigint, IdSolicitudBeca bigint, TextoFundamento varchar(2000));",
         "CREATE Subsanacion (IdSubsanacion bigint, IdSolicitudBeca bigint, TextoFundamento varchar(2000));",
@@ -212,7 +212,7 @@
       "t": 5
     },
     {
-      "q": "Según “Técnicas y Practicas” de Métrica v3, si se quisiera optimizar el modelo físico de datos para reducir o simplificar el número de accesos a la base de datos, ¿cuál de las siguientes acciones se aplicaría?",
+      "q": "Según \"Técnicas y Practicas\" de Métrica v3, si se quisiera optimizar el modelo físico de datos para reducir o simplificar el número de accesos a la base de datos, ¿cuál de las siguientes acciones se aplicaría?",
       "o": [
         "Combinar entidades si los accesos son frecuentes en transacciones distintas.",
         "Eliminar entidades.",
@@ -264,18 +264,18 @@
       "t": 5
     },
     {
-      "q": "Para diseñar el estilo de los campos de entrada obligatorios del formulario de solicitud se va a hacer uso del siguiente selector CSS: “input:required”. ¿Cuál es su especificidad?",
+      "q": "Para diseñar el estilo de los campos de entrada obligatorios del formulario de solicitud se va a hacer uso del siguiente selector CSS: \"input:required\". ¿Cuál es su especificidad?",
       "o": [
         "1-1-0.",
         "0-1-1.",
         "1-0-1.",
         "1-0-0."
       ],
+      "reserva": true,
       "c": 1,
       "e": "Pregunta de reserva #1 (TAI LI 2024 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
-      "t": 7,
-      "reserva": true
+      "t": 7
     },
     {
       "q": "Se quiere facilitar el uso de herramientas de asistencia en la página. ¿Qué atributo utilizaría para indicar que un elemento se actualizará?",
@@ -285,10 +285,10 @@
         "aria-flowto.",
         "aria-valuenow."
       ],
+      "reserva": true,
       "c": 0,
       "e": "Pregunta de reserva #2 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «aria-live.».",
       "b": "III",
-      "reserva": true,
       "t": 8
     },
     {
@@ -299,11 +299,11 @@
         "SELECT * FROM FicheroAdjunto WHERE Denominacion NOT LIKE '%.pdf' AND IdSolicitudBeca = (SELECT IdSolicitudBeca FROM SolicitudBeca WHERE AñoConvocatoria = 2024 AND IdInteresado = (SELECT IdInteresado FROM Interesado WHERE DocumentoIdentidad = '00000000T'))",
         "SELECT * FROM FicheroAdjunto WHERE Denominacion NOT LIKE 'pdf' AND IdSolicitudBeca = (SELECT IdSolicitudBeca FROM SolicitudBeca WHERE AñoConvocatoria = 2024 AND IdInteresado = (SELECT IdInteresado FROM Interesado WHERE DocumentoIdentidad = '00000000T'));"
       ],
+      "reserva": true,
       "c": 2,
       "e": "Pregunta de reserva #3 (TAI LI 2024 modelo A · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "III",
-      "t": 3,
-      "reserva": true
+      "t": 3
     },
     {
       "q": "¿Qué tendrá que configurar en el backend si quiere restringir que las únicas peticiones HTTP de origen cruzado iniciadas desde scripts que se acepten procedan del frontend?",
@@ -313,11 +313,11 @@
         "TLS.",
         "CORS."
       ],
+      "reserva": true,
       "c": 3,
       "e": "Pregunta de reserva #4 (TAI LI 2024 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
-      "t": 7,
-      "reserva": true
+      "t": 7
     },
     {
       "q": "Quiere facilitar la incorporación de otros desarrolladores al proyecto y para ello, en el repositorio de código, va a crear un fichero en el que incluirá, entre otra información, el propósito del proyecto y cómo arrancarlo localmente. Esa información se incluirá en el fichero:",
@@ -327,10 +327,10 @@
         "LICENSE.",
         "CITATION."
       ],
+      "reserva": true,
       "c": 1,
       "e": "Pregunta de reserva #5 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «README.MD.».",
       "b": "III",
-      "reserva": true,
       "t": 9
     }
   ]
