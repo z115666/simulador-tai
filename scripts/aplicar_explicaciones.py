@@ -37,6 +37,25 @@ def main():
                 text = '|'.join(parts[1:])
             x['preguntas'][i]['e'] = text.strip()
             n += 1
+    # 2.ª pasada: preguntas repetidas en otros exámenes (misma pregunta y mismas opciones en el mismo orden)
+    def norm(t):
+        return re.sub(r'[^0-9a-záéíóúüñ]+', ' ', str(t).lower()).strip()
+    def key(q):
+        return (norm(q['q']), tuple(norm(o) for o in q['o']), q['c'])
+    def generica(q):
+        return q.get('e', '').startswith('Respuesta según la plantilla')
+    buenas = {}
+    for x in items.values():
+        for q in x['preguntas']:
+            if not generica(q) and q.get('e'):
+                buenas.setdefault(key(q), q['e'])
+    r = 0
+    for x in items.values():
+        for q in x['preguntas']:
+            if generica(q) and key(q) in buenas:
+                q['e'] = buenas[key(q)]
+                r += 1
+    print('Explicaciones reutilizadas de preguntas idénticas:', r)
     cat_path.write_text(json.dumps(cat, ensure_ascii=False), 'utf-8')
     (EJ / 'catalogo_oficiales.js').write_text('window.TAI_OFICIALES = ' + json.dumps(cat, ensure_ascii=False) + ';\n', 'utf-8')
     ov_path.write_text(json.dumps(ov, ensure_ascii=False, indent=1), 'utf-8')
