@@ -7,7 +7,7 @@ App web de estudio para el **Cuerpo de Técnicos Auxiliares de Informática de l
 ## Qué incluye
 - **Temario de los 34 temas** del programa oficial (I: 9 · II: 6 · III: 9 · IV: 10), redactado a nivel de academia (unas 280 páginas impresas), con ideas clave, resumen, epígrafe oficial, normativa enlazada, tablas, trampas habituales del tribunal, buscador, tamaño de letra ajustable, apuntes por tema e impresión/PDF por tema, bloque o completo.
 - **Tarjetas con repetición espaciada** (algoritmo tipo SM-2: Otra vez / Difícil / Bien / Fácil), con tarjetas del temario, las preguntas INAP como tarjetas y tarjetas propias.
-- **Tests**: simulacro completo (80 + supuesto, 120 min, −1/3, mínimo 25 por parte), los 5 exámenes oficiales INAP 2019-2025 con sus preguntas de reserva, 11 supuestos prácticos, test por tema, test a medida y repaso inteligente de fallos (1-3-7-15-30 días).
+- **Tests**: simulacro completo (80 + supuesto, 120 min, −1/3, mínimo 25 por parte), los 5 exámenes oficiales INAP 2019-2025 con sus preguntas de reserva, 11 supuestos prácticos, 533 preguntas propias (al menos 30 preguntas entre oficiales y propias en cada tema), test por tema, test a medida y repaso inteligente de fallos (1-3-7-15-30 días).
 - **Plan de hoy**, cuenta atrás al examen, objetivo diario, mapa de dominio por tema, historial y actividad.
 - Progreso guardado en el dispositivo, con **exportación/importación** para pasarlo entre PC y móvil. Los tests en curso se guardan solos y se pueden reanudar.
 
@@ -18,7 +18,7 @@ App web de estudio para el **Cuerpo de Técnicos Auxiliares de Informática de l
 | `assets/` | `app.js` (lógica), `app.css` (sistema de diseño), `theme.js` |
 | `data/programa.js` | **Fuente única** del programa oficial (34 temas, estructura del examen y reparto) |
 | `data/tarjetas.js` | Tarjetas de memorización adicionales por tema |
-| `data/bank.json` / `bank.js` | Banco de preguntas y supuesto de elaboración propia |
+| `data/bank.json` / `bank.js` | Banco de preguntas y supuesto de elaboración propia (se amplía con `scripts/merge_banco_propio.py`) |
 | `temario/data_blq1-4.js` | Contenido de los temas |
 | `examenes_json/` | Exámenes oficiales INAP convertidos (catálogo `.json` y `.js`) |
 | `scripts/` | Descarga, conversión, reclasificación al programa de 34 temas, QA y pack NotebookLM |

@@ -23,7 +23,7 @@ Incluye los supuestos prácticos de Bloque IV (Sistemas) y Bloque III (Desarroll
 6. La aplicación web para ciudadanos debe ubicarse en:
    - **Respuesta correcta:** Una DMZ
    - **Clave:** Servicios expuestos en la DMZ.
-7. El certificado del servidor web público debe garantizar como mínimo:
+7. La configuración TLS del servidor web público debe ofrecer como mínimo:
    - **Respuesta correcta:** TLS 1.2 o superior
    - **Clave:** Protocolos obsoletos deshabilitados.
 8. Para el teletrabajo seguro de 60 personas la solución más adecuada es:

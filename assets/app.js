@@ -571,13 +571,23 @@
     EX = { tipo, tit, qs, ans: Array(qs.length).fill(null), flag: Array(qs.length).fill(false), doubt: Array(qs.length).fill(false), struck: qs.map(() => [false, false, false, false]), i: 0, inst, end: secs ? Date.now() + secs * 1000 : 0, secs, started: Date.now(), sups, shown: Array(qs.length).fill(false) };
     openExam();
   }
-  function persistNow() { clearTimeout(saveTmr); if (EX) LS.set('session', { ...EX, qs: EX.qs.map((q) => ({ id: q.id, parte: q.parte, scored: q.scored })), saved: Date.now() }); }
+  function persistNow() { clearTimeout(saveTmr); if (EX) LS.set('session', { ...EX, qs: EX.qs.map((q) => ({ id: q.id, parte: q.parte, scored: q.scored, ot: q.o })), saved: Date.now() }); }
   function persistExam() { clearTimeout(saveTmr); saveTmr = setTimeout(persistNow, 250); }
   function restoreExam(d) {
     const qs = d.qs.map((x) => QMAP[x.id] ? { ...QMAP[x.id], parte: x.parte, scored: x.scored } : null);
     if (qs.some((q) => !q)) { LS.del('session'); return false; }
+    // Si el banco cambió el orden de las opciones, se reubican las respuestas por su texto; si no se puede, la pregunta queda en blanco.
+    const ans = d.ans.slice(), struck = (d.struck || qs.map(() => [false, false, false, false])).map((r) => r.slice());
+    qs.forEach((q, k) => {
+      const ot = d.qs[k].ot;
+      if (ot && ot.join('\u241f') === q.o.join('\u241f')) return;
+      if (!ot && q.origen !== 'propia') return;
+      const map = (i) => (ot && i !== null && i !== undefined ? q.o.indexOf(ot[i]) : -1);
+      if (ans[k] !== null) { const n = map(ans[k]); ans[k] = n >= 0 ? n : null; }
+      const prev = struck[k] || []; struck[k] = q.o.map(() => false); prev.forEach((v, i) => { const n = map(i); if (v && n >= 0) struck[k][n] = true; });
+    });
     const paused = Date.now() - d.saved;
-    EX = { ...d, qs, end: d.end ? d.end + paused : 0 }; delete EX.saved;
+    EX = { ...d, ans, struck, qs, end: d.end ? d.end + paused : 0 }; delete EX.saved;
     openExam(); return true;
   }
   function openExam() {

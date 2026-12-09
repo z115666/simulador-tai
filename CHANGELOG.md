@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 2026-12-09 (noche) · Banco de preguntas propio ampliado
+- 378 preguntas propias nuevas (de 155 a 533), con explicación en todas: cada tema tiene ahora al menos 30 preguntas entre oficiales y propias, y al menos 12 propias.
+- Revisadas para no repetir preguntas que ya estaban en el banco.
+- Corregida la posición de la respuesta correcta: antes el 67 % de las preguntas propias tenía la respuesta en la «B». Ahora se reparte entre A, B, C y D (22-29 % cada una). Las opciones numéricas se ordenan de menor a mayor y las del tipo «Ninguna de las anteriores» no se mueven.
+- P087 y P088 pasan al tema I.9; reformulada la pregunta de TLS del supuesto propio.
+- Un test sin terminar guardado antes de esta actualización se recupera con las respuestas en su sitio aunque cambie el orden de las opciones.
+
 ## 2026-12-09 (tarde) · Temario a nivel de academia
 - Los 34 temas reescritos y ampliados (≈ 500 KB de contenido; el temario completo impreso ocupa unas 280 páginas A4): 5-9 secciones por tema con desarrollo, tablas comparativas, ejemplos de supuesto práctico y trampas habituales del tribunal.
 - Nuevo recuadro «Ideas clave para el examen» al comienzo de cada tema (también en el índice del tema, en el buscador, en la impresión y en el pack de NotebookLM).
