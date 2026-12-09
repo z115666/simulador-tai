@@ -1,0 +1,47 @@
+0|Según el art. 11.2 de la Ley 39/2015, la firma solo es obligatoria para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir de acciones y renunciar a derechos. Para consultar datos basta con identificarse.
+1|I.8|STORK fue el proyecto piloto europeo que creó una plataforma de interoperabilidad de identidades electrónicas entre Estados miembros, antecedente del nodo eIDAS. sTESTA es la red transeuropea entre administraciones, INSIDE el sistema de gestión de documentos y expedientes electrónicos de la AGE e INSPIRE, la directiva de información geográfica.
+2|El RGPD suprimió la inscripción de ficheros en la AEPD. Se sustituyó por la responsabilidad proactiva y el registro de actividades de tratamiento (art. 30 RGPD) que lleva cada responsable.
+3|I.8|Según el art. 43.1 de la Ley 39/2015, las notificaciones electrónicas se practican por comparecencia en la sede electrónica, por la dirección electrónica habilitada única o por ambos sistemas. El dispositivo o el correo que indica el interesado solo sirven para recibir avisos.
+5|Según el art. 11 de la Ley 19/2013, el Portal de la Transparencia debe seguir los principios de accesibilidad, interoperabilidad y reutilización.
+8|El art. 2 de la Ley 39/2006 define la dependencia como el estado permanente de quienes, por la falta o pérdida de autonomía física, mental, intelectual o sensorial, necesitan la atención de otras personas o ayudas importantes para las actividades básicas de la vida diaria.
+9|Orden de más rápida a más lenta: registros de la CPU, caché (L1, L2, L3), RAM, SSD y discos magnéticos. Cuanto más rápida es la memoria, más cara y de menor capacidad.
+10|USB 3.2 (2017) aumenta la velocidad de transferencia: hasta 20 Gbps en el modo Gen 2x2, que usa los dos carriles del conector USB-C. Los 40 Gbps son de USB4/Thunderbolt 3.
+11|XNOR vale 1 cuando las dos entradas son iguales, así que 1 XNOR 1 = 1. En cambio, 1 XOR 1 = 0, 1 NOR 1 = 0 y 1 NAND 1 = 0.
+12|El grado de un nodo es el número de aristas que inciden en él. Un grafo es completo si cada nodo es adyacente a todos los demás, es conexo si existe un camino entre cada par de nodos y es dirigido si sus aristas son pares ordenados.
+13|Quicksort elige un pivote, coloca a un lado los elementos menores y al otro los mayores, y ordena las dos partes de forma recursiva. Su coste medio es O(n log n).
+14|Los ficheros .ini son ficheros de configuración de inicialización en Windows, con secciones [sección] y pares clave=valor, como desktop.ini. Hoy la mayor parte de la configuración está en el Registro. Los .msi son paquetes de instalación.
+15|/boot contiene lo necesario para arrancar el sistema: el núcleo (vmlinuz), el initramfs y la configuración del gestor de arranque (GRUB). La a) describe /etc, la c) /root y la d) /proc.
+16|tail muestra las últimas líneas de un fichero (10 por defecto, o -n N); tail -f sigue el fichero en tiempo real, algo muy útil con los logs.
+18|III.1|Los DFD se descomponen de arriba abajo (top-down): el diagrama de contexto (nivel 0) es el más alto y delimita la frontera del sistema con las entidades externas, y cada nivel siguiente detalla los procesos del anterior hasta los procesos primitivos.
+20|Una entidad externa es algo ajeno al sistema (persona, departamento, otro sistema) que envía o recibe información. La a) describe un almacén, la b) un proceso y la c), un proceso de control.
+21|Según la plantilla oficial, en la notación de Métrica v3 la jerarquía con subtipos que pueden solaparse se indica con una «O» (overlapping, solapada) dentro del triángulo invertido. Los subtipos exclusivos (disjuntos) se marcan de otra forma.
+22|Pascal es un lenguaje estructurado (procedimental), no orientado a objetos; su extensión Object Pascal (Delphi) sí lo es. C++, Objective-C y Oz admiten orientación a objetos.
+23|En PHP, === es la igualdad estricta: devuelve true si los valores son iguales y del mismo tipo. == compara después de convertir los tipos.
+24|El bucle multiplica s por 1, 2, 3, 4 y 5, así que s = 5! = 120. Termina cuando i vale 6, porque la condición i <= 5 ya es falsa.
+25|HAVING filtra los grupos que forma GROUP BY y puede usar funciones de agregado. DISTINCT elimina duplicados y WHERE filtra filas antes de agrupar.
+26|Con GRANT se conceden privilegios sobre objetos como SELECT, INSERT, UPDATE, DELETE, REFERENCES o EXECUTE. RESOURCE es un rol predefinido de Oracle, no un privilegio de ANSI SQL.
+27|El patrón Strategy encapsula varios algoritmos intercambiables tras una interfaz común y permite elegir uno en tiempo de ejecución.
+28|El ensamblado (assembly, .dll o .exe) es la unidad mínima de despliegue, versionado y ejecución del CLR. Contiene el código MSIL y un manifiesto con sus metadatos.
+29|JAX-RS (hoy Jakarta RESTful Web Services) es la API de Java para servicios REST. JTA es para transacciones, JPA para persistencia y JSTL, la librería de etiquetas de JSP.
+30|WSDL describe un servicio web: sus operaciones, mensajes, tipos y puntos de acceso. SOAP es el protocolo de mensajes y UDDI, el registro de servicios.
+31|Xamarin era la plataforma de Microsoft para crear apps multiplataforma en C#; su sucesora es .NET MAUI (el soporte de Xamarin terminó en mayo de 2024). PhoneGap, Titanium e Ionic no son de Microsoft.
+32|Set-Alias crea o cambia un alias de un cmdlet; por ejemplo, Set-Alias np notepad. New-Alias también crea alias, pero falla si el alias ya existe.
+33|El cifrado garantiza la confidencialidad. La firma electrónica aporta autenticidad e integridad, el CSV permite verificar documentos y el hash, la integridad.
+34|getfacl muestra, para cada fichero, su nombre, propietario y grupo (como comentarios) y sus listas de control de acceso (ACL). file identifica el tipo de fichero y modprobe carga módulos del kernel.
+35|WSUS (Windows Server Update Services) permite a los administradores gestionar y distribuir las actualizaciones de Microsoft dentro de la red. apt-get y yum son gestores de paquetes de Linux.
+36|El hipervisor de tipo 2 (hosted) se ejecuta como una aplicación sobre un sistema operativo anfitrión, como VirtualBox o VMware Workstation. El de tipo 1 (nativo o bare-metal) se instala directamente sobre el hardware.
+37|IMAP significa Internet Message Access Protocol y usa los puertos 143 y 993 (con TLS).
+38|Los servidores de correo se envían los mensajes entre sí por SMTP, localizando el servidor de destino con el registro MX del DNS. POP3 e IMAP sirven al usuario para leer su buzón.
+40|ElGamal es un algoritmo asimétrico basado en el logaritmo discreto. AES, Blowfish y TDES son simétricos.
+41|La fibra monomodo trabaja en las segunda y tercera ventanas (1310 y 1550 nm). La multimodo usa sobre todo 850 y 1300 nm.
+43|La afirmación incorrecta es la d): Bluetooth opera en la banda ISM de 2,4 GHz, no en la de 5 GHz.
+44|En la cabecera IPv6, Traffic Class ocupa 8 bits (DSCP + ECN) y Flow Label, 20 bits.
+45|RPC (llamada a procedimiento remoto) se encuadra en la capa de sesión del modelo OSI.
+46|La clase B va de 128 a 191 en el primer octeto, así que 183.45.33.12 es clase B y pública. 10.x es clase A, 192.168.x es clase C privada y 172.16.256.22 no es válida porque 256 supera 255.
+47|HTTPS usa por defecto el puerto TCP 443. El 80 es HTTP, el 25 SMTP y el 143, IMAP.
+48|HTML5 eliminó etiquetas de presentación como <big>, <center>, <font> y <strike>, porque el estilo se define con CSS. <article> es nueva en HTML5.
+49|En TLS 1.3 el cliente inicia el handshake con ClientHello, en el que ya incluye su parte del intercambio de claves; el servidor responde con ServerHello.
+50|Según el art. 34.1.l LOPDGDD, los centros sanitarios deben designar un DPD, salvo los profesionales de la salud que ejercen a título individual. Sí están obligados, entre otros, los establecimientos financieros de crédito, los colegios profesionales y las federaciones deportivas que tratan datos de menores.
+51|RAID 2 reparte los datos a nivel de bit y usa códigos Hamming para corregir errores. Hoy no se usa.
+53|APFS (Apple File System) sustituye a HFS+ desde macOS High Sierra e iOS 10.3 y está optimizado para SSD (copy-on-write, instantáneas, cifrado nativo).
+54|Disponibilidad según TIA-942: Tier I, 99,671 %; Tier II, 99,741 %; Tier III, 99,982 %; Tier IV, 99,995 %.

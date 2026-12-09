@@ -1,0 +1,14 @@
+0|Cada tramo de calle tiene un único tipo de zona y un tipo de zona (verde, azul…) se aplica a muchos tramos, así que la relación TipoZona–TramoCalle es 1:N.
+1|Una zona tiene varias franjas horarias (9-15 y 17-20) y cada franja pertenece a una zona, así que la relación TipoZona–FranjaHoraria es 1:N.
+2|En una relación 1:N, la clave del lado «1» pasa como clave ajena a la tabla del lado «N». La calle pertenece a un municipio (lleva idMunicipio como FK) y es el tramo el que lleva idCalle, no al revés.
+3|RIGHT JOIN conserva todas las filas de Calle, aunque no tengan tramos, y COUNT(TramoCalle.idTramoCalle) no cuenta los nulos. Sale una fila por calle con su número de tramos, que es 0 si no tiene ninguno.
+4|En T-SQL los parámetros llevan @ y su tipo: CREATE PROCEDURE calcularTarifa @idZona int, @Minutos int AS …. Los paréntesis son opcionales y la palabra PROCED no existe (la abreviatura válida es PROC).
+5|III.3|En T-SQL los parámetros se pueden pasar por posición o por nombre, en cualquier orden, pero después de un parámetro con nombre ya no se puede pasar uno por posición. Por eso la d) es incorrecta.
+6|La URL de JDBC de SQL Server tiene la forma jdbc:sqlserver://host:puerto;propiedad=valor;…. El puerto por defecto de SQL Server es el 1433; el 3306 del enunciado suele ser el de MySQL.
+7|xsd:sequence obliga a que los elementos hijos aparezcan en el orden en que se declaran. xsd:all permite cualquier orden y xsd:choice, solo uno de ellos.
+8|Añadir un método con el mismo nombre y un parámetro más (la matrícula) es sobrecarga: conviven las dos firmas. La sobrescritura (override) redefine un método heredado con la misma firma.
+9|En Subversion, para aislar un desarrollo nuevo se crea una rama (branch, en /branches) copiando el trunk, y al terminar se fusiona (merge) con el trunk. Las etiquetas (tags) marcan versiones.
+10|WS-Security define el BinarySecurityToken para incluir credenciales binarias (certificados X.509, tickets Kerberos) que acreditan la identidad del actor. Para usuario y contraseña existe el UsernameToken; «CriptToken» no existe.
+11|EclipseLink es la implementación de referencia de JPA (antes TopLink); Hibernate y OpenJPA son otras implementaciones. DataSource es una interfaz de JDBC.
+12|Un DTO (Data Transfer Object) es un objeto simple que transporta datos entre capas o sistemas. El DAO encapsula el acceso a la base de datos.
+13|Los actores son roles externos que interactúan con el sistema: el ayuntamiento (publica su normativa), el ciudadano (consulta) y el administrador del sistema. Una base de datos o una librería interna no son actores.

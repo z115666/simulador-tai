@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 2026-12-10 (tarde) — Explicaciones propias en todos los exámenes oficiales
+
+- Las 1.260 preguntas oficiales (libre 2018-2025 y promoción interna 2018-2025, con todos los supuestos) tienen explicación propia: artículo o norma aplicable, por qué es correcta y por qué fallan las demás. Ya no queda ninguna que diga solo «según la plantilla».
+- Las preguntas idénticas entre exámenes (promoción interna que repite las de libre) heredan automáticamente la explicación (`aplicar_explicaciones.py`).
+- Corregidas las preguntas 11 (USB 3.2) y 12 (funciones lógicas) de la primera parte de PI 2018: el OCR había mezclado sus opciones. Se revisó el resto del cuestionario contra el PDF escaneado.
+- Se señala cuando la plantilla oficial del INAP es discutible (PI 2019, pregunta 25 sobre HTML5) y reetiquetados algunos temas mal clasificados.
+
 ## 2026-12-10 · Todos los exámenes oficiales y supuestos con figuras
 - **Examen TAI LI OEP 2018** completo (primer ejercicio de 100 + 5 preguntas en 90 min y segundo ejercicio con dos supuestos de 30 + 5 en 70 min), transcrito del escaneo del INAP y revisado pregunta a pregunta contra el original, con explicación en todas las preguntas.
 - **Promoción interna 2018, 2019, 2020-2022, 2021-2024 y 2025** (50 + 5 preguntas y supuestos de 12 + 3; 90 min; −1/4 por error, que la app aplica en esos exámenes).

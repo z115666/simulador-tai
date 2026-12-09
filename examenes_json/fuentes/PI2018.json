@@ -111,20 +111,20 @@
         {
           "q": "La especificación USB 3.2:",
           "o": [
-            "a XNOR b = 1",
-            "a XOR b = 1",
-            "a NOR b = 1",
-            "a NAND b = 1"
+            "Deja de usar los cables USB Tipo C.",
+            "No existe, la última es la 3.1",
+            "Aumenta la velocidad de transferencia de datos sobre la versión anterior.",
+            "Ofrece velocidades de hasta 40 Gbps."
           ],
           "c": 2
         },
         {
           "q": "En relación con las funciones lógicas básicas. Suponiendo que a=1 y b=1, ¿cuál de las siguientes sentencias es correcta?",
           "o": [
-            "aXxXNORb=1",
-            "aXxXORb=1",
-            "aNORb=1",
-            "aNANDb=1"
+            "a XNOR b = 1",
+            "a XOR b = 1",
+            "a NOR b = 1",
+            "a NAND b = 1"
           ],
           "c": 0
         },

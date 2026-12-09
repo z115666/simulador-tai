@@ -1,0 +1,15 @@
+0|useradd -d define el directorio personal y -g el grupo principal (que ya debe existir), y el nombre del usuario va al final. Ojo: -p espera la contraseña ya cifrada (hash), así que en la práctica se usa passwd o chpasswd.
+1|ssh host -l usuario comando ejecuta el comando en el equipo remoto con ese usuario (equivale a ssh usuario@host comando). id muestra el uid, el gid y los grupos.
+2|La sintaxis clásica es route add -net destino netmask máscara gw puerta_de_enlace. En sistemas modernos el equivalente es ip route add 10.254.252.0/24 via 10.253.1.254.
+3|ip route list (o ip route show, o simplemente ip route) muestra la tabla de rutas; en la herramienta antigua, route -n.
+4|Una /21 son bloques de 8 en el tercer octeto: 10.1.248.0/21 abarca de 10.1.248.0 a 10.1.255.255, así que el broadcast es 10.1.255.255.
+5|arp -a muestra la caché ARP (IP ↔ MAC). Con -d se borra una entrada y en Linux moderno se usa ip neigh.
+6|SMTP usa por defecto el puerto TCP 25 entre servidores. El 53 es DNS, el 110 POP3 y el 138, NetBIOS Datagram.
+7|OpenStack es una plataforma libre (licencia Apache) para montar una nube IaaS propia. Azure, AWS y Salesforce son servicios comerciales.
+8|VDI significa Virtual Desktop Infrastructure: los escritorios se ejecutan como máquinas virtuales en el CPD y el usuario accede a ellos de forma remota.
+9|En mod_ssl de Apache, SSLSessionCacheTimeout fija cuántos segundos permanece una sesión SSL/TLS en la caché de sesiones (300 por defecto).
+10|405 Method Not Allowed: el servidor conoce el método (por ejemplo, PUT) pero no lo permite en ese recurso. La a) es el 400, la b) el 403 y la d), el 412.
+11|Fraggle es una variante del ataque Smurf que usa UDP: envía peticiones echo UDP (puerto 7) a una dirección de difusión con la IP de la víctima falsificada, y las respuestas la saturan.
+12|tar -czvf crea (c) un fichero (f) comprimido con gzip (z) y muestra lo que procesa (v). Primero se indica el fichero de salida y después lo que se quiere archivar.
+13|lsof -i :777 lista los procesos que tienen abierto el puerto 777; también sirven ss -ltnp o netstat -ltnp.
+14|Un cortafuegos de capa de red (filtrado de paquetes) permite o bloquea conexiones según la IP y el puerto de origen y destino. Un IDS detecta intrusiones y un honeypot es un señuelo.
