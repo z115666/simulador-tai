@@ -5,6 +5,14 @@ Fuente preparada para estudio y NotebookLM (temario oficial Anexo V BOE-A-2026-2
 
 Qué es un sistema de información y cómo se representa la información dentro del ordenador (numeración, enteros, coma flotante y caracteres), cómo se comunica y detectan errores, y cómo está construido un equipo: CPU, memoria, buses, E/S y componentes de la placa base.
 
+### Ideas clave para el examen
+- El contador de programa (PC) apunta a la siguiente instrucción; el registro de instrucción (IR) guarda la que se ejecuta.
+- Complemento a 2 con n bits: de −2ⁿ⁻¹ a 2ⁿ⁻¹−1 (8 bits: −128 a 127), con un solo cero.
+- IEEE 754 simple: 1 bit de signo, 8 de exponente (sesgo 127) y 23 de mantisa; doble: 1, 11 y 52.
+- Von Neumann: memoria y bus únicos; Harvard: separados para datos e instrucciones.
+- Caché L1: dentro del núcleo, la más rápida y pequeña; SRAM no necesita refresco, DRAM sí.
+- Flynn: SISD, SIMD, MISD y MIMD. RISC (ARM, RISC-V) frente a CISC (x86).
+
 ### Normativa y referencias oficiales
 - IEEE 754-2019 (coma flotante) (https://standards.ieee.org/ieee/754/6210/)
 - Unicode Standard (https://www.unicode.org/standard/standard.html)
@@ -145,6 +153,14 @@ Arquitectura Von Neumann: programa almacenado en una memoria única compartida p
 ## Tema II.2: Periféricos, impresión, almacenamiento, visualización y videoconferencia
 
 Interfaces y administración de periféricos, tecnologías de impresión y sus protocolos, dispositivos de almacenamiento (HDD, SSD, NVMe, RAID, cinta), pantallas y resoluciones, digitalización de documentos y videoconferencia.
+
+### Ideas clave para el examen
+- USB 2.0: 480 Mbit/s · USB 3.2 Gen 1/2/2x2: 5/10/20 Gbit/s · USB4: 40 (v2: 80). HDMI 2.1: 48 Gbit/s. DisplayPort 2.1: 80 Gbit/s.
+- NVMe es un protocolo sobre PCIe, no un tipo de memoria.
+- Latencia rotacional: espera a que el sector pase bajo el cabezal (media vuelta: 4,17 ms a 7200 rpm).
+- RAID 5: mínimo 3 discos y 1 fallo; RAID 6: mínimo 4 y 2 fallos; RAID 10: mínimo 4.
+- IPP: impresión en red, puerto 631. NTI de Digitalización: mínimo 200 ppp.
+- H.323 (UIT): H.225 señalización y H.245 control; SIP (IETF) y WebRTC.
 
 ### Normativa y referencias oficiales
 - USB-IF: especificaciones USB y USB4 (https://www.usb.org/documents)
@@ -296,6 +312,14 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 
 Tipos abstractos de datos, estructuras lineales (pilas, colas, listas) y no lineales (árboles y grafos), tablas hash, análisis de complejidad, algoritmos de búsqueda y ordenación, esquemas algorítmicos, organización de ficheros y formatos de información.
 
+### Ideas clave para el examen
+- Pila LIFO; cola FIFO. Un TAD no impone la implementación.
+- Recorridos: preorden R-I-D, inorden I-R-D (ordenado en un ABB), postorden I-D-R.
+- Árbol binario de h niveles: como máximo 2^h − 1 nodos.
+- Quicksort O(n²) en el peor caso; mergesort y heapsort O(n log n); counting/radix/bucket, lineales.
+- Dijkstra: caminos mínimos con pesos no negativos (voraz).
+- CSV (RFC 4180) y JSON (RFC 8259); PDF/A prohíbe cifrado y JavaScript; AV1 es un códec abierto.
+
 ### Normativa y referencias oficiales
 - RFC 4180 · Formato CSV (https://www.rfc-editor.org/rfc/rfc4180)
 - RFC 8259 · Formato JSON (https://www.rfc-editor.org/rfc/rfc8259)
@@ -446,6 +470,14 @@ La notación O grande expresa cómo crece el coste con el tamaño n. Orden de me
 ## Tema II.4: Sistemas operativos: Windows, Unix/Linux y móviles
 
 Funciones y elementos de un sistema operativo, gestión de procesos e hilos, concurrencia e interbloqueo, planificación, memoria virtual y sistemas de ficheros. Particularidades de Windows, Unix/Linux, macOS y de los sistemas para móviles (Android, iOS).
+
+### Ideas clave para el examen
+- El PCB guarda la información de cada proceso (PID, estado, PC, registros…).
+- Round Robin: quantum de CPU rotatorio y expulsivo.
+- Interbloqueo: exclusión mutua, retención y espera, no expulsión y espera circular (Coffman).
+- Linux: /etc configuración, /var/log registros; mv renombra; permisos r=4, w=2, x=1.
+- Android: núcleo Linux, ART y ficheros .dex; iOS: XNU y sandboxing.
+- exFAT: soportes grandes en Windows y macOS; FAT32 limita los ficheros a 4 GiB.
 
 ### Normativa y referencias oficiales
 - POSIX · IEEE Std 1003.1 (https://pubs.opengroup.org/onlinepubs/9799919799/)
@@ -601,6 +633,14 @@ El sistema operativo gestiona los recursos del equipo (CPU, memoria, E/S, ficher
 
 Qué es un SGBD, sus objetivos, la arquitectura ANSI/SPARC de tres niveles y sus componentes; transacciones ACID y niveles de aislamiento; modelo relacional; bases de datos orientadas a objetos (manifiesto, OID, ODMG/OQL) y objeto-relacionales; y bases de datos NoSQL (CAP, BASE y sus cuatro familias).
 
+### Ideas clave para el examen
+- ACID: atomicidad, consistencia, aislamiento y durabilidad.
+- ANSI/SPARC: niveles externo, conceptual e interno (independencia lógica y física).
+- Grado = número de columnas; cardinalidad = número de filas.
+- OID: generado por el sistema, único, inmutable e independiente de los valores.
+- ODMG: ODL y OQL; colecciones set, bag, list, array y dictionary (struct no es colección).
+- NoSQL: clave-valor (Redis), documental (MongoDB), columnar (Cassandra) y grafos (Neo4j con Cypher). CAP y BASE.
+
 ### Normativa y referencias oficiales
 - E. F. Codd (1970): A Relational Model of Data for Large Shared Data Banks (https://dl.acm.org/doi/10.1145/362384.362685)
 - ODMG 3.0 · Object Data Standard (https://www.odbms.org/odmg-standard/)
@@ -722,6 +762,14 @@ NoSQL («not only SQL») agrupa SGBD no relacionales pensados para escalar horiz
 ## Tema II.6: Inteligencia artificial e inteligencia de negocio (cuadros de mando, OLTP y OLAP)
 
 Fundamentos de la IA (aprendizaje automático, redes neuronales, IA generativa y LLM), tecnologías y áreas de aplicación, evaluación de modelos, uso responsable y riesgos; e inteligencia de negocio: data warehouse, modelado dimensional (Kimball e Inmon), OLAP frente a OLTP, cuadros de mando, minería de datos y big data.
+
+### Ideas clave para el examen
+- Aprendizaje supervisado (clasificación y regresión), no supervisado (clustering) y por refuerzo.
+- LLM sobre Transformer; RAG = recuperar documentos y generar con ellos.
+- Precisión = VP/(VP+FP); exhaustividad (recall) = VP/(VP+FN).
+- Reglamento de IA: riesgo inaceptable (prohibido), alto, limitado (transparencia) y mínimo.
+- Inmon: top-down y normalizado; Kimball: bottom-up y dimensional (estrella, dimensiones conformadas, outrigger).
+- OLTP transaccional y normalizado; OLAP analítico (MOLAP, ROLAP, HOLAP; drill-down, roll-up, slice, dice).
 
 ### Normativa y referencias oficiales
 - Reglamento (UE) 2024/1689 de Inteligencia Artificial (https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689)

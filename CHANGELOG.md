@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2026-12-09 (tarde) · Temario a nivel de academia
+- Los 34 temas reescritos y ampliados (≈ 500 KB de contenido; el temario completo impreso ocupa unas 280 páginas A4): 5-9 secciones por tema con desarrollo, tablas comparativas, ejemplos de supuesto práctico y trampas habituales del tribunal.
+- Nuevo recuadro «Ideas clave para el examen» al comienzo de cada tema (también en el índice del tema, en el buscador, en la impresión y en el pack de NotebookLM).
+- Contenido contrastado con las preguntas oficiales INAP 2019-2025 (por ejemplo: plenum TIA-942-B, herramientas del CCN, AutoFirma, Wi-Fi, RMAN, IIS, Active Directory).
+
 ## 2026-12-09 · TAI Campus (v2)
 Versión anterior conservada en la rama `backup/v1.0-pre-campus`.
 
