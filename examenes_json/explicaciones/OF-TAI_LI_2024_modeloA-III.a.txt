@@ -1,0 +1,25 @@
+0|maxlength limita el número de caracteres que se pueden escribir. size solo fija el ancho visible, max es el valor máximo de los campos numéricos y de fecha y length no existe.
+1|Entity Framework (Core) es el ORM de .NET e Hibernate el más usado en Java, como implementación de JPA. JPA es una especificación de Java y Spring Data, un módulo de Spring.
+2|En SQL las cadenas van entre comillas simples y la sintaxis es INSERT INTO tabla (columnas) VALUES (…). a) tiene una comilla sin cerrar, b) no entrecomilla los literales y c) usa «INSERT TO».
+3|En el modelo, la «pata de gallo» (cero o muchos) del lado de FicheroAdjunto indica que una solicitud puede tener N ficheros adjuntos y que cada fichero pertenece a una sola solicitud (1:N).
+4|QualWeb es un evaluador automático de accesibilidad web según WCAG (es el motor del validador del Observatorio de Accesibilidad). Las demás opciones no son herramientas de accesibilidad conocidas.
+5|Con Server Side Rendering el servidor genera el HTML de la página. SSE, Ajax y WebSocket son mecanismos de comunicación cliente-servidor, no de renderizado.
+6|Según la plantilla oficial, el diagrama de secuencia, que muestra la interacción ordenada en el tiempo entre los participantes del flujo (usuario, firma, base de datos, registro y justificante). El diagrama E/R no es de UML.
+7|Apache CXF es un framework de servicios web (JAX-WS y JAX-RS) que genera clientes a partir de un WSDL (wsdl2java). Flink procesa flujos de datos, Xalan es un procesador XSLT y Xerces, un parser XML.
+8|JAXB (Jakarta XML Binding) mapea clases Java a XML y viceversa. JPA mapea a bases de datos relacionales, JAX-RS es para servicios REST y JAXR, para registros XML.
+9|Mercurial es un sistema de control de versiones, no una herramienta de calidad de código. SonarQube, PMD y los linters sí lo son.
+10|java.time.LocalDateTime representa fecha y hora (sin zona horaria). LocalDate solo guarda la fecha, LocalTime solo la hora y OffsetTime, la hora con desfase UTC.
+11|REST es un estilo arquitectónico, no un lenguaje para documentar servicios. RAML y OpenAPI documentan APIs REST y WSDL, servicios SOAP.
+12|La sintaxis es CREATE TABLE nombre (columna tipo, …). CREATE TABLE … AS se usa con una consulta (CREATE TABLE AS SELECT) y CREATE NEW TABLE no existe.
+13|REPEATABLE READ evita las lecturas sucias y las no repetibles, pero permite las lecturas fantasma.
+14|Los servicios SOAP se firman con WS-Security (firma XML en la cabecera del mensaje). SAML es un estándar de aserciones de identidad y JWT es más propio de APIs REST.
+15|Los paquetes NuGet se instalan con dotnet add package NombrePaquete.
+16|En la optimización del modelo físico, Métrica v3 contempla introducir redundancia de forma controlada (desnormalización) para reducir los accesos a la base de datos.
+17|En la Sprint Retrospective el equipo analiza cómo ha trabajado (personas, procesos y herramientas) y acuerda mejoras para los siguientes sprints.
+18|Los componentes de una arquitectura SOA son el servicio, el proveedor, el consumidor y el registro de servicios, donde los servicios se publican y descubren (por ejemplo, UDDI).
+19|En C#, int? (Nullable<int>) permite que un tipo de valor acepte null. ?? es el operador de fusión de nulos.
+20|Especificidad (id-clase-tipo): input es un selector de tipo (0-0-1) y :required una pseudoclase, que cuenta como clase (0-1-0). Total: 0-1-1.
+21|aria-live marca una región cuyo contenido se actualizará dinámicamente, para que los lectores de pantalla anuncien los cambios.
+22|Hace falta NOT LIKE '%.pdf' (% para cualquier prefijo) y la subconsulta debe filtrar al interesado por su documento con FROM Interesado WHERE DocumentoIdentidad = '00000000T'. a) busca los PDF, b) no filtra al interesado y d) olvida el comodín %.
+23|CORS permite al servidor indicar, con Access-Control-Allow-Origin, qué orígenes pueden hacer peticiones de origen cruzado desde scripts. CSP controla de dónde puede cargar recursos la página y HSTS obliga a usar HTTPS.
+24|III.9|El README.md describe el proyecto (propósito, instalación y cómo arrancarlo) y GitHub lo muestra en la portada del repositorio. CODEOWNERS asigna responsables y LICENSE contiene la licencia.

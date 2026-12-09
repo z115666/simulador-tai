@@ -1,0 +1,24 @@
+0|La /16 dividida en 16 subredes usa 4 bits más: /20. Cada subred tiene 2¹² − 2 = 4094 equipos; la última es 10.9.240.0/20.
+1|fsck comprueba y repara sistemas de ficheros; con -y responde «sí» automáticamente a todas las reparaciones. Debe ejecutarse con la partición desmontada.
+2|El CCN recomienda mantener el puerto 80 abierto solo para redirigir automáticamente de HTTP a HTTPS (mejor aún con HSTS), de modo que el usuario siempre acabe en la conexión cifrada.
+3|El tailgating o piggybacking consiste en colarse en una zona restringida detrás de una persona autorizada, aprovechando su acceso.
+4|Una pasarela (gateway) interconecta redes con tecnologías o protocolos distintos, como la red coaxial del CCTV y la LAN Ethernet. Un switch o un repetidor trabajan con la misma tecnología.
+5|En la clasificación clásica de TCP/IP, FTP es un protocolo de usuario (aplicación final) y DNS un protocolo de soporte, porque da servicio a otras aplicaciones.
+6|switchport access vlan 1, en el modo de configuración de una interfaz, asigna ese puerto a la VLAN 1 como puerto de acceso.
+7|IV.5|El incidente afecta a la disponibilidad (los usuarios no acceden a la información) y a la integridad (los datos están corruptos). Como se conoce el origen y el responsable, la trazabilidad no se ha visto afectada.
+8|Según la plantilla oficial, en muchas tarjetas el LED naranja (ámbar) indica que el enlace se ha establecido a una velocidad inferior a la máxima, por ejemplo 100 Mbit/s en una red Gigabit.
+9|uname -r muestra la versión (release) del kernel. uname -o muestra el sistema operativo y uname -a toda la información.
+10|La afirmación incorrecta es la b): tanto SFTP como FTPS admiten autenticación con usuario y contraseña o con claves y certificados. SFTP funciona sobre SSH en un único puerto (22) y FTPS es FTP con TLS, con canales de control y de datos.
+11|El CCN define una APT como un ataque selectivo de ciberespionaje o cibersabotaje dirigido o auspiciado por un país u organización adversaria, por razones que van más allá de las financieras o de protesta. CLAUDIA es la herramienta del CCN para detectar este tipo de amenazas en los puestos.
+12|Los Service de Kubernetes admiten los protocolos TCP (por defecto), UDP y SCTP.
+13|El enrolamiento (inscripción) registra cada dispositivo en el MDM de la organización y lo asocia a su usuario, para aplicarle políticas, perfiles y aplicaciones.
+14|El hash publicado permite comprobar la integridad del fichero descargado: si el hash calculado no coincide, el fichero ha sido alterado o dañado. El hash no desinfecta ni es una firma.
+15|SIP lleva las direcciones IP y los puertos dentro de sus mensajes (SDP), así que el NAT de salida a Internet puede romper el audio (RTP) con usuarios externos. Se resuelve con STUN, TURN, ICE, ALG o un SBC.
+16|La afirmación incorrecta es la d): POP3 descarga los mensajes al dispositivo y no sincroniza carpetas entre dispositivos. Eso es precisamente lo que permite IMAP.
+17|La tabla mysql.user guarda las cuentas como pares usuario@host. SELECT user, host FROM mysql.user muestra los usuarios y desde qué host o IP pueden conectarse.
+18|IV.4|Lo recomendable es crear una unidad organizativa para los usuarios Profesores y vincularle las GPO, ya que las directivas se aplican a sitios, dominios y UO.
+19|Según la plantilla oficial, la d): el nombre que Postfix anuncia en el HELO/EHLO se configura en /etc/postfix/main.cf (parámetro smtp_helo_name, que por defecto toma $myhostname) y después se recarga Postfix. master.cf define los servicios, no estos parámetros.
+20|WPA3-Enterprise autentica a cada usuario con 802.1X/EAP contra un servidor RADIUS (por ejemplo, con EAP-TLS y certificados), no con una contraseña compartida.
+21|En MySQL, CREATE TABLE define cada columna con su tipo; id INT NOT NULL PRIMARY KEY AUTO_INCREMENT crea una clave numérica autoincremental. Las demás opciones no son SQL válido.
+22|nagios -v fichero.cfg verifica la configuración de Nagios antes de reiniciarlo. systemctl status solo muestra el estado del servicio.
+23|Las guías del CCN establecen TLS 1.2 como versión mínima aceptable y recomiendan TLS 1.3. Las versiones 1.0 y 1.1 están obsoletas.

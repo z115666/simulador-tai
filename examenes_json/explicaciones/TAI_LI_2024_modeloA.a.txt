@@ -1,0 +1,42 @@
+0|La propiedad privada (art. 33) está en la Sección 2.ª del Capítulo II, fuera de los derechos fundamentales de los arts. 15 a 29. Sindicarse (art. 28), la producción y creación literaria, artística, científica y técnica (art. 20.1.b) y elegir residencia (art. 19) sí son derechos fundamentales.
+1|Art. 54 CE: una ley orgánica regulará el Defensor del Pueblo. Las demás alteran el art. 53: los derechos vinculan a todos los poderes públicos, su ejercicio se regula «solo por ley» y los principios del Capítulo III informan la legislación positiva, la práctica judicial y la actuación de los poderes públicos.
+2|El art. 62 c) atribuye al Rey convocar referéndum en los casos previstos en la Constitución, sin más. La autorización previa (art. 92.2) la da el Congreso de los Diputados, no las Cortes Generales, y la propuesta la hace el Presidente del Gobierno.
+3|Art. 3 de la LO 3/1981: puede ser elegido Defensor del Pueblo cualquier español mayor de edad que esté en pleno disfrute de sus derechos civiles y políticos.
+4|Art. 71.3 CE: en las causas contra diputados y senadores es competente la Sala de lo Penal del Tribunal Supremo.
+5|Art. 77.1 CE: las Cámaras pueden recibir peticiones individuales y colectivas, siempre por escrito, y está prohibida su presentación directa por manifestaciones ciudadanas. No se pueden delegar en comisión los Presupuestos (art. 75.3), las sesiones extraordinarias las pide el Gobierno, la Diputación Permanente o la mayoría absoluta (art. 73.2) y las conclusiones de las comisiones de investigación no vinculan a los tribunales (art. 76.1).
+6|Art. 159.3 CE: los magistrados del Tribunal Constitucional se designan por nueve años y se renuevan por terceras partes cada tres.
+7|La Ley 50/1997, de 27 de noviembre, del Gobierno, regula su organización, competencias y funcionamiento.
+8|Art. 113.1 CE: el Congreso exige la responsabilidad política del Gobierno aprobando por mayoría absoluta una moción de censura, que debe incluir un candidato a la Presidencia (moción constructiva).
+9|Art. 11.2 de la Ley 39/2015: solo se exige firma para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir de acciones y renunciar a derechos. Conocer el estado de la tramitación no la requiere.
+10|Cl@ve integra también el acceso a la firma electrónica con certificados centralizados en la nube (Cl@ve Firma). Ofrece dos modalidades de claves concertadas (Cl@ve PIN y Cl@ve permanente) y dos niveles de registro (básico y avanzado).
+11|Art. 17.1 de la Ley 19/2013: la solicitud se dirige al titular del órgano o entidad que posea la información. No es obligatorio motivarla y la dirección de contacto debe ser, «preferentemente», electrónica.
+12|La vigencia de los certificados electrónicos reconocidos del DNI no puede ser superior a cinco años (RD 1553/2005, que regula el DNI electrónico).
+13|Art. 1 de la Ley 56/2007: los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas lenguas oficiales existentes, para garantizar los derechos de los usuarios. No menciona el inglés.
+14|Art. 5.1.c) del RGPD (minimización de datos): los datos deben ser adecuados, pertinentes y limitados a lo necesario para los fines del tratamiento.
+15|Art. 44 de la Ley 39/2015: cuando los interesados son desconocidos, se ignora el lugar o la notificación no se ha podido practicar, se notifica mediante anuncio en el BOE. Las notificaciones se cursan en diez días, preferentemente por medios electrónicos, y en el domicilio puede recibirlas cualquier persona mayor de catorce años.
+16|Según la plantilla oficial, la normativa reguladora del registro al que se accede a través de la sede forma parte del contenido mínimo de una sede electrónica (RD 203/2021).
+17|El nodo eIDAS español intercambia mensajes con el estándar SAML 2.0. Las Administraciones se integran con él a través de Cl@ve y permite reconocer identidades electrónicas notificadas de otros Estados de la UE, no de la OCDE.
+18|La taxonomía de Flynn clasifica las arquitecturas según los flujos de instrucciones y datos: SISD, SIMD, MISD y MIMD.
+19|Los dígitos hexadecimales son 0-9 y A-F. ACCEDA solo usa A, C, D y E; las demás palabras contienen O, S o G.
+20|M.2 es un formato de conexión y tarjeta para SSD, que pueden usar la interfaz SATA o PCIe/NVMe.
+21|En un árbol 2-3-4 cada nodo tiene 1, 2 o 3 claves y 2, 3 o 4 hijos, y todas las hojas están al mismo nivel. No es un árbol binario y se equilibra dividiendo los 4-nodos.
+22|Una cola es FIFO: se inserta por el final y se extrae por el principio. Se puede implementar con un array (circular) o con una estructura dinámica enlazada.
+23|La opción d) intercambia los papeles: en Java el TAD se especifica con una interfaz y la estructura de datos concreta es una clase que la implementa.
+24|El kernel gestiona los procesos (planificación), la memoria, los dispositivos y el sistema de ficheros, y ofrece las llamadas al sistema.
+25|El Android NDK permite escribir partes de la app en C/C++, invocadas mediante JNI, y reutilizar bibliotecas nativas existentes. Por eso es incorrecto que impida reutilizar código.
+26|III.1|La clave foránea es un atributo, o conjunto de ellos, que referencia la clave primaria de otra tabla y garantiza la integridad referencial.
+27|Matisse es un SGBD orientado a objetos (posrelacional). Las demás opciones son solo nombres de pintores.
+28|OQL (Object Query Language) es el lenguaje de consulta del estándar ODMG para bases de datos orientadas a objetos; ODL es el de definición.
+29|En Métrica v3, la cardinalidad de una entidad en una relación indica su participación (mínima y máxima). El tipo de correspondencia es el número máximo de ocurrencias relacionadas (1:1, 1:N o N:M).
+30|2FN: estar en 1FN y que los atributos no clave tengan dependencia funcional completa de las claves candidatas. Depender «a través de otro atributo» es una dependencia transitiva, la 1FN prohíbe los grupos repetitivos y toda relación en 3FN está también en 2FN y 1FN.
+31|En el modelo E/R extendido de Métrica v3, la asociación relaciona dos tipos de entidad de dominios independientes que se asocian de forma coyuntural.
+32|Con a=1, b=2, c=3 y d=1: not(1==3) es verdadero y (3>2) es verdadero, así que la c) da true. En a) la segunda parte es falsa, en b) la primera es falsa y en d) not(1>=1) es falso.
+33|Los parámetros por referencia permiten modificar la variable del llamante, así que sirven de entrada/salida. El paso por valor es el que envía una copia; los procedimientos no devuelven valor, por lo que no van dentro de expresiones ni necesitan return.
+34|En cada vuelta x pasa a 1, se imprime 1 y vuelve a 0, así que la condición x<100 siempre se cumple: bucle infinito que imprime 1.
+35|DML (Data Manipulation Language) incluye SELECT, INSERT, UPDATE y DELETE. TRUNCATE y CREATE son DDL.
+36|DROP es una sentencia DDL que elimina el objeto (por ejemplo, una tabla) con su estructura y datos. No admite WHERE; para borrar filas se usa DELETE.
+37|Un error en un disparador provoca normalmente que se cancele la sentencia que lo disparó, que se deshace dentro de la transacción. Por eso la d) es la incorrecta.
+38|La generalización (herencia) hace que la subclase herede propiedades, comportamiento y relaciones de la superclase y pueda añadir los suyos. Se dibuja con línea continua y triángulo hueco hacia la superclase; b) describe la asociación y c), la agregación.
+39|UML modela tanto la estructura (diagramas de clases, componentes, despliegue…) como el comportamiento (casos de uso, secuencia, actividad, estados…).
+40|Composite compone objetos en árbol y trata igual a los simples y a los compuestos. Añadir responsabilidades de forma dinámica y transparente es el patrón Decorator.
+41|.NET MAUI (Multi-platform App UI) permite crear apps nativas para Android, iOS, macOS y Windows con C# y XAML; sucede a Xamarin.Forms.

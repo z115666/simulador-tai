@@ -12,7 +12,7 @@
         "<input type=''email'' id=''email'' name=''email'' length=''100''>"
       ],
       "c": 2,
-      "e": "Pregunta oficial #1 (TAI LI 2024 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
+      "e": "maxlength limita el número de caracteres que se pueden escribir. size solo fija el ancho visible, max es el valor máximo de los campos numéricos y de fecha y length no existe.",
       "b": "III",
       "t": 7
     },
@@ -25,7 +25,7 @@
         "Spring Data en .NET e Hibernate en Java."
       ],
       "c": 2,
-      "e": "Pregunta oficial #2 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial verificada «Entity Framework en .NET e Hibernate en Java.» (repasar Tema III.5 en el Manual).",
+      "e": "Entity Framework (Core) es el ORM de .NET e Hibernate el más usado en Java, como implementación de JPA. JPA es una especificación de Java y Spring Data, un módulo de Spring.",
       "b": "III",
       "t": 5
     },
@@ -38,7 +38,7 @@
         "INSERT INTO CuerpoBecado (Codigo, Denominacion) VALUES ('TAI', 'Técnico Auxiliar de Informática');"
       ],
       "c": 3,
-      "e": "Pregunta oficial #3 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «INSERT INTO CuerpoBecado (Codigo, Denominacion) VALUES ('TAI', 'Técnico Auxiliar de Informática');».",
+      "e": "En SQL las cadenas van entre comillas simples y la sintaxis es INSERT INTO tabla (columnas) VALUES (…). a) tiene una comilla sin cerrar, b) no entrecomilla los literales y c) usa «INSERT TO».",
       "b": "III",
       "t": 3
     },
@@ -51,7 +51,7 @@
         "Un registro de SolicitudBeca puede tener cero o como máximo un registro de FicheroAdjunto."
       ],
       "c": 0,
-      "e": "Pregunta oficial #4 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «Un registro de SolicitudBeca puede tener N registros de FicheroAdjunto.».",
+      "e": "En el modelo, la «pata de gallo» (cero o muchos) del lado de FicheroAdjunto indica que una solicitud puede tener N ficheros adjuntos y que cada fichero pertenece a una sola solicitud (1:N).",
       "b": "III",
       "t": 1
     },
@@ -64,7 +64,7 @@
         "Shovel."
       ],
       "c": 0,
-      "e": "Pregunta oficial #5 (TAI LI 2024 modelo A · Supuesto I). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.",
+      "e": "QualWeb es un evaluador automático de accesibilidad web según WCAG (es el motor del validador del Observatorio de Accesibilidad). Las demás opciones no son herramientas de accesibilidad conocidas.",
       "b": "III",
       "t": 8
     },
@@ -77,7 +77,7 @@
         "Server Side Rendering."
       ],
       "c": 3,
-      "e": "Pregunta oficial #6 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial verificada «Server Side Rendering.» (repasar Tema III.7 en el Manual).",
+      "e": "Con Server Side Rendering el servidor genera el HTML de la página. SSE, Ajax y WebSocket son mecanismos de comunicación cliente-servidor, no de renderizado.",
       "b": "III",
       "t": 7
     },
@@ -90,7 +90,7 @@
         "Diagrama de Entidad/Relación."
       ],
       "c": 2,
-      "e": "Pregunta oficial #7 (TAI LI 2024 modelo A · Supuesto I). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).",
+      "e": "Según la plantilla oficial, el diagrama de secuencia, que muestra la interacción ordenada en el tiempo entre los participantes del flujo (usuario, firma, base de datos, registro y justificante). El diagrama E/R no es de UML.",
       "b": "III",
       "t": 4
     },
@@ -103,7 +103,7 @@
         "Apache CXF."
       ],
       "c": 3,
-      "e": "Pregunta oficial #8 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «Apache CXF.».",
+      "e": "Apache CXF es un framework de servicios web (JAX-WS y JAX-RS) que genera clientes a partir de un WSDL (wsdl2java). Flink procesa flujos de datos, Xalan es un procesador XSLT y Xerces, un parser XML.",
       "b": "III",
       "t": 5
     },
@@ -116,7 +116,7 @@
         "JAX-RS."
       ],
       "c": 0,
-      "e": "Pregunta oficial #9 (TAI LI 2024 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
+      "e": "JAXB (Jakarta XML Binding) mapea clases Java a XML y viceversa. JPA mapea a bases de datos relacionales, JAX-RS es para servicios REST y JAXR, para registros XML.",
       "b": "III",
       "t": 5
     },
@@ -129,7 +129,7 @@
         "Mercurial."
       ],
       "c": 3,
-      "e": "Pregunta oficial #10 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial verificada «Mercurial.» (repasar Tema III.7 en el Manual).",
+      "e": "Mercurial es un sistema de control de versiones, no una herramienta de calidad de código. SonarQube, PMD y los linters sí lo son.",
       "b": "III",
       "t": 7
     },
@@ -142,7 +142,7 @@
         "OffsetTime."
       ],
       "c": 0,
-      "e": "Pregunta oficial #11 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «LocalDateTime.».",
+      "e": "java.time.LocalDateTime representa fecha y hora (sin zona horaria). LocalDate solo guarda la fecha, LocalTime solo la hora y OffsetTime, la hora con desfase UTC.",
       "b": "III",
       "t": 4
     },
@@ -155,7 +155,7 @@
         "OpenAPI/Swagger."
       ],
       "c": 1,
-      "e": "Pregunta oficial #12 (TAI LI 2024 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
+      "e": "REST es un estilo arquitectónico, no un lenguaje para documentar servicios. RAML y OpenAPI documentan APIs REST y WSDL, servicios SOAP.",
       "b": "III",
       "t": 6
     },
@@ -168,7 +168,7 @@
         "CREATE TABLE Subsanacion AS (IdSubsanacion bigint, IdSolicitudBeca bigint, TextoFundamento varchar(2000));"
       ],
       "c": 0,
-      "e": "Pregunta oficial #13 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «CREATE TABLE Subsanacion (IdSubsanacion bigint, IdSolicitudBeca bigint, TextoFundamento varchar(2000));».",
+      "e": "La sintaxis es CREATE TABLE nombre (columna tipo, …). CREATE TABLE … AS se usa con una consulta (CREATE TABLE AS SELECT) y CREATE NEW TABLE no existe.",
       "b": "III",
       "t": 3
     },
@@ -181,7 +181,7 @@
         "Repeatable read."
       ],
       "c": 3,
-      "e": "Pregunta oficial #14 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «Repeatable read.».",
+      "e": "REPEATABLE READ evita las lecturas sucias y las no repetibles, pero permite las lecturas fantasma.",
       "b": "III",
       "t": 3
     },
@@ -194,7 +194,7 @@
         "XML-Encryption."
       ],
       "c": 0,
-      "e": "Pregunta oficial #15 (TAI LI 2024 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
+      "e": "Los servicios SOAP se firman con WS-Security (firma XML en la cabecera del mensaje). SAML es un estándar de aserciones de identidad y JWT es más propio de APIs REST.",
       "b": "III",
       "t": 6
     },
@@ -207,7 +207,7 @@
         "dotnet install iText."
       ],
       "c": 0,
-      "e": "Pregunta oficial #16 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «dotnet add package iText.».",
+      "e": "Los paquetes NuGet se instalan con dotnet add package NombrePaquete.",
       "b": "III",
       "t": 5
     },
@@ -220,7 +220,7 @@
         "Normalizar las tablas en Forma Normal de Boyce-Codd (FNBC)."
       ],
       "c": 2,
-      "e": "Pregunta oficial #17 (TAI LI 2024 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
+      "e": "En la optimización del modelo físico, Métrica v3 contempla introducir redundancia de forma controlada (desnormalización) para reducir los accesos a la base de datos.",
       "b": "III",
       "t": 1
     },
@@ -233,7 +233,7 @@
         "En la Sprint Review."
       ],
       "c": 1,
-      "e": "Pregunta oficial #18 (TAI LI 2024 modelo A · Supuesto I). Clave: Ágiles/CI-CD: Scrum (PO, SM, Developers; Sprint 1–4 sem.); Kanban limita WIP; CI/CD automatiza build, pruebas y despliegue.",
+      "e": "En la Sprint Retrospective el equipo analiza cómo ha trabajado (personas, procesos y herramientas) y acuerda mejoras para los siguientes sprints.",
       "b": "III",
       "t": 9
     },
@@ -246,7 +246,7 @@
         "Servicio, Proveedor de servicios, Consumidor de servicios y Registro de servicios."
       ],
       "c": 3,
-      "e": "Pregunta oficial #19 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «Servicio, Proveedor de servicios, Consumidor de servicios y Registro de servicios. 2024 - TAI-L – MODELO A Pág».",
+      "e": "Los componentes de una arquitectura SOA son el servicio, el proveedor, el consumidor y el registro de servicios, donde los servicios se publican y descubren (por ejemplo, UDDI).",
       "b": "III",
       "t": 6
     },
@@ -259,7 +259,7 @@
         "int ?? Telefono"
       ],
       "c": 0,
-      "e": "Pregunta oficial #20 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «int? Telefono».",
+      "e": "En C#, int? (Nullable<int>) permite que un tipo de valor acepte null. ?? es el operador de fusión de nulos.",
       "b": "III",
       "t": 5
     },
@@ -273,7 +273,7 @@
       ],
       "reserva": true,
       "c": 1,
-      "e": "Pregunta de reserva #1 (TAI LI 2024 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
+      "e": "Especificidad (id-clase-tipo): input es un selector de tipo (0-0-1) y :required una pseudoclase, que cuenta como clase (0-1-0). Total: 0-1-1.",
       "b": "III",
       "t": 7
     },
@@ -287,7 +287,7 @@
       ],
       "reserva": true,
       "c": 0,
-      "e": "Pregunta de reserva #2 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «aria-live.».",
+      "e": "aria-live marca una región cuyo contenido se actualizará dinámicamente, para que los lectores de pantalla anuncien los cambios.",
       "b": "III",
       "t": 8
     },
@@ -301,7 +301,7 @@
       ],
       "reserva": true,
       "c": 2,
-      "e": "Pregunta de reserva #3 (TAI LI 2024 modelo A · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
+      "e": "Hace falta NOT LIKE '%.pdf' (% para cualquier prefijo) y la subconsulta debe filtrar al interesado por su documento con FROM Interesado WHERE DocumentoIdentidad = '00000000T'. a) busca los PDF, b) no filtra al interesado y d) olvida el comodín %.",
       "b": "III",
       "t": 3
     },
@@ -315,7 +315,7 @@
       ],
       "reserva": true,
       "c": 3,
-      "e": "Pregunta de reserva #4 (TAI LI 2024 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
+      "e": "CORS permite al servidor indicar, con Access-Control-Allow-Origin, qué orígenes pueden hacer peticiones de origen cruzado desde scripts. CSP controla de dónde puede cargar recursos la página y HSTS obliga a usar HTTPS.",
       "b": "III",
       "t": 7
     },
@@ -329,7 +329,7 @@
       ],
       "reserva": true,
       "c": 1,
-      "e": "Pregunta de reserva #5 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «README.MD.».",
+      "e": "El README.md describe el proyecto (propósito, instalación y cómo arrancarlo) y GitHub lo muestra en la portada del repositorio. CODEOWNERS asigna responsables y LICENSE contiene la licencia.",
       "b": "III",
       "t": 9
     }

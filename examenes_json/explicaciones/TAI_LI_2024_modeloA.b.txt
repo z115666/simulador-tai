@@ -1,0 +1,40 @@
+42|Razor es la sintaxis de plantillas de ASP.NET Core que mezcla HTML y C# para generar vistas en el servidor (.cshtml). No es un lenguaje, no se ejecuta en el navegador (eso es Blazor WebAssembly) y @ sirve para pasar de HTML a C#, no al revés.
+43|En JPA, una entidad suele corresponder a una tabla y cada instancia, a una fila. Necesita un proveedor (Hibernate, EclipseLink), su lenguaje de consulta es JPQL y admite relaciones @OneToMany, @ManyToOne, etc.
+44|Una característica de los sistemas distribuidos es la escalabilidad: se puede crecer añadiendo máquinas. También buscan transparencia, concurrencia y tolerancia a fallos.
+45|REST es sin estado: cada petición contiene todo lo necesario y el servidor no guarda el contexto del cliente entre peticiones. Está orientada a recursos identificados por URI y usa HTTP.
+46|XHTML sigue las reglas de XML: el elemento <head> es obligatorio, las etiquetas van en minúscula, todos los elementos se cierran y los valores de los atributos van entre comillas. En HTML algunas de estas reglas son opcionales.
+47|onmouseover se dispara al situar el puntero sobre el elemento y onmouseout, al salir de él. onmousedown se dispara al pulsar el botón.
+48|El RD 1112/2018 fija un plazo de veinte días hábiles para responder a las solicitudes de información accesible y a las quejas.
+49|ATAG (Authoring Tool Accessibility Guidelines) son las pautas del W3C para que las herramientas de autor sean accesibles y generen contenido accesible. WCAG es para el contenido web, UAAG para los agentes de usuario y WAI-ARIA para aplicaciones web dinámicas.
+50|GitLab y GitHub son plataformas basadas en Git y Apache Subversion es un sistema de control de versiones centralizado. Selenium y Cucumber son herramientas de pruebas.
+51|En Métrica v3, las pruebas de integración verifican que los componentes o subsistemas interactúan correctamente a través de sus interfaces, internas y externas.
+52|Los hilos (threads) permiten que un proceso ejecute varias tareas de forma concurrente compartiendo su espacio de memoria. La segmentación y la paginación son técnicas de gestión de memoria.
+53|sfc /scannow (System File Checker) examina los archivos protegidos del sistema y sustituye los dañados por una copia en caché.
+54|Una trama jumbo admite hasta 9000 bytes de carga útil, frente a los 1500 de la MTU estándar de Ethernet.
+55|ARP obtiene la dirección física (MAC) a partir de la lógica (IPv4); RARP hacía lo contrario.
+56|En la topología en estrella todos los nodos se conectan directamente a un nodo central (switch o hub).
+57|Regla 3-2-1: tres copias de los datos, en dos medios distintos y una de ellas fuera de la organización.
+58|Un NAS (Network Attached Storage) ofrece almacenamiento compartido a nivel de fichero. SAN significa Storage Area Network: es a nivel de bloque, más cara y más compleja de configurar.
+59|Las copias de seguridad son réplicas independientes que pueden guardarse en otras ubicaciones y soportes. Una instantánea (snapshot) es la representación del estado en un momento concreto y depende del almacenamiento original.
+60|IMAP mantiene el correo en el servidor y permite consultarlo y organizarlo desde varios dispositivos sin descargarlo. POP3 suele descargar los mensajes y borrarlos del servidor.
+61|Docker, containerd y Podman son tecnologías de contenedores. nginx es un servidor web y Ubuntu y Debian, distribuciones de Linux.
+62|El estándar PoE activo más reciente es IEEE 802.3bt (PoE++, hasta 60 o 90 W), posterior a 802.3af (15,4 W) y 802.3at (30 W).
+63|IEEE 802.11 son las redes de área local inalámbricas (Wi-Fi). 802.16 es WiMAX (redes metropolitanas inalámbricas).
+64|LUCIA es la herramienta de ticketing del CCN-CERT para gestionar ciberincidentes en las entidades del ámbito del ENS. INES sirve para informar del estado de la seguridad y MONICA y ATENEA son otras herramientas del CCN.
+65|CAdES es un formato binario (CMS) apropiado para ficheros grandes, también con firma implícita. XAdES produce XML y PAdES es el formato para documentos PDF.
+66|El escaneo de puertos busca qué servicios ofrece un sistema y otros detalles técnicos. Las opciones a) y b) tienen intercambiados sniffing y spoofing, y un DDoS ataca un objetivo desde muchos puntos.
+67|Bluetooth LE es una tecnología de área personal de corto alcance. LoRaWAN, Sigfox y NB-IoT son LPWAN (bajo consumo y largo alcance).
+68|El modelo OSI es la norma ISO/IEC 7498-1:1994. Tiene siete capas (falta la de enlace en a)), el encaminamiento es de la capa de red y las subcapas MAC y LLC son de la capa de enlace.
+69|ICMP es de la capa de Internet del modelo TCP/IP. Este modelo tiene cuatro capas (acceso a red, Internet, transporte y aplicación); TCP y UDP son de transporte y Telnet, de aplicación.
+70|Con máscara 255.255.255.192 (/26), 192.168.123.71 pertenece a la red .64 (64-127) y 192.168.123.133 a la red .128 (128-191). Están en redes distintas.
+71|403 Forbidden: el servidor entiende la petición pero el usuario no tiene permiso. 401 indica que falta autenticarse, 405 que el método no está permitido y 407 que el proxy exige autenticación.
+72|El IETF desarrolla los estándares técnicos de Internet (las RFC). La opción b) describe la IANA, la c) la ICANN y la d) el IGF.
+73|IV.8|En FTP, el tipo ASCII es para texto plano (convierte los finales de línea) y el binario (imagen) para cualquier otro fichero: imágenes, audio, ejecutables, comprimidos… No existe un tipo «multimedia».
+74|El vishing es la suplantación por llamada telefónica. El smishing usa SMS, el pharming manipula el DNS y el whaling es phishing dirigido a directivos.
+75|Un honeypot es un sistema señuelo que atrae a los atacantes para estudiar sus técnicas sin riesgo para los sistemas reales.
+76|EMMA es la herramienta del CCN para tener visibilidad y control sobre la red (control de acceso y detección de dispositivos). CARMEN detecta amenazas persistentes y MONICA y OLVIDO son otras herramientas del CCN.
+77|II.2|WQHD es 2560 × 1440. 8K UHD es 7680 × 4320 y 1920 × 1080 es Full HD; el HD es 1280 × 720.
+78|II.2|Los paneles LCD habituales son TN, VA e IPS (In-Plane Switching), este último con mejor color y ángulo de visión.
+79|IEEE 802.1w es Rapid Spanning Tree (RSTP). 802.1D es STP, 802.1Q el etiquetado de VLAN y 802.1aq, Shortest Path Bridging.
+80|Q (cuartos de milímetro) es una unidad absoluta de CSS, como cm, mm, in, pt, pc y px. vw, ex y ch son relativas.
+81|SwiftUI es el framework declarativo de Apple para crear interfaces en todos sus dispositivos. Xcode sirve para todas las plataformas de Apple, Xcode Cloud es su servicio de CI/CD y el iOS SDK es solo para iOS.
