@@ -12,7 +12,7 @@
         "10.30.16.0 y 10.30.16.127"
       ],
       "c": 3,
-      "e": "Pregunta oficial #1 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.",
+      "e": "Una /25 tiene 128 direcciones: la primera subred empieza en 10.30.16.0 (red) y termina en 10.30.16.127 (difusión). 10.30.16.1 sería el primer equipo, no la dirección de red.",
       "b": "IV",
       "t": 7
     },
@@ -25,7 +25,7 @@
         "8190"
       ],
       "c": 2,
-      "e": "Pregunta oficial #2 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «4094».",
+      "e": "Con /20 quedan 12 bits de host: 2¹² − 2 = 4094 equipos.",
       "b": "IV",
       "t": 7
     },
@@ -38,7 +38,7 @@
         "10.30.28.0/24"
       ],
       "c": 2,
-      "e": "Pregunta oficial #3 (TAI LI 2025 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
+      "e": "10.30.24.0/21 son 2048 direcciones; en 4 subredes iguales se toman 2 bits más (/23, 512 direcciones): 10.30.24.0, 10.30.26.0, 10.30.28.0 y 10.30.30.0. La tercera es 10.30.28.0/23.",
       "b": "IV",
       "t": 7
     },
@@ -51,7 +51,7 @@
         "relay dhcp 10.30.20.5"
       ],
       "c": 0,
-      "e": "Pregunta oficial #4 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.",
+      "e": "En Cisco IOS, ip helper-address en la interfaz (aquí la SVI de la VLAN 10) reenvía las difusiones DHCP de los clientes como unidifusión al servidor DHCP indicado.",
       "b": "IV",
       "t": 4
     },
@@ -64,7 +64,7 @@
         "tracert -r"
       ],
       "c": 2,
-      "e": "Pregunta oficial #5 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «ip route show».",
+      "e": "En RHEL, ip route show (o ip r) muestra la tabla de rutas. route print y tracert son comandos de Windows.",
       "b": "IV",
       "t": 7
     },
@@ -77,7 +77,7 @@
         "systemctl run nginx -onboot"
       ],
       "c": 0,
-      "e": "Pregunta oficial #6 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.",
+      "e": "systemctl enable crea los enlaces para que el servicio arranque en cada inicio; systemctl enable --now además lo arranca en ese momento.",
       "b": "IV",
       "t": 1
     },
@@ -90,7 +90,7 @@
         "docker block 3f7"
       ],
       "c": 0,
-      "e": "Pregunta oficial #7 (TAI LI 2025 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
+      "e": "docker kill envía SIGKILL y detiene el contenedor de inmediato; docker stop envía antes SIGTERM y espera un tiempo de gracia.",
       "b": "IV",
       "t": 3
     },
@@ -103,7 +103,7 @@
         "docker excise 3f7"
       ],
       "c": 1,
-      "e": "Pregunta oficial #8 (TAI LI 2025 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
+      "e": "docker rm elimina un contenedor detenido (con -f, aunque esté en marcha). Para borrar imágenes se usa docker rmi.",
       "b": "IV",
       "t": 3
     },
@@ -116,7 +116,7 @@
         "docker pull ImagenA"
       ],
       "c": 3,
-      "e": "Pregunta oficial #9 (TAI LI 2025 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
+      "e": "docker pull descarga una imagen del registro (Docker Hub por defecto). docker images lista las imágenes locales.",
       "b": "IV",
       "t": 3
     },
@@ -129,7 +129,7 @@
         "iptables -L -n nat"
       ],
       "c": 0,
-      "e": "Pregunta oficial #10 (TAI LI 2025 modelo A · Supuesto II). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.",
+      "e": "firewall-cmd --zone=public --list-services muestra los servicios permitidos en la zona, entre ellos https si está habilitado. --list-ports solo muestra los puertos añadidos de forma explícita.",
       "b": "IV",
       "t": 9
     },
@@ -142,7 +142,7 @@
         "ip route net 10.30.20.30"
       ],
       "c": 1,
-      "e": "Pregunta oficial #11 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «ip route get 10.30.20.30».",
+      "e": "ip route get <destino> muestra la ruta que usaría el kernel para ese destino: interfaz de salida, siguiente salto y dirección de origen.",
       "b": "IV",
       "t": 7
     },
@@ -155,7 +155,7 @@
         "ping 10.30.20.30 -p 3306"
       ],
       "c": 1,
-      "e": "Pregunta oficial #12 (TAI LI 2025 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
+      "e": "nc -vz host puerto (netcat) intenta la conexión TCP y dice si el puerto está abierto, sin enviar datos. ping usa ICMP y no admite puertos.",
       "b": "IV",
       "t": 7
     },
@@ -168,7 +168,7 @@
         "ss -ltn"
       ],
       "c": 3,
-      "e": "Respuesta según la plantilla definitiva del INAP: d) ss -ltn",
+      "e": "ss -ltn lista los sockets TCP (-t) en escucha (-l) con los puertos en formato numérico (-n). Es el sustituto moderno de netstat.",
       "b": "IV",
       "t": 1
     },
@@ -181,7 +181,7 @@
         "3 copias de los datos, en 2 soportes distintos, con 1 copia cifrada."
       ],
       "c": 2,
-      "e": "Pregunta oficial #14 (TAI LI 2025 modelo A · Supuesto II). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.",
+      "e": "Regla 3-2-1: tres copias de los datos, en dos soportes o tecnologías distintas y una de ellas fuera de la sede.",
       "b": "IV",
       "t": 2
     },
@@ -194,7 +194,7 @@
         "zip -r config_backup.tar.gz /srv/app/config/"
       ],
       "c": 1,
-      "e": "Respuesta según la plantilla definitiva del INAP: b) tar -czf config_backup.tar.gz /srv/app/config/",
+      "e": "tar -czf crea (-c) un fichero comprimido con gzip (-z) con el nombre indicado (-f). -x sirve para extraer.",
       "b": "IV",
       "t": 1
     },
@@ -207,9 +207,9 @@
         "auditd"
       ],
       "c": 3,
-      "e": "Pregunta oficial #16 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «auditd».",
+      "e": "auditd es el demonio del sistema de auditoría de Linux: registra según reglas (auditctl, /etc/audit/rules.d) los accesos y cambios a ficheros y las llamadas al sistema; se consultan con ausearch y aureport.",
       "b": "IV",
-      "t": 2
+      "t": 5
     },
     {
       "q": "Se desea reforzar la seguridad en el correo. Para IMAP seguro (IMAPS), ¿qué puerto estándar, indicado por IANA, debe exponerse?",
@@ -220,7 +220,7 @@
         "993"
       ],
       "c": 3,
-      "e": "Pregunta oficial #17 (TAI LI 2025 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
+      "e": "IMAPS (IMAP sobre TLS implícito) usa el puerto 993; IMAP es el 143, POP3 el 110 y POP3S el 995.",
       "b": "IV",
       "t": 3
     },
@@ -233,9 +233,9 @@
         "Administrador de certificados (certmgr.msc) del equipo."
       ],
       "c": 0,
-      "e": "Pregunta oficial #18 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.",
+      "e": "En un controlador de dominio los usuarios y grupos del dominio se gestionan con «Usuarios y equipos de Active Directory» (dsa.msc). En un DC no hay usuarios y grupos locales (lusrmgr.msc).",
       "b": "IV",
-      "t": 1
+      "t": 4
     },
     {
       "q": "Se necesita instalar un nuevo controlador de dominio en un servidor Windows Server 2019, ¿qué comando cmdlet de PowerShell permite instalar el rol de Servicios de Dominio de Active Directory (AD)?",
@@ -246,7 +246,7 @@
         "New-ADDomainService -IncludeManagementTools"
       ],
       "c": 2,
-      "e": "Pregunta oficial #19 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.",
+      "e": "Install-WindowsFeature AD-Domain-Services -IncludeManagementTools instala el rol de AD DS; después se promueve el servidor con Install-ADDSForest o Install-ADDSDomainController.",
       "b": "IV",
       "t": 1
     },
@@ -259,7 +259,7 @@
         "Copy-Path \"C:\\DirectorioA\\*\" -Destination \"C:\\DirectorioB\" -Recursive"
       ],
       "c": 2,
-      "e": "Pregunta oficial #20 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.",
+      "e": "Copy-Item -Path … -Destination … -Recurse copia el contenido de forma recursiva. El parámetro es -Recurse (no -Recursive) y Copy-Path no existe.",
       "b": "IV",
       "t": 1
     },
@@ -273,9 +273,9 @@
       ],
       "reserva": true,
       "c": 3,
-      "e": "Pregunta de reserva #1 (TAI LI 2025 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
+      "e": "Las rich rules de firewalld usan la sintaxis rule family=\"ipv4\" source address=\"…\" port port=\"3306\" protocol=\"tcp\" accept; --permanent la guarda en la configuración persistente (se activa con firewall-cmd --reload).",
       "b": "IV",
-      "t": 7
+      "t": 9
     },
     {
       "q": "¿Qué ajuste de sysctl del kernel resulta adecuado para mitigar ataques de suplantación de IP (IP spoofing) mediante filtrado de ruta inversa en RHEL 8.8?",
@@ -287,7 +287,7 @@
       ],
       "reserva": true,
       "c": 1,
-      "e": "Pregunta de reserva #2 (TAI LI 2025 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
+      "e": "rp_filter=1 activa el filtrado de ruta inversa estricto: descarta los paquetes cuya dirección de origen no sería alcanzable por la interfaz de entrada, lo que mitiga el IP spoofing.",
       "b": "IV",
       "t": 5
     },
@@ -301,7 +301,7 @@
       ],
       "reserva": true,
       "c": 3,
-      "e": "Pregunta de reserva #3 (TAI LI 2025 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
+      "e": "La sintaxis es netsh advfirewall firewall add rule name=… dir=in action=allow protocol=TCP localport=8443. netsh firewall es la sintaxis antigua y «create» o action=permit no existen.",
       "b": "IV",
       "t": 9
     },
@@ -315,9 +315,9 @@
       ],
       "reserva": true,
       "c": 2,
-      "e": "Pregunta de reserva #4 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «repadmin /replsummary».",
+      "e": "repadmin /replsummary resume el estado de la replicación entre controladores de dominio. dcdiag diagnostica el DC en general y netdom query fsmo muestra los roles FSMO.",
       "b": "IV",
-      "t": 1
+      "t": 4
     },
     {
       "q": "En db01 (RHEL 8.8) existe un grupo de volúmenes LVM2 llamado vg_datos con 200 GiB libres. El volumen lógico lv_contenido (actualmente 500 GiB) contiene un sistema de ficheros XFS montado en /contenido. No hay snapshots activos. Se requiere ampliar la capacidad disponible en /contenido hasta 600 GiB, sin cambiar el punto de montaje ni la estructura del volumen y sin añadir discos nuevos. ¿Cuál es la secuencia de acciones correcta a nivel lógico para realizar la ampliación?",
@@ -329,7 +329,7 @@
       ],
       "reserva": true,
       "c": 2,
-      "e": "Pregunta de reserva #5 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «Extender el volumen lógico a 600 GiB y, a continuación, ampliar en línea el sistema de ficheros XFS sobre /con».",
+      "e": "Con espacio libre en el grupo de volúmenes basta con extender el volumen lógico (lvextend) y ampliar el XFS en caliente (xfs_growfs, o lvextend -r para hacerlo todo de una vez). XFS se puede ampliar montado, pero no reducir.",
       "b": "IV",
       "t": 2
     }

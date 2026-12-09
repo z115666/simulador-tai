@@ -1,0 +1,42 @@
+0|Art. 57.1 CE: se prefiere siempre la línea anterior a las posteriores; en la misma línea, el grado más próximo al más remoto; en el mismo grado, el varón a la mujer, y en el mismo sexo, la persona de más edad.
+1|Art. 9.3 CE: garantiza la legalidad, la jerarquía normativa, la publicidad de las normas, la irretroactividad de las disposiciones sancionadoras no favorables o restrictivas de derechos individuales, la seguridad jurídica, la responsabilidad y la interdicción de la arbitrariedad de los poderes públicos.
+2|I.2|Art. 78 CE: cada Cámara tiene una Diputación Permanente de al menos 21 miembros que representan a los grupos en proporción a su importancia numérica, presidida por el Presidente de la Cámara; actúa también cuando las Cámaras han sido disueltas o ha expirado su mandato.
+3|Art. 66.2 CE: las Cortes ejercen la potestad legislativa del Estado, aprueban sus Presupuestos, controlan la acción del Gobierno y tienen las demás competencias que les atribuya la Constitución. Los decretos-leyes los dicta el Gobierno.
+4|Art. 21 de la Ley 50/1997: el Gobierno en funciones limita su gestión al despacho ordinario de los asuntos públicos. No puede proponer la disolución de las Cámaras, aprobar el proyecto de Presupuestos ni presentar proyectos de ley.
+5|Art. 99.3 CE: en la primera votación se exige mayoría absoluta del Congreso; si no se alcanza, 48 horas después basta la mayoría simple.
+6|El ODS 1 es «Fin de la pobreza»; el 2 es «Hambre cero», el 12 «Producción y consumo responsables» y el 16 «Paz, justicia e instituciones sólidas».
+7|Art. 78.1 TREBEP: la provisión de puestos del personal funcionario de carrera se hace conforme a los principios de igualdad, mérito, capacidad y publicidad. «Conocimiento» no es uno de ellos.
+8|Art. 36 de la Ley 19/2013: la Comisión de Transparencia y Buen Gobierno la forman su presidente, un diputado, un senador y un representante del Tribunal de Cuentas, del Defensor del Pueblo, de la AEPD, de la Secretaría de Estado de Administraciones Públicas y de la AIReF.
+9|Art. 4.7 de la LO 1/2004: las universidades incluirán y fomentarán la formación, docencia e investigación en igualdad de género de forma transversal. Las demás opciones mezclan lo que la ley atribuye a cada etapa: lo de a) es de Primaria, lo de b) de Secundaria Obligatoria y lo de c) de Bachillerato y FP.
+10|Art. 4.2 del RDL 1/2013: tienen la consideración de personas con discapacidad las que tengan reconocido un grado igual o superior al 33 %.
+11|En la zona de seguridad del DNIe, legible por el ciudadano en los Puntos de Actualización, están los datos de filiación, la imagen de la fotografía y la imagen de la firma manuscrita. Los certificados están en la zona privada, protegida por el PIN.
+12|Anexo III del Reglamento eIDAS: el certificado cualificado de sello contiene, al menos, el nombre del creador del sello y, cuando proceda, su número de registro. Los nombres de dominio son propios de los certificados de sitio web (anexo IV) y el nombre de la persona física, de los de firma (anexo I).
+13|La Ley 6/2020 permite pseudónimos en los certificados, pero el prestador debe revelar la identidad real cuando lo soliciten los órganos judiciales y otras autoridades públicas en el ejercicio de sus funciones.
+14|Art. 96 de la LOPDGDD (testamento digital): regula el acceso a los contenidos gestionados por prestadores de servicios de la sociedad de la información sobre personas fallecidas, por parte de sus herederos o personas designadas.
+15|Art. 79 de la LOPDGDD: los derechos y libertades de la Constitución y de los tratados internacionales son plenamente aplicables en Internet, y los prestadores de servicios de la sociedad de la información procurarán su aplicación.
+16|La disposición adicional primera del ENI enumera las NTI (catálogo de estándares, documento y expediente electrónico, digitalización, política de firma, plan de direccionamiento, reutilización de activos, sistema de referencia de documentos y repositorios de confianza, entre otras). No existe una NTI de «Plan de Seguridad para gestión de ciberataques»; la seguridad la regula el ENS.
+17|Según el glosario del ENS (RD 311/2022), el «compromiso de la seguridad» es el incidente en que, por violación de medidas técnicas u organizativas, la información o un servicio quedan expuestos, o potencialmente expuestos, a un acceso no autorizado.
+18|Art. 13 del RD 311/2022: el responsable del sistema desarrolla la forma concreta de implementar la seguridad y supervisa la operación diaria. El responsable de la seguridad determina las decisiones de seguridad y el del servicio, sus requisitos.
+19|La Plataforma de Intermediación de Datos ofrece, entre otros, la consulta de identidad, de prestaciones por desempleo y de títulos no universitarios. Según la plantilla oficial, la «consulta de datos de patrimonio» no es uno de sus servicios.
+20|Art. 2 del RD 203/2021: el principio de personalización y proactividad es la capacidad de las Administraciones para ofrecer servicios precumplimentados y anticiparse a las necesidades del usuario a partir de lo que ya saben de él.
+21|La caché L1 está dentro de cada núcleo: es la más rápida y la de menor capacidad. L2 suele ser por núcleo y L3, compartida.
+22|El bus del sistema transporta datos, direcciones y señales de control entre la CPU, la memoria y la E/S. Ejecutar instrucciones es tarea de la CPU.
+23|Un SSD guarda los datos en memoria flash no volátil y no tiene partes móviles.
+24|HDMI 2.1 llega a 48 Gbit/s (FRL); HDMI 2.0 se quedaba en 18 Gbit/s.
+25|RAID 5 distribuye la paridad entre todos los discos y tolera el fallo de uno. RAID 6, con doble paridad, tolera dos.
+26|IPP (Internet Printing Protocol) es un conjunto de estándares abiertos de impresión en red basado en HTTP; usa el puerto 631 y es el protocolo de CUPS.
+27|RFC 4180: cada registro en una línea terminada en CRLF; los campos con comas, comillas dobles o saltos de línea van entre comillas dobles (las comillas internas se duplican). El tipo MIME es text/csv.
+28|RFC 8259: un valor JSON es un objeto, un array, un número, una cadena o uno de los literales true, false y null. JSON no tiene fechas, undefined, funciones ni NaN.
+29|Android usa un kernel de Linux modificado. Mach (XNU) es la base de macOS e iOS.
+30|El sandboxing aísla cada app en su contenedor para que solo acceda a sus propios recursos. El jailbreak elimina esas restricciones y el sideloading instala apps fuera de la App Store.
+31|Cypher es el lenguaje de consulta de Neo4j, base de datos de grafos. MongoDB y CouchDB son documentales y Cassandra, de familias de columnas.
+32|Los constructores de colección del modelo de objetos (ODMG) son set, bag (bolsa), list, array y dictionary. «Columna» no lo es.
+33|El OID lo genera el sistema, es único e inmutable, no depende del valor de los atributos y normalmente no es visible para el usuario.
+34|Tipos de bases de datos NoSQL: clave-valor, documentales, de familias de columnas y de grafos. «Sistemáticas» y «metodológicas» no existen.
+35|En el modelado de Kimball, un outrigger es una dimensión secundaria referenciada desde otra dimensión, no directamente desde la tabla de hechos.
+36|En el modelo relacional, el grado es el número de atributos (columnas) y la cardinalidad, el número de tuplas (filas).
+37|En la notación E/R de Chen, la elipse discontinua representa un atributo derivado y la elipse doble, uno multivaluado; el atributo clave va subrayado.
+38|(10 + 4) % 2 vale 0, así que la condición es verdadera y el operador ternario devuelve c + 4 = 8.
+39|En un árbol rojo-negro la raíz es negra, los hijos de un nodo rojo son negros y todos los caminos de un nodo a sus hojas tienen el mismo número de nodos negros (no rojos).
+40|En Transact-SQL, DENY pertenece al DCL junto con GRANT y REVOKE: niega explícitamente un permiso.
+41|ROLLBACK deshace los cambios de la transacción, completa o hasta un SAVEPOINT (ROLLBACK TO SAVEPOINT). SAVEPOINT solo marca el punto.

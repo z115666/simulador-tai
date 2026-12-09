@@ -1,0 +1,42 @@
+42|Sintaxis estándar: CREATE TRIGGER nombre {BEFORE | AFTER} {INSERT | UPDATE [OF columnas] | DELETE} ON tabla. La palabra TABLE no va antes del nombre de la tabla y «OF» se usa para listar columnas, no la tabla.
+43|Observer define una relación uno a muchos: cuando el sujeto cambia de estado, notifica a sus observadores sin conocer sus clases concretas. Singleton y Factory Method son creacionales y Adapter, estructural.
+44|Sobrescribir (overriding) es redefinir en la subclase un método heredado con la misma firma. Sobrecargar (overloading) es definir métodos con el mismo nombre y distintos parámetros.
+45|La JVM compila a código máquina en tiempo de ejecución el bytecode más usado mediante el compilador JIT (Just-In-Time). El recolector de basura libera memoria y el bytecode es el código intermedio.
+46|El CLR es el entorno de ejecución de .NET: compila con JIT el código CIL y gestiona la memoria (recolector de basura), las excepciones y la seguridad. Kestrel es el servidor web de ASP.NET Core y NuGet, el gestor de paquetes.
+47|Los ensamblados (.dll o .exe) solo se cargan en memoria cuando se necesitan. En .NET Framework se comparten instalándolos en la caché global de ensamblados (GAC), no «GAP».
+48|WSDL 2.0 es un lenguaje XML para describir servicios web a partir de un modelo abstracto (interfaces y operaciones) y su vinculación concreta. La opción b) describe SOAP, la c) HTTP/REST y la d) WebSocket.
+49|PUT es idempotente (repetirlo deja el mismo estado) pero no seguro, porque modifica el recurso. GET es seguro e idempotente y POST no es ninguna de las dos cosas.
+50|La declaración <!DOCTYPE html> va al principio del documento, antes del elemento raíz <html>.
+51|Un documento XML bien formado tiene un único elemento raíz que contiene a todos los demás.
+52|El RD 1112/2018 considera contenido accesible la información textual y no textual, los documentos y formularios descargables, los contenidos multimedia pregrabados, la interacción bidireccional y la cumplimentación de los procesos de identificación, autenticación, firma y pago.
+53|La MFA combina factores de distinta naturaleza (algo que se sabe, se tiene o se es). Iris y huella son ambos biométricos, «algo que se es», así que no constituyen MFA.
+54|Avocado, Cucumber y TestLink son herramientas de pruebas. OneTrust es una plataforma de gestión de la privacidad y del cumplimiento normativo.
+55|Una pull request (merge request en GitLab) propone fusionar los cambios de una rama en otra y permite revisarlos antes. La opción a) describe git pull y la c), git tag.
+56|Las pruebas de regresión comprueban que un cambio no introduce errores en lo que ya funcionaba. Las de caja blanca sí miran la estructura interna, las unitarias prueban componentes aislados y las que examinan interfaces entre componentes son las de integración.
+57|exFAT se lee y escribe de forma nativa en Windows y macOS sin el límite de 4 GiB por fichero de FAT32. APFS y HFS+ son de Apple y ReFS, de Windows Server.
+58|tail -f muestra las últimas líneas del fichero y sigue mostrando lo que se añade (útil para logs). tail -n N fija el número de líneas.
+59|Los campos de cron son minuto, hora, día del mes, mes y día de la semana: «0 5 8 11 *» se ejecuta a las 05:00 del 8 de noviembre.
+60|El hipervisor de tipo 1 (bare metal) se ejecuta directamente sobre el hardware (ESXi, Hyper-V, KVM). El de tipo 2 se ejecuta sobre un sistema operativo anfitrión (VirtualBox, VMware Workstation).
+61|Una instantánea captura el estado del sistema en un momento dado y depende del almacenamiento original, así que no sustituye a la copia de seguridad, que es una réplica independiente para restaurar los datos.
+62|docker run crea e inicia un contenedor a partir de una imagen (descargándola si no está) y ejecuta el comando indicado. docker start arranca un contenedor ya existente y docker exec ejecuta un comando en uno en marcha.
+63|kube-scheduler asigna a cada Pod un nodo según los recursos y restricciones. kube-apiserver expone la API, etcd guarda el estado del clúster y kube-controller-manager ejecuta los controladores.
+64|Los Password Settings Objects (directivas de contraseña específicas o «fine-grained») permiten aplicar políticas de contraseña y bloqueo distintas a usuarios o grupos globales dentro del mismo dominio.
+65|Con port security «sticky», las MAC aprendidas dinámicamente pasan a la configuración en ejecución y pueden guardarse en la de inicio para que persistan tras un reinicio. La opción c) describe BPDU Guard y la d), PortFast.
+66|La NVD (National Vulnerability Database) del NIST es la base de datos de vulnerabilidades basada en los CVE. SCAP es un conjunto de estándares de automatización y UTM, un equipo de seguridad perimetral.
+67|Según la plantilla oficial, se recomienda usar frases cortas sin sentido, más fáciles de recordar y difíciles de adivinar. Nunca se deben incluir datos personales ni anotar la contraseña.
+68|En la TIA-942-B, la EDA (Equipment Distribution Area) aloja los equipos finales: servidores, almacenamiento y mainframes. La MDA es la distribución principal y la HDA, la horizontal.
+69|La capa de presentación (6) negocia la sintaxis de transferencia y transforma los datos: codificación, cifrado y compresión.
+70|La conmutación de circuitos reserva un camino dedicado durante toda la comunicación, como en la telefonía tradicional. Compartir el ancho de banda y que cada paquete siga una ruta distinta son propios de la conmutación de paquetes.
+71|Para 600 subredes hacen falta 10 bits (2¹⁰ = 1024 ≥ 600; con 9 bits solo hay 512). De /8 se pasa a /18.
+72|El campo Hop Limit de IPv6 (equivalente al TTL de IPv4) se decrementa en cada salto y el paquete se descarta al llegar a 0.
+73|IV.8|TLS 1.3 completa el handshake en una sola ida y vuelta (1-RTT), o en 0-RTT al reanudar, y elimina algoritmos inseguros. Sigue usando certificados.
+74|4xx son errores del cliente (400, 401, 403, 404…). 5xx son errores del servidor, 2xx éxito y 3xx redirecciones.
+75|El pharming manipula la resolución de nombres (fichero hosts o DNS) para llevar al usuario a una web falsa aunque escriba bien la dirección. La opción b) es phishing, la c) un keylogger y la d) vishing.
+76|Una DMZ, delimitada por cortafuegos, aloja los servidores expuestos a Internet y los separa de la red interna, de modo que su compromiso no da acceso directo a esta.
+77|En una topología de bus, los terminadores de cada extremo absorben la señal para que no rebote y provoque interferencias.
+78|La etiqueta 802.1Q tiene TPID (0x8100), PCP (3 bits de prioridad, 8 niveles, usado por 802.1p), DEI (antes CFI) y VID (12 bits de identificador de VLAN).
+79|Según la plantilla oficial, una de las prioridades de la Estrategia de Tecnologías Cuánticas es demostrar el impacto de la sensórica y la metrología cuánticas. El proyecto ALIA (modelos de lenguaje en español y lenguas cooficiales) lo coordina el Barcelona Supercomputing Center, no la AESIA.
+80|Según las recomendaciones criptográficas del CCN, los mecanismos de intercambio de claves deben proporcionar una fortaleza de seguridad de al menos 112 bits.
+81|Según la plantilla oficial, la obstrucción o negativa absoluta a la actuación de la inspección es una infracción grave del art. 79 de la Ley 4/2023, que clasifica las infracciones en leves, graves y muy graves.
+82|Radix sort ordena dígito a dígito sin comparar elementos y su coste es lineal, O(n·k). Heapsort, mergesort y quicksort son de comparación, O(n log n) en el caso medio.
+83|Bluetooth LE usa 40 canales de 2 MHz: 3 primarios de anuncio y 37 de datos. Con Extended Advertising (Bluetooth 5.0), los 37 canales de datos también se usan como canales secundarios de anuncio, así que se emplean los 40.

@@ -1,0 +1,25 @@
+0|Una /25 tiene 128 direcciones: la primera subred empieza en 10.30.16.0 (red) y termina en 10.30.16.127 (difusión). 10.30.16.1 sería el primer equipo, no la dirección de red.
+1|Con /20 quedan 12 bits de host: 2¹² − 2 = 4094 equipos.
+2|10.30.24.0/21 son 2048 direcciones; en 4 subredes iguales se toman 2 bits más (/23, 512 direcciones): 10.30.24.0, 10.30.26.0, 10.30.28.0 y 10.30.30.0. La tercera es 10.30.28.0/23.
+3|En Cisco IOS, ip helper-address en la interfaz (aquí la SVI de la VLAN 10) reenvía las difusiones DHCP de los clientes como unidifusión al servidor DHCP indicado.
+4|En RHEL, ip route show (o ip r) muestra la tabla de rutas. route print y tracert son comandos de Windows.
+5|systemctl enable crea los enlaces para que el servicio arranque en cada inicio; systemctl enable --now además lo arranca en ese momento.
+6|docker kill envía SIGKILL y detiene el contenedor de inmediato; docker stop envía antes SIGTERM y espera un tiempo de gracia.
+7|docker rm elimina un contenedor detenido (con -f, aunque esté en marcha). Para borrar imágenes se usa docker rmi.
+8|docker pull descarga una imagen del registro (Docker Hub por defecto). docker images lista las imágenes locales.
+9|firewall-cmd --zone=public --list-services muestra los servicios permitidos en la zona, entre ellos https si está habilitado. --list-ports solo muestra los puertos añadidos de forma explícita.
+10|ip route get <destino> muestra la ruta que usaría el kernel para ese destino: interfaz de salida, siguiente salto y dirección de origen.
+11|nc -vz host puerto (netcat) intenta la conexión TCP y dice si el puerto está abierto, sin enviar datos. ping usa ICMP y no admite puertos.
+12|ss -ltn lista los sockets TCP (-t) en escucha (-l) con los puertos en formato numérico (-n). Es el sustituto moderno de netstat.
+13|Regla 3-2-1: tres copias de los datos, en dos soportes o tecnologías distintas y una de ellas fuera de la sede.
+14|tar -czf crea (-c) un fichero comprimido con gzip (-z) con el nombre indicado (-f). -x sirve para extraer.
+15|IV.5|auditd es el demonio del sistema de auditoría de Linux: registra según reglas (auditctl, /etc/audit/rules.d) los accesos y cambios a ficheros y las llamadas al sistema; se consultan con ausearch y aureport.
+16|IMAPS (IMAP sobre TLS implícito) usa el puerto 993; IMAP es el 143, POP3 el 110 y POP3S el 995.
+17|IV.4|En un controlador de dominio los usuarios y grupos del dominio se gestionan con «Usuarios y equipos de Active Directory» (dsa.msc). En un DC no hay usuarios y grupos locales (lusrmgr.msc).
+18|Install-WindowsFeature AD-Domain-Services -IncludeManagementTools instala el rol de AD DS; después se promueve el servidor con Install-ADDSForest o Install-ADDSDomainController.
+19|Copy-Item -Path … -Destination … -Recurse copia el contenido de forma recursiva. El parámetro es -Recurse (no -Recursive) y Copy-Path no existe.
+20|IV.9|Las rich rules de firewalld usan la sintaxis rule family="ipv4" source address="…" port port="3306" protocol="tcp" accept; --permanent la guarda en la configuración persistente (se activa con firewall-cmd --reload).
+21|rp_filter=1 activa el filtrado de ruta inversa estricto: descarta los paquetes cuya dirección de origen no sería alcanzable por la interfaz de entrada, lo que mitiga el IP spoofing.
+22|La sintaxis es netsh advfirewall firewall add rule name=… dir=in action=allow protocol=TCP localport=8443. netsh firewall es la sintaxis antigua y «create» o action=permit no existen.
+23|IV.4|repadmin /replsummary resume el estado de la replicación entre controladores de dominio. dcdiag diagnostica el DC en general y netdom query fsmo muestra los roles FSMO.
+24|Con espacio libre en el grupo de volúmenes basta con extender el volumen lógico (lvextend) y ampliar el XFS en caliente (xfs_growfs, o lvextend -r para hacerlo todo de una vez). XFS se puede ampliar montado, pero no reducir.

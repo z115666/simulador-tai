@@ -1,0 +1,24 @@
+0|Una restricción UNIQUE impide duplicados y Oracle crea automáticamente un índice único que acelera las búsquedas por ese campo. Un CREATE INDEX normal no impide duplicados y el DNI no debe ser la clave primaria, que ya es id_alumno.
+1|El INNER JOIN por id_alumno devuelve solo los alumnos que tienen alguna matrícula. a) es un producto cartesiano y c) y d) no son SQL válido.
+2|Para contar por programa hay que agrupar: SELECT id_programa, COUNT(*) … GROUP BY id_programa. SUM(*) no existe y, sin GROUP BY, no se puede mezclar una columna con un agregado.
+3|En Spring, @RestController combina @Controller y @ResponseBody, y @GetMapping("/alumnos") asocia el método a GET /alumnos; el repositorio de Spring Data ofrece findAll().
+4|III.9|assertThrows(Excepción.class, () -> llamada) es la forma de JUnit 5 y posteriores de comprobar que se lanza una excepción. assertEquals compara valores y no captura la excepción.
+5|III.2|int es un tipo primitivo y no tiene métodos; idAlumno.equals(id) no compila. Con primitivos se compara con ==; equals() es para objetos (por ejemplo, Integer).
+6|El plugin de Spring Boot para Maven ejecuta la aplicación con mvn spring-boot:run.
+7|ILogger de .NET ofrece LogTrace, LogDebug, LogInformation, LogWarning, LogError y LogCritical. LogWarn y Error no existen, y Log exige indicar el nivel.
+8|En C#, un método asíncrono se declara con async y devuelve Task (o Task<T> si devuelve un valor); await se usa dentro del método, no en su declaración.
+9|Un documento HTML5 válido empieza con <!DOCTYPE html> y necesita <title> dentro de <head>. <container> y <!HTML5> no existen.
+10|Bien formado significa que cada etiqueta abierta se cierra con el mismo nombre y en el orden correcto, con un único elemento raíz. Solo b) lo cumple.
+11|En XML los valores de los atributos van siempre entre comillas y con =, dentro de la etiqueta de apertura: <alumno id_alumno="10">.
+12|III.7|fetch(url) devuelve una promesa; response.json() convierte el cuerpo y el último then recibe los datos. get(), http.get() y request.fetch() no son funciones nativas del navegador.
+13|En Python se importa con import; la convención para TensorFlow es import tensorflow as tf. include y using son de C/C++ y C#.
+14|JavaScript (ECMAScript) es el lenguaje que los navegadores ejecutan de forma nativa en el cliente.
+15|201 Created indica que se ha creado un recurso nuevo, normalmente con la cabecera Location. 200 es éxito genérico, 202 que la petición se ha aceptado para procesarla después y 204 éxito sin contenido.
+16|WCAG (criterio 1.3.1, información y relaciones) recomienda transmitir la estructura con marcado semántico (<header>, <main>, <nav>, <section>…), que los lectores de pantalla interpretan. Las tablas son para datos tabulares.
+17|III.8|aria-expanded indica a las tecnologías de apoyo si un elemento desplegable está abierto (true) o cerrado (false).
+18|git fetch descarga objetos y referencias del remoto y actualiza las ramas de seguimiento (origin/*) sin tocar la rama actual. git pull hace fetch más merge (o rebase).
+19|OWASP recomienda validar las entradas y codificar o escapar la salida según el contexto (HTML, atributo, JavaScript, URL), además de usar una política CSP. HTTP sin cifrar no ayuda.
+20|Los workflows de GitHub Actions se guardan en .github/workflows/ como ficheros YAML (.yml o .yaml).
+21|Según la plantilla oficial, los cuatro tipos de datos del modelo de Git son los objetos (blobs, árboles, commits y etiquetas anotadas), las referencias (ramas y etiquetas), el índice (staging area) y los reflogs.
+22|Un algoritmo voraz elige en cada paso la opción localmente mejor sin reconsiderarla, por lo que no siempre llega al óptimo global. Dividir en subproblemas y combinar sus soluciones es «divide y vencerás».
+23|En Oracle los usuarios se crean con CREATE USER nombre IDENTIFIED BY contraseña; después se les da permisos con GRANT (por ejemplo, CREATE SESSION).
