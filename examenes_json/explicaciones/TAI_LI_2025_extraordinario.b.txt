@@ -1,0 +1,40 @@
+45|Jakarta Persistence (JPA) es la especificación de mapeo objeto-relacional de Jakarta EE, equivalente a Entity Framework Core; Hibernate y EclipseLink son implementaciones suyas.
+46|La última versión de SOAP es la 1.2, recomendación del W3C de 2003 (segunda edición en 2007). No existe SOAP 2.x.
+47|jQuery es una biblioteca de JavaScript, no un lenguaje de programación. Lo demás es correcto: XSD define esquemas XML, una DTD permite validar un documento y en XHTML todos los elementos deben cerrarse.
+48|REST es un estilo arquitectónico (cliente-servidor, sin estado, cacheable, interfaz uniforme…) muy usado en servicios web ligeros y apps móviles. No es un protocolo y admite JSON, XML u otros formatos.
+49|123 == '123' devuelve true, porque == convierte los tipos antes de comparar; con === el resultado sería false.
+50|RACI: Responsible (quien ejecuta), Accountable (quien rinde cuentas y aprueba), Consulted (a quien se consulta) e Informed (a quien se informa).
+51|JavaScript no forma parte de la plataforma Java: son lenguajes distintos con un nombre parecido. isNaN("hola") devuelve true porque "hola" no se puede convertir a número.
+52|La validación y el saneamiento de las entradas, junto con las consultas parametrizadas y la codificación de la salida, previenen directamente las inyecciones (SQLi) y el XSS.
+53|La Directiva 2016/2102 entiende el diseño universal como hacer productos usables por todos sin adaptaciones, sin excluir las ayudas técnicas cuando se necesiten. Excluye de su ámbito a los organismos de radiodifusión de servicio público y los contenidos multimedia en directo.
+54|«Staged» (preparado) significa que el cambio se ha añadido al índice con git add y entrará en el próximo commit. Modificado pero no preparado es «modified».
+55|git commit guarda en el repositorio local una instantánea de los cambios preparados en el índice. git push los envía al remoto.
+56|La Guía de Scrum define tres responsabilidades en el Equipo Scrum: Product Owner, Scrum Master y Developers. Los stakeholders son partes interesadas, no miembros del equipo.
+57|Datadog es una plataforma SaaS de monitorización y seguridad que incluye la monitorización del rendimiento de aplicaciones (APM), logs, infraestructura y seguridad.
+58|El hipervisor de tipo 1 (bare metal) se ejecuta directamente sobre el hardware y aloja los sistemas operativos invitados.
+59|Un NAS ofrece almacenamiento centralizado en red a nivel de fichero (NFS, SMB) para usuarios y equipos de la LAN. La SAN da acceso a nivel de bloque por una red dedicada y el DAS va conectado directamente al servidor.
+60|VMware ESXi es un hipervisor de tipo 1. VirtualBox, VMware Workstation y Parallels Desktop son de tipo 2.
+61|VDI aloja los escritorios de los usuarios como máquinas virtuales en servidores centrales. En VDI persistente el usuario vuelve siempre a su escritorio con sus cambios; en el no persistente recibe uno limpio en cada sesión. Además requiere conexión continua.
+62|En RMAN, LIST SCRIPT NAMES muestra los scripts almacenados, tanto globales como locales; LIST GLOBAL SCRIPT NAMES muestra solo los globales.
+63|Kubernetes es una plataforma de código abierto para orquestar contenedores: despliegue, escalado, balanceo y autorreparación. La virtualización a nivel de sistema operativo la hacen los motores de contenedores, como containerd.
+64|Jamf Now (y Jamf Pro) es una solución MDM exclusiva para dispositivos Apple. Citrix Endpoint Management, Miradore y Scalefusion son multiplataforma.
+65|IV.5|BMC Remedy (hoy Helix ITSM) es una herramienta de gestión de servicios de TI (incidencias, problemas y cambios, según ITIL). RabbitMQ es un broker de mensajería, Hibernate un ORM y Snort un IDS.
+66|OCTAVE, MAGERIT (la metodología de la Administración española, con la herramienta PILAR) y NIST SP 800-30 son metodologías de análisis de riesgos. «PRICE3» no lo es.
+67|En la TIA-942-B, el plenum es el compartimento conectado a conductos de aire que forma parte del sistema de distribución de aire (por ejemplo, el falso suelo o techo usado para la climatización).
+68|VPLS (Virtual Private LAN Service) une sedes Ethernet dispersas a través de una red MPLS como si compartieran el mismo dominio de difusión. La opción b) describe MPLS, la c) IPsec y la d) BGP.
+69|H.245 es el protocolo de control de la familia H.323: negocia capacidades y abre y cierra canales lógicos. H.323 es el marco de sistemas multimedia por paquetes y H.225.0, la señalización de llamada.
+70|IV.4|FCAPS: Fault (fallos), Configuration (configuración), Accounting (contabilidad), Performance (rendimiento) y Security (seguridad). El almacenamiento no es una de las áreas.
+71|IV.6|SIP usa por defecto el puerto 5060 en UDP y TCP (y el 5061 sobre TLS).
+72|CG-NAT (Carrier-Grade NAT) lo usan los operadores para que muchos clientes salgan a Internet con la misma IPv4 pública, ante la escasez de direcciones.
+73|La clase A va de 1.0.0.0 a 126.255.255.255 (primer bit 0). 142.x es de clase B, 192.168.x de clase C y 239.x de clase D (multidifusión).
+74|Telnet usa el puerto TCP 23. FTP usa el 20 y el 21, SSH el 22 y SMTP el 25.
+75|HttpOnly impide que JavaScript lea la cookie (document.cookie), lo que limita el robo de sesión mediante XSS. Secure obliga a enviarla solo por HTTPS.
+76|WireGuard es una VPN de capa 3 que se implementa como interfaz de red virtual en el kernel de Linux y usa criptografía moderna (Curve25519 y ChaCha20).
+77|IEEE 802.3 es Ethernet (CSMA/CD y medios físicos). 802.11 es Wi-Fi y 802.15, las redes de área personal (Bluetooth, Zigbee).
+78|RSA es un criptosistema de clave pública (asimétrico), basado en la dificultad de factorizar números grandes.
+79|QSFP+ agrega 4 canales de 10 Gbit/s y alcanza 40 Gbit/s; QSFP28 llega a 100 Gbit/s.
+80|Los ejecutables de Android tienen formato Dalvik Executable (.dex) y van empaquetados dentro del .apk.
+81|Según la plantilla oficial, BMP no está en la categoría «Formatos de ficheros – Imagen y/o texto» de la NTI de Catálogo de Estándares, que incluye entre otros JPEG, PNG, TIFF, SVG y CSS.
+82|IV.9|IEEE 802.1AE (MACsec) cifra y autentica las tramas en la capa de enlace de Ethernet; se complementa con 802.1X-2010 (MKA) para la gestión de claves.
+83|SQL Server tiene procedimientos almacenados definidos por el usuario, temporales (locales # y globales ##), del sistema (sp_) y extendidos (xp_, obsoletos).
+84|El diagrama de secuencia representa la interacción entre participantes mediante los mensajes que intercambian, ordenados en el tiempo.

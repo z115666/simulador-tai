@@ -1,0 +1,25 @@
+0|chmod u+x añade el permiso de ejecución solo al propietario (u). chmod +x o a+x lo añaden a todos y 755 cambia también los permisos de grupo y otros.
+1|mkdir crea directorios. touch crea ficheros vacíos o actualiza su fecha y md es el comando de Windows.
+2|hostname -f (--fqdn) muestra el nombre de dominio completo (FQDN) del equipo; hostname -s muestra el nombre corto.
+3|netsh advfirewall show currentprofile muestra la configuración y el estado del perfil activo; show allprofiles muestra todos.
+4|netsh advfirewall set currentprofile state on activa el firewall en el perfil actual (allprofiles para todos).
+5|appcmd add backup "Nombre" guarda una copia de la configuración de IIS en %windir%\System32\inetsrv\backup; se restaura con appcmd restore backup.
+6|IV.1|appcmd list backup lista las copias de seguridad de la configuración de IIS.
+7|Una VTL (biblioteca de cintas virtual) emula una librería de cintas sobre disco, de modo que el software de copias sigue funcionando sin cintas físicas.
+8|En TLS 1.3, si el servidor acepta los parámetros del ClientHello responde con ServerHello (si necesita otro grupo de claves, con HelloRetryRequest), seguido de EncryptedExtensions, Certificate, CertificateVerify y Finished.
+9|En Debian y Ubuntu la unidad de systemd de Tomcat 9 se llama tomcat9: systemctl restart tomcat9 para el servicio y lo vuelve a arrancar.
+10|El envío autenticado de los clientes (submission) con STARTTLS usa el puerto 587; Microsoft 365 usa smtp.office365.com:587. 993 es IMAPS, 995 POP3S y 143 IMAP.
+11|New-ADReplicationSite crea un sitio de Active Directory. Los sitios representan la topología física y controlan la replicación y la autenticación.
+12|Un puerto de acceso para un equipo final se configura con switchport mode access y switchport access vlan 10. El modo trunk es para enlaces entre switches que transportan varias VLAN.
+13|journalctl -u unidad -n N muestra las N últimas entradas del registro de una unidad de systemd; -f las sigue en tiempo real.
+14|IV.1|sealert (setroubleshoot) analiza las denegaciones de SELinux registradas en audit.log y explica la causa y la posible solución. restorecon restaura contextos y getsebool consulta booleanos.
+15|IV.5|En el servicio SAT-INET del CCN-CERT, la sonda instalada en el organismo inicia un túnel cifrado hacia el sistema central del CCN-CERT, por el que envía los eventos.
+16|Para al menos 100 equipos hacen falta 7 bits de host (2⁷ − 2 = 126): máscara /25. Una /26 solo da 62.
+17|FF00::/8 es multidifusión en IPv6. FE80::/10 es enlace local, FC00::/7 son direcciones locales únicas (ULA) y FEC0::/10, site-local (obsoletas).
+18|docker ps -a (o docker container ls -a) lista todos los contenedores, también los detenidos. Sin -a, solo los que están en ejecución.
+19|El estado de un servicio en ejecución es «Running» (los demás posibles son Stopped, Paused, etc.); Where-Object filtra y Select-Object Name se queda con el nombre.
+20|CDMA asigna a cada usuario un código (secuencia de chips) que ensancha el espectro y permite que varias señales compartan la misma banda. La opción a) describe OFDM y la c), CSMA.
+21|Wi-Fi 6 es IEEE 802.11ax. 802.11ac es Wi-Fi 5 y 802.11be, Wi-Fi 7.
+22|La MIB (Management Information Base) es la colección de objetos gestionables de un dispositivo, cada uno identificado por un OID jerárquico.
+23|IV.2|El motor de SQL Server (instancia predeterminada) escucha en el puerto TCP 1433; el servicio SQL Server Browser usa UDP 1434.
+24|IV.3|El registro MX indica los servidores que reciben el correo del dominio, con una prioridad. A asocia un nombre a una IPv4 y CNAME es un alias.

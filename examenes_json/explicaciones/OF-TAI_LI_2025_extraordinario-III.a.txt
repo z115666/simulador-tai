@@ -1,0 +1,25 @@
+0|La sintaxis «banana in a box» [(ngModel)] combina el enlace de propiedad [] y el de evento () para el enlace bidireccional (requiere FormsModule). [ngModel] solo enlaza en un sentido.
+1|La interpolación de Angular usa {{ }} y el pipe date recibe el formato entre comillas: 'dd/MM/yyyy HH:mm'. HH es la hora en formato de 24 horas, mm los minutos y MM el mes.
+2|border-radius redondea las esquinas de la caja, box-shadow pone sombra a la caja (no al texto, que sería text-shadow), text-align: center centra el texto y font-weight: bold lo pone en negrita.
+3|El operador de propagación (...) expande ambos arrays en uno nuevo: ["Usuarios", "Permisos", "Notificaciones", "Usuarios", "Asientos registrales"]. No elimina duplicados ni modifica los originales.
+4|Según la plantilla oficial, dotnet package add Microsoft.EntityFrameworkCore. Es la sintaxis «sustantivo primero» que introduce .NET 10; la forma clásica, dotnet add package, se mantiene por compatibilidad.
+5|En LINQ, Where filtra con una lambda y Contains se traduce a LIKE '%texto%' en SQL; ToListAsync ejecuta la consulta de forma asíncrona. Like no es un método de string.
+6|stream() convierte la colección en un Stream; filter se queda con los elementos de 2026 y count() los cuenta. collection(), list() y set() no existen como métodos de una colección.
+7|wsimport (JAX-WS) genera las clases cliente Java a partir de un WSDL; -p indica el paquete. wsgen hace lo contrario (artefactos a partir de clases) y xjc genera clases a partir de un XSD.
+8|Para contar por usuario hay que agrupar por IdUsuarioTramitador y usar COUNT. a) no tiene GROUP BY, en b) IdExpediente no está agrupado ni agregado y d) suma identificadores en lugar de contarlos.
+9|Los últimos 10 dados de alta se obtienen ordenando por fecha de creación descendente y tomando los 10 primeros con TOP(10).
+10|DBCC CHECKIDENT('tabla') comprueba el valor de identidad y lo corrige si es necesario (con RESEED se fija un valor concreto). Con NORESEED solo informa, sin cambiarlo. RESETIDENT no existe.
+11|X-Content-Type-Options: nosniff impide que el navegador «adivine» el tipo MIME del contenido, lo que evita que un fichero se interprete como script. X-Frame-Options protege frente al clickjacking.
+12|«Authorization: Bearer» con un token de tres partes en Base64URL separadas por puntos (cabecera.carga.firma) es un JSON Web Token (JWT).
+13|III.8|Los encabezados deben seguir una jerarquía sin saltos (WCAG 1.3.1 y 2.4.6): de <h1> no se debe pasar a <h3> sin un <h2>.
+14|Builder separa la construcción de un objeto complejo en pasos (crear carpetas, documentos e índice) y permite construirlo paso a paso.
+15|III.9|En NUnit, [TestFixture] marca la clase de pruebas y [Test] cada método de prueba; [TestCase] y [TestCaseSource] sirven para pruebas parametrizadas.
+16|En Postman, para enviar JSON se elige el cuerpo «raw» con el tipo JSON, que añade Content-Type: application/json. x-www-form-urlencoded es para formularios.
+17|git cherry-pick aplica en la rama actual los cambios de un commit concreto de otra rama.
+18|III.6|Una especificación OpenAPI se escribe en YAML o en JSON.
+19|429 Too Many Requests indica que se ha superado el límite de peticiones; puede ir acompañado de la cabecera Retry-After. 503 es servicio no disponible y 502, puerta de enlace incorrecta.
+20|III.9|En Angular las pruebas unitarias de un componente van en el fichero *.spec.ts (Jasmine/Karma o Jest).
+21|La expresión no está anclada, así que basta con que una parte de la cadena encaje: exige un «3» seguido de 8 dígitos. En «+34641992011», el 3 de «+34» va seguido de 46419920. Las demás no tienen ningún 3 seguido de 8 dígitos (en c) el espacio lo impide).
+22|Prettier es un formateador de código (JavaScript, TypeScript, CSS, HTML…). SonarQube y PMD hacen análisis estático de calidad y Quokka es un entorno para probar JavaScript en directo.
+23|git clone copia un repositorio remoto completo (historial y ramas) en local. git init crea un repositorio vacío.
+24|III.9|En Maven la versión del artefacto está en el elemento <version> del pom.xml. package.json es de npm y .csproj, de .NET.

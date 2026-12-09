@@ -12,7 +12,7 @@
         "<input type=\"text\" ngModel=\"email\" />"
       ],
       "c": 2,
-      "e": "Pregunta oficial #1 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «<input type=\"text\" [(ngModel)]=\"email\" />».",
+      "e": "La sintaxis «banana in a box» [(ngModel)] combina el enlace de propiedad [] y el de evento () para el enlace bidireccional (requiere FormsModule). [ngModel] solo enlaza en un sentido.",
       "b": "III",
       "t": 7
     },
@@ -25,7 +25,7 @@
         "<p>Fecha y hora: {{ fechaHora | date: DD/MM/YYYY hh:mm }}</p>"
       ],
       "c": 1,
-      "e": "Pregunta oficial #2 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «<p>Fecha y hora: {{ fechaHora | date: 'dd/MM/yyyy HH:mm' }}</p>».",
+      "e": "La interpolación de Angular usa {{ }} y el pipe date recibe el formato entre comillas: 'dd/MM/yyyy HH:mm'. HH es la hora en formato de 24 horas, mm los minutos y MM el mes.",
       "b": "III",
       "t": 7
     },
@@ -38,7 +38,7 @@
         "El texto se mostrará centrado y en negrita sobre una caja rectangular de color verde lima, con borde redondo y con sombra negra aplicada a la caja."
       ],
       "c": 3,
-      "e": "Pregunta oficial #3 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
+      "e": "border-radius redondea las esquinas de la caja, box-shadow pone sombra a la caja (no al texto, que sería text-shadow), text-align: center centra el texto y font-weight: bold lo pone en negrita.",
       "b": "III",
       "t": 7
     },
@@ -51,7 +51,7 @@
         "Genera un nuevo array con el contenido de menuAdministrador y menuGestor."
       ],
       "c": 3,
-      "e": "Pregunta oficial #4 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial verificada «Genera un nuevo array con el contenido de menuAdministrador y menuGestor.» (repasar Tema III.7 en el Manual).",
+      "e": "El operador de propagación (...) expande ambos arrays en uno nuevo: [\"Usuarios\", \"Permisos\", \"Notificaciones\", \"Usuarios\", \"Asientos registrales\"]. No elimina duplicados ni modifica los originales.",
       "b": "III",
       "t": 7
     },
@@ -64,7 +64,7 @@
         "dotnet package Microsoft.EntityFrameworkCore"
       ],
       "c": 0,
-      "e": "Pregunta oficial #5 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial verificada «dotnet package add Microsoft.EntityFrameworkCore» (repasar Tema III.5 en el Manual).",
+      "e": "Según la plantilla oficial, dotnet package add Microsoft.EntityFrameworkCore. Es la sintaxis «sustantivo primero» que introduce .NET 10; la forma clásica, dotnet add package, se mantiene por compatibilidad.",
       "b": "III",
       "t": 5
     },
@@ -77,7 +77,7 @@
         "await context.Usuarios(u => u.Apellido1.Contains(texto)).ToListAsync();"
       ],
       "c": 0,
-      "e": "Pregunta oficial #6 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «await context.Usuarios.Where(u => u.Apellido1.Contains(texto)).ToListAsync();».",
+      "e": "En LINQ, Where filtra con una lambda y Contains se traduce a LIKE '%texto%' en SQL; ToListAsync ejecuta la consulta de forma asíncrona. Like no es un método de string.",
       "b": "III",
       "t": 5
     },
@@ -90,7 +90,7 @@
         "asientos.set().filter(n -> n.getAñoPresentacion() == 2026).count();"
       ],
       "c": 1,
-      "e": "Pregunta oficial #7 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «asientos.stream().filter(n -> n.getAñoPresentacion() == 2026).count();».",
+      "e": "stream() convierte la colección en un Stream; filter se queda con los elementos de 2026 y count() los cuenta. collection(), list() y set() no existen como métodos de una colección.",
       "b": "III",
       "t": 5
     },
@@ -103,7 +103,7 @@
         "wsimport -p notificaciones notifica.wsdl"
       ],
       "c": 3,
-      "e": "Pregunta oficial #8 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
+      "e": "wsimport (JAX-WS) genera las clases cliente Java a partir de un WSDL; -p indica el paquete. wsgen hace lo contrario (artefactos a partir de clases) y xjc genera clases a partir de un XSD.",
       "b": "III",
       "t": 6
     },
@@ -116,7 +116,7 @@
         "CREATE VIEW ExpTramitados AS SELECT IdUsuarioTramitador, SUM(IdExpediente) FROM Expedientes GROUP BY IdUsuarioTramitador;"
       ],
       "c": 2,
-      "e": "Pregunta oficial #9 (TAI LI 2025 extraordinario · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
+      "e": "Para contar por usuario hay que agrupar por IdUsuarioTramitador y usar COUNT. a) no tiene GROUP BY, en b) IdExpediente no está agrupado ni agregado y d) suma identificadores en lugar de contarlos.",
       "b": "III",
       "t": 3
     },
@@ -129,7 +129,7 @@
         "SELECT Nombre, Apellido1, Apellido2, TOP(10) FechaCreacion FROM Usuarios ORDER BY FechaCreacion;"
       ],
       "c": 0,
-      "e": "Pregunta oficial #10 (TAI LI 2025 extraordinario · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
+      "e": "Los últimos 10 dados de alta se obtienen ordenando por fecha de creación descendente y tomando los 10 primeros con TOP(10).",
       "b": "III",
       "t": 3
     },
@@ -142,7 +142,7 @@
         "DBCC CHECKIDENT(‘TablaPruebas', NORESEED);"
       ],
       "c": 1,
-      "e": "Pregunta oficial #11 (TAI LI 2025 extraordinario · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
+      "e": "DBCC CHECKIDENT('tabla') comprueba el valor de identidad y lo corrige si es necesario (con RESEED se fija un valor concreto). Con NORESEED solo informa, sin cambiarlo. RESETIDENT no existe.",
       "b": "III",
       "t": 3
     },
@@ -155,7 +155,7 @@
         "Content-Security-Policy: default-src https:"
       ],
       "c": 1,
-      "e": "Pregunta oficial #12 (TAI LI 2025 extraordinario · Supuesto I). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.",
+      "e": "X-Content-Type-Options: nosniff impide que el navegador «adivine» el tipo MIME del contenido, lo que evita que un fichero se interprete como script. X-Frame-Options protege frente al clickjacking.",
       "b": "III",
       "t": 8
     },
@@ -168,7 +168,7 @@
         "A través de un JWT (JSON Web Token)."
       ],
       "c": 3,
-      "e": "Pregunta oficial #13 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
+      "e": "«Authorization: Bearer» con un token de tres partes en Base64URL separadas por puntos (cabecera.carga.firma) es un JSON Web Token (JWT).",
       "b": "III",
       "t": 7
     },
@@ -181,9 +181,9 @@
         "Falta un elemento <div> para contener a todos los demás elementos."
       ],
       "c": 2,
-      "e": "Pregunta oficial #14 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
+      "e": "Los encabezados deben seguir una jerarquía sin saltos (WCAG 1.3.1 y 2.4.6): de <h1> no se debe pasar a <h3> sin un <h2>.",
       "b": "III",
-      "t": 7
+      "t": 8
     },
     {
       "q": "En la API de persistencia encuentra una clase con el siguiente método:\npublic void crearExpediente() {\nthis.expediente.crearCarpetas();\nthis.expediente.crearDocumentos();\nthis.expediente.crearIndice();\n}\n¿Qué patrón de diseño se está utilizando?",
@@ -194,7 +194,7 @@
         "Builder."
       ],
       "c": 3,
-      "e": "Pregunta oficial #15 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial verificada «Builder.» (repasar Tema III.4 en el Manual).",
+      "e": "Builder separa la construcción de un objeto complejo en pasos (crear carpetas, documentos e índice) y permite construirlo paso a paso.",
       "b": "III",
       "t": 4
     },
@@ -207,9 +207,9 @@
         "[TestCaseSource] public sealed class Tests { [TestCase] public void Test() {} }"
       ],
       "c": 0,
-      "e": "Pregunta oficial #16 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
+      "e": "En NUnit, [TestFixture] marca la clase de pruebas y [Test] cada método de prueba; [TestCase] y [TestCaseSource] sirven para pruebas parametrizadas.",
       "b": "III",
-      "t": 4
+      "t": 9
     },
     {
       "q": "Uno de sus compañeros ha desarrollado un servicio REST que recibe un JSON y le ha pedido ayuda para probar su funcionamiento, para lo cual va a utilizar la herramienta Postman versión 12. ¿Con qué tipo de dato debería enviar el cuerpo de la petición?",
@@ -220,7 +220,7 @@
         "x-www-form-urlencoded"
       ],
       "c": 2,
-      "e": "Pregunta oficial #17 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
+      "e": "En Postman, para enviar JSON se elige el cuerpo «raw» con el tipo JSON, que añade Content-Type: application/json. x-www-form-urlencoded es para formularios.",
       "b": "III",
       "t": 6
     },
@@ -233,7 +233,7 @@
         "git grape-pick"
       ],
       "c": 1,
-      "e": "Pregunta oficial #18 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
+      "e": "git cherry-pick aplica en la rama actual los cambios de un commit concreto de otra rama.",
       "b": "III",
       "t": 9
     },
@@ -246,9 +246,9 @@
         "HTML y XML."
       ],
       "c": 2,
-      "e": "Pregunta oficial #19 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
+      "e": "Una especificación OpenAPI se escribe en YAML o en JSON.",
       "b": "III",
-      "t": 7
+      "t": 6
     },
     {
       "q": "Para evitar ataques de denegación de servicio se ha decidido implementar un control de peticiones máximas en un periodo de tiempo concreto (rate limiting). ¿Qué código HTTP deberá devolverse cuando un usuario alcance el límite establecido?",
@@ -259,7 +259,7 @@
         "503"
       ],
       "c": 1,
-      "e": "Pregunta oficial #20 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.",
+      "e": "429 Too Many Requests indica que se ha superado el límite de peticiones; puede ir acompañado de la cabecera Retry-After. 503 es servicio no disponible y 502, puerta de enlace incorrecta.",
       "b": "III",
       "t": 8
     },
@@ -273,9 +273,9 @@
       ],
       "reserva": true,
       "c": 3,
-      "e": "Pregunta de reserva #1 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
+      "e": "En Angular las pruebas unitarias de un componente van en el fichero *.spec.ts (Jasmine/Karma o Jest).",
       "b": "III",
-      "t": 7
+      "t": 9
     },
     {
       "q": "En uno de los componentes del frontend detecta la siguiente expresión regular para controlar el campo de entrada del teléfono:\n[\\+34|34]*[ -]*(3)[0-9]{8}\n¿Cuál de las siguientes opciones cumple la expresión regular?",
@@ -287,7 +287,7 @@
       ],
       "reserva": true,
       "c": 3,
-      "e": "Pregunta de reserva #2 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «+34641992011».",
+      "e": "La expresión no está anclada, así que basta con que una parte de la cadena encaje: exige un «3» seguido de 8 dígitos. En «+34641992011», el 3 de «+34» va seguido de 46419920. Las demás no tienen ningún 3 seguido de 8 dígitos (en c) el espacio lo impide).",
       "b": "III",
       "t": 7
     },
@@ -301,7 +301,7 @@
       ],
       "reserva": true,
       "c": 1,
-      "e": "Pregunta de reserva #3 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «Prettier.».",
+      "e": "Prettier es un formateador de código (JavaScript, TypeScript, CSS, HTML…). SonarQube y PMD hacen análisis estático de calidad y Quokka es un entorno para probar JavaScript en directo.",
       "b": "III",
       "t": 9
     },
@@ -315,7 +315,7 @@
       ],
       "reserva": true,
       "c": 0,
-      "e": "Pregunta de reserva #4 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
+      "e": "git clone copia un repositorio remoto completo (historial y ramas) en local. git init crea un repositorio vacío.",
       "b": "III",
       "t": 9
     },
@@ -329,9 +329,9 @@
       ],
       "reserva": true,
       "c": 1,
-      "e": "Pregunta de reserva #5 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
+      "e": "En Maven la versión del artefacto está en el elemento <version> del pom.xml. package.json es de npm y .csproj, de .NET.",
       "b": "III",
-      "t": 7
+      "t": 9
     }
   ]
 }

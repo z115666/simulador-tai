@@ -1,0 +1,45 @@
+0|La Constitución se ha reformado cuatro veces: art. 13.2 (1992, sufragio pasivo de los ciudadanos de la UE en las elecciones municipales), art. 135 (2011, estabilidad presupuestaria), art. 49 (2024, personas con discapacidad) y art. 69.3 (mayo de 2026, senador propio para Formentera).
+1|Art. 55.1 CE: en los estados de excepción y de sitio pueden suspenderse los derechos de los arts. 17, 18.2 y 3, 19, 20.1 a) y d), 20.5, 21, 28.2 y 37.2. Comunicar o recibir información veraz es el 20.1 d). La libertad de cátedra, la sindicación (28.1) y la participación política no pueden suspenderse.
+2|Art. 66.1 CE: las Cortes Generales representan al pueblo español y están formadas por el Congreso de los Diputados y el Senado.
+3|Art. 67.2 CE: los miembros de las Cortes Generales no están ligados por mandato imperativo.
+4|Art. 161.2 CE: la impugnación por el Gobierno de disposiciones de las comunidades autónomas produce su suspensión, que el Tribunal Constitucional debe ratificar o levantar en un plazo no superior a cinco meses.
+5|Art. 101.1 CE: el Gobierno cesa tras las elecciones generales, por pérdida de la confianza parlamentaria y por dimisión o fallecimiento de su Presidente. La dimisión de un ministro o vicepresidente no provoca el cese del Gobierno.
+6|El secretario del Consejo de Ministros es el ministro de la Presidencia (Ley 50/1997).
+7|Art. 17.2 de la Ley 19/2013: la solicitud debe permitir constatar la identidad del solicitante, la información que se pide, una dirección de contacto, preferentemente electrónica, y, en su caso, la modalidad de acceso. No hace falta motivarla (art. 17.3).
+8|Art. 18 de la Ley 53/1984: las resoluciones de compatibilidad se inscriben en los Registros de Personal correspondientes.
+9|Art. 9 de la LO 3/2007 (indemnidad frente a represalias): las represalias por presentar quejas o reclamaciones para exigir la igualdad de trato se consideran también discriminación por razón de sexo.
+10|Art. 49 de la LO 3/2007: el Gobierno establecerá medidas de fomento, con el apoyo técnico necesario, especialmente dirigidas a las pequeñas y medianas empresas, para que adopten voluntariamente planes de igualdad.
+11|Art. 8 del Reglamento eIDAS: los niveles de seguridad de los sistemas de identificación electrónica son bajo, sustancial y alto.
+12|Los ejes de España Digital 2026 incluyen, entre otros, conectividad, 5G, ciberseguridad, transformación digital del sector público y de las empresas, competencias digitales, economía del dato e IA y derechos digitales. El «eLearning y la Universidad Digital» no es uno de ellos.
+13|Art. 88 de la LOPDGDD: trabajadores y empleados públicos tienen derecho a la desconexión digital fuera del tiempo de trabajo. Las demás son incorrectas: el acceso a Internet atenderá a la realidad de los entornos rurales; el empleador solo puede acceder a los dispositivos que él mismo facilita, y el derecho al olvido no impide encontrar la información con criterios de búsqueda distintos del nombre.
+14|Art. 4 del RD 203/2021: los canales de asistencia son el presencial (oficinas de asistencia en materia de registros), los portales de Internet y sedes electrónicas, las redes sociales, el teléfono, el correo electrónico y cualquier otro que se establezca. La cita previa no es un canal de asistencia.
+15|En el ENS, la protección frente a código dañino (op.exp.6) pertenece al marco operacional. La protección del correo, de la integridad y la autenticidad y de los dispositivos portátiles son medidas de protección (mp).
+16|La Carpeta Ciudadana del sector público estatal es accesible a través de la sede electrónica del Punto de Acceso General (PAGe). Permite consultar los expedientes y datos propios del interesado, con los límites que establece la ley.
+17|El RD 203/2021 exige que el registro de funcionarios habilitados de la AGE sea plenamente interoperable con los registros equivalentes de las comunidades autónomas y las entidades locales, para comprobar la validez de las habilitaciones.
+18|Según la plantilla oficial, el portfolio SCSPv3 incluye las librerías SCSPv3, el cliente ligero y SCSP-WS. «SCSP – SOAP» no es uno de sus productos.
+19|La NTI de Digitalización de Documentos fija una resolución mínima de 200 ppp tanto en blanco y negro como en color o escala de grises.
+20|El registro de instrucción (IR) guarda la instrucción que se está ejecutando. La dirección de la siguiente instrucción la contiene el contador de programa (PC).
+21|II.3|Preorden: raíz, subárbol izquierdo y subárbol derecho. Inorden es izquierdo, raíz y derecho, y postorden, izquierdo, derecho y raíz.
+22|La latencia rotacional es el tiempo que tarda el sector deseado en pasar bajo el cabezal; de media, media vuelta. Mover el cabezal hasta el cilindro o pista es el tiempo de búsqueda (seek).
+23|La afirmación incorrecta es la de RAID 6: necesita al menos cuatro discos y, gracias a la doble paridad, tolera el fallo simultáneo de dos.
+24|Round Robin asigna a cada proceso un quantum de CPU y, al agotarlo, lo pasa al final de la cola de listos. FCFS, SJF y prioridades no usan quantum.
+25|Un árbol binario de k niveles tiene como máximo 2ᵏ − 1 nodos: con 4 niveles, 15.
+26|IV.4|Active Directory Domain Services almacena la información de los objetos de la red (usuarios, equipos, grupos…) y permite a administradores y usuarios encontrarla y usarla.
+27|RFC 8259: un objeto JSON es una colección no ordenada de pares nombre/valor. JSON no admite comentarios ni tipos definidos por el usuario.
+28|/etc contiene los ficheros de configuración del sistema. Los directorios de usuario están en /home y los binarios esenciales, en /bin y /sbin.
+29|mv origen destino mueve o renombra: mv PAGOS RECIBOS.
+30|En Android 14 y posteriores hay tres HAL de Wi-Fi: Vendor HAL, Supplicant HAL y Hostapd HAL.
+31|El bloque de control de proceso (PCB) guarda el estado de cada proceso: PID, estado, registros, contador de programa, información de memoria y de E/S, etc.
+32|Las bases de datos relacionales organizan los datos en tablas (relaciones) con filas y columnas; el almacenamiento clave-valor es propio de algunas bases de datos NoSQL.
+33|II.5|JanusGraph es una base de datos de grafos distribuida (usa Gremlin). DynamoDB es clave-valor y documental, CouchDB documental y HBase, de familias de columnas.
+34|Un atributo es una propiedad de un conjunto de entidades. La entidad es el objeto distinguible y la relación, la asociación entre entidades.
+35|La agregación trata una relación, junto con sus entidades, como una nueva entidad de nivel superior. Las opciones a) y b) invierten los términos: en la generalización los subtipos se abstraen en un supertipo y en la especialización el supertipo se divide en subtipos que heredan sus atributos.
+36|Una clave foránea (ajena) es una columna o conjunto de columnas cuyos valores deben coincidir con la clave primaria de otra tabla (integridad referencial).
+37|SQL Server tiene disparadores DML (INSERT, UPDATE, DELETE), DDL (CREATE, ALTER, DROP…) y de inicio de sesión (LOGON).
+38|REPEATABLE READ evita las lecturas sucias y las no repetibles, pero no las fantasma. READ UNCOMMITTED no protege de nada, READ COMMITTED solo de las lecturas sucias y SERIALIZABLE de las tres.
+39|INSTR(cadena, 'or', 3, 2) busca desde la posición 3 la segunda aparición de 'or'. En «Corporate Floor», 'or' aparece en las posiciones 2, 5 y 14; desde la 3, la primera es la 5 y la segunda, la 14.
+40|El acoplamiento común se da cuando varios módulos comparten datos globales. El de datos (pasar solo parámetros simples) es el mejor y el de contenido (un módulo modifica el interior de otro), el peor.
+41|Visibilidad en UML: + público, - privado, # protegido y ~ de paquete.
+42|El principio de inversión de dependencias (la «D» de SOLID) dice que los módulos de alto nivel no deben depender de los de bajo nivel, sino ambos de abstracciones.
+43|Factory Method delega en las subclases la creación de un producto; Abstract Factory ofrece una interfaz para crear familias de objetos relacionados. Ambos son patrones creacionales.
+44|Los lenguajes de .NET soportados por Microsoft son C#, F# y Visual Basic.
