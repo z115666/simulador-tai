@@ -1,0 +1,1 @@
+14|Un XML Schema puede restringir los valores de elementos y atributos con facetas (pattern, enumeration, minInclusive, maxLength…). Además permite definir tipos propios (simpleType y complexType), trabaja con espacios de nombres y puede reutilizar otros esquemas con import o include.

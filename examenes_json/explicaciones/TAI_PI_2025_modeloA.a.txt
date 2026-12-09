@@ -1,0 +1,22 @@
+2|Según el art. 7 LOPDGDD, los mayores de 14 años pueden consentir por sí mismos el tratamiento de sus datos. Para los menores de 14, consienten los titulares de la patria potestad o la tutela. El RGPD fija 16 años, pero permite a los Estados bajar la edad hasta los 13.
+3|El análisis de impacto (op.cont.1, continuidad del servicio) afecta a la disponibilidad. El registro de actividad afecta a la trazabilidad y los requisitos de acceso y el bloqueo de puesto, al control de acceso.
+5|Según el art. 17 del RD 209/2003 (hoy derogado), los registros telemáticos admitían presentaciones las 24 horas de todos los días del año. La Ley 39/2015 mantiene la misma regla para el registro electrónico (art. 31).
+9|Según el art. 6.1 LO 3/2007, es discriminación directa tratar a una persona de manera menos favorable que a otra en situación comparable por razón de su sexo. La indirecta es una disposición o práctica aparentemente neutra que perjudica a las personas de un sexo.
+15|chmod cambia los permisos (lectura, escritura y ejecución) de ficheros y directorios. chown cambia el propietario, ln -s crea enlaces simbólicos y usermod -g modifica el grupo de un usuario.
+18|Según la plantilla oficial, las instrucciones iterativas (bucles) forman parte del bloque de control del programa, junto con las condicionales.
+19|Un slice es una porción o subestructura de un array, delimitada por un índice de inicio y otro de fin; por ejemplo, lista[1:3] en Python o arr.slice(1, 3) en JavaScript.
+20|Una cola tiene una cabecera, por donde salen los elementos, y un final, por donde entran, y sigue la política FIFO. LIFO es la pila.
+21|GRANT concede permisos (SELECT, INSERT, UPDATE…) sobre tablas y otros objetos y REVOKE los retira. Ambos pertenecen al DCL.
+24|Una instancia (objeto) es un ejemplar concreto de una clase que tiene su propio estado (los valores de sus atributos) e identidad.
+25|El CLR (Common Language Runtime) es la máquina virtual de .NET: compila JIT y gestiona la memoria (recolección de basura), las excepciones y la seguridad de tipos. Kestrel es el servidor web de ASP.NET Core y MSBuild, el sistema de compilación.
+26|Jakarta RESTful Web Services (antes JAX-RS) es la especificación para crear servicios REST con anotaciones como @Path o @GET.
+29|Un repositorio contiene los ficheros del proyecto y el historial completo de sus cambios (commits, ramas y etiquetas). En Git cada clon local es un repositorio completo.
+34|El aislamiento (la I de ACID) impide que las transacciones concurrentes interfieran entre sí. La a) describe la atomicidad, la b) la durabilidad y la d) la consistencia.
+35|La integridad referencial exige que todo valor no nulo de una clave ajena exista como valor de la clave referenciada en la otra tabla.
+37|DKIM añade a cada correo una firma criptográfica cuya clave pública se publica en un registro TXT del DNS. SPF indica qué servidores pueden enviar en nombre del dominio y DMARC define la política a aplicar con los resultados de SPF y DKIM.
+38|La subcapa LLC (IEEE 802.2) se encarga de la sincronización de tramas, el control de flujo y la detección de errores con independencia del medio. La subcapa MAC depende del medio y controla el acceso a él.
+41|La atenuación es la pérdida de energía de la señal con la distancia; se compensa con repetidores o amplificadores. La diafonía es la interferencia entre pares cercanos.
+42|Cada puerto de un switch es un dominio de colisión distinto, pero todos los puertos (sin VLAN) comparten un mismo dominio de difusión. El router separa también los dominios de difusión y el hub no separa ninguno.
+44|Saludo de tres vías: el cliente envía SYN, el servidor responde con SYN+ACK y el cliente confirma con ACK.
+46|El DNS traduce nombres de dominio a direcciones IP (registros A y AAAA) y viceversa (PTR). La traducción de IP a MAC la hace ARP.
+48|El mínimo privilegio consiste en dar a cada usuario solo los permisos estrictamente necesarios para sus funciones. El ENS lo recoge en sus principios y en la medida op.acc.4.

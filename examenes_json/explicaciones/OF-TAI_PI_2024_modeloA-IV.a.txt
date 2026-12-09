@@ -1,0 +1,1 @@
+6|La afirmación incorrecta es la b): tanto SFTP como FTPS admiten autenticación con usuario y contraseña o con claves y certificados. SFTP funciona sobre SSH en un único puerto (22) y FTPS es FTP con TLS, con canales de control y de datos.

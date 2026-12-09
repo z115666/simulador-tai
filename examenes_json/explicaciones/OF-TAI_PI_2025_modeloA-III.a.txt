@@ -1,0 +1,3 @@
+2|En Oracle la sintaxis es CREATE SEQUENCE nombre START WITH n INCREMENT BY m, y el siguiente valor se obtiene con seq_matricula.NEXTVAL. Desde Oracle 12c también existen las columnas IDENTITY.
+3|@Entity (jakarta.persistence.Entity) marca la clase como entidad persistente. @Table es opcional y solo personaliza el nombre de la tabla; @Persistent y @DatabaseEntity no existen en JPA.
+4|La prueba debe crear una instancia del servicio y comparar el valor esperado con el obtenido usando assertEquals(esperado, real). assertTrue espera un boolean, la c) llama al método sin objeto y la d) produce un NullPointerException.

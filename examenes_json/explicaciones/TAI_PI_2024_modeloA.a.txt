@@ -1,0 +1,33 @@
+1|El art. 32.1.b RGPD menciona la capacidad de garantizar la confidencialidad, integridad, disponibilidad y resiliencia permanentes de los sistemas y servicios de tratamiento. También incluye la seudonimización y el cifrado, la restauración tras incidentes y la verificación periódica de las medidas.
+2|El art. 6 del ENI (RD 4/2010) recoge tres dimensiones de la interoperabilidad: organizativa, semántica y técnica. A menudo se añade la temporal, ligada a la conservación a largo plazo.
+3|«Crecimiento de la producción y reducción del paro» no es un ODS; el ODS 8 es «Trabajo decente y crecimiento económico». Fin de la pobreza (1), Ciudades y comunidades sostenibles (11) y Acción por el clima (13) sí lo son.
+6|Según el art. 11 de la Ley 19/2013, el Portal de la Transparencia debe seguir los principios de accesibilidad, interoperabilidad y reutilización.
+7|Según la Ley 4/2023, la rectificación registral de la mención del sexo la tramita y resuelve la persona encargada de la Oficina del Registro Civil donde se presentó la solicitud.
+8|El RDL 1/2013 define la discriminación directa como tratar a una persona con discapacidad de manera menos favorable que a otra en situación análoga por razón de su discapacidad. La a) es la discriminación por asociación, la c) la indirecta y la d) el acoso.
+11|La resolución del escáner se mide en ppp (ppi o dpi). Más píxeles dan más resolución pero ficheros más grandes. La profundidad de bit es el número de bits por píxel (niveles de color o de gris). Para guardar imágenes sirven muchos formatos, como PNG o PDF.
+12|Una pila (LIFO) se puede implementar con un array o con una lista enlazada (estructura dinámica). push y pop actúan siempre sobre la cima.
+14|La afirmación incorrecta es la c): Swift sirve para iOS, pero también para macOS, watchOS, tvOS, visionOS, Linux y servidor. Es de Apple y tiene licencia Apache 2.0.
+16|En la fecha del examen, la versión LTS más reciente era .NET 8 (noviembre de 2023). Las versiones LTS son las pares y tienen 3 años de soporte; después ha salido .NET 10 (noviembre de 2025), también LTS.
+17|=== es la igualdad estricta: compara valor y tipo sin convertirlos. 10 es un número y '10' una cadena, así que devuelve false. Con ==, que convierte tipos, daría true.
+18|SAST (Static Application Security Testing) analiza el código fuente sin ejecutarlo. DAST prueba la aplicación en ejecución y OWASP es una fundación, no un tipo de prueba.
+22|El segundo principio del Manifiesto Ágil dice que se aceptan los requisitos cambiantes, incluso en etapas tardías del desarrollo. La medida principal de progreso es el software que funciona y los mejores diseños surgen de equipos autoorganizados.
+24|En IEEE 754 la doble precisión (binary64) usa 64 bits: 1 de signo, 11 de exponente y 52 de mantisa. La simple precisión usa 32 bits.
+27|La afirmación incorrecta es la d): en MySQL, un evento puntual se elimina solo tras ejecutarse (ON COMPLETION NOT PRESERVE, la opción por defecto). Se crea con CREATE EVENT … ON SCHEDULE … DO ….
+31|El principio de Nielsen es «reconocimiento antes que recuerdo»: mostrar las opciones en lugar de obligar al usuario a recordarlas. La opción c) lo invierte.
+33|El temporizador de retención (hold down) congela durante un tiempo una ruta que se ha marcado como inalcanzable, para que no se acepten actualizaciones antiguas y se eviten bucles. Split horizon, poison reverse y triggered updates son otros mecanismos.
+34|Telnet usa el puerto TCP 23. El 21 y el 20 son FTP y el 25, SMTP.
+35|La diafonía (crosstalk) es la interferencia que induce la señal de un par en los pares cercanos; se reduce con el trenzado y el apantallamiento.
+36|ifconfig eth0 (o ip addr show eth0) muestra la configuración de esa interfaz: IP, máscara, MAC y estadísticas. dhclient pide una IP por DHCP y tcpdump captura tráfico.
+37|El registro de instrucción (IR) contiene la instrucción que se acaba de leer de memoria y que se va a decodificar y ejecutar. El contador de programa (PC) contiene la dirección de la siguiente instrucción.
+38|SNTP (Simple Network Time Protocol) sirve para sincronizar la hora y no tiene nada que ver con el correo. IMAP y POP3 son protocolos de acceso al buzón y SMTP, de envío.
+39|Los microservicios permiten elegir la tecnología de cada servicio (son políglotas), así que un diseño único sin posibilidad de elegir tecnología no es una de sus ventajas.
+40|CAdES (CMS) es binario y adecuado para ficheros grandes. Office usa XMLDSig/XAdES, el formato XML es XAdES y para documentos PDF se usa PAdES.
+41|PUE = energía total del CPD / energía de los equipos de TI. El valor ideal es 1; cuanto más cerca de 1, menos energía se va en refrigeración y otros consumos.
+42|Los códigos 3xx son redirecciones: el cliente debe hacer algo más, como seguir la cabecera Location (301, 302, 304…). 2xx indica éxito, 4xx errores del cliente y 5xx errores del servidor.
+43|La afirmación incorrecta es la b): la capa de acceso a red de TCP/IP corresponde a las capas física y de enlace de OSI. La capa de red de OSI corresponde a la capa de Internet.
+47|La infraestructura convergente es un paquete preconfigurado de hardware que integra cómputo, red, almacenamiento y gestión, y funciona como un único sistema. Simplifica la gestión y el escalado. La hiperconvergente va más allá y lo define todo por software.
+49|RSVP (RFC 2205) reserva recursos de red para el modelo de Servicios Integrados (IntServ). La a) describe SDP, la b) RTSP 2.0 y la d) SAP.
+50|Según el art. 96 LOPDGDD, el enunciado c) es el falso: en el caso de los menores fallecidos, sus representantes legales y el Ministerio Fiscal sí pueden ejercer estas facultades. También pueden hacerlo los familiares, los herederos, el albacea y las personas designadas.
+51|450 = 256 + 128 + 64 + 2 = 111000010₂. En octal es 702 y en hexadecimal, 1C2; 1F4 sería 500.
+52|En F#, let enlaza un nombre a un valor o a una función, que son inmutables por defecto; para hacerlos mutables se usa let mutable. sbyte es un entero de 8 bits con signo y los comentarios multilínea van entre (* y *).
+53|Un repositorio bare (git init --bare) no tiene directorio de trabajo, solo el contenido de .git, y se usa como repositorio central o remoto al que se hace push. La a) describe los hooks.
