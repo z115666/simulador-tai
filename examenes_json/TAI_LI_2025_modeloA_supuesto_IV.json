@@ -100,7 +100,7 @@
         "docker delete 3f7",
         "docker rm 3f7",
         "docker eliminate 3f7",
-        "docker excise 3f7 2025 - TAI-L (MODELO A) Página 12 de 14"
+        "docker excise 3f7"
       ],
       "c": 1,
       "e": "Pregunta oficial #8 (TAI LI 2025 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
@@ -243,7 +243,7 @@
         "Copy-Item “C:\\DirectorioA\\*” “C:\\DirectorioB” -Recursive",
         "Copy-Path “C:\\DirectorioA\\*” “C:\\DirectorioB” -Recurse",
         "Copy-Item -Path “C:\\DirectorioA\\*” -Destination “C:\\DirectorioB” -Recurse",
-        "Copy-Path “C:\\DirectorioA\\*” -Destination “C:\\DirectorioB” -Recursive 2025 - TAI-L (MODELO A) Página 13 de 14"
+        "Copy-Path “C:\\DirectorioA\\*” -Destination “C:\\DirectorioB” -Recursive"
       ],
       "c": 2,
       "e": "Pregunta oficial #20 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.",
@@ -312,7 +312,7 @@
         "Crear un volumen lógico nuevo de 600 GiB, formatearlo y sustituir el actual en /etc/fstab.",
         "Crear un snapshot del volumen lógico, montar el snapshot y ejecutar la ampliación sobre el snapshot.",
         "Extender el volumen lógico a 600 GiB y, a continuación, ampliar en línea el sistema de ficheros XFS sobre /contenido.",
-        "Añadir un PV nuevo al grupo vg_datos y ejecutar fsck sobre /contenido antes de ampliar el sistema de ficheros. 2025 - TAI-L (MODELO A) Página 14 de 14"
+        "Añadir un PV nuevo al grupo vg_datos y ejecutar fsck sobre /contenido antes de ampliar el sistema de ficheros."
       ],
       "c": 2,
       "e": "Pregunta de reserva #5 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «Extender el volumen lógico a 600 GiB y, a continuación, ampliar en línea el sistema de ficheros XFS sobre /con».",

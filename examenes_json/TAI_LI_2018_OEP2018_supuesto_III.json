@@ -1,0 +1,462 @@
+{
+  "titulo": "TAI LI 2018 (OEP 2018) · Supuesto Bloque III (Desarrollo)",
+  "anio": "2018",
+  "n": 30,
+  "minutos": 70,
+  "contexto": "En la Agencia de Formación en la que usted acaba de entrar a trabajar, se quiere mejorar un sistema de información que permite realizar al menos las siguientes gestiones:\n• Gestión de acciones formativas.\n• Gestión de alumnos/as y profesores/as.\n• Gestión de aulas.\n• Gestión de la selección.\n\nPara ello, y aprovechando la experiencia del equipo existente en tecnologías de software libre, se optará por un desarrollo basado en PHP, utilizando el framework Laravel v.6, y como gestor de base de datos MySQL v.8. Adicionalmente se reaprovechará algún módulo existente .NET. y en Java.\n\nEl formulario que permite la inscripción a las acciones formativas está basado en HTML5, Javascript y jQuery. Se cuenta con el siguiente fragmento de código del mismo:\n\n<form action=\"\" method=\"get\">\n  <label for=\"nif\">NIF </label><input id=\"nif\" type=\"text\" size=\"25\" maxlength=\"9\" placeholder=\"123456789-Letra\"><br>\n  <label for=\"nombre\">Nombre </label><input id=\"nombre\" type=\"text\" size=\"40\" maxlength=\"40\" placeholder=\"Introduzca su nombre\"><br>\n  <label for=\"apellidos\">Apellidos </label><input id=\"apellidos\" type=\"text\" size=\"73\" maxlength=\"80\" placeholder=\"Introduzca sus apellidos\"><br>\n  <label for=\"email\">Correo Electrónico </label><input type=\"email\" size=\"65\" maxlength=\"10\" placeholder=\"hola@dominio.com\"><br>\n  <label for=\"password\">Contraseña </label><input type=\"password\" size=\"30\" maxlength=\"10\" placeholder=\"Contraseña\"><br>\n<input type=\"submit\" value=\"Validar Datos\">\n</form>\n\nA continuación se muestra un modelo Entidad Relación extendido inacabado de una parte del sistema (ver figura): Ciudadano (NIF) se relaciona con AccionFormativa (idAccionFormativa, denominacion, numAlumnos), que se relaciona con Aula (idAula, nomAula, numplazas). AccionFormativa es el supertipo de una jerarquía con los subtipos Curso (horasTeoricas, horasPracticas) y Taller (especialidad, material).\n\nComo técnico se le va a solicitar que colabore en el proyecto para ofrecer las mejoras que le soliciten.\n\nSalvo que el enunciado diga lo contrario se va a suponer que aquellas preguntas que tengan un fragmento de código tendrán declaradas correctamente todas las clases, librerías, variables.. que no aparezcan directamente. Como metodología de base el organismo aplica Métrica v3.",
+  "preguntas": [
+    {
+      "q": "En el formulario de inscripción a las acciones formativas se pretende que al cargar la página, el foco del ratón se posicione automáticamente en el campo NIF. En HTML5 indique con cuál de las siguientes expresiones lograría dicho comportamiento:",
+      "o": [
+        "<label for=\"value\">NIF </label><input id=\"nif\" type=\"text\" placeholder=\"123456789-Letra\" focus=\"on\"><br>",
+        "<label for=\"value\">NIF </label><input id=\"nif\" type=\"text\" placeholder=\"123456789-Letra\" autofocus><br>",
+        "<label for=\"value\">NIF </label><input id=\"nif\" type=\"text\" placeholder=\"123456789-Letra\" onLoad()=\"focus\"><br>",
+        "Automáticamente, el foco pasa al primer elemento del formulario, por lo que no es necesario establecerlo explícitamente"
+      ],
+      "c": 1,
+      "e": "El atributo booleano autofocus de HTML5 da el foco al control al cargar la página. No existe el atributo focus ni el foco se asigna solo.",
+      "b": "III",
+      "t": 7
+    },
+    {
+      "q": "Se le pide la personalización del área privada de cada persona inscrita, ¿qué control de HTML5 permite mostrar un selector de color?",
+      "o": [
+        "<input type=\"color\" name=\"favcolor\">",
+        "<input type=\"uipicker\" name=\"favcolor\">",
+        "<input type=\"range\" name=\"favcolor\">",
+        "<input type=\"selector\" name=\"favcolor\">"
+      ],
+      "c": 0,
+      "e": "type=\"color\" es uno de los nuevos tipos de input de HTML5; range muestra un control deslizante.",
+      "b": "III",
+      "t": 7
+    },
+    {
+      "q": "Se plantea la necesidad de incluir un campo de tipo select de tal manera que, si se elige la opción \"SI\" se habilite la entrada de datos en un campo tipo fecha, estando deshabilitado en caso contrario. ¿Qué evento del campo de tipo select utilizaría para recoger este comportamiento?",
+      "o": [
+        "El evento onClick",
+        "El evento onSelection",
+        "El evento onChange",
+        "El evento onValue"
+      ],
+      "c": 2,
+      "e": "onchange se dispara cuando cambia el valor seleccionado del select. onSelection y onValue no existen.",
+      "b": "III",
+      "t": 7
+    },
+    {
+      "q": "Le piden que al cargar el formulario se inicie automáticamente un audio, y que se posibilite al usuario controlar la reproducción del mismo. ¿Qué etiqueta utilizaría para ello?",
+      "o": [
+        "<audio controls autoplay> <source src=\"audio.mp3\" type=\"audio/mpeg\"></audio>",
+        "<audio controls=\"on\" autorun=\"on\"> <source src=\"audio.mp3\" type=\"audio/mpeg\"></audio>",
+        "<audio controls autorun> <source src=\"audio.mp3\" type=\"audio/mpeg\"></audio>",
+        "<audio controls=\"yes\" played> <source src=\"audio.mp3\" type=\"audio/mpeg\"></audio>"
+      ],
+      "c": 0,
+      "e": "controls muestra los controles de reproducción y autoplay inicia la reproducción; autorun y played no son atributos de <audio>.",
+      "b": "III",
+      "t": 7
+    },
+    {
+      "q": "Dentro de la hoja de estilos del organismo está incluida la siguiente declaración\nul { list-style-type: lower-alpha; }\nIndique el objetivo de la declaración",
+      "o": [
+        "Aplica a las listas un tipo de viñeta basado en números romanos en minúscula.",
+        "Aplica a las listas un tipo de viñeta basado en letras ascii en minúscula.",
+        "Aplica a las listas un tipo de viñeta basado en letras arábigas en minúscula.",
+        "Aplica a las listas un tipo de viñeta basado en letras griegas en minúscula."
+      ],
+      "c": 1,
+      "e": "lower-alpha (equivalente a lower-latin) numera con letras a, b, c…; lower-roman usa números romanos y lower-greek, letras griegas.",
+      "b": "III",
+      "t": 7
+    },
+    {
+      "q": "Al transformar la jerarquía existente en la entidad AccionFormativa al modelo físico, ¿cuál de las de las siguientes opciones es correcta? (PK es Primary Key y FK es Foreign Key).",
+      "o": [
+        "AccionFormativa (idAccionFormativa (PK), denominacion, numAlumnos)\nCurso (horasTeoricas, horasPracticas)\nTaller (especialidad, material)",
+        "AccionFormativa (idAccionFormativa (PK), denominacion, numAlumnos, horasTeoricas, horasPracticas, especialidad, material)",
+        "AccionFormativa (idAccionFormativa (PK), idCurso (FK), idTaller (FK), denominacion, numAlumnos)\nCurso (horasTeoricas, horasPracticas)\nTaller (especialidad, material)",
+        "AccionFormativa (idAccionFormativa (PK), denominacion, numAlumnos)\nCurso (idAccionFormativa (FK), horasTeoricas, horasPracticas)\nTaller (idAccionFormativa (FK), especialidad, material)"
+      ],
+      "c": 3,
+      "e": "Al crear una tabla por supertipo y por subtipo, cada subtipo hereda la clave del supertipo como clave ajena (y primaria) que lo enlaza con él.",
+      "b": "III",
+      "t": 1
+    },
+    {
+      "q": "El sistema cuenta con una tabla de inscripciones antiguas, Inscripcion, que contiene datos de ciudadanos que ya han realizado acciones formativas anteriormente. Teniendo en cuenta que el campo NIF es PK de Ciudadano y FK de Inscripcion, se desea saber qué ciudadanos no han realizado ninguna inscripción en anteriores convocatorias. ¿Qué sentencia SQL utilizaría para obtener dichos datos?",
+      "o": [
+        "SELECT Ciudadano.NIF FROM Ciudadano LEFT JOIN Inscripcion ON ciudadano.NIF = Inscripcion.NIF WHERE Inscripcion.NIF IS null",
+        "SELECT Ciudadano.NIF FROM Ciudadano INNER JOIN Inscripcion ON Ciudadano.NIF = Inscripcion.NIF WHERE Inscripcion.NIF IS null",
+        "SELECT Ciudadano.NIF FROM Ciudadano LEFT JOIN Inscripcion ON Ciudadano.NIF = Inscripcion.NIF",
+        "SELECT DISTINCT (Ciudadano.NIF) FROM Ciudadano LEFT JOIN Inscripcion ON Ciudadano.NIF = Inscripcion.NIF GROUP BY Ciudadano.NIF"
+      ],
+      "c": 0,
+      "e": "El LEFT JOIN conserva todos los ciudadanos y deja a NULL las columnas de Inscripcion cuando no hay coincidencia; filtrando por IS NULL quedan los que nunca se inscribieron.",
+      "b": "III",
+      "t": 3
+    },
+    {
+      "q": "Antes de poner en marcha el sistema, se ha decidido categorizar las aulas por edificios. Para ello se crea una nueva tabla llamada Edificio (idEdificio (PK), nomEdificio, localizacion) y se debe añadir un nuevo campo, idEdificio, en la tabla Aula. Teniendo en cuenta que un aula pertenece a un único edificio y un edificio podrá contener múltiples aulas, ¿cuál sería la sentencia SQL adecuada para crear la tabla Aula según las premisas indicadas?",
+      "o": [
+        "CREATE TABLE Aula (idAula INT NOT NULL, nomAula VARCHAR(100) NOT NULL, numPlazas INT NOT NULL, idEdificio INT NOT NULL, FOREIGN KEY (idEdificio) REFERENCES Edificio (idEdificio))",
+        "CREATE TABLE Aula (idAula INT NOT NULL, nomAula VARCHAR(100) NOT NULL, numPlazas INT NOT NULL, idEdificio INT NOT NULL, PRIMARY KEY (idAula), FOREIGN KEY (idEdificio) REFERENCES Edificio (idEdificio))",
+        "CREATE TABLE Aula (idAula INT NOT NULL, nomAula VARCHAR(100) NOT NULL, numPlazas INT NOT NULL, idEdificio INT NOT NULL, PRIMARY KEY (idAula))",
+        "CREATE TABLE Aula (idAula INT NOT NULL, nomAula VARCHAR(100) NOT NULL, numPlazas INT NOT NULL, idEdificio INT NOT NULL)"
+      ],
+      "c": 1,
+      "e": "La relación 1:N se implementa con la clave primaria propia (idAula) y la clave ajena idEdificio hacia Edificio.",
+      "b": "III",
+      "t": 3
+    },
+    {
+      "q": "Una vez creada la tabla Aula le piden obtener el número de aulas existentes por edificio. ¿Qué sentencia SQL ejecutaría?",
+      "o": [
+        "SELECT COUNT(*) FROM Aula WHERE idEdificio IS NOT NULL",
+        "SELECT idEdificio, COUNT(*) FROM Aula INNER JOIN Edificio ON Aula.idEdificio = Edificio.idEdificio",
+        "SELECT idEdificio, COUNT(*) FROM Aula WHERE COUNT(*)>0",
+        "SELECT idEdificio, COUNT(*) FROM Aula GROUP BY idEdificio"
+      ],
+      "c": 3,
+      "e": "Para contar por edificio hay que agrupar con GROUP BY. Una función de agregado no puede ir en WHERE.",
+      "b": "III",
+      "t": 3
+    },
+    {
+      "q": "Se tiene un fichero CSV ubicado en el puesto cliente (inscripciones.csv), con los valores separados por ';' y se quiere importar en la tabla Inscripcion. Teniendo en cuenta que el fichero incluye un encabezado con nombres de campo en la primera fila, ¿qué comando realizaría la importación correcta?",
+      "o": [
+        "LOAD DATA LOCAL INFILE 'inscripciones.csv' INTO TABLE Inscripcion FIELDS TERMINATED BY ';' LINES TERMINATED BY '\\n' IGNORE 1 ROWS",
+        "LOAD DATA LOCAL INFILE 'inscripciones.csv' INTO TABLE Inscripcion FIELDS TERMINATED BY ',' LINES TERMINATED BY '\\n' IGNORE 1 ROWS",
+        "LOAD FROM LOCAL INFILE 'inscripciones.csv' INTO TABLE Inscripcion",
+        "LOAD FROM DATA LOCAL INFILE 'inscripciones.csv' INTO TABLE Inscripcion FIELDS TERMINATED BY ';' LINES TERMINATED BY '\\n'"
+      ],
+      "c": 0,
+      "e": "En MySQL: LOAD DATA LOCAL INFILE (fichero del cliente), el separador ';' y IGNORE 1 ROWS para saltar la cabecera.",
+      "b": "III",
+      "t": 3
+    },
+    {
+      "q": "En el ámbito del Lenguaje Control de Transacciones, ¿en qué consiste un savepoint?",
+      "o": [
+        "Permite insertar un punto de parada en la ejecución de la transacción para monitorizar su ejecución.",
+        "Permite hacer una copia de seguridad de la base de datos a partir de un punto concreto de la transacción.",
+        "Permite escribir en ficheros de log a partir de un punto definido en la transacción.",
+        "Permite marcar un punto de recuperación en una transacción para poder revertirla hasta dicho punto mediante ROLLBACK."
+      ],
+      "c": 3,
+      "e": "SAVEPOINT nombre marca un punto intermedio; ROLLBACK TO SAVEPOINT nombre deshace solo lo posterior a él.",
+      "b": "III",
+      "t": 3
+    },
+    {
+      "q": "El núcleo del desarrollo se pretende realizar en PHP, mediante el framework Laravel, ¿qué motor de persistencia de datos utiliza dicho framework?",
+      "o": [
+        "Eloquent",
+        "SQLAlchemy",
+        "iBATIS",
+        "Web2py"
+      ],
+      "c": 0,
+      "e": "Eloquent es el ORM de Laravel. SQLAlchemy es de Python, iBATIS (hoy MyBatis) de Java y Web2py es un framework de Python.",
+      "b": "III",
+      "t": 5
+    },
+    {
+      "q": "Indique qué realiza el siguiente fragmento de código PHP\n<?php\n$psswd = substr(str_shuffle(\"0123abcd\"), 0, $length=5);\necho $psswd;\n?>",
+      "o": [
+        "Genera y muestra una contraseña aleatoria formada por 8 caracteres donde los caracteres pueden repetirse.",
+        "Genera y muestra una contraseña aleatoria formada por 8 caracteres donde los caracteres no pueden repetirse.",
+        "Genera y muestra una contraseña aleatoria formada por 5 caracteres donde los caracteres pueden repetirse.",
+        "Genera y muestra una contraseña aleatoria formada por 5 caracteres donde los caracteres no pueden repetirse."
+      ],
+      "c": 3,
+      "e": "str_shuffle desordena los 8 caracteres (sin repetirlos) y substr toma los 5 primeros. Ojo: str_shuffle no es criptográficamente seguro.",
+      "b": "III",
+      "t": 7
+    },
+    {
+      "q": "Durante el diseño del código PHP se encuentra declarado un array con valores. Se precisa almacenar la longitud del mismo. ¿Cómo lo haría?",
+      "o": [
+        "$longitud = long($array);",
+        "$longitud = calculate($array);",
+        "$longitud = count($array);",
+        "$longitud = range($array);"
+      ],
+      "c": 2,
+      "e": "count() (o su alias sizeof()) devuelve el número de elementos; range() crea un array con un rango de valores.",
+      "b": "III",
+      "t": 7
+    },
+    {
+      "q": "Si además está recorriendo un array y quiere mostrar los valores, ¿cuál sería la instrucción correcta?",
+      "o": [
+        "echo \"Posición \" + $i + \": \" + $array[$i] . \"\\n\";",
+        "echo \"Posición \" & $i & \": \" & $array[$i] & \"\\n\";",
+        "echo \"Posición \" . $i . \": \" . $array[$i] . \"\\n\";",
+        "echo \"Posición \".concat($i).concat(\": \").concat($array[$i]).concat(\"\\n\");"
+      ],
+      "c": 2,
+      "e": "En PHP el operador de concatenación es el punto (.). + es suma aritmética y & es el AND a nivel de bits.",
+      "b": "III",
+      "t": 7
+    },
+    {
+      "q": "Se le pide incorporar el tratamiento de Sr/Sra, pero en el formulario de inscripción a actividades formativas no está incluido el sexo del ciudadano. ¿Qué clase de PHP utilizaría para determinar automáticamente el género a partir del nombre del ciudadano?",
+      "o": [
+        "Mediante un algoritmo que ofrece el framework Laravel que permite ir aprendiendo y así crear una base de datos de nombres propios asociados a su género.",
+        "Utilizando la clase Gender.",
+        "Utilizando la clase Person.",
+        "Utilizando la clase Genre."
+      ],
+      "c": 1,
+      "e": "La extensión PECL Gender ofrece la clase Gender\\Gender, que estima el género a partir del nombre propio y el país.",
+      "b": "III",
+      "t": 7
+    },
+    {
+      "q": "Se está planteando sustituir el framework de desarrollo. ¿Qué otro framework de PHP se podría utilizar?",
+      "o": [
+        "Flask",
+        "Symfony",
+        "Django",
+        "Vaadin"
+      ],
+      "c": 1,
+      "e": "Symfony es un framework PHP (Laravel usa varios de sus componentes). Flask y Django son de Python y Vaadin, de Java.",
+      "b": "III",
+      "t": 5
+    },
+    {
+      "q": "En los módulos desarrollados en JAVA, se plantea como nuevo requisito realizar el registro de trazas a un fichero de logs. Indique qué librería podría utilizar en Java para ello:",
+      "o": [
+        "log4j",
+        "logTrack",
+        "track4j",
+        "Nlog"
+      ],
+      "c": 0,
+      "e": "Log4j (Apache) es una librería de registro para Java. NLog es para .NET.",
+      "b": "III",
+      "t": 5
+    },
+    {
+      "q": "La gestión de errores y excepciones se considera una tarea fundamental. De entre las siguientes, ¿cuál es la clase de la que heredan todas las excepciones Java?",
+      "o": [
+        "Error",
+        "Exception",
+        "Throwable",
+        "RuntimeException"
+      ],
+      "c": 2,
+      "e": "Throwable es la superclase de Error y de Exception; solo sus instancias pueden lanzarse con throw.",
+      "b": "III",
+      "t": 2
+    },
+    {
+      "q": "Indique qué número hay que pasar como parámetro a la siguiente función Java para que produzca como salida el número 8\nint secuencia(int n){\nif(n==1 || n==2) return 1;\nelse return secuencia(n-1)+secuencia(n-2);\n}",
+      "o": [
+        "4",
+        "5",
+        "6",
+        "8"
+      ],
+      "c": 2,
+      "e": "Es la sucesión de Fibonacci: 1, 1, 2, 3, 5, 8… El sexto término vale 8.",
+      "b": "III",
+      "t": 2
+    },
+    {
+      "q": "En su organismo se está planteando el uso de servicios web y arquitecturas REST. En este último tipo de arquitecturas, si recibimos una respuesta HTTP con un código de estado 200, ¿qué significa?",
+      "o": [
+        "Que la petición ha sido completada correctamente.",
+        "Que el recurso de la petición no ha sido encontrado.",
+        "Que la petición contiene una sintaxis incorrecta o no puede procesarse.",
+        "Que el servidor ha fallado."
+      ],
+      "c": 0,
+      "e": "200 OK. 404 es no encontrado, 400 petición incorrecta y 500 error interno del servidor.",
+      "b": "III",
+      "t": 6
+    },
+    {
+      "q": "Considerando el siguiente fragmento de código en el lenguaje C# en .Net y, asumiendo que la cadena de conexión (cadena) está declarada y es correcta y que se han importado las clases necesarias, ¿cuál sería la instrucción en el código que le permitirá posteriormente ejecutar la consulta almacenada en la variable query?\nMySqlConnection conn = new MySqlConnection(cadena);\nstring query = \"Select * from Inscripcion\";\nconn.Open();",
+      "o": [
+        "$resultado = mysqli_query( $conn, $query);",
+        "MySqlCommand resultado = new MySqlCommand (query, conn);",
+        "resultado = stm.executeQuery(query);",
+        "resultado = conn.query(query);"
+      ],
+      "c": 1,
+      "e": "En ADO.NET se crea un objeto Command con la consulta y la conexión, que después se ejecuta (ExecuteReader, ExecuteNonQuery…). La opción a) es PHP y la c) recuerda a JDBC.",
+      "b": "III",
+      "t": 5
+    },
+    {
+      "q": "Le preguntan que indique la utilidad de los namespaces (espacios de nombres) en .Net:",
+      "o": [
+        "Es un mecanismo para proteger las clases, garantizando el encapsulamiento de las mismas.",
+        "Es un mecanismo para reflejar las propiedades de acceso de cada clase.",
+        "No existe tal concepto.",
+        "Es un mecanismo para organizar clases."
+      ],
+      "c": 3,
+      "e": "Los espacios de nombres organizan los tipos y evitan conflictos de nombres; el acceso lo controlan los modificadores (public, internal…).",
+      "b": "III",
+      "t": 5
+    },
+    {
+      "q": "Le piden convertir un valor de tipo string a tipo fecha. Indique con qué método de C# lo realizaría:",
+      "o": [
+        "Parse",
+        "To_date",
+        "String2Date",
+        "ToDate"
+      ],
+      "c": 0,
+      "e": "DateTime.Parse (o TryParse / ParseExact) convierte una cadena en fecha. TO_DATE es una función de Oracle SQL.",
+      "b": "III",
+      "t": 5
+    },
+    {
+      "q": "Le preguntan acerca de cómo mejorar el diseño del código. La programación orientada a aspectos (POA), entre otros, intenta solventar el problema de código disperso (scattered code). ¿En qué consiste este problema?",
+      "o": [
+        "Código mal diseñado y difícil de mantener.",
+        "Código de un módulo que implementa varios comportamientos o aspectos del sistema de forma simultánea.",
+        "Código distribuido y duplicado por toda o gran parte de la aplicación para definir un comportamiento o aspecto transversal.",
+        "Código que apunta a direcciones de memoria diferentes mediante punteros."
+      ],
+      "c": 2,
+      "e": "El código disperso (scattering) repite un aspecto transversal en muchos módulos; la opción b) describe el código enmarañado (tangling).",
+      "b": "III",
+      "t": 4
+    },
+    {
+      "q": "Le piden que indique un framework para aplicar programación orientada a aspectos (POA) en .Net. ¿Cuál de los siguientes sería una opción?",
+      "o": [
+        "Spring Framework",
+        "Aspyct",
+        "PostSharp",
+        "AspectJ"
+      ],
+      "c": 2,
+      "e": "PostSharp es un framework de POA para .NET. AspectJ y Spring AOP son de Java y Aspyct, de Python.",
+      "b": "III",
+      "t": 5
+    },
+    {
+      "q": "En su Unidad se realizan diagramas UML. ¿Qué diagrama muestra las interacciones entre los participantes, haciendo especial énfasis en la secuencia de mensajes?",
+      "o": [
+        "Diagrama de secuencia.",
+        "Diagrama de comunicación.",
+        "Diagrama de estado.",
+        "Diagrama de tiempo."
+      ],
+      "c": 0,
+      "e": "El diagrama de secuencia ordena los mensajes en el tiempo; el de comunicación pone el énfasis en los enlaces entre participantes.",
+      "b": "III",
+      "t": 4
+    },
+    {
+      "q": "Tiene ya el sistema preparado. Según la metodología Métrica v3, ¿qué tipo de pruebas son las que permiten verificar el correcto funcionamiento integrado de hardware y software en el entorno de operación y permitir al usuario que, desde el punto de vista de operación, realice la aceptación del sistema una vez instalado en su entorno real?",
+      "o": [
+        "Pruebas de integración.",
+        "Pruebas de implantación.",
+        "Pruebas de aceptación.",
+        "Pruebas de regresión."
+      ],
+      "c": 1,
+      "e": "En Métrica v3 las pruebas de implantación (proceso IAS) verifican el sistema en el entorno de operación; las de aceptación validan que cumple los requisitos del usuario.",
+      "b": "III",
+      "t": 9
+    },
+    {
+      "q": "El sistema de información se ha puesto en producción pero tiene una brecha de seguridad de la que no somos conscientes, ni nosotros, ni las empresas de antivirus. Se trata de una:",
+      "o": [
+        "Vulnerabilidad por debilidad acrónima.",
+        "Deficiencia corruptiva.",
+        "Vulnerabilidad de día cero.",
+        "Debilidad de desarrollo temprano."
+      ],
+      "c": 2,
+      "e": "Una vulnerabilidad de día cero (zero-day) es desconocida para el fabricante y para las soluciones de seguridad, por lo que no hay parche.",
+      "b": "III",
+      "t": 8
+    },
+    {
+      "q": "En el lenguaje Java, la clase raíz de toda la jerarquía de clases es:",
+      "o": [
+        "Main",
+        "Bundle",
+        "Object",
+        "Super"
+      ],
+      "c": 2,
+      "e": "java.lang.Object es la superclase de todas las clases de Java.",
+      "b": "III",
+      "t": 4,
+      "reserva": true
+    },
+    {
+      "q": "Indique cuál es el IDE (Integrated Development Environment) de Microsoft para el desarrollo basado en su tecnología:",
+      "o": [
+        "Microsoft Sublime Text.",
+        "Microsoft Visual Studio.",
+        "Microsoft NetBeans.",
+        "Microsoft CodeLite."
+      ],
+      "c": 1,
+      "e": "Visual Studio es el IDE de Microsoft. Sublime Text, NetBeans y CodeLite no son de Microsoft.",
+      "b": "III",
+      "t": 5,
+      "reserva": true
+    },
+    {
+      "q": "Si quisiera utilizar un lenguaje multiparadigma en .Net, ¿cuál de los siguientes utilizaría?",
+      "o": [
+        "C#",
+        "G#",
+        "Cloos",
+        "F#"
+      ],
+      "c": 3,
+      "e": "Según la plantilla oficial, F#: lenguaje funcional, imperativo y orientado a objetos de .NET.",
+      "b": "III",
+      "t": 5,
+      "reserva": true
+    },
+    {
+      "q": "Como requisito de seguridad, se desea que el campo contraseña esté formado por 6 o más caracteres y tenga al menos un número, una letra en minúscula y una letra en mayúscula, sin tener un orden establecido. ¿Qué tipo de validación implementaría para soportarlo?",
+      "o": [
+        "pattern=\"([0-9]+[a-z]+[A-Z]).{6,}\"",
+        "pattern=\"([0-9][a-z][A-Z]).{6}\"",
+        "pattern=\"(0-9a-zA-Z).{6}\"",
+        "pattern=\"(?=.*\\d)(?=.*[a-z])(?=.*[A-Z]).{6,}\""
+      ],
+      "c": 3,
+      "e": "Las búsquedas anticipadas (?=...) comprueban cada condición sin imponer orden y .{6,} exige al menos 6 caracteres.",
+      "b": "III",
+      "t": 8,
+      "reserva": true
+    },
+    {
+      "q": "¿Qué comando utilizaría para crear un proyecto llamado 'agencia' con el framework Laravel?",
+      "o": [
+        "new project agencia",
+        "php-composer create-project agencia",
+        "composer create-project --prefer-dist laravel/laravel agencia",
+        "php archetype:create project agencia"
+      ],
+      "c": 2,
+      "e": "Laravel se instala con Composer: composer create-project laravel/laravel nombre (o con el instalador laravel new).",
+      "b": "III",
+      "t": 5,
+      "reserva": true
+    }
+  ],
+  "img": [
+    {
+      "src": "assets/img/supuestos/TAI_LI_2018_III_modelo_ER.png",
+      "alt": "Modelo Entidad/Relación extendido: Ciudadano (NIF) se relaciona con AccionFormativa (idAccionFormativa, denominacion, numAlumnos), que se relaciona con Aula (idAula, nomAula, numplazas); AccionFormativa es supertipo de Curso (horasTeoricas, horasPracticas) y Taller (especialidad, material)."
+    }
+  ]
+}

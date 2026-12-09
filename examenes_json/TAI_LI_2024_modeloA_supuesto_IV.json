@@ -74,7 +74,7 @@
         "DNS es un protocolo de usuario y FTP es un protocolo de soporte.",
         "DNS es siempre un protocolo orientado a la conexión mientras que FTP no.",
         "No existe diferencia entre ambos protocolos, ambos son protocolos de soporte.",
-        "FTP es un protocolo de usuario y DNS es un protocolo de soporte. 2024 - TAI-L – MODELO A Página 11 de 14"
+        "FTP es un protocolo de usuario y DNS es un protocolo de soporte."
       ],
       "c": 3,
       "e": "Pregunta oficial #6 (TAI LI 2024 modelo A · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.",
@@ -284,7 +284,7 @@
         "CREATE TABLE ProfesoresIngles (id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, nombre VARCHAR(30), apellido1 VARCHAR(30), apellido2 VARCHAR(30));",
         "CREATE TABLE ProfesoresIngles KEY id, nombre, apellidos;",
         "CREAR TABLA ProfesoresIngles KEY apellidos, nombre;",
-        "CREATE TABLE ProfesoresIngles (nombre, apellido); 2024 - TAI-L – MODELO A Página 13 de 14"
+        "CREATE TABLE ProfesoresIngles (nombre, apellido);"
       ],
       "c": 0,
       "e": "Pregunta de reserva #3 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «CREATE TABLE ProfesoresIngles (id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, nombre VARCHAR(30), apellido1 VARCH».",
@@ -312,7 +312,7 @@
         "La versión mínima aceptable es la 1.1 y se recomienda usar esa misma versión 1.1",
         "La versión mínima aceptable es la 1.0 y se recomienda usar 1.1",
         "La versión mínima aceptable es la 1.2 y se recomienda usar la 1.3",
-        "La versión mínima aceptable es la 1.1 y se recomienda usar la 1.3 2024 - TAI-L – MODELO A Página 14 de 14"
+        "La versión mínima aceptable es la 1.1 y se recomienda usar la 1.3"
       ],
       "c": 2,
       "e": "Pregunta de reserva #5 (TAI LI 2024 modelo A · Supuesto II). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.",

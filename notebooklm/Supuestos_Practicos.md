@@ -1,6 +1,190 @@
 # TAI 2027 · Supuestos Prácticos Oficiales INAP (2019–2025) y Práctica
 Incluye los supuestos prácticos de Bloque IV (Sistemas) y Bloque III (Desarrollo) con enunciado completo, preguntas y respuestas oficiales definitivas.
 
+## [III] Supuesto de Desarrollo · Gestión de ayudas y subvenciones
+
+**Enunciado / Contexto:** Una Dirección General va a desarrollar AYUDA-NET, un sistema para que los ciudadanos presenten solicitudes a las convocatorias de ayudas y para que el personal las tramite.
+
+Tecnología: PostgreSQL 16, Java 21 con Spring Boot 3 y JPA/Hibernate, servidor Apache Tomcat 10.1, API REST con JSON, frontend en HTML5, CSS3 y JavaScript, control de versiones con Git siguiendo GitFlow, construcción con Apache Maven e integración continua con Jenkins. Los ciudadanos se identifican con Cl@ve.
+
+Modelo de datos:
+• SOLICITANTE (nif PK, nombre, email, provincia)
+• CONVOCATORIA (id_conv PK, titulo, fecha_inicio, fecha_fin, importe_total)
+• SOLICITUD (id_sol PK, nif FK → SOLICITANTE, id_conv FK → CONVOCATORIA, fecha, importe_solicitado, estado)
+• DOCUMENTO (id_doc PK, id_sol FK → SOLICITUD, tipo, hash_sha256, fecha_alta)
+
+Reglas de negocio: un solicitante solo puede presentar una solicitud por convocatoria; el estado de una solicitud solo puede ser PRESENTADA, SUBSANACION, CONCEDIDA o DENEGADA; cada documento pertenece a una única solicitud.
+
+Usted forma parte del equipo técnico del proyecto.
+
+1. La relación entre SOLICITANTE y CONVOCATORIA, tal como está modelada, es:
+   - **Respuesta correcta:** Una relación N:M resuelta mediante la tabla SOLICITUD
+   - **Clave:** Un solicitante puede presentarse a muchas convocatorias y una convocatoria recibe muchas solicitudes; SOLICITUD actúa como tabla intermedia con atributos propios.
+2. Para garantizar que un solicitante presente una sola solicitud por convocatoria, la sentencia adecuada es:
+   - **Respuesta correcta:** ALTER TABLE solicitud ADD CONSTRAINT uq_sol UNIQUE (nif, id_conv);
+   - **Clave:** La restricción UNIQUE sobre el par (nif, id_conv) impide repetir la combinación; un índice no único no lo impide y una PK sobre nif solo permitiría una solicitud por persona en total.
+3. Para limitar los valores posibles de la columna estado, la restricción adecuada es:
+   - **Respuesta correcta:** CHECK (estado IN ('PRESENTADA','SUBSANACION','CONCEDIDA','DENEGADA'))
+   - **Clave:** CHECK valida el dominio de la columna. Un DEFAULT solo fija el valor inicial y UNIQUE impediría que dos solicitudes compartiesen estado.
+4. La consulta que obtiene el número de solicitudes de cada convocatoria, mostrando con 0 las que no tienen ninguna, es:
+   - **Respuesta correcta:** SELECT c.id_conv, COUNT(s.id_sol) FROM convocatoria c LEFT JOIN solicitud s ON s.id_conv = c.id_conv GROUP BY c.id_conv;
+   - **Clave:** COUNT(columna) no cuenta los NULL que genera el LEFT JOIN, así que devuelve 0. COUNT(*) devolvería 1 en las convocatorias vacías y el JOIN interno las excluiría.
+5. Para obtener las convocatorias en las que la suma de importes solicitados supera el importe total disponible se debe usar:
+   - **Respuesta correcta:** GROUP BY c.id_conv, c.importe_total HAVING SUM(s.importe_solicitado) > c.importe_total
+   - **Clave:** Las condiciones sobre funciones de agregado van en HAVING, después de agrupar; WHERE se evalúa antes de agrupar y no admite agregados.
+6. Si la clave ajena id_conv de SOLICITUD se definió sin cláusula ON DELETE y se intenta borrar una convocatoria que tiene solicitudes:
+   - **Respuesta correcta:** El SGBD rechaza el borrado por violar la integridad referencial
+   - **Clave:** Sin cláusula, el comportamiento por defecto es NO ACTION: el borrado falla. CASCADE o SET NULL deben indicarse expresamente.
+7. Si en SOLICITUD se añadiese la columna nombre del solicitante, el diseño:
+   - **Respuesta correcta:** Incumpliría la tercera forma normal por la dependencia transitiva id_sol → nif → nombre
+   - **Clave:** nombre depende de nif, que no es clave de SOLICITUD. Al cambiar el nombre habría que actualizar varias filas (anomalía de modificación).
+8. En JPA, la asociación de la entidad Solicitud con la entidad Solicitante se anota en Solicitud con:
+   - **Respuesta correcta:** @ManyToOne y @JoinColumn(name = "nif")
+   - **Clave:** Muchas solicitudes pertenecen a un mismo solicitante. En Solicitante podría añadirse el lado inverso con @OneToMany(mappedBy = "solicitante").
+9. En Spring Boot, la clase que expone los servicios REST de AYUDA-NET y devuelve directamente JSON se anota con:
+   - **Respuesta correcta:** @RestController
+   - **Clave:** @RestController combina @Controller y @ResponseBody. @Entity marca entidades JPA y @Repository, componentes de acceso a datos.
+10. Siguiendo el estilo REST, el recurso para consultar las solicitudes de un solicitante concreto es:
+   - **Respuesta correcta:** GET /solicitantes/{nif}/solicitudes
+   - **Clave:** REST usa sustantivos en las URI y el método HTTP indica la acción; los verbos en la URI son un antipatrón.
+11. Cuando se crea correctamente una solicitud mediante POST, el código de estado HTTP más adecuado es:
+   - **Respuesta correcta:** 201 Created
+   - **Clave:** 201 indica que se ha creado un recurso, normalmente con la cabecera Location. 409 sería adecuado si ya existiera una solicitud del mismo NIF para la convocatoria.
+12. Para identificar a los ciudadanos con Cl@ve, la integración de AYUDA-NET con la pasarela se basa en el estándar:
+   - **Respuesta correcta:** SAML 2.0
+   - **Clave:** Cl@ve es la plataforma común de identificación de la AGE y se integra mediante mensajes SAML 2.0, alineados con eIDAS.
+13. Para evitar la inyección SQL en la búsqueda de solicitudes por NIF, la medida adecuada es:
+   - **Respuesta correcta:** Usar consultas parametrizadas (PreparedStatement o parámetros de JPA)
+   - **Clave:** Con parámetros, el dato nunca se interpreta como código SQL. Ocultar errores y usar HTTPS son buenas prácticas, pero no evitan la inyección.
+14. Según el RD 1112/2018, el formulario web de solicitud debe cumplir, como mínimo:
+   - **Respuesta correcta:** El nivel AA de WCAG 2.1, a través de la norma UNE-EN 301 549
+   - **Clave:** La norma UNE-EN 301 549 incorpora los criterios A y AA de WCAG 2.1, exigibles a los sitios web del sector público.
+15. Si se añade el atributo required de HTML5 al campo importe del formulario:
+   - **Respuesta correcta:** El navegador impide enviarlo vacío, pero el servidor debe validarlo igualmente
+   - **Clave:** La validación del cliente mejora la usabilidad, pero se puede saltar fácilmente; la validación en el servidor es obligatoria. Para limitar a números se usa type="number".
+16. Con GitFlow, para corregir con urgencia un error detectado en producción se debe:
+   - **Respuesta correcta:** Crear una rama hotfix desde la rama principal (main) y fusionarla después en main y en develop
+   - **Clave:** Las ramas hotfix parten de la versión en producción y, al cerrarse, se integran en main (con su etiqueta) y en develop.
+17. El fichero que define en el repositorio las etapas del pipeline de Jenkins es el:
+   - **Respuesta correcta:** Jenkinsfile
+   - **Clave:** El pom.xml define la construcción con Maven; el Jenkinsfile, el pipeline como código.
+18. La fase del ciclo de vida de Maven que copia el artefacto generado en el repositorio local de la máquina es:
+   - **Respuesta correcta:** install
+   - **Clave:** package genera el JAR o WAR; deploy lo publica en un repositorio remoto.
+19. Para comprobar de forma automatizada que el método que calcula el hash SHA-256 de un documento devuelve el valor esperado se usa:
+   - **Respuesta correcta:** Una prueba unitaria con JUnit
+   - **Clave:** Las pruebas unitarias verifican unidades aisladas y se ejecutan en cada construcción del pipeline.
+20. El comportamiento de una solicitud cambia según su estado (PRESENTADA, SUBSANACION, CONCEDIDA o DENEGADA). El patrón de diseño adecuado para modelarlo es:
+   - **Respuesta correcta:** State
+   - **Clave:** State encapsula cada estado en una clase y delega en ella el comportamiento, evitando condicionales largos.
+21. Al conceder una ayuda hay que cambiar el estado de la solicitud y registrar el importe concedido. Para que no quede una operación a medias:
+   - **Respuesta correcta:** Se agrupan ambas operaciones en una transacción que se confirma con COMMIT solo si las dos tienen éxito
+   - **Clave:** La atomicidad garantiza que se apliquen las dos o ninguna; ante un error se ejecuta ROLLBACK.
+22. En Java, para comprobar si dos objetos String con el NIF tienen el mismo contenido se usa:
+   - **Respuesta correcta:** nif1.equals(nif2)
+   - **Clave:** == compara referencias, no contenido. compareTo devuelve un entero, no un booleano.
+23. La cardinalidad entre SOLICITUD y DOCUMENTO es:
+   - **Respuesta correcta:** 1:N, porque una solicitud tiene varios documentos y cada documento pertenece a una sola solicitud
+   - **Clave:** Por eso id_sol se propaga como clave ajena a DOCUMENTO.
+24. Guardar el hash SHA-256 de cada documento permite comprobar principalmente su:
+   - **Respuesta correcta:** Integridad
+   - **Clave:** Cualquier cambio en el documento altera el hash. Para la autoría hace falta una firma electrónica.
+25. Para indicar que el cuerpo de una petición POST a la API está en formato JSON se usa la cabecera:
+   - **Respuesta correcta:** Content-Type: application/json
+   - **Clave:** La cabecera Accept indica el formato que el cliente desea recibir.
+
+## [III] Supuesto de Desarrollo · Cita previa en oficinas de atención
+
+**Enunciado / Contexto:** Un organismo con 120 oficinas de atención al público va a sustituir su sistema de cita previa por CITA-WEB.
+
+Tecnología: base de datos Microsoft SQL Server 2022, backend en C# con .NET 8 y ASP.NET Core Web API, acceso a datos con Entity Framework Core, frontend en HTML5, CSS3 y JavaScript, repositorio Git y pipelines en Azure DevOps. El equipo trabaja con Scrum en sprints de dos semanas.
+
+Modelo de datos:
+• OFICINA (cod_oficina PK, nombre, provincia, aforo_diario)
+• SERVICIO (cod_servicio PK, descripcion, duracion_min)
+• CITA (id_cita PK, dni, cod_oficina FK → OFICINA, cod_servicio FK → SERVICIO, fecha_hora, estado)
+• EMPLEADO (id_emp PK, nombre, cod_oficina FK → OFICINA, id_jefe FK → EMPLEADO)
+
+Reglas de negocio: un ciudadano no puede tener dos citas a la misma hora; ninguna oficina puede superar su aforo diario; cada oficina ofrece varios servicios y cada servicio se presta en varias oficinas.
+
+Usted forma parte del equipo de desarrollo.
+
+1. La columna id_jefe de EMPLEADO, que referencia a la propia tabla EMPLEADO, representa:
+   - **Respuesta correcta:** Una relación reflexiva (recursiva) 1:N de EMPLEADO consigo misma
+   - **Clave:** Un jefe dirige a varios empleados y cada empleado tiene, como máximo, un jefe.
+2. La consulta que muestra el nombre de cada empleado y el de su jefe, incluidos los empleados sin jefe, es:
+   - **Respuesta correcta:** SELECT e.nombre, j.nombre FROM empleado e LEFT JOIN empleado j ON e.id_jefe = j.id_emp;
+   - **Clave:** Es una autocombinación con alias. El JOIN interno excluiría a quien no tiene jefe y la condición invertida devolvería los subordinados.
+3. En SQL Server, la consulta que devuelve las 5 oficinas con más citas es:
+   - **Respuesta correcta:** SELECT TOP (5) cod_oficina, COUNT(*) AS n FROM cita GROUP BY cod_oficina ORDER BY n DESC;
+   - **Clave:** TOP es propio de SQL Server (también admite OFFSET ... FETCH). LIMIT es de PostgreSQL o MySQL y ROWNUM, de Oracle.
+4. Para impedir que un ciudadano tenga dos citas a la misma hora, la restricción adecuada es:
+   - **Respuesta correcta:** UNIQUE (dni, fecha_hora)
+   - **Clave:** UNIQUE (dni) impediría tener más de una cita en total, y una PK sobre fecha_hora impediría que dos personas tuvieran cita a la misma hora en todo el sistema.
+5. Para impedir en la base de datos que se supere el aforo diario de una oficina en SQL Server se puede usar:
+   - **Respuesta correcta:** Un disparador AFTER INSERT o INSTEAD OF INSERT sobre CITA que compruebe el aforo y deshaga la operación si se supera
+   - **Clave:** SQL Server no tiene disparadores BEFORE ni de fila: sus disparadores DML son AFTER o INSTEAD OF y trabajan con las pseudotablas inserted y deleted.
+6. Las consultas más frecuentes buscan citas por oficina y fecha. Para acelerarlas conviene crear:
+   - **Respuesta correcta:** CREATE INDEX ix_cita ON cita (cod_oficina, fecha_hora);
+   - **Clave:** Un índice compuesto con la columna de igualdad primero (cod_oficina) y después la de rango (fecha_hora) sirve a ambas condiciones.
+7. En Entity Framework Core, la clase que representa la sesión con la base de datos y permite consultar y guardar entidades es:
+   - **Respuesta correcta:** DbContext
+   - **Clave:** Cada DbSet<T> del contexto representa una tabla; SaveChanges() persiste los cambios.
+8. Para trasladar al esquema de SQL Server los cambios del modelo de clases se utilizan:
+   - **Respuesta correcta:** Las migraciones de Entity Framework Core (dotnet ef migrations add y database update)
+   - **Clave:** Las migraciones generan y aplican de forma versionada los cambios del esquema.
+9. En la inyección de dependencias de ASP.NET Core, el servicio que debe crearse una vez por cada petición HTTP se registra con:
+   - **Respuesta correcta:** AddScoped
+   - **Clave:** Singleton crea una instancia para toda la aplicación y Transient, una cada vez que se solicita. El DbContext se registra normalmente como Scoped.
+10. En C#, un método asíncrono que usa await y devuelve un resultado debe declarar como tipo de retorno:
+   - **Respuesta correcta:** Task<T>
+   - **Clave:** async void solo se recomienda para manejadores de eventos; Future<T> es de Java.
+11. Para cambiar únicamente el estado de una cita existente, la operación REST más adecuada es:
+   - **Respuesta correcta:** PATCH /citas/{id}
+   - **Clave:** PATCH aplica una modificación parcial; PUT sustituiría la representación completa y POST /citas crearía una cita nueva.
+12. Si por un fallo de red la aplicación repite la petición DELETE /citas/{id}, el estado final del servidor:
+   - **Respuesta correcta:** Es el mismo que con una sola petición, porque DELETE es idempotente
+   - **Clave:** La segunda petición puede responder 404, pero el estado del servidor no cambia.
+13. Para que los lectores de pantalla anuncien el mensaje «Cita confirmada» que aparece sin recargar la página se usa:
+   - **Respuesta correcta:** Una región con aria-live="polite"
+   - **Clave:** Las regiones vivas ARIA anuncian los cambios dinámicos; el color no puede ser el único medio de transmitir información.
+14. Para evitar que un programa automatizado acapare todas las citas disponibles conviene:
+   - **Respuesta correcta:** Limitar el número de peticiones por cliente (rate limiting) y detectar patrones automatizados
+   - **Clave:** La limitación de peticiones protege la disponibilidad del servicio. ASP.NET Core incluye un middleware de rate limiting.
+15. Para evitar ataques XSS al mostrar en la página el nombre que introdujo el ciudadano se debe:
+   - **Respuesta correcta:** Codificar la salida según el contexto (por ejemplo, HTML encoding) antes de insertarla
+   - **Clave:** Razor codifica la salida por defecto. En JavaScript conviene usar textContent en lugar de innerHTML.
+16. En Scrum, quien ordena y prioriza el Product Backlog de CITA-WEB es:
+   - **Respuesta correcta:** El Product Owner
+   - **Clave:** El Product Owner es responsable de maximizar el valor del producto y gestionar el Product Backlog.
+17. El evento de Scrum en el que el equipo analiza cómo ha trabajado y acuerda mejoras para el siguiente sprint es:
+   - **Respuesta correcta:** La Sprint Retrospective
+   - **Clave:** En la Sprint Review se inspecciona el incremento con los interesados; la Retrospective se centra en el proceso.
+18. El servicio de Azure DevOps que permite automatizar la compilación, las pruebas y el despliegue es:
+   - **Respuesta correcta:** Azure Pipelines
+   - **Clave:** Boards gestiona el trabajo, Repos los repositorios Git y Artifacts los paquetes.
+19. Para representar el orden temporal de los mensajes entre el ciudadano, la API y la base de datos al reservar una cita se usa el diagrama UML de:
+   - **Respuesta correcta:** Secuencia
+   - **Clave:** El diagrama de secuencia es de interacción y muestra las líneas de vida y los mensajes ordenados en el tiempo.
+20. Dos ciudadanos intentan reservar a la vez el último hueco libre de una oficina. Para evitar que ambos lo obtengan:
+   - **Respuesta correcta:** Se usa una transacción con un nivel de aislamiento o un bloqueo que impida que las dos reservas lean el mismo hueco libre, por ejemplo SERIALIZABLE
+   - **Clave:** Es una condición de carrera. Con un aislamiento insuficiente, ambas transacciones leen el hueco libre y lo reservan.
+21. En C# con LINQ, para obtener las citas de hoy de una colección citas se escribe:
+   - **Respuesta correcta:** citas.Where(c => c.FechaHora.Date == DateTime.Today)
+   - **Clave:** Where filtra elementos; Select proyecta y aquí devolvería una colección de booleanos.
+22. Para ofrecer a la unidad de estadística el número de citas por oficina sin darle acceso al DNI se crea:
+   - **Respuesta correcta:** CREATE VIEW v_citas AS SELECT cod_oficina, COUNT(*) AS total FROM cita GROUP BY cod_oficina;
+   - **Clave:** Una vista limita las columnas y filas visibles; después se concede SELECT sobre la vista, no sobre la tabla.
+23. Para reflejar que cada oficina ofrece varios servicios y cada servicio se presta en varias oficinas, el modelo debe incluir:
+   - **Respuesta correcta:** Una tabla intermedia OFICINA_SERVICIO con las claves de ambas
+   - **Clave:** Es una relación N:M independiente de las citas: una oficina puede ofrecer un servicio aunque todavía no tenga citas de ese servicio.
+24. La cookie de sesión de los empleados de CITA-WEB debe llevar los atributos:
+   - **Respuesta correcta:** Secure, HttpOnly y SameSite
+   - **Clave:** Secure la limita a HTTPS, HttpOnly impide leerla desde JavaScript y SameSite mitiga el CSRF.
+25. La especificación que se usará para documentar la API de CITA-WEB de forma estándar y legible por máquina es:
+   - **Respuesta correcta:** OpenAPI (Swagger)
+   - **Clave:** WSDL describe servicios SOAP. ASP.NET Core puede generar la descripción OpenAPI automáticamente.
+
 ## [IV] Supuesto de Sistemas · Migración de una sede ministerial
 
 **Enunciado / Contexto:** Una Subdirección General con 180 puestos va a renovar su infraestructura. Dispone de dos servidores físicos con Windows Server que se virtualizarán, un NAS para ficheros, una red plana 192.168.10.0/24 y una conexión a Internet con un único cortafuegos. Se pide segmentar la red, asegurar las copias, publicar una aplicación web interna para ciudadanos y permitir el teletrabajo de 60 personas, cumpliendo el ENS en categoría MEDIA.
@@ -65,6 +249,189 @@ Incluye los supuestos prácticos de Bloque IV (Sistemas) y Bloque III (Desarroll
 20. Ante un incidente grave en un sistema del ENS, se debe notificar al:
    - **Respuesta correcta:** CCN-CERT
    - **Clave:** El CCN-CERT es el CERT gubernamental para el sector público.
+
+## [IV] Supuesto de Sistemas · Renovación del CPD de un organismo autónomo
+
+**Enunciado / Contexto:** Un organismo autónomo con 400 empleados renueva su CPD y su red.
+
+Situación prevista:
+• Direccionamiento interno 10.20.0.0/16, que se dividirá en subredes iguales de al menos 500 equipos cada una (una por planta y por tipo de dispositivo).
+• Servidores Red Hat Enterprise Linux 9 virtualizados, con una base de datos PostgreSQL 16 para la aplicación de gestión.
+• Portal web de la sede electrónica desplegado en contenedores sobre un clúster Kubernetes.
+• Servidor Postfix que envía las notificaciones del portal con el dominio del organismo.
+• Red Wi-Fi corporativa para empleados y otra para visitantes.
+• Monitorización centralizada con SNMP y Zabbix, y administración remota de los servidores.
+• Los sistemas están en la categoría MEDIA del ENS y el responsable de la aplicación exige un RPO de 1 hora.
+
+Usted es técnico del área de sistemas y comunicaciones.
+
+1. La máscara más ajustada para que cada subred admita al menos 500 equipos es:
+   - **Respuesta correcta:** /23
+   - **Clave:** Una /23 ofrece 2⁹ − 2 = 510 direcciones de equipo; una /24 solo 254, y una /22 (1022) desaprovecharía direcciones.
+2. El número de subredes /23 que se pueden obtener de 10.20.0.0/16 es:
+   - **Respuesta correcta:** 128
+   - **Clave:** Se toman 7 bits para subred (de /16 a /23): 2⁷ = 128.
+3. La dirección de difusión de la subred 10.20.2.0/23 es:
+   - **Respuesta correcta:** 10.20.3.255
+   - **Clave:** La subred abarca de 10.20.2.0 a 10.20.3.255; 10.20.3.254 es el último equipo utilizable.
+4. El gestor de paquetes de Red Hat Enterprise Linux 9 es:
+   - **Respuesta correcta:** dnf
+   - **Clave:** apt es de Debian y Ubuntu, y zypper de SUSE. En RHEL 9, yum es un alias de dnf.
+5. El cortafuegos local que incluye por defecto RHEL 9 se administra con:
+   - **Respuesta correcta:** firewalld, mediante firewall-cmd
+   - **Clave:** ufw es habitual en Ubuntu, pf en BSD y netsh en Windows.
+6. El modo de SELinux que registra las infracciones de la política pero no las bloquea es:
+   - **Respuesta correcta:** Permissive
+   - **Clave:** Targeted es el nombre de la política por defecto, no un modo. Se consulta con getenforce.
+7. La herramienta de PostgreSQL que realiza una copia lógica (exportación) de una base de datos es:
+   - **Respuesta correcta:** pg_dump
+   - **Clave:** pg_basebackup hace copias físicas del clúster; RMAN es de Oracle y mysqldump, de MySQL.
+8. Para poder recuperar PostgreSQL a un momento concreto (PITR) se necesita:
+   - **Respuesta correcta:** Una copia base física y el archivado continuo de los ficheros WAL
+   - **Clave:** Se restaura la copia base y se reaplican los WAL archivados hasta el instante deseado.
+9. Si la base de datos se copia solo cada noche a las 02:00 y se exige un RPO de 1 hora:
+   - **Respuesta correcta:** No se cumple el RPO; hay que hacer copias o replicar los cambios, como mínimo, cada hora
+   - **Clave:** Con copia nocturna se podrían perder hasta 24 horas de datos. Que la restauración tarde menos de una hora tiene que ver con el RTO, no con el RPO.
+10. El objeto de Kubernetes que mantiene en ejecución el número deseado de réplicas del portal y permite actualizarlas de forma progresiva es:
+   - **Respuesta correcta:** Deployment
+   - **Clave:** Un Service da un punto de acceso estable a los pods y un ConfigMap guarda configuración no sensible.
+11. La contraseña de acceso a PostgreSQL que usan los pods del portal debe guardarse en:
+   - **Respuesta correcta:** Un Secret, con cifrado en reposo habilitado en el clúster
+   - **Clave:** Por defecto los Secrets solo se codifican en Base64, por lo que conviene cifrar etcd o usar un gestor de secretos externo.
+12. Para autorizar al servidor Postfix a enviar correo en nombre del dominio del organismo se publica en el DNS:
+   - **Respuesta correcta:** Un registro TXT con la política SPF
+   - **Clave:** El registro MX indica quién recibe el correo, no quién puede enviarlo. Conviene completarlo con DKIM y DMARC.
+13. Para que Zabbix reciba un aviso inmediato cuando un switch detecta la caída de un puerto se configura en el switch:
+   - **Respuesta correcta:** El envío de traps SNMP al servidor de monitorización
+   - **Clave:** El trap lo envía el agente por iniciativa propia, sin esperar a la siguiente consulta periódica.
+14. La seguridad adecuada para la Wi-Fi de los empleados es:
+   - **Respuesta correcta:** WPA3-Enterprise con autenticación 802.1X contra un servidor RADIUS
+   - **Clave:** El modo Enterprise autentica a cada usuario o equipo y permite revocar el acceso individualmente.
+15. La Wi-Fi de visitantes debe configurarse:
+   - **Respuesta correcta:** Con un SSID propio en una VLAN aislada que solo permita salir a Internet
+   - **Clave:** Se separa por completo de la red interna y conviene activar el aislamiento entre clientes.
+16. La forma adecuada de administrar remotamente los servidores Linux es:
+   - **Respuesta correcta:** SSH con autenticación por clave pública y sin acceso directo de root
+   - **Clave:** Telnet y FTP envían las credenciales en claro. Se desactiva PermitRootLogin y se usa sudo.
+17. El equipo único, controlado y auditado desde el que los administradores acceden a los servidores se denomina:
+   - **Respuesta correcta:** Bastión (jump host)
+   - **Clave:** Concentra y registra los accesos administrativos y reduce la superficie de ataque.
+18. Para detectar modificaciones no autorizadas en los binarios y en la configuración de los servidores se usa:
+   - **Respuesta correcta:** Una herramienta de control de integridad de ficheros, como AIDE
+   - **Clave:** AIDE calcula y compara periódicamente los hashes de los ficheros con una base de referencia.
+19. Para identificar la sede electrónica y cifrar sus comunicaciones, la Ley 40/2015 prevé el uso de:
+   - **Respuesta correcta:** Certificados cualificados de autenticación de sitio web
+   - **Clave:** El sello electrónico se usa para firmar en la actuación administrativa automatizada, no para identificar la sede.
+20. Para aumentar el ancho de banda y la redundancia entre los switches de núcleo y de planta se configura:
+   - **Respuesta correcta:** Una agregación de varios enlaces con LACP (IEEE 802.3ad)
+   - **Clave:** LACP une varios enlaces físicos en uno lógico; si cae uno, el resto sigue funcionando.
+21. En los servidores web del portal se deben permitir únicamente las versiones del protocolo:
+   - **Respuesta correcta:** TLS 1.2 y TLS 1.3
+   - **Clave:** SSL 3.0, TLS 1.0 y TLS 1.1 están obsoletos e incluyen algoritmos inseguros.
+22. La función del switch que impide que un servidor DHCP no autorizado reparta direcciones en la red es:
+   - **Respuesta correcta:** DHCP snooping
+   - **Clave:** Solo se aceptan respuestas DHCP en los puertos marcados como de confianza.
+23. Para los discos del servidor de base de datos, con muchas escrituras y necesidad de redundancia, el nivel RAID más adecuado es:
+   - **Respuesta correcta:** RAID 10
+   - **Clave:** RAID 10 combina espejo y distribución. RAID 5 penaliza las escrituras por el cálculo de paridad y RAID 0 no tiene redundancia.
+24. Para consultar en RHEL 9 los registros de un servicio gestionado por systemd se usa:
+   - **Respuesta correcta:** journalctl -u nombre_servicio
+   - **Clave:** dmesg muestra los mensajes del núcleo y con -c, además, los borra.
+25. El tamaño de prefijo recomendado para una subred de área local en IPv6 es:
+   - **Respuesta correcta:** /64
+   - **Clave:** La autoconfiguración SLAAC necesita un prefijo /64. Un /48 suele asignarse a una sede completa.
+
+## [IV] Supuesto de Sistemas · Delegación con dos sedes, teletrabajo e incidente de ransomware
+
+**Enunciado / Contexto:** Una Delegación con 300 empleados trabaja en dos sedes, Madrid y Toledo, unidas a través de Internet.
+
+Infraestructura:
+• Dominio de Active Directory con controladores de dominio Windows Server 2022 en ambas sedes y puestos Windows 11. Cada sede es una unidad organizativa (UO) distinta.
+• 60 portátiles para teletrabajo.
+• Clúster Hyper-V de tres nodos en Madrid con almacenamiento compartido iSCSI.
+• Correo electrónico contratado como servicio en la nube (SaaS).
+• Telefonía IP en ambas sedes.
+• Los sistemas están en la categoría MEDIA del ENS.
+
+La semana pasada un puesto de Toledo cifró varias carpetas compartidas tras abrir un adjunto malicioso. La Dirección le encarga revisar la arquitectura y la respuesta ante incidentes.
+
+Usted es técnico de sistemas de la Delegación.
+
+1. Para aplicar una configuración común solo a los equipos de la sede de Toledo se usa:
+   - **Respuesta correcta:** Una directiva de grupo (GPO) vinculada a la UO de Toledo
+   - **Clave:** Las GPO se vinculan a sitios, dominios o UO y se heredan por las UO inferiores.
+2. Para cifrar el disco completo de los portátiles con Windows 11 se usa:
+   - **Respuesta correcta:** BitLocker con protector TPM (y, preferiblemente, PIN de arranque)
+   - **Clave:** EFS cifra ficheros individuales; FileVault es de macOS y LUKS, de Linux.
+3. El rol FSMO que actúa como fuente de hora de referencia del dominio de Active Directory es el:
+   - **Respuesta correcta:** Emulador de PDC
+   - **Clave:** Los demás controladores y los equipos sincronizan la hora en jerarquía hasta el emulador de PDC, que debe tomarla de una fuente NTP fiable.
+4. El protocolo de autenticación principal en un dominio de Active Directory es:
+   - **Respuesta correcta:** Kerberos
+   - **Clave:** NTLM se mantiene por compatibilidad y conviene restringirlo.
+5. Para que las máquinas virtuales puedan moverse entre los nodos del clúster Hyper-V, sus discos se ubican en:
+   - **Respuesta correcta:** Volúmenes compartidos de clúster (CSV) sobre el almacenamiento iSCSI
+   - **Clave:** Los CSV permiten que todos los nodos accedan a la vez al mismo volumen, lo que hace posible la migración en vivo.
+6. El puerto TCP que utiliza por defecto el protocolo iSCSI es el:
+   - **Respuesta correcta:** 3260
+   - **Clave:** 445 es SMB, 2049 NFS y 21 FTP.
+7. Para tener la certeza de que las copias de seguridad permiten recuperar los datos se debe:
+   - **Respuesta correcta:** Hacer pruebas periódicas de restauración
+   - **Clave:** Una copia que nunca se ha restaurado no garantiza la recuperación.
+8. Para unir de forma segura las redes de Madrid y Toledo a través de Internet se configura:
+   - **Respuesta correcta:** Una VPN IPsec de sitio a sitio entre los cortafuegos de ambas sedes
+   - **Clave:** La VPN de sitio a sitio es transparente para los puestos; GRE por sí solo no cifra.
+9. Para que solo los portátiles gestionados, actualizados y con el antivirus activo accedan a la red corporativa se usa:
+   - **Respuesta correcta:** Un control de acceso a la red (NAC) con comprobación de postura
+   - **Clave:** El NAC evalúa el estado del equipo antes de permitir el acceso o lo envía a una red de remediación.
+10. En el correo contratado como SaaS, el organismo sigue siendo responsable de:
+   - **Respuesta correcta:** La gestión de identidades y accesos y la protección de sus datos
+   - **Clave:** Es el modelo de responsabilidad compartida: el proveedor gestiona la infraestructura y la aplicación, y el cliente, sus usuarios, configuración y datos.
+11. Para que los servidores de destino rechacen el correo que suplanta el dominio y no supera SPF ni DKIM se publica:
+   - **Respuesta correcta:** Una política DMARC con p=reject
+   - **Clave:** p=none solo supervisa. ~all es un «fallo suave» que no obliga a rechazar.
+12. La primera medida ante el puesto infectado de Toledo es:
+   - **Respuesta correcta:** Aislarlo de la red para contener la propagación, conservando las evidencias
+   - **Clave:** Primero se contiene. Formatear destruye evidencias y pagar no garantiza la recuperación.
+13. Según la guía NIST SP 800-61, tras la detección y el análisis de un incidente vienen las fases de:
+   - **Respuesta correcta:** Contención, erradicación y recuperación
+   - **Clave:** Las fases son: preparación; detección y análisis; contención, erradicación y recuperación; y actividad posterior al incidente.
+14. La solución de Microsoft que asigna a cada equipo una contraseña distinta y rotada para la cuenta de administrador local es:
+   - **Respuesta correcta:** Windows LAPS
+   - **Clave:** Evita que una misma contraseña de administrador local permita moverse lateralmente por toda la red.
+15. El protocolo de señalización que utilizan habitualmente los teléfonos IP para establecer las llamadas es:
+   - **Respuesta correcta:** SIP
+   - **Clave:** RTP transporta la voz una vez establecida la llamada; H.264 es un códec de vídeo.
+16. Para alimentar los teléfonos IP a través del propio cable de red se necesitan switches con:
+   - **Respuesta correcta:** PoE (IEEE 802.3af/at)
+   - **Clave:** PoE evita instalar un transformador para cada teléfono.
+17. Para que la calidad de las llamadas no empeore cuando la red está cargada se debe:
+   - **Respuesta correcta:** Marcar el tráfico de voz con DSCP EF y darle prioridad (QoS)
+   - **Clave:** EF (Expedited Forwarding) es el marcado habitual para la voz; también se suele separar en una VLAN de voz.
+18. Para que los usuarios accedan a la intranet con el nombre intranet.delegacion.local apuntando a otro nombre DNS existente se crea un registro:
+   - **Respuesta correcta:** CNAME
+   - **Clave:** CNAME define un alias. PTR se usa en la resolución inversa y AAAA asocia un nombre a una dirección IPv6.
+19. Un puesto de Toledo tiene la dirección 169.254.23.10 y no navega. Lo más probable es que:
+   - **Respuesta correcta:** No haya obtenido dirección del servidor DHCP y se haya autoconfigurado (APIPA)
+   - **Clave:** El rango 169.254.0.0/16 es de autoconfiguración de enlace local.
+20. El comando de Windows que muestra los saltos hasta un servidor de la sede de Madrid es:
+   - **Respuesta correcta:** tracert
+   - **Clave:** nslookup consulta el DNS, netstat muestra las conexiones y arp -a la caché ARP.
+21. Para aplicar de inmediato en un equipo los cambios de las directivas de grupo se ejecuta:
+   - **Respuesta correcta:** gpupdate /force
+   - **Clave:** Por defecto las GPO se refrescan cada 90 minutos con un desfase aleatorio de hasta 30.
+22. La cuenta de administrador del dominio debe utilizarse:
+   - **Respuesta correcta:** Solo para tareas de administración del dominio, desde equipos dedicados, y nunca para navegar ni leer el correo
+   - **Clave:** Separar cuentas y usar estaciones de administración seguras limita el robo de credenciales privilegiadas.
+23. Para poder levantar en Toledo las máquinas virtuales críticas si se pierde el CPD de Madrid se puede usar:
+   - **Respuesta correcta:** Réplica de Hyper-V hacia un servidor de la sede de Toledo
+   - **Clave:** La réplica mantiene copias casi actualizadas en otro emplazamiento. Las instantáneas y el RAID no protegen frente a la pérdida del CPD.
+24. Los inicios de sesión fallidos en Windows (evento 4625) se consultan en el registro del Visor de eventos llamado:
+   - **Respuesta correcta:** Seguridad
+   - **Clave:** El registro de Seguridad recoge los eventos de auditoría, como el 4624 (inicio de sesión correcto) y el 4625 (fallido).
+25. Para que los técnicos administren los servidores por escritorio remoto desde su casa se debe:
+   - **Respuesta correcta:** Acceder a través de la VPN con MFA o de una pasarela de escritorio remoto, sin exponer el puerto 3389 a Internet
+   - **Clave:** Cambiar el puerto no aporta seguridad real; RDP expuesto es una de las vías de entrada más habituales del ransomware.
 
 ## [III] TAI LI 2025 modelo A · Supuesto I (Desarrollo)
 

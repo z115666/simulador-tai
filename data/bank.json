@@ -8005,6 +8005,732 @@
  ],
  "supuestos": [
   {
+   "id": "S3-1",
+   "b": "III",
+   "titulo": "Supuesto de Desarrollo · Gestión de ayudas y subvenciones",
+   "contexto": "Una Dirección General va a desarrollar AYUDA-NET, un sistema para que los ciudadanos presenten solicitudes a las convocatorias de ayudas y para que el personal las tramite.\n\nTecnología: PostgreSQL 16, Java 21 con Spring Boot 3 y JPA/Hibernate, servidor Apache Tomcat 10.1, API REST con JSON, frontend en HTML5, CSS3 y JavaScript, control de versiones con Git siguiendo GitFlow, construcción con Apache Maven e integración continua con Jenkins. Los ciudadanos se identifican con Cl@ve.\n\nModelo de datos:\n• SOLICITANTE (nif PK, nombre, email, provincia)\n• CONVOCATORIA (id_conv PK, titulo, fecha_inicio, fecha_fin, importe_total)\n• SOLICITUD (id_sol PK, nif FK → SOLICITANTE, id_conv FK → CONVOCATORIA, fecha, importe_solicitado, estado)\n• DOCUMENTO (id_doc PK, id_sol FK → SOLICITUD, tipo, hash_sha256, fecha_alta)\n\nReglas de negocio: un solicitante solo puede presentar una solicitud por convocatoria; el estado de una solicitud solo puede ser PRESENTADA, SUBSANACION, CONCEDIDA o DENEGADA; cada documento pertenece a una única solicitud.\n\nUsted forma parte del equipo técnico del proyecto.",
+   "preguntas": [
+    {
+     "id": "S3-1-1",
+     "b": "III",
+     "t": 1,
+     "q": "La relación entre SOLICITANTE y CONVOCATORIA, tal como está modelada, es:",
+     "o": [
+      "Una relación 1:1",
+      "Una relación N:M resuelta mediante la tabla SOLICITUD",
+      "Una relación 1:N de SOLICITANTE a CONVOCATORIA sin tabla intermedia",
+      "Una jerarquía de generalización"
+     ],
+     "c": 1,
+     "e": "Un solicitante puede presentarse a muchas convocatorias y una convocatoria recibe muchas solicitudes; SOLICITUD actúa como tabla intermedia con atributos propios."
+    },
+    {
+     "id": "S3-1-2",
+     "b": "III",
+     "t": 3,
+     "q": "Para garantizar que un solicitante presente una sola solicitud por convocatoria, la sentencia adecuada es:",
+     "o": [
+      "ALTER TABLE solicitud ADD PRIMARY KEY (nif);",
+      "ALTER TABLE solicitud ADD CONSTRAINT ck_sol CHECK (nif <> id_conv);",
+      "CREATE INDEX ix_sol ON solicitud (nif);",
+      "ALTER TABLE solicitud ADD CONSTRAINT uq_sol UNIQUE (nif, id_conv);"
+     ],
+     "c": 3,
+     "e": "La restricción UNIQUE sobre el par (nif, id_conv) impide repetir la combinación; un índice no único no lo impide y una PK sobre nif solo permitiría una solicitud por persona en total."
+    },
+    {
+     "id": "S3-1-3",
+     "b": "III",
+     "t": 3,
+     "q": "Para limitar los valores posibles de la columna estado, la restricción adecuada es:",
+     "o": [
+      "FOREIGN KEY (estado) REFERENCES solicitud (estado)",
+      "UNIQUE (estado)",
+      "CHECK (estado IN ('PRESENTADA','SUBSANACION','CONCEDIDA','DENEGADA'))",
+      "DEFAULT 'PRESENTADA' sin ninguna otra restricción"
+     ],
+     "c": 2,
+     "e": "CHECK valida el dominio de la columna. Un DEFAULT solo fija el valor inicial y UNIQUE impediría que dos solicitudes compartiesen estado."
+    },
+    {
+     "id": "S3-1-4",
+     "b": "III",
+     "t": 3,
+     "q": "La consulta que obtiene el número de solicitudes de cada convocatoria, mostrando con 0 las que no tienen ninguna, es:",
+     "o": [
+      "SELECT c.id_conv, COUNT(*) FROM convocatoria c LEFT JOIN solicitud s ON s.id_conv = c.id_conv GROUP BY c.id_conv;",
+      "SELECT c.id_conv, COUNT(s.id_sol) FROM convocatoria c JOIN solicitud s ON s.id_conv = c.id_conv GROUP BY c.id_conv;",
+      "SELECT c.id_conv, COUNT(s.id_sol) FROM convocatoria c LEFT JOIN solicitud s ON s.id_conv = c.id_conv;",
+      "SELECT c.id_conv, COUNT(s.id_sol) FROM convocatoria c LEFT JOIN solicitud s ON s.id_conv = c.id_conv GROUP BY c.id_conv;"
+     ],
+     "c": 3,
+     "e": "COUNT(columna) no cuenta los NULL que genera el LEFT JOIN, así que devuelve 0. COUNT(*) devolvería 1 en las convocatorias vacías y el JOIN interno las excluiría."
+    },
+    {
+     "id": "S3-1-5",
+     "b": "III",
+     "t": 3,
+     "q": "Para obtener las convocatorias en las que la suma de importes solicitados supera el importe total disponible se debe usar:",
+     "o": [
+      "ORDER BY SUM(s.importe_solicitado) DESC",
+      "GROUP BY c.id_conv, c.importe_total HAVING SUM(s.importe_solicitado) > c.importe_total",
+      "GROUP BY c.id_conv WHERE SUM(s.importe_solicitado) > c.importe_total",
+      "WHERE SUM(s.importe_solicitado) > c.importe_total"
+     ],
+     "c": 1,
+     "e": "Las condiciones sobre funciones de agregado van en HAVING, después de agrupar; WHERE se evalúa antes de agrupar y no admite agregados."
+    },
+    {
+     "id": "S3-1-6",
+     "b": "III",
+     "t": 3,
+     "q": "Si la clave ajena id_conv de SOLICITUD se definió sin cláusula ON DELETE y se intenta borrar una convocatoria que tiene solicitudes:",
+     "o": [
+      "La convocatoria se borra sin ninguna comprobación",
+      "Se borran también sus solicitudes en cascada",
+      "Las solicitudes quedan con id_conv a NULL",
+      "El SGBD rechaza el borrado por violar la integridad referencial"
+     ],
+     "c": 3,
+     "e": "Sin cláusula, el comportamiento por defecto es NO ACTION: el borrado falla. CASCADE o SET NULL deben indicarse expresamente."
+    },
+    {
+     "id": "S3-1-7",
+     "b": "III",
+     "t": 1,
+     "q": "Si en SOLICITUD se añadiese la columna nombre del solicitante, el diseño:",
+     "o": [
+      "No produciría ninguna anomalía de actualización",
+      "Incumpliría la tercera forma normal por la dependencia transitiva id_sol → nif → nombre",
+      "Incumpliría la primera forma normal",
+      "Seguiría en forma normal de Boyce-Codd"
+     ],
+     "c": 1,
+     "e": "nombre depende de nif, que no es clave de SOLICITUD. Al cambiar el nombre habría que actualizar varias filas (anomalía de modificación)."
+    },
+    {
+     "id": "S3-1-8",
+     "b": "III",
+     "t": 5,
+     "q": "En JPA, la asociación de la entidad Solicitud con la entidad Solicitante se anota en Solicitud con:",
+     "o": [
+      "@OneToOne",
+      "@ManyToMany",
+      "@Embedded",
+      "@ManyToOne y @JoinColumn(name = \"nif\")"
+     ],
+     "c": 3,
+     "e": "Muchas solicitudes pertenecen a un mismo solicitante. En Solicitante podría añadirse el lado inverso con @OneToMany(mappedBy = \"solicitante\")."
+    },
+    {
+     "id": "S3-1-9",
+     "b": "III",
+     "t": 5,
+     "q": "En Spring Boot, la clase que expone los servicios REST de AYUDA-NET y devuelve directamente JSON se anota con:",
+     "o": [
+      "@RestController",
+      "@Repository",
+      "@Configuration",
+      "@Entity"
+     ],
+     "c": 0,
+     "e": "@RestController combina @Controller y @ResponseBody. @Entity marca entidades JPA y @Repository, componentes de acceso a datos."
+    },
+    {
+     "id": "S3-1-10",
+     "b": "III",
+     "t": 6,
+     "q": "Siguiendo el estilo REST, el recurso para consultar las solicitudes de un solicitante concreto es:",
+     "o": [
+      "DELETE /solicitantes/{nif}/solicitudes",
+      "GET /solicitantes/{nif}/solicitudes",
+      "GET /solicitudes/borrar/{nif}",
+      "POST /getSolicitudes?nif={nif}"
+     ],
+     "c": 1,
+     "e": "REST usa sustantivos en las URI y el método HTTP indica la acción; los verbos en la URI son un antipatrón."
+    },
+    {
+     "id": "S3-1-11",
+     "b": "III",
+     "t": 6,
+     "q": "Cuando se crea correctamente una solicitud mediante POST, el código de estado HTTP más adecuado es:",
+     "o": [
+      "201 Created",
+      "204 No Content",
+      "302 Found",
+      "409 Conflict"
+     ],
+     "c": 0,
+     "e": "201 indica que se ha creado un recurso, normalmente con la cabecera Location. 409 sería adecuado si ya existiera una solicitud del mismo NIF para la convocatoria."
+    },
+    {
+     "id": "S3-1-12",
+     "b": "I",
+     "t": 9,
+     "q": "Para identificar a los ciudadanos con Cl@ve, la integración de AYUDA-NET con la pasarela se basa en el estándar:",
+     "o": [
+      "SAML 2.0",
+      "RADIUS",
+      "Kerberos",
+      "LDAP"
+     ],
+     "c": 0,
+     "e": "Cl@ve es la plataforma común de identificación de la AGE y se integra mediante mensajes SAML 2.0, alineados con eIDAS."
+    },
+    {
+     "id": "S3-1-13",
+     "b": "III",
+     "t": 8,
+     "q": "Para evitar la inyección SQL en la búsqueda de solicitudes por NIF, la medida adecuada es:",
+     "o": [
+      "Ocultar los mensajes de error al usuario",
+      "Usar consultas parametrizadas (PreparedStatement o parámetros de JPA)",
+      "Servir la aplicación por HTTPS",
+      "Eliminar manualmente las comillas del texto introducido"
+     ],
+     "c": 1,
+     "e": "Con parámetros, el dato nunca se interpreta como código SQL. Ocultar errores y usar HTTPS son buenas prácticas, pero no evitan la inyección."
+    },
+    {
+     "id": "S3-1-14",
+     "b": "III",
+     "t": 8,
+     "q": "Según el RD 1112/2018, el formulario web de solicitud debe cumplir, como mínimo:",
+     "o": [
+      "Solo el nivel A de WCAG",
+      "El nivel AA de WCAG 2.1, a través de la norma UNE-EN 301 549",
+      "Ningún requisito, porque es un formulario",
+      "El nivel AAA de WCAG en todos sus criterios"
+     ],
+     "c": 1,
+     "e": "La norma UNE-EN 301 549 incorpora los criterios A y AA de WCAG 2.1, exigibles a los sitios web del sector público."
+    },
+    {
+     "id": "S3-1-15",
+     "b": "III",
+     "t": 7,
+     "q": "Si se añade el atributo required de HTML5 al campo importe del formulario:",
+     "o": [
+      "Ya no es necesario validar el importe en el servidor",
+      "El campo solo admitirá números",
+      "El navegador impide enviarlo vacío, pero el servidor debe validarlo igualmente",
+      "Se cifra el valor antes de enviarlo"
+     ],
+     "c": 2,
+     "e": "La validación del cliente mejora la usabilidad, pero se puede saltar fácilmente; la validación en el servidor es obligatoria. Para limitar a números se usa type=\"number\"."
+    },
+    {
+     "id": "S3-1-16",
+     "b": "III",
+     "t": 9,
+     "q": "Con GitFlow, para corregir con urgencia un error detectado en producción se debe:",
+     "o": [
+      "Hacer el cambio directamente en develop",
+      "Reescribir el historial de main con git rebase",
+      "Crear una rama feature desde develop y esperar a la siguiente versión",
+      "Crear una rama hotfix desde la rama principal (main) y fusionarla después en main y en develop"
+     ],
+     "c": 3,
+     "e": "Las ramas hotfix parten de la versión en producción y, al cerrarse, se integran en main (con su etiqueta) y en develop."
+    },
+    {
+     "id": "S3-1-17",
+     "b": "III",
+     "t": 9,
+     "q": "El fichero que define en el repositorio las etapas del pipeline de Jenkins es el:",
+     "o": [
+      "Dockerfile",
+      "settings.json",
+      "pom.xml",
+      "Jenkinsfile"
+     ],
+     "c": 3,
+     "e": "El pom.xml define la construcción con Maven; el Jenkinsfile, el pipeline como código."
+    },
+    {
+     "id": "S3-1-18",
+     "b": "III",
+     "t": 9,
+     "q": "La fase del ciclo de vida de Maven que copia el artefacto generado en el repositorio local de la máquina es:",
+     "o": [
+      "install",
+      "compile",
+      "package",
+      "deploy"
+     ],
+     "c": 0,
+     "e": "package genera el JAR o WAR; deploy lo publica en un repositorio remoto."
+    },
+    {
+     "id": "S3-1-19",
+     "b": "III",
+     "t": 9,
+     "q": "Para comprobar de forma automatizada que el método que calcula el hash SHA-256 de un documento devuelve el valor esperado se usa:",
+     "o": [
+      "Una prueba unitaria con JUnit",
+      "Una prueba de carga con JMeter",
+      "Una prueba de aceptación del usuario",
+      "Una revisión manual del código"
+     ],
+     "c": 0,
+     "e": "Las pruebas unitarias verifican unidades aisladas y se ejecutan en cada construcción del pipeline."
+    },
+    {
+     "id": "S3-1-20",
+     "b": "III",
+     "t": 4,
+     "q": "El comportamiento de una solicitud cambia según su estado (PRESENTADA, SUBSANACION, CONCEDIDA o DENEGADA). El patrón de diseño adecuado para modelarlo es:",
+     "o": [
+      "Adapter",
+      "Composite",
+      "State",
+      "Singleton"
+     ],
+     "c": 2,
+     "e": "State encapsula cada estado en una clase y delega en ella el comportamiento, evitando condicionales largos."
+    },
+    {
+     "id": "S3-1-21",
+     "b": "III",
+     "t": 3,
+     "q": "Al conceder una ayuda hay que cambiar el estado de la solicitud y registrar el importe concedido. Para que no quede una operación a medias:",
+     "o": [
+      "Se ejecutan por separado en modo de confirmación automática",
+      "Se desactiva la integridad referencial durante la operación",
+      "Se ejecuta primero la segunda operación",
+      "Se agrupan ambas operaciones en una transacción que se confirma con COMMIT solo si las dos tienen éxito"
+     ],
+     "c": 3,
+     "e": "La atomicidad garantiza que se apliquen las dos o ninguna; ante un error se ejecuta ROLLBACK.",
+     "reserva": true
+    },
+    {
+     "id": "S3-1-22",
+     "b": "III",
+     "t": 2,
+     "q": "En Java, para comprobar si dos objetos String con el NIF tienen el mismo contenido se usa:",
+     "o": [
+      "nif1 == nif2",
+      "nif1.compareTo(nif2) == true",
+      "nif1.equals(nif2)",
+      "nif1 = nif2"
+     ],
+     "c": 2,
+     "e": "== compara referencias, no contenido. compareTo devuelve un entero, no un booleano.",
+     "reserva": true
+    },
+    {
+     "id": "S3-1-23",
+     "b": "III",
+     "t": 1,
+     "q": "La cardinalidad entre SOLICITUD y DOCUMENTO es:",
+     "o": [
+      "0:0",
+      "N:M",
+      "1:N, porque una solicitud tiene varios documentos y cada documento pertenece a una sola solicitud",
+      "1:1"
+     ],
+     "c": 2,
+     "e": "Por eso id_sol se propaga como clave ajena a DOCUMENTO.",
+     "reserva": true
+    },
+    {
+     "id": "S3-1-24",
+     "b": "III",
+     "t": 8,
+     "q": "Guardar el hash SHA-256 de cada documento permite comprobar principalmente su:",
+     "o": [
+      "Confidencialidad",
+      "Disponibilidad",
+      "Integridad",
+      "Autoría, por sí solo"
+     ],
+     "c": 2,
+     "e": "Cualquier cambio en el documento altera el hash. Para la autoría hace falta una firma electrónica.",
+     "reserva": true
+    },
+    {
+     "id": "S3-1-25",
+     "b": "III",
+     "t": 6,
+     "q": "Para indicar que el cuerpo de una petición POST a la API está en formato JSON se usa la cabecera:",
+     "o": [
+      "Content-Type: application/json",
+      "Accept-Language: es",
+      "Cache-Control: no-store",
+      "Content-Type: text/plain"
+     ],
+     "c": 0,
+     "e": "La cabecera Accept indica el formato que el cliente desea recibir.",
+     "reserva": true
+    }
+   ]
+  },
+  {
+   "id": "S3-2",
+   "b": "III",
+   "titulo": "Supuesto de Desarrollo · Cita previa en oficinas de atención",
+   "contexto": "Un organismo con 120 oficinas de atención al público va a sustituir su sistema de cita previa por CITA-WEB.\n\nTecnología: base de datos Microsoft SQL Server 2022, backend en C# con .NET 8 y ASP.NET Core Web API, acceso a datos con Entity Framework Core, frontend en HTML5, CSS3 y JavaScript, repositorio Git y pipelines en Azure DevOps. El equipo trabaja con Scrum en sprints de dos semanas.\n\nModelo de datos:\n• OFICINA (cod_oficina PK, nombre, provincia, aforo_diario)\n• SERVICIO (cod_servicio PK, descripcion, duracion_min)\n• CITA (id_cita PK, dni, cod_oficina FK → OFICINA, cod_servicio FK → SERVICIO, fecha_hora, estado)\n• EMPLEADO (id_emp PK, nombre, cod_oficina FK → OFICINA, id_jefe FK → EMPLEADO)\n\nReglas de negocio: un ciudadano no puede tener dos citas a la misma hora; ninguna oficina puede superar su aforo diario; cada oficina ofrece varios servicios y cada servicio se presta en varias oficinas.\n\nUsted forma parte del equipo de desarrollo.",
+   "preguntas": [
+    {
+     "id": "S3-2-1",
+     "b": "III",
+     "t": 1,
+     "q": "La columna id_jefe de EMPLEADO, que referencia a la propia tabla EMPLEADO, representa:",
+     "o": [
+      "Una relación reflexiva (recursiva) 1:N de EMPLEADO consigo misma",
+      "Una relación N:M entre EMPLEADO y OFICINA",
+      "Una entidad débil",
+      "Un atributo multivaluado"
+     ],
+     "c": 0,
+     "e": "Un jefe dirige a varios empleados y cada empleado tiene, como máximo, un jefe."
+    },
+    {
+     "id": "S3-2-2",
+     "b": "III",
+     "t": 3,
+     "q": "La consulta que muestra el nombre de cada empleado y el de su jefe, incluidos los empleados sin jefe, es:",
+     "o": [
+      "SELECT e.nombre, j.nombre FROM empleado e CROSS JOIN empleado j;",
+      "SELECT e.nombre, j.nombre FROM empleado e JOIN empleado j ON e.id_jefe = j.id_emp;",
+      "SELECT e.nombre, j.nombre FROM empleado e LEFT JOIN empleado j ON e.id_jefe = j.id_emp;",
+      "SELECT e.nombre, j.nombre FROM empleado e LEFT JOIN empleado j ON j.id_jefe = e.id_emp;"
+     ],
+     "c": 2,
+     "e": "Es una autocombinación con alias. El JOIN interno excluiría a quien no tiene jefe y la condición invertida devolvería los subordinados."
+    },
+    {
+     "id": "S3-2-3",
+     "b": "III",
+     "t": 3,
+     "q": "En SQL Server, la consulta que devuelve las 5 oficinas con más citas es:",
+     "o": [
+      "SELECT cod_oficina, COUNT(*) AS n FROM cita WHERE ROWNUM <= 5 GROUP BY cod_oficina;",
+      "SELECT TOP (5) cod_oficina, COUNT(*) AS n FROM cita GROUP BY cod_oficina ORDER BY n ASC;",
+      "SELECT cod_oficina, COUNT(*) AS n FROM cita GROUP BY cod_oficina ORDER BY n DESC LIMIT 5;",
+      "SELECT TOP (5) cod_oficina, COUNT(*) AS n FROM cita GROUP BY cod_oficina ORDER BY n DESC;"
+     ],
+     "c": 3,
+     "e": "TOP es propio de SQL Server (también admite OFFSET ... FETCH). LIMIT es de PostgreSQL o MySQL y ROWNUM, de Oracle."
+    },
+    {
+     "id": "S3-2-4",
+     "b": "III",
+     "t": 3,
+     "q": "Para impedir que un ciudadano tenga dos citas a la misma hora, la restricción adecuada es:",
+     "o": [
+      "UNIQUE (dni)",
+      "UNIQUE (dni, fecha_hora)",
+      "CHECK (fecha_hora > GETDATE())",
+      "PRIMARY KEY (fecha_hora)"
+     ],
+     "c": 1,
+     "e": "UNIQUE (dni) impediría tener más de una cita en total, y una PK sobre fecha_hora impediría que dos personas tuvieran cita a la misma hora en todo el sistema."
+    },
+    {
+     "id": "S3-2-5",
+     "b": "III",
+     "t": 3,
+     "q": "Para impedir en la base de datos que se supere el aforo diario de una oficina en SQL Server se puede usar:",
+     "o": [
+      "Un índice sobre aforo_diario",
+      "Una restricción UNIQUE sobre cod_oficina",
+      "Un disparador AFTER INSERT o INSTEAD OF INSERT sobre CITA que compruebe el aforo y deshaga la operación si se supera",
+      "Un disparador BEFORE INSERT FOR EACH ROW"
+     ],
+     "c": 2,
+     "e": "SQL Server no tiene disparadores BEFORE ni de fila: sus disparadores DML son AFTER o INSTEAD OF y trabajan con las pseudotablas inserted y deleted."
+    },
+    {
+     "id": "S3-2-6",
+     "b": "III",
+     "t": 3,
+     "q": "Las consultas más frecuentes buscan citas por oficina y fecha. Para acelerarlas conviene crear:",
+     "o": [
+      "CREATE INDEX ix_cita ON cita (cod_oficina, fecha_hora);",
+      "CREATE SEQUENCE ix_cita;",
+      "ALTER TABLE cita ADD PRIMARY KEY (cod_oficina);",
+      "CREATE VIEW ix_cita AS SELECT * FROM cita;"
+     ],
+     "c": 0,
+     "e": "Un índice compuesto con la columna de igualdad primero (cod_oficina) y después la de rango (fecha_hora) sirve a ambas condiciones."
+    },
+    {
+     "id": "S3-2-7",
+     "b": "III",
+     "t": 5,
+     "q": "En Entity Framework Core, la clase que representa la sesión con la base de datos y permite consultar y guardar entidades es:",
+     "o": [
+      "ControllerBase",
+      "IConfiguration",
+      "DbSet",
+      "DbContext"
+     ],
+     "c": 3,
+     "e": "Cada DbSet<T> del contexto representa una tabla; SaveChanges() persiste los cambios."
+    },
+    {
+     "id": "S3-2-8",
+     "b": "III",
+     "t": 5,
+     "q": "Para trasladar al esquema de SQL Server los cambios del modelo de clases se utilizan:",
+     "o": [
+      "La restauración de paquetes NuGet",
+      "Los atributos [HttpGet]",
+      "Las vistas Razor",
+      "Las migraciones de Entity Framework Core (dotnet ef migrations add y database update)"
+     ],
+     "c": 3,
+     "e": "Las migraciones generan y aplican de forma versionada los cambios del esquema."
+    },
+    {
+     "id": "S3-2-9",
+     "b": "III",
+     "t": 5,
+     "q": "En la inyección de dependencias de ASP.NET Core, el servicio que debe crearse una vez por cada petición HTTP se registra con:",
+     "o": [
+      "AddTransient",
+      "AddSingleton",
+      "AddScoped",
+      "AddHostedService"
+     ],
+     "c": 2,
+     "e": "Singleton crea una instancia para toda la aplicación y Transient, una cada vez que se solicita. El DbContext se registra normalmente como Scoped."
+    },
+    {
+     "id": "S3-2-10",
+     "b": "III",
+     "t": 2,
+     "q": "En C#, un método asíncrono que usa await y devuelve un resultado debe declarar como tipo de retorno:",
+     "o": [
+      "void en todos los casos",
+      "Thread",
+      "Future<T>",
+      "Task<T>"
+     ],
+     "c": 3,
+     "e": "async void solo se recomienda para manejadores de eventos; Future<T> es de Java."
+    },
+    {
+     "id": "S3-2-11",
+     "b": "III",
+     "t": 6,
+     "q": "Para cambiar únicamente el estado de una cita existente, la operación REST más adecuada es:",
+     "o": [
+      "DELETE /citas/{id}",
+      "GET /citas/{id}/actualizar",
+      "POST /citas",
+      "PATCH /citas/{id}"
+     ],
+     "c": 3,
+     "e": "PATCH aplica una modificación parcial; PUT sustituiría la representación completa y POST /citas crearía una cita nueva."
+    },
+    {
+     "id": "S3-2-12",
+     "b": "III",
+     "t": 6,
+     "q": "Si por un fallo de red la aplicación repite la petición DELETE /citas/{id}, el estado final del servidor:",
+     "o": [
+      "Es el mismo que con una sola petición, porque DELETE es idempotente",
+      "Queda inconsistente",
+      "Queda con dos citas borradas",
+      "Vuelve a crear la cita"
+     ],
+     "c": 0,
+     "e": "La segunda petición puede responder 404, pero el estado del servidor no cambia."
+    },
+    {
+     "id": "S3-2-13",
+     "b": "III",
+     "t": 7,
+     "q": "Para que los lectores de pantalla anuncien el mensaje «Cita confirmada» que aparece sin recargar la página se usa:",
+     "o": [
+      "Un icono sin texto alternativo",
+      "Solo un cambio de color a verde",
+      "Un atributo title en el botón",
+      "Una región con aria-live=\"polite\""
+     ],
+     "c": 3,
+     "e": "Las regiones vivas ARIA anuncian los cambios dinámicos; el color no puede ser el único medio de transmitir información."
+    },
+    {
+     "id": "S3-2-14",
+     "b": "III",
+     "t": 8,
+     "q": "Para evitar que un programa automatizado acapare todas las citas disponibles conviene:",
+     "o": [
+      "Registrar los accesos sin aplicar ninguna medida",
+      "Desactivar HTTPS",
+      "Aumentar el tiempo de espera del servidor",
+      "Limitar el número de peticiones por cliente (rate limiting) y detectar patrones automatizados"
+     ],
+     "c": 3,
+     "e": "La limitación de peticiones protege la disponibilidad del servicio. ASP.NET Core incluye un middleware de rate limiting."
+    },
+    {
+     "id": "S3-2-15",
+     "b": "III",
+     "t": 8,
+     "q": "Para evitar ataques XSS al mostrar en la página el nombre que introdujo el ciudadano se debe:",
+     "o": [
+      "Validar el dato solo en el navegador",
+      "Usar POST en lugar de GET",
+      "Guardar el nombre en mayúsculas",
+      "Codificar la salida según el contexto (por ejemplo, HTML encoding) antes de insertarla"
+     ],
+     "c": 3,
+     "e": "Razor codifica la salida por defecto. En JavaScript conviene usar textContent en lugar de innerHTML."
+    },
+    {
+     "id": "S3-2-16",
+     "b": "III",
+     "t": 9,
+     "q": "En Scrum, quien ordena y prioriza el Product Backlog de CITA-WEB es:",
+     "o": [
+      "El comité de dirección del organismo",
+      "El Product Owner",
+      "El Scrum Master",
+      "Los Developers"
+     ],
+     "c": 1,
+     "e": "El Product Owner es responsable de maximizar el valor del producto y gestionar el Product Backlog."
+    },
+    {
+     "id": "S3-2-17",
+     "b": "III",
+     "t": 9,
+     "q": "El evento de Scrum en el que el equipo analiza cómo ha trabajado y acuerda mejoras para el siguiente sprint es:",
+     "o": [
+      "La Sprint Review",
+      "La Daily Scrum",
+      "La Sprint Planning",
+      "La Sprint Retrospective"
+     ],
+     "c": 3,
+     "e": "En la Sprint Review se inspecciona el incremento con los interesados; la Retrospective se centra en el proceso."
+    },
+    {
+     "id": "S3-2-18",
+     "b": "III",
+     "t": 9,
+     "q": "El servicio de Azure DevOps que permite automatizar la compilación, las pruebas y el despliegue es:",
+     "o": [
+      "Azure Artifacts",
+      "Azure Boards",
+      "Azure Pipelines",
+      "Azure Repos"
+     ],
+     "c": 2,
+     "e": "Boards gestiona el trabajo, Repos los repositorios Git y Artifacts los paquetes."
+    },
+    {
+     "id": "S3-2-19",
+     "b": "III",
+     "t": 4,
+     "q": "Para representar el orden temporal de los mensajes entre el ciudadano, la API y la base de datos al reservar una cita se usa el diagrama UML de:",
+     "o": [
+      "Componentes",
+      "Clases",
+      "Despliegue",
+      "Secuencia"
+     ],
+     "c": 3,
+     "e": "El diagrama de secuencia es de interacción y muestra las líneas de vida y los mensajes ordenados en el tiempo."
+    },
+    {
+     "id": "S3-2-20",
+     "b": "II",
+     "t": 5,
+     "q": "Dos ciudadanos intentan reservar a la vez el último hueco libre de una oficina. Para evitar que ambos lo obtengan:",
+     "o": [
+      "Se eliminan las transacciones para ganar velocidad",
+      "Se usa el nivel READ UNCOMMITTED",
+      "Se usa una transacción con un nivel de aislamiento o un bloqueo que impida que las dos reservas lean el mismo hueco libre, por ejemplo SERIALIZABLE",
+      "Se aumenta el aforo de la oficina"
+     ],
+     "c": 2,
+     "e": "Es una condición de carrera. Con un aislamiento insuficiente, ambas transacciones leen el hueco libre y lo reservan."
+    },
+    {
+     "id": "S3-2-21",
+     "b": "III",
+     "t": 2,
+     "q": "En C# con LINQ, para obtener las citas de hoy de una colección citas se escribe:",
+     "o": [
+      "citas.Where(c => c.FechaHora.Date == DateTime.Today)",
+      "citas.GroupBy(c => c.FechaHora).First()",
+      "citas.Select(c => c.FechaHora == DateTime.Today)",
+      "citas.OrderBy(c => DateTime.Today)"
+     ],
+     "c": 0,
+     "e": "Where filtra elementos; Select proyecta y aquí devolvería una colección de booleanos.",
+     "reserva": true
+    },
+    {
+     "id": "S3-2-22",
+     "b": "III",
+     "t": 3,
+     "q": "Para ofrecer a la unidad de estadística el número de citas por oficina sin darle acceso al DNI se crea:",
+     "o": [
+      "CREATE VIEW v_citas AS SELECT cod_oficina, COUNT(*) AS total FROM cita GROUP BY cod_oficina;",
+      "CREATE TABLE v_citas AS SELECT * FROM cita;",
+      "GRANT SELECT ON cita TO estadistica;",
+      "CREATE INDEX v_citas ON cita (dni);"
+     ],
+     "c": 0,
+     "e": "Una vista limita las columnas y filas visibles; después se concede SELECT sobre la vista, no sobre la tabla.",
+     "reserva": true
+    },
+    {
+     "id": "S3-2-23",
+     "b": "III",
+     "t": 1,
+     "q": "Para reflejar que cada oficina ofrece varios servicios y cada servicio se presta en varias oficinas, el modelo debe incluir:",
+     "o": [
+      "Una tabla intermedia OFICINA_SERVICIO con las claves de ambas",
+      "Ningún cambio, porque CITA ya lo refleja",
+      "Una clave ajena cod_servicio en OFICINA",
+      "Una clave ajena cod_oficina en SERVICIO"
+     ],
+     "c": 0,
+     "e": "Es una relación N:M independiente de las citas: una oficina puede ofrecer un servicio aunque todavía no tenga citas de ese servicio.",
+     "reserva": true
+    },
+    {
+     "id": "S3-2-24",
+     "b": "III",
+     "t": 8,
+     "q": "La cookie de sesión de los empleados de CITA-WEB debe llevar los atributos:",
+     "o": [
+      "Domain y Path solamente",
+      "Expires a diez años",
+      "Secure, HttpOnly y SameSite",
+      "Ninguno, para mejorar la compatibilidad"
+     ],
+     "c": 2,
+     "e": "Secure la limita a HTTPS, HttpOnly impide leerla desde JavaScript y SameSite mitiga el CSRF.",
+     "reserva": true
+    },
+    {
+     "id": "S3-2-25",
+     "b": "III",
+     "t": 6,
+     "q": "La especificación que se usará para documentar la API de CITA-WEB de forma estándar y legible por máquina es:",
+     "o": [
+      "XSD",
+      "OpenAPI (Swagger)",
+      "UDDI",
+      "WSDL"
+     ],
+     "c": 1,
+     "e": "WSDL describe servicios SOAP. ASP.NET Core puede generar la descripción OpenAPI automáticamente.",
+     "reserva": true
+    }
+   ]
+  },
+  {
    "id": "S4-1",
    "b": "IV",
    "titulo": "Supuesto de Sistemas · Migración de una sede ministerial",
@@ -8020,7 +8746,9 @@
       "VLAN 802.1Q"
      ],
      "c": 3,
-     "e": "Las VLAN segmentan lógicamente."
+     "e": "Las VLAN segmentan lógicamente.",
+     "b": "IV",
+     "t": 4
     },
     {
      "id": "S4-1-2",
@@ -8032,7 +8760,9 @@
       "/25"
      ],
      "c": 0,
-     "e": "4 subredes = 2 bits más: /26, con 62 hosts cada una."
+     "e": "4 subredes = 2 bits más: /26, con 62 hosts cada una.",
+     "b": "IV",
+     "t": 7
     },
     {
      "id": "S4-1-3",
@@ -8044,7 +8774,9 @@
       "192.168.10.255"
      ],
      "c": 1,
-     "e": "Rango .64–.127; difusión .127."
+     "e": "Rango .64–.127; difusión .127.",
+     "b": "IV",
+     "t": 7
     },
     {
      "id": "S4-1-4",
@@ -8056,7 +8788,9 @@
       "Un SAI"
      ],
      "c": 2,
-     "e": "Enrutamiento entre VLAN."
+     "e": "Enrutamiento entre VLAN.",
+     "b": "IV",
+     "t": 10
     },
     {
      "id": "S4-1-5",
@@ -8068,7 +8802,9 @@
       "2, sobre Windows 10"
      ],
      "c": 2,
-     "e": "Tipo 1: ESXi, Hyper-V, KVM."
+     "e": "Tipo 1: ESXi, Hyper-V, KVM.",
+     "b": "IV",
+     "t": 2
     },
     {
      "id": "S4-1-6",
@@ -8080,7 +8816,9 @@
       "La VLAN de gestión"
      ],
      "c": 1,
-     "e": "Servicios expuestos en la DMZ."
+     "e": "Servicios expuestos en la DMZ.",
+     "b": "IV",
+     "t": 9
     },
     {
      "id": "S4-1-7",
@@ -8092,7 +8830,9 @@
       "FTP anónimo"
      ],
      "c": 0,
-     "e": "Protocolos obsoletos deshabilitados."
+     "e": "Protocolos obsoletos deshabilitados.",
+     "b": "IV",
+     "t": 8
     },
     {
      "id": "S4-1-8",
@@ -8104,7 +8844,9 @@
       "Abrir RDP a Internet"
      ],
      "c": 2,
-     "e": "VPN + MFA."
+     "e": "VPN + MFA.",
+     "b": "IV",
+     "t": 9
     },
     {
      "id": "S4-1-9",
@@ -8116,7 +8858,9 @@
       "HSTS"
      ],
      "c": 3,
-     "e": "Strict-Transport-Security."
+     "e": "Strict-Transport-Security.",
+     "b": "IV",
+     "t": 8
     },
     {
      "id": "S4-1-10",
@@ -8128,7 +8872,9 @@
       "Solo la del jueves"
      ],
      "c": 0,
-     "e": "La diferencial acumula desde la completa."
+     "e": "La diferencial acumula desde la completa.",
+     "b": "IV",
+     "t": 2
     },
     {
      "id": "S4-1-11",
@@ -8140,7 +8886,9 @@
       "Guardarlas en el mismo servidor"
      ],
      "c": 2,
-     "e": "Inmutabilidad o air-gap."
+     "e": "Inmutabilidad o air-gap.",
+     "b": "IV",
+     "t": 2
     },
     {
      "id": "S4-1-12",
@@ -8152,7 +8900,9 @@
       "Por el presupuesto"
      ],
      "c": 1,
-     "e": "Se valora el impacto en cada dimensión."
+     "e": "Se valora el impacto en cada dimensión.",
+     "b": "I",
+     "t": 8
     },
     {
      "id": "S4-1-13",
@@ -8164,7 +8914,9 @@
       "CMS"
      ],
      "c": 2,
-     "e": "Security Information and Event Management."
+     "e": "Security Information and Event Management.",
+     "b": "IV",
+     "t": 5
     },
     {
      "id": "S4-1-14",
@@ -8176,7 +8928,9 @@
       "LDAP"
      ],
      "c": 0,
-     "e": "Network Time Protocol."
+     "e": "Network Time Protocol.",
+     "b": "IV",
+     "t": 4
     },
     {
      "id": "S4-1-15",
@@ -8188,7 +8942,9 @@
       "VRRP"
      ],
      "c": 0,
-     "e": "Control de acceso basado en puerto."
+     "e": "Control de acceso basado en puerto.",
+     "b": "IV",
+     "t": 4
     },
     {
      "id": "S4-1-16",
@@ -8200,7 +8956,9 @@
       "RIP v1"
      ],
      "c": 2,
-     "e": "Redundancia de primer salto."
+     "e": "Redundancia de primer salto.",
+     "b": "IV",
+     "t": 10
     },
     {
      "id": "S4-1-17",
@@ -8212,7 +8970,9 @@
       "No caducar nunca y compartirse"
      ],
      "c": 1,
-     "e": "Buenas prácticas y ENS."
+     "e": "Buenas prácticas y ENS.",
+     "b": "IV",
+     "t": 5
     },
     {
      "id": "S4-1-18",
@@ -8224,7 +8984,9 @@
       "NFS exclusivamente"
      ],
      "c": 0,
-     "e": "SMB/CIFS."
+     "e": "SMB/CIFS.",
+     "b": "IV",
+     "t": 2
     },
     {
      "id": "S4-1-19",
@@ -8236,7 +8998,9 @@
       "IIS"
      ],
      "c": 1,
-     "e": "Windows Server Update Services."
+     "e": "Windows Server Update Services.",
+     "b": "IV",
+     "t": 1
     },
     {
      "id": "S4-1-20",
@@ -8248,7 +9012,735 @@
       "INCIBE-CERT"
      ],
      "c": 0,
-     "e": "El CCN-CERT es el CERT gubernamental para el sector público."
+     "e": "El CCN-CERT es el CERT gubernamental para el sector público.",
+     "b": "I",
+     "t": 8
+    }
+   ]
+  },
+  {
+   "id": "S4-2",
+   "b": "IV",
+   "titulo": "Supuesto de Sistemas · Renovación del CPD de un organismo autónomo",
+   "contexto": "Un organismo autónomo con 400 empleados renueva su CPD y su red.\n\nSituación prevista:\n• Direccionamiento interno 10.20.0.0/16, que se dividirá en subredes iguales de al menos 500 equipos cada una (una por planta y por tipo de dispositivo).\n• Servidores Red Hat Enterprise Linux 9 virtualizados, con una base de datos PostgreSQL 16 para la aplicación de gestión.\n• Portal web de la sede electrónica desplegado en contenedores sobre un clúster Kubernetes.\n• Servidor Postfix que envía las notificaciones del portal con el dominio del organismo.\n• Red Wi-Fi corporativa para empleados y otra para visitantes.\n• Monitorización centralizada con SNMP y Zabbix, y administración remota de los servidores.\n• Los sistemas están en la categoría MEDIA del ENS y el responsable de la aplicación exige un RPO de 1 hora.\n\nUsted es técnico del área de sistemas y comunicaciones.",
+   "preguntas": [
+    {
+     "id": "S4-2-1",
+     "b": "IV",
+     "t": 7,
+     "q": "La máscara más ajustada para que cada subred admita al menos 500 equipos es:",
+     "o": [
+      "/25",
+      "/24",
+      "/23",
+      "/22"
+     ],
+     "c": 2,
+     "e": "Una /23 ofrece 2⁹ − 2 = 510 direcciones de equipo; una /24 solo 254, y una /22 (1022) desaprovecharía direcciones."
+    },
+    {
+     "id": "S4-2-2",
+     "b": "IV",
+     "t": 7,
+     "q": "El número de subredes /23 que se pueden obtener de 10.20.0.0/16 es:",
+     "o": [
+      "64",
+      "128",
+      "256",
+      "512"
+     ],
+     "c": 1,
+     "e": "Se toman 7 bits para subred (de /16 a /23): 2⁷ = 128."
+    },
+    {
+     "id": "S4-2-3",
+     "b": "IV",
+     "t": 7,
+     "q": "La dirección de difusión de la subred 10.20.2.0/23 es:",
+     "o": [
+      "10.20.2.255",
+      "10.20.3.254",
+      "10.20.3.255",
+      "10.20.255.255"
+     ],
+     "c": 2,
+     "e": "La subred abarca de 10.20.2.0 a 10.20.3.255; 10.20.3.254 es el último equipo utilizable."
+    },
+    {
+     "id": "S4-2-4",
+     "b": "IV",
+     "t": 1,
+     "q": "El gestor de paquetes de Red Hat Enterprise Linux 9 es:",
+     "o": [
+      "zypper",
+      "apt",
+      "dnf",
+      "pkg"
+     ],
+     "c": 2,
+     "e": "apt es de Debian y Ubuntu, y zypper de SUSE. En RHEL 9, yum es un alias de dnf."
+    },
+    {
+     "id": "S4-2-5",
+     "b": "IV",
+     "t": 1,
+     "q": "El cortafuegos local que incluye por defecto RHEL 9 se administra con:",
+     "o": [
+      "netsh advfirewall",
+      "ufw",
+      "pf",
+      "firewalld, mediante firewall-cmd"
+     ],
+     "c": 3,
+     "e": "ufw es habitual en Ubuntu, pf en BSD y netsh en Windows."
+    },
+    {
+     "id": "S4-2-6",
+     "b": "IV",
+     "t": 1,
+     "q": "El modo de SELinux que registra las infracciones de la política pero no las bloquea es:",
+     "o": [
+      "Targeted",
+      "Enforcing",
+      "Disabled",
+      "Permissive"
+     ],
+     "c": 3,
+     "e": "Targeted es el nombre de la política por defecto, no un modo. Se consulta con getenforce."
+    },
+    {
+     "id": "S4-2-7",
+     "b": "IV",
+     "t": 2,
+     "q": "La herramienta de PostgreSQL que realiza una copia lógica (exportación) de una base de datos es:",
+     "o": [
+      "RMAN",
+      "pg_basebackup",
+      "pg_dump",
+      "mysqldump"
+     ],
+     "c": 2,
+     "e": "pg_basebackup hace copias físicas del clúster; RMAN es de Oracle y mysqldump, de MySQL."
+    },
+    {
+     "id": "S4-2-8",
+     "b": "IV",
+     "t": 2,
+     "q": "Para poder recuperar PostgreSQL a un momento concreto (PITR) se necesita:",
+     "o": [
+      "Una instantánea de la máquina virtual de cada mes",
+      "Una copia base física y el archivado continuo de los ficheros WAL",
+      "Activar el modo de solo lectura",
+      "Solo una copia pg_dump diaria"
+     ],
+     "c": 1,
+     "e": "Se restaura la copia base y se reaplican los WAL archivados hasta el instante deseado."
+    },
+    {
+     "id": "S4-2-9",
+     "b": "IV",
+     "t": 2,
+     "q": "Si la base de datos se copia solo cada noche a las 02:00 y se exige un RPO de 1 hora:",
+     "o": [
+      "Se cumple si la restauración tarda menos de una hora",
+      "No se cumple el RPO; hay que hacer copias o replicar los cambios, como mínimo, cada hora",
+      "El RPO no afecta a las bases de datos",
+      "Se cumple, porque hay una copia diaria"
+     ],
+     "c": 1,
+     "e": "Con copia nocturna se podrían perder hasta 24 horas de datos. Que la restauración tarde menos de una hora tiene que ver con el RTO, no con el RPO."
+    },
+    {
+     "id": "S4-2-10",
+     "b": "IV",
+     "t": 3,
+     "q": "El objeto de Kubernetes que mantiene en ejecución el número deseado de réplicas del portal y permite actualizarlas de forma progresiva es:",
+     "o": [
+      "ConfigMap",
+      "Deployment",
+      "PersistentVolume",
+      "Service"
+     ],
+     "c": 1,
+     "e": "Un Service da un punto de acceso estable a los pods y un ConfigMap guarda configuración no sensible."
+    },
+    {
+     "id": "S4-2-11",
+     "b": "IV",
+     "t": 3,
+     "q": "La contraseña de acceso a PostgreSQL que usan los pods del portal debe guardarse en:",
+     "o": [
+      "Un Ingress",
+      "Un ConfigMap",
+      "Una variable dentro de la imagen del contenedor",
+      "Un Secret, con cifrado en reposo habilitado en el clúster"
+     ],
+     "c": 3,
+     "e": "Por defecto los Secrets solo se codifican en Base64, por lo que conviene cifrar etcd o usar un gestor de secretos externo."
+    },
+    {
+     "id": "S4-2-12",
+     "b": "IV",
+     "t": 3,
+     "q": "Para autorizar al servidor Postfix a enviar correo en nombre del dominio del organismo se publica en el DNS:",
+     "o": [
+      "Un registro PTR",
+      "Un registro TXT con la política SPF",
+      "Un registro MX",
+      "Un registro CNAME"
+     ],
+     "c": 1,
+     "e": "El registro MX indica quién recibe el correo, no quién puede enviarlo. Conviene completarlo con DKIM y DMARC."
+    },
+    {
+     "id": "S4-2-13",
+     "b": "IV",
+     "t": 4,
+     "q": "Para que Zabbix reciba un aviso inmediato cuando un switch detecta la caída de un puerto se configura en el switch:",
+     "o": [
+      "Un servidor DHCP",
+      "El protocolo STP",
+      "El envío de traps SNMP al servidor de monitorización",
+      "La réplica de puertos (SPAN)"
+     ],
+     "c": 2,
+     "e": "El trap lo envía el agente por iniciativa propia, sin esperar a la siguiente consulta periódica."
+    },
+    {
+     "id": "S4-2-14",
+     "b": "IV",
+     "t": 6,
+     "q": "La seguridad adecuada para la Wi-Fi de los empleados es:",
+     "o": [
+      "WEP con clave de 128 bits",
+      "WPA3-Enterprise con autenticación 802.1X contra un servidor RADIUS",
+      "WPA2-Personal con una clave compartida por todos",
+      "Una red abierta con portal cautivo"
+     ],
+     "c": 1,
+     "e": "El modo Enterprise autentica a cada usuario o equipo y permite revocar el acceso individualmente."
+    },
+    {
+     "id": "S4-2-15",
+     "b": "IV",
+     "t": 6,
+     "q": "La Wi-Fi de visitantes debe configurarse:",
+     "o": [
+      "Con la misma clave que la red de empleados",
+      "En la misma VLAN que los servidores",
+      "Sin ningún tipo de aislamiento entre clientes",
+      "Con un SSID propio en una VLAN aislada que solo permita salir a Internet"
+     ],
+     "c": 3,
+     "e": "Se separa por completo de la red interna y conviene activar el aislamiento entre clientes."
+    },
+    {
+     "id": "S4-2-16",
+     "b": "IV",
+     "t": 9,
+     "q": "La forma adecuada de administrar remotamente los servidores Linux es:",
+     "o": [
+      "SSH con el usuario root y contraseña",
+      "FTP con usuario y contraseña",
+      "SSH con autenticación por clave pública y sin acceso directo de root",
+      "Telnet desde cualquier puesto"
+     ],
+     "c": 2,
+     "e": "Telnet y FTP envían las credenciales en claro. Se desactiva PermitRootLogin y se usa sudo."
+    },
+    {
+     "id": "S4-2-17",
+     "b": "IV",
+     "t": 9,
+     "q": "El equipo único, controlado y auditado desde el que los administradores acceden a los servidores se denomina:",
+     "o": [
+      "Proxy inverso",
+      "Servidor DHCP",
+      "Honeypot",
+      "Bastión (jump host)"
+     ],
+     "c": 3,
+     "e": "Concentra y registra los accesos administrativos y reduce la superficie de ataque."
+    },
+    {
+     "id": "S4-2-18",
+     "b": "IV",
+     "t": 5,
+     "q": "Para detectar modificaciones no autorizadas en los binarios y en la configuración de los servidores se usa:",
+     "o": [
+      "Un servidor NTP",
+      "Un desfragmentador",
+      "Un balanceador de carga",
+      "Una herramienta de control de integridad de ficheros, como AIDE"
+     ],
+     "c": 3,
+     "e": "AIDE calcula y compara periódicamente los hashes de los ficheros con una base de referencia."
+    },
+    {
+     "id": "S4-2-19",
+     "b": "I",
+     "t": 9,
+     "q": "Para identificar la sede electrónica y cifrar sus comunicaciones, la Ley 40/2015 prevé el uso de:",
+     "o": [
+      "Un certificado de sello electrónico para actuación automatizada",
+      "El certificado de persona física del director del organismo",
+      "Un certificado autofirmado",
+      "Certificados cualificados de autenticación de sitio web"
+     ],
+     "c": 3,
+     "e": "El sello electrónico se usa para firmar en la actuación administrativa automatizada, no para identificar la sede."
+    },
+    {
+     "id": "S4-2-20",
+     "b": "IV",
+     "t": 10,
+     "q": "Para aumentar el ancho de banda y la redundancia entre los switches de núcleo y de planta se configura:",
+     "o": [
+      "Una agregación de varios enlaces con LACP (IEEE 802.3ad)",
+      "Un hub entre ambos",
+      "Un único enlace de 100 Mbit/s",
+      "La desactivación de STP"
+     ],
+     "c": 0,
+     "e": "LACP une varios enlaces físicos en uno lógico; si cae uno, el resto sigue funcionando."
+    },
+    {
+     "id": "S4-2-21",
+     "b": "IV",
+     "t": 8,
+     "q": "En los servidores web del portal se deben permitir únicamente las versiones del protocolo:",
+     "o": [
+      "SSL 3.0 y TLS 1.0",
+      "TLS 1.0 y TLS 1.1",
+      "TLS 1.2 y TLS 1.3",
+      "Todas, para mejorar la compatibilidad"
+     ],
+     "c": 2,
+     "e": "SSL 3.0, TLS 1.0 y TLS 1.1 están obsoletos e incluyen algoritmos inseguros.",
+     "reserva": true
+    },
+    {
+     "id": "S4-2-22",
+     "b": "IV",
+     "t": 4,
+     "q": "La función del switch que impide que un servidor DHCP no autorizado reparta direcciones en la red es:",
+     "o": [
+      "STP",
+      "QoS",
+      "La réplica de puertos (SPAN)",
+      "DHCP snooping"
+     ],
+     "c": 3,
+     "e": "Solo se aceptan respuestas DHCP en los puertos marcados como de confianza.",
+     "reserva": true
+    },
+    {
+     "id": "S4-2-23",
+     "b": "IV",
+     "t": 2,
+     "q": "Para los discos del servidor de base de datos, con muchas escrituras y necesidad de redundancia, el nivel RAID más adecuado es:",
+     "o": [
+      "RAID 5",
+      "JBOD",
+      "RAID 10",
+      "RAID 0"
+     ],
+     "c": 2,
+     "e": "RAID 10 combina espejo y distribución. RAID 5 penaliza las escrituras por el cálculo de paridad y RAID 0 no tiene redundancia.",
+     "reserva": true
+    },
+    {
+     "id": "S4-2-24",
+     "b": "IV",
+     "t": 1,
+     "q": "Para consultar en RHEL 9 los registros de un servicio gestionado por systemd se usa:",
+     "o": [
+      "systemctl enable nombre_servicio",
+      "journalctl -u nombre_servicio",
+      "top",
+      "dmesg -c"
+     ],
+     "c": 1,
+     "e": "dmesg muestra los mensajes del núcleo y con -c, además, los borra.",
+     "reserva": true
+    },
+    {
+     "id": "S4-2-25",
+     "b": "IV",
+     "t": 7,
+     "q": "El tamaño de prefijo recomendado para una subred de área local en IPv6 es:",
+     "o": [
+      "/48",
+      "/96",
+      "/64",
+      "/128"
+     ],
+     "c": 2,
+     "e": "La autoconfiguración SLAAC necesita un prefijo /64. Un /48 suele asignarse a una sede completa.",
+     "reserva": true
+    }
+   ]
+  },
+  {
+   "id": "S4-3",
+   "b": "IV",
+   "titulo": "Supuesto de Sistemas · Delegación con dos sedes, teletrabajo e incidente de ransomware",
+   "contexto": "Una Delegación con 300 empleados trabaja en dos sedes, Madrid y Toledo, unidas a través de Internet.\n\nInfraestructura:\n• Dominio de Active Directory con controladores de dominio Windows Server 2022 en ambas sedes y puestos Windows 11. Cada sede es una unidad organizativa (UO) distinta.\n• 60 portátiles para teletrabajo.\n• Clúster Hyper-V de tres nodos en Madrid con almacenamiento compartido iSCSI.\n• Correo electrónico contratado como servicio en la nube (SaaS).\n• Telefonía IP en ambas sedes.\n• Los sistemas están en la categoría MEDIA del ENS.\n\nLa semana pasada un puesto de Toledo cifró varias carpetas compartidas tras abrir un adjunto malicioso. La Dirección le encarga revisar la arquitectura y la respuesta ante incidentes.\n\nUsted es técnico de sistemas de la Delegación.",
+   "preguntas": [
+    {
+     "id": "S4-3-1",
+     "b": "IV",
+     "t": 1,
+     "q": "Para aplicar una configuración común solo a los equipos de la sede de Toledo se usa:",
+     "o": [
+      "Un registro DNS de tipo SRV",
+      "Una directiva de grupo (GPO) vinculada a la UO de Toledo",
+      "Un script ejecutado a mano en cada equipo",
+      "Una GPO vinculada a la UO de Madrid"
+     ],
+     "c": 1,
+     "e": "Las GPO se vinculan a sitios, dominios o UO y se heredan por las UO inferiores."
+    },
+    {
+     "id": "S4-3-2",
+     "b": "IV",
+     "t": 1,
+     "q": "Para cifrar el disco completo de los portátiles con Windows 11 se usa:",
+     "o": [
+      "BitLocker con protector TPM (y, preferiblemente, PIN de arranque)",
+      "LUKS",
+      "EFS, que cifra todo el disco",
+      "FileVault"
+     ],
+     "c": 0,
+     "e": "EFS cifra ficheros individuales; FileVault es de macOS y LUKS, de Linux."
+    },
+    {
+     "id": "S4-3-3",
+     "b": "IV",
+     "t": 4,
+     "q": "El rol FSMO que actúa como fuente de hora de referencia del dominio de Active Directory es el:",
+     "o": [
+      "Maestro de RID",
+      "Emulador de PDC",
+      "Maestro de infraestructura",
+      "Maestro de esquema"
+     ],
+     "c": 1,
+     "e": "Los demás controladores y los equipos sincronizan la hora en jerarquía hasta el emulador de PDC, que debe tomarla de una fuente NTP fiable."
+    },
+    {
+     "id": "S4-3-4",
+     "b": "IV",
+     "t": 4,
+     "q": "El protocolo de autenticación principal en un dominio de Active Directory es:",
+     "o": [
+      "RADIUS",
+      "Kerberos",
+      "NTLM",
+      "OAuth 2.0"
+     ],
+     "c": 1,
+     "e": "NTLM se mantiene por compatibilidad y conviene restringirlo."
+    },
+    {
+     "id": "S4-3-5",
+     "b": "IV",
+     "t": 2,
+     "q": "Para que las máquinas virtuales puedan moverse entre los nodos del clúster Hyper-V, sus discos se ubican en:",
+     "o": [
+      "Un disco USB conectado a un nodo",
+      "Volúmenes compartidos de clúster (CSV) sobre el almacenamiento iSCSI",
+      "Los discos locales de cada nodo",
+      "Una carpeta del perfil del administrador"
+     ],
+     "c": 1,
+     "e": "Los CSV permiten que todos los nodos accedan a la vez al mismo volumen, lo que hace posible la migración en vivo."
+    },
+    {
+     "id": "S4-3-6",
+     "b": "IV",
+     "t": 2,
+     "q": "El puerto TCP que utiliza por defecto el protocolo iSCSI es el:",
+     "o": [
+      "21",
+      "445",
+      "2049",
+      "3260"
+     ],
+     "c": 3,
+     "e": "445 es SMB, 2049 NFS y 21 FTP."
+    },
+    {
+     "id": "S4-3-7",
+     "b": "IV",
+     "t": 2,
+     "q": "Para tener la certeza de que las copias de seguridad permiten recuperar los datos se debe:",
+     "o": [
+      "Hacer pruebas periódicas de restauración",
+      "Comprobar que el trabajo de copia termina sin errores",
+      "Aumentar la frecuencia de las copias",
+      "Guardar las copias en el mismo servidor"
+     ],
+     "c": 0,
+     "e": "Una copia que nunca se ha restaurado no garantiza la recuperación."
+    },
+    {
+     "id": "S4-3-8",
+     "b": "IV",
+     "t": 9,
+     "q": "Para unir de forma segura las redes de Madrid y Toledo a través de Internet se configura:",
+     "o": [
+      "Una VPN IPsec de sitio a sitio entre los cortafuegos de ambas sedes",
+      "Una VPN de acceso remoto en cada puesto",
+      "La publicación de los servicios internos en Internet",
+      "Un túnel GRE sin cifrar"
+     ],
+     "c": 0,
+     "e": "La VPN de sitio a sitio es transparente para los puestos; GRE por sí solo no cifra."
+    },
+    {
+     "id": "S4-3-9",
+     "b": "IV",
+     "t": 9,
+     "q": "Para que solo los portátiles gestionados, actualizados y con el antivirus activo accedan a la red corporativa se usa:",
+     "o": [
+      "Un control de acceso a la red (NAC) con comprobación de postura",
+      "Una lista de direcciones MAC sin otra comprobación",
+      "Un servidor de impresión",
+      "Una red Wi-Fi abierta"
+     ],
+     "c": 0,
+     "e": "El NAC evalúa el estado del equipo antes de permitir el acceso o lo envía a una red de remediación."
+    },
+    {
+     "id": "S4-3-10",
+     "b": "IV",
+     "t": 3,
+     "q": "En el correo contratado como SaaS, el organismo sigue siendo responsable de:",
+     "o": [
+      "El parcheado del hipervisor del proveedor",
+      "La climatización del CPD del proveedor",
+      "La gestión de identidades y accesos y la protección de sus datos",
+      "El mantenimiento del hardware del proveedor"
+     ],
+     "c": 2,
+     "e": "Es el modelo de responsabilidad compartida: el proveedor gestiona la infraestructura y la aplicación, y el cliente, sus usuarios, configuración y datos."
+    },
+    {
+     "id": "S4-3-11",
+     "b": "IV",
+     "t": 3,
+     "q": "Para que los servidores de destino rechacen el correo que suplanta el dominio y no supera SPF ni DKIM se publica:",
+     "o": [
+      "Una política DMARC con p=reject",
+      "Un registro MX con prioridad 0",
+      "Una política DMARC con p=none",
+      "Un registro SPF terminado en ~all"
+     ],
+     "c": 0,
+     "e": "p=none solo supervisa. ~all es un «fallo suave» que no obliga a rechazar."
+    },
+    {
+     "id": "S4-3-12",
+     "b": "IV",
+     "t": 5,
+     "q": "La primera medida ante el puesto infectado de Toledo es:",
+     "o": [
+      "Pagar el rescate para recuperar los datos",
+      "Aislarlo de la red para contener la propagación, conservando las evidencias",
+      "Apagarlo y formatearlo de inmediato",
+      "Reiniciarlo varias veces"
+     ],
+     "c": 1,
+     "e": "Primero se contiene. Formatear destruye evidencias y pagar no garantiza la recuperación."
+    },
+    {
+     "id": "S4-3-13",
+     "b": "IV",
+     "t": 5,
+     "q": "Según la guía NIST SP 800-61, tras la detección y el análisis de un incidente vienen las fases de:",
+     "o": [
+      "Diseño, construcción e implantación",
+      "Planificación y presupuesto",
+      "Auditoría y certificación",
+      "Contención, erradicación y recuperación"
+     ],
+     "c": 3,
+     "e": "Las fases son: preparación; detección y análisis; contención, erradicación y recuperación; y actividad posterior al incidente."
+    },
+    {
+     "id": "S4-3-14",
+     "b": "IV",
+     "t": 5,
+     "q": "La solución de Microsoft que asigna a cada equipo una contraseña distinta y rotada para la cuenta de administrador local es:",
+     "o": [
+      "WSUS",
+      "AppLocker",
+      "BitLocker",
+      "Windows LAPS"
+     ],
+     "c": 3,
+     "e": "Evita que una misma contraseña de administrador local permita moverse lateralmente por toda la red."
+    },
+    {
+     "id": "S4-3-15",
+     "b": "IV",
+     "t": 6,
+     "q": "El protocolo de señalización que utilizan habitualmente los teléfonos IP para establecer las llamadas es:",
+     "o": [
+      "H.264",
+      "RTP",
+      "SNMP",
+      "SIP"
+     ],
+     "c": 3,
+     "e": "RTP transporta la voz una vez establecida la llamada; H.264 es un códec de vídeo."
+    },
+    {
+     "id": "S4-3-16",
+     "b": "IV",
+     "t": 10,
+     "q": "Para alimentar los teléfonos IP a través del propio cable de red se necesitan switches con:",
+     "o": [
+      "LACP",
+      "Port mirroring",
+      "STP",
+      "PoE (IEEE 802.3af/at)"
+     ],
+     "c": 3,
+     "e": "PoE evita instalar un transformador para cada teléfono."
+    },
+    {
+     "id": "S4-3-17",
+     "b": "IV",
+     "t": 4,
+     "q": "Para que la calidad de las llamadas no empeore cuando la red está cargada se debe:",
+     "o": [
+      "Usar cables de categoría 3",
+      "Aumentar el tamaño de la caché DNS",
+      "Desactivar el DHCP",
+      "Marcar el tráfico de voz con DSCP EF y darle prioridad (QoS)"
+     ],
+     "c": 3,
+     "e": "EF (Expedited Forwarding) es el marcado habitual para la voz; también se suele separar en una VLAN de voz."
+    },
+    {
+     "id": "S4-3-18",
+     "b": "IV",
+     "t": 8,
+     "q": "Para que los usuarios accedan a la intranet con el nombre intranet.delegacion.local apuntando a otro nombre DNS existente se crea un registro:",
+     "o": [
+      "MX",
+      "PTR",
+      "CNAME",
+      "AAAA"
+     ],
+     "c": 2,
+     "e": "CNAME define un alias. PTR se usa en la resolución inversa y AAAA asocia un nombre a una dirección IPv6."
+    },
+    {
+     "id": "S4-3-19",
+     "b": "IV",
+     "t": 4,
+     "q": "Un puesto de Toledo tiene la dirección 169.254.23.10 y no navega. Lo más probable es que:",
+     "o": [
+      "Tenga una dirección pública asignada por el proveedor",
+      "No haya obtenido dirección del servidor DHCP y se haya autoconfigurado (APIPA)",
+      "Esté en la VLAN de servidores",
+      "Tenga un conflicto de nombre NetBIOS"
+     ],
+     "c": 1,
+     "e": "El rango 169.254.0.0/16 es de autoconfiguración de enlace local."
+    },
+    {
+     "id": "S4-3-20",
+     "b": "IV",
+     "t": 7,
+     "q": "El comando de Windows que muestra los saltos hasta un servidor de la sede de Madrid es:",
+     "o": [
+      "arp -a",
+      "tracert",
+      "netstat",
+      "nslookup"
+     ],
+     "c": 1,
+     "e": "nslookup consulta el DNS, netstat muestra las conexiones y arp -a la caché ARP."
+    },
+    {
+     "id": "S4-3-21",
+     "b": "IV",
+     "t": 1,
+     "q": "Para aplicar de inmediato en un equipo los cambios de las directivas de grupo se ejecuta:",
+     "o": [
+      "sfc /scannow",
+      "gpupdate /force",
+      "chkdsk /f",
+      "ipconfig /renew"
+     ],
+     "c": 1,
+     "e": "Por defecto las GPO se refrescan cada 90 minutos con un desfase aleatorio de hasta 30.",
+     "reserva": true
+    },
+    {
+     "id": "S4-3-22",
+     "b": "IV",
+     "t": 5,
+     "q": "La cuenta de administrador del dominio debe utilizarse:",
+     "o": [
+      "Como cuenta habitual del técnico para no cambiar de sesión",
+      "Solo desde los portátiles de teletrabajo",
+      "Compartida entre todos los técnicos para facilitar el soporte",
+      "Solo para tareas de administración del dominio, desde equipos dedicados, y nunca para navegar ni leer el correo"
+     ],
+     "c": 3,
+     "e": "Separar cuentas y usar estaciones de administración seguras limita el robo de credenciales privilegiadas.",
+     "reserva": true
+    },
+    {
+     "id": "S4-3-23",
+     "b": "IV",
+     "t": 2,
+     "q": "Para poder levantar en Toledo las máquinas virtuales críticas si se pierde el CPD de Madrid se puede usar:",
+     "o": [
+      "Una instantánea local de cada máquina virtual",
+      "Una exportación manual una vez al año",
+      "Réplica de Hyper-V hacia un servidor de la sede de Toledo",
+      "Un RAID 1 en cada nodo"
+     ],
+     "c": 2,
+     "e": "La réplica mantiene copias casi actualizadas en otro emplazamiento. Las instantáneas y el RAID no protegen frente a la pérdida del CPD.",
+     "reserva": true
+    },
+    {
+     "id": "S4-3-24",
+     "b": "IV",
+     "t": 4,
+     "q": "Los inicios de sesión fallidos en Windows (evento 4625) se consultan en el registro del Visor de eventos llamado:",
+     "o": [
+      "Aplicación",
+      "Seguridad",
+      "Instalación",
+      "Sistema"
+     ],
+     "c": 1,
+     "e": "El registro de Seguridad recoge los eventos de auditoría, como el 4624 (inicio de sesión correcto) y el 4625 (fallido).",
+     "reserva": true
+    },
+    {
+     "id": "S4-3-25",
+     "b": "IV",
+     "t": 9,
+     "q": "Para que los técnicos administren los servidores por escritorio remoto desde su casa se debe:",
+     "o": [
+      "Usar Telnet",
+      "Cambiar RDP al puerto 3390 y publicarlo",
+      "Abrir el puerto 3389 en el cortafuegos hacia todos los servidores",
+      "Acceder a través de la VPN con MFA o de una pasarela de escritorio remoto, sin exponer el puerto 3389 a Internet"
+     ],
+     "c": 3,
+     "e": "Cambiar el puerto no aporta seguridad real; RDP expuesto es una de las vías de entrada más habituales del ransomware.",
+     "reserva": true
     }
    ]
   }

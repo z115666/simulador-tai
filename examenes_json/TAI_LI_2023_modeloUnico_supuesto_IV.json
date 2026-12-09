@@ -1,7 +1,7 @@
 {
   "titulo": "TAI LI 2023 (OEP 2020-2022) · Supuesto II (Bloque IV · Sistemas)",
   "anio": "2023",
-  "contexto": "La Subdirección General de Informática del Organismo en el que recientemente Vd. ha tomado posesión y a través de su departamento de Sistemas, Comunicaciones y Seguridad, ha decidido acometer un cambio de diseño en la infraestructura de la red informática del departamento y Vd. debe colaborar en su implantación. Se parte de la situación inicial donde hay una única red con el siguiente direccionamiento IP 10.20.30.0/24 donde residen: • Los equipos informáticos de los usuarios • Las aplicaciones informáticas • Las Bases de Datos Oracle y MySql • La conexión a Internet del departamento Todo reside en la misma red según el modelo que llamaremos Modelo A: Después de varios estudios se concluye que se debe realizar una segmentación de la red actual en cuatro subredes: ● Primera Subred para los PCs de usuario ● Segunda Subred para las Bases de Datos ● Tercera Subred para las Aplicaciones ● Cuarta Subred para utilizarla como DMZ Se instalará una pareja de Firewalls o Cortafuegos formando un clúster donde se implementarán las reglas necesarias para las conectividades y encaminamientos entre Subredes. 2022 - TAI-L Página 11 de 14 El modelo al que llamaremos Modelo B pasa a ser el siguiente: Nota aclaratoria: los PCs de Usuario tienen sistema operativo Windows 10 y tanto los servidores para Aplicaciones, Base de Datos y DMZ tienen sistema operativo Linux RedHat RHEL7.4",
+  "contexto": "La Subdirección General de Informática del Organismo en el que recientemente Vd. ha tomado posesión y a través de su departamento de Sistemas, Comunicaciones y Seguridad, ha decidido acometer un cambio de diseño en la infraestructura de la red informática del departamento y Vd. debe colaborar en su implantación. Se parte de la situación inicial donde hay una única red con el siguiente direccionamiento IP 10.20.30.0/24 donde residen: • Los equipos informáticos de los usuarios • Las aplicaciones informáticas • Las Bases de Datos Oracle y MySql • La conexión a Internet del departamento Todo reside en la misma red según el modelo que llamaremos Modelo A: Después de varios estudios se concluye que se debe realizar una segmentación de la red actual en cuatro subredes: ● Primera Subred para los PCs de usuario ● Segunda Subred para las Bases de Datos ● Tercera Subred para las Aplicaciones ● Cuarta Subred para utilizarla como DMZ Se instalará una pareja de Firewalls o Cortafuegos formando un clúster donde se implementarán las reglas necesarias para las conectividades y encaminamientos entre Subredes. El modelo al que llamaremos Modelo B pasa a ser el siguiente: Nota aclaratoria: los PCs de Usuario tienen sistema operativo Windows 10 y tanto los servidores para Aplicaciones, Base de Datos y DMZ tienen sistema operativo Linux RedHat RHEL7.4",
   "preguntas": [
     {
       "q": "En los PCs de los usuarios hay que purgar la memoria caché de la resolución DNS. ¿Cuál de los siguientes comandos habría que lanzar desde la consola de PowerShell?",
@@ -87,7 +87,7 @@
         "10.20.30.0 y 10.20.30.255",
         "10.20.30.1 y 10.20.30.62",
         "10.20.30.0 y 10.20.30.63",
-        "10.20.30.64 y 10.20.30.127 2022 - TAI-L Página 12 de 14"
+        "10.20.30.64 y 10.20.30.127"
       ],
       "c": 2,
       "e": "Pregunta oficial #7 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
@@ -256,7 +256,7 @@
         "route show",
         "ip route ls",
         "route print",
-        "ip route print 2022 - TAI-L Página 13 de 14"
+        "ip route print"
       ],
       "c": 2,
       "e": "Pregunta oficial #20 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
@@ -325,7 +325,7 @@
         "10.20.30.191",
         "10.20.30.190",
         "10.20.30.193",
-        "10.20.30.192 2022 - TAI-L Página 14 de 14"
+        "10.20.30.192"
       ],
       "c": 1,
       "e": "Pregunta de reserva #5 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",

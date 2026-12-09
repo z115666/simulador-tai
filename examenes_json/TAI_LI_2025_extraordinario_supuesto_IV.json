@@ -61,7 +61,7 @@
         "netsh advfirewall enable currentprofile",
         "netsh advfirewall set state on currentprofile",
         "netsh advfirewall set currentprofile on",
-        "netsh advfirewall set currentprofile state on 2025 - TAI-L (EXTRAORDINARIO) Página 13 de 15"
+        "netsh advfirewall set currentprofile state on"
       ],
       "c": 3,
       "e": "Pregunta oficial #5 (TAI LI 2025 extraordinario · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.",
@@ -204,7 +204,7 @@
         "Por medio de un túnel cifrado se inicia desde la sonda hacia el sistema central.",
         "Por medio de un túnel cifrado se inicia desde el sistema central hacia la sonda.",
         "Por medio de un túnel cifrado siempre que la comunicación se efectúe por Internet.",
-        "Por medio de un túnel cifrado que discurre siempre a través del AC del organismo. 2025 - TAI-L (EXTRAORDINARIO) Página 14 de 15"
+        "Por medio de un túnel cifrado que discurre siempre a través del AC del organismo."
       ],
       "c": 0,
       "e": "Pregunta oficial #16 (TAI LI 2025 extraordinario · Supuesto II). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.",
@@ -325,7 +325,7 @@
         "A",
         "CNAME",
         "MX",
-        "TXT 2025 - TAI-L (EXTRAORDINARIO) Página 15 de 15"
+        "TXT"
       ],
       "c": 2,
       "e": "Pregunta de reserva #5 (TAI LI 2025 extraordinario · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.",

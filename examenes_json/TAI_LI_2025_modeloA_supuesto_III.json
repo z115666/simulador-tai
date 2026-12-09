@@ -22,7 +22,7 @@
         "SELECT * FROM ALUMNO, MATRICULA;",
         "SELECT * FROM ALUMNO INNER JOIN MATRICULA ON ALUMNO.id_alumno = MATRICULA.id_alumno;",
         "SELECT * FROM ALUMNO WHERE id_alumno IN MATRICULA;",
-        "SELECT * FROM MATRICULA WHERE ALUMNO.id_alumno = MATRICULA.id_alumno; 2025 - TAI-L (MODELO A) Página 8 de 14"
+        "SELECT * FROM MATRICULA WHERE ALUMNO.id_alumno = MATRICULA.id_alumno;"
       ],
       "c": 1,
       "e": "Pregunta oficial #2 (TAI LI 2025 modelo A · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
@@ -87,7 +87,7 @@
         "mvn spring-boot:launch",
         "mvn run spring-boot",
         "mvn spring-boot:run",
-        "mvn launch spring-boot 2025 - TAI-L (MODELO A) Página 9 de 14"
+        "mvn launch spring-boot"
       ],
       "c": 2,
       "e": "Pregunta oficial #7 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «mvn spring-boot:run».",
@@ -230,7 +230,7 @@
         "aria-expanded=\"true\"",
         "role=\"dropdown-status\"",
         "alt=\"menu-state\"",
-        "tabindex=\"1\" 2025 - TAI-L (MODELO A) Página 10 de 14"
+        "tabindex=\"1\""
       ],
       "c": 0,
       "e": "Pregunta oficial #18 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «aria-expanded=\"true\"».",
@@ -311,10 +311,10 @@
         "REGISTER USER EDUCA_USER IDENTIFIED BY password123;",
         "ADD USER EDUCA_USER PASSWORD password123;",
         "NEW USER EDUCA_USER IDENTIFIED password123;",
-        "CREATE USER EDUCA_USER IDENTIFIED BY password123; 2025 - TAI-L (MODELO A) Página 11 de 14"
+        "CREATE USER EDUCA_USER IDENTIFIED BY password123;"
       ],
       "c": 3,
-      "e": "Pregunta de reserva #5 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «CREATE USER EDUCA_USER IDENTIFIED BY password123; 2025 - TAI-L (MODELO A) Página 11 de 14».",
+      "e": "Pregunta de reserva #5 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «CREATE USER EDUCA_USER IDENTIFIED BY password123;».",
       "b": "III",
       "reserva": true,
       "t": 3

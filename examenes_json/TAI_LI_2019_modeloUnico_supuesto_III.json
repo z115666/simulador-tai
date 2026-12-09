@@ -22,7 +22,7 @@
         "<ul><li>Opositor<ul><li>Nota 1</li><li>Nota 2</li></ul></li></ul>",
         "<ul><li>Opositor</li></ul><ul><li>Nota 1</li><li>Nota 2</li></ul>",
         "<ul><li1>Opositor</li1><li2>Nota 1</li2><li2>Nota 2</li2></ul>",
-        "<ul><li>Opositor<li>Nota 1</li><li>Nota 2</li></li></ul> 2019 – TAI - LI Página 8 de 14"
+        "<ul><li>Opositor<li>Nota 1</li><li>Nota 2</li></li></ul>"
       ],
       "c": 0,
       "e": "Pregunta oficial #2 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
@@ -139,7 +139,7 @@
         "closed class Ejercicio",
         "final class Ejercicio",
         "private class Ejercicio",
-        "immutable class Ejercicio 2019 – TAI - LI Página 9 de 14"
+        "immutable class Ejercicio"
       ],
       "c": 1,
       "e": "Pregunta oficial #12 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «final class Ejercicio».",
@@ -256,7 +256,7 @@
         "var titulo = document.getElementById(\"titulo\").firstChild.nodeValue;",
         "var titulo = document.titulo.InnerHTML;",
         "var titulo = document.getElement(\"h1\").InnerText;",
-        "var titulo = document.children[0].getValue(); 2019 – TAI - LI Página 10 de 14"
+        "var titulo = document.children[0].getValue();"
       ],
       "c": 0,
       "e": "Pregunta de reserva #1 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
@@ -312,7 +312,7 @@
         "Denial of Service.",
         "Phishing",
         "Malware attack.",
-        "SQL Injection. 2019 – TAI - LI Página 11 de 14"
+        "SQL Injection."
       ],
       "c": 3,
       "e": "Pregunta de reserva #5 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",

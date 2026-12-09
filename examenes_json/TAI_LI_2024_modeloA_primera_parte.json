@@ -125,7 +125,7 @@
         "Conocer el estado de la tramitación.",
         "Desistir de acciones.",
         "Presentar declaraciones responsables o comunicaciones.",
-        "Formular solicitudes. 2024 - TAI-L – MODELO A Página 1 de 14"
+        "Formular solicitudes."
       ],
       "c": 0,
       "e": "Pregunta oficial #10 (TAI LI 2024 modelo A). Clave: Ley 39/2015: obligados art. 14.2; sábados inhábiles (art. 30); registro 24×7 (art. 31); notificación rechazada a los 10 días naturales (art. 43.2).",
@@ -256,7 +256,7 @@
         "EBOCA",
         "BECADAS",
         "ACCEDA",
-        "CEGADA 2024 - TAI-L – MODELO A Página 2 de 14"
+        "CEGADA"
       ],
       "c": 2,
       "e": "Pregunta oficial #20 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «ACCEDA» (repasar Tema II.1 en el Manual).",
@@ -412,7 +412,7 @@
         "Asociación.",
         "Generalización.",
         "PERT.",
-        "Regresión. 2024 - TAI-L – MODELO A Página 3 de 14"
+        "Regresión."
       ],
       "c": 0,
       "e": "Pregunta oficial #33 (TAI LI 2024 modelo A). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
@@ -555,7 +555,7 @@
         "Razor es la sintaxis de plantillas utilizada en ASP.NET Core para crear vistas dinámicas en aplicaciones web.",
         "Es uno de los lenguajes de programación que se utilizan con ASP.NET Core.",
         "Razor se ejecuta directamente en el navegador del cliente.",
-        "Razor utiliza el @símbolo para realizar la transición de C# a HTML. 2024 - TAI-L – MODELO A Página 4 de 14"
+        "Razor utiliza el @símbolo para realizar la transición de C# a HTML."
       ],
       "c": 0,
       "e": "Pregunta oficial #44 (TAI LI 2024 modelo A). Clave: Plataformas: Jakarta EE (JVM, JPA, JAX-RS, WAR/EAR) y .NET (CLR, C#, ASP.NET Core, Entity Framework).",
@@ -698,7 +698,7 @@
         "Examina todos los archivos de sistema protegidos y reemplaza los archivos dañados con una copia en caché.",
         "Rrepara el entorno de arranque ubicado en la partición del sistema.",
         "Muestra o establece la directiva de red de área de almacenamiento (sanSAN) para el sistema operativo.",
-        "Analizar uno o varios servidores con una directiva generada por SCW. 2024 - TAI-L – MODELO A Página 5 de 14"
+        "Analizar uno o varios servidores con una directiva generada por SCW."
       ],
       "c": 0,
       "e": "Pregunta oficial #56 (TAI LI 2024 modelo A). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.",
@@ -880,7 +880,7 @@
         "LoRaWAN.",
         "Bluetooth LE.",
         "SigFox.",
-        "NB-IoT. 2024 - TAI-L – MODELO A Página 6 de 14"
+        "NB-IoT."
       ],
       "c": 1,
       "e": "Pregunta oficial #71 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Bluetooth LE.» (repasar Tema IV.6 en el Manual).",

@@ -126,10 +126,10 @@
         "net local administradores",
         "net localgroup admin",
         "net local admin",
-        "net localgroup administradores 2019 – TAI - LI Página 12 de 14"
+        "net localgroup administradores"
       ],
       "c": 3,
-      "e": "Pregunta oficial #10 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «net localgroup administradores 2019 – TAI - LI Página 12 de 14».",
+      "e": "Pregunta oficial #10 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «net localgroup administradores».",
       "b": "IV",
       "t": 1
     },
@@ -283,7 +283,7 @@
         "nc -v - ip 10.0.4.22 -port 422",
         "nc -v 10.0.4.22 422",
         "nc -v 422 10.0.4.22",
-        "nc -v 10.0.4.22:422 2019 – TAI - LI Página 13 de 14"
+        "nc -v 10.0.4.22:422"
       ],
       "c": 1,
       "e": "Pregunta de reserva #2 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «nc -v 10.0.4.22 422».",
@@ -325,7 +325,7 @@
         "21",
         "63",
         "69",
-        "22 2019 – TAI - LI Página 14 de 14"
+        "22"
       ],
       "c": 3,
       "e": "Pregunta de reserva #5 (TAI LI 2019 · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.",

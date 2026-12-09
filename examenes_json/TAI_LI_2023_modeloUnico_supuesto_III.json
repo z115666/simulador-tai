@@ -22,7 +22,7 @@
         "Se usará el modificador \"public\".",
         "Se usará el modificador \"protected\".",
         "No se usará ningún modificador.",
-        "Se usará el modificador \"private\". 2022 - TAI-L Página 8 de 14"
+        "Se usará el modificador \"private\"."
       ],
       "c": 0,
       "e": "Pregunta oficial #2 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «Se usará el modificador \"public\".».",
@@ -217,7 +217,7 @@
         "WCAG 2.1",
         "WAI-ARIA",
         "Material Design",
-        "Inclusive Design 2022 - TAI-L Página 9 de 14"
+        "Inclusive Design"
       ],
       "c": 2,
       "e": "Pregunta oficial #18 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial verificada «Material Design» (repasar Tema III.8 en el Manual).",
@@ -298,7 +298,7 @@
         "JSON.parse()",
         "JSON.stringify()",
         "let obj = JSON",
-        "let obj = New JSON 2022 - TAI-L Página 10 de 14"
+        "let obj = New JSON"
       ],
       "c": 0,
       "e": "Pregunta de reserva #5 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",

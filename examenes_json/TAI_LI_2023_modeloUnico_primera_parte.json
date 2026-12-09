@@ -138,7 +138,7 @@
         "Dos años cuando el solicitante no haya cumplido los cinco años de edad.",
         "Cuatro años, cuando el titular haya cumplido los cinco años de edad y no haya alcanzado los treinta al momento de la expedición o renovación.",
         "Nueve años, cuando el titular haya cumplido los treinta y no haya alcanzado los setenta.",
-        "Permanente cuando el titular haya cumplido los sesenta años. 2022 - TAI-L Página 1 de 14"
+        "Permanente cuando el titular haya cumplido los sesenta años."
       ],
       "c": 0,
       "e": "Pregunta oficial #11 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Dos años cuando el solicitante no haya cumplido los cinco años de edad.».",
@@ -294,7 +294,7 @@
         "Pod, State, Volume, Namespace.",
         "Pod, Service, Volume, Namespace.",
         "Job, Service, Volume, Namespace.",
-        "Job, Pod, Volume, Deployment. 2022 - TAI-L Página 2 de 14"
+        "Job, Pod, Volume, Deployment."
       ],
       "c": 1,
       "e": "Pregunta oficial #23 (TAI LI 2023 (OEP 2020-2022)). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
@@ -450,7 +450,7 @@
         "Es un conjunto de tecnologías destinadas a la copia y distribución de datos y objetos de base de datos desde una base de datos a otra, para luego sincronizar ambas bases de datos y mantener su coherencia.",
         "Es una característica de SQL Server que proporciona la capacidad de ejecutar scripts de Python y R con datos relacionales.",
         "Es un producto de calidad de datos basado en conocimiento.",
-        "Es el servicio principal para almacenar, procesar y proteger los datos. 2022 - TAI-L Página 3 de 14"
+        "Es el servicio principal para almacenar, procesar y proteger los datos."
       ],
       "c": 1,
       "e": "Pregunta oficial #35 (TAI LI 2023 (OEP 2020-2022)). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
@@ -593,7 +593,7 @@
         ".NET es un marco multiplataforma gratuito de Google para compilar aplicaciones y servicios en la nube.",
         ".NET es un proyecto de código abierto.",
         ".NET sirve exclusivamente para desarrollar aplicaciones móviles.",
-        ".NET admite un amplio rango de lenguajes de programación, a excepción de C# 2022 - TAI-L Página 4 de 14"
+        ".NET admite un amplio rango de lenguajes de programación, a excepción de C#"
       ],
       "c": 1,
       "e": "Pregunta oficial #48 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «.NET es un proyecto de código abierto.» (repasar Tema III.2 en el Manual).",
@@ -749,7 +749,7 @@
         "Controla todas las funciones importantes del hardware.",
         "Se encarga del procesamiento paralelo de tareas (multitasking).",
         "Es el núcleo del procesador.",
-        "Recibe peticiones de servicio de los procesos y los comunica con el hardware. 2022 - TAI-L Página 5 de 14"
+        "Recibe peticiones de servicio de los procesos y los comunica con el hardware."
       ],
       "c": 2,
       "e": "Pregunta oficial #61 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Es el núcleo del procesador.» (repasar Tema II.3 en el Manual).",
@@ -931,7 +931,7 @@
         "ICANN",
         "ITU",
         "IEEE",
-        "TIA 2022 - TAI-L Página 6 de 14"
+        "TIA"
       ],
       "c": 1,
       "e": "Pregunta oficial #75 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «ITU».",
@@ -1052,10 +1052,10 @@
         "PIN, PBC, USB",
         "PIN, NFC, USB",
         "PIN, USB",
-        "PIN, PBC, NFC, USB 2022 - TAI-L Página 7 de 14"
+        "PIN, PBC, NFC, USB"
       ],
       "c": 3,
-      "e": "Pregunta de reserva #5 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «PIN, PBC, NFC, USB 2022 - TAI-L Página 7 de 14».",
+      "e": "Pregunta de reserva #5 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «PIN, PBC, NFC, USB».",
       "reserva": true,
       "b": "IV",
       "t": 6

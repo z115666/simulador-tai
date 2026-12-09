@@ -138,7 +138,7 @@
         "Facilitar la conciliación de la vida familiar y laboral, sin menoscabo de la formación profesional y acción social.",
         "Fomentar la participación en igualdad, tanto en el acceso al empleo público como a lo largo de la carrera profesional.",
         "Establecer medidas cautelares de protección frente al acoso sexual.",
-        "Establecer medidas efectivas para eliminar cualquier discriminación retributiva, directa o indirecta, por razón de sexo. 2019 – TAI - LI Página 1 de 14"
+        "Establecer medidas efectivas para eliminar cualquier discriminación retributiva, directa o indirecta, por razón de sexo."
       ],
       "c": 3,
       "e": "Pregunta oficial #11 (TAI LI 2019). Clave: LO 3/2007: composición equilibrada 60/40 (DA 1.ª); planes obligatorios ≥50 trabajadores; fomento voluntario en PYMES (art. 49).",
@@ -268,7 +268,7 @@
         "Marco organizativo, Marco operacional y Medidas de protección.",
         "Marco organizativo, Marco semántico y Marco de seguridad.",
         "Evaluación organizativa, Evaluación semántica y Evaluación temporal.",
-        "Marco organizativo, Marco operacional y Medidas técnicas. 2019 – TAI - LI Página 2 de 14"
+        "Marco organizativo, Marco operacional y Medidas técnicas."
       ],
       "c": 3,
       "e": "Pregunta oficial #21 (TAI LI 2019). Clave: ENI (RD 4/2010): dimensiones organizativa, semántica y técnica + Normas Técnicas de Interoperabilidad (NTI).",
@@ -437,7 +437,7 @@
         "Regla de la no subversión. Si el sistema ofrece una interfaz de acceso a bajo nivel, dicho acceso no se podrá usar para subvertir el sistema (por ejemplo para sortear restricciones de integridad o seguridad).",
         "Tratamiento sistemático de valores nulos. El sistema debe permitir que haya campos nulos. Se debe disponer de una representación de valores desconocidos y no aplicables diferente de los valores normales.",
         "Dependencia de la distribución. Que la base de datos se almacene o gestione de forma distribuida en varios servidores afecta al uso de la misma y a la programación de las aplicaciones de usuario.",
-        "Catálogo dinámico en línea basado en el modelo relacional. El sistema debe soportar un catálogo en línea, el catálogo relacional, que da acceso a la estructura de la base de datos y que debe ser accesible a los usuarios autorizados. 2019 – TAI - LI Página 3 de 14"
+        "Catálogo dinámico en línea basado en el modelo relacional. El sistema debe soportar un catálogo en línea, el catálogo relacional, que da acceso a la estructura de la base de datos y que debe ser accesible a los usuarios autorizados."
       ],
       "c": 2,
       "e": "Pregunta oficial #34 (TAI LI 2019). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).",
@@ -580,7 +580,7 @@
         "Una clase se representa mediante un rectángulo con tres secciones, la superior contiene el identificador o nombre de la clase, la central contiene los atributos, y la inferior, las operaciones o métodos que tienen asociados.",
         "Las asociaciones son los elementos que representan las relaciones que existen entre los elementos estructurales que se utilizan en los modelos.",
         "Un tipo de asociación entre elementos estructurales es la dispersión.",
-        "La agregación es un tipo de asociación entre elementos estructurales que representa una clase que es parte de otra. 2019 – TAI - LI Página 4 de 14"
+        "La agregación es un tipo de asociación entre elementos estructurales que representa una clase que es parte de otra."
       ],
       "c": 2,
       "e": "Pregunta oficial #45 (TAI LI 2019). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).",
@@ -749,7 +749,7 @@
         "ntpq",
         "ntport",
         "nmap",
-        "traceroute 2019 – TAI - LI Página 5 de 14"
+        "traceroute"
       ],
       "c": 2,
       "e": "Pregunta oficial #58 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «nmap».",
@@ -918,7 +918,7 @@
         "802.11ax",
         "802.11ac",
         "802.11ac wave 2",
-        "802.11az 2019 – TAI - LI Página 6 de 14"
+        "802.11az"
       ],
       "c": 0,
       "e": "Pregunta oficial #71 (TAI LI 2019). Clave: Medios/Wi-Fi: Cat 6A 10G a 100 m; monomodo mayor alcance (núcleo fino); Wi-Fi 6=802.11ax, Wi-Fi 7=802.11be, WPA3 (SAE), CSMA/CA.",
@@ -1104,7 +1104,7 @@
         "Es imperativo y dinámico.",
         "Proporciona funciones de segunda clase.",
         "Es débilmente tipado.",
-        "Está basado en prototipos. 2019 – TAI - LI Página 7 de 14"
+        "Está basado en prototipos."
       ],
       "c": 1,
       "e": "Pregunta de reserva #5 (TAI LI 2019). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",

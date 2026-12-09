@@ -138,7 +138,7 @@
         "30 por ciento.",
         "33 por ciento.",
         "35 por ciento.",
-        "38 por ciento. 2025 - TAI-L (MODELO A) Página 1 de 14"
+        "38 por ciento."
       ],
       "c": 1,
       "e": "Pregunta oficial #11 (TAI LI 2025 modelo A). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).",
@@ -255,7 +255,7 @@
         "Consulta de datos de identidad.",
         "Consulta de situación actual de prestaciones por desempleo.",
         "Consulta de datos de patrimonio.",
-        "Consulta de títulos no universitarios por documentación. 2025 - TAI-L (MODELO A) Página 2 de 14"
+        "Consulta de títulos no universitarios por documentación."
       ],
       "c": 2,
       "e": "Pregunta oficial #21 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Consulta de datos de patrimonio.».",
@@ -450,7 +450,7 @@
         "Sistemáticos y documentales.",
         "Clave-valor y sistemáticos.",
         "Documentales y clave-valor.",
-        "Grafos y metodológicas. 2025 - TAI-L (MODELO A) Página 3 de 14"
+        "Grafos y metodológicas."
       ],
       "c": 2,
       "e": "Pregunta oficial #36 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Documentales y clave-valor.».",
@@ -645,7 +645,7 @@
         "GET",
         "POST",
         "PUT",
-        "CONNECT 2025 - TAI-L (MODELO A) Página 4 de 14"
+        "CONNECT"
       ],
       "c": 2,
       "e": "Pregunta oficial #51 (TAI LI 2025 modelo A). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.",
@@ -775,7 +775,7 @@
         "Ejecutarse como una aplicación sobre un sistema operativo anfitrión.",
         "Ejecutarse directamente sobre el hardware físico sin necesidad de un sistema operativo anfitrión.",
         "Requerir almacenamiento compartido para funcionar correctamente.",
-        "Limitar la ejecución a una única máquina virtual por host. 2025 - TAI-L (MODELO A) Página 5 de 14"
+        "Limitar la ejecución a una única máquina virtual por host."
       ],
       "c": 1,
       "e": "Pregunta oficial #62 (TAI LI 2025 modelo A). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.",
@@ -957,7 +957,7 @@
         "Códigos 2xx",
         "Códigos 3xx",
         "Códigos 4xx",
-        "Códigos 5xx 2025 - TAI-L (MODELO A) Página 6 de 14"
+        "Códigos 5xx"
       ],
       "c": 2,
       "e": "Pregunta oficial #76 (TAI LI 2025 modelo A). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.",
@@ -1078,10 +1078,10 @@
         "3 canales.",
         "22 canales.",
         "37 canales.",
-        "40 canales. 2025 - TAI-L (MODELO A) Página 7 de 14"
+        "40 canales."
       ],
       "c": 3,
-      "e": "Pregunta de reserva #5 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «40 canales. 2025 - TAI-L (MODELO A) Página 7 de 14» (repasar Tema IV.6 en el Manual).",
+      "e": "Pregunta de reserva #5 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «40 canales.» (repasar Tema IV.6 en el Manual).",
       "b": "IV",
       "t": 6,
       "reserva": true

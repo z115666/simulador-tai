@@ -125,7 +125,7 @@
         "Discriminación directa.",
         "Discriminación indirecta.",
         "Discriminación por razón de sexo.",
-        "Discriminación por actuación administrativa. 2025 - TAI-L (EXTRAORDINARIO) Página 1 de 15"
+        "Discriminación por actuación administrativa."
       ],
       "c": 2,
       "e": "Pregunta oficial #10 (TAI LI 2025 extraordinario). Clave: LO 3/2007: composición equilibrada 60/40 (DA 1.ª); planes obligatorios ≥50 trabajadores; fomento voluntario en PYMES (art. 49).",
@@ -243,7 +243,7 @@
         "Librerías SCSPv3.",
         "Cliente Ligero SCSPv3.",
         "SCSP – SOAP.",
-        "SCSP – WS. 2025 - TAI-L (EXTRAORDINARIO) Página 2 de 15"
+        "SCSP – WS."
       ],
       "c": 2,
       "e": "Pregunta oficial #19 (TAI LI 2025 extraordinario). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
@@ -399,7 +399,7 @@
         "HAL de Supervisor.",
         "HAL de Comunicación.",
         "HAL de Hostapd.",
-        "HAL de Wi-Fi. 2025 - TAI-L (EXTRAORDINARIO) Página 3 de 15"
+        "HAL de Wi-Fi."
       ],
       "c": 2,
       "e": "Pregunta oficial #31 (TAI LI 2025 extraordinario). Clave: SO: Round Robin usa quantum; deadlock exige 4 condiciones de Coffman; Linux permisos r=4, w=2, x=1; Android usa kernel Linux.",
@@ -542,7 +542,7 @@
         "Indica que el elemento tiene una visibilidad de tipo private.",
         "Indica que el elemento tiene una visibilidad de tipo public.",
         "Indica que el elemento tiene que ser revisado.",
-        "Indica que el elemento almacena únicamente valores numéricos negativos. 2025 - TAI-L (EXTRAORDINARIO) Página 4 de 15"
+        "Indica que el elemento almacena únicamente valores numéricos negativos."
       ],
       "c": 0,
       "e": "Pregunta oficial #42 (TAI LI 2025 extraordinario). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).",
@@ -685,7 +685,7 @@
         "Uso de contraseñas complejas por parte de los usuarios.",
         "Validación y saneamiento de las entradas de usuario al sistema.",
         "Instalación de un antivirus en el servidor.",
-        "Minimizar el número de ventanas abiertas durante el desarrollo. 2025 - TAI-L (EXTRAORDINARIO) Página 5 de 15"
+        "Minimizar el número de ventanas abiertas durante el desarrollo."
       ],
       "c": 1,
       "e": "Pregunta oficial #53 (TAI LI 2025 extraordinario). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.",
@@ -828,7 +828,7 @@
         "Un emulador para ejecutar aplicaciones sobre arquitecturas de procesador diferentes.",
         "Una plataforma de orquestación de contenedores de código abierto.",
         "Un simulador de carga de bases de datos no relacionales.",
-        "Un sistema de virtualización de contenedores a nivel de sistema operativo. 2025 - TAI-L (EXTRAORDINARIO) Página 6 de 15"
+        "Un sistema de virtualización de contenedores a nivel de sistema operativo."
       ],
       "c": 1,
       "e": "Pregunta oficial #64 (TAI LI 2025 extraordinario). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
@@ -984,7 +984,7 @@
         "Obliga a que la cookie sólo se envíe si la conexión está cifrada mediante TLS.",
         "Impide que los scripts del lado del cliente accedan a la cookie, mitigando ataques XSS.",
         "Define que la cookie es válida para el dominio de segundo nivel y todos sus subdominios.",
-        "Establece que la cookie debe eliminarse automáticamente al cerrar el navegador. 2025 - TAI-L (EXTRAORDINARIO) Página 7 de 15"
+        "Establece que la cookie debe eliminarse automáticamente al cerrar el navegador."
       ],
       "c": 1,
       "e": "Pregunta oficial #76 (TAI LI 2025 extraordinario). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.",
@@ -1105,7 +1105,7 @@
         "Diagrama de clases.",
         "Diagrama de secuencia.",
         "Diagrama de despliegue.",
-        "Diagrama de componentes. 2025 - TAI-L (EXTRAORDINARIO) Página 8 de 15"
+        "Diagrama de componentes."
       ],
       "c": 1,
       "e": "Pregunta de reserva #5 (TAI LI 2025 extraordinario). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).",

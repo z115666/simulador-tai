@@ -1,0 +1,469 @@
+{
+  "titulo": "TAI LI 2018 (OEP 2018) · Supuesto Bloque IV (Sistemas)",
+  "anio": "2018",
+  "n": 30,
+  "minutos": 70,
+  "contexto": "La Dirección General en la que usted presta servicios tiene adscritas cuatro Direcciones Territoriales, de las cuales, dispone de un CPD en el que año tras año se han ido realizando tareas de modernización, de cara a dar un servicio mejor al ciudadano.\n\nSe le pide que defina y ejecute una serie de tareas que deberá acometer para seguir mejorando el CPD de la Dirección Territorial mencionada anteriormente.\n\nEn lo que respecta a la red de servidores, está completamente virtualizada.\n\nSe ha asignado la red 172.30.23.0/20 (con el nombre interno \"RED001\") para las máquinas virtuales que forman parte del sistema de virtualización. Lamentablemente, no existe documentación alguna acerca de la configuración de red, por lo que se deberá recabar toda la información posible tanto de los sistemas como del conocimiento teórico en redes del que dispone.\n\nLos servidores virtuales Linux, \"server\", \"s1\", \"s2\", a los que hace referencia el supuesto, cuentan con una distribución Debian GNU/Linux, versión 10, y kernel Linux: \"4.19.0-5-amd64\".\n\nSu Dirección General le pide configurar y administrar los mismos usando para ello Salt (Saltstack), APT y Docker.\n\nLos funcionarios de la Dirección Territorial, para el trabajo que realizan fuera de las oficinas, disponen de un portátil con Windows 10 Home, versión 1803 y un portátil con sistema macOS Mojave, versión 10.14.6.\n\nSalvo que el enunciado de la propia pregunta diga lo contrario, se debe suponer que las preguntas referidas a entorno Linux serán referente a uno de los servidores Debian GNU/Linux del CPD descrito, que además dispone de los permisos adecuados, tanto a nivel de sistema operativo como de conexión de red. En el caso de los portátiles con Windows y macOS, también se debe suponer que dispone de los permisos correspondientes.",
+  "preguntas": [
+    {
+      "q": "En lo que respecta a la red \"RED001\", 172.30.23.0/20, ¿a qué clase de red pertenece?",
+      "o": [
+        "Clase A",
+        "Clase B",
+        "Clase C",
+        "Clase D"
+      ],
+      "c": 1,
+      "e": "Por su primer octeto (172, entre 128 y 191) es una dirección de clase B, aunque la máscara /20 sea de direccionamiento sin clases (CIDR).",
+      "b": "IV",
+      "t": 7
+    },
+    {
+      "q": "Le piden saber cuántos host están disponibles para su uso en la red \"RED001\", 172.30.23.0/20",
+      "o": [
+        "1022",
+        "2048",
+        "2046",
+        "4094"
+      ],
+      "c": 3,
+      "e": "Con /20 quedan 12 bits de host: 2¹² − 2 = 4094 direcciones utilizables.",
+      "b": "IV",
+      "t": 7
+    },
+    {
+      "q": "¿Cuál es la dirección de broadcast de la red \"RED001\", 172.30.23.0/20?",
+      "o": [
+        "172.30.31.255",
+        "172.30.255.255",
+        "172.30.23.255",
+        "172.30.14.255"
+      ],
+      "c": 0,
+      "e": "Con /20 el tercer octeto avanza de 16 en 16: 172.30.23.0 pertenece a la red 172.30.16.0, cuya difusión es 172.30.31.255.",
+      "b": "IV",
+      "t": 7
+    },
+    {
+      "q": "Le han pedido como técnico realizar un cableado Ethernet en los nuevos despachos. Debe ser de una velocidad de hasta 10 Gbps, a una distancia máxima de 100 metros y frecuencia de hasta 500 MHz. Según el estándar ANSI/EIA/TIA-568-C, ¿qué categoría de cable UTP recomendaría?",
+      "o": [
+        "Cat 5",
+        "Cat 5e",
+        "Cat 6",
+        "Cat 6a"
+      ],
+      "c": 3,
+      "e": "La categoría 6A llega a 500 MHz y 10GBASE-T a 100 m; la categoría 6 (250 MHz) solo alcanza 10 Gbit/s en tramos más cortos.",
+      "b": "IV",
+      "t": 10
+    },
+    {
+      "q": "Debe comprobar si se está ejecutando \"systemd\", para ello decide obtener su ID de proceso en ejecución. Desde la línea de comandos en el servidor Debian GNU/Linux, ¿qué comando usaría?",
+      "o": [
+        "pidof systemd",
+        "pid systemd",
+        "getpid systemd",
+        "apt --get-pid systemd"
+      ],
+      "c": 0,
+      "e": "pidof devuelve el PID de los procesos con ese nombre. getpid() es una llamada al sistema, no un comando.",
+      "b": "IV",
+      "t": 1
+    },
+    {
+      "q": "Le piden el nombre de la máquina Linux a la que está conectado, ¿cuál sería el comando para obtenerlo?",
+      "o": [
+        "servername",
+        "hostname",
+        "sysname",
+        "giveservername"
+      ],
+      "c": 1,
+      "e": "hostname (o hostnamectl, o uname -n) muestra el nombre del equipo.",
+      "b": "IV",
+      "t": 1
+    },
+    {
+      "q": "Le piden obtener de forma remota la información de los usuarios conectados a la máquina llamada s1, siendo \"u\" un usuario válido en el sistema y con permisos de acceso remoto. ¿Cómo lo haría?",
+      "o": [
+        "ssh u@s1 'who'",
+        "ssh u:s1 'who'",
+        "ssh s1 --login u 'who'",
+        "ssh --user=u --command='who' s1"
+      ],
+      "c": 0,
+      "e": "ssh usuario@equipo orden ejecuta la orden en el equipo remoto. También valdría ssh -l u s1 who.",
+      "b": "IV",
+      "t": 9
+    },
+    {
+      "q": "Necesita conocer la ip del servidor en el que está conectado, pero descubre que el comando ifconfig ya no viene instalado por defecto y en su lugar debe usar otra opción. ¿Qué debe ejecutar para obtener la ip del servidor?",
+      "o": [
+        "if",
+        "systemctl interfaces",
+        "interfaces",
+        "ip address"
+      ],
+      "c": 3,
+      "e": "ip address (ip a) del paquete iproute2 sustituye a ifconfig, del obsoleto net-tools.",
+      "b": "IV",
+      "t": 4
+    },
+    {
+      "q": "Si quisiera usar en Debian el comando ifconfig, debería instalar el paquete net-tools, actualmente no instalado. Con los permisos adecuados, ¿cómo lo haría?",
+      "o": [
+        "apt-get update net-tools",
+        "apt install net-tools",
+        "apt-cache install net-tools",
+        "dpkg -install net-tools"
+      ],
+      "c": 1,
+      "e": "apt install (o apt-get install) instala el paquete y sus dependencias. apt-get update solo actualiza la lista de paquetes.",
+      "b": "IV",
+      "t": 1
+    },
+    {
+      "q": "En Linux, indique como buscar los paquetes disponibles de salt:",
+      "o": [
+        "apt-cache search salt",
+        "apt find salt",
+        "dpkg-give salt",
+        "apt-mark find salt"
+      ],
+      "c": 0,
+      "e": "apt-cache search (o apt search) busca en la lista de paquetes disponibles.",
+      "b": "IV",
+      "t": 1
+    },
+    {
+      "q": "En el servidor que hace de rol de master de Salt está la instalación de los paquetes, salt-master, salt-ssh y salt-doc y en los servidores que hacen los roles de minion está instalado el paquete salt-minion. Desde el servidor con rol master, y mediante el uso de comandos de Salt, ¿cómo podría copiar un archivo que está en la ruta actual llamado \"fichero.txt\", a la carpeta \"/tmp\" de todos los minions del sistema?",
+      "o": [
+        "salt-cp '*' fichero.txt /tmp",
+        "salt-copy fichero.txt tmp",
+        "salt --disk.copy fichero.txt all:/tmp",
+        "salt --all disk.copy fichero.txt /tmp"
+      ],
+      "c": 0,
+      "e": "salt-cp copia ficheros del master a los minions seleccionados; '*' selecciona todos los minions.",
+      "b": "IV",
+      "t": 1
+    },
+    {
+      "q": "Mediante el uso de comandos de Salt, ¿cómo podría obtener el uso de disco de todos los minions del sistema?",
+      "o": [
+        "salt '*' disk.usage",
+        "salt --all disk.usage",
+        "salt --disk.usage all",
+        "salt-query '*' disk.info"
+      ],
+      "c": 0,
+      "e": "La sintaxis es salt '<destino>' <módulo>.<función>; disk.usage devuelve el uso de los sistemas de ficheros.",
+      "b": "IV",
+      "t": 1
+    },
+    {
+      "q": "Ha detectado que uno de los servidores no tiene instalado salt-minion, desde el propio servidor debe comprobar de forma manual cuál es la versión del paquete nginx instalado. ¿Cuál sería la orden a ejecutar para obtener dicha versión?",
+      "o": [
+        "dpkg --show nginx",
+        "apt-cache show nginx | grep Version",
+        "dpkg --get-selections | grep nginx",
+        "apt show nginx -v"
+      ],
+      "c": 1,
+      "e": "Según la plantilla oficial, apt-cache show muestra la ficha del paquete, incluida la línea Version. Fuera del examen, conviene saber que dpkg -s nginx o apt-cache policy nginx distinguen mejor la versión instalada.",
+      "b": "IV",
+      "t": 1
+    },
+    {
+      "q": "En la instalación de Docker se ha creado un grupo llamado \"docker\", con usuarios que necesiten ejecutar comandos de Docker. Siendo \"udocker\" un usuario ya creado, ¿cómo añadiría este usuario a dicho grupo?",
+      "o": [
+        "usermod -a -G docker udocker",
+        "useradd -G docker udocker",
+        "Editando el fichero /var/group y añadiendo \":udocker\" al final de la línea donde está el grupo \"docker\".",
+        "Editando el fichero /etc/passwd y añadiendo \":udocker\" al final de la línea donde está el grupo \"docker\"."
+      ],
+      "c": 0,
+      "e": "usermod -aG añade el grupo sin quitar los demás. useradd crea usuarios nuevos y los grupos están en /etc/group, no en /var/group ni en /etc/passwd.",
+      "b": "IV",
+      "t": 1
+    },
+    {
+      "q": "Le piden chequear el funcionamiento de Docker, para ello debe listar todos los contenedores en ejecución. ¿Qué debe ejecutar?",
+      "o": [
+        "docker --list",
+        "docker list",
+        "docker containers ls",
+        "docker ps"
+      ],
+      "c": 3,
+      "e": "docker ps (o docker container ls) lista los contenedores en ejecución; con -a, también los detenidos.",
+      "b": "IV",
+      "t": 3
+    },
+    {
+      "q": "Dado el identificador de contenedor \"4d78338ee766\" y que está en ejecución, ¿qué orden de Docker necesita ejecutar para detenerlo?",
+      "o": [
+        "docker stop 4d78338ee766",
+        "docker shutdown 4d78338ee766",
+        "docker rm 4d78338ee766",
+        "docker undeploy 4d78338ee766"
+      ],
+      "c": 0,
+      "e": "docker stop detiene el contenedor; docker rm lo elimina (y exige que esté parado salvo que se use -f).",
+      "b": "IV",
+      "t": 3
+    },
+    {
+      "q": "Desde Docker se le pide buscar una imagen de Jenkins contenida en \"Docker Hub\". ¿Qué comando usaría?",
+      "o": [
+        "docker find jenkins",
+        "docker show jenkins",
+        "docker search jenkins",
+        "docker --find jenkins"
+      ],
+      "c": 2,
+      "e": "docker search consulta el registro Docker Hub.",
+      "b": "IV",
+      "t": 3
+    },
+    {
+      "q": "En la web de CCN-CERT hay un aviso de vulnerabilidad que afecta a algunas distribuciones Debian, y necesita saber si está afectado o no. De entre las siguientes opciones elija la afirmación verdadera:",
+      "o": [
+        "La distribución estable es Debian 10 \"etch\" y la antigua estable es Debian 9 \"lenny\".",
+        "La distribución estable es Debian 10 \"woody\", y la antigua estable es Debian 9 \"sarge\".",
+        "La distribución estable es Debian 10 \"jessie\" y la antigua estable es Debian 9 \"potato\".",
+        "La distribución estable es Debian 10 \"buster\" y la antigua estable es Debian 9 \"stretch\"."
+      ],
+      "c": 3,
+      "e": "En la fecha del examen, Debian 10 era «buster» y Debian 9 «stretch». Después llegaron Debian 11 «bullseye», 12 «bookworm» y 13 «trixie».",
+      "b": "IV",
+      "t": 1
+    },
+    {
+      "q": "También ha habido una notificación de una amenaza llamada Defacement o Deface (Desfiguración/Desfigurar), ¿a qué hace referencia?",
+      "o": [
+        "Ataque que busca modificar cuentas de una red social.",
+        "Ataque que busca obtener información personal o confidencial de los usuarios para poder cambiarla.",
+        "Ataque sobre un servidor web como consecuencia del cual se cambia su apariencia.",
+        "Ataque sobre el archivo del servidor de nombres de dominio cambiando la dirección IP legítima."
+      ],
+      "c": 2,
+      "e": "El defacement altera el contenido visible de una web. La opción d) describe el envenenamiento DNS o pharming.",
+      "b": "IV",
+      "t": 5
+    },
+    {
+      "q": "Se van a necesitar redes privadas virtuales y uno de los factores claves debido a la sensibilidad de los datos es la confidencialidad. ¿Cómo puede garantizarla?",
+      "o": [
+        "Mediante una correcta gestión de usuarios.",
+        "Mediante funciones HASH.",
+        "No se puede garantizar.",
+        "Mediante un algoritmo de cifrado como AES."
+      ],
+      "c": 3,
+      "e": "La confidencialidad se obtiene cifrando; las funciones hash aportan integridad.",
+      "b": "IV",
+      "t": 9
+    },
+    {
+      "q": "Le piden configurar la recepción de los correos electrónicos. De entre los siguientes, escoja el tipo de registro DNS necesario para ello:",
+      "o": [
+        "A",
+        "MX",
+        "CNAME",
+        "TXT"
+      ],
+      "c": 1,
+      "e": "El registro MX indica los servidores que reciben el correo del dominio.",
+      "b": "IV",
+      "t": 3
+    },
+    {
+      "q": "El departamento de seguridad necesita conocer los puertos por defecto que usan diferentes gestores de base de datos. Indique cuál es una afirmación correcta.",
+      "o": [
+        "El puerto por defecto que usa Postgresql es 1521.",
+        "El puerto por defecto que usa Sql Server es 1433.",
+        "El puerto por defecto que usa MongoDB es 9042",
+        "El puerto por defecto que usa Oracle es el 5432."
+      ],
+      "c": 1,
+      "e": "SQL Server 1433, Oracle 1521, PostgreSQL 5432, MySQL 3306 y MongoDB 27017 (9042 es Cassandra).",
+      "b": "IV",
+      "t": 2
+    },
+    {
+      "q": "Se está definiendo un plan de continuidad, y en la estrategia para la recuperación ante desastres y sus mecanismos de respaldo, se le pregunta qué es el \"RTO\":",
+      "o": [
+        "Establece un tiempo máximo de pérdida de información.",
+        "Establece un tiempo mínimo de pérdida de información.",
+        "Establece el nivel de servicio que un cliente espera de su proveedor.",
+        "Establece el tiempo máximo que un servicio puede permanecer interrumpido."
+      ],
+      "c": 3,
+      "e": "El RTO es el tiempo máximo de recuperación; la pérdida máxima de datos es el RPO y el nivel de servicio pactado, el SLA.",
+      "b": "IV",
+      "t": 2
+    },
+    {
+      "q": "Referente a la plataforma VMWARE, ¿qué solución le permite realizar backups de las máquinas virtuales?",
+      "o": [
+        "Veeam Backup & Replication.",
+        "Oracle Acronis Director.",
+        "Hadoop Recover.",
+        "ReactiveX."
+      ],
+      "c": 0,
+      "e": "Veeam Backup & Replication hace copias y réplicas de máquinas virtuales de vSphere y Hyper-V.",
+      "b": "IV",
+      "t": 2
+    },
+    {
+      "q": "Se está estudiando la posibilidad de implantar una solución MDM (Mobile Device Management) que permita la administración de dispositivos móviles. Indique cuál de las siguientes es una posible solución a evaluar:",
+      "o": [
+        "Panda Security Rollback.",
+        "NBSecurity",
+        "MobileIron",
+        "Symantec Endpoint Mobile."
+      ],
+      "c": 2,
+      "e": "MobileIron (hoy Ivanti) es una plataforma MDM/EMM, como Microsoft Intune, Jamf o Workspace ONE.",
+      "b": "IV",
+      "t": 4
+    },
+    {
+      "q": "En el puesto cliente Windows 10 mediante Windows PowerShell, ¿cuál es el comando (cmdlet) para obtener información acerca de los procesos del equipo local?",
+      "o": [
+        "Get-List-Process",
+        "Get-Process",
+        "Get-Item",
+        "Get-Commands"
+      ],
+      "c": 1,
+      "e": "Los cmdlets siguen el patrón Verbo-Sustantivo: Get-Process lista los procesos.",
+      "b": "IV",
+      "t": 1
+    },
+    {
+      "q": "También mediante Windows PowerShell, es necesario copiar una carpeta y su contenido, llamada \"carpeta\", a un directorio vacío y existente, llamado \"destino\". Considerando que ambas carpetas están en la ruta actual, ¿cuál sería el comando que ejecutaría?",
+      "o": [
+        "Copy-Item \"carpeta\" -Destination \"destino\" -Recurse",
+        "Copy-Directory \"carpeta\" -Destination \"destino\"",
+        "Copy-Contents \"carpeta\" -Destination \"destino\"",
+        "Copy \"carpeta\" \"destino\" -Recursive"
+      ],
+      "c": 0,
+      "e": "Copy-Item con -Recurse copia la carpeta con todo su contenido.",
+      "b": "IV",
+      "t": 1
+    },
+    {
+      "q": "En la carpeta actual, en el mismo equipo Windows 10, se ha encontrado con ficheros con extensión incorrecta. Desde el símbolo del sistema (cmd) debe renombrar todo fichero con extensión \"gz\" a extensión \"rar\". ¿Cuál opción de las siguientes sería la correcta?",
+      "o": [
+        "change *.gz *.rar",
+        "move *.gz *.rar",
+        "convert *.gz *.rar",
+        "ren *.gz *.rar"
+      ],
+      "c": 3,
+      "e": "ren (rename) admite comodines para cambiar la extensión de varios ficheros. convert convierte volúmenes FAT a NTFS.",
+      "b": "IV",
+      "t": 1
+    },
+    {
+      "q": "Respecto a la seguridad en el puesto cliente macOS, ¿qué tecnología proporciona capacidades de cifrado para la totalidad del sistema de almacenamiento principal o disco duro del equipo?",
+      "o": [
+        "FileVault",
+        "Trello",
+        "Finder",
+        "Gatekeeper"
+      ],
+      "c": 0,
+      "e": "FileVault cifra el disco de arranque completo. Gatekeeper controla qué aplicaciones se pueden ejecutar.",
+      "b": "IV",
+      "t": 5
+    },
+    {
+      "q": "De entre los siguientes, ¿qué protocolo permite realizar la validación de certificados digitales?",
+      "o": [
+        "Online Certificate Status Protocol (OCSP).",
+        "Certificate Reject List Protocol (CRLP).",
+        "Domain Name System Security Certificate Protocol (DNSSECP).",
+        "Hash-based Message Authentication Certificate Protocol (HMACP)."
+      ],
+      "c": 0,
+      "e": "OCSP consulta en línea el estado de revocación de un certificado. Las CRL son listas de revocación, no un protocolo llamado CRLP.",
+      "b": "IV",
+      "t": 5
+    },
+    {
+      "q": "¿Qué red es un conjunto de infraestructuras de comunicaciones y servicios básicos que conecta las redes de las Administraciones Públicas Españolas e Instituciones Europeas facilitando el intercambio de información y el acceso a los servicios?",
+      "o": [
+        "STORK",
+        "DIR3",
+        "SARA",
+        "ORVE"
+      ],
+      "c": 2,
+      "e": "La Red SARA interconecta las administraciones españolas y enlaza con la red europea TESTA. DIR3 es el directorio de unidades y ORVE, la oficina de registro virtual.",
+      "b": "I",
+      "t": 9,
+      "reserva": true
+    },
+    {
+      "q": "¿Cuál sería la primera IP disponible para asignar a un host en la red \"RED001\", 172.30.23.0/20 ?",
+      "o": [
+        "172.30.8.0",
+        "172.30.14.1",
+        "172.30.16.1",
+        "172.30.23.1"
+      ],
+      "c": 2,
+      "e": "La red es 172.30.16.0/20, así que el primer equipo es 172.30.16.1.",
+      "b": "IV",
+      "t": 7,
+      "reserva": true
+    },
+    {
+      "q": "¿Cómo podría ver en \"Docker Hub\" las imágenes disponibles?",
+      "o": [
+        "docker show images",
+        "docker images",
+        "docker list",
+        "docker list-images"
+      ],
+      "c": 1,
+      "e": "Según la plantilla oficial, docker images. Ojo: en realidad lista las imágenes descargadas en el equipo local; para buscar en Docker Hub se usa docker search.",
+      "b": "IV",
+      "t": 3,
+      "reserva": true
+    },
+    {
+      "q": "En un equipo con Windows 10, y mediante el uso del símbolo del sistema (cmd), ¿cómo obtendría la lista de procesos que se están ejecutando en un equipo local o remoto?",
+      "o": [
+        "tasklist",
+        "Sólo es posible obtener la información de procesos en ejecución para equipos remotos mediante PowerShell.",
+        "pslist",
+        "tree"
+      ],
+      "c": 0,
+      "e": "tasklist lista los procesos y con /S equipo consulta un equipo remoto. pslist es de Sysinternals, no viene en Windows.",
+      "b": "IV",
+      "t": 1,
+      "reserva": true
+    },
+    {
+      "q": "En el contexto de los servidores SMTP de una organización. ¿Qué medida, de entre las siguientes, sería la más adecuada para protegerse frente a ciberataques?",
+      "o": [
+        "SPF",
+        "Grafana",
+        "XiaoBa",
+        "Emotet"
+      ],
+      "c": 0,
+      "e": "SPF publica en el DNS los servidores autorizados a enviar correo del dominio. XiaoBa y Emotet son malware y Grafana es una herramienta de visualización.",
+      "b": "IV",
+      "t": 3,
+      "reserva": true
+    }
+  ]
+}

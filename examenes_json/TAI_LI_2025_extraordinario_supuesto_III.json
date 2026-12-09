@@ -61,7 +61,7 @@
         "dotnet package add Microsoft.EntityFrameworkCore",
         "dotnet add package Microsoft.EntityFrameworkCore",
         "dotnet add Microsoft.EntityFrameworkCore",
-        "dotnet package Microsoft.EntityFrameworkCore 2025 - TAI-L (EXTRAORDINARIO) Página 9 de 15"
+        "dotnet package Microsoft.EntityFrameworkCore"
       ],
       "c": 0,
       "e": "Pregunta oficial #5 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial verificada «dotnet package add Microsoft.EntityFrameworkCore» (repasar Tema III.5 en el Manual).",
@@ -178,7 +178,7 @@
         "Se está usando <strong>, en lugar de <b>, para dar mayor importancia semántica al texto.",
         "Se está usando <span>, en lugar de <p>, para mostrar un texto.",
         "Hay un salto en la jerarquía de encabezados, de <h1> a <h3>, sin pasar por <h2>.",
-        "Falta un elemento <div> para contener a todos los demás elementos. 2025 - TAI-L (EXTRAORDINARIO) Página 10 de 15"
+        "Falta un elemento <div> para contener a todos los demás elementos."
       ],
       "c": 2,
       "e": "Pregunta oficial #14 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
@@ -283,10 +283,10 @@
         "641992011",
         "641 992 011",
         "+34 641992011",
-        "+34641992011 2025 - TAI-L (EXTRAORDINARIO) Página 11 de 15"
+        "+34641992011"
       ],
       "c": 3,
-      "e": "Pregunta de reserva #2 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «+34641992011 2025 - TAI-L (EXTRAORDINARIO) Página 11 de 15».",
+      "e": "Pregunta de reserva #2 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «+34641992011».",
       "b": "III",
       "reserva": true,
       "t": 7
@@ -325,7 +325,7 @@
         "package.json",
         "pom.xml",
         ".csproj",
-        "package-lock.json 2025 - TAI-L (EXTRAORDINARIO) Página 12 de 15"
+        "package-lock.json"
       ],
       "c": 1,
       "e": "Pregunta de reserva #5 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",

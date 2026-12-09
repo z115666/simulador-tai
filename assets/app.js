@@ -519,7 +519,7 @@
       <div class="list">
         ${EXAMS.map((e) => { const main = e.preguntas.filter((p) => !p.reserva).length; return `
           <div class="list-item" style="flex-wrap:wrap">
-            <span class="grow"><span class="title">${esc(e.titulo)}</span><br><span class="small muted">${main} preguntas + ${e.preguntas.length - main} de reserva · supuestos de Desarrollo y Sistemas</span></span>
+            <span class="grow"><span class="title">${esc(e.titulo)}</span><br><span class="small muted">${main} preguntas + ${e.preguntas.length - main} de reserva · supuestos de Desarrollo y Sistemas${e.nota ? ` · ${esc(e.nota)}` : ''}</span></span>
             <div class="row">
               <label class="sr-only" for="sup-${esc(e.id)}">Supuesto</label>
               <select id="sup-${esc(e.id)}" style="width:auto;min-height:36px;padding:4px 8px"><option value="IV">Supuesto Sistemas</option><option value="III">Supuesto Desarrollo</option></select>
@@ -529,9 +529,9 @@
           </div>`; }).join('')}
       </div>
 
-      <div class="section-title"><h2>Supuestos prácticos</h2><span class="small muted">${ofs.length} oficiales + ${SUPS.length - ofs.length} propio</span></div>
+      <div class="section-title"><h2>Supuestos prácticos</h2><span class="small muted">${ofs.length} oficiales + ${SUPS.length - ofs.length} de elaboración propia</span></div>
       <div class="list">
-        ${SUPS.map((s) => `<div class="list-item" style="flex-wrap:wrap">${blqPill(s.b)}<span class="grow"><span class="title">${esc(s.titulo)}</span><br><span class="small muted">${s.preguntas.length} preguntas · ${s.id.startsWith('OF-') ? 'oficial INAP' : 'elaboración propia'}</span></span><div class="row"><button class="btn ghost sm" type="button" data-act="supread" data-id="${esc(s.id)}">${ico('eye', 'sm')} Leer enunciado</button><button class="btn sm" type="button" data-act="sup" data-id="${esc(s.id)}">Practicar (30 min)</button></div></div>`).join('')}
+        ${SUPS.map((s) => `<div class="list-item" style="flex-wrap:wrap">${blqPill(s.b)}<span class="grow"><span class="title">${esc(s.titulo)}</span><br><span class="small muted">${s.preguntas.length} preguntas · ${s.id.startsWith('OF-') ? 'oficial INAP' : 'elaboración propia'}</span></span><div class="row"><button class="btn ghost sm" type="button" data-act="supread" data-id="${esc(s.id)}">${ico('eye', 'sm')} Leer enunciado</button><button class="btn sm" type="button" data-act="sup" data-id="${esc(s.id)}">Practicar (${s.min || 30} min)</button></div></div>`).join('')}
       </div>
 
       <details class="card" style="margin-top:24px"><summary>Importar un examen propio en formato JSON</summary>
@@ -565,7 +565,8 @@
     const need = Math.max(0, target - main.length);
     return main.map((q) => ({ ...q, parte, scored: true })).concat(res.map((q, i) => ({ ...q, parte, scored: i < need })));
   };
-  const supQs = (s) => partSet(s.preguntas.map((p, i) => QMAP[p.id || `${s.id}-${i}`]).filter(Boolean), 2, 20);
+  const supQs = (s) => partSet(s.preguntas.map((p, i) => QMAP[p.id || `${s.id}-${i}`]).filter(Boolean), 2, s.n || 20);
+  const supImgs = (s) => (s.img || []).map((im) => `<figure class="sup-fig"><img src="${esc(im.src)}" alt="${esc(im.alt || '')}" loading="lazy"></figure>`).join('');
   function launch({ tipo, tit, qs, secs = 0, inst = false, sups = [] }) {
     if (!qs.length) { alertDlg('No hay preguntas disponibles con esa selección.'); return; }
     EX = { tipo, tit, qs, ans: Array(qs.length).fill(null), flag: Array(qs.length).fill(false), doubt: Array(qs.length).fill(false), struck: qs.map(() => [false, false, false, false]), i: 0, inst, end: secs ? Date.now() + secs * 1000 : 0, secs, started: Date.now(), sups, shown: Array(qs.length).fill(false) };
@@ -624,7 +625,7 @@
     $('#exMapStats').textContent = `${done}/${EX.qs.length}`;
     const sup = q.sup ? SMAP[q.sup] : null;
     const prevSup = EX.i > 0 ? EX.qs[EX.i - 1].sup : null;
-    $('#exCtx').innerHTML = sup ? `<details ${prevSup !== q.sup || EX.qs.length <= 25 ? 'open' : ''}><summary>Enunciado del supuesto: ${esc(sup.titulo)}</summary><div class="card">${esc(sup.contexto)}</div></details>` : '';
+    $('#exCtx').innerHTML = sup ? `<details ${prevSup !== q.sup || EX.qs.length <= 25 ? 'open' : ''}><summary>Enunciado del supuesto: ${esc(sup.titulo)}</summary><div class="card" style="white-space:pre-line">${esc(sup.contexto)}</div>${supImgs(sup)}</details>` : '';
     const meta = [q.parte ? (q.parte === 1 ? '1.ª parte' : '2.ª parte · supuesto') : '', q.b && q.t ? `Tema ${q.b}.${q.t}` : q.b ? `Bloque ${q.b}` : '', q.origen === 'oficial' ? esc(q.src) : q.origen === 'propia' ? 'Pregunta propia' : esc(q.src || ''), q.reserva ? (q.scored ? 'Reserva (puntúa)' : 'Reserva (no puntúa)') : ''].filter(Boolean);
     $('#exQ').innerHTML = `
       <div class="qmeta">${q.b ? blqPill(q.b) : ''}${meta.map((m) => `<span>${m}</span>`).join('<span aria-hidden="true">·</span>')}${EX.flag[EX.i] ? `<span class="tag warn">${ico('flag', 'sm')} Marcada</span>` : ''}</div>
@@ -737,18 +738,18 @@
     for (const b of BLQS) { const take = shuffle(pool.filter((q) => q.b === b)).slice(0, PRG.reparto[b]); take.forEach((q) => used.add(q.id)); qs = qs.concat(take); }
     if (qs.length < 80) qs = qs.concat(shuffle(pool.filter((q) => !used.has(q.id))).slice(0, 80 - qs.length));
     qs = shuffle(qs).slice(0, 80).map((q) => ({ ...q, parte: 1, scored: true, reserva: false }));
-    const cand = SUPS.filter((s) => s.id.startsWith('OF-') && s.b === supB);
+    const cand = SUPS.filter((s) => s.b === supB && (s.n || 20) === 20 && s.preguntas.length >= 20);
     const s = shuffle(cand)[0];
     launch({ tipo: 'sim', tit: `Simulacro completo · supuesto ${supB === 'IV' ? 'Sistemas' : 'Desarrollo'}`, qs: qs.concat(supQs(s)), secs: PRG.examen.minutos * 60, sups: [s.id] });
   }
   function startOficial(id, supB, onlyP1) {
     const e = EXAMS.find((x) => x.id === id); if (!e) return;
-    const p1 = partSet(e.preguntas.map((_, i) => QMAP[`OF-${e.id}-${i}`]).filter(Boolean), 1, 80);
-    if (onlyP1) { launch({ tipo: 'oficial1', tit: `${e.titulo} · 1.ª parte`, qs: p1, secs: 90 * 60 }); return; }
+    const p1 = partSet(e.preguntas.map((_, i) => QMAP[`OF-${e.id}-${i}`]).filter(Boolean), 1, e.n1 || 80);
+    if (onlyP1) { launch({ tipo: 'oficial1', tit: `${e.titulo} · 1.ª parte`, qs: p1, secs: (e.min1 || 90) * 60 }); return; }
     const s = SMAP[`OF-${e.id}-${supB}`] || SUPS.find((x) => x.b === supB);
-    launch({ tipo: 'oficial', tit: `${e.titulo} · examen completo`, qs: p1.concat(s ? supQs(s) : []), secs: PRG.examen.minutos * 60, sups: s ? [s.id] : [] });
+    launch({ tipo: 'oficial', tit: `${e.titulo} · examen completo`, qs: p1.concat(s ? supQs(s) : []), secs: (e.min1 && s && s.min ? e.min1 + s.min : PRG.examen.minutos) * 60, sups: s ? [s.id] : [] });
   }
-  function startSupuesto(id) { const s = SMAP[id] || SUPS[0]; if (!s) return; launch({ tipo: 'sup', tit: s.titulo, qs: supQs(s), secs: 30 * 60, sups: [s.id] }); }
+  function startSupuesto(id) { const s = SMAP[id] || SUPS[0]; if (!s) return; launch({ tipo: 'sup', tit: s.titulo, qs: supQs(s), secs: (s.min || 30) * 60, sups: [s.id] }); }
   function startTema(k) { const qs = shuffle((byTema[k] || []).map((q) => ({ ...q, parte: undefined, scored: true }))); launch({ tipo: 'tema', tit: `Test · ${temaName(k)}`, qs, inst: true }); }
   function startRepaso() { const ids = new Set(dueIds()); const qs = shuffle(Q.filter((q) => ids.has(q.id))).slice(0, 30).map((q) => ({ ...q, parte: undefined, scored: true })); launch({ tipo: 'repaso', tit: 'Repaso inteligente', qs, inst: true }); }
   function startQuick() { const ids = new Set(dueIds()); const due = shuffle(Q.filter((q) => ids.has(q.id) && !q.sup)).slice(0, 8); const rest = shuffle(Q.filter((q) => !q.sup && !ids.has(q.id) && q.origen === 'oficial')).slice(0, 20 - due.length); launch({ tipo: 'quick', tit: 'Test rápido', qs: shuffle(due.concat(rest)).map((q) => ({ ...q, parte: undefined, scored: true })), inst: true }); }
@@ -972,7 +973,7 @@
     if (a === 'sim') startSim(($('input[name="simSup"]:checked') || {}).value || 'IV');
     else if (a === 'oficial' || a === 'oficial1') startOficial(ac.dataset.id, ($('#sup-' + CSS.escape(ac.dataset.id)) || {}).value || 'IV', a === 'oficial1');
     else if (a === 'sup') startSupuesto(ac.dataset.id);
-    else if (a === 'supread') { const s = SMAP[ac.dataset.id]; openSheet(s.titulo, `<div class="card" style="white-space:pre-line">${esc(s.contexto)}</div><div class="row" style="margin-top:14px"><button class="btn" type="button" data-act="sup" data-id="${esc(s.id)}">Practicar este supuesto</button></div><details style="margin-top:12px"><summary>Ver las ${s.preguntas.length} preguntas con solución</summary><ol class="small" style="padding-left:1.3em">${s.preguntas.map((q) => `<li style="margin:10px 0">${esc(q.q)}<br><b style="color:var(--ok)">${L[q.c]}) ${esc(q.o[q.c])}</b>${q.e ? `<br><span class="muted">${esc(q.e)}</span>` : ''}</li>`).join('')}</ol></details>`); }
+    else if (a === 'supread') { const s = SMAP[ac.dataset.id]; openSheet(s.titulo, `<div class="card" style="white-space:pre-line">${esc(s.contexto)}</div>${supImgs(s)}<div class="row" style="margin-top:14px"><button class="btn" type="button" data-act="sup" data-id="${esc(s.id)}">Practicar este supuesto</button></div><details style="margin-top:12px"><summary>Ver las ${s.preguntas.length} preguntas con solución</summary><ol class="small" style="padding-left:1.3em">${s.preguntas.map((q) => `<li style="margin:10px 0">${q.reserva ? '<span class="tiny muted">Reserva · </span>' : ''}${esc(q.q)}<br><b style="color:var(--ok)">${L[q.c]}) ${esc(q.o[q.c])}</b>${q.e ? `<br><span class="muted">${esc(q.e)}</span>` : ''}</li>`).join('')}</ol></details>`); }
     else if (a === 'tema') startTema(ac.dataset.k);
     else if (a === 'repaso') startRepaso();
     else if (a === 'quick') startQuick();

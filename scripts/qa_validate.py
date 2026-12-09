@@ -65,12 +65,12 @@ for e in cat["examenes"]:
         if k in seen: err(f"{e['id']}#{i}: pregunta duplicada")
         seen.add(k)
     main = sum(1 for q in e["preguntas"] if not q.get("reserva"))
-    if main > 80: err(f"{e['id']}: más de 80 preguntas ordinarias")
+    if main > e.get("n1", 80): err(f"{e['id']}: más preguntas ordinarias de las previstas")
 for s in cat["supuestos"]:
     if not s.get("contexto"): err(f"{s['id']}: sin enunciado")
     for i, q in enumerate(s["preguntas"]):
         check_q(q, f"{s['id']}#{i}"); n_of += 1
-    if sum(1 for q in s["preguntas"] if not q.get("reserva")) > 20: err(f"{s['id']}: más de 20 preguntas ordinarias")
+    if sum(1 for q in s["preguntas"] if not q.get("reserva")) > s.get("n", 20): err(f"{s['id']}: más de 20 preguntas ordinarias")
 
 bank = json.load(open(os.path.join(ROOT, "data", "bank.json"), encoding="utf-8"))
 if load_js("data/bank.js", "TAI_BANK") != bank: err("data/bank.js y data/bank.json no coinciden")

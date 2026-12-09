@@ -61,7 +61,7 @@
         "QualWeb.",
         "Equal Automatic Checker.",
         "AccSite.",
-        "Shovel. 2024 - TAI-L – MODELO A Página 8 de 14"
+        "Shovel."
       ],
       "c": 0,
       "e": "Pregunta oficial #5 (TAI LI 2024 modelo A · Supuesto I). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.",
@@ -243,7 +243,7 @@
         "Servicio, Proveedor de servicios, Consumidor de servicios y Orquestador de servicios.",
         "Servicio, Proveedor de servicios, Consumidor de servicios y Depurador de servicios.",
         "Servicio, Proveedor de servicios, Consumidor de servicios y Comparador de servicios.",
-        "Servicio, Proveedor de servicios, Consumidor de servicios y Registro de servicios. 2024 - TAI-L – MODELO A Página 9 de 14"
+        "Servicio, Proveedor de servicios, Consumidor de servicios y Registro de servicios."
       ],
       "c": 3,
       "e": "Pregunta oficial #19 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «Servicio, Proveedor de servicios, Consumidor de servicios y Registro de servicios. 2024 - TAI-L – MODELO A Pág».",
@@ -325,7 +325,7 @@
         "CODEOWNERS.",
         "README.MD.",
         "LICENSE.",
-        "CITATION. 2024 - TAI-L – MODELO A Página 10 de 14"
+        "CITATION."
       ],
       "c": 1,
       "e": "Pregunta de reserva #5 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «README.MD.».",
