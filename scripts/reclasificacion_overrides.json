@@ -1,0 +1,299 @@
+{
+ "_nota": "Correcciones manuales tras revisión humana de scripts/reclasificacion_informe.tsv. Clave: examen#índice (base 0).",
+ "TAI_LI_2025_modeloA#64": [
+  "IV",
+  10
+ ],
+ "TAI_LI_2025_modeloA#68": [
+  "IV",
+  7
+ ],
+ "TAI_LI_2025_modeloA#74": [
+  "IV",
+  9
+ ],
+ "TAI_LI_2025_modeloA#78": [
+  "I",
+  6
+ ],
+ "TAI_LI_2025_extraordinario#14": [
+  "I",
+  9
+ ],
+ "TAI_LI_2025_extraordinario#19": [
+  "I",
+  8
+ ],
+ "TAI_LI_2025_extraordinario#26": [
+  "II",
+  4
+ ],
+ "TAI_LI_2025_extraordinario#27": [
+  "II",
+  3
+ ],
+ "TAI_LI_2025_extraordinario#28": [
+  "II",
+  4
+ ],
+ "TAI_LI_2025_extraordinario#29": [
+  "II",
+  4
+ ],
+ "TAI_LI_2025_extraordinario#33": [
+  "II",
+  5
+ ],
+ "TAI_LI_2025_extraordinario#39": [
+  "III",
+  3
+ ],
+ "TAI_LI_2025_extraordinario#48": [
+  "III",
+  6
+ ],
+ "TAI_LI_2025_extraordinario#50": [
+  "III",
+  9
+ ],
+ "TAI_LI_2025_extraordinario#57": [
+  "IV",
+  4
+ ],
+ "TAI_LI_2025_extraordinario#68": [
+  "IV",
+  6
+ ],
+ "TAI_LI_2025_extraordinario#79": [
+  "IV",
+  10
+ ],
+ "TAI_LI_2025_extraordinario#81": [
+  "I",
+  8
+ ],
+ "TAI_LI_2024_modeloA#10": [
+  "I",
+  9
+ ],
+ "TAI_LI_2024_modeloA#18": [
+  "II",
+  1
+ ],
+ "TAI_LI_2024_modeloA#44": [
+  "III",
+  6
+ ],
+ "TAI_LI_2024_modeloA#54": [
+  "IV",
+  10
+ ],
+ "TAI_LI_2024_modeloA#63": [
+  "IV",
+  6
+ ],
+ "TAI_LI_2024_modeloA#79": [
+  "IV",
+  10
+ ],
+ "TAI_LI_2023_modeloUnico#4": [
+  "I",
+  2
+ ],
+ "TAI_LI_2023_modeloUnico#16": [
+  "I",
+  8
+ ],
+ "TAI_LI_2023_modeloUnico#17": [
+  "I",
+  9
+ ],
+ "TAI_LI_2023_modeloUnico#19": [
+  "III",
+  8
+ ],
+ "TAI_LI_2023_modeloUnico#26": [
+  "II",
+  2
+ ],
+ "TAI_LI_2023_modeloUnico#68": [
+  "IV",
+  6
+ ],
+ "TAI_LI_2023_modeloUnico#71": [
+  "IV",
+  6
+ ],
+ "TAI_LI_2023_modeloUnico#73": [
+  "IV",
+  9
+ ],
+ "TAI_LI_2023_modeloUnico#76": [
+  "IV",
+  10
+ ],
+ "TAI_LI_2023_modeloUnico#80": [
+  "IV",
+  6
+ ],
+ "TAI_LI_2019_modeloUnico#8": [
+  "I",
+  3
+ ],
+ "TAI_LI_2019_modeloUnico#22": [
+  "I",
+  9
+ ],
+ "TAI_LI_2019_modeloUnico#23": [
+  "I",
+  9
+ ],
+ "TAI_LI_2019_modeloUnico#33": [
+  "II",
+  5
+ ],
+ "TAI_LI_2019_modeloUnico#38": [
+  "III",
+  7
+ ],
+ "TAI_LI_2019_modeloUnico#45": [
+  "III",
+  2
+ ],
+ "TAI_LI_2019_modeloUnico#57": [
+  "IV",
+  1
+ ],
+ "TAI_LI_2019_modeloUnico#58": [
+  "IV",
+  1
+ ],
+ "TAI_LI_2019_modeloUnico#62": [
+  "IV",
+  3
+ ],
+ "TAI_LI_2019_modeloUnico#63": [
+  "IV",
+  1
+ ],
+ "TAI_LI_2019_modeloUnico#66": [
+  "IV",
+  4
+ ],
+ "TAI_LI_2019_modeloUnico#74": [
+  "IV",
+  8
+ ],
+ "TAI_LI_2019_modeloUnico#77": [
+  "IV",
+  9
+ ],
+ "OF-TAI_LI_2025_modeloA-IV#1": [
+  "IV",
+  7
+ ],
+ "OF-TAI_LI_2025_modeloA-IV#9": [
+  "IV",
+  9
+ ],
+ "OF-TAI_LI_2025_modeloA-IV#21": [
+  "IV",
+  9
+ ],
+ "OF-TAI_LI_2025_modeloA-IV#23": [
+  "IV",
+  2
+ ],
+ "OF-TAI_LI_2025_extraordinario-IV#2": [
+  "IV",
+  1
+ ],
+ "OF-TAI_LI_2025_extraordinario-IV#13": [
+  "IV",
+  1
+ ],
+ "OF-TAI_LI_2025_extraordinario-IV#15": [
+  "IV",
+  9
+ ],
+ "OF-TAI_LI_2025_extraordinario-IV#20": [
+  "IV",
+  6
+ ],
+ "OF-TAI_LI_2024_modeloA-IV#4": [
+  "IV",
+  5
+ ],
+ "OF-TAI_LI_2024_modeloA-IV#7": [
+  "IV",
+  2
+ ],
+ "OF-TAI_LI_2024_modeloA-IV#13": [
+  "IV",
+  4
+ ],
+ "OF-TAI_LI_2024_modeloA-IV#17": [
+  "IV",
+  2
+ ],
+ "OF-TAI_LI_2024_modeloA-IV#21": [
+  "IV",
+  2
+ ],
+ "OF-TAI_LI_2024_modeloA-IV#22": [
+  "IV",
+  4
+ ],
+ "OF-TAI_LI_2023_modeloUnico-IV#20": [
+  "IV",
+  1
+ ],
+ "OF-TAI_LI_2019_modeloUnico-IV#2": [
+  "IV",
+  7
+ ],
+ "OF-TAI_LI_2019_modeloUnico-IV#4": [
+  "IV",
+  1
+ ],
+ "OF-TAI_LI_2019_modeloUnico-IV#6": [
+  "IV",
+  1
+ ],
+ "OF-TAI_LI_2019_modeloUnico-IV#7": [
+  "IV",
+  2
+ ],
+ "OF-TAI_LI_2019_modeloUnico-IV#19": [
+  "IV",
+  8
+ ],
+ "OF-TAI_LI_2025_modeloA-III#22": [
+  "II",
+  3
+ ],
+ "OF-TAI_LI_2025_modeloA-III#23": [
+  "III",
+  3
+ ],
+ "OF-TAI_LI_2025_extraordinario-III#19": [
+  "III",
+  8
+ ],
+ "OF-TAI_LI_2025_extraordinario-III#5": [
+  "III",
+  5
+ ],
+ "OF-TAI_LI_2024_modeloA-III#21": [
+  "III",
+  8
+ ],
+ "OF-TAI_LI_2024_modeloA-III#16": [
+  "III",
+  1
+ ],
+ "OF-TAI_LI_2019_modeloUnico-III#11": [
+  "III",
+  5
+ ]
+}

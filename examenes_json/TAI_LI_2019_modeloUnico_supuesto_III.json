@@ -39,7 +39,8 @@
       ],
       "c": 0,
       "e": "Pregunta oficial #3 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «<input type=\"text\" name=\"username\" required/>».",
-      "b": "III"
+      "b": "III",
+      "t": 7
     },
     {
       "q": "En la página web a la que accederán los aspirantes, se quiere aplicar el color verde a todos los elementos que tengan etiqueta <a> que sean hijos de un elemento con etiqueta <li> ¿Cuál es el código CSS adecuado?",
@@ -103,7 +104,8 @@
       ],
       "c": 1,
       "e": "Pregunta oficial #9 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «notaSegundoEjercicio = opositor['notas'][1]».",
-      "b": "III"
+      "b": "III",
+      "t": 2
     },
     {
       "q": "Se está valorando la realización de otros desarrollos de Machine Learning para Python y le preguntan cuál de las siguientes podría ser una librería válida para ello.",
@@ -115,7 +117,8 @@
       ],
       "c": 0,
       "e": "Pregunta oficial #10 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «Keras».",
-      "b": "III"
+      "b": "III",
+      "t": 2
     },
     {
       "q": "Le piden opinión porque en uno de los módulos Java se detecta un bucle que concatena una cantidad muy elevada de cadenas de texto, penalizando el rendimiento. ¿Qué clase de java.lang habría que utilizar para mejorar la eficiencia?",
@@ -127,7 +130,8 @@
       ],
       "c": 2,
       "e": "Pregunta oficial #11 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «StringBuilder».",
-      "b": "III"
+      "b": "III",
+      "t": 2
     },
     {
       "q": "¿Cómo debe definir el equipo de desarrollo en Java una clase llamada Ejercicio si quiere impedir que se pueda heredar de la misma?",
@@ -139,7 +143,8 @@
       ],
       "c": 1,
       "e": "Pregunta oficial #12 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «final class Ejercicio».",
-      "b": "III"
+      "b": "III",
+      "t": 4
     },
     {
       "q": "En C# debe crear un objeto de tipo SqlConnection y que se llame al método Dispose, para así liberar recursos al final del bloque de código que aparece entre llaves. ¿Qué instrucción debemos utilizar?",
@@ -151,7 +156,8 @@
       ],
       "c": 0,
       "e": "Pregunta oficial #13 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «using (SqlConnection conn = new SqlConnection(connString)) {conn.Open();}».",
-      "b": "III"
+      "b": "III",
+      "t": 5
     },
     {
       "q": "Para cumplir el cometido que le ha sido asignado va a tener que definir arrays. ¿Cuál es la forma correcta de definir un array de enteros en C#?",
@@ -163,7 +169,8 @@
       ],
       "c": 2,
       "e": "Pregunta oficial #14 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «int[] arrayEnteros = new[] {1, 2, 3};».",
-      "b": "III"
+      "b": "III",
+      "t": 2
     },
     {
       "q": "Su equipo está estudiando la información existente dispersa en distintas fuentes de datos con el fin de consolidarla. En una base de datos antigua, hay una tabla que contiene el siguiente registro: NIF: 12345678Z Nombre: Emilia PrimerApellido: Pardo SegundoApellido: Bazán Direccion: Atocha 106 Telefonos: 916666666;917777777 ¿En qué forma normal está la tabla?",
@@ -175,7 +182,8 @@
       ],
       "c": 3,
       "e": "Pregunta oficial #15 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «No está en ninguna forma normal.».",
-      "b": "III"
+      "b": "III",
+      "t": 1
     },
     {
       "q": "En la base de datos, el campo \"IdFormaAcceso\" de la tabla \"Proceso\" es de tipo char(1) y puede tomar los valores \"L\" (Ingreso Libre) y \"P\" (Promocion Interna). ¿Qué instrucción deberá utilizar para obtener un listado de todos los IdProceso de forma que aparezca el nombre descriptivo de la correspondiente Forma de Acceso?",
@@ -240,7 +248,7 @@
       "c": 3,
       "e": "Pregunta oficial #20 (TAI LI 2019 · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
-      "t": 3
+      "t": 9
     },
     {
       "q": "Dentro del código de la página web a la que acceden los opositores, se encuentra el siguiente código HTML: <html><body><h1 id=\"titulo\">Primer ejercicio TAI</h1></body></html> ¿Cuál es el código javascript para obtener la cadena \"Primer ejercicio TAI\"?",
@@ -281,7 +289,8 @@
       "c": 0,
       "e": "Pregunta de reserva #3 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «Django».",
       "b": "III",
-      "reserva": true
+      "reserva": true,
+      "t": 2
     },
     {
       "q": "Se ha realizado un vídeo explicativo para los opositores y se ha publicado en una página web. ¿Qué mostrará el siguiente fragmento de código en un navegador que soporte HTML5?: <video width=\"320\" height=\"240\" controls><source src=\"movie.mp4\" type=\"video/mp4\"><source src=\"movie.ogg\" type=\"video/ogg\">No soportado</video>",

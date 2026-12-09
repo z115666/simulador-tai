@@ -14,7 +14,7 @@
       "c": 3,
       "e": "Pregunta oficial #1 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.",
       "b": "IV",
-      "t": 4
+      "t": 7
     },
     {
       "q": "También se le solicita el número máximo de hosts disponibles de la red interna 10.30.16.0/20, indique la respuesta correcta:",
@@ -26,7 +26,8 @@
       ],
       "c": 2,
       "e": "Pregunta oficial #2 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «4094».",
-      "b": "IV"
+      "b": "IV",
+      "t": 7
     },
     {
       "q": "Se le pide segmentar la subred 10.30.24.0/21 en 4 subredes de igual tamaño. ¿Cuál será la dirección de red y la máscara de la tercera subred?",
@@ -64,7 +65,8 @@
       ],
       "c": 2,
       "e": "Pregunta oficial #5 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «ip route show».",
-      "b": "IV"
+      "b": "IV",
+      "t": 7
     },
     {
       "q": "Para habilitar el servicio nginx automáticamente en el arranque del servidor web01, ¿qué orden de systemd resulta adecuada?",
@@ -129,7 +131,7 @@
       "c": 0,
       "e": "Pregunta oficial #10 (TAI LI 2025 modelo A · Supuesto II). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.",
       "b": "IV",
-      "t": 7
+      "t": 9
     },
     {
       "q": "Desde web01 se le pide verificar qué ruta efectiva (interfaz/next hop) usa el kernel para llegar a db01 (10.30.20.30). ¿Qué orden sería la adecuada?",
@@ -141,7 +143,8 @@
       ],
       "c": 1,
       "e": "Pregunta oficial #11 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «ip route get 10.30.20.30».",
-      "b": "IV"
+      "b": "IV",
+      "t": 7
     },
     {
       "q": "Le piden probar conectividad de capa 4 (TCP connect) desde web01 a db01 (10.30.20.30:3306) sin cliente MySQL. ¿Qué sonda simple es adecuada?",
@@ -192,7 +195,8 @@
       ],
       "c": 3,
       "e": "Pregunta oficial #16 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «auditd».",
-      "b": "IV"
+      "b": "IV",
+      "t": 2
     },
     {
       "q": "Se desea reforzar la seguridad en el correo. Para IMAP seguro (IMAPS), ¿qué puerto estándar, indicado por IANA, debe exponerse?",
@@ -271,7 +275,7 @@
       "c": 1,
       "e": "Pregunta de reserva #2 (TAI LI 2025 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
       "b": "IV",
-      "t": 7,
+      "t": 5,
       "reserva": true
     },
     {
@@ -299,7 +303,8 @@
       "c": 2,
       "e": "Pregunta de reserva #4 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «repadmin /replsummary».",
       "b": "IV",
-      "reserva": true
+      "reserva": true,
+      "t": 1
     },
     {
       "q": "En db01 (RHEL 8.8) existe un grupo de volúmenes LVM2 llamado vg_datos con 200 GiB libres. El volumen lógico lv_contenido (actualmente 500 GiB) contiene un sistema de ficheros XFS montado en /contenido. No hay snapshots activos. Se requiere ampliar la capacidad disponible en /contenido hasta 600 GiB, sin cambiar el punto de montaje ni la estructura del volumen y sin añadir discos nuevos. ¿Cuál es la secuencia de acciones correcta a nivel lógico para realizar la ampliación?",
@@ -312,7 +317,8 @@
       "c": 2,
       "e": "Pregunta de reserva #5 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «Extender el volumen lógico a 600 GiB y, a continuación, ampliar en línea el sistema de ficheros XFS sobre /con».",
       "b": "IV",
-      "reserva": true
+      "reserva": true,
+      "t": 2
     }
   ]
 }

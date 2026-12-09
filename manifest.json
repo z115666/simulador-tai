@@ -1,18 +1,22 @@
 {
-  "name": "Simulador TAI 2027 · Oposición C1",
-  "short_name": "Simulador TAI",
-  "description": "Tests oficiales del INAP, simulacros completos, repetición espaciada y temario completo de los 32 temas TAI (Anexo V).",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#fbfaf7",
-  "theme_color": "#b3262e",
+  "name": "TAI Campus · Oposición TAI (C1)",
+  "short_name": "TAI Campus",
+  "description": "Temario de 34 temas, tarjetas con repetición espaciada, exámenes oficiales INAP y simulacros de la oposición TAI.",
   "lang": "es",
+  "start_url": "./index.html#/inicio",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f3",
+  "theme_color": "#b3262e",
+  "categories": ["education", "productivity"],
   "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Tarjetas de hoy", "url": "./index.html#/tarjetas/hoy" },
+    { "name": "Tests y simulacros", "url": "./index.html#/tests" },
+    { "name": "Temario", "url": "./index.html#/temario" }
   ]
 }

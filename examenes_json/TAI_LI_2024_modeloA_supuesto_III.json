@@ -39,7 +39,8 @@
       ],
       "c": 3,
       "e": "Pregunta oficial #3 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «INSERT INTO CuerpoBecado (Codigo, Denominacion) VALUES ('TAI', 'Técnico Auxiliar de Informática');».",
-      "b": "III"
+      "b": "III",
+      "t": 3
     },
     {
       "q": "¿Qué tipo de correspondencia hay entre las tablas “SolicitudBeca” y “FicheroAdjunto”?",
@@ -51,7 +52,8 @@
       ],
       "c": 0,
       "e": "Pregunta oficial #4 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «Un registro de SolicitudBeca puede tener N registros de FicheroAdjunto.».",
-      "b": "III"
+      "b": "III",
+      "t": 1
     },
     {
       "q": "A este sistema le es de aplicación la normativa vigente de accesibilidad de sitios web. ¿Qué herramienta automatizada utilizaría para probar que la aplicación cumple con los estándares de accesibilidad?",
@@ -102,7 +104,8 @@
       ],
       "c": 3,
       "e": "Pregunta oficial #8 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «Apache CXF.».",
-      "b": "III"
+      "b": "III",
+      "t": 5
     },
     {
       "q": "En un entorno de desarrollo Java, ¿qué utilizaría para mapear elementos XML a clases?",
@@ -140,7 +143,8 @@
       ],
       "c": 0,
       "e": "Pregunta oficial #11 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «LocalDateTime.».",
-      "b": "III"
+      "b": "III",
+      "t": 4
     },
     {
       "q": "Para que la aplicación de gestión pueda interactuar con esta aplicación, se va a exponer una capa de servicios web. ¿Cuál de las siguientes opciones NO es válida para documentar dichos servicios?",
@@ -165,7 +169,8 @@
       ],
       "c": 0,
       "e": "Pregunta oficial #13 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «CREATE TABLE Subsanacion (IdSubsanacion bigint, IdSolicitudBeca bigint, TextoFundamento varchar(2000));».",
-      "b": "III"
+      "b": "III",
+      "t": 3
     },
     {
       "q": "Se espera un alto volumen de concurrencia en el sistema. ¿Qué nivel de aislamiento de base de datos debería configurar para que no se produzcan lecturas sucias ni lecturas no repetibles, pero sí lecturas fantasmas?",
@@ -177,7 +182,8 @@
       ],
       "c": 3,
       "e": "Pregunta oficial #14 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «Repeatable read.».",
-      "b": "III"
+      "b": "III",
+      "t": 3
     },
     {
       "q": "Se ha determinado que es necesaria la integración de la aplicación con GEISER, cuyos servicios web son de naturaleza SOAP. ¿Con qué firmará las peticiones generadas por la aplicación?",
@@ -202,7 +208,8 @@
       ],
       "c": 0,
       "e": "Pregunta oficial #16 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «dotnet add package iText.».",
-      "b": "III"
+      "b": "III",
+      "t": 5
     },
     {
       "q": "Según “Técnicas y Practicas” de Métrica v3, si se quisiera optimizar el modelo físico de datos para reducir o simplificar el número de accesos a la base de datos, ¿cuál de las siguientes acciones se aplicaría?",
@@ -215,7 +222,7 @@
       "c": 2,
       "e": "Pregunta oficial #17 (TAI LI 2024 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
-      "t": 6
+      "t": 1
     },
     {
       "q": "Suponiendo que se utilizara la metodología ágil SCRUM, si durante un sprint, se da cuenta de que se está aplicando una mala práctica que puede enlentecer el proyecto, ¿en qué reunión comentará esa mala práctica, para buscar la mejora continua y evitar aplicarla en los siguientes sprints?",
@@ -240,7 +247,8 @@
       ],
       "c": 3,
       "e": "Pregunta oficial #19 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «Servicio, Proveedor de servicios, Consumidor de servicios y Registro de servicios. 2024 - TAI-L – MODELO A Pág».",
-      "b": "III"
+      "b": "III",
+      "t": 6
     },
     {
       "q": "Tras estudiar varias opciones se ha decidido utilizar .NET con C# para desarrollar el backend, ¿cómo puede indicar la opcionalidad de un tipo de dato?",
@@ -252,7 +260,8 @@
       ],
       "c": 0,
       "e": "Pregunta oficial #20 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «int? Telefono».",
-      "b": "III"
+      "b": "III",
+      "t": 5
     },
     {
       "q": "Para diseñar el estilo de los campos de entrada obligatorios del formulario de solicitud se va a hacer uso del siguiente selector CSS: “input:required”. ¿Cuál es su especificidad?",
@@ -279,7 +288,8 @@
       "c": 0,
       "e": "Pregunta de reserva #2 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «aria-live.».",
       "b": "III",
-      "reserva": true
+      "reserva": true,
+      "t": 8
     },
     {
       "q": "Para resolver una incidencia, necesita saber qué ficheros adjuntos de la solicitud del interesado con DNI 00000000T para el año 2024 no son PDF. ¿Cómo los obtendría?",
@@ -320,7 +330,8 @@
       "c": 1,
       "e": "Pregunta de reserva #5 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «README.MD.».",
       "b": "III",
-      "reserva": true
+      "reserva": true,
+      "t": 9
     }
   ]
 }

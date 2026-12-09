@@ -39,7 +39,7 @@
       "c": 2,
       "e": "Pregunta oficial #3 (TAI LI 2025 modelo A). Clave: CE art. 78: mínimo 21 miembros en cada Cámara, proporcionales a grupos parlamentarios, presidida por el Presidente de la Cámara.",
       "b": "I",
-      "t": 2
+      "t": 1
     },
     {
       "q": "¿Cuáles son las funciones que el artículo 66 de la Constitución Española de 1978 atribuye directamente a las Cortes Generales?",
@@ -52,7 +52,7 @@
       "c": 0,
       "e": "Pregunta oficial #4 (TAI LI 2025 modelo A). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.",
       "b": "I",
-      "t": 3
+      "t": 2
     },
     {
       "q": "Conforme al artículo 21 de la Ley 50/1997, de 27 de noviembre, del Gobierno, ¿cuál de las siguientes opciones es una función del Gobierno en funciones?",
@@ -182,7 +182,7 @@
       "c": 2,
       "e": "Pregunta oficial #14 (TAI LI 2025 modelo A). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.",
       "b": "I",
-      "t": 4
+      "t": 6
     },
     {
       "q": "De conformidad con el artículo 96 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿a qué hace referencia el derecho al testamento digital?",
@@ -258,7 +258,9 @@
         "Consulta de títulos no universitarios por documentación. 2025 - TAI-L (MODELO A) Página 2 de 14"
       ],
       "c": 2,
-      "e": "Pregunta oficial #21 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Consulta de datos de patrimonio.»."
+      "e": "Pregunta oficial #21 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Consulta de datos de patrimonio.».",
+      "b": "I",
+      "t": 9
     },
     {
       "q": "Según el artículo 2 del Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos, el principio de personalización y proactividad se entiende como la capacidad de las Administraciones Públicas para:",
@@ -282,7 +284,9 @@
         "Caché L4."
       ],
       "c": 0,
-      "e": "Pregunta oficial #23 (TAI LI 2025 modelo A). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe."
+      "e": "Pregunta oficial #23 (TAI LI 2025 modelo A). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.",
+      "b": "II",
+      "t": 1
     },
     {
       "q": "En relación con los componentes de un ordenador, ¿cuál es la función principal del bus del sistema?",
@@ -306,7 +310,9 @@
         "Requiere cabezales de lectura mecánicos para acceder a los datos almacenados."
       ],
       "c": 2,
-      "e": "Pregunta oficial #25 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Es un dispositivo para almacenar datos en memoria no volátil sin partes móviles.»."
+      "e": "Pregunta oficial #25 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Es un dispositivo para almacenar datos en memoria no volátil sin partes móviles.».",
+      "b": "II",
+      "t": 2
     },
     {
       "q": "¿Cuál es el ancho de banda máximo de la especificación HDMI 2.1?",
@@ -319,7 +325,7 @@
       "c": 3,
       "e": "Pregunta oficial #26 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «48 Gbps.» (repasar Tema II.1 en el Manual).",
       "b": "II",
-      "t": 1
+      "t": 2
     },
     {
       "q": "¿Cuántos fallos de dispositivo puede tolerar un conjunto RAID 5 sin pérdida de datos?",
@@ -331,7 +337,7 @@
       ],
       "c": 1,
       "e": "Pregunta oficial #27 (TAI LI 2025 modelo A). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.",
-      "b": "IV",
+      "b": "II",
       "t": 2
     },
     {
@@ -343,7 +349,9 @@
         "Un estándar de conexión física para impresoras mediante cable USB."
       ],
       "c": 0,
-      "e": "Pregunta oficial #28 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Una colección de estándares abiertos que define un protocolo de impresión en red de alto nivel.»."
+      "e": "Pregunta oficial #28 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Una colección de estándares abiertos que define un protocolo de impresión en red de alto nivel.».",
+      "b": "II",
+      "t": 2
     },
     {
       "q": "En el formato de ficheros CSV, descrito en RFC 4180, ¿qué regla es correcta?",
@@ -354,7 +362,9 @@
         "El tipo MIME registrado para CSV es “application/csv”."
       ],
       "c": 1,
-      "e": "Pregunta oficial #29 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Cada registro va en una línea separada por CRLF; y los campos que contengan caracteres coma, comillas o saltos»."
+      "e": "Pregunta oficial #29 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Cada registro va en una línea separada por CRLF; y los campos que contengan caracteres coma, comillas o saltos».",
+      "b": "II",
+      "t": 3
     },
     {
       "q": "Según la definición estándar de JSON, RFC 8259, un valor JSON debe pertenecer a uno de estos tipos o literales. ¿Cuál es el conjunto correcto?",
@@ -366,8 +376,8 @@
       ],
       "c": 2,
       "e": "Pregunta oficial #30 (TAI LI 2025 modelo A). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
-      "b": "III",
-      "t": 7
+      "b": "II",
+      "t": 3
     },
     {
       "q": "¿Cuál es el kernel sobre el que se basa Android?",
@@ -380,7 +390,7 @@
       "c": 2,
       "e": "Pregunta oficial #31 (TAI LI 2025 modelo A). Clave: SO: Round Robin usa quantum; deadlock exige 4 condiciones de Coffman; Linux permisos r=4, w=2, x=1; Android usa kernel Linux.",
       "b": "II",
-      "t": 3
+      "t": 4
     },
     {
       "q": "En el contexto de iOS, ¿cómo se denomina la técnica que garantiza que las aplicaciones solo accedan a sus propios recursos y datos, mejorando la seguridad del sistema?",
@@ -393,7 +403,7 @@
       "c": 0,
       "e": "Pregunta oficial #32 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Sandboxing.» (repasar Tema II.3 en el Manual).",
       "b": "II",
-      "t": 3
+      "t": 4
     },
     {
       "q": "¿Cuál de las siguientes bases de datos utiliza Cypher como lenguaje de consulta de información?",
@@ -404,7 +414,9 @@
         "Neo4j."
       ],
       "c": 3,
-      "e": "Pregunta oficial #33 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Neo4j.»."
+      "e": "Pregunta oficial #33 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Neo4j.».",
+      "b": "II",
+      "t": 5
     },
     {
       "q": "En el contexto de las bases de datos orientadas a objetos, ¿cuál de los siguientes NO es considerado un constructor de tipo de colección?",
@@ -415,7 +427,9 @@
         "Lista."
       ],
       "c": 0,
-      "e": "Pregunta oficial #34 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Columna.»."
+      "e": "Pregunta oficial #34 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Columna.».",
+      "b": "II",
+      "t": 5
     },
     {
       "q": "En el contexto de las bases de datos orientadas a objetos, y en relación con el identificador de objeto único (OID), ¿cuál de las siguientes opciones es correcta?",
@@ -426,7 +440,9 @@
         "Está almacenado en el programa de aplicación que declara el objeto."
       ],
       "c": 2,
-      "e": "Pregunta oficial #35 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Está generado por el sistema.»."
+      "e": "Pregunta oficial #35 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Está generado por el sistema.».",
+      "b": "II",
+      "t": 5
     },
     {
       "q": "Indique cuál de las siguientes opciones se corresponde con tipos de bases de datos NoSQL:",
@@ -437,7 +453,9 @@
         "Grafos y metodológicas. 2025 - TAI-L (MODELO A) Página 3 de 14"
       ],
       "c": 2,
-      "e": "Pregunta oficial #36 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Documentales y clave-valor.»."
+      "e": "Pregunta oficial #36 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Documentales y clave-valor.».",
+      "b": "II",
+      "t": 5
     },
     {
       "q": "En el modelo de datos dimensional de Kimball, una dimensión outrigger es:",
@@ -448,7 +466,9 @@
         "Una tabla de hechos enlazada en una tabla de dimensión."
       ],
       "c": 1,
-      "e": "Pregunta oficial #37 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Una tabla de dimensión enlazada en otra tabla de dimensión.»."
+      "e": "Pregunta oficial #37 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Una tabla de dimensión enlazada en otra tabla de dimensión.».",
+      "b": "II",
+      "t": 6
     },
     {
       "q": "En una entidad de base de datos con 4 columnas y 7 filas:",
@@ -459,7 +479,9 @@
         "El dominio es 4 y la cardinalidad 7."
       ],
       "c": 0,
-      "e": "Pregunta oficial #38 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «El grado es 4 y la cardinalidad 7.»."
+      "e": "Pregunta oficial #38 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «El grado es 4 y la cardinalidad 7.».",
+      "b": "III",
+      "t": 1
     },
     {
       "q": "Un atributo representado con una elipse discontinua en un diagrama entidad-relación significa que es un atributo:",
@@ -496,7 +518,9 @@
         "La raíz es un nodo negro."
       ],
       "c": 3,
-      "e": "Pregunta oficial #41 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «La raíz es un nodo negro.»."
+      "e": "Pregunta oficial #41 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «La raíz es un nodo negro.».",
+      "b": "II",
+      "t": 3
     },
     {
       "q": "¿A qué tipo de comandos SQL pertenece la instrucción DENY en Transact-SQL?",
@@ -598,7 +622,9 @@
         "Solo se cargan en memoria si son necesarios. Si no se usan, no se cargan."
       ],
       "c": 3,
-      "e": "Pregunta oficial #49 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Solo se cargan en memoria si son necesarios. Si no se usan, no se cargan.»."
+      "e": "Pregunta oficial #49 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Solo se cargan en memoria si son necesarios. Si no se usan, no se cargan.».",
+      "b": "III",
+      "t": 5
     },
     {
       "q": "¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?",
@@ -687,7 +713,9 @@
         "OneTrust."
       ],
       "c": 3,
-      "e": "Pregunta oficial #56 (TAI LI 2025 modelo A). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación."
+      "e": "Pregunta oficial #56 (TAI LI 2025 modelo A). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
+      "b": "III",
+      "t": 9
     },
     {
       "q": "En el contexto de una plataforma de desarrollo colaborativo, ¿qué describe mejor una “pull request”?",
@@ -713,7 +741,7 @@
       "c": 0,
       "e": "Pregunta oficial #58 (TAI LI 2025 modelo A). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
-      "t": 6
+      "t": 9
     },
     {
       "q": "¿Qué formato de disco se puede usar de manera nativa tanto en sistemas operativos Windows, en volúmenes de más de 32 GB, como en macOS Tahoe?",
@@ -724,7 +752,9 @@
         "tail -u"
       ],
       "c": 0,
-      "e": "Pregunta oficial #59 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «tail -r»."
+      "e": "Pregunta oficial #59 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «tail -r».",
+      "b": "II",
+      "t": 4
     },
     {
       "q": "Una tarea en el Crontab de Linux con la especificación de tiempo 0 5 8 11 * se ejecutará:",
@@ -800,7 +830,9 @@
         "Account Lockout Controller (ALC)."
       ],
       "c": 0,
-      "e": "Pregunta oficial #66 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Password Settings Object (PSO).»."
+      "e": "Pregunta oficial #66 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Password Settings Object (PSO).».",
+      "b": "IV",
+      "t": 1
     },
     {
       "q": "Dentro de la administración de seguridad en switches, ¿en qué consiste una dirección MAC de tipo \"sticky\"?",
@@ -824,7 +856,9 @@
         "SCAP."
       ],
       "c": 0,
-      "e": "Pregunta oficial #68 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «NVD.»."
+      "e": "Pregunta oficial #68 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «NVD.».",
+      "b": "IV",
+      "t": 5
     },
     {
       "q": "De acuerdo con las recomendaciones del CCN-CERT, un requisito para una contraseña robusta es:",
@@ -848,7 +882,9 @@
         "IDA (Intermediate Distribution Area)."
       ],
       "c": 1,
-      "e": "Pregunta oficial #70 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «EDA (Equipment Distribution Area).»."
+      "e": "Pregunta oficial #70 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «EDA (Equipment Distribution Area).».",
+      "b": "IV",
+      "t": 5
     },
     {
       "q": "Dentro del modelo de referencia OSI, ¿qué capa tiene como función principal la negociación de la sintaxis de transferencia y la aplicación de transformaciones de datos tales como el cifrado y la compresión?",
@@ -872,7 +908,9 @@
         "Los datos se almacenan en los nodos intermedios antes de ser reenviados."
       ],
       "c": 2,
-      "e": "Pregunta oficial #72 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Se establece un camino físico o lógico dedicado y exclusivo entre los nodos durante la comunicación.»."
+      "e": "Pregunta oficial #72 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Se establece un camino físico o lógico dedicado y exclusivo entre los nodos durante la comunicación.».",
+      "b": "IV",
+      "t": 6
     },
     {
       "q": "Dada la red 10.0.0.0/8, se necesitan crear 600 subredes. ¿Cuál es la máscara de subred mínima que satisface este requisito?",
@@ -937,7 +975,7 @@
       "c": 0,
       "e": "Pregunta oficial #77 (TAI LI 2025 modelo A). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.",
       "b": "IV",
-      "t": 4
+      "t": 9
     },
     {
       "q": "En el diseño de una arquitectura de red segura, ¿qué configuración perimetral permite aislar los servidores que ofrecen servicios al exterior, impidiendo que una intrusión en estos comprometa directamente la red interna?",
@@ -976,7 +1014,7 @@
       "c": 2,
       "e": "Pregunta oficial #80 (TAI LI 2025 modelo A). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.",
       "b": "IV",
-      "t": 4
+      "t": 10
     },
     {
       "q": "En relación con la Agenda España Digital 2026, indique la respuesta correcta:",
@@ -988,7 +1026,9 @@
       ],
       "c": 1,
       "e": "Pregunta de reserva #1 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Una de las prioridades de la Estrategia de Tecnologías Cuánticas de España es demostrar el impacto de la sensó».",
-      "reserva": true
+      "reserva": true,
+      "b": "I",
+      "t": 6
     },
     {
       "q": "De acuerdo con el CCN-CERT, solo se autorizan los métodos de Key Exchange que proporcionen una fortaleza de seguridad de, al menos:",
@@ -1029,7 +1069,7 @@
       "c": 2,
       "e": "Pregunta de reserva #4 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Radix.» (repasar Tema II.2 en el Manual).",
       "b": "II",
-      "t": 2,
+      "t": 3,
       "reserva": true
     },
     {

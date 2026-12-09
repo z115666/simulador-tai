@@ -3,7 +3,7 @@ import re
 import json
 import subprocess
 
-ROOT = r"D:\Examen_TAI"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, "notebooklm")
 os.makedirs(OUT_DIR, exist_ok=True)
 
@@ -75,7 +75,7 @@ temario = {
 }
 
 cat = json.load(open(os.path.join(ROOT, "examenes_json", "catalogo_oficiales.json"), encoding="utf-8"))
-bank = json.load(open(os.path.join(ROOT, "bank.json"), encoding="utf-8"))
+bank = json.load(open(os.path.join(ROOT, "data", "bank.json"), encoding="utf-8"))
 
 # Index official questions by (b, t)
 of_by_bt = {}
@@ -86,7 +86,7 @@ for ex in cat["examenes"]:
 
 BLOQUE_TIT = {
     "I": "Bloque I: Organización del Estado y Administración Electrónica (Temas 1 a 9)",
-    "II": "Bloque II: Tecnología Básica (Temas 1 a 4)",
+    "II": "Bloque II: Tecnología Básica (Temas 1 a 6)",
     "III": "Bloque III: Desarrollo de Sistemas (Temas 1 a 9)",
     "IV": "Bloque IV: Sistemas y Comunicaciones (Temas 1 a 10)",
 }
@@ -102,13 +102,14 @@ def render_topic_md(x):
     if x.get("normas"):
         lines.append("### Normativa y referencias oficiales")
         for n in x["normas"]:
-            lines.append(f"- {n['nombre']} ({n['url']})")
+            lines.append(f"- {n['nombre']}" + (f" ({n['url']})" if n.get('url') else ""))
         lines.append("")
     for s in x.get("secciones", []):
         lines.append(f"### {s['h']}")
         if s.get("p"):
-            lines.append(s["p"])
-            lines.append("")
+            for para in (s["p"] if isinstance(s["p"], list) else [s["p"]]):
+                lines.append(para)
+                lines.append("")
         if s.get("tabla"):
             cols = s["tabla"]["cols"]
             lines.append("| " + " | ".join(cols) + " |")
@@ -192,6 +193,6 @@ for ext in ("txt", "md"):
 print(f"OK Supuestos_Practicos.txt ({len(sup_text):6d} chars)")
 
 full_text = "\n".join(all_md)
-with open(os.path.join(OUT_DIR, "Manual_Completo_32_Temas.txt"), "w", encoding="utf-8") as f:
+with open(os.path.join(OUT_DIR, "Manual_Completo_34_Temas.txt"), "w", encoding="utf-8") as f:
     f.write(full_text)
-print(f"OK Manual_Completo_32_Temas.txt ({len(full_text):6d} chars)")
+print(f"OK Manual_Completo_34_Temas.txt ({len(full_text):6d} chars)")

@@ -69,29 +69,44 @@ Las diferencias entre los tres estados del art. 116 y los dos procedimientos de 
 - **P:** ¿Quién expide los decretos acordados en el Consejo de Ministros? **R:** El Rey (art. 62.f CE).
 - **P:** Art. 30.4 CE en casos de grave riesgo, catástrofe o calamidad **R:** Mediante ley podrán REGULARSE los deberes de los ciudadanos.
 
-### Preguntas oficiales reales INAP 2019-2025 (8 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (13 preguntas)
 1. **[2025]** En la Constitución Española de 1978, en relación con la sucesión al trono se prefiere siempre:
    - **Respuesta correcta:** En la misma línea, el grado más próximo al más remoto.
    - **Clave:** Pregunta oficial #1 (TAI LI 2025 modelo A). Clave: CE Título II (art. 57.1): línea anterior > grado más próximo > varón > mayor edad.
 2. **[2025]** Indique cuál de los siguientes principios se garantiza en el artículo 9 de la Constitución Española de 1978:
    - **Respuesta correcta:** La interdicción de la arbitrariedad de los poderes públicos.
    - **Clave:** Pregunta oficial #2 (TAI LI 2025 modelo A). Clave: CE art. 9.3: garantiza legalidad, jerarquía, publicidad, irretroactividad de sancionadoras no favorables, seguridad jurídica, responsabilidad e interdicción de la arbitrariedad.
-3. **[2025]** ¿Cuántas veces se ha reformado la Constitución Española de 1978 desde su aprobación?
+3. **[2025]** ¿Cuál de las siguientes afirmaciones sobre la Diputación Permanente es correcta, según el artículo 78 de la Constitución Española de 1978?
+   - **Respuesta correcta:** En cada Cámara habrá una Diputación Permanente compuesta de un mínimo de veintiún miembros, que representarán a los grupos parlamentarios en proporción a su importancia numérica.
+   - **Clave:** Pregunta oficial #3 (TAI LI 2025 modelo A). Clave: CE art. 78: mínimo 21 miembros en cada Cámara, proporcionales a grupos parlamentarios, presidida por el Presidente de la Cámara.
+4. **[2025]** ¿Cuántas veces se ha reformado la Constitución Española de 1978 desde su aprobación?
    - **Respuesta correcta:** Cuatro veces.
    - **Clave:** Pregunta oficial #1 (TAI LI 2025 extraordinario). Clave: CE Título X: 4 reformas (1992 art. 13.2, 2011 art. 135, 2024 art. 49 y mayo 2026 art. 69.3 Formentera). Ordinaria art. 167 (3/5); agravada art. 168 (2/3, disolución, ratificación y referéndum obligatorio).
-4. **[2025]** Según el artículo 55 de la Constitución Española de 1978, cuando se acuerde declarado el estado de excepción, ¿qué derecho reconocido podrá ser suspendido?
+5. **[2025]** Según el artículo 55 de la Constitución Española de 1978, cuando se acuerde declarado el estado de excepción, ¿qué derecho reconocido podrá ser suspendido?
    - **Respuesta correcta:** A comunicar o recibir libremente información veraz por cualquier medio de difusión.
    - **Clave:** Pregunta oficial #2 (TAI LI 2025 extraordinario). Clave: CE arts. 55 y 116: alarma (15 días, sin suspensión), excepción (30 días, suspende salvo art. 17.3), sitio (mayoría absoluta Congreso, incluye art. 17.3).
-5. **[2024]** ¿Cuál de los siguientes derechos recogidos en el Capítulo Segundo del Título I de la Constitución Española NO forma parte de los Derechos Fundamentales y Libertades Públicas (Artículos 15 a 29)?
+6. **[2024]** ¿Cuál de los siguientes derechos recogidos en el Capítulo Segundo del Título I de la Constitución Española NO forma parte de los Derechos Fundamentales y Libertades Públicas (Artículos 15 a 29)?
    - **Respuesta correcta:** Derecho a la propiedad privada.
    - **Clave:** Pregunta oficial #1 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Derecho a la propiedad privada.» (repasar Tema I.1 en el Manual).
-6. **[2023]** La suspensión de los derechos y libertades se encuentra regulada en la CE en:
+7. **[2024]** Según el Título I, Capítulo Cuarto, “De las garantías de las libertades y derechos fundamentales” de la Constitución Española de 1978, señale la opción correcta:
+   - **Respuesta correcta:** Una ley orgánica regulará la institución del Defensor del Pueblo.
+   - **Clave:** Pregunta oficial #2 (TAI LI 2024 modelo A). Clave: CE art. 54 y LO 3/1981: alto comisionado de las Cortes elegido por 5 años (3/5 Congreso y 3/5 Senado).
+8. **[2024]** Señale la respuesta INCORRECTA de acuerdo con el Título II, artículo 62 de la Constitución Española de 1978. Corresponde al Rey:
+   - **Respuesta correcta:** Convocar a referéndum en los casos previstos en la Constitución, previa autorización de las Cortes Generales.
+   - **Clave:** Pregunta oficial #3 (TAI LI 2024 modelo A). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.
+9. **[2023]** De acuerdo con el artículo 64 de la Constitución Española de 1978 (en adelante CE), los actos del Rey, excepto la propuesta y el nombramiento del Presidente del Gobierno, y la disolución de las Cámaras prevista en el artículo 99, serán refrendados por:
+   - **Respuesta correcta:** El Presidente del Gobierno y, en su caso, por los Ministros competentes.
+   - **Clave:** Pregunta oficial #1 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «El Presidente del Gobierno y, en su caso, por los Ministros competentes.» (repasar Tema I.3 en el Manual).
+10. **[2023]** La suspensión de los derechos y libertades se encuentra regulada en la CE en:
    - **Respuesta correcta:** En el Capítulo V del Título I.
    - **Clave:** Pregunta oficial #2 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «En el Capítulo V del Título I.» (repasar Tema I.1 en el Manual).
-7. **[2019]** En relación a los derechos y deberes de los ciudadanos, el artículo 30 de la Constitución Española indica que:
+11. **[2019]** En relación a los derechos y deberes de los ciudadanos, el artículo 30 de la Constitución Española indica que:
    - **Respuesta correcta:** Mediante ley podrán regularse los deberes de los ciudadanos en los casos de grave riesgo, catástrofe o calamidad pública.
    - **Clave:** Pregunta oficial #1 (TAI LI 2019). Clave: respuesta oficial verificada «Mediante ley podrán regularse los deberes de los ciudadanos en los casos de grave riesgo, catástrofe o calamid» (repasar Tema I.1 en el Manual).
-8. **[2019]** Indique cuál es el Título de la Constitución Española relativo a la Organización Territorial del Estado:
+12. **[2019]** Según el artículo 62 de la Constitución Española, ¿a quién corresponde expedir los decretos acordados en el Consejo de Ministros?
+   - **Respuesta correcta:** Al Rey.
+   - **Clave:** Pregunta oficial #2 (TAI LI 2019). Clave: respuesta oficial verificada «Al Rey.» (repasar Tema I.3 en el Manual).
+13. **[2019]** Indique cuál es el Título de la Constitución Española relativo a la Organización Territorial del Estado:
    - **Respuesta correcta:** Título VIII.
    - **Clave:** Pregunta oficial #8 (TAI LI 2019). Clave: respuesta oficial verificada «Título VIII.» (repasar Tema I.1 en el Manual).
 
@@ -148,10 +163,10 @@ El TC es el intérprete supremo de la Constitución (independiente del Poder Jud
 - **P:** Impugnación del Gobierno ante el TC de una norma autonómica (art. 161.2) **R:** Produce su SUSPENSIÓN; el TC debe ratificarla o levantarla en un plazo máx. de 5 meses.
 - **P:** ¿Quién puede ser elegido Defensor del Pueblo (LO 3/1981)? **R:** Cualquier español mayor de edad que se encuentre en el pleno disfrute de sus derechos civiles y políticos.
 
-### Preguntas oficiales reales INAP 2019-2025 (15 preguntas)
-1. **[2025]** ¿Cuál de las siguientes afirmaciones sobre la Diputación Permanente es correcta, según el artículo 78 de la Constitución Española de 1978?
-   - **Respuesta correcta:** En cada Cámara habrá una Diputación Permanente compuesta de un mínimo de veintiún miembros, que representarán a los grupos parlamentarios en proporción a su importancia numérica.
-   - **Clave:** Pregunta oficial #3 (TAI LI 2025 modelo A). Clave: CE art. 78: mínimo 21 miembros en cada Cámara, proporcionales a grupos parlamentarios, presidida por el Presidente de la Cámara.
+### Preguntas oficiales reales INAP 2019-2025 (14 preguntas)
+1. **[2025]** ¿Cuáles son las funciones que el artículo 66 de la Constitución Española de 1978 atribuye directamente a las Cortes Generales?
+   - **Respuesta correcta:** Ejercer la potestad legislativa del Estado, aprobar los Presupuestos y controlar la acción del Gobierno.
+   - **Clave:** Pregunta oficial #4 (TAI LI 2025 modelo A). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.
 2. **[2025]** Según establece el artículo 66 de la Constitución Española de 1978, las Cortes Generales están formadas por:
    - **Respuesta correcta:** El Congreso de los Diputados y el Senado.
    - **Clave:** Pregunta oficial #3 (TAI LI 2025 extraordinario). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.
@@ -161,37 +176,34 @@ El TC es el intérprete supremo de la Constitución (independiente del Poder Jud
 4. **[2025]** Según el artículo 161 de la Constitución Española de 1978, cuando el Gobierno impugna ante el Tribunal Constitucional una disposición adoptada por los órganos de una Comunidad Autónoma, ¿qué efecto produce dicha impugnación y en qué plazo debe resolverla el Tribunal?
    - **Respuesta correcta:** Produce la suspensión de la disposición o resolución recurrida; el Tribunal Constitucional deberá ratificarla o levantarla en un plazo no superior a cinco meses.
    - **Clave:** Pregunta oficial #5 (TAI LI 2025 extraordinario). Clave: CE art. 159: 12 magistrados por 9 años (4 Congreso, 4 Senado, 2 Gobierno, 2 CGPJ), renovación por tercios cada 3 años.
-5. **[2024]** Según el Título I, Capítulo Cuarto, “De las garantías de las libertades y derechos fundamentales” de la Constitución Española de 1978, señale la opción correcta:
-   - **Respuesta correcta:** Una ley orgánica regulará la institución del Defensor del Pueblo.
-   - **Clave:** Pregunta oficial #2 (TAI LI 2024 modelo A). Clave: CE art. 54 y LO 3/1981: alto comisionado de las Cortes elegido por 5 años (3/5 Congreso y 3/5 Senado).
-6. **[2024]** Señale la respuesta INCORRECTA de acuerdo con el Título II, artículo 62 de la Constitución Española de 1978. Corresponde al Rey:
-   - **Respuesta correcta:** Convocar a referéndum en los casos previstos en la Constitución, previa autorización de las Cortes Generales.
-   - **Clave:** Pregunta oficial #3 (TAI LI 2024 modelo A). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.
-7. **[2024]** ¿Quién puede ser elegido Defensor del Pueblo, según la Ley Orgánica 3/1981, de 6 de abril?
+5. **[2024]** ¿Quién puede ser elegido Defensor del Pueblo, según la Ley Orgánica 3/1981, de 6 de abril?
    - **Respuesta correcta:** Cualquier español mayor de edad que se encuentre en el pleno disfrute de sus derechos civiles y políticos.
    - **Clave:** Pregunta oficial #4 (TAI LI 2024 modelo A). Clave: CE art. 54 y LO 3/1981: alto comisionado de las Cortes elegido por 5 años (3/5 Congreso y 3/5 Senado).
-8. **[2024]** Según el artículo 71 de la Constitución Española de 1978, ¿quién es el competente en las causas contra Diputados y Senadores?
+6. **[2024]** Según el artículo 71 de la Constitución Española de 1978, ¿quién es el competente en las causas contra Diputados y Senadores?
    - **Respuesta correcta:** Sala de lo Penal del Tribunal Supremo.
    - **Clave:** Pregunta oficial #5 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Sala de lo Penal del Tribunal Supremo.» (repasar Tema I.2 en el Manual).
-9. **[2024]** Según el Título III "De las Cortes Generales" de la Constitución Española de 1978, las Cámaras podrán:
+7. **[2024]** Según el Título III "De las Cortes Generales" de la Constitución Española de 1978, las Cámaras podrán:
    - **Respuesta correcta:** Recibir peticiones individuales y colectivas, siempre por escrito, quedando prohibida la presentación directa por manifestaciones ciudadanas.
    - **Clave:** Pregunta oficial #6 (TAI LI 2024 modelo A). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.
-10. **[2024]** Según lo establecido en el artículo 159 de la Constitución Española de 1978, los miembros del Tribunal Constitucional serán designados por períodos de:
+8. **[2024]** Según lo establecido en el artículo 159 de la Constitución Española de 1978, los miembros del Tribunal Constitucional serán designados por períodos de:
    - **Respuesta correcta:** 9 años y se renovarán por terceras partes cada 3.
    - **Clave:** Pregunta oficial #7 (TAI LI 2024 modelo A). Clave: CE art. 159: 12 magistrados por 9 años (4 Congreso, 4 Senado, 2 Gobierno, 2 CGPJ), renovación por tercios cada 3 años.
-11. **[2023]** De acuerdo con el artículo 78 de la CE, expirado el mandato de las Cortes Generales o en caso de disolución de las mismas, las Diputaciones Permanentes seguirán ejerciendo sus funciones hasta:
+9. **[2023]** Según el artículo 68 de la CE, ¿cuál es la circunscripción electoral en nuestro sistema electoral?
+   - **Respuesta correcta:** La provincia.
+   - **Clave:** Pregunta oficial #3 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «La provincia.».
+10. **[2023]** De acuerdo con el artículo 78 de la CE, expirado el mandato de las Cortes Generales o en caso de disolución de las mismas, las Diputaciones Permanentes seguirán ejerciendo sus funciones hasta:
    - **Respuesta correcta:** La constitución de las nuevas Cortes Generales.
    - **Clave:** Pregunta oficial #5 (TAI LI 2023 (OEP 2020-2022)). Clave: CE art. 78: mínimo 21 miembros en cada Cámara, proporcionales a grupos parlamentarios, presidida por el Presidente de la Cámara.
-12. **[2023]** La CE regula la institución del Defensor del Pueblo como:
+11. **[2023]** La CE regula la institución del Defensor del Pueblo como:
    - **Respuesta correcta:** Alto comisionado de las Cortes Generales.
    - **Clave:** Pregunta oficial #19 (TAI LI 2023 (OEP 2020-2022)). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.
-13. **[2019]** Según el artículo 159 de la Constitución Española, el Tribunal Constitucional se compone de:
+12. **[2019]** Según el artículo 159 de la Constitución Española, el Tribunal Constitucional se compone de:
    - **Respuesta correcta:** Doce miembros nombrados por el Rey; de ellos, cuatro serán a propuesta del Congreso por mayoría de tres quintos de sus miembros.
    - **Clave:** Pregunta oficial #3 (TAI LI 2019). Clave: CE art. 159: 12 magistrados por 9 años (4 Congreso, 4 Senado, 2 Gobierno, 2 CGPJ), renovación por tercios cada 3 años.
-14. **[2019]** Según el artículo 68 de la Constitución Española, indique de cuántos diputados se compone el Congreso:
+13. **[2019]** Según el artículo 68 de la Constitución Española, indique de cuántos diputados se compone el Congreso:
    - **Respuesta correcta:** De un mínimo de 300 y de un máximo de 400.
    - **Clave:** Pregunta oficial #4 (TAI LI 2019). Clave: respuesta oficial verificada «De un mínimo de 300 y de un máximo de 400.» (repasar Tema I.2 en el Manual).
-15. **[2019]** Según lo establecido en el artículo 82 de la Constitución Española, cuando se trate de refundir varios textos legales en uno solo, la delegación legislativa de las Cortes Generales en el Gobierno deberá otorgarse mediante:
+14. **[2019]** Según lo establecido en el artículo 82 de la Constitución Española, cuando se trate de refundir varios textos legales en uno solo, la delegación legislativa de las Cortes Generales en el Gobierno deberá otorgarse mediante:
    - **Respuesta correcta:** Una Ley Ordinaria.
    - **Clave:** Pregunta oficial #10 (TAI LI 2019). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.
 
@@ -239,41 +251,32 @@ El art. 103 CE fija los principios de actuación de la Administración: eficacia
 - **P:** Causas de cese del Gobierno (art. 101 CE) **R:** Elecciones generales, pérdida de confianza parlamentaria, dimisión o fallecimiento de su Presidente.
 - **P:** Principios de la Administración Pública (art. 103.1 CE) **R:** Eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho.
 
-### Preguntas oficiales reales INAP 2019-2025 (12 preguntas)
-1. **[2025]** ¿Cuáles son las funciones que el artículo 66 de la Constitución Española de 1978 atribuye directamente a las Cortes Generales?
-   - **Respuesta correcta:** Ejercer la potestad legislativa del Estado, aprobar los Presupuestos y controlar la acción del Gobierno.
-   - **Clave:** Pregunta oficial #4 (TAI LI 2025 modelo A). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.
-2. **[2025]** Conforme al artículo 21 de la Ley 50/1997, de 27 de noviembre, del Gobierno, ¿cuál de las siguientes opciones es una función del Gobierno en funciones?
+### Preguntas oficiales reales INAP 2019-2025 (9 preguntas)
+1. **[2025]** Conforme al artículo 21 de la Ley 50/1997, de 27 de noviembre, del Gobierno, ¿cuál de las siguientes opciones es una función del Gobierno en funciones?
    - **Respuesta correcta:** Limitar su gestión al despacho ordinario de los asuntos públicos.
    - **Clave:** Pregunta oficial #5 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Limitar su gestión al despacho ordinario de los asuntos públicos.» (repasar Tema I.3 en el Manual).
-3. **[2025]** Según establece el artículo 99 de la Constitución Española de 1978 que regula el proceso de investidura del Presidente del Gobierno, ¿qué mayoría se exige en la primera votación?
+2. **[2025]** Según establece el artículo 99 de la Constitución Española de 1978 que regula el proceso de investidura del Presidente del Gobierno, ¿qué mayoría se exige en la primera votación?
    - **Respuesta correcta:** Mayoría absoluta del Congreso de los Diputados.
    - **Clave:** Pregunta oficial #6 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Mayoría absoluta del Congreso de los Diputados.» (repasar Tema I.3 en el Manual).
-4. **[2025]** Según el artículo 101 de la Constitución Española de 1978, ¿cuál es causa de cese del Gobierno?
+3. **[2025]** Según el artículo 101 de la Constitución Española de 1978, ¿cuál es causa de cese del Gobierno?
    - **Respuesta correcta:** Por dimisión de su Presidente.
    - **Clave:** Pregunta oficial #6 (TAI LI 2025 extraordinario). Clave: respuesta oficial verificada «Por dimisión de su Presidente.» (repasar Tema I.3 en el Manual).
-5. **[2025]** Según establece el artículo 18 de la ley 50/1997, de 27 de noviembre, del Gobierno, que regula el funcionamiento del Consejo de Ministros, ¿quién actúa como Secretario de este órgano colegiado?
+4. **[2025]** Según establece el artículo 18 de la ley 50/1997, de 27 de noviembre, del Gobierno, que regula el funcionamiento del Consejo de Ministros, ¿quién actúa como Secretario de este órgano colegiado?
    - **Respuesta correcta:** El Ministro de la Presidencia.
    - **Clave:** Pregunta oficial #7 (TAI LI 2025 extraordinario). Clave: respuesta oficial verificada «El Ministro de la Presidencia.» (repasar Tema I.3 en el Manual).
-6. **[2024]** El Gobierno se rige, en su organización y funcionamiento, entre otras, por la Ley:
+5. **[2024]** El Gobierno se rige, en su organización y funcionamiento, entre otras, por la Ley:
    - **Respuesta correcta:** Ley 50/1997, de 27 de noviembre.
    - **Clave:** Pregunta oficial #8 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Ley 50/1997, de 27 de noviembre.» (repasar Tema I.3 en el Manual).
-7. **[2024]** La Constitución Española de 1978 en su artículo 113 establece que:
+6. **[2024]** La Constitución Española de 1978 en su artículo 113 establece que:
    - **Respuesta correcta:** El Congreso de los Diputados puede exigir la responsabilidad política del Gobierno mediante la adopción por mayoría absoluta de la moción de censura.
    - **Clave:** Pregunta oficial #9 (TAI LI 2024 modelo A). Clave: CE arts. 112–113: confianza = mayoría simple; moción de censura = constructiva, 1/10 diputados y mayoría absoluta.
-8. **[2023]** De acuerdo con el artículo 64 de la Constitución Española de 1978 (en adelante CE), los actos del Rey, excepto la propuesta y el nombramiento del Presidente del Gobierno, y la disolución de las Cámaras prevista en el artículo 99, serán refrendados por:
-   - **Respuesta correcta:** El Presidente del Gobierno y, en su caso, por los Ministros competentes.
-   - **Clave:** Pregunta oficial #1 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «El Presidente del Gobierno y, en su caso, por los Ministros competentes.» (repasar Tema I.3 en el Manual).
-9. **[2023]** Según el artículo 18 de la ley 50/1997, de 27 de noviembre, del Gobierno que regula el funcionamiento del Consejo de Ministros, ¿quién actúa como Secretario de este órgano colegiado?
+7. **[2023]** Según el artículo 18 de la ley 50/1997, de 27 de noviembre, del Gobierno que regula el funcionamiento del Consejo de Ministros, ¿quién actúa como Secretario de este órgano colegiado?
    - **Respuesta correcta:** El Ministro de la Presidencia.
    - **Clave:** Pregunta oficial #4 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «El Ministro de la Presidencia.» (repasar Tema I.3 en el Manual).
-10. **[2019]** Según el artículo 62 de la Constitución Española, ¿a quién corresponde expedir los decretos acordados en el Consejo de Ministros?
-   - **Respuesta correcta:** Al Rey.
-   - **Clave:** Pregunta oficial #2 (TAI LI 2019). Clave: respuesta oficial verificada «Al Rey.» (repasar Tema I.3 en el Manual).
-11. **[2019]** Según se expone en el artículo 113 de la Constitución Española, la moción de censura deberá ser propuesta por:
+8. **[2019]** Según se expone en el artículo 113 de la Constitución Española, la moción de censura deberá ser propuesta por:
    - **Respuesta correcta:** Al menos la décima parte de los Diputados.
    - **Clave:** Pregunta oficial #5 (TAI LI 2019). Clave: CE arts. 112–113: confianza = mayoría simple; moción de censura = constructiva, 1/10 diputados y mayoría absoluta.
-12. **[2019]** De acuerdo con el artículo 103.1 de la Constitución Española, la Administración Pública sirve con objetividad los intereses generales y actúa de acuerdo con los principios de:
+9. **[2019]** De acuerdo con el artículo 103.1 de la Constitución Española, la Administración Pública sirve con objetividad los intereses generales y actúa de acuerdo con los principios de:
    - **Respuesta correcta:** Eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho.
    - **Clave:** Pregunta oficial #9 (TAI LI 2019). Clave: respuesta oficial verificada «Eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al » (repasar Tema I.3 en el Manual).
 
@@ -313,7 +316,7 @@ La Ley 19/2013 obliga a la publicidad activa (institucional, económica, contrat
 - Prescripción de faltas TREBEP: muy graves 3 años, graves 2 años, leves 6 meses.
 - En Ley 19/2013 el silencio administrativo es NEGATIVO (desestimatorio).
 
-### Preguntas oficiales reales INAP 2019-2025 (13 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (11 preguntas)
 1. **[2025]** Dentro del marco de la Agenda 2030, señale cuál de los siguientes es el Objetivo de Desarrollo Sostenible número 1:
    - **Respuesta correcta:** Erradicación de la pobreza.
    - **Clave:** Pregunta oficial #7 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Erradicación de la pobreza.» (repasar Tema I.4 en el Manual).
@@ -323,36 +326,30 @@ La Ley 19/2013 obliga a la publicidad activa (institucional, económica, contrat
 3. **[2025]** Según establece la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, señale cuál de los siguientes es miembro de la Comisión de Transparencia y Buen Gobierno:
    - **Respuesta correcta:** Un representante del Defensor del Pueblo.
    - **Clave:** Pregunta oficial #9 (TAI LI 2025 modelo A). Clave: CE art. 54 y LO 3/1981: alto comisionado de las Cortes elegido por 5 años (3/5 Congreso y 3/5 Senado).
-4. **[2025]** En relación con el uso de pseudónimos en los certificados cualificados, la Ley 6/2020, de 11 de noviembre, reguladora de determinados aspectos de los servicios electrónicos de confianza, establece que:
-   - **Respuesta correcta:** El prestador está obligado a revelar la identidad real a solicitud de los órganos judiciales y otras autoridades públicas en el ejercicio de sus funciones.
-   - **Clave:** Pregunta oficial #14 (TAI LI 2025 modelo A). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
-5. **[2025]** De acuerdo con el artículo 17.2 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, la solicitud de acceso a la información podrá presentarse por cualquier medio que permita tener constancia de:
+4. **[2025]** De acuerdo con el artículo 17.2 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, la solicitud de acceso a la información podrá presentarse por cualquier medio que permita tener constancia de:
    - **Respuesta correcta:** Una dirección de contacto, preferentemente electrónica, a efectos de comunicaciones.
    - **Clave:** Pregunta oficial #8 (TAI LI 2025 extraordinario). Clave: Ley 19/2013: acceso a información pública (plazo 1 mes, ampliable 1 mes; silencio negativo; reclama ante Consejo de Transparencia).
-6. **[2025]** Señale la respuesta correcta respecto a la garantía de los derechos digitales reflejada en la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales:
-   - **Respuesta correcta:** Los trabajadores y los empleados públicos tendrán derecho a la desconexión digital a fin de garantizar, fuera del tiempo de trabajo legal o convencionalmente establecido, el respeto de su tiempo de descanso, permisos y vacaciones, así como de su intimidad personal y familiar.
-   - **Clave:** Pregunta oficial #14 (TAI LI 2025 extraordinario). Clave: RDL 5/2015 (TREBEP): art. 8 clases de personal; art. 55 igualdad, mérito y capacidad; art. 76 grupos (C1: Bachiller o Técnico).
-7. **[2024]** Señale la respuesta correcta sobre la solicitud de acceso a la información pública que recoge el artículo 17 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno:
+5. **[2025]** Conforme establece el artículo 18 de la Ley 53/1984, de 26 de diciembre, de Incompatibilidades del personal al servicio de las Administraciones Públicas, todas las resoluciones de compatibilidad para desempeñar un segundo puesto o actividad en el sector público o el ejercicio de actividades privadas se inscribirán:
+   - **Respuesta correcta:** En los Registros de Personal correspondientes.
+   - **Clave:** Pregunta oficial #9 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «En los Registros de Personal correspondientes.».
+6. **[2024]** Señale la respuesta correcta sobre la solicitud de acceso a la información pública que recoge el artículo 17 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno:
    - **Respuesta correcta:** Deberá dirigirse al titular del órgano administrativo o entidad que posea la información.
    - **Clave:** Pregunta oficial #12 (TAI LI 2024 modelo A). Clave: Ley 19/2013: acceso a información pública (plazo 1 mes, ampliable 1 mes; silencio negativo; reclama ante Consejo de Transparencia).
-8. **[2024]** ¿Cuál es una característica de los sistemas distribuidos?
-   - **Respuesta correcta:** Escalabilidad: la capacidad computacional y de procesamiento puede escalarse hacia arriba según sea necesario cuando se añaden máquinas adicionales.
-   - **Clave:** Pregunta oficial #46 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Escalabilidad: la capacidad computacional y de procesamiento puede escalarse hacia arriba según sea necesario » (repasar Tema I.4 en el Manual).
-9. **[2023]** Según establece el artículo 24 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, el plazo máximo para resolver y notificar la resolución de una reclamación ante el Consejo de Transparencia y Buen Gobierno será de:
+7. **[2023]** Según establece el artículo 24 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, el plazo máximo para resolver y notificar la resolución de una reclamación ante el Consejo de Transparencia y Buen Gobierno será de:
    - **Respuesta correcta:** Tres meses, transcurrido el cual, la reclamación se entenderá desestimada.
    - **Clave:** Pregunta oficial #6 (TAI LI 2023 (OEP 2020-2022)). Clave: Ley 19/2013: acceso a información pública (plazo 1 mes, ampliable 1 mes; silencio negativo; reclama ante Consejo de Transparencia).
-10. **[2023]** Señale la respuesta correcta referente a los servicios comunes en materia de administración electrónica:
-   - **Respuesta correcta:** CIRCAB poderosa herramienta de trabajo en grupo para intercambio de información y trabajo colaborativo.
-   - **Clave:** Pregunta oficial #18 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «CIRCAB poderosa herramienta de trabajo en grupo para intercambio de información y trabajo colaborativo.» (repasar Tema I.4 en el Manual).
-11. **[2019]** ¿Cuál de los siguientes NO es uno de los 17 Objetivos de Desarrollo Sostenibles de la Agenda 2030?
+8. **[2023]** Señale cuál de los siguientes NO es un compromiso del IV Plan de Gobierno Abierto de España:
+   - **Respuesta correcta:** Participación de los jóvenes en políticas públicas.
+   - **Clave:** Pregunta oficial #7 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Participación de los jóvenes en políticas públicas.».
+9. **[2023]** Conforme establece el artículo 18 de la Ley 53/1984, de 26 de diciembre, de Incompatibilidades del personal al servicio de las Administraciones Públicas, todas las resoluciones de compatibilidad para desempeñar un segundo puesto o actividad en el sector público o el ejercicio de actividades privadas se inscribirán:
+   - **Respuesta correcta:** En los Registros de Personal correspondientes.
+   - **Clave:** Pregunta oficial #8 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «En los Registros de Personal correspondientes.».
+10. **[2019]** ¿Cuál de los siguientes NO es uno de los 17 Objetivos de Desarrollo Sostenibles de la Agenda 2030?
    - **Respuesta correcta:** Aguas residuales y saneamiento.
    - **Clave:** Pregunta oficial #6 (TAI LI 2019). Clave: respuesta oficial verificada «Aguas residuales y saneamiento.» (repasar Tema I.4 en el Manual).
-12. **[2019]** Según la Ley 19/2013, de transparencia, acceso a la información pública y buen gobierno, ¿cuál de los siguientes NO es miembro de la Comisión de Transparencia y Buen Gobierno?
+11. **[2019]** Según la Ley 19/2013, de transparencia, acceso a la información pública y buen gobierno, ¿cuál de los siguientes NO es miembro de la Comisión de Transparencia y Buen Gobierno?
    - **Respuesta correcta:** Un representante de la Subsecretaria de Estado de Administraciones Públicas.
    - **Clave:** Pregunta oficial #7 (TAI LI 2019). Clave: Ley 19/2013: acceso a información pública (plazo 1 mes, ampliable 1 mes; silencio negativo; reclama ante Consejo de Transparencia).
-13. **[2019]** ¿Qué solución común permite la gestión de la nómina de empleados públicos?
-   - **Respuesta correcta:** NEDAES
-   - **Clave:** Pregunta oficial #24 (TAI LI 2019). Clave: RDL 5/2015 (TREBEP): art. 8 clases de personal; art. 55 igualdad, mérito y capacidad; art. 76 grupos (C1: Bachiller o Técnico).
 
 ## Tema I.5: Igualdad, violencia de género, LGTBI y discapacidad
 **Frecuencia en exámenes INAP:** Muy alto (14 preguntas en 2019–2025: altísima rentabilidad)
@@ -382,7 +379,7 @@ Aprende las cifras, definiciones y órganos de cada norma.
 - Art. 49 LO 3/2007: las medidas de fomento del Gobierno para planes voluntarios se dirigen especialmente a PYMES.
 - Excedencia por violencia de género (art. 89.5 TREBEP): NO exige haber prestado un tiempo mínimo de servicios previos.
 
-### Preguntas oficiales reales INAP 2019-2025 (14 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (10 preguntas)
 1. **[2025]** De conformidad con el artículo 4 de la Ley Orgánica 1/2004, de 28 de diciembre, de Medidas de Protección Integral contra la Violencia de Género, indique cuál de las siguientes opciones es correcta en relación con los principios y valores del sistema educativo:
    - **Respuesta correcta:** Las Universidades incluirán y fomentarán en todos los ámbitos académicos la formación, docencia e investigación en igualdad de género y no discriminación de forma transversal.
    - **Clave:** Pregunta oficial #10 (TAI LI 2025 modelo A). Clave: LO 1/2004: protección integral, medidas laborales/funcionariales y Juzgados de Violencia sobre la Mujer.
@@ -398,33 +395,21 @@ Aprende las cifras, definiciones y órganos de cada norma.
 5. **[2025]** Según establece el artículo 49 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, para impulsar la adopción voluntaria de planes de igualdad el Gobierno establecerá:
    - **Respuesta correcta:** Medidas de fomento, especialmente dirigidas a las pequeñas y las medianas empresas, que incluirán el apoyo técnico necesario.
    - **Clave:** Pregunta oficial #11 (TAI LI 2025 extraordinario). Clave: LO 3/2007: composición equilibrada 60/40 (DA 1.ª); planes obligatorios ≥50 trabajadores; fomento voluntario en PYMES (art. 49).
-6. **[2024]** Señale la respuesta correcta sobre la normalización de bases de datos en Métrica v3:
-   - **Respuesta correcta:** Una entidad está en 2FN si está en 1FN y todos los atributos que no forman parte de las claves candidatas tienen dependencia funcional completa respecto de éstas.
-   - **Clave:** Pregunta oficial #32 (TAI LI 2024 modelo A). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).
-7. **[2023]** De acuerdo con el artículo 30 de la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, el grado de dependencia será revisable:
+6. **[2023]** De acuerdo con el artículo 30 de la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, el grado de dependencia será revisable:
    - **Respuesta correcta:** Todas las respuestas anteriores son correctas.
    - **Clave:** Pregunta oficial #9 (TAI LI 2023 (OEP 2020-2022)). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).
-8. **[2023]** Conforme el artículo 49 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, para impulsar la adopción voluntaria de planes de igualdad, el Gobierno establecerá:
+7. **[2023]** Conforme el artículo 49 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, para impulsar la adopción voluntaria de planes de igualdad, el Gobierno establecerá:
    - **Respuesta correcta:** Medidas de fomento, especialmente dirigidas a las pequeñas y las medianas empresas.
    - **Clave:** Pregunta oficial #10 (TAI LI 2023 (OEP 2020-2022)). Clave: LO 3/2007: composición equilibrada 60/40 (DA 1.ª); planes obligatorios ≥50 trabajadores; fomento voluntario en PYMES (art. 49).
-9. **[2019]** En el artículo 51 de la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres, se definen criterios de actuación de las Administraciones públicas. ¿Cuál de los siguientes es uno de ellos?
+8. **[2019]** En el artículo 51 de la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres, se definen criterios de actuación de las Administraciones públicas. ¿Cuál de los siguientes es uno de ellos?
    - **Respuesta correcta:** Establecer medidas efectivas para eliminar cualquier discriminación retributiva, directa o indirecta, por razón de sexo. 2019 – TAI - LI Página 1 de 14
    - **Clave:** Pregunta oficial #11 (TAI LI 2019). Clave: LO 3/2007: composición equilibrada 60/40 (DA 1.ª); planes obligatorios ≥50 trabajadores; fomento voluntario en PYMES (art. 49).
-10. **[2019]** Según el artículo 8 de la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres, todo trato desfavorable a las mujeres relacionado con el embarazo o la maternidad constituye:
+9. **[2019]** Según el artículo 8 de la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres, todo trato desfavorable a las mujeres relacionado con el embarazo o la maternidad constituye:
    - **Respuesta correcta:** Discriminación directa por razón de sexo.
    - **Clave:** Pregunta oficial #12 (TAI LI 2019). Clave: LO 3/2007: composición equilibrada 60/40 (DA 1.ª); planes obligatorios ≥50 trabajadores; fomento voluntario en PYMES (art. 49).
-11. **[2019]** Según el artículo 26 de la Ley 39/2006, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, señale la opción correcta en relación a la clasificación de los grados de dependencia:
+10. **[2019]** Según el artículo 26 de la Ley 39/2006, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, señale la opción correcta en relación a la clasificación de los grados de dependencia:
    - **Respuesta correcta:** Grado I. Dependencia moderada: cuando la persona necesita ayuda para realizar varias actividades básicas de la vida diaria, al menos una vez al día o tiene necesidades de apoyo intermitente o limitado para su autonomía personal.
    - **Clave:** Pregunta oficial #13 (TAI LI 2019). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).
-12. **[2019]** ¿Cuál de las siguientes opciones NO se corresponde con una de las 12 Reglas de Codd?
-   - **Respuesta correcta:** Dependencia de la distribución. Que la base de datos se almacene o gestione de forma distribuida en varios servidores afecta al uso de la misma y a la programación de las aplicaciones de usuario.
-   - **Clave:** Pregunta oficial #34 (TAI LI 2019). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).
-13. **[2019]** Una tabla se encuentra en Tercera Forma Normal (3FN) si:
-   - **Respuesta correcta:** Está en 2FN y no existe ninguna dependencia transitiva de atributos no principales respecto de las claves.
-   - **Clave:** Pregunta oficial #36 (TAI LI 2019). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).
-14. **[2019]** Según Métrica v3, en la teoría de la normalización se define el término de Dependencia Funcional como:
-   - **Respuesta correcta:** Un atributo Y se dice que depende funcionalmente de otro X si, y sólo si, a cada valor de X le corresponde un único valor de Y.
-   - **Clave:** Pregunta oficial #37 (TAI LI 2019). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).
 
 ## Tema I.6: Sociedad de la información, identidad y firma electrónica, DNIe y Agenda Digital
 **Frecuencia en exámenes INAP:** Muy alto (15 preguntas en 2019–2025: eIDAS, Ley 6/2020 y DNIe)
@@ -462,37 +447,37 @@ El DNIe (RD 1553/2005) tiene soporte físico con chip criptográfico (interfaz c
 - Solo la firma CUALIFICADA equivale legalmente a la manuscrita (art. 25.2 eIDAS).
 - PAdES es para PDF, XAdES para XML, CAdES para CMS/binarios.
 
-### Preguntas oficiales reales INAP 2019-2025 (16 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (13 preguntas)
 1. **[2025]** ¿Qué información está almacenada en la zona de seguridad del DNI electrónico, accesible en lectura por el ciudadano en los Puntos de Actualización del DNIe?
    - **Respuesta correcta:** La imagen de la fotografía.
    - **Clave:** Pregunta oficial #12 (TAI LI 2025 modelo A). Clave: DNIe (RD 1553/2005): zona pública (CA intermedia), privada con PIN (autenticación y firma) y de seguridad (biometría/foto en PAD).
 2. **[2025]** De conformidad con el Anexo III del Reglamento 910/2014 del Parlamento Europeo y del Consejo de 23 de julio de 2014 relativo a la identificación electrónica y los servicios de confianza para las transacciones electrónicas en el mercado interior y por la que se deroga la Directiva 1999/93/CE, los certificados cualificados de sello electrónico contendrán:
    - **Respuesta correcta:** Al menos, el nombre del creador del sello y, cuando proceda, el número de registro, tal como se recojan en los registros oficiales.
    - **Clave:** Pregunta oficial #13 (TAI LI 2025 modelo A). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
-3. **[2025]** De acuerdo con el artículo 8 del Reglamento (UE) 910/2014 (eIDAS), un sistema de identificación electrónica notificado, para los medios de identificación electrónica expedidos en virtud del mismo, deberá especificar los niveles de seguridad:
+3. **[2025]** En relación con el uso de pseudónimos en los certificados cualificados, la Ley 6/2020, de 11 de noviembre, reguladora de determinados aspectos de los servicios electrónicos de confianza, establece que:
+   - **Respuesta correcta:** El prestador está obligado a revelar la identidad real a solicitud de los órganos judiciales y otras autoridades públicas en el ejercicio de sus funciones.
+   - **Clave:** Pregunta oficial #14 (TAI LI 2025 modelo A). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
+4. **[2025]** En relación con la Agenda España Digital 2026, indique la respuesta correcta:
+   - **Respuesta correcta:** Una de las prioridades de la Estrategia de Tecnologías Cuánticas de España es demostrar el impacto de la sensórica y metrología cuánticas.
+   - **Clave:** Pregunta de reserva #1 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Una de las prioridades de la Estrategia de Tecnologías Cuánticas de España es demostrar el impacto de la sensó».
+5. **[2025]** De acuerdo con el artículo 8 del Reglamento (UE) 910/2014 (eIDAS), un sistema de identificación electrónica notificado, para los medios de identificación electrónica expedidos en virtud del mismo, deberá especificar los niveles de seguridad:
    - **Respuesta correcta:** Bajo, sustancial y alto.
    - **Clave:** Pregunta oficial #12 (TAI LI 2025 extraordinario). ⚠ Revisar vigencia: eIDAS (910/2014) fue modificado por el Reglamento (UE) 2024/1183 (eIDAS 2.0). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
-4. **[2025]** ¿Cuál de las siguientes opciones NO se incluye entre los ejes estratégicos de la Agenda Digital "España Digital 2026"?
+6. **[2025]** ¿Cuál de las siguientes opciones NO se incluye entre los ejes estratégicos de la Agenda Digital "España Digital 2026"?
    - **Respuesta correcta:** El eLearning y la Universidad Digital.
    - **Clave:** Pregunta oficial #13 (TAI LI 2025 extraordinario). Clave: respuesta oficial verificada «El eLearning y la Universidad Digital.» (repasar Tema I.6 en el Manual).
-5. **[2024]** Tal y como se recoge en la Resolución de 14 de diciembre de 2015, de la Dirección de Tecnologías de la Información y las Comunicaciones, por la que se establecen las prescripciones técnicas necesarias para el desarrollo y aplicación del sistema Cl@ve, señale la respuesta correcta:
-   - **Respuesta correcta:** Permitirá también el acceso a servicios de firma electrónica, en particular, a servicios de firma de documentos electrónicos mediante certificados electrónicos centralizados.
-   - **Clave:** Pregunta oficial #11 (TAI LI 2024 modelo A). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
-6. **[2024]** Marque la respuesta correcta relacionada con el nodo eIDAS español:
-   - **Respuesta correcta:** Utiliza un sistema de intercambio de mensajes conforme al estándar SAML 2.0.
-   - **Clave:** Pregunta oficial #18 (TAI LI 2024 modelo A). ⚠ Revisar vigencia: eIDAS (910/2014) fue modificado por el Reglamento (UE) 2024/1183 (eIDAS 2.0). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
-7. **[2024]** Indique la respuesta correcta sobre el formato de firma digital CAdES:
-   - **Respuesta correcta:** Es apropiado para firmar ficheros grandes, especialmente si la firma contiene el documento original.
-   - **Clave:** Pregunta oficial #68 (TAI LI 2024 modelo A). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
-8. **[2023]** De acuerdo con el artículo 4 de la Ley 6/2020, de 11 de noviembre, reguladora de determinados aspectos de los servicios electrónicos de confianza, el periodo de vigencia de los certificados cualificados:
+7. **[2024]** Indique la respuesta correcta sobre la vigencia que tienen los certificados electrónicos reconocidos incorporados al documento nacional de identidad, según la legislación vigente:
+   - **Respuesta correcta:** No podrá ser superior a cinco años.
+   - **Clave:** Pregunta oficial #13 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «No podrá ser superior a cinco años.».
+8. **[2024]** La Ley 56/2007, de 28 de diciembre, de Medidas de Impulso de la Sociedad de la Información, ¿qué establece sobre la factura electrónica en el artículo 1?
+   - **Respuesta correcta:** Los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas lenguas oficiales existentes, con la finalidad de garantizar los derechos de los usuarios.
+   - **Clave:** Pregunta oficial #14 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas».
+9. **[2023]** Con carácter general el documento nacional de identidad tendrá un período de validez, a contar desde la fecha de la expedición o de cada una de sus renovaciones, de:
+   - **Respuesta correcta:** Dos años cuando el solicitante no haya cumplido los cinco años de edad.
+   - **Clave:** Pregunta oficial #11 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Dos años cuando el solicitante no haya cumplido los cinco años de edad.».
+10. **[2023]** De acuerdo con el artículo 4 de la Ley 6/2020, de 11 de noviembre, reguladora de determinados aspectos de los servicios electrónicos de confianza, el periodo de vigencia de los certificados cualificados:
    - **Respuesta correcta:** No será superior a 5 años.
    - **Clave:** Pregunta oficial #12 (TAI LI 2023 (OEP 2020-2022)). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
-9. **[2023]** Según el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de Confidencialidad?
-   - **Respuesta correcta:** Criptografía.
-   - **Clave:** Pregunta oficial #15 (TAI LI 2023 (OEP 2020-2022)). Clave: ENS (RD 311/2022): 5 dimensiones (C, I, T, A, D), 3 categorías (BÁSICA, MEDIA, ALTA), auditoría cada 2 años, incidentes al CCN-CERT.
-10. **[2023]** Seleccione la respuesta INCORRECTA sobre la firma electrónica:
-   - **Respuesta correcta:** El formato PAdES (Propietario Avanzado) es el formato propio utilizado por Microsoft Office, si bien existe una implementación abierta que se aplica en Open Office.
-   - **Clave:** Pregunta oficial #70 (TAI LI 2023 (OEP 2020-2022)). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
 11. **[2019]** En relación al DNIe v3.0, indique la respuesta correcta:
    - **Respuesta correcta:** Actualmente, los certificados electrónicos de Autenticación y de Firma Electrónica que contiene tienen un plazo de validez de 24 meses.
    - **Clave:** Pregunta oficial #14 (TAI LI 2019). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
@@ -502,15 +487,6 @@ El DNIe (RD 1553/2005) tiene soporte físico con chip criptográfico (interfaz c
 13. **[2019]** ¿Qué algoritmos criptográficos soporta el DNIe v3.0?
    - **Respuesta correcta:** RSA, algoritmo de hash SHA-256 y cifrado simétrico Triple DES y AES.
    - **Clave:** Pregunta oficial #16 (TAI LI 2019). Clave: DNIe (RD 1553/2005): zona pública (CA intermedia), privada con PIN (autenticación y firma) y de seguridad (biometría/foto en PAD).
-14. **[2019]** Según el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de Trazabilidad?
-   - **Respuesta correcta:** Sellos de tiempo.
-   - **Clave:** Pregunta oficial #19 (TAI LI 2019). Clave: ENS (RD 311/2022): 5 dimensiones (C, I, T, A, D), 3 categorías (BÁSICA, MEDIA, ALTA), auditoría cada 2 años, incidentes al CCN-CERT.
-15. **[2019]** Dentro de los servicios horizontales de Administración Electrónica, indique la afirmación correcta respecto a la funcionalidad principal del producto eVisor:
-   - **Respuesta correcta:** Es una aplicación web de generación de copia auténtica en papel de documentos con firma electrónica y de justificantes de firma electrónica.
-   - **Clave:** Pregunta oficial #23 (TAI LI 2019). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
-16. **[2019]** ¿Indique la afirmación FALSA con respecto al proceso de firma digital?
-   - **Respuesta correcta:** La aplicación cifra el documento a firmar asegurando la confidencialidad.
-   - **Clave:** Pregunta oficial #66 (TAI LI 2019). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
 
 ## Tema I.7: Protección de datos, derechos digitales y Reglamento europeo de IA
 **Frecuencia en exámenes INAP:** Alto (RGPD, LOPDGDD y Reglamento UE 2024/1689 de IA / AESIA)
@@ -552,16 +528,16 @@ Primera ley integral de IA con enfoque basado en riesgo y aplicación progresiva
 - Consentimiento de menores en España = 14 años (art. 7 LOPDGDD); notificación de brecha a AEPD = 72 horas (art. 33 RGPD).
 - Plazo para responder a un ejercicio de derechos RGPD = 1 mes (ampliable 2 meses más).
 
-### Preguntas oficiales reales INAP 2019-2025 (10 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (9 preguntas)
 1. **[2025]** De conformidad con el artículo 96 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿a qué hace referencia el derecho al testamento digital?
    - **Respuesta correcta:** Al acceso a contenidos gestionados por prestadores de servicios de la sociedad de la información sobre personas fallecidas.
    - **Clave:** Pregunta oficial #15 (TAI LI 2025 modelo A). Clave: RGPD (UE) 2016/679 y LO 3/2018: brechas en 72 h a AEPD (art. 33), menores 14 años (art. 7 LOPDGDD), derechos ARSULIPO (plazo 1 mes) y Título X derechos digitales.
 2. **[2025]** Según el artículo 79 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, indique cuándo son aplicables los derechos y libertades consagrados en la Constitución y en los Tratados y Convenios Internacionales:
    - **Respuesta correcta:** Son plenamente aplicables en Internet, con la colaboración de los prestadores de servicios de la sociedad de la información.
    - **Clave:** Pregunta oficial #16 (TAI LI 2025 modelo A). Clave: RGPD (UE) 2016/679 y LO 3/2018: brechas en 72 h a AEPD (art. 33), menores 14 años (art. 7 LOPDGDD), derechos ARSULIPO (plazo 1 mes) y Título X derechos digitales.
-3. **[2025]** ¿Qué es Active Directory Domain Services (AD DS) en el ecosistema Windows Server?
-   - **Respuesta correcta:** Un servicio que almacena información sobre los objetos de la red y facilita a los administradores y usuarios la búsqueda y uso.
-   - **Clave:** Pregunta oficial #27 (TAI LI 2025 extraordinario). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.
+3. **[2025]** Señale la respuesta correcta respecto a la garantía de los derechos digitales reflejada en la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales:
+   - **Respuesta correcta:** Los trabajadores y los empleados públicos tendrán derecho a la desconexión digital a fin de garantizar, fuera del tiempo de trabajo legal o convencionalmente establecido, el respeto de su tiempo de descanso, permisos y vacaciones, así como de su intimidad personal y familiar.
+   - **Clave:** Pregunta oficial #14 (TAI LI 2025 extraordinario). Clave: RDL 5/2015 (TREBEP): art. 8 clases de personal; art. 55 igualdad, mérito y capacidad; art. 76 grupos (C1: Bachiller o Técnico).
 4. **[2024]** ¿Qué principio relativo al tratamiento de datos personales definido en el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos) se refiere a que los datos serán adecuados, pertinentes y limitados a lo necesario en relación con los fines para los que son tratados?
    - **Respuesta correcta:** Minimización de datos.
    - **Clave:** Pregunta oficial #15 (TAI LI 2024 modelo A). Clave: RGPD (UE) 2016/679 y LO 3/2018: brechas en 72 h a AEPD (art. 33), menores 14 años (art. 7 LOPDGDD), derechos ARSULIPO (plazo 1 mes) y Título X derechos digitales.
@@ -571,16 +547,13 @@ Primera ley integral de IA con enfoque basado en riesgo y aplicación progresiva
 6. **[2023]** Según establece el artículo 34 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, los responsables y encargados de tratamiento comunicarán a la Agencia Española de Protección de Datos, las designaciones, nombramientos y ceses de los delegados de protección de datos en el plazo de:
    - **Respuesta correcta:** 10 días.
    - **Clave:** Pregunta oficial #14 (TAI LI 2023 (OEP 2020-2022)). Clave: RGPD (UE) 2016/679 y LO 3/2018: brechas en 72 h a AEPD (art. 33), menores 14 años (art. 7 LOPDGDD), derechos ARSULIPO (plazo 1 mes) y Título X derechos digitales.
-7. **[2023]** Respecto a la virtualización de máquinas, indique la opción FALSA:
-   - **Respuesta correcta:** Requiere aumentar la inversión en hardware específico para la virtualización.
-   - **Clave:** Pregunta oficial #63 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Requiere aumentar la inversión en hardware específico para la virtualización.» (repasar Tema I.7 en el Manual).
-8. **[2019]** Con respecto a la prescripción de las sanciones referidas a la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales, señale cuál de estas afirmaciones es correcta:
+7. **[2019]** Con respecto a la prescripción de las sanciones referidas a la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales, señale cuál de estas afirmaciones es correcta:
    - **Respuesta correcta:** Las sanciones por importe igual o inferior a 40.000 euros, prescriben en el plazo de un año.
    - **Clave:** Pregunta oficial #17 (TAI LI 2019). Clave: RGPD (UE) 2016/679 y LO 3/2018: brechas en 72 h a AEPD (art. 33), menores 14 años (art. 7 LOPDGDD), derechos ARSULIPO (plazo 1 mes) y Título X derechos digitales.
-9. **[2019]** Señale la respuesta correcta en relación al ámbito de aplicación material del Reglamento (UE) 2016/679 en lo que respecta al tratamiento de datos personales:
+8. **[2019]** Señale la respuesta correcta en relación al ámbito de aplicación material del Reglamento (UE) 2016/679 en lo que respecta al tratamiento de datos personales:
    - **Respuesta correcta:** Se aplica al tratamiento total o parcialmente automatizado de datos personales, así como al tratamiento no automatizado de datos personales contenidos o destinados a ser incluidos en un fichero.
    - **Clave:** Pregunta oficial #18 (TAI LI 2019). Clave: RGPD (UE) 2016/679 y LO 3/2018: brechas en 72 h a AEPD (art. 33), menores 14 años (art. 7 LOPDGDD), derechos ARSULIPO (plazo 1 mes) y Título X derechos digitales.
-10. **[2019]** ¿Cuál es la funcionalidad de la herramienta "FACILITA"?
+9. **[2019]** ¿Cuál es la funcionalidad de la herramienta "FACILITA"?
    - **Respuesta correcta:** Una herramienta de la Agencia Española de Protección de Datos para el tratamiento de datos personales de escaso riesgo.
    - **Clave:** Pregunta de reserva #2 (TAI LI 2019). Clave: RGPD (UE) 2016/679 y LO 3/2018: brechas en 72 h a AEPD (art. 33), menores 14 años (art. 7 LOPDGDD), derechos ARSULIPO (plazo 1 mes) y Título X derechos digitales.
 
@@ -620,7 +593,7 @@ El RD 311/2022 sustituye al derogado RD 3/2010 y define el «compromiso de la se
 - Notificación rechazada = 10 días NATURALES (no hábiles).
 - ENS vigente = RD 311/2022 (RD 3/2010 derogado). Categorías = BÁSICA, MEDIA, ALTA (no «baja»).
 
-### Preguntas oficiales reales INAP 2019-2025 (13 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (15 preguntas)
 1. **[2025]** ¿Cuál de las siguientes opciones NO está considerada una norma técnica de interoperabilidad a desarrollar, de obligado cumplimiento por parte de las Administraciones Públicas, según el Real Decreto 4/2010, de 8 de enero, por el que se regula el Esquema Nacional de Interoperabilidad en el ámbito de la Administración Electrónica?
    - **Respuesta correcta:** Norma Técnica de Interoperabilidad de Plan de Seguridad para gestión de ciberataques.
    - **Clave:** Pregunta oficial #17 (TAI LI 2025 modelo A). Clave: ENI (RD 4/2010): dimensiones organizativa, semántica y técnica + Normas Técnicas de Interoperabilidad (NTI).
@@ -645,19 +618,25 @@ El RD 311/2022 sustituye al derogado RD 3/2010 y define el «compromiso de la se
 8. **[2024]** Señale la respuesta correcta respecto a las notificaciones según la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas:
    - **Respuesta correcta:** Cuando los interesados en un procedimiento sean desconocidos, se ignore el lugar de la notificación o bien, intentada ésta, no se hubiese podido practicar, la notificación se hará por medio de un anuncio publicado en el BOE.
    - **Clave:** Pregunta oficial #16 (TAI LI 2024 modelo A). Clave: Ley 39/2015: obligados art. 14.2; sábados inhábiles (art. 30); registro 24×7 (art. 31); notificación rechazada a los 10 días naturales (art. 43.2).
-9. **[2024]** ¿Cuál de las siguientes es una herramienta de ticketing para la gestión de incidentes de seguridad en las entidades del ámbito de aplicación del Esquema Nacional de Seguridad?
-   - **Respuesta correcta:** LUCIA.
-   - **Clave:** Pregunta oficial #67 (TAI LI 2024 modelo A). Clave: ENS (RD 311/2022): 5 dimensiones (C, I, T, A, D), 3 categorías (BÁSICA, MEDIA, ALTA), auditoría cada 2 años, incidentes al CCN-CERT.
+9. **[2023]** Según el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de Confidencialidad?
+   - **Respuesta correcta:** Criptografía.
+   - **Clave:** Pregunta oficial #15 (TAI LI 2023 (OEP 2020-2022)). Clave: ENS (RD 311/2022): 5 dimensiones (C, I, T, A, D), 3 categorías (BÁSICA, MEDIA, ALTA), auditoría cada 2 años, incidentes al CCN-CERT.
 10. **[2023]** Señale la respuesta correcta sobre lo que establece la Norma Técnica de Interoperabilidad de Protocolos de Intermediación de Datos:
    - **Respuesta correcta:** Los intercambios de información se podrán implementar a través de servicios web.
    - **Clave:** Pregunta oficial #16 (TAI LI 2023 (OEP 2020-2022)). Clave: ENI (RD 4/2010): dimensiones organizativa, semántica y técnica + Normas Técnicas de Interoperabilidad (NTI).
-11. **[2019]** Conforme al artículo 30 de la Ley 39/2015, de Procedimiento Administrativo Común de las Administraciones Públicas, el cómputo de plazos señalados en días, siempre que por Ley o en el Derecho de la Unión Europea no se exprese otro cómputo, se entienden como:
+11. **[2023]** Señale qué afirmación es correcta con respecto a las soluciones de Ciberseguridad proporcionadas por el Centro Criptológico Nacional (CCN):
+   - **Respuesta correcta:** ELENA, Simulador de Técnicas de Cibervigilancia.
+   - **Clave:** Pregunta oficial #17 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «ELENA, Simulador de Técnicas de Cibervigilancia.».
+12. **[2019]** Según el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de Trazabilidad?
+   - **Respuesta correcta:** Sellos de tiempo.
+   - **Clave:** Pregunta oficial #19 (TAI LI 2019). Clave: ENS (RD 311/2022): 5 dimensiones (C, I, T, A, D), 3 categorías (BÁSICA, MEDIA, ALTA), auditoría cada 2 años, incidentes al CCN-CERT.
+13. **[2019]** Conforme al artículo 30 de la Ley 39/2015, de Procedimiento Administrativo Común de las Administraciones Públicas, el cómputo de plazos señalados en días, siempre que por Ley o en el Derecho de la Unión Europea no se exprese otro cómputo, se entienden como:
    - **Respuesta correcta:** Días hábiles, contados a partir del día siguiente a aquel que tenga la notificación o publicación del acto de que se trate.
    - **Clave:** Pregunta oficial #20 (TAI LI 2019). Clave: Ley 39/2015: obligados art. 14.2; sábados inhábiles (art. 30); registro 24×7 (art. 31); notificación rechazada a los 10 días naturales (art. 43.2).
-12. **[2019]** La guía de auditoría, que identifica los requisitos a cumplir en conformidad con el Esquema Nacional de Interoperabilidad (ENI), contiene un conjunto de controles apropiados para evaluar el cumplimiento de lo previsto en el ENI, agrupados en tres categorías:
+14. **[2019]** La guía de auditoría, que identifica los requisitos a cumplir en conformidad con el Esquema Nacional de Interoperabilidad (ENI), contiene un conjunto de controles apropiados para evaluar el cumplimiento de lo previsto en el ENI, agrupados en tres categorías:
    - **Respuesta correcta:** Marco organizativo, Marco operacional y Medidas técnicas. 2019 – TAI - LI Página 2 de 14
    - **Clave:** Pregunta oficial #21 (TAI LI 2019). Clave: ENI (RD 4/2010): dimensiones organizativa, semántica y técnica + Normas Técnicas de Interoperabilidad (NTI).
-13. **[2019]** ¿Cuál de las siguientes NO es una Norma Técnica de Interoperabilidad?
+15. **[2019]** ¿Cuál de las siguientes NO es una Norma Técnica de Interoperabilidad?
    - **Respuesta correcta:** Protocolo de gestión de recursos de la Administración.
    - **Clave:** Pregunta oficial #22 (TAI LI 2019). Clave: ENI (RD 4/2010): dimensiones organizativa, semántica y técnica + Normas Técnicas de Interoperabilidad (NTI).
 
@@ -692,16 +671,40 @@ La Ley 40/2015 (arts. 38–46) y el RD 203/2021 regulan toda la arquitectura de 
 - **P:** Principio de proactividad en el art. 2 del RD 203/2021 **R:** Proporcionar servicios precumplimentados y anticiparse a las posibles necesidades del usuario.
 - **P:** ¿Qué sistemas de firma admite la actuación administrativa automatizada (art. 42 Ley 40/2015)? **R:** Sello electrónico de Administración Pública/órgano o Código Seguro de Verificación (CSV).
 
-### Preguntas oficiales reales INAP 2019-2025 (4 preguntas)
-1. **[2025]** Según el artículo 2 del Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos, el principio de personalización y proactividad se entiende como la capacidad de las Administraciones Públicas para:
+### Preguntas oficiales reales INAP 2019-2025 (12 preguntas)
+1. **[2025]** ¿Cuál de los siguientes NO es uno de los servicios de la Plataforma de Intermediación de Datos?
+   - **Respuesta correcta:** Consulta de datos de patrimonio.
+   - **Clave:** Pregunta oficial #21 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Consulta de datos de patrimonio.».
+2. **[2025]** Según el artículo 2 del Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos, el principio de personalización y proactividad se entiende como la capacidad de las Administraciones Públicas para:
    - **Respuesta correcta:** Proporcionar servicios precumplimentados y anticiparse a las posibles necesidades del usuario final, partiendo del conocimiento adquirido de este último.
    - **Clave:** Pregunta oficial #22 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Proporcionar servicios precumplimentados y anticiparse a las posibles necesidades del usuario final, partiendo» (repasar Tema I.9 en el Manual).
-2. **[2025]** Señale la respuesta correcta sobre la Carpeta Ciudadana del sector público estatal:
+3. **[2025]** De acuerdo con lo que establece el artículo 4 del Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos, entre los canales de asistencia para el acceso a los servicios electrónicos NO se encuentra:
+   - **Respuesta correcta:** Cita previa.
+   - **Clave:** Pregunta oficial #15 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Cita previa.».
+4. **[2025]** Señale la respuesta correcta sobre la Carpeta Ciudadana del sector público estatal:
    - **Respuesta correcta:** Es accesible a través de la sede electrónica del PAGe de la Administración General del Estado.
    - **Clave:** Pregunta oficial #17 (TAI LI 2025 extraordinario). Clave: Ley 40/2015 (arts. 38–46) y RD 203/2021: sede electrónica, PAGe (administracion.gob.es), Cl@ve, sello/CSV y servicios comunes AGE (Red SARA, SIR, DIR3, FACe).
-3. **[2025]** Según establece el Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos, indique qué afirmación es correcta sobre el funcionamiento del Registro de Funcionarios Habilitados:
+5. **[2025]** Según establece el Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos, indique qué afirmación es correcta sobre el funcionamiento del Registro de Funcionarios Habilitados:
    - **Respuesta correcta:** Deberá ser plenamente interoperable con los registros u otros sistemas equivalentes que se creen por las comunidades autónomas y las entidades locales a los efectos de comprobar la validez de las habilitaciones de los funcionarios habilitados.
    - **Clave:** Pregunta oficial #18 (TAI LI 2025 extraordinario). Clave: RDL 5/2015 (TREBEP): art. 8 clases de personal; art. 55 igualdad, mérito y capacidad; art. 76 grupos (C1: Bachiller o Técnico).
-4. **[2024]** De acuerdo con el Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos, ¿cuál de las siguientes opciones forma parte del contenido mínimo que debe contener una sede electrónica?
+6. **[2025]** Señale cuál de los siguientes NO es un producto incluido dentro del Portfolio SCSPv3 (Sustitución de Certificados en Soporte Papel):
+   - **Respuesta correcta:** SCSP – SOAP.
+   - **Clave:** Pregunta oficial #19 (TAI LI 2025 extraordinario). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+7. **[2024]** Tal y como se recoge en la Resolución de 14 de diciembre de 2015, de la Dirección de Tecnologías de la Información y las Comunicaciones, por la que se establecen las prescripciones técnicas necesarias para el desarrollo y aplicación del sistema Cl@ve, señale la respuesta correcta:
+   - **Respuesta correcta:** Permitirá también el acceso a servicios de firma electrónica, en particular, a servicios de firma de documentos electrónicos mediante certificados electrónicos centralizados.
+   - **Clave:** Pregunta oficial #11 (TAI LI 2024 modelo A). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
+8. **[2024]** De acuerdo con el Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos, ¿cuál de las siguientes opciones forma parte del contenido mínimo que debe contener una sede electrónica?
    - **Respuesta correcta:** Normativa reguladora del Registro al que se acceda a través de la sede electrónica.
    - **Clave:** Pregunta oficial #17 (TAI LI 2024 modelo A). Clave: Ley 40/2015 (arts. 38–46) y RD 203/2021: sede electrónica, PAGe (administracion.gob.es), Cl@ve, sello/CSV y servicios comunes AGE (Red SARA, SIR, DIR3, FACe).
+9. **[2024]** Marque la respuesta correcta relacionada con el nodo eIDAS español:
+   - **Respuesta correcta:** Utiliza un sistema de intercambio de mensajes conforme al estándar SAML 2.0.
+   - **Clave:** Pregunta oficial #18 (TAI LI 2024 modelo A). ⚠ Revisar vigencia: eIDAS (910/2014) fue modificado por el Reglamento (UE) 2024/1183 (eIDAS 2.0). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
+10. **[2023]** Señale la respuesta correcta referente a los servicios comunes en materia de administración electrónica:
+   - **Respuesta correcta:** CIRCAB poderosa herramienta de trabajo en grupo para intercambio de información y trabajo colaborativo.
+   - **Clave:** Pregunta oficial #18 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «CIRCAB poderosa herramienta de trabajo en grupo para intercambio de información y trabajo colaborativo.» (repasar Tema I.4 en el Manual).
+11. **[2019]** Dentro de los servicios horizontales de Administración Electrónica, indique la afirmación correcta respecto a la funcionalidad principal del producto eVisor:
+   - **Respuesta correcta:** Es una aplicación web de generación de copia auténtica en papel de documentos con firma electrónica y de justificantes de firma electrónica.
+   - **Clave:** Pregunta oficial #23 (TAI LI 2019). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
+12. **[2019]** ¿Qué solución común permite la gestión de la nómina de empleados públicos?
+   - **Respuesta correcta:** NEDAES
+   - **Clave:** Pregunta oficial #24 (TAI LI 2019). Clave: RDL 5/2015 (TREBEP): art. 8 clases de personal; art. 55 igualdad, mérito y capacidad; art. 76 grupos (C1: Bachiller o Técnico).

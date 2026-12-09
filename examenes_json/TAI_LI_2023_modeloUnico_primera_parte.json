@@ -13,7 +13,7 @@
       "c": 3,
       "e": "Pregunta oficial #1 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «El Presidente del Gobierno y, en su caso, por los Ministros competentes.» (repasar Tema I.3 en el Manual).",
       "b": "I",
-      "t": 3
+      "t": 1
     },
     {
       "q": "La suspensión de los derechos y libertades se encuentra regulada en la CE en:",
@@ -37,7 +37,9 @@
         "Distrito Municipal."
       ],
       "c": 0,
-      "e": "Pregunta oficial #3 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «La provincia.»."
+      "e": "Pregunta oficial #3 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «La provincia.».",
+      "b": "I",
+      "t": 2
     },
     {
       "q": "Según el artículo 18 de la ley 50/1997, de 27 de noviembre, del Gobierno que regula el funcionamiento del Consejo de Ministros, ¿quién actúa como Secretario de este órgano colegiado?",
@@ -87,7 +89,9 @@
         "Reforma del marco regulatorio."
       ],
       "c": 0,
-      "e": "Pregunta oficial #7 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Participación de los jóvenes en políticas públicas.»."
+      "e": "Pregunta oficial #7 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Participación de los jóvenes en políticas públicas.».",
+      "b": "I",
+      "t": 4
     },
     {
       "q": "Conforme establece el artículo 18 de la Ley 53/1984, de 26 de diciembre, de Incompatibilidades del personal al servicio de las Administraciones Públicas, todas las resoluciones de compatibilidad para desempeñar un segundo puesto o actividad en el sector público o el ejercicio de actividades privadas se inscribirán:",
@@ -98,7 +102,9 @@
         "En los Registros de Personal correspondientes."
       ],
       "c": 3,
-      "e": "Pregunta oficial #8 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «En los Registros de Personal correspondientes.»."
+      "e": "Pregunta oficial #8 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «En los Registros de Personal correspondientes.».",
+      "b": "I",
+      "t": 4
     },
     {
       "q": "De acuerdo con el artículo 30 de la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, el grado de dependencia será revisable:",
@@ -135,7 +141,9 @@
         "Permanente cuando el titular haya cumplido los sesenta años. 2022 - TAI-L Página 1 de 14"
       ],
       "c": 0,
-      "e": "Pregunta oficial #11 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Dos años cuando el solicitante no haya cumplido los cinco años de edad.»."
+      "e": "Pregunta oficial #11 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Dos años cuando el solicitante no haya cumplido los cinco años de edad.».",
+      "b": "I",
+      "t": 6
     },
     {
       "q": "De acuerdo con el artículo 4 de la Ley 6/2020, de 11 de noviembre, reguladora de determinados aspectos de los servicios electrónicos de confianza, el periodo de vigencia de los certificados cualificados:",
@@ -187,7 +195,7 @@
       "c": 3,
       "e": "Pregunta oficial #15 (TAI LI 2023 (OEP 2020-2022)). Clave: ENS (RD 311/2022): 5 dimensiones (C, I, T, A, D), 3 categorías (BÁSICA, MEDIA, ALTA), auditoría cada 2 años, incidentes al CCN-CERT.",
       "b": "I",
-      "t": 6
+      "t": 8
     },
     {
       "q": "Señale la respuesta correcta sobre lo que establece la Norma Técnica de Interoperabilidad de Protocolos de Intermediación de Datos:",
@@ -211,7 +219,9 @@
         "MONICA, Gestor de logs para responder ante incidentes y amenazas."
       ],
       "c": 1,
-      "e": "Pregunta oficial #17 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «ELENA, Simulador de Técnicas de Cibervigilancia.»."
+      "e": "Pregunta oficial #17 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «ELENA, Simulador de Técnicas de Cibervigilancia.».",
+      "b": "I",
+      "t": 8
     },
     {
       "q": "Señale la respuesta correcta referente a los servicios comunes en materia de administración electrónica:",
@@ -224,7 +234,7 @@
       "c": 1,
       "e": "Pregunta oficial #18 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «CIRCAB poderosa herramienta de trabajo en grupo para intercambio de información y trabajo colaborativo.» (repasar Tema I.4 en el Manual).",
       "b": "I",
-      "t": 4
+      "t": 9
     },
     {
       "q": "La CE regula la institución del Defensor del Pueblo como:",
@@ -250,7 +260,7 @@
       "c": 0,
       "e": "Pregunta oficial #20 (TAI LI 2023 (OEP 2020-2022)). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.",
       "b": "III",
-      "t": 5
+      "t": 8
     },
     {
       "q": "¿Cuál de los siguientes es el nombre de un conector usado para carga y datos creado por el fabricante Apple?",
@@ -261,7 +271,9 @@
         "Lightning"
       ],
       "c": 3,
-      "e": "Pregunta oficial #21 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Lightning»."
+      "e": "Pregunta oficial #21 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Lightning».",
+      "b": "II",
+      "t": 2
     },
     {
       "q": "Con respecto a las sentencias del lenguaje SQL, indique la respuesta INCORRECTA:",
@@ -311,7 +323,9 @@
         "Está muy extendido en el mercado de procesadores para smartphone y tablets por su bajo consumo y buen rendimiento."
       ],
       "c": 0,
-      "e": "Pregunta oficial #25 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «La microprogramación es una característica esencial.»."
+      "e": "Pregunta oficial #25 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «La microprogramación es una característica esencial.».",
+      "b": "II",
+      "t": 1
     },
     {
       "q": "En relación con los sistemas RAID señale la respuesta INCORRECTA:",
@@ -335,7 +349,9 @@
         "DLT"
       ],
       "c": 0,
-      "e": "Pregunta oficial #27 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «SATA»."
+      "e": "Pregunta oficial #27 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «SATA».",
+      "b": "II",
+      "t": 2
     },
     {
       "q": "Respecto a la norma USB indique la respuesta INCORRECTA:",
@@ -346,7 +362,9 @@
         "Los dispositivos USB 2.0 pueden lograr una velocidad de transferencia máxima hasta de 480 Mbps."
       ],
       "c": 0,
-      "e": "Pregunta oficial #28 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «USB Type-C es lo mismo que USB 3.1»."
+      "e": "Pregunta oficial #28 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «USB Type-C es lo mismo que USB 3.1».",
+      "b": "II",
+      "t": 2
     },
     {
       "q": "En teoría de grafos, el algoritmo para la determinación del camino más corto, dado un vértice origen, hacia el resto de los vértices en un grafo que tiene pesos en cada arista se denomina:",
@@ -359,7 +377,7 @@
       "c": 2,
       "e": "Pregunta oficial #29 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Algoritmo de Dijkstra.» (repasar Tema II.2 en el Manual).",
       "b": "II",
-      "t": 2
+      "t": 3
     },
     {
       "q": "Con respecto a los estándares PDF, señale que afirmación NO es correcta:",
@@ -371,8 +389,8 @@
       ],
       "c": 3,
       "e": "Pregunta oficial #30 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «PDF/I proporciona especificaciones para crear, ver e imprimir páginas finales listas para imprimir o listas pa» (repasar Tema III.8 en el Manual).",
-      "b": "III",
-      "t": 8
+      "b": "II",
+      "t": 3
     },
     {
       "q": "¿Cuál de las versiones siguientes es la más reciente del sistema operativo macOS?",
@@ -383,7 +401,9 @@
         "macOS Ventura"
       ],
       "c": 3,
-      "e": "Pregunta oficial #31 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «macOS Ventura»."
+      "e": "Pregunta oficial #31 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «macOS Ventura».",
+      "b": "II",
+      "t": 4
     },
     {
       "q": "Cuál de las siguientes afirmaciones NO es correcta:",
@@ -394,7 +414,9 @@
         "En Windows de 64 bits se admiten llamadas a procedimientos remotos (RPC) entre procesos de 64 y 32 bits tanto en el mismo equipo como entre equipos distintos."
       ],
       "c": 2,
-      "e": "Pregunta oficial #32 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «En Windows de 64 bits se admiten llamadas a procedimientos remotos (RPC) entre procesos de 64 y 32 bits solo e»."
+      "e": "Pregunta oficial #32 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «En Windows de 64 bits se admiten llamadas a procedimientos remotos (RPC) entre procesos de 64 y 32 bits solo e».",
+      "b": "II",
+      "t": 4
     },
     {
       "q": "Las bases de datos relacionales ofrecen propiedades ACID. Dicho acrónimo se refiere a:",
@@ -406,8 +428,8 @@
       ],
       "c": 0,
       "e": "Pregunta oficial #33 (TAI LI 2023 (OEP 2020-2022)). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
-      "b": "III",
-      "t": 3
+      "b": "II",
+      "t": 5
     },
     {
       "q": "Entre las características obligatorias de un sistema gestor de bases de datos orientadas a objetos, NO se encuentra:",
@@ -418,7 +440,9 @@
         "El esquema de una BDOO incluye únicamente un conjunto de clases (o de tipos)."
       ],
       "c": 1,
-      "e": "Pregunta oficial #34 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «El conjunto de tipos de datos debe ser fijo, consiguiendo así mayor eficiencia en las búsquedas.»."
+      "e": "Pregunta oficial #34 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «El conjunto de tipos de datos debe ser fijo, consiguiendo así mayor eficiencia en las búsquedas.».",
+      "b": "II",
+      "t": 5
     },
     {
       "q": "Señale qué es el Machine Learning Services para SQL Server:",
@@ -430,8 +454,8 @@
       ],
       "c": 1,
       "e": "Pregunta oficial #35 (TAI LI 2023 (OEP 2020-2022)). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
-      "b": "III",
-      "t": 3
+      "b": "II",
+      "t": 6
     },
     {
       "q": "Señale la respuesta correcta relativa al Modelo Entidad/Relación Extendido según establece METRICA v3:",
@@ -468,7 +492,9 @@
         "En C++ no se puede nombrar más de una función con el mismo nombre."
       ],
       "c": 2,
-      "e": "Pregunta oficial #39 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Funciones sobrecargadas.»."
+      "e": "Pregunta oficial #39 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Funciones sobrecargadas.».",
+      "b": "III",
+      "t": 2
     },
     {
       "q": "Indica, de las siguientes afirmaciones, cuál es verdadera:",
@@ -480,8 +506,8 @@
       ],
       "c": 0,
       "e": "Pregunta oficial #40 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Un array o vector es un tipo de dato estructurado que permite almacenar un conjunto de datos homogéneo donde c» (repasar Tema II.1 en el Manual).",
-      "b": "II",
-      "t": 1
+      "b": "III",
+      "t": 2
     },
     {
       "q": "Señale la respuesta correcta sobre los tipos de controladores (drivers) JDBC:",
@@ -492,7 +518,9 @@
         "Los drivers tipo 2 son controladores \"puente\", que utilizan otra tecnología (por ejemplo ODBC) para comunicarse con la base de datos."
       ],
       "c": 1,
-      "e": "Pregunta oficial #41 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Los drivers tipo 3 utilizan un protocolo de red y middleware para comunicarse con un servidor.»."
+      "e": "Pregunta oficial #41 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Los drivers tipo 3 utilizan un protocolo de red y middleware para comunicarse con un servidor.».",
+      "b": "III",
+      "t": 5
     },
     {
       "q": "Señale la respuesta INCORRECTA. Los tipos más corrientes de anomalías de base de datos son:",
@@ -503,7 +531,9 @@
         "Lecturas fantasma."
       ],
       "c": 1,
-      "e": "Pregunta oficial #42 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Lecturas hundidas.»."
+      "e": "Pregunta oficial #42 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Lecturas hundidas.».",
+      "b": "III",
+      "t": 1
     },
     {
       "q": "En SQL, ¿cómo se pueden eliminar los datos en una tabla, pero no la propia definición de la tabla?",
@@ -527,7 +557,9 @@
         "Fan-In & Fan-Out"
       ],
       "c": 1,
-      "e": "Pregunta oficial #44 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «GRASP»."
+      "e": "Pregunta oficial #44 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «GRASP».",
+      "b": "III",
+      "t": 4
     },
     {
       "q": "Según METRICA v3, ¿cuál es diagrama que describe en detalle un determinado escenario de un caso de uso?",
@@ -552,8 +584,8 @@
       ],
       "c": 3,
       "e": "Pregunta oficial #47 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Mockete» (repasar Tema IV.8 en el Manual).",
-      "b": "IV",
-      "t": 8
+      "b": "III",
+      "t": 5
     },
     {
       "q": "Seleccione la respuesta correcta sobre .NET:",
@@ -566,7 +598,7 @@
       "c": 1,
       "e": "Pregunta oficial #48 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «.NET es un proyecto de código abierto.» (repasar Tema III.2 en el Manual).",
       "b": "III",
-      "t": 2
+      "t": 5
     },
     {
       "q": "Señale la respuesta INCORRECTA referente al objeto POCO en .NET:",
@@ -590,7 +622,9 @@
         "WS-Policy"
       ],
       "c": 2,
-      "e": "Pregunta oficial #51 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «WS-SecureConversation»."
+      "e": "Pregunta oficial #51 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «WS-SecureConversation».",
+      "b": "III",
+      "t": 6
     },
     {
       "q": "Señale la afirmación correcta con respecto a WSIL:",
@@ -603,7 +637,7 @@
       "c": 0,
       "e": "Pregunta oficial #52 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Es un método alternativo al descubrimiento de servicios Web.» (repasar Tema III.2 en el Manual).",
       "b": "III",
-      "t": 2
+      "t": 6
     },
     {
       "q": "¿Cuál es el motor web desarrollado por The Mozilla Foundation?",
@@ -614,7 +648,9 @@
         "Edge"
       ],
       "c": 2,
-      "e": "Pregunta oficial #53 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Gecko»."
+      "e": "Pregunta oficial #53 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Gecko».",
+      "b": "III",
+      "t": 7
     },
     {
       "q": "¿Qué término está relacionado con XML-binary Optimized Packaging (XOP)?",
@@ -651,7 +687,9 @@
         "SCA (Software Composition Analysis)."
       ],
       "c": 1,
-      "e": "Pregunta oficial #56 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «S-SDLC (Secure Software Development Liability Control).»."
+      "e": "Pregunta oficial #56 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «S-SDLC (Secure Software Development Liability Control).».",
+      "b": "III",
+      "t": 8
     },
     {
       "q": "El principio de la accesibilidad web que exige que los componentes y la navegación de la interfaz de usuario se puedan utilizar por cualquier persona usuaria es:",
@@ -677,7 +715,7 @@
       "c": 3,
       "e": "Pregunta oficial #58 (TAI LI 2023 (OEP 2020-2022)). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
-      "t": 6
+      "t": 9
     },
     {
       "q": "Según establece METRICA v3, ¿qué participantes están presentes en la tarea de “Elaboración de los Manuales de Usuario”?",
@@ -690,7 +728,7 @@
       "c": 3,
       "e": "Pregunta oficial #59 (TAI LI 2023 (OEP 2020-2022)). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
-      "t": 6
+      "t": 9
     },
     {
       "q": "¿Cuál de las siguientes herramientas NO es un software para el control de versiones?",
@@ -716,7 +754,7 @@
       "c": 2,
       "e": "Pregunta oficial #61 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Es el núcleo del procesador.» (repasar Tema II.3 en el Manual).",
       "b": "II",
-      "t": 3
+      "t": 4
     },
     {
       "q": "En un sistema UNIX, cuál es la respuesta INCORRECTA:",
@@ -727,7 +765,9 @@
         "El proceso init se refiere al proceso de arranque de un usuario."
       ],
       "c": 3,
-      "e": "Pregunta oficial #62 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «El proceso init se refiere al proceso de arranque de un usuario.»."
+      "e": "Pregunta oficial #62 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «El proceso init se refiere al proceso de arranque de un usuario.».",
+      "b": "II",
+      "t": 4
     },
     {
       "q": "Respecto a la virtualización de máquinas, indique la opción FALSA:",
@@ -739,8 +779,8 @@
       ],
       "c": 1,
       "e": "Pregunta oficial #63 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Requiere aumentar la inversión en hardware específico para la virtualización.» (repasar Tema I.7 en el Manual).",
-      "b": "I",
-      "t": 7
+      "b": "IV",
+      "t": 2
     },
     {
       "q": "Una copia de seguridad (backup) diferencial:",
@@ -816,7 +856,9 @@
         "Un protocolo de nivel de enlace."
       ],
       "c": 0,
-      "e": "Pregunta oficial #69 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Un algoritmo de firma.»."
+      "e": "Pregunta oficial #69 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Un algoritmo de firma.».",
+      "b": "IV",
+      "t": 5
     },
     {
       "q": "Seleccione la respuesta INCORRECTA sobre la firma electrónica:",
@@ -828,8 +870,8 @@
       ],
       "c": 3,
       "e": "Pregunta oficial #70 (TAI LI 2023 (OEP 2020-2022)). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.",
-      "b": "I",
-      "t": 6
+      "b": "IV",
+      "t": 5
     },
     {
       "q": "¿Cuál de estos equipos de interconexión trabaja a nivel de red (nivel 3 del modelo OSI)?",
@@ -892,7 +934,9 @@
         "TIA 2022 - TAI-L Página 6 de 14"
       ],
       "c": 1,
-      "e": "Pregunta oficial #75 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «ITU»."
+      "e": "Pregunta oficial #75 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «ITU».",
+      "b": "IV",
+      "t": 6
     },
     {
       "q": "¿Qué parte de un certificado de sitio web necesita un navegador para establecer una conexión segura HTTPS?",
@@ -917,8 +961,8 @@
       ],
       "c": 3,
       "e": "Pregunta oficial #77 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Una página web que gestiona el acceso de los usuarios a una red, generalmente inalámbrica.» (repasar Tema III.8 en el Manual).",
-      "b": "III",
-      "t": 8
+      "b": "IV",
+      "t": 9
     },
     {
       "q": "Entre los protocolos que puede usar una VPN para proporcionar cifrado NO se encuentra:",
@@ -956,7 +1000,9 @@
       ],
       "c": 2,
       "e": "Pregunta de reserva #1 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Small Office, Home Office.».",
-      "reserva": true
+      "reserva": true,
+      "b": "IV",
+      "t": 10
     },
     {
       "q": "Dentro de los dispositivos Android, es posible encontrar un gran número de capas de personalización. Señale cuál NO es una de ellas:",
@@ -969,7 +1015,7 @@
       "c": 1,
       "e": "Pregunta de reserva #2 (TAI LI 2023 (OEP 2020-2022)). Clave: SO: Round Robin usa quantum; deadlock exige 4 condiciones de Coffman; Linux permisos r=4, w=2, x=1; Android usa kernel Linux.",
       "b": "II",
-      "t": 3,
+      "t": 4,
       "reserva": true
     },
     {
@@ -1010,7 +1056,9 @@
       ],
       "c": 3,
       "e": "Pregunta de reserva #5 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «PIN, PBC, NFC, USB 2022 - TAI-L Página 7 de 14».",
-      "reserva": true
+      "reserva": true,
+      "b": "IV",
+      "t": 6
     }
   ]
 }

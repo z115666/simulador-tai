@@ -53,13 +53,31 @@ Memoriza esta tabla: resuelve preguntas tanto del test como del supuesto prácti
 - Las contraseñas cifradas en Linux están en /etc/shadow, NO en /etc/passwd.
 - El fichero de montaje automático al arranque es /etc/fstab (no /etc/mtab).
 
-### Preguntas oficiales reales INAP 2019-2025 (2 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (8 preguntas)
 1. **[2025]** Una tarea en el Crontab de Linux con la especificación de tiempo 0 5 8 11 * se ejecutará:
    - **Respuesta correcta:** A las 05:00 del día 8 de noviembre.
    - **Clave:** Pregunta oficial #61 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «A las 05:00 del día 8 de noviembre.» (repasar Tema IV.1 en el Manual).
-2. **[2019]** En los sistemas Linux, si se ejecuta el comando chmod 640 para modificar los permisos de un archivo, ¿qué permisos estoy asignando?
+2. **[2025]** Al administrar la seguridad de usuarios en Windows Server, ¿qué objeto de Directorio Activo (AD) permite aplicar políticas de contraseña diferentes a usuarios o grupos específicos dentro de un mismo dominio?
+   - **Respuesta correcta:** Password Settings Object (PSO).
+   - **Clave:** Pregunta oficial #66 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Password Settings Object (PSO).».
+3. **[2024]** El comando sfc /scannow:
+   - **Respuesta correcta:** Examina todos los archivos de sistema protegidos y reemplaza los archivos dañados con una copia en caché.
+   - **Clave:** Pregunta oficial #56 (TAI LI 2024 modelo A). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.
+4. **[2019]** En una distribución Linux, ¿qué directorio contiene, entre otros, los ficheros de configuración tanto a nivel de componentes del sistema operativo en sí, como de los programas y aplicaciones instaladas a posteriori?
+   - **Respuesta correcta:** /etc
+   - **Clave:** Pregunta oficial #31 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «/etc».
+5. **[2019]** En los sistemas Linux, si se ejecuta el comando chmod 640 para modificar los permisos de un archivo, ¿qué permisos estoy asignando?
    - **Respuesta correcta:** Acceso de lectura y escritura al propietario, acceso de lectura al grupo, y ningún acceso al resto de usuarios.
    - **Clave:** Pregunta oficial #32 (TAI LI 2019). Clave: SO: Round Robin usa quantum; deadlock exige 4 condiciones de Coffman; Linux permisos r=4, w=2, x=1; Android usa kernel Linux.
+6. **[2019]** En Linux, ¿cuál de las siguientes opciones utilizaría para conocer qué puertos tiene abiertos un servidor?
+   - **Respuesta correcta:** nmap
+   - **Clave:** Pregunta oficial #58 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «nmap».
+7. **[2019]** En sistemas Debian, ¿cuál de los siguientes comandos permitiría descargar la información de los paquetes desde todas las fuentes configuradas?
+   - **Respuesta correcta:** apt update
+   - **Clave:** Pregunta oficial #59 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «apt update».
+8. **[2019]** ¿Qué comando se debe ejecutar para mostrar un listado de los servicios en ejecución en un ordenador con sistema operativo Windows 10?
+   - **Respuesta correcta:** Net start
+   - **Clave:** Pregunta oficial #64 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Net start».
 
 ## Tema IV.2: Administración de BBDD, almacenamiento, backup y virtualización
 **Frecuencia en exámenes INAP:** Muy alto (13 preguntas + fija en todos los supuestos de Sistemas)
@@ -93,44 +111,50 @@ NAS sirve almacenamiento a nivel de FICHERO (SMB/CIFS para Windows, NFS para Lin
 - SAN = nivel de BLOQUE (FC, iSCSI); NAS = nivel de FICHERO (SMB, NFS).
 - Para restaurar un jueves con completa el domingo y diferenciales diarias, solo necesitas domingo + jueves (NO lunes/martes/miércoles).
 
-### Preguntas oficiales reales INAP 2019-2025 (13 preguntas)
-1. **[2025]** ¿Cuántos fallos de dispositivo puede tolerar un conjunto RAID 5 sin pérdida de datos?
-   - **Respuesta correcta:** Un fallo de dispositivo.
-   - **Clave:** Pregunta oficial #27 (TAI LI 2025 modelo A). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
-2. **[2025]** En el ámbito de la virtualización de sistemas, un hipervisor de tipo 1 se caracteriza por:
+### Preguntas oficiales reales INAP 2019-2025 (15 preguntas)
+1. **[2025]** En el ámbito de la virtualización de sistemas, un hipervisor de tipo 1 se caracteriza por:
    - **Respuesta correcta:** Ejecutarse directamente sobre el hardware físico sin necesidad de un sistema operativo anfitrión.
    - **Clave:** Pregunta oficial #62 (TAI LI 2025 modelo A). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
-3. **[2025]** En sistemas de almacenamiento virtualizado, ¿cuál de las siguientes es una diferencia entre un snapshot y una copia de seguridad?
+2. **[2025]** En sistemas de almacenamiento virtualizado, ¿cuál de las siguientes es una diferencia entre un snapshot y una copia de seguridad?
    - **Respuesta correcta:** Un snapshot es una captura del estado completo de un sistema o conjunto de datos en un momento específico, mientras que un backup consiste en crear una réplica exacta de los datos originales con el propósito de restaurarlos en caso de pérdida, daño o error.
    - **Clave:** Pregunta oficial #63 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Un snapshot es una captura del estado completo de un sistema o conjunto de datos en un momento específico, mie» (repasar Tema IV.2 en el Manual).
-4. **[2025]** Respecto a los sistemas RAID, señale la respuesta INCORRECTA:
-   - **Respuesta correcta:** RAID 6 es una variante de RAID 5 que implementa un doble sistema de paridad distribuida, lo que le permite funcionar con un mínimo de tres discos y tolerar el fallo simultáneo de hasta un solo disco.
-   - **Clave:** Pregunta oficial #24 (TAI LI 2025 extraordinario). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
-5. **[2025]** En virtualización de sistemas, ¿qué caracteriza a un hipervisor de tipo 1?
+3. **[2025]** En virtualización de sistemas, ¿qué caracteriza a un hipervisor de tipo 1?
    - **Respuesta correcta:** Se ejecuta directamente sobre el hardware físico y permite ejecutar sistemas operativos invitados.
    - **Clave:** Pregunta oficial #59 (TAI LI 2025 extraordinario). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
-6. **[2025]** ¿En qué arquitectura de almacenamiento se permite que varios usuarios y dispositivos en la red de área local accedan a los datos desde un área de almacenamiento centralizada en la red?
+4. **[2025]** ¿En qué arquitectura de almacenamiento se permite que varios usuarios y dispositivos en la red de área local accedan a los datos desde un área de almacenamiento centralizada en la red?
    - **Respuesta correcta:** Arquitectura NAS.
    - **Clave:** Pregunta oficial #60 (TAI LI 2025 extraordinario). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
-7. **[2025]** ¿Cuál de las siguientes opciones es un ejemplo de hipervisor de tipo 1?
+5. **[2025]** ¿Cuál de las siguientes opciones es un ejemplo de hipervisor de tipo 1?
    - **Respuesta correcta:** VMware ESXi.
    - **Clave:** Pregunta oficial #61 (TAI LI 2025 extraordinario). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
+6. **[2025]** Señale la respuesta correcta en el ámbito de la infraestructura de escritorio virtual (VDI):
+   - **Respuesta correcta:** VDI es el alojamiento de entornos de escritorio en un servidor central.
+   - **Clave:** Pregunta oficial #62 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «VDI es el alojamiento de entornos de escritorio en un servidor central.».
+7. **[2025]** En Oracle 11g, ¿cuál es el comando de RMAN para listar los scripts globales y locales disponibles para ejecutar?
+   - **Respuesta correcta:** RMAN> list script names;
+   - **Clave:** Pregunta oficial #63 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «RMAN> list script names;».
 8. **[2024]** La regla 3-2-1 de las copias de seguridad consiste en:
    - **Respuesta correcta:** Conservar 3 copias de los datos, en 2 medios diferentes con 1 copia almacenada en un lugar externo a la organización.
    - **Clave:** Pregunta oficial #60 (TAI LI 2024 modelo A). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
 9. **[2024]** Señale la respuesta correcta referente a los sistemas de almacenamiento SAN y NAS:
    - **Respuesta correcta:** NAS es un dispositivo de almacenamiento compartido basado en archivos.
    - **Clave:** Pregunta oficial #61 (TAI LI 2024 modelo A). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
-10. **[2023]** En relación con los sistemas RAID señale la respuesta INCORRECTA:
+10. **[2024]** Señale la respuesta correcta:
+   - **Respuesta correcta:** Los backups pueden almacenarse en localizaciones y medios distintos.
+   - **Clave:** Pregunta oficial #62 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Los backups pueden almacenarse en localizaciones y medios distintos.».
+11. **[2023]** En relación con los sistemas RAID señale la respuesta INCORRECTA:
    - **Respuesta correcta:** Un RAID 4 distribuye la información a nivel de bloques con dos discos de paridad dedicados.
    - **Clave:** Pregunta oficial #26 (TAI LI 2023 (OEP 2020-2022)). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
-11. **[2023]** Una copia de seguridad (backup) diferencial:
+12. **[2023]** Respecto a la virtualización de máquinas, indique la opción FALSA:
+   - **Respuesta correcta:** Requiere aumentar la inversión en hardware específico para la virtualización.
+   - **Clave:** Pregunta oficial #63 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Requiere aumentar la inversión en hardware específico para la virtualización.» (repasar Tema I.7 en el Manual).
+13. **[2023]** Una copia de seguridad (backup) diferencial:
    - **Respuesta correcta:** Partiendo de una copia de backup completa, realiza una copia de todos los datos modificados desde que se hizo ese backup completo.
    - **Clave:** Pregunta oficial #64 (TAI LI 2023 (OEP 2020-2022)). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
-12. **[2019]** En el contexto de la administración del almacenamiento, ¿qué es el “Thin Provisioning”?
+14. **[2019]** En el contexto de la administración del almacenamiento, ¿qué es el “Thin Provisioning”?
    - **Respuesta correcta:** Es método de virtualización de almacenamiento que permite que el espacio se asigne de forma justa y puntual.
    - **Clave:** Pregunta oficial #60 (TAI LI 2019). Clave: respuesta oficial verificada «Es método de virtualización de almacenamiento que permite que el espacio se asigne de forma justa y puntual.» (repasar Tema IV.2 en el Manual).
-13. **[2019]** En relación a los sistemas RAID, indique qué configuración permite acceso independiente con paridad distribuida:
+15. **[2019]** En relación a los sistemas RAID, indique qué configuración permite acceso independiente con paridad distribuida:
    - **Respuesta correcta:** RAID 5
    - **Clave:** Pregunta oficial #61 (TAI LI 2019). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
 
@@ -165,7 +189,7 @@ Un contenedor aísla procesos en espacio de usuario usando namespaces y cgroups,
 - Un contenedor NO incluye su propio kernel ni SO completo: comparte el kernel del host.
 - El registro DNS de correo es MX (no A ni CNAME); SPF, DKIM y DMARC se publican como registros TXT.
 
-### Preguntas oficiales reales INAP 2019-2025 (12 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (11 preguntas)
 1. **[2025]** ¿Qué comando de Docker permite crear e iniciar un nuevo contenedor, descargando la imagen si es necesario, y ejecutar en el contenedor un comando especificado?
    - **Respuesta correcta:** docker run
    - **Clave:** Pregunta oficial #64 (TAI LI 2025 modelo A). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
@@ -175,33 +199,30 @@ Un contenedor aísla procesos en espacio de usuario usando namespaces y cgroups,
 3. **[2025]** ¿Qué es Kubernetes?
    - **Respuesta correcta:** Una plataforma de orquestación de contenedores de código abierto.
    - **Clave:** Pregunta oficial #64 (TAI LI 2025 extraordinario). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
-4. **[2025]** ¿Qué protocolo usa por defecto el puerto TCP/23?
-   - **Respuesta correcta:** TELNET.
-   - **Clave:** Pregunta oficial #75 (TAI LI 2025 extraordinario). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-5. **[2024]** ¿Cuál es una ventaja del uso del protocolo IMAP en lugar de POP3?
+4. **[2024]** ¿Cuál es una ventaja del uso del protocolo IMAP en lugar de POP3?
    - **Respuesta correcta:** Permite visualizar los correos directamente en el servidor sin descargarlos.
    - **Clave:** Pregunta oficial #63 (TAI LI 2024 modelo A). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
-6. **[2024]** Señale cuáles de las siguientes son tecnologías relacionadas con la contenerización y la gestión de contenedores:
+5. **[2024]** Señale cuáles de las siguientes son tecnologías relacionadas con la contenerización y la gestión de contenedores:
    - **Respuesta correcta:** Docker, Containerd y Podman.
    - **Clave:** Pregunta oficial #64 (TAI LI 2024 modelo A). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
-7. **[2023]** Cuál de los siguientes son los objetos básicos de Kubernetes:
+6. **[2023]** Cuál de los siguientes son los objetos básicos de Kubernetes:
    - **Respuesta correcta:** Pod, Service, Volume, Namespace.
    - **Clave:** Pregunta oficial #23 (TAI LI 2023 (OEP 2020-2022)). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
-8. **[2023]** ¿En qué campo del objeto de Kubernetes hay que incluir los valores que permiten identificar unívocamente al objeto?
+7. **[2023]** ¿En qué campo del objeto de Kubernetes hay que incluir los valores que permiten identificar unívocamente al objeto?
    - **Respuesta correcta:** metadata
    - **Clave:** Pregunta oficial #65 (TAI LI 2023 (OEP 2020-2022)). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
-9. **[2023]** ¿Cuál de los siguientes NO es un protocolo de correo electrónico?
+8. **[2023]** ¿Cuál de los siguientes NO es un protocolo de correo electrónico?
    - **Respuesta correcta:** Outlook
    - **Clave:** Pregunta oficial #66 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Outlook» (repasar Tema IV.3 en el Manual).
-10. **[2023]** De los siguientes protocolos, ¿cuál se utiliza para administrar dispositivos de una red?
+9. **[2023]** De los siguientes protocolos, ¿cuál se utiliza para administrar dispositivos de una red?
    - **Respuesta correcta:** CMIP
    - **Clave:** Pregunta oficial #67 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «CMIP» (repasar Tema IV.3 en el Manual).
-11. **[2019]** ¿Qué es la arquitectura ARM?
-   - **Respuesta correcta:** Una arquitectura avanzada para microprocesadores RISC.
-   - **Clave:** Pregunta oficial #25 (TAI LI 2019). Clave: respuesta oficial verificada «Una arquitectura avanzada para microprocesadores RISC.» (repasar Tema IV.3 en el Manual).
-12. **[2019]** Considerando que tanto en el punto de origen como en el punto de destino disponemos de un ordenador de usuario con un cliente de correo electrónico instalado y un servidor de correo electrónico, ¿qué papel juegan los protocolos SMTP, POP3 e IMAP durante el envío de uno de estos correos electrónicos?
+10. **[2019]** Considerando que tanto en el punto de origen como en el punto de destino disponemos de un ordenador de usuario con un cliente de correo electrónico instalado y un servidor de correo electrónico, ¿qué papel juegan los protocolos SMTP, POP3 e IMAP durante el envío de uno de estos correos electrónicos?
    - **Respuesta correcta:** SMTP se usa desde el ordenador del usuario de origen al servidor de correo electrónico en el origen, así como desde el servidor de origen al servidor de destino. POP3 o IMAP se usan desde el servidor de correo en el destino hasta el ordenador del destinatario, para enviarle el mensaje cuando se conecte.
    - **Clave:** Pregunta oficial #62 (TAI LI 2019). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+11. **[2019]** En las arquitecturas de microservicios las funcionalidades se implementan mediante la composición de distintos microservicios. Existen dos estrategias para gestionar esta composición, que son:
+   - **Respuesta correcta:** Coreografía y orquestación.
+   - **Clave:** Pregunta oficial #63 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Coreografía y orquestación.».
 
 ## Tema IV.4: Administración de redes de área local
 **Frecuencia en exámenes INAP:** Alto (VLAN 802.1Q, DHCP, DNS, SNMP, NTP, 802.1X)
@@ -227,31 +248,28 @@ Todos estos servicios aparecen de forma recurrente en el supuesto práctico de S
 - Dos VLAN distintas NO pueden comunicarse solo con un switch de capa 2: necesitan un router o switch de capa 3.
 - 802.1X es control de acceso por puerto; 802.1Q es etiquetado VLAN; 802.1D es Spanning Tree.
 
-### Preguntas oficiales reales INAP 2019-2025 (8 preguntas)
-1. **[2025]** Dentro de las amenazas dirigidas al puesto del usuario, ¿en qué consiste la técnica de "Pharming" para la obtención ilícita de credenciales?
-   - **Respuesta correcta:** En la alteración del proceso de resolución de nombres (fichero hosts o caché DNS) para redirigir al usuario a una página web falsa, incluso si este escribe la dirección correcta en el navegador.
-   - **Clave:** Pregunta oficial #77 (TAI LI 2025 modelo A). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.
-2. **[2025]** El estándar IEEE 802.1Q es un estándar internacional para el etiquetado de VLANs (Virtual LANs) en redes Ethernet. ¿Qué campo de la cabecera 802.1Q (VLAN) permite definir 8 niveles de prioridad de tráfico (Class of Service)?
-   - **Respuesta correcta:** PCP (Priority Code Point).
-   - **Clave:** Pregunta oficial #80 (TAI LI 2025 modelo A). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
-3. **[2024]** Indique la respuesta correcta sobre el IETF (Internet Engineering Task Force):
-   - **Respuesta correcta:** Es un organismo creador de estándares en Internet.
-   - **Clave:** Pregunta oficial #76 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Es un organismo creador de estándares en Internet.» (repasar Tema IV.4 en el Manual).
-4. **[2024]** La creación de un señuelo atractivo para potenciales atacantes con el objetivo de aprender sus ataques y poder prevenirlos o defenderlos en el futuro se hace mediante un:
-   - **Respuesta correcta:** Honeypot.
-   - **Clave:** Pregunta oficial #79 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Honeypot.» (repasar Tema IV.4 en el Manual).
-5. **[2024]** El protocolo de IEEE para Rapid Spanning Tree Protocol es:
-   - **Respuesta correcta:** 802.1w.
-   - **Clave:** Pregunta de reserva #3 (TAI LI 2024 modelo A). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
-6. **[2023]** ¿Cuál es el comando usado por el administrador SNMP que se utiliza para recuperar datos voluminosos de una tabla MIB grande?
+### Preguntas oficiales reales INAP 2019-2025 (7 preguntas)
+1. **[2025]** Señale cuál de las siguientes es una plataforma integrada para monitorización y seguridad entre cuyos servicios está la monitorización del rendimiento de aplicaciones:
+   - **Respuesta correcta:** Datadog.
+   - **Clave:** Pregunta oficial #58 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Datadog.».
+2. **[2025]** ¿Cuál de las siguientes soluciones de gestión de dispositivos móviles es exclusiva para dispositivos Apple?
+   - **Respuesta correcta:** Jamf Now.
+   - **Clave:** Pregunta oficial #65 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Jamf Now.».
+3. **[2025]** ¿Cuál de los siguientes es un sistema de gestión de servicios (ITSM)?
+   - **Respuesta correcta:** Remedy/Helix.
+   - **Clave:** Pregunta oficial #66 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Remedy/Helix.».
+4. **[2023]** ¿Cuál es el comando usado por el administrador SNMP que se utiliza para recuperar datos voluminosos de una tabla MIB grande?
    - **Respuesta correcta:** GET BULK
    - **Clave:** Pregunta oficial #68 (TAI LI 2023 (OEP 2020-2022)). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
-7. **[2019]** ¿Cuál es la última versión del protocolo de administración de red SNMP?
+5. **[2019]** ¿Cuál es la última versión del protocolo de administración de red SNMP?
    - **Respuesta correcta:** SNMP v3
    - **Clave:** Pregunta oficial #65 (TAI LI 2019). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
-8. **[2019]** ¿Cuál de los siguientes registros DNS proporciona información sobre las características básicas del dominio y de la zona en la que se encuentra?
-   - **Respuesta correcta:** SOA
-   - **Clave:** Pregunta oficial #75 (TAI LI 2019). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+6. **[2019]** Indique cuál de las siguientes opciones se corresponde con el concepto de ITIL:
+   - **Respuesta correcta:** Es una colección de mejores prácticas de gestión de servicios de tecnologías de la información.
+   - **Clave:** Pregunta oficial #67 (TAI LI 2019). Clave: respuesta oficial verificada «Es una colección de mejores prácticas de gestión de servicios de tecnologías de la información.» (repasar Tema III.5 en el Manual).
+7. **[2019]** ¿Qué modalidad de gestión de dispositivos móviles se basa en permitir al usuario usar su propio dispositivo personal para tareas profesionales o educativas?
+   - **Respuesta correcta:** BYOD
+   - **Clave:** Pregunta oficial #76 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «BYOD».
 
 ## Tema IV.5: Seguridad de los SI: física, lógica, criptografía y firma digital
 **Frecuencia en exámenes INAP:** Alto (criptografía simétrica/asimétrica, hash, PKI, seguridad CPD)
@@ -282,31 +300,67 @@ Un CPD protege la disponibilidad frente a fallos eléctricos (SAI/UPS + grupo el
 - En una firma digital se usa la clave PRIVADA del emisor para firmar y la PÚBLICA del emisor para verificar.
 - MD5 y SHA-1 están criptográficamente rotos; para seguridad actual usa SHA-256 o SHA-3.
 
-### Preguntas oficiales reales INAP 2019-2025 (8 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (20 preguntas)
 1. **[2025]** De acuerdo con el CCN-CERT, ¿cuál de los siguientes NO se considera un mecanismo de Autenticación Multi-Factor (MFA)?
    - **Respuesta correcta:** Escáner de Iris + Huella dactilar.
    - **Clave:** Pregunta oficial #55 (TAI LI 2025 modelo A). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
-2. **[2025]** De acuerdo con las recomendaciones del CCN-CERT, un requisito para una contraseña robusta es:
+2. **[2025]** ¿Cuál de las siguientes es una base de datos de vulnerabilidades?
+   - **Respuesta correcta:** NVD.
+   - **Clave:** Pregunta oficial #68 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «NVD.».
+3. **[2025]** De acuerdo con las recomendaciones del CCN-CERT, un requisito para una contraseña robusta es:
    - **Respuesta correcta:** Usar frases cortas sin sentido.
    - **Clave:** Pregunta oficial #69 (TAI LI 2025 modelo A). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
-3. **[2025]** De acuerdo con el CCN-CERT, solo se autorizan los métodos de Key Exchange que proporcionen una fortaleza de seguridad de, al menos:
+4. **[2025]** Según el estándar ANSI/TIA 942-B, la zona de un Centro de Procesamiento de Datos donde se ubican elementos finales, como un servidor o un mainframe, se denomina:
+   - **Respuesta correcta:** EDA (Equipment Distribution Area).
+   - **Clave:** Pregunta oficial #70 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «EDA (Equipment Distribution Area).».
+5. **[2025]** De acuerdo con el CCN-CERT, solo se autorizan los métodos de Key Exchange que proporcionen una fortaleza de seguridad de, al menos:
    - **Respuesta correcta:** 112 bits.
    - **Clave:** Pregunta de reserva #2 (TAI LI 2025 modelo A). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
-4. **[2025]** ¿Qué tipo de cifrado es el algoritmo RSA?
+6. **[2025]** ¿Cuál de las siguientes metodologías NO se corresponde a una metodología de riesgos?
+   - **Respuesta correcta:** PRICE3.
+   - **Clave:** Pregunta oficial #67 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «PRICE3.».
+7. **[2025]** ¿Qué es el plenum, de acuerdo con el estándar ANSI/TIA 942-B?
+   - **Respuesta correcta:** Un compartimento donde uno o más conductos de aire están conectados y que forma parte del sistema de distribución del aire.
+   - **Clave:** Pregunta oficial #68 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Un compartimento donde uno o más conductos de aire están conectados y que forma parte del sistema de distribuc».
+8. **[2025]** ¿Qué tipo de cifrado es el algoritmo RSA?
    - **Respuesta correcta:** Un criptosistema de clave pública.
    - **Clave:** Pregunta oficial #79 (TAI LI 2025 extraordinario). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
-5. **[2019]** En relación con el almacenamiento, ¿qué es un SSD?
-   - **Respuesta correcta:** Solid State Drive. Es un dispositivo de almacenamiento de datos que utiliza memoria no volátil.
-   - **Clave:** Pregunta oficial #28 (TAI LI 2019). Clave: respuesta oficial verificada «Solid State Drive. Es un dispositivo de almacenamiento de datos que utiliza memoria no volátil.» (repasar Tema IV.5 en el Manual).
-6. **[2019]** Señale cuál de los siguientes NO es un algoritmo asimétrico:
+9. **[2024]** ¿Cuál de las siguientes es una herramienta de ticketing para la gestión de incidentes de seguridad en las entidades del ámbito de aplicación del Esquema Nacional de Seguridad?
+   - **Respuesta correcta:** LUCIA.
+   - **Clave:** Pregunta oficial #67 (TAI LI 2024 modelo A). Clave: ENS (RD 311/2022): 5 dimensiones (C, I, T, A, D), 3 categorías (BÁSICA, MEDIA, ALTA), auditoría cada 2 años, incidentes al CCN-CERT.
+10. **[2024]** Indique la respuesta correcta sobre el formato de firma digital CAdES:
+   - **Respuesta correcta:** Es apropiado para firmar ficheros grandes, especialmente si la firma contiene el documento original.
+   - **Clave:** Pregunta oficial #68 (TAI LI 2024 modelo A). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
+11. **[2024]** Indique la respuesta correcta sobre tipos de ataque a un sistema de información:
+   - **Respuesta correcta:** El barrido (“escaneo”) de puertos es un ataque que trata de obtener información básica acerca de qué servicios se ofrecen en un determinado sistema, así como otros detalles técnicos del mismo.
+   - **Clave:** Pregunta oficial #69 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «El barrido (“escaneo”) de puertos es un ataque que trata de obtener información básica acerca de qué servicios».
+12. **[2024]** ¿Cuál de los siguientes ataques consiste en suplantar a una entidad legítima por medio de llamadas telefónicas?
+   - **Respuesta correcta:** Vishing.
+   - **Clave:** Pregunta oficial #78 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Vishing.».
+13. **[2024]** La creación de un señuelo atractivo para potenciales atacantes con el objetivo de aprender sus ataques y poder prevenirlos o defenderlos en el futuro se hace mediante un:
+   - **Respuesta correcta:** Honeypot.
+   - **Clave:** Pregunta oficial #79 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Honeypot.» (repasar Tema IV.4 en el Manual).
+14. **[2024]** La herramienta del CCN que proporciona visibilidad y control sobre la red es:
+   - **Respuesta correcta:** EMMA.
+   - **Clave:** Pregunta oficial #80 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «EMMA.».
+15. **[2023]** ¿Qué es ECDSA?
+   - **Respuesta correcta:** Un algoritmo de firma.
+   - **Clave:** Pregunta oficial #69 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Un algoritmo de firma.».
+16. **[2023]** Seleccione la respuesta INCORRECTA sobre la firma electrónica:
+   - **Respuesta correcta:** El formato PAdES (Propietario Avanzado) es el formato propio utilizado por Microsoft Office, si bien existe una implementación abierta que se aplica en Open Office.
+   - **Clave:** Pregunta oficial #70 (TAI LI 2023 (OEP 2020-2022)). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
+17. **[2019]** ¿Indique la afirmación FALSA con respecto al proceso de firma digital?
+   - **Respuesta correcta:** La aplicación cifra el documento a firmar asegurando la confidencialidad.
+   - **Clave:** Pregunta oficial #66 (TAI LI 2019). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
+18. **[2019]** Señale cuál de los siguientes NO es un algoritmo asimétrico:
    - **Respuesta correcta:** GOST
    - **Clave:** Pregunta oficial #69 (TAI LI 2019). Clave: respuesta oficial verificada «GOST» (repasar Tema IV.5 en el Manual).
-7. **[2019]** Sobre redes inalámbricas, indique cuál de las siguientes afirmaciones es INCORRECTA:
-   - **Respuesta correcta:** La seguridad del protocolo WEP es superior a la del protocolo WPA2.
-   - **Clave:** Pregunta oficial #70 (TAI LI 2019). Clave: Medios/Wi-Fi: Cat 6A 10G a 100 m; monomodo mayor alcance (núcleo fino); Wi-Fi 6=802.11ax, Wi-Fi 7=802.11be, WPA3 (SAE), CSMA/CA.
-8. **[2019]** La herramienta del CCN-CERT que permite realizar análisis estático de código dañino a través de múltiples motores antivirus y antimalware para plataformas Windows y Linux es:
+19. **[2019]** La herramienta del CCN-CERT que permite realizar análisis estático de código dañino a través de múltiples motores antivirus y antimalware para plataformas Windows y Linux es:
    - **Respuesta correcta:** MARIA
    - **Clave:** Pregunta oficial #77 (TAI LI 2019). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
+20. **[2019]** Para valorar el nivel de disponibilidad y seguridad de un CPD, el estándar ANSI EIA/TIA 942 estableció:
+   - **Respuesta correcta:** Cuatro niveles, siendo TIER I el de menor disponibilidad y TIER IV el de mayor.
+   - **Clave:** Pregunta de reserva #4 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Cuatro niveles, siendo TIER I el de menor disponibilidad y TIER IV el de mayor.».
 
 ## Tema IV.6: Medios de transmisión y redes, incluidas las inalámbricas
 **Frecuencia en exámenes INAP:** Medio-Alto (par trenzado, fibra monomodo/multimodo, Wi-Fi 6/7 y WPA3)
@@ -330,25 +384,43 @@ Conoce distancias máximas y diferencias físicas clave.
 - Wi-Fi 6 = 802.11ax; Wi-Fi 7 = 802.11be; Wi-Fi usa CSMA/CA (Collision Avoidance), NO CSMA/CD.
 - La fibra MONOMODO tiene núcleo más fino y alcanza MAYORES distancias que la multimodo.
 
-### Preguntas oficiales reales INAP 2019-2025 (6 preguntas)
-1. **[2025]** ¿Cuántos canales Bluetooth Low Energy (LE) utiliza el mecanismo Extended Advertising introducido en Bluetooth Core 5.0?
+### Preguntas oficiales reales INAP 2019-2025 (12 preguntas)
+1. **[2025]** En el contexto de las redes de comunicaciones, ¿cuál es una característica definitoria de la conmutación de circuitos frente a la conmutación de paquetes?
+   - **Respuesta correcta:** Se establece un camino físico o lógico dedicado y exclusivo entre los nodos durante la comunicación.
+   - **Clave:** Pregunta oficial #72 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Se establece un camino físico o lógico dedicado y exclusivo entre los nodos durante la comunicación.».
+2. **[2025]** ¿Cuántos canales Bluetooth Low Energy (LE) utiliza el mecanismo Extended Advertising introducido en Bluetooth Core 5.0?
    - **Respuesta correcta:** 40 canales. 2025 - TAI-L (MODELO A) Página 7 de 14
    - **Clave:** Pregunta de reserva #5 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «40 canales. 2025 - TAI-L (MODELO A) Página 7 de 14» (repasar Tema IV.6 en el Manual).
-2. **[2025]** ¿Qué especifica el estándar IEEE 802.3 dentro de la familia de normas IEEE 802?
-   - **Respuesta correcta:** Los métodos de acceso y transmisión para redes Ethernet.
-   - **Clave:** Pregunta oficial #78 (TAI LI 2025 extraordinario). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
-3. **[2024]** La norma IEEE 802.11 se refiere a:
+3. **[2025]** ¿Qué es la tecnología VPLS?
+   - **Respuesta correcta:** Es una tecnología que permite unir redes Ethernet geográficamente dispersas haciendo que compartan un mismo dominio de difusión.
+   - **Clave:** Pregunta oficial #69 (TAI LI 2025 extraordinario). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
+4. **[2025]** El estándar H.245 propuesto por ITU es descrito como:
+   - **Respuesta correcta:** Protocolo de control para comunicación multimedia.
+   - **Clave:** Pregunta oficial #70 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Protocolo de control para comunicación multimedia.».
+5. **[2024]** La norma IEEE 802.11 se refiere a:
    - **Respuesta correcta:** Redes inalámbricas.
    - **Clave:** Pregunta oficial #66 (TAI LI 2024 modelo A). Clave: Medios/Wi-Fi: Cat 6A 10G a 100 m; monomodo mayor alcance (núcleo fino); Wi-Fi 6=802.11ax, Wi-Fi 7=802.11be, WPA3 (SAE), CSMA/CA.
-4. **[2024]** Señale cuál de las siguientes tecnologías NO es una tecnología LPWAN:
+6. **[2024]** Señale cuál de las siguientes tecnologías NO es una tecnología LPWAN:
    - **Respuesta correcta:** Bluetooth LE.
    - **Clave:** Pregunta oficial #71 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Bluetooth LE.» (repasar Tema IV.6 en el Manual).
-5. **[2023]** Cuál es la respuesta INCORRECTA acerca de la fibra óptica plástica (POF):
+7. **[2023]** Cuál es la respuesta INCORRECTA acerca de la fibra óptica plástica (POF):
    - **Respuesta correcta:** Ofrece un núcleo conductor menor que el de la fibra tradicional.
    - **Clave:** Pregunta oficial #72 (TAI LI 2023 (OEP 2020-2022)). Clave: Medios/Wi-Fi: Cat 6A 10G a 100 m; monomodo mayor alcance (núcleo fino); Wi-Fi 6=802.11ax, Wi-Fi 7=802.11be, WPA3 (SAE), CSMA/CA.
-6. **[2019]** El estándar comercializado con el nombre de Wi-Fi 6 se corresponde con el estándar de IEEE:
+8. **[2023]** ¿Cuál de los siguientes organismos está especializado en telecomunicaciones de la Organización de las Naciones Unidas (ONU), encargado de regular las telecomunicaciones a nivel internacional entre las distintas administraciones y empresas operadoras?
+   - **Respuesta correcta:** ITU
+   - **Clave:** Pregunta oficial #75 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «ITU».
+9. **[2023]** Indique cuáles son los diferentes tipos de configuración contemplados para WPS:
+   - **Respuesta correcta:** PIN, PBC, NFC, USB 2022 - TAI-L Página 7 de 14
+   - **Clave:** Pregunta de reserva #5 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «PIN, PBC, NFC, USB 2022 - TAI-L Página 7 de 14».
+10. **[2019]** Sobre redes inalámbricas, indique cuál de las siguientes afirmaciones es INCORRECTA:
+   - **Respuesta correcta:** La seguridad del protocolo WEP es superior a la del protocolo WPA2.
+   - **Clave:** Pregunta oficial #70 (TAI LI 2019). Clave: Medios/Wi-Fi: Cat 6A 10G a 100 m; monomodo mayor alcance (núcleo fino); Wi-Fi 6=802.11ax, Wi-Fi 7=802.11be, WPA3 (SAE), CSMA/CA.
+11. **[2019]** El estándar comercializado con el nombre de Wi-Fi 6 se corresponde con el estándar de IEEE:
    - **Respuesta correcta:** 802.11ax
    - **Clave:** Pregunta oficial #71 (TAI LI 2019). Clave: Medios/Wi-Fi: Cat 6A 10G a 100 m; monomodo mayor alcance (núcleo fino); Wi-Fi 6=802.11ax, Wi-Fi 7=802.11be, WPA3 (SAE), CSMA/CA.
+12. **[2019]** ¿Qué es una red Scatternet?
+   - **Respuesta correcta:** Es un grupo de Piconets.
+   - **Clave:** Pregunta oficial #79 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Es un grupo de Piconets.».
 
 ## Tema IV.7: Modelos TCP/IP y OSI
 **Frecuencia en exámenes INAP:** Muy alto (19 preguntas en 2019–2025 + subnetting fijo en supuestos)
@@ -393,7 +465,7 @@ Ejemplo real de examen: dividir 192.168.10.0/24 en 4 subredes iguales.
 - IPv6 tiene 128 bits (NO 64). Para hosts útiles de una subred siempre resta 2 (dirección de red y dirección de difusión/broadcast).
 - ARP traduce IP → MAC; DNS traduce nombre → IP.
 
-### Preguntas oficiales reales INAP 2019-2025 (19 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (20 preguntas)
 1. **[2025]** Dentro del modelo de referencia OSI, ¿qué capa tiene como función principal la negociación de la sintaxis de transferencia y la aplicación de transformaciones de datos tales como el cifrado y la compresión?
    - **Respuesta correcta:** Capa de presentación.
    - **Clave:** Pregunta oficial #71 (TAI LI 2025 modelo A). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
@@ -418,37 +490,40 @@ Ejemplo real de examen: dividir 192.168.10.0/24 en 4 subredes iguales.
 8. **[2025]** De entre las siguientes direcciones IPv4, ¿cuál es la que pertenece a la Clase A?
    - **Respuesta correcta:** 2.17.39.162
    - **Clave:** Pregunta oficial #74 (TAI LI 2025 extraordinario). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-9. **[2025]** Señale cuál es un estándar que especifica un conjunto de protocolos que proporcionan medidas de seguridad para la protección de los datos en la capa de enlace de redes de área local tipo Ethernet, conocido como MAC Security:
+9. **[2025]** ¿Qué protocolo usa por defecto el puerto TCP/23?
+   - **Respuesta correcta:** TELNET.
+   - **Clave:** Pregunta oficial #75 (TAI LI 2025 extraordinario). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+10. **[2025]** Señale cuál es un estándar que especifica un conjunto de protocolos que proporcionan medidas de seguridad para la protección de los datos en la capa de enlace de redes de área local tipo Ethernet, conocido como MAC Security:
    - **Respuesta correcta:** IEEE 802.1AE
    - **Clave:** Pregunta de reserva #3 (TAI LI 2025 extraordinario). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
-10. **[2024]** ¿Qué protocolo hay que utilizar para obtener una dirección física a partir de una dirección lógica?
+11. **[2024]** ¿Qué protocolo hay que utilizar para obtener una dirección física a partir de una dirección lógica?
    - **Respuesta correcta:** ARP.
    - **Clave:** Pregunta oficial #58 (TAI LI 2024 modelo A). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-11. **[2024]** ¿Cuál de las siguientes respuestas es correcta respecto al modelo OSI de ISO?
+12. **[2024]** ¿Cuál de las siguientes respuestas es correcta respecto al modelo OSI de ISO?
    - **Respuesta correcta:** La versión actual del estándar OSI es la ISO/IEC 7498-1:1994.
    - **Clave:** Pregunta oficial #72 (TAI LI 2024 modelo A). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-12. **[2024]** ¿Cuál es la respuesta correcta con respecto modelo TCP/IP?
+13. **[2024]** ¿Cuál es la respuesta correcta con respecto modelo TCP/IP?
    - **Respuesta correcta:** ICMP es un protocolo de la capa de Internet.
    - **Clave:** Pregunta oficial #73 (TAI LI 2024 modelo A). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-13. **[2024]** Relativa al direccionamiento IPv4, indique la respuesta INCORRECTA:
+14. **[2024]** Relativa al direccionamiento IPv4, indique la respuesta INCORRECTA:
    - **Respuesta correcta:** Las direcciones 192.168.123.71 y 192.168.123.133 con máscara de subred 255.255.255.192 se encuentran en la misma red.
    - **Clave:** Pregunta oficial #74 (TAI LI 2024 modelo A). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-14. **[2023]** ¿Cuál de estos equipos de interconexión trabaja a nivel de red (nivel 3 del modelo OSI)?
+15. **[2023]** ¿Cuál de estos equipos de interconexión trabaja a nivel de red (nivel 3 del modelo OSI)?
    - **Respuesta correcta:** Enrutadores (Routers).
    - **Clave:** Pregunta oficial #71 (TAI LI 2023 (OEP 2020-2022)). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-15. **[2023]** ¿Cuál es el prefijo de dirección de Multicast en IPv6?
+16. **[2023]** ¿Cuál es el prefijo de dirección de Multicast en IPv6?
    - **Respuesta correcta:** FF00::/8
    - **Clave:** Pregunta oficial #73 (TAI LI 2023 (OEP 2020-2022)). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-16. **[2023]** Seleccione la respuesta correcta sobre los niveles y servicios del modelo OSI:
+17. **[2023]** Seleccione la respuesta correcta sobre los niveles y servicios del modelo OSI:
    - **Respuesta correcta:** Un servicio confirmado utiliza las 4 primitivas de comunicación entre capas: Request, Indication, Response, Confirm.
    - **Clave:** Pregunta oficial #74 (TAI LI 2023 (OEP 2020-2022)). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-17. **[2019]** ¿Cuál es el prefijo para las direcciones multicast en el protocolo IPv6?
+18. **[2019]** ¿Cuál es el prefijo para las direcciones multicast en el protocolo IPv6?
    - **Respuesta correcta:** FF00::/8
    - **Clave:** Pregunta oficial #72 (TAI LI 2019). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-18. **[2019]** De los siguientes protocolos de enrutamiento, ¿cuál utiliza un algoritmo de vector de distancia?
+19. **[2019]** De los siguientes protocolos de enrutamiento, ¿cuál utiliza un algoritmo de vector de distancia?
    - **Respuesta correcta:** IGRP
    - **Clave:** Pregunta oficial #73 (TAI LI 2019). Clave: respuesta oficial verificada «IGRP» (repasar Tema IV.7 en el Manual).
-19. **[2019]** En relación a TCP y UDP indique cuál de las siguientes características NO es correcta:
+20. **[2019]** En relación a TCP y UDP indique cuál de las siguientes características NO es correcta:
    - **Respuesta correcta:** UDP obliga al nivel de red a verificar que el envío es correcto.
    - **Clave:** Pregunta oficial #80 (TAI LI 2019). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
 
@@ -474,28 +549,34 @@ HTTP trabaja en el puerto 80 y HTTPS en el 443.
 - HTTP/3 funciona sobre QUIC (UDP), NO sobre TCP.
 - 401 = no autenticado (Unauthorized); 403 = autenticado pero sin permiso (Forbidden).
 
-### Preguntas oficiales reales INAP 2019-2025 (7 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (9 preguntas)
 1. **[2025]** Según la categorización habitual de métodos HTTP, ¿cuál de los siguientes métodos es idempotente pero NO seguro?
    - **Respuesta correcta:** PUT
    - **Clave:** Pregunta oficial #51 (TAI LI 2025 modelo A). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
 2. **[2025]** En una interacción cliente-servidor mediante HTTP, ¿qué clase de códigos de estado indican que se ha producido un error por parte del cliente?
    - **Respuesta correcta:** Códigos 4xx
    - **Clave:** Pregunta oficial #76 (TAI LI 2025 modelo A). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
-3. **[2024]** ¿Qué código de respuesta HTTP se devuelve si el usuario que hace la petición NO tiene autorización para obtener la información?
+3. **[2025]** En el desarrollo de una aplicación web segura con HTTPS, ¿cuál es el propósito técnico del atributo "HttpOnly" en una cabecera "Set-Cookie"?
+   - **Respuesta correcta:** Impide que los scripts del lado del cliente accedan a la cookie, mitigando ataques XSS.
+   - **Clave:** Pregunta oficial #76 (TAI LI 2025 extraordinario). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
+4. **[2024]** ¿Qué código de respuesta HTTP se devuelve si el usuario que hace la petición NO tiene autorización para obtener la información?
    - **Respuesta correcta:** 403
    - **Clave:** Pregunta oficial #75 (TAI LI 2024 modelo A). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
-4. **[2023]** Indique cuál de las siguientes NO es una librería de Java proporcionada por la Apache Foundation:
-   - **Respuesta correcta:** Mockete
-   - **Clave:** Pregunta oficial #47 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Mockete» (repasar Tema IV.8 en el Manual).
-5. **[2023]** ¿Qué parte de un certificado de sitio web necesita un navegador para establecer una conexión segura HTTPS?
+5. **[2024]** Indique la respuesta correcta sobre el IETF (Internet Engineering Task Force):
+   - **Respuesta correcta:** Es un organismo creador de estándares en Internet.
+   - **Clave:** Pregunta oficial #76 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Es un organismo creador de estándares en Internet.» (repasar Tema IV.4 en el Manual).
+6. **[2023]** ¿Qué parte de un certificado de sitio web necesita un navegador para establecer una conexión segura HTTPS?
    - **Respuesta correcta:** La clave pública del certificado del sitio web, para que el navegador descifre los mensajes enviados por ese sitio web.
    - **Clave:** Pregunta oficial #76 (TAI LI 2023 (OEP 2020-2022)). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
-6. **[2019]** ¿Cuál es la última versión estable del protocolo TLS?
+7. **[2019]** ¿Cuál es la última versión estable del protocolo TLS?
    - **Respuesta correcta:** TLS 1.3
    - **Clave:** Pregunta oficial #68 (TAI LI 2019). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
-7. **[2019]** En el protocolo HTTP, el código de error que indica que el servicio no está disponible es el:
+8. **[2019]** En el protocolo HTTP, el código de error que indica que el servicio no está disponible es el:
    - **Respuesta correcta:** 503
    - **Clave:** Pregunta oficial #74 (TAI LI 2019). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
+9. **[2019]** ¿Cuál de los siguientes registros DNS proporciona información sobre las características básicas del dominio y de la zona en la que se encuentra?
+   - **Respuesta correcta:** SOA
+   - **Clave:** Pregunta oficial #75 (TAI LI 2019). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
 
 ## Tema IV.9: Seguridad perimetral, acceso remoto y VPN
 **Frecuencia en exámenes INAP:** Alto (DMZ, firewalls, IDS/IPS, IPsec y acceso remoto seguro)
@@ -520,17 +601,26 @@ Arquitectura estándar en la AGE y en los supuestos prácticos de Sistemas.
 - IPsec en modo TÚNEL encapsula el paquete IP completo (VPN sitio a sitio); modo TRANSPORTE solo protege la carga útil.
 - Un IDS alerta pero NO bloquea; el que bloquea en línea es el IPS.
 
-### Preguntas oficiales reales INAP 2019-2025 (4 preguntas)
-1. **[2025]** En el diseño de una arquitectura de red segura, ¿qué configuración perimetral permite aislar los servidores que ofrecen servicios al exterior, impidiendo que una intrusión en estos comprometa directamente la red interna?
+### Preguntas oficiales reales INAP 2019-2025 (7 preguntas)
+1. **[2025]** Dentro de las amenazas dirigidas al puesto del usuario, ¿en qué consiste la técnica de "Pharming" para la obtención ilícita de credenciales?
+   - **Respuesta correcta:** En la alteración del proceso de resolución de nombres (fichero hosts o caché DNS) para redirigir al usuario a una página web falsa, incluso si este escribe la dirección correcta en el navegador.
+   - **Clave:** Pregunta oficial #77 (TAI LI 2025 modelo A). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.
+2. **[2025]** En el diseño de una arquitectura de red segura, ¿qué configuración perimetral permite aislar los servidores que ofrecen servicios al exterior, impidiendo que una intrusión en estos comprometa directamente la red interna?
    - **Respuesta correcta:** La creación de una zona desmilitarizada (DMZ) mediante el uso de cortafuegos que segmenten el tráfico.
    - **Clave:** Pregunta oficial #78 (TAI LI 2025 modelo A). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.
-2. **[2024]** ¿Cuál es un tipo de panel de una pantalla LCD?
+3. **[2025]** Según las recomendaciones del CCN-CERT sobre seguridad en redes privadas virtuales, ¿qué nombre recibe el túnel de red seguro que opera en la capa de red y que se implementa como un kernel de interfaz virtual de red para Linux?
+   - **Respuesta correcta:** WireGuard.
+   - **Clave:** Pregunta oficial #77 (TAI LI 2025 extraordinario). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
+4. **[2024]** ¿Cuál es un tipo de panel de una pantalla LCD?
    - **Respuesta correcta:** IPS (In-Plane Switching).
    - **Clave:** Pregunta de reserva #2 (TAI LI 2024 modelo A). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.
-3. **[2023]** Entre los protocolos que puede usar una VPN para proporcionar cifrado NO se encuentra:
+5. **[2023]** ¿Qué es un portal cautivo?
+   - **Respuesta correcta:** Una página web que gestiona el acceso de los usuarios a una red, generalmente inalámbrica.
+   - **Clave:** Pregunta oficial #77 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Una página web que gestiona el acceso de los usuarios a una red, generalmente inalámbrica.» (repasar Tema III.8 en el Manual).
+6. **[2023]** Entre los protocolos que puede usar una VPN para proporcionar cifrado NO se encuentra:
    - **Respuesta correcta:** KSEC 1.1
    - **Clave:** Pregunta oficial #78 (TAI LI 2023 (OEP 2020-2022)). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
-4. **[2019]** En relación con las VPN de nivel de enlace, ¿cuál de los siguientes protocolos NO se utiliza para la implementación de dicha VPN?
+7. **[2019]** En relación con las VPN de nivel de enlace, ¿cuál de los siguientes protocolos NO se utiliza para la implementación de dicha VPN?
    - **Respuesta correcta:** P2TP (Point two Tunneling Protocol).
    - **Clave:** Pregunta oficial #78 (TAI LI 2019). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.
 
@@ -558,25 +648,37 @@ Tabla resumen de los estándares IEEE 802 más preguntados en el examen TAI.
 - Ethernet = 802.3 (CSMA/CD); Wi-Fi = 802.11 (CSMA/CA); Spanning Tree = 802.1D (STP) / 802.1w (RSTP).
 - El switch decide el reenvío por dirección MAC (capa 2), no por IP.
 
-### Preguntas oficiales reales INAP 2019-2025 (7 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (11 preguntas)
 1. **[2025]** Dentro de la administración de seguridad en switches, ¿en qué consiste una dirección MAC de tipo "sticky"?
    - **Respuesta correcta:** Es una dirección aprendida dinámicamente que se convierte en parte de la configuración en ejecución y puede guardarse de forma permanente.
    - **Clave:** Pregunta oficial #67 (TAI LI 2025 modelo A). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
 2. **[2025]** ¿Cuál es una función de los terminadores en una topología física de bus?
    - **Respuesta correcta:** Absorber la energía de la señal al final de la transmisión y evitar interferencias causadas por la reflexión de la señal.
    - **Clave:** Pregunta oficial #79 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Absorber la energía de la señal al final de la transmisión y evitar interferencias causadas por la reflexión d» (repasar Tema IV.10 en el Manual).
-3. **[2025]** ¿Qué es la tecnología VPLS?
-   - **Respuesta correcta:** Es una tecnología que permite unir redes Ethernet geográficamente dispersas haciendo que compartan un mismo dominio de difusión.
-   - **Clave:** Pregunta oficial #69 (TAI LI 2025 extraordinario). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
-4. **[2025]** En redes Ethernet, ¿qué velocidad agregada se asocia habitualmente al formato QSFP+?
+3. **[2025]** El estándar IEEE 802.1Q es un estándar internacional para el etiquetado de VLANs (Virtual LANs) en redes Ethernet. ¿Qué campo de la cabecera 802.1Q (VLAN) permite definir 8 niveles de prioridad de tráfico (Class of Service)?
+   - **Respuesta correcta:** PCP (Priority Code Point).
+   - **Clave:** Pregunta oficial #80 (TAI LI 2025 modelo A). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+4. **[2025]** ¿Qué especifica el estándar IEEE 802.3 dentro de la familia de normas IEEE 802?
+   - **Respuesta correcta:** Los métodos de acceso y transmisión para redes Ethernet.
+   - **Clave:** Pregunta oficial #78 (TAI LI 2025 extraordinario). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
+5. **[2025]** En redes Ethernet, ¿qué velocidad agregada se asocia habitualmente al formato QSFP+?
    - **Respuesta correcta:** Admite velocidades de datos de hasta 40 Gbps.
    - **Clave:** Pregunta oficial #80 (TAI LI 2025 extraordinario). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
-5. **[2024]** ¿Qué topología de red consiste en conectar todos los nodos directamente a un nodo central?
+6. **[2024]** ¿Cuánta carga útil puede almacenar un jumboframe?
+   - **Respuesta correcta:** 9.000 bytes.
+   - **Clave:** Pregunta oficial #57 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «9.000 bytes.».
+7. **[2024]** ¿Qué topología de red consiste en conectar todos los nodos directamente a un nodo central?
    - **Respuesta correcta:** Estrella.
    - **Clave:** Pregunta oficial #59 (TAI LI 2024 modelo A). Clave: BI/IA: OLTP=transaccional 3FN; OLAP=analítico multidimensional (tabla de hechos central en estrella); RAG=LLM + recuperación documental.
-6. **[2024]** Indique la respuesta INCORRECTA respecto a PoE (Power over Ethernet):
+8. **[2024]** Indique la respuesta INCORRECTA respecto a PoE (Power over Ethernet):
    - **Respuesta correcta:** El último estándar de PoE activo es el IEEE 802.3at.
    - **Clave:** Pregunta oficial #65 (TAI LI 2024 modelo A). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
-7. **[2023]** ¿Qué significa CSMA/CD?
+9. **[2024]** El protocolo de IEEE para Rapid Spanning Tree Protocol es:
+   - **Respuesta correcta:** 802.1w.
+   - **Clave:** Pregunta de reserva #3 (TAI LI 2024 modelo A). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
+10. **[2023]** ¿Qué significa CSMA/CD?
    - **Respuesta correcta:** Acceso múltiple con detección de portadora y detección de colisiones.
    - **Clave:** Pregunta oficial #79 (TAI LI 2023 (OEP 2020-2022)). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
+11. **[2023]** ¿A qué se corresponden las siglas de Red SOHO?
+   - **Respuesta correcta:** Small Office, Home Office.
+   - **Clave:** Pregunta de reserva #1 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Small Office, Home Office.».

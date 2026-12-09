@@ -26,7 +26,8 @@
       ],
       "c": 0,
       "e": "Pregunta oficial #2 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «Se usará el modificador \"public\".».",
-      "b": "III"
+      "b": "III",
+      "t": 4
     },
     {
       "q": "En Java SE 17, ¿cuál de los siguientes tipos de colección no admite duplicados?",
@@ -38,7 +39,8 @@
       ],
       "c": 3,
       "e": "Pregunta oficial #3 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «Set».",
-      "b": "III"
+      "b": "III",
+      "t": 5
     },
     {
       "q": "Para crear una tabla llamada Usuario, ¿qué sentencia SQL debemos ejecutar?",
@@ -115,7 +117,8 @@
       ],
       "c": 0,
       "e": "Pregunta oficial #9 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «.NET MAUI».",
-      "b": "III"
+      "b": "III",
+      "t": 5
     },
     {
       "q": "¿Cuál es la normativa que define los requisitos de accesibilidad de los sitios web y aplicaciones móviles de los organismos del sector público?",
@@ -141,7 +144,7 @@
       "c": 1,
       "e": "Pregunta oficial #11 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
       "b": "III",
-      "t": 3
+      "t": 5
     },
     {
       "q": "Se quiere desarrollar un microservicio para que el personal funcionario pueda consultar el estado de una notificación enviada. ¿Qué especificación de la comunidad, alineada con Jakarta EE Core Profile, es la indicada para desarrollarlo?",
@@ -167,7 +170,7 @@
       "c": 1,
       "e": "Pregunta oficial #13 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
-      "t": 8
+      "t": 9
     },
     {
       "q": "¿Cuál es una herramienta de análisis de seguridad y calidad de código?",
@@ -179,7 +182,8 @@
       ],
       "c": 0,
       "e": "Pregunta oficial #14 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «SonarQube».",
-      "b": "III"
+      "b": "III",
+      "t": 9
     },
     {
       "q": "¿Qué tecnología de las siguientes es adecuada para implementar la recepción de notificaciones nativas en los teléfonos inteligentes del representante y del interesado?",
@@ -191,7 +195,8 @@
       ],
       "c": 1,
       "e": "Pregunta oficial #16 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «Mobile push».",
-      "b": "III"
+      "b": "III",
+      "t": 7
     },
     {
       "q": "¿Cuál de los siguientes lenguajes de estilos emplearía si le piden modificar el color de un botón en el frontal web?",
@@ -256,7 +261,8 @@
       "c": 1,
       "e": "Pregunta de reserva #2 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «SameSite».",
       "b": "III",
-      "reserva": true
+      "reserva": true,
+      "t": 7
     },
     {
       "q": "En PHP, señale qué variable de entorno se puede usar para almacenar datos del inicio de sesión de un usuario:",

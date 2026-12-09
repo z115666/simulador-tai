@@ -1,5 +1,7 @@
 # RESUMEN DE TRABAJO — Proyecto TAI 2027 (`D:\Examen_TAI`)
 
+> Nota (2026-12-09): este resumen describe la versión 1. La estructura actual está en README.md y los cambios en CHANGELOG.md.
+
 Fecha: 2026-12-02  
 Carpeta del proyecto: `D:\Examen_TAI`  
 Copia de seguridad previa: `D:\Examen_TAI\versions\2026-12-02\` (`index.html` y `bank.json` originales de Descargas).

@@ -115,7 +115,9 @@
         "En los Registros de Personal correspondientes."
       ],
       "c": 3,
-      "e": "Pregunta oficial #9 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «En los Registros de Personal correspondientes.»."
+      "e": "Pregunta oficial #9 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «En los Registros de Personal correspondientes.».",
+      "b": "I",
+      "t": 4
     },
     {
       "q": "Según establece el artículo 9 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, cualquier trato adverso o efecto negativo que se produzca en una persona como consecuencia de la presentación por su parte de queja, reclamación, denuncia, demanda o recurso, de cualquier tipo, destinados a impedir su discriminación y a exigir el cumplimiento efectivo del principio de igualdad de trato entre mujeres y hombres, se considerará:",
@@ -181,7 +183,7 @@
       "c": 2,
       "e": "Pregunta oficial #14 (TAI LI 2025 extraordinario). Clave: RDL 5/2015 (TREBEP): art. 8 clases de personal; art. 55 igualdad, mérito y capacidad; art. 76 grupos (C1: Bachiller o Técnico).",
       "b": "I",
-      "t": 4
+      "t": 7
     },
     {
       "q": "De acuerdo con lo que establece el artículo 4 del Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos, entre los canales de asistencia para el acceso a los servicios electrónicos NO se encuentra:",
@@ -192,7 +194,9 @@
         "Correo electrónico."
       ],
       "c": 2,
-      "e": "Pregunta oficial #15 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Cita previa.»."
+      "e": "Pregunta oficial #15 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Cita previa.».",
+      "b": "I",
+      "t": 9
     },
     {
       "q": "Con base en el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, indique cuál de las siguientes medidas de seguridad pertenece al marco operacional:",
@@ -243,8 +247,8 @@
       ],
       "c": 2,
       "e": "Pregunta oficial #19 (TAI LI 2025 extraordinario). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
-      "b": "III",
-      "t": 6
+      "b": "I",
+      "t": 9
     },
     {
       "q": "Según la Norma Técnica de Interoperabilidad de Digitalización de Documentos, el nivel de resolución mínimo en píxeles por pulgada (ppp) para imágenes electrónicas será de:",
@@ -268,7 +272,9 @@
         "Obtener la dirección de memoria de la instrucción previamente leída."
       ],
       "c": 2,
-      "e": "Pregunta oficial #21 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Almacenar la instrucción que está siendo ejecutada.»."
+      "e": "Pregunta oficial #21 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Almacenar la instrucción que está siendo ejecutada.».",
+      "b": "II",
+      "t": 1
     },
     {
       "q": "Para recorrer un árbol binario no vacío en preorden se deben realizar las siguientes operaciones recursivamente en cada nodo:",
@@ -292,7 +298,9 @@
         "El tiempo medio que tarda la aguja en situarse en la pista deseada."
       ],
       "c": 1,
-      "e": "Pregunta oficial #23 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «El tiempo medio que tarda la aguja en situarse en el sector físico deseado.»."
+      "e": "Pregunta oficial #23 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «El tiempo medio que tarda la aguja en situarse en el sector físico deseado.».",
+      "b": "II",
+      "t": 2
     },
     {
       "q": "Respecto a los sistemas RAID, señale la respuesta INCORRECTA:",
@@ -304,7 +312,7 @@
       ],
       "c": 3,
       "e": "Pregunta oficial #24 (TAI LI 2025 extraordinario). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.",
-      "b": "IV",
+      "b": "II",
       "t": 2
     },
     {
@@ -318,7 +326,7 @@
       "c": 3,
       "e": "Pregunta oficial #25 (TAI LI 2025 extraordinario). Clave: SO: Round Robin usa quantum; deadlock exige 4 condiciones de Coffman; Linux permisos r=4, w=2, x=1; Android usa kernel Linux.",
       "b": "II",
-      "t": 1
+      "t": 4
     },
     {
       "q": "Considerando el nodo raíz como nivel 1, ¿cuál es el número máximo de nodos en un árbol binario que tiene 4 niveles?",
@@ -331,7 +339,7 @@
       "c": 0,
       "e": "Pregunta oficial #26 (TAI LI 2025 extraordinario). Clave: Estructuras/algoritmos: pila LIFO, cola FIFO, búsqueda binaria y AVL O(log n), Mergesort O(n log n) siempre, Quicksort O(n²) peor caso.",
       "b": "II",
-      "t": 1
+      "t": 3
     },
     {
       "q": "¿Qué es Active Directory Domain Services (AD DS) en el ecosistema Windows Server?",
@@ -343,8 +351,8 @@
       ],
       "c": 1,
       "e": "Pregunta oficial #27 (TAI LI 2025 extraordinario). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.",
-      "b": "I",
-      "t": 7
+      "b": "II",
+      "t": 4
     },
     {
       "q": "Según el estándar JSON (RFC 8259), ¿cuál de las siguientes afirmaciones es correcta?",
@@ -356,8 +364,8 @@
       ],
       "c": 2,
       "e": "Pregunta oficial #28 (TAI LI 2025 extraordinario). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
-      "b": "III",
-      "t": 7
+      "b": "II",
+      "t": 3
     },
     {
       "q": "En un sistema Linux, el directorio /etc contiene:",
@@ -368,7 +376,9 @@
         "Los ficheros binarios ejecutables esenciales del sistema."
       ],
       "c": 1,
-      "e": "Pregunta oficial #29 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Los ficheros de configuración del sistema.»."
+      "e": "Pregunta oficial #29 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Los ficheros de configuración del sistema.».",
+      "b": "II",
+      "t": 4
     },
     {
       "q": "En Linux si queremos renombrar el archivo denominado “PAGOS” con el nuevo nombre “RECIBOS”, ejecutaremos el comando:",
@@ -379,7 +389,9 @@
         "rm RECIBOS PAGOS"
       ],
       "c": 1,
-      "e": "Pregunta oficial #30 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «mv PAGOS RECIBOS»."
+      "e": "Pregunta oficial #30 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «mv PAGOS RECIBOS».",
+      "b": "II",
+      "t": 4
     },
     {
       "q": "El framework de Wi-Fi en Android 14 y superior tiene tres HAL de Wi-Fi. Señale cuál es uno de ellos:",
@@ -392,7 +404,7 @@
       "c": 2,
       "e": "Pregunta oficial #31 (TAI LI 2025 extraordinario). Clave: SO: Round Robin usa quantum; deadlock exige 4 condiciones de Coffman; Linux permisos r=4, w=2, x=1; Android usa kernel Linux.",
       "b": "II",
-      "t": 3
+      "t": 4
     },
     {
       "q": "Dentro de los elementos constitutivos de un sistema operativo, ¿cómo se denomina a la estructura de datos que contiene información sobre un proceso?",
@@ -403,7 +415,9 @@
         "Bloque de control de proceso."
       ],
       "c": 3,
-      "e": "Pregunta oficial #32 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Bloque de control de proceso.»."
+      "e": "Pregunta oficial #32 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Bloque de control de proceso.».",
+      "b": "II",
+      "t": 4
     },
     {
       "q": "De las siguientes afirmaciones sobre bases de datos relacionales, indique cuál de ellas es INCORRECTA:",
@@ -427,7 +441,9 @@
         "HBase."
       ],
       "c": 2,
-      "e": "Pregunta oficial #34 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «JanusGraph.»."
+      "e": "Pregunta oficial #34 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «JanusGraph.».",
+      "b": "II",
+      "t": 5
     },
     {
       "q": "En el diseño conceptual de bases de datos, un atributo es:",
@@ -438,7 +454,9 @@
         "Una asociación que se establece entre tipos de entidad."
       ],
       "c": 2,
-      "e": "Pregunta oficial #35 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Una propiedad asociada a un conjunto de entidades.»."
+      "e": "Pregunta oficial #35 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Una propiedad asociada a un conjunto de entidades.».",
+      "b": "III",
+      "t": 1
     },
     {
       "q": "Indique cuál de las siguientes definiciones es correcta respecto al modelo Entidad/Relación extendido.",
@@ -449,7 +467,9 @@
         "En una asociación se relacionan dos tipos de entidades independientes que pertenecen al mismo dominio y que coyunturalmente no se asocian."
       ],
       "c": 2,
-      "e": "Pregunta oficial #36 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «La agregación consiste en construir un nuevo tipo de entidad como composición de otros y su tipo de relación y»."
+      "e": "Pregunta oficial #36 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «La agregación consiste en construir un nuevo tipo de entidad como composición de otros y su tipo de relación y».",
+      "b": "III",
+      "t": 1
     },
     {
       "q": "En el contexto de las bases de datos relacionales, ¿cómo se denomina a una columna o grupo de columnas de una tabla que contiene valores que coinciden con la clave primaria de otra tabla?",
@@ -512,7 +532,9 @@
         "Acoplamiento de contenido."
       ],
       "c": 2,
-      "e": "Pregunta oficial #41 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Acoplamiento común.»."
+      "e": "Pregunta oficial #41 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Acoplamiento común.».",
+      "b": "III",
+      "t": 2
     },
     {
       "q": "En un diagrama de clases UML, ¿qué significado tiene el símbolo de resta ( - ) colocado antes del nombre de un atributo o método?",
@@ -536,7 +558,9 @@
         "Interface Segregation Principle (ISP)."
       ],
       "c": 0,
-      "e": "Pregunta oficial #43 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Dependency Inversion Principle (DIP).»."
+      "e": "Pregunta oficial #43 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Dependency Inversion Principle (DIP).».",
+      "b": "III",
+      "t": 4
     },
     {
       "q": "Dentro de los patrones de diseño del \"Gang of Four\" (GoF), ¿cuál es la diferencia fundamental entre el patrón Factory Method y el patrón Abstract Factory?",
@@ -562,7 +586,7 @@
       "c": 0,
       "e": "Pregunta oficial #45 (TAI LI 2025 extraordinario). Clave: respuesta oficial verificada «C#, F# y Visual Basic.» (repasar Tema III.2 en el Manual).",
       "b": "III",
-      "t": 2
+      "t": 5
     },
     {
       "q": "¿Qué especificación de la Arquitectura Jakarta EE es la homóloga funcional a 'Entity Framework Core' en la plataforma .NET para la gestión de la persistencia?",
@@ -601,7 +625,7 @@
       "c": 3,
       "e": "Pregunta oficial #48 (TAI LI 2025 extraordinario). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
-      "t": 2
+      "t": 7
     },
     {
       "q": "Señale la afirmación correcta con respecto a REST:",
@@ -614,7 +638,7 @@
       "c": 1,
       "e": "Pregunta oficial #49 (TAI LI 2025 extraordinario). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
-      "t": 4
+      "t": 6
     },
     {
       "q": "En JavaScript, cuál de las siguientes afirmaciones es INCORRECTA:",
@@ -638,7 +662,9 @@
         "Random, Asignated, Controlled, Isolated."
       ],
       "c": 2,
-      "e": "Pregunta oficial #51 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Responsible, Accountable, Consulted, Informed.»."
+      "e": "Pregunta oficial #51 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Responsible, Accountable, Consulted, Informed.».",
+      "b": "III",
+      "t": 9
     },
     {
       "q": "¿Cuál de las siguientes afirmaciones es FALSA?",
@@ -651,7 +677,7 @@
       "c": 1,
       "e": "Pregunta oficial #52 (TAI LI 2025 extraordinario). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
-      "t": 2
+      "t": 7
     },
     {
       "q": "¿Qué práctica de seguridad en el desarrollo de software previene de forma directa las vulnerabilidades de inyección como SQLi o XSS?",
@@ -690,7 +716,7 @@
       "c": 1,
       "e": "Pregunta oficial #55 (TAI LI 2025 extraordinario). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
-      "t": 3
+      "t": 9
     },
     {
       "q": "En Git, ¿qué comando se utiliza para guardar en el repositorio local una instantánea de los cambios previamente preparados?",
@@ -703,7 +729,7 @@
       "c": 2,
       "e": "Pregunta oficial #56 (TAI LI 2025 extraordinario). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
-      "t": 3
+      "t": 9
     },
     {
       "q": "De acuerdo con la Guía de Scrum, ¿cuál de los siguientes es uno de los roles que compone el Equipo de Scrum?",
@@ -727,7 +753,9 @@
         "Cockroach."
       ],
       "c": 0,
-      "e": "Pregunta oficial #58 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Datadog.»."
+      "e": "Pregunta oficial #58 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Datadog.».",
+      "b": "IV",
+      "t": 4
     },
     {
       "q": "En virtualización de sistemas, ¿qué caracteriza a un hipervisor de tipo 1?",
@@ -777,7 +805,9 @@
         "No es necesario que los clientes finales estén constantemente conectados al servidor para que puedan mantener el acceso a los escritorios virtualizados."
       ],
       "c": 0,
-      "e": "Pregunta oficial #62 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «VDI es el alojamiento de entornos de escritorio en un servidor central.»."
+      "e": "Pregunta oficial #62 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «VDI es el alojamiento de entornos de escritorio en un servidor central.».",
+      "b": "IV",
+      "t": 2
     },
     {
       "q": "En Oracle 11g, ¿cuál es el comando de RMAN para listar los scripts globales y locales disponibles para ejecutar?",
@@ -788,7 +818,9 @@
         "RMAN> list global script names;"
       ],
       "c": 1,
-      "e": "Pregunta oficial #63 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «RMAN> list script names;»."
+      "e": "Pregunta oficial #63 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «RMAN> list script names;».",
+      "b": "IV",
+      "t": 2
     },
     {
       "q": "¿Qué es Kubernetes?",
@@ -812,7 +844,9 @@
         "Scalefusion."
       ],
       "c": 2,
-      "e": "Pregunta oficial #65 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Jamf Now.»."
+      "e": "Pregunta oficial #65 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Jamf Now.».",
+      "b": "IV",
+      "t": 4
     },
     {
       "q": "¿Cuál de los siguientes es un sistema de gestión de servicios (ITSM)?",
@@ -823,7 +857,9 @@
         "Snort."
       ],
       "c": 1,
-      "e": "Pregunta oficial #66 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Remedy/Helix.»."
+      "e": "Pregunta oficial #66 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Remedy/Helix.».",
+      "b": "IV",
+      "t": 4
     },
     {
       "q": "¿Cuál de las siguientes metodologías NO se corresponde a una metodología de riesgos?",
@@ -834,7 +870,9 @@
         "PRICE3."
       ],
       "c": 3,
-      "e": "Pregunta oficial #67 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «PRICE3.»."
+      "e": "Pregunta oficial #67 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «PRICE3.».",
+      "b": "IV",
+      "t": 5
     },
     {
       "q": "¿Qué es el plenum, de acuerdo con el estándar ANSI/TIA 942-B?",
@@ -845,7 +883,9 @@
         "Un cable utilizado para establecer conexiones en un panel de conexión."
       ],
       "c": 0,
-      "e": "Pregunta oficial #68 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Un compartimento donde uno o más conductos de aire están conectados y que forma parte del sistema de distribuc»."
+      "e": "Pregunta oficial #68 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Un compartimento donde uno o más conductos de aire están conectados y que forma parte del sistema de distribuc».",
+      "b": "IV",
+      "t": 5
     },
     {
       "q": "¿Qué es la tecnología VPLS?",
@@ -858,7 +898,7 @@
       "c": 0,
       "e": "Pregunta oficial #69 (TAI LI 2025 extraordinario). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.",
       "b": "IV",
-      "t": 10
+      "t": 6
     },
     {
       "q": "El estándar H.245 propuesto por ITU es descrito como:",
@@ -869,7 +909,9 @@
         "Protocolo de control para comunicación multimedia."
       ],
       "c": 3,
-      "e": "Pregunta oficial #70 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Protocolo de control para comunicación multimedia.»."
+      "e": "Pregunta oficial #70 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Protocolo de control para comunicación multimedia.».",
+      "b": "IV",
+      "t": 6
     },
     {
       "q": "La gestión de una red de comunicaciones, según el modelo OSI, puede descomponerse en cinco áreas funcionales conocidas por el acrónimo FCAPS. Señale cuál NO es una de ellas:",
@@ -934,7 +976,7 @@
       "c": 3,
       "e": "Pregunta oficial #75 (TAI LI 2025 extraordinario). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
       "b": "IV",
-      "t": 3
+      "t": 7
     },
     {
       "q": "En el desarrollo de una aplicación web segura con HTTPS, ¿cuál es el propósito técnico del atributo \"HttpOnly\" en una cabecera \"Set-Cookie\"?",
@@ -946,7 +988,7 @@
       ],
       "c": 1,
       "e": "Pregunta oficial #76 (TAI LI 2025 extraordinario). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.",
-      "b": "III",
+      "b": "IV",
       "t": 8
     },
     {
@@ -959,8 +1001,8 @@
       ],
       "c": 3,
       "e": "Pregunta oficial #77 (TAI LI 2025 extraordinario). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.",
-      "b": "II",
-      "t": 3
+      "b": "IV",
+      "t": 9
     },
     {
       "q": "¿Qué especifica el estándar IEEE 802.3 dentro de la familia de normas IEEE 802?",
@@ -973,7 +1015,7 @@
       "c": 1,
       "e": "Pregunta oficial #78 (TAI LI 2025 extraordinario). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.",
       "b": "IV",
-      "t": 6
+      "t": 10
     },
     {
       "q": "¿Qué tipo de cifrado es el algoritmo RSA?",
@@ -1012,7 +1054,7 @@
       "c": 0,
       "e": "Pregunta de reserva #1 (TAI LI 2025 extraordinario). Clave: SO: Round Robin usa quantum; deadlock exige 4 condiciones de Coffman; Linux permisos r=4, w=2, x=1; Android usa kernel Linux.",
       "b": "II",
-      "t": 3,
+      "t": 4,
       "reserva": true
     },
     {

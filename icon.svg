@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
-  <rect width="192" height="192" rx="36" fill="#b3262e"/>
-  <rect x="24" y="28" width="144" height="136" rx="14" fill="#fbfaf7"/>
-  <rect x="24" y="28" width="144" height="22" rx="8" fill="#1b1a19"/>
-  <text x="96" y="106" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="52" fill="#b3262e">TAI</text>
-  <text x="96" y="140" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="20" fill="#1b1a19">C1 · 2027</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#b3262e"/>
+  <path d="M136 150h240a20 20 0 0 1 20 20v178a20 20 0 0 1-20 20H136a20 20 0 0 1-20-20V170a20 20 0 0 1 20-20z" fill="#fff" opacity=".14"/>
+  <text x="256" y="284" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-weight="900" font-size="118" letter-spacing="2" fill="#fff">TAI</text>
+  <path d="M176 330h160" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity=".9"/>
 </svg>

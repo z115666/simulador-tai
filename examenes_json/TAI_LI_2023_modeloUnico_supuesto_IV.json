@@ -156,7 +156,8 @@
       ],
       "c": 3,
       "e": "Pregunta oficial #12 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial definitiva verificada «802.11be».",
-      "b": "IV"
+      "b": "IV",
+      "t": 6
     },
     {
       "q": "Desde su equipo en la subred de PCs de Usuarios del Modelo B y como administrador de los equipos del resto de subredes, necesita conectarse mediante SSH y SCP. ¿Qué puerto o puertos estándares deberían tener abiertos en el firewall para realizar esta labor?",
@@ -182,7 +183,7 @@
       "c": 1,
       "e": "Pregunta oficial #14 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial verificada «IISRESET» (repasar Tema IV.8 en el Manual).",
       "b": "IV",
-      "t": 8
+      "t": 1
     },
     {
       "q": "En uno de los servidores de la Subred de Aplicaciones del Modelo B se necesita realizar una captura del tráfico que pasa por la interfaz de red eth1 y guardarlo en fichero.out para su posterior análisis, ¿cuál de las siguientes sentencias es la correcta?",
@@ -273,7 +274,7 @@
       "c": 2,
       "e": "Pregunta de reserva #1 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
       "b": "IV",
-      "t": 7,
+      "t": 1,
       "reserva": true
     },
     {
@@ -315,7 +316,8 @@
       "c": 0,
       "e": "Pregunta de reserva #4 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial definitiva verificada «RMAN».",
       "b": "IV",
-      "reserva": true
+      "reserva": true,
+      "t": 2
     },
     {
       "q": "Se ha decidido que la última IP válida de host para la Subred de Aplicaciones del Modelo B sea considerada como Puerta de Enlace o Default Gateway. Según este criterio, señale la opción correcta teniendo en cuenta que esta subred tiene el direccionamiento",

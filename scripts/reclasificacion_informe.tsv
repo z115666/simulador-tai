@@ -1,0 +1,681 @@
+origen	idx	antes	despues	pregunta
+TAI_LI_2025_modeloA	0	I.1	I.1	En la Constitución Española de 1978, en relación con la sucesión al trono se prefiere siempre:
+TAI_LI_2025_modeloA	1	I.1	I.1	Indique cuál de los siguientes principios se garantiza en el artículo 9 de la Constitución Española de 1978:
+TAI_LI_2025_modeloA	2	I.2	I.1	¿Cuál de las siguientes afirmaciones sobre la Diputación Permanente es correcta, según el artículo 78 de la Constitución Española de 1978?
+TAI_LI_2025_modeloA	3	I.3	I.2	¿Cuáles son las funciones que el artículo 66 de la Constitución Española de 1978 atribuye directamente a las Cortes Generales?
+TAI_LI_2025_modeloA	4	I.3	I.3	Conforme al artículo 21 de la Ley 50/1997, de 27 de noviembre, del Gobierno, ¿cuál de las siguientes opciones es una función del Gobierno en
+TAI_LI_2025_modeloA	5	I.3	I.3	Según establece el artículo 99 de la Constitución Española de 1978 que regula el proceso de investidura del Presidente del Gobierno, ¿qué ma
+TAI_LI_2025_modeloA	6	I.4	I.4	Dentro del marco de la Agenda 2030, señale cuál de los siguientes es el Objetivo de Desarrollo Sostenible número 1:
+TAI_LI_2025_modeloA	7	I.4	I.4	Según establece el artículo 78 del Real Decreto Legislativo 5/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley del
+TAI_LI_2025_modeloA	8	I.4	I.4	Según establece la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, señale cuál de los sig
+TAI_LI_2025_modeloA	9	I.5	I.5	De conformidad con el artículo 4 de la Ley Orgánica 1/2004, de 28 de diciembre, de Medidas de Protección Integral contra la Violencia de Gén
+TAI_LI_2025_modeloA	10	I.5	I.5	De conformidad con el artículo 4.2 del Real Decreto Legislativo 1/2013, de 29 de noviembre, por el que se aprueba el Texto Refundido de la L
+TAI_LI_2025_modeloA	11	I.6	I.6	¿Qué información está almacenada en la zona de seguridad del DNI electrónico, accesible en lectura por el ciudadano en los Puntos de Actuali
+TAI_LI_2025_modeloA	12	I.6	I.6	De conformidad con el Anexo III del Reglamento 910/2014 del Parlamento Europeo y del Consejo de 23 de julio de 2014 relativo a la identifica
+TAI_LI_2025_modeloA	13	I.4	I.6	En relación con el uso de pseudónimos en los certificados cualificados, la Ley 6/2020, de 11 de noviembre, reguladora de determinados aspect
+TAI_LI_2025_modeloA	14	I.7	I.7	De conformidad con el artículo 96 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos
+TAI_LI_2025_modeloA	15	I.7	I.7	Según el artículo 79 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, i
+TAI_LI_2025_modeloA	16	I.8	I.8	¿Cuál de las siguientes opciones NO está considerada una norma técnica de interoperabilidad a desarrollar, de obligado cumplimiento por part
+TAI_LI_2025_modeloA	17	I.8	I.8	Con base en el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, indique qué se define como un inc
+TAI_LI_2025_modeloA	18	I.8	I.8	De conformidad con el artículo 13 del Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, ¿a quién l
+TAI_LI_2025_modeloA	19	None.None	I.9	¿Cuál de los siguientes NO es uno de los servicios de la Plataforma de Intermediación de Datos?
+TAI_LI_2025_modeloA	20	I.9	I.9	Según el artículo 2 del Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector 
+TAI_LI_2025_modeloA	21	None.None	II.1	¿Qué nivel de caché está integrado físicamente dentro del núcleo del procesador, es el más rápido y tiene la menor capacidad de almacenamien
+TAI_LI_2025_modeloA	22	II.1	II.1	En relación con los componentes de un ordenador, ¿cuál es la función principal del bus del sistema?
+TAI_LI_2025_modeloA	23	None.None	II.2	¿Cuál de las siguientes características describe correctamente una unidad de estado sólido (SSD)?
+TAI_LI_2025_modeloA	24	II.1	II.2	¿Cuál es el ancho de banda máximo de la especificación HDMI 2.1?
+TAI_LI_2025_modeloA	25	IV.2	II.2	¿Cuántos fallos de dispositivo puede tolerar un conjunto RAID 5 sin pérdida de datos?
+TAI_LI_2025_modeloA	26	None.None	II.2	¿Qué es el Internet Printing Protocol (IPP)?
+TAI_LI_2025_modeloA	27	None.None	II.3	En el formato de ficheros CSV, descrito en RFC 4180, ¿qué regla es correcta?
+TAI_LI_2025_modeloA	28	III.7	II.3	Según la definición estándar de JSON, RFC 8259, un valor JSON debe pertenecer a uno de estos tipos o literales. ¿Cuál es el conjunto correct
+TAI_LI_2025_modeloA	29	II.3	II.4	¿Cuál es el kernel sobre el que se basa Android?
+TAI_LI_2025_modeloA	30	II.3	II.4	En el contexto de iOS, ¿cómo se denomina la técnica que garantiza que las aplicaciones solo accedan a sus propios recursos y datos, mejorand
+TAI_LI_2025_modeloA	31	None.None	II.5	¿Cuál de las siguientes bases de datos utiliza Cypher como lenguaje de consulta de información?
+TAI_LI_2025_modeloA	32	None.None	II.5	En el contexto de las bases de datos orientadas a objetos, ¿cuál de los siguientes NO es considerado un constructor de tipo de colección?
+TAI_LI_2025_modeloA	33	None.None	II.5	En el contexto de las bases de datos orientadas a objetos, y en relación con el identificador de objeto único (OID), ¿cuál de las siguientes
+TAI_LI_2025_modeloA	34	None.None	II.5	Indique cuál de las siguientes opciones se corresponde con tipos de bases de datos NoSQL:
+TAI_LI_2025_modeloA	35	None.None	II.6	En el modelo de datos dimensional de Kimball, una dimensión outrigger es:
+TAI_LI_2025_modeloA	36	None.None	III.1	En una entidad de base de datos con 4 columnas y 7 filas:
+TAI_LI_2025_modeloA	37	III.1	III.1	Un atributo representado con una elipse discontinua en un diagrama entidad-relación significa que es un atributo:
+TAI_LI_2025_modeloA	38	III.7	III.7	En JavaScript, siendo a = 10, b = 4 y c = 4, la expresión condicional (a + b) % 2 == 0 ? c + 4 : c - 2 da como resultado:
+TAI_LI_2025_modeloA	39	None.None	II.3	Señale la opción correcta en relación a los árboles rojo-negro:
+TAI_LI_2025_modeloA	40	III.3	III.3	¿A qué tipo de comandos SQL pertenece la instrucción DENY en Transact-SQL?
+TAI_LI_2025_modeloA	41	III.3	III.3	En SQL, si se quiere restituir todas las modificaciones de datos realizadas desde el inicio de una transacción, o desde un punto de retorno,
+TAI_LI_2025_modeloA	42	III.3	III.3	En una base de datos relacional existe una tabla "Departamento". Si lo que se quiere validar es un cambio antes del evento, indique cuál ser
+TAI_LI_2025_modeloA	43	III.4	III.4	¿Qué patrón de diseño de comportamiento se utiliza para notificar automáticamente a múltiples objetos sobre los cambios de estado de un suje
+TAI_LI_2025_modeloA	44	III.4	III.4	En una arquitectura de herencia simple, si una subclase define un método con la misma lista de parámetros que un método de su superclase par
+TAI_LI_2025_modeloA	45	III.5	III.5	¿Cuál es el componente encargado de compilar el código intermedio a código máquina en tiempo de ejecución en la arquitectura Java EE/Jakarta
+TAI_LI_2025_modeloA	46	III.5	III.5	Dentro de la plataforma .NET, ¿cómo se denomina el componente encargado de ejecutar el manejo de excepciones y la recolección de basura?
+TAI_LI_2025_modeloA	47	None.None	III.5	Los ensamblados son, entre otras cosas, las unidades fundamentales de implementación para aplicaciones basadas en la plataforma .NET. Señale
+TAI_LI_2025_modeloA	48	III.6	III.6	¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?
+TAI_LI_2025_modeloA	49	IV.8	IV.8	Según la categorización habitual de métodos HTTP, ¿cuál de los siguientes métodos es idempotente pero NO seguro?
+TAI_LI_2025_modeloA	50	III.7	III.7	Según el HTML Living Standard de WHATWG, ¿en qué posición debe aparecer la declaración DOCTYPE dentro de la estructura de un documento HTML?
+TAI_LI_2025_modeloA	51	III.7	III.7	Según la especificación XML del W3C, ¿cuántos elementos raíz puede contener un documento XML bien formado?
+TAI_LI_2025_modeloA	52	III.8	III.8	De acuerdo con el artículo 3 del Real Decreto 1112/2018, de 7 de septiembre, sobre accesibilidad de los sitios web y aplicaciones para dispo
+TAI_LI_2025_modeloA	53	IV.5	IV.5	De acuerdo con el CCN-CERT, ¿cuál de los siguientes NO se considera un mecanismo de Autenticación Multi-Factor (MFA)?
+TAI_LI_2025_modeloA	54	None.None	III.9	¿Cuál de los siguientes NO es un producto orientado a las pruebas de software?
+TAI_LI_2025_modeloA	55	III.9	III.9	En el contexto de una plataforma de desarrollo colaborativo, ¿qué describe mejor una “pull request”?
+TAI_LI_2025_modeloA	56	III.6	III.9	Señala la respuesta correcta acerca de las pruebas de software:
+TAI_LI_2025_modeloA	57	None.None	II.4	¿Qué formato de disco se puede usar de manera nativa tanto en sistemas operativos Windows, en volúmenes de más de 32 GB, como en macOS Tahoe
+TAI_LI_2025_modeloA	58	IV.1	IV.1	Una tarea en el Crontab de Linux con la especificación de tiempo 0 5 8 11 * se ejecutará:
+TAI_LI_2025_modeloA	59	IV.2	IV.2	En el ámbito de la virtualización de sistemas, un hipervisor de tipo 1 se caracteriza por:
+TAI_LI_2025_modeloA	60	IV.2	IV.2	En sistemas de almacenamiento virtualizado, ¿cuál de las siguientes es una diferencia entre un snapshot y una copia de seguridad?
+TAI_LI_2025_modeloA	61	IV.3	IV.3	¿Qué comando de Docker permite crear e iniciar un nuevo contenedor, descargando la imagen si es necesario, y ejecutar en el contenedor un co
+TAI_LI_2025_modeloA	62	IV.3	IV.3	De los componentes de Kubernetes que forman el plano de control y que toman decisiones globales sobre el clúster, ¿cuál es responsable de de
+TAI_LI_2025_modeloA	63	None.None	IV.1	Al administrar la seguridad de usuarios en Windows Server, ¿qué objeto de Directorio Activo (AD) permite aplicar políticas de contraseña dif
+TAI_LI_2025_modeloA	64	IV.10	IV.10	Dentro de la administración de seguridad en switches, ¿en qué consiste una dirección MAC de tipo "sticky"?
+TAI_LI_2025_modeloA	65	None.None	IV.5	¿Cuál de las siguientes es una base de datos de vulnerabilidades?
+TAI_LI_2025_modeloA	66	IV.5	IV.5	De acuerdo con las recomendaciones del CCN-CERT, un requisito para una contraseña robusta es:
+TAI_LI_2025_modeloA	67	None.None	IV.5	Según el estándar ANSI/TIA 942-B, la zona de un Centro de Procesamiento de Datos donde se ubican elementos finales, como un servidor o un ma
+TAI_LI_2025_modeloA	68	IV.7	IV.7	Dentro del modelo de referencia OSI, ¿qué capa tiene como función principal la negociación de la sintaxis de transferencia y la aplicación d
+TAI_LI_2025_modeloA	69	None.None	IV.6	En el contexto de las redes de comunicaciones, ¿cuál es una característica definitoria de la conmutación de circuitos frente a la conmutació
+TAI_LI_2025_modeloA	70	IV.7	IV.7	Dada la red 10.0.0.0/8, se necesitan crear 600 subredes. ¿Cuál es la máscara de subred mínima que satisface este requisito?
+TAI_LI_2025_modeloA	71	IV.7	IV.7	Según establece la RFC 8200, ¿cuál es el propósito del campo "Hop Limit" en la cabecera fija de IPv6?
+TAI_LI_2025_modeloA	72	IV.7	IV.7	¿Cuál es una de las principales ventajas técnicas de TLS 1.3 respecto a TLS 1.2?
+TAI_LI_2025_modeloA	73	IV.8	IV.8	En una interacción cliente-servidor mediante HTTP, ¿qué clase de códigos de estado indican que se ha producido un error por parte del client
+TAI_LI_2025_modeloA	74	IV.4	IV.9	Dentro de las amenazas dirigidas al puesto del usuario, ¿en qué consiste la técnica de "Pharming" para la obtención ilícita de credenciales?
+TAI_LI_2025_modeloA	75	IV.9	IV.9	En el diseño de una arquitectura de red segura, ¿qué configuración perimetral permite aislar los servidores que ofrecen servicios al exterio
+TAI_LI_2025_modeloA	76	IV.10	IV.10	¿Cuál es una función de los terminadores en una topología física de bus?
+TAI_LI_2025_modeloA	77	IV.4	IV.10	El estándar IEEE 802.1Q es un estándar internacional para el etiquetado de VLANs (Virtual LANs) en redes Ethernet. ¿Qué campo de la cabecera
+TAI_LI_2025_modeloA	78	None.None	I.6	En relación con la Agenda España Digital 2026, indique la respuesta correcta:
+TAI_LI_2025_modeloA	79	IV.5	IV.5	De acuerdo con el CCN-CERT, solo se autorizan los métodos de Key Exchange que proporcionen una fortaleza de seguridad de, al menos:
+TAI_LI_2025_modeloA	80	I.5	I.5	De conformidad con el artículo 79 de la Ley 4/2023, de 28 de febrero, para la igualdad real y efectiva de las personas trans y para la garan
+TAI_LI_2025_modeloA	81	II.2	II.3	¿Cuál de los siguientes algoritmos de ordenación se ejecuta en tiempo lineal?
+TAI_LI_2025_modeloA	82	IV.6	IV.6	¿Cuántos canales Bluetooth Low Energy (LE) utiliza el mecanismo Extended Advertising introducido en Bluetooth Core 5.0?
+TAI_LI_2025_extraordinario	0	I.1	I.1	¿Cuántas veces se ha reformado la Constitución Española de 1978 desde su aprobación?
+TAI_LI_2025_extraordinario	1	I.1	I.1	Según el artículo 55 de la Constitución Española de 1978, cuando se acuerde declarado el estado de excepción, ¿qué derecho reconocido podrá 
+TAI_LI_2025_extraordinario	2	I.2	I.2	Según establece el artículo 66 de la Constitución Española de 1978, las Cortes Generales están formadas por:
+TAI_LI_2025_extraordinario	3	I.2	I.2	¿Qué establece la Constitución Española de 1978 sobre el mandato imperativo de los miembros de las Cortes Generales?
+TAI_LI_2025_extraordinario	4	I.2	I.2	Según el artículo 161 de la Constitución Española de 1978, cuando el Gobierno impugna ante el Tribunal Constitucional una disposición adopta
+TAI_LI_2025_extraordinario	5	I.3	I.3	Según el artículo 101 de la Constitución Española de 1978, ¿cuál es causa de cese del Gobierno?
+TAI_LI_2025_extraordinario	6	I.3	I.3	Según establece el artículo 18 de la ley 50/1997, de 27 de noviembre, del Gobierno, que regula el funcionamiento del Consejo de Ministros, ¿
+TAI_LI_2025_extraordinario	7	I.4	I.4	De acuerdo con el artículo 17.2 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, la 
+TAI_LI_2025_extraordinario	8	None.None	I.4	Conforme establece el artículo 18 de la Ley 53/1984, de 26 de diciembre, de Incompatibilidades del personal al servicio de las Administracio
+TAI_LI_2025_extraordinario	9	I.5	I.5	Según establece el artículo 9 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, cualquier trato adv
+TAI_LI_2025_extraordinario	10	I.5	I.5	Según establece el artículo 49 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, para impulsar la a
+TAI_LI_2025_extraordinario	11	I.6	I.6	De acuerdo con el artículo 8 del Reglamento (UE) 910/2014 (eIDAS), un sistema de identificación electrónica notificado, para los medios de i
+TAI_LI_2025_extraordinario	12	I.6	I.6	¿Cuál de las siguientes opciones NO se incluye entre los ejes estratégicos de la Agenda Digital "España Digital 2026"?
+TAI_LI_2025_extraordinario	13	I.4	I.7	Señale la respuesta correcta respecto a la garantía de los derechos digitales reflejada en la Ley Orgánica 3/2018, de 5 de diciembre, de Pro
+TAI_LI_2025_extraordinario	14	None.None	I.9	De acuerdo con lo que establece el artículo 4 del Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y 
+TAI_LI_2025_extraordinario	15	I.8	I.8	Con base en el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, indique cuál de las siguientes me
+TAI_LI_2025_extraordinario	16	I.9	I.9	Señale la respuesta correcta sobre la Carpeta Ciudadana del sector público estatal:
+TAI_LI_2025_extraordinario	17	I.9	I.9	Según establece el Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector públi
+TAI_LI_2025_extraordinario	18	III.6	I.9	Señale cuál de los siguientes NO es un producto incluido dentro del Portfolio SCSPv3 (Sustitución de Certificados en Soporte Papel):
+TAI_LI_2025_extraordinario	19	I.8	I.8	Según la Norma Técnica de Interoperabilidad de Digitalización de Documentos, el nivel de resolución mínimo en píxeles por pulgada (ppp) para
+TAI_LI_2025_extraordinario	20	None.None	II.1	¿Cuál es la función del registro de instrucción dentro de la unidad de control?
+TAI_LI_2025_extraordinario	21	II.1	II.1	Para recorrer un árbol binario no vacío en preorden se deben realizar las siguientes operaciones recursivamente en cada nodo:
+TAI_LI_2025_extraordinario	22	None.None	II.2	¿Qué es la latencia rotacional en los discos duros HDD?
+TAI_LI_2025_extraordinario	23	IV.2	II.2	Respecto a los sistemas RAID, señale la respuesta INCORRECTA:
+TAI_LI_2025_extraordinario	24	II.1	II.4	¿Cuál de los siguientes algoritmos de planificación de CPU asigna un quantum de tiempo de CPU a cada proceso?
+TAI_LI_2025_extraordinario	25	II.1	II.3	Considerando el nodo raíz como nivel 1, ¿cuál es el número máximo de nodos en un árbol binario que tiene 4 niveles?
+TAI_LI_2025_extraordinario	26	I.7	II.4	¿Qué es Active Directory Domain Services (AD DS) en el ecosistema Windows Server?
+TAI_LI_2025_extraordinario	27	III.7	II.3	Según el estándar JSON (RFC 8259), ¿cuál de las siguientes afirmaciones es correcta?
+TAI_LI_2025_extraordinario	28	None.None	II.4	En un sistema Linux, el directorio /etc contiene:
+TAI_LI_2025_extraordinario	29	None.None	II.4	En Linux si queremos renombrar el archivo denominado “PAGOS” con el nuevo nombre “RECIBOS”, ejecutaremos el comando:
+TAI_LI_2025_extraordinario	30	II.3	II.4	El framework de Wi-Fi en Android 14 y superior tiene tres HAL de Wi-Fi. Señale cuál es uno de ellos:
+TAI_LI_2025_extraordinario	31	None.None	II.4	Dentro de los elementos constitutivos de un sistema operativo, ¿cómo se denomina a la estructura de datos que contiene información sobre un 
+TAI_LI_2025_extraordinario	32	III.1	III.1	De las siguientes afirmaciones sobre bases de datos relacionales, indique cuál de ellas es INCORRECTA:
+TAI_LI_2025_extraordinario	33	None.None	II.5	Señale cuál de las siguientes es una base datos orientada a grafos:
+TAI_LI_2025_extraordinario	34	None.None	III.1	En el diseño conceptual de bases de datos, un atributo es:
+TAI_LI_2025_extraordinario	35	None.None	III.1	Indique cuál de las siguientes definiciones es correcta respecto al modelo Entidad/Relación extendido.
+TAI_LI_2025_extraordinario	36	III.1	III.1	En el contexto de las bases de datos relacionales, ¿cómo se denomina a una columna o grupo de columnas de una tabla que contiene valores que
+TAI_LI_2025_extraordinario	37	III.3	III.3	¿Qué tipos de disparadores o triggers contempla SQL Server?
+TAI_LI_2025_extraordinario	38	III.3	III.3	En relación a los niveles de aislamiento de transacción que se definen mediante ANSI SQL, indique cuál de las siguientes sentencias es corre
+TAI_LI_2025_extraordinario	39	III.3	III.3	En el sistema gestor de base de datos Oracle, indique qué valor numérico devolverá la ejecución de la siguiente sentencia: SELECT INSTR('Cor
+TAI_LI_2025_extraordinario	40	None.None	III.2	En diseño modular de software, ¿qué tipo de acoplamiento se produce cuando varios módulos comparten una estructura global de datos?
+TAI_LI_2025_extraordinario	41	III.4	III.4	En un diagrama de clases UML, ¿qué significado tiene el símbolo de resta ( - ) colocado antes del nombre de un atributo o método?
+TAI_LI_2025_extraordinario	42	None.None	III.4	¿Qué principio de diseño establece que las clases de alto nivel no deben depender de las de bajo nivel, sino que ambas deben depender de abs
+TAI_LI_2025_extraordinario	43	III.4	III.4	Dentro de los patrones de diseño del "Gang of Four" (GoF), ¿cuál es la diferencia fundamental entre el patrón Factory Method y el patrón Abs
+TAI_LI_2025_extraordinario	44	III.2	III.5	Las aplicaciones de .NET 10 se pueden escribir en los siguientes lenguajes de programación:
+TAI_LI_2025_extraordinario	45	III.5	III.5	¿Qué especificación de la Arquitectura Jakarta EE es la homóloga funcional a 'Entity Framework Core' en la plataforma .NET para la gestión d
+TAI_LI_2025_extraordinario	46	III.6	III.6	¿Cuál es la última versión de SOAP (Simple Object Access Protocol)?
+TAI_LI_2025_extraordinario	47	III.2	III.7	Indique cuál de las siguientes afirmaciones es INCORRECTA:
+TAI_LI_2025_extraordinario	48	III.4	III.6	Señale la afirmación correcta con respecto a REST:
+TAI_LI_2025_extraordinario	49	III.7	III.7	En JavaScript, cuál de las siguientes afirmaciones es INCORRECTA:
+TAI_LI_2025_extraordinario	50	None.None	III.9	¿Qué significan las siglas que dan nombre a una matriz RACI?
+TAI_LI_2025_extraordinario	51	III.2	III.7	¿Cuál de las siguientes afirmaciones es FALSA?
+TAI_LI_2025_extraordinario	52	III.8	III.8	¿Qué práctica de seguridad en el desarrollo de software previene de forma directa las vulnerabilidades de inyección como SQLi o XSS?
+TAI_LI_2025_extraordinario	53	III.8	III.8	Señale la respuesta correcta según la Directiva (UE) 2016/2102 del Parlamento Europeo y del Consejo, de 26 de octubre de 2016, sobre la acce
+TAI_LI_2025_extraordinario	54	III.3	III.9	En Git, ¿qué significa el estado 'Staged'?
+TAI_LI_2025_extraordinario	55	III.3	III.9	En Git, ¿qué comando se utiliza para guardar en el repositorio local una instantánea de los cambios previamente preparados?
+TAI_LI_2025_extraordinario	56	III.9	III.9	De acuerdo con la Guía de Scrum, ¿cuál de los siguientes es uno de los roles que compone el Equipo de Scrum?
+TAI_LI_2025_extraordinario	57	None.None	IV.4	Señale cuál de las siguientes es una plataforma integrada para monitorización y seguridad entre cuyos servicios está la monitorización del r
+TAI_LI_2025_extraordinario	58	IV.2	IV.2	En virtualización de sistemas, ¿qué caracteriza a un hipervisor de tipo 1?
+TAI_LI_2025_extraordinario	59	IV.2	IV.2	¿En qué arquitectura de almacenamiento se permite que varios usuarios y dispositivos en la red de área local accedan a los datos desde un ár
+TAI_LI_2025_extraordinario	60	IV.2	IV.2	¿Cuál de las siguientes opciones es un ejemplo de hipervisor de tipo 1?
+TAI_LI_2025_extraordinario	61	None.None	IV.2	Señale la respuesta correcta en el ámbito de la infraestructura de escritorio virtual (VDI):
+TAI_LI_2025_extraordinario	62	None.None	IV.2	En Oracle 11g, ¿cuál es el comando de RMAN para listar los scripts globales y locales disponibles para ejecutar?
+TAI_LI_2025_extraordinario	63	IV.3	IV.3	¿Qué es Kubernetes?
+TAI_LI_2025_extraordinario	64	None.None	IV.4	¿Cuál de las siguientes soluciones de gestión de dispositivos móviles es exclusiva para dispositivos Apple?
+TAI_LI_2025_extraordinario	65	None.None	IV.4	¿Cuál de los siguientes es un sistema de gestión de servicios (ITSM)?
+TAI_LI_2025_extraordinario	66	None.None	IV.5	¿Cuál de las siguientes metodologías NO se corresponde a una metodología de riesgos?
+TAI_LI_2025_extraordinario	67	None.None	IV.5	¿Qué es el plenum, de acuerdo con el estándar ANSI/TIA 942-B?
+TAI_LI_2025_extraordinario	68	IV.10	IV.6	¿Qué es la tecnología VPLS?
+TAI_LI_2025_extraordinario	69	None.None	IV.6	El estándar H.245 propuesto por ITU es descrito como:
+TAI_LI_2025_extraordinario	70	IV.7	IV.7	La gestión de una red de comunicaciones, según el modelo OSI, puede descomponerse en cinco áreas funcionales conocidas por el acrónimo FCAPS
+TAI_LI_2025_extraordinario	71	IV.7	IV.7	El protocolo SIP (Session Initiation Protocol) utiliza por defecto el puerto:
+TAI_LI_2025_extraordinario	72	IV.7	IV.7	Señale la respuesta correcta con respecto a CG-NAT:
+TAI_LI_2025_extraordinario	73	IV.7	IV.7	De entre las siguientes direcciones IPv4, ¿cuál es la que pertenece a la Clase A?
+TAI_LI_2025_extraordinario	74	IV.3	IV.7	¿Qué protocolo usa por defecto el puerto TCP/23?
+TAI_LI_2025_extraordinario	75	III.8	IV.8	En el desarrollo de una aplicación web segura con HTTPS, ¿cuál es el propósito técnico del atributo "HttpOnly" en una cabecera "Set-Cookie"?
+TAI_LI_2025_extraordinario	76	II.3	IV.9	Según las recomendaciones del CCN-CERT sobre seguridad en redes privadas virtuales, ¿qué nombre recibe el túnel de red seguro que opera en l
+TAI_LI_2025_extraordinario	77	IV.6	IV.10	¿Qué especifica el estándar IEEE 802.3 dentro de la familia de normas IEEE 802?
+TAI_LI_2025_extraordinario	78	IV.5	IV.5	¿Qué tipo de cifrado es el algoritmo RSA?
+TAI_LI_2025_extraordinario	79	IV.10	IV.10	En redes Ethernet, ¿qué velocidad agregada se asocia habitualmente al formato QSFP+?
+TAI_LI_2025_extraordinario	80	II.3	II.4	En el sistema operativo Android, ¿qué extensión tienen los archivos ejecutables Dalvik?
+TAI_LI_2025_extraordinario	81	I.8	I.8	¿Cuál de los siguientes estándares NO está incluido en la Norma Técnica de Interoperabilidad de "Catálogo de Estándares" en la categoría de 
+TAI_LI_2025_extraordinario	82	IV.7	IV.7	Señale cuál es un estándar que especifica un conjunto de protocolos que proporcionan medidas de seguridad para la protección de los datos en
+TAI_LI_2025_extraordinario	83	III.3	III.3	¿Cuáles son los tipos de procedimientos almacenados que se pueden usar en SQL Server?
+TAI_LI_2025_extraordinario	84	III.4	III.4	En UML, ¿qué tipo de diagrama se utiliza para representar la interacción entre objetos o participantes mediante los mensajes que se intercam
+TAI_LI_2024_modeloA	0	I.1	I.1	¿Cuál de los siguientes derechos recogidos en el Capítulo Segundo del Título I de la Constitución Española NO forma parte de los Derechos Fu
+TAI_LI_2024_modeloA	1	I.2	I.1	Según el Título I, Capítulo Cuarto, “De las garantías de las libertades y derechos fundamentales” de la Constitución Española de 1978, señal
+TAI_LI_2024_modeloA	2	I.2	I.1	Señale la respuesta INCORRECTA de acuerdo con el Título II, artículo 62 de la Constitución Española de 1978. Corresponde al Rey:
+TAI_LI_2024_modeloA	3	I.2	I.2	¿Quién puede ser elegido Defensor del Pueblo, según la Ley Orgánica 3/1981, de 6 de abril?
+TAI_LI_2024_modeloA	4	I.2	I.2	Según el artículo 71 de la Constitución Española de 1978, ¿quién es el competente en las causas contra Diputados y Senadores?
+TAI_LI_2024_modeloA	5	I.2	I.2	Según el Título III "De las Cortes Generales" de la Constitución Española de 1978, las Cámaras podrán:
+TAI_LI_2024_modeloA	6	I.2	I.2	Según lo establecido en el artículo 159 de la Constitución Española de 1978, los miembros del Tribunal Constitucional serán designados por p
+TAI_LI_2024_modeloA	7	I.3	I.3	El Gobierno se rige, en su organización y funcionamiento, entre otras, por la Ley:
+TAI_LI_2024_modeloA	8	I.3	I.3	La Constitución Española de 1978 en su artículo 113 establece que:
+TAI_LI_2024_modeloA	9	I.8	I.8	Señale la respuesta INCORRECTA sobre el uso obligatorio de firma requerida a los interesados por parte de las Administraciones Públicas que 
+TAI_LI_2024_modeloA	10	I.6	I.9	Tal y como se recoge en la Resolución de 14 de diciembre de 2015, de la Dirección de Tecnologías de la Información y las Comunicaciones, por
+TAI_LI_2024_modeloA	11	I.4	I.4	Señale la respuesta correcta sobre la solicitud de acceso a la información pública que recoge el artículo 17 de la Ley 19/2013, de 9 de dici
+TAI_LI_2024_modeloA	12	None.None	I.6	Indique la respuesta correcta sobre la vigencia que tienen los certificados electrónicos reconocidos incorporados al documento nacional de i
+TAI_LI_2024_modeloA	13	None.None	I.6	La Ley 56/2007, de 28 de diciembre, de Medidas de Impulso de la Sociedad de la Información, ¿qué establece sobre la factura electrónica en e
+TAI_LI_2024_modeloA	14	I.7	I.7	¿Qué principio relativo al tratamiento de datos personales definido en el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 
+TAI_LI_2024_modeloA	15	I.8	I.8	Señale la respuesta correcta respecto a las notificaciones según la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de 
+TAI_LI_2024_modeloA	16	I.9	I.9	De acuerdo con el Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector públic
+TAI_LI_2024_modeloA	17	I.6	I.9	Marque la respuesta correcta relacionada con el nodo eIDAS español:
+TAI_LI_2024_modeloA	18	III.4	II.1	¿Qué es la taxonomía de Flynn?
+TAI_LI_2024_modeloA	19	II.1	II.1	Indique, de las siguientes palabras, cuál indica además un número hexadecimal válido:
+TAI_LI_2024_modeloA	20	None.None	II.2	Señale cuál de las siguientes es un formato de interfaz SSD:
+TAI_LI_2024_modeloA	21	II.1	II.3	Con respecto a los árboles 2-3-4, señale la respuesta correcta:
+TAI_LI_2024_modeloA	22	II.2	II.3	Señale la respuesta correcta referente al tipo abstracto de datos (TAD) Cola:
+TAI_LI_2024_modeloA	23	III.2	II.3	Señale la respuesta INCORRECTA acerca de los tipos abstractos de datos (TAD):
+TAI_LI_2024_modeloA	24	II.3	II.4	¿Cuál es la función del kernel en un sistema operativo Unix/Linux?
+TAI_LI_2024_modeloA	25	II.3	II.4	Señale la respuesta INCORRECTA. Android NDK:
+TAI_LI_2024_modeloA	26	III.1	II.5	¿Cuál es la característica diferenciadora de las claves foráneas en una base de datos relacional?
+TAI_LI_2024_modeloA	27	None.None	II.5	¿Cuál de los siguientes es un Sistema de Gestión de Bases de Datos Orientadas a Objetos (SGDBOO)?
+TAI_LI_2024_modeloA	28	None.None	II.5	¿Qué es el lenguaje OQL en el contexto de las bases de datos orientadas a objetos?
+TAI_LI_2024_modeloA	29	III.6	III.1	De acuerdo con Métrica v3, en el Modelo Entidad/Relación Extendido, ¿cuál es el término que representa la participación en la relación de ca
+TAI_LI_2024_modeloA	30	I.5	III.1	Señale la respuesta correcta sobre la normalización de bases de datos en Métrica v3:
+TAI_LI_2024_modeloA	31	III.6	III.1	Señale, de entre las siguientes opciones, el mecanismo en el Modelo Entidad/Relación Extendido que recoge Métrica v3 consistente en relacion
+TAI_LI_2024_modeloA	32	None.None	III.2	Para las variables a=1, b=2, c=3, d=1 ¿cuál es la operación lógica que da un resultado true?
+TAI_LI_2024_modeloA	33	III.2	III.2	Señale la respuesta correcta en relación con las funciones y los procedimientos:
+TAI_LI_2024_modeloA	34	III.2	III.2	Suponga el siguiente programa escrito en un lenguaje de programación estándar: integer x=0; while x<100 do (x=x+1; print x; x=x-1;)
+TAI_LI_2024_modeloA	35	III.3	III.3	Referente a los comandos DML del lenguaje SQL, señale la respuesta correcta:
+TAI_LI_2024_modeloA	36	III.3	III.3	Referente al comando DROP de SQL, es correcto decir:
+TAI_LI_2024_modeloA	37	III.3	III.3	Señale la respuesta INCORRECTA referente a los disparadores o triggers de una base de datos:
+TAI_LI_2024_modeloA	38	None.None	III.4	En diseño y programación orientada a objetos, una relación de generalización entre clases:
+TAI_LI_2024_modeloA	39	III.2	III.4	Señale la respuesta INCORRECTA respecto al Lenguaje de Modelado Unificado (UML):
+TAI_LI_2024_modeloA	40	III.4	III.4	Señale la respuesta INCORRECTA. El patrón de diseño “Composite”:
+TAI_LI_2024_modeloA	41	II.3	III.5	¿Qué es .NET MAUI?
+TAI_LI_2024_modeloA	42	III.2	III.5	En el ámbito de ASP.NET Core, señale la respuesta correcta respecto a Razor:
+TAI_LI_2024_modeloA	43	III.3	III.5	La persistencia en Jakarta EE se gestiona principalmente a través de la especificación Jakarta Persistence API (JPA). Indique la respuesta c
+TAI_LI_2024_modeloA	44	I.4	III.6	¿Cuál es una característica de los sistemas distribuidos?
+TAI_LI_2024_modeloA	45	III.6	III.6	Señale la opción correcta sobre la arquitectura de servicios web REST:
+TAI_LI_2024_modeloA	46	III.7	III.7	¿Cuál de las siguientes es una diferencia entre HTML y XHTML?
+TAI_LI_2024_modeloA	47	III.2	III.7	¿Qué evento de HTML utilizaría para producir un efecto al situar el puntero del ratón sobre un elemento?
+TAI_LI_2024_modeloA	48	III.8	III.8	Con respecto a las solicitudes de información accesible y quejas, el Real Decreto 1112/2018, de 7 de septiembre, sobre accesibilidad de los 
+TAI_LI_2024_modeloA	49	III.8	III.8	Señale la respuesta correcta referente al término ATAG:
+TAI_LI_2024_modeloA	50	III.9	III.9	¿Cuál de las siguientes opciones se utilizan para el control de versiones?
+TAI_LI_2024_modeloA	51	III.6	III.9	Según establece Métrica V3, en la construcción de un sistema de información, las pruebas que permiten verificar que los componentes o subsis
+TAI_LI_2024_modeloA	52	II.3	II.4	¿Cuál de los siguientes conceptos permite que un proceso ejecute múltiples tareas de manera simultánea o concurrente en un sistema operativo
+TAI_LI_2024_modeloA	53	None.None	IV.1	El comando sfc /scannow:
+TAI_LI_2024_modeloA	54	None.None	IV.10	¿Cuánta carga útil puede almacenar un jumboframe?
+TAI_LI_2024_modeloA	55	IV.7	IV.7	¿Qué protocolo hay que utilizar para obtener una dirección física a partir de una dirección lógica?
+TAI_LI_2024_modeloA	56	IV.10	IV.10	¿Qué topología de red consiste en conectar todos los nodos directamente a un nodo central?
+TAI_LI_2024_modeloA	57	IV.2	IV.2	La regla 3-2-1 de las copias de seguridad consiste en:
+TAI_LI_2024_modeloA	58	IV.2	IV.2	Señale la respuesta correcta referente a los sistemas de almacenamiento SAN y NAS:
+TAI_LI_2024_modeloA	59	None.None	IV.2	Señale la respuesta correcta:
+TAI_LI_2024_modeloA	60	IV.3	IV.3	¿Cuál es una ventaja del uso del protocolo IMAP en lugar de POP3?
+TAI_LI_2024_modeloA	61	IV.3	IV.3	Señale cuáles de las siguientes son tecnologías relacionadas con la contenerización y la gestión de contenedores:
+TAI_LI_2024_modeloA	62	IV.10	IV.10	Indique la respuesta INCORRECTA respecto a PoE (Power over Ethernet):
+TAI_LI_2024_modeloA	63	IV.6	IV.6	La norma IEEE 802.11 se refiere a:
+TAI_LI_2024_modeloA	64	I.8	IV.5	¿Cuál de las siguientes es una herramienta de ticketing para la gestión de incidentes de seguridad en las entidades del ámbito de aplicación
+TAI_LI_2024_modeloA	65	I.6	IV.5	Indique la respuesta correcta sobre el formato de firma digital CAdES:
+TAI_LI_2024_modeloA	66	None.None	IV.5	Indique la respuesta correcta sobre tipos de ataque a un sistema de información:
+TAI_LI_2024_modeloA	67	IV.6	IV.6	Señale cuál de las siguientes tecnologías NO es una tecnología LPWAN:
+TAI_LI_2024_modeloA	68	IV.7	IV.7	¿Cuál de las siguientes respuestas es correcta respecto al modelo OSI de ISO?
+TAI_LI_2024_modeloA	69	IV.7	IV.7	¿Cuál es la respuesta correcta con respecto modelo TCP/IP?
+TAI_LI_2024_modeloA	70	IV.7	IV.7	Relativa al direccionamiento IPv4, indique la respuesta INCORRECTA:
+TAI_LI_2024_modeloA	71	IV.8	IV.8	¿Qué código de respuesta HTTP se devuelve si el usuario que hace la petición NO tiene autorización para obtener la información?
+TAI_LI_2024_modeloA	72	IV.4	IV.8	Indique la respuesta correcta sobre el IETF (Internet Engineering Task Force):
+TAI_LI_2024_modeloA	73	II.1	II.1	Sobre tipos de transferencia de archivos en el servicio FTP (File Transfer Protocol), es CORRECTO decir que:
+TAI_LI_2024_modeloA	74	None.None	IV.5	¿Cuál de los siguientes ataques consiste en suplantar a una entidad legítima por medio de llamadas telefónicas?
+TAI_LI_2024_modeloA	75	IV.4	IV.5	La creación de un señuelo atractivo para potenciales atacantes con el objetivo de aprender sus ataques y poder prevenirlos o defenderlos en 
+TAI_LI_2024_modeloA	76	None.None	IV.5	La herramienta del CCN que proporciona visibilidad y control sobre la red es:
+TAI_LI_2024_modeloA	77	None.None	II.2	Señale cuál es una resolución válida para una pantalla:
+TAI_LI_2024_modeloA	78	IV.9	IV.9	¿Cuál es un tipo de panel de una pantalla LCD?
+TAI_LI_2024_modeloA	79	IV.4	IV.10	El protocolo de IEEE para Rapid Spanning Tree Protocol es:
+TAI_LI_2024_modeloA	80	III.7	III.7	En CSS3, ¿cuál de las siguientes unidades de medida NO es relativa?
+TAI_LI_2023_modeloUnico	0	I.3	I.1	De acuerdo con el artículo 64 de la Constitución Española de 1978 (en adelante CE), los actos del Rey, excepto la propuesta y el nombramient
+TAI_LI_2023_modeloUnico	1	I.1	I.1	La suspensión de los derechos y libertades se encuentra regulada en la CE en:
+TAI_LI_2023_modeloUnico	2	None.None	I.2	Según el artículo 68 de la CE, ¿cuál es la circunscripción electoral en nuestro sistema electoral?
+TAI_LI_2023_modeloUnico	3	I.3	I.3	Según el artículo 18 de la ley 50/1997, de 27 de noviembre, del Gobierno que regula el funcionamiento del Consejo de Ministros, ¿quién actúa
+TAI_LI_2023_modeloUnico	4	I.2	I.2	De acuerdo con el artículo 78 de la CE, expirado el mandato de las Cortes Generales o en caso de disolución de las mismas, las Diputaciones 
+TAI_LI_2023_modeloUnico	5	I.4	I.4	Según establece el artículo 24 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, el p
+TAI_LI_2023_modeloUnico	6	None.None	I.4	Señale cuál de los siguientes NO es un compromiso del IV Plan de Gobierno Abierto de España:
+TAI_LI_2023_modeloUnico	7	None.None	I.4	Conforme establece el artículo 18 de la Ley 53/1984, de 26 de diciembre, de Incompatibilidades del personal al servicio de las Administracio
+TAI_LI_2023_modeloUnico	8	I.5	I.5	De acuerdo con el artículo 30 de la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situ
+TAI_LI_2023_modeloUnico	9	I.5	I.5	Conforme el artículo 49 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, para impulsar la adopción
+TAI_LI_2023_modeloUnico	10	None.None	I.6	Con carácter general el documento nacional de identidad tendrá un período de validez, a contar desde la fecha de la expedición o de cada una
+TAI_LI_2023_modeloUnico	11	I.6	I.6	De acuerdo con el artículo 4 de la Ley 6/2020, de 11 de noviembre, reguladora de determinados aspectos de los servicios electrónicos de conf
+TAI_LI_2023_modeloUnico	12	I.7	I.7	Indique según el título X de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digital
+TAI_LI_2023_modeloUnico	13	I.7	I.7	Según establece el artículo 34 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos di
+TAI_LI_2023_modeloUnico	14	I.6	I.8	Según el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de segu
+TAI_LI_2023_modeloUnico	15	I.8	I.8	Señale la respuesta correcta sobre lo que establece la Norma Técnica de Interoperabilidad de Protocolos de Intermediación de Datos:
+TAI_LI_2023_modeloUnico	16	None.None	I.8	Señale qué afirmación es correcta con respecto a las soluciones de Ciberseguridad proporcionadas por el Centro Criptológico Nacional (CCN):
+TAI_LI_2023_modeloUnico	17	I.4	I.9	Señale la respuesta correcta referente a los servicios comunes en materia de administración electrónica:
+TAI_LI_2023_modeloUnico	18	I.2	I.2	La CE regula la institución del Defensor del Pueblo como:
+TAI_LI_2023_modeloUnico	19	III.5	III.8	¿Qué es WCAG?
+TAI_LI_2023_modeloUnico	20	None.None	II.2	¿Cuál de los siguientes es el nombre de un conector usado para carga y datos creado por el fabricante Apple?
+TAI_LI_2023_modeloUnico	21	III.3	III.3	Con respecto a las sentencias del lenguaje SQL, indique la respuesta INCORRECTA:
+TAI_LI_2023_modeloUnico	22	IV.3	IV.3	Cuál de los siguientes son los objetos básicos de Kubernetes:
+TAI_LI_2023_modeloUnico	23	II.1	II.1	La ALU es una parte de:
+TAI_LI_2023_modeloUnico	24	None.None	II.1	Señale la respuesta correcta sobre el modelo CISC:
+TAI_LI_2023_modeloUnico	25	IV.2	IV.2	En relación con los sistemas RAID señale la respuesta INCORRECTA:
+TAI_LI_2023_modeloUnico	26	None.None	II.2	¿Cuál de las siguientes es una tecnología de almacenamiento en disco mediante bus serie?
+TAI_LI_2023_modeloUnico	27	None.None	II.2	Respecto a la norma USB indique la respuesta INCORRECTA:
+TAI_LI_2023_modeloUnico	28	II.2	II.3	En teoría de grafos, el algoritmo para la determinación del camino más corto, dado un vértice origen, hacia el resto de los vértices en un g
+TAI_LI_2023_modeloUnico	29	III.8	II.3	Con respecto a los estándares PDF, señale que afirmación NO es correcta:
+TAI_LI_2023_modeloUnico	30	None.None	II.4	¿Cuál de las versiones siguientes es la más reciente del sistema operativo macOS?
+TAI_LI_2023_modeloUnico	31	None.None	II.4	Cuál de las siguientes afirmaciones NO es correcta:
+TAI_LI_2023_modeloUnico	32	III.3	II.5	Las bases de datos relacionales ofrecen propiedades ACID. Dicho acrónimo se refiere a:
+TAI_LI_2023_modeloUnico	33	None.None	II.5	Entre las características obligatorias de un sistema gestor de bases de datos orientadas a objetos, NO se encuentra:
+TAI_LI_2023_modeloUnico	34	III.3	II.6	Señale qué es el Machine Learning Services para SQL Server:
+TAI_LI_2023_modeloUnico	35	III.1	III.1	Señale la respuesta correcta relativa al Modelo Entidad/Relación Extendido según establece METRICA v3:
+TAI_LI_2023_modeloUnico	36	III.2	III.2	Cuál de las siguientes afirmaciones es FALSA:
+TAI_LI_2023_modeloUnico	37	None.None	III.2	C++ permite especificar más de una función con el mismo nombre en el mismo ámbito. ¿Cómo se denominan estas funciones?
+TAI_LI_2023_modeloUnico	38	II.1	III.2	Indica, de las siguientes afirmaciones, cuál es verdadera:
+TAI_LI_2023_modeloUnico	39	None.None	III.5	Señale la respuesta correcta sobre los tipos de controladores (drivers) JDBC:
+TAI_LI_2023_modeloUnico	40	None.None	III.1	Señale la respuesta INCORRECTA. Los tipos más corrientes de anomalías de base de datos son:
+TAI_LI_2023_modeloUnico	41	III.3	III.3	En SQL, ¿cómo se pueden eliminar los datos en una tabla, pero no la propia definición de la tabla?
+TAI_LI_2023_modeloUnico	42	None.None	III.4	¿Cuál de los siguientes términos hace referencia a patrones generales de software para asignación de responsabilidades en el diseño orientad
+TAI_LI_2023_modeloUnico	43	III.4	III.4	Según METRICA v3, ¿cuál es diagrama que describe en detalle un determinado escenario de un caso de uso?
+TAI_LI_2023_modeloUnico	44	IV.8	III.5	Indique cuál de las siguientes NO es una librería de Java proporcionada por la Apache Foundation:
+TAI_LI_2023_modeloUnico	45	III.2	III.5	Seleccione la respuesta correcta sobre .NET:
+TAI_LI_2023_modeloUnico	46	III.5	III.5	Señale la respuesta INCORRECTA referente al objeto POCO en .NET:
+TAI_LI_2023_modeloUnico	47	None.None	III.6	Señale cuál es un estándar OASIS que define los mecanismos para establecer y compartir contextos de seguridad, y para obtener claves de cont
+TAI_LI_2023_modeloUnico	48	III.2	III.6	Señale la afirmación correcta con respecto a WSIL:
+TAI_LI_2023_modeloUnico	49	None.None	III.7	¿Cuál es el motor web desarrollado por The Mozilla Foundation?
+TAI_LI_2023_modeloUnico	50	III.7	III.7	¿Qué término está relacionado con XML-binary Optimized Packaging (XOP)?
+TAI_LI_2023_modeloUnico	51	III.7	III.7	¿Cuál de los siguientes NO es un framework para javascript?
+TAI_LI_2023_modeloUnico	52	None.None	III.8	Para detectar, eliminar y/o mitigar las debilidades de una aplicación se pueden realizar diferentes análisis de seguridad durante el ciclo d
+TAI_LI_2023_modeloUnico	53	III.8	III.8	El principio de la accesibilidad web que exige que los componentes y la navegación de la interfaz de usuario se puedan utilizar por cualquie
+TAI_LI_2023_modeloUnico	54	III.6	III.9	Según METRICA v3, ¿qué tipo de pruebas son las que tienen como objetivo verificar el correcto ensamblaje entre los distintos componentes par
+TAI_LI_2023_modeloUnico	55	III.6	III.9	Según establece METRICA v3, ¿qué participantes están presentes en la tarea de “Elaboración de los Manuales de Usuario”?
+TAI_LI_2023_modeloUnico	56	III.9	III.9	¿Cuál de las siguientes herramientas NO es un software para el control de versiones?
+TAI_LI_2023_modeloUnico	57	II.3	II.4	Señale la respuesta INCORRECTA sobre el kernel de un Sistema Operativo:
+TAI_LI_2023_modeloUnico	58	None.None	II.4	En un sistema UNIX, cuál es la respuesta INCORRECTA:
+TAI_LI_2023_modeloUnico	59	I.7	IV.2	Respecto a la virtualización de máquinas, indique la opción FALSA:
+TAI_LI_2023_modeloUnico	60	IV.2	IV.2	Una copia de seguridad (backup) diferencial:
+TAI_LI_2023_modeloUnico	61	IV.3	IV.3	¿En qué campo del objeto de Kubernetes hay que incluir los valores que permiten identificar unívocamente al objeto?
+TAI_LI_2023_modeloUnico	62	IV.3	IV.3	¿Cuál de los siguientes NO es un protocolo de correo electrónico?
+TAI_LI_2023_modeloUnico	63	IV.3	IV.3	De los siguientes protocolos, ¿cuál se utiliza para administrar dispositivos de una red?
+TAI_LI_2023_modeloUnico	64	IV.4	IV.4	¿Cuál es el comando usado por el administrador SNMP que se utiliza para recuperar datos voluminosos de una tabla MIB grande?
+TAI_LI_2023_modeloUnico	65	None.None	IV.5	¿Qué es ECDSA?
+TAI_LI_2023_modeloUnico	66	I.6	IV.5	Seleccione la respuesta INCORRECTA sobre la firma electrónica:
+TAI_LI_2023_modeloUnico	67	IV.7	IV.7	¿Cuál de estos equipos de interconexión trabaja a nivel de red (nivel 3 del modelo OSI)?
+TAI_LI_2023_modeloUnico	68	IV.6	IV.6	Cuál es la respuesta INCORRECTA acerca de la fibra óptica plástica (POF):
+TAI_LI_2023_modeloUnico	69	IV.7	IV.7	¿Cuál es el prefijo de dirección de Multicast en IPv6?
+TAI_LI_2023_modeloUnico	70	IV.7	IV.7	Seleccione la respuesta correcta sobre los niveles y servicios del modelo OSI:
+TAI_LI_2023_modeloUnico	71	None.None	IV.6	¿Cuál de los siguientes organismos está especializado en telecomunicaciones de la Organización de las Naciones Unidas (ONU), encargado de re
+TAI_LI_2023_modeloUnico	72	IV.8	IV.8	¿Qué parte de un certificado de sitio web necesita un navegador para establecer una conexión segura HTTPS?
+TAI_LI_2023_modeloUnico	73	III.8	IV.9	¿Qué es un portal cautivo?
+TAI_LI_2023_modeloUnico	74	IV.9	IV.9	Entre los protocolos que puede usar una VPN para proporcionar cifrado NO se encuentra:
+TAI_LI_2023_modeloUnico	75	IV.10	IV.10	¿Qué significa CSMA/CD?
+TAI_LI_2023_modeloUnico	76	None.None	IV.10	¿A qué se corresponden las siglas de Red SOHO?
+TAI_LI_2023_modeloUnico	77	II.3	II.4	Dentro de los dispositivos Android, es posible encontrar un gran número de capas de personalización. Señale cuál NO es una de ellas:
+TAI_LI_2023_modeloUnico	78	III.3	III.3	Señale qué paquete R en SQL Server Machine Learning Services permite realizar transformaciones y manipulaciones de datos, resúmenes estadíst
+TAI_LI_2023_modeloUnico	79	III.7	III.7	¿Cuál de los siguientes lenguajes está relacionado con el desarrollo en backend?
+TAI_LI_2023_modeloUnico	80	None.None	IV.6	Indique cuáles son los diferentes tipos de configuración contemplados para WPS:
+TAI_LI_2019_modeloUnico	0	I.1	I.1	En relación a los derechos y deberes de los ciudadanos, el artículo 30 de la Constitución Española indica que:
+TAI_LI_2019_modeloUnico	1	I.3	I.1	Según el artículo 62 de la Constitución Española, ¿a quién corresponde expedir los decretos acordados en el Consejo de Ministros?
+TAI_LI_2019_modeloUnico	2	I.2	I.2	Según el artículo 159 de la Constitución Española, el Tribunal Constitucional se compone de:
+TAI_LI_2019_modeloUnico	3	I.2	I.2	Según el artículo 68 de la Constitución Española, indique de cuántos diputados se compone el Congreso:
+TAI_LI_2019_modeloUnico	4	I.3	I.3	Según se expone en el artículo 113 de la Constitución Española, la moción de censura deberá ser propuesta por:
+TAI_LI_2019_modeloUnico	5	I.4	I.4	¿Cuál de los siguientes NO es uno de los 17 Objetivos de Desarrollo Sostenibles de la Agenda 2030?
+TAI_LI_2019_modeloUnico	6	I.4	I.4	Según la Ley 19/2013, de transparencia, acceso a la información pública y buen gobierno, ¿cuál de los siguientes NO es miembro de la Comisió
+TAI_LI_2019_modeloUnico	7	I.1	I.1	Indique cuál es el Título de la Constitución Española relativo a la Organización Territorial del Estado:
+TAI_LI_2019_modeloUnico	8	I.3	I.3	De acuerdo con el artículo 103.1 de la Constitución Española, la Administración Pública sirve con objetividad los intereses generales y actú
+TAI_LI_2019_modeloUnico	9	I.2	I.2	Según lo establecido en el artículo 82 de la Constitución Española, cuando se trate de refundir varios textos legales en uno solo, la delega
+TAI_LI_2019_modeloUnico	10	I.5	I.5	En el artículo 51 de la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres, se definen criterios de actuación de las Admini
+TAI_LI_2019_modeloUnico	11	I.5	I.5	Según el artículo 8 de la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres, todo trato desfavorable a las mujeres relacio
+TAI_LI_2019_modeloUnico	12	I.5	I.5	Según el artículo 26 de la Ley 39/2006, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, señale 
+TAI_LI_2019_modeloUnico	13	I.6	I.6	En relación al DNIe v3.0, indique la respuesta correcta:
+TAI_LI_2019_modeloUnico	14	I.6	I.6	La nueva Agenda Digital "España Digital 2025" recoge un conjunto de medidas, reformas e inversiones. ¿En cuántos ejes se articulan estas med
+TAI_LI_2019_modeloUnico	15	I.6	I.6	¿Qué algoritmos criptográficos soporta el DNIe v3.0?
+TAI_LI_2019_modeloUnico	16	I.7	I.7	Con respecto a la prescripción de las sanciones referidas a la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los dere
+TAI_LI_2019_modeloUnico	17	I.7	I.7	Señale la respuesta correcta en relación al ámbito de aplicación material del Reglamento (UE) 2016/679 en lo que respecta al tratamiento de 
+TAI_LI_2019_modeloUnico	18	I.6	I.8	Según el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de Trazabilidad?
+TAI_LI_2019_modeloUnico	19	I.8	I.8	Conforme al artículo 30 de la Ley 39/2015, de Procedimiento Administrativo Común de las Administraciones Públicas, el cómputo de plazos seña
+TAI_LI_2019_modeloUnico	20	I.8	I.8	La guía de auditoría, que identifica los requisitos a cumplir en conformidad con el Esquema Nacional de Interoperabilidad (ENI), contiene un
+TAI_LI_2019_modeloUnico	21	I.8	I.8	¿Cuál de las siguientes NO es una Norma Técnica de Interoperabilidad?
+TAI_LI_2019_modeloUnico	22	I.6	I.9	Dentro de los servicios horizontales de Administración Electrónica, indique la afirmación correcta respecto a la funcionalidad principal del
+TAI_LI_2019_modeloUnico	23	I.4	I.9	¿Qué solución común permite la gestión de la nómina de empleados públicos?
+TAI_LI_2019_modeloUnico	24	IV.3	II.1	¿Qué es la arquitectura ARM?
+TAI_LI_2019_modeloUnico	25	None.None	II.2	Indique la velocidad máxima de transferencia del USB 4.0:
+TAI_LI_2019_modeloUnico	26	None.None	II.2	Indique cuál de las siguientes es una tecnología de interfaz hardware:
+TAI_LI_2019_modeloUnico	27	IV.5	II.2	En relación con el almacenamiento, ¿qué es un SSD?
+TAI_LI_2019_modeloUnico	28	None.None	II.3	AV1 es un:
+TAI_LI_2019_modeloUnico	29	II.1	II.3	Si un árbol binario lo recorremos siguiendo el orden siguiente: raíz, subárbol izquierdo, subárbol derecho, ¿cuál de los siguientes tipos de
+TAI_LI_2019_modeloUnico	30	None.None	IV.1	En una distribución Linux, ¿qué directorio contiene, entre otros, los ficheros de configuración tanto a nivel de componentes del sistema ope
+TAI_LI_2019_modeloUnico	31	IV.1	IV.1	En los sistemas Linux, si se ejecuta el comando chmod 640 para modificar los permisos de un archivo, ¿qué permisos estoy asignando?
+TAI_LI_2019_modeloUnico	32	III.5	III.5	¿Cuál de los siguientes NO es un ORM (Mapeador Objeto-Relacional)?
+TAI_LI_2019_modeloUnico	33	I.5	II.5	¿Cuál de las siguientes opciones NO se corresponde con una de las 12 Reglas de Codd?
+TAI_LI_2019_modeloUnico	34	III.6	III.9	Indique la definición correcta en referencia a los diagramas de flujo de datos de Métrica v3:
+TAI_LI_2019_modeloUnico	35	I.5	III.1	Una tabla se encuentra en Tercera Forma Normal (3FN) si:
+TAI_LI_2019_modeloUnico	36	I.5	III.1	Según Métrica v3, en la teoría de la normalización se define el término de Dependencia Funcional como:
+TAI_LI_2019_modeloUnico	37	None.None	III.2	En el lenguaje C++, si hablamos de un bucle con estructura do…while:
+TAI_LI_2019_modeloUnico	38	III.6	III.7	Señale la respuesta correcta en relación a las tecnologías y herramientas de desarrollo front-end:
+TAI_LI_2019_modeloUnico	39	None.None	III.5	En Java, una clase declarada como 'abstract':
+TAI_LI_2019_modeloUnico	40	None.None	III.5	En la declaración de una clase en java, ¿mediante qué cláusula es posible definir un listado de uno o varios interfaces para la clase en cue
+TAI_LI_2019_modeloUnico	41	III.3	III.3	Teniendo una base de datos relacional, con una tabla "Empleados" con campos {Id, Nombre, Puesto, Salario,....}, indique cuál sería una forma
+TAI_LI_2019_modeloUnico	42	III.3	III.3	Si utilizamos el gestor de base de datos Oracle (v.10g), ¿qué podríamos hacer si dentro de una transacción de la base de datos se quiere est
+TAI_LI_2019_modeloUnico	43	III.4	III.4	Respecto a los patrones de diseño GoF (Gang of Four), indique cuál de las siguientes definiciones se corresponde con el patrón Decorator:
+TAI_LI_2019_modeloUnico	44	III.4	III.4	Cuál de las siguientes afirmaciones NO se corresponde con el lenguaje UML:
+TAI_LI_2019_modeloUnico	45	None.None	III.2	En JAVA, siendo x=6 e y=3 (ambas variables de tipo int), la operación x^y da como resultado:
+TAI_LI_2019_modeloUnico	46	None.None	III.5	En el entorno de programación .Net, indique que es un NuGet:
+TAI_LI_2019_modeloUnico	47	III.7	III.5	Indique cuál de las siguientes opciones corresponde a una API de Java para el procesamiento de documentos en formato XML.
+TAI_LI_2019_modeloUnico	48	III.6	III.6	¿Cuál NO es una característica de los servicios REST?
+TAI_LI_2019_modeloUnico	49	III.2	III.2	Indique, de entre las siguientes afirmaciones, cuál es relativa a Ruby on Rails (RoR):
+TAI_LI_2019_modeloUnico	50	III.2	III.2	En una sentencia "if" en el lenguaje de programación Python, ¿cómo se identifica el bloque de código a ejecutar si la condición se cumple?
+TAI_LI_2019_modeloUnico	51	III.7	III.7	En el lenguaje XML, ¿cuál de las siguientes sentencias sería correcta para añadir comentarios?
+TAI_LI_2019_modeloUnico	52	III.8	III.8	En relación con el Real Decreto 1112/2018, sobre accesibilidad de los sitios web y aplicaciones para dispositivos móviles del sector público
+TAI_LI_2019_modeloUnico	53	III.8	III.8	Según las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.1, ¿cuál es el objetivo de que un contenido sea Distinguible?
+TAI_LI_2019_modeloUnico	54	III.6	III.9	Según Métrica v3, ¿qué tipo de pruebas consiste en determinar que los tiempos de respuesta están dentro de los intervalos establecidos en la
+TAI_LI_2019_modeloUnico	55	III.3	III.9	En el software para control de versiones GIT, hacer un 'commit' es:
+TAI_LI_2019_modeloUnico	56	None.None	III.9	Señale cuál de las siguientes herramientas de software libre se utiliza para realizar pruebas de carga y de estrés, permitiendo simular esce
+TAI_LI_2019_modeloUnico	57	None.None	IV.1	En Linux, ¿cuál de las siguientes opciones utilizaría para conocer qué puertos tiene abiertos un servidor?
+TAI_LI_2019_modeloUnico	58	None.None	IV.1	En sistemas Debian, ¿cuál de los siguientes comandos permitiría descargar la información de los paquetes desde todas las fuentes configurada
+TAI_LI_2019_modeloUnico	59	IV.2	IV.2	En el contexto de la administración del almacenamiento, ¿qué es el “Thin Provisioning”?
+TAI_LI_2019_modeloUnico	60	IV.2	IV.2	En relación a los sistemas RAID, indique qué configuración permite acceso independiente con paridad distribuida:
+TAI_LI_2019_modeloUnico	61	IV.3	IV.3	Considerando que tanto en el punto de origen como en el punto de destino disponemos de un ordenador de usuario con un cliente de correo elec
+TAI_LI_2019_modeloUnico	62	None.None	IV.3	En las arquitecturas de microservicios las funcionalidades se implementan mediante la composición de distintos microservicios. Existen dos e
+TAI_LI_2019_modeloUnico	63	None.None	IV.1	¿Qué comando se debe ejecutar para mostrar un listado de los servicios en ejecución en un ordenador con sistema operativo Windows 10?
+TAI_LI_2019_modeloUnico	64	IV.4	IV.4	¿Cuál es la última versión del protocolo de administración de red SNMP?
+TAI_LI_2019_modeloUnico	65	I.6	IV.5	¿Indique la afirmación FALSA con respecto al proceso de firma digital?
+TAI_LI_2019_modeloUnico	66	III.5	IV.4	Indique cuál de las siguientes opciones se corresponde con el concepto de ITIL:
+TAI_LI_2019_modeloUnico	67	IV.8	IV.8	¿Cuál es la última versión estable del protocolo TLS?
+TAI_LI_2019_modeloUnico	68	IV.5	IV.5	Señale cuál de los siguientes NO es un algoritmo asimétrico:
+TAI_LI_2019_modeloUnico	69	IV.5	IV.6	Sobre redes inalámbricas, indique cuál de las siguientes afirmaciones es INCORRECTA:
+TAI_LI_2019_modeloUnico	70	IV.6	IV.6	El estándar comercializado con el nombre de Wi-Fi 6 se corresponde con el estándar de IEEE:
+TAI_LI_2019_modeloUnico	71	IV.7	IV.7	¿Cuál es el prefijo para las direcciones multicast en el protocolo IPv6?
+TAI_LI_2019_modeloUnico	72	IV.7	IV.7	De los siguientes protocolos de enrutamiento, ¿cuál utiliza un algoritmo de vector de distancia?
+TAI_LI_2019_modeloUnico	73	IV.8	IV.8	En el protocolo HTTP, el código de error que indica que el servicio no está disponible es el:
+TAI_LI_2019_modeloUnico	74	IV.4	IV.8	¿Cuál de los siguientes registros DNS proporciona información sobre las características básicas del dominio y de la zona en la que se encuen
+TAI_LI_2019_modeloUnico	75	None.None	IV.4	¿Qué modalidad de gestión de dispositivos móviles se basa en permitir al usuario usar su propio dispositivo personal para tareas profesional
+TAI_LI_2019_modeloUnico	76	IV.5	IV.5	La herramienta del CCN-CERT que permite realizar análisis estático de código dañino a través de múltiples motores antivirus y antimalware pa
+TAI_LI_2019_modeloUnico	77	IV.9	IV.9	En relación con las VPN de nivel de enlace, ¿cuál de los siguientes protocolos NO se utiliza para la implementación de dicha VPN?
+TAI_LI_2019_modeloUnico	78	None.None	IV.6	¿Qué es una red Scatternet?
+TAI_LI_2019_modeloUnico	79	IV.7	IV.7	En relación a TCP y UDP indique cuál de las siguientes características NO es correcta:
+TAI_LI_2019_modeloUnico	80	II.1	II.1	La arquitectura de ordenadores Harvard:
+TAI_LI_2019_modeloUnico	81	I.7	I.7	¿Cuál es la funcionalidad de la herramienta "FACILITA"?
+TAI_LI_2019_modeloUnico	82	III.3	III.3	En JAVA podemos utilizar el interface PreparedStatement para:
+TAI_LI_2019_modeloUnico	83	None.None	IV.5	Para valorar el nivel de disponibilidad y seguridad de un CPD, el estándar ANSI EIA/TIA 942 estableció:
+TAI_LI_2019_modeloUnico	84	III.7	III.7	Indique cuál de las siguientes característica de JavaScript es INCORRECTA:
+OF-TAI_LI_2025_modeloA-III	0	III.3	III.3	Se desea garantizar en la base de datos que el campo DNI de la tabla ALUMNO no contenga valores duplicados, conforme al modelo de datos defi
+OF-TAI_LI_2025_modeloA-III	1	III.3	III.3	El equipo técnico desea consultar en la base de datos solamente los datos de todos los alumnos que tienen matrículas asociadas. ¿Cuál de las
+OF-TAI_LI_2025_modeloA-III	2	III.3	III.3	Se quiere obtener de la base de datos el número total de matrículas por programa formativo. ¿Cuál de las siguientes consultas SQL en Oracle 
+OF-TAI_LI_2025_modeloA-III	3	III.6	III.6	Se le solicita crear un controlador REST que permita obtener todos los alumnos registrados mediante HTTP GET en Spring Boot. ¿Cuál es la imp
+OF-TAI_LI_2025_modeloA-III	4	III.None	III.4	El sistema incluye un método que lanza una excepción cuando se recibe un valor inválido desde el backend: public class AlumnoService { publi
+OF-TAI_LI_2025_modeloA-III	5	III.6	III.6	El equipo técnico implementa la siguiente clase Java para comparar el identificador de un alumno con un valor específico recibido desde un s
+OF-TAI_LI_2025_modeloA-III	6	III.None	III.5	Se necesita ejecutar la aplicación Spring Boot. ¿Cuál es el comando de Maven correcto?
+OF-TAI_LI_2025_modeloA-III	7	III.None	III.5	En una primera fase de pruebas se detecta un comportamiento erróneo en la aplicación de .NET y se toma la decisión de incluir trazas en ella
+OF-TAI_LI_2025_modeloA-III	8	III.None	III.5	El equipo técnico ha decidido modificar la aplicación desarrollada en C# y .NET con métodos que empleen programación asíncrona. ¿Cuál sería 
+OF-TAI_LI_2025_modeloA-III	9	III.7	III.7	El equipo técnico necesita definir una estructura HTML5 válida que incluya un contenedor para mostrar el listado de alumnos, cumpliendo el e
+OF-TAI_LI_2025_modeloA-III	10	III.7	III.7	Se debe garantizar que los documentos XML generados estén bien formados conforme a la especificación XML 1.0 para permitir su procesamiento 
+OF-TAI_LI_2025_modeloA-III	11	III.7	III.7	También se le pide incluir un atributo id_alumno en el elemento <alumno>, garantizando que el documento XML sea válido. ¿Cuál de los siguien
+OF-TAI_LI_2025_modeloA-III	12	III.6	III.5	Le piden ejecutar una llamada REST al backend Spring Boot utilizando JavaScript para obtener el listado de alumnos desde el endpoint "http:/
+OF-TAI_LI_2025_modeloA-III	13	III.None	III.2	Se necesita cargar la librería TensorFlow en Python para poder definir un modelo de red neuronal conforme al diseño del sistema. ¿Cuál es la
+OF-TAI_LI_2025_modeloA-III	14	III.3	III.7	Se requiere mejorar la experiencia del usuario permitiendo interacción dinámica en EDUCA-DATA 2030. ¿Qué lenguaje permite implementar esta f
+OF-TAI_LI_2025_modeloA-III	15	III.6	III.6	El sistema implementa un Web Service REST que permite registrar un nuevo alumno en la base de datos. Lo utiliza una aplicación administrativ
+OF-TAI_LI_2025_modeloA-III	16	III.7	III.8	Se debe implementar correctamente la estructura del contenido principal del aplicativo, garantizando accesibilidad a usuarios que utilizan t
+OF-TAI_LI_2025_modeloA-III	17	III.None	III.7	Se quiere desarrollar un menú desplegable personalizado para el frontend de la aplicación. ¿Qué atributo es imprescindible para que un lecto
+OF-TAI_LI_2025_modeloA-III	18	III.7	III.9	Se ha incorporado un nuevo miembro al equipo y en la preparación de su entorno de desarrollo local, después de clonar el repositorio, ha eje
+OF-TAI_LI_2025_modeloA-III	19	III.8	III.8	¿Cuál de estas opciones recomienda OWASP para prevenir ataques XSS en la aplicación?
+OF-TAI_LI_2025_modeloA-III	20	III.7	III.9	Se ha optado por utilizar GitHub como repositorio de código, con vistas a usar workflows de GitHub Actions. ¿Dónde deben almacenarse los fic
+OF-TAI_LI_2025_modeloA-III	21	III.3	III.9	Se va a impartir un taller de formación de Git a los miembros que desconocen su estructura y funcionamiento. ¿Cuál de las siguientes opcione
+OF-TAI_LI_2025_modeloA-III	22	III.None	II.3	Tras un debate sobre cómo resolver un problema en la aplicación, se ha optado por utilizar un algoritmo greedy (voraz). Este algoritmo:
+OF-TAI_LI_2025_modeloA-III	23	III.None	III.3	El equipo técnico necesita crear un usuario en Oracle llamado EDUCA_USER con contraseña segura, conforme a los requisitos del sistema, para 
+OF-TAI_LI_2025_modeloA-IV	0	IV.4	IV.7	Se le asigna la gestión de la red interna 10.30.16.0/20. Si la VLAN 10 usa la primera subred del rango de direccionamiento de esa red, con 2
+OF-TAI_LI_2025_modeloA-IV	1	IV.None	IV.7	También se le solicita el número máximo de hosts disponibles de la red interna 10.30.16.0/20, indique la respuesta correcta:
+OF-TAI_LI_2025_modeloA-IV	2	IV.7	IV.7	Se le pide segmentar la subred 10.30.24.0/21 en 4 subredes de igual tamaño. ¿Cuál será la dirección de red y la máscara de la tercera subred
+OF-TAI_LI_2025_modeloA-IV	3	IV.4	IV.4	En la SVI (Switched Virtual Interface) de la VLAN 10 del router de distribución, ¿qué comando de Cisco IOS 15.x habilita el DHCP relay hacia
+OF-TAI_LI_2025_modeloA-IV	4	IV.None	IV.7	También le preguntan qué comando usaría para ver la tabla de enrutamiento en el servidor web01 (RHEL):
+OF-TAI_LI_2025_modeloA-IV	5	IV.1	IV.1	Para habilitar el servicio nginx automáticamente en el arranque del servidor web01, ¿qué orden de systemd resulta adecuada?
+OF-TAI_LI_2025_modeloA-IV	6	IV.3	IV.3	En el servidor web01, un contenedor con ID "3f7" está consumiendo demasiados recursos y debe interrumpirse inmediatamente. ¿Cuál es el coman
+OF-TAI_LI_2025_modeloA-IV	7	IV.3	IV.3	Adicionalmente, habiendo comprobado que ya no es necesario, le solicitan eliminarlo también. ¿Cuál es el comando a ejecutar?
+OF-TAI_LI_2025_modeloA-IV	8	IV.3	IV.3	Se necesita descargar una imagen desde Docker Hub, ¿qué comando utilizaría para descargar la imagen “ImagenA” al equipo local?
+OF-TAI_LI_2025_modeloA-IV	9	IV.7	IV.9	Se quiere comprobar si el servicio HTTPS está permitido en la zona pública del cortafuegos del servidor web01. ¿Qué comando ofrece la verifi
+OF-TAI_LI_2025_modeloA-IV	10	IV.None	IV.7	Desde web01 se le pide verificar qué ruta efectiva (interfaz/next hop) usa el kernel para llegar a db01 (10.30.20.30). ¿Qué orden sería la a
+OF-TAI_LI_2025_modeloA-IV	11	IV.7	IV.7	Le piden probar conectividad de capa 4 (TCP connect) desde web01 a db01 (10.30.20.30:3306) sin cliente MySQL. ¿Qué sonda simple es adecuada?
+OF-TAI_LI_2025_modeloA-IV	12	IV.2	IV.2	Le solicitan listar rápidamente los puertos en escucha del sistema. En RHEL, ¿cuál indicaría que es un comando válido?
+OF-TAI_LI_2025_modeloA-IV	13	IV.2	IV.2	¿Qué opción refleja correctamente la estrategia 3-2-1?
+OF-TAI_LI_2025_modeloA-IV	14	IV.None	IV.2	Para el cumplimiento de normativas de seguridad, en RHEL se quiere realizar una auditoría detallada que permita monitorizar accesos y modifi
+OF-TAI_LI_2025_modeloA-IV	15	IV.3	IV.3	Se desea reforzar la seguridad en el correo. Para IMAP seguro (IMAPS), ¿qué puerto estándar, indicado por IANA, debe exponerse?
+OF-TAI_LI_2025_modeloA-IV	16	IV.1	IV.1	En el servidor de Windows Server 2019, se quiere agregar un usuario a un grupo global desde el Controlador de Dominio (DC), ¿qué herramienta
+OF-TAI_LI_2025_modeloA-IV	17	IV.1	IV.1	Se necesita instalar un nuevo controlador de dominio en un servidor Windows Server 2019, ¿qué comando cmdlet de PowerShell permite instalar 
+OF-TAI_LI_2025_modeloA-IV	18	IV.1	IV.1	En Windows 11, le piden copiar todo el contenido de un directorio de origen, “C:\DirectorioA”, en un directorio de destino existente, “C:\Di
+OF-TAI_LI_2025_modeloA-IV	19	IV.7	IV.7	En el servidor db01 (RHEL 8.8), se desea añadir de forma persistente una regla que permita el acceso al puerto 3306/TCP solo desde la DMZ 17
+OF-TAI_LI_2025_modeloA-IV	20	IV.7	IV.5	¿Qué ajuste de sysctl del kernel resulta adecuado para mitigar ataques de suplantación de IP (IP spoofing) mediante filtrado de ruta inversa
+OF-TAI_LI_2025_modeloA-IV	21	IV.9	IV.9	En un equipo Windows 11 de la red de usuarios, necesita añadir una regla de firewall de Windows Defender llamada "Puerto8443" para permitir 
+OF-TAI_LI_2025_modeloA-IV	22	IV.None	IV.1	Tras la instalación del nuevo controlador de dominio en Windows Server 2019, se observa que presenta errores de replicación. ¿Qué comando le
+OF-TAI_LI_2025_modeloA-IV	23	IV.None	IV.2	En db01 (RHEL 8.8) existe un grupo de volúmenes LVM2 llamado vg_datos con 200 GiB libres. El volumen lógico lv_contenido (actualmente 500 Gi
+OF-TAI_LI_2025_extraordinario-III	0	III.None	III.7	Se necesita establecer un enlace bidireccional entre un campo de entrada y una propiedad del componente de Angular. Señale la opción correct
+OF-TAI_LI_2025_extraordinario-III	1	III.None	III.7	Se quiere mostrar la fecha y hora en una parte de la aplicación. Esta información está en una propiedad del componente de Angular llamada fe
+OF-TAI_LI_2025_extraordinario-III	2	III.7	III.7	Dada la siguiente clase CSS: div { text-align: center; font-weight: bold; border-radius: 20px; box-shadow: 4px 4px 4px black; background-col
+OF-TAI_LI_2025_extraordinario-III	3	III.7	III.7	En una clase de TypeScript se definen los siguientes arrays: const menuAdministrador = ["Usuarios", "Permisos"]; const menuGestor = ["Notifi
+OF-TAI_LI_2025_extraordinario-III	4	III.5	III.5	Necesita instalar Entity Framework en la API de .NET. ¿Con qué comando se puede hacer?
+OF-TAI_LI_2025_extraordinario-III	5	III.None	III.5	Se va a desarrollar una nueva consulta en la API de .NET para obtener todos los usuarios cuyo primer apellido contenga una cadena de texto a
+OF-TAI_LI_2025_extraordinario-III	6	III.None	III.5	Se está implementando un sistema de informes en la API de Java y uno de los datos a incluir es el total de asientos registrales recibidos en
+OF-TAI_LI_2025_extraordinario-III	7	III.6	III.6	Se desea añadir a la API de Java la integración con los servicios de Notifica. ¿Cómo podría, a partir del fichero notifica.wsdl, generar las
+OF-TAI_LI_2025_extraordinario-III	8	III.3	III.3	Se necesita crear una vista en la base de datos SQL Server para saber cuántos expedientes ha tramitado cada usuario. ¿Cuál sería la forma co
+OF-TAI_LI_2025_extraordinario-III	9	III.3	III.3	Al acceder a la aplicación se quiere mostrar una serie de información para los administradores. ¿Qué sentencia de SQL Server es la correcta 
+OF-TAI_LI_2025_extraordinario-III	10	III.3	III.3	Debido a unas pruebas realizadas en el entorno de preproducción, la secuencia de la identidad de una tabla de SQL Server se ha desajustado y
+OF-TAI_LI_2025_extraordinario-III	11	III.8	III.8	Para evitar ataques XSS mediante rastreo MIME se va a añadir una cabecera a las respuestas de las dos APIs al frontend. ¿De qué cabecera se 
+OF-TAI_LI_2025_extraordinario-III	12	III.7	III.7	En las peticiones a la API de persistencia observa que se incluye la cabecera: Authorization: Bearer eyJhbG.eyJzdW.KMUFsI ¿De qué tipo de au
+OF-TAI_LI_2025_extraordinario-III	13	III.7	III.7	Revisando el código HTML del apartado de gestión de usuarios de la aplicación ha detectado un problema de accesibilidad web: <h1>Gestión de 
+OF-TAI_LI_2025_extraordinario-III	14	III.4	III.4	En la API de persistencia encuentra una clase con el siguiente método: public void crearExpediente() { this.expediente.crearCarpetas(); this
+OF-TAI_LI_2025_extraordinario-III	15	III.6	III.4	Se va a proceder a realizar pruebas unitarias en la API de persistencia con la herramienta Nunit 3.0. ¿Cuál de las siguientes opciones es un
+OF-TAI_LI_2025_extraordinario-III	16	III.6	III.6	Uno de sus compañeros ha desarrollado un servicio REST que recibe un JSON y le ha pedido ayuda para probar su funcionamiento, para lo cual v
+OF-TAI_LI_2025_extraordinario-III	17	III.3	III.9	Se ha detectado un error en una de las últimas subidas de código a la rama develop del repositorio. Tras una fase de investigación, sospecha
+OF-TAI_LI_2025_extraordinario-III	18	III.7	III.7	Un compañero le consulta por los formatos en los que puede generar la documentación de OpenAPI/Swagger. ¿Cuáles son?
+OF-TAI_LI_2025_extraordinario-III	19	III.None	III.8	Para evitar ataques de denegación de servicio se ha decidido implementar un control de peticiones máximas en un periodo de tiempo concreto (
+OF-TAI_LI_2025_extraordinario-III	20	III.6	III.7	¿Con qué tipo de fichero debe trabajar si desea implementar pruebas unitarias en un componente del frontend?
+OF-TAI_LI_2025_extraordinario-III	21	III.None	III.7	En uno de los componentes del frontend detecta la siguiente expresión regular para controlar el campo de entrada del teléfono: [\+34|34]*[ -
+OF-TAI_LI_2025_extraordinario-III	22	III.None	III.9	Le consultan si conoce alguna herramienta para formatear el código de la aplicación. ¿Cuál de las siguientes es una opción válida para ello?
+OF-TAI_LI_2025_extraordinario-III	23	III.9	III.9	En la Subdirección se han sustituido los ordenadores utilizados para desarrollar aplicaciones, y por tanto, debe clonarse el repositorio de 
+OF-TAI_LI_2025_extraordinario-III	24	III.7	III.7	Tras realizar una modificación en la API de Java se necesita aumentar el número de versión de la API. ¿Qué fichero deberá modificar para ell
+OF-TAI_LI_2025_extraordinario-IV	0	IV.1	IV.1	En el servidor RHEL se tiene un fichero script.sh con permisos -rw-r--r--, ¿qué comando permite hacerlo ejecutable solo por el propietario, 
+OF-TAI_LI_2025_extraordinario-IV	1	IV.None	IV.1	También necesita saber en RHEL cuál de los siguientes comandos se utiliza para crear un nuevo directorio en la ubicación actual:
+OF-TAI_LI_2025_extraordinario-IV	2	IV.None	IV.1	Le han asignado una incidencia referida a un sistema Linux y le preguntan qué muestra el comando hostname -f
+OF-TAI_LI_2025_extraordinario-IV	3	IV.9	IV.9	En los servidores Windows 2019 Standard del organismo se le solicita comprobar con netsh advfirewall el estado del perfil activo del Firewal
+OF-TAI_LI_2025_extraordinario-IV	4	IV.9	IV.9	También se necesita activar el Firewall de Windows para el perfil actual con netsh advfirewall. ¿Qué comando utilizaría?
+OF-TAI_LI_2025_extraordinario-IV	5	IV.2	IV.1	En un servidor con IIS 10 sobre Windows Server 2019, se necesita crear una copia de seguridad manual de la configuración actual del servidor
+OF-TAI_LI_2025_extraordinario-IV	6	IV.2	IV.2	Y, ¿qué comando utilizaría para conocer todas las copias de seguridad de configuración del IIS?
+OF-TAI_LI_2025_extraordinario-IV	7	IV.None	IV.2	En el organismo se están planteando cambiar el sistema de copias de seguridad. ¿Con qué sistema se podrían eliminar las cintas?
+OF-TAI_LI_2025_extraordinario-IV	8	IV.8	IV.8	Está en una reunión de comunicaciones sobre TLS 1.3, cuando un servidor negocia la comunicación, recibe el mensaje "ClientHello" y acepta lo
+OF-TAI_LI_2025_extraordinario-IV	9	IV.1	IV.1	En los servidores que funcionan con Tomcat 9 se le solicita reiniciar el servicio de Tomcat, ¿cómo lo haría?
+OF-TAI_LI_2025_extraordinario-IV	10	IV.3	IV.3	En el organismo se usa como servicio de correo Microsoft 365, y se quiere configurar una aplicación para que envíe correos de manera segura.
+OF-TAI_LI_2025_extraordinario-IV	11	IV.1	IV.1	También, para el servidor Windows 2019 Standard que contiene el DA (Directorio Activo), le preguntan cuál sería el comando cmdlet de PowerSh
+OF-TAI_LI_2025_extraordinario-IV	12	IV.4	IV.4	En un puerto de un switch Cisco se quiere conectar un PC de la VLAN de usuarios, denominada VLAN 10, ¿con qué sentencia/s se configura corre
+OF-TAI_LI_2025_extraordinario-IV	13	IV.8	IV.1	Le solicitan revisar rápidamente las 50 últimas líneas del registro del servicio nginx usando el journal, ¿qué orden es correcta?
+OF-TAI_LI_2025_extraordinario-IV	14	IV.8	IV.8	Se ha observado que el servicio nginx del servidor web01 no arranca y el log indica un error “permission denied” al acceder a /var/www/html.
+OF-TAI_LI_2025_extraordinario-IV	15	IV.None	IV.9	En el organismo se quiere disponer de un sistema de vigilancia de la red y se ha optado por la sonda SAT INET del CCN- CERT. Según su arquit
+OF-TAI_LI_2025_extraordinario-IV	16	IV.7	IV.7	El organismo dispone de una red con dirección 192.168.1.0/24 y necesita dividirla en subredes de modo que cada subred disponga de al menos 1
+OF-TAI_LI_2025_extraordinario-IV	17	IV.7	IV.7	Le preguntan cuál de los siguientes prefijos de dirección IPv6 define direcciones de tipo Multicast:
+OF-TAI_LI_2025_extraordinario-IV	18	IV.3	IV.3	Su organismo dispone de un sistema Docker en uno de los servidores RHEL. ¿Qué comando permite listar todos los contenedores, incluidos los d
+OF-TAI_LI_2025_extraordinario-IV	19	IV.1	IV.1	Se necesita obtener los nombres de los servicios que están en ejecución en un sistema Windows mediante PowerShell. ¿Cuál de los siguientes c
+OF-TAI_LI_2025_extraordinario-IV	20	IV.None	IV.6	Señale la respuesta correcta acerca de la técnica de multiplexación CDMA:
+OF-TAI_LI_2025_extraordinario-IV	21	IV.None	IV.6	Si en el organismo se desea desplegar una red inalámbrica de nueva generación basada en WiFi 6, ¿qué estándar IEEE corresponde a esta tecnol
+OF-TAI_LI_2025_extraordinario-IV	22	IV.4	IV.4	En SNMP, el conjunto de OID (Object IDentifier) que tiene disponible un dispositivo se conoce como:
+OF-TAI_LI_2025_extraordinario-IV	23	IV.7	IV.7	En el servidor de Base de Datos SQL Server del organismo, ¿qué puerto por defecto usa el Motor de base de datos (instancia predeterminada)?
+OF-TAI_LI_2025_extraordinario-IV	24	IV.4	IV.8	¿Qué registro DNS dirige el correo entrante al servidor del dominio?
+OF-TAI_LI_2024_modeloA-III	0	III.7	III.7	¿Qué elemento HTML utilizaría para impedir que el e-mail exceda los 100 caracteres cuando el interesado lo cumplimente?
+OF-TAI_LI_2024_modeloA-III	1	III.5	III.5	¿Qué ORM podría utilizar, en función de la solución de backend escogida?
+OF-TAI_LI_2024_modeloA-III	2	III.None	III.3	¿Qué sentencia habría que ejecutar si se quiere añadir un nuevo registro a la tabla “CuerpoBecado”?
+OF-TAI_LI_2024_modeloA-III	3	III.None	III.1	¿Qué tipo de correspondencia hay entre las tablas “SolicitudBeca” y “FicheroAdjunto”?
+OF-TAI_LI_2024_modeloA-III	4	III.8	III.8	A este sistema le es de aplicación la normativa vigente de accesibilidad de sitios web. ¿Qué herramienta automatizada utilizaría para probar
+OF-TAI_LI_2024_modeloA-III	5	III.7	III.7	El formulario de solicitud será extenso y tendrá muchas consultas de datos. ¿Qué utilizaría para renderizar la página en el servidor?
+OF-TAI_LI_2024_modeloA-III	6	III.4	III.4	El proceso de presentación de solicitud implica la autenticación del usuario, la firma de la solicitud, el guardado en base de datos, la gen
+OF-TAI_LI_2024_modeloA-III	7	III.None	III.5	En caso de utilizar Java para el backend, ¿qué tecnología puede utilizar para generar un cliente de servicios web?
+OF-TAI_LI_2024_modeloA-III	8	III.5	III.5	En un entorno de desarrollo Java, ¿qué utilizaría para mapear elementos XML a clases?
+OF-TAI_LI_2024_modeloA-III	9	III.7	III.7	Está escogiendo herramientas que le permitan analizar y mejorar la calidad del código. ¿Cuál de las siguientes NO le será de ayuda?
+OF-TAI_LI_2024_modeloA-III	10	III.None	III.4	Necesita controlar el plazo de presentación de solicitudes. Suponiendo que utiliza Java en el backend, ¿qué clase nativa de Java puede utili
+OF-TAI_LI_2024_modeloA-III	11	III.6	III.6	Para que la aplicación de gestión pueda interactuar con esta aplicación, se va a exponer una capa de servicios web. ¿Cuál de las siguientes 
+OF-TAI_LI_2024_modeloA-III	12	III.None	III.3	Se desea añadir una tabla “Subsanacion” con las columnas numéricas IdSubsanacion e IdSolicitudBeca y la columna alfanumérica de 2000 caracte
+OF-TAI_LI_2024_modeloA-III	13	III.None	III.3	Se espera un alto volumen de concurrencia en el sistema. ¿Qué nivel de aislamiento de base de datos debería configurar para que no se produz
+OF-TAI_LI_2024_modeloA-III	14	III.6	III.6	Se ha determinado que es necesaria la integración de la aplicación con GEISER, cuyos servicios web son de naturaleza SOAP. ¿Con qué firmará 
+OF-TAI_LI_2024_modeloA-III	15	III.None	III.5	Se quiere utilizar la librería iText de .NET para generar un documento PDF que sirva como justificante de presentación al interesado. ¿Con q
+OF-TAI_LI_2024_modeloA-III	16	III.6	III.1	Según “Técnicas y Practicas” de Métrica v3, si se quisiera optimizar el modelo físico de datos para reducir o simplificar el número de acces
+OF-TAI_LI_2024_modeloA-III	17	III.9	III.9	Suponiendo que se utilizara la metodología ágil SCRUM, si durante un sprint, se da cuenta de que se está aplicando una mala práctica que pue
+OF-TAI_LI_2024_modeloA-III	18	III.None	III.6	También el sistema se integrará con la PID (Plataforma de Intermediación de Datos), cuya plataforma actual se define como una arquitectura o
+OF-TAI_LI_2024_modeloA-III	19	III.None	III.5	Tras estudiar varias opciones se ha decidido utilizar .NET con C# para desarrollar el backend, ¿cómo puede indicar la opcionalidad de un tip
+OF-TAI_LI_2024_modeloA-III	20	III.7	III.7	Para diseñar el estilo de los campos de entrada obligatorios del formulario de solicitud se va a hacer uso del siguiente selector CSS: “inpu
+OF-TAI_LI_2024_modeloA-III	21	III.None	III.8	Se quiere facilitar el uso de herramientas de asistencia en la página. ¿Qué atributo utilizaría para indicar que un elemento se actualizará?
+OF-TAI_LI_2024_modeloA-III	22	III.3	III.3	Para resolver una incidencia, necesita saber qué ficheros adjuntos de la solicitud del interesado con DNI 00000000T para el año 2024 no son 
+OF-TAI_LI_2024_modeloA-III	23	III.7	III.7	¿Qué tendrá que configurar en el backend si quiere restringir que las únicas peticiones HTTP de origen cruzado iniciadas desde scripts que s
+OF-TAI_LI_2024_modeloA-III	24	III.None	III.9	Quiere facilitar la incorporación de otros desarrolladores al proyecto y para ello, en el repositorio de código, va a crear un fichero en el
+OF-TAI_LI_2024_modeloA-IV	0	IV.7	IV.7	¿Cuántas direcciones hay disponibles para hosts en la subred del organismo?
+OF-TAI_LI_2024_modeloA-IV	1	IV.None	IV.2	Al arrancar el servidor donde se aloja la web de profesores, aparecen errores en la partición sda8. ¿Qué comando hay que usar para reparar d
+OF-TAI_LI_2024_modeloA-IV	2	IV.8	IV.8	Analizando la seguridad del sistema, surge la duda de si abrir o no el puerto 80 en un servidor web expuesto mediante HTTPS. El Centro Cript
+OF-TAI_LI_2024_modeloA-IV	3	IV.None	IV.5	El CPD donde está alojado el sistema tiene una puerta cuyo control de acceso es con tarjeta inteligente y PIN, que sólo conocen los operador
+OF-TAI_LI_2024_modeloA-IV	4	IV.9	IV.5	El organismo tiene, para controlar la seguridad física del CPD, un circuito cerrado de televisión con cámaras que usa una red coaxial y se n
+OF-TAI_LI_2024_modeloA-IV	5	IV.4	IV.7	En el sistema se utilizan los protocolos DNS y FTP seguro. De acuerdo con el modelo TCP/IP, estos protocolos se diferencian en que:
+OF-TAI_LI_2024_modeloA-IV	6	IV.4	IV.4	En un switch Cisco que hay en la organización, se ejecuta el comando “switchport access vlan 1”. Esto permitirá:
+OF-TAI_LI_2024_modeloA-IV	7	IV.None	IV.2	La base de datos se ha corrompido y además, los usuarios no pueden acceder a la información. Se tiene toda la información de cómo se produjo
+OF-TAI_LI_2024_modeloA-IV	8	IV.4	IV.4	La red de área local está implementada con Gigabit Ethernet y, al conectar un nuevo dispositivo a la red, en su tarjeta, parpadea una luz de
+OF-TAI_LI_2024_modeloA-IV	9	IV.None	IV.1	Nos anuncian que hay una vulnerabilidad que afecta a una determinada versión del kernel de Linux Ubuntu. ¿Con qué comando podemos saber qué 
+OF-TAI_LI_2024_modeloA-IV	10	IV.8	IV.8	Para descargar algunos ficheros del servidor BIBLIOTECA, los administradores están sopesando entre el uso de SFTP y FTPS. Indique, de las si
+OF-TAI_LI_2024_modeloA-IV	11	IV.5	IV.5	Para la detección de malware complejo y movimiento lateral relacionado con APTs (Advanced Persistent Threats), se ha instalado en los PC de 
+OF-TAI_LI_2024_modeloA-IV	12	IV.3	IV.3	Para mejorar la escalabilidad del sistema, está estudiando implantar una arquitectura de microservicios con Kubernetes. ¿Qué protocolos para
+OF-TAI_LI_2024_modeloA-IV	13	IV.None	IV.4	Para poder atender las llamadas de las guardias de sistemas, se han comprado veinte móviles. Su responsable le pide realizar el enrolamiento
+OF-TAI_LI_2024_modeloA-IV	14	IV.5	IV.5	Se ha descargado del sitio web del CCN-CERT una herramienta de antimalware y justo debajo aparece un hash de comprobación. ¿Qué tipo de medi
+OF-TAI_LI_2024_modeloA-IV	15	IV.7	IV.6	Se ha implantado una solución VoIP que usa el protocolo SIP pero, al establecer sesiones con usuarios de fuera del organismo, la llamada se 
+OF-TAI_LI_2024_modeloA-IV	16	IV.3	IV.3	Se ha instalado un servidor de correo con Postfix y se está decidiendo si utilizar POP3 o IMAP en los clientes de correo. ¿Cuál de las sigui
+OF-TAI_LI_2024_modeloA-IV	17	IV.None	IV.2	Se necesita saber los usuarios que acceden a la base de datos de la biblioteca y desde qué host o IP. Para averiguarlo, en la consola de adm
+OF-TAI_LI_2024_modeloA-IV	18	IV.1	IV.1	Se quiere aplicar políticas de seguridad al grupo de usuarios Profesores utilizando Directorio Activo y GPOs. Una buena práctica es definir 
+OF-TAI_LI_2024_modeloA-IV	19	IV.3	IV.3	Como administrador de correo, quiere cambiar el mensaje HELO que aparece cuando se establecen conexiones al servidor SMTP. Actualmente apare
+OF-TAI_LI_2024_modeloA-IV	20	IV.4	IV.6	Como no hay suficientes tomas Ethernet en la zona física donde están los profesores, se va a instalar una red WiFi con protocolo WPA3-Enterp
+OF-TAI_LI_2024_modeloA-IV	21	IV.None	IV.2	En la base de datos MySQL de Profesores, nos piden que añadamos una tabla de los profesores para el curso de INGLES BASICO, que se llamará "
+OF-TAI_LI_2024_modeloA-IV	22	IV.1	IV.4	Ha instalado el servicio Nagios para monitorizar los servidores y servicios en su sistema y quiere monitorizar, además, la URL de profesores
+OF-TAI_LI_2024_modeloA-IV	23	IV.8	IV.8	Se ha instalado un servidor web con HTTPS y certificado SSL de servidor para proteger la conexión entre los clientes y el servidor, para lo 
+OF-TAI_LI_2023_modeloUnico-III	0	III.4	III.4	En el diagrama de clases la relación existente entre “Solicitud Representación” y “Trámite”, ¿qué multiplicidades serían compatibles con los
+OF-TAI_LI_2023_modeloUnico-III	1	III.None	III.4	En Java SE 17, ¿con qué visibilidad se deben generar los atributos de la clase Data Access Object Solicitudes si se quiere tener acceso dire
+OF-TAI_LI_2023_modeloUnico-III	2	III.None	III.5	En Java SE 17, ¿cuál de los siguientes tipos de colección no admite duplicados?
+OF-TAI_LI_2023_modeloUnico-III	3	III.3	III.3	Para crear una tabla llamada Usuario, ¿qué sentencia SQL debemos ejecutar?
+OF-TAI_LI_2023_modeloUnico-III	4	III.3	III.3	Si fuese el motor de Base de Datos ORACLE, indique cuál de los siguientes es un lenguaje de procedimiento cuya sintaxis permite insertar sen
+OF-TAI_LI_2023_modeloUnico-III	5	III.4	III.4	Se ha heredado una librería compilada que realiza la conexión a un importante servicio de comprobación de Cl@ve PIN, ¿qué patrón de diseño p
+OF-TAI_LI_2023_modeloUnico-III	6	III.4	III.4	La última versión del estándar de UML es:
+OF-TAI_LI_2023_modeloUnico-III	7	III.4	III.4	En UML un diagrama de componentes:
+OF-TAI_LI_2023_modeloUnico-III	8	III.None	III.5	¿Qué framework se puede usar para aplicaciones de escritorio nativas .NET?
+OF-TAI_LI_2023_modeloUnico-III	9	III.8	III.8	¿Cuál es la normativa que define los requisitos de accesibilidad de los sitios web y aplicaciones móviles de los organismos del sector públi
+OF-TAI_LI_2023_modeloUnico-III	10	III.3	III.5	En nuestra aplicación Java, ¿qué paquetes usaríamos para establecer la conexión a la base de datos de NOTIFICACION?
+OF-TAI_LI_2023_modeloUnico-III	11	III.5	III.5	Se quiere desarrollar un microservicio para que el personal funcionario pueda consultar el estado de una notificación enviada. ¿Qué especifi
+OF-TAI_LI_2023_modeloUnico-III	12	III.8	III.9	En el equipo de desarrollo se ha decidido usar Selenium WebDriver para:
+OF-TAI_LI_2023_modeloUnico-III	13	III.None	III.9	¿Cuál es una herramienta de análisis de seguridad y calidad de código?
+OF-TAI_LI_2023_modeloUnico-III	14	III.None	III.7	¿Qué tecnología de las siguientes es adecuada para implementar la recepción de notificaciones nativas en los teléfonos inteligentes del repr
+OF-TAI_LI_2023_modeloUnico-III	15	III.7	III.7	¿Cuál de los siguientes lenguajes de estilos emplearía si le piden modificar el color de un botón en el frontal web?
+OF-TAI_LI_2023_modeloUnico-III	16	III.8	III.8	¿Cómo se conoce el conjunto de pautas, componentes y herramientas que respaldan las mejores prácticas de diseño de la interfaz de usuario, p
+OF-TAI_LI_2023_modeloUnico-III	17	III.8	III.8	¿A qué corresponde el ataque conocido por el acrónimo CSRF, que permite al atacante forzar al usuario a ejecutar acciones no deseadas en la 
+OF-TAI_LI_2023_modeloUnico-III	18	III.9	III.9	Señale el software que permite automatizar la construcción y despliegue de un proyecto utilizando el concepto de pipelines:
+OF-TAI_LI_2023_modeloUnico-III	19	III.None	III.7	¿Qué característica o atributo de seguridad de las cookies, permite que el navegador solo envíe la cookie al servidor si ésta se originó en 
+OF-TAI_LI_2023_modeloUnico-III	20	III.7	III.7	En PHP, señale qué variable de entorno se puede usar para almacenar datos del inicio de sesión de un usuario:
+OF-TAI_LI_2023_modeloUnico-III	21	III.7	III.7	¿Qué conjunto de herramientas de presentación y comportamiento ofrece componentes para trabajar en la parte dinámica del frontal web HTML?
+OF-TAI_LI_2023_modeloUnico-III	22	III.7	III.7	¿Qué método estático usaría para convertir una cadena JSON en un valor u objeto javascript?:
+OF-TAI_LI_2023_modeloUnico-IV	0	IV.1	IV.1	En los PCs de los usuarios hay que purgar la memoria caché de la resolución DNS. ¿Cuál de los siguientes comandos habría que lanzar desde la
+OF-TAI_LI_2023_modeloUnico-IV	1	IV.1	IV.1	En todos los PCs de usuario existe un usuario local llamado Infocentro utilizado para labores de mantenimiento. ¿Qué comando utilizaríamos d
+OF-TAI_LI_2023_modeloUnico-IV	2	IV.2	IV.2	En el contexto de la administración del almacenamiento, ¿qué es el “Thin Provisioning”?
+OF-TAI_LI_2023_modeloUnico-IV	3	IV.7	IV.7	En uno de los servidores de la Subred de Aplicaciones del Modelo B se va a instalar un software de monitorización para Linux. Indique de ent
+OF-TAI_LI_2023_modeloUnico-IV	4	IV.7	IV.7	¿Qué máscara deberá tener la red 10.20.30.0 del modelo A para que haya cuatro subredes como en el Modelo B?
+OF-TAI_LI_2023_modeloUnico-IV	5	IV.7	IV.7	Necesitamos borrar la caché de las direcciones físicas (Mac Address) en uno de los servidores que ofrece la aplicación de Intranet de la Sub
+OF-TAI_LI_2023_modeloUnico-IV	6	IV.7	IV.7	Si tenemos en cuenta que la primera subred para PCs de Usuario del Modelo B es la 10.20.30.0/26, ¿cuáles son las direcciones de Red y Broadc
+OF-TAI_LI_2023_modeloUnico-IV	7	IV.8	IV.8	Para optimizar el acceso a Internet, se opta por instalar un servidor proxy-caché que soporte los protocolos HTTP, HTTP/2, HTTPS. ¿Cuál de l
+OF-TAI_LI_2023_modeloUnico-IV	8	IV.9	IV.9	Una vez implementado "teletrabajo" mediante VPN, se quiere dotar de mayor seguridad mediante el envío de un código por SMS al teléfono móvil
+OF-TAI_LI_2023_modeloUnico-IV	9	IV.3	IV.3	En la subred de DMZ del Modelo B se quiere implementar un servicio de correo seguro. Cuáles, de entre los siguientes, son los puertos seguro
+OF-TAI_LI_2023_modeloUnico-IV	10	IV.5	IV.5	Para la aplicacion AutoFirma 1.8.2 de las estaciones de trabajo de la organizacion, ¿qué algoritmo de huella para la firma se permite de los
+OF-TAI_LI_2023_modeloUnico-IV	11	IV.None	IV.6	En la organización se están planteando instalar puntos de acceso WiFi. ¿Cuál de estos estándares puede funcionar a 2,4 GHz, 5 GHz y 6 GHz?
+OF-TAI_LI_2023_modeloUnico-IV	12	IV.7	IV.7	Desde su equipo en la subred de PCs de Usuarios del Modelo B y como administrador de los equipos del resto de subredes, necesita conectarse 
+OF-TAI_LI_2023_modeloUnico-IV	13	IV.8	IV.1	Si hubiese instalado un IIS, ¿qué comando utilizaría para reiniciarlo?
+OF-TAI_LI_2023_modeloUnico-IV	14	IV.7	IV.7	En uno de los servidores de la Subred de Aplicaciones del Modelo B se necesita realizar una captura del tráfico que pasa por la interfaz de 
+OF-TAI_LI_2023_modeloUnico-IV	15	IV.7	IV.7	En el servidor de la Subred de Aplicaciones que sirve las páginas de la intranet en el dominio intranet.sgi.es y que utiliza Apache 2.4, qui
+OF-TAI_LI_2023_modeloUnico-IV	16	IV.4	IV.4	Se quiere crear una nueva vLAN en el organismo. ¿Qué opción de las vLAN hace que las tramas Ethernet incorporen la etiqueta "vLAN ID"?
+OF-TAI_LI_2023_modeloUnico-IV	17	IV.5	IV.5	Indique qué herramienta desarrollada por el CCN-CERT, es una plataforma de análisis avanzado de malware:
+OF-TAI_LI_2023_modeloUnico-IV	18	IV.8	IV.8	En el clúster de Firewalls del modelo B se quiere implementar un módulo de seguridad para filtrar y monitorear el tráfico HTTP desde Interne
+OF-TAI_LI_2023_modeloUnico-IV	19	IV.7	IV.7	En la Subred de PCs de Usuario del Modelo B, los PCs tienen el sistema operativo Windows 10. Necesitamos saber la tabla de enrutamiento de l
+OF-TAI_LI_2023_modeloUnico-IV	20	IV.7	IV.1	¿Qué comando muestra información del conjunto resultante de directivas (RSoP) para un usuario y equipo de destino en los equipos Windows 10 
+OF-TAI_LI_2023_modeloUnico-IV	21	IV.9	IV.9	Una vez implementado el acceso telemático a la oficina o "teletrabajo" mediante VPN, en relación con esta tecnología, indique en qué RFC est
+OF-TAI_LI_2023_modeloUnico-IV	22	IV.10	IV.10	Los dispositivos de interconexión de redes de nuestro sistema, son compatibles con POE++. Señale la afirmación correcta con respecto a este 
+OF-TAI_LI_2023_modeloUnico-IV	23	IV.None	IV.2	Si fuese el motor de Base de Datos ORACLE, indique cuál de los siguientes comandos utilizaria para crear una copia de seguridad de la base d
+OF-TAI_LI_2023_modeloUnico-IV	24	IV.7	IV.7	Se ha decidido que la última IP válida de host para la Subred de Aplicaciones del Modelo B sea considerada como Puerta de Enlace o Default G
+OF-TAI_LI_2019_modeloUnico-III	0	III.7	III.7	Se necesita presentar una estadística utilizando HTML5 mediante una tabla en la que una de sus columnas contendrá la descripción de cada Pro
+OF-TAI_LI_2019_modeloUnico-III	1	III.7	III.7	Le indican que debe presentar también una lista de opositores con las notas correspondientes a los dos primeros ejercicios. Las notas se rep
+OF-TAI_LI_2019_modeloUnico-III	2	III.None	III.7	En el formulario web de inscripción se le pide forzar a la introducción del nombre del opositor como campo obligatorio. Para desarrollar est
+OF-TAI_LI_2019_modeloUnico-III	3	III.7	III.7	En la página web a la que accederán los aspirantes, se quiere aplicar el color verde a todos los elementos que tengan etiqueta <a> que sean 
+OF-TAI_LI_2019_modeloUnico-III	4	III.7	III.7	Se han detectado varios errores en la exportación a XML de los diferentes listados de notas y le solicitan su ayuda. Sin tener en cuenta si 
+OF-TAI_LI_2019_modeloUnico-III	5	III.7	III.7	En su Subdirección van a usar JSON para realizar intercambio de datos, y le preguntan, de entre los siguientes, cuál sería un fichero JSON v
+OF-TAI_LI_2019_modeloUnico-III	6	III.7	III.7	Dentro de las tecnologías para el desarrollo web utilizadas en su unidad, se contempla utilizar javascript. ¿Qué valor devuelve la siguiente
+OF-TAI_LI_2019_modeloUnico-III	7	III.None	III.2	Utilizando el lenguaje Python, a continuación se muestra la variable opositor, en la que se almacena el nombre y las puntuaciones de tres ej
+OF-TAI_LI_2019_modeloUnico-III	8	III.None	III.2	Se está valorando la realización de otros desarrollos de Machine Learning para Python y le preguntan cuál de las siguientes podría ser una l
+OF-TAI_LI_2019_modeloUnico-III	9	III.None	III.2	Le piden opinión porque en uno de los módulos Java se detecta un bucle que concatena una cantidad muy elevada de cadenas de texto, penalizan
+OF-TAI_LI_2019_modeloUnico-III	10	III.None	III.4	¿Cómo debe definir el equipo de desarrollo en Java una clase llamada Ejercicio si quiere impedir que se pueda heredar de la misma?
+OF-TAI_LI_2019_modeloUnico-III	11	III.None	III.5	En C# debe crear un objeto de tipo SqlConnection y que se llame al método Dispose, para así liberar recursos al final del bloque de código q
+OF-TAI_LI_2019_modeloUnico-III	12	III.None	III.2	Para cumplir el cometido que le ha sido asignado va a tener que definir arrays. ¿Cuál es la forma correcta de definir un array de enteros en
+OF-TAI_LI_2019_modeloUnico-III	13	III.None	III.1	Su equipo está estudiando la información existente dispersa en distintas fuentes de datos con el fin de consolidarla. En una base de datos a
+OF-TAI_LI_2019_modeloUnico-III	14	III.3	III.3	En la base de datos, el campo "IdFormaAcceso" de la tabla "Proceso" es de tipo char(1) y puede tomar los valores "L" (Ingreso Libre) y "P" (
+OF-TAI_LI_2019_modeloUnico-III	15	III.3	III.3	También le consultan sobre la sentencia SQL a utilizar para obtener el listado del identificador de los opositores (IdOpositor) que tienen m
+OF-TAI_LI_2019_modeloUnico-III	16	III.3	III.3	¿Con qué instrucción ANSI SQL incrementaría un diez por ciento el valor de la columna Duracion para todos los registros de la tabla Ejercici
+OF-TAI_LI_2019_modeloUnico-III	17	III.3	III.3	Si el campo DNI de la tabla Opositor es de tipo char(9), ¿cuál es la instrucción SQL para obtener el listado de todos los registros de la ta
+OF-TAI_LI_2019_modeloUnico-III	18	III.3	III.9	Como repositorio de código en su unidad se utiliza Git, y le preguntan, ¿qué comando, de entre los siguientes, muestra una lista de los comm
+OF-TAI_LI_2019_modeloUnico-III	19	III.7	III.7	Dentro del código de la página web a la que acceden los opositores, se encuentra el siguiente código HTML: <html><body><h1 id="titulo">Prime
+OF-TAI_LI_2019_modeloUnico-III	20	III.7	III.7	El equipo de proyecto está estudiando varios framework para valorar su utilización. ¿Cuál es el propósito principal del framework de javascr
+OF-TAI_LI_2019_modeloUnico-III	21	III.None	III.2	Entre los lenguajes contemplados para el nuevo sistema de información se encuentra Python. De entre los siguientes, ¿cuál es un framework pa
+OF-TAI_LI_2019_modeloUnico-III	22	III.7	III.7	Se ha realizado un vídeo explicativo para los opositores y se ha publicado en una página web. ¿Qué mostrará el siguiente fragmento de código
+OF-TAI_LI_2019_modeloUnico-III	23	III.3	III.3	Para intentar obtener información de la base de datos de aspirantes, un usuario malintencionado introduce la siguiente cadena en el campo "N
+OF-TAI_LI_2019_modeloUnico-IV	0	IV.7	IV.7	El equipo de comunicaciones le asigna la red 10.0.4.0 con la máscara 255.255.255.128 para el direccionamiento de la DCM. ¿Cuantos bits tiene
+OF-TAI_LI_2019_modeloUnico-IV	1	IV.None	IV.7	También le preguntan a qué Clase pertenece la red asignada (10.0.4.0).
+OF-TAI_LI_2019_modeloUnico-IV	2	IV.None	IV.7	Para la CHT los compañeros de redes le asignan el direccionamiento 10.0.0.0/21. ¿Cuál es el número máximo de hosts disponible?
+OF-TAI_LI_2019_modeloUnico-IV	3	IV.None	IV.7	Dado el direccionamiento anterior (10.0.0.0/21) su responsable le pregunta cuál es el rango de hosts, para poder calcular si el direccionami
+OF-TAI_LI_2019_modeloUnico-IV	4	IV.None	IV.1	La DCM no es capaz de especificarle la versión de RHEL que tienen sus máquinas, por lo que debe decirles el comando a ejecutar. ¿Cuál de los
+OF-TAI_LI_2019_modeloUnico-IV	5	IV.7	IV.7	Para poder tener conectividad, la CHT necesita poner una ruta persistente en una de sus máquinas Solaris a la red 10.0.5.0/24 con una máscar
+OF-TAI_LI_2019_modeloUnico-IV	6	IV.None	IV.1	Se está realizando una auditoría de seguridad en uno de los servidores Linux y le preguntan dónde se están guardando las contraseñas encript
+OF-TAI_LI_2019_modeloUnico-IV	7	IV.None	IV.2	Una pieza crucial en cualquier sistema informático son las BBDD. Le han informado que tanto la DCM como la CHT utilizan Oracle, pero no le h
+OF-TAI_LI_2019_modeloUnico-IV	8	IV.2	IV.1	Se le solicita crear un backup del directorio /home/opositor/temas/ comprimido con gzip en RHEL. Indique el comando correcto para realizarlo
+OF-TAI_LI_2019_modeloUnico-IV	9	IV.None	IV.1	Le preguntan sobre las cuentas de usuario que pertenecen al grupo Administradores locales de una máquina, ¿qué comando de Windows debería ut
+OF-TAI_LI_2019_modeloUnico-IV	10	IV.None	IV.1	También se le consulta sobre la configuración actual de las políticas de cuentas y contraseñas de una máquina local. ¿Qué comando de Windows
+OF-TAI_LI_2019_modeloUnico-IV	11	IV.2	IV.2	Se están realizando en su unidad informes de las capacidades de los discos y requieren de su ayuda. Si se dispone de 5 discos duros de 6 TB,
+OF-TAI_LI_2019_modeloUnico-IV	12	IV.3	IV.3	En sus instalaciones no disponen de un Windows Server 2008, pero como tienen instalado Docker han decidido crear uno y arrancarlo a partir d
+OF-TAI_LI_2019_modeloUnico-IV	13	IV.3	IV.3	No está seguro de que el contenedor se haya arrancado correctamente. ¿Qué comando utilizaría para listar todos los contenedores, estén o no 
+OF-TAI_LI_2019_modeloUnico-IV	14	IV.None	IV.2	Están estudiando el traslado de algunos equipos de la CHT a su CPD y le informan de que tienen una sonda de alrededor de 70 watios que utili
+OF-TAI_LI_2019_modeloUnico-IV	15	IV.10	IV.10	La DCM le informa que tienen un acuerdo con la Dirección General de Tráfico y alojan en sus instalaciones un medidor de tráfico que requiere
+OF-TAI_LI_2019_modeloUnico-IV	16	IV.9	IV.9	Durante el proceso de creación de reglas, se da cuenta de un grave problema de seguridad. Algunos de los equipos Windows no tienen habilitad
+OF-TAI_LI_2019_modeloUnico-IV	17	IV.9	IV.5	Debido al creciente número de ataques, se decide implantar en su CPD un IPS que analice el comportamiento de la red y que examine el tráfico
+OF-TAI_LI_2019_modeloUnico-IV	18	IV.3	IV.3	Un aspecto importante es el protocolo de correo que se va a utilizar para las comunicaciones vía email. En la DCM están preocupados y no les
+OF-TAI_LI_2019_modeloUnico-IV	19	IV.4	IV.8	Para evitar problemas de resolución de nombres en estos equipos Windows donde se está configurando el cliente de correo, han decidido limpia
+OF-TAI_LI_2019_modeloUnico-IV	20	IV.9	IV.7	Con el objetivo de recabar información sobre los equipos Windows, disponen de un software de inventariado que necesita acceso por el puerto 
+OF-TAI_LI_2019_modeloUnico-IV	21	IV.None	IV.9	Desde la unidad responsable de la red, le indican que por motivos de seguridad van a realizar la conexión por el puerto 422. ¿Qué comando de
+OF-TAI_LI_2019_modeloUnico-IV	22	IV.None	IV.5	Durante el proceso de traslado, uno de los equipos Windows más importantes de la DCM da problemas de corrupción de datos y han decidido rest
+OF-TAI_LI_2019_modeloUnico-IV	23	IV.2	IV.2	Desde su unidad también se está valorando el uso de RAID 10, ¿cuántos discos duros son necesarios para crearlo?
+OF-TAI_LI_2019_modeloUnico-IV	24	IV.9	IV.9	Muchas de las comunicaciones se van a realizar mediante conexiones ssh y tiene que solicitar las reglas de firewall al equipo de comunicacio
+BANK	P043	II.1	II.1	En la arquitectura Von Neumann, datos e instrucciones:
+BANK	P044	II.1	II.1	¿Qué memoria es volátil?
+BANK	P045	II.1	II.2	NVMe es:
+BANK	P046	II.1	II.2	Un monitor de 3840×2160 píxeles tiene resolución:
+BANK	P047	II.1	II.1	El valor hexadecimal FF equivale en decimal a:
+BANK	P048	II.2	II.3	Una pila (stack) sigue la política:
+BANK	P049	II.2	II.3	La complejidad de la búsqueda binaria sobre un vector ordenado de n elementos es:
+BANK	P050	II.2	II.3	¿Qué algoritmo de ordenación tiene complejidad O(n log n) en el caso peor?
+BANK	P051	II.2	II.3	En una organización de ficheros indexada:
+BANK	P052	II.2	II.3	Un árbol binario de búsqueda equilibrado garantiza operaciones de búsqueda en:
+BANK	P053	II.3	II.4	En Linux, el permiso 754 equivale a:
+BANK	P054	II.3	II.4	El planificador que asigna un tiempo fijo de CPU a cada proceso de forma rotatoria es:
+BANK	P055	II.3	II.4	¿Qué comando de Linux muestra los procesos en ejecución de forma interactiva?
+BANK	P056	II.3	II.4	El sistema de archivos nativo de las versiones modernas de Windows es:
+BANK	P057	II.3	II.4	Android se basa en un núcleo:
+BANK	P058	II.4	II.6	OLTP se caracteriza por:
+BANK	P059	II.4	II.6	Un cubo OLAP permite principalmente:
+BANK	P060	II.4	II.6	En un modelo en estrella de un data warehouse, la tabla central es la de:
+BANK	P061	II.4	II.6	El aprendizaje supervisado se caracteriza por:
+BANK	P062	II.4	II.6	La técnica que combina un LLM con la recuperación de documentos propios para responder se denomina:
+BANK	P063	II.4	II.6	Un cuadro de mando integral (balanced scorecard) sirve para:

@@ -26,7 +26,8 @@
       ],
       "c": 0,
       "e": "Pregunta oficial #2 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «Clase A.».",
-      "b": "IV"
+      "b": "IV",
+      "t": 7
     },
     {
       "q": "Para la CHT los compañeros de redes le asignan el direccionamiento 10.0.0.0/21. ¿Cuál es el número máximo de hosts disponible?",
@@ -38,7 +39,8 @@
       ],
       "c": 1,
       "e": "Pregunta oficial #3 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «2046».",
-      "b": "IV"
+      "b": "IV",
+      "t": 7
     },
     {
       "q": "Dado el direccionamiento anterior (10.0.0.0/21) su responsable le pregunta cuál es el rango de hosts, para poder calcular si el direccionamiento es el adecuado.",
@@ -50,7 +52,8 @@
       ],
       "c": 3,
       "e": "Pregunta oficial #4 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «10.0.0.1 - 10.0.7.254».",
-      "b": "IV"
+      "b": "IV",
+      "t": 7
     },
     {
       "q": "La DCM no es capaz de especificarle la versión de RHEL que tienen sus máquinas, por lo que debe decirles el comando a ejecutar. ¿Cuál de los siguientes sería?",
@@ -62,7 +65,8 @@
       ],
       "c": 2,
       "e": "Pregunta oficial #5 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «cat /etc/redhat-release».",
-      "b": "IV"
+      "b": "IV",
+      "t": 1
     },
     {
       "q": "Para poder tener conectividad, la CHT necesita poner una ruta persistente en una de sus máquinas Solaris a la red 10.0.5.0/24 con una máscara de red 255.255.255.0 y usando como puerta de enlace la dirección IP 10.0.5.150 ¿Cuál sería el comando correcto?",
@@ -87,7 +91,8 @@
       ],
       "c": 2,
       "e": "Pregunta oficial #7 (TAI LI 2019 · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.",
-      "b": "IV"
+      "b": "IV",
+      "t": 1
     },
     {
       "q": "Una pieza crucial en cualquier sistema informático son las BBDD. Le han informado que tanto la DCM como la CHT utilizan Oracle, pero no le han dicho la versión. ¿Qué consulta podría hacer en la base de datos para conocer esta información?",
@@ -99,7 +104,8 @@
       ],
       "c": 0,
       "e": "Pregunta oficial #8 (TAI LI 2019 · Supuesto II). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
-      "b": "IV"
+      "b": "IV",
+      "t": 2
     },
     {
       "q": "Se le solicita crear un backup del directorio /home/opositor/temas/ comprimido con gzip en RHEL. Indique el comando correcto para realizarlo.",
@@ -112,7 +118,7 @@
       "c": 0,
       "e": "Pregunta oficial #9 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial verificada «tar -czf TEMAS.tar.gz /home/opositor/temas/» (repasar Tema IV.2 en el Manual).",
       "b": "IV",
-      "t": 2
+      "t": 1
     },
     {
       "q": "Le preguntan sobre las cuentas de usuario que pertenecen al grupo Administradores locales de una máquina, ¿qué comando de Windows debería utilizar?",
@@ -124,7 +130,8 @@
       ],
       "c": 3,
       "e": "Pregunta oficial #10 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «net localgroup administradores 2019 – TAI - LI Página 12 de 14».",
-      "b": "IV"
+      "b": "IV",
+      "t": 1
     },
     {
       "q": "También se le consulta sobre la configuración actual de las políticas de cuentas y contraseñas de una máquina local. ¿Qué comando de Windows muestra esa información?",
@@ -136,7 +143,8 @@
       ],
       "c": 3,
       "e": "Pregunta oficial #11 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «net accounts».",
-      "b": "IV"
+      "b": "IV",
+      "t": 1
     },
     {
       "q": "Se están realizando en su unidad informes de las capacidades de los discos y requieren de su ayuda. Si se dispone de 5 discos duros de 6 TB, y se decide configurarlos en RAID 6, ¿qué capacidad neta de almacenamiento se obtendrá?",
@@ -187,7 +195,8 @@
       ],
       "c": 2,
       "e": "Pregunta oficial #15 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «Si, mediante PoE IEEE 802.3bt».",
-      "b": "IV"
+      "b": "IV",
+      "t": 2
     },
     {
       "q": "La DCM le informa que tienen un acuerdo con la Dirección General de Tráfico y alojan en sus instalaciones un medidor de tráfico que requiere una conexión Ethernet de unos 30 Gbps. Según el estándar ANSI/TIA-568, ¿qué categoría de cableado sería necesitaría?",
@@ -226,7 +235,7 @@
       "c": 2,
       "e": "Pregunta oficial #18 (TAI LI 2019 · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.",
       "b": "IV",
-      "t": 9
+      "t": 5
     },
     {
       "q": "Un aspecto importante es el protocolo de correo que se va a utilizar para las comunicaciones vía email. En la DCM están preocupados y no les parece seguro usar SMTP por lo que usted rápidamente sugiere usar SMTPS. ¿Qué puerto por defecto tendrá que solicitar a los compañero de seguridad para este protocolo SMTPS?",
@@ -252,7 +261,7 @@
       "c": 1,
       "e": "Pregunta oficial #20 (TAI LI 2019 · Supuesto II). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.",
       "b": "IV",
-      "t": 4
+      "t": 8
     },
     {
       "q": "Con el objetivo de recabar información sobre los equipos Windows, disponen de un software de inventariado que necesita acceso por el puerto 4433 (TCP) en los equipos destino. ¿Qué comando utilizaría en estos últimos para añadir la regla al firewall?",
@@ -265,7 +274,7 @@
       "c": 2,
       "e": "Pregunta de reserva #1 (TAI LI 2019 · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
       "b": "IV",
-      "t": 9,
+      "t": 7,
       "reserva": true
     },
     {
@@ -279,7 +288,8 @@
       "c": 1,
       "e": "Pregunta de reserva #2 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «nc -v 10.0.4.22 422».",
       "b": "IV",
-      "reserva": true
+      "reserva": true,
+      "t": 9
     },
     {
       "q": "Durante el proceso de traslado, uno de los equipos Windows más importantes de la DCM da problemas de corrupción de datos y han decidido restaurar la copia de seguridad. Le indican que el dispositivo está cifrado. ¿Qué necesita que le proporcionen para poder restaurar la copia?",
@@ -292,7 +302,8 @@
       "c": 1,
       "e": "Pregunta de reserva #3 (TAI LI 2019 · Supuesto II). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.",
       "b": "IV",
-      "reserva": true
+      "reserva": true,
+      "t": 5
     },
     {
       "q": "Desde su unidad también se está valorando el uso de RAID 10, ¿cuántos discos duros son necesarios para crearlo?",

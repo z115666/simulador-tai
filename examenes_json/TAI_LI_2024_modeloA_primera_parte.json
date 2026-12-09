@@ -26,7 +26,7 @@
       "c": 2,
       "e": "Pregunta oficial #2 (TAI LI 2024 modelo A). Clave: CE art. 54 y LO 3/1981: alto comisionado de las Cortes elegido por 5 años (3/5 Congreso y 3/5 Senado).",
       "b": "I",
-      "t": 2
+      "t": 1
     },
     {
       "q": "Señale la respuesta INCORRECTA de acuerdo con el Título II, artículo 62 de la Constitución Española de 1978. Corresponde al Rey:",
@@ -39,7 +39,7 @@
       "c": 0,
       "e": "Pregunta oficial #3 (TAI LI 2024 modelo A). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.",
       "b": "I",
-      "t": 2
+      "t": 1
     },
     {
       "q": "¿Quién puede ser elegido Defensor del Pueblo, según la Ley Orgánica 3/1981, de 6 de abril?",
@@ -143,7 +143,7 @@
       "c": 3,
       "e": "Pregunta oficial #11 (TAI LI 2024 modelo A). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.",
       "b": "I",
-      "t": 6
+      "t": 9
     },
     {
       "q": "Señale la respuesta correcta sobre la solicitud de acceso a la información pública que recoge el artículo 17 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno:",
@@ -167,7 +167,9 @@
         "No podrá ser superior a seis años."
       ],
       "c": 2,
-      "e": "Pregunta oficial #13 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «No podrá ser superior a cinco años.»."
+      "e": "Pregunta oficial #13 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «No podrá ser superior a cinco años.».",
+      "b": "I",
+      "t": 6
     },
     {
       "q": "La Ley 56/2007, de 28 de diciembre, de Medidas de Impulso de la Sociedad de la Información, ¿qué establece sobre la factura electrónica en el artículo 1?",
@@ -178,7 +180,9 @@
         "La factura electrónica solo se utilizará en contratación, estando excluida de la justificación de ayudas y subvenciones."
       ],
       "c": 1,
-      "e": "Pregunta oficial #14 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas»."
+      "e": "Pregunta oficial #14 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas».",
+      "b": "I",
+      "t": 6
     },
     {
       "q": "¿Qué principio relativo al tratamiento de datos personales definido en el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos) se refiere a que los datos serán adecuados, pertinentes y limitados a lo necesario en relación con los fines para los que son tratados?",
@@ -230,7 +234,7 @@
       "c": 3,
       "e": "Pregunta oficial #18 (TAI LI 2024 modelo A). ⚠ Revisar vigencia: eIDAS (910/2014) fue modificado por el Reglamento (UE) 2024/1183 (eIDAS 2.0). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.",
       "b": "I",
-      "t": 6,
+      "t": 9,
       "leg_aviso": "Revisar vigencia: eIDAS (910/2014) fue modificado por el Reglamento (UE) 2024/1183 (eIDAS 2.0)."
     },
     {
@@ -243,8 +247,8 @@
       ],
       "c": 1,
       "e": "Pregunta oficial #19 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Una clasificación para las computadoras con arquitectura paralela atendiendo al flujo de datos e instrucciones» (repasar Tema III.4 en el Manual).",
-      "b": "III",
-      "t": 4
+      "b": "II",
+      "t": 1
     },
     {
       "q": "Indique, de las siguientes palabras, cuál indica además un número hexadecimal válido:",
@@ -268,7 +272,9 @@
         "M.2"
       ],
       "c": 3,
-      "e": "Pregunta oficial #21 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «M.2»."
+      "e": "Pregunta oficial #21 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «M.2».",
+      "b": "II",
+      "t": 2
     },
     {
       "q": "Con respecto a los árboles 2-3-4, señale la respuesta correcta:",
@@ -281,7 +287,7 @@
       "c": 2,
       "e": "Pregunta oficial #23 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Los nodos pueden tener 2, 3 o 4 hijos (2-nodo, 3-nodo o 4-nodo).» (repasar Tema II.1 en el Manual).",
       "b": "II",
-      "t": 1
+      "t": 3
     },
     {
       "q": "Señale la respuesta correcta referente al tipo abstracto de datos (TAD) Cola:",
@@ -294,7 +300,7 @@
       "c": 3,
       "e": "Pregunta oficial #24 (TAI LI 2024 modelo A). Clave: Estructuras/algoritmos: pila LIFO, cola FIFO, búsqueda binaria y AVL O(log n), Mergesort O(n log n) siempre, Quicksort O(n²) peor caso.",
       "b": "II",
-      "t": 2
+      "t": 3
     },
     {
       "q": "Señale la respuesta INCORRECTA acerca de los tipos abstractos de datos (TAD):",
@@ -306,8 +312,8 @@
       ],
       "c": 3,
       "e": "Pregunta oficial #25 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «En JAVA, una estructura de datos (interface) debe implementar todas las operaciones definidas en su TAD (class» (repasar Tema III.2 en el Manual).",
-      "b": "III",
-      "t": 2
+      "b": "II",
+      "t": 3
     },
     {
       "q": "¿Cuál es la función del kernel en un sistema operativo Unix/Linux?",
@@ -320,7 +326,7 @@
       "c": 1,
       "e": "Pregunta oficial #26 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Controlar los procesos, la memoria y la administración de dispositivos.» (repasar Tema II.3 en el Manual).",
       "b": "II",
-      "t": 3
+      "t": 4
     },
     {
       "q": "Señale la respuesta INCORRECTA. Android NDK:",
@@ -333,7 +339,7 @@
       "c": 3,
       "e": "Pregunta oficial #27 (TAI LI 2024 modelo A). Clave: SO: Round Robin usa quantum; deadlock exige 4 condiciones de Coffman; Linux permisos r=4, w=2, x=1; Android usa kernel Linux.",
       "b": "II",
-      "t": 3
+      "t": 4
     },
     {
       "q": "¿Cuál es la característica diferenciadora de las claves foráneas en una base de datos relacional?",
@@ -345,8 +351,8 @@
       ],
       "c": 1,
       "e": "Pregunta oficial #28 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Un atributo que referencia la clave primaria de otra tabla.» (repasar Tema III.1 en el Manual).",
-      "b": "III",
-      "t": 1
+      "b": "II",
+      "t": 5
     },
     {
       "q": "¿Cuál de los siguientes es un Sistema de Gestión de Bases de Datos Orientadas a Objetos (SGDBOO)?",
@@ -357,7 +363,9 @@
         "Rembrandt."
       ],
       "c": 2,
-      "e": "Pregunta oficial #29 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Matisse.»."
+      "e": "Pregunta oficial #29 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Matisse.».",
+      "b": "II",
+      "t": 5
     },
     {
       "q": "¿Qué es el lenguaje OQL en el contexto de las bases de datos orientadas a objetos?",
@@ -368,7 +376,9 @@
         "Un lenguaje de manipulación de datos."
       ],
       "c": 2,
-      "e": "Pregunta oficial #30 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Un lenguaje de consulta de datos.»."
+      "e": "Pregunta oficial #30 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Un lenguaje de consulta de datos.».",
+      "b": "II",
+      "t": 5
     },
     {
       "q": "De acuerdo con Métrica v3, en el Modelo Entidad/Relación Extendido, ¿cuál es el término que representa la participación en la relación de cada una de las entidades afectadas?",
@@ -381,7 +391,7 @@
       "c": 1,
       "e": "Pregunta oficial #31 (TAI LI 2024 modelo A). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
-      "t": 6
+      "t": 1
     },
     {
       "q": "Señale la respuesta correcta sobre la normalización de bases de datos en Métrica v3:",
@@ -393,8 +403,8 @@
       ],
       "c": 2,
       "e": "Pregunta oficial #32 (TAI LI 2024 modelo A). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).",
-      "b": "I",
-      "t": 5
+      "b": "III",
+      "t": 1
     },
     {
       "q": "Señale, de entre las siguientes opciones, el mecanismo en el Modelo Entidad/Relación Extendido que recoge Métrica v3 consistente en relacionar dos tipos de entidades que normalmente son de dominios independientes, pero coyunturalmente se asocian:",
@@ -407,7 +417,7 @@
       "c": 0,
       "e": "Pregunta oficial #33 (TAI LI 2024 modelo A). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
-      "t": 6
+      "t": 1
     },
     {
       "q": "Para las variables a=1, b=2, c=3, d=1 ¿cuál es la operación lógica que da un resultado true?",
@@ -418,7 +428,9 @@
         "Not (a>=d) and not (c>=b)"
       ],
       "c": 2,
-      "e": "Pregunta oficial #34 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Not (a==c) and (c>b)»."
+      "e": "Pregunta oficial #34 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Not (a==c) and (c>b)».",
+      "b": "III",
+      "t": 2
     },
     {
       "q": "Señale la respuesta correcta en relación con las funciones y los procedimientos:",
@@ -494,7 +506,9 @@
         "Se representa mediante una línea discontinua que une la superclase y subclase con un rectángulo al lado de la superclase."
       ],
       "c": 0,
-      "e": "Pregunta oficial #40 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Implica que la subclase hereda las propiedades, el comportamiento y las relaciones de la superclase, a la vez »."
+      "e": "Pregunta oficial #40 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Implica que la subclase hereda las propiedades, el comportamiento y las relaciones de la superclase, a la vez ».",
+      "b": "III",
+      "t": 4
     },
     {
       "q": "Señale la respuesta INCORRECTA respecto al Lenguaje de Modelado Unificado (UML):",
@@ -507,7 +521,7 @@
       "c": 3,
       "e": "Pregunta oficial #41 (TAI LI 2024 modelo A). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).",
       "b": "III",
-      "t": 2
+      "t": 4
     },
     {
       "q": "Señale la respuesta INCORRECTA. El patrón de diseño “Composite”:",
@@ -532,8 +546,8 @@
       ],
       "c": 0,
       "e": "Pregunta oficial #43 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «.NET MAUI es un marco multiplataforma para crear aplicaciones móviles y de escritorio nativas con C# y XAML.» (repasar Tema II.3 en el Manual).",
-      "b": "II",
-      "t": 3
+      "b": "III",
+      "t": 5
     },
     {
       "q": "En el ámbito de ASP.NET Core, señale la respuesta correcta respecto a Razor:",
@@ -546,7 +560,7 @@
       "c": 0,
       "e": "Pregunta oficial #44 (TAI LI 2024 modelo A). Clave: Plataformas: Jakarta EE (JVM, JPA, JAX-RS, WAR/EAR) y .NET (CLR, C#, ASP.NET Core, Entity Framework).",
       "b": "III",
-      "t": 2
+      "t": 5
     },
     {
       "q": "La persistencia en Jakarta EE se gestiona principalmente a través de la especificación Jakarta Persistence API (JPA). Indique la respuesta correcta:",
@@ -559,7 +573,7 @@
       "c": 2,
       "e": "Pregunta oficial #45 (TAI LI 2024 modelo A). Clave: Plataformas: Jakarta EE (JVM, JPA, JAX-RS, WAR/EAR) y .NET (CLR, C#, ASP.NET Core, Entity Framework).",
       "b": "III",
-      "t": 3
+      "t": 5
     },
     {
       "q": "¿Cuál es una característica de los sistemas distribuidos?",
@@ -571,8 +585,8 @@
       ],
       "c": 2,
       "e": "Pregunta oficial #46 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Escalabilidad: la capacidad computacional y de procesamiento puede escalarse hacia arriba según sea necesario » (repasar Tema I.4 en el Manual).",
-      "b": "I",
-      "t": 4
+      "b": "III",
+      "t": 6
     },
     {
       "q": "Señale la opción correcta sobre la arquitectura de servicios web REST:",
@@ -611,7 +625,7 @@
       "c": 1,
       "e": "Pregunta oficial #49 (TAI LI 2024 modelo A). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
-      "t": 2
+      "t": 7
     },
     {
       "q": "Con respecto a las solicitudes de información accesible y quejas, el Real Decreto 1112/2018, de 7 de septiembre, sobre accesibilidad de los sitios web y aplicaciones para dispositivos móviles del sector público establece que:",
@@ -663,7 +677,7 @@
       "c": 1,
       "e": "Pregunta oficial #54 (TAI LI 2024 modelo A). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
-      "t": 6
+      "t": 9
     },
     {
       "q": "¿Cuál de los siguientes conceptos permite que un proceso ejecute múltiples tareas de manera simultánea o concurrente en un sistema operativo?",
@@ -676,7 +690,7 @@
       "c": 3,
       "e": "Pregunta oficial #55 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Hilos.» (repasar Tema II.3 en el Manual).",
       "b": "II",
-      "t": 3
+      "t": 4
     },
     {
       "q": "El comando sfc /scannow:",
@@ -687,7 +701,9 @@
         "Analizar uno o varios servidores con una directiva generada por SCW. 2024 - TAI-L – MODELO A Página 5 de 14"
       ],
       "c": 0,
-      "e": "Pregunta oficial #56 (TAI LI 2024 modelo A). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe."
+      "e": "Pregunta oficial #56 (TAI LI 2024 modelo A). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.",
+      "b": "IV",
+      "t": 1
     },
     {
       "q": "¿Cuánta carga útil puede almacenar un jumboframe?",
@@ -698,7 +714,9 @@
         "10.000 bytes."
       ],
       "c": 2,
-      "e": "Pregunta oficial #57 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «9.000 bytes.»."
+      "e": "Pregunta oficial #57 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «9.000 bytes.».",
+      "b": "IV",
+      "t": 10
     },
     {
       "q": "¿Qué protocolo hay que utilizar para obtener una dirección física a partir de una dirección lógica?",
@@ -761,7 +779,9 @@
         "Los backups son una representación instantánea del estado de un sistema en un momento específico."
       ],
       "c": 2,
-      "e": "Pregunta oficial #62 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Los backups pueden almacenarse en localizaciones y medios distintos.»."
+      "e": "Pregunta oficial #62 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Los backups pueden almacenarse en localizaciones y medios distintos.».",
+      "b": "IV",
+      "t": 2
     },
     {
       "q": "¿Cuál es una ventaja del uso del protocolo IMAP en lugar de POP3?",
@@ -825,8 +845,8 @@
       ],
       "c": 2,
       "e": "Pregunta oficial #67 (TAI LI 2024 modelo A). Clave: ENS (RD 311/2022): 5 dimensiones (C, I, T, A, D), 3 categorías (BÁSICA, MEDIA, ALTA), auditoría cada 2 años, incidentes al CCN-CERT.",
-      "b": "I",
-      "t": 8
+      "b": "IV",
+      "t": 5
     },
     {
       "q": "Indique la respuesta correcta sobre el formato de firma digital CAdES:",
@@ -838,8 +858,8 @@
       ],
       "c": 0,
       "e": "Pregunta oficial #68 (TAI LI 2024 modelo A). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.",
-      "b": "I",
-      "t": 6
+      "b": "IV",
+      "t": 5
     },
     {
       "q": "Indique la respuesta correcta sobre tipos de ataque a un sistema de información:",
@@ -850,7 +870,9 @@
         "El barrido (“escaneo”) de puertos es un ataque que trata de obtener información básica acerca de qué servicios se ofrecen en un determinado sistema, así como otros detalles técnicos del mismo."
       ],
       "c": 3,
-      "e": "Pregunta oficial #69 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «El barrido (“escaneo”) de puertos es un ataque que trata de obtener información básica acerca de qué servicios»."
+      "e": "Pregunta oficial #69 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «El barrido (“escaneo”) de puertos es un ataque que trata de obtener información básica acerca de qué servicios».",
+      "b": "IV",
+      "t": 5
     },
     {
       "q": "Señale cuál de las siguientes tecnologías NO es una tecnología LPWAN:",
@@ -928,7 +950,7 @@
       "c": 0,
       "e": "Pregunta oficial #76 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Es un organismo creador de estándares en Internet.» (repasar Tema IV.4 en el Manual).",
       "b": "IV",
-      "t": 4
+      "t": 8
     },
     {
       "q": "Sobre tipos de transferencia de archivos en el servicio FTP (File Transfer Protocol), es CORRECTO decir que:",
@@ -952,7 +974,9 @@
         "Whaling."
       ],
       "c": 2,
-      "e": "Pregunta oficial #78 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Vishing.»."
+      "e": "Pregunta oficial #78 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Vishing.».",
+      "b": "IV",
+      "t": 5
     },
     {
       "q": "La creación de un señuelo atractivo para potenciales atacantes con el objetivo de aprender sus ataques y poder prevenirlos o defenderlos en el futuro se hace mediante un:",
@@ -965,7 +989,7 @@
       "c": 3,
       "e": "Pregunta oficial #79 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Honeypot.» (repasar Tema IV.4 en el Manual).",
       "b": "IV",
-      "t": 4
+      "t": 5
     },
     {
       "q": "La herramienta del CCN que proporciona visibilidad y control sobre la red es:",
@@ -976,7 +1000,9 @@
         "OLVIDO."
       ],
       "c": 1,
-      "e": "Pregunta oficial #80 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «EMMA.»."
+      "e": "Pregunta oficial #80 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «EMMA.».",
+      "b": "IV",
+      "t": 5
     },
     {
       "q": "Señale cuál es una resolución válida para una pantalla:",
@@ -988,7 +1014,9 @@
       ],
       "c": 2,
       "e": "Pregunta de reserva #1 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «WQHD - 2560 x 1440 píxeles.».",
-      "reserva": true
+      "reserva": true,
+      "b": "II",
+      "t": 2
     },
     {
       "q": "¿Cuál es un tipo de panel de una pantalla LCD?",
@@ -1015,7 +1043,7 @@
       "c": 0,
       "e": "Pregunta de reserva #3 (TAI LI 2024 modelo A). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.",
       "b": "IV",
-      "t": 4,
+      "t": 10,
       "reserva": true
     },
     {

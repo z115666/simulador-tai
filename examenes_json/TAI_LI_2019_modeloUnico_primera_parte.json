@@ -26,7 +26,7 @@
       "c": 0,
       "e": "Pregunta oficial #2 (TAI LI 2019). Clave: respuesta oficial verificada «Al Rey.» (repasar Tema I.3 en el Manual).",
       "b": "I",
-      "t": 3
+      "t": 1
     },
     {
       "q": "Según el artículo 159 de la Constitución Española, el Tribunal Constitucional se compone de:",
@@ -247,7 +247,7 @@
       "c": 1,
       "e": "Pregunta oficial #19 (TAI LI 2019). Clave: ENS (RD 311/2022): 5 dimensiones (C, I, T, A, D), 3 categorías (BÁSICA, MEDIA, ALTA), auditoría cada 2 años, incidentes al CCN-CERT.",
       "b": "I",
-      "t": 6
+      "t": 8
     },
     {
       "q": "Conforme al artículo 30 de la Ley 39/2015, de Procedimiento Administrativo Común de las Administraciones Públicas, el cómputo de plazos señalados en días, siempre que por Ley o en el Derecho de la Unión Europea no se exprese otro cómputo, se entienden como:",
@@ -299,7 +299,7 @@
       "c": 1,
       "e": "Pregunta oficial #23 (TAI LI 2019). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.",
       "b": "I",
-      "t": 6
+      "t": 9
     },
     {
       "q": "¿Qué solución común permite la gestión de la nómina de empleados públicos?",
@@ -312,7 +312,7 @@
       "c": 2,
       "e": "Pregunta oficial #24 (TAI LI 2019). Clave: RDL 5/2015 (TREBEP): art. 8 clases de personal; art. 55 igualdad, mérito y capacidad; art. 76 grupos (C1: Bachiller o Técnico).",
       "b": "I",
-      "t": 4
+      "t": 9
     },
     {
       "q": "¿Qué es la arquitectura ARM?",
@@ -324,8 +324,8 @@
       ],
       "c": 0,
       "e": "Pregunta oficial #25 (TAI LI 2019). Clave: respuesta oficial verificada «Una arquitectura avanzada para microprocesadores RISC.» (repasar Tema IV.3 en el Manual).",
-      "b": "IV",
-      "t": 3
+      "b": "II",
+      "t": 1
     },
     {
       "q": "Indique la velocidad máxima de transferencia del USB 4.0:",
@@ -336,7 +336,9 @@
         "Hasta 50 Gbps."
       ],
       "c": 2,
-      "e": "Pregunta oficial #26 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Hasta 40 Gbps.»."
+      "e": "Pregunta oficial #26 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Hasta 40 Gbps.».",
+      "b": "II",
+      "t": 2
     },
     {
       "q": "Indique cuál de las siguientes es una tecnología de interfaz hardware:",
@@ -347,7 +349,9 @@
         "RISC"
       ],
       "c": 2,
-      "e": "Pregunta oficial #27 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Thunderbolt»."
+      "e": "Pregunta oficial #27 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Thunderbolt».",
+      "b": "II",
+      "t": 2
     },
     {
       "q": "En relación con el almacenamiento, ¿qué es un SSD?",
@@ -359,8 +363,8 @@
       ],
       "c": 2,
       "e": "Pregunta oficial #28 (TAI LI 2019). Clave: respuesta oficial verificada «Solid State Drive. Es un dispositivo de almacenamiento de datos que utiliza memoria no volátil.» (repasar Tema IV.5 en el Manual).",
-      "b": "IV",
-      "t": 5
+      "b": "II",
+      "t": 2
     },
     {
       "q": "AV1 es un:",
@@ -371,7 +375,9 @@
         "Nuevo estándar de seguridad para WiFi 6."
       ],
       "c": 2,
-      "e": "Pregunta oficial #29 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Nuevo códec de vídeo.»."
+      "e": "Pregunta oficial #29 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Nuevo códec de vídeo.».",
+      "b": "II",
+      "t": 3
     },
     {
       "q": "Si un árbol binario lo recorremos siguiendo el orden siguiente: raíz, subárbol izquierdo, subárbol derecho, ¿cuál de los siguientes tipos de recorrido estamos utilizando?",
@@ -384,7 +390,7 @@
       "c": 0,
       "e": "Pregunta oficial #30 (TAI LI 2019). Clave: Estructuras/algoritmos: pila LIFO, cola FIFO, búsqueda binaria y AVL O(log n), Mergesort O(n log n) siempre, Quicksort O(n²) peor caso.",
       "b": "II",
-      "t": 1
+      "t": 3
     },
     {
       "q": "En una distribución Linux, ¿qué directorio contiene, entre otros, los ficheros de configuración tanto a nivel de componentes del sistema operativo en sí, como de los programas y aplicaciones instaladas a posteriori?",
@@ -395,7 +401,9 @@
         "/etc"
       ],
       "c": 3,
-      "e": "Pregunta oficial #31 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «/etc»."
+      "e": "Pregunta oficial #31 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «/etc».",
+      "b": "IV",
+      "t": 1
     },
     {
       "q": "En los sistemas Linux, si se ejecuta el comando chmod 640 para modificar los permisos de un archivo, ¿qué permisos estoy asignando?",
@@ -433,7 +441,7 @@
       ],
       "c": 2,
       "e": "Pregunta oficial #34 (TAI LI 2019). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).",
-      "b": "I",
+      "b": "II",
       "t": 5
     },
     {
@@ -447,7 +455,7 @@
       "c": 1,
       "e": "Pregunta oficial #35 (TAI LI 2019). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
-      "t": 6
+      "t": 9
     },
     {
       "q": "Una tabla se encuentra en Tercera Forma Normal (3FN) si:",
@@ -459,8 +467,8 @@
       ],
       "c": 1,
       "e": "Pregunta oficial #36 (TAI LI 2019). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).",
-      "b": "I",
-      "t": 5
+      "b": "III",
+      "t": 1
     },
     {
       "q": "Según Métrica v3, en la teoría de la normalización se define el término de Dependencia Funcional como:",
@@ -472,8 +480,8 @@
       ],
       "c": 1,
       "e": "Pregunta oficial #37 (TAI LI 2019). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).",
-      "b": "I",
-      "t": 5
+      "b": "III",
+      "t": 1
     },
     {
       "q": "En el lenguaje C++, si hablamos de un bucle con estructura do…while:",
@@ -484,7 +492,9 @@
         "Se ejecuta una sola vez siempre y cuando sea verdadera la condición del bucle."
       ],
       "c": 2,
-      "e": "Pregunta oficial #38 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Se ejecuta una vez antes de evaluar la condición del bucle.»."
+      "e": "Pregunta oficial #38 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Se ejecuta una vez antes de evaluar la condición del bucle.».",
+      "b": "III",
+      "t": 2
     },
     {
       "q": "Señale la respuesta correcta en relación a las tecnologías y herramientas de desarrollo front-end:",
@@ -497,7 +507,7 @@
       "c": 0,
       "e": "Pregunta oficial #39 (TAI LI 2019). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
-      "t": 6
+      "t": 7
     },
     {
       "q": "En Java, una clase declarada como 'abstract':",
@@ -508,7 +518,9 @@
         "No existe el modificador abstract en Java."
       ],
       "c": 0,
-      "e": "Pregunta oficial #40 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Puede no estar implementada o estarlo de manera incompleta.»."
+      "e": "Pregunta oficial #40 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Puede no estar implementada o estarlo de manera incompleta.».",
+      "b": "III",
+      "t": 5
     },
     {
       "q": "En la declaración de una clase en java, ¿mediante qué cláusula es posible definir un listado de uno o varios interfaces para la clase en cuestión?",
@@ -519,7 +531,9 @@
         "En Java no es posible declarar una clase con más de un interface."
       ],
       "c": 2,
-      "e": "Pregunta oficial #41 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Mediante la cláusula 'implements'.»."
+      "e": "Pregunta oficial #41 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Mediante la cláusula 'implements'.».",
+      "b": "III",
+      "t": 5
     },
     {
       "q": "Teniendo una base de datos relacional, con una tabla \"Empleados\" con campos {Id, Nombre, Puesto, Salario,....}, indique cuál sería una forma válida de comenzar la creación de un Trigger en ANSI SQL, si lo que se quiere validar es un cambio de valor del campo \"Salario\":",
@@ -582,7 +596,9 @@
         "5"
       ],
       "c": 3,
-      "e": "Pregunta oficial #46 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «5»."
+      "e": "Pregunta oficial #46 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «5».",
+      "b": "III",
+      "t": 2
     },
     {
       "q": "En el entorno de programación .Net, indique que es un NuGet:",
@@ -593,7 +609,9 @@
         "Un entorno de ejecución."
       ],
       "c": 1,
-      "e": "Pregunta oficial #47 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Un administrador de paquetes.»."
+      "e": "Pregunta oficial #47 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Un administrador de paquetes.».",
+      "b": "III",
+      "t": 5
     },
     {
       "q": "Indique cuál de las siguientes opciones corresponde a una API de Java para el procesamiento de documentos en formato XML.",
@@ -606,7 +624,7 @@
       "c": 1,
       "e": "Pregunta oficial #48 (TAI LI 2019). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
       "b": "III",
-      "t": 7
+      "t": 5
     },
     {
       "q": "¿Cuál NO es una característica de los servicios REST?",
@@ -697,7 +715,7 @@
       "c": 2,
       "e": "Pregunta oficial #55 (TAI LI 2019). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
-      "t": 6
+      "t": 9
     },
     {
       "q": "En el software para control de versiones GIT, hacer un 'commit' es:",
@@ -710,7 +728,7 @@
       "c": 3,
       "e": "Pregunta oficial #56 (TAI LI 2019). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
       "b": "III",
-      "t": 3
+      "t": 9
     },
     {
       "q": "Señale cuál de las siguientes herramientas de software libre se utiliza para realizar pruebas de carga y de estrés, permitiendo simular escenarios de concurrencia de usuarios:",
@@ -721,7 +739,9 @@
         "Foglight"
       ],
       "c": 2,
-      "e": "Pregunta oficial #57 (TAI LI 2019). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación."
+      "e": "Pregunta oficial #57 (TAI LI 2019). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
+      "b": "III",
+      "t": 9
     },
     {
       "q": "En Linux, ¿cuál de las siguientes opciones utilizaría para conocer qué puertos tiene abiertos un servidor?",
@@ -732,7 +752,9 @@
         "traceroute 2019 – TAI - LI Página 5 de 14"
       ],
       "c": 2,
-      "e": "Pregunta oficial #58 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «nmap»."
+      "e": "Pregunta oficial #58 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «nmap».",
+      "b": "IV",
+      "t": 1
     },
     {
       "q": "En sistemas Debian, ¿cuál de los siguientes comandos permitiría descargar la información de los paquetes desde todas las fuentes configuradas?",
@@ -743,7 +765,9 @@
         "apt list"
       ],
       "c": 0,
-      "e": "Pregunta oficial #59 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «apt update»."
+      "e": "Pregunta oficial #59 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «apt update».",
+      "b": "IV",
+      "t": 1
     },
     {
       "q": "En el contexto de la administración del almacenamiento, ¿qué es el “Thin Provisioning”?",
@@ -793,7 +817,9 @@
         "Gestión y orquestación."
       ],
       "c": 0,
-      "e": "Pregunta oficial #63 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Coreografía y orquestación.»."
+      "e": "Pregunta oficial #63 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Coreografía y orquestación.».",
+      "b": "IV",
+      "t": 3
     },
     {
       "q": "¿Qué comando se debe ejecutar para mostrar un listado de los servicios en ejecución en un ordenador con sistema operativo Windows 10?",
@@ -804,7 +830,9 @@
         "Net start all"
       ],
       "c": 2,
-      "e": "Pregunta oficial #64 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Net start»."
+      "e": "Pregunta oficial #64 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Net start».",
+      "b": "IV",
+      "t": 1
     },
     {
       "q": "¿Cuál es la última versión del protocolo de administración de red SNMP?",
@@ -829,8 +857,8 @@
       ],
       "c": 1,
       "e": "Pregunta oficial #66 (TAI LI 2019). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.",
-      "b": "I",
-      "t": 6
+      "b": "IV",
+      "t": 5
     },
     {
       "q": "Indique cuál de las siguientes opciones se corresponde con el concepto de ITIL:",
@@ -842,8 +870,8 @@
       ],
       "c": 2,
       "e": "Pregunta oficial #67 (TAI LI 2019). Clave: respuesta oficial verificada «Es una colección de mejores prácticas de gestión de servicios de tecnologías de la información.» (repasar Tema III.5 en el Manual).",
-      "b": "III",
-      "t": 5
+      "b": "IV",
+      "t": 4
     },
     {
       "q": "¿Cuál es la última versión estable del protocolo TLS?",
@@ -882,7 +910,7 @@
       "c": 1,
       "e": "Pregunta oficial #70 (TAI LI 2019). Clave: Medios/Wi-Fi: Cat 6A 10G a 100 m; monomodo mayor alcance (núcleo fino); Wi-Fi 6=802.11ax, Wi-Fi 7=802.11be, WPA3 (SAE), CSMA/CA.",
       "b": "IV",
-      "t": 5
+      "t": 6
     },
     {
       "q": "El estándar comercializado con el nombre de Wi-Fi 6 se corresponde con el estándar de IEEE:",
@@ -947,7 +975,7 @@
       "c": 3,
       "e": "Pregunta oficial #75 (TAI LI 2019). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.",
       "b": "IV",
-      "t": 4
+      "t": 8
     },
     {
       "q": "¿Qué modalidad de gestión de dispositivos móviles se basa en permitir al usuario usar su propio dispositivo personal para tareas profesionales o educativas?",
@@ -958,7 +986,9 @@
         "CYOD"
       ],
       "c": 1,
-      "e": "Pregunta oficial #76 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «BYOD»."
+      "e": "Pregunta oficial #76 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «BYOD».",
+      "b": "IV",
+      "t": 4
     },
     {
       "q": "La herramienta del CCN-CERT que permite realizar análisis estático de código dañino a través de múltiples motores antivirus y antimalware para plataformas Windows y Linux es:",
@@ -995,7 +1025,9 @@
         "Es la red utilizada para interconectar CubeSATs."
       ],
       "c": 2,
-      "e": "Pregunta oficial #79 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Es un grupo de Piconets.»."
+      "e": "Pregunta oficial #79 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Es un grupo de Piconets.».",
+      "b": "IV",
+      "t": 6
     },
     {
       "q": "En relación a TCP y UDP indique cuál de las siguientes características NO es correcta:",
@@ -1062,7 +1094,9 @@
       ],
       "c": 3,
       "e": "Pregunta de reserva #4 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Cuatro niveles, siendo TIER I el de menor disponibilidad y TIER IV el de mayor.».",
-      "reserva": true
+      "reserva": true,
+      "b": "IV",
+      "t": 5
     },
     {
       "q": "Indique cuál de las siguientes característica de JavaScript es INCORRECTA:",
