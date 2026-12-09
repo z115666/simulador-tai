@@ -1,0 +1,40 @@
+45|En Java, ^ es el operador XOR bit a bit, no la potencia: 6 (110) XOR 3 (011) = 101 = 5. Para calcular potencias se usa Math.pow(6, 3) = 216.
+46|NuGet es el administrador de paquetes de .NET: permite publicar, instalar y actualizar librerías (por ejemplo, con dotnet add package).
+47|StAX (Streaming API for XML, JSR-173) procesa XML en streaming mediante un modelo pull. JNA y JNI sirven para llamar a código nativo y JPaX no existe; la API de procesamiento XML es JAXP.
+48|UDDI pertenece al mundo SOAP/WSDL, no a REST. REST usa explícitamente los métodos HTTP, no guarda estado en el servidor y admite varios formatos, como JSON y XML.
+49|Ruby on Rails es un framework de aplicaciones web en Ruby basado en el patrón MVC, creado por David Heinemeier Hansson. Ruby es un lenguaje creado por Yukihiro Matsumoto.
+50|Python delimita los bloques con la indentación: tras los dos puntos del if, todas las líneas del bloque llevan la misma sangría (por convención, 4 espacios).
+51|En XML los comentarios se escriben <!-- comentario --> y no pueden contener la secuencia «--».
+52|La afirmación incorrecta es la c): según la plantilla oficial, el plazo de dos años para la primera revisión se refiere a los sitios web; para las aplicaciones móviles el plazo era mayor.
+53|La pauta 1.4 Distinguible de WCAG 2.1 busca que el usuario pueda ver y oír el contenido, lo que incluye separar el primer plano del fondo (contraste, tamaño del texto, audio). La a) es la pauta Adaptable (1.3), la c) Alternativas textuales (1.1) y la d) Medios tempodependientes (1.2).
+54|En Métrica v3, las pruebas de rendimiento comprueban que los tiempos de respuesta están dentro de lo que fijan las especificaciones.
+55|Un commit guarda en el historial del repositorio local una instantánea del estado del proyecto, con un mensaje, un autor y un identificador (hash).
+56|Apache JMeter es una herramienta libre de pruebas de carga y estrés que simula muchos usuarios concurrentes. Mockito sirve para crear mocks en pruebas unitarias y Cactus era para pruebas de componentes de servidor Java.
+57|nmap es un escáner de red que detecta los puertos abiertos y los servicios de un equipo. En local también pueden usarse ss -tuln o netstat.
+58|apt update descarga la lista de paquetes de todas las fuentes configuradas. apt upgrade instala las actualizaciones y full-upgrade puede además añadir o quitar paquetes.
+59|El thin provisioning asigna el espacio físico «justo a tiempo», a medida que se escribe, aunque el volumen se presente con su tamaño lógico completo.
+60|RAID 5 usa acceso independiente con la paridad distribuida entre todos los discos. RAID 4 también usa acceso independiente, pero con un disco de paridad dedicado; RAID 3 usa acceso paralelo con paridad dedicada.
+61|SMTP se usa para enviar: del cliente a su servidor y de servidor a servidor. POP3 o IMAP los usa el destinatario para recoger el correo de su servidor.
+62|Los microservicios se componen por orquestación, con un coordinador central que dirige el flujo, o por coreografía, en la que cada servicio reacciona a eventos sin un control central.
+63|net start, sin argumentos, lista los servicios de Windows que se están ejecutando. En PowerShell también existe Get-Service.
+64|La última versión de SNMP es la v3, que añade autenticación y cifrado (modelo USM). No existen las versiones v4 ni v5.
+65|La afirmación falsa es la b): la firma digital no cifra el documento, así que no aporta confidencialidad. Se calcula el hash del documento y se cifra con la clave privada; aporta integridad, autenticidad y no repudio.
+66|ITIL (IT Infrastructure Library) es un marco de buenas prácticas para la gestión de servicios de TI; la versión actual es ITIL 4. La d) describe metodologías como MAGERIT.
+67|TLS 1.3 (RFC 8446, de 2018) es la versión más reciente. TLS 1.4 no existe y SSL 3.0 está obsoleto.
+68|Según la plantilla oficial, GOST se refiere al cifrado simétrico por bloques soviético GOST 28147-89. RSA, ECDSA y ElGamal son algoritmos asimétricos.
+69|La afirmación incorrecta es la b): WEP es mucho menos seguro que WPA2 y se rompe en minutos. Lo demás es cierto: la banda de 5 GHz tiene menos alcance y los 2,4 GHz comparten espectro con Bluetooth.
+70|Wi-Fi 6 es el estándar IEEE 802.11ax. Wi-Fi 5 es 802.11ac y Wi-Fi 7, 802.11be.
+71|Las direcciones multicast de IPv6 son FF00::/8. FE80::/10 son las de enlace local.
+72|IGRP, de Cisco, es un protocolo de vector de distancia, como RIP. OSPF e IS-IS son de estado de enlace y OLSR es de estado de enlace optimizado para redes ad hoc.
+73|503 Service Unavailable: el servidor no está disponible temporalmente (sobrecarga o mantenimiento). 500 es error interno, 501 método no implementado y 502, puerta de enlace incorrecta.
+74|El registro SOA (Start of Authority) contiene los datos básicos de la zona: servidor primario, correo del responsable, número de serie y temporizadores (refresh, retry, expire, TTL mínimo).
+75|BYOD (Bring Your Own Device) significa que el usuario trabaja con su propio dispositivo. COPE es un dispositivo corporativo con uso personal permitido, COBO uno corporativo solo para trabajo y CYOD, un dispositivo que el usuario elige de un catálogo de la empresa.
+76|MARIA es la plataforma del CCN-CERT para el análisis estático de código dañino con varios motores antivirus. PILAR sirve para el análisis de riesgos y CLARA para comprobar el cumplimiento técnico del ENS.
+77|PPTP, L2F y L2TP son protocolos de túnel de capa 2. «P2TP» no existe.
+78|Una scatternet es la unión de varias piconets de Bluetooth: un dispositivo que participa en dos piconets hace de puente entre ellas.
+79|La afirmación incorrecta es la b): UDP no garantiza la entrega ni obliga a ninguna capa a verificarla; si hace falta fiabilidad, la añade la aplicación. TCP es fiable, orientado a conexión y trabaja con un flujo de bytes.
+80|La arquitectura Harvard separa la memoria y los buses de instrucciones y de datos. Von Neumann usa una memoria única para ambos.
+81|FACILITA RGPD es una herramienta gratuita de la AEPD para empresas que tratan datos personales de escaso riesgo: genera la documentación básica para cumplir el RGPD.
+82|PreparedStatement precompila una sentencia SQL con parámetros (?) para ejecutarla muchas veces con valores distintos, y además protege frente a la inyección SQL.
+83|La norma TIA-942 define cuatro niveles de CPD: TIER I (básico, el de menor disponibilidad) hasta TIER IV (tolerante a fallos, el de mayor disponibilidad).
+84|La afirmación incorrecta es la b): en JavaScript las funciones son de primera clase, es decir, se pueden asignar a variables, pasar como argumento y devolver.

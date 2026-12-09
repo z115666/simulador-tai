@@ -12,7 +12,7 @@
         "<tableh>Proceso</tableh>"
       ],
       "c": 0,
-      "e": "Pregunta oficial #1 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
+      "e": "<th> define una celda de encabezado de tabla; los navegadores la muestran por defecto en negrita y centrada. Las demás etiquetas no existen en HTML (sí existe <thead>, que agrupa filas de encabezado).",
       "b": "III",
       "t": 7
     },
@@ -25,7 +25,7 @@
         "<ul><li>Opositor<li>Nota 1</li><li>Nota 2</li></li></ul>"
       ],
       "c": 0,
-      "e": "Pregunta oficial #2 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
+      "e": "Una lista anidada se escribe con un <ul> completo dentro del <li> del elemento padre, antes de cerrar ese </li>. <li1> y <li2> no existen.",
       "b": "III",
       "t": 7
     },
@@ -38,7 +38,7 @@
         "<input type=\"text\" name=\"username\" compulsory/>"
       ],
       "c": 0,
-      "e": "Pregunta oficial #3 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «<input type=\"text\" name=\"username\" required/>».",
+      "e": "El atributo booleano required de HTML5 hace obligatorio el campo: el navegador no envía el formulario si está vacío. Aun así, hay que validarlo también en el servidor.",
       "b": "III",
       "t": 7
     },
@@ -51,7 +51,7 @@
         "li_a {color: green;}"
       ],
       "c": 1,
-      "e": "Respuesta según la plantilla definitiva del INAP: b) li>a {color: green;}",
+      "e": "El combinador > selecciona los hijos directos: li > a. li.a seleccionaría li con clase «a» y li#a, li con id «a».",
       "b": "III",
       "t": 7
     },
@@ -64,7 +64,7 @@
         "div#principal {display:flexible;}"
       ],
       "c": 0,
-      "e": "Respuesta según la plantilla definitiva del INAP: a) div#principal {display: flex;}",
+      "e": "Flexbox se activa con display: flex (o inline-flex) en el contenedor.",
       "b": "III",
       "t": 7
     },
@@ -77,7 +77,7 @@
         "<Opositor>Winston Churchill<Nota1>95</><Nota2>65</></>"
       ],
       "c": 2,
-      "e": "Pregunta oficial #6 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
+      "e": "La c) es la única bien formada: <Nota1/> y <Nota2/> son elementos vacíos y el resto es texto. XML distingue mayúsculas de minúsculas, así que la a) falla (<Nota1>…</nota1>); la b) cruza las etiquetas y la d) usa cierres sin nombre.",
       "b": "III",
       "t": 7
     },
@@ -90,7 +90,7 @@
         "{nombre: \"Juana\"; apellido: \"Ruiz\"}"
       ],
       "c": 0,
-      "e": "Pregunta oficial #7 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
+      "e": "En JSON las claves y las cadenas van siempre entre comillas dobles y los pares se separan con comas. Las comillas simples o las claves sin comillas no son válidas.",
       "b": "III",
       "t": 7
     },
@@ -103,7 +103,7 @@
         "0"
       ],
       "c": 1,
-      "e": "Pregunta oficial #8 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
+      "e": "El bucle suma i = 1, 3 y 5: j = 1 + 3 + 5 = 9. Cuando i llega a 7, la condición i < 7 es falsa y se devuelve j.",
       "b": "III",
       "t": 7
     },
@@ -116,7 +116,7 @@
         "notaSegundoEjercicio = opositor(notas(2))"
       ],
       "c": 1,
-      "e": "Pregunta oficial #9 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «notaSegundoEjercicio = opositor['notas'][1]».",
+      "e": "opositor['notas'] es la lista [27, 36, 12] y los índices empiezan en 0, así que [1] devuelve 36.",
       "b": "III",
       "t": 2
     },
@@ -129,7 +129,7 @@
         "Openpyxl"
       ],
       "c": 0,
-      "e": "Pregunta oficial #10 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «Keras».",
+      "e": "Keras es una API de deep learning para Python (hoy integrada en TensorFlow). Yum es un gestor de paquetes de Linux, Mahotas una librería de visión artificial y openpyxl sirve para trabajar con Excel.",
       "b": "III",
       "t": 2
     },
@@ -142,7 +142,7 @@
         "StringCreator"
       ],
       "c": 2,
-      "e": "Pregunta oficial #11 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «StringBuilder».",
+      "e": "StringBuilder es una cadena mutable: concatenar con append() no crea un String nuevo en cada iteración, como pasa con +. StringBuffer es la versión sincronizada.",
       "b": "III",
       "t": 2
     },
@@ -155,7 +155,7 @@
         "immutable class Ejercicio"
       ],
       "c": 1,
-      "e": "Pregunta oficial #12 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «final class Ejercicio».",
+      "e": "Una clase final no se puede heredar (como String). private no se puede aplicar a clases de nivel superior y closed e immutable no son modificadores de Java.",
       "b": "III",
       "t": 4
     },
@@ -168,7 +168,7 @@
         "internal (SqlConnection conn = new SqlConnection(connString)) {conn.Open();}"
       ],
       "c": 0,
-      "e": "Pregunta oficial #13 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «using (SqlConnection conn = new SqlConnection(connString)) {conn.Open();}».",
+      "e": "La instrucción using garantiza que se llame a Dispose() al salir del bloque, aunque haya excepciones. Funciona con cualquier objeto IDisposable.",
       "b": "III",
       "t": 5
     },
@@ -181,7 +181,7 @@
         "int arrayEnteros[] = new {1, 2, 3};"
       ],
       "c": 2,
-      "e": "Pregunta oficial #14 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «int[] arrayEnteros = new[] {1, 2, 3};».",
+      "e": "En C#, los corchetes van con el tipo: int[] a = new[] {1, 2, 3}; (también valen new int[] {…} o {1, 2, 3}). La sintaxis int a[] es de C y C++.",
       "b": "III",
       "t": 2
     },
@@ -194,7 +194,7 @@
         "No está en ninguna forma normal."
       ],
       "c": 3,
-      "e": "Pregunta oficial #15 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «No está en ninguna forma normal.».",
+      "e": "El campo Telefonos contiene varios valores (es multivaluado), lo que incumple la 1FN, que exige valores atómicos. Por tanto, la tabla no está en ninguna forma normal.",
       "b": "III",
       "t": 1
     },
@@ -207,7 +207,7 @@
         "SELECT IdProceso, IIF(IdFormaAcceso, 'L' = 'Ingreso Libre', 'P' = 'Promocion Interna') AS FormaAcceso FROM Proceso"
       ],
       "c": 1,
-      "e": "Pregunta oficial #16 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
+      "e": "CASE … WHEN … THEN … END es la expresión condicional estándar de SQL. IIF existe en SQL Server, pero con otra sintaxis, y IF…ENDIF y SWITCH no son SQL estándar.",
       "b": "III",
       "t": 3
     },
@@ -220,7 +220,7 @@
         "SELECT IdOpositor, COUNT(IdSolicitud) FROM Solicitud GROUP BY IdOpositor HAVING COUNT(IdSolicitud) > 1"
       ],
       "c": 3,
-      "e": "Pregunta oficial #17 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
+      "e": "Para filtrar por el resultado de una función de agregado se usa HAVING después de GROUP BY. WHERE filtra filas antes de agrupar y no puede usar COUNT.",
       "b": "III",
       "t": 3
     },
@@ -233,7 +233,7 @@
         "UPDATE SET Duracion *= 1.10 FROM Ejercicio"
       ],
       "c": 1,
-      "e": "Pregunta oficial #18 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
+      "e": "La sintaxis es UPDATE tabla SET columna = expresión; sin WHERE afecta a todas las filas. Multiplicar por 1.1 sube el valor un 10 %.",
       "b": "III",
       "t": 3
     },
@@ -246,7 +246,7 @@
         "SELECT DNI(3*) FROM Opositor"
       ],
       "c": 2,
-      "e": "Pregunta oficial #19 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
+      "e": "LIKE '3%' busca los valores que empiezan por 3: % equivale a cualquier secuencia de caracteres y _ a un solo carácter.",
       "b": "III",
       "t": 3
     },
@@ -259,7 +259,7 @@
         "git log"
       ],
       "c": 3,
-      "e": "Pregunta oficial #20 (TAI LI 2019 · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.",
+      "e": "git log muestra el historial de commits. git status muestra el estado del área de trabajo, git fetch descarga del remoto y git commit crea un commit nuevo.",
       "b": "III",
       "t": 9
     },
@@ -273,7 +273,7 @@
       ],
       "reserva": true,
       "c": 0,
-      "e": "Pregunta de reserva #1 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
+      "e": "getElementById('titulo') devuelve el <h1>, su firstChild es el nodo de texto y nodeValue, el texto. También valdría textContent. InnerHTML e InnerText con mayúscula no existen, porque JavaScript distingue mayúsculas de minúsculas.",
       "b": "III",
       "t": 7
     },
@@ -287,7 +287,7 @@
       ],
       "reserva": true,
       "c": 0,
-      "e": "Pregunta de reserva #2 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
+      "e": "Jest es un framework de pruebas de JavaScript, creado por Meta, para pruebas unitarias, mocks y cobertura.",
       "b": "III",
       "t": 7
     },
@@ -301,7 +301,7 @@
       ],
       "reserva": true,
       "c": 0,
-      "e": "Pregunta de reserva #3 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «Django».",
+      "e": "Django es un framework web de Python que sigue el patrón MTV e incluye ORM, panel de administración, etc. Keras es de deep learning, pip es el gestor de paquetes y NumPy, de cálculo numérico.",
       "b": "III",
       "t": 2
     },
@@ -315,7 +315,7 @@
       ],
       "reserva": true,
       "c": 2,
-      "e": "Pregunta de reserva #4 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.",
+      "e": "El navegador usa el primer <source> cuyo formato soporte, así que si soporta MP4 reproduce movie.mp4. El texto «No soportado» solo aparece en navegadores sin soporte para <video>.",
       "b": "III",
       "t": 7
     },
@@ -329,7 +329,7 @@
       ],
       "reserva": true,
       "c": 3,
-      "e": "Pregunta de reserva #5 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
+      "e": "Añadir «OR 1=1» hace que la condición sea siempre verdadera: es inyección SQL. Se previene con consultas parametrizadas (PreparedStatement) y validando las entradas.",
       "b": "III",
       "t": 3
     }

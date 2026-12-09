@@ -1,0 +1,25 @@
+0|<th> define una celda de encabezado de tabla; los navegadores la muestran por defecto en negrita y centrada. Las demás etiquetas no existen en HTML (sí existe <thead>, que agrupa filas de encabezado).
+1|Una lista anidada se escribe con un <ul> completo dentro del <li> del elemento padre, antes de cerrar ese </li>. <li1> y <li2> no existen.
+2|El atributo booleano required de HTML5 hace obligatorio el campo: el navegador no envía el formulario si está vacío. Aun así, hay que validarlo también en el servidor.
+3|El combinador > selecciona los hijos directos: li > a. li.a seleccionaría li con clase «a» y li#a, li con id «a».
+4|Flexbox se activa con display: flex (o inline-flex) en el contenedor.
+5|La c) es la única bien formada: <Nota1/> y <Nota2/> son elementos vacíos y el resto es texto. XML distingue mayúsculas de minúsculas, así que la a) falla (<Nota1>…</nota1>); la b) cruza las etiquetas y la d) usa cierres sin nombre.
+6|En JSON las claves y las cadenas van siempre entre comillas dobles y los pares se separan con comas. Las comillas simples o las claves sin comillas no son válidas.
+7|El bucle suma i = 1, 3 y 5: j = 1 + 3 + 5 = 9. Cuando i llega a 7, la condición i < 7 es falsa y se devuelve j.
+8|opositor['notas'] es la lista [27, 36, 12] y los índices empiezan en 0, así que [1] devuelve 36.
+9|Keras es una API de deep learning para Python (hoy integrada en TensorFlow). Yum es un gestor de paquetes de Linux, Mahotas una librería de visión artificial y openpyxl sirve para trabajar con Excel.
+10|StringBuilder es una cadena mutable: concatenar con append() no crea un String nuevo en cada iteración, como pasa con +. StringBuffer es la versión sincronizada.
+11|Una clase final no se puede heredar (como String). private no se puede aplicar a clases de nivel superior y closed e immutable no son modificadores de Java.
+12|La instrucción using garantiza que se llame a Dispose() al salir del bloque, aunque haya excepciones. Funciona con cualquier objeto IDisposable.
+13|En C#, los corchetes van con el tipo: int[] a = new[] {1, 2, 3}; (también valen new int[] {…} o {1, 2, 3}). La sintaxis int a[] es de C y C++.
+14|El campo Telefonos contiene varios valores (es multivaluado), lo que incumple la 1FN, que exige valores atómicos. Por tanto, la tabla no está en ninguna forma normal.
+15|CASE … WHEN … THEN … END es la expresión condicional estándar de SQL. IIF existe en SQL Server, pero con otra sintaxis, y IF…ENDIF y SWITCH no son SQL estándar.
+16|Para filtrar por el resultado de una función de agregado se usa HAVING después de GROUP BY. WHERE filtra filas antes de agrupar y no puede usar COUNT.
+17|La sintaxis es UPDATE tabla SET columna = expresión; sin WHERE afecta a todas las filas. Multiplicar por 1.1 sube el valor un 10 %.
+18|LIKE '3%' busca los valores que empiezan por 3: % equivale a cualquier secuencia de caracteres y _ a un solo carácter.
+19|git log muestra el historial de commits. git status muestra el estado del área de trabajo, git fetch descarga del remoto y git commit crea un commit nuevo.
+20|getElementById('titulo') devuelve el <h1>, su firstChild es el nodo de texto y nodeValue, el texto. También valdría textContent. InnerHTML e InnerText con mayúscula no existen, porque JavaScript distingue mayúsculas de minúsculas.
+21|Jest es un framework de pruebas de JavaScript, creado por Meta, para pruebas unitarias, mocks y cobertura.
+22|Django es un framework web de Python que sigue el patrón MTV e incluye ORM, panel de administración, etc. Keras es de deep learning, pip es el gestor de paquetes y NumPy, de cálculo numérico.
+23|El navegador usa el primer <source> cuyo formato soporte, así que si soporta MP4 reproduce movie.mp4. El texto «No soportado» solo aparece en navegadores sin soporte para <video>.
+24|Añadir «OR 1=1» hace que la condición sea siempre verdadera: es inyección SQL. Se previene con consultas parametrizadas (PreparedStatement) y validando las entradas.

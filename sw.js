@@ -1,7 +1,7 @@
 /* Service worker de TAI Campus.
    HTML: red primero (siempre la última versión si hay conexión). Resto: caché primero con revalidación.
    Al publicar una versión nueva, cambia VERSION. */
-const VERSION = 'tai-campus-2026-12-10e';
+const VERSION = 'tai-campus-2026-12-10f';
 const ASSETS = [
   './', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png',
   './assets/app.css', './assets/app.js', './assets/theme.js',

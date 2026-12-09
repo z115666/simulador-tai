@@ -1,0 +1,45 @@
+0|Según el art. 30.4 CE, mediante ley podrán regularse los deberes de los ciudadanos en los casos de grave riesgo, catástrofe o calamidad pública. El art. 30 regula también el derecho y el deber de defender a España.
+1|Según el art. 62.f CE, corresponde al Rey expedir los decretos acordados en el Consejo de Ministros, además de conferir los empleos civiles y militares y conceder honores y distinciones.
+2|El TC tiene 12 miembros nombrados por el Rey: 4 a propuesta del Congreso y 4 del Senado (por mayoría de 3/5 en ambos casos), 2 del Gobierno y 2 del CGPJ. Su mandato es de 9 años y se renueva por terceras partes cada 3.
+3|El art. 68.1 CE establece un Congreso de un mínimo de 300 y un máximo de 400 diputados; la LOREG fija 350.
+4|Según el art. 113.2 CE, la moción de censura la propone al menos la décima parte de los diputados e incluye un candidato a la Presidencia del Gobierno (moción constructiva).
+5|El ODS 6 es «Agua limpia y saneamiento», no «aguas residuales». Hambre cero (2), educación de calidad (4) y trabajo decente y crecimiento económico (8) sí son ODS.
+6|Según el art. 36 de la Ley 19/2013, la Comisión del CTBG está formada por el Presidente, un diputado, un senador y representantes del Tribunal de Cuentas, el Defensor del Pueblo, la AEPD, la Secretaría de Estado de Función Pública (antes de Administraciones Públicas) y la AIReF. La opción b) no vale porque dice «Subsecretaría».
+7|El Título VIII (arts. 137-158) regula la organización territorial del Estado: municipios, provincias y comunidades autónomas.
+8|Según el art. 103.1 CE, los principios son eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho.
+9|Según el art. 82.2 CE, la delegación para refundir textos se otorga mediante una ley ordinaria y la delegación para un texto articulado, mediante una ley de bases. En ambos casos el Gobierno dicta después un decreto legislativo.
+10|El art. 51 LO 3/2007 incluye entre sus criterios establecer medidas efectivas para eliminar cualquier discriminación retributiva por razón de sexo. Las demás opciones están alteradas: habla de «promoción profesional», de «fomentar la formación en igualdad» y de medidas «efectivas» (no cautelares) frente al acoso sexual.
+11|Según el art. 8 LO 3/2007, todo trato desfavorable a las mujeres relacionado con el embarazo o la maternidad constituye discriminación directa por razón de sexo.
+12|El art. 26 de la Ley 39/2006 establece tres grados: I (dependencia moderada), II (dependencia severa) y III (gran dependencia). No existe un grado IV.
+13|Según la plantilla oficial, la c): en 2019 los certificados de autenticación y de firma del DNIe tenían una validez de 24 meses. Solo se renuevan en los Puntos de Actualización del DNIe o en las oficinas de expedición, no por Internet, y el PIN tiene entre 8 y 16 caracteres.
+14|España Digital 2025 se organizaba en 10 ejes estratégicos: conectividad, 5G, competencias digitales, ciberseguridad, transformación digital de la Administración, etc.
+15|El DNIe 3.0 utiliza RSA para firma y autenticación, SHA-256 como función hash y Triple DES y AES para el cifrado simétrico.
+16|Según el art. 78 LOPDGDD, las sanciones de hasta 40.000 € prescriben al año, las de 40.001 a 300.000 € a los dos años y las de más de 300.000 €, a los tres años.
+17|Según el art. 2.1 RGPD, el Reglamento se aplica al tratamiento total o parcialmente automatizado y al no automatizado de datos contenidos o destinados a un fichero. Quedan excluidos los tratamientos domésticos y los de fines penales, que regula la Directiva 2016/680 (en España, la LO 7/2021).
+18|Los sellos de tiempo garantizan cuándo ocurrió una acción, así que contribuyen a la trazabilidad. Las copias de seguridad protegen la disponibilidad, el cifrado la confidencialidad y la firma la autenticidad y la integridad.
+19|Según el art. 30.2 de la Ley 39/2015, los plazos en días son hábiles (se excluyen los sábados, domingos y festivos) y se cuentan desde el día siguiente al de la notificación o publicación.
+20|La guía de auditoría del ENI agrupa los controles en marco organizativo, marco operacional y medidas técnicas.
+21|«Protocolo de gestión de recursos de la Administración» no es una NTI. Sí lo son, entre otras, las de Catálogo de estándares, Expediente electrónico y Modelo de datos para el intercambio de asientos registrales (SICRES).
+22|eVisor genera copias auténticas en papel de documentos firmados electrónicamente y justificantes de firma, con un CSV para comprobarlos.
+23|NEDAES es la aplicación estándar de la AGE para gestionar la nómina de los empleados públicos. SOROLLA2 es de gestión económico-presupuestaria y BADARAL es la base de datos de órganos de representación.
+24|ARM (Advanced RISC Machines) es una arquitectura de procesadores RISC de bajo consumo, dominante en móviles y tabletas y presente también en ordenadores como los Mac con Apple Silicon.
+25|USB4 alcanza hasta 40 Gbps; la versión USB4 v2 llega a 80 Gbps.
+26|Thunderbolt es una interfaz hardware de Intel y Apple; Thunderbolt 3 y 4 usan el conector USB-C. Thunderbird es el cliente de correo de Mozilla y RISC, un tipo de arquitectura de procesador.
+27|SSD (Solid State Drive) es un dispositivo de almacenamiento sin partes móviles que usa memoria flash no volátil, normalmente NAND.
+28|AV1 es un códec de vídeo abierto y libre de regalías de la Alliance for Open Media, sucesor de VP9.
+29|El recorrido preorden visita la raíz, luego el subárbol izquierdo y después el derecho. Inorden: izquierdo, raíz, derecho. Postorden: izquierdo, derecho, raíz.
+30|/etc contiene los ficheros de configuración del sistema y de las aplicaciones. /root es el directorio personal del superusuario, /bin contiene binarios básicos y /dev, los dispositivos.
+31|En chmod 640, el 6 (rw-) es para el propietario, el 4 (r--) para el grupo y el 0 (---) para los demás.
+32|«Ruby Hibernation» no existe; el ORM de Ruby on Rails es Active Record. Entity Framework, NHibernate y Hibernate sí son ORM.
+33|La regla de Codd es la independencia de la distribución: que la base de datos esté distribuida no debe afectar a los usuarios ni a las aplicaciones. La opción c) dice lo contrario.
+34|En los DFD de Métrica v3, un proceso de control coordina y sincroniza las actividades de otros procesos. El almacén representa datos en reposo y un flujo de datos no puede ir directamente de un almacén a otro.
+35|Una tabla está en 3FN si está en 2FN y ningún atributo no principal depende transitivamente de la clave. La a) define la 2FN y la c), la 5FN.
+36|Y depende funcionalmente de X si a cada valor de X le corresponde un único valor de Y (X → Y). La a) describe la dependencia funcional completa y la c), la transitiva.
+37|do…while ejecuta el cuerpo una vez y después evalúa la condición, así que se ejecuta como mínimo una vez. while evalúa la condición antes de ejecutar.
+38|Sass, Less y Stylus son preprocesadores de CSS. Postman sirve para probar APIs REST, Node.js está construido sobre el motor V8 de Chrome y Bootstrap es un framework de interfaz.
+39|Una clase abstract no se puede instanciar y puede tener métodos sin implementar. Está pensada para que la extiendan subclases.
+40|En Java, una clase declara las interfaces que implementa con implements, que admite varias: class A extends B implements I1, I2.
+41|La sintaxis es CREATE TRIGGER nombre {BEFORE|AFTER} UPDATE OF columna ON tabla.
+42|SAVEPOINT nombre define un punto intermedio dentro de una transacción, y ROLLBACK TO SAVEPOINT nombre deshace los cambios hasta ese punto.
+43|Decorator añade funcionalidad a un objeto de forma dinámica envolviéndolo. La b) describe Facade, la c) Proxy y la d) Iterator.
+44|En UML las relaciones son la asociación (con sus variantes de agregación y composición), la dependencia, la generalización y la realización. La «dispersión» no existe.

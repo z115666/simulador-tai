@@ -1,0 +1,25 @@
+0|255.255.255.128 tiene 25 bits a 1 (24 + 1, porque 128 = 10000000). Es una /25, con 126 direcciones para equipos.
+1|La clase de una dirección depende de su primer octeto: de 1 a 126, clase A (10 lo es, y además 10.0.0.0/8 es un rango privado); de 128 a 191, clase B; de 192 a 223, clase C; de 224 a 239, clase D (multicast).
+2|Una /21 deja 32 − 21 = 11 bits para equipos: 2¹¹ − 2 = 2046 direcciones utilizables.
+3|10.0.0.0/21 abarca de 10.0.0.0 a 10.0.7.255 (ocho bloques /24). La dirección de red es la 10.0.0.0, la de broadcast la 10.0.7.255 y los equipos van de la 10.0.0.1 a la 10.0.7.254.
+4|El fichero /etc/redhat-release contiene la versión de RHEL. También se puede consultar /etc/os-release o usar hostnamectl.
+5|En Solaris, route -p add guarda la ruta de forma persistente (sobrevive a los reinicios); por ejemplo: route -p add -net 10.0.5.0/24 -gateway 10.0.5.150.
+6|Los hashes de las contraseñas se guardan en /etc/shadow, que solo puede leer root. /etc/passwd contiene los datos de las cuentas, con una «x» en lugar de la contraseña.
+7|La vista V$VERSION de Oracle muestra la versión de la base de datos y de sus componentes.
+8|tar -czf crea (c) un fichero (f) comprimido con gzip (z). -x extrae y -j comprime con bzip2.
+9|net localgroup <grupo> muestra los miembros de un grupo local; en Windows en español, net localgroup Administradores.
+10|net accounts muestra la política de cuentas y contraseñas: longitud mínima, caducidad, historial, bloqueo, etc.
+11|RAID 6 reserva el equivalente a 2 discos para la paridad doble: (5 − 2) × 6 TB = 18 TB útiles.
+12|docker run crea y arranca un contenedor a partir de una imagen. docker start arranca un contenedor que ya existe.
+13|docker ps lista solo los contenedores en marcha; con -a muestra también los detenidos.
+14|Con unos 70 W hace falta PoE++ (IEEE 802.3bt), cuyo Tipo 4 entrega hasta unos 71-90 W al equipo. Gestionando el puerto PoE del switch, la sonda se puede encender y apagar de forma remota. 802.3at solo llega a 25,5 W.
+15|Para 25/40GBASE-T hace falta cableado de categoría 8 (hasta 30 m, 2000 MHz). La categoría 6A llega a 10 Gbps.
+16|netsh advfirewall set allprofiles state on activa el firewall de Windows en los perfiles de dominio, privado y público.
+17|Un IPS de tipo NBA (Network Behavior Analysis) analiza el comportamiento del tráfico para detectar anomalías como DoS o malware. Un WIPS protege redes inalámbricas y un HIPS protege un equipo concreto.
+18|SMTPS (SMTP sobre TLS implícito) usa el puerto 465. El 25 es SMTP entre servidores y el 587, el envío con STARTTLS.
+19|ipconfig /flushdns vacía la caché de resolución DNS de Windows. ifconfig es de Unix.
+20|La sintaxis es netsh advfirewall firewall add rule name="…" dir=in action=allow protocol=TCP localport=4433.
+21|nc -v IP puerto intenta conectar y muestra si el puerto está abierto (con -z solo comprueba, sin enviar datos).
+22|Si el disco está cifrado con BitLocker, para acceder a los datos o restaurarlos hace falta la clave de recuperación de BitLocker (48 dígitos).
+23|RAID 10 (1+0) es una banda de espejos y necesita al menos 4 discos, siempre en número par.
+24|SSH usa por defecto el puerto TCP 22. El 21 es FTP (control) y el 69, TFTP.

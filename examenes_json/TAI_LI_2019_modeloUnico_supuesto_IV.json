@@ -12,7 +12,7 @@
         "23"
       ],
       "c": 2,
-      "e": "Pregunta oficial #1 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial verificada «25» (repasar Tema IV.7 en el Manual).",
+      "e": "255.255.255.128 tiene 25 bits a 1 (24 + 1, porque 128 = 10000000). Es una /25, con 126 direcciones para equipos.",
       "b": "IV",
       "t": 7
     },
@@ -25,7 +25,7 @@
         "Clase D."
       ],
       "c": 0,
-      "e": "Pregunta oficial #2 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «Clase A.».",
+      "e": "La clase de una dirección depende de su primer octeto: de 1 a 126, clase A (10 lo es, y además 10.0.0.0/8 es un rango privado); de 128 a 191, clase B; de 192 a 223, clase C; de 224 a 239, clase D (multicast).",
       "b": "IV",
       "t": 7
     },
@@ -38,7 +38,7 @@
         "256"
       ],
       "c": 1,
-      "e": "Pregunta oficial #3 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «2046».",
+      "e": "Una /21 deja 32 − 21 = 11 bits para equipos: 2¹¹ − 2 = 2046 direcciones utilizables.",
       "b": "IV",
       "t": 7
     },
@@ -51,7 +51,7 @@
         "10.0.0.1 - 10.0.7.254"
       ],
       "c": 3,
-      "e": "Pregunta oficial #4 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «10.0.0.1 - 10.0.7.254».",
+      "e": "10.0.0.0/21 abarca de 10.0.0.0 a 10.0.7.255 (ocho bloques /24). La dirección de red es la 10.0.0.0, la de broadcast la 10.0.7.255 y los equipos van de la 10.0.0.1 a la 10.0.7.254.",
       "b": "IV",
       "t": 7
     },
@@ -64,7 +64,7 @@
         "mv /etc/redhat-release"
       ],
       "c": 2,
-      "e": "Pregunta oficial #5 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «cat /etc/redhat-release».",
+      "e": "El fichero /etc/redhat-release contiene la versión de RHEL. También se puede consultar /etc/os-release o usar hostnamectl.",
       "b": "IV",
       "t": 1
     },
@@ -77,7 +77,7 @@
         "route add -static -net 10.0.5.0/24 -gateway 10.0.5.150"
       ],
       "c": 0,
-      "e": "Pregunta oficial #6 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial verificada «route -p add -net 10.0.5.0/24 -gateway 10.0.5.150» (repasar Tema IV.7 en el Manual).",
+      "e": "En Solaris, route -p add guarda la ruta de forma persistente (sobrevive a los reinicios); por ejemplo: route -p add -net 10.0.5.0/24 -gateway 10.0.5.150.",
       "b": "IV",
       "t": 7
     },
@@ -90,7 +90,7 @@
         "/etc/groups"
       ],
       "c": 2,
-      "e": "Pregunta oficial #7 (TAI LI 2019 · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.",
+      "e": "Los hashes de las contraseñas se guardan en /etc/shadow, que solo puede leer root. /etc/passwd contiene los datos de las cuentas, con una «x» en lugar de la contraseña.",
       "b": "IV",
       "t": 1
     },
@@ -103,7 +103,7 @@
         "SELECT * FROM V$VERSIONTABLE"
       ],
       "c": 0,
-      "e": "Pregunta oficial #8 (TAI LI 2019 · Supuesto II). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.",
+      "e": "La vista V$VERSION de Oracle muestra la versión de la base de datos y de sus componentes.",
       "b": "IV",
       "t": 2
     },
@@ -116,7 +116,7 @@
         "tar -cjf /home/opositor/temas/ TEMAS.tar.gz"
       ],
       "c": 0,
-      "e": "Pregunta oficial #9 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial verificada «tar -czf TEMAS.tar.gz /home/opositor/temas/» (repasar Tema IV.2 en el Manual).",
+      "e": "tar -czf crea (c) un fichero (f) comprimido con gzip (z). -x extrae y -j comprime con bzip2.",
       "b": "IV",
       "t": 1
     },
@@ -129,7 +129,7 @@
         "net localgroup administradores"
       ],
       "c": 3,
-      "e": "Pregunta oficial #10 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «net localgroup administradores».",
+      "e": "net localgroup <grupo> muestra los miembros de un grupo local; en Windows en español, net localgroup Administradores.",
       "b": "IV",
       "t": 1
     },
@@ -142,7 +142,7 @@
         "net accounts"
       ],
       "c": 3,
-      "e": "Pregunta oficial #11 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «net accounts».",
+      "e": "net accounts muestra la política de cuentas y contraseñas: longitud mínima, caducidad, historial, bloqueo, etc.",
       "b": "IV",
       "t": 1
     },
@@ -155,7 +155,7 @@
         "30 TB"
       ],
       "c": 1,
-      "e": "Pregunta oficial #12 (TAI LI 2019 · Supuesto II). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.",
+      "e": "RAID 6 reserva el equivalente a 2 discos para la paridad doble: (5 − 2) × 6 TB = 18 TB útiles.",
       "b": "IV",
       "t": 2
     },
@@ -168,7 +168,7 @@
         "docker start run SW2008"
       ],
       "c": 0,
-      "e": "Pregunta oficial #13 (TAI LI 2019 · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
+      "e": "docker run crea y arranca un contenedor a partir de una imagen. docker start arranca un contenedor que ya existe.",
       "b": "IV",
       "t": 3
     },
@@ -181,7 +181,7 @@
         "docker list-container -all"
       ],
       "c": 1,
-      "e": "Pregunta oficial #14 (TAI LI 2019 · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
+      "e": "docker ps lista solo los contenedores en marcha; con -a muestra también los detenidos.",
       "b": "IV",
       "t": 3
     },
@@ -194,7 +194,7 @@
         "Si, mediante PoE IEEE 802.3dt"
       ],
       "c": 2,
-      "e": "Pregunta oficial #15 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «Si, mediante PoE IEEE 802.3bt».",
+      "e": "Con unos 70 W hace falta PoE++ (IEEE 802.3bt), cuyo Tipo 4 entrega hasta unos 71-90 W al equipo. Gestionando el puerto PoE del switch, la sonda se puede encender y apagar de forma remota. 802.3at solo llega a 25,5 W.",
       "b": "IV",
       "t": 2
     },
@@ -207,7 +207,7 @@
         "Categoría 8."
       ],
       "c": 3,
-      "e": "Pregunta oficial #16 (TAI LI 2019 · Supuesto II). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.",
+      "e": "Para 25/40GBASE-T hace falta cableado de categoría 8 (hasta 30 m, 2000 MHz). La categoría 6A llega a 10 Gbps.",
       "b": "IV",
       "t": 10
     },
@@ -220,7 +220,7 @@
         "netsh advfirewall set allprofiles on"
       ],
       "c": 1,
-      "e": "Pregunta oficial #17 (TAI LI 2019 · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.",
+      "e": "netsh advfirewall set allprofiles state on activa el firewall de Windows en los perfiles de dominio, privado y público.",
       "b": "IV",
       "t": 9
     },
@@ -233,7 +233,7 @@
         "HIPS"
       ],
       "c": 2,
-      "e": "Pregunta oficial #18 (TAI LI 2019 · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.",
+      "e": "Un IPS de tipo NBA (Network Behavior Analysis) analiza el comportamiento del tráfico para detectar anomalías como DoS o malware. Un WIPS protege redes inalámbricas y un HIPS protege un equipo concreto.",
       "b": "IV",
       "t": 5
     },
@@ -246,7 +246,7 @@
         "425"
       ],
       "c": 1,
-      "e": "Pregunta oficial #19 (TAI LI 2019 · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.",
+      "e": "SMTPS (SMTP sobre TLS implícito) usa el puerto 465. El 25 es SMTP entre servidores y el 587, el envío con STARTTLS.",
       "b": "IV",
       "t": 3
     },
@@ -259,7 +259,7 @@
         "ifconfig /cleardns"
       ],
       "c": 1,
-      "e": "Pregunta oficial #20 (TAI LI 2019 · Supuesto II). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.",
+      "e": "ipconfig /flushdns vacía la caché de resolución DNS de Windows. ifconfig es de Unix.",
       "b": "IV",
       "t": 8
     },
@@ -273,7 +273,7 @@
       ],
       "reserva": true,
       "c": 2,
-      "e": "Pregunta de reserva #1 (TAI LI 2019 · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).",
+      "e": "La sintaxis es netsh advfirewall firewall add rule name=\"…\" dir=in action=allow protocol=TCP localport=4433.",
       "b": "IV",
       "t": 7
     },
@@ -287,7 +287,7 @@
       ],
       "reserva": true,
       "c": 1,
-      "e": "Pregunta de reserva #2 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «nc -v 10.0.4.22 422».",
+      "e": "nc -v IP puerto intenta conectar y muestra si el puerto está abierto (con -z solo comprueba, sin enviar datos).",
       "b": "IV",
       "t": 9
     },
@@ -301,7 +301,7 @@
       ],
       "reserva": true,
       "c": 1,
-      "e": "Pregunta de reserva #3 (TAI LI 2019 · Supuesto II). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.",
+      "e": "Si el disco está cifrado con BitLocker, para acceder a los datos o restaurarlos hace falta la clave de recuperación de BitLocker (48 dígitos).",
       "b": "IV",
       "t": 5
     },
@@ -315,7 +315,7 @@
       ],
       "reserva": true,
       "c": 2,
-      "e": "Pregunta de reserva #4 (TAI LI 2019 · Supuesto II). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.",
+      "e": "RAID 10 (1+0) es una banda de espejos y necesita al menos 4 discos, siempre en número par.",
       "b": "IV",
       "t": 2
     },
@@ -329,7 +329,7 @@
       ],
       "reserva": true,
       "c": 3,
-      "e": "Pregunta de reserva #5 (TAI LI 2019 · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.",
+      "e": "SSH usa por defecto el puerto TCP 22. El 21 es FTP (control) y el 69, TFTP.",
       "b": "IV",
       "t": 9
     }
