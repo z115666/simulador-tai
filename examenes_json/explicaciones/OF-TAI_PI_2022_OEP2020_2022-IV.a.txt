@@ -1,0 +1,6 @@
+2|MySQL escucha por defecto en el puerto TCP 3306. PostgreSQL usa el 5432, Oracle el 1521 y SQL Server el 1433.
+5|Una /24 tiene 2⁸ = 256 direcciones; quitando la de red y la de broadcast, quedan 254 para equipos.
+6|En la red 10.20.30.0/26 (bloques de 64 direcciones), la dirección de red es la .0, la de broadcast la .63 y los equipos van de la .1 a la .62.
+7|Squid es un proxy-caché web que soporta HTTP y HTTPS. InfluxDB es una base de datos de series temporales, Grafana una herramienta de visualización y Check_MK, de monitorización.
+8|Combinar la contraseña de la VPN (algo que se sabe) con un código SMS en el móvil (algo que se tiene) es autenticación de doble factor (2FA).
+9|Los puertos seguros (TLS implícito) son POP3S 995, SMTPS 465 e IMAPS 993. Para el envío también se usa el 587 con STARTTLS.

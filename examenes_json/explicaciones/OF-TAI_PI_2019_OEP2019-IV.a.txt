@@ -1,0 +1,5 @@
+5|La deduplicación guarda una sola vez los bloques repetidos y los referencia, lo que reduce el espacio y el coste de las copias. RTO y RPO son objetivos de recuperación y el vaulting es enviar soportes a una custodia externa.
+7|LVM (Logical Volume Manager) gestiona volúmenes lógicos de disco en Linux; no virtualiza máquinas. VMware, VirtualBox y Hyper-V son hipervisores.
+8|docker info muestra información global de la instalación: número de contenedores e imágenes, controlador de almacenamiento, versión, etc. docker inspect da el detalle de un objeto concreto.
+9|Active Directory es el servicio de directorio de Microsoft: un almacén jerárquico de objetos de la red (usuarios, equipos, grupos, impresoras) que facilita su localización y su administración centralizada, por ejemplo con GPO.
+11|osTicket es un sistema de tickets de código abierto. Remedy (BMC) es comercial y Nagios es una herramienta de monitorización, no de gestión de incidencias.

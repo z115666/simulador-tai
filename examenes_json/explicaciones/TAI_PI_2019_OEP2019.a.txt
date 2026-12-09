@@ -1,0 +1,38 @@
+0|Según el art. 11 del RD 1553/2005, el chip del DNIe incluye los certificados reconocidos de autenticación y de firma del ciudadano y el certificado electrónico de la autoridad emisora.
+3|El Capítulo II del Título III LOPDGDD regula los derechos de acceso, rectificación, supresión, limitación del tratamiento, portabilidad y oposición. El derecho a indemnización está en el RGPD, pero no en ese capítulo.
+5|Según el art. 11.2 de la Ley 39/2015, la firma solo es obligatoria para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir de acciones y renunciar a derechos. Para acceder a las notificaciones basta con identificarse.
+6|Según el art. 36.2 de la Ley 19/2013, en la Comisión de Transparencia y Buen Gobierno hay un representante de la AIReF, junto con un diputado, un senador y representantes del Tribunal de Cuentas, el Defensor del Pueblo, la AEPD y la Secretaría de Estado de Función Pública.
+7|La Agenda 2030 tiene 17 Objetivos de Desarrollo Sostenible y 169 metas.
+8|Según el art. 45 LO 3/2007, el plan de igualdad es obligatorio en las empresas de 50 o más trabajadores (antes de 2019, de más de 250) y cuando lo establezca el convenio colectivo aplicable. También puede imponerlo la autoridad laboral, en sustitución de una sanción.
+10|La DRAM (memoria dinámica de acceso aleatorio) es volátil: pierde los datos sin alimentación. Las memorias USB y flash y los discos ópticos no son volátiles.
+13|El método de la burbuja compara pares de elementos adyacentes y los intercambia si están desordenados. Repite pasadas hasta que no hay intercambios y su coste es O(n²).
+14|Un proceso zombi ya ha terminado, pero sigue en la tabla de procesos porque su padre no ha recogido su estado con wait(). Un huérfano es un proceso cuyo padre ha muerto y que adopta init.
+15|Los permisos rwx r-x r-- dan al propietario lectura, escritura y ejecución, al grupo lectura y ejecución (r-x) y a los demás, solo lectura.
+16|La integridad de entidad exige que ningún atributo de la clave primaria sea nulo. La regla de integridad referencial es la que se refiere a las claves ajenas.
+17|En un DFD, el proceso transforma los datos de entrada en datos de salida. Las entidades externas son el origen o el destino de los datos y los almacenes, datos en reposo.
+18|El dominio es el conjunto de valores válidos que puede tomar un atributo.
+19|La desnormalización introduce redundancia de forma controlada para mejorar el rendimiento de las consultas, porque evita joins. A cambio aumentan el tamaño y el riesgo de anomalías.
+20|La regla 7 de Codd es la de inserción, actualización y borrado de alto nivel (sobre conjuntos de filas), no de bajo nivel. Las demás opciones sí son reglas de Codd.
+22|La sintaxis es UPDATE tabla SET columna = valor [WHERE condición]; sin WHERE afecta a todas las filas.
+23|GRANT y REVOKE son DCL. CREATE, ALTER y DROP son DDL e INSERT, UPDATE y DELETE son DML.
+24|La plantilla definitiva del INAP da la c), aunque <details> y <mark> sí son etiquetas nuevas de HTML5. Técnicamente, la única etiqueta que no es nueva es <caption> (de la opción d), que ya existía en HTML 4. <footer>, <header> y <nav> también son nuevas. Para el examen, cuenta la plantilla oficial.
+25|Un diagrama de casos de uso contiene actores, casos de uso y relaciones (asociación, include, extend y generalización), normalmente dentro de los límites del sistema.
+26|Iterator es un patrón de comportamiento. Adapter y Composite son estructurales y Builder es creacional.
+28|El principio dice «la simplicidad, o el arte de maximizar la cantidad de trabajo no realizado, es esencial». La opción b) cambia «no realizado» por «realizado».
+29|UDDI es el registro para publicar y descubrir servicios web SOAP/WSDL. LLDP descubre vecinos en la capa 2 y SSDP se usa en UPnP.
+31|El principio Comprensible agrupa las pautas Legible, Predecible y Asistencia a la entrada de datos. Adaptable y Distinguible son del principio Perceptible y Navegable, del Operable.
+32|UI (User Interface) es la interfaz visual con la que se interactúa y UX (User Experience), la experiencia global del usuario con el producto.
+33|pwd (print working directory) muestra la ruta del directorio actual. passwd cambia la contraseña, ps muestra los procesos y cd cambia de directorio.
+35|Los tipos de copia de seguridad son completa, incremental y diferencial (también existen la sintética y la espejo). «Compartimental» no es un tipo de copia.
+37|SMTP significa Simple Mail Transfer Protocol y es el protocolo de envío de correo (puertos 25, 465 y 587).
+39|SNMP (Simple Network Management Protocol) se usa para gestionar y monitorizar dispositivos de red mediante agentes y MIB. IGMPv3 gestiona la pertenencia a grupos multicast.
+40|La inyección (SQL, comandos, LDAP…) ocurre cuando datos no confiables llegan a un intérprete dentro de un comando o una consulta. Ocupa el puesto A03 del OWASP Top 10 de 2021.
+41|Ryuk es un ransomware dirigido contra organizaciones; en 2021 afectó, por ejemplo, al SEPE.
+42|RSA es de clave pública (asimétrico). Blowfish, IDEA y Twofish son cifrados simétricos.
+43|La afirmación incorrecta es la b): WEP es mucho menos seguro que WPA2 y se rompe en minutos. Lo demás es cierto: la banda de 5 GHz tiene menos alcance y los 2,4 GHz comparten espectro con Bluetooth.
+45|UDP es un protocolo de transporte, como TCP. SMTP y FTP son de aplicación y ARP, de acceso a red o enlace.
+46|De abajo arriba, las capas OSI son física, enlace, red, transporte, sesión, presentación y aplicación.
+48|CLAUDIA es la herramienta del CCN-CERT para detectar amenazas complejas en el puesto de usuario (basada en microCLAUDIA y en un EDR). MARIA analiza malware de forma estática y GLORIA es un SIEM.
+49|BYOD significa Bring Your Own Device: el empleado usa su propio dispositivo para trabajar.
+53|SAS significa Serial Attached SCSI: SCSI serie, punto a punto, compatible con discos SATA.
+54|El atributo global hidden de HTML5 oculta el elemento, que no se muestra hasta que se quita el atributo, por ejemplo desde JavaScript. Aun así, la información debe protegerse también en el servidor.

@@ -1,0 +1,37 @@
+8|Según el art. 9 LO 3/2007 (garantía de indemnidad), cualquier represalia contra quien reclama por discriminación se considera también discriminación por razón de sexo.
+10|FLOPS son las operaciones de coma flotante por segundo; los supercomputadores se miden en petaFLOPS o exaFLOPS. Las instrucciones por segundo se miden en MIPS y la frecuencia de reloj, en Hz.
+11|Un nibble (o cuarteto) son 4 bits, medio byte, y equivale a un dígito hexadecimal.
+12|JPEG es un estándar internacional (ISO/IEC 10918) con compresión con pérdida, que genera ficheros ligeros. Cada vez que se vuelve a guardar pierde calidad y no admite transparencias (PNG y GIF sí).
+13|La afirmación incorrecta es la d): unir el último nodo con el primero es propio de una lista circular, no de una lista simplemente enlazada, cuyo último nodo apunta a null.
+14|OpenDocument (ODF) 1.0 se aprobó como norma ISO/IEC 26300:2006. Más tarde se aprobaron ODF 1.2 (2015) y ODF 1.3.
+15|La afirmación incorrecta es la d): el estándar para la preimpresión (artes finales para imprenta) es PDF/X. PDF/UA es para la accesibilidad, PDF/A para el archivo a largo plazo y PDF/E para documentos de ingeniería.
+16|En el modelo E/R de Métrica v3, el tipo de correspondencia es el número máximo de ocurrencias de cada entidad que pueden intervenir en una ocurrencia de la relación (1:1, 1:N, N:M). La cardinalidad indica el mínimo y el máximo de una entidad respecto a la otra.
+18|CRUD son las cuatro operaciones básicas sobre datos: Create, Read, Update y Delete. En SQL corresponden a INSERT, SELECT, UPDATE y DELETE.
+19|Un array guarda elementos del mismo tipo en posiciones de memoria consecutivas. El bytecode de Java es un código intermedio para la JVM, no código máquina, C++ es un lenguaje de tercera generación y esa declaración del array es válida.
+21|ORDER BY columna [ASC|DESC] ordena el resultado de una consulta y va al final de la sentencia SELECT.
+22|La durabilidad es una propiedad de las transacciones (la D de ACID), no del modelo orientado a objetos. Este se basa en la abstracción, el encapsulamiento, la modularidad, la jerarquía (herencia) y el polimorfismo.
+24|ADO.NET es el conjunto de clases de .NET para acceder a datos (Connection, Command, DataReader, DataSet). Entity Framework funciona por encima de ADO.NET.
+25|En Java los identificadores pueden contener letras, dígitos, _ y $, pero no pueden empezar por un dígito ni ser palabras reservadas como static. Los comentarios multilínea van entre /* y */.
+26|La afirmación incorrecta es la d): al haber más niveles hay más comunicación entre ellos, así que el coste de comunicaciones no disminuye. Las ventajas son la flexibilidad, la escalabilidad y la extensibilidad.
+28|CSS (hojas de estilo en cascada) define la presentación de las páginas web. XSS es un ataque (Cross-Site Scripting).
+29|XHTML exige cerrar todos los elementos, también los vacíos (<br />). Además, las etiquetas van en minúscula, el anidamiento debe ser correcto y los atributos no se pueden minimizar.
+30|Jakob Nielsen definió 10 heurísticas de usabilidad: visibilidad del estado del sistema, adecuación al mundo real, control y libertad, consistencia, prevención de errores, reconocimiento antes que recuerdo, flexibilidad, diseño minimalista, ayuda ante los errores y ayuda y documentación.
+31|Para el acceso remoto se recomienda dar los privilegios mínimos imprescindibles, normalmente menos que en local. También se recomienda cifrar el canal, usar un segundo factor y registrar las conexiones.
+32|El sistema operativo es software: gestiona el hardware, pero no lo incluye. Sí son funciones suyas planificar la CPU, controlar los permisos de los usuarios y atender las interrupciones.
+33|FCFS, SJF y Round Robin son algoritmos de planificación de procesos; los sistemas reales usan variantes, como la planificación por prioridades con quantum. El «algoritmo de agrupación» no es un algoritmo de planificación.
+34|La afirmación falsa es la d): con VDI el escritorio se ejecuta en el servidor, así que se puede acceder desde equipos poco potentes (clientes ligeros, tabletas, móviles).
+36|La documentación de Kubernetes aclara que no compila ni despliega código fuente, que no impone soluciones de registros ni de monitorización y que no limita el tipo de aplicaciones. Tampoco es un sistema exhaustivo de configuración, mantenimiento o autorreparación.
+38|En la topología en anillo, cada equipo se conecta punto a punto con sus vecinos y los datos circulan en un solo sentido (por ejemplo, Token Ring o FDDI).
+40|AAA son la autenticación (quién eres), la autorización (qué puedes hacer) y la contabilización o registro (Accounting, qué has hecho). Ejemplos son RADIUS y TACACS+.
+42|POLAN (Passive Optical LAN) es una red de área local con fibra óptica pasiva (GPON): un OLT central llega a los ONT de los usuarios mediante divisores pasivos, sin switches intermedios.
+43|UTP (Unshielded Twisted Pair) no tiene ningún apantallamiento. FTP tiene una lámina general y STP apantalla cada par.
+44|FTP es un protocolo de aplicación (nivel 7). RIP y BGP son protocolos de encaminamiento y ARP se asocia al nivel de red, aunque se sitúa entre el 2 y el 3.
+45|FF00::/8 son las direcciones multicast de IPv6. ::1/128 es loopback, FC00::/7 las direcciones únicas locales y 224.0.0.0/4 es el multicast de IPv4.
+46|El certificado contiene la clave pública, el sujeto o dominio, el emisor (la CA), el periodo de validez, el número de serie y la firma de la CA. La clave privada nunca forma parte del certificado.
+48|Según la plantilla oficial, la guía CCN-STIC 836 trata la seguridad en las redes privadas virtuales (VPN).
+49|Las VPN de nivel de transporte (SSL/TLS VPN, como OpenVPN o las de acceso web) usan TLS. IPsec es de nivel de red y MACsec, de enlace.
+50|La afirmación incorrecta es la c): KRACK fuerza la reinstalación de la misma clave ya en uso, lo que reinicia los nonces y permite reutilizarlos con esa clave. Ataca el handshake de 4 vías de WPA2.
+51|LXC (Linux Containers) es una tecnología de virtualización a nivel de sistema operativo basada en cgroups y namespaces del kernel. Es anterior a Docker y no depende de él.
+52|OSSEC es un HIDS de código abierto: analiza registros, comprueba la integridad de ficheros, detecta rootkits y puede responder de forma activa. Wazuh deriva de él.
+53|802.11 son las redes de área local inalámbricas. 802.1 son los protocolos de capa superior y de puenteo, 802.3 Ethernet y 802.19 la coexistencia inalámbrica.
+54|En ICMPv6, el tipo 2 es «Packet Too Big» y es clave para el descubrimiento de la MTU de la ruta. El 1 es destino inalcanzable, el 3 tiempo excedido y el 4, problema de parámetros.

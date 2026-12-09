@@ -1,0 +1,7 @@
+1|Los hipervínculos se crean con <a href="…">. <link> relaciona el documento con recursos externos, como hojas de estilo, y va en el <head>.
+4|Según la plantilla oficial, el polimorfismo. En concreto, usar el mismo nombre de método con distintos parámetros es la sobrecarga, que se considera polimorfismo ad hoc o estático. La sobrescritura con ligadura dinámica es el polimorfismo de subtipos.
+5|La comprensión de lista eleva al cuadrado los elementos mayores que 1 (3 y 2), así que da [9, 4]. El 1 queda fuera por el filtro if a > 1.
+6|DROP TABLE elimina la tabla, con su estructura y sus datos. TRUNCATE y DELETE solo borran filas y DELETE TABLE y ERASE TABLE no son sentencias válidas.
+10|HEVC (H.265) es un códec de vídeo. SOAP, WSDL y UDDI son los estándares clásicos de los servicios web.
+11|El diseño responsivo (responsive design) adapta la maquetación a cada tamaño de pantalla con media queries, rejillas flexibles e imágenes fluidas.
+14|NuGet es el gestor de paquetes de .NET. pip es el de Python, Maven el de Java y npm el de Node.js.

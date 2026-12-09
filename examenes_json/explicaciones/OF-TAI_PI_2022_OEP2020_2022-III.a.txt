@@ -1,0 +1,10 @@
+1|El producto más habitual de Oracle en un sistema de información es su sistema gestor de bases de datos (Oracle Database).
+4|El diagrama de estados (máquina de estados) describe los estados de un objeto, las transiciones entre ellos y los eventos que las provocan.
+5|De las opciones, la versión más reciente de UML es la 2.5; en concreto, la 2.5.1 de 2017. UML 3.0 no existe.
+6|Jakarta EE (antes Java EE) es el conjunto de especificaciones de la Eclipse Foundation para aplicaciones Java empresariales: servlets, JPA, CDI, REST, etc.
+7|.NET es la plataforma de desarrollo de Microsoft para crear aplicaciones web, de escritorio, móviles, de nube e IoT. Es multiplataforma (también Linux), funciona en contenedores Docker y sus lenguajes son C#, F# y VB.NET, no PHP.
+9|SOAP intercambia mensajes XML (un sobre con cabecera y cuerpo), normalmente sobre HTTP.
+10|HttpOnly impide que JavaScript lea la cookie (document.cookie), lo que reduce el robo de sesión por XSS. Secure obliga a usar HTTPS y SameSite limita el envío entre sitios.
+11|git merge integra en la rama actual los cambios de otra rama. git stash guarda temporalmente cambios, git checkout cambia de rama y git reset mueve la referencia HEAD.
+13|$_SESSION es la superglobal de PHP para guardar los datos de la sesión del usuario (tras session_start()). La de variables globales es $GLOBALS.
+14|Git, Subversion, Mercurial y CVS son sistemas de control de versiones: Git y Mercurial son distribuidos y SVN y CVS, centralizados.
