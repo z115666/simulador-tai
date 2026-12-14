@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-15
+- **Imprimir exámenes oficiales (formato academia):** cuadernillo para hacerlo en papel (portada con instrucciones y cronometraje, preguntas sin marcar, los dos supuestos con figuras, hoja de respuestas de burbujas, plantilla de corrección en página aparte y tabla para calcular la nota con la nota de corte) y solucionario comentado con la respuesta marcada y su explicación.
+- **IA a medida:** audio, test o guía de bloques enteros, temas sueltos o solo tus fallos (archivo de fuente único + orden copiada) desde Mi plan y Ajustes; botón «Explícamela con IA» en cada pregunta fallada (NotebookLM o Gemini); checklist de fuentes del cuaderno con los 123 enlaces de normativa listos para pegar.
+
 ## 2026-12-14 — Bloque I revisado y actualizado a diciembre de 2026
 - Actualizaciones fiables: el service worker descarga la versión nueva saltándose la caché HTTP del navegador (antes podía mezclar ficheros de la versión anterior durante unos minutos). Cuadro de la orden de NotebookLM a todo el ancho.
 - Órdenes de audio para NotebookLM pensadas para escuchar sin pantalla (metro o coche): conversación entre dos presentadores con tres tipos (clase completa, repaso exprés y trampas con simulacro oral), cifras y artículos dichos en voz alta, siglas explicadas, tablas convertidas en comparaciones, trampas planteadas como preguntas y preguntas rápidas con pausa. El pack semanal usa la misma orden e incluye tus fallos.

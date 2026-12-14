@@ -878,6 +878,7 @@ Estructura: 1) mapa del tema en tres frases y por qué cae en el examen; 2) reco
         <span class="sp"></span>
         <button class="btn secondary" type="button" data-act="ics">${ico('cal', 'sm')} Añadir a mi calendario (.ics)</button>
         <button class="btn secondary" type="button" data-act="pack">${ico('down', 'sm')} Pack semanal para NotebookLM</button>
+        <button class="btn secondary" type="button" data-act="medida">${ico('play', 'sm')} Audio o repaso a medida</button>
       </div>${P.perDay > (PL.perDay || 1) ? `<p class="small" style="margin:8px 0 0">Para llegar a tiempo, el plan usa <b>${P.perDay} temas al día</b>.</p>` : ''}</section>
       ${rd.length ? `<div class="section-title"><h2>Repasos de tema pendientes (${rd.length})</h2></div><div class="list">${rd.map((k) => `<div class="list-item"><span class="grow"><span class="title">${esc(temaName(k))}</span><br><span class="small muted">Repaso espaciado n.º ${(PL.rev[k].n || 0) + 1} (7, 21 y 45 días)</span></span><button class="btn sm" type="button" data-act="chuleta" data-k="${k}">Repasar chuleta</button></div>`).join('')}</div>` : ''}
       <div class="section-title"><h2>Esta semana</h2></div>
@@ -998,6 +999,107 @@ Cómo enseñas:
     </div></article>`;
   }
 
+  /* =========================================================== Impresión de exámenes oficiales (formato academia) */
+  function examPrintMenu(id) {
+    const e = EXAMS.find((x) => x.id === id); if (!e) return;
+    openSheet('Imprimir examen', `<p class="small muted">${esc(e.titulo)}. Elige «Guardar como PDF» como impresora para tener el PDF.</p>
+      <div class="stack">
+        <button class="btn" type="button" data-pexam="papel" data-id="${esc(id)}">${ico('print', 'sm')} Cuadernillo para hacerlo en papel</button>
+        <p class="tiny muted" style="margin:-4px 0 6px">Portada con instrucciones, preguntas sin marcar, los dos supuestos con sus figuras, hoja de respuestas para rellenar y, en página aparte, plantilla de corrección y tabla para calcular tu nota.</p>
+        <button class="btn secondary" type="button" data-pexam="sol" data-id="${esc(id)}">${ico('book', 'sm')} Solucionario comentado</button>
+        <p class="tiny muted" style="margin:-4px 0 6px">Cada pregunta con la respuesta correcta marcada y su explicación, para repasar en papel.</p>
+        <button class="btn secondary" type="button" data-pexam="ambos" data-id="${esc(id)}">${ico('print', 'sm')} Las dos cosas</button>
+      </div>`);
+  }
+  function examPrint(id, mode) {
+    closeSheet();
+    const e = EXAMS.find((x) => x.id === id); if (!e) return;
+    const sups = SUPS.filter((s) => s.id.startsWith('OF-' + e.id + '-')).sort((a, b) => (a.b > b.b ? 1 : -1));
+    const pen = Math.round(1 / (e.pen || 1 / 3)); const pi = e.turno === 'PI';
+    const main = e.preguntas.filter((p) => !p.reserva), res = e.preguntas.filter((p) => p.reserva);
+    const qHTML = (p, n, sol) => `<li class="pq" value="${n}"><p class="pq-t">${esc(p.q)}</p><ol class="pq-o" type="a">${p.o.map((o, j) => `<li class="${sol && j === p.c ? 'ok' : ''}">${esc(o)}${sol && j === p.c ? ' ✔' : ''}</li>`).join('')}</ol>${sol && p.e ? `<p class="pq-e"><b>Explicación:</b> ${esc(p.e)}</p>` : ''}</li>`;
+    const block = (arr, start, sol) => `<ol class="pq-list">${arr.map((p, i) => qHTML(p, start + i, sol)).join('')}</ol>`;
+    const supHTML = (s, sol) => { const m = s.preguntas.filter((p) => !p.reserva), r = s.preguntas.filter((p) => p.reserva);
+      return `<section class="p-sec p-break"><h2>Supuesto práctico · Bloque ${esc(s.b)}${s.b === 'III' ? ' (Desarrollo)' : s.b === 'IV' ? ' (Sistemas)' : ''}</h2><div class="p-ctx">${esc(s.contexto || '').split(/\n+/).map((t) => `<p>${t}</p>`).join('')}</div>${(s.img || []).map((im) => `<figure class="sup-fig"><img src="${esc(im.src)}" alt="${esc(im.alt || '')}"><figcaption class="tiny">${esc(im.alt || '')}</figcaption></figure>`).join('')}
+        <h3>Preguntas</h3>${block(m, 1, sol)}${r.length ? `<h3>Preguntas de reserva</h3>${block(r, m.length + 1, sol)}` : ''}</section>`; };
+    const bubbles = (from, n, label) => `<div class="ans-blk"><p class="ans-h">${label}</p><div class="ans-grid">${Array.from({ length: n }, (_, i) => `<div class="ans-r"><span class="ans-n">${from + i}</span>${'abcd'.split('').map((l) => `<span class="bub">${l}</span>`).join('')}</div>`).join('')}</div></div>`;
+    const key = (arr, from) => arr.map((p, i) => `<span class="key-c"><b>${from + i}</b> ${'abcd'[p.c]}</span>`).join('');
+    const today = new Date().toLocaleDateString('es-ES');
+    let html = '';
+    if (mode !== 'sol') {
+      html += `<article class="article pexam"><header class="p-cover"><p class="p-eyebrow">Técnicos Auxiliares de Informática de la AGE (C1) · ${pi ? 'Promoción interna' : 'Ingreso libre'}</p><h1>${esc(e.titulo)}</h1><p>Examen oficial del INAP · plantilla definitiva</p></header>
+        <div class="p-box"><h2>Instrucciones</h2><ul>
+          <li>Tiempo: <b>120 minutos</b> para todo el ejercicio. Ten preparado un cronómetro.</li>
+          <li>Primera parte: <b>${main.length} preguntas</b>${res.length ? ` y ${res.length} de reserva` : ''}. Segunda parte: elige <b>uno</b> de los dos supuestos.</li>
+          <li>Cada respuesta errónea resta <b>1/${pen}</b> de una correcta; en blanco no penaliza.</li>
+          <li>Marca tus respuestas en la hoja de respuestas del final. No mires la plantilla de corrección hasta terminar.</li></ul>
+          <div class="p-name">Nombre: ____________________________ &nbsp; Fecha: ___________ &nbsp; Hora de inicio: ______ &nbsp; Fin: ______</div></div>
+        <section class="p-sec"><h2>Primera parte · Cuestionario</h2>${block(main, 1, false)}${res.length ? `<h3>Preguntas de reserva</h3>${block(res, main.length + 1, false)}` : ''}</section>
+        ${sups.map((s) => supHTML(s, false)).join('')}
+        <section class="p-sec p-break"><h2>Hoja de respuestas</h2><p class="small">Rellena el círculo de la opción elegida. Para anular, tacha y marca la nueva.</p>
+          ${bubbles(1, e.preguntas.length, `Primera parte (1-${main.length}${res.length ? `, reserva ${main.length + 1}-${e.preguntas.length}` : ''})`)}
+          ${sups.map((s) => bubbles(1, s.preguntas.length, `Supuesto Bloque ${s.b} — marca solo el que elijas: ☐`)).join('')}</section>
+        <section class="p-sec p-break"><h2>Plantilla de corrección</h2><p class="small">Respuestas de la plantilla definitiva del INAP.</p>
+          <h3>Primera parte</h3><div class="key">${key(e.preguntas, 1)}</div>
+          ${sups.map((s) => `<h3>Supuesto Bloque ${s.b}</h3><div class="key">${key(s.preguntas, 1)}</div>`).join('')}
+          <h3>Calcula tu nota</h3><table class="p-calc"><thead><tr><th></th><th>Aciertos (A)</th><th>Errores (E)</th><th>En blanco</th><th>Neta = A − E/${pen}</th></tr></thead><tbody><tr><th scope="row">Primera parte</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">Supuesto</th><td></td><td></td><td></td><td></td></tr></tbody></table>
+          ${pi ? '' : `<p class="small">Referencia de la última convocatoria de ingreso libre (examen del 23-5-2026): nota de corte de <b>${String(CORTE.p1).replace('.', ',')}</b> netas en la primera parte y <b>${String(CORTE.p2).replace('.', ',')}</b> en el supuesto. Calificación por parte: si neta ≥ corte, 25 × (1 + (neta − corte) / (máximo − corte)); si no, 25 × neta / corte.</p>`}
+          <p class="small">Corrige con el solucionario comentado y anota en la app los temas que fallas.</p></section>
+        <p class="tiny print-foot">TAI Campus · ${esc(e.titulo)} · impreso el ${today}</p></article>`;
+    }
+    if (mode !== 'papel') {
+      html += `<article class="article pexam"><header class="p-cover"><p class="p-eyebrow">Solucionario comentado</p><h1>${esc(e.titulo)}</h1><p>Respuesta de la plantilla definitiva del INAP marcada con ✔ y explicada. Contrasta la normativa con el BOE consolidado.</p></header>
+        <section class="p-sec"><h2>Primera parte</h2>${block(main, 1, true)}${res.length ? `<h3>Reserva</h3>${block(res, main.length + 1, true)}` : ''}</section>
+        ${sups.map((s) => supHTML(s, true)).join('')}<p class="tiny print-foot">TAI Campus · Solucionario · ${esc(e.titulo)} · ${today}</p></article>`;
+    }
+    $('#printArea').innerHTML = html;
+    const imgs = [...$('#printArea').querySelectorAll('img')];
+    Promise.all(imgs.map((im) => im.complete ? 1 : new Promise((r) => { im.onload = im.onerror = r; }))).then(() => setTimeout(() => window.print(), 80));
+  }
+
+  /* =========================================================== IA a medida: audio o repaso de bloques, temas o fallos */
+  function aiMedida() {
+    openSheet('Audio o repaso a medida con IA', `<p class="small muted">Elige qué quieres repasar. Te preparo un único archivo para subir como fuente y la orden para NotebookLM (audio, test o guía) o para tu Gem de Gemini.</p>
+      <fieldset class="stack" style="border:0;padding:0;margin:0"><legend class="label">Contenido</legend>
+        <div class="row">${BLQS.map((b) => `<button class="chip" type="button" data-medb="${b}">Bloque ${b} completo</button>`).join('')}<button class="chip" type="button" data-medb="fallos">Solo mis fallos (${Q.filter((q) => S.fallos[q.id] !== undefined).length})</button><button class="chip" type="button" data-medb="none">Ninguno</button></div>
+        <div class="med-list">${BLQS.map((b) => `<p class="label" style="margin:10px 0 4px">Bloque ${b}</p>${TEMAS.filter((x) => x.b === b).map((x) => `<label class="check"><input type="checkbox" data-medt="${x.key}"> ${x.b}.${x.t} · ${esc(x.tit)}</label>`).join('')}`).join('')}</div>
+        <label class="check"><input type="checkbox" id="medFallos"> Incluir mis fallos de estos temas</label>
+      </fieldset>
+      <label class="field"><span>¿Qué quieres que haga la IA?</span><select id="medKind"><option value="clase">Audio: clase completa (conversación)</option><option value="expres">Audio: repaso exprés</option><option value="trampas">Audio: trampas y simulacro oral</option><option value="test">Test tipo INAP en el chat</option><option value="guia">Guía de estudio y mapa mental</option></select></label>
+      <p class="small" id="medInfo" aria-live="polite">Nada seleccionado.</p>
+      <div class="row"><button class="btn" type="button" data-medgo>${ico('down', 'sm')} Descargar fuente y copiar la orden</button></div>
+      <p class="tiny muted">En NotebookLM: Añadir fuente → Subir el archivo, deja marcada solo esa fuente y pega la orden (audio: Studio → Resumen de audio → Personalizar; test y guía: en el chat). Un bloque entero da audios más generales: para estudiar, mejor 1-3 temas por audio.</p>`);
+    medUpd();
+  }
+  const medSel = () => [...$$('[data-medt]')].filter((c) => c.checked).map((c) => c.dataset.medt);
+  function medUpd() { const ks = medSel(); const f = $('#medFallos') && $('#medFallos').checked; const nf = ks.length ? Q.filter((q) => ks.includes(q.b + '-' + q.t) && S.fallos[q.id] !== undefined).length : 0; const el = $('#medInfo'); if (el) el.textContent = ks.length ? `${plural(ks.length, 'tema seleccionado', 'temas seleccionados')}${f ? ` + ${plural(nf, 'fallo', 'fallos')}` : ''}.` : (MED_FALLOS ? 'Solo tus fallos pendientes.' : 'Nada seleccionado.'); }
+  let MED_FALLOS = false;
+  function medGo() {
+    const ks = medSel(); const kind = $('#medKind').value; const incF = MED_FALLOS || ($('#medFallos') && $('#medFallos').checked);
+    const fall = Q.filter((q) => S.fallos[q.id] !== undefined && (MED_FALLOS && !ks.length ? true : ks.includes(q.b + '-' + q.t)));
+    if (!ks.length && !(MED_FALLOS && fall.length)) { toast('Selecciona al menos un tema, un bloque o tus fallos.'); return; }
+    const nm = ks.length ? ks.map((k) => TMAP[k].b + '.' + TMAP[k].t).join(', ') : 'mis fallos';
+    const md = [`# Repaso a medida TAI · ${nm}`, `Generado el ${new Date().toLocaleDateString('es-ES')}.`, '', ...ks.map((k) => temaMarkdown(k) + '\n\n---\n'), incF && fall.length ? `## Mis fallos pendientes (${fall.length})\n\n` + fallosText(fall.slice(0, 120)) : ''].join('\n');
+    download(`TAI_a_medida_${ks.length ? ks.length + 'temas' : 'fallos'}_${dayStr()}.md`, md);
+    const scope = ks.length ? `los temas ${nm}` : 'mis preguntas falladas';
+    let pr;
+    if (['clase', 'expres', 'trampas'].includes(kind)) pr = audioPrompt(null, kind).replace('los temas de mi pack semanal y mis fallos', scope) + (incF && fall.length ? '\nDedica una parte a explicar «Mis fallos pendientes»: por qué fallé y la regla para no volver a fallar.' : '');
+    else pr = nlmPrompt(kind, null).replace(/de mis fallos/, `de ${scope}`);
+    copyText(pr).then((ok) => { closeSheet(); toast(ok ? 'Fuente descargada y orden copiada. Súbela a NotebookLM (o a tu Gem) y pega la orden.' : 'Fuente descargada. No se pudo copiar la orden: repite desde el botón.'); });
+  }
+  // Explicar una pregunta concreta con IA (NotebookLM o Gemini)
+  function askAI(id) {
+    const q = Q.find((x) => x.id === id); if (!q) return;
+    const pr = `Explícame esta pregunta de la oposición TAI (C1, AGE) como un profesor de academia: por qué la correcta lo es, por qué fallan las demás, qué norma o artículo la respalda y una regla para recordarlo. Después hazme 3 preguntas parecidas, de una en una. Responde en español de España; si algo puede haber cambiado, dímelo.\n\n${q.q}\n${q.o.map((o, j) => `${'abcd'[j]}) ${o}`).join('\n')}\nRespuesta oficial: ${'abcd'[q.c]}${q.src ? ` (${q.src})` : ''}`;
+    openSheet('Pregúntale a la IA', `<p class="small muted">Copia la orden y pégala en el chat de tu cuaderno de NotebookLM o en tu Gem «Profesor TAI» de Gemini.</p><textarea readonly class="nlm-prompt" id="nlmPrompt">${esc(pr)}</textarea><div class="row" style="margin-top:8px"><button class="btn" type="button" data-nlmcopy>${ico('check', 'sm')} Copiar orden</button><span class="small" id="nlmCopied" aria-live="polite"></span></div>
+      <div class="row" style="margin-top:12px">${nlmList().slice(0, 2).map((n) => `<a class="btn secondary sm" href="${esc(n.u)}" target="_blank" rel="noopener noreferrer">${ico('ext', 'sm')} ${esc(n.n)}</a>`).join('')}<a class="btn secondary sm" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">${ico('ext', 'sm')} Gemini</a></div>`);
+  }
+  // Fuentes recomendadas para el cuaderno: temario actualizado + normativa enlazada
+  function normasList() {
+    const m = new Map(); TEMAS.forEach((x) => ((TEMARIO[x.key] || {}).normas || []).forEach((n) => { const u = safeUrl(n.url); if (u && !m.has(u)) m.set(u, n.nombre); }));
+    return [...m.entries()];
+  }
+
   /* =========================================================== Vista: Tests */
   let exFilter = 'all';
   const bestFor = (e) => { const h = S.hist.filter((x) => (x.tipo === 'oficial' || x.tipo === 'oficial1') && String(x.tit || '').startsWith(e.titulo + ' ·')); return h.length ? Math.max(...h.map((x) => x.nota / 10)) : null; };
@@ -1057,6 +1159,7 @@ Cómo enseñas:
               <select id="sup-${esc(e.id)}" style="width:auto;min-height:36px;padding:4px 8px"><option value="IV">Supuesto Sistemas</option><option value="III">Supuesto Desarrollo</option></select>
               <button class="btn sm" type="button" data-act="oficial" data-id="${esc(e.id)}">Examen completo</button>
               <button class="btn secondary sm" type="button" data-act="oficial1" data-id="${esc(e.id)}">Solo 1.ª parte</button>
+              <button class="btn ghost sm" type="button" data-pexmenu="${esc(e.id)}" aria-label="Imprimir ${esc(e.titulo)}">${ico('print', 'sm')} Imprimir</button>
             </div>
           </div>`; }).join('')}
       </div>
@@ -1170,7 +1273,7 @@ Cómo enseñas:
       <div class="opts" role="group" aria-labelledby="qText">
         ${q.o.map((o, k) => { const st = EX.struck[EX.i][k]; let cls = 'opt'; if (shown && k === q.c) cls += ' correct'; else if (shown && k === a) cls += ' wrong'; if (st && !shown) cls += ' struck'; return `<div class="opt-row"><button class="${cls}" type="button" data-opt="${k}" aria-pressed="${!shown && a === k}" ${shown ? 'disabled' : ''}><span class="letter">${L[k]}</span><span class="txt">${esc(o)}</span></button>${!shown ? `<button class="strike" type="button" data-strike="${k}" aria-pressed="${st}" aria-label="Tachar opción ${L[k]}" title="Tachar para descartar">${ico('x', 'sm')}</button>` : ''}</div>`; }).join('')}
       </div>
-      ${shown ? `<div class="feedback ${a === q.c ? 'ok' : 'ko'}" role="status"><b>${a === q.c ? '¡Correcta!' : `Incorrecta. La respuesta es la ${L[q.c]}.`}</b>${esc(q.e || '')}${a !== q.c ? tagChips(q.id) : ''}${q.b && q.t ? `<div style="margin-top:8px"><button class="btn ghost sm" type="button" data-ex="tema" data-k="${q.b}-${q.t}">${ico('book', 'sm')} Repasar el tema ${q.b}.${q.t} sin salir</button></div>` : ''}</div>` : ''}`;
+      ${shown ? `<div class="feedback ${a === q.c ? 'ok' : 'ko'}" role="status"><b>${a === q.c ? '¡Correcta!' : `Incorrecta. La respuesta es la ${L[q.c]}.`}</b>${esc(q.e || '')}${a !== q.c ? tagChips(q.id) + `<button class="btn ghost sm" type="button" data-askai="${esc(q.id)}">${ico('ext', 'sm')} Explícamela con IA</button>` : ''}${q.b && q.t ? `<div style="margin-top:8px"><button class="btn ghost sm" type="button" data-ex="tema" data-k="${q.b}-${q.t}">${ico('book', 'sm')} Repasar el tema ${q.b}.${q.t} sin salir</button></div>` : ''}</div>` : ''}`;
     $('#exAct').innerHTML = `
       <button class="btn secondary" type="button" data-ex="prev" ${EX.i === 0 ? 'disabled' : ''}>${ico('left', 'sm')} Anterior</button>
       <button class="btn secondary" type="button" data-ex="flag" aria-pressed="${EX.flag[EX.i]}">${ico('flag', 'sm')} ${EX.flag[EX.i] ? 'Desmarcar' : 'Marcar'}</button>
@@ -1269,7 +1372,7 @@ Cómo enseñas:
     el.scrollTo({ top: 0 });
     const drawRev = (f) => {
       const items = ex.qs.map((q, k) => ({ q, k, a: ex.ans[k] })).filter(({ q, k, a }) => f === 'ko' ? a !== null && a !== q.c : f === 'blank' ? a === null : f === 'doubt' ? ex.doubt[k] : f === 'flag' ? ex.flag[k] : true);
-      $('#revList').innerHTML = items.length ? items.map(({ q, k, a }) => `<article class="qcard"><div class="qmeta"><b>#${k + 1}</b>${q.b ? blqPill(q.b) : ''}${q.b && q.t ? `<span>Tema ${q.b}.${q.t}</span>` : ''}<span>${a === null ? 'En blanco' : a === q.c ? '<span class="tag ok">Acierto</span>' : '<span class="tag ko">Fallo</span>'}</span>${q.scored === false ? '<span class="tag">Reserva sin puntuar</span>' : ''}</div><h3 class="qtext" style="font-size:1rem">${esc(q.q)}</h3><div class="opts">${q.o.map((o, j) => `<div class="opt ${j === q.c ? 'correct' : a === j ? 'wrong' : ''}" style="cursor:default"><span class="letter">${L[j]}</span><span>${esc(o)}</span></div>`).join('')}</div>${q.e ? `<div class="feedback ok" style="background:var(--surface-2);border-color:var(--line-2)">${esc(q.e)}</div>` : ''}${a !== null && a !== q.c ? tagChips(q.id) : ''}</article>`).join('') : '<p class="empty">No hay preguntas en este filtro.</p>';
+      $('#revList').innerHTML = items.length ? items.map(({ q, k, a }) => `<article class="qcard"><div class="qmeta"><b>#${k + 1}</b>${q.b ? blqPill(q.b) : ''}${q.b && q.t ? `<span>Tema ${q.b}.${q.t}</span>` : ''}<span>${a === null ? 'En blanco' : a === q.c ? '<span class="tag ok">Acierto</span>' : '<span class="tag ko">Fallo</span>'}</span>${q.scored === false ? '<span class="tag">Reserva sin puntuar</span>' : ''}</div><h3 class="qtext" style="font-size:1rem">${esc(q.q)}</h3><div class="opts">${q.o.map((o, j) => `<div class="opt ${j === q.c ? 'correct' : a === j ? 'wrong' : ''}" style="cursor:default"><span class="letter">${L[j]}</span><span>${esc(o)}</span></div>`).join('')}</div>${q.e ? `<div class="feedback ok" style="background:var(--surface-2);border-color:var(--line-2)">${esc(q.e)}</div>` : ''}${a !== null && a !== q.c ? tagChips(q.id) + `<button class="btn ghost sm" type="button" data-askai="${esc(q.id)}">${ico('ext', 'sm')} Explícamela con IA</button>` : ''}</article>`).join('') : '<p class="empty">No hay preguntas en este filtro.</p>';
     };
     drawRev('all');
     el.onclick = (e) => {
@@ -1472,7 +1575,10 @@ Cómo enseñas:
         <form class="stack" id="nlmForm" style="margin-top:12px"><label class="field"><span>Nombre</span><input id="nlmName" maxlength="80" placeholder="Ej.: Bloque III · Desarrollo"></label><label class="field"><span>Dirección del cuaderno</span><input id="nlmUrl" type="url" inputmode="url" placeholder="https://notebooklm.google.com/notebook/…"></label><div class="row"><button class="btn secondary" type="submit">${ico('plus', 'sm')} Añadir cuaderno</button></div></form>
         <p class="label" style="margin-top:16px">Fuentes actualizadas para tus cuadernos</p>
         <div class="row">${BLQS.map((b) => `<button class="btn secondary sm" type="button" data-nlmblq="${b}">${ico('down', 'sm')} Bloque ${b} (.md)</button>`).join('')}</div>
-        <p class="small muted" style="margin-bottom:0">Cada archivo incluye el temario vigente del bloque y sus preguntas oficiales con solución. Súbelos como fuente y elimina las versiones antiguas.</p></section>
+        <p class="small muted">Cada archivo incluye el temario vigente del bloque y sus preguntas oficiales con solución. Súbelos como fuente y elimina las versiones antiguas.</p>
+        <p class="label" style="margin-top:16px">Checklist de fuentes de tu cuaderno</p>
+        <ul class="small" style="margin-top:4px"><li>Los 4 bloques actualizados (.md) de arriba, del ${new Date().toLocaleDateString('es-ES')}.</li><li>La normativa oficial enlazada (${normasList().length} enlaces del BOE, EUR-Lex y organismos): <button class="btn ghost sm" type="button" data-act="normas">Copiar todos los enlaces</button> y pégalos en Añadir fuente → Sitio web (NotebookLM admite varios a la vez).</li><li>Opcional: tu pack semanal o un archivo «a medida» con tus fallos.</li></ul>
+        <div class="row"><button class="btn secondary sm" type="button" data-act="medida">${ico('play', 'sm')} Audio o repaso a medida (bloques, temas o fallos)</button></div></section>
       ${gemCard()}
       <section class="card" aria-labelledby="updTit"><h2 id="updTit">Versión de la app</h2><p class="small">Versión instalada: <b id="appVer">${esc(window.TAI_APP_SW || '—')}</b>. Si ves contenido antiguo, fuerza la actualización: se borra solo la copia sin conexión, <b>no tu progreso</b>.</p><button class="btn secondary" type="button" data-act="forceupd">${ico('repeat', 'sm')} Forzar actualización</button></section>
       <section class="card"><h2>Sobre los datos</h2><p class="small">${esc(PRG.convocatoria)}.</p><p class="small muted">Las preguntas oficiales proceden de los cuestionarios y plantillas definitivas del INAP (2018-2025), de ingreso libre y de promoción interna. Algunas preguntas antiguas pueden estar afectadas por cambios normativos posteriores: se señalan con un aviso. Contrasta siempre con el texto consolidado del BOE.</p><p class="small"><a href="${esc(PRG.boeUrl)}" target="_blank" rel="noopener noreferrer">Ver la convocatoria en el BOE</a></p></section>
@@ -1566,6 +1672,11 @@ Cómo enseñas:
     const pr = t.closest('[data-print]'); if (pr) { printTemas(pr.dataset.print); return; }
     const tsb = t.closest('[data-tts]'); if (tsb) { ttsCmd(tsb.dataset.tts, ($('#ttsBox') || {}).dataset ? $('#ttsBox').dataset.k : null); return; }
     const rvd = t.closest('[data-revdone]'); if (rvd) { revDone(rvd.dataset.revdone); toast('Repaso anotado. Próximo repaso: ' + fmtDate(PL.rev[rvd.dataset.revdone].due) + '.'); vReader(rvd.dataset.revdone); return; }
+    const pxm = t.closest('[data-pexmenu]'); if (pxm) { examPrintMenu(pxm.dataset.pexmenu); return; }
+    const pxe = t.closest('[data-pexam]'); if (pxe) { examPrint(pxe.dataset.id, pxe.dataset.pexam); return; }
+    const mb = t.closest('[data-medb]'); if (mb) { const v = mb.dataset.medb; MED_FALLOS = v === 'fallos'; $$('[data-medt]').forEach((c) => { c.checked = BLQS.includes(v) ? TMAP[c.dataset.medt].b === v || c.checked : v === 'none' || v === 'fallos' ? false : c.checked; }); medUpd(); return; }
+    const mg = t.closest('[data-medgo]'); if (mg) { medGo(); return; }
+    const aai = t.closest('[data-askai]'); if (aai) { askAI(aai.dataset.askai); return; }
     const pm = t.closest('[data-printmenu]'); if (pm) { printMenu(pm.dataset.printmenu); return; }
     const rm = t.closest('[data-rmode]'); if (rm) { rMode = rm.dataset.rmode; const k = (location.hash.match(/temario\/([IV]+-\d+)/) || [])[1]; if (k) { if (location.hash.includes('/sec-')) history.replaceState(null, '', '#/temario/' + k); vReader(k); const b = $(`[data-rmode="${rMode}"]`); b && b.focus(); } return; }
     const rt2 = t.closest('[data-rturno]'); if (rt2) { rTurno = rt2.dataset.rturno; const k = (location.hash.match(/temario\/([IV]+-\d+)/) || [])[1]; if (k) $('#rBody').innerHTML = examQsHTML(k); return; }
@@ -1597,6 +1708,8 @@ Cómo enseñas:
     else if (a === 'ics') exportIcs();
     else if (a === 'pack') weeklyPack();
     else if (a === 'forceupd') forceUpdate();
+    else if (a === 'medida') aiMedida();
+    else if (a === 'normas') { const L2 = normasList(); copyText(L2.map(([u]) => u).join('\n')).then((ok) => toast(ok ? `${L2.length} enlaces copiados: en NotebookLM, Añadir fuente → Sitio web y pégalos.` : 'No se pudo copiar.')); }
     else if (a === 'gemcopy') copyText(GEM_TXT).then((ok) => toast(ok ? 'Instrucciones copiadas: pégalas al crear el Gem.' : 'No se pudo copiar; despliega «Ver las instrucciones».'));
     else if (a === 'repaso') startRepaso();
     else if (a === 'quick') startQuick();
@@ -1611,6 +1724,7 @@ Cómo enseñas:
   });
   document.addEventListener('change', (e) => {
     const tr = e.target.closest('[data-ttsrate]'); if (tr) { S.cfg.ttsRate = +tr.value; save('cfg'); if (TTS) { TTS.rate = +tr.value; speechSynthesis.cancel(); if (!TTS.paused) setTimeout(ttsSpeak, 50); } return; }
+    if (e.target.closest('[data-medt]') || e.target.id === 'medFallos') { if (e.target.closest('[data-medt]')) MED_FALLOS = false; medUpd(); return; }
     const nv = e.target.closest('[data-nlmvar]'); if (nv) { S.cfg.audioVar = nv.value; save('cfg'); const ta = $('#nlmPrompt'); const k = ($('#sheet [data-nlmtts]') || {}).dataset ? $('#sheet [data-nlmtts]').dataset.nlmtts : S.cfg.last; if (ta) ta.value = audioPrompt(k, nv.value); const af = $('#sheet [data-audiofmt]'); if (af) af.textContent = AUDIO_VARS[nv.value].fmt; const m = $('#nlmCopied'); if (m) m.textContent = ''; return; }
     const ns = e.target.closest('[data-nlm-sel]'); if (ns) { S.cfg.nlmSel = +ns.value; save('cfg'); const go = $('#nlmGo'); const n = nlmList()[+ns.value]; if (go && n) go.href = n.u; return; }
     const c = e.target.closest('[data-chk]'); if (c) { const k = c.dataset.chk; if (c.checked) markStudied(k); else { delete S.check[k]; delete PL.rev[k]; savePlan(); } save('check'); toast(c.checked ? 'Tema marcado como estudiado.' : 'Marca retirada.'); }
