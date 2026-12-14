@@ -208,7 +208,8 @@ details[open] > summary::before { transform: rotate(90deg); }
 .reader-toc a { display: block; padding: 6px 10px; border-left: 2px solid var(--line); color: var(--ink-2); text-decoration: none; font-size: .875rem; }
 .reader-toc a:hover { border-color: var(--brand); color: var(--ink); }
 .article { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(18px, 3vw, 40px); box-shadow: var(--shadow); }
-.article .prose { font-size: var(--fs-read); line-height: 1.65; }
+.article .prose { font-size: var(--fs-read); line-height: 1.65; overflow-wrap: break-word; }
+.article .prose li, .article .prose p { overflow-wrap: anywhere; }
 .article .prose > * { max-width: var(--read); }
 .article .prose .table-wrap { max-width: none; }
 .article h1 { margin-bottom: .3em; }

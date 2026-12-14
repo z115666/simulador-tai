@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 2026-12-14 — Temario a nivel de academia: piloto con el tema IV.7
+
+- El tema IV.7 (TCP/IP y OSI, el más preguntado con 83 preguntas oficiales) se ha reescrito a nivel de manual de academia: pasa de unas 1.700 a unas 7.600 palabras, con 19 apartados y 15 tablas. Incluye cabeceras Ethernet, IPv4, TCP e IPv6 campo a campo, direcciones especiales (RFC 6890), 7 ejercicios resueltos de subredes y VLSM, encaminamiento con distancias administrativas, estados de TCP y control de congestión, QUIC/HTTP3, comandos de Windows y Linux, IPv6 completo, 20 trampas, 20 tarjetas y un apartado sobre cómo lo pregunta el tribunal.
+- Actualizado a 2026: TCP en la RFC 9293, HTTP/2 en la RFC 9113, QUIC y HTTP/3, el espacio de documentación IPv6 3fff::/20 (RFC 9637) y el dato de adopción de IPv6 (Google supera el 50 % en marzo de 2026).
+- Nuevo flujo editorial: los temas ampliados viven en `temario/fuentes/<B>-<T>.json` y se integran con `scripts/integrar_tema.py`, que valida la estructura y guarda una copia del bloque anterior en `versions/temario-<fecha>/` para poder revertir.
+- Accesibilidad móvil: el texto largo sin espacios (direcciones IPv6, URL) ya no provoca scroll horizontal a 360 px (`overflow-wrap`). Comprobados los 34 temas.
+
 ## 2026-12-10 (tarde) — Explicaciones propias en todos los exámenes oficiales
 
 - Las 1.260 preguntas oficiales (libre 2018-2025 y promoción interna 2018-2025, con todos los supuestos) tienen explicación propia: artículo o norma aplicable, por qué es correcta y por qué fallan las demás. Ya no queda ninguna que diga solo «según la plantilla».
