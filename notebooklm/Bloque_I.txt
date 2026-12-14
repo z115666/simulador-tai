@@ -1,222 +1,334 @@
 # TAI 2027 · Bloque I: Organización del Estado y Administración Electrónica (Temas 1 a 9)
 Fuente preparada para estudio y NotebookLM (temario oficial Anexo V BOE-A-2026-24839 + preguntas reales INAP 2019–2025).
 
-## Tema I.1: La Constitución Española de 1978: estructura, derechos fundamentales y la Corona
+## Tema I.1: La Constitución Española de 1978: estructura y contenido; derechos y deberes fundamentales, su garantía y suspensión; la Corona
 
-Origen y estructura de la Constitución, Título Preliminar, catálogo de derechos y deberes del Título I con su sistema de garantías y de suspensión, la Corona (funciones, refrendo, sucesión y regencia) y la reforma constitucional.
+Primer tema del programa y fijo en el examen: 15 preguntas oficiales entre 2018 y 2025, casi siempre literales del articulado. Cubre la elaboración, los caracteres y la estructura de la Constitución (títulos, artículos y disposiciones); el Título Preliminar; el Título I completo, con los derechos fundamentales, los derechos y deberes de los ciudadanos y los principios rectores; el sistema de garantías (arts. 53 y 54, amparo, habeas corpus) y la suspensión de derechos (art. 55 y estados del art. 116 con la LO 4/1981 y la doctrina del TC sobre la COVID-19); la Corona (sucesión, Regencia, tutela, funciones del Rey y refrendo), y la reforma constitucional con las cuatro reformas hechas (la última, la del art. 69.3 de mayo de 2026) y las que están en tramitación.
 
 ### Ideas clave para el examen
-- Aprobada por las Cortes el 31-10-1978, ratificada en referéndum el 6-12-1978, sancionada el 27-12-1978 y publicada y en vigor el 29-12-1978.
-- 169 artículos en un Título Preliminar y 10 Títulos; 4 disposiciones adicionales, 9 transitorias, 1 derogatoria y 1 final.
-- Derechos fundamentales «estrictos»: art. 14 y Sección 1.ª del Capítulo II (arts. 15-29): amparo, procedimiento preferente y sumario y desarrollo por ley orgánica.
-- Estado de alarma: no suspende derechos. Excepción y sitio: suspenden los del art. 55.1 (el 17.3 solo en sitio).
-- Refrendo (art. 64): Presidente del Gobierno y ministros; el Presidente del Congreso refrenda la propuesta y el nombramiento del Presidente del Gobierno y la disolución del art. 99.5.
-- Cuatro reformas: 1992 (art. 13.2), 2011 (art. 135), 2024 (art. 49) y 2026 (art. 69.3).
+- Calendario: aprobada por las Cortes el 31-10-1978, ratificada en referéndum el 6-12-1978 (Día de la Constitución), sancionada el 27-12-1978 y publicada y en vigor el 29-12-1978.
+- Estructura: preámbulo, 169 artículos (Título Preliminar + 10 títulos), 4 disposiciones adicionales, 9 transitorias, 1 derogatoria y 1 final.
+- Derechos con máxima protección (amparo y procedimiento preferente y sumario): art. 14, arts. 15-29 (Sección 1.ª) y objeción de conciencia (art. 30.2). Se desarrollan por ley orgánica (art. 81). La propiedad (art. 33) NO tiene amparo.
+- Suspensión: Capítulo V del Título I (art. 55). La alarma NO suspende derechos; la excepción y el sitio suspenden los del art. 55.1, y el art. 17.3 (asistencia letrada al detenido) solo en el estado de sitio.
+- Refrendo (art. 64): el Presidente del Gobierno y los ministros. El Presidente del Congreso refrenda la propuesta y el nombramiento del Presidente del Gobierno y la disolución del art. 99.5. No necesitan refrendo los actos del art. 65.2 (Casa del Rey).
+- Sucesión (art. 57.1): línea anterior > grado más próximo > varón > mayor edad. Heredera: Leonor, Princesa de Asturias, que juró la Constitución el 31-10-2023.
+- Reforma: ordinaria (art. 167, 3/5 de cada Cámara; referéndum solo si lo pide 1/10 de una Cámara en 15 días) o agravada (art. 168, 2/3 + disolución + 2/3 + referéndum obligatorio).
+- Cuatro reformas, todas por el art. 167: 1992 (art. 13.2), 2011 (art. 135), 2024 (art. 49) y 2026 (art. 69.3, senador propio para Formentera, BOE de 20-05-2026).
 
 ### Normativa y referencias oficiales
-- Constitución Española (texto consolidado, BOE) (https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229)
+- Constitución Española (texto consolidado, última modificación 20-05-2026) (https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229)
+- Reforma del art. 69.3 CE, de 19 de mayo de 2026 (Formentera) (https://www.boe.es/eli/es/ref/2026/05/19/(1))
+- LO 2/2026, de 30 de junio, que adapta la LOREG a la reforma del art. 69.3 (https://www.boe.es/eli/es/lo/2026/06/30/2)
 - LO 4/1981, de los estados de alarma, excepción y sitio (https://www.boe.es/buscar/act.php?id=BOE-A-1981-12774)
-- Reforma del art. 69.3 CE (BOE 20-05-2026) (https://www.boe.es/eli/es/ref/2026/05/19/(1))
+- LO 2/1979, del Tribunal Constitucional (recurso de amparo) (https://www.boe.es/buscar/act.php?id=BOE-A-1979-23709)
+- LO 6/1984, del procedimiento de habeas corpus (https://www.boe.es/eli/es/lo/1984/05/24/6/con)
+- LO 3/2014, por la que se hace efectiva la abdicación de Juan Carlos I (https://www.boe.es/eli/es/lo/2014/06/18/3)
 
-### 1. Elaboración y estructura
-La Constitución de 1978 nace del consenso de la Transición. Las Cortes elegidas en junio de 1977 encargaron el borrador a una Ponencia de siete diputados (los «padres de la Constitución»). El texto se aprobó en sesiones plenarias del Congreso y del Senado el 31 de octubre de 1978, se ratificó en referéndum el 6 de diciembre, el Rey lo sancionó el 27 de diciembre y se publicó en el BOE el 29 de diciembre de 1978, fecha de su entrada en vigor (disposición final).
+### 1. Elaboración de la Constitución de 1978
+La Constitución culmina la Transición. Tras la Ley 1/1977 para la Reforma Política y las elecciones del 15 de junio de 1977, las Cortes asumieron de hecho la tarea constituyente. La Comisión de Asuntos Constitucionales y Libertades Públicas del Congreso encargó el anteproyecto a una Ponencia de siete diputados, los «padres de la Constitución»: Gabriel Cisneros, Miguel Herrero y Rodríguez de Miñón y José Pedro Pérez-Llorca (UCD), Gregorio Peces-Barba (PSOE), Jordi Solé Tura (PCE), Manuel Fraga (AP) y Miquel Roca (Minoría Catalana).
 
-Es una constitución extensa, rígida (su reforma exige procedimientos agravados) y de valor normativo directo: vincula a todos los poderes públicos y a los ciudadanos (art. 9.1) y es la norma suprema del ordenamiento.
+El texto se debatió en el Congreso y en el Senado; las diferencias se resolvieron en una Comisión Mixta. Ambas Cámaras lo aprobaron en sesiones separadas el 31 de octubre de 1978. Se ratificó en referéndum el 6 de diciembre de 1978, con casi un 88 % de votos a favor; el Rey Juan Carlos I lo sancionó ante las Cortes el 27 de diciembre y se publicó en el BOE el 29 de diciembre de 1978. Según la disposición final, entró en vigor ese mismo día y también se publica en las demás lenguas de España.
+
+| Hito | Fecha |
+| --- | --- |
+| Aprobación por el Pleno del Congreso y el Pleno del Senado | 31 de octubre de 1978 |
+| Referéndum de ratificación | 6 de diciembre de 1978 (Día de la Constitución) |
+| Sanción por el Rey ante las Cortes | 27 de diciembre de 1978 |
+| Publicación en el BOE y entrada en vigor | 29 de diciembre de 1978 |
+
+### 2. Caracteres y fuentes de inspiración
+- Escrita y codificada, en un único texto.
+- Extensa: 169 artículos; es la segunda más larga de la historia de España, tras la de 1812.
+- Consensuada: fruto del acuerdo entre las principales fuerzas políticas, por eso utiliza a veces conceptos abiertos.
+- Rígida: su reforma exige mayorías reforzadas y procedimientos especiales (Título X), no basta una ley ordinaria.
+- Normativa: es norma jurídica directamente aplicable que vincula a los ciudadanos y a los poderes públicos (art. 9.1). Es la norma suprema y el TC controla que las leyes se ajusten a ella.
+- Derivada: se inspira en la Ley Fundamental de Bonn de 1949 (moción de censura constructiva, Tribunal Constitucional, contenido esencial de los derechos), en la Constitución italiana de 1947 (Estado regional), en la portuguesa de 1976, en la Constitución española de 1931 y en la Declaración Universal de Derechos Humanos (art. 10.2).
+- Forma de Estado y de gobierno: Estado social y democrático de Derecho, descentralizado en comunidades autónomas («Estado de las Autonomías»), con monarquía parlamentaria como forma política.
+
+### 3. Estructura: parte dogmática, parte orgánica y disposiciones
+La doctrina distingue una parte dogmática, con los valores, principios y derechos (Título Preliminar y Título I), y una parte orgánica, con la organización de los poderes del Estado (Títulos II a IX). El Título X regula la reforma.
 
 | Parte | Artículos | Contenido |
 | --- | --- | --- |
-| Preámbulo | — | Declara la voluntad de la Nación española (sin valor normativo directo, sí interpretativo) |
-| Título Preliminar | 1-9 | Principios del Estado, soberanía, forma política, lenguas, bandera, capital, partidos, sindicatos, FFAA, art. 9.3 |
+| Preámbulo | — | Voluntad de la Nación española de establecer la justicia, la libertad y la seguridad. Sin valor normativo directo, pero sí interpretativo |
+| Título Preliminar | 1-9 | Principios fundamentales: Estado, soberanía, forma política, unidad y autonomía, lenguas, bandera, capital, partidos, sindicatos, Fuerzas Armadas y art. 9 |
 | Título I | 10-55 | De los derechos y deberes fundamentales (5 capítulos) |
 | Título II | 56-65 | De la Corona |
-| Título III | 66-96 | De las Cortes Generales (incluye elaboración de leyes y tratados internacionales) |
-| Título IV | 97-107 | Del Gobierno y de la Administración (incluye Consejo de Estado, art. 107) |
-| Título V | 108-116 | Relaciones entre el Gobierno y las Cortes Generales (y estados del art. 116) |
-| Título VI | 117-127 | Del Poder Judicial (CGPJ, Tribunal Supremo, Ministerio Fiscal, jurado) |
-| Título VII | 128-136 | Economía y Hacienda (art. 135 estabilidad presupuestaria; art. 136 Tribunal de Cuentas) |
-| Título VIII | 137-158 | De la Organización Territorial del Estado (municipios, provincias y CCAA) |
+| Título III | 66-96 | De las Cortes Generales: las Cámaras, la elaboración de las leyes y los tratados internacionales |
+| Título IV | 97-107 | Del Gobierno y de la Administración (incluye el Consejo de Estado, art. 107) |
+| Título V | 108-116 | De las relaciones entre el Gobierno y las Cortes Generales (incluye los estados del art. 116) |
+| Título VI | 117-127 | Del Poder Judicial: CGPJ, Tribunal Supremo, Ministerio Fiscal y jurado |
+| Título VII | 128-136 | Economía y Hacienda (art. 135, estabilidad presupuestaria; art. 136, Tribunal de Cuentas) |
+| Título VIII | 137-158 | De la Organización Territorial del Estado: municipios, provincias y comunidades autónomas |
 | Título IX | 159-165 | Del Tribunal Constitucional |
 | Título X | 166-169 | De la reforma constitucional |
 
-### 2. Título Preliminar (arts. 1-9)
-- Art. 1: España se constituye en un Estado social y democrático de Derecho; valores superiores: libertad, justicia, igualdad y pluralismo político. La soberanía nacional reside en el pueblo español, del que emanan los poderes del Estado. Forma política: Monarquía parlamentaria.
-- Art. 2: indisoluble unidad de la Nación española; reconoce y garantiza el derecho a la autonomía de las nacionalidades y regiones y la solidaridad entre todas ellas.
-- Art. 3: el castellano es la lengua oficial del Estado; todos tienen el deber de conocerla y el derecho a usarla. Las demás lenguas españolas son también oficiales en sus CCAA de acuerdo con sus Estatutos.
-- Art. 4: bandera de tres franjas horizontales roja, amarilla y roja, la amarilla de doble anchura que cada una de las rojas. Art. 5: la capital es la villa de Madrid.
-- Art. 6: partidos políticos (pluralismo político, voluntad popular, participación); estructura interna y funcionamiento democráticos. Art. 7: sindicatos de trabajadores y asociaciones empresariales.
-- Art. 8: Fuerzas Armadas (Ejército de Tierra, Armada y Ejército del Aire y del Espacio): garantizar la soberanía e independencia de España, defender su integridad territorial y el ordenamiento constitucional.
-- Art. 9.2: los poderes públicos deben promover las condiciones para que la libertad y la igualdad sean reales y efectivas. Art. 9.3: garantiza el principio de legalidad, la jerarquía normativa, la publicidad de las normas, la irretroactividad de las disposiciones sancionadoras no favorables o restrictivas de derechos individuales, la seguridad jurídica, la responsabilidad y la interdicción de la arbitrariedad de los poderes públicos.
+- Disposiciones adicionales (4): 1.ª, la Constitución ampara y respeta los derechos históricos de los territorios forales; 2.ª, la mayoría de edad del art. 12 no perjudica las situaciones de los derechos forales en el Derecho privado; 3.ª, la modificación del régimen económico y fiscal de Canarias requiere informe previo de su Comunidad Autónoma; 4.ª, en las CCAA con varias Audiencias Territoriales pueden mantenerse las existentes, distribuyendo las competencias con el Tribunal Superior de Justicia.
+- Disposiciones transitorias (9): regulan el paso al nuevo régimen: acceso a la autonomía de los territorios con régimen provisional (1.ª), de los que plebiscitaron Estatuto en el pasado (2.ª, Cataluña, País Vasco y Galicia), Navarra (4.ª), Ceuta y Melilla (5.ª), la primera renovación del TC (9.ª), etc.
+- Disposición derogatoria: deroga la Ley 1/1977 para la Reforma Política, las Leyes Fundamentales del régimen anterior y, en lo que pudiera conservar vigencia, la Ley de 25 de octubre de 1839 para Álava, Guipúzcoa y Vizcaya y la Ley de 21 de julio de 1876. También deroga cualquier disposición que se oponga a la Constitución.
+- Disposición final: la Constitución entra en vigor el día de su publicación en el BOE y se publica también en las demás lenguas de España.
 
-### 3. Título I: derechos y deberes fundamentales
-El art. 10 abre el Título: la dignidad de la persona y los derechos inviolables que le son inherentes son fundamento del orden político; los derechos se interpretan conforme a la Declaración Universal de Derechos Humanos y a los tratados ratificados por España.
+### 4. El Título Preliminar (arts. 1-9)
+- Art. 1: España se constituye en un Estado social y democrático de Derecho. Sus valores superiores son la libertad, la justicia, la igualdad y el pluralismo político (1.1); la soberanía nacional reside en el pueblo español, del que emanan los poderes del Estado (1.2); la forma política es la Monarquía parlamentaria (1.3).
+- Art. 2: indisoluble unidad de la Nación española, patria común e indivisible de todos los españoles; reconoce y garantiza el derecho a la autonomía de las nacionalidades y regiones y la solidaridad entre todas ellas.
+- Art. 3: el castellano es la lengua española oficial del Estado; todos tienen el deber de conocerla y el derecho a usarla. Las demás lenguas españolas son también oficiales en sus CCAA de acuerdo con sus Estatutos. La riqueza de las distintas modalidades lingüísticas es un patrimonio cultural objeto de especial respeto y protección.
+- Art. 4: bandera de tres franjas horizontales, roja, amarilla y roja, la amarilla de doble anchura que cada una de las rojas. Los Estatutos pueden reconocer banderas y enseñas propias de las CCAA, que se usan junto a la de España en sus edificios públicos y actos oficiales.
+- Art. 5: la capital del Estado es la villa de Madrid.
+- Art. 6: los partidos políticos expresan el pluralismo político, concurren a la formación y manifestación de la voluntad popular y son instrumento fundamental para la participación política. Su creación y actividad son libres dentro del respeto a la Constitución y a la ley, y su estructura interna y su funcionamiento deben ser democráticos.
+- Art. 7: los sindicatos de trabajadores y las asociaciones empresariales contribuyen a la defensa y promoción de sus intereses económicos y sociales, con estructura y funcionamiento democráticos.
+- Art. 8: las Fuerzas Armadas, constituidas por el Ejército de Tierra, la Armada y el Ejército del Aire (hoy denominado «del Aire y del Espacio»), tienen como misión garantizar la soberanía e independencia de España, defender su integridad territorial y el ordenamiento constitucional. Su organización la regula una ley orgánica.
+- Art. 9.1: los ciudadanos y los poderes públicos están sujetos a la Constitución y al resto del ordenamiento. 9.2: los poderes públicos deben promover las condiciones para que la libertad y la igualdad del individuo y de los grupos sean reales y efectivas y remover los obstáculos que lo impidan o dificulten (igualdad material).
+- Art. 9.3 (muy preguntado): la Constitución garantiza el principio de legalidad, la jerarquía normativa, la publicidad de las normas, la irretroactividad de las disposiciones sancionadoras no favorables o restrictivas de derechos individuales, la seguridad jurídica, la responsabilidad y la interdicción de la arbitrariedad de los poderes públicos.
 
-| Capítulo / sección | Artículos | Contenido destacado |
+### 5. El Título I: estructura y art. 10
+El art. 10.1 abre el Título: la dignidad de la persona, los derechos inviolables que le son inherentes, el libre desarrollo de la personalidad, el respeto a la ley y a los derechos de los demás son fundamento del orden político y de la paz social. El art. 10.2 obliga a interpretar los derechos fundamentales conforme a la Declaración Universal de Derechos Humanos y a los tratados y acuerdos internacionales sobre esas materias ratificados por España (por ejemplo, el Convenio Europeo de Derechos Humanos y la Carta de Derechos Fundamentales de la UE).
+
+| Capítulo / sección | Artículos | Contenido |
 | --- | --- | --- |
-| Cap. I · De los españoles y los extranjeros | 11-13 | Nacionalidad (nadie de origen puede ser privado de ella); mayoría de edad a los 18 años (art. 12); derechos de los extranjeros y sufragio en elecciones municipales (art. 13.2, reformado en 1992) |
-| Cap. II · Derechos y libertades | 14 | Igualdad ante la ley sin discriminación por nacimiento, raza, sexo, religión, opinión u otra condición |
-| Sección 1.ª · Derechos fundamentales y libertades públicas | 15-29 | Máxima protección (ver tabla siguiente) |
-| Sección 2.ª · Derechos y deberes de los ciudadanos | 30-38 | Defensa de España y objeción de conciencia (30), sistema tributario justo (31), matrimonio (32), propiedad y herencia (33), fundaciones (34), trabajo (35), colegios profesionales (36), negociación colectiva y conflicto colectivo (37), libertad de empresa (38) |
-| Cap. III · Principios rectores de la política social y económica | 39-52 | Familia y menores (39), Seguridad Social (41), salud (43), cultura (44), medio ambiente (45), vivienda (47), juventud (48), personas con discapacidad (49, reformado en 2024), tercera edad (50), consumidores (51) |
-| Cap. IV · Garantías | 53-54 | Niveles de protección y Defensor del Pueblo |
-| Cap. V · Suspensión | 55 | Suspensión general (estados de excepción y sitio) e individual (terrorismo) |
+| Cap. I · De los españoles y los extranjeros | 11-13 | Nacionalidad, mayoría de edad y derechos de los extranjeros |
+| Cap. II · Derechos y libertades | 14-38 | Igualdad (art. 14) y dos secciones |
+| Sección 1.ª · De los derechos fundamentales y de las libertades públicas | 15-29 | Núcleo de máxima protección |
+| Sección 2.ª · De los derechos y deberes de los ciudadanos | 30-38 | Defensa, tributos, matrimonio, propiedad, trabajo, negociación colectiva, libertad de empresa |
+| Cap. III · De los principios rectores de la política social y económica | 39-52 | Mandatos a los poderes públicos (familia, Seguridad Social, salud, cultura, medio ambiente, vivienda, discapacidad…) |
+| Cap. IV · De las garantías de las libertades y derechos fundamentales | 53-54 | Niveles de protección y Defensor del Pueblo |
+| Cap. V · De la suspensión de los derechos y libertades | 55 | Suspensión general e individual |
 
-- Art. 15: derecho a la vida e integridad física y moral; prohibición de tortura; abolida la pena de muerte (salvo lo que dispongan las leyes penales militares para tiempos de guerra, previsión derogada por la LO 11/1995).
-- Art. 16: libertad ideológica, religiosa y de culto; nadie puede ser obligado a declarar sobre su ideología, religión o creencias; ninguna confesión tendrá carácter estatal.
-- Art. 17: libertad y seguridad. La detención preventiva no puede durar más del tiempo estrictamente necesario y como máximo 72 horas; derecho a ser informado, a no declarar y a la asistencia de abogado (17.3); procedimiento de habeas corpus (17.4).
-- Art. 18: honor, intimidad personal y familiar y propia imagen; inviolabilidad del domicilio; secreto de las comunicaciones salvo resolución judicial; art. 18.4: la ley limitará el uso de la informática para garantizar el honor, la intimidad y el pleno ejercicio de los derechos (base del derecho fundamental a la protección de datos).
-- Art. 19: libre elección de residencia y circulación. Art. 20: libertad de expresión, producción y creación, cátedra e información veraz; prohibida la censura previa; secuestro de publicaciones solo por resolución judicial.
-- Art. 21: reunión pacífica y sin armas (sin autorización previa; en lugares de tránsito público, comunicación previa). Art. 22: asociación (prohibidas las secretas y las de carácter paramilitar; inscripción a efectos de publicidad).
-- Art. 23: participación en asuntos públicos y acceso en condiciones de igualdad a funciones y cargos públicos. Art. 24: tutela judicial efectiva sin indefensión, juez ordinario predeterminado por la ley, presunción de inocencia.
-- Art. 25: legalidad penal; las penas privativas de libertad se orientan a la reeducación y reinserción social; la Administración civil no puede imponer sanciones que impliquen privación de libertad. Art. 26: prohibidos los Tribunales de Honor.
-- Art. 27: educación y libertad de enseñanza; enseñanza básica obligatoria y gratuita. Art. 28: libertad sindical (28.1) y huelga (28.2). Art. 29: derecho de petición individual y colectiva.
-- Art. 30.4: mediante ley podrán regularse los deberes de los ciudadanos en casos de grave riesgo, catástrofe o calamidad pública.
+- Art. 11: la nacionalidad se adquiere, conserva y pierde según la ley (Código Civil). Ningún español de origen puede ser privado de su nacionalidad. El Estado puede concertar tratados de doble nacionalidad con los países iberoamericanos o con aquellos que hayan tenido o tengan una particular vinculación con España.
+- Art. 12: los españoles son mayores de edad a los dieciocho años.
+- Art. 13: los extranjeros gozan en España de las libertades públicas del Título I en los términos de los tratados y la ley. Solo los españoles son titulares de los derechos del art. 23, salvo lo que establezcan los tratados o la ley, atendiendo a criterios de reciprocidad, para el sufragio activo y pasivo en las elecciones municipales (texto reformado en 1992). La extradición solo se concede por tratado o ley, atendiendo al principio de reciprocidad, y quedan excluidos los delitos políticos (los actos de terrorismo no se consideran tales). La ley establece los términos en que los extranjeros y apátridas pueden gozar del derecho de asilo.
 
-### 4. Garantías de los derechos (arts. 53 y 54)
-| Derechos | Garantías |
+### 6. Igualdad y derechos fundamentales de la Sección 1.ª (arts. 14-29)
+- Art. 14: los españoles son iguales ante la ley, sin que pueda prevalecer discriminación alguna por razón de nacimiento, raza, sexo, religión, opinión o cualquier otra condición o circunstancia personal o social.
+- Art. 15: derecho a la vida y a la integridad física y moral; nadie puede ser sometido a tortura ni a penas o tratos inhumanos o degradantes. Queda abolida la pena de muerte, salvo lo que dispongan las leyes penales militares para tiempos de guerra; esa excepción la eliminó la LO 11/1995, de modo que hoy no existe en ningún caso.
+- Art. 16: libertad ideológica, religiosa y de culto, sin más limitación que el orden público protegido por la ley. Nadie puede ser obligado a declarar sobre su ideología, religión o creencias. Ninguna confesión tiene carácter estatal (aconfesionalidad), y los poderes públicos mantienen relaciones de cooperación con la Iglesia Católica y las demás confesiones.
+- Art. 17: libertad y seguridad. La detención preventiva no puede durar más del tiempo estrictamente necesario y, como máximo, 72 horas; después, el detenido debe quedar en libertad o a disposición judicial (17.2). El detenido debe ser informado de forma inmediata y comprensible de sus derechos y de las razones de la detención, no puede ser obligado a declarar y tiene garantizada la asistencia de abogado (17.3). La ley regula el habeas corpus para la puesta a disposición judicial inmediata de toda persona detenida ilegalmente (17.4; LO 6/1984) y fija el plazo máximo de la prisión provisional.
+- Art. 18: honor, intimidad personal y familiar y propia imagen (18.1); inviolabilidad del domicilio: no se puede entrar ni registrar sin consentimiento del titular o resolución judicial, salvo flagrante delito (18.2); secreto de las comunicaciones, en especial postales, telegráficas y telefónicas, salvo resolución judicial (18.3); la ley limitará el uso de la informática para garantizar el honor, la intimidad y el pleno ejercicio de sus derechos (18.4). Del 18.4 deriva el derecho fundamental autónomo a la protección de datos (STC 292/2000), base del tema I.7.
+- Art. 19: libre elección de residencia y libre circulación por el territorio nacional; derecho a entrar y salir libremente de España en los términos de la ley, sin limitaciones por motivos políticos o ideológicos.
+- Art. 20: derechos a expresar y difundir libremente pensamientos, ideas y opiniones (a); a la producción y creación literaria, artística, científica y técnica (b); a la libertad de cátedra (c), y a comunicar o recibir libremente información veraz por cualquier medio (d), con la cláusula de conciencia y el secreto profesional. No puede restringirse mediante censura previa, y el secuestro de publicaciones y grabaciones solo puede acordarse por resolución judicial. Límites: los demás derechos del Título I, especialmente el honor, la intimidad, la propia imagen y la protección de la juventud y de la infancia.
+- Art. 21: derecho de reunión pacífica y sin armas, que no necesita autorización previa. En lugares de tránsito público y para manifestaciones se debe comunicar previamente a la autoridad, que solo puede prohibirlas por razones fundadas de alteración del orden público con peligro para personas o bienes.
+- Art. 22: derecho de asociación. Son ilegales las asociaciones que persigan fines o usen medios tipificados como delito y están prohibidas las secretas y las de carácter paramilitar. Se inscriben en un registro solo a efectos de publicidad y solo pueden disolverse o suspenderse por resolución judicial motivada.
+- Art. 23: derecho a participar en los asuntos públicos, directamente o por medio de representantes libremente elegidos en elecciones periódicas por sufragio universal, y a acceder en condiciones de igualdad a las funciones y cargos públicos, con los requisitos que señalen las leyes (base del acceso al empleo público por mérito y capacidad, arts. 103.3 CE y 55 TREBEP).
+- Art. 24: tutela judicial efectiva sin que pueda producirse indefensión (24.1). Derechos procesales (24.2): juez ordinario predeterminado por la ley, defensa y asistencia de letrado, ser informado de la acusación, un proceso público sin dilaciones indebidas y con todas las garantías, utilizar los medios de prueba pertinentes, no declarar contra sí mismo, no confesarse culpable y presunción de inocencia.
+- Art. 25: legalidad penal y sancionadora: nadie puede ser condenado o sancionado por acciones u omisiones que en el momento de producirse no constituyan delito, falta o infracción administrativa según la legislación vigente. Las penas privativas de libertad y las medidas de seguridad se orientan a la reeducación y la reinserción social, y la Administración civil no puede imponer sanciones que, directa o subsidiariamente, impliquen privación de libertad.
+- Art. 26: se prohíben los Tribunales de Honor en el ámbito de la Administración civil y de las organizaciones profesionales.
+- Art. 27: derecho a la educación y libertad de enseñanza. La enseñanza básica es obligatoria y gratuita; se reconoce la libertad de creación de centros docentes y la autonomía de las universidades; los padres tienen derecho a que sus hijos reciban la formación religiosa y moral acorde con sus convicciones.
+- Art. 28: libertad sindical (28.1), que la ley puede limitar o exceptuar para las Fuerzas o Institutos armados o los demás cuerpos sometidos a disciplina militar y regular en sus peculiaridades para los funcionarios públicos; nadie puede ser obligado a afiliarse a un sindicato. Derecho de huelga (28.2), cuyo ejercicio debe asegurar el mantenimiento de los servicios esenciales de la comunidad.
+- Art. 29: derecho de petición individual y colectiva, por escrito. Los miembros de las Fuerzas o Institutos armados o de los cuerpos sometidos a disciplina militar solo pueden ejercerlo individualmente y con arreglo a su legislación específica. El régimen general del derecho de petición está en la LO 4/2001.
+
+### 7. Sección 2.ª y Capítulo III: derechos de los ciudadanos y principios rectores
+| Artículo | Contenido |
 | --- | --- |
-| Todo el Capítulo II (arts. 14-38) | Vinculan a todos los poderes públicos; su ejercicio solo puede regularse por ley que respete su contenido esencial; tutela mediante recurso de inconstitucionalidad (art. 53.1) |
-| Art. 14 y Sección 1.ª (arts. 15-29) + objeción de conciencia (art. 30.2) | Además: procedimiento preferente y sumario ante los tribunales ordinarios y recurso de amparo ante el Tribunal Constitucional (art. 53.2). Desarrollo por ley orgánica (art. 81) |
-| Capítulo III (arts. 39-52) | Informan la legislación positiva, la práctica judicial y la actuación de los poderes públicos; solo pueden alegarse ante la jurisdicción ordinaria de acuerdo con las leyes que los desarrollen (art. 53.3) |
+| 30 | Derecho y deber de defender a España. La ley fija las obligaciones militares y regula la objeción de conciencia (30.2, con amparo) y la prestación social sustitutoria; el servicio militar obligatorio está suspendido desde el 31-12-2001. Puede establecerse un servicio civil para fines de interés general (30.3) y, por ley, regularse los deberes de los ciudadanos en casos de grave riesgo, catástrofe o calamidad pública (30.4) |
+| 31 | Todos contribuyen al sostenimiento de los gastos públicos según su capacidad económica, mediante un sistema tributario justo, inspirado en la igualdad y la progresividad, que en ningún caso tendrá alcance confiscatorio; las prestaciones personales o patrimoniales de carácter público solo se establecen con arreglo a la ley |
+| 32 | Derecho a contraer matrimonio con plena igualdad jurídica |
+| 33 | Derecho a la propiedad privada y a la herencia, delimitado por su función social; nadie puede ser privado de sus bienes sino por causa justificada de utilidad pública o interés social, con la indemnización correspondiente (expropiación) |
+| 34 | Derecho de fundación para fines de interés general |
+| 35 | Deber de trabajar y derecho al trabajo, a la libre elección de profesión u oficio, a la promoción y a una remuneración suficiente, sin discriminación por razón de sexo. La ley regula un Estatuto de los Trabajadores |
+| 36 | Peculiaridades del régimen jurídico de los colegios profesionales, con estructura interna y funcionamiento democráticos |
+| 37 | Negociación colectiva laboral y fuerza vinculante de los convenios (37.1) y derecho a adoptar medidas de conflicto colectivo (37.2, suspendible en los estados de excepción y de sitio) |
+| 38 | Libertad de empresa en el marco de la economía de mercado |
+| 39-52 (Cap. III) | Protección de la familia y de los hijos, iguales ante la ley con independencia de su filiación (39); distribución de la renta y pleno empleo (40); Seguridad Social pública (41); emigrantes (42); protección de la salud (43); cultura y ciencia (44); medio ambiente (45); patrimonio histórico (46); vivienda digna y adecuada (47); juventud (48); personas con discapacidad (49, reformado en 2024); suficiencia económica en la tercera edad con pensiones adecuadas y actualizadas periódicamente (50); consumidores y usuarios (51); organizaciones profesionales (52) |
 
-- Art. 54: el Defensor del Pueblo, alto comisionado de las Cortes Generales, designado por estas para la defensa de los derechos del Título I, puede supervisar la actividad de la Administración (tema I.2).
-- Otras garantías: reserva de ley, contenido esencial, Ministerio Fiscal (art. 124) y, en el plano internacional, el Tribunal Europeo de Derechos Humanos.
+- Art. 49 tras la reforma de 15 de febrero de 2024 (BOE de 17-02-2024): sustituye el término «disminuidos» por «personas con discapacidad». Establece que ejercen los derechos del Título I en condiciones de libertad e igualdad reales y efectivas, encarga a los poderes públicos las políticas de autonomía personal e inclusión social en entornos universalmente accesibles y la participación de sus organizaciones, con atención particular a las mujeres y los menores con discapacidad.
 
-### 5. Suspensión de derechos y estados excepcionales (arts. 55 y 116)
-| Estado | Quién lo declara | Duración | Suspensión de derechos |
-| --- | --- | --- | --- |
-| Alarma | Gobierno, por decreto acordado en Consejo de Ministros, dando cuenta al Congreso | Máximo 15 días; la prórroga requiere autorización del Congreso | NO permite suspender derechos (solo limitarlos) |
-| Excepción | Gobierno, por decreto acordado en Consejo de Ministros, PREVIA autorización del Congreso | Máximo 30 días, prorrogable por otros 30 | Arts. 17, 18.2, 18.3, 19, 20.1.a y d, 20.5, 21, 28.2 y 37.2 (salvo el 17.3) |
-| Sitio | Congreso, por mayoría absoluta, a propuesta exclusiva del Gobierno | La que fije el Congreso | Los mismos que en excepción, incluido el art. 17.3 |
-
-- Durante estos estados no puede disolverse el Congreso; si estuviera disuelto, asume sus competencias la Diputación Permanente. Su declaración no modifica el principio de responsabilidad del Gobierno ni de sus agentes. Desarrollo: LO 4/1981.
-- Suspensión individual (art. 55.2): por ley orgánica, para investigaciones sobre bandas armadas o elementos terroristas, de los arts. 17.2 (plazo de detención), 18.2 (domicilio) y 18.3 (comunicaciones), con intervención judicial y control parlamentario.
-- No puede iniciarse una reforma constitucional en tiempo de guerra ni durante los estados del art. 116 (art. 169).
-
-### 6. La Corona (Título II, arts. 56-65)
-| Funciones del Rey (arts. 62 y 63) |  |
+### 8. Garantías de los derechos (Capítulo IV, arts. 53 y 54)
+| Derechos | Nivel de garantía |
 | --- | --- |
-| Legislativas y electorales | Sancionar y promulgar las leyes; convocar y disolver las Cortes y convocar elecciones; convocar referéndum |
-| Respecto al Gobierno | Proponer el candidato a Presidente del Gobierno, nombrarlo y poner fin a sus funciones; nombrar y separar a los ministros a propuesta del Presidente; expedir los decretos acordados en Consejo de Ministros; ser informado de los asuntos de Estado y presidir el Consejo de Ministros cuando lo estime oportuno, a petición del Presidente |
-| Otras | Conferir empleos civiles y militares y conceder honores; mando supremo de las Fuerzas Armadas; derecho de gracia (no puede autorizar indultos generales); Alto Patronazgo de las Reales Academias |
-| Internacionales (art. 63) | Acreditar a los embajadores; manifestar el consentimiento del Estado para obligarse por tratados; declarar la guerra y hacer la paz, previa autorización de las Cortes |
+| Todo el Capítulo II (arts. 14-38) | Vinculan a todos los poderes públicos. Su ejercicio solo puede regularse por ley que respete su contenido esencial (reserva de ley y garantía del contenido esencial). Se tutelan con el recurso de inconstitucionalidad (art. 161.1.a) frente a las leyes que los vulneren (art. 53.1) |
+| Art. 14, Sección 1.ª (arts. 15-29) y objeción de conciencia (art. 30.2) | Además: procedimiento preferente y sumario ante los tribunales ordinarios y recurso de amparo ante el Tribunal Constitucional (art. 53.2). Si el derecho es de la Sección 1.ª, su desarrollo requiere ley orgánica (art. 81) |
+| Capítulo III (arts. 39-52) | Informan la legislación positiva, la práctica judicial y la actuación de los poderes públicos. Solo pueden alegarse ante la jurisdicción ordinaria de acuerdo con las leyes que los desarrollen (art. 53.3) |
 
-- Art. 56: el Rey es el Jefe del Estado, símbolo de su unidad y permanencia; arbitra y modera el funcionamiento regular de las instituciones y asume la más alta representación del Estado en las relaciones internacionales. Su persona es inviolable y no está sujeta a responsabilidad; sus actos estarán siempre refrendados.
-- Art. 57: la Corona es hereditaria en los sucesores de S. M. Don Juan Carlos I de Borbón. Orden regular de primogenitura y representación: se prefiere la línea anterior a las posteriores; en la misma línea, el grado más próximo al más remoto; en el mismo grado, el varón a la mujer; y en el mismo sexo, la persona de más edad. El heredero tiene el título de Príncipe de Asturias.
-- Extinguidas todas las líneas, las Cortes Generales proveen a la sucesión. Quien contraiga matrimonio contra la expresa prohibición del Rey y de las Cortes queda excluido, con sus descendientes. Abdicaciones, renuncias y dudas de sucesión se resuelven por ley orgánica (art. 57.5; abdicación de 2014: LO 3/2014).
+- Recurso de amparo (LO 2/1979, del TC): es subsidiario, ya que hay que agotar antes la vía judicial, y exige justificar la especial trascendencia constitucional desde la reforma de la LO 6/2007. Plazos: 3 meses frente a actos parlamentarios sin valor de ley (art. 42), 20 días frente a actos del Gobierno y las Administraciones después de agotar la vía judicial (art. 43) y 30 días frente a resoluciones judiciales (art. 44). Pueden interponerlo la persona afectada, el Defensor del Pueblo y el Ministerio Fiscal (art. 162.1.b CE).
+- Procedimiento preferente y sumario: en la jurisdicción contencioso-administrativa es el procedimiento especial de protección de los derechos fundamentales (arts. 114-122 de la Ley 29/1998); también hay modalidades en el orden civil, el penal y el social.
+- Habeas corpus (LO 6/1984): procedimiento para que cualquier persona detenida ilegalmente sea puesta de inmediato a disposición del juez, que resuelve en 24 horas.
+- Art. 54: una ley orgánica regula el Defensor del Pueblo como alto comisionado de las Cortes Generales, designado por ellas para la defensa de los derechos del Título I. Con ese fin puede supervisar la actividad de la Administración y dar cuenta a las Cortes. Lo regula la LO 3/1981 y se estudia en el tema I.2.
+- Otras garantías: la jurisdicción ordinaria, el Ministerio Fiscal (art. 124), la responsabilidad patrimonial de la Administración y, en el ámbito internacional, el Tribunal Europeo de Derechos Humanos (Estrasburgo) y el Tribunal de Justicia de la UE en aplicación de la Carta de Derechos Fundamentales.
+
+### 9. Suspensión de derechos (art. 55) y estados de alarma, excepción y sitio (art. 116 y LO 4/1981)
+| Estado | Causas (LO 4/1981) | Quién lo declara y cómo | Duración | Derechos |
+| --- | --- | --- | --- | --- |
+| Alarma | Catástrofes y calamidades, crisis sanitarias (epidemias), paralización de servicios públicos esenciales y desabastecimiento de productos de primera necesidad | Gobierno, por decreto acordado en Consejo de Ministros, dando cuenta al Congreso | Máximo 15 días; la prórroga exige autorización expresa del Congreso, que puede fijar su alcance y condiciones | NO suspende derechos; solo permite limitarlos |
+| Excepción | Alteración grave del libre ejercicio de los derechos, del funcionamiento de las instituciones democráticas o de los servicios públicos esenciales o de cualquier aspecto del orden público | Gobierno, por decreto acordado en Consejo de Ministros, PREVIA autorización del Congreso | Máximo 30 días, prorrogable por otro plazo igual | Puede suspender los del art. 55.1, salvo el 17.3 |
+| Sitio | Insurrección o acto de fuerza contra la soberanía o independencia de España, su integridad territorial o el ordenamiento constitucional que no pueda resolverse por otros medios | Congreso, por mayoría absoluta, a propuesta exclusiva del Gobierno | La que fije el Congreso, junto con el ámbito territorial y las condiciones | Los del art. 55.1, incluido el 17.3 |
+
+- Derechos suspendibles en excepción y sitio (art. 55.1): 17 (libertad personal y plazo de detención), 18.2 (domicilio), 18.3 (comunicaciones), 19 (residencia y circulación), 20.1.a y d (expresión e información veraz), 20.5 (secuestro de publicaciones), 21 (reunión), 28.2 (huelga) y 37.2 (conflicto colectivo). El 17.3 (derechos del detenido y asistencia letrada) solo se suspende en el estado de sitio.
+- Suspensión individual (art. 55.2): una ley orgánica puede determinar, para personas concretas y en relación con investigaciones sobre la actuación de bandas armadas o elementos terroristas, la suspensión de los arts. 17.2 (la detención puede prorrogarse hasta 48 horas más, art. 520 bis LECrim), 18.2 y 18.3. Exige intervención judicial y control parlamentario, y su uso injustificado o abusivo genera responsabilidad penal.
+- Garantías institucionales (art. 116.5 y 116.6): mientras esté declarado alguno de los estados no puede disolverse el Congreso; si estuviera disuelto, asume sus competencias la Diputación Permanente. Las Cámaras quedan convocadas automáticamente si no están en sesión. La declaración no modifica el principio de responsabilidad del Gobierno y de sus agentes.
+- No puede iniciarse la reforma constitucional en tiempo de guerra ni durante los estados del art. 116 (art. 169).
+- Doctrina sobre la COVID-19: el TC (STC 148/2021) declaró inconstitucionales parte de las restricciones del primer estado de alarma (RD 463/2020), porque la limitación general de la circulación equivalía a una suspensión que solo cabe en el estado de excepción. La STC 183/2021 anuló, entre otros extremos, la delegación en las comunidades autónomas y la prórroga de seis meses del segundo estado de alarma sin control parlamentario efectivo.
+
+### 10. La Corona (Título II, arts. 56-61): el Rey, la sucesión y la Regencia
+- Art. 56: el Rey es el Jefe del Estado, símbolo de su unidad y permanencia; arbitra y modera el funcionamiento regular de las instituciones y asume la más alta representación del Estado español en las relaciones internacionales, en especial con las naciones de su comunidad histórica. Su título es el de Rey de España. Su persona es inviolable y no está sujeta a responsabilidad; sus actos están siempre refrendados y no son válidos sin refrendo, salvo lo dispuesto en el art. 65.2.
+- Art. 57.1: la Corona es hereditaria en los sucesores de S. M. Don Juan Carlos I de Borbón, legítimo heredero de la dinastía histórica. La sucesión sigue el orden regular de primogenitura y representación: se prefiere siempre la línea anterior a las posteriores; en la misma línea, el grado más próximo al más remoto; en el mismo grado, el varón a la mujer, y en el mismo sexo, la persona de más edad a la de menos.
+- Art. 57.2-57.5: el heredero, desde su nacimiento o desde que se produzca el hecho que origine el llamamiento, tiene la dignidad de Príncipe de Asturias y los demás títulos vinculados tradicionalmente al sucesor. Extinguidas todas las líneas, las Cortes Generales proveen a la sucesión como más convenga a los intereses de España. Quedan excluidos, con sus descendientes, quienes contraigan matrimonio contra la expresa prohibición del Rey y de las Cortes. Las abdicaciones, renuncias y dudas de hecho o de derecho sobre la sucesión se resuelven por ley orgánica.
+- Abdicación de 2014: la LO 3/2014, de 18 de junio, hizo efectiva la abdicación de Juan Carlos I; Felipe VI fue proclamado ante las Cortes el 19 de junio de 2014. La Princesa Leonor juró la Constitución ante las Cortes el 31 de octubre de 2023, al cumplir los 18 años.
 - Art. 58: la Reina consorte o el consorte de la Reina no pueden asumir funciones constitucionales, salvo lo dispuesto para la Regencia.
-- Art. 59 · Regencia: si el Rey es menor de edad, la ejercen el padre o la madre del Rey y, en su defecto, el pariente mayor de edad más próximo a suceder. Si el Rey se inhabilita y las Cortes lo reconocen, la ejerce el Príncipe heredero si es mayor de edad. Si no hay nadie llamado, las Cortes nombran una Regencia de una, tres o cinco personas. El Regente debe ser español y mayor de edad.
-- Art. 60: tutor del Rey menor (la persona designada en el testamento del Rey difunto, o el padre o la madre mientras permanezcan viudos; en su defecto, las Cortes). Incompatible con cargo o representación política, salvo padre, madre o ascendientes directos.
-- Art. 61: el Rey, al ser proclamado ante las Cortes, jura desempeñar fielmente sus funciones, guardar y hacer guardar la Constitución y las leyes y respetar los derechos de los ciudadanos y de las CCAA.
+- Art. 59 · Regencia. Si el Rey es menor de edad, entran a ejercerla inmediatamente el padre o la madre del Rey y, en su defecto, el pariente mayor de edad más próximo a suceder en la Corona. Si el Rey se inhabilita para el ejercicio de su autoridad y las Cortes lo reconocen, la ejerce el Príncipe heredero si es mayor de edad; si no lo es, se procede como en el caso anterior hasta que lo sea. Si no hay ninguna persona a quien corresponda, la nombran las Cortes y puede estar compuesta por una, tres o cinco personas. El Regente debe ser español y mayor de edad, y ejerce la Regencia por mandato constitucional y siempre en nombre del Rey.
+- Art. 60 · Tutela del Rey menor: es tutor quien haya nombrado en su testamento el Rey difunto, siempre que sea mayor de edad y español de nacimiento. Si no lo ha nombrado, es tutor el padre o la madre mientras permanezcan viudos, y en su defecto lo nombran las Cortes. Los cargos de Regente y de tutor solo pueden acumularse en el padre, la madre o los ascendientes directos del Rey. El ejercicio de la tutela es incompatible con todo cargo o representación política.
+- Art. 61: el Rey, al ser proclamado ante las Cortes Generales, presta juramento de desempeñar fielmente sus funciones, guardar y hacer guardar la Constitución y las leyes y respetar los derechos de los ciudadanos y de las comunidades autónomas. El Príncipe heredero, al alcanzar la mayoría de edad, y el Regente o los Regentes, al hacerse cargo de sus funciones, prestan el mismo juramento y el de fidelidad al Rey.
 
-### 7. Refrendo y Casa del Rey (arts. 64 y 65)
-- Los actos del Rey se refrendan por el Presidente del Gobierno y, en su caso, por los ministros competentes. La propuesta y el nombramiento del Presidente del Gobierno y la disolución prevista en el art. 99 (investidura fallida) los refrenda el Presidente del Congreso. De los actos del Rey responden las personas que los refrendan.
-- Art. 65: el Rey recibe de los Presupuestos del Estado una cantidad global para el sostenimiento de su Familia y Casa y la distribuye libremente; nombra y releva libremente a los miembros civiles y militares de su Casa (actos que NO requieren refrendo).
+### 11. Funciones del Rey (arts. 62 y 63)
+| Ámbito | Funciones |
+| --- | --- |
+| Legislativo y electoral (art. 62.a-c) | Sancionar y promulgar las leyes; convocar y disolver las Cortes Generales y convocar elecciones en los términos de la Constitución; convocar a referéndum en los casos previstos en la Constitución (la autorización previa del art. 92.2 la da el Congreso) |
+| Respecto al Gobierno (art. 62.d-g) | Proponer el candidato a Presidente del Gobierno y, en su caso, nombrarlo y poner fin a sus funciones; nombrar y separar a los miembros del Gobierno a propuesta de su Presidente; expedir los decretos acordados en el Consejo de Ministros; ser informado de los asuntos de Estado y presidir las sesiones del Consejo de Ministros cuando lo estime oportuno, a petición del Presidente del Gobierno |
+| Otras (art. 62.f, h-j) | Conferir los empleos civiles y militares y conceder honores y distinciones; el mando supremo de las Fuerzas Armadas; ejercer el derecho de gracia con arreglo a la ley, que no puede autorizar indultos generales; el Alto Patronazgo de las Reales Academias |
+| Internacional (art. 63) | Acreditar a los embajadores y otros representantes diplomáticos (los extranjeros en España se acreditan ante él); manifestar el consentimiento del Estado para obligarse internacionalmente por medio de tratados; declarar la guerra y hacer la paz, previa autorización de las Cortes Generales |
 
-### 8. La reforma constitucional (Título X, arts. 166-169)
+### 12. El refrendo y la Casa del Rey (arts. 64 y 65)
+- Art. 64.1: los actos del Rey los refrenda el Presidente del Gobierno y, en su caso, los ministros competentes. La propuesta y el nombramiento del Presidente del Gobierno y la disolución prevista en el art. 99 (cuando ningún candidato obtiene la confianza en dos meses desde la primera votación) los refrenda el Presidente del Congreso.
+- Art. 64.2: de los actos del Rey son responsables las personas que los refrenden. El refrendo traslada la responsabilidad, ya que el Rey es inviolable.
+- Formas de refrendo: expreso (firma junto al Rey), tácito (por ejemplo, la presencia del ministro de Asuntos Exteriores en un viaje oficial) y presunto.
+- Art. 65: el Rey recibe de los Presupuestos del Estado una cantidad global para el sostenimiento de su Familia y Casa y la distribuye libremente. También nombra y releva libremente a los miembros civiles y militares de su Casa. Son los únicos actos que no necesitan refrendo.
+
+### 13. La reforma constitucional (Título X, arts. 166-169) y las reformas realizadas
 | Aspecto | Procedimiento ordinario (art. 167) | Procedimiento agravado (art. 168) |
 | --- | --- | --- |
-| Cuándo | Cualquier reforma que no sea del art. 168 | Revisión total o parcial que afecte al Título Preliminar, a la Sección 1.ª del Capítulo II del Título I o al Título II |
-| Aprobación | 3/5 de cada Cámara. Si no hay acuerdo, comisión paritaria Diputados-Senadores; si aun así no se aprueba, basta la mayoría absoluta del Senado si el Congreso aprueba por 2/3 | 2/3 de cada Cámara para aprobar el principio; disolución inmediata de las Cortes; las nuevas Cámaras ratifican la decisión y aprueban el texto por 2/3 de cada una |
-| Referéndum | Solo si lo solicita 1/10 de los miembros de cualquier Cámara en los 15 días siguientes a la aprobación | SIEMPRE obligatorio |
+| Ámbito | Cualquier reforma no incluida en el art. 168 | Revisión total o reforma parcial que afecte al Título Preliminar, a la Sección 1.ª del Capítulo II del Título I o al Título II |
+| Aprobación | 3/5 de cada Cámara. Si no hay acuerdo, una Comisión paritaria de diputados y senadores presenta un texto que se vota de nuevo. Si aun así no se aprueba, basta con la mayoría absoluta del Senado si el Congreso aprueba la reforma por 2/3 | Aprobación del principio por 2/3 de cada Cámara y disolución inmediata de las Cortes. Las nuevas Cámaras ratifican la decisión, estudian el nuevo texto y lo aprueban por 2/3 de cada una |
+| Referéndum | Solo si lo solicita una décima parte de los miembros de cualquiera de las Cámaras en los 15 días siguientes a su aprobación | Siempre obligatorio para ratificar la reforma |
 
-- Iniciativa de reforma (art. 166 en relación con el art. 87.1 y 2): Gobierno, Congreso, Senado y Asambleas de las CCAA. NO cabe la iniciativa popular.
-- Reformas realizadas: 1992 (art. 13.2: sufragio pasivo de los extranjeros en elecciones municipales, por el Tratado de Maastricht), 2011 (art. 135: estabilidad presupuestaria), 2024 (art. 49: «personas con discapacidad») y 2026 (art. 69.3: Ibiza y Formentera eligen cada una su propio senador; BOE de 20-05-2026). Todas por el procedimiento ordinario.
+- Iniciativa (art. 166, que remite al art. 87.1 y 2): el Gobierno, el Congreso, el Senado y las Asambleas de las comunidades autónomas. No cabe la iniciativa legislativa popular.
+- Límite temporal (art. 169): no puede iniciarse en tiempo de guerra ni durante los estados del art. 116.
+- Los tratados con estipulaciones contrarias a la Constitución exigen la revisión constitucional previa (art. 95.1). El Gobierno o cualquiera de las Cámaras pueden pedir al TC que declare si existe esa contradicción (art. 95.2). Así se originó la reforma de 1992, tras la Declaración del TC 1/1992 sobre el Tratado de Maastricht.
+
+### 14. Cronología de las reformas y novedades
+| Reforma | Fecha y BOE | Contenido | Tramitación |
+| --- | --- | --- | --- |
+| 1.ª · Art. 13.2 | 27-08-1992 (BOE 28-08-1992) | Añade «y pasivo»: los ciudadanos de la UE residentes pueden ser elegidos en las elecciones municipales (Tratado de Maastricht) | Art. 167, sin referéndum |
+| 2.ª · Art. 135 | 27-09-2011 (BOE 27-09-2011) | Estabilidad presupuestaria y prioridad absoluta del pago de la deuda pública; desarrollada por la LO 2/2012 | Art. 167, sin referéndum |
+| 3.ª · Art. 49 | 15-02-2024 (BOE 17-02-2024) | «Personas con discapacidad» en lugar de «disminuidos»; autonomía, inclusión y accesibilidad universal | Art. 167, lectura única, sin referéndum |
+| 4.ª · Art. 69.3 | 19-05-2026 (BOE 20-05-2026) | Ibiza y Formentera dejan de formar una sola circunscripción y cada isla elige su propio senador. Aprobada por el Congreso el 26-03-2026 y por el Senado el 22-04-2026; la LO 2/2026 adaptó la LOREG. Se aplicará en las próximas elecciones al Senado | Art. 167, sin referéndum |
+
+- En tramitación: el Gobierno remitió al Congreso en abril de 2026 un proyecto de reforma del art. 43 para añadir un apartado 4 que garantice el ejercicio del derecho a la interrupción voluntaria del embarazo con las prestaciones necesarias. Va por el art. 167, porque el art. 43 está en el Capítulo III, y superó el debate de totalidad el 30-04-2026. Necesita 3/5 de cada Cámara. A la fecha de esta revisión no consta su aprobación; si se aprobara, sería la 5.ª reforma.
+- Atención a las preguntas de «¿cuántas reformas?»: en los exámenes de la convocatoria de 2025, celebrados después del 20 de mayo de 2026, ya se contaban cuatro (la del art. 69.3 entró en vigor ese día). En cuestionarios antiguos la respuesta correcta era dos (antes de 2024) o tres (entre febrero de 2024 y mayo de 2026).
+
+### 15. Cómo lo pregunta el tribunal
+- Pregunta casi siempre literal: «según el art. X…». Lo más repetido entre 2018 y 2025: el orden de sucesión (art. 57.1), los principios del art. 9.3, el número de reformas, los derechos suspendibles en el estado de excepción (art. 55.1), qué derecho del Capítulo II no es fundamental (la propiedad), la ubicación de la suspensión (Capítulo V del Título I), las funciones del Rey del art. 62 (con opciones alteradas, como «previa autorización de las Cortes Generales» en el referéndum), el refrendo del art. 64, el art. 30.4 y en qué Título está cada materia (el VIII, Organización Territorial).
+- Trucos para responder: memoriza la tabla de títulos con sus artículos frontera (9, 55, 65, 96, 107, 116, 127, 136, 158, 165 y 169) y los artículos de la Sección 1.ª (15 a 29). Ante «señale la INCORRECTA», busca la palabra cambiada: Cortes por Congreso, previa por posterior, 24 por 72 horas, alarma por excepción.
+- Relación con otros temas: Cortes Generales, TC y Defensor del Pueblo (I.2); Gobierno (I.3); acceso al empleo público, art. 23 y art. 103 (I.4); igualdad, art. 14 (I.5); protección de datos, art. 18.4 (I.7).
 
 ### Trampas típicas del tribunal INAP
-- El castellano es la lengua oficial «del Estado»; las demás son oficiales en sus CCAA según los Estatutos (no «en todo el territorio»).
-- Los derechos fundamentales con amparo son el art. 14 y los arts. 15-29, más la objeción de conciencia del art. 30.2. El derecho de propiedad (art. 33) NO tiene amparo.
-- El estado de alarma NO suspende derechos; en excepción no se suspende el art. 17.3; en sitio, sí.
-- Excepción: autorización PREVIA del Congreso. Alarma: el Gobierno declara y da cuenta. Sitio: lo declara el Congreso por mayoría absoluta.
-- Detención preventiva: máximo 72 horas, no «24 horas».
-- Orden sucesorio: línea anterior > grado más próximo > varón > mayor edad.
-- Refrendo del Presidente del Congreso: propuesta y nombramiento del Presidente del Gobierno y disolución del art. 99.5. La disolución ordinaria del art. 115 la refrenda el Presidente del Gobierno.
-- Reforma ordinaria: referéndum solo si lo pide 1/10 de una Cámara en 15 días; agravada: referéndum obligatorio.
-- La CE se ha reformado CUATRO veces (la última en 2026, art. 69.3).
+- El castellano es oficial «del Estado» y las demás lenguas son oficiales «en sus comunidades autónomas de acuerdo con sus Estatutos», no en todo el territorio.
+- Valores superiores (art. 1.1): libertad, justicia, igualdad y pluralismo político. La «seguridad jurídica» NO es un valor superior: es un principio del art. 9.3.
+- La soberanía nacional reside en el pueblo español (art. 1.2), no en las Cortes ni en el Rey.
+- Derechos con amparo: art. 14, arts. 15 a 29 y objeción de conciencia (art. 30.2). La propiedad (art. 33), el trabajo (art. 35) o la libertad de empresa (art. 38) NO tienen amparo.
+- El art. 14 está en el Capítulo II pero fuera de la Sección 1.ª, y aun así tiene amparo. La objeción de conciencia está en la Sección 2.ª y también lo tiene.
+- La detención preventiva dura como máximo 72 horas (art. 17.2), no 24 ni 48. Las 48 horas adicionales son la prórroga posible en casos de terrorismo.
+- El estado de alarma NO suspende derechos. En excepción no se suspende el art. 17.3; en sitio, sí.
+- Alarma: la declara el Gobierno dando cuenta al Congreso (15 días). Excepción: el Gobierno, con autorización PREVIA del Congreso (30 + 30 días). Sitio: el Congreso, por mayoría absoluta, a propuesta exclusiva del Gobierno.
+- La reunión no necesita autorización previa; las manifestaciones en lugares de tránsito público requieren solo comunicación previa.
+- Las asociaciones se inscriben «a los solos efectos de publicidad» y solo se disuelven por resolución judicial motivada, nunca por decisión administrativa.
+- Orden de sucesión: línea anterior > grado más próximo > varón > mayor edad. En la misma línea, prima el grado más próximo.
+- La Regencia nombrada por las Cortes puede tener una, tres o cinco personas (nunca dos ni cuatro). El Regente debe ser español y mayor de edad.
+- El Rey convoca el referéndum, pero la autorización previa la da el Congreso (art. 92.2), no «las Cortes Generales».
+- El derecho de gracia no puede autorizar indultos generales.
+- Refrenda el Presidente del Congreso: la propuesta y el nombramiento del Presidente del Gobierno y la disolución del art. 99.5. La disolución anticipada del art. 115 la refrenda el Presidente del Gobierno.
+- Sin refrendo: solo los actos del art. 65.2 (distribuir la asignación de su Casa y nombrar y relevar a sus miembros).
+- Reforma ordinaria: 3/5 y referéndum solo si lo pide 1/10 de cualquier Cámara en 15 días. Agravada: 2/3, disolución y referéndum obligatorio. La iniciativa popular NO puede proponer una reforma constitucional.
+- Reformar el art. 49 o el 43 va por el art. 167, aunque traten de derechos, porque están en el Capítulo III y no en la Sección 1.ª.
+- La CE se ha reformado CUATRO veces: 1992, 2011, 2024 y 2026. La reforma del art. 43 está en tramitación y NO cuenta.
+- Un tratado contrario a la Constitución no es nulo: exige la revisión constitucional previa (art. 95).
 
 ### Flashcards de memorización rápida
-- **P:** ¿Cuántas veces se ha reformado la CE hasta 2026? **R:** Cuatro: 1992 (art. 13.2), 2011 (art. 135), 2024 (art. 49) y 2026 (art. 69.3, Formentera).
-- **P:** ¿Dónde se regula la suspensión de derechos? **R:** Capítulo V del Título I (art. 55). En excepción no se suspende el 17.3 (asistencia letrada al detenido); en sitio, sí.
-- **P:** Orden sucesorio a la Corona (art. 57.1) **R:** Línea anterior > grado más próximo > varón > mayor edad.
+- **P:** Fechas clave de la CE **R:** Aprobada por las Cortes el 31-10-1978; referéndum el 6-12-1978; sanción el 27-12-1978; BOE y entrada en vigor el 29-12-1978.
+- **P:** Estructura de la CE **R:** Preámbulo, 169 artículos (Título Preliminar + 10 títulos), 4 disposiciones adicionales, 9 transitorias, 1 derogatoria y 1 final.
+- **P:** Valores superiores (art. 1.1) **R:** Libertad, justicia, igualdad y pluralismo político.
+- **P:** Principios del art. 9.3 **R:** Legalidad, jerarquía normativa, publicidad de las normas, irretroactividad de las disposiciones sancionadoras no favorables o restrictivas de derechos individuales, seguridad jurídica, responsabilidad e interdicción de la arbitrariedad de los poderes públicos.
+- **P:** ¿Qué derechos tienen recurso de amparo? **R:** Art. 14, arts. 15 a 29 (Sección 1.ª) y objeción de conciencia del art. 30.2 (art. 53.2).
+- **P:** Duración máxima de la detención preventiva **R:** 72 horas (art. 17.2); en terrorismo, prorrogable hasta 48 horas más (art. 55.2 y art. 520 bis LECrim).
+- **P:** Artículo sobre el uso de la informática **R:** Art. 18.4 CE; base del derecho fundamental a la protección de datos (STC 292/2000).
+- **P:** Derechos suspendibles en excepción y sitio (art. 55.1) **R:** 17, 18.2, 18.3, 19, 20.1.a y d, 20.5, 21, 28.2 y 37.2. El 17.3 solo en sitio.
+- **P:** Estado de alarma: declaración y duración **R:** Gobierno, por decreto acordado en Consejo de Ministros, dando cuenta al Congreso; máximo 15 días y prórroga con autorización del Congreso.
+- **P:** Estado de excepción: declaración y duración **R:** Gobierno, con autorización previa del Congreso; máximo 30 días, prorrogables otros 30.
+- **P:** Estado de sitio **R:** Lo declara el Congreso por mayoría absoluta, a propuesta exclusiva del Gobierno; fija su ámbito, duración y condiciones.
+- **P:** Plazos del recurso de amparo (LOTC) **R:** 3 meses frente a actos parlamentarios (art. 42); 20 días frente a actos del Gobierno o la Administración (art. 43); 30 días frente a resoluciones judiciales (art. 44).
+- **P:** Orden de sucesión a la Corona (art. 57.1) **R:** Línea anterior > grado más próximo > varón > mayor edad.
+- **P:** Composición de la Regencia nombrada por las Cortes **R:** Una, tres o cinco personas (art. 59.3); el Regente debe ser español y mayor de edad.
 - **P:** ¿Quién expide los decretos acordados en Consejo de Ministros? **R:** El Rey (art. 62.f).
-- **P:** Art. 30.4 CE: grave riesgo, catástrofe o calamidad **R:** Mediante ley podrán regularse los deberes de los ciudadanos.
-- **P:** Valores superiores del ordenamiento (art. 1.1) **R:** Libertad, justicia, igualdad y pluralismo político.
-- **P:** Principios del art. 9.3 **R:** Legalidad, jerarquía normativa, publicidad de las normas, irretroactividad de las disposiciones sancionadoras no favorables o restrictivas de derechos individuales, seguridad jurídica, responsabilidad e interdicción de la arbitrariedad.
-- **P:** Duración máxima de la detención preventiva **R:** 72 horas (art. 17.2).
-- **P:** Artículo que limita el uso de la informática **R:** Art. 18.4 CE.
-- **P:** Declaración y duración del estado de excepción **R:** Gobierno, por decreto acordado en Consejo de Ministros, previa autorización del Congreso; máximo 30 días prorrogables otros 30.
-- **P:** Actos del Rey que no requieren refrendo **R:** Distribuir la asignación de su Casa y nombrar y relevar a los miembros civiles y militares de su Casa (art. 65).
-- **P:** Composición de una Regencia nombrada por las Cortes **R:** Una, tres o cinco personas (art. 59.3).
+- **P:** ¿Quién refrenda el nombramiento del Presidente del Gobierno? **R:** El Presidente del Congreso (art. 64.1), igual que la propuesta y la disolución del art. 99.
+- **P:** Actos del Rey sin refrendo **R:** Distribuir la cantidad de los Presupuestos para su Familia y Casa y nombrar y relevar a los miembros de su Casa (art. 65).
+- **P:** Materias que exigen la reforma agravada (art. 168) **R:** Revisión total, Título Preliminar, Sección 1.ª del Capítulo II del Título I y Título II (Corona).
+- **P:** Referéndum en la reforma ordinaria **R:** Solo si lo pide 1/10 de los miembros de cualquier Cámara en los 15 días siguientes a la aprobación (art. 167.3).
+- **P:** Las cuatro reformas de la CE **R:** Art. 13.2 (1992), art. 135 (2011), art. 49 (2024) y art. 69.3 (2026, Formentera).
+- **P:** Art. 30.4 CE **R:** Mediante ley podrán regularse los deberes de los ciudadanos en los casos de grave riesgo, catástrofe o calamidad pública.
+- **P:** Tratado con estipulaciones contrarias a la CE **R:** Exige la previa revisión constitucional (art. 95.1); el Gobierno o cualquiera de las Cámaras pueden requerir al TC.
 
-### Preguntas oficiales reales INAP 2019-2025 (16 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (15 preguntas)
 1. **[2025]** En la Constitución Española de 1978, en relación con la sucesión al trono se prefiere siempre:
    - **Respuesta correcta:** En la misma línea, el grado más próximo al más remoto.
-   - **Clave:** Pregunta oficial #1 (TAI LI 2025 modelo A). Clave: CE Título II (art. 57.1): línea anterior > grado más próximo > varón > mayor edad.
+   - **Clave:** Art. 57.1 CE: se prefiere siempre la línea anterior a las posteriores; en la misma línea, el grado más próximo al más remoto; en el mismo grado, el varón a la mujer, y en el mismo sexo, la persona de más edad.
 2. **[2025]** Indique cuál de los siguientes principios se garantiza en el artículo 9 de la Constitución Española de 1978:
    - **Respuesta correcta:** La interdicción de la arbitrariedad de los poderes públicos.
-   - **Clave:** Pregunta oficial #2 (TAI LI 2025 modelo A). Clave: CE art. 9.3: garantiza legalidad, jerarquía, publicidad, irretroactividad de sancionadoras no favorables, seguridad jurídica, responsabilidad e interdicción de la arbitrariedad.
-3. **[2025]** ¿Cuál de las siguientes afirmaciones sobre la Diputación Permanente es correcta, según el artículo 78 de la Constitución Española de 1978?
-   - **Respuesta correcta:** En cada Cámara habrá una Diputación Permanente compuesta de un mínimo de veintiún miembros, que representarán a los grupos parlamentarios en proporción a su importancia numérica.
-   - **Clave:** Pregunta oficial #3 (TAI LI 2025 modelo A). Clave: CE art. 78: mínimo 21 miembros en cada Cámara, proporcionales a grupos parlamentarios, presidida por el Presidente de la Cámara.
-4. **[2025]** ¿Cuántas veces se ha reformado la Constitución Española de 1978 desde su aprobación?
+   - **Clave:** Art. 9.3 CE: garantiza la legalidad, la jerarquía normativa, la publicidad de las normas, la irretroactividad de las disposiciones sancionadoras no favorables o restrictivas de derechos individuales, la seguridad jurídica, la responsabilidad y la interdicción de la arbitrariedad de los poderes públicos.
+3. **[2025]** ¿Cuántas veces se ha reformado la Constitución Española de 1978 desde su aprobación?
    - **Respuesta correcta:** Cuatro veces.
-   - **Clave:** Pregunta oficial #1 (TAI LI 2025 extraordinario). Clave: CE Título X: 4 reformas (1992 art. 13.2, 2011 art. 135, 2024 art. 49 y mayo 2026 art. 69.3 Formentera). Ordinaria art. 167 (3/5); agravada art. 168 (2/3, disolución, ratificación y referéndum obligatorio).
-5. **[2025]** Según el artículo 55 de la Constitución Española de 1978, cuando se acuerde declarado el estado de excepción, ¿qué derecho reconocido podrá ser suspendido?
+   - **Clave:** La Constitución se ha reformado cuatro veces: art. 13.2 (1992, sufragio pasivo de los ciudadanos de la UE en las elecciones municipales), art. 135 (2011, estabilidad presupuestaria), art. 49 (2024, personas con discapacidad) y art. 69.3 (mayo de 2026, senador propio para Formentera).
+4. **[2025]** Según el artículo 55 de la Constitución Española de 1978, cuando se acuerde declarado el estado de excepción, ¿qué derecho reconocido podrá ser suspendido?
    - **Respuesta correcta:** A comunicar o recibir libremente información veraz por cualquier medio de difusión.
-   - **Clave:** Pregunta oficial #2 (TAI LI 2025 extraordinario). Clave: CE arts. 55 y 116: alarma (15 días, sin suspensión), excepción (30 días, suspende salvo art. 17.3), sitio (mayoría absoluta Congreso, incluye art. 17.3).
-6. **[2024]** ¿Cuál de los siguientes derechos recogidos en el Capítulo Segundo del Título I de la Constitución Española NO forma parte de los Derechos Fundamentales y Libertades Públicas (Artículos 15 a 29)?
+   - **Clave:** Art. 55.1 CE: en los estados de excepción y de sitio pueden suspenderse los derechos de los arts. 17, 18.2 y 3, 19, 20.1 a) y d), 20.5, 21, 28.2 y 37.2. Comunicar o recibir información veraz es el 20.1 d). La libertad de cátedra, la sindicación (28.1) y la participación política no pueden suspenderse.
+5. **[2024]** ¿Cuál de los siguientes derechos recogidos en el Capítulo Segundo del Título I de la Constitución Española NO forma parte de los Derechos Fundamentales y Libertades Públicas (Artículos 15 a 29)?
    - **Respuesta correcta:** Derecho a la propiedad privada.
-   - **Clave:** Pregunta oficial #1 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Derecho a la propiedad privada.» (repasar Tema I.1 en el Manual).
-7. **[2024]** Según el Título I, Capítulo Cuarto, "De las garantías de las libertades y derechos fundamentales" de la Constitución Española de 1978, señale la opción correcta:
+   - **Clave:** La propiedad privada (art. 33) está en la Sección 2.ª del Capítulo II, fuera de los derechos fundamentales de los arts. 15 a 29. Sindicarse (art. 28), la producción y creación literaria, artística, científica y técnica (art. 20.1.b) y elegir residencia (art. 19) sí son derechos fundamentales.
+6. **[2024]** Según el Título I, Capítulo Cuarto, "De las garantías de las libertades y derechos fundamentales" de la Constitución Española de 1978, señale la opción correcta:
    - **Respuesta correcta:** Una ley orgánica regulará la institución del Defensor del Pueblo.
-   - **Clave:** Pregunta oficial #2 (TAI LI 2024 modelo A). Clave: CE art. 54 y LO 3/1981: alto comisionado de las Cortes elegido por 5 años (3/5 Congreso y 3/5 Senado).
-8. **[2024]** Señale la respuesta INCORRECTA de acuerdo con el Título II, artículo 62 de la Constitución Española de 1978. Corresponde al Rey:
+   - **Clave:** Art. 54 CE: una ley orgánica regulará el Defensor del Pueblo. Las demás alteran el art. 53: los derechos vinculan a todos los poderes públicos, su ejercicio se regula «solo por ley» y los principios del Capítulo III informan la legislación positiva, la práctica judicial y la actuación de los poderes públicos.
+7. **[2024]** Señale la respuesta INCORRECTA de acuerdo con el Título II, artículo 62 de la Constitución Española de 1978. Corresponde al Rey:
    - **Respuesta correcta:** Convocar a referéndum en los casos previstos en la Constitución, previa autorización de las Cortes Generales.
-   - **Clave:** Pregunta oficial #3 (TAI LI 2024 modelo A). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.
-9. **[2023]** De acuerdo con el artículo 64 de la Constitución Española de 1978 (en adelante CE), los actos del Rey, excepto la propuesta y el nombramiento del Presidente del Gobierno, y la disolución de las Cámaras prevista en el artículo 99, serán refrendados por:
+   - **Clave:** El art. 62 c) atribuye al Rey convocar referéndum en los casos previstos en la Constitución, sin más. La autorización previa (art. 92.2) la da el Congreso de los Diputados, no las Cortes Generales, y la propuesta la hace el Presidente del Gobierno.
+8. **[2023]** De acuerdo con el artículo 64 de la Constitución Española de 1978 (en adelante CE), los actos del Rey, excepto la propuesta y el nombramiento del Presidente del Gobierno, y la disolución de las Cámaras prevista en el artículo 99, serán refrendados por:
    - **Respuesta correcta:** El Presidente del Gobierno y, en su caso, por los Ministros competentes.
-   - **Clave:** Pregunta oficial #1 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «El Presidente del Gobierno y, en su caso, por los Ministros competentes.» (repasar Tema I.3 en el Manual).
-10. **[2023]** La suspensión de los derechos y libertades se encuentra regulada en la CE en:
+   - **Clave:** Según el art. 64.1 CE, los actos del Rey los refrenda el Presidente del Gobierno y, en su caso, los Ministros competentes. La propuesta y el nombramiento del Presidente del Gobierno y la disolución del art. 99 los refrenda el Presidente del Congreso.
+9. **[2023]** La suspensión de los derechos y libertades se encuentra regulada en la CE en:
    - **Respuesta correcta:** En el Capítulo V del Título I.
-   - **Clave:** Pregunta oficial #2 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «En el Capítulo V del Título I.» (repasar Tema I.1 en el Manual).
-11. **[2019]** En relación a los derechos y deberes de los ciudadanos, el artículo 30 de la Constitución Española indica que:
+   - **Clave:** La suspensión de los derechos y libertades está en el Capítulo V del Título I (art. 55): suspensión general en los estados de excepción y de sitio, e individual en las investigaciones sobre bandas armadas o elementos terroristas.
+10. **[2019]** En relación a los derechos y deberes de los ciudadanos, el artículo 30 de la Constitución Española indica que:
    - **Respuesta correcta:** Mediante ley podrán regularse los deberes de los ciudadanos en los casos de grave riesgo, catástrofe o calamidad pública.
-   - **Clave:** Pregunta oficial #1 (TAI LI 2019). Clave: respuesta oficial verificada «Mediante ley podrán regularse los deberes de los ciudadanos en los casos de grave riesgo, catástrofe o calamid» (repasar Tema I.1 en el Manual).
-12. **[2019]** Según el artículo 62 de la Constitución Española, ¿a quién corresponde expedir los decretos acordados en el Consejo de Ministros?
+   - **Clave:** Según el art. 30.4 CE, mediante ley podrán regularse los deberes de los ciudadanos en los casos de grave riesgo, catástrofe o calamidad pública. El art. 30 regula también el derecho y el deber de defender a España.
+11. **[2019]** Según el artículo 62 de la Constitución Española, ¿a quién corresponde expedir los decretos acordados en el Consejo de Ministros?
    - **Respuesta correcta:** Al Rey.
-   - **Clave:** Pregunta oficial #2 (TAI LI 2019). Clave: respuesta oficial verificada «Al Rey.» (repasar Tema I.3 en el Manual).
-13. **[2019]** Indique cuál es el Título de la Constitución Española relativo a la Organización Territorial del Estado:
+   - **Clave:** Según el art. 62.f CE, corresponde al Rey expedir los decretos acordados en el Consejo de Ministros, además de conferir los empleos civiles y militares y conceder honores y distinciones.
+12. **[2019]** Indique cuál es el Título de la Constitución Española relativo a la Organización Territorial del Estado:
    - **Respuesta correcta:** Título VIII.
-   - **Clave:** Pregunta oficial #8 (TAI LI 2019). Clave: respuesta oficial verificada «Título VIII.» (repasar Tema I.1 en el Manual).
-14. **[2018]** ¿Cuál de los siguientes es uno de los derechos fundamentales y libertades públicas de la Sección 1.ª del Capítulo II del Título I de la Constitución?
+   - **Clave:** El Título VIII (arts. 137-158) regula la organización territorial del Estado: municipios, provincias y comunidades autónomas.
+13. **[2018]** ¿Cuál de los siguientes es uno de los derechos fundamentales y libertades públicas de la Sección 1.ª del Capítulo II del Título I de la Constitución?
    - **Respuesta correcta:** El derecho de reunión pacífica y sin armas.
    - **Clave:** La Sección 1.ª del Capítulo II del Título I (arts. 15-29) recoge los derechos fundamentales; el de reunión es el art. 21. Defender a España (art. 30), la propiedad (art. 33) y el trabajo (art. 35) están en la Sección 2.ª.
-15. **[2018]** En relación al artículo 64 de la Constitución, señale la correcta:
+14. **[2018]** En relación al artículo 64 de la Constitución, señale la correcta:
    - **Respuesta correcta:** La propuesta y nombramiento del Presidente del Gobierno, y la disolución prevista en el artículo 99 serán refrendados por el Presidente del Congreso.
    - **Clave:** Art. 64 CE: los actos del Rey los refrenda el Presidente del Gobierno y, en su caso, los Ministros; la propuesta y nombramiento del Presidente y la disolución del art. 99 los refrenda el Presidente del Congreso.
-16. **[2018]** La celebración de un tratado internacional que contenga estipulaciones contrarias a la Constitución:
+15. **[2018]** La celebración de un tratado internacional que contenga estipulaciones contrarias a la Constitución:
    - **Respuesta correcta:** Exigirá la previa revisión constitucional.
    - **Clave:** Art. 95.1 CE: un tratado con estipulaciones contrarias a la Constitución exige la previa revisión constitucional. El Gobierno o cualquiera de las Cámaras pueden requerir al TC para que declare si existe contradicción.
 
-## Tema I.2: Las Cortes Generales, el Tribunal Constitucional y el Defensor del Pueblo
+## Tema I.2: Las Cortes Generales: composición y atribuciones del Congreso y del Senado; el Tribunal Constitucional; el Defensor del Pueblo
 
-Composición, estatuto de sus miembros, órganos y funcionamiento del Congreso y del Senado; fuentes con rango de ley y procedimiento legislativo; tratados internacionales; el Tribunal Constitucional (composición, competencias y procesos) y el Defensor del Pueblo.
+Segundo tema del Bloque I, con 18 preguntas oficiales de 2018 a 2025, casi todas literales de la Constitución. Cubre las Cortes Generales (naturaleza, bicameralismo imperfecto, composición y elección del Congreso y del Senado, con el sistema electoral de la LOREG); el estatuto de los parlamentarios; la organización y el funcionamiento de las Cámaras (Mesa, Junta de Portavoces, grupos, Comisiones, Diputación Permanente, sesiones y mayorías); las fuentes con rango de ley y el procedimiento legislativo; el referéndum y los tratados internacionales; el Tribunal Constitucional (composición, órganos, competencias, legitimación y efectos de las sentencias) y el Defensor del Pueblo. Incluye la situación institucional a diciembre de 2026: Cortes disueltas por el RD 806/2026, elecciones del 29 de noviembre, constitución de las Cámaras de la XVI legislatura el 23 de diciembre, renovación pendiente del tercio del TC que corresponde al Senado y Defensora del Pueblo en funciones.
 
 ### Ideas clave para el examen
-- Congreso: entre 300 y 400 diputados (la LOREG fija 350); circunscripción provincial; 4 años.
-- Senado: 4 por provincia, 3 en Gran Canaria, Mallorca y Tenerife, 1 en cada isla menor (Ibiza y Formentera por separado desde 2026), 2 en Ceuta y 2 en Melilla, más los autonómicos (1 + 1 por millón de habitantes).
-- Leyes orgánicas: mayoría absoluta del Congreso en una votación final sobre el conjunto del proyecto.
-- Decreto-ley: convalidación o derogación por el Congreso en 30 días. Iniciativa popular: 500.000 firmas.
-- TC: 12 magistrados por 9 años, renovación por tercios cada 3 (4 Congreso, 4 Senado, 2 Gobierno y 2 CGPJ).
-- Defensor del Pueblo: 5 años, elegido por 3/5 del Congreso y del Senado; quejas en el plazo de 1 año.
+- Cortes Generales = Congreso + Senado (art. 66.1). Representan al pueblo español, ejercen la potestad legislativa, aprueban los Presupuestos, controlan al Gobierno y son inviolables.
+- Congreso: entre 300 y 400 diputados (la LOREG fija 350); circunscripción provincial; Ceuta y Melilla, 1 diputado cada una; representación proporcional (D’Hondt, barrera del 3 % por circunscripción); 4 años.
+- Senado: 4 por provincia; 3 en Gran Canaria, Mallorca y Tenerife; 1 en cada isla menor (Ibiza y Formentera por separado desde la reforma de 2026); 2 en Ceuta y 2 en Melilla; más los autonómicos (1 por comunidad + 1 por cada millón de habitantes).
+- Leyes orgánicas: mayoría absoluta del Congreso en una votación final sobre el conjunto (art. 81). Decreto-ley: el Congreso lo convalida o deroga en 30 días (art. 86). Iniciativa popular: 500.000 firmas.
+- Senado frente a un proyecto: 2 meses (20 días naturales si es urgente) para vetar (mayoría absoluta) o enmendar (mayoría simple). El Congreso levanta el veto por mayoría absoluta o, pasados 2 meses, por mayoría simple.
+- Diputación Permanente: una por Cámara, mínimo 21 miembros, presidida por el Presidente de la Cámara; actúa hasta la constitución de las nuevas Cortes.
+- TC: 12 magistrados nombrados por el Rey (4 Congreso y 4 Senado por 3/5, 2 Gobierno y 2 CGPJ), juristas con más de 15 años de ejercicio; mandato de 9 años, renovación por tercios cada 3; Presidente por 3 años.
+- Defensor del Pueblo: alto comisionado de las Cortes; 5 años; 3/5 del Congreso y del Senado; quejas en el plazo de 1 año, gratuitas; dos Adjuntos.
 
 ### Normativa y referencias oficiales
-- CE, Títulos III y IX y art. 54 (https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229)
-- LO 5/1985, del Régimen Electoral General (LOREG) (https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672)
-- LO 2/1979, del Tribunal Constitucional (https://www.boe.es/buscar/act.php?id=BOE-A-1979-23709)
+- CE, Título III (arts. 66-96), Título IX (arts. 159-165) y art. 54 (https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229)
+- LO 5/1985, del Régimen Electoral General (LOREG), modificada por la LO 2/2026 (https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672)
+- Reglamento del Congreso de los Diputados (1982) (https://www.boe.es/buscar/act.php?id=BOE-A-1982-5196)
+- Reglamento del Senado (texto refundido de 1994) (https://www.boe.es/buscar/act.php?id=BOE-A-1994-10830)
+- LO 2/1979, del Tribunal Constitucional (LOTC) (https://www.boe.es/buscar/act.php?id=BOE-A-1979-23709)
 - LO 3/1981, del Defensor del Pueblo (https://www.boe.es/buscar/act.php?id=BOE-A-1981-10325)
+- LO 3/1984, de la iniciativa legislativa popular (https://www.boe.es/eli/es/lo/1984/03/26/3/con)
+- LO 2/1980, de las distintas modalidades de referéndum (https://www.boe.es/eli/es/lo/1980/01/18/2/con)
 
 ### 1. Las Cortes Generales: naturaleza y funciones
-Las Cortes Generales representan al pueblo español y están formadas por el Congreso de los Diputados y el Senado (bicameralismo imperfecto: el Congreso tiene la última palabra). Ejercen la potestad legislativa del Estado, aprueban sus Presupuestos, controlan la acción del Gobierno y tienen las demás competencias que les atribuye la Constitución (art. 66). Son inviolables.
+Según el art. 66, las Cortes Generales representan al pueblo español y están formadas por el Congreso de los Diputados y el Senado. Ejercen la potestad legislativa del Estado, aprueban sus Presupuestos, controlan la acción del Gobierno y tienen las demás competencias que les atribuye la Constitución. Son inviolables.
+
+El sistema es bicameral imperfecto o asimétrico: el Congreso tiene la primacía. Inicia la tramitación de las leyes y tiene la última palabra frente al veto o las enmiendas del Senado, y es el único que otorga y retira la confianza al Gobierno (investidura, cuestión de confianza y moción de censura). El Senado se define como Cámara de representación territorial (art. 69.1), aunque en la práctica su papel territorial es limitado; su competencia más singular es autorizar las medidas del art. 155.
 
 | Aspecto | Congreso (art. 68) | Senado (art. 69) |
 | --- | --- | --- |
@@ -226,26 +338,49 @@ Las Cortes Generales representan al pueblo español y están formadas por el Con
 | Mandato | 4 años desde la elección o hasta la disolución | 4 años |
 | Funciones exclusivas | Investidura, moción de censura y cuestión de confianza; convalidación de decretos-leyes; autorización de la prórroga de la alarma y del estado de excepción | Aplicación del art. 155 (aprobación por mayoría absoluta del Senado); veto y enmiendas a los proyectos de ley |
 
-- Elecciones: entre 30 y 60 días desde la terminación del mandato. El Congreso electo debe convocarse dentro de los 25 días siguientes a la celebración de las elecciones (art. 68.6).
-- Son electores y elegibles todos los españoles en pleno uso de sus derechos políticos.
+### 2. El sistema electoral (art. 68 y 69 CE y LOREG)
+- Sufragio universal, libre, igual, directo y secreto (arts. 68.1 y 69.2). Son electores y elegibles todos los españoles en pleno uso de sus derechos políticos (art. 68.5); la ley reconoce y el Estado facilita el voto de los españoles que residen fuera de España. La LO 12/2022 suprimió el «voto rogado» de los residentes en el extranjero.
+- Congreso: la LOREG asigna 2 diputados mínimos a cada provincia, 1 a Ceuta y 1 a Melilla (102 en total) y reparte los 248 restantes en proporción a la población. Listas cerradas y bloqueadas, fórmula D’Hondt y barrera del 3 % de los votos válidos en cada circunscripción.
+- Senado: sistema mayoritario con listas abiertas y voto limitado: en las provincias de 4 senadores cada elector puede votar hasta 3 candidatos (2 en las islas de 3, 1 en las de 1 y 1 en Ceuta y Melilla). Salen elegidos los más votados.
+- Senadores autonómicos (art. 69.5): cada comunidad autónoma designa 1 senador y otro más por cada millón de habitantes de su territorio, normalmente a través de su Asamblea legislativa y garantizando la representación proporcional. Su número varía con el censo.
+- Mandato (arts. 68.4 y 69.6): 4 años desde la elección o hasta el día de la disolución de la Cámara.
+- Plazos (art. 68.6): las elecciones se celebran entre 30 y 60 días desde la terminación del mandato, y el Congreso electo debe ser convocado dentro de los 25 días siguientes a la celebración de las elecciones.
+- Ejemplo real de 2026: el RD 806/2026, de 5 de octubre, disolvió anticipadamente el Congreso y el Senado al amparo del art. 115 y convocó elecciones para el 29 de noviembre de 2026. Las nuevas Cámaras de la XVI legislatura se constituyen el 23 de diciembre de 2026, dentro del plazo de 25 días del art. 68.6.
 
-### 2. Estatuto de los parlamentarios
+### 3. Estatuto de los parlamentarios (arts. 67, 70 y 71)
 - Nadie puede ser miembro de las dos Cámaras simultáneamente ni acumular el acta de una Asamblea autonómica con la de diputado (art. 67.1). Los miembros de las Cortes no están ligados por mandato imperativo (art. 67.2).
 - Incompatibilidades (art. 70): magistrados del TC; altos cargos que determine la ley (salvo miembros del Gobierno); Defensor del Pueblo; magistrados, jueces y fiscales en activo; militares profesionales y miembros de las Fuerzas y Cuerpos de Seguridad y Policía en activo; miembros de las Juntas Electorales.
 - Inviolabilidad (art. 71.1): por las opiniones manifestadas en el ejercicio de sus funciones, incluso tras terminar el mandato.
 - Inmunidad (art. 71.2): durante su mandato solo pueden ser detenidos en caso de flagrante delito; no pueden ser inculpados ni procesados sin la previa autorización de la Cámara respectiva (suplicatorio).
 - Fuero (art. 71.3): en las causas contra diputados y senadores es competente la Sala de lo Penal del Tribunal Supremo. Perciben una asignación fijada por las Cámaras (art. 71.4).
+- Causas de inelegibilidad e incompatibilidad: las fija la ley electoral (art. 70.1). La validez de las actas y credenciales está sometida al control judicial, en los términos de la ley electoral (art. 70.2).
+- Adquisición de la condición plena: tras presentar la credencial, prometer o jurar la Constitución y presentar las declaraciones de actividades y bienes.
 
-### 3. Organización y funcionamiento de las Cámaras
-- Autonomía (art. 72): cada Cámara aprueba su Reglamento (mayoría absoluta en votación final sobre su totalidad), su presupuesto y el Estatuto de su personal; elige a su Presidente y a los demás miembros de la Mesa. Las sesiones conjuntas se rigen por un Reglamento de las Cortes Generales aprobado por mayoría absoluta de cada Cámara y las preside el Presidente del Congreso.
+### 4. Organización interna de las Cámaras
+| Órgano | Congreso | Senado |
+| --- | --- | --- |
+| Presidente | Preside la Cámara y las sesiones conjuntas de las Cortes Generales; ostenta la representación de la Cámara | Preside el Senado |
+| Mesa (órgano de gobierno) | Presidente, 4 Vicepresidentes y 4 Secretarios | Presidente, 2 Vicepresidentes y 4 Secretarios |
+| Junta de Portavoces | Portavoces de los grupos con el Presidente; voto ponderado según el número de miembros de cada grupo; fija el orden del día con la Mesa | Ídem |
+| Grupos parlamentarios | Mínimo 15 diputados, o 5 si representan al menos el 15 % de los votos en las circunscripciones donde se presentaron o el 5 % del total nacional. Los demás van al Grupo Mixto | Mínimo 10 senadores |
+| Pleno y Comisiones | Comisiones permanentes legislativas y no legislativas, comisiones de investigación y Comisiones Mixtas con el Senado (por ejemplo, la de Relaciones con el Defensor del Pueblo) | Incluye la Comisión General de las Comunidades Autónomas |
+| Diputación Permanente | Mínimo 21 miembros, en proporción a los grupos | Ídem |
+
+- Autonomía parlamentaria (art. 72): cada Cámara aprueba su Reglamento por mayoría absoluta en una votación final sobre su totalidad, aprueba autónomamente su presupuesto y, de común acuerdo, regulan el Estatuto del Personal de las Cortes Generales. Eligen a su Presidente y a los demás miembros de la Mesa. Las sesiones conjuntas las preside el Presidente del Congreso y se rigen por un Reglamento de las Cortes Generales aprobado por mayoría absoluta de cada Cámara.
+- Los Presidentes ejercen en nombre de las Cámaras todos los poderes administrativos y facultades de policía en el interior de sus sedes (art. 72.3).
+
+### 5. Funcionamiento: sesiones, Comisiones, Diputación Permanente y acuerdos
 - Períodos de sesiones (art. 73): dos ordinarios al año, de septiembre a diciembre y de febrero a junio. Sesiones extraordinarias a petición del Gobierno, de la Diputación Permanente o de la mayoría absoluta de los miembros de cualquiera de las Cámaras, con orden del día determinado.
 - Órganos: Presidente, Mesa, Junta de Portavoces, Pleno, Comisiones y Diputación Permanente. Grupos parlamentarios.
 - Comisiones (art. 75): las Cámaras pueden delegar en las Comisiones legislativas permanentes la aprobación de proyectos o proposiciones de ley (competencia legislativa plena), salvo reforma constitucional, cuestiones internacionales, leyes orgánicas y de bases y Presupuestos Generales del Estado.
 - Comisiones de investigación (art. 76): sobre cualquier asunto de interés público; sus conclusiones no vinculan a los tribunales; es obligatorio comparecer cuando se requiera.
 - Diputación Permanente (art. 78): una en cada Cámara, con un mínimo de 21 miembros que representan a los grupos en proporción a su importancia numérica, presidida por el Presidente de la Cámara. Funciones: pedir sesiones extraordinarias, asumir las facultades sobre decretos-leyes (art. 86) y estados de alarma, excepción y sitio (art. 116) cuando las Cámaras estén disueltas o haya expirado su mandato, y velar por los poderes de las Cámaras cuando no estén reunidas. Actúa hasta la constitución de las nuevas Cortes.
 - Acuerdos (art. 79): las Cámaras deben estar reunidas reglamentariamente y con asistencia de la mayoría de sus miembros; los acuerdos se adoptan por mayoría de los miembros presentes, salvo mayorías especiales. El voto es personal e indelegable. Las sesiones plenarias son públicas salvo acuerdo en contrario (art. 80).
+- Art. 74: las Cámaras se reúnen en sesión conjunta para ejercer las competencias no legislativas que el Título II atribuye expresamente a las Cortes Generales (por ejemplo, proclamar al Rey o al Príncipe heredero, art. 61). Algunas decisiones se adoptan por mayoría de cada Cámara en procedimiento iniciado en el Congreso (por ejemplo, autorizar tratados del art. 94.1 o distribuir el Fondo de Compensación Interterritorial). Si no hay acuerdo, una Comisión Mixta intenta conciliar y, si no lo consigue, decide el Congreso por mayoría absoluta.
+- Art. 77: las Cámaras pueden recibir peticiones individuales y colectivas, siempre por escrito; queda prohibida la presentación directa por manifestaciones ciudadanas. Pueden remitirlas al Gobierno, que está obligado a explicarse sobre su contenido cuando las Cámaras lo exijan.
+- Mayorías que conviene distinguir: simple (más síes que noes entre los presentes), absoluta (más de la mitad de los miembros de derecho: 176 diputados de 350) y cualificadas (3/5 o 2/3 de los miembros).
 
-### 4. Fuentes con rango de ley
+### 6. Fuentes con rango de ley (arts. 81-86)
 | Fuente | Regulación | Claves |
 | --- | --- | --- |
 | Ley orgánica (art. 81) | Desarrollo de los derechos fundamentales y libertades públicas, Estatutos de Autonomía, régimen electoral general y demás previstas en la CE | Aprobación, modificación o derogación por mayoría absoluta del Congreso en una votación final sobre el conjunto del proyecto. No se puede delegar ni regular por decreto-ley |
@@ -253,16 +388,27 @@ Las Cortes Generales representan al pueblo español y están formadas por el Con
 | Decreto legislativo (arts. 82-85) | Legislación delegada de las Cortes en el Gobierno | Ley de bases → texto articulado; ley ordinaria → texto refundido. Delegación expresa, para materia concreta y con plazo; se agota con su uso; no cabe subdelegar en autoridades distintas del Gobierno |
 | Decreto-ley (art. 86) | Caso de extraordinaria y urgente necesidad | No puede afectar al ordenamiento de las instituciones básicas del Estado, a los derechos, deberes y libertades del Título I, al régimen de las CCAA ni al derecho electoral general. El Congreso debe convalidarlo o derogarlo en 30 días; puede tramitarse después como proyecto de ley por urgencia |
 
-### 5. Procedimiento legislativo y referéndum
+- Delegación legislativa (art. 82): debe otorgarse de forma expresa, para materia concreta y con fijación del plazo; se agota con la publicación de la norma correspondiente, no puede entenderse concedida de modo implícito ni por tiempo indeterminado y no cabe subdelegar en autoridades distintas del Gobierno. Las leyes de bases no pueden autorizar su propia modificación ni facultar para dictar normas con carácter retroactivo (art. 83).
+- Control de la delegación: el de los tribunales, y las leyes de delegación pueden establecer fórmulas adicionales de control (art. 82.6). Si una proposición o enmienda es contraria a una delegación vigente, el Gobierno puede oponerse a su tramitación (art. 84).
+- Decreto-ley: es una norma provisional que adopta el Gobierno. El Congreso debe pronunciarse expresamente en 30 días desde su promulgación, en votación de totalidad, sobre su convalidación o derogación. Durante ese plazo puede tramitarse como proyecto de ley por el procedimiento de urgencia (art. 86.3). Con la Cámara disuelta, la convalidación corresponde a la Diputación Permanente (art. 78.2).
+
+### 7. El procedimiento legislativo y el referéndum (arts. 87-92)
 - Iniciativa (art. 87): corresponde al Gobierno (proyectos de ley, aprobados en Consejo de Ministros con exposición de motivos y antecedentes, art. 88), al Congreso y al Senado (proposiciones de ley), a las Asambleas de las CCAA (pueden pedir al Gobierno un proyecto o remitir a la Mesa del Congreso una proposición, defendida por un máximo de tres miembros) y a la iniciativa popular (mínimo 500.000 firmas acreditadas; excluida en materias de ley orgánica, tributarias, de carácter internacional y prerrogativa de gracia; LO 3/1984).
 - La tramitación empieza en el Congreso (las proposiciones del Senado se remiten al Congreso). Tras su aprobación, el Senado dispone de 2 meses (20 días naturales si es urgente) para aprobarlo, oponer su veto por mayoría absoluta o introducir enmiendas por mayoría simple (art. 90).
 - El veto se levanta en el Congreso por mayoría absoluta o, pasados 2 meses desde su interposición, por mayoría simple. Las enmiendas se aceptan o rechazan por mayoría simple.
 - Sanción, promulgación y publicación: el Rey sanciona en 15 días las leyes aprobadas por las Cortes, las promulga y ordena su inmediata publicación (art. 91).
 - Referéndum consultivo (art. 92): para decisiones políticas de especial trascendencia; lo convoca el Rey a propuesta del Presidente del Gobierno, previamente autorizada por el Congreso. Regulado en la LO 2/1980.
-- Tratados internacionales: por ley orgánica se puede atribuir a organizaciones internacionales el ejercicio de competencias derivadas de la CE (art. 93, base de la integración en la UE). Requieren autorización previa de las Cortes los tratados políticos, militares, que afecten a la integridad territorial o a los derechos del Título I, que impliquen obligaciones financieras o que modifiquen leyes (art. 94.1). Un tratado contrario a la CE exige la previa revisión constitucional (art. 95). Los tratados válidamente celebrados y publicados forman parte del ordenamiento interno (art. 96).
+- Fases en el Congreso: publicación, plazo de enmiendas (a la totalidad y al articulado), debate de totalidad, ponencia, Comisión (dictamen) y Pleno. Las leyes orgánicas exigen además la votación final de conjunto por mayoría absoluta.
+- Procedimientos especiales: urgencia (plazos reducidos a la mitad), lectura única (cuando la naturaleza del proyecto lo aconseja o su redacción lo permite, por ejemplo la reforma del art. 49 en 2024) y competencia legislativa plena de las Comisiones (art. 75.2).
 
-### 6. El Tribunal Constitucional (Título IX y LO 2/1979)
-Es el intérprete supremo de la Constitución, independiente de los demás órganos constitucionales y sometido solo a la CE y a su Ley Orgánica.
+### 8. Los tratados internacionales (arts. 93-96)
+- Art. 93: mediante ley orgánica se puede autorizar la celebración de tratados por los que se atribuya a una organización o institución internacional el ejercicio de competencias derivadas de la Constitución. Es la vía de integración de España en las Comunidades Europeas (LO 10/1985) y de los tratados posteriores de la UE.
+- Art. 94.1: necesitan autorización previa de las Cortes los tratados de carácter político; los de carácter militar; los que afecten a la integridad territorial del Estado o a los derechos y deberes fundamentales del Título I; los que impliquen obligaciones financieras para la Hacienda Pública, y los que supongan modificar o derogar alguna ley o exijan medidas legislativas para ejecutarse. Para los demás, basta con informar inmediatamente al Congreso y al Senado (art. 94.2).
+- Art. 95: un tratado con estipulaciones contrarias a la Constitución exige la previa revisión constitucional. El Gobierno o cualquiera de las Cámaras pueden requerir al TC para que declare si existe esa contradicción (por ejemplo, la Declaración 1/1992 sobre Maastricht).
+- Art. 96: los tratados válidamente celebrados forman parte del ordenamiento interno una vez publicados oficialmente en España. Solo pueden derogarse, modificarse o suspenderse según lo previsto en ellos o en las normas generales del Derecho internacional; para denunciarlos se sigue el mismo procedimiento que para aprobarlos (art. 94).
+
+### 9. El Tribunal Constitucional: naturaleza, composición y organización
+Es el intérprete supremo de la Constitución, independiente de los demás órganos constitucionales y sometido solo a la CE y a su Ley Orgánica. Lo regulan el Título IX de la Constitución y la LO 2/1979 (LOTC). Tiene su sede en Madrid y jurisdicción en todo el territorio nacional.
 
 | Aspecto | Regulación |
 | --- | --- |
@@ -273,20 +419,45 @@ Es el intérprete supremo de la Constitución, independiente de los demás órga
 | Incompatibilidades | Con todo mandato representativo, cargos políticos o administrativos, funciones directivas en partidos o sindicatos, carrera judicial y fiscal, y cualquier actividad profesional o mercantil |
 | Organización | Pleno (12), dos Salas de 6 magistrados (la primera presidida por el Presidente y la segunda por el Vicepresidente) y cuatro Secciones de 3 magistrados |
 
-- Competencias (art. 161): recurso de inconstitucionalidad contra leyes y disposiciones normativas con fuerza de ley; recurso de amparo por violación de los derechos de los arts. 14 a 30; conflictos de competencia entre el Estado y las CCAA o de estas entre sí; conflictos entre órganos constitucionales; conflictos en defensa de la autonomía local; control previo de tratados internacionales y de Estatutos de Autonomía.
-- Art. 161.2: el Gobierno puede impugnar ante el TC las disposiciones y resoluciones de las CCAA; la impugnación produce la suspensión automática, que el TC debe ratificar o levantar en un plazo no superior a 5 meses.
-- Legitimación para el recurso de inconstitucionalidad (art. 162.1.a): Presidente del Gobierno, Defensor del Pueblo, 50 diputados, 50 senadores y los órganos colegiados ejecutivos de las CCAA y, en su caso, sus Asambleas. Plazo general: 3 meses desde la publicación de la norma.
-- Legitimación para el recurso de amparo (art. 162.1.b): toda persona natural o jurídica que invoque un interés legítimo, el Defensor del Pueblo y el Ministerio Fiscal. Exige agotar la vía judicial previa y justificar la «especial trascendencia constitucional».
-- Cuestión de inconstitucionalidad (art. 163): la plantea un órgano judicial que considera que una norma con rango de ley aplicable al caso puede ser contraria a la CE; nunca tiene efectos suspensivos.
-- Sentencias (art. 164): se publican en el BOE con los votos particulares; tienen valor de cosa juzgada a partir del día siguiente a su publicación y no cabe recurso contra ellas. Las que declaran la inconstitucionalidad de una ley tienen plenos efectos frente a todos.
+- Los magistrados que propone el Senado se eligen entre los candidatos presentados por las Asambleas legislativas de las comunidades autónomas (art. 16.1 LOTC, desde la LO 6/2007).
+- Si un tercio no se renueva a tiempo, los magistrados salientes siguen en funciones hasta que toman posesión quienes les sustituyen (art. 17.2 LOTC). Si se renueva con retraso, el mandato de los nuevos se acorta en el tiempo de retraso, para mantener el calendario de tercios (art. 16.5 LOTC).
+- Situación a diciembre de 2026: el tercio que propone el Senado (cuatro magistrados, entre ellos el Presidente, Cándido Conde-Pumpido) tiene el mandato vencido desde diciembre de 2025 y sigue pendiente de renovación tras varios aplazamientos y la disolución de las Cortes.
+- El Presidente y el Vicepresidente los elige el Pleno por mayoría absoluta en primera votación (o simple en la segunda) para 3 años, y los nombra el Rey. El Vicepresidente sustituye al Presidente y preside la Sala Segunda.
+- Los magistrados son independientes e inamovibles y solo pueden cesar por las causas tasadas del art. 23 LOTC: renuncia, expiración del plazo, incapacidad, incompatibilidad, falta de diligencia, violación de la reserva o condena por delito doloso.
 
-### 7. El Defensor del Pueblo (art. 54 CE y LO 3/1981)
+### 10. Competencias, procesos y efectos de las sentencias del TC
+| Proceso | Objeto | Legitimación y plazo |
+| --- | --- | --- |
+| Recurso de inconstitucionalidad (art. 161.1.a) | Leyes y disposiciones normativas con fuerza de ley | Presidente del Gobierno, Defensor del Pueblo, 50 diputados, 50 senadores y los órganos colegiados ejecutivos y Asambleas de las CCAA (art. 162.1.a). Plazo: 3 meses desde la publicación (9 meses si hay negociación en la Comisión Bilateral, art. 33.2 LOTC) |
+| Cuestión de inconstitucionalidad (art. 163) | Norma con rango de ley aplicable a un proceso de cuya validez dependa el fallo | Jueces y tribunales, de oficio o a instancia de parte, al final del proceso y antes de dictar sentencia. Nunca tiene efectos suspensivos sobre la norma |
+| Recurso de amparo (arts. 161.1.b y 53.2) | Vulneración de los arts. 14 a 29 y 30.2 | Personas con interés legítimo, Defensor del Pueblo y Ministerio Fiscal. Subsidiario y con «especial trascendencia constitucional». Plazos: 3 meses, 20 días o 30 días según el origen del acto (ver I.1) |
+| Conflictos de competencia (art. 161.1.c) | Entre el Estado y las CCAA o de estas entre sí; positivos o negativos | Gobierno y órganos ejecutivos autonómicos |
+| Conflictos entre órganos constitucionales | Entre el Gobierno, el Congreso, el Senado y el CGPJ | Los propios órganos |
+| Conflictos en defensa de la autonomía local | Normas con rango de ley del Estado o de las CCAA que lesionen la autonomía local | Municipios y provincias (con requisitos de número y población) |
+| Control previo de tratados (art. 95.2) | Contradicción entre un tratado y la Constitución | Gobierno o cualquiera de las Cámaras |
+| Recurso previo de inconstitucionalidad | Proyectos de Estatutos de Autonomía y de su reforma (reintroducido por la LO 12/2015) | Los mismos legitimados que en el recurso de inconstitucionalidad |
+| Impugnación del art. 161.2 | Disposiciones y resoluciones sin rango de ley de las CCAA | Gobierno. Suspende automáticamente la disposición; el TC ratifica o levanta la suspensión en un plazo no superior a 5 meses |
+
+- Sentencias (art. 164): se publican en el BOE con los votos particulares, si los hay. Tienen valor de cosa juzgada a partir del día siguiente a su publicación y no cabe recurso alguno contra ellas. Las que declaran la inconstitucionalidad de una ley o de una norma con fuerza de ley, y todas las que no se limitan a estimar un derecho subjetivo, tienen plenos efectos frente a todos. Salvo que el fallo disponga otra cosa, subsiste la vigencia de la ley en la parte no afectada.
+- Art. 161.1.a: la declaración de inconstitucionalidad de una norma aplicada por la jurisprudencia afecta a esta, pero las sentencias ya recaídas no pierden el valor de cosa juzgada.
+- Ejecución: desde la LO 15/2015, el TC puede imponer multas coercitivas, acordar la suspensión de las autoridades o empleados públicos que incumplan sus resoluciones y pedir al Gobierno su ejecución sustitutoria.
+
+### 11. El Defensor del Pueblo (art. 54 CE y LO 3/1981)
 - Alto comisionado de las Cortes Generales para la defensa de los derechos del Título I; puede supervisar la actividad de la Administración y dar cuenta a las Cortes.
 - Elección: por las Cortes Generales para un período de 5 años. La Comisión Mixta Congreso-Senado de Relaciones con el Defensor del Pueblo propone el candidato; el Congreso lo elige por 3/5 y el Senado lo ratifica por la misma mayoría en 20 días. Si no se logra, el Congreso por 3/5 y el Senado por mayoría absoluta.
 - Puede ser elegido cualquier español mayor de edad en pleno disfrute de sus derechos civiles y políticos. No está sujeto a mandato imperativo, no recibe instrucciones de ninguna autoridad y goza de inviolabilidad e inmunidad. Le auxilian dos Adjuntos (Primero y Segundo).
 - Quejas: puede dirigirse a él toda persona natural o jurídica que invoque un interés legítimo, sin restricción por nacionalidad, residencia, sexo, minoría de edad, incapacidad legal, internamiento penitenciario o relación de dependencia con la Administración. Se presentan firmadas, en el plazo máximo de 1 año desde que se conocieron los hechos, y son gratuitas (sin abogado ni procurador).
 - No entra en asuntos pendientes de resolución judicial y suspende su actuación si se interpone demanda o recurso ante los tribunales. No puede anular actos, pero puede formular advertencias, recomendaciones, recordatorios de deberes legales y sugerencias.
+- Cese (art. 5 LO 3/1981): por renuncia, por expiración del plazo, por muerte o incapacidad sobrevenida, por actuar con notoria negligencia (decisión por 3/5 de cada Cámara) o por condena firme por delito doloso. Mientras se elige al nuevo titular, ejercen interinamente los Adjuntos por su orden.
+- Adjuntos: el Adjunto Primero y el Adjunto Segundo los nombra el Defensor, previa conformidad de las Cámaras, y le auxilian por delegación.
 - Informe anual a las Cortes (e informes extraordinarios). Está legitimado para interponer recursos de inconstitucionalidad y de amparo. Desde 2009 ejerce como Mecanismo Nacional de Prevención de la Tortura.
+- Relación con los comisionados autonómicos (Síndic de Greuges, Ararteko, Valedor do Pobo, etc.): Ley 36/1985, de coordinación y cooperación.
+- Situación a diciembre de 2026: el mandato de Ángel Gabilondo (tomó posesión el 18-11-2021) terminó el 18 de noviembre de 2026. Desde entonces, la Adjunta Primera, Teresa Jiménez-Becerril, es Defensora del Pueblo en funciones hasta que las nuevas Cortes elijan titular por 3/5.
+
+### 12. Cómo lo pregunta el tribunal
+- Lo más repetido entre 2018 y 2025: la composición del Congreso (de 300 a 400 diputados), la circunscripción (la provincia), las funciones del art. 66, la Diputación Permanente (mínimo de 21 y hasta la constitución de las nuevas Cortes), la prohibición del mandato imperativo, el fuero ante la Sala de lo Penal del TS, las peticiones del art. 77 (siempre por escrito), la mayoría de las leyes orgánicas, la ley ordinaria para refundir textos, la composición y el mandato del TC, la suspensión del art. 161.2 y los requisitos y la naturaleza del Defensor del Pueblo.
+- Trampas típicas: cambiar «Congreso» por «Cortes Generales» en las mayorías, «mínimo» por «máximo» en la Diputación Permanente, «5 meses» por «3» en el art. 161.2, o atribuir al Senado lo que es del Congreso.
+- Este tema se completa con el I.3 (Gobierno, investidura, moción de censura y cuestión de confianza) y el I.1 (garantías y amparo).
 
 ### Trampas típicas del tribunal INAP
 - La CE fija entre 300 y 400 diputados; 350 es la cifra de la LOREG, no de la Constitución.
@@ -299,6 +470,14 @@ Es el intérprete supremo de la Constitución, independiente de los demás órga
 - La impugnación del art. 161.2 suspende la norma autonómica; el TC decide sobre la suspensión en máximo 5 meses.
 - La cuestión de inconstitucionalidad la plantean los JUECES y no suspende el proceso constitucional sobre la norma.
 - Defensor del Pueblo: 5 años; quejas en 1 año; no actúa en asuntos pendientes de resolución judicial.
+- El Senado es la Cámara de representación territorial, pero la confianza al Gobierno (investidura, censura y cuestión de confianza) es exclusiva del Congreso.
+- Los senadores autonómicos son 1 por comunidad + 1 por cada millón de habitantes, no 1 por provincia.
+- El Congreso electo se convoca en los 25 días siguientes a las elecciones; las elecciones se celebran entre 30 y 60 días desde el fin del mandato.
+- Las sesiones conjuntas las preside el Presidente del CONGRESO.
+- Los grupos del Senado requieren 10 senadores; los del Congreso, 15 diputados (o 5 con el 15 % en sus circunscripciones o el 5 % nacional).
+- El TC la componen 12 magistrados y el Senado elige a los suyos entre candidatos de las Asambleas autonómicas, no de los Gobiernos autonómicos.
+- Las sentencias del TC no admiten recurso y producen efectos frente a todos desde el día siguiente a su publicación en el BOE.
+- El Defensor del Pueblo no puede anular actos administrativos ni intervenir en asuntos pendientes de resolución judicial; hace recomendaciones, advertencias y sugerencias.
 
 ### Flashcards de memorización rápida
 - **P:** Órgano que juzga a diputados y senadores **R:** La Sala de lo Penal del Tribunal Supremo (art. 71.3).
@@ -312,63 +491,75 @@ Es el intérprete supremo de la Constitución, independiente de los demás órga
 - **P:** Composición del Tribunal Constitucional **R:** 12 magistrados: 4 Congreso, 4 Senado, 2 Gobierno y 2 CGPJ; 9 años; renovación por tercios cada 3.
 - **P:** Materias excluidas de la competencia legislativa plena de las Comisiones **R:** Reforma constitucional, cuestiones internacionales, leyes orgánicas y de bases y Presupuestos Generales del Estado.
 - **P:** Senadores de Ibiza y Formentera tras la reforma de 2026 **R:** Uno cada isla (antes, uno para la agrupación Ibiza-Formentera).
+- **P:** Funciones de las Cortes Generales (art. 66.2) **R:** Ejercer la potestad legislativa del Estado, aprobar sus Presupuestos, controlar la acción del Gobierno y las demás competencias que les atribuya la Constitución.
+- **P:** Fórmula electoral y barrera del Congreso **R:** D’Hondt con barrera del 3 % de los votos válidos en cada circunscripción (LOREG).
+- **P:** Senadores autonómicos (art. 69.5) **R:** Cada comunidad autónoma designa 1 senador y otro más por cada millón de habitantes.
+- **P:** Composición de la Mesa del Congreso y de la del Senado **R:** Congreso: Presidente, 4 Vicepresidentes y 4 Secretarios. Senado: Presidente, 2 Vicepresidentes y 4 Secretarios.
+- **P:** Plazo del Senado para vetar o enmendar un proyecto **R:** 2 meses (20 días naturales si es urgente). Veto por mayoría absoluta; enmiendas por mayoría simple.
+- **P:** Tratados que requieren autorización previa de las Cortes (art. 94.1) **R:** Políticos, militares, los que afecten a la integridad territorial o al Título I, los que impliquen obligaciones financieras y los que modifiquen o deroguen leyes.
+- **P:** Requisitos de los magistrados del TC **R:** Magistrados, fiscales, profesores de universidad, funcionarios públicos o abogados, juristas de reconocida competencia con más de 15 años de ejercicio.
+- **P:** Elección del Defensor del Pueblo **R:** Congreso por 3/5 y ratificación del Senado por 3/5 en 20 días; si no, Congreso 3/5 y Senado mayoría absoluta. Mandato de 5 años.
+- **P:** Plazo para presentar una queja al Defensor del Pueblo **R:** 1 año desde que se conocieron los hechos; es gratuita y no requiere abogado ni procurador.
 
-### Preguntas oficiales reales INAP 2019-2025 (17 preguntas)
-1. **[2025]** ¿Cuáles son las funciones que el artículo 66 de la Constitución Española de 1978 atribuye directamente a las Cortes Generales?
+### Preguntas oficiales reales INAP 2019-2025 (18 preguntas)
+1. **[2025]** ¿Cuál de las siguientes afirmaciones sobre la Diputación Permanente es correcta, según el artículo 78 de la Constitución Española de 1978?
+   - **Respuesta correcta:** En cada Cámara habrá una Diputación Permanente compuesta de un mínimo de veintiún miembros, que representarán a los grupos parlamentarios en proporción a su importancia numérica.
+   - **Clave:** Art. 78 CE: cada Cámara tiene una Diputación Permanente de al menos 21 miembros que representan a los grupos en proporción a su importancia numérica, presidida por el Presidente de la Cámara; actúa también cuando las Cámaras han sido disueltas o ha expirado su mandato.
+2. **[2025]** ¿Cuáles son las funciones que el artículo 66 de la Constitución Española de 1978 atribuye directamente a las Cortes Generales?
    - **Respuesta correcta:** Ejercer la potestad legislativa del Estado, aprobar los Presupuestos y controlar la acción del Gobierno.
-   - **Clave:** Pregunta oficial #4 (TAI LI 2025 modelo A). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.
-2. **[2025]** Según establece el artículo 66 de la Constitución Española de 1978, las Cortes Generales están formadas por:
+   - **Clave:** Art. 66.2 CE: las Cortes ejercen la potestad legislativa del Estado, aprueban sus Presupuestos, controlan la acción del Gobierno y tienen las demás competencias que les atribuya la Constitución. Los decretos-leyes los dicta el Gobierno.
+3. **[2025]** Según establece el artículo 66 de la Constitución Española de 1978, las Cortes Generales están formadas por:
    - **Respuesta correcta:** El Congreso de los Diputados y el Senado.
-   - **Clave:** Pregunta oficial #3 (TAI LI 2025 extraordinario). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.
-3. **[2025]** ¿Qué establece la Constitución Española de 1978 sobre el mandato imperativo de los miembros de las Cortes Generales?
+   - **Clave:** Art. 66.1 CE: las Cortes Generales representan al pueblo español y están formadas por el Congreso de los Diputados y el Senado.
+4. **[2025]** ¿Qué establece la Constitución Española de 1978 sobre el mandato imperativo de los miembros de las Cortes Generales?
    - **Respuesta correcta:** Los miembros de las Cortes Generales no estarán ligados por mandato imperativo.
-   - **Clave:** Pregunta oficial #4 (TAI LI 2025 extraordinario). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.
-4. **[2025]** Según el artículo 161 de la Constitución Española de 1978, cuando el Gobierno impugna ante el Tribunal Constitucional una disposición adoptada por los órganos de una Comunidad Autónoma, ¿qué efecto produce dicha impugnación y en qué plazo debe resolverla el Tribunal?
+   - **Clave:** Art. 67.2 CE: los miembros de las Cortes Generales no están ligados por mandato imperativo.
+5. **[2025]** Según el artículo 161 de la Constitución Española de 1978, cuando el Gobierno impugna ante el Tribunal Constitucional una disposición adoptada por los órganos de una Comunidad Autónoma, ¿qué efecto produce dicha impugnación y en qué plazo debe resolverla el Tribunal?
    - **Respuesta correcta:** Produce la suspensión de la disposición o resolución recurrida; el Tribunal Constitucional deberá ratificarla o levantarla en un plazo no superior a cinco meses.
-   - **Clave:** Pregunta oficial #5 (TAI LI 2025 extraordinario). Clave: CE art. 159: 12 magistrados por 9 años (4 Congreso, 4 Senado, 2 Gobierno, 2 CGPJ), renovación por tercios cada 3 años.
-5. **[2024]** ¿Quién puede ser elegido Defensor del Pueblo, según la Ley Orgánica 3/1981, de 6 de abril?
+   - **Clave:** Art. 161.2 CE: la impugnación por el Gobierno de disposiciones de las comunidades autónomas produce su suspensión, que el Tribunal Constitucional debe ratificar o levantar en un plazo no superior a cinco meses.
+6. **[2024]** ¿Quién puede ser elegido Defensor del Pueblo, según la Ley Orgánica 3/1981, de 6 de abril?
    - **Respuesta correcta:** Cualquier español mayor de edad que se encuentre en el pleno disfrute de sus derechos civiles y políticos.
-   - **Clave:** Pregunta oficial #4 (TAI LI 2024 modelo A). Clave: CE art. 54 y LO 3/1981: alto comisionado de las Cortes elegido por 5 años (3/5 Congreso y 3/5 Senado).
-6. **[2024]** Según el artículo 71 de la Constitución Española de 1978, ¿quién es el competente en las causas contra Diputados y Senadores?
+   - **Clave:** Art. 3 de la LO 3/1981: puede ser elegido Defensor del Pueblo cualquier español mayor de edad que esté en pleno disfrute de sus derechos civiles y políticos.
+7. **[2024]** Según el artículo 71 de la Constitución Española de 1978, ¿quién es el competente en las causas contra Diputados y Senadores?
    - **Respuesta correcta:** Sala de lo Penal del Tribunal Supremo.
-   - **Clave:** Pregunta oficial #5 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Sala de lo Penal del Tribunal Supremo.» (repasar Tema I.2 en el Manual).
-7. **[2024]** Según el Título III "De las Cortes Generales" de la Constitución Española de 1978, las Cámaras podrán:
+   - **Clave:** Art. 71.3 CE: en las causas contra diputados y senadores es competente la Sala de lo Penal del Tribunal Supremo.
+8. **[2024]** Según el Título III "De las Cortes Generales" de la Constitución Española de 1978, las Cámaras podrán:
    - **Respuesta correcta:** Recibir peticiones individuales y colectivas, siempre por escrito, quedando prohibida la presentación directa por manifestaciones ciudadanas.
-   - **Clave:** Pregunta oficial #6 (TAI LI 2024 modelo A). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.
-8. **[2024]** Según lo establecido en el artículo 159 de la Constitución Española de 1978, los miembros del Tribunal Constitucional serán designados por períodos de:
+   - **Clave:** Art. 77.1 CE: las Cámaras pueden recibir peticiones individuales y colectivas, siempre por escrito, y está prohibida su presentación directa por manifestaciones ciudadanas. No se pueden delegar en comisión los Presupuestos (art. 75.3), las sesiones extraordinarias las pide el Gobierno, la Diputación Permanente o la mayoría absoluta (art. 73.2) y las conclusiones de las comisiones de investigación no vinculan a los tribunales (art. 76.1).
+9. **[2024]** Según lo establecido en el artículo 159 de la Constitución Española de 1978, los miembros del Tribunal Constitucional serán designados por períodos de:
    - **Respuesta correcta:** 9 años y se renovarán por terceras partes cada 3.
-   - **Clave:** Pregunta oficial #7 (TAI LI 2024 modelo A). Clave: CE art. 159: 12 magistrados por 9 años (4 Congreso, 4 Senado, 2 Gobierno, 2 CGPJ), renovación por tercios cada 3 años.
-9. **[2023]** Según el artículo 68 de la CE, ¿cuál es la circunscripción electoral en nuestro sistema electoral?
+   - **Clave:** Art. 159.3 CE: los magistrados del Tribunal Constitucional se designan por nueve años y se renuevan por terceras partes cada tres.
+10. **[2023]** Según el artículo 68 de la CE, ¿cuál es la circunscripción electoral en nuestro sistema electoral?
    - **Respuesta correcta:** La provincia.
-   - **Clave:** Pregunta oficial #3 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «La provincia.».
-10. **[2023]** De acuerdo con el artículo 78 de la CE, expirado el mandato de las Cortes Generales o en caso de disolución de las mismas, las Diputaciones Permanentes seguirán ejerciendo sus funciones hasta:
+   - **Clave:** El art. 68.2 CE establece que la circunscripción electoral es la provincia. Ceuta y Melilla eligen un diputado cada una.
+11. **[2023]** De acuerdo con el artículo 78 de la CE, expirado el mandato de las Cortes Generales o en caso de disolución de las mismas, las Diputaciones Permanentes seguirán ejerciendo sus funciones hasta:
    - **Respuesta correcta:** La constitución de las nuevas Cortes Generales.
-   - **Clave:** Pregunta oficial #5 (TAI LI 2023 (OEP 2020-2022)). Clave: CE art. 78: mínimo 21 miembros en cada Cámara, proporcionales a grupos parlamentarios, presidida por el Presidente de la Cámara.
-11. **[2023]** La CE regula la institución del Defensor del Pueblo como:
+   - **Clave:** Según el art. 78.3 CE, las Diputaciones Permanentes siguen ejerciendo sus funciones hasta que se constituyan las nuevas Cortes Generales.
+12. **[2023]** La CE regula la institución del Defensor del Pueblo como:
    - **Respuesta correcta:** Alto comisionado de las Cortes Generales.
-   - **Clave:** Pregunta oficial #19 (TAI LI 2023 (OEP 2020-2022)). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.
-12. **[2019]** Según el artículo 159 de la Constitución Española, el Tribunal Constitucional se compone de:
+   - **Clave:** El art. 54 CE define al Defensor del Pueblo como alto comisionado de las Cortes Generales, designado por ellas para defender los derechos del Título I.
+13. **[2019]** Según el artículo 159 de la Constitución Española, el Tribunal Constitucional se compone de:
    - **Respuesta correcta:** Doce miembros nombrados por el Rey; de ellos, cuatro serán a propuesta del Congreso por mayoría de tres quintos de sus miembros.
-   - **Clave:** Pregunta oficial #3 (TAI LI 2019). Clave: CE art. 159: 12 magistrados por 9 años (4 Congreso, 4 Senado, 2 Gobierno, 2 CGPJ), renovación por tercios cada 3 años.
-13. **[2019]** Según el artículo 68 de la Constitución Española, indique de cuántos diputados se compone el Congreso:
+   - **Clave:** El TC tiene 12 miembros nombrados por el Rey: 4 a propuesta del Congreso y 4 del Senado (por mayoría de 3/5 en ambos casos), 2 del Gobierno y 2 del CGPJ. Su mandato es de 9 años y se renueva por terceras partes cada 3.
+14. **[2019]** Según el artículo 68 de la Constitución Española, indique de cuántos diputados se compone el Congreso:
    - **Respuesta correcta:** De un mínimo de 300 y de un máximo de 400.
-   - **Clave:** Pregunta oficial #4 (TAI LI 2019). Clave: respuesta oficial verificada «De un mínimo de 300 y de un máximo de 400.» (repasar Tema I.2 en el Manual).
-14. **[2019]** Según lo establecido en el artículo 82 de la Constitución Española, cuando se trate de refundir varios textos legales en uno solo, la delegación legislativa de las Cortes Generales en el Gobierno deberá otorgarse mediante:
+   - **Clave:** El art. 68.1 CE establece un Congreso de un mínimo de 300 y un máximo de 400 diputados; la LOREG fija 350.
+15. **[2019]** Según lo establecido en el artículo 82 de la Constitución Española, cuando se trate de refundir varios textos legales en uno solo, la delegación legislativa de las Cortes Generales en el Gobierno deberá otorgarse mediante:
    - **Respuesta correcta:** Una Ley Ordinaria.
-   - **Clave:** Pregunta oficial #10 (TAI LI 2019). Clave: CE Título III (art. 66): Cortes Generales = Congreso de los Diputados + Senado; potestad legislativa, presupuestos y control del Gobierno.
-15. **[2018]** Señale la respuesta correcta según lo establecido en el artículo 161 de la Constitución:
+   - **Clave:** Según el art. 82.2 CE, la delegación para refundir textos se otorga mediante una ley ordinaria y la delegación para un texto articulado, mediante una ley de bases. En ambos casos el Gobierno dicta después un decreto legislativo.
+16. **[2018]** Señale la respuesta correcta según lo establecido en el artículo 161 de la Constitución:
    - **Respuesta correcta:** El Tribunal Constitucional es competente para conocer del recurso de inconstitucionalidad contra leyes y disposiciones normativas con rango de ley.
    - **Clave:** Art. 161.1.a) CE: el Tribunal Constitucional conoce del recurso de inconstitucionalidad contra leyes y disposiciones normativas con fuerza de ley.
-16. **[2018]** Conforme a lo establecido en el artículo 81 de la Constitución, la aprobación, modificación o derogación de las leyes orgánicas exigirá:
+17. **[2018]** Conforme a lo establecido en el artículo 81 de la Constitución, la aprobación, modificación o derogación de las leyes orgánicas exigirá:
    - **Respuesta correcta:** Mayoría absoluta del Congreso, en una votación final sobre el conjunto del proyecto.
    - **Clave:** Art. 81.2 CE: las leyes orgánicas exigen mayoría absoluta del Congreso en una votación final sobre el conjunto del proyecto.
-17. **[2018]** El control de la potestad reglamentaria y la legalidad de la actuación administrativa, así como el sometimiento de ésta a los fines que la justifican, corresponde:
+18. **[2018]** El control de la potestad reglamentaria y la legalidad de la actuación administrativa, así como el sometimiento de ésta a los fines que la justifican, corresponde:
    - **Respuesta correcta:** A los Tribunales.
    - **Clave:** Art. 106.1 CE: los Tribunales controlan la potestad reglamentaria y la legalidad de la actuación administrativa.
 
-## Tema I.3: El Gobierno, sus relaciones con las Cortes y la Administración General del Estado
+## Tema I.3: El Gobierno: composición, nombramiento y cese, funciones; relaciones entre el Gobierno y las Cortes Generales; la Administración General del Estado
 
-Funciones y composición del Gobierno, investidura, nombramiento y cese, responsabilidad, Gobierno en funciones y potestad normativa; relaciones con las Cortes (control, cuestión de confianza, moción de censura y disolución); y organización de la Administración General del Estado: órganos superiores y directivos, periférica y exterior, competencia y sector público institucional.
+Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (Títulos IV y V) con la Ley 50/1997, del Gobierno, y la Ley 40/2015. Cubre la composición, las funciones y los órganos del Gobierno (Presidente, Vicepresidentes, Ministros, Consejo de Ministros, Comisiones Delegadas, Secretarios de Estado y Comisión General); los requisitos, la investidura, el nombramiento, la suplencia y el cese; la responsabilidad penal; el Gobierno en funciones; la iniciativa legislativa y la potestad reglamentaria; las relaciones con las Cortes (control, cuestión de confianza, moción de censura y disolución) con sus precedentes, y la Administración General del Estado: principios, órganos superiores y directivos, altos cargos, Administración periférica y exterior, sector público institucional, competencia y Consejo de Estado. Incluye la situación de diciembre de 2026: Gobierno en funciones tras las elecciones del 29 de noviembre.
 
 ### Ideas clave para el examen
 - El Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado; ejerce la función ejecutiva y la potestad reglamentaria (art. 97).
@@ -377,11 +568,16 @@ Funciones y composición del Gobierno, investidura, nombramiento y cese, respons
 - Cuestión de confianza: la plantea el Presidente, previa deliberación del Consejo de Ministros; basta la mayoría simple.
 - AGE: órganos superiores (ministros y secretarios de Estado) y directivos (subsecretarios, secretarios generales, secretarios generales técnicos, directores generales y subdirectores generales).
 - Delegados del Gobierno en las CCAA: rango de subsecretario; subdelegados en las provincias: nivel de subdirector general.
+- El Gobierno cesa tras las elecciones generales (art. 101) y sigue en funciones hasta que toma posesión el nuevo. Así ocurre desde el 29 de noviembre de 2026, a la espera de la investidura en la XVI legislatura.
+- Secretario del Consejo de Ministros: el Ministro de la Presidencia (art. 18 Ley 50/1997). Sus deliberaciones son secretas.
 
 ### Normativa y referencias oficiales
 - CE, Títulos IV y V (https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229)
 - Ley 50/1997, del Gobierno (https://www.boe.es/buscar/act.php?id=BOE-A-1997-25336)
 - Ley 40/2015, de Régimen Jurídico del Sector Público (https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566)
+- Ley 3/2015, reguladora del ejercicio del alto cargo de la AGE (https://www.boe.es/eli/es/l/2015/03/30/3/con)
+- LO 3/1980, del Consejo de Estado (https://www.boe.es/eli/es/lo/1980/04/22/3/con)
+- Reglamento del Congreso (investidura, art. 170 y ss.; control, art. 173 y ss.) (https://www.boe.es/buscar/act.php?id=BOE-A-1982-5196)
 
 ### 1. El Gobierno: funciones y composición
 - Art. 97 CE: el Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado. Ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con la Constitución y las leyes.
@@ -391,6 +587,22 @@ Funciones y composición del Gobierno, investidura, nombramiento y cese, respons
 - Órganos colegiados: Consejo de Ministros (Presidente, Vicepresidentes y Ministros; actúa como secretario el Ministro de la Presidencia; sus deliberaciones son secretas), Comisiones Delegadas del Gobierno (creadas por real decreto del Consejo de Ministros a propuesta del Presidente) y Comisión General de Secretarios de Estado y Subsecretarios (prepara los asuntos del Consejo; no es órgano del Gobierno ni decide por delegación).
 - Órganos de colaboración y apoyo: Secretariado del Gobierno, Gabinetes y Secretarios de Estado. El Consejo de Estado es el supremo órgano consultivo del Gobierno (art. 107 CE; LO 3/1980).
 
+### 2. Órganos del Gobierno y sus funciones (Ley 50/1997)
+| Órgano | Funciones principales |
+| --- | --- |
+| Presidente (art. 2) | Representa al Gobierno; establece el programa político y las directrices de la política interior y exterior; propone al Rey la disolución de las Cámaras y la convocatoria de referéndum consultivo (previa autorización del Congreso); plantea la cuestión de confianza; convoca, preside y fija el orden del día del Consejo de Ministros; refrenda los actos del Rey; crea, modifica y suprime departamentos ministeriales y Secretarías de Estado por real decreto; propone el nombramiento y cese de Vicepresidentes y Ministros; interpone el recurso de inconstitucionalidad |
+| Vicepresidentes (art. 3) | Las funciones que les encomiende el Presidente. Si asumen también un ministerio, son además Ministros |
+| Ministros (art. 4) | Dirigen su departamento y desarrollan la acción del Gobierno en su ámbito; ejercen la potestad reglamentaria en las materias propias; refrendan los actos del Rey en su ámbito. Puede haber Ministros sin cartera |
+| Consejo de Ministros (art. 5) | Aprueba los proyectos de ley y los remite al Congreso (o al Senado); aprueba el proyecto de Ley de Presupuestos; aprueba los reales decretos-leyes y los reales decretos legislativos; acuerda negociar y firmar tratados y remitirlos a las Cortes; declara los estados de alarma y de excepción y propone el de sitio; dispone la emisión de deuda pública; aprueba los reglamentos para desarrollar las leyes; crea, modifica y suprime los órganos directivos de los departamentos |
+| Comisiones Delegadas del Gobierno (art. 6) | Las crea, modifica y suprime el Consejo de Ministros por real decreto a propuesta del Presidente. Examinan asuntos que afectan a varios ministerios y resuelven los que no requieren elevarse al Consejo (por ejemplo, Asuntos Económicos) |
+| Secretarios de Estado (art. 7) | Órganos superiores de la AGE y de colaboración con el Gobierno, que dirigen un sector de actividad administrativa. Pueden comparecer ante las Cámaras |
+| Comisión General de Secretarios de Estado y Subsecretarios (art. 8) | La forman los Secretarios de Estado y los Subsecretarios, y la preside un Vicepresidente o, en su defecto, el Ministro de la Presidencia. Prepara las sesiones del Consejo de Ministros; no puede adoptar decisiones o acuerdos por delegación del Gobierno |
+| Secretariado del Gobierno (art. 9) | Órgano de apoyo a la Comisión General y al Consejo de Ministros, integrado en el Ministerio de la Presidencia. Remite las convocatorias, archiva las actas y vela por la publicación de las disposiciones en el BOE |
+| Gabinetes (art. 10) | Órganos de apoyo político y técnico del Presidente, los Vicepresidentes, los Ministros y los Secretarios de Estado; su personal es eventual |
+
+- Suplencia (art. 13): al Presidente lo suplen los Vicepresidentes por su orden y, en su defecto, los Ministros según el orden de precedencia de los departamentos. La suplencia de los Ministros la determina un real decreto del Presidente.
+- Funcionamiento del Consejo de Ministros (arts. 17 y 18): lo convoca y preside el Presidente; el Rey puede presidirlo cuando lo estime oportuno, a petición del Presidente (art. 62.g CE). Pueden asistir los Secretarios de Estado y el Secretario General de la Presidencia cuando se les convoque. De las sesiones se levanta acta con las circunstancias de tiempo y lugar, la relación de asistentes y los acuerdos adoptados. Las deliberaciones son secretas.
+
 ### 2. Investidura, nombramiento y cese (arts. 99 a 102)
 - Tras cada renovación del Congreso, el Rey, previa consulta con los representantes designados por los grupos políticos con representación parlamentaria, y a través del Presidente del Congreso, propone un candidato a la Presidencia del Gobierno.
 - El candidato expone ante el Congreso su programa político y solicita su confianza. Se considera investido si obtiene la mayoría absoluta en la primera votación; si no, se somete a nueva votación 48 horas después y basta la mayoría simple.
@@ -399,14 +611,23 @@ Funciones y composición del Gobierno, investidura, nombramiento y cese, respons
 - Cese (art. 101): tras la celebración de elecciones generales, en los casos de pérdida de la confianza parlamentaria y por dimisión o fallecimiento de su Presidente. El Gobierno cesante continúa en funciones hasta la toma de posesión del nuevo.
 - Responsabilidad criminal (art. 102): se exige ante la Sala de lo Penal del Tribunal Supremo. Si la acusación es por traición o cualquier delito contra la seguridad del Estado en el ejercicio de sus funciones, solo puede plantearse a iniciativa de la cuarta parte de los miembros del Congreso y con la aprobación de su mayoría absoluta. No se aplica la prerrogativa real de gracia.
 
-### 3. Gobierno en funciones y potestad normativa (Ley 50/1997)
-- El Gobierno en funciones limita su gestión al despacho ordinario de los asuntos públicos y se abstiene de adoptar otras medidas, salvo casos de urgencia o interés general debidamente acreditados.
-- No puede: aprobar el proyecto de Ley de Presupuestos Generales del Estado ni presentar proyectos de ley a las Cortes. Su Presidente no puede proponer al Rey la disolución de las Cámaras, plantear la cuestión de confianza ni proponer la convocatoria de un referéndum consultivo. Las delegaciones legislativas otorgadas por las Cortes quedan en suspenso.
+### 4. El Gobierno en funciones (art. 101.2 CE y art. 21 Ley 50/1997)
+- El Gobierno cesa tras las elecciones generales, cuando pierde la confianza parlamentaria y por dimisión o fallecimiento del Presidente. Continúa en funciones hasta que toma posesión el nuevo Gobierno.
+- Facilita el normal desarrollo del proceso de formación del nuevo Gobierno y el traspaso de poderes. Limita su gestión al despacho ordinario de los asuntos públicos y no adopta otras medidas, salvo casos de urgencia debidamente acreditados o razones de interés general cuya acreditación expresa así lo justifique.
+- El Presidente en funciones no puede proponer al Rey la disolución de las Cámaras, plantear la cuestión de confianza ni proponer la convocatoria de un referéndum consultivo.
+- El Gobierno en funciones no puede aprobar el proyecto de Ley de Presupuestos Generales del Estado ni presentar proyectos de ley al Congreso o al Senado. Las delegaciones legislativas otorgadas por las Cortes quedan en suspenso durante todo el tiempo en que el Gobierno esté en funciones como consecuencia de la celebración de elecciones.
+- El TC (STC 124/2018) aclaró que el Gobierno en funciones sigue sometido al control parlamentario, en la medida compatible con su situación.
+- Situación a diciembre de 2026: tras las elecciones generales del 29 de noviembre, convocadas por el RD 806/2026 de disolución anticipada (art. 115), el Gobierno está en funciones. Las nuevas Cámaras se constituyen el 23 de diciembre de 2026; después vendrán la ronda de consultas del Rey y el debate de investidura (art. 99).
+
+### 5. Iniciativa legislativa y potestad reglamentaria (Título V de la Ley 50/1997)
 - Formas de las disposiciones y resoluciones: reales decretos legislativos y reales decretos-leyes; reales decretos del Presidente del Gobierno; reales decretos acordados en Consejo de Ministros; acuerdos del Consejo de Ministros y de las Comisiones Delegadas; y órdenes ministeriales.
 - Jerarquía reglamentaria: primero, las disposiciones aprobadas por real decreto del Presidente o acordadas en Consejo de Ministros; después, las aprobadas por orden ministerial. Ningún reglamento puede vulnerar la Constitución, las leyes ni regular materias reservadas a la ley.
 - Elaboración de normas: plan anual normativo, consulta pública previa, memoria del análisis de impacto normativo (MAIN), audiencia e información pública, informes preceptivos y, en su caso, dictamen del Consejo de Estado.
+- Iniciativa legislativa: el Gobierno la ejerce mediante proyectos de ley que aprueba el Consejo de Ministros, con exposición de motivos y los antecedentes necesarios (art. 88 CE). Es la vía de la gran mayoría de las leyes.
+- Plan Anual Normativo (art. 25): recoge las iniciativas legislativas y reglamentarias que se van a elevar al Consejo de Ministros durante el año siguiente. El Gobierno aprueba también un informe anual de evaluación normativa.
+- Procedimiento de elaboración (art. 26): estudios y consultas, consulta pública previa en el portal web del ministerio, memoria del análisis de impacto normativo (MAIN) con impacto presupuestario, de género, en la infancia y adolescencia, en la familia y otros, audiencia e información pública, informes de la Secretaría General Técnica y de la Oficina de Coordinación y Calidad Normativa, dictamen del Consejo de Estado cuando proceda y aprobación.
 
-### 4. Relaciones entre el Gobierno y las Cortes (Título V, arts. 108-116)
+### 6. Relaciones entre el Gobierno y las Cortes Generales (Título V CE, arts. 108-116)
 | Instrumento | Regulación |
 | --- | --- |
 | Responsabilidad | El Gobierno responde solidariamente en su gestión política ante el Congreso (art. 108) |
@@ -417,13 +638,18 @@ Funciones y composición del Gobierno, investidura, nombramiento y cese, respons
 | Efectos (art. 114) | Si el Congreso niega la confianza, el Gobierno presenta su dimisión al Rey y se procede a una nueva investidura. Si aprueba una moción de censura, el candidato incluido se entiende investido y el Rey lo nombra Presidente |
 | Disolución (art. 115) | El Presidente, previa deliberación del Consejo de Ministros y bajo su exclusiva responsabilidad, puede proponer la disolución del Congreso, del Senado o de las Cortes Generales; el decreto fija la fecha de las elecciones. No cabe con una moción de censura en trámite ni antes de que transcurra 1 año desde la anterior disolución (salvo la del art. 99.5) |
 
+- Instrumentos ordinarios de control: preguntas (orales en Pleno, en Comisión o por escrito; la sesión semanal de control de los miércoles en el Congreso), interpelaciones (sobre política general, que pueden acabar en una moción consecuencia de interpelación), comparecencias, comisiones de investigación (art. 76), proposiciones no de ley y el debate sobre el estado de la Nación (práctica parlamentaria, no previsto en la CE).
+- Precedentes de la moción de censura: se han debatido seis (1980, 1987, 2017, 2018, 2020 y 2023) y solo prosperó la de junio de 2018, que invistió a Pedro Sánchez. Cuestiones de confianza: Adolfo Suárez (1980) y Felipe González (1990), ambas otorgadas.
+- La disolución anticipada la propone el Presidente bajo su exclusiva responsabilidad (art. 115) y el decreto la refrenda el propio Presidente del Gobierno. La disolución automática por investidura fallida (art. 99.5) la refrenda el Presidente del Congreso. Ejemplo de disolución del art. 115: el RD 806/2026, de 5 de octubre.
+- Responsabilidad política solidaria: el Gobierno responde como órgano colegiado ante el Congreso (art. 108). Los ministros pueden ser reprobados por las Cámaras, pero la reprobación no tiene efectos jurídicos de cese.
+
 ### 5. La Administración pública: principios (art. 103 CE y Ley 40/2015)
 - Art. 103.1 CE: la Administración Pública sirve con objetividad los intereses generales y actúa de acuerdo con los principios de eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho.
 - Art. 103.3 CE: la ley regula el estatuto de los funcionarios, el acceso a la función pública de acuerdo con los principios de mérito y capacidad, el sistema de incompatibilidades y las garantías para la imparcialidad.
 - Principios de actuación (art. 3 Ley 40/2015): servicio efectivo a los ciudadanos; simplicidad, claridad y proximidad; participación, objetividad y transparencia; racionalización y agilidad; buena fe, confianza legítima y lealtad institucional; responsabilidad por la gestión pública; planificación y dirección por objetivos; eficacia y eficiencia; cooperación, colaboración y coordinación. Las AAPP se relacionan entre sí por medios electrónicos.
 - Art. 106 CE: los tribunales controlan la potestad reglamentaria y la legalidad de la actuación administrativa; los particulares tienen derecho a ser indemnizados por toda lesión que sufran a consecuencia del funcionamiento de los servicios públicos, salvo fuerza mayor.
 
-### 6. Organización de la Administración General del Estado
+### 8. Organización de la Administración General del Estado (Ley 40/2015)
 | Tipo de órgano | Órganos | Nombramiento |
 | --- | --- | --- |
 | Superiores | Ministros y Secretarios de Estado | Ministros: el Rey a propuesta del Presidente. Secretarios de Estado: real decreto del Consejo de Ministros |
@@ -432,9 +658,13 @@ Funciones y composición del Gobierno, investidura, nombramiento y cese, respons
 | Periféricos | Delegados del Gobierno en las CCAA (rango de Subsecretario), Subdelegados del Gobierno en las provincias (nivel de Subdirector general) y Directores insulares | Delegado: real decreto del Consejo de Ministros a propuesta del Presidente del Gobierno. Subdelegado: el Delegado, por libre designación entre funcionarios de carrera A1 |
 
 - Los Ministerios se organizan en uno o varios sectores funcionales de actividad. En todo Ministerio existe una Subsecretaría (y, dentro de ella, una Secretaría General Técnica); pueden existir Secretarías de Estado y Secretarías Generales.
-- Los Delegados del Gobierno representan al Gobierno en la Comunidad Autónoma, dirigen la AGE en su territorio y la coordinan con la Administración autonómica. Dependen orgánicamente del Ministerio de Política Territorial.
+- Los Delegados del Gobierno representan al Gobierno en la Comunidad Autónoma, dirigen la AGE en su territorio y la coordinan con la Administración autonómica. Dependen orgánicamente del Ministerio competente en materia de política territorial y funcionalmente de los ministerios según la materia.
 - Servicios comunes de los Ministerios: los dirige el Subsecretario (personal, presupuesto, régimen interior, informática, asesoramiento jurídico).
 - Sector público institucional estatal: organismos públicos (organismos autónomos y entidades públicas empresariales), autoridades administrativas independientes, sociedades mercantiles estatales, consorcios, fundaciones del sector público, fondos sin personalidad jurídica y universidades públicas no transferidas.
+- La AGE actúa con personalidad jurídica única (art. 3.4 Ley 40/2015). La estructura de departamentos la fija el Presidente por real decreto. La de cada ministerio, hasta el nivel de subdirección general, se aprueba por real decreto del Consejo de Ministros a iniciativa del ministro y a propuesta del ministro competente en materia de organización administrativa y función pública.
+- Altos cargos (Ley 3/2015): miembros del Gobierno, Secretarios de Estado, Subsecretarios y asimilados, Secretarios generales, Delegados del Gobierno, Secretarios generales técnicos, Directores generales, presidentes y directores de entidades del sector público estatal, entre otros. Los Subdirectores generales y los Subdelegados del Gobierno NO son altos cargos. Deben declarar sus actividades y bienes y someterse al régimen de incompatibilidades y al de conflictos de intereses que supervisa la Oficina de Conflictos de Intereses.
+- Administración General del Estado en el exterior: Misiones Diplomáticas Permanentes (Embajadas), Representaciones Permanentes ante organizaciones internacionales, Oficinas Consulares e instituciones y organismos en el exterior. El Embajador es el jefe de la Misión y de todos los órganos de la AGE en ese país.
+- Agencias estatales: la Ley 40/2015 no las previó, pero la Ley 11/2020 de Presupuestos para 2021 las reintrodujo como tipo de organismo público (arts. 108 bis y siguientes de la Ley 40/2015), con contrato plurianual de gestión. Ejemplos: AEMET, la Agencia Estatal de Investigación y la Agencia Española de Supervisión de la Inteligencia Artificial (AESIA).
 
 ### 7. Órganos administrativos y competencia (Ley 40/2015)
 | Técnica | Qué es | Claves |
@@ -449,6 +679,17 @@ Funciones y composición del Gobierno, investidura, nombramiento y cese, respons
 - Abstención y recusación (arts. 23 y 24): interés personal, parentesco (consanguinidad hasta el cuarto grado o afinidad hasta el segundo), amistad íntima o enemistad manifiesta, intervención previa como perito o testigo, relación de servicio.
 - Órganos colegiados (arts. 15-18): Presidente, Secretario y miembros; el quórum de constitución exige la presencia del Presidente y del Secretario (o sustitutos) y de la mitad, al menos, de sus miembros; pueden reunirse a distancia.
 
+### 10. El Consejo de Estado y otros órganos consultivos
+- El Consejo de Estado es el supremo órgano consultivo del Gobierno (art. 107 CE) y lo regula la LO 3/1980. En 2026 celebró el V centenario de su creación (1526). Ejerce la función consultiva con autonomía orgánica y funcional para garantizar su objetividad e independencia.
+- Composición: el Presidente (nombrado por real decreto del Consejo de Ministros entre juristas de reconocido prestigio y experiencia en asuntos de Estado), el Pleno (consejeros permanentes, natos y electivos), la Comisión Permanente y la Comisión de Estudios. Los expresidentes del Gobierno pueden ser consejeros natos vitalicios si lo solicitan.
+- Dictamen preceptivo, entre otros, en los anteproyectos de leyes que ejecuten tratados, en los reglamentos ejecutivos de leyes, en las reclamaciones de responsabilidad patrimonial de 50.000 € o más, en la revisión de oficio de actos nulos y en los conflictos de atribuciones entre ministerios. Por regla general, sus dictámenes no son vinculantes. Las comunidades autónomas pueden tener órganos consultivos propios equivalentes.
+- Otros órganos: el Consejo Económico y Social (CES, de consulta en materia socioeconómica y laboral) y la Abogacía General del Estado (asesoramiento jurídico y defensa en juicio).
+
+### 11. Cómo lo pregunta el tribunal
+- Lo más repetido entre 2018 y 2025: quién es el secretario del Consejo de Ministros (el Ministro de la Presidencia, preguntado dos veces), las causas de cese del art. 101 y cuál NO lo es (la «presentación» de una moción de censura), las funciones del Gobierno en funciones (art. 21), la mayoría de la investidura, la moción de censura (1/10 de los diputados, mayoría absoluta), la composición del art. 98, los principios del art. 103.1 y qué cargos no son altos cargos (el Subdirector general).
+- Trampas típicas: confundir mayorías (absoluta o simple), el cómputo del plazo de 2 meses (desde la primera votación), quién refrenda cada disolución y los órganos superiores y directivos.
+- Relaciones con otros temas: refrendo y funciones del Rey (I.1), Cortes y Diputación Permanente (I.2), estatuto del empleado público y art. 103.3 (I.4), y procedimiento administrativo, Ley 39/2015 (I.8).
+
 ### Trampas típicas del tribunal INAP
 - Cuestión de confianza: mayoría SIMPLE. Moción de censura: mayoría ABSOLUTA. Investidura: absoluta y, a las 48 horas, simple.
 - La moción de censura la propone 1/10 de los diputados (35), no 1/5.
@@ -459,6 +700,12 @@ Funciones y composición del Gobierno, investidura, nombramiento y cese, respons
 - Delegado del Gobierno: rango de Subsecretario. Subdelegado: nivel de Subdirector general.
 - La avocación no es recurrible por separado; se recurre la resolución final.
 - La encomienda de gestión no cede la titularidad de la competencia.
+- La «presentación» de una moción de censura NO hace cesar al Gobierno: lo hace su aprobación (pérdida de la confianza parlamentaria).
+- La Comisión General de Secretarios de Estado y Subsecretarios no es un órgano del Gobierno que decida: prepara el Consejo de Ministros y no puede adoptar acuerdos por delegación.
+- Al Presidente lo suplen los Vicepresidentes por su orden y, en su defecto, los Ministros según el orden de precedencia, no el Ministro de la Presidencia por defecto.
+- La disolución del art. 115 la refrenda el Presidente del Gobierno; la del art. 99.5 (investidura fallida), el Presidente del Congreso.
+- Los Subdirectores generales y los Subdelegados del Gobierno no son altos cargos; los Directores generales y los Delegados del Gobierno, sí.
+- El Consejo de Estado es el supremo órgano consultivo del GOBIERNO, no de las Cortes, y sus dictámenes en general no son vinculantes.
 
 ### Flashcards de memorización rápida
 - **P:** ¿Quién es el secretario del Consejo de Ministros? **R:** El Ministro de la Presidencia.
@@ -471,35 +718,41 @@ Funciones y composición del Gobierno, investidura, nombramiento y cese, respons
 - **P:** Órganos superiores de la AGE **R:** Ministros y Secretarios de Estado.
 - **P:** Jerarquía de los reglamentos del Gobierno **R:** 1.º reales decretos del Presidente o acordados en Consejo de Ministros; 2.º órdenes ministeriales.
 - **P:** Supremo órgano consultivo del Gobierno **R:** El Consejo de Estado (art. 107 CE; LO 3/1980).
+- **P:** Requisitos para ser miembro del Gobierno (art. 11 Ley 50/1997) **R:** Ser español, mayor de edad, disfrutar de los derechos de sufragio activo y pasivo y no estar inhabilitado para cargo público por sentencia firme.
+- **P:** ¿Qué no puede hacer el Gobierno en funciones? **R:** Aprobar el proyecto de Presupuestos, presentar proyectos de ley, proponer la disolución, plantear la cuestión de confianza ni proponer un referéndum consultivo; las delegaciones legislativas quedan en suspenso.
+- **P:** Suplencia del Presidente del Gobierno **R:** Los Vicepresidentes por su orden y, en su defecto, los Ministros según el orden de precedencia de los departamentos (art. 13 Ley 50/1997).
+- **P:** Formas de las disposiciones del Gobierno (art. 24 Ley 50/1997) **R:** Reales decretos legislativos y reales decretos-leyes; reales decretos del Presidente; reales decretos acordados en Consejo de Ministros; acuerdos del Consejo y de las Comisiones Delegadas; órdenes ministeriales.
+- **P:** Mociones de censura debatidas y prosperadas **R:** Seis debatidas (1980, 1987, 2017, 2018, 2020 y 2023); solo prosperó la de 2018.
+- **P:** Agencias estatales **R:** Reintroducidas como organismo público por la Ley 11/2020 (arts. 108 bis y ss. Ley 40/2015). Ejemplos: AEMET, la Agencia Estatal de Investigación y la AESIA.
 
 ### Preguntas oficiales reales INAP 2019-2025 (12 preguntas)
 1. **[2025]** Conforme al artículo 21 de la Ley 50/1997, de 27 de noviembre, del Gobierno, ¿cuál de las siguientes opciones es una función del Gobierno en funciones?
    - **Respuesta correcta:** Limitar su gestión al despacho ordinario de los asuntos públicos.
-   - **Clave:** Pregunta oficial #5 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Limitar su gestión al despacho ordinario de los asuntos públicos.» (repasar Tema I.3 en el Manual).
+   - **Clave:** Art. 21 de la Ley 50/1997: el Gobierno en funciones limita su gestión al despacho ordinario de los asuntos públicos. No puede proponer la disolución de las Cámaras, aprobar el proyecto de Presupuestos ni presentar proyectos de ley.
 2. **[2025]** Según establece el artículo 99 de la Constitución Española de 1978 que regula el proceso de investidura del Presidente del Gobierno, ¿qué mayoría se exige en la primera votación?
    - **Respuesta correcta:** Mayoría absoluta del Congreso de los Diputados.
-   - **Clave:** Pregunta oficial #6 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Mayoría absoluta del Congreso de los Diputados.» (repasar Tema I.3 en el Manual).
+   - **Clave:** Art. 99.3 CE: en la primera votación se exige mayoría absoluta del Congreso; si no se alcanza, 48 horas después basta la mayoría simple.
 3. **[2025]** Según el artículo 101 de la Constitución Española de 1978, ¿cuál es causa de cese del Gobierno?
    - **Respuesta correcta:** Por dimisión de su Presidente.
-   - **Clave:** Pregunta oficial #6 (TAI LI 2025 extraordinario). Clave: respuesta oficial verificada «Por dimisión de su Presidente.» (repasar Tema I.3 en el Manual).
+   - **Clave:** Art. 101.1 CE: el Gobierno cesa tras las elecciones generales, por pérdida de la confianza parlamentaria y por dimisión o fallecimiento de su Presidente. La dimisión de un ministro o vicepresidente no provoca el cese del Gobierno.
 4. **[2025]** Según establece el artículo 18 de la ley 50/1997, de 27 de noviembre, del Gobierno, que regula el funcionamiento del Consejo de Ministros, ¿quién actúa como Secretario de este órgano colegiado?
    - **Respuesta correcta:** El Ministro de la Presidencia.
-   - **Clave:** Pregunta oficial #7 (TAI LI 2025 extraordinario). Clave: respuesta oficial verificada «El Ministro de la Presidencia.» (repasar Tema I.3 en el Manual).
+   - **Clave:** El secretario del Consejo de Ministros es el ministro de la Presidencia (Ley 50/1997).
 5. **[2024]** El Gobierno se rige, en su organización y funcionamiento, entre otras, por la Ley:
    - **Respuesta correcta:** Ley 50/1997, de 27 de noviembre.
-   - **Clave:** Pregunta oficial #8 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Ley 50/1997, de 27 de noviembre.» (repasar Tema I.3 en el Manual).
+   - **Clave:** La Ley 50/1997, de 27 de noviembre, del Gobierno, regula su organización, competencias y funcionamiento.
 6. **[2024]** La Constitución Española de 1978 en su artículo 113 establece que:
    - **Respuesta correcta:** El Congreso de los Diputados puede exigir la responsabilidad política del Gobierno mediante la adopción por mayoría absoluta de la moción de censura.
-   - **Clave:** Pregunta oficial #9 (TAI LI 2024 modelo A). Clave: CE arts. 112–113: confianza = mayoría simple; moción de censura = constructiva, 1/10 diputados y mayoría absoluta.
+   - **Clave:** Art. 113.1 CE: el Congreso exige la responsabilidad política del Gobierno aprobando por mayoría absoluta una moción de censura, que debe incluir un candidato a la Presidencia (moción constructiva).
 7. **[2023]** Según el artículo 18 de la ley 50/1997, de 27 de noviembre, del Gobierno que regula el funcionamiento del Consejo de Ministros, ¿quién actúa como Secretario de este órgano colegiado?
    - **Respuesta correcta:** El Ministro de la Presidencia.
-   - **Clave:** Pregunta oficial #4 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «El Ministro de la Presidencia.» (repasar Tema I.3 en el Manual).
+   - **Clave:** El Ministro de la Presidencia actúa como Secretario del Consejo de Ministros, según la Ley 50/1997 del Gobierno.
 8. **[2019]** Según se expone en el artículo 113 de la Constitución Española, la moción de censura deberá ser propuesta por:
    - **Respuesta correcta:** Al menos la décima parte de los Diputados.
-   - **Clave:** Pregunta oficial #5 (TAI LI 2019). Clave: CE arts. 112–113: confianza = mayoría simple; moción de censura = constructiva, 1/10 diputados y mayoría absoluta.
+   - **Clave:** Según el art. 113.2 CE, la moción de censura la propone al menos la décima parte de los diputados e incluye un candidato a la Presidencia del Gobierno (moción constructiva).
 9. **[2019]** De acuerdo con el artículo 103.1 de la Constitución Española, la Administración Pública sirve con objetividad los intereses generales y actúa de acuerdo con los principios de:
    - **Respuesta correcta:** Eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho.
-   - **Clave:** Pregunta oficial #9 (TAI LI 2019). Clave: respuesta oficial verificada «Eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al » (repasar Tema I.3 en el Manual).
+   - **Clave:** Según el art. 103.1 CE, los principios son eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho.
 10. **[2018]** Según lo establecido en el artículo 98 de la Constitución:
    - **Respuesta correcta:** El Gobierno se compone del Presidente, de los Vicepresidentes, en su caso, de los Ministros y de los demás miembros que establezca la ley.
    - **Clave:** Art. 98.1 CE: el Gobierno se compone del Presidente, de los Vicepresidentes, en su caso, de los Ministros y de los demás miembros que establezca la ley. Los Secretarios de Estado no son miembros del Gobierno.
@@ -510,9 +763,9 @@ Funciones y composición del Gobierno, investidura, nombramiento y cese, respons
    - **Respuesta correcta:** Un Subdirector general.
    - **Clave:** Los subdirectores generales no son altos cargos (art. 55 Ley 40/2015 y Ley 3/2015). Sí lo son ministros, secretarios de Estado, subsecretarios, secretarios generales técnicos y directores generales.
 
-## Tema I.4: El Estatuto Básico del Empleado Público, la Ley 19/2013 de transparencia, el Gobierno abierto y la Agenda 2030
+## Tema I.4: El Estatuto Básico del Empleado Público; la Ley 19/2013 de transparencia, acceso a la información pública y buen gobierno; el Gobierno abierto; la Agenda 2030 y los ODS
 
-Clases de personal, derechos y deberes, código de conducta, acceso y pérdida de la condición de funcionario, carrera, retribuciones, situaciones administrativas y régimen disciplinario según el TREBEP; publicidad activa, derecho de acceso y buen gobierno según la Ley 19/2013; principios del Gobierno abierto y la Agenda 2030 con sus 17 ODS.
+Es el tema más preguntado del Bloque I: 23 preguntas oficiales entre 2018 y 2025, de libre y de promoción interna. Cubre el TREBEP completo: clases de personal, derechos (con los permisos actualizados por el RDL 9/2025 y el RDL 42/2026), deberes y código de conducta, acceso (principios, requisitos, cupo de discapacidad y órganos de selección), adquisición y pérdida de la condición de funcionario, grupos y titulaciones, carrera, provisión, retribuciones, situaciones administrativas y régimen disciplinario. También incluye la Ley 53/1984 de incompatibilidades, la Ley 19/2013 (publicidad activa, derecho de acceso, límites, procedimiento, reclamación ante el CTBG y buen gobierno), el Gobierno abierto con los Planes IV y V, y la Agenda 2030 con sus 17 ODS.
 
 ### Ideas clave para el examen
 - Clases de personal: funcionarios de carrera, interinos, personal laboral y personal eventual (art. 8).
@@ -520,12 +773,20 @@ Clases de personal, derechos y deberes, código de conducta, acceso y pérdida d
 - Faltas: muy graves prescriben a los 3 años, graves a los 2 y leves a los 6 meses. Sanciones: 3 años, 2 años y 1 año.
 - Acceso a la información: resolver en 1 mes (ampliable otro); silencio desestimatorio; reclamación potestativa ante el CTBG en 1 mes.
 - Agenda 2030 (ONU, 2015): 17 ODS y 169 metas, agrupados en las «5 P».
+- Novedad de noviembre de 2026: el RDL 42/2026 (vigente desde el 26-11-2026) crea el permiso por duelo (10 días hábiles por el cónyuge, la pareja de hecho o un familiar de primer grado de consanguinidad) y el de acompañamiento en la eutanasia (1 día), y amplía el de nacimiento a 20 semanas (34 en familias monoparentales). Como las Cortes están disueltas, debe convalidarlo la Diputación Permanente del Congreso.
+- CTBG (art. 36 Ley 19/2013): Presidente, un diputado, un senador y representantes del Tribunal de Cuentas, el Defensor del Pueblo, la AEPD, la Secretaría de Estado de Función Pública y la AIReF.
+- Incompatibilidades (Ley 53/1984): las resoluciones de compatibilidad se inscriben en los Registros de Personal correspondientes (art. 18).
 
 ### Normativa y referencias oficiales
 - RDL 5/2015, texto refundido del Estatuto Básico del Empleado Público (TREBEP) (https://www.boe.es/buscar/act.php?id=BOE-A-2015-11719)
 - Ley 19/2013, de transparencia, acceso a la información pública y buen gobierno (https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887)
 - Ley 53/1984, de incompatibilidades del personal al servicio de las AAPP (https://www.boe.es/buscar/act.php?id=BOE-A-1985-151)
 - Portal de la Transparencia de la AGE (https://transparencia.gob.es/)
+- Real Decreto-ley 42/2026, de 24 de noviembre (permisos de duelo, eutanasia, cuidados paliativos y nacimiento)
+- Real Decreto-ley 9/2025, de 29 de julio (permiso de nacimiento y cuidado de 19 semanas) (https://www.boe.es/boe/dias/2025/07/30/pdfs/BOE-A-2025-15741.pdf)
+- Ley 20/2021, de medidas urgentes para la reducción de la temporalidad en el empleo público (https://www.boe.es/eli/es/l/2021/12/28/20/con)
+- Ley 3/2015, reguladora del ejercicio del alto cargo de la AGE (https://www.boe.es/eli/es/l/2015/03/30/3/con)
+- V Plan de Gobierno Abierto 2025-2029 (https://transparencia.gob.es/)
 
 ### 1. TREBEP: objeto, ámbito y clases de personal
 El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real Decreto Legislativo 5/2015, de 30 de octubre) establece las bases del régimen jurídico de los funcionarios y las normas aplicables al personal laboral de todas las Administraciones públicas.
@@ -544,6 +805,25 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 - Código de conducta (art. 52): los empleados públicos deben actuar con objetividad, integridad, neutralidad, responsabilidad, imparcialidad, confidencialidad, dedicación al servicio público, transparencia, ejemplaridad, austeridad, accesibilidad, eficacia, honradez, promoción del entorno cultural y medioambiental y respeto a la igualdad entre mujeres y hombres.
 - Principios éticos (art. 53): respetar la Constitución; perseguir los intereses generales; lealtad y buena fe; no discriminación; abstenerse en asuntos con interés personal; no aceptar trato de favor; no influir en la agilización de procedimientos sin causa justificada; guardar secreto de las materias clasificadas.
 - Principios de conducta (art. 54): trato atento y respetuoso, desempeño diligente de las tareas y cumplimiento de la jornada, obediencia a las instrucciones de los superiores salvo infracción manifiesta del ordenamiento, rechazar regalos que superen los usos habituales, mantener actualizada su formación, garantizar la atención al ciudadano en la lengua que este solicite siempre que sea oficial en el territorio.
+
+### 3. Jornada, permisos y vacaciones (arts. 47 a 51 TREBEP) — actualizado a diciembre de 2026
+| Permiso o derecho | Contenido |
+| --- | --- |
+| Duelo por fallecimiento (art. 48.a bis, RDL 42/2026) | 10 días hábiles por fallecimiento del cónyuge, la pareja de hecho o un familiar de primer grado de consanguinidad, que pueden disfrutarse dentro de las 4 semanas siguientes y de forma discontinua. Para los demás familiares (primer grado de afinidad y segundo grado) siguen los plazos menores, de 2 a 5 días hábiles según el grado y la localidad: comprueba el texto consolidado |
+| Accidente, enfermedad grave, hospitalización o intervención sin hospitalización con reposo (art. 48.a) | Cónyuge, pareja de hecho o persona conviviente: 5 días hábiles. Familiar de primer grado: 3 días hábiles (misma localidad) o 5 (distinta). Segundo grado: 2 o 4 días hábiles |
+| Acompañamiento en la eutanasia (art. 48.n, nuevo) | 1 día retribuido, el día en que se realiza la prestación de ayuda para morir (LO 3/2021) |
+| Traslado de domicilio (art. 48.b) | 1 día sin cambio de localidad |
+| Exámenes y pruebas de aptitud (art. 48.d) | El día de su celebración |
+| Lactancia (art. 48.f) | 1 hora diaria de ausencia (o reducción de media hora al inicio y al final) hasta que el menor cumple 12 meses; se puede acumular en jornadas completas |
+| Reducción de jornada por cuidado (art. 48.h) | Por guarda legal de un menor de 12 años, de una persona mayor o con discapacidad, o de un familiar que no pueda valerse por sí mismo; desde el RDL 42/2026, también por cuidados paliativos y respecto de los consanguíneos de la pareja de hecho |
+| Asuntos particulares (art. 48.k) | 6 días al año (más los adicionales por antigüedad: 2 a partir del sexto trienio y 1 más por cada trienio desde el octavo) |
+| Nacimiento y cuidado de menor, adopción, guarda o acogimiento (art. 49) | 19 semanas por progenitor desde el RDL 9/2025 (32 en familias monoparentales), con 6 semanas obligatorias tras el parto y 2 semanas que se pueden usar hasta que el menor cumpla 8 años. El RDL 42/2026 las amplía a 20 semanas (34 en monoparentales), con régimen transitorio para la semana adicional (aplicable a partir del 1-3-2027) |
+| Violencia de género o sexual y víctimas de terrorismo (art. 49.d y f) | Faltas de asistencia justificadas, reducción de jornada y reordenación del tiempo de trabajo |
+| Cuidado de hijo con cáncer u otra enfermedad grave (art. 49.e) | Reducción de jornada de al menos el 50 % con retribución íntegra, hasta los 23 años del hijo |
+| Vacaciones (art. 50) | 22 días hábiles por año completo, o los que correspondan si es menos tiempo, más los días adicionales por antigüedad |
+| Teletrabajo (art. 47 bis, desde el RDL 29/2020) | Voluntario y reversible, salvo en supuestos excepcionales; debe garantizar la atención al público y no puede suponer incumplimiento de la jornada |
+
+- Los dos reales decretos-leyes son de urgencia: el RDL 9/2025 se convalidó en septiembre de 2025. El RDL 42/2026 se dictó con las Cortes ya disueltas y lo debe convalidar la Diputación Permanente del Congreso en el plazo de 30 días (arts. 78 y 86 CE; ver I.2). Comprueba la versión consolidada del BOE antes del examen, porque las convocatorias aplican la normativa vigente en la fecha que fijan sus bases.
 
 ### 3. Acceso al empleo público y pérdida de la condición de funcionario
 - Principios (art. 55): igualdad, mérito y capacidad, más publicidad de las convocatorias y sus bases, transparencia, imparcialidad y profesionalidad de los miembros de los órganos de selección, independencia y discrecionalidad técnica, adecuación entre el contenido de las pruebas y las funciones, y agilidad.
@@ -584,6 +864,13 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 - Procedimiento disciplinario (art. 98): separación entre fase instructora y sancionadora, encomendadas a órganos distintos; medidas provisionales.
 - Incompatibilidades (Ley 53/1984): con carácter general no se puede compatibilizar un segundo puesto en el sector público; las actividades privadas requieren reconocimiento de compatibilidad y no caben con complemento específico elevado.
 
+### 7. Incompatibilidades (Ley 53/1984)
+- Principio general: el personal al servicio de las AAPP no puede compatibilizar un segundo puesto de trabajo, cargo o actividad en el sector público, salvo en los supuestos de la ley (docencia universitaria como profesor asociado a tiempo parcial, sanidad, etc.), y siempre con autorización previa.
+- Actividades privadas: requieren reconocimiento de compatibilidad. No se concede si se percibe un complemento específico superior al 30 % de las retribuciones básicas (excluida la antigüedad), salvo las excepciones legales (art. 16), ni cuando la actividad se relaciona directamente con el puesto público.
+- Actividades exceptuadas (no necesitan compatibilidad, art. 19): administrar el patrimonio personal o familiar, dirigir seminarios o dar cursos o conferencias de carácter no permanente, la producción y creación literaria, artística, científica y técnica, la participación en tribunales de selección, etc.
+- Art. 18 (preguntado en LI 2023 y LI 2025): las resoluciones de compatibilidad para un segundo puesto o actividad se inscriben en los Registros de Personal correspondientes.
+- El incumplimiento de las normas de incompatibilidad es una falta muy grave cuando da lugar a una situación de incompatibilidad (art. 95.2.n TREBEP).
+
 ### 6. La Ley 19/2013: transparencia y derecho de acceso
 - Publicidad activa (arts. 5-11): las AAPP publican de forma periódica y actualizada, en sus sedes o webs, información institucional, organizativa y de planificación; de relevancia jurídica; y económica, presupuestaria y estadística (contratos, convenios, subvenciones, presupuestos, cuentas, retribuciones de altos cargos, declaraciones de bienes, etc.). En la AGE se canaliza en el Portal de la Transparencia.
 - Información pública (art. 13): contenidos o documentos en poder de los sujetos obligados elaborados o adquiridos en el ejercicio de sus funciones.
@@ -601,11 +888,26 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 - En cada Ministerio existe una Unidad de Información de Transparencia (UIT) que tramita solicitudes y coordina la publicidad activa.
 
 ### 8. Gobierno abierto y Agenda 2030
-- Gobierno abierto: modelo de relación con la ciudadanía basado en la transparencia y rendición de cuentas, la participación y la colaboración, apoyado en la integridad pública. España forma parte de la Alianza para el Gobierno Abierto (Open Government Partnership, OGP) desde 2011 y aprueba planes de acción sucesivos (el IV Plan abarcó 2020-2024; el V Plan, 2025-2029). El Foro de Gobierno Abierto reúne Administraciones y sociedad civil.
+- Gobierno abierto: modelo de relación con la ciudadanía basado en la transparencia y la rendición de cuentas, la participación y la colaboración, apoyado en la integridad pública. España pertenece a la Alianza para el Gobierno Abierto (Open Government Partnership, OGP) desde su fundación en 2011. Los tres primeros planes fueron bienales; el IV Plan (2020-2024) terminó el 29 de octubre de 2024 y el V Plan de Gobierno Abierto (2025-2029) lo aprobó el Foro de Gobierno Abierto el 6 de octubre de 2025, con 10 compromisos y 218 iniciativas.
+- Compromisos del IV Plan (preguntados en 2023): reforma del marco regulatorio (reforma de la Ley 19/2013 y huella normativa), ampliación y mejora de los datos abiertos, participación ciudadana, integridad y rendición de cuentas (incluida la protección de los denunciantes) y sensibilización y formación. La «participación de los jóvenes en políticas públicas» NO era uno de ellos.
+- V Plan 2025-2029: sus compromisos incluyen un nuevo portal de transparencia, la reforma de la ley de transparencia (anteproyecto de Ley de Administración Abierta), la participación, la integridad pública y la lucha contra el fraude, y la mejora del Foro de Gobierno Abierto, que se reguló por real decreto aprobado en mayo de 2026.
 - Ejes del IV Plan de Gobierno Abierto: transparencia y rendición de cuentas, participación, integridad y sensibilización y formación.
 - Agenda 2030 para el Desarrollo Sostenible: aprobada por la Asamblea General de Naciones Unidas el 25 de septiembre de 2015. Contiene 17 Objetivos de Desarrollo Sostenible (ODS) y 169 metas, universales e integrados, organizados en las «5 P»: personas, planeta, prosperidad, paz y alianzas (partnerships).
 - Los 17 ODS: 1 fin de la pobreza; 2 hambre cero; 3 salud y bienestar; 4 educación de calidad; 5 igualdad de género; 6 agua limpia y saneamiento; 7 energía asequible y no contaminante; 8 trabajo decente y crecimiento económico; 9 industria, innovación e infraestructura; 10 reducción de las desigualdades; 11 ciudades y comunidades sostenibles; 12 producción y consumo responsables; 13 acción por el clima; 14 vida submarina; 15 vida de ecosistemas terrestres; 16 paz, justicia e instituciones sólidas; 17 alianzas para lograr los objetivos.
-- En España: Plan de Acción para la implementación de la Agenda 2030 (2018) y Estrategia de Desarrollo Sostenible 2030 (2021), con seguimiento por la Secretaría de Estado para la Agenda 2030.
+- En España: Plan de Acción para la implementación de la Agenda 2030 (2018) y Estrategia de Desarrollo Sostenible 2030 (2021), con seguimiento por la el ministerio competente en la Agenda 2030 y el Consejo de Desarrollo Sostenible.
+
+### 10. Novedades y reformas en curso
+- RDL 42/2026 (BOE de 25-11-2026, vigente desde el 26-11-2026): duelo, eutanasia, cuidados paliativos y nacimiento (ver apartado 3). Pendiente de convalidación por la Diputación Permanente.
+- RDL 9/2025: nacimiento y cuidado de 19 semanas (convalidado en septiembre de 2025).
+- Anteproyecto de Ley de Administración Abierta: el Consejo de Ministros lo aprobó el 7 de octubre de 2025 para sustituir y ampliar la Ley 19/2013 (más publicidad activa, agendas de los altos cargos, transparencia por defecto, reforma del CTBG). A diciembre de 2026 no es ley: la Ley 19/2013 sigue vigente. Además, la disolución de las Cortes hace caducar los proyectos que estuvieran en tramitación.
+- Acuerdo Marco por la mejora del empleo público y el servicio a la ciudadanía (Gobierno, UGT y CSIF, 27 de noviembre de 2025), publicado en el BOE en febrero de 2026: plan de mejora retributiva, planificación de efectivos y modernización.
+- Ley 20/2021: estabilización del empleo temporal, límite de 3 años para los interinos en plaza vacante y compensación económica por cese en caso de incumplimiento.
+
+### 11. Cómo lo pregunta el tribunal
+- TREBEP: clases de personal (art. 8), requisitos de acceso, órganos de selección, grupos y titulaciones, carrera (la carrera horizontal se basa, entre otros factores, en el «conocimiento», como se preguntó sobre el art. 78), situaciones, faltas y prescripción.
+- Ley 19/2013: contenido de la solicitud (art. 17.2: identidad, información solicitada, dirección de contacto preferentemente electrónica y modalidad de acceso), a quién se dirige (al titular del órgano que posee la información), los plazos del art. 20 y del art. 24 (3 meses para el CTBG, silencio desestimatorio), la composición de la Comisión del CTBG (art. 36), quién controla la publicidad activa de la AGE (el CTBG) y los principios del Portal (art. 11: accesibilidad, interoperabilidad y reutilización).
+- Agenda 2030: año (2015), número de ODS (17), cuál es el ODS 1 (fin de la pobreza) o cuál no existe (por ejemplo, «aguas residuales»).
+- Gobierno abierto: compromisos de los planes (el IV se preguntó en LI y PI 2022-2023).
 
 ### Trampas típicas del tribunal INAP
 - El personal eventual NO puede formar parte de los órganos de selección ni su condición es mérito para el acceso.
@@ -618,41 +920,66 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 - Acceso a la información: el silencio es DESESTIMATORIO y la reclamación al CTBG es potestativa.
 - El derecho de acceso no exige motivación; la falta de motivación no es causa de rechazo.
 - La Agenda 2030 tiene 17 ODS y 169 metas (no 169 objetivos).
+- El permiso por duelo de 10 días hábiles (RDL 42/2026) es solo para el cónyuge, la pareja de hecho y los familiares de primer grado de consanguinidad; los demás siguen con 3 o 5 días.
+- Nacimiento: 19 semanas por el RDL 9/2025; 20 semanas por el RDL 42/2026, con régimen transitorio. No confundir con las 16 semanas anteriores a julio de 2025.
+- La reclamación ante el CTBG es POTESTATIVA y el CTBG resuelve en 3 meses con silencio desestimatorio.
+- En el CTBG está la AIReF y la Secretaría de Estado de Función Pública (antes de Administraciones Públicas), no la «Subsecretaría».
+- El Portal de la Transparencia sigue los principios de accesibilidad, interoperabilidad y reutilización (no «integridad» ni «disponibilidad»).
+- La Agenda 2030 se aprobó en 2015 (Asamblea General de la ONU, 25 de septiembre), no en 2030.
+- El V Plan de Gobierno Abierto abarca 2025-2029 (cuatro años), mientras que los tres primeros planes fueron bienales.
+- La Ley de Administración Abierta es un anteproyecto: la norma vigente sigue siendo la Ley 19/2013.
+
+### Flashcards de memorización rápida
+- **P:** Clases de empleados públicos (art. 8 TREBEP) **R:** Funcionarios de carrera, funcionarios interinos, personal laboral (fijo, indefinido o temporal) y personal eventual.
+- **P:** Titulación del grupo C1 **R:** Título de Bachiller o Técnico.
+- **P:** Cupo de reserva para personas con discapacidad **R:** No inferior al 7 % de las vacantes, del que al menos el 2 % es para discapacidad intelectual (art. 59).
+- **P:** Sistemas selectivos de funcionarios de carrera **R:** Oposición y concurso-oposición; el concurso, solo excepcionalmente y por ley (art. 61).
+- **P:** Prescripción de faltas y sanciones **R:** Faltas: muy graves 3 años, graves 2 años, leves 6 meses. Sanciones: muy graves 3 años, graves 2 años, leves 1 año.
+- **P:** Duración máxima de la suspensión firme de funciones **R:** 6 años.
+- **P:** Permiso por duelo (RDL 42/2026) **R:** 10 días hábiles por el cónyuge, la pareja de hecho o un familiar de primer grado de consanguinidad, dentro de las 4 semanas siguientes.
+- **P:** Permiso por nacimiento y cuidado en 2026 **R:** 19 semanas (RDL 9/2025) que pasan a 20 (34 en monoparentales) con el RDL 42/2026.
+- **P:** Plazo para resolver una solicitud de acceso a la información **R:** 1 mes, ampliable 1 mes más; silencio desestimatorio (art. 20).
+- **P:** Reclamación ante el CTBG **R:** Potestativa, en 1 mes; el CTBG resuelve en 3 meses; silencio desestimatorio (art. 24).
+- **P:** Principios del Portal de la Transparencia (art. 11) **R:** Accesibilidad, interoperabilidad y reutilización.
+- **P:** Composición de la Comisión de Transparencia y Buen Gobierno (art. 36) **R:** Presidente, un diputado, un senador y representantes del Tribunal de Cuentas, el Defensor del Pueblo, la AEPD, la Secretaría de Estado de Función Pública y la AIReF.
+- **P:** Agenda 2030 **R:** Aprobada por la Asamblea General de la ONU el 25-09-2015: 17 ODS y 169 metas; las «5 P».
+- **P:** Planes de Gobierno Abierto vigente y anterior **R:** IV Plan 2020-2024; V Plan 2025-2029 (aprobado el 6-10-2025, 10 compromisos).
+- **P:** Dónde se inscriben las resoluciones de compatibilidad **R:** En los Registros de Personal correspondientes (art. 18 Ley 53/1984).
 
 ### Preguntas oficiales reales INAP 2019-2025 (23 preguntas)
 1. **[2025]** Dentro del marco de la Agenda 2030, señale cuál de los siguientes es el Objetivo de Desarrollo Sostenible número 1:
    - **Respuesta correcta:** Erradicación de la pobreza.
-   - **Clave:** Pregunta oficial #7 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Erradicación de la pobreza.» (repasar Tema I.4 en el Manual).
+   - **Clave:** El ODS 1 es «Fin de la pobreza»; el 2 es «Hambre cero», el 12 «Producción y consumo responsables» y el 16 «Paz, justicia e instituciones sólidas».
 2. **[2025]** Según establece el artículo 78 del Real Decreto Legislativo 5/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto Básico del Empleado Público, señale cuál de los siguientes NO es uno de los principios de provisión de puestos de trabajo del personal funcionario de carrera:
    - **Respuesta correcta:** Conocimiento.
-   - **Clave:** Pregunta oficial #8 (TAI LI 2025 modelo A). Clave: CE art. 78: mínimo 21 miembros en cada Cámara, proporcionales a grupos parlamentarios, presidida por el Presidente de la Cámara.
+   - **Clave:** Art. 78.1 TREBEP: la provisión de puestos del personal funcionario de carrera se hace conforme a los principios de igualdad, mérito, capacidad y publicidad. «Conocimiento» no es uno de ellos.
 3. **[2025]** Según establece la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, señale cuál de los siguientes es miembro de la Comisión de Transparencia y Buen Gobierno:
    - **Respuesta correcta:** Un representante del Defensor del Pueblo.
-   - **Clave:** Pregunta oficial #9 (TAI LI 2025 modelo A). Clave: CE art. 54 y LO 3/1981: alto comisionado de las Cortes elegido por 5 años (3/5 Congreso y 3/5 Senado).
+   - **Clave:** Art. 36 de la Ley 19/2013: la Comisión de Transparencia y Buen Gobierno la forman su presidente, un diputado, un senador y un representante del Tribunal de Cuentas, del Defensor del Pueblo, de la AEPD, de la Secretaría de Estado de Administraciones Públicas y de la AIReF.
 4. **[2025]** De acuerdo con el artículo 17.2 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, la solicitud de acceso a la información podrá presentarse por cualquier medio que permita tener constancia de:
    - **Respuesta correcta:** Una dirección de contacto, preferentemente electrónica, a efectos de comunicaciones.
-   - **Clave:** Pregunta oficial #8 (TAI LI 2025 extraordinario). Clave: Ley 19/2013: acceso a información pública (plazo 1 mes, ampliable 1 mes; silencio negativo; reclama ante Consejo de Transparencia).
+   - **Clave:** Art. 17.2 de la Ley 19/2013: la solicitud debe permitir constatar la identidad del solicitante, la información que se pide, una dirección de contacto, preferentemente electrónica, y, en su caso, la modalidad de acceso. No hace falta motivarla (art. 17.3).
 5. **[2025]** Conforme establece el artículo 18 de la Ley 53/1984, de 26 de diciembre, de Incompatibilidades del personal al servicio de las Administraciones Públicas, todas las resoluciones de compatibilidad para desempeñar un segundo puesto o actividad en el sector público o el ejercicio de actividades privadas se inscribirán:
    - **Respuesta correcta:** En los Registros de Personal correspondientes.
-   - **Clave:** Pregunta oficial #9 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «En los Registros de Personal correspondientes.».
+   - **Clave:** Art. 18 de la Ley 53/1984: las resoluciones de compatibilidad se inscriben en los Registros de Personal correspondientes.
 6. **[2024]** Señale la respuesta correcta sobre la solicitud de acceso a la información pública que recoge el artículo 17 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno:
    - **Respuesta correcta:** Deberá dirigirse al titular del órgano administrativo o entidad que posea la información.
-   - **Clave:** Pregunta oficial #12 (TAI LI 2024 modelo A). Clave: Ley 19/2013: acceso a información pública (plazo 1 mes, ampliable 1 mes; silencio negativo; reclama ante Consejo de Transparencia).
+   - **Clave:** Art. 17.1 de la Ley 19/2013: la solicitud se dirige al titular del órgano o entidad que posea la información. No es obligatorio motivarla y la dirección de contacto debe ser, «preferentemente», electrónica.
 7. **[2023]** Según establece el artículo 24 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, el plazo máximo para resolver y notificar la resolución de una reclamación ante el Consejo de Transparencia y Buen Gobierno será de:
    - **Respuesta correcta:** Tres meses, transcurrido el cual, la reclamación se entenderá desestimada.
-   - **Clave:** Pregunta oficial #6 (TAI LI 2023 (OEP 2020-2022)). Clave: Ley 19/2013: acceso a información pública (plazo 1 mes, ampliable 1 mes; silencio negativo; reclama ante Consejo de Transparencia).
+   - **Clave:** Según el art. 24.4 de la Ley 19/2013, el plazo máximo para resolver la reclamación ante el CTBG es de tres meses. Pasado ese plazo, se entiende desestimada (silencio negativo).
 8. **[2023]** Señale cuál de los siguientes NO es un compromiso del IV Plan de Gobierno Abierto de España:
    - **Respuesta correcta:** Participación de los jóvenes en políticas públicas.
-   - **Clave:** Pregunta oficial #7 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Participación de los jóvenes en políticas públicas.».
+   - **Clave:** Según la plantilla oficial, «participación de los jóvenes en políticas públicas» no está entre los compromisos del IV Plan de Gobierno Abierto (2020-2024). Sí lo están, entre otros, la reforma del marco regulatorio, la huella normativa y la protección de denunciantes.
 9. **[2023]** Conforme establece el artículo 18 de la Ley 53/1984, de 26 de diciembre, de Incompatibilidades del personal al servicio de las Administraciones Públicas, todas las resoluciones de compatibilidad para desempeñar un segundo puesto o actividad en el sector público o el ejercicio de actividades privadas se inscribirán:
    - **Respuesta correcta:** En los Registros de Personal correspondientes.
-   - **Clave:** Pregunta oficial #8 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «En los Registros de Personal correspondientes.».
+   - **Clave:** Según el art. 18 de la Ley 53/1984, las resoluciones de compatibilidad se inscriben en los Registros de Personal correspondientes.
 10. **[2019]** ¿Cuál de los siguientes NO es uno de los 17 Objetivos de Desarrollo Sostenibles de la Agenda 2030?
    - **Respuesta correcta:** Aguas residuales y saneamiento.
-   - **Clave:** Pregunta oficial #6 (TAI LI 2019). Clave: respuesta oficial verificada «Aguas residuales y saneamiento.» (repasar Tema I.4 en el Manual).
+   - **Clave:** El ODS 6 es «Agua limpia y saneamiento», no «aguas residuales». Hambre cero (2), educación de calidad (4) y trabajo decente y crecimiento económico (8) sí son ODS.
 11. **[2019]** Según la Ley 19/2013, de transparencia, acceso a la información pública y buen gobierno, ¿cuál de los siguientes NO es miembro de la Comisión de Transparencia y Buen Gobierno?
    - **Respuesta correcta:** Un representante de la Subsecretaria de Estado de Administraciones Públicas.
-   - **Clave:** Pregunta oficial #7 (TAI LI 2019). Clave: Ley 19/2013: acceso a información pública (plazo 1 mes, ampliable 1 mes; silencio negativo; reclama ante Consejo de Transparencia).
+   - **Clave:** Según el art. 36 de la Ley 19/2013, la Comisión del CTBG está formada por el Presidente, un diputado, un senador y representantes del Tribunal de Cuentas, el Defensor del Pueblo, la AEPD, la Secretaría de Estado de Función Pública (antes de Administraciones Públicas) y la AIReF. La opción b) no vale porque dice «Subsecretaría».
 12. **[2018]** ¿En qué año se aprobó la Agenda 2030 para el desarrollo sostenible?
    - **Respuesta correcta:** 2015
    - **Clave:** La Agenda 2030 y sus 17 Objetivos de Desarrollo Sostenible se aprobaron en la Asamblea General de la ONU en septiembre de 2015.
@@ -664,35 +991,35 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
    - **Clave:** Art. 8 TREBEP: funcionarios de carrera, funcionarios interinos, personal laboral (fijo, por tiempo indefinido o temporal) y personal eventual.
 15. **[2025]** Dentro del marco de la Agenda 2030, señale cuál de los siguientes es el Objetivo de Desarrollo Sostenible número 1:
    - **Respuesta correcta:** Erradicación de la pobreza.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Erradicación de la pobreza.
+   - **Clave:** El ODS 1 es «Fin de la pobreza»; el 2 es «Hambre cero», el 12 «Producción y consumo responsables» y el 16 «Paz, justicia e instituciones sólidas».
 16. **[2025]** Según establece la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, señale cuál de los siguientes es miembro de la Comisión de Transparencia y Buen Gobierno:
    - **Respuesta correcta:** Un representante del Defensor del Pueblo.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Un representante del Defensor del Pueblo.
+   - **Clave:** Art. 36 de la Ley 19/2013: la Comisión de Transparencia y Buen Gobierno la forman su presidente, un diputado, un senador y un representante del Tribunal de Cuentas, del Defensor del Pueblo, de la AEPD, de la Secretaría de Estado de Administraciones Públicas y de la AIReF.
 17. **[2024]** Según el artículo 11 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, el Portal de la Transparencia contendrá información publicada de acuerdo con las prescripciones técnicas que se establezcan reglamentariamente, que deberán adecuarse a los siguientes principios:
    - **Respuesta correcta:** Accesibilidad, interoperabilidad y reutilización.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Accesibilidad, interoperabilidad y reutilización.
+   - **Clave:** Según el art. 11 de la Ley 19/2013, el Portal de la Transparencia debe seguir los principios de accesibilidad, interoperabilidad y reutilización.
 18. **[2022]** Según establece el artículo 24 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, el plazo máximo para resolver y notificar la resolución de una reclamación ante el Consejo de Transparencia y Buen Gobierno será de:
    - **Respuesta correcta:** Tres meses, transcurrido el cual, la reclamación se entenderá desestimada.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Tres meses, transcurrido el cual, la reclamación se entenderá desestimada.
+   - **Clave:** Según el art. 24.4 de la Ley 19/2013, el plazo máximo para resolver la reclamación ante el CTBG es de tres meses. Pasado ese plazo, se entiende desestimada (silencio negativo).
 19. **[2022]** Señale cuál de los siguientes NO es un compromiso del IV Plan de Gobierno Abierto de España:
    - **Respuesta correcta:** Participación de los jóvenes en políticas públicas.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Participación de los jóvenes en políticas públicas.
+   - **Clave:** Según la plantilla oficial, «participación de los jóvenes en políticas públicas» no está entre los compromisos del IV Plan de Gobierno Abierto (2020-2024). Sí lo están, entre otros, la reforma del marco regulatorio, la huella normativa y la protección de denunciantes.
 20. **[2019]** De acuerdo con el artículo 36.2 de la Ley 19/2013, de transparencia, acceso a la información pública y buen gobierno, formará parte de la Comisión de Transparencia y Buen Gobierno:
    - **Respuesta correcta:** Un representante de la Autoridad Independiente de Responsabilidad Fiscal.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Un representante de la Autoridad Independiente de Responsabilidad Fiscal.
+   - **Clave:** Según el art. 36.2 de la Ley 19/2013, en la Comisión de Transparencia y Buen Gobierno hay un representante de la AIReF, junto con un diputado, un senador y representantes del Tribunal de Cuentas, el Defensor del Pueblo, la AEPD y la Secretaría de Estado de Función Pública.
 21. **[2019]** ¿Qué número de Objetivos de Desarrollo Sostenible (ODS) se incluyen en la Agenda 2030?
    - **Respuesta correcta:** 17
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) 17
+   - **Clave:** La Agenda 2030 tiene 17 Objetivos de Desarrollo Sostenible y 169 metas.
 22. **[2018]** Según se establece en la Ley 19/2013, de Transparencia, Acceso a la Información Pública y Buen Gobierno, en su artículo 11 se establecen los principios a los que tendrá que adecuarse la información publicada en el Portal de Transparencia. Estos principios son:
    - **Respuesta correcta:** Accesibilidad, reutilización e interoperabilidad.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Accesibilidad, reutilización e interoperabilidad.
+   - **Clave:** Según el art. 11 de la Ley 19/2013, el Portal de la Transparencia debe seguir los principios de accesibilidad, interoperabilidad y reutilización.
 23. **[2018]** ¿En qué año se aprobó la Agenda 2030 para el desarrollo sostenible?
    - **Respuesta correcta:** 2015
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) 2015
+   - **Clave:** La Agenda 2030 y sus 17 Objetivos de Desarrollo Sostenible se aprobaron en la Asamblea General de la ONU en septiembre de 2015.
 
-## Tema I.5: Igualdad de género, violencia de género, igualdad de las personas trans y LGTBI, discapacidad y dependencia
+## Tema I.5: Políticas de igualdad de género y contra la violencia de género; igualdad real y efectiva de las personas trans y derechos LGTBI; discapacidad y dependencia
 
-Marco de las políticas públicas de igualdad: principio de igualdad y no discriminación, conceptos clave, medidas en el empleo público y planes de igualdad; protección integral frente a la violencia de género; derechos de las personas trans y LGTBI; derechos de las personas con discapacidad y sistema de atención a la dependencia.
+Marco de las políticas públicas de igualdad: principio de igualdad y no discriminación, conceptos clave, medidas en el empleo público y planes de igualdad; protección integral frente a la violencia de género; derechos de las personas trans y LGTBI; derechos de las personas con discapacidad y sistema de atención a la dependencia. Con 22 preguntas oficiales entre 2018 y 2025, es uno de los temas más rentables del Bloque I. Está actualizado con la Ley 4/2026 de discapacidad y dependencia, el IV Plan de Igualdad de la AGE (2025), el IV Plan Estratégico para la Igualdad Efectiva 2026-2029 y el Estatuto de la Autoridad Independiente para la Igualdad de Trato (RD 606/2026).
 
 ### Ideas clave para el examen
 - Base constitucional: arts. 9.2 y 14 CE (igualdad real y no discriminación) y art. 49 (personas con discapacidad, reformado en 2024).
@@ -700,6 +1027,8 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 - Violencia de género (LO 1/2004): la ejercida sobre las mujeres por quienes sean o hayan sido sus cónyuges o parejas, aun sin convivencia.
 - Ley 4/2023: rectificación registral del sexo desde los 16 años por sí mismas; 14-16 con asistencia; 12-14 con autorización judicial.
 - Discapacidad reconocida: grado igual o superior al 33 %. Dependencia: grados I (moderada), II (severa) y III (gran dependencia).
+- Ley 4/2026 (vigente desde el 23-10-2026): dependencia de grado I = 33 % de discapacidad y de grados II y III = 65 % a efectos de la ley general (no a efectos fiscales); nace la figura de la persona cuidadora principal.
+- Planes vigentes: IV Plan de Igualdad de la AGE (2025) y IV Plan Estratégico para la Igualdad Efectiva de Mujeres y Hombres 2026-2029.
 
 ### Normativa y referencias oficiales
 - LO 3/2007, para la igualdad efectiva de mujeres y hombres (https://www.boe.es/buscar/act.php?id=BOE-A-2007-6115)
@@ -707,11 +1036,15 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 - Ley 4/2023, para la igualdad real y efectiva de las personas trans y para la garantía de los derechos de las personas LGTBI (https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366)
 - RDL 1/2013, Ley General de derechos de las personas con discapacidad (https://www.boe.es/buscar/act.php?id=BOE-A-2013-12632)
 - Ley 39/2006, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia (https://www.boe.es/buscar/act.php?id=BOE-A-2006-21990)
+- Ley 4/2026, de 1 de octubre, que modifica el RDL 1/2013 y la Ley 39/2006 (desarrollo del art. 49 CE) (https://boe.es/boe/dias/2026/10/03/pdfs/BOE-A-2026-20528.pdf)
+- LO 2/2024, de representación paritaria y presencia equilibrada de mujeres y hombres (https://www.boe.es/eli/es/lo/2024/08/01/2/con)
+- Ley 15/2022, integral para la igualdad de trato y la no discriminación (https://www.boe.es/eli/es/l/2022/07/12/15/con)
+- LO 10/2022, de garantía integral de la libertad sexual (https://www.boe.es/eli/es/lo/2022/09/06/10/con)
 
 ### 1. Marco general de las políticas de igualdad
 - Constitución: art. 14 (igualdad ante la ley y prohibición de discriminación por nacimiento, raza, sexo, religión, opinión o cualquier otra circunstancia) y art. 9.2 (los poderes públicos deben promover la igualdad real y efectiva y remover los obstáculos que la impidan).
 - Derecho internacional y de la UE: Convención sobre la eliminación de todas las formas de discriminación contra la mujer (CEDAW, ONU, 1979), Convenio de Estambul del Consejo de Europa (2011) sobre violencia contra las mujeres, Tratados de la UE (igualdad como valor y objetivo) y directivas de igualdad de trato.
-- Ley 15/2022, integral para la igualdad de trato y la no discriminación: protege frente a cualquier discriminación (sexo, origen racial o étnico, religión, edad, discapacidad, orientación o identidad sexual, enfermedad, situación socioeconómica…) y crea la Autoridad Independiente para la Igualdad de Trato y la No Discriminación.
+- Ley 15/2022, integral para la igualdad de trato y la no discriminación: protege frente a cualquier discriminación (sexo, origen racial o étnico, religión, edad, discapacidad, orientación o identidad sexual, enfermedad, situación socioeconómica…) y crea la Autoridad Independiente para la Igualdad de Trato y la No Discriminación. Su Estatuto lo aprobó el RD 606/2026, de 22 de julio.
 - Organismos: Ministerio de Igualdad, Instituto de las Mujeres, Delegación del Gobierno contra la Violencia de Género y Dirección General para la Igualdad Real y Efectiva de las Personas LGTBI.
 
 ### 2. LO 3/2007, para la igualdad efectiva de mujeres y hombres
@@ -725,12 +1058,17 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 | Presencia equilibrada (DA 1.ª) | En el conjunto a que se refiera, las personas de cada sexo no superan el 60 % ni son menos del 40 % |
 
 - Transversalidad del principio de igualdad: debe informar con carácter transversal la actuación de todos los poderes públicos. Informes de impacto de género en los proyectos normativos y planes de especial relevancia.
-- En el empleo público de la AGE (arts. 51 y siguientes): remoción de obstáculos en el acceso y la carrera, conciliación, formación en igualdad, presencia equilibrada en los órganos de selección y valoración, evaluación periódica y protocolo frente al acoso sexual y por razón de sexo. La AGE aprueba un Plan para la Igualdad (el vigente es el III Plan, de 2020).
+- Arts. 8 y 9: todo trato desfavorable a las mujeres relacionado con el embarazo o la maternidad es discriminación directa por razón de sexo (art. 8). También se considera discriminación por razón de sexo cualquier trato adverso o efecto negativo que sufra una persona como consecuencia de presentar una queja, reclamación, denuncia, demanda o recurso para impedir su discriminación (garantía de indemnidad, art. 9).
+- Plan Estratégico de Igualdad de Oportunidades (art. 17): el IV Plan Estratégico para la Igualdad Efectiva de Mujeres y Hombres 2026-2029 lo aprobó el Consejo de Ministros el 10-11-2026: 4 ejes, 16 líneas de intervención, 34 objetivos y más de 750 medidas.
+- En el empleo público de la AGE (arts. 51 y siguientes): remoción de obstáculos en el acceso y la carrera, conciliación, formación en igualdad, presencia equilibrada en los órganos de selección y valoración, evaluación periódica y protocolo frente al acoso sexual y por razón de sexo. El Gobierno aprueba al inicio de cada legislatura un Plan para la Igualdad en la AGE (art. 64): el IV Plan para la igualdad de género en la AGE y sus organismos públicos lo aprobó el Consejo de Ministros el 7-10-2025 (BOE de 4-11-2025), tras el III de 2020. Incluye auditorías retributivas para eliminar la brecha salarial.
 - Empresas: obligación de elaborar y aplicar un plan de igualdad negociado en las de 50 o más personas trabajadoras (tras el RDL 6/2019), con registro y diagnóstico previo.
 - LO 2/2024, de representación paritaria y presencia equilibrada: extiende la paridad a listas electorales (listas cremallera), Consejo de Ministros, órganos de gobierno de grandes empresas y otras instituciones.
+- Art. 49 LO 3/2007 (preguntado en 2023 y 2025): para impulsar la adopción voluntaria de planes de igualdad, el Gobierno establece medidas de fomento, especialmente dirigidas a las pequeñas y medianas empresas.
+- Art. 51 (criterios de actuación de las AAPP): remover los obstáculos que impliquen la pervivencia de cualquier discriminación en el acceso al empleo público y en la carrera; facilitar la conciliación sin menoscabo de la promoción profesional; fomentar la formación en igualdad; promover la presencia equilibrada en los órganos de selección y valoración; establecer medidas efectivas de protección frente al acoso sexual y por razón de sexo; establecer medidas efectivas para eliminar cualquier discriminación retributiva, directa o indirecta, por razón de sexo, y evaluar periódicamente la efectividad del principio de igualdad.
 
 ### 3. LO 1/2004, de protección integral contra la violencia de género
 - Objeto: actuar contra la violencia que, como manifestación de la discriminación, la situación de desigualdad y las relaciones de poder de los hombres sobre las mujeres, se ejerce sobre estas por parte de quienes sean o hayan sido sus cónyuges o de quienes estén o hayan estado ligados a ellas por relaciones similares de afectividad, aun sin convivencia. Comprende la violencia física y psicológica, incluidas agresiones a la libertad sexual, amenazas, coacciones o privación arbitraria de libertad.
+- Art. 4 (ámbito educativo): el sistema educativo incluye en sus fines la formación en el respeto de los derechos y libertades fundamentales y de la igualdad entre hombres y mujeres. Las Universidades incluyen y fomentan en todos los ámbitos académicos la formación, docencia e investigación en igualdad de género y no discriminación de forma transversal (preguntado en 2025).
 - Medidas de sensibilización, prevención y detección en los ámbitos educativo, publicitario y sanitario.
 - Derechos de las mujeres víctimas: información, asistencia social integral, asistencia jurídica gratuita, derechos laborales y de Seguridad Social, y derechos económicos.
 - Derechos de las funcionarias víctimas: reducción o reordenación del tiempo de trabajo, movilidad geográfica, excedencia sin necesidad de un tiempo mínimo de servicios (con reserva del puesto los primeros 6 meses, prorrogables), y faltas de asistencia justificadas por la situación física o psicológica derivada de la violencia.
@@ -743,11 +1081,14 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 - Rectificación registral de la mención relativa al sexo: puede solicitarla toda persona de nacionalidad española mayor de 16 años por sí misma; entre 14 y 16 años, asistida por sus representantes legales; entre 12 y 14 años, mediante autorización judicial. No exige informes médicos ni tratamientos. Se ratifica la solicitud en una segunda comparecencia en el plazo máximo de 3 meses.
 - Prohibición de las terapias de conversión y régimen de infracciones y sanciones.
 - Personas intersexuales: prohibidas las modificaciones genitales en menores de 12 años salvo indicación médica por razones de salud.
+- Art. 45 (preguntado en PI 2024): la persona encargada de la Oficina del Registro Civil donde se presente la solicitud es la competente para tramitar y resolver la rectificación registral de la mención del sexo.
+- Infracciones (art. 79): leves, graves y muy graves. Por ejemplo, es grave la obstrucción o negativa absoluta a la actuación de los servicios de inspección (preguntado en LI y PI 2025). Muy graves: las terapias de conversión, el acoso discriminatorio y las represalias, entre otras.
 
 ### 5. Derechos de las personas con discapacidad
 - Convención de Naciones Unidas sobre los Derechos de las Personas con Discapacidad (2006), ratificada por España en 2007-2008: modelo social y de derechos humanos.
 - Art. 49 CE (reforma de 2024): las personas con discapacidad ejercen los derechos del Título I en condiciones de libertad e igualdad reales y efectivas; los poderes públicos impulsan su autonomía personal e inclusión social con especial atención a las necesidades de mujeres y menores con discapacidad.
 - Texto refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social (RDL 1/2013). Personas con discapacidad: quienes presentan deficiencias físicas, mentales, intelectuales o sensoriales previsiblemente permanentes que, al interactuar con diversas barreras, pueden impedir su participación plena y efectiva en igualdad de condiciones.
+- Ley 4/2026, de 1 de octubre (BOE de 3-10-2026, vigente desde el 23-10-2026), que desarrolla el nuevo art. 49 CE: consagra la accesibilidad universal como derecho, redefine los ajustes razonables (su denegación es discriminación), incluye la discriminación por asociación en el empleo y amplía el art. 4.2. Las personas con dependencia reconocida se asimilan como mínimo a un grado de discapacidad del 33 % (grado I) o del 65 % (grados II y III) en los ámbitos en que la ley lo prevea, pero no en el tributario.
 - Tienen la consideración de personas con discapacidad las que tengan reconocido un grado de discapacidad igual o superior al 33 %. Se equiparan los pensionistas de incapacidad permanente total, absoluta o gran invalidez y los pensionistas de clases pasivas por incapacidad.
 - Principios: respeto a la dignidad y autonomía individual, vida independiente, no discriminación, accesibilidad universal, diseño universal o diseño para todas las personas, participación e inclusión plenas, igualdad entre mujeres y hombres, normalización y transversalidad.
 - Ajustes razonables: modificaciones y adaptaciones necesarias y adecuadas del entorno que no impongan una carga desproporcionada. Su denegación injustificada es discriminación.
@@ -761,6 +1102,15 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 - Prestaciones de servicios (prioritarias): prevención y promoción de la autonomía personal, teleasistencia, ayuda a domicilio, centros de día y de noche y atención residencial.
 - Prestaciones económicas: vinculada al servicio, para cuidados en el entorno familiar y apoyo a cuidadores no profesionales (excepcional) y de asistencia personal.
 - Procedimiento: solicitud del interesado, valoración del grado mediante el baremo oficial y Programa Individual de Atención (PIA). Los beneficiarios participan en la financiación según su capacidad económica (copago).
+- Reforma de la Ley 4/2026 en la dependencia: reconoce la figura de la persona cuidadora principal (identificada en el PIA) junto a la cuidadora no profesional, con apoyos de formación, respiro y conciliación; amplía el catálogo de servicios y crea una ventanilla única del SAAD. En 2026 se reforzó además la financiación estatal del nivel mínimo, hasta cubrir el 50 % del coste público.
+- Art. 30 (preguntado en 2022 y 2023): el grado de dependencia es revisable a instancia del interesado, de sus representantes o de oficio por las Administraciones competentes, por mejoría o empeoramiento, o por error de diagnóstico o en la aplicación del baremo. Las prestaciones pueden modificarse o extinguirse según cambie la situación.
+
+### 7. Cómo lo pregunta el tribunal
+- LO 3/2007: definiciones de discriminación directa (art. 6), embarazo y maternidad (art. 8), indemnidad (art. 9), presencia equilibrada (DA 1.ª, 40-60), medidas de fomento para las pymes (art. 49), criterios de actuación de las AAPP (art. 51) y empresas obligadas a tener plan de igualdad (50 o más trabajadores).
+- Discapacidad: el 33 % del art. 4.2 (preguntado en LI y PI 2025) y la definición de discriminación por asociación o de ajustes razonables.
+- Dependencia: los grados del art. 26 y la revisión del art. 30.
+- Ley 4/2023: órgano competente para la rectificación registral (art. 45), edades e infracciones (art. 79).
+- LO 1/2004: el art. 4 (educación y universidades), el concepto de violencia de género y los derechos de las funcionarias víctimas.
 
 ### Trampas típicas del tribunal INAP
 - La LO 3/2007 es de 22 de marzo; la LO 1/2004, de 28 de diciembre; la Ley 4/2023, de 28 de febrero; la Ley 39/2006, de 14 de diciembre.
@@ -772,92 +1122,114 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 - Grado I moderada, II severa, III gran dependencia (no al revés).
 - Las prestaciones de servicios son prioritarias; la prestación por cuidados en el entorno familiar es excepcional.
 - La reforma del art. 49 CE (2024) sustituye «disminuidos» por «personas con discapacidad».
+- Los planes de igualdad son obligatorios en las empresas de 50 o más personas trabajadoras; para las demás, el art. 49 prevé medidas de fomento, especialmente para las pymes.
+- Las represalias por reclamar contra una discriminación son también discriminación por razón de sexo (art. 9, indemnidad).
+- La asimilación de la dependencia a discapacidad de la Ley 4/2026 (33 % y 65 %) no se aplica en el ámbito tributario.
+- La rectificación registral la resuelve la persona encargada del Registro Civil, no un juez (salvo para los menores de 12 a 14 años, que necesitan autorización judicial).
+- El IV Plan de Igualdad de la AGE (2025) es distinto del IV Plan Estratégico para la Igualdad Efectiva de Mujeres y Hombres 2026-2029 (el del art. 17 LO 3/2007).
+
+### Flashcards de memorización rápida
+- **P:** Fechas de las leyes del tema **R:** LO 1/2004 (28 de diciembre), Ley 39/2006 (14 de diciembre), LO 3/2007 (22 de marzo), RDL 1/2013 (29 de noviembre), Ley 15/2022, LO 10/2022, Ley 4/2023 (28 de febrero), LO 2/2024 y Ley 4/2026 (1 de octubre).
+- **P:** Presencia o composición equilibrada (DA 1.ª LO 3/2007) **R:** Ningún sexo supera el 60 % ni baja del 40 %.
+- **P:** Trato desfavorable por embarazo o maternidad (art. 8 LO 3/2007) **R:** Discriminación directa por razón de sexo.
+- **P:** Empresas obligadas a tener plan de igualdad **R:** Las de 50 o más personas trabajadoras, y las que establezca su convenio o la autoridad laboral.
+- **P:** Concepto de violencia de género (LO 1/2004) **R:** La que ejercen sobre las mujeres quienes sean o hayan sido sus cónyuges o parejas, aun sin convivencia.
+- **P:** Edades para la rectificación registral del sexo (Ley 4/2023) **R:** Desde 16 años, por sí mismas; de 14 a 16, asistidas por sus representantes; de 12 a 14, con autorización judicial.
+- **P:** Grado mínimo para tener la consideración de persona con discapacidad **R:** 33 % (art. 4.2 RDL 1/2013).
+- **P:** Asimilación de la dependencia a discapacidad (Ley 4/2026) **R:** Grado I = 33 %; grados II y III = 65 %, salvo en el ámbito tributario.
+- **P:** Grados de dependencia (art. 26 Ley 39/2006) **R:** I, moderada (ayuda al menos una vez al día); II, severa (2 o 3 veces al día); III, gran dependencia (apoyo continuo).
+- **P:** Teléfono de atención a víctimas de violencia de género **R:** 016: gratuito y no deja rastro en la factura.
+- **P:** Cupo de reserva para personas con discapacidad en el empleo público **R:** No inferior al 7 %, del que al menos el 2 % es para discapacidad intelectual.
+- **P:** Planes de igualdad vigentes en 2026 **R:** IV Plan de Igualdad de la AGE (Consejo de Ministros de 7-10-2025) y IV Plan Estratégico para la Igualdad Efectiva de Mujeres y Hombres 2026-2029 (10-11-2026).
 
 ### Preguntas oficiales reales INAP 2019-2025 (22 preguntas)
 1. **[2025]** De conformidad con el artículo 4 de la Ley Orgánica 1/2004, de 28 de diciembre, de Medidas de Protección Integral contra la Violencia de Género, indique cuál de las siguientes opciones es correcta en relación con los principios y valores del sistema educativo:
    - **Respuesta correcta:** Las Universidades incluirán y fomentarán en todos los ámbitos académicos la formación, docencia e investigación en igualdad de género y no discriminación de forma transversal.
-   - **Clave:** Pregunta oficial #10 (TAI LI 2025 modelo A). Clave: LO 1/2004: protección integral, medidas laborales/funcionariales y Juzgados de Violencia sobre la Mujer.
+   - **Clave:** Art. 4.7 de la LO 1/2004: las universidades incluirán y fomentarán la formación, docencia e investigación en igualdad de género de forma transversal. Las demás opciones mezclan lo que la ley atribuye a cada etapa: lo de a) es de Primaria, lo de b) de Secundaria Obligatoria y lo de c) de Bachillerato y FP.
 2. **[2025]** De conformidad con el artículo 4.2 del Real Decreto Legislativo 1/2013, de 29 de noviembre, por el que se aprueba el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, a los efectos de esta ley, ¿cuál es el grado minimo reconocido a partir del cual se tiene la consideración de persona con discapacidad?
    - **Respuesta correcta:** 33 por ciento.
-   - **Clave:** Pregunta oficial #11 (TAI LI 2025 modelo A). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).
+   - **Clave:** Art. 4.2 del RDL 1/2013: tienen la consideración de personas con discapacidad las que tengan reconocido un grado igual o superior al 33 %.
 3. **[2025]** De conformidad con el artículo 79 de la Ley 4/2023, de 28 de febrero, para la igualdad real y efectiva de las personas trans y para la garantía de los derechos de las personas LGTBI, ¿cuál de las siguientes infracciones se califica como grave?
    - **Respuesta correcta:** La obstrucción o negativa absoluta a la actuación de los servicios de inspección correspondientes en el cumplimiento de los mandatos establecidos en esta ley.
-   - **Clave:** Pregunta de reserva #3 (TAI LI 2025 modelo A). Clave: Ley 4/2023: igualdad real y efectiva de personas trans y garantía de los derechos LGTBI.
+   - **Clave:** Según la plantilla oficial, la obstrucción o negativa absoluta a la actuación de la inspección es una infracción grave del art. 79 de la Ley 4/2023, que clasifica las infracciones en leves, graves y muy graves.
 4. **[2025]** Según establece el artículo 9 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, cualquier trato adverso o efecto negativo que se produzca en una persona como consecuencia de la presentación por su parte de queja, reclamación, denuncia, demanda o recurso, de cualquier tipo, destinados a impedir su discriminación y a exigir el cumplimiento efectivo del principio de igualdad de trato entre mujeres y hombres, se considerará:
    - **Respuesta correcta:** Discriminación por razón de sexo.
-   - **Clave:** Pregunta oficial #10 (TAI LI 2025 extraordinario). Clave: LO 3/2007: composición equilibrada 60/40 (DA 1.ª); planes obligatorios ≥50 trabajadores; fomento voluntario en PYMES (art. 49).
+   - **Clave:** Art. 9 de la LO 3/2007 (indemnidad frente a represalias): las represalias por presentar quejas o reclamaciones para exigir la igualdad de trato se consideran también discriminación por razón de sexo.
 5. **[2025]** Según establece el artículo 49 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, para impulsar la adopción voluntaria de planes de igualdad el Gobierno establecerá:
    - **Respuesta correcta:** Medidas de fomento, especialmente dirigidas a las pequeñas y las medianas empresas, que incluirán el apoyo técnico necesario.
-   - **Clave:** Pregunta oficial #11 (TAI LI 2025 extraordinario). Clave: LO 3/2007: composición equilibrada 60/40 (DA 1.ª); planes obligatorios ≥50 trabajadores; fomento voluntario en PYMES (art. 49).
+   - **Clave:** Art. 49 de la LO 3/2007: el Gobierno establecerá medidas de fomento, con el apoyo técnico necesario, especialmente dirigidas a las pequeñas y medianas empresas, para que adopten voluntariamente planes de igualdad.
 6. **[2023]** De acuerdo con el artículo 30 de la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, el grado de dependencia será revisable:
    - **Respuesta correcta:** Todas las respuestas anteriores son correctas.
-   - **Clave:** Pregunta oficial #9 (TAI LI 2023 (OEP 2020-2022)). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).
+   - **Clave:** Según el art. 30 de la Ley 39/2006, el grado de dependencia se puede revisar a instancia del interesado, a instancia de sus representantes o de oficio por las Administraciones competentes.
 7. **[2023]** Conforme el artículo 49 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, para impulsar la adopción voluntaria de planes de igualdad, el Gobierno establecerá:
    - **Respuesta correcta:** Medidas de fomento, especialmente dirigidas a las pequeñas y las medianas empresas.
-   - **Clave:** Pregunta oficial #10 (TAI LI 2023 (OEP 2020-2022)). Clave: LO 3/2007: composición equilibrada 60/40 (DA 1.ª); planes obligatorios ≥50 trabajadores; fomento voluntario en PYMES (art. 49).
+   - **Clave:** Para impulsar los planes de igualdad voluntarios, el art. 49 de la LO 3/2007 prevé que el Gobierno establezca medidas de fomento, especialmente para las pequeñas y medianas empresas.
 8. **[2019]** En el artículo 51 de la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres, se definen criterios de actuación de las Administraciones públicas. ¿Cuál de los siguientes es uno de ellos?
    - **Respuesta correcta:** Establecer medidas efectivas para eliminar cualquier discriminación retributiva, directa o indirecta, por razón de sexo.
-   - **Clave:** Pregunta oficial #11 (TAI LI 2019). Clave: LO 3/2007: composición equilibrada 60/40 (DA 1.ª); planes obligatorios ≥50 trabajadores; fomento voluntario en PYMES (art. 49).
+   - **Clave:** El art. 51 LO 3/2007 incluye entre sus criterios establecer medidas efectivas para eliminar cualquier discriminación retributiva por razón de sexo. Las demás opciones están alteradas: habla de «promoción profesional», de «fomentar la formación en igualdad» y de medidas «efectivas» (no cautelares) frente al acoso sexual.
 9. **[2019]** Según el artículo 8 de la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres, todo trato desfavorable a las mujeres relacionado con el embarazo o la maternidad constituye:
    - **Respuesta correcta:** Discriminación directa por razón de sexo.
-   - **Clave:** Pregunta oficial #12 (TAI LI 2019). Clave: LO 3/2007: composición equilibrada 60/40 (DA 1.ª); planes obligatorios ≥50 trabajadores; fomento voluntario en PYMES (art. 49).
+   - **Clave:** Según el art. 8 LO 3/2007, todo trato desfavorable a las mujeres relacionado con el embarazo o la maternidad constituye discriminación directa por razón de sexo.
 10. **[2019]** Según el artículo 26 de la Ley 39/2006, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, señale la opción correcta en relación a la clasificación de los grados de dependencia:
    - **Respuesta correcta:** Grado I. Dependencia moderada: cuando la persona necesita ayuda para realizar varias actividades básicas de la vida diaria, al menos una vez al día o tiene necesidades de apoyo intermitente o limitado para su autonomía personal.
-   - **Clave:** Pregunta oficial #13 (TAI LI 2019). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).
+   - **Clave:** El art. 26 de la Ley 39/2006 establece tres grados: I (dependencia moderada), II (dependencia severa) y III (gran dependencia). No existe un grado IV.
 11. **[2018]** A los efectos de lo dispuesto en la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres, se entenderá por composición equilibrada:
    - **Respuesta correcta:** La presencia de mujeres y hombres de forma que, en el conjunto a que se refiera, las personas de cada sexo no superen el sesenta por ciento ni sean menos del cuarenta por ciento.
    - **Clave:** Disposición adicional primera de la LO 3/2007: composición equilibrada es la que no supera el 60 % ni baja del 40 % para cada sexo.
 12. **[2025]** De conformidad con el artículo 4.2 del Real Decreto Legislativo 1/2013, de 29 de noviembre, por el que se aprueba el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, a los efectos de esta ley, ¿cuál es el grado minimo reconocido a partir del cual se tiene la consideración de persona con discapacidad?
    - **Respuesta correcta:** 33 por ciento.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) 33 por ciento.
+   - **Clave:** Art. 4.2 del RDL 1/2013: tienen la consideración de personas con discapacidad las que tengan reconocido un grado igual o superior al 33 %.
 13. **[2025]** De conformidad con el artículo 6 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, indique la opción correcta:
    - **Respuesta correcta:** Se considera discriminación directa por razón de sexo la situación en que se encuentra una persona que sea, haya sido o pudiera ser tratada, en atención a su sexo, de manera menos favorable que otra en situación comparable.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Se considera discriminación directa por razón de sexo la situación en que se encuentra una persona que sea, haya sido o pudiera ser tratada, en atención a su sexo, de manera menos favorable que otra en situación comparable.
+   - **Clave:** Según el art. 6.1 LO 3/2007, es discriminación directa tratar a una persona de manera menos favorable que a otra en situación comparable por razón de su sexo. La indirecta es una disposición o práctica aparentemente neutra que perjudica a las personas de un sexo.
 14. **[2025]** De conformidad con el artículo 79 de la Ley 4/2023, de 28 de febrero, para la igualdad real y efectiva de las personas trans y para la garantía de los derechos de las personas LGTBI, ¿cuál de las siguientes infracciones se califica como grave?
    - **Respuesta correcta:** La obstrucción o negativa absoluta a la actuación de los servicios de inspección correspondientes en el cumplimiento de los mandatos establecidos en esta ley.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) La obstrucción o negativa absoluta a la actuación de los servicios de inspección correspondientes en el cumplimiento de los mandatos establecidos en esta ley.
+   - **Clave:** Según la plantilla oficial, la obstrucción o negativa absoluta a la actuación de la inspección es una infracción grave del art. 79 de la Ley 4/2023, que clasifica las infracciones en leves, graves y muy graves.
 15. **[2024]** Según el artículo 45 de la Ley 4/2023, de 28 de febrero, para la igualdad real y efectiva de las personas trans y para la garantía de los derechos de las personas LGTBI, la autoridad competente para la tramitación del procedimiento de rectificación registral de la mención del sexo corresponderá a:
    - **Respuesta correcta:** La persona encargada de la Oficina del Registro Civil en la que se hubiera presentado la solicitud.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) La persona encargada de la Oficina del Registro Civil en la que se hubiera presentado la solicitud.
+   - **Clave:** Según la Ley 4/2023, la rectificación registral de la mención del sexo la tramita y resuelve la persona encargada de la Oficina del Registro Civil donde se presentó la solicitud.
 16. **[2024]** Según el Real Decreto Legislativo 1/2013, de 29 de noviembre, por el que se aprueba el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, es discriminación directa:
    - **Respuesta correcta:** La situación en que se encuentra una persona con discapacidad cuando es tratada de manera menos favorable que otra en situación análoga por motivo de o por razón de su discapacidad.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) La situación en que se encuentra una persona con discapacidad cuando es tratada de manera menos favorable que otra en situación análoga por motivo de o por razón de su discapacidad.
+   - **Clave:** El RDL 1/2013 define la discriminación directa como tratar a una persona con discapacidad de manera menos favorable que a otra en situación análoga por razón de su discapacidad. La a) es la discriminación por asociación, la c) la indirecta y la d) el acoso.
 17. **[2022]** Según establece el artículo 9 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, cualquier trato adverso o efecto negativo que se produzca en una persona como consecuencia de la presentación por su parte de queja, reclamación, denuncia, demanda o recurso, de cualquier tipo, destinados a impedir su discriminación y a exigir el cumplimiento efectivo del principio de igualdad de trato entre mujeres y hombres, se considerará:
    - **Respuesta correcta:** Discriminación por razón de sexo.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Discriminación por razón de sexo.
+   - **Clave:** Según el art. 9 LO 3/2007 (garantía de indemnidad), cualquier represalia contra quien reclama por discriminación se considera también discriminación por razón de sexo.
 18. **[2022]** De acuerdo con el artículo 30 de la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, el grado de dependencia será revisable:
    - **Respuesta correcta:** Todas las respuestas anteriores son correctas.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Todas las respuestas anteriores son correctas.
+   - **Clave:** Según el art. 30 de la Ley 39/2006, el grado de dependencia se puede revisar a instancia del interesado, a instancia de sus representantes o de oficio por las Administraciones competentes.
 19. **[2019]** En relación a la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres. En el caso de las empresas, ¿cuándo se debe elaborar y aplicar un plan de igualdad?
    - **Respuesta correcta:** En el caso de las empresas de cincuenta o más trabajadores o, adicionalmente, cuando así se establezca en el convenio colectivo que sea de aplicación en los términos previstos en el mismo.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) En el caso de las empresas de cincuenta o más trabajadores o, adicionalmente, cuando así se establezca en el convenio colectivo que sea de aplicación en los términos previstos en el mismo.
+   - **Clave:** Según el art. 45 LO 3/2007, el plan de igualdad es obligatorio en las empresas de 50 o más trabajadores (antes de 2019, de más de 250) y cuando lo establezca el convenio colectivo aplicable. También puede imponerlo la autoridad laboral, en sustitución de una sanción.
 20. **[2019]** Según el artículo 26 de la Ley 39/2006, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, señale la opción correcta en relación a la clasificación de los grados de dependencia:
    - **Respuesta correcta:** Grado I. Dependencia moderada: cuando la persona necesita ayuda para realizar varias actividades básicas de la vida diaria, al menos una vez al día o tiene necesidades de apoyo intermitente o limitado para su autonomía personal.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Grado I. Dependencia moderada: cuando la persona necesita ayuda para realizar varias actividades básicas de la vida diaria, al menos una vez al día o tiene necesidades de apoyo intermitente o limitado para su autonomía personal.
+   - **Clave:** El art. 26 de la Ley 39/2006 establece tres grados: I (dependencia moderada), II (dependencia severa) y III (gran dependencia). No existe un grado IV.
 21. **[2018]** A los efectos de lo dispuesto en la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres, se entenderá por composición equilibrada:
    - **Respuesta correcta:** La presencia de mujeres y hombres de forma que, en el conjunto a que se refiera, las personas de cada sexo no superen el sesenta por ciento ni sean menos del cuarenta por ciento.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) La presencia de mujeres y hombres de forma que, en el conjunto a que se refiera, las personas de cada sexo no superen el sesenta por ciento ni sean menos del cuarenta por ciento.
+   - **Clave:** Disposición adicional primera de la LO 3/2007: composición equilibrada es la que no supera el 60 % ni baja del 40 % para cada sexo.
 22. **[2018]** Según la Ley de Dependencia, ésta se puede definir como:
    - **Respuesta correcta:** Estado de carácter permanente en que se encuentran las personas que, por distintas razones y ligadas a la falta o a la pérdida de autonomía fisica, mental, intelectual o sensorial, precisan de la atención de otra u otras personas o ayudas importantes para realizar actividades básicas de la vida diaria.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Estado de carácter permanente en que se encuentran las personas que, por distintas razones y ligadas a la falta o a la pérdida de autonomía fisica, mental, intelectual o sensorial, precisan de la atención de otra u otras personas o ayudas importantes para realizar actividades básicas de la vida diaria.
+   - **Clave:** El art. 2 de la Ley 39/2006 define la dependencia como el estado permanente de quienes, por la falta o pérdida de autonomía física, mental, intelectual o sensorial, necesitan la atención de otras personas o ayudas importantes para las actividades básicas de la vida diaria.
 
-## Tema I.6: La sociedad de la información, identidad y firma electrónica, el DNI electrónico y la Agenda Digital
+## Tema I.6: La sociedad de la información. Identidad y firma electrónica: régimen jurídico (eIDAS, Ley 6/2020). El DNI electrónico y digital. La Agenda Digital (España Digital)
 
-Concepto y regulación de la sociedad de la información (LSSI), identificación electrónica y servicios de confianza (eIDAS y eIDAS 2, cartera europea de identidad digital), firma, sello y certificados electrónicos (Ley 6/2020), identificación y firma en el procedimiento administrativo, el DNI electrónico y las agendas digitales española y europea.
+Concepto y regulación de la sociedad de la información (LSSI), identificación electrónica y servicios de confianza (eIDAS y eIDAS 2, cartera europea de identidad digital), firma, sello y certificados electrónicos (Ley 6/2020), identificación y firma en el procedimiento administrativo, el DNI electrónico y las agendas digitales española y europea. Con 22 preguntas oficiales entre 2018 y 2025, está actualizado al RD 255/2025 del DNI (que deroga el RD 1553/2005 y suprime el DNI «permanente»), al DNI digital MiDNI (aceptación obligatoria desde el 2-4-2026), al calendario de la Cartera Europea de Identidad Digital y al RD 238/2026 de factura electrónica B2B.
 
 ### Ideas clave para el examen
 - eIDAS: firma simple, avanzada y cualificada; solo la cualificada equivale a la manuscrita y tiene presunción de validez en toda la UE.
 - Niveles de seguridad de los medios de identificación electrónica: bajo, sustancial y alto.
 - Ley 6/2020: los certificados cualificados tienen una vigencia máxima de 5 años.
-- DNI: menores de 5 años, 2 años de validez; de 5 a 30, 5 años; de 30 a 70, 10 años; desde los 70, permanente.
+- DNI (RD 255/2025): menores de 5 años, 2 años de validez; de 5 a 30, 5 años; de 30 a 70, 10 años; desde los 70, más de 10 años con fecha concreta (ya no «permanente»).
 - Agenda: España Digital 2026 y la Década Digital 2030 de la UE.
+- DNI digital: aplicación MiDNI con niveles EDAD, SIMPLE y COMPLETO; aceptación obligatoria desde el 2-4-2026.
 
 ### Normativa y referencias oficiales
 - Reglamento (UE) 910/2014 (eIDAS) (https://eur-lex.europa.eu/eli/reg/2014/910/oj)
 - Reglamento (UE) 2024/1183 (eIDAS 2) (https://eur-lex.europa.eu/eli/reg/2024/1183/oj)
 - Ley 6/2020, reguladora de determinados aspectos de los servicios electrónicos de confianza (https://www.boe.es/buscar/act.php?id=BOE-A-2020-14046)
 - Ley 34/2002, de servicios de la sociedad de la información (LSSI) (https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758)
-- RD 1553/2005, del DNI y sus certificados de firma electrónica (https://www.boe.es/buscar/act.php?id=BOE-A-2005-21163)
+- Real Decreto 255/2025, de 1 de abril, por el que se regula el DNI (físico y digital; deroga el RD 1553/2005) (https://www.boe.es/eli/es/rd/2025/04/01/255/con)
+- Real Decreto 238/2026, de 25 de marzo, de facturación electrónica obligatoria entre empresarios y profesionales (https://www.boe.es/boe/dias/2026/03/31/pdfs/BOE-A-2026-7295.pdf)
+- Ley 56/2007, de Medidas de Impulso de la Sociedad de la Información (https://www.boe.es/eli/es/l/2007/12/28/56/con)
 
 ### 1. La sociedad de la información y la LSSI
 La sociedad de la información es aquella en la que la creación, distribución y manipulación de la información forman parte esencial de las actividades culturales, económicas y sociales, gracias a las TIC. Su marco normativo básico en España es la Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico (LSSI), que transpone la Directiva 2000/31/CE.
@@ -879,6 +1251,10 @@ El Reglamento (UE) 910/2014 (eIDAS), aplicable desde julio de 2016, establece un
 | Prestadores cualificados | Supervisados por el organismo nacional (en España, el Ministerio competente en transformación digital) e incluidos en la lista de confianza (TSL). Distintivo de confianza «UE» para los servicios cualificados |
 | Cartera Europea de Identidad Digital | Aplicación que permite identificarse, almacenar y presentar atributos (permiso de conducir, títulos…) y firmar con firma cualificada. Los Estados deben ofrecer al menos una cartera gratuita a sus ciudadanos; su uso es voluntario |
 
+- eIDAS 2 (Reglamento 2024/1183, en vigor desde el 20-5-2024): cada Estado miembro debe ofrecer al menos una Cartera Europea de Identidad Digital, de uso voluntario y gratuito para las personas físicas, en los 24 meses siguientes a la adopción de los actos de ejecución (adoptados a finales de 2024), es decir, a finales de 2026. Las grandes plataformas y los servicios públicos que exijan autenticación fuerte deberán aceptarla. En España, MiDNI y la infraestructura de Cl@ve forman parte de esa evolución.
+- Anexo III de eIDAS (sello cualificado, preguntado en 2025): los certificados cualificados de sello deben contener, al menos, el nombre del creador del sello y, cuando proceda, su número de registro, además de la indicación de que es un certificado cualificado y la identificación del prestador.
+- Art. 8 de eIDAS: niveles de seguridad bajo, sustancial y alto (preguntado en 2025).
+
 ### 3. Firma, sello y certificados electrónicos
 | Tipo de firma | Definición | Efectos |
 | --- | --- | --- |
@@ -899,73 +1275,98 @@ El Reglamento (UE) 910/2014 (eIDAS), aplicable desde julio de 2016, establece un
 - Con carácter general, para realizar cualquier actuación basta con que los interesados acrediten previamente su identidad.
 - Las AAPP deben asistir en el uso de medios electrónicos a quienes no estén obligados ni dispongan de ellos; un funcionario habilitado puede identificar o firmar en su nombre (art. 12), con constancia en el registro de funcionarios habilitados.
 
-### 5. El Documento Nacional de Identidad electrónico
-- Regulación: Real Decreto 1553/2005, de 23 de diciembre, por el que se regula la expedición del DNI y sus certificados de firma electrónica. Lo expide la Dirección General de la Policía. Es obligatorio a partir de los 14 años y tiene suficiente valor, por sí solo, para acreditar la identidad y los datos personales del titular.
-- Validez (art. 6): menores de 5 años, 2 años; de 5 a 30 años, 5 años; de 30 a 70 años, 10 años; a partir de los 70, permanente.
-- Evolución: DNIe (2006, con chip criptográfico), DNI 3.0 (2015, con interfaz sin contacto NFC) y DNI 4.0 (2021, adaptado al Reglamento europeo de documentos de identidad, con código QR y la mención «Documento Nacional de Identidad / Identity Card»). Desde 2025 puede llevarse en el móvil mediante la aplicación MiDNI.
-- El chip contiene los datos de filiación, la fotografía, la imagen de la firma manuscrita, la plantilla de la impresión dactilar y dos certificados electrónicos: de autenticación (identificarse) y de firma (firma electrónica cualificada). Las claves privadas se generan en el chip y no salen de él.
-- La firma realizada con el DNIe tiene respecto de los datos consignados en forma electrónica el mismo valor que la firma manuscrita. El PIN se puede cambiar o desbloquear en los Puntos de Actualización del DNIe de las comisarías.
-- Los certificados del DNIe pueden activarse, renovarse o revocarse; su revocación no afecta a la validez del documento como identificación física.
+### 5. El Documento Nacional de Identidad: físico, electrónico y digital (RD 255/2025)
+- Regulación vigente: Real Decreto 255/2025, de 1 de abril (BOE de 2-4-2025, en vigor ese mismo día). Deroga el RD 1553/2005 y adapta el DNI al Reglamento (UE) 2019/1157 sobre la seguridad de los documentos de identidad. Regula el DNI en versión física y, por primera vez, digital. Lo expide la Dirección General de la Policía y tiene por sí solo suficiente valor para acreditar la identidad y los datos personales del titular (LO 4/2015, de protección de la seguridad ciudadana).
+- Obligatoriedad: a partir de los 14 años para los españoles residentes en España y para quienes, residiendo en el extranjero, se trasladen a España al menos seis meses. Se puede obtener antes, desde la inscripción del menor en el Registro Civil.
+- Validez (RD 255/2025): 2 años si el titular tiene menos de 5 años; 5 años de los 5 a los 30; 10 años de los 30 a los 70; y desde los 70, más de 10 años, con una fecha de caducidad concreta. Ya no existe el DNI «permanente» de nueva expedición, aunque los expedidos antes del 2-4-2025 siguen siendo válidos según la norma con la que se expidieron. Excepcionalmente cabe una validez de 1 año (imposibilidad temporal de tomar las huellas o de aportar documentos).
+- Atención a las preguntas de exámenes antiguos: con el RD 1553/2005 el DNI era «permanente» desde los 70 años (así se preguntó en LI 2023 y PI 2022). Hoy la respuesta correcta es una validez superior a 10 años con fecha concreta.
+- Evolución: DNIe (2006, con chip criptográfico), DNI 3.0 (2015, con NFC), DNI 4.0 (2021, formato europeo con código QR y la mención «Documento Nacional de Identidad / Identity Card») y DNI digital en el móvil (2025).
+- Chip: datos de filiación, fotografía, imagen de la firma manuscrita, impresiones dactilares y los certificados electrónicos de autenticación y de firma (el antiguo art. 11 hablaba de certificados reconocidos de autenticación y de firma y del certificado de la autoridad emisora). Las claves privadas se generan en el chip y no salen de él. En la zona de seguridad, accesible en lectura por el ciudadano en los Puntos de Actualización, están la fotografía y la imagen de la firma (preguntado en 2025).
+- La firma realizada con el DNI tiene, respecto de los datos consignados en forma electrónica, el mismo valor que la firma manuscrita. El PIN se cambia o desbloquea en los Puntos de Actualización del DNIe de las comisarías. Los certificados pueden activarse, renovarse o revocarse; su revocación no afecta a la validez del documento como identificación física.
+- Algoritmos del DNIe 3.0 (preguntado en 2019): RSA, función hash SHA-256 y cifrado simétrico Triple DES y AES. Middleware para Android con NFC: DNIeDroid (preguntado en 2018).
+- DNI digital (aplicación MiDNI de la Policía Nacional): permite acreditar la identidad de forma presencial con códigos QR firmados y temporales que la Policía genera en el momento (hace falta conexión de datos). Ofrece tres niveles: DNI EDAD (foto, nombre y mayoría de edad), DNI SIMPLE (foto, nombre, apellidos, sexo y validez) y DNI COMPLETO (todos los datos). Para activarlo hay que hacer un registro previo con el DNIe que vincula el teléfono, descargar la app y activarla. Solo se puede asociar un DNI por número de móvil.
+- Desde el 2-4-2026 (al terminar el plazo de adaptación de 12 meses de la disposición transitoria tercera), las entidades públicas y privadas están obligadas a aceptar MiDNI. La Junta Electoral Central lo autorizó para identificarse ante la Mesa en las elecciones generales del 29-11-2026. No sirve como documento de viaje. Su uso telemático y para firma electrónica se prevé en una segunda fase.
 
 ### 6. Agenda Digital: España y Unión Europea
 - España Digital 2026: actualización (2022) de la agenda España Digital 2025 (2020), alineada con el Plan de Recuperación, Transformación y Resiliencia. Se articula en ejes de transformación digital (infraestructuras y conectividad, ciberseguridad, competencias digitales, transformación de la Administración y de las empresas, economía del dato e inteligencia artificial y derechos digitales).
 - Planes asociados: Plan Nacional de Competencias Digitales, Plan de Digitalización de las Administraciones Públicas, Plan de Conectividad, Plan de Impulso de la Ciberseguridad y Estrategia Nacional de Inteligencia Artificial. La Agenda España Digital 2025 se articulaba en 10 ejes.
 - Carta de Derechos Digitales (2021): documento no normativo que recoge derechos de libertad, igualdad, participación, en el entorno laboral y empresarial, y garantías en entornos digitales.
 - Década Digital de la UE (programa «Camino hacia la Década Digital», objetivos 2030): competencias (80 % de adultos con competencias digitales básicas y 20 millones de especialistas TIC), infraestructuras (conectividad gigabit para todos, 5G en zonas pobladas, chips), digitalización de empresas (75 % usando nube, IA o big data) y de los servicios públicos (100 % de los servicios públicos clave en línea, acceso a la historia clínica electrónica y uso de identificación electrónica).
-- Factura electrónica: obligatoria para los proveedores de las Administraciones públicas (Ley 25/2013) a través del punto general de entrada FACe en la AGE; la Ley 18/2022 («Crea y Crece») extiende la obligación a las relaciones entre empresas, pendiente de desarrollo reglamentario.
 - Ley 56/2007, de Medidas de Impulso de la Sociedad de la Información: obliga a determinadas empresas a ofrecer medios electrónicos de relación con sus clientes y regula la factura electrónica en la contratación pública.
+- Factura electrónica: es obligatoria para los proveedores de las AAPP (Ley 25/2013), a través del punto general de entrada FACe en la AGE. Entre empresas, la Ley 18/2022 («Crea y Crece») modificó la Ley 56/2007, y el RD 238/2026, de 25 de marzo (BOE de 31-3-2026), desarrolla el sistema español de factura electrónica B2B: formato estructurado, solución pública de la AEAT e información del estado de las facturas (aceptación y fecha de pago). La obligación se aplica 12 meses (empresas que facturan más de 8 millones de euros) o 24 meses (las demás) después de la orden ministerial que regule la solución pública.
+- No confundir con VERI*FACTU (RD 1007/2023, sistemas informáticos de facturación de la Ley Antifraude), cuya obligatoriedad se aplazó por el RDL 15/2025 al 1-1-2027 para las sociedades y al 1-7-2027 para el resto.
+- Preguntado en 2024 sobre la Ley 56/2007: los formatos estructurados de las facturas electrónicas deben permitir su visualización y emisión en distintos formatos y ser accesibles para las personas con discapacidad.
+
+### 7. Cómo lo pregunta el tribunal
+- Firma electrónica: tipos y efectos, formatos AdES (por ejemplo, el formato con certificados y la información de revocación completa, AdES-XL; o que PAdES NO es «propietario», sino el formato para PDF), niveles eIDAS y vigencia máxima de 5 años de los certificados cualificados (art. 4 Ley 6/2020, preguntado tres veces).
+- Seudónimos (Ley 6/2020): el prestador debe revelar la identidad real a solicitud de los órganos judiciales y otras autoridades competentes.
+- DNI: validez, certificados, algoritmos, zona de seguridad del chip y middleware.
+- Agenda Digital: número de ejes de España Digital 2025 (10), qué no es un eje y prioridades de España Digital 2026 (por ejemplo, la Estrategia de Tecnologías Cuánticas).
 
 ### Trampas típicas del tribunal INAP
 - Solo la firma CUALIFICADA equivale a la manuscrita; la avanzada no basta.
 - Firma cualificada = avanzada + certificado cualificado + dispositivo cualificado de creación de firma.
 - Niveles de identificación eIDAS: bajo, sustancial y alto (no «medio»).
 - Vigencia máxima de un certificado cualificado: 5 años (Ley 6/2020).
-- El DNI es obligatorio desde los 14 años; a partir de los 70 su validez es permanente.
+- El DNI es obligatorio desde los 14 años. Desde el RD 255/2025, a partir de los 70 su validez es superior a 10 años con fecha concreta, no «permanente».
 - El DNIe tiene DOS certificados: autenticación y firma.
 - Las cookies estrictamente necesarias no requieren consentimiento.
 - LSSI: Ley 34/2002; servicios de confianza: Ley 6/2020; eIDAS: Reglamento 910/2014 (modificado por el 2024/1183).
 - La Carta de Derechos Digitales no tiene carácter normativo.
+- La regulación vigente del DNI es el RD 255/2025; el RD 1553/2005 está derogado desde el 2-4-2025.
+- MiDNI sirve para identificarse presencialmente, pero no es documento de viaje.
+- Factura B2B: el RD 238/2026 ya está aprobado, pero la obligación empieza 12 o 24 meses después de la orden ministerial de la solución pública.
+- PAdES es el formato de firma avanzada para PDF (ETSI); no es «propietario».
+
+### Flashcards de memorización rápida
+- **P:** Norma vigente del DNI **R:** Real Decreto 255/2025, de 1 de abril (deroga el RD 1553/2005).
+- **P:** Validez del DNI desde los 70 años (RD 255/2025) **R:** Más de 10 años, con una fecha de caducidad concreta (ya no «permanente»).
+- **P:** Niveles del DNI digital (MiDNI) **R:** DNI EDAD, DNI SIMPLE y DNI COMPLETO.
+- **P:** Desde cuándo es obligatorio aceptar MiDNI **R:** Desde el 2 de abril de 2026.
+- **P:** Vigencia máxima de un certificado cualificado **R:** 5 años (art. 4 Ley 6/2020).
+- **P:** Niveles de seguridad de la identificación electrónica (art. 8 eIDAS) **R:** Bajo, sustancial y alto.
+- **P:** Reglamento de factura electrónica B2B **R:** RD 238/2026, de 25 de marzo (desarrolla la Ley 18/2022 «Crea y Crece»).
 
 ### Preguntas oficiales reales INAP 2019-2025 (22 preguntas)
 1. **[2025]** ¿Qué información está almacenada en la zona de seguridad del DNI electrónico, accesible en lectura por el ciudadano en los Puntos de Actualización del DNIe?
    - **Respuesta correcta:** La imagen de la fotografía.
-   - **Clave:** Pregunta oficial #12 (TAI LI 2025 modelo A). Clave: DNIe (RD 1553/2005): zona pública (CA intermedia), privada con PIN (autenticación y firma) y de seguridad (biometría/foto en PAD).
+   - **Clave:** En la zona de seguridad del DNIe, legible por el ciudadano en los Puntos de Actualización, están los datos de filiación, la imagen de la fotografía y la imagen de la firma manuscrita. Los certificados están en la zona privada, protegida por el PIN.
 2. **[2025]** De conformidad con el Anexo III del Reglamento 910/2014 del Parlamento Europeo y del Consejo de 23 de julio de 2014 relativo a la identificación electrónica y los servicios de confianza para las transacciones electrónicas en el mercado interior y por la que se deroga la Directiva 1999/93/CE, los certificados cualificados de sello electrónico contendrán:
    - **Respuesta correcta:** Al menos, el nombre del creador del sello y, cuando proceda, el número de registro, tal como se recojan en los registros oficiales.
-   - **Clave:** Pregunta oficial #13 (TAI LI 2025 modelo A). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
+   - **Clave:** Anexo III del Reglamento eIDAS: el certificado cualificado de sello contiene, al menos, el nombre del creador del sello y, cuando proceda, su número de registro. Los nombres de dominio son propios de los certificados de sitio web (anexo IV) y el nombre de la persona física, de los de firma (anexo I).
 3. **[2025]** En relación con el uso de pseudónimos en los certificados cualificados, la Ley 6/2020, de 11 de noviembre, reguladora de determinados aspectos de los servicios electrónicos de confianza, establece que:
    - **Respuesta correcta:** El prestador está obligado a revelar la identidad real a solicitud de los órganos judiciales y otras autoridades públicas en el ejercicio de sus funciones.
-   - **Clave:** Pregunta oficial #14 (TAI LI 2025 modelo A). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
+   - **Clave:** La Ley 6/2020 permite pseudónimos en los certificados, pero el prestador debe revelar la identidad real cuando lo soliciten los órganos judiciales y otras autoridades públicas en el ejercicio de sus funciones.
 4. **[2025]** En relación con la Agenda España Digital 2026, indique la respuesta correcta:
    - **Respuesta correcta:** Una de las prioridades de la Estrategia de Tecnologías Cuánticas de España es demostrar el impacto de la sensórica y metrología cuánticas.
-   - **Clave:** Pregunta de reserva #1 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Una de las prioridades de la Estrategia de Tecnologías Cuánticas de España es demostrar el impacto de la sensó».
+   - **Clave:** Según la plantilla oficial, una de las prioridades de la Estrategia de Tecnologías Cuánticas es demostrar el impacto de la sensórica y la metrología cuánticas. El proyecto ALIA (modelos de lenguaje en español y lenguas cooficiales) lo coordina el Barcelona Supercomputing Center, no la AESIA.
 5. **[2025]** De acuerdo con el artículo 8 del Reglamento (UE) 910/2014 (eIDAS), un sistema de identificación electrónica notificado, para los medios de identificación electrónica expedidos en virtud del mismo, deberá especificar los niveles de seguridad:
    - **Respuesta correcta:** Bajo, sustancial y alto.
-   - **Clave:** Pregunta oficial #12 (TAI LI 2025 extraordinario). ⚠ Revisar vigencia: eIDAS (910/2014) fue modificado por el Reglamento (UE) 2024/1183 (eIDAS 2.0). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
+   - **Clave:** Art. 8 del Reglamento eIDAS: los niveles de seguridad de los sistemas de identificación electrónica son bajo, sustancial y alto.
 6. **[2025]** ¿Cuál de las siguientes opciones NO se incluye entre los ejes estratégicos de la Agenda Digital "España Digital 2026"?
    - **Respuesta correcta:** El eLearning y la Universidad Digital.
-   - **Clave:** Pregunta oficial #13 (TAI LI 2025 extraordinario). Clave: respuesta oficial verificada «El eLearning y la Universidad Digital.» (repasar Tema I.6 en el Manual).
+   - **Clave:** Los ejes de España Digital 2026 incluyen, entre otros, conectividad, 5G, ciberseguridad, transformación digital del sector público y de las empresas, competencias digitales, economía del dato e IA y derechos digitales. El «eLearning y la Universidad Digital» no es uno de ellos.
 7. **[2024]** Indique la respuesta correcta sobre la vigencia que tienen los certificados electrónicos reconocidos incorporados al documento nacional de identidad, según la legislación vigente:
    - **Respuesta correcta:** No podrá ser superior a cinco años.
-   - **Clave:** Pregunta oficial #13 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «No podrá ser superior a cinco años.».
+   - **Clave:** La vigencia de los certificados electrónicos reconocidos del DNI no puede ser superior a cinco años (RD 1553/2005, que regula el DNI electrónico).
 8. **[2024]** La Ley 56/2007, de 28 de diciembre, de Medidas de Impulso de la Sociedad de la Información, ¿qué establece sobre la factura electrónica en el artículo 1?
    - **Respuesta correcta:** Los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas lenguas oficiales existentes, con la finalidad de garantizar los derechos de los usuarios.
-   - **Clave:** Pregunta oficial #14 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas».
+   - **Clave:** Art. 1 de la Ley 56/2007: los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas lenguas oficiales existentes, para garantizar los derechos de los usuarios. No menciona el inglés.
 9. **[2023]** Con carácter general el documento nacional de identidad tendrá un período de validez, a contar desde la fecha de la expedición o de cada una de sus renovaciones, de:
    - **Respuesta correcta:** Dos años cuando el solicitante no haya cumplido los cinco años de edad.
-   - **Clave:** Pregunta oficial #11 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Dos años cuando el solicitante no haya cumplido los cinco años de edad.».
+   - **Clave:** Con el RD 1553/2005, vigente en la fecha del examen, el DNI tenía una validez de 2 años si el titular era menor de 5 años, de 5 años entre los 5 y los 30, de 10 años entre los 30 y los 70 y era permanente a partir de los 70. Actualización: el RD 255/2025 mantiene los tres primeros tramos, pero desde los 70 años da una validez superior a 10 años con fecha concreta (ya no es «permanente»).
 10. **[2023]** De acuerdo con el artículo 4 de la Ley 6/2020, de 11 de noviembre, reguladora de determinados aspectos de los servicios electrónicos de confianza, el periodo de vigencia de los certificados cualificados:
    - **Respuesta correcta:** No será superior a 5 años.
-   - **Clave:** Pregunta oficial #12 (TAI LI 2023 (OEP 2020-2022)). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
+   - **Clave:** Según el art. 4 de la Ley 6/2020, los certificados cualificados tienen una vigencia máxima de cinco años.
 11. **[2019]** En relación al DNIe v3.0, indique la respuesta correcta:
    - **Respuesta correcta:** Actualmente, los certificados electrónicos de Autenticación y de Firma Electrónica que contiene tienen un plazo de validez de 24 meses.
-   - **Clave:** Pregunta oficial #14 (TAI LI 2019). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
+   - **Clave:** Según la plantilla oficial, la c): en 2019 los certificados de autenticación y de firma del DNIe tenían una validez de 24 meses. Solo se renuevan en los Puntos de Actualización del DNIe o en las oficinas de expedición, no por Internet, y el PIN tiene entre 8 y 16 caracteres.
 12. **[2019]** La nueva Agenda Digital "España Digital 2025" recoge un conjunto de medidas, reformas e inversiones. ¿En cuántos ejes se articulan estas medidas?
    - **Respuesta correcta:** 10
-   - **Clave:** Pregunta oficial #15 (TAI LI 2019). Clave: respuesta oficial verificada «10» (repasar Tema I.6 en el Manual).
+   - **Clave:** España Digital 2025 se organizaba en 10 ejes estratégicos: conectividad, 5G, competencias digitales, ciberseguridad, transformación digital de la Administración, etc.
 13. **[2019]** ¿Qué algoritmos criptográficos soporta el DNIe v3.0?
    - **Respuesta correcta:** RSA, algoritmo de hash SHA-256 y cifrado simétrico Triple DES y AES.
-   - **Clave:** Pregunta oficial #16 (TAI LI 2019). Clave: DNIe (RD 1553/2005): zona pública (CA intermedia), privada con PIN (autenticación y firma) y de seguridad (biometría/foto en PAD).
+   - **Clave:** El DNIe 3.0 utiliza RSA para firma y autenticación, SHA-256 como función hash y Triple DES y AES para el cifrado simétrico.
 14. **[2018]** En relación a la firma electrónica, indique el formato de firma que añade los certificados y la información de revocación de los mismos, para su validación a largo plazo:
    - **Respuesta correcta:** AdES-XL
    - **Clave:** En los formatos AdES, la forma -XL añade los certificados y la información de revocación para la validación a largo plazo; -A añade sellos de tiempo de archivo periódicos.
@@ -974,29 +1375,29 @@ El Reglamento (UE) 910/2014 (eIDAS), aplicable desde julio de 2016, establece un
    - **Clave:** DNIeDroid es el middleware que permite usar el DNIe por NFC en dispositivos Android.
 16. **[2025]** ¿Qué información está almacenada en la zona de seguridad del DNI electrónico, accesible en lectura por el ciudadano en los Puntos de Actualización del DNIe?
    - **Respuesta correcta:** La imagen de la fotografía.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) La imagen de la fotografía.
+   - **Clave:** En la zona de seguridad del DNIe, legible por el ciudadano en los Puntos de Actualización, están los datos de filiación, la imagen de la fotografía y la imagen de la firma manuscrita. Los certificados están en la zona privada, protegida por el PIN.
 17. **[2024]** La Ley 56/2007, de 28 de diciembre, de Medidas de Impulso de la Sociedad de la Información, ¿qué establece sobre la factura electrónica en el artículo 1?
    - **Respuesta correcta:** Los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas lenguas oficiales existentes, con la finalidad de garantizar los derechos de los usuarios.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas lenguas oficiales existentes, con la finalidad de garantizar los derechos de los usuarios.
+   - **Clave:** Art. 1 de la Ley 56/2007: los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas lenguas oficiales existentes, para garantizar los derechos de los usuarios. No menciona el inglés.
 18. **[2022]** Con carácter general el documento nacional de identidad tendrá un período de validez, a contar desde la fecha de la expedición o de cada una de sus renovaciones, de:
    - **Respuesta correcta:** Dos años cuando el solicitante no haya cumplido los cinco años de edad.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Dos años cuando el solicitante no haya cumplido los cinco años de edad.
+   - **Clave:** Con el RD 1553/2005, vigente en la fecha del examen, el DNI tenía una validez de 2 años si el titular era menor de 5 años, de 5 años entre los 5 y los 30, de 10 años entre los 30 y los 70 y era permanente a partir de los 70. Actualización: el RD 255/2025 mantiene los tres primeros tramos, pero desde los 70 años da una validez superior a 10 años con fecha concreta (ya no es «permanente»).
 19. **[2022]** De acuerdo con el artículo 4 de la Ley 6/2020, de 11 de noviembre, reguladora de determinados aspectos de los servicios electrónicos de confianza, el periodo de vigencia de los certificados cualificados:
    - **Respuesta correcta:** No será superior a 5 años.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) No será superior a 5 años.
+   - **Clave:** Según el art. 4 de la Ley 6/2020, los certificados cualificados tienen una vigencia máxima de cinco años.
 20. **[2022]** Seleccione la respuesta INCORRECTA sobre la firma electrónica.
    - **Respuesta correcta:** El formato PAdES (Propietario Avanzado) es el formato propio utilizado por Microsoft Office, si bien existe una implementación abierta que se aplica en Open Office.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) El formato PAdES (Propietario Avanzado) es el formato propio utilizado por Microsoft Office, si bien existe una implementación abierta que se aplica en Open Office.
+   - **Clave:** La afirmación incorrecta es la d): PAdES significa PDF Advanced Electronic Signatures y es el formato de firma avanzada para documentos PDF (ETSI). No es un formato propietario de Microsoft Office.
 21. **[2019]** Según el artículo 11 del Real Decreto 1553/2005, por el que se regula la expedición del documento nacional de identidad y sus certificados de firma electrónica, ¿cuáles son todos los tipos de certificados definidos que se incluyen en el chip incorporado a la tarjeta del DNI electrónico?
    - **Respuesta correcta:** Certificados reconocidos de Autenticación y de Firma, y certificado electrónico de la autoridad emisora.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Certificados reconocidos de Autenticación y de Firma, y certificado electrónico de la autoridad emisora.
+   - **Clave:** Según el art. 11 del RD 1553/2005, el chip del DNIe incluye los certificados reconocidos de autenticación y de firma del ciudadano y el certificado electrónico de la autoridad emisora.
 22. **[2019]** La nueva Agenda Digital "España Digital 2025" recoge un conjunto de medidas, reformas e inversiones. ¿En cuántos ejes se articulan estas medidas?
    - **Respuesta correcta:** 10
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) 10
+   - **Clave:** España Digital 2025 se organizaba en 10 ejes estratégicos: conectividad, 5G, competencias digitales, ciberseguridad, transformación digital de la Administración, etc.
 
-## Tema I.7: Protección de datos personales, garantía de los derechos digitales y el Reglamento europeo de inteligencia artificial
+## Tema I.7: Protección de datos personales y garantía de los derechos digitales (RGPD y LO 3/2018). El Reglamento europeo de inteligencia artificial
 
-Principios, bases de legitimación, derechos de los interesados, obligaciones de responsables y encargados, Delegado de Protección de Datos, brechas, transferencias, autoridades y régimen sancionador del RGPD y la LOPDGDD; los derechos digitales del Título X de la LOPDGDD; y el Reglamento europeo de IA: enfoque de riesgo, prácticas prohibidas, sistemas de alto riesgo, transparencia, modelos de uso general, calendario y supervisión.
+Principios, bases de legitimación, derechos de los interesados, obligaciones de responsables y encargados, Delegado de Protección de Datos, brechas, transferencias, autoridades y régimen sancionador del RGPD y la LOPDGDD; los derechos digitales del Título X de la LOPDGDD; y el Reglamento europeo de IA: enfoque de riesgo, prácticas prohibidas, sistemas de alto riesgo, transparencia, modelos de uso general, calendario y supervisión. Actualizado a diciembre de 2026: el calendario del Reglamento de IA tras el Ómnibus Digital (Reglamento (UE) 2026/1744), las nuevas prácticas prohibidas y la situación del proyecto español de ley orgánica de IA.
 
 ### Ideas clave para el examen
 - RGPD aplicable desde el 25-5-2018; LOPDGDD de 5-12-2018.
@@ -1004,13 +1405,14 @@ Principios, bases de legitimación, derechos de los interesados, obligaciones de
 - Derechos: acceso, rectificación, supresión, limitación, portabilidad, oposición y a no ser objeto de decisiones automatizadas; respuesta en 1 mes (prorrogable 2).
 - Consentimiento de menores en España: desde los 14 años.
 - Multas: hasta 20 M€ o el 4 % del volumen de negocio mundial. Las AAPP no son multadas: se les apercibe.
-- Reglamento de IA: prohibiciones desde el 2-2-2025; modelos de uso general desde el 2-8-2025; aplicación general desde el 2-8-2026.
+- Reglamento de IA: prohibiciones desde el 2-2-2025; modelos de uso general desde el 2-8-2025; aplicación general desde el 2-8-2026; alto riesgo aplazado por el Ómnibus de 2026 (anexo III, 2-12-2027; anexo I, 2-8-2028).
 
 ### Normativa y referencias oficiales
 - Reglamento (UE) 2016/679 (RGPD) (https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 - LO 3/2018, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD) (https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673)
 - Reglamento (UE) 2024/1689 de Inteligencia Artificial (https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
 - Agencia Española de Protección de Datos (https://www.aepd.es/)
+- Reglamento (UE) 2026/1744 (Ómnibus Digital sobre IA), que modifica el Reglamento (UE) 2024/1689 (https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
 
 ### 1. Marco normativo y conceptos
 - Art. 18.4 CE y doctrina del TC (STC 292/2000): derecho fundamental autónomo a la protección de datos (autodeterminación informativa). Art. 8 de la Carta de Derechos Fundamentales de la UE.
@@ -1075,16 +1477,18 @@ Es la primera norma integral sobre IA del mundo. Entró en vigor el 1-8-2024 y s
 
 | Nivel de riesgo | Ejemplos | Consecuencia |
 | --- | --- | --- |
-| Inaceptable (art. 5) | Manipulación subliminal o engañosa; explotación de vulnerabilidades por edad, discapacidad o situación socioeconómica; puntuación social; predicción de delitos basada solo en perfiles; extracción no selectiva de imágenes faciales de internet o CCTV; reconocimiento de emociones en el trabajo y la educación; categorización biométrica por datos sensibles; identificación biométrica remota «en tiempo real» en espacios públicos con fines policiales (salvo excepciones tasadas) | PROHIBIDO desde el 2-2-2025 |
-| Alto riesgo (art. 6 y anexos I y III) | Componentes de seguridad de productos regulados y ámbitos del anexo III: biometría, infraestructuras críticas, educación, empleo, acceso a servicios esenciales públicos y privados (crédito, prestaciones), aplicación de la ley, migración y fronteras, administración de justicia y procesos democráticos | Sistema de gestión de riesgos, gobernanza y calidad de los datos, documentación técnica, registros, transparencia, supervisión humana, precisión, solidez y ciberseguridad, evaluación de la conformidad, marcado CE y registro en la base de datos de la UE. Los responsables del despliegue públicos deben evaluar el impacto en los derechos fundamentales |
+| Inaceptable (art. 5) | Manipulación subliminal o engañosa; explotación de vulnerabilidades por edad, discapacidad o situación socioeconómica; puntuación social; predicción de delitos basada solo en perfiles; extracción no selectiva de imágenes faciales de internet o CCTV; reconocimiento de emociones en el trabajo y la educación; categorización biométrica por datos sensibles; identificación biométrica remota «en tiempo real» en espacios públicos con fines policiales (salvo excepciones tasadas); y, desde el Ómnibus de 2026, los sistemas que generan contenido sexual o íntimo no consentido («nudificación») o material de abuso sexual infantil | PROHIBIDO desde el 2-2-2025 |
+| Alto riesgo (art. 6 y anexos I y III) | Componentes de seguridad de productos regulados y ámbitos del anexo III: biometría, infraestructuras críticas, educación, empleo, acceso a servicios esenciales públicos y privados (crédito, prestaciones), aplicación de la ley, migración y fronteras, administración de justicia y procesos democráticos | Sistema de gestión de riesgos, gobernanza y calidad de los datos, documentación técnica, registros, transparencia, supervisión humana, precisión, solidez y ciberseguridad, evaluación de la conformidad, marcado CE y registro en la base de datos de la UE. Los responsables del despliegue públicos deben evaluar el impacto en los derechos fundamentales. Aplazado por el Ómnibus Digital: anexo III desde el 2-12-2027 y anexo I desde el 2-8-2028 |
 | Riesgo limitado (art. 50) | Chatbots, ultrasuplantaciones (deepfakes), contenido generado por IA | Obligaciones de TRANSPARENCIA: informar de que se interactúa con una IA y marcar el contenido sintético |
 | Riesgo mínimo | Filtros de spam, videojuegos | Sin obligaciones específicas (códigos de conducta voluntarios) |
 
 - Modelos de IA de uso general (GPAI): documentación técnica, información a los proveedores posteriores, política de respeto a los derechos de autor y resumen de los datos de entrenamiento; si presentan riesgo sistémico, además evaluación de modelos, mitigación de riesgos, notificación de incidentes graves y ciberseguridad.
 - Alfabetización en IA (art. 4): proveedores y responsables del despliegue deben garantizar un nivel suficiente de conocimientos de su personal (aplicable desde el 2-2-2025).
-- Calendario: prohibiciones y alfabetización, 2-2-2025; gobernanza, sanciones y modelos de uso general, 2-8-2025; mayoría de obligaciones (incluidos los sistemas de alto riesgo del anexo III), 2-8-2026; alto riesgo vinculado a productos del anexo I, 2-8-2027. Comprueba en el texto consolidado los posibles aplazamientos que se aprueben.
+- Calendario (actualizado por el Reglamento (UE) 2026/1744, Ómnibus Digital sobre IA, en vigor desde el 27-7-2026): prohibiciones y alfabetización, 2-2-2025; gobernanza, sanciones y modelos de uso general, 2-8-2025; aplicación general, incluidas las obligaciones de transparencia del art. 50, 2-8-2026; sistemas de alto riesgo del anexo III, 2-12-2027 (antes 2-8-2026); alto riesgo vinculado a productos del anexo I, 2-8-2028 (antes 2-8-2027). El Ómnibus NO es una moratoria general: las prohibiciones, la alfabetización, los modelos de uso general y la transparencia ya son exigibles.
 - Sanciones: hasta 35 millones de euros o el 7 % del volumen de negocio mundial por prácticas prohibidas; hasta 15 millones o el 3 % por otros incumplimientos; hasta 7,5 millones o el 1 % por información incorrecta.
 - Gobernanza: Oficina Europea de IA (en la Comisión), Comité Europeo de IA, foro consultivo y grupo de expertos científicos. En España, la Agencia Española de Supervisión de la Inteligencia Artificial (AESIA), con sede en A Coruña, es la autoridad de vigilancia del mercado; existe un entorno controlado de pruebas (sandbox) regulado por el RD 817/2023.
+- Ómnibus Digital sobre IA (Reglamento (UE) 2026/1744, propuesto por la Comisión el 19-11-2025, aprobado por el Consejo el 29-6-2026 y publicado en el DOUE en julio de 2026): además del aplazamiento del alto riesgo, prohíbe expresamente los sistemas de «nudificación» y de generación de material de abuso sexual infantil, aclara el periodo de gracia del art. 111.2 y facilita la coordinación con la legislación sectorial y con la evaluación de impacto del RGPD.
+- En España, el Proyecto de Ley Orgánica para el buen uso y la gobernanza de la IA (Consejo de Ministros de 26-5-2026, en el Congreso desde junio de 2026) designaba las autoridades de supervisión, fijaba sanciones de hasta 35 millones de euros, obligaba a etiquetar el contenido generado por IA y regulaba el buen uso de la IA en el sector público estatal. Con la disolución de las Cortes en octubre de 2026 caducan los asuntos pendientes (art. 207 del Reglamento del Congreso), así que no llegó a ser ley y tendría que volver a presentarse. Mientras tanto, el RIA se aplica directamente y la AESIA ejerce sus funciones.
 
 ### Trampas típicas del tribunal INAP
 - La notificación de una brecha a la autoridad es en 72 HORAS; a los afectados, «sin dilación indebida» si hay alto riesgo.
@@ -1097,71 +1501,79 @@ Es la primera norma integral sobre IA del mundo. Entró en vigor el 1-8-2024 y s
 - Datos seudonimizados siguen siendo datos personales; los anonimizados no.
 - Reglamento de IA: los chatbots son de riesgo limitado (transparencia), no de alto riesgo.
 - La puntuación social y el reconocimiento de emociones en el trabajo están PROHIBIDOS.
+- El Ómnibus Digital de 2026 aplaza el alto riesgo, pero NO aplaza las prohibiciones, la alfabetización, los modelos de uso general ni la transparencia del art. 50.
+- El proyecto español de ley orgánica de IA (2026) caducó con la disolución de las Cortes: la norma aplicable es el Reglamento (UE) 2024/1689.
+
+### Flashcards de memorización rápida
+- **P:** Calendario del Reglamento de IA tras el Ómnibus de 2026 **R:** Prohibiciones 2-2-2025; uso general 2-8-2025; aplicación general 2-8-2026; alto riesgo del anexo III 2-12-2027; anexo I 2-8-2028.
+- **P:** Reglamento que aplazó el alto riesgo del AI Act **R:** Reglamento (UE) 2026/1744, Ómnibus Digital sobre IA (en vigor desde el 27-7-2026).
+- **P:** Autoridad española de supervisión de la IA **R:** AESIA (Agencia Española de Supervisión de la Inteligencia Artificial), con sede en A Coruña.
+- **P:** Sanción máxima del RIA por prácticas prohibidas **R:** 35 millones de euros o el 7 % del volumen de negocio mundial.
 
 ### Preguntas oficiales reales INAP 2019-2025 (21 preguntas)
 1. **[2025]** De conformidad con el artículo 96 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿a qué hace referencia el derecho al testamento digital?
    - **Respuesta correcta:** Al acceso a contenidos gestionados por prestadores de servicios de la sociedad de la información sobre personas fallecidas.
-   - **Clave:** Pregunta oficial #15 (TAI LI 2025 modelo A). Clave: RGPD (UE) 2016/679 y LO 3/2018: brechas en 72 h a AEPD (art. 33), menores 14 años (art. 7 LOPDGDD), derechos ARSULIPO (plazo 1 mes) y Título X derechos digitales.
+   - **Clave:** Art. 96 de la LOPDGDD (testamento digital): regula el acceso a los contenidos gestionados por prestadores de servicios de la sociedad de la información sobre personas fallecidas, por parte de sus herederos o personas designadas.
 2. **[2025]** Según el artículo 79 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, indique cuándo son aplicables los derechos y libertades consagrados en la Constitución y en los Tratados y Convenios Internacionales:
    - **Respuesta correcta:** Son plenamente aplicables en Internet, con la colaboración de los prestadores de servicios de la sociedad de la información.
-   - **Clave:** Pregunta oficial #16 (TAI LI 2025 modelo A). Clave: RGPD (UE) 2016/679 y LO 3/2018: brechas en 72 h a AEPD (art. 33), menores 14 años (art. 7 LOPDGDD), derechos ARSULIPO (plazo 1 mes) y Título X derechos digitales.
+   - **Clave:** Art. 79 de la LOPDGDD: los derechos y libertades de la Constitución y de los tratados internacionales son plenamente aplicables en Internet, y los prestadores de servicios de la sociedad de la información procurarán su aplicación.
 3. **[2025]** Señale la respuesta correcta respecto a la garantía de los derechos digitales reflejada en la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales:
    - **Respuesta correcta:** Los trabajadores y los empleados públicos tendrán derecho a la desconexión digital a fin de garantizar, fuera del tiempo de trabajo legal o convencionalmente establecido, el respeto de su tiempo de descanso, permisos y vacaciones, así como de su intimidad personal y familiar.
-   - **Clave:** Pregunta oficial #14 (TAI LI 2025 extraordinario). Clave: RDL 5/2015 (TREBEP): art. 8 clases de personal; art. 55 igualdad, mérito y capacidad; art. 76 grupos (C1: Bachiller o Técnico).
+   - **Clave:** Art. 88 de la LOPDGDD: trabajadores y empleados públicos tienen derecho a la desconexión digital fuera del tiempo de trabajo. Las demás son incorrectas: el acceso a Internet atenderá a la realidad de los entornos rurales; el empleador solo puede acceder a los dispositivos que él mismo facilita, y el derecho al olvido no impide encontrar la información con criterios de búsqueda distintos del nombre.
 4. **[2024]** ¿Qué principio relativo al tratamiento de datos personales definido en el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos) se refiere a que los datos serán adecuados, pertinentes y limitados a lo necesario en relación con los fines para los que son tratados?
    - **Respuesta correcta:** Minimización de datos.
-   - **Clave:** Pregunta oficial #15 (TAI LI 2024 modelo A). Clave: RGPD (UE) 2016/679 y LO 3/2018: brechas en 72 h a AEPD (art. 33), menores 14 años (art. 7 LOPDGDD), derechos ARSULIPO (plazo 1 mes) y Título X derechos digitales.
+   - **Clave:** Art. 5.1.c) del RGPD (minimización de datos): los datos deben ser adecuados, pertinentes y limitados a lo necesario para los fines del tratamiento.
 5. **[2023]** Indique según el título X de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿cuál de los siguientes NO es un derecho digital?
    - **Respuesta correcta:** Derecho a la igualdad y a la no discriminación en el entorno digital.
-   - **Clave:** Pregunta oficial #13 (TAI LI 2023 (OEP 2020-2022)). Clave: RGPD (UE) 2016/679 y LO 3/2018: brechas en 72 h a AEPD (art. 33), menores 14 años (art. 7 LOPDGDD), derechos ARSULIPO (plazo 1 mes) y Título X derechos digitales.
+   - **Clave:** Según la plantilla oficial, la d). Los derechos al testamento digital, al olvido en redes sociales y a la desconexión digital en el ámbito laboral sí aparecen en el Título X de la LOPDGDD.
 6. **[2023]** Según establece el artículo 34 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, los responsables y encargados de tratamiento comunicarán a la Agencia Española de Protección de Datos, las designaciones, nombramientos y ceses de los delegados de protección de datos en el plazo de:
    - **Respuesta correcta:** 10 días.
-   - **Clave:** Pregunta oficial #14 (TAI LI 2023 (OEP 2020-2022)). Clave: RGPD (UE) 2016/679 y LO 3/2018: brechas en 72 h a AEPD (art. 33), menores 14 años (art. 7 LOPDGDD), derechos ARSULIPO (plazo 1 mes) y Título X derechos digitales.
+   - **Clave:** Según el art. 34.3 LOPDGDD, la designación, el nombramiento y el cese del DPD se comunican a la AEPD (o a la autoridad autonómica) en un plazo de diez días.
 7. **[2019]** Con respecto a la prescripción de las sanciones referidas a la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales, señale cuál de estas afirmaciones es correcta:
    - **Respuesta correcta:** Las sanciones por importe igual o inferior a 40.000 euros, prescriben en el plazo de un año.
-   - **Clave:** Pregunta oficial #17 (TAI LI 2019). Clave: RGPD (UE) 2016/679 y LO 3/2018: brechas en 72 h a AEPD (art. 33), menores 14 años (art. 7 LOPDGDD), derechos ARSULIPO (plazo 1 mes) y Título X derechos digitales.
+   - **Clave:** Según el art. 78 LOPDGDD, las sanciones de hasta 40.000 € prescriben al año, las de 40.001 a 300.000 € a los dos años y las de más de 300.000 €, a los tres años.
 8. **[2019]** Señale la respuesta correcta en relación al ámbito de aplicación material del Reglamento (UE) 2016/679 en lo que respecta al tratamiento de datos personales:
    - **Respuesta correcta:** Se aplica al tratamiento total o parcialmente automatizado de datos personales, así como al tratamiento no automatizado de datos personales contenidos o destinados a ser incluidos en un fichero.
-   - **Clave:** Pregunta oficial #18 (TAI LI 2019). Clave: RGPD (UE) 2016/679 y LO 3/2018: brechas en 72 h a AEPD (art. 33), menores 14 años (art. 7 LOPDGDD), derechos ARSULIPO (plazo 1 mes) y Título X derechos digitales.
+   - **Clave:** Según el art. 2.1 RGPD, el Reglamento se aplica al tratamiento total o parcialmente automatizado y al no automatizado de datos contenidos o destinados a un fichero. Quedan excluidos los tratamientos domésticos y los de fines penales, que regula la Directiva 2016/680 (en España, la LO 7/2021).
 9. **[2019]** ¿Cuál es la funcionalidad de la herramienta "FACILITA"?
    - **Respuesta correcta:** Una herramienta de la Agencia Española de Protección de Datos para el tratamiento de datos personales de escaso riesgo.
-   - **Clave:** Pregunta de reserva #2 (TAI LI 2019). Clave: RGPD (UE) 2016/679 y LO 3/2018: brechas en 72 h a AEPD (art. 33), menores 14 años (art. 7 LOPDGDD), derechos ARSULIPO (plazo 1 mes) y Título X derechos digitales.
+   - **Clave:** FACILITA RGPD es una herramienta gratuita de la AEPD para empresas que tratan datos personales de escaso riesgo: genera la documentación básica para cumplir el RGPD.
 10. **[2018]** Según el Reglamento (UE) 2016/679, Reglamento General de Protección de Datos, el derecho a recibir los datos personales que incumban al interesado, que haya facilitado a un responsable del tratamiento, en un formato estructurado, de uso común y lectura mecánica, y a transmitirlos a otro responsable del tratamiento, se denomina:
    - **Respuesta correcta:** Derecho a la portabilidad de los datos.
    - **Clave:** Art. 20 RGPD: derecho a la portabilidad de los datos.
 11. **[2025]** De conformidad con el artículo 96 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿a qué hace referencia el derecho al testamento digital?
    - **Respuesta correcta:** Al acceso a contenidos gestionados por prestadores de servicios de la sociedad de la información sobre personas fallecidas.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Al acceso a contenidos gestionados por prestadores de servicios de la sociedad de la información sobre personas fallecidas.
+   - **Clave:** Art. 96 de la LOPDGDD (testamento digital): regula el acceso a los contenidos gestionados por prestadores de servicios de la sociedad de la información sobre personas fallecidas, por parte de sus herederos o personas designadas.
 12. **[2025]** En España, según el artículo 7 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿a partir de qué edad puede un menor prestar por sí solo consentimiento para el tratamiento de sus datos personales?
    - **Respuesta correcta:** 14 años.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) 14 años.
+   - **Clave:** Según el art. 7 LOPDGDD, los mayores de 14 años pueden consentir por sí mismos el tratamiento de sus datos. Para los menores de 14, consienten los titulares de la patria potestad o la tutela. El RGPD fija 16 años, pero permite a los Estados bajar la edad hasta los 13.
 13. **[2024]** ¿Qué principio relativo al tratamiento de datos personales definido en el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos) se refiere a que los datos serán adecuados, pertinentes y limitados a lo necesario en relación con los fines para los que son tratados?
    - **Respuesta correcta:** Minimización de datos.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Minimización de datos.
+   - **Clave:** Art. 5.1.c) del RGPD (minimización de datos): los datos deben ser adecuados, pertinentes y limitados a lo necesario para los fines del tratamiento.
 14. **[2024]** De acuerdo con el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos), el responsable y el encargado del tratamiento aplicarán medidas técnicas y organizativas apropiadas para garantizar un nivel de seguridad adecuado al riesgo, que en su caso incluya, entre otros:
    - **Respuesta correcta:** La capacidad de garantizar la confidencialidad, integridad, disponibilidad y resiliencia permanentes de los sistemas y servicios de tratamiento.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) La capacidad de garantizar la confidencialidad, integridad, disponibilidad y resiliencia permanentes de los sistemas y servicios de tratamiento.
+   - **Clave:** El art. 32.1.b RGPD menciona la capacidad de garantizar la confidencialidad, integridad, disponibilidad y resiliencia permanentes de los sistemas y servicios de tratamiento. También incluye la seudonimización y el cifrado, la restauración tras incidentes y la verificación periódica de las medidas.
 15. **[2024]** Según establece la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales, ¿quién NO puede ponerse en contacto con los prestadores de servicios de la sociedad de la información para acceder a los contenidos de la persona fallecida?
    - **Respuesta correcta:** En caso de personas fallecidas mayores de edad, estas facultades no podrán ejercerse por sus representantes legales o, en el marco de sus competencias, por el Ministerio Fiscal, que podrá actuar de oficio o a instancia de cualquier persona física o jurídica interesada.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) En caso de personas fallecidas mayores de edad, estas facultades no podrán ejercerse por sus representantes legales o, en el marco de sus competencias, por el Ministerio Fiscal, que podrá actuar de oficio o a instancia de cualquier persona física o jurídica interesada.
+   - **Clave:** Según el art. 96 LOPDGDD, el enunciado c) es el falso: en el caso de los menores fallecidos, sus representantes legales y el Ministerio Fiscal sí pueden ejercer estas facultades. También pueden hacerlo los familiares, los herederos, el albacea y las personas designadas.
 16. **[2022]** Indique según el título X de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, cuál de los siguientes NO es un derecho digital:
    - **Respuesta correcta:** Derecho a la igualdad y a la no discriminación en el entorno digital.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Derecho a la igualdad y a la no discriminación en el entorno digital.
+   - **Clave:** Según la plantilla oficial, la d). Los derechos al testamento digital, al olvido en redes sociales y a la desconexión digital en el ámbito laboral sí aparecen en el Título X de la LOPDGDD.
 17. **[2022]** Según establece el artículo 34 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, los responsables y encargados de tratamiento comunicarán a la Agencia Española de Protección de Datos, las designaciones, nombramientos y ceses de los delegados de protección de datos en el plazo de:
    - **Respuesta correcta:** 10 días.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) 10 días.
+   - **Clave:** Según el art. 34.3 LOPDGDD, la designación, el nombramiento y el cese del DPD se comunican a la AEPD (o a la autoridad autonómica) en un plazo de diez días.
 18. **[2019]** Con respecto a la prescripción de las sanciones referidas a la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales, señale cuál de estas afirmaciones es correcta:
    - **Respuesta correcta:** Las sanciones por importe igual o inferior a 40.000 euros, prescriben en el plazo de un año.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Las sanciones por importe igual o inferior a 40.000 euros, prescriben en el plazo de un año.
+   - **Clave:** Según el art. 78 LOPDGDD, las sanciones de hasta 40.000 € prescriben al año, las de 40.001 a 300.000 € a los dos años y las de más de 300.000 €, a los tres años.
 19. **[2019]** Según la Ley Orgánica 3/2018, de Protección de Datos y garantía de los derechos digitales, en su Título III capítulo II, donde se trata el ejercicio de los derechos en materia de protección de datos, ¿cuál de los siguientes es un derecho que se puede ejercer?
    - **Respuesta correcta:** Derecho de oposición.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Derecho de oposición.
+   - **Clave:** El Capítulo II del Título III LOPDGDD regula los derechos de acceso, rectificación, supresión, limitación del tratamiento, portabilidad y oposición. El derecho a indemnización está en el RGPD, pero no en ese capítulo.
 20. **[2018]** Según el Reglamento (UE) 2016/679 sobre tratamiento de datos personales (RGPD), ¿sigue siendo obligatoria la inscripción de ficheros a la AEPD?
    - **Respuesta correcta:** No.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) No.
+   - **Clave:** El RGPD suprimió la inscripción de ficheros en la AEPD. Se sustituyó por la responsabilidad proactiva y el registro de actividades de tratamiento (art. 30 RGPD) que lleva cada responsable.
 21. **[2018]** Según la Ley Orgánica 3/2018, de Protección de Datos Personales y Garantía de los Derechos Digitales, ¿en cuál de los siguientes entidades los responsables y encargados del tratamiento NO están obligados a la designación de un Delegado de Protección de Datos?
    - **Respuesta correcta:** Los profesionales de la salud que ejerzan su actividad a título individual.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Los profesionales de la salud que ejerzan su actividad a título individual.
+   - **Clave:** Según el art. 34.1.l LOPDGDD, los centros sanitarios deben designar un DPD, salvo los profesionales de la salud que ejercen a título individual. Sí están obligados, entre otros, los establecimientos financieros de crédito, los colegios profesionales y las federaciones deportivas que tratan datos de menores.
 
 ## Tema I.8: Acceso electrónico a los servicios públicos, gestión electrónica de procedimientos, Esquema Nacional de Seguridad e Interoperabilidad
 
@@ -1181,6 +1593,8 @@ Derechos de las personas y obligación de relacionarse electrónicamente, repres
 - RD 311/2022, Esquema Nacional de Seguridad (ENS) (https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191)
 - RD 4/2010, Esquema Nacional de Interoperabilidad (ENI) (https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331)
 - Guías CCN-STIC (CCN-CERT) (https://www.ccn-cert.cni.es/es/guias.html)
+- Orden PJC/522/2025, de 23 de mayo, Estrategia Nacional de Ciberseguridad
+- Directiva (UE) 2022/2555 (NIS2) (https://eur-lex.europa.eu/eli/dir/2022/2555/oj)
 
 ### 1. Derechos y relación electrónica con las Administraciones
 - Derechos de las personas (art. 13 Ley 39/2015): comunicarse a través de un Punto de Acceso General electrónico, ser asistidas en el uso de medios electrónicos, utilizar las lenguas oficiales, acceder a la información pública, ser tratadas con respeto, exigir responsabilidades, obtener y utilizar los medios de identificación y firma electrónica y a la protección de sus datos.
@@ -1253,6 +1667,18 @@ El ENS, previsto en el art. 156 de la Ley 40/2015, establece la política de seg
 - Ejemplos: CCN-STIC 801 (responsabilidades y funciones), 803 (valoración de los sistemas), 804 (guía de implantación de las medidas), 808 (verificación del cumplimiento / auditoría), 817 (gestión de ciberincidentes) y 824 (informe del estado de la seguridad).
 - Otras series: 400 (generales), 500-600 (entornos Windows, Linux y otros), 900 (informes técnicos) y guías de buenas prácticas (BP).
 
+### 9. Actualidad normativa a diciembre de 2026
+- NIS2 (Directiva (UE) 2022/2555): debía transponerse antes de octubre de 2024. El anteproyecto de Ley de Coordinación y Gobernanza de la Ciberseguridad (Consejo de Ministros de 14-1-2025) crea el Centro Nacional de Ciberseguridad como punto de contacto único con la UE, define las entidades esenciales e importantes y la figura del responsable de la seguridad de la información. A finales de 2026 seguía sin transponerse: no había llegado a tramitarse en las Cortes, y la disolución de octubre de 2026 obliga a reiniciar cualquier iniciativa. Mientras tanto, siguen aplicándose el RD-ley 12/2018 (NIS1) y el ENS al sector público.
+- Estrategia Nacional de Ciberseguridad: aprobada por la Orden PJC/522/2025, de 23 de mayo, que sustituye a la de 2019.
+- ENS (RD 311/2022): sigue vigente sin cambios de rango. Lo completan las guías CCN-STIC de la serie 800 y los perfiles de cumplimiento específicos. La conformidad se acredita con una declaración (categoría BÁSICA) o una certificación (MEDIA y ALTA), y la información se reporta al CCN mediante la herramienta INES.
+- Interoperabilidad: el Reglamento (UE) 2024/903 sobre una Europa Interoperable (Interoperable Europe Act) exige evaluaciones de interoperabilidad de los sistemas transeuropeos y crea el Consejo de la Europa Interoperable. Complementa el ENI (RD 4/2010) y sus NTI.
+
+### 10. Cómo lo pregunta el tribunal
+- Ley 39/2015: plazos, silencio, notificaciones electrónicas (10 días naturales para acceder a la notificación antes de que se entienda rechazada, art. 43.2), obligados a relacionarse electrónicamente (art. 14) y firma obligatoria (art. 11).
+- ENS: categorías BÁSICA, MEDIA y ALTA; dimensiones de seguridad (confidencialidad, integridad, trazabilidad, autenticidad y disponibilidad); qué dimensión afecta cada medida (por ejemplo, op.cont.1 a la disponibilidad); marco organizativo, operacional y medidas de protección.
+- ENI: dimensiones organizativa, semántica y técnica; NTI; protocolo SCSP v3 de intermediación de datos.
+- Herramientas del CCN: LUCIA (gestión de incidentes), INES (estado de la seguridad), PILAR (análisis de riesgos), CLARA (cumplimiento técnico del ENS), MARIA (análisis de malware), ADA (análisis avanzado de malware), CLAUDIA (amenazas en el puesto), EMMA (visibilidad de la red), ELENA (simulador de cibervigilancia).
+
 ### Trampas típicas del tribunal INAP
 - Las personas FÍSICAS pueden elegir el canal (salvo obligación reglamentaria); los profesionales colegiados solo están obligados en los trámites de su actividad.
 - Plazos en días: hábiles (sábado inhábil). Meses: de fecha a fecha.
@@ -1264,53 +1690,55 @@ El ENS, previsto en el art. 156 de la Ley 40/2015, establece la política de seg
 - ENS: categoría = nivel más alto de cualquier dimensión. Básica: autoevaluación; media y alta: certificación por auditoría.
 - Las dimensiones del ENS son cinco: C, I, T, A y D (la trazabilidad está incluida).
 - El ENS vigente es el RD 311/2022 (el RD 3/2010 está derogado); el ENI es el RD 4/2010.
+- NIS2 no estaba transpuesta en España a finales de 2026; la ley de transposición era solo un anteproyecto.
+- El ENS vigente es el RD 311/2022 (el RD 3/2010 está derogado).
 
-### Preguntas oficiales reales INAP 2019-2025 (30 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (32 preguntas)
 1. **[2025]** ¿Cuál de las siguientes opciones NO está considerada una norma técnica de interoperabilidad a desarrollar, de obligado cumplimiento por parte de las Administraciones Públicas, según el Real Decreto 4/2010, de 8 de enero, por el que se regula el Esquema Nacional de Interoperabilidad en el ámbito de la Administración Electrónica?
    - **Respuesta correcta:** Norma Técnica de Interoperabilidad de Plan de Seguridad para gestión de ciberataques.
-   - **Clave:** Pregunta oficial #17 (TAI LI 2025 modelo A). Clave: ENI (RD 4/2010): dimensiones organizativa, semántica y técnica + Normas Técnicas de Interoperabilidad (NTI).
+   - **Clave:** La disposición adicional primera del ENI enumera las NTI (catálogo de estándares, documento y expediente electrónico, digitalización, política de firma, plan de direccionamiento, reutilización de activos, sistema de referencia de documentos y repositorios de confianza, entre otras). No existe una NTI de «Plan de Seguridad para gestión de ciberataques»; la seguridad la regula el ENS.
 2. **[2025]** Con base en el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, indique qué se define como un incidente de seguridad en el que, debido a una violación de las medidas técnicas u organizativas de seguridad, una información o un servicio quedan expuestos, o potencialmente expuestos, a un acceso no autorizado.
    - **Respuesta correcta:** Compromiso de la seguridad.
-   - **Clave:** Pregunta oficial #18 (TAI LI 2025 modelo A). Clave: ENS (RD 311/2022): 5 dimensiones (C, I, T, A, D), 3 categorías (BÁSICA, MEDIA, ALTA), auditoría cada 2 años, incidentes al CCN-CERT.
+   - **Clave:** Según el glosario del ENS (RD 311/2022), el «compromiso de la seguridad» es el incidente en que, por violación de medidas técnicas u organizativas, la información o un servicio quedan expuestos, o potencialmente expuestos, a un acceso no autorizado.
 3. **[2025]** De conformidad con el artículo 13 del Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, ¿a quién le corresponde, por sí mismo o a través de recursos propios o contratados, encargarse de desarrollar la forma concreta de implementar la seguridad en el sistema y la supervisión de la operación diaria del mismo?
    - **Respuesta correcta:** Al responsable del sistema.
-   - **Clave:** Pregunta oficial #19 (TAI LI 2025 modelo A). Clave: ENS (RD 311/2022): 5 dimensiones (C, I, T, A, D), 3 categorías (BÁSICA, MEDIA, ALTA), auditoría cada 2 años, incidentes al CCN-CERT.
+   - **Clave:** Art. 13 del RD 311/2022: el responsable del sistema desarrolla la forma concreta de implementar la seguridad y supervisa la operación diaria. El responsable de la seguridad determina las decisiones de seguridad y el del servicio, sus requisitos.
 4. **[2025]** Con base en el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, indique cuál de las siguientes medidas de seguridad pertenece al marco operacional:
    - **Respuesta correcta:** Protección frente a código dañino.
-   - **Clave:** Pregunta oficial #16 (TAI LI 2025 extraordinario). Clave: ENS (RD 311/2022): 5 dimensiones (C, I, T, A, D), 3 categorías (BÁSICA, MEDIA, ALTA), auditoría cada 2 años, incidentes al CCN-CERT.
+   - **Clave:** En el ENS, la protección frente a código dañino (op.exp.6) pertenece al marco operacional. La protección del correo, de la integridad y la autenticidad y de los dispositivos portátiles son medidas de protección (mp).
 5. **[2025]** Según la Norma Técnica de Interoperabilidad de Digitalización de Documentos, el nivel de resolución mínimo en píxeles por pulgada (ppp) para imágenes electrónicas será de:
    - **Respuesta correcta:** 200 ppp para imágenes en blanco y negro, y 200 ppp para imágenes en color o escala de grises.
-   - **Clave:** Pregunta oficial #20 (TAI LI 2025 extraordinario). Clave: ENI (RD 4/2010): dimensiones organizativa, semántica y técnica + Normas Técnicas de Interoperabilidad (NTI).
+   - **Clave:** La NTI de Digitalización de Documentos fija una resolución mínima de 200 ppp tanto en blanco y negro como en color o escala de grises.
 6. **[2025]** ¿Cuál de los siguientes estándares NO está incluido en la Norma Técnica de Interoperabilidad de "Catálogo de Estándares" en la categoría de "Formatos ficheros - Imagen y/o texto"?
    - **Respuesta correcta:** BMP.
-   - **Clave:** Pregunta de reserva #2 (TAI LI 2025 extraordinario). Clave: ENI (RD 4/2010): dimensiones organizativa, semántica y técnica + Normas Técnicas de Interoperabilidad (NTI).
+   - **Clave:** Según la plantilla oficial, BMP no está en la categoría «Formatos de ficheros – Imagen y/o texto» de la NTI de Catálogo de Estándares, que incluye entre otros JPEG, PNG, TIFF, SVG y CSS.
 7. **[2024]** Señale la respuesta INCORRECTA sobre el uso obligatorio de firma requerida a los interesados por parte de las Administraciones Públicas que recoge el artículo 11 de Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas:
    - **Respuesta correcta:** Conocer el estado de la tramitación.
-   - **Clave:** Pregunta oficial #10 (TAI LI 2024 modelo A). Clave: Ley 39/2015: obligados art. 14.2; sábados inhábiles (art. 30); registro 24×7 (art. 31); notificación rechazada a los 10 días naturales (art. 43.2).
+   - **Clave:** Art. 11.2 de la Ley 39/2015: solo se exige firma para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir de acciones y renunciar a derechos. Conocer el estado de la tramitación no la requiere.
 8. **[2024]** Señale la respuesta correcta respecto a las notificaciones según la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas:
    - **Respuesta correcta:** Cuando los interesados en un procedimiento sean desconocidos, se ignore el lugar de la notificación o bien, intentada ésta, no se hubiese podido practicar, la notificación se hará por medio de un anuncio publicado en el BOE.
-   - **Clave:** Pregunta oficial #16 (TAI LI 2024 modelo A). Clave: Ley 39/2015: obligados art. 14.2; sábados inhábiles (art. 30); registro 24×7 (art. 31); notificación rechazada a los 10 días naturales (art. 43.2).
+   - **Clave:** Art. 44 de la Ley 39/2015: cuando los interesados son desconocidos, se ignora el lugar o la notificación no se ha podido practicar, se notifica mediante anuncio en el BOE. Las notificaciones se cursan en diez días, preferentemente por medios electrónicos, y en el domicilio puede recibirlas cualquier persona mayor de catorce años.
 9. **[2023]** Según el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de Confidencialidad?
    - **Respuesta correcta:** Criptografía.
-   - **Clave:** Pregunta oficial #15 (TAI LI 2023 (OEP 2020-2022)). Clave: ENS (RD 311/2022): 5 dimensiones (C, I, T, A, D), 3 categorías (BÁSICA, MEDIA, ALTA), auditoría cada 2 años, incidentes al CCN-CERT.
+   - **Clave:** La criptografía protege principalmente la confidencialidad (también la integridad). La firma electrónica protege la integridad y la autenticidad, el registro de actividad la trazabilidad y el bloqueo de puesto el control de acceso.
 10. **[2023]** Señale la respuesta correcta sobre lo que establece la Norma Técnica de Interoperabilidad de Protocolos de Intermediación de Datos:
    - **Respuesta correcta:** Los intercambios de información se podrán implementar a través de servicios web.
-   - **Clave:** Pregunta oficial #16 (TAI LI 2023 (OEP 2020-2022)). Clave: ENI (RD 4/2010): dimensiones organizativa, semántica y técnica + Normas Técnicas de Interoperabilidad (NTI).
+   - **Clave:** La NTI de Protocolos de Intermediación de Datos permite implementar los intercambios mediante servicios web. Exige que emisores y requirentes mantengan la trazabilidad, y el protocolo de referencia es SCSP v3, no la 2.0.
 11. **[2023]** Señale qué afirmación es correcta con respecto a las soluciones de Ciberseguridad proporcionadas por el Centro Criptológico Nacional (CCN):
    - **Respuesta correcta:** ELENA, Simulador de Técnicas de Cibervigilancia.
-   - **Clave:** Pregunta oficial #17 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «ELENA, Simulador de Técnicas de Cibervigilancia.».
+   - **Clave:** ELENA es el simulador de técnicas de cibervigilancia del CCN. Las descripciones de las otras opciones no corresponden a esas herramientas; por ejemplo, CLARA comprueba el cumplimiento técnico del ENS en los equipos.
 12. **[2019]** Según el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de Trazabilidad?
    - **Respuesta correcta:** Sellos de tiempo.
-   - **Clave:** Pregunta oficial #19 (TAI LI 2019). Clave: ENS (RD 311/2022): 5 dimensiones (C, I, T, A, D), 3 categorías (BÁSICA, MEDIA, ALTA), auditoría cada 2 años, incidentes al CCN-CERT.
+   - **Clave:** Los sellos de tiempo garantizan cuándo ocurrió una acción, así que contribuyen a la trazabilidad. Las copias de seguridad protegen la disponibilidad, el cifrado la confidencialidad y la firma la autenticidad y la integridad.
 13. **[2019]** Conforme al artículo 30 de la Ley 39/2015, de Procedimiento Administrativo Común de las Administraciones Públicas, el cómputo de plazos señalados en días, siempre que por Ley o en el Derecho de la Unión Europea no se exprese otro cómputo, se entienden como:
    - **Respuesta correcta:** Días hábiles, contados a partir del día siguiente a aquel que tenga la notificación o publicación del acto de que se trate.
-   - **Clave:** Pregunta oficial #20 (TAI LI 2019). Clave: Ley 39/2015: obligados art. 14.2; sábados inhábiles (art. 30); registro 24×7 (art. 31); notificación rechazada a los 10 días naturales (art. 43.2).
+   - **Clave:** Según el art. 30.2 de la Ley 39/2015, los plazos en días son hábiles (se excluyen los sábados, domingos y festivos) y se cuentan desde el día siguiente al de la notificación o publicación.
 14. **[2019]** La guía de auditoría, que identifica los requisitos a cumplir en conformidad con el Esquema Nacional de Interoperabilidad (ENI), contiene un conjunto de controles apropiados para evaluar el cumplimiento de lo previsto en el ENI, agrupados en tres categorías:
    - **Respuesta correcta:** Marco organizativo, Marco operacional y Medidas técnicas.
-   - **Clave:** Pregunta oficial #21 (TAI LI 2019). Clave: ENI (RD 4/2010): dimensiones organizativa, semántica y técnica + Normas Técnicas de Interoperabilidad (NTI).
+   - **Clave:** La guía de auditoría del ENI agrupa los controles en marco organizativo, marco operacional y medidas técnicas.
 15. **[2019]** ¿Cuál de las siguientes NO es una Norma Técnica de Interoperabilidad?
    - **Respuesta correcta:** Protocolo de gestión de recursos de la Administración.
-   - **Clave:** Pregunta oficial #22 (TAI LI 2019). Clave: ENI (RD 4/2010): dimensiones organizativa, semántica y técnica + Normas Técnicas de Interoperabilidad (NTI).
+   - **Clave:** «Protocolo de gestión de recursos de la Administración» no es una NTI. Sí lo son, entre otras, las de Catálogo de estándares, Expediente electrónico y Modelo de datos para el intercambio de asientos registrales (SICRES).
 16. **[2018]** De acuerdo con lo establecido en la Ley 40/2015, de Régimen Jurídico del Sector Público, podemos definir el Esquema Nacional de Interoperabilidad como:
    - **Respuesta correcta:** El conjunto de criterios y recomendaciones en materia de seguridad, conservación y normalización de la información, de los formatos y de las aplicaciones que deberán ser tenidos en cuenta por las Administraciones Públicas para la toma de decisiones tecnológicas que garanticen la interoperabilidad.
    - **Clave:** Art. 156.1 Ley 40/2015: el ENI comprende los criterios y recomendaciones de seguridad, conservación y normalización de la información, formatos y aplicaciones para garantizar la interoperabilidad. La opción b) describe el ENS.
@@ -1322,40 +1750,46 @@ El ENS, previsto en el art. 156 de la Ley 40/2015, establece la política de seg
    - **Clave:** Según la plantilla oficial, «Política de Reutilización de Formatos utilizados por Gestores Documentales» no es una NTI. Sí lo son, entre otras, el Catálogo de estándares, la Política de firma y certificados y la Reutilización de recursos de información.
 19. **[2025]** Con base en el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de disponibilidad?
    - **Respuesta correcta:** Análisis de impacto.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Análisis de impacto.
+   - **Clave:** El análisis de impacto (op.cont.1, continuidad del servicio) afecta a la disponibilidad. El registro de actividad afecta a la trazabilidad y los requisitos de acceso y el bloqueo de puesto, al control de acceso.
 20. **[2025]** Con base en el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, indique qué se define como un incidente de seguridad en el que, debido a una violación de las medidas técnicas u organizativas de seguridad, una información o un servicio quedan expuestos, o potencialmente expuestos, a un acceso no autorizado.
    - **Respuesta correcta:** Compromiso de la seguridad.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Compromiso de la seguridad.
+   - **Clave:** Según el glosario del ENS (RD 311/2022), el «compromiso de la seguridad» es el incidente en que, por violación de medidas técnicas u organizativas, la información o un servicio quedan expuestos, o potencialmente expuestos, a un acceso no autorizado.
 21. **[2025]** En Linux, para ver en tiempo real el contenido de un fichero de registro a medida que crece, se puede usar el comando:
    - **Respuesta correcta:** tail -f
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) tail -f
+   - **Clave:** tail -f muestra las últimas líneas del fichero y sigue mostrando lo que se añade (útil para logs). tail -n N fija el número de líneas.
 22. **[2024]** El artículo 6 del Real Decreto 4/2010, de 8 de enero, por el que se regula el Esquema Nacional de Interoperabilidad en el ámbito de la Administración Electrónica hace referencia al carácter multidimensional de la interoperabilidad. ¿Cuáles son las dimensiones que recoge este artículo?
    - **Respuesta correcta:** Organizativa, semántica y técnica.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Organizativa, semántica y técnica.
+   - **Clave:** El art. 6 del ENI (RD 4/2010) recoge tres dimensiones de la interoperabilidad: organizativa, semántica y técnica. A menudo se añade la temporal, ligada a la conservación a largo plazo.
 23. **[2024]** Indique cuál NO es uno de los 17 Objetivos de Desarrollo Sostenible:
    - **Respuesta correcta:** Crecimiento de la producción y reducción del paro.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Crecimiento de la producción y reducción del paro.
+   - **Clave:** «Crecimiento de la producción y reducción del paro» no es un ODS; el ODS 8 es «Trabajo decente y crecimiento económico». Fin de la pobreza (1), Ciudades y comunidades sostenibles (11) y Acción por el clima (13) sí lo son.
 24. **[2024]** Señale la respuesta correcta respecto a las notificaciones según la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas:
    - **Respuesta correcta:** Cuando los interesados en un procedimiento sean desconocidos, se ignore el lugar de la notificación o bien, intentada ésta, no se hubiese podido practicar, la notificación se hará por medio de un anuncio publicado en el BOE.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Cuando los interesados en un procedimiento sean desconocidos, se ignore el lugar de la notificación o bien, intentada ésta, no se hubiese podido practicar, la notificación se hará por medio de un anuncio publicado en el BOE.
+   - **Clave:** Art. 44 de la Ley 39/2015: cuando los interesados son desconocidos, se ignora el lugar o la notificación no se ha podido practicar, se notifica mediante anuncio en el BOE. Las notificaciones se cursan en diez días, preferentemente por medios electrónicos, y en el domicilio puede recibirlas cualquier persona mayor de catorce años.
 25. **[2024]** ¿Qué es la taxonomía de Flynn?
    - **Respuesta correcta:** Una clasificación para las computadoras con arquitectura paralela atendiendo al flujo de datos e instrucciones en un sistema.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Una clasificación para las computadoras con arquitectura paralela atendiendo al flujo de datos e instrucciones en un sistema.
+   - **Clave:** La taxonomía de Flynn clasifica las arquitecturas según los flujos de instrucciones y datos: SISD, SIMD, MISD y MIMD.
 26. **[2022]** ¿Qué es una red POLAN?
    - **Respuesta correcta:** Es un tipo de red que utiliza fibra óptica pasiva para transportar señales de datos entre el equipamiento central y los dispositivos de usuario, eliminando la necesidad de equipos intermedios.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Es un tipo de red que utiliza fibra óptica pasiva para transportar señales de datos entre el equipamiento central y los dispositivos de usuario, eliminando la necesidad de equipos intermedios.
+   - **Clave:** POLAN (Passive Optical LAN) es una red de área local con fibra óptica pasiva (GPON): un OLT central llega a los ONT de los usuarios mediante divisores pasivos, sin switches intermedios.
 27. **[2019]** La guía de auditoría, que identifica los requisitos a cumplir en conformidad con el Esquema Nacional de Interoperabilidad (ENI), contiene un conjunto de controles apropiados para evaluar el cumplimiento de lo previsto en el ENI, agrupados en tres categorías:
    - **Respuesta correcta:** Marco organizativo, Marco operacional y Medidas técnicas.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Marco organizativo, Marco operacional y Medidas técnicas.
+   - **Clave:** La guía de auditoría del ENI agrupa los controles en marco organizativo, marco operacional y medidas técnicas.
 28. **[2019]** Según el artículo 11 de la Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, éstas NO requerirán a los interesados el uso obligatorio de firma para:
    - **Respuesta correcta:** Acceso a notificaciones.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Acceso a notificaciones.
+   - **Clave:** Según el art. 11.2 de la Ley 39/2015, la firma solo es obligatoria para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir de acciones y renunciar a derechos. Para acceder a las notificaciones basta con identificarse.
 29. **[2019]** Según el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de Trazabilidad?
    - **Respuesta correcta:** Sellos de tiempo.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Sellos de tiempo.
+   - **Clave:** Los sellos de tiempo garantizan cuándo ocurrió una acción, así que contribuyen a la trazabilidad. Las copias de seguridad protegen la disponibilidad, el cifrado la confidencialidad y la firma la autenticidad y la integridad.
 30. **[2018]** Según el artículo 11 de la ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, ¿para cuál de los siguientes supuestos NO se requiere a los interesados el uso obligatorio de firma?
    - **Respuesta correcta:** Consultar datos fiscales.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Consultar datos fiscales.
+   - **Clave:** Según el art. 11.2 de la Ley 39/2015, la firma solo es obligatoria para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir de acciones y renunciar a derechos. Para consultar datos basta con identificarse.
+31. **[2018]** ¿Qué nombre recibe el proyecto europeo que supuso el establecimiento de una plataforma europea de interoperabilidad de identidades electrónicas?
+   - **Respuesta correcta:** STORK.
+   - **Clave:** STORK fue el proyecto piloto europeo que creó una plataforma de interoperabilidad de identidades electrónicas entre Estados miembros, antecedente del nodo eIDAS. sTESTA es la red transeuropea entre administraciones, INSIDE el sistema de gestión de documentos y expedientes electrónicos de la AGE e INSPIRE, la directiva de información geográfica.
+32. **[2018]** La práctica de las notificaciones por medios electrónicos se realizará:
+   - **Respuesta correcta:** Mediante comparecencia en la sede electrónica de la Administración, a través de la dirección electrónica habilitada única o mediante ambos sistemas.
+   - **Clave:** Según el art. 43.1 de la Ley 39/2015, las notificaciones electrónicas se practican por comparecencia en la sede electrónica, por la dirección electrónica habilitada única o por ambos sistemas. El dispositivo o el correo que indica el interesado solo sirven para recibir avisos.
 
 ## Tema I.9: Sedes electrónicas, canales y puntos de acceso, identificación y autenticación, e infraestructuras y servicios comunes
 
@@ -1440,6 +1874,12 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 - Centro de Transferencia de Tecnología (CTT): repositorio de soluciones reutilizables de las Administraciones.
 - Comisión Sectorial de Administración Electrónica: órgano técnico de cooperación de la AGE, las CCAA y las entidades locales en materia de administración electrónica.
 
+### 8. Actualidad: identidad digital y servicios comunes en 2026
+- DNI digital (MiDNI, RD 255/2025): desde el 2-4-2026 su aceptación es obligatoria para entidades públicas y privadas en la acreditación presencial. Su uso para trámites en línea y firma se prevé en una segunda fase (ver I.6).
+- Cartera Europea de Identidad Digital (eIDAS 2): los Estados deben ofrecerla hacia finales de 2026. Las sedes y servicios públicos que exijan autenticación fuerte deberán aceptarla junto a Cl@ve, el DNIe y los certificados cualificados.
+- Factura electrónica: FACe sigue siendo el punto general de entrada para los proveedores de la AGE; el RD 238/2026 regula la factura B2B entre empresas (ver I.6).
+- Los servicios comunes (Cl@ve, @firma, Notific@, Carpeta Ciudadana, GEISER/ORVE, Inside, Archive, SIR, PID/SCSP…) los presta la Secretaría General de Administración Digital (SGAD) y se catalogan en el Portal de Administración Electrónica (PAe).
+
 ### Trampas típicas del tribunal INAP
 - Sede y portal se regulan en la Ley 40/2015 (arts. 38 y 39), no en la Ley 39/2015.
 - Las sedes de la AGE se crean por orden del titular del Departamento o resolución del titular del organismo, publicada en el BOE.
@@ -1450,6 +1890,7 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 - Red SARA interconecta las AAPP españolas y conecta con la red europea sTESTA.
 - DIR3 = directorio de unidades; SIA = inventario de procedimientos.
 - Principio de proactividad del RD 203/2021: servicios precumplimentados y anticiparse a las necesidades.
+- La aceptación de MiDNI es obligatoria desde el 2-4-2026 solo para la identificación presencial; no sustituye todavía a Cl@ve o al certificado en los trámites en línea.
 
 ### Flashcards de memorización rápida
 - **P:** ¿Dónde se accede a la Carpeta Ciudadana del sector público estatal? **R:** En la sede electrónica asociada del Punto de Acceso General de la AGE (administracion.gob.es).
@@ -1459,40 +1900,40 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 ### Preguntas oficiales reales INAP 2019-2025 (14 preguntas)
 1. **[2025]** ¿Cuál de los siguientes NO es uno de los servicios de la Plataforma de Intermediación de Datos?
    - **Respuesta correcta:** Consulta de datos de patrimonio.
-   - **Clave:** Pregunta oficial #21 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Consulta de datos de patrimonio.».
+   - **Clave:** La Plataforma de Intermediación de Datos ofrece, entre otros, la consulta de identidad, de prestaciones por desempleo y de títulos no universitarios. Según la plantilla oficial, la «consulta de datos de patrimonio» no es uno de sus servicios.
 2. **[2025]** Según el artículo 2 del Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos, el principio de personalización y proactividad se entiende como la capacidad de las Administraciones Públicas para:
    - **Respuesta correcta:** Proporcionar servicios precumplimentados y anticiparse a las posibles necesidades del usuario final, partiendo del conocimiento adquirido de este último.
-   - **Clave:** Pregunta oficial #22 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Proporcionar servicios precumplimentados y anticiparse a las posibles necesidades del usuario final, partiendo» (repasar Tema I.9 en el Manual).
+   - **Clave:** Art. 2 del RD 203/2021: el principio de personalización y proactividad es la capacidad de las Administraciones para ofrecer servicios precumplimentados y anticiparse a las necesidades del usuario a partir de lo que ya saben de él.
 3. **[2025]** De acuerdo con lo que establece el artículo 4 del Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos, entre los canales de asistencia para el acceso a los servicios electrónicos NO se encuentra:
    - **Respuesta correcta:** Cita previa.
-   - **Clave:** Pregunta oficial #15 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Cita previa.».
+   - **Clave:** Art. 4 del RD 203/2021: los canales de asistencia son el presencial (oficinas de asistencia en materia de registros), los portales de Internet y sedes electrónicas, las redes sociales, el teléfono, el correo electrónico y cualquier otro que se establezca. La cita previa no es un canal de asistencia.
 4. **[2025]** Señale la respuesta correcta sobre la Carpeta Ciudadana del sector público estatal:
    - **Respuesta correcta:** Es accesible a través de la sede electrónica del PAGe de la Administración General del Estado.
-   - **Clave:** Pregunta oficial #17 (TAI LI 2025 extraordinario). Clave: Ley 40/2015 (arts. 38–46) y RD 203/2021: sede electrónica, PAGe (administracion.gob.es), Cl@ve, sello/CSV y servicios comunes AGE (Red SARA, SIR, DIR3, FACe).
+   - **Clave:** La Carpeta Ciudadana del sector público estatal es accesible a través de la sede electrónica del Punto de Acceso General (PAGe). Permite consultar los expedientes y datos propios del interesado, con los límites que establece la ley.
 5. **[2025]** Según establece el Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos, indique qué afirmación es correcta sobre el funcionamiento del Registro de Funcionarios Habilitados:
    - **Respuesta correcta:** Deberá ser plenamente interoperable con los registros u otros sistemas equivalentes que se creen por las comunidades autónomas y las entidades locales a los efectos de comprobar la validez de las habilitaciones de los funcionarios habilitados.
-   - **Clave:** Pregunta oficial #18 (TAI LI 2025 extraordinario). Clave: RDL 5/2015 (TREBEP): art. 8 clases de personal; art. 55 igualdad, mérito y capacidad; art. 76 grupos (C1: Bachiller o Técnico).
+   - **Clave:** El RD 203/2021 exige que el registro de funcionarios habilitados de la AGE sea plenamente interoperable con los registros equivalentes de las comunidades autónomas y las entidades locales, para comprobar la validez de las habilitaciones.
 6. **[2025]** Señale cuál de los siguientes NO es un producto incluido dentro del Portfolio SCSPv3 (Sustitución de Certificados en Soporte Papel):
    - **Respuesta correcta:** SCSP – SOAP.
-   - **Clave:** Pregunta oficial #19 (TAI LI 2025 extraordinario). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** Según la plantilla oficial, el portfolio SCSPv3 incluye las librerías SCSPv3, el cliente ligero y SCSP-WS. «SCSP – SOAP» no es uno de sus productos.
 7. **[2024]** Tal y como se recoge en la Resolución de 14 de diciembre de 2015, de la Dirección de Tecnologías de la Información y las Comunicaciones, por la que se establecen las prescripciones técnicas necesarias para el desarrollo y aplicación del sistema Cl@ve, señale la respuesta correcta:
    - **Respuesta correcta:** Permitirá también el acceso a servicios de firma electrónica, en particular, a servicios de firma de documentos electrónicos mediante certificados electrónicos centralizados.
-   - **Clave:** Pregunta oficial #11 (TAI LI 2024 modelo A). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
+   - **Clave:** Cl@ve integra también el acceso a la firma electrónica con certificados centralizados en la nube (Cl@ve Firma). Ofrece dos modalidades de claves concertadas (Cl@ve PIN y Cl@ve permanente) y dos niveles de registro (básico y avanzado).
 8. **[2024]** De acuerdo con el Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos, ¿cuál de las siguientes opciones forma parte del contenido mínimo que debe contener una sede electrónica?
    - **Respuesta correcta:** Normativa reguladora del Registro al que se acceda a través de la sede electrónica.
-   - **Clave:** Pregunta oficial #17 (TAI LI 2024 modelo A). Clave: Ley 40/2015 (arts. 38–46) y RD 203/2021: sede electrónica, PAGe (administracion.gob.es), Cl@ve, sello/CSV y servicios comunes AGE (Red SARA, SIR, DIR3, FACe).
+   - **Clave:** Según la plantilla oficial, la normativa reguladora del registro al que se accede a través de la sede forma parte del contenido mínimo de una sede electrónica (RD 203/2021).
 9. **[2024]** Marque la respuesta correcta relacionada con el nodo eIDAS español:
    - **Respuesta correcta:** Utiliza un sistema de intercambio de mensajes conforme al estándar SAML 2.0.
-   - **Clave:** Pregunta oficial #18 (TAI LI 2024 modelo A). ⚠ Revisar vigencia: eIDAS (910/2014) fue modificado por el Reglamento (UE) 2024/1183 (eIDAS 2.0). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
+   - **Clave:** El nodo eIDAS español intercambia mensajes con el estándar SAML 2.0. Las Administraciones se integran con él a través de Cl@ve y permite reconocer identidades electrónicas notificadas de otros Estados de la UE, no de la OCDE.
 10. **[2023]** Señale la respuesta correcta referente a los servicios comunes en materia de administración electrónica:
    - **Respuesta correcta:** CIRCAB poderosa herramienta de trabajo en grupo para intercambio de información y trabajo colaborativo.
-   - **Clave:** Pregunta oficial #18 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «CIRCAB poderosa herramienta de trabajo en grupo para intercambio de información y trabajo colaborativo.» (repasar Tema I.4 en el Manual).
+   - **Clave:** CIRCABC es una herramienta colaborativa de la Comisión Europea, ofrecida también como servicio común, para que grupos de trabajo compartan documentos e información.
 11. **[2019]** Dentro de los servicios horizontales de Administración Electrónica, indique la afirmación correcta respecto a la funcionalidad principal del producto eVisor:
    - **Respuesta correcta:** Es una aplicación web de generación de copia auténtica en papel de documentos con firma electrónica y de justificantes de firma electrónica.
-   - **Clave:** Pregunta oficial #23 (TAI LI 2019). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
+   - **Clave:** eVisor genera copias auténticas en papel de documentos firmados electrónicamente y justificantes de firma, con un CSV para comprobarlos.
 12. **[2019]** ¿Qué solución común permite la gestión de la nómina de empleados públicos?
    - **Respuesta correcta:** NEDAES
-   - **Clave:** Pregunta oficial #24 (TAI LI 2019). Clave: RDL 5/2015 (TREBEP): art. 8 clases de personal; art. 55 igualdad, mérito y capacidad; art. 76 grupos (C1: Bachiller o Técnico).
+   - **Clave:** NEDAES es la aplicación estándar de la AGE para gestionar la nómina de los empleados públicos. SOROLLA2 es de gestión económico-presupuestaria y BADARAL es la base de datos de órganos de representación.
 13. **[2018]** Indique cuál es la solución que proporciona un inventario unificado y común de las unidades orgánicas y oficinas asociadas de las Administraciones públicas:
    - **Respuesta correcta:** DIR3
    - **Clave:** DIR3 es el Directorio Común de unidades orgánicas y oficinas de las Administraciones públicas.

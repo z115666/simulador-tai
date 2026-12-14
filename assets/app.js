@@ -100,10 +100,10 @@
   };
   // Cuadernos de NotebookLM (editables en Ajustes). Solo se aceptan direcciones https de notebooklm.google.com.
   const NLM_DEFAULT = [
-    { n: 'Temario completo (bloques I-IV)', u: 'https://notebooklm.google.com/notebook/e4db027d-7b3c-4f5e-be12-3445f3c884ee' },
-    { n: 'Supuestos prácticos INAP', u: 'https://notebooklm.google.com/notebook/50214aa6-5e95-4936-b822-d76b7640c15d' }
+    { n: 'Temario completo (bloques I-IV)', u: 'https://notebook.google.com/notebook/e4db027d-7b3c-4f5e-be12-3445f3c884ee' },
+    { n: 'Supuestos prácticos INAP', u: 'https://notebook.google.com/notebook/50214aa6-5e95-4936-b822-d76b7640c15d' }
   ];
-  const nlmOk = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && x.hostname === 'notebooklm.google.com'; } catch (e) { return false; } };
+  const nlmOk = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && (x.hostname === 'notebooklm.google.com' || x.hostname === 'notebook.google.com'); } catch (e) { return false; } };
   const nlmList = () => (Array.isArray(S.cfg.nlm) ? S.cfg.nlm.filter((x) => x && nlmOk(x.u)) : NLM_DEFAULT);
   const KEYS = { stats: 'stats', fallos: 'fallos', srs: 'srs', hist: 'hist', streak: 'streak', check: 'temario_check', notas: 'notas', fc: 'fc', fcCustom: 'fc_custom', act: 'act', extra: 'extra', cfg: 'cfg' };
   const save = (...ks) => ks.forEach((k) => LS.set(KEYS[k], S[k]));

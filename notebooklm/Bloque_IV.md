@@ -3,7 +3,7 @@ Fuente preparada para estudio y NotebookLM (temario oficial Anexo V BOE-A-2026-2
 
 ## Tema IV.1: Administración del sistema operativo y del software de base; actualización, mantenimiento y reparación
 
-Funciones del administrador de sistemas y software de base; administración de Linux (usuarios, permisos, procesos, servicios, paquetes, discos y LVM, red, registros, tareas y seguridad) y de Windows (herramientas, usuarios y grupos, Active Directory, directivas de grupo, PowerShell, servicios, IIS y registro de eventos); gestión de actualizaciones y parches; mantenimiento y reparación de sistemas.
+Funciones del administrador de sistemas y software de base; administración de Linux (usuarios, permisos, procesos, servicios, paquetes, discos y LVM, red, registros, tareas y seguridad) y de Windows (herramientas, usuarios y grupos, Active Directory, directivas de grupo, PowerShell, servicios, IIS y registro de eventos); gestión de actualizaciones y parches; mantenimiento y reparación de sistemas. Incluye permisos de Linux en detalle, scripts en Bash y PowerShell, versiones vigentes en diciembre de 2026 y el enfoque del supuesto práctico.
 
 ### Ideas clave para el examen
 - Linux: systemctl enable/start/status; journalctl -u servicio -n 50; ss -tulpn; ip route; chmod 755; /etc/passwd, /etc/shadow y /etc/fstab.
@@ -90,6 +90,45 @@ Funciones del administrador de sistemas y software de base; administración de L
 - Despliegue y reinstalación rápida de puestos: imágenes y despliegue automatizado (WDS/MDT, Windows Autopilot, Clonezilla, PXE), perfiles móviles y redirección de carpetas para no perder datos.
 - Gestión de incidencias y problemas (ITIL): registro, clasificación, priorización (impacto y urgencia), diagnóstico, resolución y cierre; la gestión de problemas busca la causa raíz de incidencias repetidas. Base de datos de errores conocidos.
 
+### 9. Permisos de Linux en detalle
+| Octal | Símbolos | Significado |
+| --- | --- | --- |
+| 7 | rwx | lectura (4) + escritura (2) + ejecución (1) |
+| 6 | rw- | lectura y escritura |
+| 5 | r-x | lectura y ejecución (en un directorio: listar y entrar) |
+| 4 | r-- | solo lectura |
+| 0 | --- | sin permisos |
+
+- Orden de los tríos: propietario (u), grupo (g) y otros (o). chmod 750 = rwxr-x---; chmod 644 = rw-r--r-- (habitual en ficheros); chmod 755 = rwxr-xr-x (habitual en directorios y scripts).
+- En ls -l, el primer carácter indica el tipo: - fichero, d directorio, l enlace simbólico, b dispositivo de bloques, c de caracteres.
+- umask resta permisos a los de partida (666 en ficheros y 777 en directorios): con umask 022 los ficheros nacen 644 y los directorios 755.
+- Permisos especiales: SUID (4xxx, el programa se ejecuta con los permisos del propietario, como /usr/bin/passwd: aparece una «s» en la x del propietario), SGID (2xxx, en directorios los ficheros heredan el grupo) y sticky bit (1xxx, en /tmp solo el propietario puede borrar sus ficheros: aparece una «t»).
+- Enlaces: duro (ln, mismo inodo, no cruza sistemas de ficheros ni apunta a directorios) y simbólico (ln -s, acceso directo que se rompe si se borra el original).
+
+### 10. Scripts y automatización
+- Bash: primera línea #!/bin/bash (shebang); variables NOMBRE=valor (sin espacios) y $NOMBRE; argumentos $1, $2, $# (número) y $@ (todos); $? código de salida del último comando (0 = éxito); estructuras if [ -f fichero ]; then … fi, for i in …; do … done, while y case.
+- Redirecciones: > (sobrescribe), >> (añade), 2> (errores), 2>&1 (errores a la salida estándar), < (entrada) y | (tubería). Ejemplo: grep -i error /var/log/messages | wc -l cuenta las líneas con «error».
+- Herramientas de texto: grep (buscar), sed (editar flujos: sed 's/viejo/nuevo/g'), awk (procesar columnas: awk -F: '{print $1}' /etc/passwd lista los usuarios), cut, sort, uniq, wc, head y tail.
+- PowerShell: trabaja con objetos, no con texto; tubería de objetos (Get-Process | Sort-Object CPU -Descending | Select-Object -First 5); variables $nombre; directiva de ejecución (Set-ExecutionPolicy RemoteSigned); scripts .ps1; PowerShell 7 es multiplataforma.
+- Automatización a escala: Ansible (sin agente, por SSH, playbooks en YAML), Puppet y Chef (con agente), PowerShell DSC, Terraform (infraestructura como código) y orquestación de tareas con cron o el Programador de tareas.
+
+### 11. Versiones y ciclo de vida (diciembre de 2026)
+| Sistema | Situación |
+| --- | --- |
+| Windows 11 | Versiones anuales de características (24H2, 25H2); requiere TPM 2.0 y arranque seguro UEFI |
+| Windows 10 | Sin soporte desde el 14-10-2025; solo actualizaciones de seguridad extendidas (ESU) de pago o en programas concretos |
+| Windows Server 2025 | Versión de servicio a largo plazo (LTSC) vigente, publicada en noviembre de 2024; Windows Server 2016 sale de soporte extendido en enero de 2027 |
+| Red Hat Enterprise Linux | RHEL 10 (2025) y RHEL 9; ciclo de 10 años por versión principal. Derivados compatibles: Rocky Linux, AlmaLinux y Oracle Linux |
+| Ubuntu | 26.04 LTS «Resolute Raccoon» (23-4-2026), con 5 años de soporte estándar (hasta 2031) ampliables con Ubuntu Pro (ESM) |
+| Debian | Debian 13 «trixie» (2025) como versión estable |
+
+- Un sistema sin soporte deja de recibir parches de seguridad: el ENS obliga a mantener los sistemas actualizados o, si no es posible, a aplicar medidas compensatorias y planificar su sustitución.
+
+### 12. Cómo lo pregunta el tribunal
+- Primera parte (75 preguntas oficiales entre 2018 y 2025): órdenes de Linux (chmod, mkdir -p, kill, hostname -f, apt update, tar, fsck), de Windows (sfc, DISM, chkdsk, ipconfig, net localgroup, robocopy), Active Directory (FSMO, GPO, PSO) y tipos de mantenimiento.
+- Supuesto del Bloque IV: casi siempre hay preguntas de diagnóstico: «el servicio no arranca» (systemctl status y journalctl), «no hay conexión» (ip route, ss, firewall-cmd), «disco lleno» (df -h, du -sh, lvextend -r), «replicación de AD» (repadmin, dcdiag), «copia de seguridad» (tar o robocopy) y versión del sistema (cat /etc/os-release, uname -r).
+- Técnica: lee bien las opciones de cada orden (un solo guion, mayúsculas, el orden de origen y destino) porque las respuestas incorrectas suelen diferir en un detalle.
+
 ### Trampas típicas del tribunal INAP
 - systemctl enable configura el arranque automático; no arranca el servicio ahora (para eso, start o enable --now).
 - kill -15 pide la terminación ordenada; kill -9 la fuerza.
@@ -101,35 +140,58 @@ Funciones del administrador de sistemas y software de base; administración de L
 - Los roles FSMO de esquema y de nomenclatura de dominios son únicos por BOSQUE.
 - ipconfig /flushdns vacía la caché de resolución DNS; arp -d la caché de direcciones físicas.
 - net localgroup Administradores lista los miembros del grupo local de administradores.
+- apt update solo actualiza la lista de paquetes; apt upgrade instala las nuevas versiones.
+- fsck se ejecuta sobre un sistema de ficheros DESMONTADO.
+- chmod 644: el propietario lee y escribe; grupo y otros solo leen.
+- El sticky bit (t) en /tmp impide borrar ficheros ajenos; SUID (s) ejecuta con los permisos del propietario.
+- $? devuelve el código de salida del último comando; 0 significa éxito.
+- Windows 10 está fuera de soporte desde el 14-10-2025.
+
+### Flashcards de memorización rápida
+- **P:** Arrancar un servicio ahora y dejarlo activo en cada arranque **R:** systemctl enable --now servicio.
+- **P:** Ver las últimas 50 líneas del registro de un servicio **R:** journalctl -u servicio -n 50.
+- **P:** Puertos en escucha y proceso asociado en Linux **R:** ss -tulpn (o netstat -tulpn).
+- **P:** chmod 750 **R:** rwxr-x---: el propietario todo, el grupo lee y ejecuta, otros nada.
+- **P:** Ampliar un volumen lógico y su sistema de ficheros **R:** lvextend -r -L +50G /dev/vg/lv.
+- **P:** Crear una copia comprimida con tar **R:** tar -czvf copia.tar.gz directorio/ (extraer con -xzvf).
+- **P:** Reparar archivos de sistema en Windows **R:** sfc /scannow; si falla, DISM /Online /Cleanup-Image /RestoreHealth.
+- **P:** Errores del disco en Windows **R:** chkdsk C: /f /r.
+- **P:** Orden de aplicación de las GPO **R:** LSDOU: Local, Sitio, Dominio y UO; prevalece la última.
+- **P:** Roles FSMO por bosque y por dominio **R:** Bosque: esquema y nomenclatura de dominios. Dominio: emulador de PDC, RID e infraestructura.
+- **P:** Directiva de contraseñas distinta para un grupo **R:** Objeto de configuración de contraseña (PSO, fine-grained).
+- **P:** Diagnóstico de la replicación de AD **R:** repadmin /replsummary, repadmin /showrepl y dcdiag.
+- **P:** Copiar un árbol de directorios con robocopy **R:** robocopy origen destino /E (incluye subdirectorios vacíos).
+- **P:** Tipos de mantenimiento **R:** Correctivo, preventivo, predictivo y adaptativo/perfectivo (evolutivo).
+- **P:** Versión de la distribución y del núcleo **R:** cat /etc/os-release (o /etc/redhat-release) y uname -r.
 
 ### Preguntas oficiales reales INAP 2019-2025 (18 preguntas)
 1. **[2025]** En Linux, para ver en tiempo real el contenido de un fichero de registro a medida que crece, se puede usar el comando:
    - **Respuesta correcta:** tail -f
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) tail -f
+   - **Clave:** tail -f muestra las últimas líneas del fichero y sigue mostrando lo que se añade (útil para logs). tail -n N fija el número de líneas.
 2. **[2025]** Una tarea en el Crontab de Linux con la especificación de tiempo 0 5 8 11 * se ejecutará:
    - **Respuesta correcta:** A las 05:00 del día 8 de noviembre.
-   - **Clave:** Pregunta oficial #61 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «A las 05:00 del día 8 de noviembre.» (repasar Tema IV.1 en el Manual).
+   - **Clave:** Los campos de cron son minuto, hora, día del mes, mes y día de la semana: «0 5 8 11 *» se ejecuta a las 05:00 del 8 de noviembre.
 3. **[2025]** Al administrar la seguridad de usuarios en Windows Server, ¿qué objeto de Directorio Activo (AD) permite aplicar políticas de contraseña diferentes a usuarios o grupos específicos dentro de un mismo dominio?
    - **Respuesta correcta:** Password Settings Object (PSO).
-   - **Clave:** Pregunta oficial #66 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Password Settings Object (PSO).».
+   - **Clave:** Los Password Settings Objects (directivas de contraseña específicas o «fine-grained») permiten aplicar políticas de contraseña y bloqueo distintas a usuarios o grupos globales dentro del mismo dominio.
 4. **[2024]** El comando sfc /scannow:
    - **Respuesta correcta:** Examina todos los archivos de sistema protegidos y reemplaza los archivos dañados con una copia en caché.
-   - **Clave:** Pregunta oficial #56 (TAI LI 2024 modelo A). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.
+   - **Clave:** sfc /scannow (System File Checker) examina los archivos protegidos del sistema y sustituye los dañados por una copia en caché.
 5. **[2019]** En una distribución Linux, ¿qué directorio contiene, entre otros, los ficheros de configuración tanto a nivel de componentes del sistema operativo en sí, como de los programas y aplicaciones instaladas a posteriori?
    - **Respuesta correcta:** /etc
-   - **Clave:** Pregunta oficial #31 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «/etc».
+   - **Clave:** /etc contiene los ficheros de configuración del sistema y de las aplicaciones. /root es el directorio personal del superusuario, /bin contiene binarios básicos y /dev, los dispositivos.
 6. **[2019]** En los sistemas Linux, si se ejecuta el comando chmod 640 para modificar los permisos de un archivo, ¿qué permisos estoy asignando?
    - **Respuesta correcta:** Acceso de lectura y escritura al propietario, acceso de lectura al grupo, y ningún acceso al resto de usuarios.
-   - **Clave:** Pregunta oficial #32 (TAI LI 2019). Clave: SO: Round Robin usa quantum; deadlock exige 4 condiciones de Coffman; Linux permisos r=4, w=2, x=1; Android usa kernel Linux.
+   - **Clave:** En chmod 640, el 6 (rw-) es para el propietario, el 4 (r--) para el grupo y el 0 (---) para los demás.
 7. **[2019]** En Linux, ¿cuál de las siguientes opciones utilizaría para conocer qué puertos tiene abiertos un servidor?
    - **Respuesta correcta:** nmap
-   - **Clave:** Pregunta oficial #58 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «nmap».
+   - **Clave:** nmap es un escáner de red que detecta los puertos abiertos y los servicios de un equipo. En local también pueden usarse ss -tuln o netstat.
 8. **[2019]** En sistemas Debian, ¿cuál de los siguientes comandos permitiría descargar la información de los paquetes desde todas las fuentes configuradas?
    - **Respuesta correcta:** apt update
-   - **Clave:** Pregunta oficial #59 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «apt update».
+   - **Clave:** apt update descarga la lista de paquetes de todas las fuentes configuradas. apt upgrade instala las actualizaciones y full-upgrade puede además añadir o quitar paquetes.
 9. **[2019]** ¿Qué comando se debe ejecutar para mostrar un listado de los servicios en ejecución en un ordenador con sistema operativo Windows 10?
    - **Respuesta correcta:** Net start
-   - **Clave:** Pregunta oficial #64 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Net start».
+   - **Clave:** net start, sin argumentos, lista los servicios de Windows que se están ejecutando. En PowerShell también existe Get-Service.
 10. **[2018]** En Linux, ¿cuál de los siguientes comandos se debe utilizar para listar los ficheros contenidos en el archivo "fichero.tar"?
    - **Respuesta correcta:** tar tvf fichero.tar
    - **Clave:** tar -t lista el contenido; -x extrae y -c crea. v es modo detallado y f indica el fichero.
@@ -144,19 +206,19 @@ Funciones del administrador de sistemas y software de base; administración de L
    - **Clave:** net user pepe * pide la nueva contraseña de forma interactiva sin mostrarla.
 14. **[2019]** En los sistemas Linux, el comando pwd permite:
    - **Respuesta correcta:** Mostrar el nombre del directorio de trabajo actual.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Mostrar el nombre del directorio de trabajo actual.
+   - **Clave:** pwd (print working directory) muestra la ruta del directorio actual. passwd cambia la contraseña, ps muestra los procesos y cd cambia de directorio.
 15. **[2018]** En el lenguaje de script Powershell, indique qué comando (cmdlet) utilizaría si quisiera crear un alias de otro cmdlet:
    - **Respuesta correcta:** set-alias
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) set-alias
+   - **Clave:** Set-Alias crea o cambia un alias de un cmdlet; por ejemplo, Set-Alias np notepad. New-Alias también crea alias, pero falla si el alias ya existe.
 16. **[2018]** Indique cuál de las siguientes herramientas se utilizaría en caso de querer garantizar la confidencialidad de la información:
    - **Respuesta correcta:** Cifrado.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Cifrado.
+   - **Clave:** El cifrado garantiza la confidencialidad. La firma electrónica aporta autenticidad e integridad, el CSV permite verificar documentos y el hash, la integridad.
 17. **[2018]** En sistemas Linux, ¿qué comando muestra en pantalla por cada archivo el nombre de archivo, propietario y grupo, entre otra información?
    - **Respuesta correcta:** getfacl
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) getfacl
+   - **Clave:** getfacl muestra, para cada fichero, su nombre, propietario y grupo (como comentarios) y sus listas de control de acceso (ACL). file identifica el tipo de fichero y modprobe carga módulos del kernel.
 18. **[2018]** Indique cuál de los siguientes términos se corresponde con un servicio que permite a los administradores de tecnologías de la información implementar las actualizaciones de productos de Microsoft más recientes:
    - **Respuesta correcta:** WSUS
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) WSUS
+   - **Clave:** WSUS (Windows Server Update Services) permite a los administradores gestionar y distribuir las actualizaciones de Microsoft dentro de la red. apt-get y yum son gestores de paquetes de Linux.
 
 ## Tema IV.2: Administración de bases de datos; sistemas de almacenamiento y su virtualización; copias de seguridad y recuperación; virtualización de sistemas y puestos
 
@@ -254,49 +316,49 @@ Funciones del administrador de bases de datos (DBA): instalación, arquitectura 
 ### Preguntas oficiales reales INAP 2019-2025 (29 preguntas)
 1. **[2025]** En el ámbito de la virtualización de sistemas, un hipervisor de tipo 1 se caracteriza por:
    - **Respuesta correcta:** Ejecutarse directamente sobre el hardware físico sin necesidad de un sistema operativo anfitrión.
-   - **Clave:** Pregunta oficial #62 (TAI LI 2025 modelo A). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
+   - **Clave:** El hipervisor de tipo 1 (bare metal) se ejecuta directamente sobre el hardware (ESXi, Hyper-V, KVM). El de tipo 2 se ejecuta sobre un sistema operativo anfitrión (VirtualBox, VMware Workstation).
 2. **[2025]** En sistemas de almacenamiento virtualizado, ¿cuál de las siguientes es una diferencia entre un snapshot y una copia de seguridad?
    - **Respuesta correcta:** Un snapshot es una captura del estado completo de un sistema o conjunto de datos en un momento específico, mientras que un backup consiste en crear una réplica exacta de los datos originales con el propósito de restaurarlos en caso de pérdida, daño o error.
-   - **Clave:** Pregunta oficial #63 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Un snapshot es una captura del estado completo de un sistema o conjunto de datos en un momento específico, mie» (repasar Tema IV.2 en el Manual).
+   - **Clave:** Una instantánea captura el estado del sistema en un momento dado y depende del almacenamiento original, así que no sustituye a la copia de seguridad, que es una réplica independiente para restaurar los datos.
 3. **[2025]** En virtualización de sistemas, ¿qué caracteriza a un hipervisor de tipo 1?
    - **Respuesta correcta:** Se ejecuta directamente sobre el hardware físico y permite ejecutar sistemas operativos invitados.
-   - **Clave:** Pregunta oficial #59 (TAI LI 2025 extraordinario). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
+   - **Clave:** El hipervisor de tipo 1 (bare metal) se ejecuta directamente sobre el hardware y aloja los sistemas operativos invitados.
 4. **[2025]** ¿En qué arquitectura de almacenamiento se permite que varios usuarios y dispositivos en la red de área local accedan a los datos desde un área de almacenamiento centralizada en la red?
    - **Respuesta correcta:** Arquitectura NAS.
-   - **Clave:** Pregunta oficial #60 (TAI LI 2025 extraordinario). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
+   - **Clave:** Un NAS ofrece almacenamiento centralizado en red a nivel de fichero (NFS, SMB) para usuarios y equipos de la LAN. La SAN da acceso a nivel de bloque por una red dedicada y el DAS va conectado directamente al servidor.
 5. **[2025]** ¿Cuál de las siguientes opciones es un ejemplo de hipervisor de tipo 1?
    - **Respuesta correcta:** VMware ESXi.
-   - **Clave:** Pregunta oficial #61 (TAI LI 2025 extraordinario). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
+   - **Clave:** VMware ESXi es un hipervisor de tipo 1. VirtualBox, VMware Workstation y Parallels Desktop son de tipo 2.
 6. **[2025]** Señale la respuesta correcta en el ámbito de la infraestructura de escritorio virtual (VDI):
    - **Respuesta correcta:** VDI es el alojamiento de entornos de escritorio en un servidor central.
-   - **Clave:** Pregunta oficial #62 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «VDI es el alojamiento de entornos de escritorio en un servidor central.».
+   - **Clave:** VDI aloja los escritorios de los usuarios como máquinas virtuales en servidores centrales. En VDI persistente el usuario vuelve siempre a su escritorio con sus cambios; en el no persistente recibe uno limpio en cada sesión. Además requiere conexión continua.
 7. **[2025]** En Oracle 11g, ¿cuál es el comando de RMAN para listar los scripts globales y locales disponibles para ejecutar?
    - **Respuesta correcta:** RMAN> list script names;
-   - **Clave:** Pregunta oficial #63 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «RMAN> list script names;».
+   - **Clave:** En RMAN, LIST SCRIPT NAMES muestra los scripts almacenados, tanto globales como locales; LIST GLOBAL SCRIPT NAMES muestra solo los globales.
 8. **[2024]** La regla 3-2-1 de las copias de seguridad consiste en:
    - **Respuesta correcta:** Conservar 3 copias de los datos, en 2 medios diferentes con 1 copia almacenada en un lugar externo a la organización.
-   - **Clave:** Pregunta oficial #60 (TAI LI 2024 modelo A). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
+   - **Clave:** Regla 3-2-1: tres copias de los datos, en dos medios distintos y una de ellas fuera de la organización.
 9. **[2024]** Señale la respuesta correcta referente a los sistemas de almacenamiento SAN y NAS:
    - **Respuesta correcta:** NAS es un dispositivo de almacenamiento compartido basado en archivos.
-   - **Clave:** Pregunta oficial #61 (TAI LI 2024 modelo A). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
+   - **Clave:** Un NAS (Network Attached Storage) ofrece almacenamiento compartido a nivel de fichero. SAN significa Storage Area Network: es a nivel de bloque, más cara y más compleja de configurar.
 10. **[2024]** Señale la respuesta correcta:
    - **Respuesta correcta:** Los backups pueden almacenarse en localizaciones y medios distintos.
-   - **Clave:** Pregunta oficial #62 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Los backups pueden almacenarse en localizaciones y medios distintos.».
+   - **Clave:** Las copias de seguridad son réplicas independientes que pueden guardarse en otras ubicaciones y soportes. Una instantánea (snapshot) es la representación del estado en un momento concreto y depende del almacenamiento original.
 11. **[2023]** En relación con los sistemas RAID señale la respuesta INCORRECTA:
    - **Respuesta correcta:** Un RAID 4 distribuye la información a nivel de bloques con dos discos de paridad dedicados.
-   - **Clave:** Pregunta oficial #26 (TAI LI 2023 (OEP 2020-2022)). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
+   - **Clave:** La afirmación incorrecta es la d): RAID 4 reparte los datos en bloques con un único disco de paridad dedicado. Dos paridades son propias de RAID 6, que además las distribuye entre los discos.
 12. **[2023]** Respecto a la virtualización de máquinas, indique la opción FALSA:
    - **Respuesta correcta:** Requiere aumentar la inversión en hardware específico para la virtualización.
-   - **Clave:** Pregunta oficial #63 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Requiere aumentar la inversión en hardware específico para la virtualización.» (repasar Tema I.7 en el Manual).
+   - **Clave:** La afirmación falsa es la b): la virtualización suele reducir la inversión en hardware, porque consolida varias máquinas en un servidor físico, y no exige hardware específico.
 13. **[2023]** Una copia de seguridad (backup) diferencial:
    - **Respuesta correcta:** Partiendo de una copia de backup completa, realiza una copia de todos los datos modificados desde que se hizo ese backup completo.
-   - **Clave:** Pregunta oficial #64 (TAI LI 2023 (OEP 2020-2022)). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
+   - **Clave:** La copia diferencial guarda todo lo modificado desde la última copia completa. La incremental (opción c) guarda lo modificado desde la última copia de cualquier tipo y la a) describe un espejo.
 14. **[2019]** En el contexto de la administración del almacenamiento, ¿qué es el "Thin Provisioning"?
    - **Respuesta correcta:** Es método de virtualización de almacenamiento que permite que el espacio se asigne de forma justa y puntual.
-   - **Clave:** Pregunta oficial #60 (TAI LI 2019). Clave: respuesta oficial verificada «Es método de virtualización de almacenamiento que permite que el espacio se asigne de forma justa y puntual.» (repasar Tema IV.2 en el Manual).
+   - **Clave:** El thin provisioning asigna el espacio físico «justo a tiempo», a medida que se escribe, aunque el volumen se presente con su tamaño lógico completo.
 15. **[2019]** En relación a los sistemas RAID, indique qué configuración permite acceso independiente con paridad distribuida:
    - **Respuesta correcta:** RAID 5
-   - **Clave:** Pregunta oficial #61 (TAI LI 2019). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
+   - **Clave:** RAID 5 usa acceso independiente con la paridad distribuida entre todos los discos. RAID 4 también usa acceso independiente, pero con un disco de paridad dedicado; RAID 3 usa acceso paralelo con paridad dedicada.
 16. **[2018]** En relación al gestor de base de datos ORACLE, señale la correcta:
    - **Respuesta correcta:** Un tablespace es una unidad lógica de almacenamiento.
    - **Clave:** En Oracle un tablespace es una unidad lógica de almacenamiento formada por uno o varios datafiles; cada datafile pertenece a un único tablespace. La unidad mínima es el bloque.
@@ -317,28 +379,28 @@ Funciones del administrador de bases de datos (DBA): instalación, arquitectura 
    - **Clave:** En VDI no persistente el escritorio se descarta al cerrar la sesión; conservar la configuración es propio del modo persistente.
 22. **[2022]** Señale la opción FALSA respecto a la virtualización del escritorio:
    - **Respuesta correcta:** Ofrece a los usuarios acceso remoto a escritorios completos, por lo que requiere acceder desde de un hardware potente para poder ejecutarlo.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Ofrece a los usuarios acceso remoto a escritorios completos, por lo que requiere acceder desde de un hardware potente para poder ejecutarlo.
+   - **Clave:** La afirmación falsa es la d): con VDI el escritorio se ejecuta en el servidor, así que se puede acceder desde equipos poco potentes (clientes ligeros, tabletas, móviles).
 23. **[2022]** Una copia de seguridad (backup) diferencial:
    - **Respuesta correcta:** Partiendo de una copia de backup completa, realiza una copia de todos los datos modificados desde que se hizo ese backup completo.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Partiendo de una copia de backup completa, realiza una copia de todos los datos modificados desde que se hizo ese backup completo.
+   - **Clave:** La copia diferencial guarda todo lo modificado desde la última copia completa. La incremental (opción c) guarda lo modificado desde la última copia de cualquier tipo y la a) describe un espejo.
 24. **[2019]** En Linux, ¿cuál de las siguientes opciones utilizaría para conocer qué puertos tiene abiertos un servidor?
    - **Respuesta correcta:** nmap
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) nmap
+   - **Clave:** nmap es un escáner de red que detecta los puertos abiertos y los servicios de un equipo. En local también pueden usarse ss -tuln o netstat.
 25. **[2019]** ¿Cuál de los siguientes NO es un tipo de backup?
    - **Respuesta correcta:** Compartimental
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Compartimental
+   - **Clave:** Los tipos de copia de seguridad son completa, incremental y diferencial (también existen la sintética y la espejo). «Compartimental» no es un tipo de copia.
 26. **[2019]** En relación a los sistemas RAID, indique qué configuración permite acceso independiente con paridad distribuida:
    - **Respuesta correcta:** RAID 5
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) RAID 5
+   - **Clave:** RAID 5 usa acceso independiente con la paridad distribuida entre todos los discos. RAID 4 también usa acceso independiente, pero con un disco de paridad dedicado; RAID 3 usa acceso paralelo con paridad dedicada.
 27. **[2018]** Conforme a la Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, las personas físicas que no estén obligadas a relacionarse a través de medios electrónicos con las Administraciones Públicas:
    - **Respuesta correcta:** Podrán elegir en todo momento si se comunican con las Administraciones Públicas para el ejercicio de sus derechos y obligaciones a través de medios electrónicos o no, y modificar el medio elegido en cualquier momento del procedimiento.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Podrán elegir en todo momento si se comunican con las Administraciones Públicas para el ejercicio de sus derechos y obligaciones a través de medios electrónicos o no, y modificar el medio elegido en cualquier momento del procedimiento.
+   - **Clave:** Art. 14.1 Ley 39/2015: las personas físicas no obligadas pueden elegir en todo momento si se comunican por medios electrónicos o no, y cambiar el medio en cualquier momento.
 28. **[2018]** En el contexto de la virtualización de sistemas, indique cuál de los siguientes hipervisores se comportaría como un programa más ejecutándose sobre el sistema operativo instalado sobre la máquina real:
    - **Respuesta correcta:** Hipervisor tipo 2.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Hipervisor tipo 2.
+   - **Clave:** El hipervisor de tipo 2 (hosted) se ejecuta como una aplicación sobre un sistema operativo anfitrión, como VirtualBox o VMware Workstation. El de tipo 1 (nativo o bare-metal) se instala directamente sobre el hardware.
 29. **[2018]** Seleccione, de entre los siguientes niveles de array de discos RAID, aquel que emplee códigos Hamming para la corrección de errores en disco:
    - **Respuesta correcta:** RAID 2
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) RAID 2
+   - **Clave:** RAID 2 reparte los datos a nivel de bit y usa códigos Hamming para corregir errores. Hoy no se usa.
 
 ## Tema IV.3: Administración de servidores de correo electrónico y sus protocolos; contenedores y microservicios; cloud computing
 
@@ -460,37 +522,37 @@ El NIST (SP 800-145) define la computación en la nube como un modelo que permit
 ### Preguntas oficiales reales INAP 2019-2025 (26 preguntas)
 1. **[2025]** ¿Qué comando de Docker permite crear e iniciar un nuevo contenedor, descargando la imagen si es necesario, y ejecutar en el contenedor un comando especificado?
    - **Respuesta correcta:** docker run
-   - **Clave:** Pregunta oficial #64 (TAI LI 2025 modelo A). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+   - **Clave:** docker run crea e inicia un contenedor a partir de una imagen (descargándola si no está) y ejecuta el comando indicado. docker start arranca un contenedor ya existente y docker exec ejecuta un comando en uno en marcha.
 2. **[2025]** De los componentes de Kubernetes que forman el plano de control y que toman decisiones globales sobre el clúster, ¿cuál es responsable de decidir en qué nodo debe ejecutarse un Pod basándose en los recursos disponibles?
    - **Respuesta correcta:** kube-scheduler
-   - **Clave:** Pregunta oficial #65 (TAI LI 2025 modelo A). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+   - **Clave:** kube-scheduler asigna a cada Pod un nodo según los recursos y restricciones. kube-apiserver expone la API, etcd guarda el estado del clúster y kube-controller-manager ejecuta los controladores.
 3. **[2025]** ¿Qué es Kubernetes?
    - **Respuesta correcta:** Una plataforma de orquestación de contenedores de código abierto.
-   - **Clave:** Pregunta oficial #64 (TAI LI 2025 extraordinario). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+   - **Clave:** Kubernetes es una plataforma de código abierto para orquestar contenedores: despliegue, escalado, balanceo y autorreparación. La virtualización a nivel de sistema operativo la hacen los motores de contenedores, como containerd.
 4. **[2024]** ¿Cuál es una ventaja del uso del protocolo IMAP en lugar de POP3?
    - **Respuesta correcta:** Permite visualizar los correos directamente en el servidor sin descargarlos.
-   - **Clave:** Pregunta oficial #63 (TAI LI 2024 modelo A). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+   - **Clave:** IMAP mantiene el correo en el servidor y permite consultarlo y organizarlo desde varios dispositivos sin descargarlo. POP3 suele descargar los mensajes y borrarlos del servidor.
 5. **[2024]** Señale cuáles de las siguientes son tecnologías relacionadas con la contenerización y la gestión de contenedores:
    - **Respuesta correcta:** Docker, Containerd y Podman.
-   - **Clave:** Pregunta oficial #64 (TAI LI 2024 modelo A). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+   - **Clave:** Docker, containerd y Podman son tecnologías de contenedores. nginx es un servidor web y Ubuntu y Debian, distribuciones de Linux.
 6. **[2023]** Cuál de los siguientes son los objetos básicos de Kubernetes:
    - **Respuesta correcta:** Pod, Service, Volume, Namespace.
-   - **Clave:** Pregunta oficial #23 (TAI LI 2023 (OEP 2020-2022)). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+   - **Clave:** Los objetos básicos de Kubernetes son Pod, Service, Volume y Namespace. Deployment, Job o StatefulSet son controladores de nivel superior.
 7. **[2023]** ¿En qué campo del objeto de Kubernetes hay que incluir los valores que permiten identificar unívocamente al objeto?
    - **Respuesta correcta:** metadata
-   - **Clave:** Pregunta oficial #65 (TAI LI 2023 (OEP 2020-2022)). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+   - **Clave:** El campo metadata contiene los datos que identifican al objeto: name, namespace y uid. kind es el tipo de objeto y spec, el estado deseado.
 8. **[2023]** ¿Cuál de los siguientes NO es un protocolo de correo electrónico?
    - **Respuesta correcta:** Outlook
-   - **Clave:** Pregunta oficial #66 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Outlook» (repasar Tema IV.3 en el Manual).
+   - **Clave:** Outlook es un cliente de correo de Microsoft, no un protocolo. IMAP y POP3 sirven para acceder al buzón y SMTP para enviar correo.
 9. **[2023]** De los siguientes protocolos, ¿cuál se utiliza para administrar dispositivos de una red?
    - **Respuesta correcta:** CMIP
-   - **Clave:** Pregunta oficial #67 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «CMIP» (repasar Tema IV.3 en el Manual).
+   - **Clave:** CMIP (Common Management Information Protocol) es el protocolo de gestión de red de OSI, equivalente a SNMP en TCP/IP.
 10. **[2019]** Considerando que tanto en el punto de origen como en el punto de destino disponemos de un ordenador de usuario con un cliente de correo electrónico instalado y un servidor de correo electrónico, ¿qué papel juegan los protocolos SMTP, POP3 e IMAP durante el envío de uno de estos correos electrónicos?
    - **Respuesta correcta:** SMTP se usa desde el ordenador del usuario de origen al servidor de correo electrónico en el origen, así como desde el servidor de origen al servidor de destino. POP3 o IMAP se usan desde el servidor de correo en el destino hasta el ordenador del destinatario, para enviarle el mensaje cuando se conecte.
-   - **Clave:** Pregunta oficial #62 (TAI LI 2019). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+   - **Clave:** SMTP se usa para enviar: del cliente a su servidor y de servidor a servidor. POP3 o IMAP los usa el destinatario para recoger el correo de su servidor.
 11. **[2019]** En las arquitecturas de microservicios las funcionalidades se implementan mediante la composición de distintos microservicios. Existen dos estrategias para gestionar esta composición, que son:
    - **Respuesta correcta:** Coreografía y orquestación.
-   - **Clave:** Pregunta oficial #63 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Coreografía y orquestación.».
+   - **Clave:** Los microservicios se componen por orquestación, con un coordinador central que dirige el flujo, o por coreografía, en la que cada servicio reacciona a eventos sin un control central.
 12. **[2018]** ¿Cuál es el puerto por defecto usado por IMAP sobre TLS?
    - **Respuesta correcta:** 993
    - **Clave:** IMAP sobre TLS implícito (IMAPS) usa el puerto 993; POP3S usa el 995.
@@ -502,40 +564,40 @@ El NIST (SP 800-145) define la computación en la nube como un modelo que permit
    - **Clave:** STAT devuelve el número de mensajes y el tamaño total; RETR recupera un mensaje.
 15. **[2025]** ¿Qué comando de Docker permite crear e iniciar un nuevo contenedor, descargando la imagen si es necesario, y ejecutar en el contenedor un comando especificado?
    - **Respuesta correcta:** docker run
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) docker run
+   - **Clave:** docker run crea e inicia un contenedor a partir de una imagen (descargándola si no está) y ejecuta el comando indicado. docker start arranca un contenedor ya existente y docker exec ejecuta un comando en uno en marcha.
 16. **[2025]** ¿Qué registro DNS permite a los propietarios de dominios firmar automáticamente los correos electrónicos de su dominio?
    - **Respuesta correcta:** DKIM.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) DKIM.
+   - **Clave:** DKIM añade a cada correo una firma criptográfica cuya clave pública se publica en un registro TXT del DNS. SPF indica qué servidores pueden enviar en nombre del dominio y DMARC define la política a aplicar con los resultados de SPF y DKIM.
 17. **[2024]** Indique cuál de los siguientes NO es un protocolo de acceso al correo electrónico:
    - **Respuesta correcta:** SNTP.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) SNTP.
+   - **Clave:** SNTP (Simple Network Time Protocol) sirve para sincronizar la hora y no tiene nada que ver con el correo. IMAP y POP3 son protocolos de acceso al buzón y SMTP, de envío.
 18. **[2024]** Indique cuál NO es uno de los beneficios de la arquitectura de microservicios:
    - **Respuesta correcta:** El enfoque de diseño único, sin posibilidad de elegir la tecnología.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) El enfoque de diseño único, sin posibilidad de elegir la tecnología.
+   - **Clave:** Los microservicios permiten elegir la tecnología de cada servicio (son políglotas), así que un diseño único sin posibilidad de elegir tecnología no es una de sus ventajas.
 19. **[2022]** Señale la respuesta correcta acerca del concepto de Kubernetes:
    - **Respuesta correcta:** No provee ni adopta un sistema exhaustivo de mantenimiento, administración o corrección automática de errores.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) No provee ni adopta un sistema exhaustivo de mantenimiento, administración o corrección automática de errores.
+   - **Clave:** La documentación de Kubernetes aclara que no compila ni despliega código fuente, que no impone soluciones de registros ni de monitorización y que no limita el tipo de aplicaciones. Tampoco es un sistema exhaustivo de configuración, mantenimiento o autorreparación.
 20. **[2022]** ¿Cuál de los siguientes NO es un protocolo de correo electrónico?
    - **Respuesta correcta:** Outlook
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Outlook
+   - **Clave:** Outlook es un cliente de correo de Microsoft, no un protocolo. IMAP y POP3 sirven para acceder al buzón y SMTP para enviar correo.
 21. **[2022]** En Linux, ¿qué es LXC?
    - **Respuesta correcta:** Es una tecnología de virtualización en el nivel de sistema operativo para Linux.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Es una tecnología de virtualización en el nivel de sistema operativo para Linux.
+   - **Clave:** LXC (Linux Containers) es una tecnología de virtualización a nivel de sistema operativo basada en cgroups y namespaces del kernel. Es anterior a Docker y no depende de él.
 22. **[2019]** El protocolo SMTP es acrónimo de:
    - **Respuesta correcta:** Simple Mail Transfer Protocol.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Simple Mail Transfer Protocol.
+   - **Clave:** SMTP significa Simple Mail Transfer Protocol y es el protocolo de envío de correo (puertos 25, 465 y 587).
 23. **[2019]** Indique cuál de los siguientes es un protocolo orientado a la gestión de los dispositivos de una red:
    - **Respuesta correcta:** SNMP
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) SNMP
+   - **Clave:** SNMP (Simple Network Management Protocol) se usa para gestionar y monitorizar dispositivos de red mediante agentes y MIB. IGMPv3 gestiona la pertenencia a grupos multicast.
 24. **[2018]** ¿A qué se corresponden las siglas del protocolo IMAP?
    - **Respuesta correcta:** Internet Message Access Protocol.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Internet Message Access Protocol.
+   - **Clave:** IMAP significa Internet Message Access Protocol y usa los puertos 143 y 993 (con TLS).
 25. **[2018]** Seleccione entre los protocolos siguientes aquel que se emplea en el envío de correos electrónicos entre servidores de correo:
    - **Respuesta correcta:** SMTP
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) SMTP
+   - **Clave:** Los servidores de correo se envían los mensajes entre sí por SMTP, localizando el servidor de destino con el registro MX del DNS. POP3 e IMAP sirven al usuario para leer su buzón.
 26. **[2018]** ¿Desde línea de comandos, en Windows 10, con los privilegios adecuados, cómo podemos cambiar la contraseña de un usuario llamado "pepe"?
    - **Respuesta correcta:** net user pepe *
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) net user pepe *
+   - **Clave:** net user pepe * pide la nueva contraseña de forma interactiva sin mostrarla.
 
 ## Tema IV.4: Administración de redes de área local; gestión de usuarios y de dispositivos; monitorización y control de tráfico
 
@@ -623,41 +685,44 @@ Tareas de administración de una LAN; configuración de conmutadores (VLAN, tron
 - Incidente ≠ problema: el problema es la causa de los incidentes.
 - Jamf es la solución de gestión de dispositivos exclusiva para Apple.
 
-### Preguntas oficiales reales INAP 2019-2025 (10 preguntas)
-1. **[2025]** Señale cuál de las siguientes es una plataforma integrada para monitorización y seguridad entre cuyos servicios está la monitorización del rendimiento de aplicaciones:
+### Preguntas oficiales reales INAP 2019-2025 (11 preguntas)
+1. **[2025]** ¿Qué es Active Directory Domain Services (AD DS) en el ecosistema Windows Server?
+   - **Respuesta correcta:** Un servicio que almacena información sobre los objetos de la red y facilita a los administradores y usuarios la búsqueda y uso.
+   - **Clave:** Active Directory Domain Services almacena la información de los objetos de la red (usuarios, equipos, grupos…) y permite a administradores y usuarios encontrarla y usarla.
+2. **[2025]** Señale cuál de las siguientes es una plataforma integrada para monitorización y seguridad entre cuyos servicios está la monitorización del rendimiento de aplicaciones:
    - **Respuesta correcta:** Datadog.
-   - **Clave:** Pregunta oficial #58 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Datadog.».
-2. **[2025]** ¿Cuál de las siguientes soluciones de gestión de dispositivos móviles es exclusiva para dispositivos Apple?
+   - **Clave:** Datadog es una plataforma SaaS de monitorización y seguridad que incluye la monitorización del rendimiento de aplicaciones (APM), logs, infraestructura y seguridad.
+3. **[2025]** ¿Cuál de las siguientes soluciones de gestión de dispositivos móviles es exclusiva para dispositivos Apple?
    - **Respuesta correcta:** Jamf Now.
-   - **Clave:** Pregunta oficial #65 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Jamf Now.».
-3. **[2025]** ¿Cuál de los siguientes es un sistema de gestión de servicios (ITSM)?
-   - **Respuesta correcta:** Remedy/Helix.
-   - **Clave:** Pregunta oficial #66 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Remedy/Helix.».
-4. **[2023]** ¿Cuál es el comando usado por el administrador SNMP que se utiliza para recuperar datos voluminosos de una tabla MIB grande?
+   - **Clave:** Jamf Now (y Jamf Pro) es una solución MDM exclusiva para dispositivos Apple. Citrix Endpoint Management, Miradore y Scalefusion son multiplataforma.
+4. **[2025]** La gestión de una red de comunicaciones, según el modelo OSI, puede descomponerse en cinco áreas funcionales conocidas por el acrónimo FCAPS. Señale cuál NO es una de ellas:
+   - **Respuesta correcta:** Gestión del Almacenamiento (Storage).
+   - **Clave:** FCAPS: Fault (fallos), Configuration (configuración), Accounting (contabilidad), Performance (rendimiento) y Security (seguridad). El almacenamiento no es una de las áreas.
+5. **[2023]** ¿Cuál es el comando usado por el administrador SNMP que se utiliza para recuperar datos voluminosos de una tabla MIB grande?
    - **Respuesta correcta:** GET BULK
-   - **Clave:** Pregunta oficial #68 (TAI LI 2023 (OEP 2020-2022)). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
-5. **[2019]** ¿Cuál es la última versión del protocolo de administración de red SNMP?
+   - **Clave:** GetBulk (SNMPv2c y v3) recupera grandes bloques de datos de una tabla MIB en una sola petición, en lugar de encadenar GetNext.
+6. **[2019]** ¿Cuál es la última versión del protocolo de administración de red SNMP?
    - **Respuesta correcta:** SNMP v3
-   - **Clave:** Pregunta oficial #65 (TAI LI 2019). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
-6. **[2019]** Indique cuál de las siguientes opciones se corresponde con el concepto de ITIL:
+   - **Clave:** La última versión de SNMP es la v3, que añade autenticación y cifrado (modelo USM). No existen las versiones v4 ni v5.
+7. **[2019]** Indique cuál de las siguientes opciones se corresponde con el concepto de ITIL:
    - **Respuesta correcta:** Es una colección de mejores prácticas de gestión de servicios de tecnologías de la información.
-   - **Clave:** Pregunta oficial #67 (TAI LI 2019). Clave: respuesta oficial verificada «Es una colección de mejores prácticas de gestión de servicios de tecnologías de la información.» (repasar Tema III.5 en el Manual).
-7. **[2019]** ¿Qué modalidad de gestión de dispositivos móviles se basa en permitir al usuario usar su propio dispositivo personal para tareas profesionales o educativas?
+   - **Clave:** ITIL (IT Infrastructure Library) es un marco de buenas prácticas para la gestión de servicios de TI; la versión actual es ITIL 4. La d) describe metodologías como MAGERIT.
+8. **[2019]** ¿Qué modalidad de gestión de dispositivos móviles se basa en permitir al usuario usar su propio dispositivo personal para tareas profesionales o educativas?
    - **Respuesta correcta:** BYOD
-   - **Clave:** Pregunta oficial #76 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «BYOD».
-8. **[2018]** Señale la respuesta que refleja, de forma ordenada, la estructura jerárquica del Directorio Activo de Microsoft.
+   - **Clave:** BYOD (Bring Your Own Device) significa que el usuario trabaja con su propio dispositivo. COPE es un dispositivo corporativo con uso personal permitido, COBO uno corporativo solo para trabajo y CYOD, un dispositivo que el usuario elige de un catálogo de la empresa.
+9. **[2018]** Señale la respuesta que refleja, de forma ordenada, la estructura jerárquica del Directorio Activo de Microsoft.
    - **Respuesta correcta:** Bosque, árbol, dominio, unidad organizativa.
    - **Clave:** Jerarquía de Active Directory: bosque, árbol, dominio y unidad organizativa.
-9. **[2018]** Dentro del protocolo SNMP v3, ¿cómo se denomina a los mensajes no solicitados por el administrador SNMP que remiten los agentes cuando ocurre algún evento inesperado?
+10. **[2018]** Dentro del protocolo SNMP v3, ¿cómo se denomina a los mensajes no solicitados por el administrador SNMP que remiten los agentes cuando ocurre algún evento inesperado?
    - **Respuesta correcta:** Trap
    - **Clave:** Los traps son notificaciones no solicitadas que envía el agente al gestor ante un evento.
-10. **[2019]** En el contexto de la gestión de dispositivos móviles, qué significan las siglas BYOD:
+11. **[2019]** En el contexto de la gestión de dispositivos móviles, qué significan las siglas BYOD:
    - **Respuesta correcta:** Bring Your Own Device.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Bring Your Own Device.
+   - **Clave:** BYOD significa Bring Your Own Device: el empleado usa su propio dispositivo para trabajar.
 
 ## Tema IV.5: Seguridad de los sistemas de información: seguridad física y lógica, amenazas, criptografía y firma digital, infraestructura del CPD, gestión de incidencias y control remoto
 
-Conceptos y dimensiones de la seguridad, análisis y gestión de riesgos (MAGERIT, PILAR), seguridad física y lógica, amenazas y ataques (malware, ingeniería social, ataques de red y de aplicación, APT), criptografía simétrica, asimétrica y funciones resumen, firma digital y PKI, infraestructura física del CPD (TIA-942, Uptime Tiers, energía, climatización, incendios), gestión de incidencias y ciberincidentes (CCN-CERT, LUCIA, notificación), herramientas del CCN y control remoto de puestos.
+Conceptos y dimensiones de la seguridad, análisis y gestión de riesgos (MAGERIT, PILAR), seguridad física y lógica, amenazas y ataques (malware, ingeniería social, ataques de red y de aplicación, APT), criptografía simétrica, asimétrica y funciones resumen, firma digital y PKI, infraestructura física del CPD (TIA-942, Uptime Tiers, energía, climatización, incendios), gestión de incidencias y ciberincidentes (CCN-CERT, LUCIA, notificación), herramientas del CCN y control remoto de puestos. Actualizado a diciembre de 2026 con el OWASP Top 10:2025, la criptografía poscuántica del NIST, el Reglamento de Ciberresiliencia y el estado de NIS2.
 
 ### Ideas clave para el examen
 - Dimensiones: confidencialidad, integridad y disponibilidad (tríada CIA), más autenticidad y trazabilidad (ENS).
@@ -756,6 +821,41 @@ Conceptos y dimensiones de la seguridad, análisis y gestión de riesgos (MAGERI
 - Requisitos de seguridad: consentimiento o aviso al usuario, autenticación fuerte del técnico, canal cifrado, registro de las sesiones, mínimo privilegio, nunca exponer RDP directamente a internet (usar VPN o pasarela RD Gateway) y control de las herramientas autorizadas (las herramientas de acceso remoto no autorizadas son vector habitual de ataque).
 - Control remoto masivo: despliegue de software y configuraciones con GPO, Intune, Configuration Manager, Ansible o PowerShell remoto (WinRM).
 
+### 9. Seguridad en el desarrollo: OWASP Top 10:2025
+OWASP (Open Worldwide Application Security Project) publicó la octava edición de su Top 10 en noviembre de 2025 (versión final en enero de 2026), la primera desde 2021. Introduce dos categorías nuevas e integra SSRF en el control de acceso.
+
+| Posición | Categoría 2025 | Qué cambia respecto a 2021 |
+| --- | --- | --- |
+| A01 | Pérdida de control de acceso (Broken Access Control) | Sigue la primera; absorbe la antigua A10:2021, SSRF (falsificación de peticiones del lado del servidor) |
+| A02 | Configuración de seguridad incorrecta (Security Misconfiguration) | Sube desde la A05 |
+| A03 | Fallos en la cadena de suministro de software (Software Supply Chain Failures) | NUEVA: amplía la antigua «componentes vulnerables y desactualizados» a dependencias, compilación y distribución |
+| A04 | Fallos criptográficos (Cryptographic Failures) | Baja desde la A02 |
+| A05 | Inyección (Injection) | Baja desde la A03; incluye SQL, comandos, LDAP y XSS |
+| A06 | Diseño inseguro (Insecure Design) | Baja desde la A04 |
+| A07 | Fallos de autenticación (Authentication Failures) | Se mantiene en la A07 |
+| A08 | Fallos de integridad del software o de los datos | Se mantiene en la A08 |
+| A09 | Fallos de registro y alerta de seguridad (Security Logging & Alerting Failures) | Antes «registro y monitorización»; pone el acento en alertar |
+| A10 | Gestión incorrecta de condiciones excepcionales (Mishandling of Exceptional Conditions) | NUEVA: errores mal gestionados, fallos «abiertos» y mensajes que revelan información |
+
+- Otros proyectos de OWASP: ASVS (estándar de verificación de la seguridad de las aplicaciones), Top 10 de API, Top 10 para aplicaciones de LLM, ZAP (escáner DAST, hoy mantenido como ZAP by Checkmarx) y Dependency-Check (análisis de componentes, SCA).
+- En el ciclo de vida seguro se combinan SAST (código), DAST (aplicación en ejecución), IAST, SCA (dependencias y SBOM) y pruebas de penetración (tema III.9).
+
+### 10. Criptografía actual y poscuántica
+- Recomendaciones vigentes (CCN-STIC 807 y guías del NIST): AES-128/256 (modos GCM o CCM, autenticados), SHA-2 (SHA-256 o superior) y SHA-3, RSA de al menos 3072 bits para nuevos sistemas, curvas elípticas (P-256 o superior, Ed25519) y TLS 1.2 como mínimo, mejor TLS 1.3. MD5, SHA-1, DES, 3DES y RC4 se consideran inseguros.
+- Criptografía poscuántica: un ordenador cuántico suficientemente grande rompería RSA y las curvas elípticas (algoritmo de Shor). En agosto de 2024 el NIST publicó los primeros estándares: FIPS 203 (ML-KEM, encapsulado de claves, derivado de CRYSTALS-Kyber), FIPS 204 (ML-DSA, firma, de CRYSTALS-Dilithium) y FIPS 205 (SLH-DSA, firma basada en hash, de SPHINCS+). La transición se hace con esquemas híbridos (clásico + poscuántico) y con agilidad criptográfica; el riesgo «capturar ahora, descifrar después» afecta ya a la información con larga vida de confidencialidad.
+- Los algoritmos simétricos y los hash resisten mejor: basta con duplicar la longitud de clave (AES-256) frente al algoritmo de Grover.
+
+### 11. Marco normativo de la ciberseguridad (diciembre de 2026)
+- Sector público: Esquema Nacional de Seguridad (RD 311/2022), con categorías BÁSICA, MEDIA y ALTA, 73 medidas en los marcos organizativo, operacional y de protección, declaración o certificación de conformidad e informe del estado de la seguridad con INES. Guías CCN-STIC de la serie 800 (tema I.8).
+- NIS2 (Directiva (UE) 2022/2555): España no la había transpuesto a finales de 2026. El anteproyecto de Ley de Coordinación y Gobernanza de la Ciberseguridad (enero de 2025) prevé un Centro Nacional de Ciberseguridad; mientras tanto rige el RD-ley 12/2018 (NIS1).
+- Reglamento de Ciberresiliencia (Cyber Resilience Act, Reglamento (UE) 2024/2847): requisitos de seguridad para los productos con elementos digitales (marcado CE). Las obligaciones de notificar vulnerabilidades explotadas e incidentes graves se aplican desde el 11-9-2026 y el resto, desde el 11-12-2027.
+- Estrategia Nacional de Ciberseguridad 2025 (Orden PJC/522/2025). Equipos de respuesta: CCN-CERT (sector público y entidades de interés estratégico), INCIBE-CERT (ciudadanos y empresas) y ESPDEF-CERT (Defensa). Teléfono 017 de INCIBE para consultas de ciberseguridad.
+- Protección de datos: brechas de datos personales a la AEPD en 72 horas (RGPD, tema I.7). Notificación de incidentes del ENS al CCN-CERT a través de LUCIA.
+
+### 12. Cómo lo pregunta el tribunal
+- Primera parte (74 preguntas oficiales entre 2018 y 2025): dimensiones y amenazas (phishing, vishing, smishing, tailgating, APT, ransomware, DDoS y Fraggle), herramientas del CCN, criptografía simétrica y asimétrica, firma y formatos AdES, hash, TIA-942 y TIER, RAID y copias de seguridad, honeypot, IDS e IPS.
+- Supuesto del Bloque IV: decidir qué dimensión afecta un incidente (por ejemplo, disponibilidad e integridad), elegir una medida del ENS, comprobar la integridad de una descarga con un hash, configurar TLS 1.2 como mínimo, aplicar 2FA, y usar comandos de copia y cifrado.
+
 ### Trampas típicas del tribunal INAP
 - La firma digital se hace con la clave PRIVADA del firmante; el cifrado para un destinatario, con la PÚBLICA del destinatario.
 - La firma digital no aporta confidencialidad.
@@ -767,155 +867,166 @@ Conceptos y dimensiones de la seguridad, análisis y gestión de riesgos (MAGERI
 - El plenum es un compartimento del sistema de distribución del aire, no un conductor ni un tipo de cable.
 - LUCIA es la herramienta de gestión (ticketing) de ciberincidentes del CCN; PILAR, de análisis de riesgos.
 - MAGERIT es una metodología de análisis de riesgos; PRINCE2 no lo es.
+- OWASP Top 10:2025: la primera es la pérdida de control de acceso; las nuevas son la cadena de suministro (A03) y las condiciones excepcionales (A10); SSRF ya no es una categoría propia.
+- ML-KEM (FIPS 203) es para el encapsulado de claves; ML-DSA (FIPS 204) y SLH-DSA (FIPS 205), para la firma.
+- NIS2 no estaba transpuesta en España a finales de 2026.
 
-### Preguntas oficiales reales INAP 2019-2025 (49 preguntas)
+### Flashcards de memorización rápida
+- **P:** OWASP Top 10:2025 (A01 a A10) **R:** Control de acceso, configuración incorrecta, cadena de suministro, fallos criptográficos, inyección, diseño inseguro, autenticación, integridad, registro y alerta, y condiciones excepcionales.
+- **P:** Estándares poscuánticos del NIST (2024) **R:** FIPS 203 ML-KEM (claves), FIPS 204 ML-DSA y FIPS 205 SLH-DSA (firmas).
+- **P:** Reglamento de Ciberresiliencia (CRA) **R:** Reglamento (UE) 2024/2847: notificaciones desde el 11-9-2026 y requisitos completos desde el 11-12-2027.
+
+### Preguntas oficiales reales INAP 2019-2025 (50 preguntas)
 1. **[2025]** De acuerdo con el CCN-CERT, ¿cuál de los siguientes NO se considera un mecanismo de Autenticación Multi-Factor (MFA)?
    - **Respuesta correcta:** Escáner de Iris + Huella dactilar.
-   - **Clave:** Pregunta oficial #55 (TAI LI 2025 modelo A). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
+   - **Clave:** La MFA combina factores de distinta naturaleza (algo que se sabe, se tiene o se es). Iris y huella son ambos biométricos, «algo que se es», así que no constituyen MFA.
 2. **[2025]** ¿Cuál de las siguientes es una base de datos de vulnerabilidades?
    - **Respuesta correcta:** NVD.
-   - **Clave:** Pregunta oficial #68 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «NVD.».
+   - **Clave:** La NVD (National Vulnerability Database) del NIST es la base de datos de vulnerabilidades basada en los CVE. SCAP es un conjunto de estándares de automatización y UTM, un equipo de seguridad perimetral.
 3. **[2025]** De acuerdo con las recomendaciones del CCN-CERT, un requisito para una contraseña robusta es:
    - **Respuesta correcta:** Usar frases cortas sin sentido.
-   - **Clave:** Pregunta oficial #69 (TAI LI 2025 modelo A). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
+   - **Clave:** Según la plantilla oficial, se recomienda usar frases cortas sin sentido, más fáciles de recordar y difíciles de adivinar. Nunca se deben incluir datos personales ni anotar la contraseña.
 4. **[2025]** Según el estándar ANSI/TIA 942-B, la zona de un Centro de Procesamiento de Datos donde se ubican elementos finales, como un servidor o un mainframe, se denomina:
    - **Respuesta correcta:** EDA (Equipment Distribution Area).
-   - **Clave:** Pregunta oficial #70 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «EDA (Equipment Distribution Area).».
+   - **Clave:** En la TIA-942-B, la EDA (Equipment Distribution Area) aloja los equipos finales: servidores, almacenamiento y mainframes. La MDA es la distribución principal y la HDA, la horizontal.
 5. **[2025]** De acuerdo con el CCN-CERT, solo se autorizan los métodos de Key Exchange que proporcionen una fortaleza de seguridad de, al menos:
    - **Respuesta correcta:** 112 bits.
-   - **Clave:** Pregunta de reserva #2 (TAI LI 2025 modelo A). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
-6. **[2025]** ¿Cuál de las siguientes metodologías NO se corresponde a una metodología de riesgos?
+   - **Clave:** Según las recomendaciones criptográficas del CCN, los mecanismos de intercambio de claves deben proporcionar una fortaleza de seguridad de al menos 112 bits.
+6. **[2025]** ¿Cuál de los siguientes es un sistema de gestión de servicios (ITSM)?
+   - **Respuesta correcta:** Remedy/Helix.
+   - **Clave:** BMC Remedy (hoy Helix ITSM) es una herramienta de gestión de servicios de TI (incidencias, problemas y cambios, según ITIL). RabbitMQ es un broker de mensajería, Hibernate un ORM y Snort un IDS.
+7. **[2025]** ¿Cuál de las siguientes metodologías NO se corresponde a una metodología de riesgos?
    - **Respuesta correcta:** PRICE3.
-   - **Clave:** Pregunta oficial #67 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «PRICE3.».
-7. **[2025]** ¿Qué es el plenum, de acuerdo con el estándar ANSI/TIA 942-B?
+   - **Clave:** OCTAVE, MAGERIT (la metodología de la Administración española, con la herramienta PILAR) y NIST SP 800-30 son metodologías de análisis de riesgos. «PRICE3» no lo es.
+8. **[2025]** ¿Qué es el plenum, de acuerdo con el estándar ANSI/TIA 942-B?
    - **Respuesta correcta:** Un compartimento donde uno o más conductos de aire están conectados y que forma parte del sistema de distribución del aire.
-   - **Clave:** Pregunta oficial #68 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Un compartimento donde uno o más conductos de aire están conectados y que forma parte del sistema de distribuc».
-8. **[2025]** ¿Qué tipo de cifrado es el algoritmo RSA?
+   - **Clave:** En la TIA-942-B, el plenum es el compartimento conectado a conductos de aire que forma parte del sistema de distribución de aire (por ejemplo, el falso suelo o techo usado para la climatización).
+9. **[2025]** ¿Qué tipo de cifrado es el algoritmo RSA?
    - **Respuesta correcta:** Un criptosistema de clave pública.
-   - **Clave:** Pregunta oficial #79 (TAI LI 2025 extraordinario). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
-9. **[2024]** ¿Cuál de las siguientes es una herramienta de ticketing para la gestión de incidentes de seguridad en las entidades del ámbito de aplicación del Esquema Nacional de Seguridad?
+   - **Clave:** RSA es un criptosistema de clave pública (asimétrico), basado en la dificultad de factorizar números grandes.
+10. **[2024]** ¿Cuál de las siguientes es una herramienta de ticketing para la gestión de incidentes de seguridad en las entidades del ámbito de aplicación del Esquema Nacional de Seguridad?
    - **Respuesta correcta:** LUCIA.
-   - **Clave:** Pregunta oficial #67 (TAI LI 2024 modelo A). Clave: ENS (RD 311/2022): 5 dimensiones (C, I, T, A, D), 3 categorías (BÁSICA, MEDIA, ALTA), auditoría cada 2 años, incidentes al CCN-CERT.
-10. **[2024]** Indique la respuesta correcta sobre el formato de firma digital CAdES:
+   - **Clave:** LUCIA es la herramienta de ticketing del CCN-CERT para gestionar ciberincidentes en las entidades del ámbito del ENS. INES sirve para informar del estado de la seguridad y MONICA y ATENEA son otras herramientas del CCN.
+11. **[2024]** Indique la respuesta correcta sobre el formato de firma digital CAdES:
    - **Respuesta correcta:** Es apropiado para firmar ficheros grandes, especialmente si la firma contiene el documento original.
-   - **Clave:** Pregunta oficial #68 (TAI LI 2024 modelo A). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
-11. **[2024]** Indique la respuesta correcta sobre tipos de ataque a un sistema de información:
+   - **Clave:** CAdES es un formato binario (CMS) apropiado para ficheros grandes, también con firma implícita. XAdES produce XML y PAdES es el formato para documentos PDF.
+12. **[2024]** Indique la respuesta correcta sobre tipos de ataque a un sistema de información:
    - **Respuesta correcta:** El barrido ("escaneo") de puertos es un ataque que trata de obtener información básica acerca de qué servicios se ofrecen en un determinado sistema, así como otros detalles técnicos del mismo.
-   - **Clave:** Pregunta oficial #69 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «El barrido (“escaneo”) de puertos es un ataque que trata de obtener información básica acerca de qué servicios».
-12. **[2024]** ¿Cuál de los siguientes ataques consiste en suplantar a una entidad legítima por medio de llamadas telefónicas?
+   - **Clave:** El escaneo de puertos busca qué servicios ofrece un sistema y otros detalles técnicos. Las opciones a) y b) tienen intercambiados sniffing y spoofing, y un DDoS ataca un objetivo desde muchos puntos.
+13. **[2024]** ¿Cuál de los siguientes ataques consiste en suplantar a una entidad legítima por medio de llamadas telefónicas?
    - **Respuesta correcta:** Vishing.
-   - **Clave:** Pregunta oficial #78 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Vishing.».
-13. **[2024]** La creación de un señuelo atractivo para potenciales atacantes con el objetivo de aprender sus ataques y poder prevenirlos o defenderlos en el futuro se hace mediante un:
+   - **Clave:** El vishing es la suplantación por llamada telefónica. El smishing usa SMS, el pharming manipula el DNS y el whaling es phishing dirigido a directivos.
+14. **[2024]** La creación de un señuelo atractivo para potenciales atacantes con el objetivo de aprender sus ataques y poder prevenirlos o defenderlos en el futuro se hace mediante un:
    - **Respuesta correcta:** Honeypot.
-   - **Clave:** Pregunta oficial #79 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Honeypot.» (repasar Tema IV.4 en el Manual).
-14. **[2024]** La herramienta del CCN que proporciona visibilidad y control sobre la red es:
+   - **Clave:** Un honeypot es un sistema señuelo que atrae a los atacantes para estudiar sus técnicas sin riesgo para los sistemas reales.
+15. **[2024]** La herramienta del CCN que proporciona visibilidad y control sobre la red es:
    - **Respuesta correcta:** EMMA.
-   - **Clave:** Pregunta oficial #80 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «EMMA.».
-15. **[2023]** ¿Qué es ECDSA?
+   - **Clave:** EMMA es la herramienta del CCN para tener visibilidad y control sobre la red (control de acceso y detección de dispositivos). CARMEN detecta amenazas persistentes y MONICA y OLVIDO son otras herramientas del CCN.
+16. **[2023]** ¿Qué es ECDSA?
    - **Respuesta correcta:** Un algoritmo de firma.
-   - **Clave:** Pregunta oficial #69 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Un algoritmo de firma.».
-16. **[2023]** Seleccione la respuesta INCORRECTA sobre la firma electrónica:
+   - **Clave:** ECDSA (Elliptic Curve Digital Signature Algorithm) es un algoritmo de firma digital basado en curvas elípticas.
+17. **[2023]** Seleccione la respuesta INCORRECTA sobre la firma electrónica:
    - **Respuesta correcta:** El formato PAdES (Propietario Avanzado) es el formato propio utilizado por Microsoft Office, si bien existe una implementación abierta que se aplica en Open Office.
-   - **Clave:** Pregunta oficial #70 (TAI LI 2023 (OEP 2020-2022)). Clave: eIDAS (910/2014, modif. 2024/1183) y Ley 6/2020: niveles bajo/sustancial/alto; solo firma cualificada equivale a manuscrita (art. 25.2); sellos para personas jurídicas.
-17. **[2019]** ¿Indique la afirmación FALSA con respecto al proceso de firma digital?
+   - **Clave:** La afirmación incorrecta es la d): PAdES significa PDF Advanced Electronic Signatures y es el formato de firma avanzada para documentos PDF (ETSI). No es un formato propietario de Microsoft Office.
+18. **[2019]** ¿Indique la afirmación FALSA con respecto al proceso de firma digital?
    - **Respuesta correcta:** La aplicación cifra el documento a firmar asegurando la confidencialidad.
-   - **Clave:** Pregunta oficial #66 (TAI LI 2019). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
-18. **[2019]** Señale cuál de los siguientes NO es un algoritmo asimétrico:
+   - **Clave:** La afirmación falsa es la b): la firma digital no cifra el documento, así que no aporta confidencialidad. Se calcula el hash del documento y se cifra con la clave privada; aporta integridad, autenticidad y no repudio.
+19. **[2019]** Señale cuál de los siguientes NO es un algoritmo asimétrico:
    - **Respuesta correcta:** GOST
-   - **Clave:** Pregunta oficial #69 (TAI LI 2019). Clave: respuesta oficial verificada «GOST» (repasar Tema IV.5 en el Manual).
-19. **[2019]** La herramienta del CCN-CERT que permite realizar análisis estático de código dañino a través de múltiples motores antivirus y antimalware para plataformas Windows y Linux es:
+   - **Clave:** Según la plantilla oficial, GOST se refiere al cifrado simétrico por bloques soviético GOST 28147-89. RSA, ECDSA y ElGamal son algoritmos asimétricos.
+20. **[2019]** La herramienta del CCN-CERT que permite realizar análisis estático de código dañino a través de múltiples motores antivirus y antimalware para plataformas Windows y Linux es:
    - **Respuesta correcta:** MARIA
-   - **Clave:** Pregunta oficial #77 (TAI LI 2019). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
-20. **[2019]** Para valorar el nivel de disponibilidad y seguridad de un CPD, el estándar ANSI EIA/TIA 942 estableció:
+   - **Clave:** MARIA es la plataforma del CCN-CERT para el análisis estático de código dañino con varios motores antivirus. PILAR sirve para el análisis de riesgos y CLARA para comprobar el cumplimiento técnico del ENS.
+21. **[2019]** Para valorar el nivel de disponibilidad y seguridad de un CPD, el estándar ANSI EIA/TIA 942 estableció:
    - **Respuesta correcta:** Cuatro niveles, siendo TIER I el de menor disponibilidad y TIER IV el de mayor.
-   - **Clave:** Pregunta de reserva #4 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Cuatro niveles, siendo TIER I el de menor disponibilidad y TIER IV el de mayor.».
-21. **[2018]** Seleccione la respuesta adecuada respecto al uso de Bitlocker en Windows:
+   - **Clave:** La norma TIA-942 define cuatro niveles de CPD: TIER I (básico, el de menor disponibilidad) hasta TIER IV (tolerante a fallos, el de mayor disponibilidad).
+22. **[2018]** Seleccione la respuesta adecuada respecto al uso de Bitlocker en Windows:
    - **Respuesta correcta:** Característica de protección de la información que ayuda a mitigar el acceso no autorizado a datos mejorando las protecciones de archivo y de sistema.
    - **Clave:** BitLocker es la característica de Windows que cifra volúmenes para impedir el acceso no autorizado a los datos.
-22. **[2018]** La herramienta del CCN-CERT dedicada al análisis automatizado de ficheros que puedan tener un comportamiento malicioso se llama:
+23. **[2018]** La herramienta del CCN-CERT dedicada al análisis automatizado de ficheros que puedan tener un comportamiento malicioso se llama:
    - **Respuesta correcta:** MARTA
    - **Clave:** MARTA es la plataforma del CCN-CERT de análisis automatizado de ficheros sospechosos (sandbox).
-23. **[2018]** ¿Cómo se llama la causa potencial de un incidente que puede causar daños a un sistema de información o a una organización?
+24. **[2018]** ¿Cómo se llama la causa potencial de un incidente que puede causar daños a un sistema de información o a una organización?
    - **Respuesta correcta:** Amenaza
    - **Clave:** La amenaza es la causa potencial de un incidente; la vulnerabilidad es la debilidad que la amenaza puede explotar.
-24. **[2025]** De acuerdo con el artículo 3 del Real Decreto 1112/2018, de 7 de septiembre, sobre accesibilidad de los sitios web y aplicaciones para dispositivos móviles del sector público, indique la opción correcta acerca del contenido accesible de sitios web y apps móviles:
+25. **[2025]** De acuerdo con el artículo 3 del Real Decreto 1112/2018, de 7 de septiembre, sobre accesibilidad de los sitios web y aplicaciones para dispositivos móviles del sector público, indique la opción correcta acerca del contenido accesible de sitios web y apps móviles:
    - **Respuesta correcta:** Incluye la información textual y no textual, documentos y formularios descargables, contenidos multimedia pregrabados, interacción bidireccional y la cumplimentación de procesos de identificación, autenticación, firma y pago.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Incluye la información textual y no textual, documentos y formularios descargables, contenidos multimedia pregrabados, interacción bidireccional y la cumplimentación de procesos de identificación, autenticación, firma y pago.
-25. **[2025]** De acuerdo con el CCN-CERT, ¿cuál de los siguientes NO se considera un mecanismo de Autenticación Multi-Factor (MFA)?
+   - **Clave:** El RD 1112/2018 considera contenido accesible la información textual y no textual, los documentos y formularios descargables, los contenidos multimedia pregrabados, la interacción bidireccional y la cumplimentación de los procesos de identificación, autenticación, firma y pago.
+26. **[2025]** De acuerdo con el CCN-CERT, ¿cuál de los siguientes NO se considera un mecanismo de Autenticación Multi-Factor (MFA)?
    - **Respuesta correcta:** Escáner de Iris + Huella dactilar.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Escáner de Iris + Huella dactilar.
-26. **[2025]** Según el modelo de referencia para redes locales de la IEEE, la capa de enlace de datos se divide en dos subcapas. ¿Cuál de ellas se encarga de la sincronización de tramas, control de flujo y la detección de errores de transmisión independientemente del medio físico?
+   - **Clave:** La MFA combina factores de distinta naturaleza (algo que se sabe, se tiene o se es). Iris y huella son ambos biométricos, «algo que se es», así que no constituyen MFA.
+27. **[2025]** Según el modelo de referencia para redes locales de la IEEE, la capa de enlace de datos se divide en dos subcapas. ¿Cuál de ellas se encarga de la sincronización de tramas, control de flujo y la detección de errores de transmisión independientemente del medio físico?
    - **Respuesta correcta:** Subcapa de Control de Enlace Lógico (LLC).
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Subcapa de Control de Enlace Lógico (LLC).
-27. **[2025]** De acuerdo con las recomendaciones del CCN-CERT, un requisito para una contraseña robusta es:
+   - **Clave:** La subcapa LLC (IEEE 802.2) se encarga de la sincronización de tramas, el control de flujo y la detección de errores con independencia del medio. La subcapa MAC depende del medio y controla el acceso a él.
+28. **[2025]** De acuerdo con las recomendaciones del CCN-CERT, un requisito para una contraseña robusta es:
    - **Respuesta correcta:** Usar frases cortas sin sentido.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Usar frases cortas sin sentido.
-28. **[2025]** Según el estándar ANSI/TIA 942-B, la zona de un Centro de Procesamiento de Datos donde se ubican elementos finales, como un servidor o un mainframe, se denomina:
+   - **Clave:** Según la plantilla oficial, se recomienda usar frases cortas sin sentido, más fáciles de recordar y difíciles de adivinar. Nunca se deben incluir datos personales ni anotar la contraseña.
+29. **[2025]** Según el estándar ANSI/TIA 942-B, la zona de un Centro de Procesamiento de Datos donde se ubican elementos finales, como un servidor o un mainframe, se denomina:
    - **Respuesta correcta:** EDA (Equipment Distribution Area).
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) EDA (Equipment Distribution Area).
-29. **[2025]** De acuerdo con el CCN-CERT, solo se autorizan los métodos de Key Exchange que proporcionen una fortaleza de seguridad de, al menos:
+   - **Clave:** En la TIA-942-B, la EDA (Equipment Distribution Area) aloja los equipos finales: servidores, almacenamiento y mainframes. La MDA es la distribución principal y la HDA, la horizontal.
+30. **[2025]** De acuerdo con el CCN-CERT, solo se autorizan los métodos de Key Exchange que proporcionen una fortaleza de seguridad de, al menos:
    - **Respuesta correcta:** 112 bits.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) 112 bits.
-30. **[2024]** ¿Qué término hace referencia a la realización de un análisis estático del código fuente de una aplicación para identificar vulnerabilidades de seguridad antes de que se implemente en un entorno de producción real?
+   - **Clave:** Según las recomendaciones criptográficas del CCN, los mecanismos de intercambio de claves deben proporcionar una fortaleza de seguridad de al menos 112 bits.
+31. **[2024]** ¿Qué término hace referencia a la realización de un análisis estático del código fuente de una aplicación para identificar vulnerabilidades de seguridad antes de que se implemente en un entorno de producción real?
    - **Respuesta correcta:** SAST.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) SAST.
-31. **[2024]** ¿Cuál de los siguientes ataques consiste en suplantar a una entidad legítima por medio de llamadas telefónicas?
+   - **Clave:** SAST (Static Application Security Testing) analiza el código fuente sin ejecutarlo. DAST prueba la aplicación en ejecución y OWASP es una fundación, no un tipo de prueba.
+32. **[2024]** ¿Cuál de los siguientes ataques consiste en suplantar a una entidad legítima por medio de llamadas telefónicas?
    - **Respuesta correcta:** Vishing.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Vishing.
-32. **[2024]** Indique la respuesta correcta sobre el formato de firma digital CAdES:
+   - **Clave:** El vishing es la suplantación por llamada telefónica. El smishing usa SMS, el pharming manipula el DNS y el whaling es phishing dirigido a directivos.
+33. **[2024]** Indique la respuesta correcta sobre el formato de firma digital CAdES:
    - **Respuesta correcta:** Es apropiado para firmar ficheros grandes, especialmente si la firma contiene el documento original porque optimiza el espacio de la información.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Es apropiado para firmar ficheros grandes, especialmente si la firma contiene el documento original porque optimiza el espacio de la información.
-33. **[2024]** Indique la respuesta correcta sobre el instrumento para medir la eficiencia de los CPD, conocido como variable PUE (Power Usage Effectiveness):
+   - **Clave:** CAdES (CMS) es binario y adecuado para ficheros grandes. Office usa XMLDSig/XAdES, el formato XML es XAdES y para documentos PDF se usa PAdES.
+34. **[2024]** Indique la respuesta correcta sobre el instrumento para medir la eficiencia de los CPD, conocido como variable PUE (Power Usage Effectiveness):
    - **Respuesta correcta:** Sirve para comparar el total de energía consumida por el CPD con la cantidad de energía que realmente consume el equipamiento de TI (tecnologías de la información).
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Sirve para comparar el total de energía consumida por el CPD con la cantidad de energía que realmente consume el equipamiento de TI (tecnologías de la información).
-34. **[2024]** Indique la respuesta correcta sobre el significado del conjunto de códigos de respuesta 3xx del protocolo HTTP:
+   - **Clave:** PUE = energía total del CPD / energía de los equipos de TI. El valor ideal es 1; cuanto más cerca de 1, menos energía se va en refrigeración y otros consumos.
+35. **[2024]** Indique la respuesta correcta sobre el significado del conjunto de códigos de respuesta 3xx del protocolo HTTP:
    - **Respuesta correcta:** Redirecciones: el cliente tiene que tomar una acción adicional para completar la petición.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Redirecciones: el cliente tiene que tomar una acción adicional para completar la petición.
-35. **[2024]** La herramienta del CCN que proporciona visibilidad y control sobre la red es:
+   - **Clave:** Los códigos 3xx son redirecciones: el cliente debe hacer algo más, como seguir la cabecera Location (301, 302, 304…). 2xx indica éxito, 4xx errores del cliente y 5xx errores del servidor.
+36. **[2024]** La herramienta del CCN que proporciona visibilidad y control sobre la red es:
    - **Respuesta correcta:** EMMA.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) EMMA.
-36. **[2024]** La norma IEEE 802.11 se refiere a:
+   - **Clave:** EMMA es la herramienta del CCN para tener visibilidad y control sobre la red (control de acceso y detección de dispositivos). CARMEN detecta amenazas persistentes y MONICA y OLVIDO son otras herramientas del CCN.
+37. **[2024]** La norma IEEE 802.11 se refiere a:
    - **Respuesta correcta:** Redes inalámbricas.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Redes inalámbricas.
-37. **[2024]** La regla 3-2-1 de las copias de seguridad consiste en:
+   - **Clave:** IEEE 802.11 son las redes de área local inalámbricas (Wi-Fi). 802.16 es WiMAX (redes metropolitanas inalámbricas).
+38. **[2024]** La regla 3-2-1 de las copias de seguridad consiste en:
    - **Respuesta correcta:** Conservar 3 copias de los datos, en 2 medios diferentes con 1 copia almacenada en un lugar externo a la organización.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Conservar 3 copias de los datos, en 2 medios diferentes con 1 copia almacenada en un lugar externo a la organización.
-38. **[2024]** Referente a la Infraestructura Convergente (CI), señale la respuesta correcta:
+   - **Clave:** Regla 3-2-1: tres copias de los datos, en dos medios distintos y una de ellas fuera de la organización.
+39. **[2024]** Referente a la Infraestructura Convergente (CI), señale la respuesta correcta:
    - **Respuesta correcta:** Es una solución definida por hardware que combina cómputo, redes, almacenamiento, administración de sistemas y software en un paquete preconfigurado que funciona como un sistema singular.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Es una solución definida por hardware que combina cómputo, redes, almacenamiento, administración de sistemas y software en un paquete preconfigurado que funciona como un sistema singular.
-39. **[2022]** Señale qué afirmación es correcta con respecto a las soluciones de Ciberseguridad proporcionadas por el Centro Criptológico Nacional (CCN):
+   - **Clave:** La infraestructura convergente es un paquete preconfigurado de hardware que integra cómputo, red, almacenamiento y gestión, y funciona como un único sistema. Simplifica la gestión y el escalado. La hiperconvergente va más allá y lo define todo por software.
+40. **[2022]** Señale qué afirmación es correcta con respecto a las soluciones de Ciberseguridad proporcionadas por el Centro Criptológico Nacional (CCN):
    - **Respuesta correcta:** ELENA, Simulador de Técnicas de Cibervigilancia.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) ELENA, Simulador de Técnicas de Cibervigilancia.
-40. **[2022]** Dentro de la topología de las redes de área local, aquella que se caracteriza por existir un enlace punto a punto directo entre los Equipos Terminal de Datos (DTE) vecinos que operan en un solo sentido, se denomina:
+   - **Clave:** ELENA es el simulador de técnicas de cibervigilancia del CCN. Las descripciones de las otras opciones no corresponden a esas herramientas; por ejemplo, CLARA comprueba el cumplimiento técnico del ENS en los equipos.
+41. **[2022]** Dentro de la topología de las redes de área local, aquella que se caracteriza por existir un enlace punto a punto directo entre los Equipos Terminal de Datos (DTE) vecinos que operan en un solo sentido, se denomina:
    - **Respuesta correcta:** Topología de anillo.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Topología de anillo.
-41. **[2022]** Señale la respuesta INCORRECTA con respecto al ataque KRACK:
+   - **Clave:** En la topología en anillo, cada equipo se conecta punto a punto con sus vecinos y los datos circulan en un solo sentido (por ejemplo, Token Ring o FDDI).
+42. **[2022]** Señale la respuesta INCORRECTA con respecto al ataque KRACK:
    - **Respuesta correcta:** Distinta clave de cifrado es utilizada con valores NONCE que ya han sido utilizados en pasado.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Distinta clave de cifrado es utilizada con valores NONCE que ya han sido utilizados en pasado.
-42. **[2022]** ¿Cuál de las siguientes herramientas se utiliza para la detección y prevención de intrusiones (HIDS)?
+   - **Clave:** La afirmación incorrecta es la c): KRACK fuerza la reinstalación de la misma clave ya en uso, lo que reinicia los nonces y permite reutilizarlos con esa clave. Ataca el handshake de 4 vías de WPA2.
+43. **[2022]** ¿Cuál de las siguientes herramientas se utiliza para la detección y prevención de intrusiones (HIDS)?
    - **Respuesta correcta:** OSSEC
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) OSSEC
-43. **[2019]** ¿Cuál de los siguientes protocolos está asociado al descubrimiento de servicios web?
+   - **Clave:** OSSEC es un HIDS de código abierto: analiza registros, comprueba la integridad de ficheros, detecta rootkits y puede responder de forma activa. Wazuh deriva de él.
+44. **[2019]** ¿Cuál de los siguientes protocolos está asociado al descubrimiento de servicios web?
    - **Respuesta correcta:** UDDI (Universal Description Discovery and Integration).
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) UDDI (Universal Description Discovery and Integration).
-44. **[2019]** En relación a los riesgos de seguridad en aplicaciones, según OWASP, ¿qué tipo de fallo ocurre cuando datos no confiables son enviados a un intérprete como parte de un comando o consulta?
+   - **Clave:** UDDI es el registro para publicar y descubrir servicios web SOAP/WSDL. LLDP descubre vecinos en la capa 2 y SSDP se usa en UPnP.
+45. **[2019]** En relación a los riesgos de seguridad en aplicaciones, según OWASP, ¿qué tipo de fallo ocurre cuando datos no confiables son enviados a un intérprete como parte de un comando o consulta?
    - **Respuesta correcta:** Inyección.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Inyección.
-45. **[2019]** ¿Qué tipo de ataque lleva a cabo el virus Ryuk?
+   - **Clave:** La inyección (SQL, comandos, LDAP…) ocurre cuando datos no confiables llegan a un intérprete dentro de un comando o una consulta. Ocupa el puesto A03 del OWASP Top 10 de 2021.
+46. **[2019]** ¿Qué tipo de ataque lleva a cabo el virus Ryuk?
    - **Respuesta correcta:** Ransomware
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Ransomware
-46. **[2019]** ¿Cuál de los siguientes algoritmos de cifrado es de clave pública?
+   - **Clave:** Ryuk es un ransomware dirigido contra organizaciones; en 2021 afectó, por ejemplo, al SEPE.
+47. **[2019]** ¿Cuál de los siguientes algoritmos de cifrado es de clave pública?
    - **Respuesta correcta:** RSA
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) RSA
-47. **[2019]** ¿Cuál de las siguientes herramientas del CCN-CERT se utiliza para la detección de amenazas complejas en el puesto del usuario?
+   - **Clave:** RSA es de clave pública (asimétrico). Blowfish, IDEA y Twofish son cifrados simétricos.
+48. **[2019]** ¿Cuál de las siguientes herramientas del CCN-CERT se utiliza para la detección de amenazas complejas en el puesto del usuario?
    - **Respuesta correcta:** CLAUDIA
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) CLAUDIA
-48. **[2018]** ¿Cuál de los siguientes es un algoritmo de cifrado asimétrico?
+   - **Clave:** CLAUDIA es la herramienta del CCN-CERT para detectar amenazas complejas en el puesto de usuario (basada en microCLAUDIA y en un EDR). MARIA analiza malware de forma estática y GLORIA es un SIEM.
+49. **[2018]** ¿Cuál de los siguientes es un algoritmo de cifrado asimétrico?
    - **Respuesta correcta:** ElGamal
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) ElGamal
-49. **[2018]** Según estándar ANSI/TIA 942, ¿a qué TIER debe corresponderse un CPD para cumplir con un grado de disponibilidad del 99,741%?
+   - **Clave:** ElGamal es un algoritmo asimétrico basado en el logaritmo discreto. AES, Blowfish y TDES son simétricos.
+50. **[2018]** Según estándar ANSI/TIA 942, ¿a qué TIER debe corresponderse un CPD para cumplir con un grado de disponibilidad del 99,741%?
    - **Respuesta correcta:** TIER 2
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) TIER 2
+   - **Clave:** Disponibilidad según TIA-942: Tier I, 99,671 %; Tier II, 99,741 %; Tier III, 99,982 %; Tier IV, 99,995 %.
 
 ## Tema IV.6: Comunicaciones: medios de transmisión, modos de comunicación, equipos terminales y de interconexión, redes de conmutación y de difusión, comunicaciones móviles e inalámbricas
 
@@ -1033,343 +1144,588 @@ Elementos de un sistema de comunicación, conceptos de señal (ancho de banda, v
 - Baudios = símbolos por segundo; no siempre coinciden con bit/s.
 - SOHO = Small Office / Home Office.
 
-### Preguntas oficiales reales INAP 2019-2025 (23 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** En el contexto de las redes de comunicaciones, ¿cuál es una característica definitoria de la conmutación de circuitos frente a la conmutación de paquetes?
    - **Respuesta correcta:** Se establece un camino físico o lógico dedicado y exclusivo entre los nodos durante la comunicación.
-   - **Clave:** Pregunta oficial #72 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Se establece un camino físico o lógico dedicado y exclusivo entre los nodos durante la comunicación.».
+   - **Clave:** La conmutación de circuitos reserva un camino dedicado durante toda la comunicación, como en la telefonía tradicional. Compartir el ancho de banda y que cada paquete siga una ruta distinta son propios de la conmutación de paquetes.
 2. **[2025]** ¿Cuántos canales Bluetooth Low Energy (LE) utiliza el mecanismo Extended Advertising introducido en Bluetooth Core 5.0?
    - **Respuesta correcta:** 40 canales.
-   - **Clave:** Pregunta de reserva #5 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «40 canales.» (repasar Tema IV.6 en el Manual).
+   - **Clave:** Bluetooth LE usa 40 canales de 2 MHz: 3 primarios de anuncio y 37 de datos. Con Extended Advertising (Bluetooth 5.0), los 37 canales de datos también se usan como canales secundarios de anuncio, así que se emplean los 40.
 3. **[2025]** ¿Qué es la tecnología VPLS?
    - **Respuesta correcta:** Es una tecnología que permite unir redes Ethernet geográficamente dispersas haciendo que compartan un mismo dominio de difusión.
-   - **Clave:** Pregunta oficial #69 (TAI LI 2025 extraordinario). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
+   - **Clave:** VPLS (Virtual Private LAN Service) une sedes Ethernet dispersas a través de una red MPLS como si compartieran el mismo dominio de difusión. La opción b) describe MPLS, la c) IPsec y la d) BGP.
 4. **[2025]** El estándar H.245 propuesto por ITU es descrito como:
    - **Respuesta correcta:** Protocolo de control para comunicación multimedia.
-   - **Clave:** Pregunta oficial #70 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Protocolo de control para comunicación multimedia.».
-5. **[2024]** La norma IEEE 802.11 se refiere a:
+   - **Clave:** H.245 es el protocolo de control de la familia H.323: negocia capacidades y abre y cierra canales lógicos. H.323 es el marco de sistemas multimedia por paquetes y H.225.0, la señalización de llamada.
+5. **[2025]** El protocolo SIP (Session Initiation Protocol) utiliza por defecto el puerto:
+   - **Respuesta correcta:** 5060 tanto en TCP como en UDP.
+   - **Clave:** SIP usa por defecto el puerto 5060 en UDP y TCP (y el 5061 sobre TLS).
+6. **[2024]** La norma IEEE 802.11 se refiere a:
    - **Respuesta correcta:** Redes inalámbricas.
-   - **Clave:** Pregunta oficial #66 (TAI LI 2024 modelo A). Clave: Medios/Wi-Fi: Cat 6A 10G a 100 m; monomodo mayor alcance (núcleo fino); Wi-Fi 6=802.11ax, Wi-Fi 7=802.11be, WPA3 (SAE), CSMA/CA.
-6. **[2024]** Señale cuál de las siguientes tecnologías NO es una tecnología LPWAN:
+   - **Clave:** IEEE 802.11 son las redes de área local inalámbricas (Wi-Fi). 802.16 es WiMAX (redes metropolitanas inalámbricas).
+7. **[2024]** Señale cuál de las siguientes tecnologías NO es una tecnología LPWAN:
    - **Respuesta correcta:** Bluetooth LE.
-   - **Clave:** Pregunta oficial #71 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Bluetooth LE.» (repasar Tema IV.6 en el Manual).
-7. **[2023]** Cuál es la respuesta INCORRECTA acerca de la fibra óptica plástica (POF):
+   - **Clave:** Bluetooth LE es una tecnología de área personal de corto alcance. LoRaWAN, Sigfox y NB-IoT son LPWAN (bajo consumo y largo alcance).
+8. **[2023]** Cuál es la respuesta INCORRECTA acerca de la fibra óptica plástica (POF):
    - **Respuesta correcta:** Ofrece un núcleo conductor menor que el de la fibra tradicional.
-   - **Clave:** Pregunta oficial #72 (TAI LI 2023 (OEP 2020-2022)). Clave: Medios/Wi-Fi: Cat 6A 10G a 100 m; monomodo mayor alcance (núcleo fino); Wi-Fi 6=802.11ax, Wi-Fi 7=802.11be, WPA3 (SAE), CSMA/CA.
-8. **[2023]** ¿Cuál de los siguientes organismos está especializado en telecomunicaciones de la Organización de las Naciones Unidas (ONU), encargado de regular las telecomunicaciones a nivel internacional entre las distintas administraciones y empresas operadoras?
+   - **Clave:** La afirmación incorrecta es la c): la fibra óptica plástica tiene un núcleo mayor (alrededor de 1 mm) que la fibra de vidrio, y por eso es más fácil de conectar y más flexible.
+9. **[2023]** ¿Cuál de los siguientes organismos está especializado en telecomunicaciones de la Organización de las Naciones Unidas (ONU), encargado de regular las telecomunicaciones a nivel internacional entre las distintas administraciones y empresas operadoras?
    - **Respuesta correcta:** ITU
-   - **Clave:** Pregunta oficial #75 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «ITU».
-9. **[2023]** Indique cuáles son los diferentes tipos de configuración contemplados para WPS:
+   - **Clave:** La UIT (ITU) es el organismo especializado de la ONU en telecomunicaciones: espectro, normas (ITU-T) y cooperación entre administraciones y operadores.
+10. **[2023]** Indique cuáles son los diferentes tipos de configuración contemplados para WPS:
    - **Respuesta correcta:** PIN, PBC, NFC, USB
-   - **Clave:** Pregunta de reserva #5 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «PIN, PBC, NFC, USB».
-10. **[2019]** Sobre redes inalámbricas, indique cuál de las siguientes afirmaciones es INCORRECTA:
+   - **Clave:** WPS contempla los métodos PIN, PBC (pulsar un botón), NFC y USB, este último ya en desuso. El método PIN es vulnerable a fuerza bruta.
+11. **[2019]** Sobre redes inalámbricas, indique cuál de las siguientes afirmaciones es INCORRECTA:
    - **Respuesta correcta:** La seguridad del protocolo WEP es superior a la del protocolo WPA2.
-   - **Clave:** Pregunta oficial #70 (TAI LI 2019). Clave: Medios/Wi-Fi: Cat 6A 10G a 100 m; monomodo mayor alcance (núcleo fino); Wi-Fi 6=802.11ax, Wi-Fi 7=802.11be, WPA3 (SAE), CSMA/CA.
-11. **[2019]** El estándar comercializado con el nombre de Wi-Fi 6 se corresponde con el estándar de IEEE:
+   - **Clave:** La afirmación incorrecta es la b): WEP es mucho menos seguro que WPA2 y se rompe en minutos. Lo demás es cierto: la banda de 5 GHz tiene menos alcance y los 2,4 GHz comparten espectro con Bluetooth.
+12. **[2019]** El estándar comercializado con el nombre de Wi-Fi 6 se corresponde con el estándar de IEEE:
    - **Respuesta correcta:** 802.11ax
-   - **Clave:** Pregunta oficial #71 (TAI LI 2019). Clave: Medios/Wi-Fi: Cat 6A 10G a 100 m; monomodo mayor alcance (núcleo fino); Wi-Fi 6=802.11ax, Wi-Fi 7=802.11be, WPA3 (SAE), CSMA/CA.
-12. **[2019]** ¿Qué es una red Scatternet?
+   - **Clave:** Wi-Fi 6 es el estándar IEEE 802.11ax. Wi-Fi 5 es 802.11ac y Wi-Fi 7, 802.11be.
+13. **[2019]** ¿Qué es una red Scatternet?
    - **Respuesta correcta:** Es un grupo de Piconets.
-   - **Clave:** Pregunta oficial #79 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Es un grupo de Piconets.».
-13. **[2018]** Señale la correcta en cuanto a los medios de transmisión:
+   - **Clave:** Una scatternet es la unión de varias piconets de Bluetooth: un dispositivo que participa en dos piconets hace de puente entre ellas.
+14. **[2018]** Señale la correcta en cuanto a los medios de transmisión:
    - **Respuesta correcta:** En los medios de transmisión no guiados es necesario el uso de dispositivos que emitan o capten la señal.
    - **Clave:** En los medios no guiados (radio, microondas, infrarrojos) hacen falta antenas o dispositivos que emitan y capten la señal; la señal no queda confinada.
-14. **[2018]** En relación con el segundo dividendo digital, ¿qué banda es la que necesitará ser liberada?
+15. **[2018]** En relación con el segundo dividendo digital, ¿qué banda es la que necesitará ser liberada?
    - **Respuesta correcta:** La banda de 700 MHz.
    - **Clave:** El segundo dividendo digital liberó la banda de 700 MHz (694-790 MHz) de la TDT para su uso por la telefonía móvil 5G.
-15. **[2018]** ¿Cuál de los siguientes protocolos NO tiene relación directa con la telefonía IP?
+16. **[2018]** ¿Cuál de los siguientes protocolos NO tiene relación directa con la telefonía IP?
    - **Respuesta correcta:** NETCDF
    - **Clave:** H.323, SIP y RTP son protocolos de VoIP; NetCDF es un formato de datos científicos.
-16. **[2025]** De conformidad con el artículo 17 del Real Decreto 209/2003, de 21 de febrero, por el que se regulan los registros y las notificaciones telemáticas, así como la utilización de medios telemáticos para la sustitución de la aportación de certificados por los ciudadanos, ¿cuándo podrá realizarse la presentación de solicitudes, escritos y comunicaciones en los registros telemáticos?
+17. **[2025]** De conformidad con el artículo 17 del Real Decreto 209/2003, de 21 de febrero, por el que se regulan los registros y las notificaciones telemáticas, así como la utilización de medios telemáticos para la sustitución de la aportación de certificados por los ciudadanos, ¿cuándo podrá realizarse la presentación de solicitudes, escritos y comunicaciones en los registros telemáticos?
    - **Respuesta correcta:** Durante las 24 horas de todos los días del año.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Durante las 24 horas de todos los días del año.
-17. **[2025]** ¿Cómo se denomina a la degradación de la señal que consiste en la pérdida de energía de la misma a medida que se propaga por el medio de transmisión?
+   - **Clave:** Según el art. 17 del RD 209/2003 (hoy derogado), los registros telemáticos admitían presentaciones las 24 horas de todos los días del año. La Ley 39/2015 mantiene la misma regla para el registro electrónico (art. 31).
+18. **[2025]** ¿Cómo se denomina a la degradación de la señal que consiste en la pérdida de energía de la misma a medida que se propaga por el medio de transmisión?
    - **Respuesta correcta:** Atenuación.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Atenuación.
-18. **[2025]** ¿Cuántos canales Bluetooth Low Energy (LE) utiliza el mecanismo Extended Advertising introducido en Bluetooth Core 5.0?
+   - **Clave:** La atenuación es la pérdida de energía de la señal con la distancia; se compensa con repetidores o amplificadores. La diafonía es la interferencia entre pares cercanos.
+19. **[2025]** ¿Cuántos canales Bluetooth Low Energy (LE) utiliza el mecanismo Extended Advertising introducido en Bluetooth Core 5.0?
    - **Respuesta correcta:** 40 canales.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) 40 canales.
-19. **[2019]** Sobre redes inalámbricas, indique cuál de las siguientes afirmaciones es INCORRECTA:
+   - **Clave:** Bluetooth LE usa 40 canales de 2 MHz: 3 primarios de anuncio y 37 de datos. Con Extended Advertising (Bluetooth 5.0), los 37 canales de datos también se usan como canales secundarios de anuncio, así que se emplean los 40.
+20. **[2019]** Sobre redes inalámbricas, indique cuál de las siguientes afirmaciones es INCORRECTA:
    - **Respuesta correcta:** La seguridad del protocolo WEP es superior a la del protocolo WPA2.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) La seguridad del protocolo WEP es superior a la del protocolo WPA2.
-20. **[2019]** El estándar comercializado con el nombre de Wi-Fi 6 se corresponde con el estándar de IEEE:
+   - **Clave:** La afirmación incorrecta es la b): WEP es mucho menos seguro que WPA2 y se rompe en minutos. Lo demás es cierto: la banda de 5 GHz tiene menos alcance y los 2,4 GHz comparten espectro con Bluetooth.
+21. **[2019]** El estándar comercializado con el nombre de Wi-Fi 6 se corresponde con el estándar de IEEE:
    - **Respuesta correcta:** 802.11ax
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) 802.11ax
-21. **[2018]** Indique qué longitudes de onda son las apropiadas para utilizar con fibra monomodo:
+   - **Clave:** Wi-Fi 6 es el estándar IEEE 802.11ax. Wi-Fi 5 es 802.11ac y Wi-Fi 7, 802.11be.
+22. **[2018]** Indique qué longitudes de onda son las apropiadas para utilizar con fibra monomodo:
    - **Respuesta correcta:** 1310 y 1550 nm.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) 1310 y 1550 nm.
-22. **[2018]** En una transmisión se envían secuencialmente dos tramas (A:0111011 ; B:0011100). Para incorporar un mecanismo de detección de errores se va a añadir un bit de paridad impar a cada una. ¿Cuáles serían los bits de paridad impar en cada caso?
+   - **Clave:** La fibra monomodo trabaja en las segunda y tercera ventanas (1310 y 1550 nm). La multimodo usa sobre todo 850 y 1300 nm.
+23. **[2018]** En una transmisión se envían secuencialmente dos tramas (A:0111011 ; B:0011100). Para incorporar un mecanismo de detección de errores se va a añadir un bit de paridad impar a cada una. ¿Cuáles serían los bits de paridad impar en cada caso?
    - **Respuesta correcta:** A:0 ; B:0
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) A:0 ; B:0
-23. **[2018]** Señale la respuesta INCORRECTA en relación con la tecnología Bluetooth:
+   - **Clave:** Paridad impar: el total de unos debe ser impar. A tiene cinco unos (bit 0) y B tiene tres (bit 0).
+24. **[2018]** Señale la respuesta INCORRECTA en relación con la tecnología Bluetooth:
    - **Respuesta correcta:** Los sistemas Bluetooth operan en la banda ISM de los 5 GHz.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Los sistemas Bluetooth operan en la banda ISM de los 5 GHz.
+   - **Clave:** La afirmación incorrecta es la d): Bluetooth opera en la banda ISM de 2,4 GHz, no en la de 5 GHz.
 
 ## Tema IV.7: El modelo TCP/IP y el modelo de referencia OSI de ISO; protocolos TCP/IP
 
-Arquitecturas de comunicaciones por capas; el modelo OSI (7 capas, funciones, unidades de datos y dispositivos) y la arquitectura TCP/IP (4 capas) con su comparación; protocolos de enlace (Ethernet, ARP), de red (IPv4, IPv6, ICMP, encaminamiento, NAT), de transporte (TCP y UDP, puertos) y de aplicación; direccionamiento IPv4, clases, rangos privados, CIDR y método rápido de subredes para el supuesto práctico; direccionamiento IPv6.
+Es el tema más preguntado del Bloque IV: 83 de las 1.260 preguntas oficiales de 2018 a 2025, entre la primera parte y los supuestos. Cubre los conceptos de las arquitecturas por capas (servicio, protocolo, interfaz, SAP, PDU y primitivas); el modelo OSI capa a capa; la arquitectura TCP/IP y su comparación con OSI; Ethernet y ARP; la cabecera IPv4 y la fragmentación; el direccionamiento IPv4 (clases, direcciones especiales, CIDR, VLSM y agregación) con ejercicios resueltos de subredes para el supuesto; ICMP y las herramientas de diagnóstico; el encaminamiento (RIP, OSPF, EIGRP, IS-IS y BGP) y NAT; TCP en detalle (cabecera, estados, control de flujo y de congestión), UDP, SCTP y QUIC; los puertos imprescindibles; un repaso de los protocolos de aplicación, e IPv6 completo (formato, tipos, cabecera, NDP, SLAAC y transición).
 
 ### Ideas clave para el examen
-- OSI, de abajo arriba: 1 física, 2 enlace de datos, 3 red, 4 transporte, 5 sesión, 6 presentación y 7 aplicación.
-- TCP/IP: acceso a red, internet, transporte y aplicación (4 capas).
-- TCP: orientado a conexión y fiable (three-way handshake SYN, SYN-ACK, ACK). UDP: sin conexión, sin garantías, más ligero.
-- Hosts de una subred = 2^(32 − prefijo) − 2. Un /20 tiene 4094 hosts; un /21, 2046; un /25, 126; un /26, 62.
-- Privadas: 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16. IPv6: 128 bits; multicast ff00::/8; enlace local fe80::/10.
+- OSI, de abajo arriba: 1 física, 2 enlace, 3 red, 4 transporte, 5 sesión, 6 presentación y 7 aplicación. Regla mnemotécnica: «Fíjate En Rojo, Todo Se Pinta Azul».
+- TCP/IP (RFC 1122) tiene 4 capas: acceso a red (enlace), internet, transporte y aplicación. La aplicación de TCP/IP asume las capas 5, 6 y 7 de OSI.
+- Unidades de datos: bit (1), trama (2), paquete (3), segmento TCP o datagrama UDP (4) y mensaje o datos (5-7). Dispositivos: hub y repetidor en la capa 1, switch y puente en la 2, router en la 3.
+- Servicio confirmado: Request → Indication → Response → Confirm. Servicio no confirmado: solo Request e Indication. La capa N presta servicio a la N+1 a través de un SAP.
+- Hosts de una subred = 2^(32 − prefijo) − 2. /30 → 2, /29 → 6, /28 → 14, /27 → 30, /26 → 62, /25 → 126, /24 → 254, /23 → 510, /22 → 1022, /21 → 2046, /20 → 4094.
+- Privadas (RFC 1918): 10/8, 172.16/12 (de 172.16 a 172.31) y 192.168/16. Otras especiales: 127/8 loopback, 169.254/16 APIPA y 100.64/10 CGNAT.
+- TCP: orientado a conexión y fiable, con establecimiento en tres pasos (SYN, SYN+ACK, ACK) y cierre en cuatro (FIN, ACK, FIN, ACK). UDP: sin conexión, con cabecera de 8 bytes. QUIC (HTTP/3) va sobre UDP e integra TLS 1.3.
+- IPv6: 128 bits, cabecera fija de 40 bytes y sin broadcast. Enlace local fe80::/10, ULA fc00::/7, multicast ff00::/8 y documentación 2001:db8::/32. NDP (ICMPv6, tipos 133 a 137) sustituye a ARP.
 
 ### Normativa y referencias oficiales
-- ISO/IEC 7498-1 (modelo OSI)
-- RFC 791 (IPv4), RFC 8200 (IPv6), RFC 9293 (TCP), RFC 768 (UDP) (https://www.rfc-editor.org/rfc/rfc9293)
-- RFC 1918 (direcciones privadas) y RFC 4632 (CIDR) (https://www.rfc-editor.org/rfc/rfc1918)
-- IANA · registro de puertos (https://www.iana.org/assignments/service-names-port-numbers/)
+- ISO/IEC 7498-1:1994 · Modelo básico de referencia OSI
+- RFC 1122 y RFC 1123 · Requisitos de los hosts de internet (capas de TCP/IP) (https://www.rfc-editor.org/rfc/rfc1122)
+- RFC 791 · IPv4 (https://www.rfc-editor.org/rfc/rfc791)
+- RFC 8200 · IPv6 (estándar de internet STD 86) (https://www.rfc-editor.org/rfc/rfc8200)
+- RFC 9293 · TCP (2022, sustituye a la RFC 793) (https://www.rfc-editor.org/rfc/rfc9293)
+- RFC 768 · UDP (https://www.rfc-editor.org/rfc/rfc768)
+- RFC 9000 · QUIC y RFC 9114 · HTTP/3 (https://www.rfc-editor.org/rfc/rfc9000)
+- RFC 1918 (direcciones privadas), RFC 4632 (CIDR) y RFC 6890 (direcciones de uso especial) (https://www.rfc-editor.org/rfc/rfc6890)
+- RFC 4861 (NDP) y RFC 4862 (SLAAC) (https://www.rfc-editor.org/rfc/rfc4861)
+- IANA · registro de puertos y de números de protocolo (https://www.iana.org/assignments/service-names-port-numbers/)
 
-### 1. Arquitecturas por capas y el modelo OSI
-Las arquitecturas de comunicaciones dividen el problema en capas: cada capa ofrece servicios a la superior usando los de la inferior y se comunica con su capa homóloga del otro extremo mediante un protocolo. Al bajar por las capas, cada una añade su cabecera (encapsulación). El modelo OSI (Open Systems Interconnection, ISO/IEC 7498, 1984) es un modelo de referencia teórico de 7 capas.
+### 1. Arquitecturas de comunicaciones por capas: conceptos
+Una arquitectura de red divide la comunicación en capas o niveles jerárquicos. Cada capa N presta servicios a la capa N+1 usando los de la capa N−1, y dialoga con su capa homóloga (par o peer) del otro sistema mediante un protocolo. Así se reduce la complejidad y se puede cambiar la implementación de una capa sin afectar a las demás, siempre que se mantenga la interfaz.
 
-| Capa OSI | Función | Unidad de datos (PDU) | Ejemplos |
+Al enviar, cada capa añade su información de control (cabecera y, a veces, cola) a los datos que recibe de la capa superior: es la encapsulación. Al recibir, cada capa quita su cabecera (desencapsulación) y entrega el resto hacia arriba.
+
+| Concepto | Definición |
+| --- | --- |
+| Entidad | Elemento activo de una capa (proceso o hardware). Las entidades del mismo nivel en sistemas distintos son entidades pares. |
+| Servicio | Conjunto de funciones que una capa ofrece a la superior («qué» se hace). Puede ser orientado a conexión o sin conexión, y confirmado o no confirmado. |
+| Protocolo | Reglas (sintaxis, semántica y temporización) que siguen las entidades pares para comunicarse («cómo» se hace). |
+| Interfaz | Frontera entre dos capas adyacentes del mismo sistema, por la que se accede al servicio. |
+| SAP (punto de acceso al servicio) | Punto de la interfaz donde la capa N+1 accede al servicio de la capa N; se identifica con una dirección (por ejemplo, un puerto en transporte o una dirección IP en red). |
+| SDU, PCI y PDU | SDU: datos que recibe la capa desde arriba. PCI: información de control que añade (cabecera). PDU = PCI + SDU, la unidad que intercambian las entidades pares. La PDU de la capa N+1 es la SDU de la capa N. |
+| Primitivas de servicio | Request (la entidad usuaria pide el servicio), Indication (se notifica el evento al otro extremo), Response (el otro extremo responde) y Confirm (el solicitante recibe la confirmación). |
+
+- Servicio confirmado: usa las cuatro primitivas, como el establecimiento de una conexión. Servicio no confirmado: solo Request e Indication, como el envío de un datagrama.
+- Orientado a conexión: tiene tres fases (establecimiento, transferencia y liberación) y suele mantener el orden, como TCP. Sin conexión: cada unidad viaja por separado, como IP o UDP.
+- Las arquitecturas propietarias históricas fueron SNA (IBM, 1974), DECnet (DEC) y AppleTalk; las abiertas, OSI (ISO) y TCP/IP (DARPA/IETF).
+
+### 2. El modelo de referencia OSI
+El modelo OSI (Open Systems Interconnection) lo publicó ISO en 1984 como ISO 7498; la versión vigente es ISO/IEC 7498-1:1994 (equivalente a la Recomendación X.200 de la UIT-T). Es un modelo de referencia: define capas y funciones, no protocolos concretos. Sus protocolos propios (X.400, X.500, FTAM, CMIP…) tuvieron poca implantación, pero el modelo se usa como vocabulario común: «un switch de capa 3», «un firewall de capa 7».
+
+Las capas 1 a 3 forman la subred de comunicaciones (están en todos los nodos del camino) y las capas 4 a 7 son extremo a extremo (solo en los sistemas finales). La capa 4 hace de frontera entre la red y las aplicaciones.
+
+| Capa | Funciones principales | PDU | Protocolos y dispositivos de ejemplo |
 | --- | --- | --- | --- |
-| 7 · Aplicación | Servicios de red para las aplicaciones del usuario | Datos / mensajes | HTTP, SMTP, DNS, FTP, SSH, SNMP, DHCP |
-| 6 · Presentación | Representación de los datos: sintaxis de transferencia, codificación, cifrado y compresión | Datos | ASN.1, TLS (en parte), codificaciones |
-| 5 · Sesión | Establecimiento, mantenimiento, sincronización y cierre del diálogo | Datos | RPC, NetBIOS |
-| 4 · Transporte | Comunicación extremo a extremo entre procesos: segmentación, control de flujo y de errores, fiabilidad, multiplexación por puertos | Segmento (TCP) / datagrama (UDP) | TCP, UDP, SCTP, QUIC |
-| 3 · Red | Direccionamiento lógico y encaminamiento entre redes | Paquete | IP, ICMP, IPsec, OSPF, BGP; routers |
-| 2 · Enlace de datos | Transferencia fiable entre nodos adyacentes: tramas, direccionamiento físico (MAC), detección de errores y control de acceso al medio (subcapas LLC y MAC) | Trama | Ethernet, Wi-Fi 802.11, PPP; conmutadores y puentes |
-| 1 · Física | Transmisión de bits por el medio: señales, conectores, niveles eléctricos | Bit | Cables, fibra, radio, repetidores, concentradores (hubs) |
+| 7 · Aplicación | Interfaz con los procesos de usuario y servicios de red: transferencia de ficheros, correo, directorio, gestión | Mensaje / datos | HTTP, SMTP, FTP, DNS, SNMP, LDAP; X.400, X.500, FTAM y CMIP en OSI; pasarelas de aplicación y proxies |
+| 6 · Presentación | Representación de los datos: sintaxis abstracta y de transferencia, conversión de códigos, cifrado y compresión | Datos | ASN.1 con BER/DER, XDR, MIME; conversión EBCDIC/ASCII |
+| 5 · Sesión | Gestión del diálogo (símplex, semidúplex, dúplex), testigos, puntos de sincronización y recuperación, apertura y cierre de sesiones | Datos | RPC, NetBIOS, SQL*Net, PPTP (control) |
+| 4 · Transporte | Comunicación extremo a extremo entre procesos: segmentación y reensamblado, multiplexación (puertos), control de errores y de flujo extremo a extremo, calidad de servicio | Segmento (TCP) / datagrama (UDP) | TCP, UDP, SCTP, QUIC |
+| 3 · Red | Direccionamiento lógico, encaminamiento entre redes, control de congestión de la subred, fragmentación | Paquete | IP, ICMP, IGMP, IPsec, OSPF, IS-IS; routers y switches de capa 3 |
+| 2 · Enlace de datos | Entramado, direccionamiento físico (MAC), detección de errores (CRC/FCS), control de flujo en el enlace y de acceso al medio. Subcapas LLC (IEEE 802.2) y MAC | Trama | Ethernet 802.3, Wi-Fi 802.11, PPP, HDLC, 802.1Q (VLAN), STP; switches y puentes |
+| 1 · Física | Transmisión de bits por el medio: características mecánicas, eléctricas, funcionales y de procedimiento (conectores, niveles de tensión, codificación, sincronización) | Bit | RS-232, 10/100/1000BASE-T, fibra, radio; repetidores, hubs, módems, transceptores |
 
-### 2. La arquitectura TCP/IP y su comparación con OSI
-| Capa TCP/IP | Capas OSI equivalentes | Protocolos |
+- Subcapa LLC (Logical Link Control, IEEE 802.2): independiente del medio; multiplexa protocolos de red y puede dar control de flujo y de errores. Subcapa MAC: dependiente del medio; controla el acceso (CSMA/CD en Ethernet clásico, CSMA/CA en Wi-Fi) y usa direcciones MAC.
+- Control de errores en varias capas: la capa 2 detecta errores salto a salto (FCS) y la capa 4 garantiza la fiabilidad extremo a extremo (TCP).
+- Seguridad por capas: cifrado en la capa 2 (MACsec, WPA3), en la 3 (IPsec) y en la 4-7 (TLS). Por eso un firewall «de capa 3/4» filtra por IP y puerto y un WAF trabaja en la capa 7.
+- TLS no encaja bien en OSI: se sitúa entre el transporte y la aplicación. Muchos temarios lo asocian a la capa de presentación (cifrado) y otros a la de sesión. En el examen, si piden «la capa que cifra y comprime», la respuesta es presentación.
+
+### 3. La arquitectura TCP/IP y su comparación con OSI
+TCP/IP nace de los trabajos de Vinton Cerf y Robert Kahn (1974) para ARPANET, financiada por DARPA. El 1 de enero de 1983 ARPANET adoptó TCP/IP en sustitución de NCP («flag day»), y la implementación de BSD Unix lo extendió. Lo normaliza el IETF mediante RFC. Las RFC 1122 y 1123 (1989) describen cuatro capas: enlace (link), internet, transporte y aplicación. Muchos libros usan un modelo híbrido de cinco capas, que separa la física del enlace.
+
+| Capa TCP/IP | Equivale en OSI a | Protocolos |
 | --- | --- | --- |
-| Aplicación | Aplicación, presentación y sesión (7-5) | HTTP/HTTPS, DNS, SMTP, POP3, IMAP, FTP, SFTP, SSH, Telnet, SNMP, DHCP, NTP, LDAP, RDP |
-| Transporte | Transporte (4) | TCP, UDP |
-| Internet (red) | Red (3) | IPv4, IPv6, ICMP, ICMPv6, IGMP, IPsec |
-| Acceso a la red (enlace) | Enlace y física (2-1) | Ethernet, Wi-Fi, PPP, ARP |
+| Aplicación | 7 Aplicación + 6 Presentación + 5 Sesión | HTTP/HTTPS, DNS, DHCP, SMTP, POP3, IMAP, FTP, SFTP, SSH, Telnet, SNMP, NTP, LDAP, RDP, SIP, TLS |
+| Transporte | 4 Transporte | TCP, UDP, SCTP, QUIC (sobre UDP) |
+| Internet | 3 Red | IPv4, IPv6, ICMP, ICMPv6, IGMP, IPsec (AH/ESP); OSPF va directamente sobre IP (protocolo 89) |
+| Acceso a red (enlace) | 2 Enlace + 1 Física | Ethernet, Wi-Fi, PPP, ARP (frontera 2-3), NDP en IPv6 (va sobre ICMPv6) |
 
-- TCP/IP nació de ARPANET (DARPA); fue adoptado como protocolo de la red el 1 de enero de 1983. Es el estándar de facto de internet, mientras que OSI quedó como modelo de referencia. Algunos autores describen TCP/IP con 5 capas (separando física y enlace).
-- Diferencias: OSI separa claramente servicios, interfaces y protocolos y se definió antes que sus protocolos; TCP/IP surgió de protocolos ya implementados. En TCP/IP las funciones de sesión y presentación las asume la aplicación.
-- Encapsulación: datos de aplicación → segmento TCP (cabecera con puertos) → paquete IP (cabecera con direcciones IP) → trama Ethernet (cabecera con MAC y cola con FCS/CRC) → bits.
-- Tamaños: MTU de Ethernet 1500 bytes de carga útil (con jumbo frames, hasta unos 9000). La cabecera IPv4 mínima es de 20 bytes; la de TCP, 20 bytes; la de UDP, 8; la de IPv6, 40 fijos.
+- OSI se diseñó antes que sus protocolos (modelo de jure) y distingue con rigor servicio, interfaz y protocolo. TCP/IP se formalizó después de implementar los protocolos y es el estándar de facto de internet.
+- OSI admite servicios con y sin conexión en la capa de red y solo orientados a conexión en transporte. TCP/IP es al revés: la red es solo sin conexión (IP) y el transporte ofrece las dos opciones (TCP y UDP).
+- En TCP/IP no hay capas de sesión ni de presentación: esas funciones las asume cada aplicación (por ejemplo, TLS o la codificación de HTTP).
+- Encapsulación completa al enviar una página web: datos HTTP → segmento TCP (puertos 49152→443) → paquete IP (IP de origen y de destino, protocolo 6) → trama Ethernet (MAC de origen, MAC de la puerta de enlace, EtherType 0x0800, FCS) → bits por el cable.
+- La MAC de destino de la trama es la del siguiente salto (la puerta de enlace si el destino está en otra red), mientras que la IP de destino es la del equipo final. Por eso la MAC cambia en cada salto y la IP no (salvo que haya NAT).
 
-### 3. Protocolos de enlace y de red
-- Ethernet (IEEE 802.3): tramas con MAC de destino y de origen (48 bits), tipo (EtherType: 0x0800 IPv4, 0x86DD IPv6, 0x0806 ARP) y FCS. Dirección MAC de difusión: FF:FF:FF:FF:FF:FF.
-- ARP (Address Resolution Protocol): obtiene la dirección MAC asociada a una IP de la red local mediante una petición de difusión; las respuestas se guardan en la caché ARP (arp -a; borrar en Windows con arp -d * o netsh interface ip delete arpcache; en Linux, ip neigh flush all). RARP hacía lo contrario (obsoleto). En IPv6 se usa NDP.
-- IPv4 (RFC 791): protocolo de red sin conexión y no fiable («mejor esfuerzo»). Cabecera: versión, longitud, tipo de servicio (DSCP), longitud total, identificación, indicadores y desplazamiento de fragmento, tiempo de vida (TTL: se decrementa en cada salto y el paquete se descarta al llegar a 0), protocolo (1 ICMP, 6 TCP, 17 UDP), suma de comprobación y direcciones de origen y destino de 32 bits.
-- ICMP: mensajes de control y error: solicitud y respuesta de eco (ping: tipos 8 y 0), destino inalcanzable (3), tiempo excedido (11, usado por traceroute/tracert), redirección.
-- Encaminamiento: estático o dinámico. Protocolos de pasarela interior (IGP): RIP (vector de distancia, métrica de saltos, máximo 15), OSPF (estado de enlace, algoritmo de Dijkstra, áreas), EIGRP (Cisco), IS-IS. Protocolo de pasarela exterior entre sistemas autónomos: BGP (vector de rutas; usado en internet). Ruta por defecto 0.0.0.0/0; tabla de rutas (ip route, route print).
-- NAT (traducción de direcciones de red): permite a equipos con direcciones privadas acceder a internet con una dirección pública. NAT estática (1:1), dinámica y PAT o NAT con sobrecarga (muchas a una, usando puertos). Rompe el principio extremo a extremo (problemas con SIP, IPsec).
-- IGMP gestiona la pertenencia a grupos de multidifusión. DHCP asigna configuración automáticamente (tema IV.4).
-
-### 4. Protocolos de transporte: TCP y UDP
-| Característica | TCP | UDP |
+### 4. Capa de acceso a red: Ethernet y ARP
+| Campo de la trama Ethernet II | Tamaño | Contenido |
 | --- | --- | --- |
-| Conexión | Orientado a conexión: establecimiento en tres pasos (SYN → SYN-ACK → ACK) y cierre con FIN/ACK | Sin conexión |
-| Fiabilidad | Fiable: números de secuencia, acuses de recibo (ACK), retransmisiones, entrega ordenada | No garantiza entrega, orden ni duplicados |
-| Control | Control de flujo (ventana deslizante) y de congestión (arranque lento, evitación de congestión) | Ninguno |
-| Cabecera | 20 bytes mínimo; indicadores SYN, ACK, FIN, RST, PSH, URG | 8 bytes (puertos, longitud y suma de comprobación) |
-| Usos | HTTP, HTTPS, SMTP, IMAP, POP3, FTP, SSH, Telnet, RDP, bases de datos | DNS (consultas), DHCP, SNMP, NTP, TFTP, syslog, VoIP (RTP), streaming, QUIC/HTTP3 |
+| Preámbulo + SFD | 7 + 1 bytes | Sincronización (10101010…) y delimitador de inicio (10101011). No cuentan en el tamaño de la trama. |
+| MAC de destino | 6 bytes | Unicast, multicast o difusión (FF:FF:FF:FF:FF:FF) |
+| MAC de origen | 6 bytes | Siempre unicast |
+| Etiqueta 802.1Q (opcional) | 4 bytes | TPID 0x8100 + prioridad (PCP, 3 bits, 802.1p) + DEI + VLAN ID (12 bits: 4094 VLAN útiles) |
+| EtherType / longitud | 2 bytes | 0x0800 IPv4, 0x86DD IPv6, 0x0806 ARP, 0x8100 VLAN, 0x888E 802.1X (EAPOL). Si el valor es ≤ 1500, indica longitud (trama 802.3 con LLC). |
+| Datos | 46-1500 bytes | Si hay menos de 46, se rellena (padding). 1500 bytes es la MTU estándar; las jumbo frames llegan a unos 9000. |
+| FCS | 4 bytes | CRC-32 para detectar errores; la trama errónea se descarta, no se corrige |
 
-- Un socket se identifica por la dirección IP y el puerto; una conexión TCP, por la cuádrupla IP y puerto de origen y destino.
-- Puertos: bien conocidos (0-1023, asignados por la IANA), registrados (1024-49151) y dinámicos o efímeros (49152-65535).
-- DNS usa UDP 53 para las consultas normales y TCP 53 para las transferencias de zona y respuestas grandes.
-- Comprobar la conectividad de capa 4 con un puerto sin el cliente de la aplicación: nc -zv 10.30.20.30 3306 (Linux), Test-NetConnection -Port 3306 (Windows) o telnet host puerto.
-- Capturar el tráfico de un servidor para analizarlo: tcpdump -i eth0 -w captura.pcap y abrirlo con Wireshark.
+- Tamaño de trama: mínimo 64 bytes y máximo 1518 bytes (1522 con etiqueta 802.1Q), sin contar el preámbulo. El mínimo de 64 bytes garantizaba la detección de colisiones en CSMA/CD.
+- Dirección MAC: 48 bits. Los 24 primeros son el OUI del fabricante (asignado por el IEEE) y los 24 últimos los asigna el fabricante. El bit menos significativo del primer octeto indica individual (0) o grupo (1) y el siguiente, universal (0) o administrada localmente (1); los móviles usan MAC aleatorias con este bit a 1.
+- ARP (RFC 826) resuelve IPv4 → MAC en la red local. El equipo envía un ARP Request por difusión («¿quién tiene 192.168.1.1?») y el dueño responde con un ARP Reply en unicast. La respuesta se guarda en la caché ARP con un tiempo de vida.
+- Si el destino está en otra red, el equipo pide por ARP la MAC de su puerta de enlace, no la del destino final.
+- ARP gratuito (gratuitous ARP): un equipo anuncia su propia IP para detectar duplicados o actualizar las cachés tras un cambio (por ejemplo, en una conmutación por error de un clúster). Proxy ARP: un router responde por equipos de otra red.
+- ARP no tiene autenticación, lo que permite el ARP spoofing o envenenamiento (ataque de intermediario). Se mitiga con Dynamic ARP Inspection (DAI) en los switches, entradas estáticas o 802.1X.
+- RARP (MAC → IP) y BOOTP son los antecesores de DHCP. En IPv6, ARP lo sustituye NDP (mensajes Neighbor Solicitation y Advertisement).
 
-### 5. Tabla de puertos imprescindibles
-| Puerto | Protocolo | Puerto | Protocolo |
+### 5. Capa de internet: el protocolo IPv4
+IPv4 (RFC 791, 1981) es un protocolo sin conexión, no fiable y de «mejor esfuerzo» (best effort): no garantiza la entrega, ni el orden, ni la ausencia de duplicados. Esas garantías, si hacen falta, las aporta TCP.
+
+| Campo de la cabecera IPv4 | Bits | Función |
+| --- | --- | --- |
+| Versión | 4 | Vale 4 |
+| IHL (longitud de cabecera) | 4 | En palabras de 32 bits: mínimo 5 (20 bytes) y máximo 15 (60 bytes, con opciones) |
+| DSCP + ECN (antiguo ToS) | 6 + 2 | Calidad de servicio (DiffServ, por ejemplo EF 46 para voz) y notificación explícita de congestión |
+| Longitud total | 16 | Cabecera + datos: máximo 65.535 bytes |
+| Identificación | 16 | Identifica los fragmentos de un mismo datagrama |
+| Indicadores (flags) | 3 | Reservado, DF (no fragmentar) y MF (más fragmentos) |
+| Desplazamiento de fragmento | 13 | Posición del fragmento en unidades de 8 bytes |
+| TTL (tiempo de vida) | 8 | Se decrementa en cada router; al llegar a 0 se descarta el paquete y se envía ICMP tipo 11. Valores iniciales típicos: 64 (Linux, macOS) y 128 (Windows) |
+| Protocolo | 8 | 1 ICMP, 2 IGMP, 6 TCP, 17 UDP, 41 IPv6 encapsulado, 47 GRE, 50 ESP, 51 AH, 88 EIGRP, 89 OSPF, 132 SCTP |
+| Suma de comprobación | 16 | Solo de la cabecera; se recalcula en cada salto porque cambia el TTL |
+| Dirección de origen / destino | 32 + 32 | Direcciones IPv4 |
+| Opciones + relleno | variable | Registro de ruta, encaminamiento de origen, marca de tiempo (casi no se usan) |
+
+- Fragmentación: si un paquete supera la MTU del siguiente enlace, el router lo divide en fragmentos y el destino los reensambla. Todos los fragmentos comparten la Identificación, MF = 1 salvo en el último, y el desplazamiento se mide en múltiplos de 8 bytes.
+- Si DF = 1 y el paquete no cabe, el router lo descarta y devuelve un ICMP tipo 3 código 4 («fragmentation needed»). En eso se basa el descubrimiento de la MTU de la ruta (PMTUD).
+- Ejemplo: un datagrama de 4000 bytes (20 de cabecera + 3980 de datos) que cruza una MTU de 1500 se divide en fragmentos de 1480 + 1480 + 1020 bytes de datos, con desplazamientos 0, 185 y 370.
+
+### 6. Direccionamiento IPv4: clases, direcciones especiales, CIDR y VLSM
+| Bloque | Uso (RFC 6890) |
+| --- | --- |
+| 0.0.0.0/8 | «Esta red»; 0.0.0.0 como origen sin dirección (cliente DHCP) o como ruta por defecto 0.0.0.0/0 |
+| 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16 | Privadas (RFC 1918): no se enrutan en internet y necesitan NAT para salir |
+| 100.64.0.0/10 | Espacio compartido para CGNAT de los operadores (RFC 6598) |
+| 127.0.0.0/8 | Loopback (127.0.0.1 = localhost) |
+| 169.254.0.0/16 | Enlace local o APIPA: se autoasigna cuando no responde ningún servidor DHCP |
+| 192.0.2.0/24, 198.51.100.0/24 y 203.0.113.0/24 | TEST-NET-1, 2 y 3: para documentación y ejemplos |
+| 198.18.0.0/15 | Pruebas de rendimiento (benchmarking) |
+| 224.0.0.0/4 | Multicast; 224.0.0.0/24 es el de enlace local (224.0.0.1 todos los hosts, 224.0.0.2 todos los routers, 224.0.0.5/6 OSPF, 224.0.0.9 RIPv2 y 224.0.0.10 EIGRP) |
+| 240.0.0.0/4 | Reservado (antigua clase E) |
+| 255.255.255.255 | Difusión limitada: no la reenvían los routers |
+
+- Una dirección IPv4 tiene 32 bits, escritos en notación decimal con puntos (cuatro octetos de 0 a 255). La máscara indica qué bits son de red (a 1) y cuáles de host (a 0); se escribe como 255.255.255.0 o con prefijo CIDR (/24).
+- Dirección de red: todos los bits de host a 0. Dirección de difusión dirigida: todos a 1. Por eso los hosts útiles son 2^h − 2. Excepciones: un /31 se usa en enlaces punto a punto con 2 direcciones (RFC 3021) y un /32 identifica un solo equipo (loopbacks y rutas de host).
+- Clases históricas, según los primeros bits: A (0…, 1-126, /8), B (10…, 128-191, /16), C (110…, 192-223, /24), D (1110…, 224-239, multicast) y E (1111…, 240-255, experimental). La 127 está reservada para el loopback.
+- CIDR (Classless Inter-Domain Routing, RFC 4632, que actualiza la RFC 1519 de 1993) eliminó las clases. Permite prefijos de cualquier longitud y agregar rutas (superredes).
+- VLSM (máscaras de longitud variable): subredes de distinto tamaño dentro de una misma red, para ajustarse a las necesidades y no desperdiciar direcciones.
+- Agregación o sumarización: 192.168.0.0/24, .1.0/24, .2.0/24 y .3.0/24 se anuncian como 192.168.0.0/22. Se buscan los bits comunes y debe ser un bloque alineado.
+- Máscara comodín (wildcard), que se usa en las ACL y en OSPF de Cisco: es el inverso de la máscara. Para un /27 (255.255.255.224) es 0.0.0.31.
+
+### 7. Subredes paso a paso: método y ejercicios resueltos
+| Prefijo | Máscara | Bloque (salto) | Hosts útiles |
 | --- | --- | --- | --- |
-| 20/21 TCP | FTP (datos/control) | 389 TCP/UDP | LDAP (636 LDAPS) |
-| 22 TCP | SSH, SFTP, SCP | 443 TCP (y UDP con QUIC) | HTTPS |
-| 23 TCP | Telnet (sin cifrar) | 445 TCP | SMB / CIFS |
-| 25 TCP | SMTP (587 envío, 465 SMTPS) | 514 UDP | Syslog |
-| 53 UDP/TCP | DNS | 631 TCP | IPP (impresión) |
-| 67/68 UDP | DHCP servidor/cliente | 993 / 995 TCP | IMAPS / POP3S |
-| 69 UDP | TFTP | 1433 TCP | Microsoft SQL Server |
-| 80 TCP | HTTP | 1521 TCP | Oracle |
-| 88 TCP/UDP | Kerberos | 1812/1813 UDP | RADIUS |
-| 110 TCP | POP3 | 3306 TCP | MySQL / MariaDB |
-| 123 UDP | NTP | 3389 TCP | RDP (escritorio remoto) |
-| 143 TCP | IMAP | 5060/5061 | SIP / SIP sobre TLS |
-| 161/162 UDP | SNMP / traps | 5432 TCP | PostgreSQL |
-| 179 TCP | BGP | 8080 / 8443 TCP | HTTP/HTTPS alternativos (Tomcat, proxies) |
-
-### 6. Direccionamiento IPv4 y subredes
-| Prefijo | Máscara | Tamaño del bloque | Hosts útiles |
-| --- | --- | --- | --- |
-| /30 | 255.255.255.252 | 4 | 2 (enlaces punto a punto) |
+| /30 | 255.255.255.252 | 4 | 2 |
 | /29 | 255.255.255.248 | 8 | 6 |
 | /28 | 255.255.255.240 | 16 | 14 |
 | /27 | 255.255.255.224 | 32 | 30 |
 | /26 | 255.255.255.192 | 64 | 62 |
 | /25 | 255.255.255.128 | 128 | 126 |
-| /24 | 255.255.255.0 | 256 | 254 |
-| /23 | 255.255.254.0 | 512 (2 en el 3.er octeto) | 510 |
-| /22 | 255.255.252.0 | 1024 (4 en el 3.er octeto) | 1022 |
-| /21 | 255.255.248.0 | 2048 (8 en el 3.er octeto) | 2046 |
-| /20 | 255.255.240.0 | 4096 (16 en el 3.er octeto) | 4094 |
-| /16 | 255.255.0.0 | 65.536 | 65.534 |
+| /24 | 255.255.255.0 | 256 (1 en el 3.er octeto) | 254 |
+| /23 | 255.255.254.0 | 2 en el 3.er octeto | 510 |
+| /22 | 255.255.252.0 | 4 en el 3.er octeto | 1.022 |
+| /21 | 255.255.248.0 | 8 en el 3.er octeto | 2.046 |
+| /20 | 255.255.240.0 | 16 en el 3.er octeto | 4.094 |
+| /19 | 255.255.224.0 | 32 en el 3.er octeto | 8.190 |
+| /16 | 255.255.0.0 | 1 en el 2.º octeto | 65.534 |
+| /8 | 255.0.0.0 | 1 en el 1.er octeto | 16.777.214 |
 
-- Dirección IPv4: 32 bits en cuatro octetos decimales (10.30.16.5). La máscara (255.255.240.0 o /20 en notación CIDR) separa la parte de red de la de host. Dirección de red: todos los bits de host a 0; dirección de difusión: todos a 1; hosts útiles = 2^(bits de host) − 2.
-- Clases históricas (por el primer octeto): A 1-126 (máscara /8; 127 reservado para bucle local o loopback), B 128-191 (/16), C 192-223 (/24), D 224-239 (multidifusión) y E 240-255 (experimental). Hoy se usa CIDR (direccionamiento sin clases) y VLSM (máscaras de longitud variable).
-- Direcciones privadas (RFC 1918): 10.0.0.0/8, 172.16.0.0/12 (172.16 a 172.31) y 192.168.0.0/16. Otras especiales: 127.0.0.0/8 (loopback), 169.254.0.0/16 (APIPA, enlace local sin DHCP), 100.64.0.0/10 (CGNAT) y 0.0.0.0.
-- Ejemplo: la red 10.0.4.0 pertenece a la clase A (primer octeto 10).
+- Método en tres pasos. (1) Localiza el octeto «interesante» de la máscara, el que no es 255 ni 0, y calcula el salto = 256 − ese valor. (2) La red es el múltiplo del salto igual o inmediatamente inferior al valor de la IP en ese octeto. (3) La difusión es la siguiente red − 1, el primer host la red + 1 y el último host la difusión − 1.
+- Memoriza los valores posibles de un octeto de máscara: 128, 192, 224, 240, 248, 252, 254 y 255 (1 a 8 bits a 1), y las potencias de 2: 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048 y 4096.
+- Ejercicio 1. 172.16.45.200/20 → salto 16 en el 3.er octeto; el múltiplo de 16 por debajo de 45 es 32. Red 172.16.32.0; difusión 172.16.47.255; hosts de 172.16.32.1 a 172.16.47.254; 4.094 hosts.
+- Ejercicio 2. Dividir 192.168.10.0/24 en al menos 6 subredes iguales → 2^3 = 8 ≥ 6, así que se toman 3 bits: /27. Hay 8 subredes de 30 hosts: .0, .32, .64, .96, .128, .160, .192 y .224. La tercera es 192.168.10.64/27 (hosts .65 a .94, difusión .95).
+- Ejercicio 3 (VLSM). Repartir 192.168.1.0/24 entre redes de 100, 50 y 20 hosts y dos enlaces punto a punto, de mayor a menor: 100 → /25 (192.168.1.0-127); 50 → /26 (.128-.191); 20 → /27 (.192-.223); los enlaces → /30 (.224-.227 y .228-.231). Quedan libres de .232 a .255.
+- Ejercicio 4. ¿Están 10.1.1.70/26 y 10.1.1.130/26 en la misma subred? Con salto 64, la .70 cae en .64-.127 y la .130 en .128-.191: no. Necesitan un router para comunicarse (este tipo de pregunta cayó en LI 2024).
+- Ejercicio 5. Dividir 10.9.0.0/16 en 16 subredes → 4 bits → /20 con 4.094 hosts cada una. La última es 10.9.240.0/20 (supuesto IV de LI 2024).
+- Ejercicio 6. Una puerta de enlace como «última IP útil» de 10.20.30.128/26: difusión .191, así que la puerta es 10.20.30.190 (supuesto IV de LI 2023).
+- Ejercicio 7. Agregar 172.20.8.0/24 a 172.20.15.0/24 (8 redes) → 8 = 2^3 → /21. 172.20.8.0/21, porque 8 es múltiplo de 8.
+- Trucos del examen: «subredes de al menos N hosts» → busca 2^h − 2 ≥ N; «al menos N subredes» → 2^s ≥ N. Comprueba que la dirección de red sea múltiplo del salto: 10.30.20.0/22 no es una red válida, porque 20 no es múltiplo de 4.
 
-### 7. Método rápido de subredes (para el supuesto práctico)
-- Paso 1: localiza el octeto «interesante» (el que no es 255 ni 0 en la máscara) y calcula el tamaño de bloque = 256 − valor de la máscara en ese octeto. Ej.: /20 → 255.255.240.0 → bloque 16 en el 3.er octeto.
-- Paso 2: la dirección de red es el múltiplo del bloque inmediatamente inferior o igual. Ej.: 10.30.16.0/20 → redes 10.30.0.0, 10.30.16.0, 10.30.32.0…; la red 10.30.16.0/20 va de 10.30.16.0 a 10.30.31.255.
-- Paso 3: difusión = siguiente red − 1 (10.30.31.255); primer host = red + 1 (10.30.16.1); último host = difusión − 1 (10.30.31.254). Hosts: 2^12 − 2 = 4094.
-- Dividir una red en n subredes iguales: tomar los bits necesarios (2^b ≥ n). Ej.: 10.30.24.0/21 en 4 subredes → /23 (bloque 2 en el 3.er octeto): 10.30.24.0/23, 10.30.26.0/23, 10.30.28.0/23 y 10.30.30.0/23.
-- Ej.: 10.0.0.0/21 → hosts 2046, rango 10.0.0.1 - 10.0.7.254, difusión 10.0.7.255. Ej.: 10.0.4.0 con máscara 255.255.255.128 (/25) → 126 hosts, de 10.0.4.1 a 10.0.4.126.
-- Ej.: 192.168.1.0/24 dividida para disponer de subredes de al menos 50 hosts → /26 (62 hosts, 4 subredes: .0, .64, .128 y .192). Una subred 10.20.30.0/26 tiene como primer host 10.20.30.1 y como último 10.20.30.62.
-- Comprobación con ipcalc (Linux) o calculadoras de subred. En el examen, escribe siempre las potencias de 2: 2, 4, 8, 16, 32, 64, 128, 256…
+### 8. ICMP y herramientas de diagnóstico
+ICMP (RFC 792) transporta mensajes de error y de control de IP. Va encapsulado en IP (protocolo 1), pero se considera parte de la capa de internet. No usa puertos.
 
-### 8. IPv6
-- Direcciones de 128 bits en 8 grupos de 4 dígitos hexadecimales separados por dos puntos (2001:0db8:0000:0000:0000:ff00:0042:8329). Simplificación: se omiten los ceros a la izquierda de cada grupo y una única secuencia de grupos de ceros se sustituye por «::» (2001:db8::ff00:42:8329).
-- Tipos: unidifusión global (2000::/3), de enlace local (fe80::/10, obligatoria en cada interfaz), únicas locales (fc00::/7, equivalentes a las privadas), multidifusión (ff00::/8) y anycast. NO existe la difusión (broadcast). Loopback ::1 y dirección no especificada ::.
-- Mejoras: espacio de direcciones enorme, cabecera fija de 40 bytes y simplificada con cabeceras de extensión, autoconfiguración sin estado (SLAAC) además de DHCPv6, NDP (descubrimiento de vecinos sobre ICMPv6, sustituye a ARP), IPsec integrado en el diseño, sin fragmentación en los routers (solo el origen, con descubrimiento de la MTU del camino).
-- Prefijo típico de una red local: /64. Mecanismos de transición: doble pila (dual stack), túneles (6to4, Teredo) y traducción (NAT64 con DNS64).
+| Tipo ICMP | Mensaje | Uso |
+| --- | --- | --- |
+| 0 / 8 | Echo Reply / Echo Request | ping |
+| 3 | Destino inalcanzable | Códigos: 0 red, 1 host, 3 puerto (respuesta a UDP cerrado), 4 fragmentación necesaria con DF, 13 prohibido por el administrador |
+| 5 | Redirección | El router indica una puerta de enlace mejor en la misma red |
+| 11 | Tiempo excedido | TTL a 0 en tránsito (código 0, en el que se basa traceroute) o tiempo de reensamblado agotado (código 1) |
+| 12 | Problema de parámetros | Cabecera errónea |
+| 9 / 10 | Anuncio / solicitud de router | Descubrimiento de routers (IRDP); en IPv6 lo hacen RA y RS |
+
+- traceroute (Linux) envía por defecto datagramas UDP a puertos altos (desde el 33434) con TTL 1, 2, 3…; cada router devuelve un ICMP 11 y el destino, un ICMP 3 de puerto inalcanzable. tracert (Windows) usa ICMP Echo. traceroute -I usa ICMP y tcptraceroute, TCP.
+- pathping (Windows) y mtr (Linux) combinan ping y traceroute y calculan la pérdida por salto.
+- Que un ping no responda no prueba que el equipo esté caído: los firewall suelen bloquear ICMP. Bloquear todo ICMP rompe el PMTUD; lo recomendable es filtrarlo de forma selectiva.
+
+### 9. Comandos de red: Windows frente a Linux
+| Tarea | Windows | Linux |
+| --- | --- | --- |
+| Ver la configuración IP | ipconfig /all · Get-NetIPConfiguration | ip addr (ip a) · ifconfig (obsoleto) |
+| Renovar o liberar DHCP | ipconfig /renew · /release | dhclient -r / dhclient · nmcli |
+| Vaciar la caché DNS | ipconfig /flushdns · Clear-DnsClientCache | resolvectl flush-caches (systemd-resolved) |
+| Tabla de rutas | route print · netstat -r · Get-NetRoute | ip route · route -n |
+| Añadir una ruta | route add 10.0.5.0 mask 255.255.255.0 10.0.0.1 [-p persistente] | ip route add 10.0.5.0/24 via 10.0.0.1 |
+| Caché ARP / vecinos | arp -a · arp -d * | ip neigh · ip neigh flush all · arp -n |
+| Conexiones y puertos en escucha | netstat -ano · Get-NetTCPConnection | ss -tulpn · netstat -tulpn · lsof -i :puerto |
+| Ruta hasta un destino | tracert · pathping | traceroute · tracepath · mtr |
+| Consultas DNS | nslookup · Resolve-DnsName | dig · host · nslookup |
+| Probar un puerto TCP | Test-NetConnection host -Port 443 | nc -zv host 443 · telnet host 443 |
+| Capturar tráfico | Wireshark · pktmon · netsh trace | tcpdump -i eth0 -w captura.pcap · Wireshark/tshark |
+
+### 10. Encaminamiento: estático, dinámico y protocolos
+El router decide el siguiente salto consultando su tabla de rutas y aplica la regla del prefijo más largo (longest prefix match): si hay rutas a 10.0.0.0/8 y a 10.1.2.0/24, un paquete a 10.1.2.7 sigue la /24. La ruta por defecto (0.0.0.0/0) se usa cuando no coincide ninguna otra.
+
+Las rutas pueden ser directamente conectadas, estáticas (configuradas a mano: sencillas y seguras, pero no se adaptan a los fallos) o dinámicas (aprendidas por un protocolo de encaminamiento). Si dos fuentes ofrecen el mismo prefijo, gana la de menor distancia administrativa.
+
+| Protocolo | Tipo | Métrica y algoritmo | Detalles para el examen |
+| --- | --- | --- | --- |
+| RIP v1 / v2 / RIPng | IGP, vector de distancia | Saltos (máximo 15; 16 = inalcanzable), Bellman-Ford | UDP 520 (RIPng, 521). Actualizaciones cada 30 s. v1 con clases y por difusión; v2 sin clases (envía la máscara), multicast 224.0.0.9 y con autenticación. Converge lento. Distancia administrativa 120 |
+| OSPF v2 / v3 | IGP, estado de enlace | Coste según el ancho de banda, Dijkstra (SPF) | Va sobre IP (protocolo 89). Áreas jerárquicas con un área 0 troncal. Elige DR y BDR en redes multiacceso. Hello por 224.0.0.5 (al DR, 224.0.0.6). Converge rápido, es abierto y sin clases. OSPFv3 es para IPv6. Distancia administrativa 110 |
+| IS-IS | IGP, estado de enlace | Coste, Dijkstra | Procede de OSI y va directamente sobre la capa 2 (no sobre IP). Lo usan mucho los operadores. Distancia administrativa 115 |
+| EIGRP | IGP, vector de distancia avanzado (híbrido) | Ancho de banda y retardo, algoritmo DUAL | Era propietario de Cisco y se publicó en parte como RFC 7868. Protocolo IP 88, multicast 224.0.0.10. Distancia administrativa 90 |
+| BGP-4 | EGP, vector de rutas (path vector) | Atributos (AS_PATH, LOCAL_PREF, MED…) | Encamina entre sistemas autónomos y es el protocolo de internet. Va sobre TCP 179. Hay eBGP (entre AS, distancia administrativa 20) e iBGP (dentro de un AS, 200). Los AS se numeran con 16 o 32 bits |
+
+- Vector de distancia: cada router conoce solo la distancia y la dirección (el vecino) y envía su tabla a los vecinos periódicamente («encaminamiento por rumor»). Estado de enlace: cada router difunde el estado de sus enlaces (LSA), todos construyen el mapa completo y calculan el árbol de caminos más cortos.
+- Mecanismos contra bucles en vector de distancia: horizonte dividido (split horizon: no anunciar una ruta por la interfaz por la que se aprendió), envenenamiento inverso (poison reverse: anunciarla con métrica infinita), temporizadores de retención (hold-down) y actualizaciones desencadenadas (triggered updates). El problema que evitan es la «cuenta hasta infinito».
+- Distancias administrativas por defecto en Cisco: conectada 0, estática 1, eBGP 20, EIGRP 90, OSPF 110, IS-IS 115, RIP 120 e iBGP 200. A menor valor, más confianza.
+- IGP (Interior Gateway Protocol): dentro de un sistema autónomo (RIP, OSPF, IS-IS, EIGRP). EGP (Exterior Gateway Protocol): entre sistemas autónomos (BGP). Un AS es un conjunto de redes con una política de encaminamiento común, por ejemplo la de un operador.
+
+### 11. NAT y PAT
+- NAT (Network Address Translation, RFC 3022) reescribe las direcciones IP, y a menudo los puertos, al cruzar un router o firewall. Nació para ahorrar direcciones IPv4 públicas.
+- NAT estática: correspondencia fija 1:1 entre una IP privada y una pública; se usa para publicar un servidor. NAT dinámica: asigna temporalmente direcciones de un grupo de públicas. PAT, NAPT o NAT con sobrecarga (overload): muchas IP privadas salen con una sola pública y se distinguen por el puerto de origen. Es la que usan los routers domésticos.
+- Redirección de puertos (port forwarding, DNAT): las conexiones entrantes a la IP pública en un puerto se dirigen a un servidor interno, por ejemplo 443 → 192.168.1.10:443. SNAT o masquerade (en iptables/nftables) cambia el origen al salir.
+- CGNAT (Carrier-Grade NAT): el operador aplica una segunda NAT usando 100.64.0.0/10, de modo que el cliente no tiene IP pública propia.
+- Inconvenientes: rompe el principio extremo a extremo y complica los protocolos que llevan direcciones en su carga útil, como SIP/RTP, FTP activo o IPsec AH. Se resuelve con ALG, NAT-T (IPsec sobre UDP 4500) y STUN, TURN e ICE para la voz y el vídeo. NAT no es un mecanismo de seguridad, aunque oculte la red interna.
+
+### 12. Capa de transporte: puertos y TCP en detalle
+| Campo de la cabecera TCP | Bits | Función |
+| --- | --- | --- |
+| Puerto de origen / destino | 16 + 16 | Identifican los procesos |
+| Número de secuencia | 32 | Posición del primer byte del segmento. El inicial (ISN) es aleatorio |
+| Número de acuse (ACK) | 32 | Siguiente byte que se espera recibir (acuse acumulativo) |
+| Longitud de cabecera (data offset) | 4 | En palabras de 32 bits: de 20 a 60 bytes |
+| Indicadores (flags) | 8 (+ reservados) | CWR, ECE, URG, ACK, PSH, RST, SYN y FIN |
+| Ventana | 16 | Bytes que el receptor puede aceptar (control de flujo). Con la opción de escalado de ventana llega hasta 1 GiB |
+| Suma de comprobación | 16 | Sobre la cabecera, los datos y una pseudocabecera IP |
+| Puntero urgente | 16 | Válido si URG = 1 |
+| Opciones | variable | MSS (tamaño máximo de segmento, normalmente 1460 en Ethernet), escalado de ventana, SACK (acuses selectivos) y marcas de tiempo |
+
+- La capa de transporte comunica procesos: multiplexa por números de puerto de 16 bits. Rangos de la IANA: bien conocidos o de sistema (0-1023), registrados o de usuario (1024-49151) y dinámicos, privados o efímeros (49152-65535). Linux usa por defecto como efímeros los puertos 32768-60999.
+- Un socket es la combinación de una IP y un puerto. Una conexión TCP se identifica por la tupla IP de origen, puerto de origen, IP de destino y puerto de destino (con el protocolo, una quíntupla).
+
+### 13. TCP: conexión, estados, fiabilidad y congestión
+- Establecimiento en tres pasos (three-way handshake): el cliente envía SYN (seq = x); el servidor responde SYN+ACK (seq = y, ack = x+1), y el cliente confirma con ACK (ack = y+1). El SYN y el FIN consumen un número de secuencia.
+- Cierre ordenado en cuatro pasos: FIN → ACK → FIN → ACK, porque cada sentido se cierra por separado (half-close). Cierre abrupto: RST, que también es la respuesta a un SYN dirigido a un puerto cerrado.
+- Estados (RFC 9293): CLOSED, LISTEN, SYN-SENT, SYN-RECEIVED, ESTABLISHED, FIN-WAIT-1, FIN-WAIT-2, CLOSE-WAIT, CLOSING, LAST-ACK y TIME-WAIT. Quien cierra primero pasa por TIME-WAIT durante 2·MSL (alrededor de 1 a 4 minutos) para absorber los segmentos retrasados. Muchas conexiones en CLOSE-WAIT suelen indicar una aplicación que no cierra sus sockets.
+- Fiabilidad: números de secuencia, acuses acumulativos, temporizador de retransmisión (RTO, calculado a partir del RTT), descarte de duplicados y entrega ordenada. Retransmisión rápida: al recibir 3 ACK duplicados se reenvía sin esperar al temporizador.
+- Control de flujo (para no saturar al receptor): ventana deslizante anunciada por el receptor. Una ventana 0 detiene al emisor hasta que se reabre.
+- Control de congestión (para no saturar la red): ventana de congestión (cwnd). Arranque lento (slow start: crecimiento exponencial hasta el umbral ssthresh), evitación de congestión (crecimiento lineal, AIMD), y retransmisión y recuperación rápidas (Reno, NewReno). Algoritmos actuales: CUBIC, por defecto en Linux y en Windows modernos, y BBR (Google), basado en el ancho de banda y el RTT. ECN marca la congestión sin descartar paquetes.
+- Ataque SYN flood: muchas peticiones SYN sin completar llenan la cola de conexiones semiabiertas. Se mitiga con SYN cookies, límites y protección antiDDoS (tema IV.9).
+
+### 14. UDP, SCTP y QUIC
+| Característica | TCP | UDP | SCTP | QUIC |
+| --- | --- | --- | --- | --- |
+| Conexión | Sí (3 pasos) | No | Sí (4 pasos, con cookie) | Sí, integrada con TLS 1.3 (1-RTT; 0-RTT al reanudar) |
+| Fiabilidad y orden | Fiable y ordenado | Ninguna | Fiable; orden por flujo | Fiable; orden por flujo, sin bloqueo entre flujos |
+| Unidad | Flujo de bytes | Datagrama (mensaje) | Mensajes en varios flujos (multi-streaming) | Flujos dentro de una conexión |
+| Cabecera | 20-60 bytes | 8 bytes | 12 bytes + bloques (chunks) | Variable, cifrada en gran parte |
+| Rasgos propios | Control de flujo y de congestión | Ligero; admite difusión y multicast | Multihoming (varias IP por extremo) | Va sobre UDP (443), migración de conexión entre redes, cifrado obligatorio |
+| Usos | Web (HTTP/1.1 y 2), correo, SSH, bases de datos, SMB | DNS, DHCP, SNMP, NTP, TFTP, syslog, RTP (voz y vídeo), juegos | Señalización de telefonía (SIGTRAN, Diameter, 4G/5G), WebRTC (canales de datos) | HTTP/3 (RFC 9114), DNS over QUIC |
+
+- La cabecera UDP tiene 4 campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de comprobación (opcional en IPv4 y obligatoria en IPv6).
+- UDP se elige cuando importa más la latencia que la fiabilidad (voz, vídeo en directo) o cuando el intercambio es de una petición y una respuesta (DNS). Si hace falta fiabilidad, la implementa la aplicación (como TFTP o QUIC).
+- QUIC (RFC 9000, 2021) nació en Google, lo normalizó el IETF y es la base de HTTP/3 (RFC 9114, 2022). Evita el bloqueo de cabeza de línea de TCP, reduce el tiempo de establecimiento y cifra incluso parte de la cabecera de transporte.
+
+### 15. Puertos imprescindibles
+| Puerto | Servicio | Puerto | Servicio |
+| --- | --- | --- | --- |
+| 20/21 TCP | FTP datos/control (990 FTPS implícito) | 389 TCP/UDP | LDAP (636 LDAPS; 3268/3269 catálogo global de AD) |
+| 22 TCP | SSH, SFTP, SCP | 443 TCP / UDP | HTTPS / HTTP/3 (QUIC) |
+| 23 TCP | Telnet (sin cifrar) | 445 TCP | SMB/CIFS (137-139 NetBIOS) |
+| 25 TCP | SMTP entre servidores (587 envío con STARTTLS, 465 SMTPS) | 500 / 4500 UDP | IKE / NAT-T de IPsec |
+| 53 UDP/TCP | DNS (853 DoT; DoH va por 443) | 514 UDP | Syslog (6514 syslog con TLS) |
+| 67/68 UDP | DHCP servidor/cliente (547/546 DHCPv6) | 873 TCP | rsync |
+| 69 UDP | TFTP | 993 / 995 TCP | IMAPS / POP3S |
+| 80 TCP | HTTP | 1433 TCP | Microsoft SQL Server |
+| 88 TCP/UDP | Kerberos | 1521 TCP | Oracle (listener) |
+| 110 TCP | POP3 | 1812/1813 UDP | RADIUS autenticación/contabilidad |
+| 123 UDP | NTP | 2049 TCP/UDP | NFS |
+| 143 TCP | IMAP | 3306 TCP | MySQL / MariaDB |
+| 161/162 UDP | SNMP / traps | 3389 TCP/UDP | RDP (escritorio remoto) |
+| 179 TCP | BGP | 5060/5061 | SIP / SIP sobre TLS |
+| 49 TCP | TACACS+ | 5432 TCP | PostgreSQL |
+| 3128 TCP | Proxy Squid | 5985/5986 TCP | WinRM (HTTP/HTTPS) |
+| 5900 TCP | VNC | 8080 / 8443 TCP | HTTP/HTTPS alternativos (Tomcat, proxies) |
+| 27017 TCP | MongoDB | 6443 TCP | API de Kubernetes |
+
+### 16. Protocolos de la capa de aplicación (repaso)
+- DNS: resuelve nombres en direcciones (registros A, AAAA, CNAME, MX, NS, PTR, SOA, TXT, SRV). Las consultas van por UDP 53 y las transferencias de zona (AXFR/IXFR) y las respuestas grandes, por TCP 53. Para consultas cifradas existen DoT (853) y DoH (443). Se detalla en el tema IV.8.
+- DHCP: asignación automática de IP, máscara, puerta de enlace y DNS en cuatro mensajes DORA (Discover por difusión, Offer, Request, Ack). Si el servidor está en otra red, hace falta un agente de retransmisión (DHCP relay o ip helper-address). Las direcciones se conceden por un tiempo (lease) y se pueden reservar por MAC.
+- HTTP: HTTP/1.0 abre una conexión por recurso; HTTP/1.1 tiene conexiones persistentes y la cabecera Host obligatoria; HTTP/2 (RFC 9113) es binario, multiplexado y comprime cabeceras (HPACK); HTTP/3 funciona sobre QUIC.
+- FTP: usa dos conexiones, una de control (21) y otra de datos. En modo activo el servidor abre la de datos desde el puerto 20 hacia el cliente; en modo pasivo (PASV) el cliente abre la de datos hacia un puerto alto del servidor, lo que funciona mejor con firewalls y NAT. Tipos de transferencia: ASCII y binario (imagen).
+- Correo: SMTP para enviar y entre servidores; POP3 (descarga) e IMAP (sincroniza carpetas en el servidor) para leer. Tema IV.3.
+- SNMP: gestión de red con un gestor, agentes y MIB (identificadores OID). Operaciones Get, GetNext, GetBulk (v2c/v3), Set, Trap e Inform. Seguridad: v1 y v2c usan comunidades en claro; v3 añade autenticación y cifrado (USM).
+- NTP (UDP 123): sincroniza los relojes en una jerarquía de estratos (stratum 0 = reloj de referencia, 1 = servidor conectado a él…). Es imprescindible para Kerberos, los logs y los certificados.
+- SSH (22) sustituye a Telnet y rlogin con un canal cifrado. Permite túneles (-L local, -R remoto, -D proxy SOCKS) y autenticación por clave pública.
+
+### 17. IPv6: direcciones y tipos
+| Tipo | Prefijo | Comentario |
+| --- | --- | --- |
+| Unicast global (GUA) | 2000::/3 | Enrutables en internet; en la práctica empiezan por 2 o 3 |
+| Enlace local (link-local) | fe80::/10 | Obligatoria en toda interfaz IPv6 y no se enruta. NDP y los protocolos de encaminamiento la usan como siguiente salto |
+| Únicas locales (ULA) | fc00::/7 (se usa fd00::/8) | Equivalentes a las privadas de IPv4 y no se enrutan en internet |
+| Multicast | ff00::/8 | ff02::1 todos los nodos del enlace; ff02::2 todos los routers; ff02::1:ff00:0/104 nodo solicitado (NDP); ff02::5/6 OSPFv3; ff02::1:2 servidores y agentes DHCPv6 |
+| Anycast | (del espacio unicast) | La misma dirección en varios nodos; se entrega al más cercano (raíces DNS, CDN) |
+| Loopback / no especificada | ::1/128 · ::/128 | Equivalen a 127.0.0.1 y a 0.0.0.0 |
+| IPv4 mapeada | ::ffff:0:0/96 | Representa una IPv4 en sockets IPv6 (::ffff:192.0.2.1) |
+| Documentación | 2001:db8::/32 | Para ejemplos (en 2024 se añadió 3fff::/20, RFC 9637) |
+| Mecanismos de transición | 2002::/16 (6to4) · 2001::/32 (Teredo) · 64:ff9b::/96 (NAT64) | 6to4 y Teredo están en desuso |
+
+- Direcciones de 128 bits: 8 grupos de 16 bits en hexadecimal separados por «:». Reglas de simplificación (RFC 5952): se quitan los ceros a la izquierda de cada grupo y una sola secuencia de grupos consecutivos de ceros (la más larga) se sustituye por «::», que solo puede aparecer una vez. Se escriben en minúsculas. Ejemplo: 2001:0db8:0000:0000:0000:ff00:0042:8329 → 2001:db8::ff00:42:8329.
+- Estructura típica de una dirección global: prefijo de enrutamiento global (/48 para una organización), ID de subred (16 bits, hasta 65.536 subredes) e ID de interfaz (64 bits). Las redes locales usan /64, necesario para SLAAC.
+- ID de interfaz EUI-64: se toma la MAC de 48 bits, se inserta FFFE en medio y se invierte el 7.º bit (U/L). Hoy se prefieren identificadores aleatorios o estables y opacos por privacidad (RFC 4941 y RFC 7217).
+- En una URL, la dirección IPv6 va entre corchetes: https://[2001:db8::1]:8443/.
+
+### 18. IPv6: cabecera, NDP, autoconfiguración y transición
+| Campo de la cabecera IPv6 (40 bytes fijos) | Bits | Equivalente en IPv4 |
+| --- | --- | --- |
+| Versión | 4 | Versión (vale 6) |
+| Clase de tráfico (Traffic Class) | 8 | DSCP + ECN |
+| Etiqueta de flujo (Flow Label) | 20 | Nuevo: identifica flujos para darles el mismo tratamiento |
+| Longitud de la carga útil | 16 | Longitud total (sin contar la cabecera fija) |
+| Siguiente cabecera (Next Header) | 8 | Protocolo (6 TCP, 17 UDP, 58 ICMPv6) o una cabecera de extensión |
+| Límite de saltos (Hop Limit) | 8 | TTL |
+| Dirección de origen / destino | 128 + 128 | Direcciones |
+
+- Desaparecen de la cabecera base la suma de comprobación (la hacen las capas 2 y 4), la fragmentación en routers y las opciones. Las opciones van en cabeceras de extensión encadenadas, en este orden recomendado: salto a salto (Hop-by-Hop), opciones de destino, encaminamiento (Routing), fragmento, AH, ESP y opciones de destino finales.
+- Fragmentación: solo la hace el origen, con la cabecera de extensión Fragment, y apoyándose en PMTUD (ICMPv6 tipo 2 «Packet Too Big»). La MTU mínima de IPv6 es 1280 bytes.
+- ICMPv6 (Next Header 58) es imprescindible: no se puede bloquear entero. Tipos: 1 destino inalcanzable, 2 paquete demasiado grande, 3 tiempo excedido, 4 problema de parámetros, 128/129 eco, y NDP.
+- NDP (Neighbor Discovery, RFC 4861), sobre ICMPv6: 133 Router Solicitation (RS), 134 Router Advertisement (RA), 135 Neighbor Solicitation (NS), 136 Neighbor Advertisement (NA) y 137 Redirect. Sustituye a ARP, a ICMP Router Discovery y a Redirect, y hace la detección de direcciones duplicadas (DAD).
+- Autoconfiguración: SLAAC (RFC 4862, sin estado): el host toma el prefijo /64 del RA y genera su ID de interfaz. DHCPv6 sin estado: SLAAC más datos adicionales como el DNS. DHCPv6 con estado: el servidor asigna la dirección (puertos UDP 546 cliente y 547 servidor). Los indicadores M (managed) y O (other) del RA indican qué método usar. RDNSS (RFC 8106) permite anunciar el DNS en el propio RA.
+- IPsec forma parte del diseño de IPv6 (cabeceras AH y ESP). Los requisitos de nodo de 2006 (RFC 4294) obligaban a implementarlo, pero desde la RFC 6434 (2011) solo es recomendado. Que se implemente no significa que se use por defecto.
+- Transición: doble pila (dual stack), la más habitual; túneles de IPv6 sobre IPv4 (6in4 con protocolo 41, 6to4, ISATAP, Teredo sobre UDP 3544 y 6rd), y traducción (NAT64 con DNS64, y 464XLAT en móviles). NAT-PT está obsoleto.
+- Estado actual: el 28 de marzo de 2026, por primera vez, más del 50 % de los usuarios accedía a Google por IPv6 nativo (según Google; APNIC mide en torno al 42 %). El despliegue es muy desigual: Francia o la India superan el 70 % y España ronda el 10 %. Por eso conviene dominar la doble pila y los mecanismos de transición.
+
+### 19. Cómo lo pregunta el tribunal
+- Primera parte: capa OSI de un protocolo o dispositivo (RPC en sesión, ICMP en internet, el router en la 3); número y nombre de las capas; norma ISO/IEC 7498-1; primitivas de servicio; puertos; tipos de direcciones IPv6 y prefijos; campos de cabecera (Traffic Class de 8 bits, Flow Label de 20); diferencias entre TCP y UDP; clases de direcciones; tipos ICMP.
+- Supuesto práctico del Bloque IV: casi siempre hay 1 a 3 preguntas de subredes (hosts de un prefijo, dirección de red o de difusión, última IP para la puerta de enlace, dividir en N subredes, comprobar si dos IP están en la misma red) y alguna de comandos (ip route, route print, arp -a, tracert, netstat, nc).
+- Estrategia: en subredes escribe siempre las potencias de 2 y el salto antes de mirar las opciones; las opciones trampa suelen dar 2^h en lugar de 2^h − 2, o la red de al lado. En «capa de…» desconfía de las opciones que mezclan modelos (por ejemplo «capa de red de TCP/IP», que se llama internet).
 
 ### Trampas típicas del tribunal INAP
-- La capa de PRESENTACIÓN (6) negocia la sintaxis de transferencia, cifra y comprime.
-- El router trabaja en la capa 3 (red); el switch, en la 2 (enlace); el hub, en la 1.
-- TCP/IP tiene 4 capas; OSI, 7.
-- El puerto TCP 23 es Telnet; el 22, SSH.
-- Hosts = 2^bits de host − 2 (se restan la red y la difusión).
-- Un /20 tiene 4094 hosts y no 4096.
-- 172.16.0.0/12 abarca de 172.16.x.x a 172.31.x.x.
-- IPv6 no tiene difusión (broadcast); usa multidifusión.
-- ARP resuelve IP → MAC; DNS resuelve nombre → IP.
-- Las consultas DNS van por UDP 53; las transferencias de zona, por TCP 53.
+- La capa de PRESENTACIÓN (6) cifra, comprime y convierte formatos; la de SESIÓN (5) gestiona el diálogo y los puntos de sincronización. No las confundas.
+- TCP/IP tiene 4 capas según la RFC 1122, no 5 ni 7. La de red de TCP/IP se llama «internet» y la de abajo, «acceso a red» o «enlace».
+- ICMP pertenece a la capa de internet o de red aunque vaya encapsulado en IP; ARP se sitúa entre la 2 y la 3 y en TCP/IP suele colocarse en acceso a red.
+- RPC se sitúa en la capa de sesión; ASN.1, en la de presentación.
+- El router trabaja en la capa 3, el switch en la 2 y el hub y el repetidor en la 1. Un switch multicapa o de capa 3 también encamina.
+- Servicio confirmado = 4 primitivas (Request, Indication, Response y Confirm); no confirmado = 2. La capa N da servicio a la N+1, no al revés.
+- Hosts = 2^h − 2: un /20 tiene 4094 hosts, no 4096, y un /26 tiene 62, no 64.
+- 172.16.0.0/12 llega hasta 172.31.255.255: 172.32.x.x ya es pública. 169.254.x.x no es privada RFC 1918, sino APIPA.
+- 127.0.0.0/8 entera es loopback, no solo 127.0.0.1. La 0.0.0.0/0 es la ruta por defecto.
+- IPv6 no tiene difusión (broadcast): usa multicast (ff02::1). El «::» solo puede aparecer una vez en una dirección.
+- fe80::/10 es de enlace local y fc00::/7 son las únicas locales (ULA). Las «site-local» fec0::/10 están obsoletas.
+- La cabecera IPv6 es fija de 40 bytes y no tiene suma de comprobación; la IPv4 mínima es de 20 bytes. La de TCP mínima es de 20 bytes y la de UDP, de 8.
+- En IPv6 los routers no fragmentan: solo el origen, con PMTUD. La MTU mínima es 1280 bytes (en IPv4, 576 para el reensamblado).
+- ARP resuelve IP → MAC; RARP, MAC → IP (obsoleto); DNS, nombre → IP. En IPv6 no hay ARP: lo hace NDP.
+- Las consultas DNS van por UDP 53 y las transferencias de zona, por TCP 53. DHCP usa UDP 67 (servidor) y 68 (cliente).
+- RIP: métrica en saltos con máximo de 15 (16 = infinito) y UDP 520. OSPF va directamente sobre IP (protocolo 89), no sobre TCP ni UDP. BGP va sobre TCP 179.
+- A menor distancia administrativa, más preferida: la estática (1) gana a OSPF (110) y a RIP (120).
+- El TTL lo decrementa cada router; al llegar a 0 se descarta el paquete y se envía ICMP tipo 11 (en el que se basa traceroute). ping usa ICMP 8/0, no TCP.
+- El cierre normal de TCP tiene 4 segmentos (FIN, ACK, FIN, ACK). RST corta la conexión de golpe.
+- QUIC no es un protocolo de capa 3 ni sustituye a IP: es de transporte, va sobre UDP y lo usa HTTP/3.
 
-### Preguntas oficiales reales INAP 2019-2025 (44 preguntas)
+### Flashcards de memorización rápida
+- **P:** Capas OSI de abajo arriba **R:** Física, enlace de datos, red, transporte, sesión, presentación y aplicación (ISO/IEC 7498-1:1994).
+- **P:** Capas de TCP/IP (RFC 1122) **R:** Acceso a red (enlace), internet, transporte y aplicación.
+- **P:** Primitivas de un servicio confirmado **R:** Request, Indication, Response y Confirm.
+- **P:** PDU de cada capa **R:** Bit (1), trama (2), paquete (3), segmento o datagrama (4), datos o mensaje (5-7).
+- **P:** Tamaños mínimo y máximo de una trama Ethernet **R:** 64 y 1518 bytes (1522 con 802.1Q); datos de 46 a 1500 bytes.
+- **P:** EtherType de IPv4, IPv6 y ARP **R:** 0x0800, 0x86DD y 0x0806.
+- **P:** Números de protocolo IP de ICMP, TCP, UDP, OSPF, ESP y AH **R:** 1, 6, 17, 89, 50 y 51 (ICMPv6 es el 58).
+- **P:** Rangos privados IPv4 (RFC 1918) **R:** 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16.
+- **P:** Bloque APIPA y bloque CGNAT **R:** 169.254.0.0/16 y 100.64.0.0/10.
+- **P:** Hosts útiles de /27, /26, /23 y /21 **R:** 30, 62, 510 y 2046.
+- **P:** ¿Cómo se calcula el salto de una subred? **R:** 256 − el valor de la máscara en el octeto interesante (por ejemplo, /20 → 255.255.240.0 → 16).
+- **P:** Tipos ICMP de ping y de traceroute **R:** ping: 8 (Echo Request) y 0 (Echo Reply). traceroute se basa en el 11 (Time Exceeded) y el 3 (puerto inalcanzable).
+- **P:** Distancias administrativas por defecto (Cisco) **R:** Conectada 0, estática 1, eBGP 20, EIGRP 90, OSPF 110, IS-IS 115, RIP 120, iBGP 200.
+- **P:** Establecimiento y cierre de TCP **R:** SYN → SYN+ACK → ACK; cierre FIN → ACK → FIN → ACK (con TIME-WAIT de 2·MSL).
+- **P:** Rangos de puertos de la IANA **R:** 0-1023 bien conocidos, 1024-49151 registrados y 49152-65535 dinámicos o efímeros.
+- **P:** QUIC **R:** Transporte sobre UDP con TLS 1.3 integrado (RFC 9000, 2021); base de HTTP/3 (RFC 9114).
+- **P:** Campos nuevos de la cabecera IPv6 y su tamaño **R:** Traffic Class (8 bits) y Flow Label (20 bits); cabecera fija de 40 bytes.
+- **P:** Mensajes NDP (ICMPv6) **R:** 133 RS, 134 RA, 135 NS, 136 NA y 137 Redirect.
+- **P:** Prefijos IPv6 de enlace local, ULA, multicast y documentación **R:** fe80::/10, fc00::/7, ff00::/8 y 2001:db8::/32.
+- **P:** MTU mínima de IPv6 **R:** 1280 bytes.
+
+### Preguntas oficiales reales INAP 2019-2025 (40 preguntas)
 1. **[2025]** Dentro del modelo de referencia OSI, ¿qué capa tiene como función principal la negociación de la sintaxis de transferencia y la aplicación de transformaciones de datos tales como el cifrado y la compresión?
    - **Respuesta correcta:** Capa de presentación.
-   - **Clave:** Pregunta oficial #71 (TAI LI 2025 modelo A). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
+   - **Clave:** La capa de presentación (6) negocia la sintaxis de transferencia y transforma los datos: codificación, cifrado y compresión.
 2. **[2025]** Dada la red 10.0.0.0/8, se necesitan crear 600 subredes. ¿Cuál es la máscara de subred mínima que satisface este requisito?
    - **Respuesta correcta:** /18
-   - **Clave:** Pregunta oficial #73 (TAI LI 2025 modelo A). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+   - **Clave:** Para 600 subredes hacen falta 10 bits (2¹⁰ = 1024 ≥ 600; con 9 bits solo hay 512). De /8 se pasa a /18.
 3. **[2025]** Según establece la RFC 8200, ¿cuál es el propósito del campo "Hop Limit" en la cabecera fija de IPv6?
    - **Respuesta correcta:** Indicar el número máximo de saltos que un paquete puede dar antes de ser descartado.
-   - **Clave:** Pregunta oficial #74 (TAI LI 2025 modelo A). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-4. **[2025]** ¿Cuál es una de las principales ventajas técnicas de TLS 1.3 respecto a TLS 1.2?
-   - **Respuesta correcta:** Permite completar el handshake en un solo viaje de ida y vuelta (1-RTT), reduciendo la latencia.
-   - **Clave:** Pregunta oficial #75 (TAI LI 2025 modelo A). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
-5. **[2025]** La gestión de una red de comunicaciones, según el modelo OSI, puede descomponerse en cinco áreas funcionales conocidas por el acrónimo FCAPS. Señale cuál NO es una de ellas:
-   - **Respuesta correcta:** Gestión del Almacenamiento (Storage).
-   - **Clave:** Pregunta oficial #71 (TAI LI 2025 extraordinario). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-6. **[2025]** El protocolo SIP (Session Initiation Protocol) utiliza por defecto el puerto:
-   - **Respuesta correcta:** 5060 tanto en TCP como en UDP.
-   - **Clave:** Pregunta oficial #72 (TAI LI 2025 extraordinario). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-7. **[2025]** Señale la respuesta correcta con respecto a CG-NAT:
+   - **Clave:** El campo Hop Limit de IPv6 (equivalente al TTL de IPv4) se decrementa en cada salto y el paquete se descarta al llegar a 0.
+4. **[2025]** Señale la respuesta correcta con respecto a CG-NAT:
    - **Respuesta correcta:** Es una solución de los operadores que hace que muchos clientes se conecten a Internet utilizando la misma dirección IPv4.
-   - **Clave:** Pregunta oficial #73 (TAI LI 2025 extraordinario). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-8. **[2025]** De entre las siguientes direcciones IPv4, ¿cuál es la que pertenece a la Clase A?
+   - **Clave:** CG-NAT (Carrier-Grade NAT) lo usan los operadores para que muchos clientes salgan a Internet con la misma IPv4 pública, ante la escasez de direcciones.
+5. **[2025]** De entre las siguientes direcciones IPv4, ¿cuál es la que pertenece a la Clase A?
    - **Respuesta correcta:** 2.17.39.162
-   - **Clave:** Pregunta oficial #74 (TAI LI 2025 extraordinario). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-9. **[2025]** ¿Qué protocolo usa por defecto el puerto TCP/23?
+   - **Clave:** La clase A va de 1.0.0.0 a 126.255.255.255 (primer bit 0). 142.x es de clase B, 192.168.x de clase C y 239.x de clase D (multidifusión).
+6. **[2025]** ¿Qué protocolo usa por defecto el puerto TCP/23?
    - **Respuesta correcta:** TELNET.
-   - **Clave:** Pregunta oficial #75 (TAI LI 2025 extraordinario). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-10. **[2025]** Señale cuál es un estándar que especifica un conjunto de protocolos que proporcionan medidas de seguridad para la protección de los datos en la capa de enlace de redes de área local tipo Ethernet, conocido como MAC Security:
-   - **Respuesta correcta:** IEEE 802.1AE
-   - **Clave:** Pregunta de reserva #3 (TAI LI 2025 extraordinario). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
-11. **[2024]** ¿Qué protocolo hay que utilizar para obtener una dirección física a partir de una dirección lógica?
+   - **Clave:** Telnet usa el puerto TCP 23. FTP usa el 20 y el 21, SSH el 22 y SMTP el 25.
+7. **[2024]** ¿Qué protocolo hay que utilizar para obtener una dirección física a partir de una dirección lógica?
    - **Respuesta correcta:** ARP.
-   - **Clave:** Pregunta oficial #58 (TAI LI 2024 modelo A). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-12. **[2024]** ¿Cuál de las siguientes respuestas es correcta respecto al modelo OSI de ISO?
+   - **Clave:** ARP obtiene la dirección física (MAC) a partir de la lógica (IPv4); RARP hacía lo contrario.
+8. **[2024]** ¿Cuál de las siguientes respuestas es correcta respecto al modelo OSI de ISO?
    - **Respuesta correcta:** La versión actual del estándar OSI es la ISO/IEC 7498-1:1994.
-   - **Clave:** Pregunta oficial #72 (TAI LI 2024 modelo A). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-13. **[2024]** ¿Cuál es la respuesta correcta con respecto modelo TCP/IP?
+   - **Clave:** El modelo OSI es la norma ISO/IEC 7498-1:1994. Tiene siete capas (falta la de enlace en a)), el encaminamiento es de la capa de red y las subcapas MAC y LLC son de la capa de enlace.
+9. **[2024]** ¿Cuál es la respuesta correcta con respecto modelo TCP/IP?
    - **Respuesta correcta:** ICMP es un protocolo de la capa de Internet.
-   - **Clave:** Pregunta oficial #73 (TAI LI 2024 modelo A). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-14. **[2024]** Relativa al direccionamiento IPv4, indique la respuesta INCORRECTA:
+   - **Clave:** ICMP es de la capa de Internet del modelo TCP/IP. Este modelo tiene cuatro capas (acceso a red, Internet, transporte y aplicación); TCP y UDP son de transporte y Telnet, de aplicación.
+10. **[2024]** Relativa al direccionamiento IPv4, indique la respuesta INCORRECTA:
    - **Respuesta correcta:** Las direcciones 192.168.123.71 y 192.168.123.133 con máscara de subred 255.255.255.192 se encuentran en la misma red.
-   - **Clave:** Pregunta oficial #74 (TAI LI 2024 modelo A). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-15. **[2023]** ¿Cuál de estos equipos de interconexión trabaja a nivel de red (nivel 3 del modelo OSI)?
+   - **Clave:** Con máscara 255.255.255.192 (/26), 192.168.123.71 pertenece a la red .64 (64-127) y 192.168.123.133 a la red .128 (128-191). Están en redes distintas.
+11. **[2023]** ¿Cuál de estos equipos de interconexión trabaja a nivel de red (nivel 3 del modelo OSI)?
    - **Respuesta correcta:** Enrutadores (Routers).
-   - **Clave:** Pregunta oficial #71 (TAI LI 2023 (OEP 2020-2022)). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-16. **[2023]** ¿Cuál es el prefijo de dirección de Multicast en IPv6?
+   - **Clave:** Los routers trabajan en la capa 3 (red). Los puentes y switches trabajan en la capa 2 y los hubs, en la capa 1.
+12. **[2023]** ¿Cuál es el prefijo de dirección de Multicast en IPv6?
    - **Respuesta correcta:** FF00::/8
-   - **Clave:** Pregunta oficial #73 (TAI LI 2023 (OEP 2020-2022)). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-17. **[2023]** Seleccione la respuesta correcta sobre los niveles y servicios del modelo OSI:
+   - **Clave:** FF00::/8 son las direcciones multicast de IPv6. ::1/128 es loopback, FC00::/7 las direcciones únicas locales y 224.0.0.0/4 es el multicast de IPv4.
+13. **[2023]** Seleccione la respuesta correcta sobre los niveles y servicios del modelo OSI:
    - **Respuesta correcta:** Un servicio confirmado utiliza las 4 primitivas de comunicación entre capas: Request, Indication, Response, Confirm.
-   - **Clave:** Pregunta oficial #74 (TAI LI 2023 (OEP 2020-2022)). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-18. **[2019]** ¿Cuál es el prefijo para las direcciones multicast en el protocolo IPv6?
+   - **Clave:** Un servicio confirmado usa las cuatro primitivas (Request, Indication, Response y Confirm) y uno no confirmado solo Request e Indication. El nivel N ofrece servicios al N+1, y no al revés.
+14. **[2019]** ¿Cuál es el prefijo para las direcciones multicast en el protocolo IPv6?
    - **Respuesta correcta:** FF00::/8
-   - **Clave:** Pregunta oficial #72 (TAI LI 2019). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-19. **[2019]** De los siguientes protocolos de enrutamiento, ¿cuál utiliza un algoritmo de vector de distancia?
+   - **Clave:** Las direcciones multicast de IPv6 son FF00::/8. FE80::/10 son las de enlace local.
+15. **[2019]** De los siguientes protocolos de enrutamiento, ¿cuál utiliza un algoritmo de vector de distancia?
    - **Respuesta correcta:** IGRP
-   - **Clave:** Pregunta oficial #73 (TAI LI 2019). Clave: respuesta oficial verificada «IGRP» (repasar Tema IV.7 en el Manual).
-20. **[2019]** En relación a TCP y UDP indique cuál de las siguientes características NO es correcta:
+   - **Clave:** IGRP, de Cisco, es un protocolo de vector de distancia, como RIP. OSPF e IS-IS son de estado de enlace y OLSR es de estado de enlace optimizado para redes ad hoc.
+16. **[2019]** En relación a TCP y UDP indique cuál de las siguientes características NO es correcta:
    - **Respuesta correcta:** UDP obliga al nivel de red a verificar que el envío es correcto.
-   - **Clave:** Pregunta oficial #80 (TAI LI 2019). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
-21. **[2018]** Indique el protocolo que permite conocer la dirección IP asociada a una dirección MAC:
+   - **Clave:** La afirmación incorrecta es la b): UDP no garantiza la entrega ni obliga a ninguna capa a verificarla; si hace falta fiabilidad, la añade la aplicación. TCP es fiable, orientado a conexión y trabaja con un flujo de bytes.
+17. **[2018]** Indique el protocolo que permite conocer la dirección IP asociada a una dirección MAC:
    - **Respuesta correcta:** RARP
    - **Clave:** RARP obtiene la IP a partir de la MAC; ARP hace lo contrario.
-22. **[2018]** Indique cuál de las siguientes afirmaciones sobre RIPng es verdadera:
+18. **[2018]** Indique cuál de las siguientes afirmaciones sobre RIPng es verdadera:
    - **Respuesta correcta:** Es un protocolo de enrutamiento para IPv6.
    - **Clave:** RIPng (RFC 2080) es la versión de RIP para IPv6; usa UDP, puerto 521.
-23. **[2018]** En cuanto al modelo de interconexión de sistemas abiertos OSI, escoja la opción correcta:
+19. **[2018]** En cuanto al modelo de interconexión de sistemas abiertos OSI, escoja la opción correcta:
    - **Respuesta correcta:** La capa de presentación se encarga del formato de los datos que se van a intercambiar entre las aplicaciones.
    - **Clave:** La capa de presentación da formato a los datos (sintaxis, cifrado y compresión). Cada capa presta servicios a la superior.
-24. **[2018]** Señale la opción INCORRECTA con respecto al protocolo IPv4:
+20. **[2018]** Señale la opción INCORRECTA con respecto al protocolo IPv4:
    - **Respuesta correcta:** Es orientado a conexión, por lo que los paquetes son tratados de forma conjunta.
    - **Clave:** IPv4 no está orientado a conexión: cada datagrama se encamina de forma independiente.
-25. **[2018]** De entre las siguientes opciones de direcciones IPv4, ¿cuáles son dos direcciones asignables a dos host en distintas redes?
+21. **[2018]** De entre las siguientes opciones de direcciones IPv4, ¿cuáles son dos direcciones asignables a dos host en distintas redes?
    - **Respuesta correcta:** 213.45.128.8 y 213.45.126.74
    - **Clave:** 213.45.128.8 y 213.45.126.74 son de clase C y pertenecen a redes distintas. 190.11.255.255 es una difusión, 19.x pertenecen a la misma red de clase A y 246.x es de clase E.
-26. **[2025]** ¿Qué dispositivo de interconexión de redes es capaz de segmentar los dominios de colisión, pero mantiene un único dominio de difusión?
+22. **[2025]** ¿Qué dispositivo de interconexión de redes es capaz de segmentar los dominios de colisión, pero mantiene un único dominio de difusión?
    - **Respuesta correcta:** Un switch.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Un switch.
-27. **[2025]** Dentro del modelo de referencia OSI, ¿qué capa tiene como función principal la negociación de la sintaxis de transferencia y la aplicación de transformaciones de datos tales como el cifrado y la compresión?
+   - **Clave:** Cada puerto de un switch es un dominio de colisión distinto, pero todos los puertos (sin VLAN) comparten un mismo dominio de difusión. El router separa también los dominios de difusión y el hub no separa ninguno.
+23. **[2025]** Dentro del modelo de referencia OSI, ¿qué capa tiene como función principal la negociación de la sintaxis de transferencia y la aplicación de transformaciones de datos tales como el cifrado y la compresión?
    - **Respuesta correcta:** Capa de presentación.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Capa de presentación.
-28. **[2025]** En el saludo de tres vías (Three-way handshake) de TCP, ¿qué flag o flags se activan en el segundo paso?
+   - **Clave:** La capa de presentación (6) negocia la sintaxis de transferencia y transforma los datos: codificación, cifrado y compresión.
+24. **[2025]** En el saludo de tres vías (Three-way handshake) de TCP, ¿qué flag o flags se activan en el segundo paso?
    - **Respuesta correcta:** SYN y ACK.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) SYN y ACK.
-29. **[2025]** Según establece la RFC 8200, ¿cuál es el propósito del campo "Hop Limit" en la cabecera fija de IPv6?
+   - **Clave:** Saludo de tres vías: el cliente envía SYN, el servidor responde con SYN+ACK y el cliente confirma con ACK.
+25. **[2025]** Según establece la RFC 8200, ¿cuál es el propósito del campo "Hop Limit" en la cabecera fija de IPv6?
    - **Respuesta correcta:** Indicar el número máximo de saltos que un paquete puede dar antes de ser descartado.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Indicar el número máximo de saltos que un paquete puede dar antes de ser descartado.
-30. **[2024]** ¿Qué mecanismo de solución a bucles de enrutamiento consiste en implementar un temporizador para que la distancia al destino deje de ser infinita y, en caso de que expirado el temporizador la distancia siga siendo infinita, eliminar la ruta de la tabla de enrutamiento?
+   - **Clave:** El campo Hop Limit de IPv6 (equivalente al TTL de IPv4) se decrementa en cada salto y el paquete se descarta al llegar a 0.
+26. **[2024]** ¿Qué mecanismo de solución a bucles de enrutamiento consiste en implementar un temporizador para que la distancia al destino deje de ser infinita y, en caso de que expirado el temporizador la distancia siga siendo infinita, eliminar la ruta de la tabla de enrutamiento?
    - **Respuesta correcta:** Hold down.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Hold down.
-31. **[2024]** ¿Qué puerto utiliza Telnet?
+   - **Clave:** El temporizador de retención (hold down) congela durante un tiempo una ruta que se ha marcado como inalcanzable, para que no se acepten actualizaciones antiguas y se eviten bucles. Split horizon, poison reverse y triggered updates son otros mecanismos.
+27. **[2024]** ¿Qué puerto utiliza Telnet?
    - **Respuesta correcta:** 23
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) 23
-32. **[2024]** El fenómeno que se produce cuando la señal eléctrica transmitida por un par induce corrientes en otros pares vecinos, se conoce como:
+   - **Clave:** Telnet usa el puerto TCP 23. El 21 y el 20 son FTP y el 25, SMTP.
+28. **[2024]** El fenómeno que se produce cuando la señal eléctrica transmitida por un par induce corrientes en otros pares vecinos, se conoce como:
    - **Respuesta correcta:** Diafonía.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Diafonía.
-33. **[2024]** Indique la respuesta INCORRECTA:
+   - **Clave:** La diafonía (crosstalk) es la interferencia que induce la señal de un par en los pares cercanos; se reduce con el trenzado y el apantallamiento.
+29. **[2024]** Indique la respuesta INCORRECTA:
    - **Respuesta correcta:** La capa de acceso de red del modelo TCP/IP se corresponde con la capa de red del modelo OSI.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) La capa de acceso de red del modelo TCP/IP se corresponde con la capa de red del modelo OSI.
-34. **[2024]** Relativa al direccionamiento IPv4, indique la respuesta INCORRECTA:
+   - **Clave:** La afirmación incorrecta es la b): la capa de acceso a red de TCP/IP corresponde a las capas física y de enlace de OSI. La capa de red de OSI corresponde a la capa de Internet.
+30. **[2024]** Relativa al direccionamiento IPv4, indique la respuesta INCORRECTA:
    - **Respuesta correcta:** Las direcciones 192.168.123.71 y 192.168.123.133 con máscara de subred 255.255.255.192 se encuentran en la misma red.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Las direcciones 192.168.123.71 y 192.168.123.133 con máscara de subred 255.255.255.192 se encuentran en la misma red.
-35. **[2024]** Sobre el protocolo RSVP, es correcto decir:
+   - **Clave:** Con máscara 255.255.255.192 (/26), 192.168.123.71 pertenece a la red .64 (64-127) y 192.168.123.133 a la red .128 (128-191). Están en redes distintas.
+31. **[2024]** Sobre el protocolo RSVP, es correcto decir:
    - **Respuesta correcta:** Desarrollado en la RFC 2205, es un protocolo de configuración de reserva de recursos diseñado para servicios integrados de Internet.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Desarrollado en la RFC 2205, es un protocolo de configuración de reserva de recursos diseñado para servicios integrados de Internet.
-36. **[2022]** De los siguientes protocolos, ¿cuál se utiliza para administrar dispositivos de una red?
+   - **Clave:** RSVP (RFC 2205) reserva recursos de red para el modelo de Servicios Integrados (IntServ). La a) describe SDP, la b) RTSP 2.0 y la d) SAP.
+32. **[2022]** De los siguientes protocolos, ¿cuál se utiliza para administrar dispositivos de una red?
    - **Respuesta correcta:** CMIP
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) CMIP
-37. **[2022]** ¿Cuál de los siguientes NO es un protocolo de nivel de Red (OSI nivel 3)?
+   - **Clave:** CMIP (Common Management Information Protocol) es el protocolo de gestión de red de OSI, equivalente a SNMP en TCP/IP.
+33. **[2022]** ¿Cuál de los siguientes NO es un protocolo de nivel de Red (OSI nivel 3)?
    - **Respuesta correcta:** FTP
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) FTP
-38. **[2022]** ¿Cuál es la el prefijo de dirección de Multicast en IPv6?
+   - **Clave:** FTP es un protocolo de aplicación (nivel 7). RIP y BGP son protocolos de encaminamiento y ARP se asocia al nivel de red, aunque se sitúa entre el 2 y el 3.
+34. **[2022]** ¿Cuál es la el prefijo de dirección de Multicast en IPv6?
    - **Respuesta correcta:** FF00::/8
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) FF00::/8
-39. **[2022]** Señale cuál es el valor del campo Tipo del protocolo ICMPv6 cuyo mensaje de error es "Paquete demasiado Grande":
+   - **Clave:** FF00::/8 son las direcciones multicast de IPv6. ::1/128 es loopback, FC00::/7 las direcciones únicas locales y 224.0.0.0/4 es el multicast de IPv4.
+35. **[2022]** Señale cuál es el valor del campo Tipo del protocolo ICMPv6 cuyo mensaje de error es "Paquete demasiado Grande":
    - **Respuesta correcta:** 2
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) 2
-40. **[2019]** ¿Cuál de los siguientes es un protocolo de nivel de transporte de TCP/IP?
+   - **Clave:** En ICMPv6, el tipo 2 es «Packet Too Big» y es clave para el descubrimiento de la MTU de la ruta. El 1 es destino inalcanzable, el 3 tiempo excedido y el 4, problema de parámetros.
+36. **[2019]** ¿Cuál de los siguientes es un protocolo de nivel de transporte de TCP/IP?
    - **Respuesta correcta:** UDP
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) UDP
-41. **[2019]** El orden ascendente que siguen las capas del modelo OSI es:
+   - **Clave:** UDP es un protocolo de transporte, como TCP. SMTP y FTP son de aplicación y ARP, de acceso a red o enlace.
+37. **[2019]** El orden ascendente que siguen las capas del modelo OSI es:
    - **Respuesta correcta:** Física, Enlace, Red, Transporte, Sesión, Presentación y Aplicación.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Física, Enlace, Red, Transporte, Sesión, Presentación y Aplicación.
-42. **[2018]** En IPv6, el campo "Clase de Tráfico" tiene un tamaño de:
+   - **Clave:** De abajo arriba, las capas OSI son física, enlace, red, transporte, sesión, presentación y aplicación.
+38. **[2018]** En IPv6, el campo "Clase de Tráfico" tiene un tamaño de:
    - **Respuesta correcta:** 8 bits.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) 8 bits.
-43. **[2018]** Según el modelo OSI, ¿en qué capa quedaría encuadrado el protocolo RPC?
+   - **Clave:** En la cabecera IPv6, Traffic Class ocupa 8 bits (DSCP + ECN) y Flow Label, 20 bits.
+39. **[2018]** Según el modelo OSI, ¿en qué capa quedaría encuadrado el protocolo RPC?
    - **Respuesta correcta:** Capa sesión.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Capa sesión.
-44. **[2018]** Indique cuál de las siguientes direcciones IPv4 es una dirección IP clase B asignable:
+   - **Clave:** RPC (llamada a procedimiento remoto) se encuadra en la capa de sesión del modelo OSI.
+40. **[2018]** Indique cuál de las siguientes direcciones IPv4 es una dirección IP clase B asignable:
    - **Respuesta correcta:** 183.45.33.12
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) 183.45.33.12
+   - **Clave:** La clase B va de 128 a 191 en el primer octeto, así que 183.45.33.12 es clase B y pública. 10.x es clase A, 192.168.x es clase C privada y 172.16.256.22 no es válida porque 256 supera 255.
 
 ## Tema IV.8: Internet: arquitectura, origen, evolución y servicios; los protocolos HTTP, HTTPS y SSL/TLS
 
@@ -1479,61 +1835,67 @@ HTTP (HyperText Transfer Protocol) es un protocolo de aplicación cliente-servid
 - HSTS obliga al navegador a usar HTTPS.
 - FTP activo: el servidor inicia la conexión de datos; pasivo: la inicia el cliente.
 
-### Preguntas oficiales reales INAP 2019-2025 (18 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (20 preguntas)
 1. **[2025]** Según la categorización habitual de métodos HTTP, ¿cuál de los siguientes métodos es idempotente pero NO seguro?
    - **Respuesta correcta:** PUT
-   - **Clave:** Pregunta oficial #51 (TAI LI 2025 modelo A). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
-2. **[2025]** En una interacción cliente-servidor mediante HTTP, ¿qué clase de códigos de estado indican que se ha producido un error por parte del cliente?
+   - **Clave:** PUT es idempotente (repetirlo deja el mismo estado) pero no seguro, porque modifica el recurso. GET es seguro e idempotente y POST no es ninguna de las dos cosas.
+2. **[2025]** ¿Cuál es una de las principales ventajas técnicas de TLS 1.3 respecto a TLS 1.2?
+   - **Respuesta correcta:** Permite completar el handshake en un solo viaje de ida y vuelta (1-RTT), reduciendo la latencia.
+   - **Clave:** TLS 1.3 completa el handshake en una sola ida y vuelta (1-RTT), o en 0-RTT al reanudar, y elimina algoritmos inseguros. Sigue usando certificados.
+3. **[2025]** En una interacción cliente-servidor mediante HTTP, ¿qué clase de códigos de estado indican que se ha producido un error por parte del cliente?
    - **Respuesta correcta:** Códigos 4xx
-   - **Clave:** Pregunta oficial #76 (TAI LI 2025 modelo A). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
-3. **[2025]** En el desarrollo de una aplicación web segura con HTTPS, ¿cuál es el propósito técnico del atributo "HttpOnly" en una cabecera "Set-Cookie"?
+   - **Clave:** 4xx son errores del cliente (400, 401, 403, 404…). 5xx son errores del servidor, 2xx éxito y 3xx redirecciones.
+4. **[2025]** En el desarrollo de una aplicación web segura con HTTPS, ¿cuál es el propósito técnico del atributo "HttpOnly" en una cabecera "Set-Cookie"?
    - **Respuesta correcta:** Impide que los scripts del lado del cliente accedan a la cookie, mitigando ataques XSS.
-   - **Clave:** Pregunta oficial #76 (TAI LI 2025 extraordinario). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
-4. **[2024]** ¿Qué código de respuesta HTTP se devuelve si el usuario que hace la petición NO tiene autorización para obtener la información?
+   - **Clave:** HttpOnly impide que JavaScript lea la cookie (document.cookie), lo que limita el robo de sesión mediante XSS. Secure obliga a enviarla solo por HTTPS.
+5. **[2024]** ¿Qué código de respuesta HTTP se devuelve si el usuario que hace la petición NO tiene autorización para obtener la información?
    - **Respuesta correcta:** 403
-   - **Clave:** Pregunta oficial #75 (TAI LI 2024 modelo A). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
-5. **[2024]** Indique la respuesta correcta sobre el IETF (Internet Engineering Task Force):
+   - **Clave:** 403 Forbidden: el servidor entiende la petición pero el usuario no tiene permiso. 401 indica que falta autenticarse, 405 que el método no está permitido y 407 que el proxy exige autenticación.
+6. **[2024]** Indique la respuesta correcta sobre el IETF (Internet Engineering Task Force):
    - **Respuesta correcta:** Es un organismo creador de estándares en Internet.
-   - **Clave:** Pregunta oficial #76 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Es un organismo creador de estándares en Internet.» (repasar Tema IV.4 en el Manual).
-6. **[2023]** ¿Qué parte de un certificado de sitio web necesita un navegador para establecer una conexión segura HTTPS?
+   - **Clave:** El IETF desarrolla los estándares técnicos de Internet (las RFC). La opción b) describe la IANA, la c) la ICANN y la d) el IGF.
+7. **[2024]** Sobre tipos de transferencia de archivos en el servicio FTP (File Transfer Protocol), es CORRECTO decir que:
+   - **Respuesta correcta:** El tipo ASCII es adecuado para transferir archivos de texto plano.
+   - **Clave:** En FTP, el tipo ASCII es para texto plano (convierte los finales de línea) y el binario (imagen) para cualquier otro fichero: imágenes, audio, ejecutables, comprimidos… No existe un tipo «multimedia».
+8. **[2023]** ¿Qué parte de un certificado de sitio web necesita un navegador para establecer una conexión segura HTTPS?
    - **Respuesta correcta:** La clave pública del certificado del sitio web, para que el navegador descifre los mensajes enviados por ese sitio web.
-   - **Clave:** Pregunta oficial #76 (TAI LI 2023 (OEP 2020-2022)). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
-7. **[2019]** ¿Cuál es la última versión estable del protocolo TLS?
+   - **Clave:** El navegador solo necesita la clave pública que va en el certificado del servidor. La clave privada nunca sale del servidor. En TLS la clave pública sirve para verificar la identidad del servidor y para el intercambio de claves; los datos se cifran después con claves de sesión simétricas.
+9. **[2019]** ¿Cuál es la última versión estable del protocolo TLS?
    - **Respuesta correcta:** TLS 1.3
-   - **Clave:** Pregunta oficial #68 (TAI LI 2019). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
-8. **[2019]** En el protocolo HTTP, el código de error que indica que el servicio no está disponible es el:
+   - **Clave:** TLS 1.3 (RFC 8446, de 2018) es la versión más reciente. TLS 1.4 no existe y SSL 3.0 está obsoleto.
+10. **[2019]** En el protocolo HTTP, el código de error que indica que el servicio no está disponible es el:
    - **Respuesta correcta:** 503
-   - **Clave:** Pregunta oficial #74 (TAI LI 2019). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
-9. **[2019]** ¿Cuál de los siguientes registros DNS proporciona información sobre las características básicas del dominio y de la zona en la que se encuentra?
+   - **Clave:** 503 Service Unavailable: el servidor no está disponible temporalmente (sobrecarga o mantenimiento). 500 es error interno, 501 método no implementado y 502, puerta de enlace incorrecta.
+11. **[2019]** ¿Cuál de los siguientes registros DNS proporciona información sobre las características básicas del dominio y de la zona en la que se encuentra?
    - **Respuesta correcta:** SOA
-   - **Clave:** Pregunta oficial #75 (TAI LI 2019). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
-10. **[2018]** ¿Cuál de las siguientes afirmaciones sobre HTTP/2 es correcta?
+   - **Clave:** El registro SOA (Start of Authority) contiene los datos básicos de la zona: servidor primario, correo del responsable, número de serie y temporizadores (refresh, retry, expire, TTL mínimo).
+12. **[2018]** ¿Cuál de las siguientes afirmaciones sobre HTTP/2 es correcta?
    - **Respuesta correcta:** Es un protocolo binario, a diferencia de HTTP 1.1
    - **Clave:** HTTP/2 (RFC 7540, hoy RFC 9113) es binario. h2 es HTTP/2 sobre TLS y h2c, en texto plano.
-11. **[2018]** De acuerdo al RFC 8446, ¿cuál de las siguientes opciones NO representa uno de los tipos de mensajes mediante los que TLS v 1.3 negocia los parámetros de seguridad de la conexión?
+13. **[2018]** De acuerdo al RFC 8446, ¿cuál de las siguientes opciones NO representa uno de los tipos de mensajes mediante los que TLS v 1.3 negocia los parámetros de seguridad de la conexión?
    - **Respuesta correcta:** HelloRequest
    - **Clave:** HelloRequest existía en TLS 1.2 y se eliminó en TLS 1.3.
-12. **[2025]** Dentro de la arquitectura de servicios de Internet, ¿cuál es la función técnica destacada del servicio DNS?
+14. **[2025]** Dentro de la arquitectura de servicios de Internet, ¿cuál es la función técnica destacada del servicio DNS?
    - **Respuesta correcta:** Traducir nombres de dominio legibles para humanos en direcciones IP numéricas que las máquinas pueden procesar.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Traducir nombres de dominio legibles para humanos en direcciones IP numéricas que las máquinas pueden procesar.
-13. **[2025]** En una interacción cliente-servidor mediante HTTP, ¿qué clase de códigos de estado indican que se ha producido un error por parte del cliente?
+   - **Clave:** El DNS traduce nombres de dominio a direcciones IP (registros A y AAAA) y viceversa (PTR). La traducción de IP a MAC la hace ARP.
+15. **[2025]** En una interacción cliente-servidor mediante HTTP, ¿qué clase de códigos de estado indican que se ha producido un error por parte del cliente?
    - **Respuesta correcta:** Códigos 4xx
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Códigos 4xx
-14. **[2022]** ¿Qué información NO contiene un certificado SSL/TLS?
+   - **Clave:** 4xx son errores del cliente (400, 401, 403, 404…). 5xx son errores del servidor, 2xx éxito y 3xx redirecciones.
+16. **[2022]** ¿Qué información NO contiene un certificado SSL/TLS?
    - **Respuesta correcta:** La clave privada.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) La clave privada.
-15. **[2022]** ¿Qué parte de un certificado de sitio web necesita un navegador para establecer una conexión segura HTTPS?
+   - **Clave:** El certificado contiene la clave pública, el sujeto o dominio, el emisor (la CA), el periodo de validez, el número de serie y la firma de la CA. La clave privada nunca forma parte del certificado.
+17. **[2022]** ¿Qué parte de un certificado de sitio web necesita un navegador para establecer una conexión segura HTTPS?
    - **Respuesta correcta:** La clave pública del certificado del sitio web, para que el navegador descifre los mensajes enviados por ese sitio web.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) La clave pública del certificado del sitio web, para que el navegador descifre los mensajes enviados por ese sitio web.
-16. **[2018]** ¿Qué puerto utiliza por defecto HTTPS?
+   - **Clave:** El navegador solo necesita la clave pública que va en el certificado del servidor. La clave privada nunca sale del servidor. En TLS la clave pública sirve para verificar la identidad del servidor y para el intercambio de claves; los datos se cifran después con claves de sesión simétricas.
+18. **[2018]** ¿Qué puerto utiliza por defecto HTTPS?
    - **Respuesta correcta:** 443
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) 443
-17. **[2018]** Señale cuál de las siguientes etiquetas ha sido eliminada en HTML5:
+   - **Clave:** HTTPS usa por defecto el puerto TCP 443. El 80 es HTTP, el 25 SMTP y el 143, IMAP.
+19. **[2018]** Señale cuál de las siguientes etiquetas ha sido eliminada en HTML5:
    - **Respuesta correcta:** <big>
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) <big>
-18. **[2018]** En un protocolo de conexión TLS v1.3, ¿quién inicia la conexión en el proceso Handshake?
+   - **Clave:** HTML5 eliminó etiquetas de presentación como <big>, <center>, <font> y <strike>, porque el estilo se define con CSS. <article> es nueva en HTML5.
+20. **[2018]** En un protocolo de conexión TLS v1.3, ¿quién inicia la conexión en el proceso Handshake?
    - **Respuesta correcta:** El cliente.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) El cliente.
+   - **Clave:** En TLS 1.3 el cliente inicia el handshake con ClientHello, en el que ya incluye su parte del intercambio de claves; el servidor responde con ServerHello.
 
 ## Tema IV.9: Seguridad en redes: seguridad perimetral, acceso remoto seguro, redes privadas virtuales (VPN) y seguridad en el puesto de usuario
 
@@ -1633,25 +1995,25 @@ Una VPN crea un canal seguro (túnel) sobre una red pública, proporcionando con
 ### Preguntas oficiales reales INAP 2019-2025 (22 preguntas)
 1. **[2025]** Dentro de las amenazas dirigidas al puesto del usuario, ¿en qué consiste la técnica de "Pharming" para la obtención ilícita de credenciales?
    - **Respuesta correcta:** En la alteración del proceso de resolución de nombres (fichero hosts o caché DNS) para redirigir al usuario a una página web falsa, incluso si este escribe la dirección correcta en el navegador.
-   - **Clave:** Pregunta oficial #77 (TAI LI 2025 modelo A). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.
+   - **Clave:** El pharming manipula la resolución de nombres (fichero hosts o DNS) para llevar al usuario a una web falsa aunque escriba bien la dirección. La opción b) es phishing, la c) un keylogger y la d) vishing.
 2. **[2025]** En el diseño de una arquitectura de red segura, ¿qué configuración perimetral permite aislar los servidores que ofrecen servicios al exterior, impidiendo que una intrusión en estos comprometa directamente la red interna?
    - **Respuesta correcta:** La creación de una zona desmilitarizada (DMZ) mediante el uso de cortafuegos que segmenten el tráfico.
-   - **Clave:** Pregunta oficial #78 (TAI LI 2025 modelo A). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.
+   - **Clave:** Una DMZ, delimitada por cortafuegos, aloja los servidores expuestos a Internet y los separa de la red interna, de modo que su compromiso no da acceso directo a esta.
 3. **[2025]** Según las recomendaciones del CCN-CERT sobre seguridad en redes privadas virtuales, ¿qué nombre recibe el túnel de red seguro que opera en la capa de red y que se implementa como un kernel de interfaz virtual de red para Linux?
    - **Respuesta correcta:** WireGuard.
-   - **Clave:** Pregunta oficial #77 (TAI LI 2025 extraordinario). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
-4. **[2024]** ¿Cuál es un tipo de panel de una pantalla LCD?
-   - **Respuesta correcta:** IPS (In-Plane Switching).
-   - **Clave:** Pregunta de reserva #2 (TAI LI 2024 modelo A). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.
+   - **Clave:** WireGuard es una VPN de capa 3 que se implementa como interfaz de red virtual en el kernel de Linux y usa criptografía moderna (Curve25519 y ChaCha20).
+4. **[2025]** Señale cuál es un estándar que especifica un conjunto de protocolos que proporcionan medidas de seguridad para la protección de los datos en la capa de enlace de redes de área local tipo Ethernet, conocido como MAC Security:
+   - **Respuesta correcta:** IEEE 802.1AE
+   - **Clave:** IEEE 802.1AE (MACsec) cifra y autentica las tramas en la capa de enlace de Ethernet; se complementa con 802.1X-2010 (MKA) para la gestión de claves.
 5. **[2023]** ¿Qué es un portal cautivo?
    - **Respuesta correcta:** Una página web que gestiona el acceso de los usuarios a una red, generalmente inalámbrica.
-   - **Clave:** Pregunta oficial #77 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Una página web que gestiona el acceso de los usuarios a una red, generalmente inalámbrica.» (repasar Tema III.8 en el Manual).
+   - **Clave:** Un portal cautivo es una página web que el usuario tiene que pasar (aceptar condiciones, iniciar sesión) antes de acceder a la red, algo habitual en las wifis públicas o de invitados.
 6. **[2023]** Entre los protocolos que puede usar una VPN para proporcionar cifrado NO se encuentra:
    - **Respuesta correcta:** KSEC 1.1
-   - **Clave:** Pregunta oficial #78 (TAI LI 2023 (OEP 2020-2022)). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
+   - **Clave:** PPTP/MPPE, IPsec y L2TP/IPsec son protocolos de VPN (también OpenVPN, WireGuard o SSL VPN). «KSEC 1.1» no existe.
 7. **[2019]** En relación con las VPN de nivel de enlace, ¿cuál de los siguientes protocolos NO se utiliza para la implementación de dicha VPN?
    - **Respuesta correcta:** P2TP (Point two Tunneling Protocol).
-   - **Clave:** Pregunta oficial #78 (TAI LI 2019). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.
+   - **Clave:** PPTP, L2F y L2TP son protocolos de túnel de capa 2. «P2TP» no existe.
 8. **[2018]** De entre las siguientes afirmaciones relacionadas con el uso de cortafuegos, seleccione la afirmación correcta:
    - **Respuesta correcta:** Un cortafuegos DPI permite una inspección profunda del contenido completo del paquete.
    - **Clave:** La inspección profunda de paquetes (DPI) analiza el contenido completo. Los cortafuegos con estado sí guardan las sesiones y los de nueva generación integran NAT y VPN.
@@ -1663,40 +2025,40 @@ Una VPN crea un canal seguro (túnel) sobre una red pública, proporcionando con
    - **Clave:** L2TP significa Layer 2 Tunneling Protocol. IKE es Internet Key Exchange, ESP Encapsulating Security Payload y SSTP Secure Socket Tunneling Protocol.
 11. **[2025]** En el contexto de la seguridad del puesto de trabajo, ¿en qué consiste el principio de mínimo privilegio que debe aplicarse a los usuarios de un sistema informático según el Esquema Nacional de Seguridad (ENS) regulado en el Real Decreto 311/2022, de 3 de mayo?
    - **Respuesta correcta:** En conceder a cada usuario únicamente los permisos estrictamente necesarios para el desempeño de sus funciones.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) En conceder a cada usuario únicamente los permisos estrictamente necesarios para el desempeño de sus funciones.
+   - **Clave:** El mínimo privilegio consiste en dar a cada usuario solo los permisos estrictamente necesarios para sus funciones. El ENS lo recoge en sus principios y en la medida op.acc.4.
 12. **[2025]** En el diseño de una arquitectura de red segura, ¿qué configuración perimetral permite aislar los servidores que ofrecen servicios al exterior, impidiendo que una intrusión en estos comprometa directamente la red interna?
    - **Respuesta correcta:** La creación de una zona desmilitarizada (DMZ) mediante el uso de cortafuegos que segmenten el tráfico.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) La creación de una zona desmilitarizada (DMZ) mediante el uso de cortafuegos que segmenten el tráfico.
+   - **Clave:** Una DMZ, delimitada por cortafuegos, aloja los servidores expuestos a Internet y los separa de la red interna, de modo que su compromiso no da acceso directo a esta.
 13. **[2025]** En relación con la Agenda España Digital 2026, indique la respuesta correcta:
    - **Respuesta correcta:** Una de las prioridades de la Estrategia de Tecnologías Cuánticas de España es demostrar el impacto de la sensórica y metrología cuánticas.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Una de las prioridades de la Estrategia de Tecnologías Cuánticas de España es demostrar el impacto de la sensórica y metrología cuánticas.
+   - **Clave:** Según la plantilla oficial, una de las prioridades de la Estrategia de Tecnologías Cuánticas es demostrar el impacto de la sensórica y la metrología cuánticas. El proyecto ALIA (modelos de lenguaje en español y lenguas cooficiales) lo coordina el Barcelona Supercomputing Center, no la AESIA.
 14. **[2024]** Indique la respuesta correcta sobre la vigencia que tienen los certificados electrónicos reconocidos incorporados al documento nacional de identidad, según la legislación vigente:
    - **Respuesta correcta:** No podrá ser superior a cinco años.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) No podrá ser superior a cinco años.
+   - **Clave:** La vigencia de los certificados electrónicos reconocidos del DNI no puede ser superior a cinco años (RD 1553/2005, que regula el DNI electrónico).
 15. **[2024]** Referente a los comandos DML del lenguaje SQL, señale la respuesta correcta:
    - **Respuesta correcta:** El comando SELECT es un comando DML.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) El comando SELECT es un comando DML.
+   - **Clave:** DML (Data Manipulation Language) incluye SELECT, INSERT, UPDATE y DELETE. TRUNCATE y CREATE son DDL.
 16. **[2024]** En Linux, ¿qué comando usaremos para ver la información relativa a una interfaz de red en particular (por ejemplo, 'eth0')?
    - **Respuesta correcta:** ifconfig eth0
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) ifconfig eth0
+   - **Clave:** ifconfig eth0 (o ip addr show eth0) muestra la configuración de esa interfaz: IP, máscara, MAC y estadísticas. dhclient pide una IP por DHCP y tcpdump captura tráfico.
 17. **[2022]** Señale la respuesta correcta referente a los servicios comunes en materia de administración electrónica:
    - **Respuesta correcta:** CIRCAB poderosa herramienta de trabajo en grupo para intercambio de información y trabajo colaborativo.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) CIRCAB poderosa herramienta de trabajo en grupo para intercambio de información y trabajo colaborativo.
+   - **Clave:** CIRCABC es una herramienta colaborativa de la Comisión Europea, ofrecida también como servicio común, para que grupos de trabajo compartan documentos e información.
 18. **[2022]** En cuanto a las conexiones de acceso remoto, ¿cuál NO sería una recomendación para mitigar el riesgo?
    - **Respuesta correcta:** Los privilegios de acceso remoto a recursos por parte del teletrabajador serán los mismos que cuando se trabaja en local.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Los privilegios de acceso remoto a recursos por parte del teletrabajador serán los mismos que cuando se trabaja en local.
+   - **Clave:** Para el acceso remoto se recomienda dar los privilegios mínimos imprescindibles, normalmente menos que en local. También se recomienda cifrar el canal, usar un segundo factor y registrar las conexiones.
 19. **[2022]** Los protocolos AAA se descomponen en tres procesos entrelazados. Señale la respuesta correcta:
    - **Respuesta correcta:** Autenticación, Autorización, Contabilización.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Autenticación, Autorización, Contabilización.
+   - **Clave:** AAA son la autenticación (quién eres), la autorización (qué puedes hacer) y la contabilización o registro (Accounting, qué has hecho). Ejemplos son RADIUS y TACACS+.
 20. **[2022]** ¿Cuál de las siguientes Guias de Seguridad CCN-STIC trata sobre la "Seguridad en Redes Privadas Virtuales"?
    - **Respuesta correcta:** 836
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) 836
+   - **Clave:** Según la plantilla oficial, la guía CCN-STIC 836 trata la seguridad en las redes privadas virtuales (VPN).
 21. **[2022]** De los siguientes protocolos de seguridad, indique cuál es el más empleado por las VPN de nivel de transporte:
    - **Respuesta correcta:** TLS
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) TLS
+   - **Clave:** Las VPN de nivel de transporte (SSL/TLS VPN, como OpenVPN o las de acceso web) usan TLS. IPsec es de nivel de red y MACsec, de enlace.
 22. **[2022]** Indique la respuesta correcta respecto a correspondencia entre los grupos de trabajo de la familia IEEE 802 y su nomenclatura:
    - **Respuesta correcta:** 802.11 – Wireless LAN
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) 802.11 – Wireless LAN
+   - **Clave:** 802.11 son las redes de área local inalámbricas. 802.1 son los protocolos de capa superior y de puenteo, 802.3 Ethernet y 802.19 la coexistencia inalámbrica.
 
 ## Tema IV.10: Redes locales: tipología, técnicas de transmisión, métodos de acceso y dispositivos de interconexión
 
@@ -1805,37 +2167,37 @@ Topología física (disposición del cableado) frente a lógica (cómo circula l
 ### Preguntas oficiales reales INAP 2019-2025 (15 preguntas)
 1. **[2025]** Dentro de la administración de seguridad en switches, ¿en qué consiste una dirección MAC de tipo "sticky"?
    - **Respuesta correcta:** Es una dirección aprendida dinámicamente que se convierte en parte de la configuración en ejecución y puede guardarse de forma permanente.
-   - **Clave:** Pregunta oficial #67 (TAI LI 2025 modelo A). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
+   - **Clave:** Con port security «sticky», las MAC aprendidas dinámicamente pasan a la configuración en ejecución y pueden guardarse en la de inicio para que persistan tras un reinicio. La opción c) describe BPDU Guard y la d), PortFast.
 2. **[2025]** ¿Cuál es una función de los terminadores en una topología física de bus?
    - **Respuesta correcta:** Absorber la energía de la señal al final de la transmisión y evitar interferencias causadas por la reflexión de la señal.
-   - **Clave:** Pregunta oficial #79 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Absorber la energía de la señal al final de la transmisión y evitar interferencias causadas por la reflexión d» (repasar Tema IV.10 en el Manual).
+   - **Clave:** En una topología de bus, los terminadores de cada extremo absorben la señal para que no rebote y provoque interferencias.
 3. **[2025]** El estándar IEEE 802.1Q es un estándar internacional para el etiquetado de VLANs (Virtual LANs) en redes Ethernet. ¿Qué campo de la cabecera 802.1Q (VLAN) permite definir 8 niveles de prioridad de tráfico (Class of Service)?
    - **Respuesta correcta:** PCP (Priority Code Point).
-   - **Clave:** Pregunta oficial #80 (TAI LI 2025 modelo A). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+   - **Clave:** La etiqueta 802.1Q tiene TPID (0x8100), PCP (3 bits de prioridad, 8 niveles, usado por 802.1p), DEI (antes CFI) y VID (12 bits de identificador de VLAN).
 4. **[2025]** ¿Qué especifica el estándar IEEE 802.3 dentro de la familia de normas IEEE 802?
    - **Respuesta correcta:** Los métodos de acceso y transmisión para redes Ethernet.
-   - **Clave:** Pregunta oficial #78 (TAI LI 2025 extraordinario). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
+   - **Clave:** IEEE 802.3 es Ethernet (CSMA/CD y medios físicos). 802.11 es Wi-Fi y 802.15, las redes de área personal (Bluetooth, Zigbee).
 5. **[2025]** En redes Ethernet, ¿qué velocidad agregada se asocia habitualmente al formato QSFP+?
    - **Respuesta correcta:** Admite velocidades de datos de hasta 40 Gbps.
-   - **Clave:** Pregunta oficial #80 (TAI LI 2025 extraordinario). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
+   - **Clave:** QSFP+ agrega 4 canales de 10 Gbit/s y alcanza 40 Gbit/s; QSFP28 llega a 100 Gbit/s.
 6. **[2024]** ¿Cuánta carga útil puede almacenar un jumboframe?
    - **Respuesta correcta:** 9.000 bytes.
-   - **Clave:** Pregunta oficial #57 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «9.000 bytes.».
+   - **Clave:** Una trama jumbo admite hasta 9000 bytes de carga útil, frente a los 1500 de la MTU estándar de Ethernet.
 7. **[2024]** ¿Qué topología de red consiste en conectar todos los nodos directamente a un nodo central?
    - **Respuesta correcta:** Estrella.
-   - **Clave:** Pregunta oficial #59 (TAI LI 2024 modelo A). Clave: BI/IA: OLTP=transaccional 3FN; OLAP=analítico multidimensional (tabla de hechos central en estrella); RAG=LLM + recuperación documental.
+   - **Clave:** En la topología en estrella todos los nodos se conectan directamente a un nodo central (switch o hub).
 8. **[2024]** Indique la respuesta INCORRECTA respecto a PoE (Power over Ethernet):
    - **Respuesta correcta:** El último estándar de PoE activo es el IEEE 802.3at.
-   - **Clave:** Pregunta oficial #65 (TAI LI 2024 modelo A). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
+   - **Clave:** El estándar PoE activo más reciente es IEEE 802.3bt (PoE++, hasta 60 o 90 W), posterior a 802.3af (15,4 W) y 802.3at (30 W).
 9. **[2024]** El protocolo de IEEE para Rapid Spanning Tree Protocol es:
    - **Respuesta correcta:** 802.1w.
-   - **Clave:** Pregunta de reserva #3 (TAI LI 2024 modelo A). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
+   - **Clave:** IEEE 802.1w es Rapid Spanning Tree (RSTP). 802.1D es STP, 802.1Q el etiquetado de VLAN y 802.1aq, Shortest Path Bridging.
 10. **[2023]** ¿Qué significa CSMA/CD?
    - **Respuesta correcta:** Acceso múltiple con detección de portadora y detección de colisiones.
-   - **Clave:** Pregunta oficial #79 (TAI LI 2023 (OEP 2020-2022)). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
+   - **Clave:** CSMA/CD significa acceso múltiple con detección de portadora y detección de colisiones. Es el método de acceso del Ethernet clásico semidúplex.
 11. **[2023]** ¿A qué se corresponden las siglas de Red SOHO?
    - **Respuesta correcta:** Small Office, Home Office.
-   - **Clave:** Pregunta de reserva #1 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Small Office, Home Office.».
+   - **Clave:** SOHO significa Small Office, Home Office: redes de oficinas pequeñas o domésticas.
 12. **[2018]** Seleccione cuál de las siguientes tecnologías Ethernet está basada exclusivamente en fibra óptica multimodo con una velocidad de transmisión de 1000 Mbps:
    - **Respuesta correcta:** 1000BASE-SX.
    - **Clave:** 1000BASE-SX usa fibra multimodo; LX admite multimodo y monomodo, ZX es monomodo de largo alcance y T usa cobre.
@@ -1847,4 +2209,4 @@ Topología física (disposición del cableado) frente a lógica (cómo circula l
    - **Clave:** STP intercambia BPDU (Bridge Protocol Data Units) para elegir el puente raíz y bloquear enlaces redundantes.
 15. **[2024]** Indique la respuesta INCORRECTA respecto a PoE (Power over Ethernet):
    - **Respuesta correcta:** El último estándar de PoE activo es el IEEE 802.3at.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) El último estándar de PoE activo es el IEEE 802.3at.
+   - **Clave:** El estándar PoE activo más reciente es IEEE 802.3bt (PoE++, hasta 60 o 90 W), posterior a 802.3af (15,4 W) y 802.3at (30 W).

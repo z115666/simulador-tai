@@ -114,115 +114,118 @@ Hay dependencia funcional X → Y cuando cada valor de X determina un único val
 - La desnormalización es una decisión de diseño FÍSICO para ganar rendimiento.
 - Jerarquía total/parcial se refiere a la cobertura; exclusiva/solapada, a si una ocurrencia puede estar en varios subtipos.
 
-### Preguntas oficiales reales INAP 2019-2025 (36 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (37 preguntas)
 1. **[2025]** En una entidad de base de datos con 4 columnas y 7 filas:
    - **Respuesta correcta:** El grado es 4 y la cardinalidad 7.
-   - **Clave:** Pregunta oficial #38 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «El grado es 4 y la cardinalidad 7.».
+   - **Clave:** En el modelo relacional, el grado es el número de atributos (columnas) y la cardinalidad, el número de tuplas (filas).
 2. **[2025]** Un atributo representado con una elipse discontinua en un diagrama entidad-relación significa que es un atributo:
    - **Respuesta correcta:** Derivado.
-   - **Clave:** Pregunta oficial #39 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Derivado.» (repasar Tema III.1 en el Manual).
+   - **Clave:** En la notación E/R de Chen, la elipse discontinua representa un atributo derivado y la elipse doble, uno multivaluado; el atributo clave va subrayado.
 3. **[2025]** De las siguientes afirmaciones sobre bases de datos relacionales, indique cuál de ellas es INCORRECTA:
    - **Respuesta correcta:** Las bases de datos relacionales utilizan un método simple de clave-valor para almacenar datos.
-   - **Clave:** Pregunta oficial #33 (TAI LI 2025 extraordinario). Clave: respuesta oficial verificada «Las bases de datos relacionales utilizan un método simple de clave-valor para almacenar datos.» (repasar Tema III.1 en el Manual).
+   - **Clave:** Las bases de datos relacionales organizan los datos en tablas (relaciones) con filas y columnas; el almacenamiento clave-valor es propio de algunas bases de datos NoSQL.
 4. **[2025]** En el diseño conceptual de bases de datos, un atributo es:
    - **Respuesta correcta:** Una propiedad asociada a un conjunto de entidades.
-   - **Clave:** Pregunta oficial #35 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Una propiedad asociada a un conjunto de entidades.».
+   - **Clave:** Un atributo es una propiedad de un conjunto de entidades. La entidad es el objeto distinguible y la relación, la asociación entre entidades.
 5. **[2025]** Indique cuál de las siguientes definiciones es correcta respecto al modelo Entidad/Relación extendido.
    - **Respuesta correcta:** La agregación consiste en construir un nuevo tipo de entidad como composición de otros y su tipo de relación y así poder manejarlo en un nivel de abstracción mayor.
-   - **Clave:** Pregunta oficial #36 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «La agregación consiste en construir un nuevo tipo de entidad como composición de otros y su tipo de relación y».
+   - **Clave:** La agregación trata una relación, junto con sus entidades, como una nueva entidad de nivel superior. Las opciones a) y b) invierten los términos: en la generalización los subtipos se abstraen en un supertipo y en la especialización el supertipo se divide en subtipos que heredan sus atributos.
 6. **[2025]** En el contexto de las bases de datos relacionales, ¿cómo se denomina a una columna o grupo de columnas de una tabla que contiene valores que coinciden con la clave primaria de otra tabla?
    - **Respuesta correcta:** Clave foránea.
-   - **Clave:** Pregunta oficial #37 (TAI LI 2025 extraordinario). Clave: respuesta oficial verificada «Clave foránea.» (repasar Tema III.1 en el Manual).
-7. **[2024]** De acuerdo con Métrica v3, en el Modelo Entidad/Relación Extendido, ¿cuál es el término que representa la participación en la relación de cada una de las entidades afectadas?
+   - **Clave:** Una clave foránea (ajena) es una columna o conjunto de columnas cuyos valores deben coincidir con la clave primaria de otra tabla (integridad referencial).
+7. **[2024]** ¿Cuál es la característica diferenciadora de las claves foráneas en una base de datos relacional?
+   - **Respuesta correcta:** Un atributo que referencia la clave primaria de otra tabla.
+   - **Clave:** La clave foránea es un atributo, o conjunto de ellos, que referencia la clave primaria de otra tabla y garantiza la integridad referencial.
+8. **[2024]** De acuerdo con Métrica v3, en el Modelo Entidad/Relación Extendido, ¿cuál es el término que representa la participación en la relación de cada una de las entidades afectadas?
    - **Respuesta correcta:** Cardinalidad.
-   - **Clave:** Pregunta oficial #31 (TAI LI 2024 modelo A). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
-8. **[2024]** Señale la respuesta correcta sobre la normalización de bases de datos en Métrica v3:
+   - **Clave:** En Métrica v3, la cardinalidad de una entidad en una relación indica su participación (mínima y máxima). El tipo de correspondencia es el número máximo de ocurrencias relacionadas (1:1, 1:N o N:M).
+9. **[2024]** Señale la respuesta correcta sobre la normalización de bases de datos en Métrica v3:
    - **Respuesta correcta:** Una entidad está en 2FN si está en 1FN y todos los atributos que no forman parte de las claves candidatas tienen dependencia funcional completa respecto de éstas.
-   - **Clave:** Pregunta oficial #32 (TAI LI 2024 modelo A). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).
-9. **[2024]** Señale, de entre las siguientes opciones, el mecanismo en el Modelo Entidad/Relación Extendido que recoge Métrica v3 consistente en relacionar dos tipos de entidades que normalmente son de dominios independientes, pero coyunturalmente se asocian:
+   - **Clave:** 2FN: estar en 1FN y que los atributos no clave tengan dependencia funcional completa de las claves candidatas. Depender «a través de otro atributo» es una dependencia transitiva, la 1FN prohíbe los grupos repetitivos y toda relación en 3FN está también en 2FN y 1FN.
+10. **[2024]** Señale, de entre las siguientes opciones, el mecanismo en el Modelo Entidad/Relación Extendido que recoge Métrica v3 consistente en relacionar dos tipos de entidades que normalmente son de dominios independientes, pero coyunturalmente se asocian:
    - **Respuesta correcta:** Asociación.
-   - **Clave:** Pregunta oficial #33 (TAI LI 2024 modelo A). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
-10. **[2023]** Señale la respuesta correcta relativa al Modelo Entidad/Relación Extendido según establece METRICA v3:
+   - **Clave:** En el modelo E/R extendido de Métrica v3, la asociación relaciona dos tipos de entidad de dominios independientes que se asocian de forma coyuntural.
+11. **[2023]** Señale la respuesta correcta relativa al Modelo Entidad/Relación Extendido según establece METRICA v3:
    - **Respuesta correcta:** La entidad es aquel objeto, real o abstracto, acerca del cual se desea almacenar información en la base de datos.
-   - **Clave:** Pregunta oficial #36 (TAI LI 2023 (OEP 2020-2022)). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
-11. **[2023]** Señale la respuesta INCORRECTA. Los tipos más corrientes de anomalías de base de datos son:
+   - **Clave:** En el modelo E/R extendido de Métrica v3, una entidad es un objeto, real o abstracto, sobre el que se quiere almacenar información. Cada atributo se define sobre un único dominio y el dominio tiene existencia propia.
+12. **[2023]** Señale la respuesta INCORRECTA. Los tipos más corrientes de anomalías de base de datos son:
    - **Respuesta correcta:** Lecturas hundidas.
-   - **Clave:** Pregunta oficial #42 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Lecturas hundidas.».
-12. **[2019]** Una tabla se encuentra en Tercera Forma Normal (3FN) si:
+   - **Clave:** Las anomalías de concurrencia son las lecturas sucias, las lecturas no repetibles y las lecturas fantasma. Las «lecturas hundidas» no existen.
+13. **[2019]** Una tabla se encuentra en Tercera Forma Normal (3FN) si:
    - **Respuesta correcta:** Está en 2FN y no existe ninguna dependencia transitiva de atributos no principales respecto de las claves.
-   - **Clave:** Pregunta oficial #36 (TAI LI 2019). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).
-13. **[2019]** Según Métrica v3, en la teoría de la normalización se define el término de Dependencia Funcional como:
+   - **Clave:** Una tabla está en 3FN si está en 2FN y ningún atributo no principal depende transitivamente de la clave. La a) define la 2FN y la c), la 5FN.
+14. **[2019]** Según Métrica v3, en la teoría de la normalización se define el término de Dependencia Funcional como:
    - **Respuesta correcta:** Un atributo Y se dice que depende funcionalmente de otro X si, y sólo si, a cada valor de X le corresponde un único valor de Y.
-   - **Clave:** Pregunta oficial #37 (TAI LI 2019). Clave: RDL 1/2013 (discapacidad ≥33 %, accesibilidad universal) y Ley 39/2006 (dependencia: grados I, II y III).
-14. **[2018]** Según Métrica v3, en el modelo Entidad/Relación extendido las relaciones se definen por:
+   - **Clave:** Y depende funcionalmente de X si a cada valor de X le corresponde un único valor de Y (X → Y). La a) describe la dependencia funcional completa y la c), la transitiva.
+15. **[2018]** Según Métrica v3, en el modelo Entidad/Relación extendido las relaciones se definen por:
    - **Respuesta correcta:** Cardinalidad, nombre, tipo de correspondencia.
    - **Clave:** Según la plantilla oficial, en el modelo E/R extendido de Métrica v3 las relaciones se definen por su cardinalidad, su nombre y su tipo de correspondencia.
-15. **[2018]** En un Diagrama de Flujo de Datos (DFD), indique cuál de las siguientes afirmaciones es FALSA:
+16. **[2018]** En un Diagrama de Flujo de Datos (DFD), indique cuál de las siguientes afirmaciones es FALSA:
    - **Respuesta correcta:** Un almacén no puede aparecer varias veces en el diagrama.
    - **Clave:** En un DFD un almacén sí puede repetirse en el diagrama para mejorar su legibilidad.
-16. **[2018]** Señale la INCORRECTA con respecto a la comprobación de la consistencia de un DFD resultado de una explosión:
+17. **[2018]** Señale la INCORRECTA con respecto a la comprobación de la consistencia de un DFD resultado de una explosión:
    - **Respuesta correcta:** Las entidades externas deben descomponerse en cada explosión del DFD al igual que el resto de los elementos.
    - **Clave:** Las entidades externas no se descomponen en las explosiones; solo se descomponen los procesos.
-17. **[2018]** En la teoría de normalización cuando una relación puede ser reconstruida sin pérdida de información a partir de una combinación de algunas de sus proyecciones se dice que tiene una:
+18. **[2018]** En la teoría de normalización cuando una relación puede ser reconstruida sin pérdida de información a partir de una combinación de algunas de sus proyecciones se dice que tiene una:
    - **Respuesta correcta:** Dependencia de reunión.
    - **Clave:** La dependencia de reunión (base de la 5FN) se da cuando la relación puede reconstruirse sin pérdida a partir de algunas de sus proyecciones.
-18. **[2018]** En el contexto del modelo relacional, ¿qué regla de integridad determina que los atributos de la clave primaria de una relación no puedan tener valores nulos?
+19. **[2018]** En el contexto del modelo relacional, ¿qué regla de integridad determina que los atributos de la clave primaria de una relación no puedan tener valores nulos?
    - **Respuesta correcta:** Integridad de entidad.
    - **Clave:** La integridad de entidad impide valores nulos en la clave primaria; la referencial exige que las claves ajenas apunten a valores existentes.
-19. **[2025]** En una entidad de base de datos con 4 columnas y 7 filas:
+20. **[2025]** En una entidad de base de datos con 4 columnas y 7 filas:
    - **Respuesta correcta:** El grado es 4 y la cardinalidad 7.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) El grado es 4 y la cardinalidad 7.
-20. **[2025]** Un atributo representado con una elipse discontinua en un diagrama entidad-relación significa que es un atributo:
+   - **Clave:** En el modelo relacional, el grado es el número de atributos (columnas) y la cardinalidad, el número de tuplas (filas).
+21. **[2025]** Un atributo representado con una elipse discontinua en un diagrama entidad-relación significa que es un atributo:
    - **Respuesta correcta:** Derivado.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Derivado.
-21. **[2025]** En una base de datos relacional, la regla de integridad referencial establece que:
+   - **Clave:** En la notación E/R de Chen, la elipse discontinua representa un atributo derivado y la elipse doble, uno multivaluado; el atributo clave va subrayado.
+22. **[2025]** En una base de datos relacional, la regla de integridad referencial establece que:
    - **Respuesta correcta:** Todo valor no nulo de la clave ajena debe existir en la clave referenciada.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Todo valor no nulo de la clave ajena debe existir en la clave referenciada.
-22. **[2024]** De acuerdo con Métrica v3, en el Modelo Entidad/Relación Extendido, ¿cuál es el término que representa la participación en la relación de cada una de las entidades afectadas?
+   - **Clave:** La integridad referencial exige que todo valor no nulo de una clave ajena exista como valor de la clave referenciada en la otra tabla.
+23. **[2024]** De acuerdo con Métrica v3, en el Modelo Entidad/Relación Extendido, ¿cuál es el término que representa la participación en la relación de cada una de las entidades afectadas?
    - **Respuesta correcta:** Cardinalidad.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Cardinalidad.
-23. **[2024]** En CSS3, ¿cuál de las siguientes unidades de medida NO es relativa?
+   - **Clave:** En Métrica v3, la cardinalidad de una entidad en una relación indica su participación (mínima y máxima). El tipo de correspondencia es el número máximo de ocurrencias relacionadas (1:1, 1:N o N:M).
+24. **[2024]** En CSS3, ¿cuál de las siguientes unidades de medida NO es relativa?
    - **Respuesta correcta:** Q
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Q
-24. **[2024]** Señale la respuesta correcta sobre la normalización de bases de datos en Métrica v3:
+   - **Clave:** Q (cuartos de milímetro) es una unidad absoluta de CSS, como cm, mm, in, pt, pc y px. vw, ex y ch son relativas.
+25. **[2024]** Señale la respuesta correcta sobre la normalización de bases de datos en Métrica v3:
    - **Respuesta correcta:** Una entidad está en 2FN si está en 1FN y todos los atributos que no forman parte de las claves candidatas tienen dependencia funcional completa respecto de éstas.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Una entidad está en 2FN si está en 1FN y todos los atributos que no forman parte de las claves candidatas tienen dependencia funcional completa respecto de éstas.
-25. **[2022]** Según describe METRICA v3 referente al Modelo Entidad/Relación Extendido, el número máximo de ocurrencias de cada tipo de entidad que pueden intervenir en una ocurrencia de la relación que se está tratando se llama:
+   - **Clave:** 2FN: estar en 1FN y que los atributos no clave tengan dependencia funcional completa de las claves candidatas. Depender «a través de otro atributo» es una dependencia transitiva, la 1FN prohíbe los grupos repetitivos y toda relación en 3FN está también en 2FN y 1FN.
+26. **[2022]** Según describe METRICA v3 referente al Modelo Entidad/Relación Extendido, el número máximo de ocurrencias de cada tipo de entidad que pueden intervenir en una ocurrencia de la relación que se está tratando se llama:
    - **Respuesta correcta:** Tipo de correspondencia.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Tipo de correspondencia.
-26. **[2022]** Señale la respuesta correcta relativa al Modelo Entidad/Relación Extendido según establece METRICA v3:
+   - **Clave:** En el modelo E/R de Métrica v3, el tipo de correspondencia es el número máximo de ocurrencias de cada entidad que pueden intervenir en una ocurrencia de la relación (1:1, 1:N, N:M). La cardinalidad indica el mínimo y el máximo de una entidad respecto a la otra.
+27. **[2022]** Señale la respuesta correcta relativa al Modelo Entidad/Relación Extendido según establece METRICA v3:
    - **Respuesta correcta:** La entidad es aquel objeto, real o abstracto, acerca del cual se desea almacenar información en la base de datos.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) La entidad es aquel objeto, real o abstracto, acerca del cual se desea almacenar información en la base de datos.
-27. **[2022]** Relacionado con las bases de datos, cuál es el significado del término CRUD:
+   - **Clave:** En el modelo E/R extendido de Métrica v3, una entidad es un objeto, real o abstracto, sobre el que se quiere almacenar información. Cada atributo se define sobre un único dominio y el dominio tiene existencia propia.
+28. **[2022]** Relacionado con las bases de datos, cuál es el significado del término CRUD:
    - **Respuesta correcta:** Create, Read, Update and Delete.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Create, Read, Update and Delete.
-28. **[2019]** Entre las restricciones aplicables al modelo relacional de datos, "la integridad de la entidad" hace referencia a que:
+   - **Clave:** CRUD son las cuatro operaciones básicas sobre datos: Create, Read, Update y Delete. En SQL corresponden a INSERT, SELECT, UPDATE y DELETE.
+29. **[2019]** Entre las restricciones aplicables al modelo relacional de datos, "la integridad de la entidad" hace referencia a que:
    - **Respuesta correcta:** Una clave primaria no puede ser nula, ni ninguno de los atributos que la componen.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Una clave primaria no puede ser nula, ni ninguno de los atributos que la componen.
-29. **[2019]** Según Métrica v3, en un diagrama de flujo de datos, ¿qué componente representa una funcionalidad que tiene que llevar a cabo el sistema para transformar o manipular datos?
+   - **Clave:** La integridad de entidad exige que ningún atributo de la clave primaria sea nulo. La regla de integridad referencial es la que se refiere a las claves ajenas.
+30. **[2019]** Según Métrica v3, en un diagrama de flujo de datos, ¿qué componente representa una funcionalidad que tiene que llevar a cabo el sistema para transformar o manipular datos?
    - **Respuesta correcta:** Proceso.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Proceso.
-30. **[2019]** En diseño de bases de datos, al conjunto de valores que puede tomar un atributo se le denomina:
+   - **Clave:** En un DFD, el proceso transforma los datos de entrada en datos de salida. Las entidades externas son el origen o el destino de los datos y los almacenes, datos en reposo.
+31. **[2019]** En diseño de bases de datos, al conjunto de valores que puede tomar un atributo se le denomina:
    - **Respuesta correcta:** Dominio
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Dominio
-31. **[2019]** ¿Cuál es uno de los motivos para aplicar la desnormalización en una base de datos?
+   - **Clave:** El dominio es el conjunto de valores válidos que puede tomar un atributo.
+32. **[2019]** ¿Cuál es uno de los motivos para aplicar la desnormalización en una base de datos?
    - **Respuesta correcta:** Mejorar el rendimiento.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Mejorar el rendimiento.
-32. **[2019]** Indique cuál de las siguientes NO es una de las Reglas de Codd:
+   - **Clave:** La desnormalización introduce redundancia de forma controlada para mejorar el rendimiento de las consultas, porque evita joins. A cambio aumentan el tamaño y el riesgo de anomalías.
+33. **[2019]** Indique cuál de las siguientes NO es una de las Reglas de Codd:
    - **Respuesta correcta:** Regla de la inserción, actualización y supresión de bajo nivel.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Regla de la inserción, actualización y supresión de bajo nivel.
-33. **[2018]** ¿Qué nombre recibe el proyecto europeo que supuso el establecimiento de una plataforma europea de interoperabilidad de identidades electrónicas?
-   - **Respuesta correcta:** STORK.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) STORK.
-34. **[2018]** Según Métrica v3, en el modelo Entidad/Relación extendido las relaciones se definen por:
+   - **Clave:** La regla 7 de Codd es la de inserción, actualización y borrado de alto nivel (sobre conjuntos de filas), no de bajo nivel. Las demás opciones sí son reglas de Codd.
+34. **[2018]** Respecto a la descomposición en niveles de un DFD podemos decir que:
+   - **Respuesta correcta:** El diagrama de contexto es el nivel más alto y delimita la frontera entre el sistema y el mundo exterior.
+   - **Clave:** Los DFD se descomponen de arriba abajo (top-down): el diagrama de contexto (nivel 0) es el más alto y delimita la frontera del sistema con las entidades externas, y cada nivel siguiente detalla los procesos del anterior hasta los procesos primitivos.
+35. **[2018]** Según Métrica v3, en el modelo Entidad/Relación extendido las relaciones se definen por:
    - **Respuesta correcta:** Cardinalidad, nombre, tipo de correspondencia.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Cardinalidad, nombre, tipo de correspondencia.
-35. **[2018]** En un diagrama de flujo de datos, una entidad externa:
+   - **Clave:** Según la plantilla oficial, en el modelo E/R extendido de Métrica v3 las relaciones se definen por su cardinalidad, su nombre y su tipo de correspondencia.
+36. **[2018]** En un diagrama de flujo de datos, una entidad externa:
    - **Respuesta correcta:** Representa un ente ajeno al sistema que proporciona o recibe información del mismo. Puede hacer referencia a departamentos, personas, máquinas, recursos u otros sistemas.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Representa un ente ajeno al sistema que proporciona o recibe información del mismo. Puede hacer referencia a departamentos, personas, máquinas, recursos u otros sistemas.
-36. **[2018]** Según Métrica v3, en el diagrama entidad relación extendido, para representar una jerarquía con subtipos que pueden solaparse, en el triángulo invertido hay que incluir el texto:
+   - **Clave:** Una entidad externa es algo ajeno al sistema (persona, departamento, otro sistema) que envía o recibe información. La a) describe un almacén, la b) un proceso y la c), un proceso de control.
+37. **[2018]** Según Métrica v3, en el diagrama entidad relación extendido, para representar una jerarquía con subtipos que pueden solaparse, en el triángulo invertido hay que incluir el texto:
    - **Respuesta correcta:** O
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) O
+   - **Clave:** Según la plantilla oficial, en la notación de Métrica v3 la jerarquía con subtipos que pueden solaparse se indica con una «O» (overlapping, solapada) dentro del triángulo invertido. Los subtipos exclusivos (disjuntos) se marcan de otra forma.
 
 ## Tema III.2: Lenguajes de programación: tipos de datos, operadores, estructuras de control, recursividad, subprogramas y estructura de un programa
 
@@ -340,41 +343,41 @@ Teorema de Böhm-Jacopini (1966): todo algoritmo puede expresarse con solo tres 
 ### Preguntas oficiales reales INAP 2019-2025 (26 preguntas)
 1. **[2025]** En diseño modular de software, ¿qué tipo de acoplamiento se produce cuando varios módulos comparten una estructura global de datos?
    - **Respuesta correcta:** Acoplamiento común.
-   - **Clave:** Pregunta oficial #41 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Acoplamiento común.».
+   - **Clave:** El acoplamiento común se da cuando varios módulos comparten datos globales. El de datos (pasar solo parámetros simples) es el mejor y el de contenido (un módulo modifica el interior de otro), el peor.
 2. **[2024]** Para las variables a=1, b=2, c=3, d=1 ¿cuál es la operación lógica que da un resultado true?
    - **Respuesta correcta:** Not (a==c) and (c>b)
-   - **Clave:** Pregunta oficial #34 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Not (a==c) and (c>b)».
+   - **Clave:** Con a=1, b=2, c=3 y d=1: not(1==3) es verdadero y (3>2) es verdadero, así que la c) da true. En a) la segunda parte es falsa, en b) la primera es falsa y en d) not(1>=1) es falso.
 3. **[2024]** Señale la respuesta correcta en relación con las funciones y los procedimientos:
    - **Respuesta correcta:** Los parámetros por referencia se pueden emplear como parámetros de entrada/salida.
-   - **Clave:** Pregunta oficial #35 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Los parámetros por referencia se pueden emplear como parámetros de entrada/salida.» (repasar Tema III.2 en el Manual).
+   - **Clave:** Los parámetros por referencia permiten modificar la variable del llamante, así que sirven de entrada/salida. El paso por valor es el que envía una copia; los procedimientos no devuelven valor, por lo que no van dentro de expresiones ni necesitan return.
 4. **[2024]** Suponga el siguiente programa escrito en un lenguaje de programación estándar:
 integer x=0; while x<100 do (x=x+1; print x; x=x-1;)
    - **Respuesta correcta:** Este programa es un bucle infinito.
-   - **Clave:** Pregunta oficial #36 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Este programa es un bucle infinito.» (repasar Tema III.2 en el Manual).
+   - **Clave:** En cada vuelta x pasa a 1, se imprime 1 y vuelve a 0, así que la condición x<100 siempre se cumple: bucle infinito que imprime 1.
 5. **[2024]** Señale la respuesta correcta:
    - **Respuesta correcta:** SwiftUI es un framework que facilita la creación de aplicaciones para cualquier dispositivo Apple.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) SwiftUI es un framework que facilita la creación de aplicaciones para cualquier dispositivo Apple.
+   - **Clave:** SwiftUI es el framework declarativo de Apple para crear interfaces en todos sus dispositivos. Xcode sirve para todas las plataformas de Apple, Xcode Cloud es su servicio de CI/CD y el iOS SDK es solo para iOS.
 6. **[2023]** Cuál de las siguientes afirmaciones es FALSA:
    - **Respuesta correcta:** Un transpilador es un programa que hace de intérprete y de compilador al mismo tiempo.
-   - **Clave:** Pregunta oficial #38 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Un transpilador es un programa que hace de intérprete y de compilador al mismo tiempo.» (repasar Tema III.2 en el Manual).
+   - **Clave:** La afirmación falsa es la c): un transpilador es un compilador de código fuente a código fuente, por ejemplo de TypeScript a JavaScript. No es un intérprete y compilador a la vez.
 7. **[2023]** C++ permite especificar más de una función con el mismo nombre en el mismo ámbito. ¿Cómo se denominan estas funciones?
    - **Respuesta correcta:** Funciones sobrecargadas.
-   - **Clave:** Pregunta oficial #39 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Funciones sobrecargadas.».
+   - **Clave:** La sobrecarga de funciones permite definir varias funciones con el mismo nombre en el mismo ámbito, siempre que sus parámetros sean distintos.
 8. **[2023]** Indica, de las siguientes afirmaciones, cuál es verdadera:
    - **Respuesta correcta:** Un array o vector es un tipo de dato estructurado que permite almacenar un conjunto de datos homogéneo donde cada elemento se almacena de forma consecutiva en memoria.
-   - **Clave:** Pregunta oficial #40 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Un array o vector es un tipo de dato estructurado que permite almacenar un conjunto de datos homogéneo donde c» (repasar Tema II.1 en el Manual).
+   - **Clave:** Un array guarda elementos del mismo tipo en posiciones de memoria consecutivas. El bytecode de Java es un código intermedio para la JVM, no código máquina, C++ es un lenguaje de tercera generación y esa declaración del array es válida.
 9. **[2019]** En el lenguaje C++, si hablamos de un bucle con estructura do…while:
    - **Respuesta correcta:** Se ejecuta una vez antes de evaluar la condición del bucle.
-   - **Clave:** Pregunta oficial #38 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Se ejecuta una vez antes de evaluar la condición del bucle.».
+   - **Clave:** do…while ejecuta el cuerpo una vez y después evalúa la condición, así que se ejecuta como mínimo una vez. while evalúa la condición antes de ejecutar.
 10. **[2019]** En JAVA, siendo x=6 e y=3 (ambas variables de tipo int), la operación x^y da como resultado:
    - **Respuesta correcta:** 5
-   - **Clave:** Pregunta oficial #46 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «5».
+   - **Clave:** En Java, ^ es el operador XOR bit a bit, no la potencia: 6 (110) XOR 3 (011) = 101 = 5. Para calcular potencias se usa Math.pow(6, 3) = 216.
 11. **[2019]** Indique, de entre las siguientes afirmaciones, cuál es relativa a Ruby on Rails (RoR):
    - **Respuesta correcta:** Es un framework de desarrollo de aplicaciones web basado en el patrón MVC.
-   - **Clave:** Pregunta oficial #50 (TAI LI 2019). Clave: respuesta oficial verificada «Es un framework de desarrollo de aplicaciones web basado en el patrón MVC.» (repasar Tema III.2 en el Manual).
+   - **Clave:** Ruby on Rails es un framework de aplicaciones web en Ruby basado en el patrón MVC, creado por David Heinemeier Hansson. Ruby es un lenguaje creado por Yukihiro Matsumoto.
 12. **[2019]** En una sentencia "if" en el lenguaje de programación Python, ¿cómo se identifica el bloque de código a ejecutar si la condición se cumple?
    - **Respuesta correcta:** Cada línea del bloque debe estar precedida por el mismo número de espacios en blanco, con la misma sangría.
-   - **Clave:** Pregunta oficial #51 (TAI LI 2019). Clave: respuesta oficial verificada «Cada línea del bloque debe estar precedida por el mismo número de espacios en blanco, con la misma sangría.» (repasar Tema III.2 en el Manual).
+   - **Clave:** Python delimita los bloques con la indentación: tras los dos puntos del if, todas las líneas del bloque llevan la misma sangría (por convención, 4 espacios).
 13. **[2018]** ¿Cuál de las siguientes opciones NO representa un tipo de datos primitivo de Java?
    - **Respuesta correcta:** simple.
    - **Clave:** Los tipos primitivos de Java son byte, short, int, long, float, double, char y boolean; simple no existe.
@@ -389,36 +392,36 @@ integer x=0; while x<100 do (x=x+1; print x; x=x-1;)
    - **Clave:** == es un operador relacional (de igualdad). En objetos compara referencias; para comparar su contenido se usa equals().
 17. **[2025]** ¿Cómo se llama el bloque de un programa donde se incluyen instrucciones iterativas?
    - **Respuesta correcta:** Control.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Control.
+   - **Clave:** Según la plantilla oficial, las instrucciones iterativas (bucles) forman parte del bloque de control del programa, junto con las condicionales.
 18. **[2025]** El slice de un array es:
    - **Respuesta correcta:** Una subestructura del array.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Una subestructura del array.
+   - **Clave:** Un slice es una porción o subestructura de un array, delimitada por un índice de inicio y otro de fin; por ejemplo, lista[1:3] en Python o arr.slice(1, 3) en JavaScript.
 19. **[2024]** Suponga el siguiente programa escrito en un lenguaje de programación estándar:
 integer x=0; while x<100 do (x=x+1; print x; x=x-1;)
    - **Respuesta correcta:** Este programa es un bucle infinito.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Este programa es un bucle infinito.
+   - **Clave:** En cada vuelta x pasa a 1, se imprime 1 y vuelve a 0, así que la condición x<100 siempre se cumple: bucle infinito que imprime 1.
 20. **[2024]** Indique la respuesta correcta respecto al lenguaje de programación F#:
    - **Respuesta correcta:** La palabra clave let enlaza un nombre a un valor o función.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) La palabra clave let enlaza un nombre a un valor o función.
+   - **Clave:** En F#, let enlaza un nombre a un valor o a una función, que son inmutables por defecto; para hacerlos mutables se usa let mutable. sbyte es un entero de 8 bits con signo y los comentarios multilínea van entre (* y *).
 21. **[2022]** Indique, de las siguientes afirmaciones, cuál es verdadera:
    - **Respuesta correcta:** Un array o vector es un tipo de dato estructurado que permite almacenar un conjunto de datos homogéneo donde cada elemento se almacena de forma consecutiva en memoria.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Un array o vector es un tipo de dato estructurado que permite almacenar un conjunto de datos homogéneo donde cada elemento se almacena de forma consecutiva en memoria.
+   - **Clave:** Un array guarda elementos del mismo tipo en posiciones de memoria consecutivas. El bytecode de Java es un código intermedio para la JVM, no código máquina, C++ es un lenguaje de tercera generación y esa declaración del array es válida.
 22. **[2022]** Señale la respuesta INCORRECTA. Los tipos más corrientes de anomalías de base de datos son:
    - **Respuesta correcta:** Lecturas hundidas.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Lecturas hundidas.
+   - **Clave:** Las anomalías de concurrencia son las lecturas sucias, las lecturas no repetibles y las lecturas fantasma. Las «lecturas hundidas» no existen.
 23. **[2019]** En el lenguaje C++, si hablamos de un bucle con estructura do…while:
    - **Respuesta correcta:** Se ejecuta una vez antes de evaluar la condición del bucle.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Se ejecuta una vez antes de evaluar la condición del bucle.
+   - **Clave:** do…while ejecuta el cuerpo una vez y después evalúa la condición, así que se ejecuta como mínimo una vez. while evalúa la condición antes de ejecutar.
 24. **[2018]** Cuál de los siguientes NO es un lenguaje de programación orientado a objetos:
    - **Respuesta correcta:** Pascal
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Pascal
+   - **Clave:** Pascal es un lenguaje estructurado (procedimental), no orientado a objetos; su extensión Object Pascal (Delphi) sí lo es. C++, Objective-C y Oz admiten orientación a objetos.
 25. **[2018]** En PHP el operador de comparación ' === ' entre dos valores devuelve TRUE si:
    - **Respuesta correcta:** Si ambos valores son iguales y son del mismo tipo.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Si ambos valores son iguales y son del mismo tipo.
+   - **Clave:** En PHP, === es la igualdad estricta: devuelve true si los valores son iguales y del mismo tipo. == compara después de convertir los tipos.
 26. **[2018]** En el contexto del lenguaje C de ANSI, indique cuales serían los valores de "i" y "s" a la salida del siguiente bucle:
 int n,i,s; s=1;n=5; for (i=1; i<=n; i++) { s=s*i;}
    - **Respuesta correcta:** i=6 ; s=120
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) i=6 ; s=120
+   - **Clave:** El bucle multiplica s por 1, 2, 3, 4 y 5, así que s = 5! = 120. Termina cuando i vale 6, porque la condición i <= 5 ya es falsa.
 
 ## Tema III.3: Lenguajes de interrogación de bases de datos: estándar ANSI SQL, procedimientos almacenados, eventos y disparadores
 
@@ -543,53 +546,53 @@ Los SGBD amplían SQL con lenguajes procedimentales: PL/SQL (Oracle), T-SQL (SQL
 ### Preguntas oficiales reales INAP 2019-2025 (30 preguntas)
 1. **[2025]** ¿A qué tipo de comandos SQL pertenece la instrucción DENY en Transact-SQL?
    - **Respuesta correcta:** DCL.
-   - **Clave:** Pregunta oficial #42 (TAI LI 2025 modelo A). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** En Transact-SQL, DENY pertenece al DCL junto con GRANT y REVOKE: niega explícitamente un permiso.
 2. **[2025]** En SQL, si se quiere restituir todas las modificaciones de datos realizadas desde el inicio de una transacción, o desde un punto de retorno, se debe usar la sentencia:
    - **Respuesta correcta:** ROLLBACK
-   - **Clave:** Pregunta oficial #43 (TAI LI 2025 modelo A). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** ROLLBACK deshace los cambios de la transacción, completa o hasta un SAVEPOINT (ROLLBACK TO SAVEPOINT). SAVEPOINT solo marca el punto.
 3. **[2025]** En una base de datos relacional existe una tabla "Departamento". Si lo que se quiere validar es un cambio antes del evento, indique cuál sería una forma válida de comenzar la creación de un Trigger en el estándar ANSI SQL:
    - **Respuesta correcta:** CREATE TRIGGER Validar_cambio BEFORE UPDATE ON Departamento
-   - **Clave:** Pregunta oficial #44 (TAI LI 2025 modelo A). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** Sintaxis estándar: CREATE TRIGGER nombre {BEFORE | AFTER} {INSERT | UPDATE [OF columnas] | DELETE} ON tabla. La palabra TABLE no va antes del nombre de la tabla y «OF» se usa para listar columnas, no la tabla.
 4. **[2025]** ¿Qué tipos de disparadores o triggers contempla SQL Server?
    - **Respuesta correcta:** DML, DDL y LOGON.
-   - **Clave:** Pregunta oficial #38 (TAI LI 2025 extraordinario). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** SQL Server tiene disparadores DML (INSERT, UPDATE, DELETE), DDL (CREATE, ALTER, DROP…) y de inicio de sesión (LOGON).
 5. **[2025]** En relación a los niveles de aislamiento de transacción que se definen mediante ANSI SQL, indique cuál de las siguientes sentencias es correcta:
    - **Respuesta correcta:** La lectura repetible protege contra la lectura sucia y la lectura no repetible, pero no contra la lectura fantasma.
-   - **Clave:** Pregunta oficial #39 (TAI LI 2025 extraordinario). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** REPEATABLE READ evita las lecturas sucias y las no repetibles, pero no las fantasma. READ UNCOMMITTED no protege de nada, READ COMMITTED solo de las lecturas sucias y SERIALIZABLE de las tres.
 6. **[2025]** En el sistema gestor de base de datos Oracle, indique qué valor numérico devolverá la ejecución de la siguiente sentencia:
 SELECT INSTR('Corporate Floor','or', 3, 2) "Prueba" FROM DUAL;
    - **Respuesta correcta:** 14
-   - **Clave:** Pregunta oficial #40 (TAI LI 2025 extraordinario). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** INSTR(cadena, 'or', 3, 2) busca desde la posición 3 la segunda aparición de 'or'. En «Corporate Floor», 'or' aparece en las posiciones 2, 5 y 14; desde la 3, la primera es la 5 y la segunda, la 14.
 7. **[2025]** ¿Cuáles son los tipos de procedimientos almacenados que se pueden usar en SQL Server?
    - **Respuesta correcta:** Definidos por el usuario, temporales, de sistema y extendidos.
-   - **Clave:** Pregunta de reserva #4 (TAI LI 2025 extraordinario). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** SQL Server tiene procedimientos almacenados definidos por el usuario, temporales (locales # y globales ##), del sistema (sp_) y extendidos (xp_, obsoletos).
 8. **[2024]** Referente a los comandos DML del lenguaje SQL, señale la respuesta correcta:
    - **Respuesta correcta:** El comando SELECT es un comando DML.
-   - **Clave:** Pregunta oficial #37 (TAI LI 2024 modelo A). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** DML (Data Manipulation Language) incluye SELECT, INSERT, UPDATE y DELETE. TRUNCATE y CREATE son DDL.
 9. **[2024]** Referente al comando DROP de SQL, es correcto decir:
    - **Respuesta correcta:** Se utiliza para eliminar la estructura de una tabla junto con cualquier dato almacenado en ella.
-   - **Clave:** Pregunta oficial #38 (TAI LI 2024 modelo A). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** DROP es una sentencia DDL que elimina el objeto (por ejemplo, una tabla) con su estructura y datos. No admite WHERE; para borrar filas se usa DELETE.
 10. **[2024]** Señale la respuesta INCORRECTA referente a los disparadores o triggers de una base de datos:
    - **Respuesta correcta:** Un error durante la ejecución de cualquier trigger no cancela automáticamente la operación que lo disparó, la cancelación hay que programarla.
-   - **Clave:** Pregunta oficial #39 (TAI LI 2024 modelo A). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** Un error en un disparador provoca normalmente que se cancele la sentencia que lo disparó, que se deshace dentro de la transacción. Por eso la d) es la incorrecta.
 11. **[2023]** Con respecto a las sentencias del lenguaje SQL, indique la respuesta INCORRECTA:
    - **Respuesta correcta:** Sentencia DELETE sirve para borrar en forma sencilla distintos objetos como por ejemplo base de datos, tablas o índices.
-   - **Clave:** Pregunta oficial #22 (TAI LI 2023 (OEP 2020-2022)). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** La afirmación incorrecta es la a): DELETE borra filas de una tabla. Los objetos como bases de datos, tablas o índices se eliminan con DROP.
 12. **[2023]** En SQL, ¿cómo se pueden eliminar los datos en una tabla, pero no la propia definición de la tabla?
    - **Respuesta correcta:** DELETE
-   - **Clave:** Pregunta oficial #43 (TAI LI 2023 (OEP 2020-2022)). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** DELETE (sin WHERE) borra todas las filas pero mantiene la tabla; TRUNCATE hace lo mismo de forma más rápida. DROP TABLE elimina también la definición de la tabla.
 13. **[2023]** Señale qué paquete R en SQL Server Machine Learning Services permite realizar transformaciones y manipulaciones de datos, resúmenes estadísticos, visualizaciones y muchas formas de modelado:
    - **Respuesta correcta:** Revoscaler
-   - **Clave:** Pregunta de reserva #3 (TAI LI 2023 (OEP 2020-2022)). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** RevoScaleR es el paquete de R para transformar datos, hacer estadística, visualizar y modelar a escala en SQL Server ML Services. revoscalepy es su equivalente en Python y MicrosoftML aporta algoritmos de machine learning.
 14. **[2019]** Teniendo una base de datos relacional, con una tabla "Empleados" con campos {Id, Nombre, Puesto, Salario,....}, indique cuál sería una forma válida de comenzar la creación de un Trigger en ANSI SQL, si lo que se quiere validar es un cambio de valor del campo "Salario":
    - **Respuesta correcta:** CREATE TRIGGER Validar_salario BEFORE UPDATE OF Salario ON Empleados
-   - **Clave:** Pregunta oficial #42 (TAI LI 2019). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** La sintaxis es CREATE TRIGGER nombre {BEFORE|AFTER} UPDATE OF columna ON tabla.
 15. **[2019]** Si utilizamos el gestor de base de datos Oracle (v.10g), ¿qué podríamos hacer si dentro de una transacción de la base de datos se quiere establecer un punto de recuperación?
    - **Respuesta correcta:** Utilizar la sentencia SAVEPOINT y así definir un punto de salvaguarda dentro de una transacción.
-   - **Clave:** Pregunta oficial #43 (TAI LI 2019). Clave: respuesta oficial verificada «Utilizar la sentencia SAVEPOINT y así definir un punto de salvaguarda dentro de una transacción.» (repasar Tema III.3 en el Manual).
+   - **Clave:** SAVEPOINT nombre define un punto intermedio dentro de una transacción, y ROLLBACK TO SAVEPOINT nombre deshace los cambios hasta ese punto.
 16. **[2019]** En JAVA podemos utilizar el interface PreparedStatement para:
    - **Respuesta correcta:** Permitir ejecutar muchas veces una sentencia SQL.
-   - **Clave:** Pregunta de reserva #3 (TAI LI 2019). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** PreparedStatement precompila una sentencia SQL con parámetros (?) para ejecutarla muchas veces con valores distintos, y además protege frente a la inyección SQL.
 17. **[2018]** Dada una tabla 'Personal' con una columna 'lugar', se quiere obtener el número de personas en cada lugar, cuando haya más de 10 personas en el mismo. Señale la sentencia SQL correcta:
    - **Respuesta correcta:** SELECT lugar, Count(*) AS numPersonas FROM Personal GROUP BY lugar HAVING Count(*)>10
    - **Clave:** El filtro sobre un agregado se hace con HAVING tras GROUP BY; WHERE no admite funciones de agregado.
@@ -603,37 +606,37 @@ CREATE PROCEDURE getEmployees @LastName varchar(50), @FirstName nvarchar(50)
    - **Clave:** En T-SQL, si un parámetro se pasa por nombre (@param = valor), los siguientes también deben pasarse por nombre. Mezclarlos como en d) no es válido.
 20. **[2025]** Una cola se caracteriza por:
    - **Respuesta correcta:** Tener cabecera y cola.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Tener cabecera y cola.
+   - **Clave:** Una cola tiene una cabecera, por donde salen los elementos, y un final, por donde entran, y sigue la política FIFO. LIFO es la pila.
 21. **[2025]** En relación a SQL, indique cuál de los siguientes comandos permite asignar permisos a las tablas:
    - **Respuesta correcta:** GRANT
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) GRANT
+   - **Clave:** GRANT concede permisos (SELECT, INSERT, UPDATE…) sobre tablas y otros objetos y REVOKE los retira. Ambos pertenecen al DCL.
 22. **[2025]** En SQL, si se quiere restituir todas las modificaciones de datos realizadas desde el inicio de una transacción, o desde un punto de retorno, se debe usar la sentencia:
    - **Respuesta correcta:** ROLLBACK
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) ROLLBACK
+   - **Clave:** ROLLBACK deshace los cambios de la transacción, completa o hasta un SAVEPOINT (ROLLBACK TO SAVEPOINT). SAVEPOINT solo marca el punto.
 23. **[2025]** En una base de datos relacional existe una tabla "Departamento". Si lo que se quiere validar es un cambio antes del evento, indique cuál sería una forma válida de comenzar la creación de un Trigger en el estándar ANSI SQL:
    - **Respuesta correcta:** CREATE TRIGGER Validar_cambio BEFORE UPDATE ON Departamento
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) CREATE TRIGGER Validar_cambio BEFORE UPDATE ON Departamento
+   - **Clave:** Sintaxis estándar: CREATE TRIGGER nombre {BEFORE | AFTER} {INSERT | UPDATE [OF columnas] | DELETE} ON tabla. La palabra TABLE no va antes del nombre de la tabla y «OF» se usa para listar columnas, no la tabla.
 24. **[2024]** Señale la respuesta INCORRECTA referente a los eventos en SQL:
    - **Respuesta correcta:** Una vez que el evento se ha ejecutado hay que eliminarlo manualmente.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Una vez que el evento se ha ejecutado hay que eliminarlo manualmente.
+   - **Clave:** La afirmación incorrecta es la d): en MySQL, un evento puntual se elimina solo tras ejecutarse (ON COMPLETION NOT PRESERVE, la opción por defecto). Se crea con CREATE EVENT … ON SCHEDULE … DO ….
 25. **[2022]** La cláusula que se utiliza para especificar el criterio de ordenación de la respuesta a una consulta en SQL es:
    - **Respuesta correcta:** ORDER BY
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) ORDER BY
+   - **Clave:** ORDER BY columna [ASC|DESC] ordena el resultado de una consulta y va al final de la sentencia SELECT.
 26. **[2019]** En SQL, ¿cuál es la sentencia correcta para actualizar la columna 'City' de la tabla 'Customers' con el valor 'PARIS'?
    - **Respuesta correcta:** UPDATE Customers SET City='PARIS'
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) UPDATE Customers SET City='PARIS'
+   - **Clave:** La sintaxis es UPDATE tabla SET columna = valor [WHERE condición]; sin WHERE afecta a todas las filas.
 27. **[2019]** En relación al lenguaje SQL, ¿cuál de las siguientes afirmaciones es verdadera?
    - **Respuesta correcta:** GRANT es una sentencia de Lenguaje de Control de Datos (DCL).
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) GRANT es una sentencia de Lenguaje de Control de Datos (DCL).
+   - **Clave:** GRANT y REVOKE son DCL. CREATE, ALTER y DROP son DDL e INSERT, UPDATE y DELETE son DML.
 28. **[2019]** Indique cuáles de las siguientes etiquetas NO fueron introducidas como novedad en HTML5.
    - **Respuesta correcta:** <details> y <mark>
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) <details> y <mark>
+   - **Clave:** La plantilla definitiva del INAP da la c), aunque <details> y <mark> sí son etiquetas nuevas de HTML5. Técnicamente, la única etiqueta que no es nueva es <caption> (de la opción d), que ya existía en HTML 4. <footer>, <header> y <nav> también son nuevas. Para el examen, cuenta la plantilla oficial.
 29. **[2018]** En el estándar ANSI SQL, la cláusula HAVING:
    - **Respuesta correcta:** Permite incluir condiciones en las consultas a los grupos definidos.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Permite incluir condiciones en las consultas a los grupos definidos.
+   - **Clave:** HAVING filtra los grupos que forma GROUP BY y puede usar funciones de agregado. DISTINCT elimina duplicados y WHERE filtra filas antes de agrupar.
 30. **[2018]** En ANSI SQL. De entre los siguientes, ¿qué privilegio NO es posible asignar utilizando el comando GRANT?
    - **Respuesta correcta:** RESOURCES
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) RESOURCES
+   - **Clave:** Con GRANT se conceden privilegios sobre objetos como SELECT, INSERT, UPDATE, DELETE, REFERENCES o EXECUTE. RESOURCE es un rol predefinido de Oracle, no un privilegio de ANSI SQL.
 
 ## Tema III.4: Diseño y programación orientada a objetos, patrones de diseño y lenguaje de modelado unificado (UML)
 
@@ -765,43 +768,43 @@ UML (Unified Modeling Language) es un lenguaje gráfico estándar del OMG (tambi
 ### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** ¿Qué patrón de diseño de comportamiento se utiliza para notificar automáticamente a múltiples objetos sobre los cambios de estado de un sujeto, manteniendo un acoplamiento débil?
    - **Respuesta correcta:** Observer.
-   - **Clave:** Pregunta oficial #45 (TAI LI 2025 modelo A). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).
+   - **Clave:** Observer define una relación uno a muchos: cuando el sujeto cambia de estado, notifica a sus observadores sin conocer sus clases concretas. Singleton y Factory Method son creacionales y Adapter, estructural.
 2. **[2025]** En una arquitectura de herencia simple, si una subclase define un método con la misma lista de parámetros que un método de su superclase para especializar su comportamiento, ¿qué concepto se está aplicando?
    - **Respuesta correcta:** Sobrescritura (Overriding).
-   - **Clave:** Pregunta oficial #46 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Sobrescritura (Overriding).» (repasar Tema III.4 en el Manual).
+   - **Clave:** Sobrescribir (overriding) es redefinir en la subclase un método heredado con la misma firma. Sobrecargar (overloading) es definir métodos con el mismo nombre y distintos parámetros.
 3. **[2025]** En un diagrama de clases UML, ¿qué significado tiene el símbolo de resta ( - ) colocado antes del nombre de un atributo o método?
    - **Respuesta correcta:** Indica que el elemento tiene una visibilidad de tipo private.
-   - **Clave:** Pregunta oficial #42 (TAI LI 2025 extraordinario). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).
+   - **Clave:** Visibilidad en UML: + público, - privado, # protegido y ~ de paquete.
 4. **[2025]** ¿Qué principio de diseño establece que las clases de alto nivel no deben depender de las de bajo nivel, sino que ambas deben depender de abstracciones?
    - **Respuesta correcta:** Dependency Inversion Principle (DIP).
-   - **Clave:** Pregunta oficial #43 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Dependency Inversion Principle (DIP).».
+   - **Clave:** El principio de inversión de dependencias (la «D» de SOLID) dice que los módulos de alto nivel no deben depender de los de bajo nivel, sino ambos de abstracciones.
 5. **[2025]** Dentro de los patrones de diseño del "Gang of Four" (GoF), ¿cuál es la diferencia fundamental entre el patrón Factory Method y el patrón Abstract Factory?
    - **Respuesta correcta:** Factory Method sirve para crear objetos de un mismo tipo, mientras que Abstract Factory permite crear objetos de una misma familia.
-   - **Clave:** Pregunta oficial #44 (TAI LI 2025 extraordinario). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).
+   - **Clave:** Factory Method delega en las subclases la creación de un producto; Abstract Factory ofrece una interfaz para crear familias de objetos relacionados. Ambos son patrones creacionales.
 6. **[2025]** En UML, ¿qué tipo de diagrama se utiliza para representar la interacción entre objetos o participantes mediante los mensajes que se intercambian entre ellos?
    - **Respuesta correcta:** Diagrama de secuencia.
-   - **Clave:** Pregunta de reserva #5 (TAI LI 2025 extraordinario). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).
+   - **Clave:** El diagrama de secuencia representa la interacción entre participantes mediante los mensajes que intercambian, ordenados en el tiempo.
 7. **[2024]** En diseño y programación orientada a objetos, una relación de generalización entre clases:
    - **Respuesta correcta:** Implica que la subclase hereda las propiedades, el comportamiento y las relaciones de la superclase, a la vez que puede añadir sus propias propiedades, relaciones y comportamiento.
-   - **Clave:** Pregunta oficial #40 (TAI LI 2024 modelo A). Clave: respuesta oficial definitiva verificada «Implica que la subclase hereda las propiedades, el comportamiento y las relaciones de la superclase, a la vez ».
+   - **Clave:** La generalización (herencia) hace que la subclase herede propiedades, comportamiento y relaciones de la superclase y pueda añadir los suyos. Se dibuja con línea continua y triángulo hueco hacia la superclase; b) describe la asociación y c), la agregación.
 8. **[2024]** Señale la respuesta INCORRECTA respecto al Lenguaje de Modelado Unificado (UML):
    - **Respuesta correcta:** Muestra únicamente el modelado estático de un sistema software, que puede utilizarse en las diferentes fases de su ciclo de desarrollo.
-   - **Clave:** Pregunta oficial #41 (TAI LI 2024 modelo A). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).
+   - **Clave:** UML modela tanto la estructura (diagramas de clases, componentes, despliegue…) como el comportamiento (casos de uso, secuencia, actividad, estados…).
 9. **[2024]** Señale la respuesta INCORRECTA. El patrón de diseño "Composite":
    - **Respuesta correcta:** Se recomienda su uso cuando se quiere añadir responsabilidades a objetos concretos de manera dinámica y transparente y sin afectar a otros objetos.
-   - **Clave:** Pregunta oficial #42 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Se recomienda su uso cuando se quiere añadir responsabilidades a objetos concretos de manera dinámica y transp» (repasar Tema III.4 en el Manual).
+   - **Clave:** Composite compone objetos en árbol y trata igual a los simples y a los compuestos. Añadir responsabilidades de forma dinámica y transparente es el patrón Decorator.
 10. **[2023]** ¿Cuál de los siguientes términos hace referencia a patrones generales de software para asignación de responsabilidades en el diseño orientado a objetos?
    - **Respuesta correcta:** GRASP
-   - **Clave:** Pregunta oficial #44 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «GRASP».
+   - **Clave:** GRASP (General Responsibility Assignment Software Patterns), de Craig Larman, son patrones para asignar responsabilidades a las clases: Experto en información, Creador, Controlador, Bajo acoplamiento, Alta cohesión, etc.
 11. **[2023]** Según METRICA v3, ¿cuál es diagrama que describe en detalle un determinado escenario de un caso de uso?
    - **Respuesta correcta:** Diagrama de Interacción.
-   - **Clave:** Pregunta oficial #46 (TAI LI 2023 (OEP 2020-2022)). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** En Métrica v3, el diagrama de interacción (de secuencia o de colaboración) describe en detalle un escenario concreto de un caso de uso.
 12. **[2019]** Respecto a los patrones de diseño GoF (Gang of Four), indique cuál de las siguientes definiciones se corresponde con el patrón Decorator:
    - **Respuesta correcta:** Proporciona el poder agregar una nueva funcionalidad a un objeto dinámicamente.
-   - **Clave:** Pregunta oficial #44 (TAI LI 2019). Clave: respuesta oficial verificada «Proporciona el poder agregar una nueva funcionalidad a un objeto dinámicamente.» (repasar Tema III.4 en el Manual).
+   - **Clave:** Decorator añade funcionalidad a un objeto de forma dinámica envolviéndolo. La b) describe Facade, la c) Proxy y la d) Iterator.
 13. **[2019]** Cuál de las siguientes afirmaciones NO se corresponde con el lenguaje UML:
    - **Respuesta correcta:** Un tipo de asociación entre elementos estructurales es la dispersión.
-   - **Clave:** Pregunta oficial #45 (TAI LI 2019). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).
+   - **Clave:** En UML las relaciones son la asociación (con sus variantes de agregación y composición), la dependencia, la generalización y la realización. La «dispersión» no existe.
 14. **[2018]** En UML 2.5, ¿cuál de los siguientes diagramas pertenece a la categoría de diagramas de estructura?
    - **Respuesta correcta:** Diagrama de paquetes.
    - **Clave:** El diagrama de paquetes es de estructura; secuencia, actividad y flujo de información son de comportamiento.
@@ -813,28 +816,28 @@ UML (Unified Modeling Language) es un lenguaje gráfico estándar del OMG (tambi
    - **Clave:** Singleton es creacional; Composite y Proxy son estructurales e Iterator es de comportamiento.
 17. **[2025]** En el contexto de la relación entre clases y objetos, ¿cuál es la definición técnica más precisa de una instancia?
    - **Respuesta correcta:** Es un ejemplar concreto e individualizado de una clase que posee su propio estado.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Es un ejemplar concreto e individualizado de una clase que posee su propio estado.
+   - **Clave:** Una instancia (objeto) es un ejemplar concreto de una clase que tiene su propio estado (los valores de sus atributos) e identidad.
 18. **[2024]** Señale la respuesta INCORRECTA respecto al Lenguaje de Modelado Unificado (UML):
    - **Respuesta correcta:** Muestra únicamente el modelado estático de un sistema software, que puede utilizarse en las diferentes fases de su ciclo de desarrollo.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Muestra únicamente el modelado estático de un sistema software, que puede utilizarse en las diferentes fases de su ciclo de desarrollo.
+   - **Clave:** UML modela tanto la estructura (diagramas de clases, componentes, despliegue…) como el comportamiento (casos de uso, secuencia, actividad, estados…).
 19. **[2024]** Señale la respuesta INCORRECTA. El patrón de diseño "Composite":
    - **Respuesta correcta:** Se recomienda su uso cuando se quiere añadir responsabilidades a objetos concretos de manera dinámica y transparente y sin afectar a otros objetos.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Se recomienda su uso cuando se quiere añadir responsabilidades a objetos concretos de manera dinámica y transparente y sin afectar a otros objetos.
+   - **Clave:** Composite compone objetos en árbol y trata igual a los simples y a los compuestos. Añadir responsabilidades de forma dinámica y transparente es el patrón Decorator.
 20. **[2022]** ¿Cuál de las siguientes características NO se corresponde con el modelo orientado a objetos?
    - **Respuesta correcta:** Durabilidad.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Durabilidad.
+   - **Clave:** La durabilidad es una propiedad de las transacciones (la D de ACID), no del modelo orientado a objetos. Este se basa en la abstracción, el encapsulamiento, la modularidad, la jerarquía (herencia) y el polimorfismo.
 21. **[2022]** ¿Cuál de los siguientes términos hace referencia a patrones generales de software para asignación de responsabilidades en el diseño orientado a objetos?
    - **Respuesta correcta:** GRASP
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) GRASP
+   - **Clave:** GRASP (General Responsibility Assignment Software Patterns), de Craig Larman, son patrones para asignar responsabilidades a las clases: Experto en información, Creador, Controlador, Bajo acoplamiento, Alta cohesión, etc.
 22. **[2019]** En relación a la representación de los diagramas de casos de uso del Lenguaje de Modelado Unificado (UML), indique la correcta.
    - **Respuesta correcta:** Los diagramas de casos de uso contienen actores, relaciones y casos de usos.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Los diagramas de casos de uso contienen actores, relaciones y casos de usos.
+   - **Clave:** Un diagrama de casos de uso contiene actores, casos de uso y relaciones (asociación, include, extend y generalización), normalmente dentro de los límites del sistema.
 23. **[2019]** En lo referente a los patrones de diseño GoF (Gang of Four), indique cuál de los siguientes se corresponde con un patrón de comportamiento:
    - **Respuesta correcta:** Iterator
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Iterator
+   - **Clave:** Iterator es un patrón de comportamiento. Adapter y Composite son estructurales y Builder es creacional.
 24. **[2018]** El patrón de diseño que permite disponer de varios métodos y posibilita elegir cuál utilizar en tiempo de ejecución es:
    - **Respuesta correcta:** Strategy
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Strategy
+   - **Clave:** El patrón Strategy encapsula varios algoritmos intercambiables tras una interfaz común y permite elegir uno en tiempo de ejecución.
 
 ## Tema III.5: Arquitectura Java EE / Jakarta EE y plataforma .NET: componentes, persistencia, seguridad e interfaces
 
@@ -952,55 +955,55 @@ Java EE (antes J2EE) es el conjunto de especificaciones para aplicaciones empres
 ### Preguntas oficiales reales INAP 2019-2025 (29 preguntas)
 1. **[2025]** ¿Cuál es el componente encargado de compilar el código intermedio a código máquina en tiempo de ejecución en la arquitectura Java EE/Jakarta EE?
    - **Respuesta correcta:** El JIT (Just-In-Time Compiler).
-   - **Clave:** Pregunta oficial #47 (TAI LI 2025 modelo A). Clave: Plataformas: Jakarta EE (JVM, JPA, JAX-RS, WAR/EAR) y .NET (CLR, C#, ASP.NET Core, Entity Framework).
+   - **Clave:** La JVM compila a código máquina en tiempo de ejecución el bytecode más usado mediante el compilador JIT (Just-In-Time). El recolector de basura libera memoria y el bytecode es el código intermedio.
 2. **[2025]** Dentro de la plataforma .NET, ¿cómo se denomina el componente encargado de ejecutar el manejo de excepciones y la recolección de basura?
    - **Respuesta correcta:** CLR (Common Language Runtime).
-   - **Clave:** Pregunta oficial #48 (TAI LI 2025 modelo A). Clave: Plataformas: Jakarta EE (JVM, JPA, JAX-RS, WAR/EAR) y .NET (CLR, C#, ASP.NET Core, Entity Framework).
+   - **Clave:** El CLR es el entorno de ejecución de .NET: compila con JIT el código CIL y gestiona la memoria (recolector de basura), las excepciones y la seguridad. Kestrel es el servidor web de ASP.NET Core y NuGet, el gestor de paquetes.
 3. **[2025]** Los ensamblados son, entre otras cosas, las unidades fundamentales de implementación para aplicaciones basadas en la plataforma .NET. Señale cuál es una de sus características:
    - **Respuesta correcta:** Solo se cargan en memoria si son necesarios. Si no se usan, no se cargan.
-   - **Clave:** Pregunta oficial #49 (TAI LI 2025 modelo A). Clave: respuesta oficial definitiva verificada «Solo se cargan en memoria si son necesarios. Si no se usan, no se cargan.».
+   - **Clave:** Los ensamblados (.dll o .exe) solo se cargan en memoria cuando se necesitan. En .NET Framework se comparten instalándolos en la caché global de ensamblados (GAC), no «GAP».
 4. **[2025]** Las aplicaciones de .NET 10 se pueden escribir en los siguientes lenguajes de programación:
    - **Respuesta correcta:** C#, F# y Visual Basic.
-   - **Clave:** Pregunta oficial #45 (TAI LI 2025 extraordinario). Clave: respuesta oficial verificada «C#, F# y Visual Basic.» (repasar Tema III.2 en el Manual).
+   - **Clave:** Los lenguajes de .NET soportados por Microsoft son C#, F# y Visual Basic.
 5. **[2025]** ¿Qué especificación de la Arquitectura Jakarta EE es la homóloga funcional a 'Entity Framework Core' en la plataforma .NET para la gestión de la persistencia?
    - **Respuesta correcta:** Jakarta Persistence.
-   - **Clave:** Pregunta oficial #46 (TAI LI 2025 extraordinario). Clave: Plataformas: Jakarta EE (JVM, JPA, JAX-RS, WAR/EAR) y .NET (CLR, C#, ASP.NET Core, Entity Framework).
+   - **Clave:** Jakarta Persistence (JPA) es la especificación de mapeo objeto-relacional de Jakarta EE, equivalente a Entity Framework Core; Hibernate y EclipseLink son implementaciones suyas.
 6. **[2024]** ¿Qué es .NET MAUI?
    - **Respuesta correcta:** .NET MAUI es un marco multiplataforma para crear aplicaciones móviles y de escritorio nativas con C# y XAML.
-   - **Clave:** Pregunta oficial #43 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «.NET MAUI es un marco multiplataforma para crear aplicaciones móviles y de escritorio nativas con C# y XAML.» (repasar Tema II.3 en el Manual).
+   - **Clave:** .NET MAUI (Multi-platform App UI) permite crear apps nativas para Android, iOS, macOS y Windows con C# y XAML; sucede a Xamarin.Forms.
 7. **[2024]** En el ámbito de ASP.NET Core, señale la respuesta correcta respecto a Razor:
    - **Respuesta correcta:** Razor es la sintaxis de plantillas utilizada en ASP.NET Core para crear vistas dinámicas en aplicaciones web.
-   - **Clave:** Pregunta oficial #44 (TAI LI 2024 modelo A). Clave: Plataformas: Jakarta EE (JVM, JPA, JAX-RS, WAR/EAR) y .NET (CLR, C#, ASP.NET Core, Entity Framework).
+   - **Clave:** Razor es la sintaxis de plantillas de ASP.NET Core que mezcla HTML y C# para generar vistas en el servidor (.cshtml). No es un lenguaje, no se ejecuta en el navegador (eso es Blazor WebAssembly) y @ sirve para pasar de HTML a C#, no al revés.
 8. **[2024]** La persistencia en Jakarta EE se gestiona principalmente a través de la especificación Jakarta Persistence API (JPA). Indique la respuesta correcta:
    - **Respuesta correcta:** Normalmente, una entidad representa una tabla en una base de datos relacional y cada instancia de la entidad corresponde a una fila de esa tabla.
-   - **Clave:** Pregunta oficial #45 (TAI LI 2024 modelo A). Clave: Plataformas: Jakarta EE (JVM, JPA, JAX-RS, WAR/EAR) y .NET (CLR, C#, ASP.NET Core, Entity Framework).
+   - **Clave:** En JPA, una entidad suele corresponder a una tabla y cada instancia, a una fila. Necesita un proveedor (Hibernate, EclipseLink), su lenguaje de consulta es JPQL y admite relaciones @OneToMany, @ManyToOne, etc.
 9. **[2023]** Señale la respuesta correcta sobre los tipos de controladores (drivers) JDBC:
    - **Respuesta correcta:** Los drivers tipo 3 utilizan un protocolo de red y middleware para comunicarse con un servidor.
-   - **Clave:** Pregunta oficial #41 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Los drivers tipo 3 utilizan un protocolo de red y middleware para comunicarse con un servidor.».
+   - **Clave:** Hay cuatro tipos de controladores JDBC: tipo 1 (puente JDBC-ODBC), tipo 2 (API nativa), tipo 3 (protocolo de red con middleware) y tipo 4 (Java puro con el protocolo del SGBD).
 10. **[2023]** Indique cuál de las siguientes NO es una librería de Java proporcionada por la Apache Foundation:
    - **Respuesta correcta:** Mockete
-   - **Clave:** Pregunta oficial #47 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Mockete» (repasar Tema IV.8 en el Manual).
+   - **Clave:** Log4j, HttpClient (HttpComponents) y Commons IO son proyectos de la Apache Software Foundation. «Mockete» no existe; la librería de mocks conocida es Mockito, que no es de Apache.
 11. **[2023]** Seleccione la respuesta correcta sobre .NET:
    - **Respuesta correcta:** .NET es un proyecto de código abierto.
-   - **Clave:** Pregunta oficial #48 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «.NET es un proyecto de código abierto.» (repasar Tema III.2 en el Manual).
+   - **Clave:** .NET es una plataforma gratuita, de código abierto y multiplataforma de Microsoft, gestionada por la .NET Foundation. Sirve para web, escritorio, móvil, nube, etc., y C# es su lenguaje principal.
 12. **[2023]** Señale la respuesta INCORRECTA referente al objeto POCO en .NET:
    - **Respuesta correcta:** Podrá contener miembros como: métodos. eventos y delegados.
-   - **Clave:** Pregunta oficial #49 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Podrá contener miembros como: métodos. eventos y delegados.» (repasar Tema III.5 en el Manual).
+   - **Clave:** Según la plantilla oficial, la d). Un POCO (Plain Old CLR Object) es una clase sencilla que no depende de ningún framework: no hereda de clases ni implementa interfaces especiales y se centra en sus propiedades de datos.
 13. **[2019]** ¿Cuál de los siguientes NO es un ORM (Mapeador Objeto-Relacional)?
    - **Respuesta correcta:** Ruby Hibernation
-   - **Clave:** Pregunta oficial #33 (TAI LI 2019). Clave: respuesta oficial verificada «Ruby Hibernation» (repasar Tema III.5 en el Manual).
+   - **Clave:** «Ruby Hibernation» no existe; el ORM de Ruby on Rails es Active Record. Entity Framework, NHibernate y Hibernate sí son ORM.
 14. **[2019]** En Java, una clase declarada como 'abstract':
    - **Respuesta correcta:** Puede no estar implementada o estarlo de manera incompleta.
-   - **Clave:** Pregunta oficial #40 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Puede no estar implementada o estarlo de manera incompleta.».
+   - **Clave:** Una clase abstract no se puede instanciar y puede tener métodos sin implementar. Está pensada para que la extiendan subclases.
 15. **[2019]** En la declaración de una clase en java, ¿mediante qué cláusula es posible definir un listado de uno o varios interfaces para la clase en cuestión?
    - **Respuesta correcta:** Mediante la cláusula 'implements'.
-   - **Clave:** Pregunta oficial #41 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Mediante la cláusula 'implements'.».
+   - **Clave:** En Java, una clase declara las interfaces que implementa con implements, que admite varias: class A extends B implements I1, I2.
 16. **[2019]** En el entorno de programación .Net, indique que es un NuGet:
    - **Respuesta correcta:** Un administrador de paquetes.
-   - **Clave:** Pregunta oficial #47 (TAI LI 2019). Clave: respuesta oficial definitiva verificada «Un administrador de paquetes.».
+   - **Clave:** NuGet es el administrador de paquetes de .NET: permite publicar, instalar y actualizar librerías (por ejemplo, con dotnet add package).
 17. **[2019]** Indique cuál de las siguientes opciones corresponde a una API de Java para el procesamiento de documentos en formato XML.
    - **Respuesta correcta:** StAX
-   - **Clave:** Pregunta oficial #48 (TAI LI 2019). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** StAX (Streaming API for XML, JSR-173) procesa XML en streaming mediante un modelo pull. JNA y JNI sirven para llamar a código nativo y JPaX no existe; la API de procesamiento XML es JAXP.
 18. **[2018]** En el contexto de Java EE (ahora Jakarta EE), ¿en qué paquete se encuentran las clases e interfaces de Enterprise JavaBeans?
    - **Respuesta correcta:** javax.ejb
    - **Clave:** Las clases e interfaces EJB estaban en javax.ejb (en Jakarta EE 9 y posteriores, jakarta.ejb).
@@ -1012,31 +1015,31 @@ Java EE (antes J2EE) es el conjunto de especificaciones para aplicaciones empres
    - **Clave:** Spring Boot crea aplicaciones autocontenidas con el contenedor de servlets (Tomcat, Jetty…) embebido.
 21. **[2025]** Dentro de la plataforma .NET, ¿cómo se denomina el componente encargado de ejecutar el manejo de excepciones y la recolección de basura (Garbage Collection)?
    - **Respuesta correcta:** CLR (Common Language Runtime).
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) CLR (Common Language Runtime).
+   - **Clave:** El CLR (Common Language Runtime) es la máquina virtual de .NET: compila JIT y gestiona la memoria (recolección de basura), las excepciones y la seguridad de tipos. Kestrel es el servidor web de ASP.NET Core y MSBuild, el sistema de compilación.
 22. **[2024]** ¿Cuál es la última versión de .NET con soporte a largo plazo?
    - **Respuesta correcta:** .NET 8.0
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) .NET 8.0
+   - **Clave:** En la fecha del examen, la versión LTS más reciente era .NET 8 (noviembre de 2023). Las versiones LTS son las pares y tienen 3 años de soporte; después ha salido .NET 10 (noviembre de 2025), también LTS.
 23. **[2024]** ¿Qué hará el siguiente código de JavaScript console.log(10 === ‘10')?
    - **Respuesta correcta:** Imprimirá false.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Imprimirá false.
+   - **Clave:** === es la igualdad estricta: compara valor y tipo sin convertirlos. 10 es un número y '10' una cadena, así que devuelve false. Con ==, que convierte tipos, daría true.
 24. **[2024]** En el ámbito de ASP.NET Core, señale la respuesta correcta respecto a Razor:
    - **Respuesta correcta:** Razor es la sintaxis de plantillas utilizada en ASP.NET Core para crear vistas dinámicas en aplicaciones web.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Razor es la sintaxis de plantillas utilizada en ASP.NET Core para crear vistas dinámicas en aplicaciones web.
+   - **Clave:** Razor es la sintaxis de plantillas de ASP.NET Core que mezcla HTML y C# para generar vistas en el servidor (.cshtml). No es un lenguaje, no se ejecuta en el navegador (eso es Blazor WebAssembly) y @ sirve para pasar de HTML a C#, no al revés.
 25. **[2022]** ¿Qué es ADO.NET?
    - **Respuesta correcta:** Un componente del framework .NET para comunicación con bases de datos.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Un componente del framework .NET para comunicación con bases de datos.
+   - **Clave:** ADO.NET es el conjunto de clases de .NET para acceder a datos (Connection, Command, DataReader, DataSet). Entity Framework funciona por encima de ADO.NET.
 26. **[2022]** Indique la respuesta correcta relativa al lenguaje Java 2:
    - **Respuesta correcta:** Los nombres de las variables pueden contener el carácter $
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Los nombres de las variables pueden contener el carácter $
+   - **Clave:** En Java los identificadores pueden contener letras, dígitos, _ y $, pero no pueden empezar por un dígito ni ser palabras reservadas como static. Los comentarios multilínea van entre /* y */.
 27. **[2019]** Indique cuál de las siguientes opciones corresponde a una API de Java para el procesamiento de documentos en formato XML.
    - **Respuesta correcta:** StAX
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) StAX
+   - **Clave:** StAX (Streaming API for XML, JSR-173) procesa XML en streaming mediante un modelo pull. JNA y JNI sirven para llamar a código nativo y JPaX no existe; la API de procesamiento XML es JAXP.
 28. **[2019]** ¿Cuál es la funcionalidad de la herramienta "FACILITA"?
    - **Respuesta correcta:** Una herramienta de la Agencia Española de Protección de Datos para el tratamiento de datos personales de escaso riesgo.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Una herramienta de la Agencia Española de Protección de Datos para el tratamiento de datos personales de escaso riesgo.
+   - **Clave:** FACILITA RGPD es una herramienta gratuita de la AEPD para empresas que tratan datos personales de escaso riesgo: genera la documentación básica para cumplir el RGPD.
 29. **[2018]** En la plataforma .NET, ¿cuál es la unidad mínima de ejecución en el CLR?
    - **Respuesta correcta:** Assembly
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Assembly
+   - **Clave:** El ensamblado (assembly, .dll o .exe) es la unidad mínima de despliegue, versionado y ejecución del CLR. Contiene el código MSIL y un manifiesto con sus metadatos.
 
 ## Tema III.6: Arquitectura cliente/servidor y multicapa; arquitecturas de servicios web y protocolos asociados
 
@@ -1152,28 +1155,28 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 ### Preguntas oficiales reales INAP 2019-2025 (16 preguntas)
 1. **[2025]** ¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?
    - **Respuesta correcta:** Ser un lenguaje XML para describir servicios web, permitiendo describir el servicio a partir de un modelo abstracto de lo que ofrece.
-   - **Clave:** Pregunta oficial #50 (TAI LI 2025 modelo A). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** WSDL 2.0 es un lenguaje XML para describir servicios web a partir de un modelo abstracto (interfaces y operaciones) y su vinculación concreta. La opción b) describe SOAP, la c) HTTP/REST y la d) WebSocket.
 2. **[2025]** ¿Cuál es la última versión de SOAP (Simple Object Access Protocol)?
    - **Respuesta correcta:** SOAP 1.2
-   - **Clave:** Pregunta oficial #47 (TAI LI 2025 extraordinario). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** La última versión de SOAP es la 1.2, recomendación del W3C de 2003 (segunda edición en 2007). No existe SOAP 2.x.
 3. **[2025]** Señale la afirmación correcta con respecto a REST:
    - **Respuesta correcta:** Es un conjunto de principios arquitectónicos que se ajusta a las necesidades de las aplicaciones móviles y los servicios web ligeros.
-   - **Clave:** Pregunta oficial #49 (TAI LI 2025 extraordinario). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** REST es un estilo arquitectónico (cliente-servidor, sin estado, cacheable, interfaz uniforme…) muy usado en servicios web ligeros y apps móviles. No es un protocolo y admite JSON, XML u otros formatos.
 4. **[2024]** ¿Cuál es una característica de los sistemas distribuidos?
    - **Respuesta correcta:** Escalabilidad: la capacidad computacional y de procesamiento puede escalarse hacia arriba según sea necesario cuando se añaden máquinas adicionales.
-   - **Clave:** Pregunta oficial #46 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Escalabilidad: la capacidad computacional y de procesamiento puede escalarse hacia arriba según sea necesario » (repasar Tema I.4 en el Manual).
+   - **Clave:** Una característica de los sistemas distribuidos es la escalabilidad: se puede crecer añadiendo máquinas. También buscan transparencia, concurrencia y tolerancia a fallos.
 5. **[2024]** Señale la opción correcta sobre la arquitectura de servicios web REST:
    - **Respuesta correcta:** En la arquitectura REST, el servicio no almacena información sobre el estado del cliente entre peticiones.
-   - **Clave:** Pregunta oficial #47 (TAI LI 2024 modelo A). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** REST es sin estado: cada petición contiene todo lo necesario y el servidor no guarda el contexto del cliente entre peticiones. Está orientada a recursos identificados por URI y usa HTTP.
 6. **[2023]** Señale cuál es un estándar OASIS que define los mecanismos para establecer y compartir contextos de seguridad, y para obtener claves de contextos de seguridad:
    - **Respuesta correcta:** WS-SecureConversation
-   - **Clave:** Pregunta oficial #51 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «WS-SecureConversation».
+   - **Clave:** WS-SecureConversation (OASIS) establece y comparte contextos de seguridad entre las partes y deriva claves de esos contextos, para no repetir la autenticación en cada mensaje.
 7. **[2023]** Señale la afirmación correcta con respecto a WSIL:
    - **Respuesta correcta:** Es un método alternativo al descubrimiento de servicios Web.
-   - **Clave:** Pregunta oficial #52 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «Es un método alternativo al descubrimiento de servicios Web.» (repasar Tema III.2 en el Manual).
+   - **Clave:** WSIL (WS-Inspection Language) es un método alternativo a UDDI para descubrir servicios web, mediante documentos de inspección publicados en el propio sitio. La c) describe UDDI y la d), la organización WS-I.
 8. **[2019]** ¿Cuál NO es una característica de los servicios REST?
    - **Respuesta correcta:** Usa la especificación UDDI para publicar y encontrar información sobre los servicios web expuestos.
-   - **Clave:** Pregunta oficial #49 (TAI LI 2019). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** UDDI pertenece al mundo SOAP/WSDL, no a REST. REST usa explícitamente los métodos HTTP, no guarda estado en el servidor y admite varios formatos, como JSON y XML.
 9. **[2018]** En un documento WSDL, ¿cómo se denomina la operación que describe un servicio en el que se recibe un mensaje pero no se responde?
    - **Respuesta correcta:** One-way.
    - **Clave:** En WSDL 1.1 la operación one-way recibe un mensaje sin responder; notification es la inversa (el servicio envía sin recibir).
@@ -1185,180 +1188,310 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
    - **Clave:** Un mensaje SOAP tiene Envelope, Header (opcional) y Body (y Fault para errores); no existe Title.
 12. **[2025]** En una arquitectura microservicios con Jakarta EE, ¿qué especificación se utiliza para crear servicios REST?
    - **Respuesta correcta:** Jakarta RESTful Web Services.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Jakarta RESTful Web Services.
+   - **Clave:** Jakarta RESTful Web Services (antes JAX-RS) es la especificación para crear servicios REST con anotaciones como @Path o @GET.
 13. **[2022]** En una arquitectura cliente/servidor, cuál de las siguientes afirmaciones es INCORRECTA en el ámbito de las arquitecturas multinivel:
    - **Respuesta correcta:** Menor coste de comunicaciones ya que consumen menos ancho de banda.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Menor coste de comunicaciones ya que consumen menos ancho de banda.
+   - **Clave:** La afirmación incorrecta es la d): al haber más niveles hay más comunicación entre ellos, así que el coste de comunicaciones no disminuye. Las ventajas son la flexibilidad, la escalabilidad y la extensibilidad.
 14. **[2022]** Señale la afirmación correcta con respecto a WSIL:
    - **Respuesta correcta:** Es un método alternativo al descubrimiento de servicios Web.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Es un método alternativo al descubrimiento de servicios Web.
+   - **Clave:** WSIL (WS-Inspection Language) es un método alternativo a UDDI para descubrir servicios web, mediante documentos de inspección publicados en el propio sitio. La c) describe UDDI y la d), la organización WS-I.
 15. **[2018]** La API de Java para la implementación de servicios web RestFul es:
    - **Respuesta correcta:** JAX-RS
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) JAX-RS
+   - **Clave:** JAX-RS (hoy Jakarta RESTful Web Services) es la API de Java para servicios REST. JTA es para transacciones, JPA para persistencia y JSTL, la librería de etiquetas de JSP.
 16. **[2018]** De la pila de especificaciones de los servicios web, indique cuál de los siguientes lenguajes se utiliza para la descripción de los mismos:
    - **Respuesta correcta:** WSDL
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) WSDL
+   - **Clave:** WSDL describe un servicio web: sus operaciones, mensajes, tipos y puntos de acceso. SOAP es el protocolo de mensajes y UDDI, el registro de servicios.
 
-## Tema III.7: Aplicaciones web de front-end y de servidor, multiplataforma y multidispositivo; HTML, XML, navegadores y lenguajes de script
+## Tema III.7: Aplicaciones web de front-end y de servidor, multiplataforma y multidispositivo. HTML, XML, navegadores y lenguajes de script
 
-Arquitectura de una aplicación web y modelos de renderizado; HTML5 (estructura, semántica, formularios, eventos, API), CSS3 (selectores, cascada, diseño adaptable), JavaScript (tipos, DOM, eventos, asincronía, módulos) y TypeScript; frameworks de front-end (Angular, React, Vue); navegadores y motores; XML y tecnologías asociadas (DTD, XSD, XPath, XSLT) y JSON; desarrollo de servidor (PHP, Node.js, Java, .NET, Python), sesiones y cookies; y aplicaciones multiplataforma y multidispositivo (diseño adaptable, PWA, nativas, híbridas y multiplataforma).
+Es el segundo tema más preguntado del examen (78 preguntas oficiales entre 2018 y 2025, muchas en el supuesto del Bloque III). Cubre la arquitectura de las aplicaciones web (cliente-servidor, SPA, SSR, APIs); HTTP (métodos, códigos y cabeceras); HTML5 (estructura, semántica, formularios, multimedia y APIs); CSS3 (especificidad, modelo de caja, Flexbox, Grid, unidades y diseño adaptable); JavaScript y TypeScript (tipos, ámbito, asincronía, DOM, JSON); los frameworks de front-end (Angular, React, Vue); los navegadores y sus motores; XML con DTD, XSD, XPath y XSLT; el desarrollo de servidor y las sesiones (PHP, Java, .NET, Python, Node.js), la seguridad web básica y las aplicaciones multiplataforma (nativas, híbridas, multiplataforma y PWA).
 
 ### Ideas clave para el examen
-- Motores de renderizado: Gecko (Mozilla Firefox), Blink (Chrome, Edge, Opera) y WebKit (Safari). Motores JavaScript: V8, SpiderMonkey, JavaScriptCore.
-- XML bien formado = sintaxis correcta; válido = además conforme a su DTD o XSD.
-- Atributos de cookie: Secure (solo HTTPS), HttpOnly (no accesible desde JavaScript) y SameSite (mitiga CSRF).
-- JavaScript no tiene relación con Java; jQuery es una biblioteca, no un lenguaje; TypeScript es un superconjunto tipado de JavaScript.
-- PWA: HTTPS + manifiesto + service worker (instalable y con funcionamiento sin conexión).
+- Motores de renderizado: Blink (Chrome, Edge, Opera), Gecko (Firefox) y WebKit (Safari). Motores JavaScript: V8, SpiderMonkey y JavaScriptCore.
+- Especificidad CSS (id-clase-tipo): estilo en línea > id (1-0-0) > clase, atributo o pseudoclase (0-1-0) > elemento o pseudoelemento (0-0-1). !important lo anula todo.
+- JavaScript: === compara valor y tipo; let y const tienen ámbito de bloque; typeof null es "object"; NaN !== NaN; JSON.parse convierte texto en objeto y JSON.stringify, al revés.
+- XML bien formado = sintaxis correcta (raíz única, etiquetas cerradas y bien anidadas, distingue mayúsculas, atributos entre comillas). Válido = además cumple su DTD o XSD.
+- xs:sequence obliga al orden; xs:all, cualquier orden; xs:choice, solo uno. XPath: / raíz, // en cualquier nivel, @ atributo.
+- Cookies: Secure (solo HTTPS), HttpOnly (no accesible desde JavaScript) y SameSite (Strict o Lax, mitiga CSRF).
+- PWA = HTTPS + manifiesto web + service worker: instalable y con funcionamiento sin conexión.
+- Angular (Google, TypeScript, framework completo), React (Meta, biblioteca, JSX y DOM virtual) y Vue (progresivo). Angular: {{ }} interpolación, [prop], (evento) y [(ngModel)] doble enlace.
 
 ### Normativa y referencias oficiales
 - WHATWG · HTML Living Standard (https://html.spec.whatwg.org/)
-- W3C · XML 1.0, XSD, XSLT, XPath (https://www.w3.org/XML/)
-- ECMAScript (ECMA-262) (https://tc39.es/ecma262/)
-- MDN Web Docs (https://developer.mozilla.org/es/)
+- W3C · CSS (especificaciones vigentes) (https://www.w3.org/Style/CSS/)
+- ECMAScript (ECMA-262, edición anual) (https://tc39.es/ecma262/)
+- W3C · XML 1.0, XML Schema, XPath y XSLT (https://www.w3.org/XML/)
+- RFC 8259 · JSON (https://www.rfc-editor.org/rfc/rfc8259)
+- RFC 9110 · Semántica de HTTP (https://www.rfc-editor.org/rfc/rfc9110)
+- MDN Web Docs (referencia práctica) (https://developer.mozilla.org/es/)
 
 ### 1. Arquitectura de las aplicaciones web
-- El navegador (cliente) solicita recursos por HTTP(S) a un servidor web; el front-end se ejecuta en el navegador (HTML, CSS, JavaScript) y el back-end en el servidor (lógica de negocio, acceso a datos, API).
-- Modelos de renderizado: renderizado en servidor clásico (el servidor genera el HTML en cada petición: PHP, JSP, ASP.NET MVC), aplicación de página única o SPA (el navegador descarga la aplicación y pide datos a una API; enrutado en cliente), renderizado en servidor de aplicaciones modernas (SSR con hidratación: Next.js, Nuxt, Angular SSR) y generación estática (SSG).
-- AJAX (Asynchronous JavaScript And XML): peticiones asíncronas al servidor sin recargar la página (XMLHttpRequest y hoy fetch), normalmente con JSON.
-- Política del mismo origen (protocolo + dominio + puerto) y CORS (Cross-Origin Resource Sharing): el servidor autoriza peticiones de otros orígenes con la cabecera Access-Control-Allow-Origin; peticiones de verificación previa (preflight) con OPTIONS.
+Una aplicación web se ejecuta repartida entre un cliente (el navegador, el front-end, que se ocupa de la presentación y la interacción) y uno o varios servidores (el back-end, con la lógica de negocio, el acceso a datos y la seguridad), que se comunican por HTTP(S). El front-end usa HTML (estructura), CSS (presentación) y JavaScript (comportamiento).
 
-### 2. HTML5
-- HTML (HyperText Markup Language) define la estructura y el significado del contenido. El estándar vigente es el HTML Living Standard del WHATWG (el W3C lo respalda). Documento: <!DOCTYPE html>, <html lang="es">, <head> (metadatos, <title>, <meta charset="utf-8">, <meta name="viewport">, enlaces a CSS) y <body>.
-- Elementos semánticos: <header>, <nav>, <main> (contenido principal, uno por página), <article>, <section>, <aside>, <footer>, <figure>/<figcaption>, <time>, <mark>. Mejoran la accesibilidad y el posicionamiento.
-- Multimedia y gráficos: <video>, <audio>, <canvas> (dibujo con JavaScript), SVG integrado. Imágenes adaptables con srcset y <picture>; el atributo alt es obligatorio para la accesibilidad.
-- Formularios: <form action method>, <input> con tipos email, number, date, tel, url, range, color, search, file; atributos de validación required (campo obligatorio), pattern (expresión regular), min, max, maxlength, placeholder, autocomplete; <label for> asociado al campo; <select>, <textarea>, <fieldset>/<legend>.
-- Eventos en atributos y desde JavaScript: onclick, onchange, oninput, onsubmit, onload, onmouseover (puntero sobre el elemento) y onmouseout (sale), onkeydown, onfocus y onblur.
-- API de HTML5: almacenamiento web (localStorage y sessionStorage), IndexedDB, geolocalización, arrastrar y soltar, Web Workers, WebSocket, notificaciones push, historial (History API), Service Workers.
-- XHTML: reformulación de HTML como XML; exige documentos bien formados (todos los elementos cerrados, en minúsculas, atributos entre comillas).
-
-### 3. CSS3 y diseño adaptable
-- CSS (hojas de estilo en cascada) define la presentación. Formas de aplicarlo: hoja externa (<link>), bloque <style> y atributo style en línea.
-- Selectores: de tipo (p), de clase (.aviso), de id (#menu), de atributo ([type="email"]), descendientes y de hijos, pseudoclases (:hover, :focus, :nth-child) y pseudoelementos (::before, ::after).
-- Cascada y especificidad: estilos en línea > id > clase, atributo y pseudoclase > tipo y pseudoelemento; a igual especificidad gana la última regla; !important altera el orden. Herencia de propiedades de texto.
-- Modelo de caja: content, padding, border y margin; box-sizing: border-box.
-- Maquetación: Flexbox (una dimensión) y CSS Grid (dos dimensiones); posicionamiento (static, relative, absolute, fixed, sticky).
-- Diseño adaptable (responsive): metaetiqueta viewport, unidades relativas (%, em, rem, vw, vh), consultas de medios (@media (max-width: 600px)), enfoque «mobile first» e imágenes flexibles.
-- Preprocesadores (Sass, Less) y frameworks (Bootstrap, Tailwind). Variables CSS (--color: …), transiciones y animaciones.
-
-### 4. JavaScript y TypeScript
-- JavaScript (Brendan Eich, Netscape, 1995) es el lenguaje de script del navegador, estandarizado como ECMAScript (ECMA-262; ES6/ES2015 fue la gran revisión). Interpretado/compilado JIT, tipado dinámico y débil, multiparadigma (funciones de primera clase, prototipos, clases). NO forma parte de la plataforma Java.
-- Declaraciones: var (ámbito de función, en desuso), let (ámbito de bloque) y const (no reasignable). Tipos: number, string, boolean, undefined, null, bigint, symbol y object. Comparación estricta === (sin conversión de tipos) frente a ==.
-- isNaN("hola") devuelve true (la cadena no es convertible en número). typeof null devuelve "object" (peculiaridad histórica).
-- DOM (Document Object Model): representación en árbol del documento; document.querySelector, getElementById, createElement, addEventListener, textContent (seguro) frente a innerHTML (riesgo de XSS).
-- Asincronía: bucle de eventos, callbacks, promesas (then/catch) y async/await; fetch para peticiones HTTP. Módulos ES (import/export).
-- Node.js: entorno de ejecución de JavaScript en el servidor basado en V8, con E/S no bloqueante; gestor de paquetes npm; framework Express.
-- TypeScript (Microsoft): superconjunto de JavaScript con tipado estático opcional que se transpila a JavaScript; base de Angular.
-- Bibliotecas: jQuery (manipulación del DOM y AJAX; es una biblioteca de JavaScript, no un lenguaje), Lodash, D3.js. Expresiones regulares: /^[0-9]{8}[A-Z]$/ valida 8 dígitos y una letra mayúscula (formato del DNI).
-
-### 5. Frameworks de front-end
-| Framework | Origen | Características |
+| Modelo | Cómo funciona | Ventajas e inconvenientes |
 | --- | --- | --- |
-| Angular | Google | Framework completo en TypeScript: componentes, módulos o componentes standalone, servicios con inyección de dependencias, enrutador, formularios y HttpClient. Enlace de datos: interpolación {{ valor }}, de propiedad [propiedad], de evento (evento) y bidireccional [(ngModel)]. Directivas (@if/@for o *ngIf/*ngFor) y pipes ({{ fecha / date }}). Angular CLI (ng new, ng serve, ng test); pruebas con ficheros .spec.ts (Jasmine/Karma o Jest) |
-| React | Meta | Biblioteca de interfaces de usuario de código abierto basada en componentes, JSX, DOM virtual, flujo de datos unidireccional y hooks (useState, useEffect). Next.js para SSR |
-| Vue.js | Evan You | Framework progresivo con plantillas, reactividad y componentes de un solo fichero (.vue) |
-| Otros | — | Svelte (compila a JavaScript sin DOM virtual), Ember. Gestión de estado: Redux, NgRx, Pinia |
+| MPA (multipágina, clásico) | Cada navegación pide una página HTML completa al servidor | Sencillo y bueno para SEO; recargas completas |
+| SPA (aplicación de página única) | Se carga una vez y después JavaScript pide datos (JSON) y actualiza el DOM; el enrutado es del cliente | Experiencia fluida; primera carga pesada y SEO más difícil |
+| CSR (renderizado en cliente) | El HTML se genera en el navegador con JavaScript | Menos carga para el servidor; peor tiempo hasta el primer contenido |
+| SSR (renderizado en servidor) | El servidor genera el HTML de cada petición y el cliente lo «hidrata» para hacerlo interactivo | Mejor SEO y primera carga; más trabajo de servidor (Next.js, Nuxt, Angular SSR) |
+| SSG (generación estática) | Las páginas se generan al compilar y se sirven como ficheros | Muy rápido y barato (CDN); contenido que cambia poco |
 
-- Herramientas: empaquetadores (Vite, Webpack), transpiladores (Babel, tsc), linters (ESLint) y formateadores de código (Prettier), pruebas (Jest, Vitest, Cypress, Playwright).
+- APIs: REST (recursos con URI, métodos HTTP, sin estado, normalmente JSON), SOAP (mensajes XML con WSDL), GraphQL (el cliente pide exactamente los campos que necesita, un único endpoint) y gRPC (binario sobre HTTP/2 con Protocol Buffers).
+- Comunicación en tiempo real: AJAX y fetch (peticiones asíncronas), WebSocket (canal bidireccional y persistente, ws:// y wss://) y Server-Sent Events (SSE, flujo solo del servidor al cliente).
+- Capas habituales: presentación, lógica de negocio y datos (arquitectura en tres capas, tema III.6). Patrones de presentación: MVC, MVVM y MVP.
 
-### 6. Navegadores
-| Navegador | Motor de renderizado | Motor de JavaScript |
+### 2. HTTP para el desarrollador web
+| Método | Uso | Seguro / idempotente |
 | --- | --- | --- |
-| Mozilla Firefox | Gecko | SpiderMonkey |
-| Google Chrome, Microsoft Edge, Opera, Brave | Blink (derivado de WebKit) | V8 |
-| Apple Safari | WebKit | JavaScriptCore |
-| Internet Explorer (retirado) | Trident | Chakra |
+| GET | Obtener un recurso (los parámetros van en la URL) | Sí / sí |
+| HEAD | Como GET pero solo devuelve las cabeceras | Sí / sí |
+| POST | Crear un recurso o enviar datos a procesar | No / no |
+| PUT | Sustituir un recurso completo | No / sí |
+| PATCH | Modificar parcialmente un recurso | No / no (en general) |
+| DELETE | Eliminar un recurso | No / sí |
+| OPTIONS | Consultar las opciones del recurso (se usa en la comprobación previa de CORS) | Sí / sí |
 
-- Funcionamiento: análisis del HTML (árbol DOM) y del CSS (CSSOM), árbol de renderizado, diseño (layout), pintado y composición. JavaScript puede bloquear el análisis (atributos defer y async).
-- Herramientas de desarrollo (F12): inspector, consola, red, rendimiento y almacenamiento. Compatibilidad entre navegadores: detección de funcionalidades, polyfills y bases de datos como «Can I use».
-- Seguridad en el navegador: política del mismo origen, Content Security Policy (CSP), aislamiento de sitios, HTTPS y HSTS.
+- Códigos de estado: 1xx informativos; 2xx éxito (200 OK, 201 Created, 204 No Content); 3xx redirección (301 permanente, 302 temporal, 304 Not Modified); 4xx error del cliente (400 Bad Request, 401 Unauthorized, falta autenticarse; 403 Forbidden, sin permiso; 404 Not Found; 405 Method Not Allowed; 409 Conflict; 429 Too Many Requests); 5xx error del servidor (500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable, 504 Gateway Timeout).
+- Cabeceras clave: Content-Type (tipo MIME, por ejemplo application/json o text/html; charset=utf-8), Accept, Authorization (Bearer token), Cache-Control y ETag (caché), Set-Cookie y Cookie, Location (redirecciones), User-Agent.
+- Cabeceras de seguridad: Content-Security-Policy (de dónde puede cargar recursos la página), Strict-Transport-Security (HSTS, obliga a usar HTTPS), X-Content-Type-Options: nosniff, frame-ancestors o X-Frame-Options (contra el clickjacking) y Referrer-Policy.
+- CORS: el navegador aplica la política del mismo origen (esquema, host y puerto). Para permitir peticiones de otro origen, el servidor responde con Access-Control-Allow-Origin y, en peticiones no simples, el navegador hace antes una comprobación previa con OPTIONS.
+- Versiones: HTTP/1.1 (conexiones persistentes, cabecera Host obligatoria), HTTP/2 (binario, multiplexado, compresión de cabeceras) y HTTP/3 (sobre QUIC/UDP). HTTP es sin estado: el estado se mantiene con cookies, tokens o sesiones del servidor.
 
-### 7. XML, tecnologías asociadas y JSON
-- XML (eXtensible Markup Language, W3C, 1998): metalenguaje para definir lenguajes de marcado y estructurar e intercambiar datos. Base de muchas normas: XHTML, SVG, RSS, SOAP, Office Open XML, ODF, UBL (Lenguaje Universal de Negocios), XBRL o Facturae.
-- Documento bien formado: un único elemento raíz, todas las etiquetas cerradas y correctamente anidadas, sensible a mayúsculas, valores de atributos entre comillas, caracteres especiales escapados (&lt; &amp;). Válido: bien formado y conforme a una DTD o a un XML Schema.
-- DTD (Document Type Definition): gramática del documento, con sintaxis propia no XML. XSD (XML Schema Definition): lenguaje de definición de esquemas XML, escrito en XML, con tipos de datos y espacios de nombres.
-- XPath: lenguaje para seleccionar nodos (/libro/autor[@id='1']). XSLT: transforma documentos XML en otros (HTML, XML, texto). XQuery: consultas sobre XML. XSL-FO: formato para impresión.
-- Procesamiento: DOM (carga el árbol completo en memoria), SAX (por eventos, secuencial y eficiente) y StAX (por demanda). Espacios de nombres (xmlns) para evitar conflictos.
-- JSON (JavaScript Object Notation, RFC 8259): formato ligero de intercambio con objetos, arrays, números, cadenas, true, false y null; más compacto que XML y nativo en JavaScript. JSON Schema permite validarlo.
+### 3. HTML5: estructura y semántica
+- HTML lo mantiene hoy el WHATWG como «HTML Living Standard» (estándar vivo, sin versiones numeradas). Un documento empieza por <!DOCTYPE html> y tiene <html lang="es">, <head> (metadatos: <meta charset="utf-8">, <title>, <meta name="viewport" content="width=device-width, initial-scale=1">, <link> a hojas de estilo) y <body>.
+- Elementos semánticos nuevos de HTML5: <header>, <nav>, <main>, <article>, <section>, <aside>, <footer>, <figure> y <figcaption>, <time>, <mark>, <details> y <summary>, <dialog>, <progress>, <meter>, <output>, <canvas>, <audio>, <video>, <source> y <track>.
+- Elementos eliminados u obsoletos por ser de presentación: <big>, <center>, <font>, <strike>, <tt>, <acronym>, <applet>, <frame> y <frameset>. <caption> NO es nuevo: ya existía en HTML 4 (título de una tabla).
+- Hipervínculos con <a href>; <link> enlaza recursos externos en el <head> (por ejemplo, CSS). Listas: <ul> (no ordenada), <ol> (ordenada), <li> y <dl>, <dt>, <dd>; una lista anidada va dentro de un <li>.
+- Tablas: <table>, <caption>, <thead>, <tbody>, <tfoot>, <tr>, <th> (celda de encabezado, en negrita y centrada por defecto, con scope="col" o "row") y <td>; colspan y rowspan combinan celdas.
+- Atributos globales: id, class, style, title, lang, hidden (oculta el elemento), data-* (datos propios), tabindex, contenteditable, draggable, accesskey y los atributos ARIA.
+- XHTML: es HTML con las reglas de XML: etiquetas en minúscula, todos los elementos cerrados (también los vacíos, <br />), anidamiento correcto, atributos entre comillas y sin minimizar, y <head> obligatorio.
 
-### 8. Desarrollo de servidor y sesiones
-- Tecnologías de servidor: PHP (Laravel, Symfony), Java (Servlets, Spring), .NET (ASP.NET Core), Node.js (Express, NestJS), Python (Django, Flask, FastAPI) y Ruby (Rails). Históricamente, CGI.
-- HTTP es sin estado; el estado se mantiene con sesiones en el servidor identificadas por una cookie (JSESSIONID, PHPSESSID), con tokens (JWT) o reescritura de URL.
-- Cookies: pequeños datos que el servidor envía con Set-Cookie y el navegador devuelve. Atributos: Expires/Max-Age, Domain, Path, Secure (solo se envía por HTTPS), HttpOnly (no accesible desde JavaScript: mitiga el robo de sesión por XSS) y SameSite=Strict/Lax/None (mitiga CSRF).
-- Plantillas de servidor: JSP/Thymeleaf (Java), Razor (.NET), Blade (PHP), Jinja (Python).
+### 4. HTML5: formularios, multimedia y APIs
+| Elemento o atributo | Para qué sirve |
+| --- | --- |
+| <form action method> | Envía los datos por GET (en la URL) o POST (en el cuerpo); enctype="multipart/form-data" para subir ficheros |
+| Tipos de input de HTML5 | email, url, tel, number, range, date, time, datetime-local, month, week, color, search; además text, password, checkbox, radio, file, hidden y submit |
+| required | Campo obligatorio: el navegador no envía el formulario si está vacío |
+| pattern | Expresión regular que debe cumplir el valor |
+| placeholder / autocomplete / autofocus | Texto de ayuda, autocompletado y foco inicial |
+| min, max, step / maxlength, minlength | Límites de valores numéricos y de fecha / de longitud del texto (size solo fija el ancho visible) |
+| multiple / readonly / disabled | Varios valores / solo lectura (sí se envía) / desactivado (no se envía) |
+| <label for> y <fieldset>/<legend> | Asocian etiquetas a campos y agrupan controles: imprescindibles para la accesibilidad |
+| <datalist>, <select>, <textarea>, <button> | Sugerencias, listas desplegables, texto multilínea y botones (type submit, reset o button) |
+| novalidate | Desactiva la validación nativa del navegador |
 
-### 9. Aplicaciones multiplataforma y multidispositivo
-| Enfoque | Descripción | Ejemplos |
+- La validación en el navegador mejora la experiencia, pero NO sustituye a la validación en el servidor, porque el cliente se puede manipular.
+- Multimedia: <video controls> y <audio controls> con varios <source> (el navegador usa el primer formato que soporta: MP4/H.264, WebM/VP9 o AV1, Ogg) y <track> para subtítulos (WebVTT). El texto dentro del elemento solo se ve si el navegador no lo soporta.
+- Gráficos: <canvas> (mapa de bits que se dibuja con JavaScript) y SVG (gráficos vectoriales en XML, accesibles y escalables).
+- APIs del navegador: Web Storage (localStorage, persistente por origen, y sessionStorage, por pestaña; unos 5 MB, solo texto), IndexedDB (base de datos NoSQL en el navegador), Geolocation, History (pushState para las SPA), Fetch, Web Workers (JavaScript en segundo plano), Service Workers (proxy programable para caché y funcionamiento sin conexión), Notifications y Push, Drag and Drop, WebRTC (audio, vídeo y datos entre navegadores) y WebAssembly (código compilado de alto rendimiento).
+
+### 5. CSS3: selectores, especificidad y modelo de caja
+- Formas de aplicar CSS: en línea (atributo style), interna (<style>) y externa (<link rel="stylesheet">, la recomendada). Cascada: importancia (!important), especificidad y, a igualdad, la última regla declarada.
+- Selectores: de tipo (p), clase (.nota), id (#menu), universal (*), atributo ([type="email"]), descendiente (nav a), hijo directo (ul > li), hermano adyacente (h2 + p), hermanos generales (h2 ~ p), pseudoclases (:hover, :focus, :required, :nth-child(2n), :not(), :has()) y pseudoelementos (::before, ::after, ::first-line, ::placeholder).
+- Especificidad como (id, clase, tipo): #menu a = (1,0,1); .btn:hover = (0,2,0); input:required = (0,1,1); ul li a = (0,0,3). El estilo en línea gana a todos y !important gana incluso al en línea.
+- Modelo de caja: content + padding + border + margin. Con box-sizing: content-box (por defecto) el width solo incluye el contenido; con border-box incluye padding y borde. Los márgenes verticales adyacentes colapsan.
+- display: block, inline, inline-block, none (no ocupa espacio), flex, grid. visibility: hidden oculta pero mantiene el espacio.
+- position: static (por defecto), relative (respecto a su posición normal), absolute (respecto al ancestro posicionado más cercano), fixed (respecto a la ventana) y sticky (relativo hasta un umbral de desplazamiento y luego fijo). z-index ordena las capas.
+
+### 6. CSS3: maquetación, unidades y diseño adaptable
+| Técnica | Claves |
+| --- | --- |
+| Flexbox (una dimensión) | display: flex en el contenedor; flex-direction (row, column), justify-content (eje principal), align-items (eje transversal), flex-wrap, gap; en los hijos, flex-grow, flex-shrink, flex-basis y order |
+| Grid (dos dimensiones) | display: grid; grid-template-columns: repeat(3, 1fr) (fr = fracción del espacio libre), grid-template-areas, gap; en los hijos, grid-column y grid-row |
+| Unidades absolutas | px, pt, pc, cm, mm, Q (cuartos de milímetro) e in |
+| Unidades relativas | em (tamaño de fuente del elemento), rem (del elemento raíz), %, vw y vh (1 % del ancho y alto de la ventana), ch (ancho del «0»), ex (altura de la «x»), lh |
+| Media queries | @media (max-width: 600px) { … }: estilos según el ancho, la orientación, la resolución, prefers-color-scheme (modo oscuro) o prefers-reduced-motion |
+| Variables CSS | --color-marca: #b3262e; y var(--color-marca); se heredan y se pueden cambiar en tiempo de ejecución |
+
+- Diseño adaptable (responsive design, Ethan Marcotte, 2010): rejillas fluidas, imágenes flexibles (max-width: 100%, srcset y <picture>) y media queries. El enfoque mobile first diseña primero para el móvil y amplía con min-width.
+- Preprocesadores: Sass/SCSS, Less y Stylus (variables, anidamiento, mixins) que compilan a CSS. Frameworks: Bootstrap (rejilla de 12 columnas y componentes CSS y JS) y Tailwind (clases de utilidad). Metodología de nombres BEM (bloque__elemento--modificador).
+- Rendimiento y accesibilidad: contraste mínimo de 4,5:1 para el texto normal (WCAG AA), foco visible y no transmitir información solo con el color (tema III.8).
+
+### 7. JavaScript: el lenguaje
+- JavaScript (Brendan Eich, Netscape, 1995) está estandarizado como ECMAScript (ECMA-262). Desde ES2015 (ES6) se publica una edición al año, cada junio; ES6 trajo let y const, funciones flecha, clases, módulos, promesas, plantillas de cadena, desestructuración y el operador spread. No tiene relación con Java.
+- Es interpretado con compilación JIT, de tipado dinámico y débil, multiparadigma (imperativo, funcional y orientado a objetos basado en prototipos) y con funciones de primera clase (se asignan a variables, se pasan como argumento y se devuelven).
+- Tipos primitivos: string, number (coma flotante IEEE 754 de 64 bits), bigint, boolean, undefined, null y symbol; todo lo demás es object (también arrays y funciones). typeof null devuelve "object" (un error histórico) y typeof function devuelve "function".
+- Declaraciones: var (ámbito de función, se eleva con hoisting y vale undefined antes de asignarse), let (ámbito de bloque, reasignable) y const (ámbito de bloque, no reasignable, aunque el objeto al que apunta sí puede cambiar).
+- Igualdad: == compara tras convertir tipos ("10" == 10 es true) y === compara valor y tipo ("10" === 10 es false). NaN no es igual a nada, ni a sí mismo: se comprueba con Number.isNaN(); isNaN("hola") devuelve true porque convierte antes.
+- Valores falsy: false, 0, -0, 0n, "", null, undefined y NaN; todo lo demás es truthy.
+- Funciones: declaraciones, expresiones y flecha (no tienen this propio). Closures: una función recuerda las variables del ámbito donde se creó.
+- Asincronía: un único hilo con bucle de eventos (event loop). Callbacks, promesas (then, catch, Promise.all) y async/await. setTimeout no bloquea.
+- Estructuras: arrays con map, filter, reduce, forEach, find, some, every, push, pop, slice (no modifica) y splice (modifica); objetos, Map, Set; desestructuración y operador ?. (encadenamiento opcional) y ?? (fusión de nulos).
+- Errores: try/catch/finally y throw. Modo estricto con "use strict" (implícito en las clases y los módulos).
+
+### 8. JavaScript en el navegador, TypeScript y Node.js
+- DOM: document.getElementById, querySelector y querySelectorAll; textContent (texto), innerHTML (HTML, con riesgo de XSS si se insertan datos sin depurar), nodeValue (valor de un nodo de texto, por ejemplo firstChild.nodeValue); createElement, appendChild y remove; classList.add y toggle; addEventListener('click', fn). JavaScript distingue mayúsculas: InnerHTML no existe.
+- Eventos: click, dblclick, input, change, submit, keydown, load, DOMContentLoaded, mouseover y mouseout (entrar y salir), focus y blur. Propagación en fase de captura y de burbuja; event.preventDefault() y event.stopPropagation().
+- JSON: JSON.parse(texto) devuelve un valor u objeto JavaScript y JSON.stringify(objeto) lo convierte en texto. fetch(url) devuelve una promesa; response.json() obtiene el cuerpo.
+- Módulos ES: export e import, y <script type="module">. En el navegador también se usan <script defer> (se ejecuta tras analizar el HTML, en orden) y <script async> (en cuanto se descarga).
+- TypeScript (Microsoft, 2012): superconjunto de JavaScript con tipado estático opcional, interfaces, genéricos y enumeraciones; se transpila a JavaScript (un transpilador traduce de código fuente a código fuente). Babel transpila JavaScript moderno a versiones antiguas.
+- Node.js (2009): entorno de ejecución de JavaScript en el servidor basado en el motor V8, orientado a eventos y con E/S no bloqueante; gestor de paquetes npm (package.json). Alternativas: Deno y Bun. Frameworks de servidor: Express y NestJS.
+- Herramientas: Vite y Webpack (empaquetado), ESLint (linter) y Prettier (formato). Pruebas: Jest y Vitest (unitarias), Cypress, Playwright y Selenium WebDriver (de extremo a extremo).
+
+### 9. Frameworks y bibliotecas de front-end
+| Tecnología | Origen y tipo | Claves para el examen |
 | --- | --- | --- |
-| Web adaptable | Una única web que se adapta al tamaño de pantalla | Diseño responsive con CSS |
-| PWA (aplicación web progresiva) | Web instalable que funciona sin conexión y puede recibir notificaciones: requiere HTTPS, un manifiesto web (manifest.json) y un service worker | Esta misma aplicación TAI Campus |
-| Nativa | Desarrollada con el SDK de cada plataforma; máximo rendimiento y acceso al hardware | Kotlin/Java (Android), Swift (iOS) |
-| Híbrida | Web empaquetada en un contenedor nativo (WebView) | Apache Cordova, Ionic con Capacitor |
-| Multiplataforma compilada | Un único código que genera aplicaciones nativas | React Native, Flutter (Dart), .NET MAUI, Kotlin Multiplatform |
+| Angular | Google; framework completo en TypeScript (sucesor de AngularJS) | Componentes con plantilla, estilos y clase; inyección de dependencias; servicios; enrutador; formularios; RxJS. Enlace: {{ }} interpolación, [propiedad], (evento) y [(ngModel)] doble enlace. Directivas *ngIf y *ngFor, y el control de flujo @if y @for de las versiones recientes. Angular CLI (ng new, ng serve) |
+| React | Meta; biblioteca de código abierto para interfaces | JSX, componentes funcionales, props (de padre a hijo, flujo unidireccional) y estado; hooks (useState, useEffect, useContext); DOM virtual y reconciliación. Frameworks sobre React: Next.js (SSR). React Native para móviles |
+| Vue.js | Evan You; framework progresivo | Plantillas con directivas v-if, v-for, v-bind (:) y v-on (@); v-model para el doble enlace; Single File Components (.vue). Nuxt para SSR |
+| Svelte | Compilador | Genera JavaScript optimizado sin DOM virtual en tiempo de ejecución |
+| jQuery | Biblioteca de JavaScript (2006) | Selección del DOM con $(), eventos y AJAX simplificados; NO es un lenguaje |
+| Bootstrap | Framework CSS (creado en Twitter) | Rejilla adaptable de 12 columnas y componentes (modales, desplegables, carruseles) |
 
-- Notificaciones nativas en móviles: servicios de mensajería push del sistema (Firebase Cloud Messaging en Android, APNs en iOS); en la web, Push API con service worker.
-- Pruebas en múltiples dispositivos: emuladores, granjas de dispositivos y herramientas de diseño adaptable de los navegadores.
+- Diseño de interfaces: Material Design (sistema de diseño de Google) y las Human Interface Guidelines de Apple.
+
+### 10. Navegadores
+| Navegador | Motor de renderizado | Motor JavaScript |
+| --- | --- | --- |
+| Chrome, Edge, Opera, Brave | Blink (derivado de WebKit en 2013) | V8 |
+| Firefox | Gecko | SpiderMonkey |
+| Safari (y todos los navegadores de iOS hasta la apertura de la UE) | WebKit | JavaScriptCore |
+
+- Proceso de renderizado: análisis del HTML (árbol DOM) y del CSS (CSSOM), árbol de renderizado, maquetación (layout), pintado y composición. El JavaScript síncrono bloquea el análisis del HTML: por eso se usan defer y async.
+- Herramientas de desarrollo (F12): inspector de elementos, consola, red, rendimiento, almacenamiento y Lighthouse (auditorías de rendimiento, accesibilidad, buenas prácticas y SEO).
+- Compatibilidad: comprobar el soporte (Can I use), detección de características, polyfills y transpilación. User-Agent como cadena de identificación (no fiable para detectar funciones).
+- Seguridad del navegador: política del mismo origen, CORS, aislamiento de sitios y gestión de cookies de terceros, que los navegadores restringen cada vez más.
+
+### 11. XML y tecnologías asociadas
+- XML (eXtensible Markup Language, W3C, 1998) es un metalenguaje para estructurar e intercambiar datos. Prólogo opcional: <?xml version="1.0" encoding="UTF-8"?>.
+- Bien formado: un único elemento raíz, todas las etiquetas cerradas (o vacías con />), anidamiento correcto, distingue mayúsculas de minúsculas (<Nota1>…</nota1> es un error), valores de los atributos entre comillas y sin atributos repetidos en el mismo elemento.
+- Entidades predefinidas: &lt; (<), &gt; (>), &amp; (&), &quot; (") y &apos; ('). Las secciones <![CDATA[ … ]]> no se analizan. Comentarios <!-- … --> (no pueden contener «--»). Espacios de nombres con xmlns:prefijo="URI".
+- DTD: <!ELEMENT libro (titulo, autor+, isbn?)> con cardinalidades ? (0 o 1), * (0 o más) y + (1 o más), #PCDATA para texto, EMPTY y ANY; <!ATTLIST libro id ID #REQUIRED> con #REQUIRED, #IMPLIED, #FIXED o un valor por defecto. No admite tipos de datos ni espacios de nombres.
+- XML Schema (XSD): está escrito en XML, admite tipos de datos (xs:string, xs:integer, xs:date, xs:boolean…), espacios de nombres, minOccurs y maxOccurs, tipos simples con restricciones (facetas pattern, enumeration, minInclusive, maxLength…) y tipos complejos con xs:sequence (orden fijo), xs:all (cualquier orden) o xs:choice (solo uno). Permite reutilizar esquemas con import e include.
+- XPath: lenguaje para seleccionar nodos: /libreria/libro (ruta absoluta), //autor (en cualquier nivel), @id (atributo), libro[precio>20] (predicado), text(), count() y position().
+- XSLT: transforma XML en otro XML, HTML o texto mediante plantillas (xsl:template match, xsl:value-of select, xsl:for-each, xsl:apply-templates, xsl:if, xsl:choose). XQuery consulta colecciones XML. XSL-FO da formato para impresión.
+- Procesamiento: DOM (carga el árbol completo en memoria, permite navegar y modificar), SAX (lectura secuencial por eventos, push, poca memoria) y StAX (streaming pull, el programa pide el siguiente evento). En Java, JAXP es la API de procesamiento y JAXB enlaza XML con objetos.
+- JSON (RFC 8259): objetos {}, arrays [], cadenas entre comillas DOBLES, números, true, false y null; las claves siempre van entre comillas dobles; no admite comentarios ni comas finales. Es más ligero que XML y es el formato habitual de las API REST. JSON Schema valida su estructura. YAML es otro formato de datos legible, basado en la sangría, muy usado en configuración.
+
+### 12. Desarrollo de servidor y sesiones
+| Tecnología | Lenguaje | Claves |
+| --- | --- | --- |
+| Jakarta EE / Spring | Java | Servlets, JSP/JSF, JAX-RS, JPA; Spring Boot; servidores Tomcat, WildFly o Payara (tema III.5) |
+| ASP.NET Core | C# | MVC, Razor Pages, Web API y Blazor; servidor Kestrel; IIS como proxy inverso |
+| PHP | PHP | Interpretado y embebido en HTML; superglobales $_GET, $_POST, $_REQUEST, $_COOKIE, $_SESSION (tras session_start()), $_SERVER, $_FILES y $GLOBALS; === igualdad estricta; frameworks Laravel y Symfony |
+| Python | Python | Django (patrón MTV, ORM y panel de administración), Flask (microframework) y FastAPI (APIs asíncronas con tipado) |
+| Node.js | JavaScript/TypeScript | Express y NestJS; E/S no bloqueante |
+| Ruby on Rails | Ruby | MVC y convención sobre configuración (David Heinemeier Hansson) |
+
+- Servidores web (Apache HTTP Server, Nginx, IIS) frente a servidores de aplicaciones (Tomcat, WildFly, WebLogic). Nginx se usa mucho como proxy inverso y balanceador.
+- Sesiones: HTTP no tiene estado. El servidor crea una sesión con un identificador que viaja en una cookie (por ejemplo, JSESSIONID o PHPSESSID) y guarda los datos en el servidor. Alternativa sin estado: un token JWT firmado (cabecera, carga útil y firma) enviado en la cabecera Authorization.
+- Buenas prácticas con las cookies de sesión: Secure, HttpOnly y SameSite; regenerar el identificador al iniciar sesión (contra la fijación de sesión) y caducidad por inactividad.
+- Motores de plantillas: JSP y Thymeleaf (Java), Razor (.NET), Blade (Laravel) y Jinja2 (Python).
+
+### 13. Seguridad básica de las aplicaciones web
+| Ataque | Qué es | Defensa principal |
+| --- | --- | --- |
+| Inyección SQL | Datos del usuario que se interpretan como parte de una consulta (por ejemplo, añadir ' OR 1=1) | Consultas parametrizadas (PreparedStatement), ORM, validación y mínimo privilegio |
+| XSS (Cross-Site Scripting) | Inyección de JavaScript que se ejecuta en el navegador de otros usuarios (reflejado, almacenado o basado en el DOM) | Codificar la salida según el contexto, CSP, cookies HttpOnly y evitar innerHTML con datos no fiables |
+| CSRF (falsificación de peticiones) | El navegador de un usuario autenticado envía, sin saberlo, una petición a la aplicación | Tokens anti-CSRF, cookies SameSite y comprobar el origen |
+| Clickjacking | La página se carga en un marco invisible para engañar al usuario | frame-ancestors en la CSP o X-Frame-Options |
+| Fijación y robo de sesión | Reutilizar o capturar el identificador de sesión | HTTPS, HttpOnly, Secure y regenerar el identificador |
+
+- Referencias: OWASP Top 10 (los riesgos más críticos de las aplicaciones web), OWASP ASVS (requisitos de verificación) y las guías del CCN-CERT. Las pruebas SAST analizan el código y las DAST, la aplicación en ejecución (temas III.9 y IV.5).
+
+### 14. Aplicaciones multiplataforma y multidispositivo
+| Enfoque | Tecnologías | Ventajas e inconvenientes |
+| --- | --- | --- |
+| Nativas | iOS: Swift con SwiftUI o UIKit (Xcode). Android: Kotlin con Jetpack Compose (Android Studio) | Máximo rendimiento y acceso al dispositivo; un desarrollo por plataforma |
+| Multiplataforma con interfaz nativa o propia | React Native (JavaScript), Flutter (Dart, Google), .NET MAUI (C#, sucesor de Xamarin desde 2024) y Kotlin Multiplatform | Un código para varias plataformas con rendimiento casi nativo |
+| Híbridas | Apache Cordova (antes PhoneGap), Ionic y Capacitor: una web dentro de una WebView | Reutilizan la web; menos rendimiento |
+| PWA (aplicación web progresiva) | HTTPS + manifiesto web (nombre, iconos, display standalone) + service worker (caché y sin conexión) | Instalables desde el navegador, sin tienda y con una sola base de código; acceso al hardware más limitado |
+
+- Multidispositivo: diseño adaptable, puntos de corte, imágenes adaptables (srcset), objetivos táctiles de al menos 44 px y entrada por teclado, ratón, táctil y voz.
+- Las notificaciones push nativas usan los servicios de cada plataforma: APNs (Apple) y FCM (Google). Una WebView muestra contenido web dentro de una app nativa.
+- Escritorio: Electron y Tauri (aplicaciones con tecnologías web) y .NET MAUI o WinUI.
+
+### 15. Cómo lo pregunta el tribunal
+- Primera parte: motor de cada navegador (Gecko es de Firefox), qué es jQuery o React, isNaN, === en PHP y JavaScript, requisitos de XHTML, eventos (onmouseover), unidades CSS absolutas y relativas, etiquetas nuevas y eliminadas de HTML5 (la plantilla de PI 2019 sobre <caption> fue discutible), etiquetas de tabla (<th>), atributos de formularios (required, maxlength), JSON frente a XML, PWA y frameworks multiplataforma (Xamarin, .NET MAUI).
+- Supuesto del Bloque III: código HTML, CSS o JavaScript para completar (selector correcto, especificidad, getElementById(...).firstChild.nodeValue, JSON.parse), XML bien formado, XSD (xs:sequence), JSON válido, cookies seguras (HttpOnly, SameSite) y su relación con XSS y CSRF, $_SESSION, Bootstrap, Django, Jest, <video> con varios <source>, inyección SQL.
+- Consejo: en las preguntas de código, sigue la ejecución línea a línea en un papel y comprueba mayúsculas, comillas y puntos y comas: el tribunal suele poner opciones con un error mínimo de sintaxis.
 
 ### Trampas típicas del tribunal INAP
-- El motor de Mozilla es Gecko; WebKit es el de Safari; Blink, el de Chrome y Edge.
-- jQuery es una BIBLIOTECA de JavaScript, no un lenguaje de programación.
-- JavaScript no forma parte de la plataforma Java.
-- isNaN("hola") devuelve true.
-- En XHTML todos los elementos deben cerrarse.
-- XSD es el lenguaje de definición de esquemas XML; la DTD también valida documentos XML.
-- HttpOnly impide el acceso desde JavaScript a la cookie; Secure obliga a enviarla solo por HTTPS.
-- El atributo HTML para un campo obligatorio es required.
-- Enlace bidireccional en Angular: [(ngModel)]; interpolación: {{ }}.
-- React es una biblioteca de código abierto de JavaScript para interfaces de usuario de front-end.
+- Firefox usa Gecko; Safari, WebKit; Chrome y Edge, Blink. V8 es el motor JavaScript de Chrome y Node.js.
+- jQuery es una BIBLIOTECA y React también; Angular es un framework. Ninguno es un lenguaje.
+- JavaScript no tiene relación con Java; TypeScript es un superconjunto de JavaScript, no al revés.
+- == convierte tipos y === no: "10" === 10 es false.
+- typeof null es "object" y NaN === NaN es false; isNaN("hola") es true.
+- let y const tienen ámbito de bloque; var, de función.
+- En XML se distingue mayúsculas de minúsculas y debe haber un único elemento raíz. Bien formado no es lo mismo que válido.
+- xs:sequence fija el orden; xs:all no; xs:choice permite solo uno.
+- En JSON las claves y cadenas van entre comillas DOBLES; las simples no son válidas y no hay comentarios.
+- HttpOnly impide leer la cookie desde JavaScript; Secure obliga a HTTPS; SameSite mitiga CSRF. Ninguna sustituye a validar los datos.
+- required hace obligatorio un campo; maxlength limita los caracteres; size solo es el ancho visible.
+- <caption> ya existía en HTML 4; <article>, <nav>, <details> y <mark> son nuevos en HTML5; <big> se eliminó.
+- Especificidad: un id (1-0-0) gana a cualquier número de clases; :required cuenta como clase.
+- Q, cm, mm, in, pt, pc y px son unidades absolutas; em, rem, %, vw, vh, ch y ex son relativas.
+- readonly envía el valor del campo; disabled no lo envía.
+- PUT y DELETE son idempotentes; POST no lo es.
+- 401 = falta autenticarse; 403 = autenticado pero sin permiso; 405 = método no permitido.
+- Xamarin está retirado desde mayo de 2024: su sucesor es .NET MAUI.
+
+### Flashcards de memorización rápida
+- **P:** Motores de renderizado de los navegadores **R:** Blink (Chrome, Edge, Opera), Gecko (Firefox) y WebKit (Safari).
+- **P:** Especificidad de #menu a y de input:required **R:** (1,0,1) y (0,1,1).
+- **P:** Diferencia entre box-sizing content-box y border-box **R:** En content-box el width solo incluye el contenido; en border-box incluye también el padding y el borde.
+- **P:** Flexbox frente a Grid **R:** Flexbox maqueta en una dimensión (fila o columna); Grid, en dos (filas y columnas).
+- **P:** Tipos primitivos de JavaScript **R:** string, number, bigint, boolean, undefined, null y symbol.
+- **P:** Valores falsy de JavaScript **R:** false, 0, -0, 0n, "", null, undefined y NaN.
+- **P:** Leer el texto del primer hijo de un elemento con id «titulo» **R:** document.getElementById('titulo').firstChild.nodeValue (o textContent).
+- **P:** Requisitos de un XML bien formado **R:** Raíz única, etiquetas cerradas y bien anidadas, distingue mayúsculas, atributos entre comillas y sin repetir.
+- **P:** Cardinalidades de una DTD **R:** ? (0 o 1), * (0 o más) y + (1 o más).
+- **P:** Parsers XML **R:** DOM (árbol en memoria), SAX (eventos push secuenciales) y StAX (streaming pull).
+- **P:** Componentes de una PWA **R:** HTTPS, manifiesto web y service worker.
+- **P:** Enlace de datos en Angular **R:** {{ }} interpolación, [propiedad], (evento) y [(ngModel)] doble enlace.
+- **P:** Superglobal de PHP para la sesión **R:** $_SESSION, tras session_start().
+- **P:** Atributos de seguridad de las cookies **R:** Secure, HttpOnly y SameSite (Strict o Lax).
+- **P:** Sucesor de Xamarin **R:** .NET MAUI (Xamarin dejó de tener soporte en mayo de 2024).
 
 ### Preguntas oficiales reales INAP 2019-2025 (25 preguntas)
 1. **[2025]** En JavaScript, siendo a = 10, b = 4 y c = 4, la expresión condicional (a + b) % 2 == 0 ? c + 4 : c - 2 da como resultado:
    - **Respuesta correcta:** 8
-   - **Clave:** Pregunta oficial #40 (TAI LI 2025 modelo A). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** (10 + 4) % 2 vale 0, así que la condición es verdadera y el operador ternario devuelve c + 4 = 8.
 2. **[2025]** Según el HTML Living Standard de WHATWG, ¿en qué posición debe aparecer la declaración DOCTYPE dentro de la estructura de un documento HTML?
    - **Respuesta correcta:** En la primera línea, antes del elemento raíz <html>.
-   - **Clave:** Pregunta oficial #52 (TAI LI 2025 modelo A). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** La declaración <!DOCTYPE html> va al principio del documento, antes del elemento raíz <html>.
 3. **[2025]** Según la especificación XML del W3C, ¿cuántos elementos raíz puede contener un documento XML bien formado?
    - **Respuesta correcta:** Solo uno: el elemento raíz, cuyas etiquetas de apertura y cierre no se encuentran dentro del contenido de ningún otro elemento.
-   - **Clave:** Pregunta oficial #53 (TAI LI 2025 modelo A). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** Un documento XML bien formado tiene un único elemento raíz que contiene a todos los demás.
 4. **[2025]** Indique cuál de las siguientes afirmaciones es INCORRECTA:
    - **Respuesta correcta:** jQuery es un lenguaje de programación que permite la mejora de JavaScript.
-   - **Clave:** Pregunta oficial #48 (TAI LI 2025 extraordinario). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** jQuery es una biblioteca de JavaScript, no un lenguaje de programación. Lo demás es correcto: XSD define esquemas XML, una DTD permite validar un documento y en XHTML todos los elementos deben cerrarse.
 5. **[2025]** En JavaScript, cuál de las siguientes afirmaciones es INCORRECTA:
    - **Respuesta correcta:** 123 == '123' devolverá falso.
-   - **Clave:** Pregunta oficial #50 (TAI LI 2025 extraordinario). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** 123 == '123' devuelve true, porque == convierte los tipos antes de comparar; con === el resultado sería false.
 6. **[2025]** ¿Cuál de las siguientes afirmaciones es FALSA?
    - **Respuesta correcta:** El lenguaje de programación JavaScript forma parte de la plataforma Java.
-   - **Clave:** Pregunta oficial #52 (TAI LI 2025 extraordinario). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** JavaScript no forma parte de la plataforma Java: son lenguajes distintos con un nombre parecido. isNaN("hola") devuelve true porque "hola" no se puede convertir a número.
 7. **[2024]** ¿Cuál de las siguientes es una diferencia entre HTML y XHTML?
    - **Respuesta correcta:** En XHTML es obligatoria la presencia del elemento <head>.
-   - **Clave:** Pregunta oficial #48 (TAI LI 2024 modelo A). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** XHTML sigue las reglas de XML: el elemento <head> es obligatorio, las etiquetas van en minúscula, todos los elementos se cierran y los valores de los atributos van entre comillas. En HTML algunas de estas reglas son opcionales.
 8. **[2024]** ¿Qué evento de HTML utilizaría para producir un efecto al situar el puntero del ratón sobre un elemento?
    - **Respuesta correcta:** onmouseover.
-   - **Clave:** Pregunta oficial #49 (TAI LI 2024 modelo A). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** onmouseover se dispara al situar el puntero sobre el elemento y onmouseout, al salir de él. onmousedown se dispara al pulsar el botón.
 9. **[2024]** En CSS3, ¿cuál de las siguientes unidades de medida NO es relativa?
    - **Respuesta correcta:** Q
-   - **Clave:** Pregunta de reserva #4 (TAI LI 2024 modelo A). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** Q (cuartos de milímetro) es una unidad absoluta de CSS, como cm, mm, in, pt, pc y px. vw, ex y ch son relativas.
 10. **[2023]** ¿Cuál es el motor web desarrollado por The Mozilla Foundation?
    - **Respuesta correcta:** Gecko
-   - **Clave:** Pregunta oficial #53 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «Gecko».
+   - **Clave:** Gecko es el motor de renderizado de Mozilla, el que usa Firefox. WebKit es el de Safari y Blink, el de Chrome y Edge.
 11. **[2023]** ¿Qué término está relacionado con XML-binary Optimized Packaging (XOP)?
    - **Respuesta correcta:** XOP Package
-   - **Clave:** Pregunta oficial #54 (TAI LI 2023 (OEP 2020-2022)). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** XOP empaqueta los datos binarios de un documento XML fuera del infoset, en un «XOP Package» (normalmente MIME multipart, como en MTOM), y los referencia con xop:Include.
 12. **[2023]** ¿Cuál de los siguientes NO es un framework para javascript?
    - **Respuesta correcta:** JDBC
-   - **Clave:** Pregunta oficial #55 (TAI LI 2023 (OEP 2020-2022)). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** JDBC es la API de Java para conectarse a bases de datos. Angular y React son frameworks o librerías de JavaScript y Bootstrap, un framework de CSS y JS.
 13. **[2023]** ¿Cuál de los siguientes lenguajes está relacionado con el desarrollo en backend?
    - **Respuesta correcta:** GO
-   - **Clave:** Pregunta de reserva #4 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «GO» (repasar Tema III.7 en el Manual).
+   - **Clave:** Go es un lenguaje muy usado en el backend (servicios y APIs). Sass es un preprocesador CSS, XML un lenguaje de marcado y Angular, un framework de frontend.
 14. **[2019]** Señale la respuesta correcta en relación a las tecnologías y herramientas de desarrollo front-end:
    - **Respuesta correcta:** Sass, Less y Stylus, son preprocesadores de CSS.
-   - **Clave:** Pregunta oficial #39 (TAI LI 2019). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** Sass, Less y Stylus son preprocesadores de CSS. Postman sirve para probar APIs REST, Node.js está construido sobre el motor V8 de Chrome y Bootstrap es un framework de interfaz.
 15. **[2019]** En el lenguaje XML, ¿cuál de las siguientes sentencias sería correcta para añadir comentarios?
    - **Respuesta correcta:** <!-- Aquí va el comentario -->
-   - **Clave:** Pregunta oficial #52 (TAI LI 2019). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** En XML los comentarios se escriben <!-- comentario --> y no pueden contener la secuencia «--».
 16. **[2019]** Indique cuál de las siguientes característica de JavaScript es INCORRECTA:
    - **Respuesta correcta:** Proporciona funciones de segunda clase.
-   - **Clave:** Pregunta de reserva #5 (TAI LI 2019). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** La afirmación incorrecta es la b): en JavaScript las funciones son de primera clase, es decir, se pueden asignar a variables, pasar como argumento y devolver.
 17. **[2018]** Con respecto a JSON, señale la correcta:
    - **Respuesta correcta:** Es un formato de intercambio de datos.
    - **Clave:** JSON (JavaScript Object Notation) es un formato ligero de intercambio de datos, independiente del lenguaje.
@@ -1374,19 +1507,19 @@ Arquitectura de una aplicación web y modelos de renderizado; HTML5 (estructura,
    - **Clave:** Si la imagen existe se muestra y actúa como enlace; el texto alt solo aparece si la imagen no carga o para tecnologías de apoyo.
 21. **[2022]** ¿Cuál de estos elementos permiten definir la presentación y estilos de una página web?
    - **Respuesta correcta:** CSS
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) CSS
+   - **Clave:** CSS (hojas de estilo en cascada) define la presentación de las páginas web. XSS es un ataque (Cross-Site Scripting).
 22. **[2022]** Cuál es una de las restricciones básicas que introduce XHTML referente a la sintaxis de sus etiquetas:
    - **Respuesta correcta:** Para elementos vacíos, se requieren etiquetas finales.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Para elementos vacíos, se requieren etiquetas finales.
+   - **Clave:** XHTML exige cerrar todos los elementos, también los vacíos (<br />). Además, las etiquetas van en minúscula, el anidamiento debe ser correcto y los atributos no se pueden minimizar.
 23. **[2019]** Señale la respuesta correcta en relación a las tecnologías y herramientas de desarrollo front-end:
    - **Respuesta correcta:** Sass, Less y Stylus, son preprocesadores de CSS.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Sass, Less y Stylus, son preprocesadores de CSS.
+   - **Clave:** Sass, Less y Stylus son preprocesadores de CSS. Postman sirve para probar APIs REST, Node.js está construido sobre el motor V8 de Chrome y Bootstrap es un framework de interfaz.
 24. **[2019]** ¿Cuál de los siguientes registros DNS proporciona información sobre las características básicas del dominio y de la zona en la que se encuentra?
    - **Respuesta correcta:** SOA
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) SOA
+   - **Clave:** El registro SOA (Start of Authority) contiene los datos básicos de la zona: servidor primario, correo del responsable, número de serie y temporizadores (refresh, retry, expire, TTL mínimo).
 25. **[2018]** Señale cuál de las siguientes es una plataforma para el desarrollo de apps multiplataforma de Microsoft:
    - **Respuesta correcta:** Xamarin
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Xamarin
+   - **Clave:** Xamarin era la plataforma de Microsoft para crear apps multiplataforma en C#; su sucesora es .NET MAUI (el soporte de Xamarin terminó en mayo de 2024). PhoneGap, Titanium e Ionic no son de Microsoft.
 
 ## Tema III.8: Accesibilidad, diseño universal y usabilidad; confidencialidad y disponibilidad en puestos de usuario; seguridad en el desarrollo
 
@@ -1501,34 +1634,34 @@ Las Pautas de Accesibilidad para el Contenido Web (WCAG) son la recomendación d
 ### Preguntas oficiales reales INAP 2019-2025 (18 preguntas)
 1. **[2025]** De acuerdo con el artículo 3 del Real Decreto 1112/2018, de 7 de septiembre, sobre accesibilidad de los sitios web y aplicaciones para dispositivos móviles del sector público, indique la opción correcta acerca del contenido accesible de sitios web y apps móviles:
    - **Respuesta correcta:** Incluye la información textual y no textual, documentos y formularios descargables, contenidos multimedia pregrabados, interacción bidireccional y la cumplimentación de procesos de identificación, autenticación, firma y pago.
-   - **Clave:** Pregunta oficial #54 (TAI LI 2025 modelo A). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
+   - **Clave:** El RD 1112/2018 considera contenido accesible la información textual y no textual, los documentos y formularios descargables, los contenidos multimedia pregrabados, la interacción bidireccional y la cumplimentación de los procesos de identificación, autenticación, firma y pago.
 2. **[2025]** ¿Qué práctica de seguridad en el desarrollo de software previene de forma directa las vulnerabilidades de inyección como SQLi o XSS?
    - **Respuesta correcta:** Validación y saneamiento de las entradas de usuario al sistema.
-   - **Clave:** Pregunta oficial #53 (TAI LI 2025 extraordinario). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
+   - **Clave:** La validación y el saneamiento de las entradas, junto con las consultas parametrizadas y la codificación de la salida, previenen directamente las inyecciones (SQLi) y el XSS.
 3. **[2025]** Señale la respuesta correcta según la Directiva (UE) 2016/2102 del Parlamento Europeo y del Consejo, de 26 de octubre de 2016, sobre la accesibilidad de los sitios web y aplicaciones para dispositivos móviles de los organismos del sector público:
    - **Respuesta correcta:** El diseño universal debe permitir que todas las personas puedan usar productos o servicios, en la mayor medida posible, sin adaptación o diseño especializado, pero no excluye dispositivos de apoyo para ciertos grupos cuando sean necesarios.
-   - **Clave:** Pregunta oficial #54 (TAI LI 2025 extraordinario). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
+   - **Clave:** La Directiva 2016/2102 entiende el diseño universal como hacer productos usables por todos sin adaptaciones, sin excluir las ayudas técnicas cuando se necesiten. Excluye de su ámbito a los organismos de radiodifusión de servicio público y los contenidos multimedia en directo.
 4. **[2024]** Con respecto a las solicitudes de información accesible y quejas, el Real Decreto 1112/2018, de 7 de septiembre, sobre accesibilidad de los sitios web y aplicaciones para dispositivos móviles del sector público establece que:
    - **Respuesta correcta:** Recibidas las solicitudes de información accesible y quejas, la entidad obligada deberá responder a la persona interesada en el plazo de veinte días hábiles.
-   - **Clave:** Pregunta oficial #50 (TAI LI 2024 modelo A). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
+   - **Clave:** El RD 1112/2018 fija un plazo de veinte días hábiles para responder a las solicitudes de información accesible y a las quejas.
 5. **[2024]** Señale la respuesta correcta referente al término ATAG:
    - **Respuesta correcta:** Son un conjunto de normas que deben cumplir las herramientas de autor para ser accesibles y generar contenidos también accesibles.
-   - **Clave:** Pregunta oficial #52 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «Son un conjunto de normas que deben cumplir las herramientas de autor para ser accesibles y generar contenidos» (repasar Tema III.8 en el Manual).
+   - **Clave:** ATAG (Authoring Tool Accessibility Guidelines) son las pautas del W3C para que las herramientas de autor sean accesibles y generen contenido accesible. WCAG es para el contenido web, UAAG para los agentes de usuario y WAI-ARIA para aplicaciones web dinámicas.
 6. **[2023]** ¿Qué es WCAG?
    - **Respuesta correcta:** Unas pautas de accesibilidad de contenidos web promovidas por el W3C.
-   - **Clave:** Pregunta oficial #20 (TAI LI 2023 (OEP 2020-2022)). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
+   - **Clave:** WCAG (Web Content Accessibility Guidelines) son las pautas de accesibilidad para el contenido web de la WAI del W3C. En España se aplican a través de la norma UNE-EN 301 549.
 7. **[2023]** Para detectar, eliminar y/o mitigar las debilidades de una aplicación se pueden realizar diferentes análisis de seguridad durante el ciclo de vida del desarrollo de software, entre los que NO se encuentra:
    - **Respuesta correcta:** S-SDLC (Secure Software Development Liability Control).
-   - **Clave:** Pregunta oficial #56 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial definitiva verificada «S-SDLC (Secure Software Development Liability Control).».
+   - **Clave:** SAST, DAST y SCA son análisis de seguridad que se hacen durante el ciclo de vida. S-SDLC es el propio ciclo de vida de desarrollo seguro, no un tipo de análisis, y la expansión de la opción b) es inventada.
 8. **[2023]** El principio de la accesibilidad web que exige que los componentes y la navegación de la interfaz de usuario se puedan utilizar por cualquier persona usuaria es:
    - **Respuesta correcta:** La operabilidad.
-   - **Clave:** Pregunta oficial #57 (TAI LI 2023 (OEP 2020-2022)). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
+   - **Clave:** El principio de operabilidad exige que los componentes de la interfaz y la navegación puedan utilizarse (teclado, tiempo suficiente, etc.). Los cuatro principios de WCAG son perceptible, operable, comprensible y robusto.
 9. **[2019]** En relación con el Real Decreto 1112/2018, sobre accesibilidad de los sitios web y aplicaciones para dispositivos móviles del sector público, indique qué respuesta es INCORRECTA:
    - **Respuesta correcta:** La primera revisión de accesibilidad deberá haberse realizado en el caso de las aplicaciones móviles, antes de dos años desde la entrada en vigor de este real decreto.
-   - **Clave:** Pregunta oficial #53 (TAI LI 2019). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
+   - **Clave:** La afirmación incorrecta es la c): según la plantilla oficial, el plazo de dos años para la primera revisión se refiere a los sitios web; para las aplicaciones móviles el plazo era mayor.
 10. **[2019]** Según las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.1, ¿cuál es el objetivo de que un contenido sea Distinguible?
    - **Respuesta correcta:** Facilitar a los usuarios ver y oír el contenido, incluyendo la separación entre el primer plano y el fondo.
-   - **Clave:** Pregunta oficial #54 (TAI LI 2019). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
+   - **Clave:** La pauta 1.4 Distinguible de WCAG 2.1 busca que el usuario pueda ver y oír el contenido, lo que incluye separar el primer plano del fondo (contraste, tamaño del texto, audio). La a) es la pauta Adaptable (1.3), la c) Alternativas textuales (1.1) y la d) Medios tempodependientes (1.2).
 11. **[2018]** Señale cuál NO es una pauta del Principio Perceptible de WCAG 2.1:
    - **Respuesta correcta:** Ataques epilépticos: No diseñar contenido que pueda causar ataques epilépticos.
    - **Clave:** El principio Perceptible tiene las pautas 1.1 Alternativas textuales, 1.2 Medios tempodependientes, 1.3 Adaptable y 1.4 Distinguible. «Convulsiones» (2.3) pertenece al principio Operable.
@@ -1543,16 +1676,16 @@ Las Pautas de Accesibilidad para el Contenido Web (WCAG) son la recomendación d
    - **Clave:** La norma armonizada para la accesibilidad TIC es la UNE-EN 301 549, que recoge los requisitos de WCAG para la web.
 15. **[2024]** Uno de los expertos más reconocidos en usabilidad web, Jakob Nielsen, estableció 10 principios clave que todo diseñador web debe tener en cuenta. ¿Cuál de los siguientes NO es uno de ellos?
    - **Respuesta correcta:** Reconocimiento después que recuerdo.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Reconocimiento después que recuerdo.
+   - **Clave:** El principio de Nielsen es «reconocimiento antes que recuerdo»: mostrar las opciones en lugar de obligar al usuario a recordarlas. La opción c) lo invierte.
 16. **[2022]** Indique cuántos son los principios generales de usabilidad Web definidos por Jakob Nielsen:
    - **Respuesta correcta:** 10
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) 10
+   - **Clave:** Jakob Nielsen definió 10 heurísticas de usabilidad: visibilidad del estado del sistema, adecuación al mundo real, control y libertad, consistencia, prevención de errores, reconocimiento antes que recuerdo, flexibilidad, diseño minimalista, ayuda ante los errores y ayuda y documentación.
 17. **[2019]** Según el WCAG 2.1, ¿qué pauta de las siguientes pertenece al principio Comprensible?
    - **Respuesta correcta:** Predecible
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Predecible
+   - **Clave:** El principio Comprensible agrupa las pautas Legible, Predecible y Asistencia a la entrada de datos. Adaptable y Distinguible son del principio Perceptible y Navegable, del Operable.
 18. **[2019]** Las siglas UI y UX hacen referencia a:
    - **Respuesta correcta:** Interfaz de usuario (User Interface) y experiencia de usuario (User eXperience).
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Interfaz de usuario (User Interface) y experiencia de usuario (User eXperience).
+   - **Clave:** UI (User Interface) es la interfaz visual con la que se interactúa y UX (User Experience), la experiencia global del usuario con el producto.
 
 ## Tema III.9: Repositorios y control de versiones, generación de código y documentación, metodologías de desarrollo, pruebas, integración continua y plataformas colaborativas
 
@@ -1676,52 +1809,52 @@ Sistemas de control de versiones (centralizados y distribuidos), Git (estados, c
 ### Preguntas oficiales reales INAP 2019-2025 (27 preguntas)
 1. **[2025]** ¿Cuál de los siguientes NO es un producto orientado a las pruebas de software?
    - **Respuesta correcta:** OneTrust.
-   - **Clave:** Pregunta oficial #56 (TAI LI 2025 modelo A). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** Avocado, Cucumber y TestLink son herramientas de pruebas. OneTrust es una plataforma de gestión de la privacidad y del cumplimiento normativo.
 2. **[2025]** En el contexto de una plataforma de desarrollo colaborativo, ¿qué describe mejor una "pull request"?
    - **Respuesta correcta:** Una propuesta para fusionar un conjunto de cambios de una rama en otra.
-   - **Clave:** Pregunta oficial #57 (TAI LI 2025 modelo A). Clave: respuesta oficial verificada «Una propuesta para fusionar un conjunto de cambios de una rama en otra.» (repasar Tema III.9 en el Manual).
+   - **Clave:** Una pull request (merge request en GitLab) propone fusionar los cambios de una rama en otra y permite revisarlos antes. La opción a) describe git pull y la c), git tag.
 3. **[2025]** Señala la respuesta correcta acerca de las pruebas de software:
    - **Respuesta correcta:** Las pruebas de regresión comprueban que los cambios sobre un componente de un sistema de información no introducen un comportamiento no deseado o errores adicionales en otros componentes no modificados.
-   - **Clave:** Pregunta oficial #58 (TAI LI 2025 modelo A). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** Las pruebas de regresión comprueban que un cambio no introduce errores en lo que ya funcionaba. Las de caja blanca sí miran la estructura interna, las unitarias prueban componentes aislados y las que examinan interfaces entre componentes son las de integración.
 4. **[2025]** ¿Qué significan las siglas que dan nombre a una matriz RACI?
    - **Respuesta correcta:** Responsible, Accountable, Consulted, Informed.
-   - **Clave:** Pregunta oficial #51 (TAI LI 2025 extraordinario). Clave: respuesta oficial definitiva verificada «Responsible, Accountable, Consulted, Informed.».
+   - **Clave:** RACI: Responsible (quien ejecuta), Accountable (quien rinde cuentas y aprueba), Consulted (a quien se consulta) e Informed (a quien se informa).
 5. **[2025]** En Git, ¿qué significa el estado 'Staged'?
    - **Respuesta correcta:** Que los cambios han sido marcados para ser incluidos en el próximo 'commit'.
-   - **Clave:** Pregunta oficial #55 (TAI LI 2025 extraordinario). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** «Staged» (preparado) significa que el cambio se ha añadido al índice con git add y entrará en el próximo commit. Modificado pero no preparado es «modified».
 6. **[2025]** En Git, ¿qué comando se utiliza para guardar en el repositorio local una instantánea de los cambios previamente preparados?
    - **Respuesta correcta:** git commit
-   - **Clave:** Pregunta oficial #56 (TAI LI 2025 extraordinario). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** git commit guarda en el repositorio local una instantánea de los cambios preparados en el índice. git push los envía al remoto.
 7. **[2025]** De acuerdo con la Guía de Scrum, ¿cuál de los siguientes es uno de los roles que compone el Equipo de Scrum?
    - **Respuesta correcta:** Scrum Master.
-   - **Clave:** Pregunta oficial #57 (TAI LI 2025 extraordinario). Clave: Ágiles/CI-CD: Scrum (PO, SM, Developers; Sprint 1–4 sem.); Kanban limita WIP; CI/CD automatiza build, pruebas y despliegue.
+   - **Clave:** La Guía de Scrum define tres responsabilidades en el Equipo Scrum: Product Owner, Scrum Master y Developers. Los stakeholders son partes interesadas, no miembros del equipo.
 8. **[2024]** ¿Cuál de las siguientes opciones se utilizan para el control de versiones?
    - **Respuesta correcta:** GitLab, GitHub y Apache Subversion.
-   - **Clave:** Pregunta oficial #53 (TAI LI 2024 modelo A). Clave: respuesta oficial verificada «GitLab, GitHub y Apache Subversion.» (repasar Tema III.9 en el Manual).
+   - **Clave:** GitLab y GitHub son plataformas basadas en Git y Apache Subversion es un sistema de control de versiones centralizado. Selenium y Cucumber son herramientas de pruebas.
 9. **[2024]** Según establece Métrica V3, en la construcción de un sistema de información, las pruebas que permiten verificar que los componentes o subsistemas interactúan correctamente a través de sus interfaces, tanto internas como externas, cubren la funcionalidad establecida y se ajustan a los requisitos especificados en las verificaciones correspondientes son:
    - **Respuesta correcta:** Pruebas de integración.
-   - **Clave:** Pregunta oficial #54 (TAI LI 2024 modelo A). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** En Métrica v3, las pruebas de integración verifican que los componentes o subsistemas interactúan correctamente a través de sus interfaces, internas y externas.
 10. **[2023]** Según METRICA v3, ¿qué tipo de pruebas son las que tienen como objetivo verificar el correcto ensamblaje entre los distintos componentes para comprobar que interactúan correctamente a través de sus interfaces, cubren la funcionalidad establecida y se ajustan a los requisitos no funcionales especificados?
    - **Respuesta correcta:** Pruebas de integración.
-   - **Clave:** Pregunta oficial #58 (TAI LI 2023 (OEP 2020-2022)). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** Esa es la definición de las pruebas de integración en Métrica v3. Las pruebas del sistema verifican el sistema completo y las de regresión, que los cambios no introducen errores nuevos.
 11. **[2023]** Según establece METRICA v3, ¿qué participantes están presentes en la tarea de "Elaboración de los Manuales de Usuario"?
    - **Respuesta correcta:** Equipo de Proyecto.
-   - **Clave:** Pregunta oficial #59 (TAI LI 2023 (OEP 2020-2022)). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** Según la plantilla oficial, en la tarea de elaboración de los manuales de usuario de Métrica v3 participa el Equipo de Proyecto.
 12. **[2023]** ¿Cuál de las siguientes herramientas NO es un software para el control de versiones?
    - **Respuesta correcta:** JMeter
-   - **Clave:** Pregunta oficial #60 (TAI LI 2023 (OEP 2020-2022)). Clave: respuesta oficial verificada «JMeter» (repasar Tema III.9 en el Manual).
+   - **Clave:** JMeter es una herramienta de pruebas de carga y rendimiento. Subversion, Mercurial y Git son sistemas de control de versiones.
 13. **[2019]** Indique la definición correcta en referencia a los diagramas de flujo de datos de Métrica v3:
    - **Respuesta correcta:** Proceso de control: representa procesos que coordinan y sincronizan las actividades de otros procesos del diagrama de flujo de datos.
-   - **Clave:** Pregunta oficial #35 (TAI LI 2019). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** En los DFD de Métrica v3, un proceso de control coordina y sincroniza las actividades de otros procesos. El almacén representa datos en reposo y un flujo de datos no puede ir directamente de un almacén a otro.
 14. **[2019]** Según Métrica v3, ¿qué tipo de pruebas consiste en determinar que los tiempos de respuesta están dentro de los intervalos establecidos en las especificaciones del sistema?
    - **Respuesta correcta:** Pruebas de rendimiento.
-   - **Clave:** Pregunta oficial #55 (TAI LI 2019). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** En Métrica v3, las pruebas de rendimiento comprueban que los tiempos de respuesta están dentro de lo que fijan las especificaciones.
 15. **[2019]** En el software para control de versiones GIT, hacer un 'commit' es:
    - **Respuesta correcta:** La acción de almacenar una nueva instantánea (snapshot) del estado del proyecto en el historial de GIT.
-   - **Clave:** Pregunta oficial #56 (TAI LI 2019). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** Un commit guarda en el historial del repositorio local una instantánea del estado del proyecto, con un mensaje, un autor y un identificador (hash).
 16. **[2019]** Señale cuál de las siguientes herramientas de software libre se utiliza para realizar pruebas de carga y de estrés, permitiendo simular escenarios de concurrencia de usuarios:
    - **Respuesta correcta:** JMeter
-   - **Clave:** Pregunta oficial #57 (TAI LI 2019). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** Apache JMeter es una herramienta libre de pruebas de carga y estrés que simula muchos usuarios concurrentes. Mockito sirve para crear mocks en pruebas unitarias y Cactus era para pruebas de componentes de servidor Java.
 17. **[2018]** Las pruebas cuya finalidad es verificar que los distintos componentes del sistema interactúan correctamente a través de sus interfaces se denominan:
    - **Respuesta correcta:** Pruebas de integración.
    - **Clave:** Las pruebas de integración verifican que los componentes interactúan correctamente a través de sus interfaces.
@@ -1736,22 +1869,22 @@ Sistemas de control de versiones (centralizados y distribuidos), Git (estados, c
    - **Clave:** Las pruebas de regresión se pueden automatizar y conviene hacerlo.
 21. **[2025]** ¿Cuál de los siguientes NO es un producto orientado a las pruebas de software?
    - **Respuesta correcta:** OneTrust.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) OneTrust.
+   - **Clave:** Avocado, Cucumber y TestLink son herramientas de pruebas. OneTrust es una plataforma de gestión de la privacidad y del cumplimiento normativo.
 22. **[2025]** ¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?
    - **Respuesta correcta:** Ser un lenguaje XML para describir servicios web, permitiendo describir el servicio a partir de un modelo abstracto de lo que ofrece.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Ser un lenguaje XML para describir servicios web, permitiendo describir el servicio a partir de un modelo abstracto de lo que ofrece.
+   - **Clave:** WSDL 2.0 es un lenguaje XML para describir servicios web a partir de un modelo abstracto (interfaces y operaciones) y su vinculación concreta. La opción b) describe SOAP, la c) HTTP/REST y la d) WebSocket.
 23. **[2025]** En el ámbito de los sistemas de control de versiones como Git, ¿qué se entiende por un repositorio?
    - **Respuesta correcta:** Un espacio que contiene el conjunto de archivos de un proyecto y el historial completo de cambios de cada uno de ellos, permitiendo almacenar, versionar y gestionar su evolución a lo largo del tiempo.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Un espacio que contiene el conjunto de archivos de un proyecto y el historial completo de cambios de cada uno de ellos, permitiendo almacenar, versionar y gestionar su evolución a lo largo del tiempo.
+   - **Clave:** Un repositorio contiene los ficheros del proyecto y el historial completo de sus cambios (commits, ramas y etiquetas). En Git cada clon local es un repositorio completo.
 24. **[2025]** Según el HTML Living Standard de WHATWG, ¿en qué posición debe aparecer la declaración DOCTYPE dentro de la estructura de un documento HTML?
    - **Respuesta correcta:** En la primera línea, antes del elemento raíz <html>.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) En la primera línea, antes del elemento raíz <html>.
+   - **Clave:** La declaración <!DOCTYPE html> va al principio del documento, antes del elemento raíz <html>.
 25. **[2024]** En el contexto de las metodologías de desarrollo de software, ¿cuál de los siguientes es un principio del Manifiesto Ágil?
    - **Respuesta correcta:** Son bienvenidos los requisitos cambiantes, incluso si llegan tarde al desarrollo.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Son bienvenidos los requisitos cambiantes, incluso si llegan tarde al desarrollo.
+   - **Clave:** El segundo principio del Manifiesto Ágil dice que se aceptan los requisitos cambiantes, incluso en etapas tardías del desarrollo. La medida principal de progreso es el software que funciona y los mejores diseños surgen de equipos autoorganizados.
 26. **[2024]** Indique la opción correcta sobre un "repositorio bare" en el sistema de control de versiones Git:
    - **Respuesta correcta:** Un repositorio bare se suele usar para crear un repositorio central de Git remoto.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Un repositorio bare se suele usar para crear un repositorio central de Git remoto.
+   - **Clave:** Un repositorio bare (git init --bare) no tiene directorio de trabajo, solo el contenido de .git, y se usa como repositorio central o remoto al que se hace push. La a) describe los hooks.
 27. **[2019]** ¿Cuál de los siguientes NO es un principio del Manifiesto Ágil?
    - **Respuesta correcta:** El arte de maximizar la cantidad de trabajo realizado es esencial.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) El arte de maximizar la cantidad de trabajo realizado es esencial.
+   - **Clave:** El principio dice «la simplicidad, o el arte de maximizar la cantidad de trabajo no realizado, es esencial». La opción b) cambia «no realizado» por «realizado».

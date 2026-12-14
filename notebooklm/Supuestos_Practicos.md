@@ -453,16 +453,16 @@ Para responder a estas, suponga que tiene todos los permisos necesarios en las d
 
 1. Se desea garantizar en la base de datos que el campo DNI de la tabla ALUMNO no contenga valores duplicados, conforme al modelo de datos definido y asegurando el máximo rendimiento en consultas de búsqueda por dicho campo. ¿Cuál es la sentencia correcta en Oracle?
    - **Respuesta correcta:** ALTER TABLE ALUMNO ADD CONSTRAINT dni_unique UNIQUE (dni);
-   - **Clave:** Pregunta oficial #1 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial verificada «ALTER TABLE ALUMNO ADD CONSTRAINT dni_unique UNIQUE (dni);» (repasar Tema III.3 en el Manual).
+   - **Clave:** Una restricción UNIQUE impide duplicados y Oracle crea automáticamente un índice único que acelera las búsquedas por ese campo. Un CREATE INDEX normal no impide duplicados y el DNI no debe ser la clave primaria, que ya es id_alumno.
 2. El equipo técnico desea consultar en la base de datos solamente los datos de todos los alumnos que tienen matrículas asociadas. ¿Cuál de las siguientes consultas SQL en Oracle es correcta conforme al modelo de datos?
    - **Respuesta correcta:** SELECT * FROM ALUMNO INNER JOIN MATRICULA ON ALUMNO.id_alumno = MATRICULA.id_alumno;
-   - **Clave:** Pregunta oficial #2 (TAI LI 2025 modelo A · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** El INNER JOIN por id_alumno devuelve solo los alumnos que tienen alguna matrícula. a) es un producto cartesiano y c) y d) no son SQL válido.
 3. Se quiere obtener de la base de datos el número total de matrículas por programa formativo. ¿Cuál de las siguientes consultas SQL en Oracle cumple correctamente este requisito?
    - **Respuesta correcta:** SELECT id_programa, COUNT(*) FROM MATRICULA GROUP BY id_programa;
-   - **Clave:** Pregunta oficial #3 (TAI LI 2025 modelo A · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** Para contar por programa hay que agrupar: SELECT id_programa, COUNT(*) … GROUP BY id_programa. SUM(*) no existe y, sin GROUP BY, no se puede mezclar una columna con un agregado.
 4. Se le solicita crear un controlador REST que permita obtener todos los alumnos registrados mediante HTTP GET en Spring Boot. ¿Cuál es la implementación correcta?
    - **Respuesta correcta:** @RestController public class AlumnoController { @GetMapping("/alumnos") public List<Alumno> obtenerAlumnos() { return repository.findAll(); } }
-   - **Clave:** Pregunta oficial #4 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** En Spring, @RestController combina @Controller y @ResponseBody, y @GetMapping("/alumnos") asocia el método a GET /alumnos; el repositorio de Spring Data ofrece findAll().
 5. El sistema incluye un método que lanza una excepción cuando se recibe un valor inválido desde el backend:
 public class AlumnoService {
 public int obtenerMatriculas(int matriculas) {
@@ -474,7 +474,7 @@ return matriculas;
 }
 Se le pide verificar mediante JUnit 6 que la excepción se lanza correctamente. ¿Cuál es la prueba correcta?
    - **Respuesta correcta:** @Test void testException() { AlumnoService service = new AlumnoService(); assertThrows(IllegalArgumentException.class, () -> service.obtenerMatriculas(-1)); }
-   - **Clave:** Pregunta oficial #5 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «@Test void testException() { AlumnoService service = new AlumnoService(); assertThrows(IllegalArgumentExceptio».
+   - **Clave:** assertThrows(Excepción.class, () -> llamada) es la forma de JUnit 5 y posteriores de comprobar que se lanza una excepción. assertEquals compara valores y no captura la excepción.
 6. El equipo técnico implementa la siguiente clase Java para comparar el identificador de un alumno con un valor específico recibido desde un servicio REST:
 public class Alumno {
 private int idAlumno;
@@ -487,61 +487,61 @@ return false;
 }
 ¿Qué ocurrirá al ejecutar el comando javac Alumno.java ?
    - **Respuesta correcta:** Se producirá error de compilación porque el tipo int no tiene método equals().
-   - **Clave:** Pregunta oficial #6 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** int es un tipo primitivo y no tiene métodos; idAlumno.equals(id) no compila. Con primitivos se compara con ==; equals() es para objetos (por ejemplo, Integer).
 7. Se necesita ejecutar la aplicación Spring Boot. ¿Cuál es el comando de Maven correcto?
    - **Respuesta correcta:** mvn spring-boot:run
-   - **Clave:** Pregunta oficial #7 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «mvn spring-boot:run».
+   - **Clave:** El plugin de Spring Boot para Maven ejecuta la aplicación con mvn spring-boot:run.
 8. En una primera fase de pruebas se detecta un comportamiento erróneo en la aplicación de .NET y se toma la decisión de incluir trazas en ella. ¿Cuál de las siguientes opciones sería la forma correcta de hacerlo?
    - **Respuesta correcta:** logger.LogInformation("Ejecución del método finalizada correctamente.");
-   - **Clave:** Pregunta oficial #8 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** ILogger de .NET ofrece LogTrace, LogDebug, LogInformation, LogWarning, LogError y LogCritical. LogWarn y Error no existen, y Log exige indicar el nivel.
 9. El equipo técnico ha decidido modificar la aplicación desarrollada en C# y .NET con métodos que empleen programación asíncrona. ¿Cuál sería la forma correcta de definir un método "DevolverDato"?
    - **Respuesta correcta:** async Task DevolverDato()
-   - **Clave:** Pregunta oficial #9 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «async Task DevolverDato()».
+   - **Clave:** En C#, un método asíncrono se declara con async y devuelve Task (o Task<T> si devuelve un valor); await se usa dentro del método, no en su declaración.
 10. El equipo técnico necesita definir una estructura HTML5 válida que incluya un contenedor para mostrar el listado de alumnos, cumpliendo el estándar HTML5 W3C y asegurando compatibilidad con navegadores modernos utilizados en el Ministerio. ¿Cuál de las siguientes estructuras es correcta?
    - **Respuesta correcta:** <!DOCTYPE html><html><head><title>EducaData</title></head><body><div id="alumnos"></div></body></html>
-   - **Clave:** Pregunta oficial #10 (TAI LI 2025 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** Un documento HTML5 válido empieza con <!DOCTYPE html> y necesita <title> dentro de <head>. <container> y <!HTML5> no existen.
 11. Se debe garantizar que los documentos XML generados estén bien formados conforme a la especificación XML 1.0 para permitir su procesamiento correcto por sistemas externos. ¿Cuál de los siguientes fragmentos XML está bien formado?
    - **Respuesta correcta:** <?xml version="1.0" encoding="UTF-8"?><alumno><id_alumno>10</id_alumno><nombre>Juan Pérez</nombre></alumno>
-   - **Clave:** Pregunta oficial #11 (TAI LI 2025 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** Bien formado significa que cada etiqueta abierta se cierra con el mismo nombre y en el orden correcto, con un único elemento raíz. Solo b) lo cumple.
 12. También se le pide incluir un atributo id_alumno en el elemento <alumno>, garantizando que el documento XML sea válido. ¿Cuál de los siguientes fragmentos XML lo implementaría correctamente?
    - **Respuesta correcta:** <?xml version="1.0" encoding="UTF-8"?><alumno id_alumno="10"><nombre>Juan Pérez</nombre></alumno>
-   - **Clave:** Pregunta oficial #12 (TAI LI 2025 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** En XML los valores de los atributos van siempre entre comillas y con =, dentro de la etiqueta de apertura: <alumno id_alumno="10">.
 13. Le piden ejecutar una llamada REST al backend Spring Boot utilizando JavaScript para obtener el listado de alumnos desde el endpoint "http://localhost:8080/alumnos". ¿Cuál es el código correcto?
    - **Respuesta correcta:** fetch("http://localhost:8080/alumnos").then(response => response.json()).then(data => console.log(data));
-   - **Clave:** Pregunta oficial #13 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** fetch(url) devuelve una promesa; response.json() convierte el cuerpo y el último then recibe los datos. get(), http.get() y request.fetch() no son funciones nativas del navegador.
 14. Se necesita cargar la librería TensorFlow en Python para poder definir un modelo de red neuronal conforme al diseño del sistema. ¿Cuál es la instrucción correcta?
    - **Respuesta correcta:** import tensorflow as tf
-   - **Clave:** Pregunta oficial #14 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «import tensorflow as tf».
+   - **Clave:** En Python se importa con import; la convención para TensorFlow es import tensorflow as tf. include y using son de C/C++ y C#.
 15. Se requiere mejorar la experiencia del usuario permitiendo interacción dinámica en EDUCA-DATA 2030. ¿Qué lenguaje permite implementar esta funcionalidad, de forma que los navegadores Google Chrome, Microsoft Edge y Mozilla Firefox la ejecuten de forma nativa?
    - **Respuesta correcta:** JavaScript ECMAScript 2022
-   - **Clave:** Pregunta oficial #15 (TAI LI 2025 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** JavaScript (ECMAScript) es el lenguaje que los navegadores ejecutan de forma nativa en el cliente.
 16. El sistema implementa un Web Service REST que permite registrar un nuevo alumno en la base de datos. Lo utiliza una aplicación administrativa que envía una solicitud al backend para crear el nuevo registro. Tras crear correctamente el recurso en la base de datos, el Web Service debe devolver el código HTTP adecuado conforme a los estándares REST. ¿Cuál es el código de estado HTTP que existe específicamente para responder a este caso?
    - **Respuesta correcta:** 201 Created
-   - **Clave:** Pregunta oficial #16 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** 201 Created indica que se ha creado un recurso nuevo, normalmente con la cabecera Location. 200 es éxito genérico, 202 que la petición se ha aceptado para procesarla después y 204 éxito sin contenido.
 17. Se debe implementar correctamente la estructura del contenido principal del aplicativo, garantizando accesibilidad a usuarios que utilizan tecnologías de asistencia como lectores de pantalla. ¿Qué actuación se recomienda en las pautas de accesibilidad WCAG 2.1?
    - **Respuesta correcta:** Utilizar etiquetas semánticas HTML5 como <main>, <section> y <header> para estructurar el contenido.
-   - **Clave:** Pregunta oficial #17 (TAI LI 2025 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** WCAG (criterio 1.3.1, información y relaciones) recomienda transmitir la estructura con marcado semántico (<header>, <main>, <nav>, <section>…), que los lectores de pantalla interpretan. Las tablas son para datos tabulares.
 18. Se quiere desarrollar un menú desplegable personalizado para el frontend de la aplicación. ¿Qué atributo es imprescindible para que un lector de pantalla informe al usuario de que el menú está desplegado?
    - **Respuesta correcta:** aria-expanded="true"
-   - **Clave:** Pregunta oficial #18 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «aria-expanded="true"».
+   - **Clave:** aria-expanded indica a las tecnologías de apoyo si un elemento desplegable está abierto (true) o cerrado (false).
 19. Se ha incorporado un nuevo miembro al equipo y en la preparación de su entorno de desarrollo local, después de clonar el repositorio, ha ejecutado el comando git fetch. ¿Qué hace este comando?
    - **Respuesta correcta:** Descarga objetos y referencias del remoto y actualiza las ramas de seguimiento remoto, registrando lo obtenido en .git/FETCH_HEAD, sin integrar cambios en la rama actual.
-   - **Clave:** Pregunta oficial #19 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** git fetch descarga objetos y referencias del remoto y actualiza las ramas de seguimiento (origin/*) sin tocar la rama actual. git pull hace fetch más merge (o rebase).
 20. ¿Cuál de estas opciones recomienda OWASP para prevenir ataques XSS en la aplicación?
    - **Respuesta correcta:** Validar y escapar correctamente los datos antes de mostrarlos en el navegador.
-   - **Clave:** Pregunta oficial #20 (TAI LI 2025 modelo A · Supuesto I). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
+   - **Clave:** OWASP recomienda validar las entradas y codificar o escapar la salida según el contexto (HTML, atributo, JavaScript, URL), además de usar una política CSP. HTTP sin cifrar no ayuda.
 21. Se ha optado por utilizar GitHub como repositorio de código, con vistas a usar workflows de GitHub Actions. ¿Dónde deben almacenarse los ficheros de workflows y qué extensión deben tener?
    - **Respuesta correcta:** En .github/workflows y con extensión .yml o .yaml
-   - **Clave:** Pregunta de reserva #1 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial verificada «En .github/workflows y con extensión .yml o .yaml» (repasar Tema III.7 en el Manual).
+   - **Clave:** Los workflows de GitHub Actions se guardan en .github/workflows/ como ficheros YAML (.yml o .yaml).
 22. Se va a impartir un taller de formación de Git a los miembros que desconocen su estructura y funcionamiento. ¿Cuál de las siguientes opciones enumera correctamente los 4 tipos de datos que componen el modelo de datos de Git?
    - **Respuesta correcta:** Objects, References, Index y Reflogs.
-   - **Clave:** Pregunta de reserva #3 (TAI LI 2025 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** Según la plantilla oficial, los cuatro tipos de datos del modelo de Git son los objetos (blobs, árboles, commits y etiquetas anotadas), las referencias (ramas y etiquetas), el índice (staging area) y los reflogs.
 23. Tras un debate sobre cómo resolver un problema en la aplicación, se ha optado por utilizar un algoritmo greedy (voraz). Este algoritmo:
    - **Respuesta correcta:** Siempre toma la decisión que parece más buena en el momento.
-   - **Clave:** Pregunta de reserva #4 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «Siempre toma la decisión que parece más buena en el momento.».
+   - **Clave:** Un algoritmo voraz elige en cada paso la opción localmente mejor sin reconsiderarla, por lo que no siempre llega al óptimo global. Dividir en subproblemas y combinar sus soluciones es «divide y vencerás».
 24. El equipo técnico necesita crear un usuario en Oracle llamado EDUCA_USER con contraseña segura, conforme a los requisitos del sistema, para que la aplicación pueda conectarse a la base de datos. ¿Cuál es la sentencia correcta en Oracle?
    - **Respuesta correcta:** CREATE USER EDUCA_USER IDENTIFIED BY password123;
-   - **Clave:** Pregunta de reserva #5 (TAI LI 2025 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «CREATE USER EDUCA_USER IDENTIFIED BY password123;».
+   - **Clave:** En Oracle los usuarios se crean con CREATE USER nombre IDENTIFIED BY contraseña; después se les da permisos con GRANT (por ejemplo, CREATE SESSION).
 
 ## [IV] TAI LI 2025 modelo A · Supuesto II (Sistemas)
 
@@ -571,83 +571,83 @@ Salvo indicación expresa, usted dispone de los permisos necesarios para realiza
 
 1. Se le asigna la gestión de la red interna 10.30.16.0/20. Si la VLAN 10 usa la primera subred del rango de direccionamiento de esa red, con 25 bits de máscara de red, ¿cuáles son su dirección de red y broadcast, respectivamente?
    - **Respuesta correcta:** 10.30.16.0 y 10.30.16.127
-   - **Clave:** Pregunta oficial #1 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+   - **Clave:** Una /25 tiene 128 direcciones: la primera subred empieza en 10.30.16.0 (red) y termina en 10.30.16.127 (difusión). 10.30.16.1 sería el primer equipo, no la dirección de red.
 2. También se le solicita el número máximo de hosts disponibles de la red interna 10.30.16.0/20, indique la respuesta correcta:
    - **Respuesta correcta:** 4094
-   - **Clave:** Pregunta oficial #2 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «4094».
+   - **Clave:** Con /20 quedan 12 bits de host: 2¹² − 2 = 4094 equipos.
 3. Se le pide segmentar la subred 10.30.24.0/21 en 4 subredes de igual tamaño. ¿Cuál será la dirección de red y la máscara de la tercera subred?
    - **Respuesta correcta:** 10.30.28.0/23
-   - **Clave:** Pregunta oficial #3 (TAI LI 2025 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+   - **Clave:** 10.30.24.0/21 son 2048 direcciones; en 4 subredes iguales se toman 2 bits más (/23, 512 direcciones): 10.30.24.0, 10.30.26.0, 10.30.28.0 y 10.30.30.0. La tercera es 10.30.28.0/23.
 4. En un momento determinado, la web del Ministerio deja de estar accesible. A continuación, deberá comprobar posibles problemas de servicio, rutas, puertos y/o filtrado entre máquinas.
 
 En la SVI (Switched Virtual Interface) de la VLAN 10 del router de distribución, ¿qué comando de Cisco IOS 15.x habilita el DHCP relay hacia el servidor 10.30.20.5?
    - **Respuesta correcta:** ip helper-address 10.30.20.5
-   - **Clave:** Pregunta oficial #4 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+   - **Clave:** En Cisco IOS, ip helper-address en la interfaz (aquí la SVI de la VLAN 10) reenvía las difusiones DHCP de los clientes como unidifusión al servidor DHCP indicado.
 5. También le preguntan qué comando usaría para ver la tabla de enrutamiento en el servidor web01 (RHEL):
    - **Respuesta correcta:** ip route show
-   - **Clave:** Pregunta oficial #5 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «ip route show».
+   - **Clave:** En RHEL, ip route show (o ip r) muestra la tabla de rutas. route print y tracert son comandos de Windows.
 6. Para habilitar el servicio nginx automáticamente en el arranque del servidor web01, ¿qué orden de systemd resulta adecuada?
    - **Respuesta correcta:** systemctl enable nginx
-   - **Clave:** Pregunta oficial #6 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.
+   - **Clave:** systemctl enable crea los enlaces para que el servicio arranque en cada inicio; systemctl enable --now además lo arranca en ese momento.
 7. En el servidor web01, un contenedor con ID "3f7" está consumiendo demasiados recursos y debe interrumpirse inmediatamente. ¿Cuál es el comando que debe ejecutar?
    - **Respuesta correcta:** docker kill 3f7
-   - **Clave:** Pregunta oficial #7 (TAI LI 2025 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+   - **Clave:** docker kill envía SIGKILL y detiene el contenedor de inmediato; docker stop envía antes SIGTERM y espera un tiempo de gracia.
 8. Adicionalmente, habiendo comprobado que ya no es necesario, le solicitan eliminarlo también. ¿Cuál es el comando a ejecutar?
    - **Respuesta correcta:** docker rm 3f7
-   - **Clave:** Pregunta oficial #8 (TAI LI 2025 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+   - **Clave:** docker rm elimina un contenedor detenido (con -f, aunque esté en marcha). Para borrar imágenes se usa docker rmi.
 9. Se necesita descargar una imagen desde Docker Hub, ¿qué comando utilizaría para descargar la imagen "ImagenA" al equipo local?
    - **Respuesta correcta:** docker pull ImagenA
-   - **Clave:** Pregunta oficial #9 (TAI LI 2025 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+   - **Clave:** docker pull descarga una imagen del registro (Docker Hub por defecto). docker images lista las imágenes locales.
 10. Se quiere comprobar si el servicio HTTPS está permitido en la zona pública del cortafuegos del servidor web01. ¿Qué comando ofrece la verificación correcta?
    - **Respuesta correcta:** firewall-cmd --zone=public --list-services
-   - **Clave:** Pregunta oficial #10 (TAI LI 2025 modelo A · Supuesto II). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
+   - **Clave:** firewall-cmd --zone=public --list-services muestra los servicios permitidos en la zona, entre ellos https si está habilitado. --list-ports solo muestra los puertos añadidos de forma explícita.
 11. Desde web01 se le pide verificar qué ruta efectiva (interfaz/next hop) usa el kernel para llegar a db01 (10.30.20.30). ¿Qué orden sería la adecuada?
    - **Respuesta correcta:** ip route get 10.30.20.30
-   - **Clave:** Pregunta oficial #11 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «ip route get 10.30.20.30».
+   - **Clave:** ip route get <destino> muestra la ruta que usaría el kernel para ese destino: interfaz de salida, siguiente salto y dirección de origen.
 12. Le piden probar conectividad de capa 4 (TCP connect) desde web01 a db01 (10.30.20.30:3306) sin cliente MySQL. ¿Qué sonda simple es adecuada?
    - **Respuesta correcta:** nc -vz 10.30.20.30 3306
-   - **Clave:** Pregunta oficial #12 (TAI LI 2025 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+   - **Clave:** nc -vz host puerto (netcat) intenta la conexión TCP y dice si el puerto está abierto, sin enviar datos. ping usa ICMP y no admite puertos.
 13. Le solicitan listar rápidamente los puertos en escucha del sistema. En RHEL, ¿cuál indicaría que es un comando válido?
    - **Respuesta correcta:** ss -ltn
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) ss -ltn
+   - **Clave:** ss -ltn lista los sockets TCP (-t) en escucha (-l) con los puertos en formato numérico (-n). Es el sustituto moderno de netstat.
 14. En los servidores RHEL 8.8 se usa RAID por hardware y LVM para la gestión de volúmenes de datos. Para la gestión de copias de seguridad se usa el producto Veeam Backup y se sigue la política de copias 3-2-1, usando estrategias basadas en snapshots y backups. Los servidores RHEL deberán seguir las recomendaciones de seguridad del CCN-CERT.
 
 ¿Qué opción refleja correctamente la estrategia 3-2-1?
    - **Respuesta correcta:** 3 copias de los datos, en 2 soportes distintos, con 1 copia fuera de la sede.
-   - **Clave:** Pregunta oficial #14 (TAI LI 2025 modelo A · Supuesto II). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
+   - **Clave:** Regla 3-2-1: tres copias de los datos, en dos soportes o tecnologías distintas y una de ellas fuera de la sede.
 15. Se necesita generar una copia de seguridad en formato de compresión .tar.gz, del directorio "/srv/app/config/", en un fichero llamado "config_backup.tar.gz". El comando correcto es:
    - **Respuesta correcta:** tar -czf config_backup.tar.gz /srv/app/config/
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) tar -czf config_backup.tar.gz /srv/app/config/
+   - **Clave:** tar -czf crea (-c) un fichero comprimido con gzip (-z) con el nombre indicado (-f). -x sirve para extraer.
 16. Para el cumplimiento de normativas de seguridad, en RHEL se quiere realizar una auditoría detallada que permita monitorizar accesos y modificaciones a archivos o directorios, basándose en reglas de auditoria preconfiguradas. ¿Qué componente del sistema diría que está diseñado para ello?
    - **Respuesta correcta:** auditd
-   - **Clave:** Pregunta oficial #16 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «auditd».
+   - **Clave:** auditd es el demonio del sistema de auditoría de Linux: registra según reglas (auditctl, /etc/audit/rules.d) los accesos y cambios a ficheros y las llamadas al sistema; se consultan con ausearch y aureport.
 17. Se desea reforzar la seguridad en el correo. Para IMAP seguro (IMAPS), ¿qué puerto estándar, indicado por IANA, debe exponerse?
    - **Respuesta correcta:** 993
-   - **Clave:** Pregunta oficial #17 (TAI LI 2025 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+   - **Clave:** IMAPS (IMAP sobre TLS implícito) usa el puerto 993; IMAP es el 143, POP3 el 110 y POP3S el 995.
 18. En el servidor de Windows Server 2019, se quiere agregar un usuario a un grupo global desde el Controlador de Dominio (DC), ¿qué herramienta gráfica nativa usaría?
    - **Respuesta correcta:** Active Directory Users and Computers (dsa.msc).
-   - **Clave:** Pregunta oficial #18 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.
+   - **Clave:** En un controlador de dominio los usuarios y grupos del dominio se gestionan con «Usuarios y equipos de Active Directory» (dsa.msc). En un DC no hay usuarios y grupos locales (lusrmgr.msc).
 19. Se necesita instalar un nuevo controlador de dominio en un servidor Windows Server 2019, ¿qué comando cmdlet de PowerShell permite instalar el rol de Servicios de Dominio de Active Directory (AD)?
    - **Respuesta correcta:** Install-WindowsFeature -name AD-Domain-Services -IncludeManagementTools
-   - **Clave:** Pregunta oficial #19 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.
+   - **Clave:** Install-WindowsFeature AD-Domain-Services -IncludeManagementTools instala el rol de AD DS; después se promueve el servidor con Install-ADDSForest o Install-ADDSDomainController.
 20. En Windows 11, le piden copiar todo el contenido de un directorio de origen, "C:\DirectorioA", en un directorio de destino existente, "C:\DirectorioB", de forma recursiva. ¿Qué comando cmdlet de PowerShell le permite hacer lo solicitado?
    - **Respuesta correcta:** Copy-Item -Path "C:\DirectorioA\*" -Destination "C:\DirectorioB" -Recurse
-   - **Clave:** Pregunta oficial #20 (TAI LI 2025 modelo A · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.
+   - **Clave:** Copy-Item -Path … -Destination … -Recurse copia el contenido de forma recursiva. El parámetro es -Recurse (no -Recursive) y Copy-Path no existe.
 21. En el servidor db01 (RHEL 8.8), se desea añadir de forma persistente una regla que permita el acceso al puerto 3306/TCP solo desde la DMZ 172.19.50.0/27. La zona efectiva del servidor es public. La activación en tiempo de ejecución se realizará posteriormente según el procedimiento estándar. ¿Qué comando añade la regla persistente correcta en la zona public?
    - **Respuesta correcta:** firewall-cmd --permanent --zone=public --add-rich-rule='rule family="ipv4" source address="172.19.50.0/27" port protocol="tcp" port="3306" accept'
-   - **Clave:** Pregunta de reserva #1 (TAI LI 2025 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+   - **Clave:** Las rich rules de firewalld usan la sintaxis rule family="ipv4" source address="…" port port="3306" protocol="tcp" accept; --permanent la guarda en la configuración persistente (se activa con firewall-cmd --reload).
 22. ¿Qué ajuste de sysctl del kernel resulta adecuado para mitigar ataques de suplantación de IP (IP spoofing) mediante filtrado de ruta inversa en RHEL 8.8?
    - **Respuesta correcta:** Configurar net.ipv4.conf.all.rp_filter=1
-   - **Clave:** Pregunta de reserva #2 (TAI LI 2025 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+   - **Clave:** rp_filter=1 activa el filtrado de ruta inversa estricto: descarta los paquetes cuya dirección de origen no sería alcanzable por la interfaz de entrada, lo que mitiga el IP spoofing.
 23. En un equipo Windows 11 de la red de usuarios, necesita añadir una regla de firewall de Windows Defender llamada "Puerto8443" para permitir conexiones entrantes TCP al puerto 8443. ¿Cuál es el comando correcto que ejecutaría desde la línea de comandos con privilegios de administrador?
    - **Respuesta correcta:** netsh advfirewall firewall add rule name="Puerto8443" dir=in action=allow protocol=TCP localport=8443
-   - **Clave:** Pregunta de reserva #3 (TAI LI 2025 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+   - **Clave:** La sintaxis es netsh advfirewall firewall add rule name=… dir=in action=allow protocol=TCP localport=8443. netsh firewall es la sintaxis antigua y «create» o action=permit no existen.
 24. Tras la instalación del nuevo controlador de dominio en Windows Server 2019, se observa que presenta errores de replicación. ¿Qué comando le permitiría obtener un resumen del estado de replicación entre controladores de dominio?
    - **Respuesta correcta:** repadmin /replsummary
-   - **Clave:** Pregunta de reserva #4 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «repadmin /replsummary».
+   - **Clave:** repadmin /replsummary resume el estado de la replicación entre controladores de dominio. dcdiag diagnostica el DC en general y netdom query fsmo muestra los roles FSMO.
 25. En db01 (RHEL 8.8) existe un grupo de volúmenes LVM2 llamado vg_datos con 200 GiB libres. El volumen lógico lv_contenido (actualmente 500 GiB) contiene un sistema de ficheros XFS montado en /contenido. No hay snapshots activos. Se requiere ampliar la capacidad disponible en /contenido hasta 600 GiB, sin cambiar el punto de montaje ni la estructura del volumen y sin añadir discos nuevos. ¿Cuál es la secuencia de acciones correcta a nivel lógico para realizar la ampliación?
    - **Respuesta correcta:** Extender el volumen lógico a 600 GiB y, a continuación, ampliar en línea el sistema de ficheros XFS sobre /contenido.
-   - **Clave:** Pregunta de reserva #5 (TAI LI 2025 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «Extender el volumen lógico a 600 GiB y, a continuación, ampliar en línea el sistema de ficheros XFS sobre /con».
+   - **Clave:** Con espacio libre en el grupo de volúmenes basta con extender el volumen lógico (lvextend) y ampliar el XFS en caliente (xfs_growfs, o lvextend -r para hacerlo todo de una vez). XFS se puede ampliar montado, pero no reducir.
 
 ## [III] TAI LI 2025 extraordinario · Supuesto I (Desarrollo)
 
@@ -666,16 +666,16 @@ Para responder a estas, suponga que tiene todos los permisos necesarios en las d
 
 1. Se necesita establecer un enlace bidireccional entre un campo de entrada y una propiedad del componente de Angular. Señale la opción correcta para ello:
    - **Respuesta correcta:** <input type="text" [(ngModel)]="email" />
-   - **Clave:** Pregunta oficial #1 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «<input type="text" [(ngModel)]="email" />».
+   - **Clave:** La sintaxis «banana in a box» [(ngModel)] combina el enlace de propiedad [] y el de evento () para el enlace bidireccional (requiere FormsModule). [ngModel] solo enlaza en un sentido.
 2. Se quiere mostrar la fecha y hora en una parte de la aplicación. Esta información está en una propiedad del componente de Angular llamada fechaHora y un ejemplo del formato deseado es: 12/04/2026 19:32. ¿Cuál sería la opción correcta?
    - **Respuesta correcta:** <p>Fecha y hora: {{ fechaHora | date: 'dd/MM/yyyy HH:mm' }}</p>
-   - **Clave:** Pregunta oficial #2 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «<p>Fecha y hora: {{ fechaHora | date: 'dd/MM/yyyy HH:mm' }}</p>».
+   - **Clave:** La interpolación de Angular usa {{ }} y el pipe date recibe el formato entre comillas: 'dd/MM/yyyy HH:mm'. HH es la hora en formato de 24 horas, mm los minutos y MM el mes.
 3. Dada la siguiente clase CSS: div { text-align: center; font-weight: bold; border-radius: 20px; box-shadow: 4px 4px 4px black; background-color:
 limegreen; }
 ¿Qué pasará visualmente con el siguiente elemento HTML?:
 <div>Bienvenido</div>
    - **Respuesta correcta:** El texto se mostrará centrado y en negrita sobre una caja rectangular de color verde lima, con borde redondo y con sombra negra aplicada a la caja.
-   - **Clave:** Pregunta oficial #3 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** border-radius redondea las esquinas de la caja, box-shadow pone sombra a la caja (no al texto, que sería text-shadow), text-align: center centra el texto y font-weight: bold lo pone en negrita.
 4. En una clase de TypeScript se definen los siguientes arrays:
 const menuAdministrador = ["Usuarios", "Permisos"];
 const menuGestor = ["Notificaciones", "Usuarios", "Asientos registrales"];
@@ -683,43 +683,43 @@ En esa misma clase hay una función que ejecuta la siguiente operación:
 return […menuAdministrador, …menuGestor]
 ¿Qué hace esta operación?
    - **Respuesta correcta:** Genera un nuevo array con el contenido de menuAdministrador y menuGestor.
-   - **Clave:** Pregunta oficial #4 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial verificada «Genera un nuevo array con el contenido de menuAdministrador y menuGestor.» (repasar Tema III.7 en el Manual).
+   - **Clave:** El operador de propagación (...) expande ambos arrays en uno nuevo: ["Usuarios", "Permisos", "Notificaciones", "Usuarios", "Asientos registrales"]. No elimina duplicados ni modifica los originales.
 5. Necesita instalar Entity Framework en la API de .NET. ¿Con qué comando se puede hacer?
    - **Respuesta correcta:** dotnet package add Microsoft.EntityFrameworkCore
-   - **Clave:** Pregunta oficial #5 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial verificada «dotnet package add Microsoft.EntityFrameworkCore» (repasar Tema III.5 en el Manual).
+   - **Clave:** Según la plantilla oficial, dotnet package add Microsoft.EntityFrameworkCore. Es la sintaxis «sustantivo primero» que introduce .NET 10; la forma clásica, dotnet add package, se mantiene por compatibilidad.
 6. Se va a desarrollar una nueva consulta en la API de .NET para obtener todos los usuarios cuyo primer apellido contenga una cadena de texto almacenada en una variable llamada "texto". ¿Cuál sería la forma correcta de hacerlo?
    - **Respuesta correcta:** await context.Usuarios.Where(u => u.Apellido1.Contains(texto)).ToListAsync();
-   - **Clave:** Pregunta oficial #6 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «await context.Usuarios.Where(u => u.Apellido1.Contains(texto)).ToListAsync();».
+   - **Clave:** En LINQ, Where filtra con una lambda y Contains se traduce a LIKE '%texto%' en SQL; ToListAsync ejecuta la consulta de forma asíncrona. Like no es un método de string.
 7. Se está implementando un sistema de informes en la API de Java y uno de los datos a incluir es el total de asientos registrales recibidos en el año 2026. ¿Cuál es la forma correcta de hacerlo?
    - **Respuesta correcta:** asientos.stream().filter(n -> n.getAñoPresentacion() == 2026).count();
-   - **Clave:** Pregunta oficial #7 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «asientos.stream().filter(n -> n.getAñoPresentacion() == 2026).count();».
+   - **Clave:** stream() convierte la colección en un Stream; filter se queda con los elementos de 2026 y count() los cuenta. collection(), list() y set() no existen como métodos de una colección.
 8. Se desea añadir a la API de Java la integración con los servicios de Notifica. ¿Cómo podría, a partir del fichero notifica.wsdl, generar las clases Java para esos servicios web en un paquete llamado "notificaciones"?
    - **Respuesta correcta:** wsimport -p notificaciones notifica.wsdl
-   - **Clave:** Pregunta oficial #8 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** wsimport (JAX-WS) genera las clases cliente Java a partir de un WSDL; -p indica el paquete. wsgen hace lo contrario (artefactos a partir de clases) y xjc genera clases a partir de un XSD.
 9. Se necesita crear una vista en la base de datos SQL Server para saber cuántos expedientes ha tramitado cada usuario. ¿Cuál sería la forma correcta de crearla?
    - **Respuesta correcta:** CREATE VIEW ExpTramitados AS SELECT IdUsuarioTramitador, COUNT(IdExpediente) FROM Expedientes GROUP BY IdUsuarioTramitador;
-   - **Clave:** Pregunta oficial #9 (TAI LI 2025 extraordinario · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** Para contar por usuario hay que agrupar por IdUsuarioTramitador y usar COUNT. a) no tiene GROUP BY, en b) IdExpediente no está agrupado ni agregado y d) suma identificadores en lugar de contarlos.
 10. Al acceder a la aplicación se quiere mostrar una serie de información para los administradores. ¿Qué sentencia de SQL Server es la correcta para obtener los últimos 10 usuarios dados de alta en una tabla de 100 usuarios?
    - **Respuesta correcta:** SELECT TOP(10) Nombre, Apellido1, Apellido2 FROM Usuarios ORDER BY FechaCreacion DESC;
-   - **Clave:** Pregunta oficial #10 (TAI LI 2025 extraordinario · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** Los últimos 10 dados de alta se obtienen ordenando por fecha de creación descendente y tomando los 10 primeros con TOP(10).
 11. Debido a unas pruebas realizadas en el entorno de preproducción, la secuencia de la identidad de una tabla de SQL Server se ha desajustado y necesita reiniciarla. ¿Cómo lo haría?
    - **Respuesta correcta:** DBCC CHECKIDENT(‘TablaPruebas');
-   - **Clave:** Pregunta oficial #11 (TAI LI 2025 extraordinario · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** DBCC CHECKIDENT('tabla') comprueba el valor de identidad y lo corrige si es necesario (con RESEED se fija un valor concreto). Con NORESEED solo informa, sin cambiarlo. RESETIDENT no existe.
 12. Para evitar ataques XSS mediante rastreo MIME se va a añadir una cabecera a las respuestas de las dos APIs al frontend. ¿De qué cabecera se trata?
    - **Respuesta correcta:** X-Content-Type-Options: nosniff
-   - **Clave:** Pregunta oficial #12 (TAI LI 2025 extraordinario · Supuesto I). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
+   - **Clave:** X-Content-Type-Options: nosniff impide que el navegador «adivine» el tipo MIME del contenido, lo que evita que un fichero se interprete como script. X-Frame-Options protege frente al clickjacking.
 13. En las peticiones a la API de persistencia observa que se incluye la cabecera:
 Authorization: Bearer eyJhbG.eyJzdW.KMUFsI
 ¿De qué tipo de autenticación se trata?
    - **Respuesta correcta:** A través de un JWT (JSON Web Token).
-   - **Clave:** Pregunta oficial #13 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** «Authorization: Bearer» con un token de tres partes en Base64URL separadas por puntos (cabecera.carga.firma) es un JSON Web Token (JWT).
 14. Revisando el código HTML del apartado de gestión de usuarios de la aplicación ha detectado un problema de accesibilidad web:
 <h1>Gestión de usuarios</h1>
 <span><strong>Seleccione un usuario para ver acciones</strong></span>
 <h3>Administradores</h3>
 Indique cuál es:
    - **Respuesta correcta:** Hay un salto en la jerarquía de encabezados, de <h1> a <h3>, sin pasar por <h2>.
-   - **Clave:** Pregunta oficial #14 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** Los encabezados deben seguir una jerarquía sin saltos (WCAG 1.3.1 y 2.4.6): de <h1> no se debe pasar a <h3> sin un <h2>.
 15. En la API de persistencia encuentra una clase con el siguiente método:
 public void crearExpediente() {
 this.expediente.crearCarpetas();
@@ -728,39 +728,39 @@ this.expediente.crearIndice();
 }
 ¿Qué patrón de diseño se está utilizando?
    - **Respuesta correcta:** Builder.
-   - **Clave:** Pregunta oficial #15 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial verificada «Builder.» (repasar Tema III.4 en el Manual).
+   - **Clave:** Builder separa la construcción de un objeto complejo en pasos (crear carpetas, documentos e índice) y permite construirlo paso a paso.
 16. Se va a proceder a realizar pruebas unitarias en la API de persistencia con la herramienta Nunit 3.0. ¿Cuál de las siguientes opciones es una definición correcta de una clase de pruebas?
    - **Respuesta correcta:** [TestFixture] public sealed class Tests { [Test] public void Test() {} }
-   - **Clave:** Pregunta oficial #16 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** En NUnit, [TestFixture] marca la clase de pruebas y [Test] cada método de prueba; [TestCase] y [TestCaseSource] sirven para pruebas parametrizadas.
 17. Uno de sus compañeros ha desarrollado un servicio REST que recibe un JSON y le ha pedido ayuda para probar su funcionamiento, para lo cual va a utilizar la herramienta Postman versión 12. ¿Con qué tipo de dato debería enviar el cuerpo de la petición?
    - **Respuesta correcta:** raw
-   - **Clave:** Pregunta oficial #17 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** En Postman, para enviar JSON se elige el cuerpo «raw» con el tipo JSON, que añade Content-Type: application/json. x-www-form-urlencoded es para formularios.
 18. Se ha detectado un error en una de las últimas subidas de código a la rama develop del repositorio. Tras una fase de investigación, sospecha que el error está en un commit concreto. ¿Con qué operación de Git puede incorporar ese commit a una rama aparte para continuar su investigación?
    - **Respuesta correcta:** git cherry-pick
-   - **Clave:** Pregunta oficial #18 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** git cherry-pick aplica en la rama actual los cambios de un commit concreto de otra rama.
 19. Un compañero le consulta por los formatos en los que puede generar la documentación de OpenAPI/Swagger. ¿Cuáles son?
    - **Respuesta correcta:** YAML y JSON.
-   - **Clave:** Pregunta oficial #19 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** Una especificación OpenAPI se escribe en YAML o en JSON.
 20. Para evitar ataques de denegación de servicio se ha decidido implementar un control de peticiones máximas en un periodo de tiempo concreto (rate limiting). ¿Qué código HTTP deberá devolverse cuando un usuario alcance el límite establecido?
    - **Respuesta correcta:** 429
-   - **Clave:** Pregunta oficial #20 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
+   - **Clave:** 429 Too Many Requests indica que se ha superado el límite de peticiones; puede ir acompañado de la cabecera Retry-After. 503 es servicio no disponible y 502, puerta de enlace incorrecta.
 21. ¿Con qué tipo de fichero debe trabajar si desea implementar pruebas unitarias en un componente del frontend?
    - **Respuesta correcta:** spec.ts
-   - **Clave:** Pregunta de reserva #1 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** En Angular las pruebas unitarias de un componente van en el fichero *.spec.ts (Jasmine/Karma o Jest).
 22. En uno de los componentes del frontend detecta la siguiente expresión regular para controlar el campo de entrada del teléfono:
 [\+34|34]*[ -]*(3)[0-9]{8}
 ¿Cuál de las siguientes opciones cumple la expresión regular?
    - **Respuesta correcta:** +34641992011
-   - **Clave:** Pregunta de reserva #2 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «+34641992011».
+   - **Clave:** La expresión no está anclada, así que basta con que una parte de la cadena encaje: exige un «3» seguido de 8 dígitos. En «+34641992011», el 3 de «+34» va seguido de 46419920. Las demás no tienen ningún 3 seguido de 8 dígitos (en c) el espacio lo impide).
 23. Le consultan si conoce alguna herramienta para formatear el código de la aplicación. ¿Cuál de las siguientes es una opción válida para ello?
    - **Respuesta correcta:** Prettier.
-   - **Clave:** Pregunta de reserva #3 (TAI LI 2025 extraordinario · Supuesto I). Clave: respuesta oficial definitiva verificada «Prettier.».
+   - **Clave:** Prettier es un formateador de código (JavaScript, TypeScript, CSS, HTML…). SonarQube y PMD hacen análisis estático de calidad y Quokka es un entorno para probar JavaScript en directo.
 24. En la Subdirección se han sustituido los ordenadores utilizados para desarrollar aplicaciones, y por tanto, debe clonarse el repositorio de código de la aplicación para continuar su trabajo. ¿Con qué comando de Git puede hacerlo?
    - **Respuesta correcta:** git clone
-   - **Clave:** Pregunta de reserva #4 (TAI LI 2025 extraordinario · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** git clone copia un repositorio remoto completo (historial y ramas) en local. git init crea un repositorio vacío.
 25. Tras realizar una modificación en la API de Java se necesita aumentar el número de versión de la API. ¿Qué fichero deberá modificar para ello, suponiendo que se usa Maven 3.9?
    - **Respuesta correcta:** pom.xml
-   - **Clave:** Pregunta de reserva #5 (TAI LI 2025 extraordinario · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** En Maven la versión del artefacto está en el elemento <version> del pom.xml. package.json es de npm y .csproj, de .NET.
 
 ## [IV] TAI LI 2025 extraordinario · Supuesto II (Sistemas)
 
@@ -788,79 +788,79 @@ A continuación, se le solicita que responda a las siguientes cuestiones relacio
 
 1. En el servidor RHEL se tiene un fichero script.sh con permisos -rw-r--r--, ¿qué comando permite hacerlo ejecutable solo por el propietario, sin modificar los permisos de grupo ni otros usuarios?
    - **Respuesta correcta:** chmod u+x script.sh
-   - **Clave:** Pregunta oficial #1 (TAI LI 2025 extraordinario · Supuesto II). Clave: SO: Round Robin usa quantum; deadlock exige 4 condiciones de Coffman; Linux permisos r=4, w=2, x=1; Android usa kernel Linux.
+   - **Clave:** chmod u+x añade el permiso de ejecución solo al propietario (u). chmod +x o a+x lo añaden a todos y 755 cambia también los permisos de grupo y otros.
 2. También necesita saber en RHEL cuál de los siguientes comandos se utiliza para crear un nuevo directorio en la ubicación actual:
    - **Respuesta correcta:** mkdir nuevo_directorio
-   - **Clave:** Pregunta oficial #2 (TAI LI 2025 extraordinario · Supuesto II). Clave: respuesta oficial definitiva verificada «mkdir nuevo_directorio».
+   - **Clave:** mkdir crea directorios. touch crea ficheros vacíos o actualiza su fecha y md es el comando de Windows.
 3. Le han asignado una incidencia referida a un sistema Linux y le preguntan qué muestra el comando hostname -f
    - **Respuesta correcta:** Muestra el nombre completo cualificado (FQDN) del equipo.
-   - **Clave:** Pregunta oficial #3 (TAI LI 2025 extraordinario · Supuesto II). Clave: respuesta oficial definitiva verificada «Muestra el nombre completo cualificado (FQDN) del equipo.».
+   - **Clave:** hostname -f (--fqdn) muestra el nombre de dominio completo (FQDN) del equipo; hostname -s muestra el nombre corto.
 4. En los servidores Windows 2019 Standard del organismo se le solicita comprobar con netsh advfirewall el estado del perfil activo del Firewall de Windows. Indique cómo debería realizarlo desde la línea de comandos:
    - **Respuesta correcta:** netsh advfirewall show currentprofile
-   - **Clave:** Pregunta oficial #4 (TAI LI 2025 extraordinario · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.
+   - **Clave:** netsh advfirewall show currentprofile muestra la configuración y el estado del perfil activo; show allprofiles muestra todos.
 5. También se necesita activar el Firewall de Windows para el perfil actual con netsh advfirewall. ¿Qué comando utilizaría?
    - **Respuesta correcta:** netsh advfirewall set currentprofile state on
-   - **Clave:** Pregunta oficial #5 (TAI LI 2025 extraordinario · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.
+   - **Clave:** netsh advfirewall set currentprofile state on activa el firewall en el perfil actual (allprofiles para todos).
 6. En un servidor con IIS 10 sobre Windows Server 2019, se necesita crear una copia de seguridad manual de la configuración actual del servidor utilizando AppCmd, a la que debe llamar "BackupManual". ¿Qué comando utilizaría?
    - **Respuesta correcta:** appcmd add backup "BackupManual"
-   - **Clave:** Pregunta oficial #6 (TAI LI 2025 extraordinario · Supuesto II). Clave: respuesta oficial verificada «appcmd add backup "BackupManual"» (repasar Tema IV.2 en el Manual).
+   - **Clave:** appcmd add backup "Nombre" guarda una copia de la configuración de IIS en %windir%\System32\inetsrv\backup; se restaura con appcmd restore backup.
 7. Y, ¿qué comando utilizaría para conocer todas las copias de seguridad de configuración del IIS?
    - **Respuesta correcta:** appcmd list backup
-   - **Clave:** Pregunta oficial #7 (TAI LI 2025 extraordinario · Supuesto II). Clave: respuesta oficial verificada «appcmd list backup» (repasar Tema IV.2 en el Manual).
+   - **Clave:** appcmd list backup lista las copias de seguridad de la configuración de IIS.
 8. En el organismo se están planteando cambiar el sistema de copias de seguridad. ¿Con qué sistema se podrían eliminar las cintas?
    - **Respuesta correcta:** VTL
-   - **Clave:** Pregunta oficial #8 (TAI LI 2025 extraordinario · Supuesto II). Clave: respuesta oficial definitiva verificada «VTL».
+   - **Clave:** Una VTL (biblioteca de cintas virtual) emula una librería de cintas sobre disco, de modo que el software de copias sigue funcionando sin cintas físicas.
 9. Está en una reunión de comunicaciones sobre TLS 1.3, cuando un servidor negocia la comunicación, recibe el mensaje "ClientHello" y acepta los parámetros propuestos, ¿qué ocurre en un flujo válido?
    - **Respuesta correcta:** El servidor manda el mensaje ServerHello.
-   - **Clave:** Pregunta oficial #9 (TAI LI 2025 extraordinario · Supuesto II). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
+   - **Clave:** En TLS 1.3, si el servidor acepta los parámetros del ClientHello responde con ServerHello (si necesita otro grupo de claves, con HelloRetryRequest), seguido de EncryptedExtensions, Certificate, CertificateVerify y Finished.
 10. En los servidores que funcionan con Tomcat 9 se le solicita reiniciar el servicio de Tomcat, ¿cómo lo haría?
    - **Respuesta correcta:** systemctl restart tomcat9
-   - **Clave:** Pregunta oficial #10 (TAI LI 2025 extraordinario · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.
+   - **Clave:** En Debian y Ubuntu la unidad de systemd de Tomcat 9 se llama tomcat9: systemctl restart tomcat9 para el servicio y lo vuelve a arrancar.
 11. En el organismo se usa como servicio de correo Microsoft 365, y se quiere configurar una aplicación para que envíe correos de manera segura. ¿Cuál es el puerto que se debería usar para poder utilizar el SMTP autenticado con STARTTLS?
    - **Respuesta correcta:** 587
-   - **Clave:** Pregunta oficial #11 (TAI LI 2025 extraordinario · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+   - **Clave:** El envío autenticado de los clientes (submission) con STARTTLS usa el puerto 587; Microsoft 365 usa smtp.office365.com:587. 993 es IMAPS, 995 POP3S y 143 IMAP.
 12. También, para el servidor Windows 2019 Standard que contiene el DA (Directorio Activo), le preguntan cuál sería el comando cmdlet de PowerShell para crear un nuevo sitio llamado PLANI:
    - **Respuesta correcta:** New-ADReplicationSite PLANI
-   - **Clave:** Pregunta oficial #12 (TAI LI 2025 extraordinario · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.
+   - **Clave:** New-ADReplicationSite crea un sitio de Active Directory. Los sitios representan la topología física y controlan la replicación y la autenticación.
 13. En un puerto de un switch Cisco se quiere conectar un PC de la VLAN de usuarios, denominada VLAN 10, ¿con qué sentencia/s se configura correctamente?
    - **Respuesta correcta:** "switchport mode access" y "switchport access vlan 10"
-   - **Clave:** Pregunta oficial #13 (TAI LI 2025 extraordinario · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+   - **Clave:** Un puerto de acceso para un equipo final se configura con switchport mode access y switchport access vlan 10. El modo trunk es para enlaces entre switches que transportan varias VLAN.
 14. Le solicitan revisar rápidamente las 50 últimas líneas del registro del servicio nginx usando el journal, ¿qué orden es correcta?
    - **Respuesta correcta:** journalctl -u nginx -n 50
-   - **Clave:** Pregunta oficial #14 (TAI LI 2025 extraordinario · Supuesto II). Clave: respuesta oficial verificada «journalctl -u nginx -n 50» (repasar Tema IV.8 en el Manual).
+   - **Clave:** journalctl -u unidad -n N muestra las N últimas entradas del registro de una unidad de systemd; -f las sigue en tiempo real.
 15. Se ha observado que el servicio nginx del servidor web01 no arranca y el log indica un error "permission denied" al acceder a /var/www/html. El sistema tiene configurado SELinux en modo enforcing. ¿Qué herramienta permite analizar la causa concreta del bloqueo?
    - **Respuesta correcta:** sealert
-   - **Clave:** Pregunta oficial #15 (TAI LI 2025 extraordinario · Supuesto II). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** sealert (setroubleshoot) analiza las denegaciones de SELinux registradas en audit.log y explica la causa y la posible solución. restorecon restaura contextos y getsebool consulta booleanos.
 16. En el organismo se quiere disponer de un sistema de vigilancia de la red y se ha optado por la sonda SAT INET del CCN- CERT. Según su arquitectura, ¿cómo se realizan las comunicaciones de la sonda con el sistema central?
    - **Respuesta correcta:** Por medio de un túnel cifrado se inicia desde la sonda hacia el sistema central.
-   - **Clave:** Pregunta oficial #16 (TAI LI 2025 extraordinario · Supuesto II). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
+   - **Clave:** En el servicio SAT-INET del CCN-CERT, la sonda instalada en el organismo inicia un túnel cifrado hacia el sistema central del CCN-CERT, por el que envía los eventos.
 17. El organismo dispone de una red con dirección 192.168.1.0/24 y necesita dividirla en subredes de modo que cada subred disponga de al menos 100 hosts utilizables. ¿Cuál de las siguientes máscaras sería la más adecuada?
    - **Respuesta correcta:** /25
-   - **Clave:** Pregunta oficial #17 (TAI LI 2025 extraordinario · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+   - **Clave:** Para al menos 100 equipos hacen falta 7 bits de host (2⁷ − 2 = 126): máscara /25. Una /26 solo da 62.
 18. Le preguntan cuál de los siguientes prefijos de dirección IPv6 define direcciones de tipo Multicast:
    - **Respuesta correcta:** FF00::/8
-   - **Clave:** Pregunta oficial #18 (TAI LI 2025 extraordinario · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+   - **Clave:** FF00::/8 es multidifusión en IPv6. FE80::/10 es enlace local, FC00::/7 son direcciones locales únicas (ULA) y FEC0::/10, site-local (obsoletas).
 19. Su organismo dispone de un sistema Docker en uno de los servidores RHEL. ¿Qué comando permite listar todos los contenedores, incluidos los detenidos independientemente de su estado?
    - **Respuesta correcta:** docker ps -a
-   - **Clave:** Pregunta oficial #19 (TAI LI 2025 extraordinario · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+   - **Clave:** docker ps -a (o docker container ls -a) lista todos los contenedores, también los detenidos. Sin -a, solo los que están en ejecución.
 20. Se necesita obtener los nombres de los servicios que están en ejecución en un sistema Windows mediante PowerShell. ¿Cuál de los siguientes comandos devuelve ese resultado?
    - **Respuesta correcta:** Get-Service | Where-Object {$_.Status -eq "Running"} | Select-Object Name
-   - **Clave:** Pregunta oficial #20 (TAI LI 2025 extraordinario · Supuesto II). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** El estado de un servicio en ejecución es «Running» (los demás posibles son Stopped, Paused, etc.); Where-Object filtra y Select-Object Name se queda con el nombre.
 21. Señale la respuesta correcta acerca de la técnica de multiplexación CDMA:
    - **Respuesta correcta:** Utiliza una secuencia de bits (chips) de modo que permite que diferentes señales compartan una misma banda de frecuencia.
-   - **Clave:** Pregunta de reserva #1 (TAI LI 2025 extraordinario · Supuesto II). Clave: respuesta oficial definitiva verificada «Utiliza una secuencia de bits (chips) de modo que permite que diferentes señales compartan una misma banda de ».
+   - **Clave:** CDMA asigna a cada usuario un código (secuencia de chips) que ensancha el espectro y permite que varias señales compartan la misma banda. La opción a) describe OFDM y la c), CSMA.
 22. Si en el organismo se desea desplegar una red inalámbrica de nueva generación basada en WiFi 6, ¿qué estándar IEEE corresponde a esta tecnología?
    - **Respuesta correcta:** 802.11ax
-   - **Clave:** Pregunta de reserva #2 (TAI LI 2025 extraordinario · Supuesto II). Clave: respuesta oficial definitiva verificada «802.11ax».
+   - **Clave:** Wi-Fi 6 es IEEE 802.11ax. 802.11ac es Wi-Fi 5 y 802.11be, Wi-Fi 7.
 23. En SNMP, el conjunto de OID (Object IDentifier) que tiene disponible un dispositivo se conoce como:
    - **Respuesta correcta:** MIB (Management Information Base).
-   - **Clave:** Pregunta de reserva #3 (TAI LI 2025 extraordinario · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+   - **Clave:** La MIB (Management Information Base) es la colección de objetos gestionables de un dispositivo, cada uno identificado por un OID jerárquico.
 24. En el servidor de Base de Datos SQL Server del organismo, ¿qué puerto por defecto usa el Motor de base de datos (instancia predeterminada)?
    - **Respuesta correcta:** TCP 1433
-   - **Clave:** Pregunta de reserva #4 (TAI LI 2025 extraordinario · Supuesto II). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** El motor de SQL Server (instancia predeterminada) escucha en el puerto TCP 1433; el servicio SQL Server Browser usa UDP 1434.
 25. ¿Qué registro DNS dirige el correo entrante al servidor del dominio?
    - **Respuesta correcta:** MX
-   - **Clave:** Pregunta de reserva #5 (TAI LI 2025 extraordinario · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+   - **Clave:** El registro MX indica los servidores que reciben el correo del dominio, con una prioridad. A asocia un nombre a una IPv4 y CNAME es un alias.
 
 ## [III] TAI LI 2024 modelo A · Supuesto I (Desarrollo)
 
@@ -880,79 +880,79 @@ Adicionalmente, se utilizará un gestor documental para la gestión de la docume
 
 1. ¿Qué elemento HTML utilizaría para impedir que el e-mail exceda los 100 caracteres cuando el interesado lo cumplimente?
    - **Respuesta correcta:** <input type=''email'' id=''email'' name=''email'' maxlength=''100''>
-   - **Clave:** Pregunta oficial #1 (TAI LI 2024 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** maxlength limita el número de caracteres que se pueden escribir. size solo fija el ancho visible, max es el valor máximo de los campos numéricos y de fecha y length no existe.
 2. ¿Qué ORM podría utilizar, en función de la solución de backend escogida?
    - **Respuesta correcta:** Entity Framework en .NET e Hibernate en Java.
-   - **Clave:** Pregunta oficial #2 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial verificada «Entity Framework en .NET e Hibernate en Java.» (repasar Tema III.5 en el Manual).
+   - **Clave:** Entity Framework (Core) es el ORM de .NET e Hibernate el más usado en Java, como implementación de JPA. JPA es una especificación de Java y Spring Data, un módulo de Spring.
 3. ¿Qué sentencia habría que ejecutar si se quiere añadir un nuevo registro a la tabla "CuerpoBecado"?
    - **Respuesta correcta:** INSERT INTO CuerpoBecado (Codigo, Denominacion) VALUES ('TAI', 'Técnico Auxiliar de Informática');
-   - **Clave:** Pregunta oficial #3 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «INSERT INTO CuerpoBecado (Codigo, Denominacion) VALUES ('TAI', 'Técnico Auxiliar de Informática');».
+   - **Clave:** En SQL las cadenas van entre comillas simples y la sintaxis es INSERT INTO tabla (columnas) VALUES (…). a) tiene una comilla sin cerrar, b) no entrecomilla los literales y c) usa «INSERT TO».
 4. ¿Qué tipo de correspondencia hay entre las tablas "SolicitudBeca" y "FicheroAdjunto"?
    - **Respuesta correcta:** Un registro de SolicitudBeca puede tener N registros de FicheroAdjunto.
-   - **Clave:** Pregunta oficial #4 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «Un registro de SolicitudBeca puede tener N registros de FicheroAdjunto.».
+   - **Clave:** En el modelo, la «pata de gallo» (cero o muchos) del lado de FicheroAdjunto indica que una solicitud puede tener N ficheros adjuntos y que cada fichero pertenece a una sola solicitud (1:N).
 5. A este sistema le es de aplicación la normativa vigente de accesibilidad de sitios web. ¿Qué herramienta automatizada utilizaría para probar que la aplicación cumple con los estándares de accesibilidad?
    - **Respuesta correcta:** QualWeb.
-   - **Clave:** Pregunta oficial #5 (TAI LI 2024 modelo A · Supuesto I). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
+   - **Clave:** QualWeb es un evaluador automático de accesibilidad web según WCAG (es el motor del validador del Observatorio de Accesibilidad). Las demás opciones no son herramientas de accesibilidad conocidas.
 6. El formulario de solicitud será extenso y tendrá muchas consultas de datos. ¿Qué utilizaría para renderizar la página en el servidor?
    - **Respuesta correcta:** Server Side Rendering.
-   - **Clave:** Pregunta oficial #6 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial verificada «Server Side Rendering.» (repasar Tema III.7 en el Manual).
+   - **Clave:** Con Server Side Rendering el servidor genera el HTML de la página. SSE, Ajax y WebSocket son mecanismos de comunicación cliente-servidor, no de renderizado.
 7. El proceso de presentación de solicitud implica la autenticación del usuario, la firma de la solicitud, el guardado en base de datos, la generación de un asiento registral y la generación de un justificante de presentación. ¿Qué diagrama UML utilizaría para representar las acciones implicadas en este flujo?
    - **Respuesta correcta:** Diagrama de secuencia.
-   - **Clave:** Pregunta oficial #7 (TAI LI 2024 modelo A · Supuesto I). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).
+   - **Clave:** Según la plantilla oficial, el diagrama de secuencia, que muestra la interacción ordenada en el tiempo entre los participantes del flujo (usuario, firma, base de datos, registro y justificante). El diagrama E/R no es de UML.
 8. En caso de utilizar Java para el backend, ¿qué tecnología puede utilizar para generar un cliente de servicios web?
    - **Respuesta correcta:** Apache CXF.
-   - **Clave:** Pregunta oficial #8 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «Apache CXF.».
+   - **Clave:** Apache CXF es un framework de servicios web (JAX-WS y JAX-RS) que genera clientes a partir de un WSDL (wsdl2java). Flink procesa flujos de datos, Xalan es un procesador XSLT y Xerces, un parser XML.
 9. En un entorno de desarrollo Java, ¿qué utilizaría para mapear elementos XML a clases?
    - **Respuesta correcta:** JAXB.
-   - **Clave:** Pregunta oficial #9 (TAI LI 2024 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** JAXB (Jakarta XML Binding) mapea clases Java a XML y viceversa. JPA mapea a bases de datos relacionales, JAX-RS es para servicios REST y JAXR, para registros XML.
 10. Está escogiendo herramientas que le permitan analizar y mejorar la calidad del código. ¿Cuál de las siguientes NO le será de ayuda?
    - **Respuesta correcta:** Mercurial.
-   - **Clave:** Pregunta oficial #10 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial verificada «Mercurial.» (repasar Tema III.7 en el Manual).
+   - **Clave:** Mercurial es un sistema de control de versiones, no una herramienta de calidad de código. SonarQube, PMD y los linters sí lo son.
 11. Necesita controlar el plazo de presentación de solicitudes. Suponiendo que utiliza Java en el backend, ¿qué clase nativa de Java puede utilizar para trabajar con una fecha y hora simultáneamente?
    - **Respuesta correcta:** LocalDateTime.
-   - **Clave:** Pregunta oficial #11 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «LocalDateTime.».
+   - **Clave:** java.time.LocalDateTime representa fecha y hora (sin zona horaria). LocalDate solo guarda la fecha, LocalTime solo la hora y OffsetTime, la hora con desfase UTC.
 12. Para que la aplicación de gestión pueda interactuar con esta aplicación, se va a exponer una capa de servicios web. ¿Cuál de las siguientes opciones NO es válida para documentar dichos servicios?
    - **Respuesta correcta:** REST.
-   - **Clave:** Pregunta oficial #12 (TAI LI 2024 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** REST es un estilo arquitectónico, no un lenguaje para documentar servicios. RAML y OpenAPI documentan APIs REST y WSDL, servicios SOAP.
 13. Se desea añadir una tabla "Subsanacion" con las columnas numéricas IdSubsanacion e IdSolicitudBeca y la columna alfanumérica de 2000 caracteres TextoFundamento. ¿Cuál de las siguientes sentencias sería la correcta?
    - **Respuesta correcta:** CREATE TABLE Subsanacion (IdSubsanacion bigint, IdSolicitudBeca bigint, TextoFundamento varchar(2000));
-   - **Clave:** Pregunta oficial #13 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «CREATE TABLE Subsanacion (IdSubsanacion bigint, IdSolicitudBeca bigint, TextoFundamento varchar(2000));».
+   - **Clave:** La sintaxis es CREATE TABLE nombre (columna tipo, …). CREATE TABLE … AS se usa con una consulta (CREATE TABLE AS SELECT) y CREATE NEW TABLE no existe.
 14. Se espera un alto volumen de concurrencia en el sistema. ¿Qué nivel de aislamiento de base de datos debería configurar para que no se produzcan lecturas sucias ni lecturas no repetibles, pero sí lecturas fantasmas?
    - **Respuesta correcta:** Repeatable read.
-   - **Clave:** Pregunta oficial #14 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «Repeatable read.».
+   - **Clave:** REPEATABLE READ evita las lecturas sucias y las no repetibles, pero permite las lecturas fantasma.
 15. Se ha determinado que es necesaria la integración de la aplicación con GEISER, cuyos servicios web son de naturaleza SOAP. ¿Con qué firmará las peticiones generadas por la aplicación?
    - **Respuesta correcta:** WS-Security.
-   - **Clave:** Pregunta oficial #15 (TAI LI 2024 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** Los servicios SOAP se firman con WS-Security (firma XML en la cabecera del mensaje). SAML es un estándar de aserciones de identidad y JWT es más propio de APIs REST.
 16. Se quiere utilizar la librería iText de .NET para generar un documento PDF que sirva como justificante de presentación al interesado. ¿Con qué comando instalaría el paquete NuGet?
    - **Respuesta correcta:** dotnet add package iText.
-   - **Clave:** Pregunta oficial #16 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «dotnet add package iText.».
+   - **Clave:** Los paquetes NuGet se instalan con dotnet add package NombrePaquete.
 17. Según "Técnicas y Practicas" de Métrica v3, si se quisiera optimizar el modelo físico de datos para reducir o simplificar el número de accesos a la base de datos, ¿cuál de las siguientes acciones se aplicaría?
    - **Respuesta correcta:** Introducir elementos redundantes.
-   - **Clave:** Pregunta oficial #17 (TAI LI 2024 modelo A · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** En la optimización del modelo físico, Métrica v3 contempla introducir redundancia de forma controlada (desnormalización) para reducir los accesos a la base de datos.
 18. Suponiendo que se utilizara la metodología ágil SCRUM, si durante un sprint, se da cuenta de que se está aplicando una mala práctica que puede enlentecer el proyecto, ¿en qué reunión comentará esa mala práctica, para buscar la mejora continua y evitar aplicarla en los siguientes sprints?
    - **Respuesta correcta:** En la Sprint Retrospective.
-   - **Clave:** Pregunta oficial #18 (TAI LI 2024 modelo A · Supuesto I). Clave: Ágiles/CI-CD: Scrum (PO, SM, Developers; Sprint 1–4 sem.); Kanban limita WIP; CI/CD automatiza build, pruebas y despliegue.
+   - **Clave:** En la Sprint Retrospective el equipo analiza cómo ha trabajado (personas, procesos y herramientas) y acuerda mejoras para los siguientes sprints.
 19. También el sistema se integrará con la PID (Plataforma de Intermediación de Datos), cuya plataforma actual se define como una arquitectura orientada a servicios (SOA). ¿Cuáles son los componentes principales de esta arquitectura?
    - **Respuesta correcta:** Servicio, Proveedor de servicios, Consumidor de servicios y Registro de servicios.
-   - **Clave:** Pregunta oficial #19 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «Servicio, Proveedor de servicios, Consumidor de servicios y Registro de servicios. 2024 - TAI-L – MODELO A Pág».
+   - **Clave:** Los componentes de una arquitectura SOA son el servicio, el proveedor, el consumidor y el registro de servicios, donde los servicios se publican y descubren (por ejemplo, UDDI).
 20. Tras estudiar varias opciones se ha decidido utilizar .NET con C# para desarrollar el backend, ¿cómo puede indicar la opcionalidad de un tipo de dato?
    - **Respuesta correcta:** int? Telefono
-   - **Clave:** Pregunta oficial #20 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «int? Telefono».
+   - **Clave:** En C#, int? (Nullable<int>) permite que un tipo de valor acepte null. ?? es el operador de fusión de nulos.
 21. Para diseñar el estilo de los campos de entrada obligatorios del formulario de solicitud se va a hacer uso del siguiente selector CSS: "input:required". ¿Cuál es su especificidad?
    - **Respuesta correcta:** 0-1-1.
-   - **Clave:** Pregunta de reserva #1 (TAI LI 2024 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** Especificidad (id-clase-tipo): input es un selector de tipo (0-0-1) y :required una pseudoclase, que cuenta como clase (0-1-0). Total: 0-1-1.
 22. Se quiere facilitar el uso de herramientas de asistencia en la página. ¿Qué atributo utilizaría para indicar que un elemento se actualizará?
    - **Respuesta correcta:** aria-live.
-   - **Clave:** Pregunta de reserva #2 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «aria-live.».
+   - **Clave:** aria-live marca una región cuyo contenido se actualizará dinámicamente, para que los lectores de pantalla anuncien los cambios.
 23. Para resolver una incidencia, necesita saber qué ficheros adjuntos de la solicitud del interesado con DNI 00000000T para el año 2024 no son PDF. ¿Cómo los obtendría?
    - **Respuesta correcta:** SELECT * FROM FicheroAdjunto WHERE Denominacion NOT LIKE '%.pdf' AND IdSolicitudBeca = (SELECT IdSolicitudBeca FROM SolicitudBeca WHERE AñoConvocatoria = 2024 AND IdInteresado = (SELECT IdInteresado FROM Interesado WHERE DocumentoIdentidad = '00000000T'))
-   - **Clave:** Pregunta de reserva #3 (TAI LI 2024 modelo A · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** Hace falta NOT LIKE '%.pdf' (% para cualquier prefijo) y la subconsulta debe filtrar al interesado por su documento con FROM Interesado WHERE DocumentoIdentidad = '00000000T'. a) busca los PDF, b) no filtra al interesado y d) olvida el comodín %.
 24. ¿Qué tendrá que configurar en el backend si quiere restringir que las únicas peticiones HTTP de origen cruzado iniciadas desde scripts que se acepten procedan del frontend?
    - **Respuesta correcta:** CORS.
-   - **Clave:** Pregunta de reserva #4 (TAI LI 2024 modelo A · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** CORS permite al servidor indicar, con Access-Control-Allow-Origin, qué orígenes pueden hacer peticiones de origen cruzado desde scripts. CSP controla de dónde puede cargar recursos la página y HSTS obliga a usar HTTPS.
 25. Quiere facilitar la incorporación de otros desarrolladores al proyecto y para ello, en el repositorio de código, va a crear un fichero en el que incluirá, entre otra información, el propósito del proyecto y cómo arrancarlo localmente. Esa información se incluirá en el fichero:
    - **Respuesta correcta:** README.MD.
-   - **Clave:** Pregunta de reserva #5 (TAI LI 2024 modelo A · Supuesto I). Clave: respuesta oficial definitiva verificada «README.MD.».
+   - **Clave:** El README.md describe el proyecto (propósito, instalación y cómo arrancarlo) y GitHub lo muestra en la portada del repositorio. CODEOWNERS asigna responsables y LICENSE contiene la licencia.
 
 ## [IV] TAI LI 2024 modelo A · Supuesto II (Sistemas)
 
@@ -980,76 +980,76 @@ Salvo que se indique lo contrario en el enunciado, se supone que usted posee per
 
 1. ¿Cuántas direcciones hay disponibles para hosts en la subred del organismo?
    - **Respuesta correcta:** 4094
-   - **Clave:** Pregunta oficial #1 (TAI LI 2024 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+   - **Clave:** La /16 dividida en 16 subredes usa 4 bits más: /20. Cada subred tiene 2¹² − 2 = 4094 equipos; la última es 10.9.240.0/20.
 2. Al arrancar el servidor donde se aloja la web de profesores, aparecen errores en la partición sda8. ¿Qué comando hay que usar para reparar de forma automática los errores en el sistema de ficheros correspondiente, que no ha podido montarse?
    - **Respuesta correcta:** fsck -y /dev/sda8
-   - **Clave:** Pregunta oficial #2 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «fsck -y /dev/sda8».
+   - **Clave:** fsck comprueba y repara sistemas de ficheros; con -y responde «sí» automáticamente a todas las reparaciones. Debe ejecutarse con la partición desmontada.
 3. Analizando la seguridad del sistema, surge la duda de si abrir o no el puerto 80 en un servidor web expuesto mediante HTTPS. El Centro Criptológico Nacional recomienda:
    - **Respuesta correcta:** Disponer del puerto TCP/80, configurando el servidor web para que lleve a cabo una redirección automática de HTTP a HTTPS.
-   - **Clave:** Pregunta oficial #3 (TAI LI 2024 modelo A · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+   - **Clave:** El CCN recomienda mantener el puerto 80 abierto solo para redirigir automáticamente de HTTP a HTTPS (mejor aún con HSTS), de modo que el usuario siempre acabe en la conexión cifrada.
 4. El CPD donde está alojado el sistema tiene una puerta cuyo control de acceso es con tarjeta inteligente y PIN, que sólo conocen los operadores. Hace dos días, se supo que alguien no autorizado había entrado esperando agazapado a que alguien autorizado entrase, pasando detrás de él sin que éste advirtiera que tenía a un intruso detrás. Este incidente de ingeniería social en seguridad física se conoce con el nombre de:
    - **Respuesta correcta:** Tailgating o piggybacking.
-   - **Clave:** Pregunta oficial #4 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «Tailgating o piggybacking.».
+   - **Clave:** El tailgating o piggybacking consiste en colarse en una zona restringida detrás de una persona autorizada, aprovechando su acceso.
 5. El organismo tiene, para controlar la seguridad física del CPD, un circuito cerrado de televisión con cámaras que usa una red coaxial y se necesita interconectar esta red a la red local Ethernet para poder monitorizarlas. ¿Con qué dispositivo de red puede hacerlo?
    - **Respuesta correcta:** Una pasarela (gateway).
-   - **Clave:** Pregunta oficial #5 (TAI LI 2024 modelo A · Supuesto II). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
+   - **Clave:** Una pasarela (gateway) interconecta redes con tecnologías o protocolos distintos, como la red coaxial del CCTV y la LAN Ethernet. Un switch o un repetidor trabajan con la misma tecnología.
 6. En el sistema se utilizan los protocolos DNS y FTP seguro. De acuerdo con el modelo TCP/IP, estos protocolos se diferencian en que:
    - **Respuesta correcta:** FTP es un protocolo de usuario y DNS es un protocolo de soporte.
-   - **Clave:** Pregunta oficial #6 (TAI LI 2024 modelo A · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+   - **Clave:** En la clasificación clásica de TCP/IP, FTP es un protocolo de usuario (aplicación final) y DNS un protocolo de soporte, porque da servicio a otras aplicaciones.
 7. En un switch Cisco que hay en la organización, se ejecuta el comando "switchport access vlan 1". Esto permitirá:
    - **Respuesta correcta:** Asignar un puerto a la VLAN 1.
-   - **Clave:** Pregunta oficial #7 (TAI LI 2024 modelo A · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+   - **Clave:** switchport access vlan 1, en el modo de configuración de una interfaz, asigna ese puerto a la VLAN 1 como puerto de acceso.
 8. La base de datos se ha corrompido y además, los usuarios no pueden acceder a la información. Se tiene toda la información de cómo se produjo el incidente y cuál es la persona que lo ha causado y por qué, pero, este incidente, ¿a qué dimensión o dimensiones de la seguridad afecta?
    - **Respuesta correcta:** A la disponibilidad porque no está accesible la base de datos y la integridad porque el fichero de la base de datos está corrupto.
-   - **Clave:** Pregunta oficial #8 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «A la disponibilidad porque no está accesible la base de datos y la integridad porque el fichero de la base de ».
+   - **Clave:** El incidente afecta a la disponibilidad (los usuarios no acceden a la información) y a la integridad (los datos están corruptos). Como se conoce el origen y el responsable, la trazabilidad no se ha visto afectada.
 9. La red de área local está implementada con Gigabit Ethernet y, al conectar un nuevo dispositivo a la red, en su tarjeta, parpadea una luz de color naranja. ¿A qué puede deberse?
    - **Respuesta correcta:** A que la tarjeta de red del dispositivo transmite a menor velocidad de la que permite la red.
-   - **Clave:** Pregunta oficial #9 (TAI LI 2024 modelo A · Supuesto II). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
+   - **Clave:** Según la plantilla oficial, en muchas tarjetas el LED naranja (ámbar) indica que el enlace se ha establecido a una velocidad inferior a la máxima, por ejemplo 100 Mbit/s en una red Gigabit.
 10. Nos anuncian que hay una vulnerabilidad que afecta a una determinada versión del kernel de Linux Ubuntu. ¿Con qué comando podemos saber qué versión del kernel tiene nuestro sistema operativo Ubuntu?
    - **Respuesta correcta:** uname -r
-   - **Clave:** Pregunta oficial #10 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «uname -r».
+   - **Clave:** uname -r muestra la versión (release) del kernel. uname -o muestra el sistema operativo y uname -a toda la información.
 11. Para descargar algunos ficheros del servidor BIBLIOTECA, los administradores están sopesando entre el uso de SFTP y FTPS. Indique, de las siguientes afirmaciones, la INCORRECTA:
    - **Respuesta correcta:** SFTP usa autenticación con certificado (clave pública) mientras que FTPS usa autenticación con usuario y contraseña.
-   - **Clave:** Pregunta oficial #11 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial verificada «SFTP usa autenticación con certificado (clave pública) mientras que FTPS usa autenticación con usuario y contr» (repasar Tema IV.8 en el Manual).
+   - **Clave:** La afirmación incorrecta es la b): tanto SFTP como FTPS admiten autenticación con usuario y contraseña o con claves y certificados. SFTP funciona sobre SSH en un único puerto (22) y FTPS es FTP con TLS, con canales de control y de datos.
 12. Para la detección de malware complejo y movimiento lateral relacionado con APTs (Advanced Persistent Threats), se ha instalado en los PC de los profesores, la solución del CCN, CLAUDIA. ¿Cómo define el Centro Criptológico Nacional una APT?
    - **Respuesta correcta:** Es un ataque selectivo de ciberespionaje o cibersabotaje llevado a cabo bajo el auspicio o la dirección de un país u organización adversaria, por razones que van más allá de las meramente financieras/delictivas o de protesta política.
-   - **Clave:** Pregunta oficial #12 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial verificada «Es un ataque selectivo de ciberespionaje o cibersabotaje llevado a cabo bajo el auspicio o la dirección de un » (repasar Tema IV.5 en el Manual).
+   - **Clave:** El CCN define una APT como un ataque selectivo de ciberespionaje o cibersabotaje dirigido o auspiciado por un país u organización adversaria, por razones que van más allá de las financieras o de protesta. CLAUDIA es la herramienta del CCN para detectar este tipo de amenazas en los puestos.
 13. Para mejorar la escalabilidad del sistema, está estudiando implantar una arquitectura de microservicios con Kubernetes. ¿Qué protocolos para servicios pueden utilizarse con Kubernetes?
    - **Respuesta correcta:** SCTP, TCP (por defecto) y UDP.
-   - **Clave:** Pregunta oficial #13 (TAI LI 2024 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+   - **Clave:** Los Service de Kubernetes admiten los protocolos TCP (por defecto), UDP y SCTP.
 14. Para poder atender las llamadas de las guardias de sistemas, se han comprado veinte móviles. Su responsable le pide realizar el enrolamiento de estos móviles, pero, ¿en qué consiste esta tarea?
    - **Respuesta correcta:** Emparejar, en el sistema MDM (Mobile Device Management) de la organización, a cada usuario con su móvil.
-   - **Clave:** Pregunta oficial #14 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «Emparejar, en el sistema MDM (Mobile Device Management) de la organización, a cada usuario con su móvil.».
+   - **Clave:** El enrolamiento (inscripción) registra cada dispositivo en el MDM de la organización y lo asocia a su usuario, para aplicarle políticas, perfiles y aplicaciones.
 15. Se ha descargado del sitio web del CCN-CERT una herramienta de antimalware y justo debajo aparece un hash de comprobación. ¿Qué tipo de medida de seguridad es este hash en este contexto?
    - **Respuesta correcta:** Una medida para asegurar la integridad del fichero de descarga, pues si al calcular nosotros el hash del fichero descargado no coincide con el que nos aparece en la página del CCN, el fichero descargado no sería válido para su uso.
-   - **Clave:** Pregunta oficial #16 (TAI LI 2024 modelo A · Supuesto II). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
+   - **Clave:** El hash publicado permite comprobar la integridad del fichero descargado: si el hash calculado no coincide, el fichero ha sido alterado o dañado. El hash no desinfecta ni es una firma.
 16. Se ha implantado una solución VoIP que usa el protocolo SIP pero, al establecer sesiones con usuarios de fuera del organismo, la llamada se corta o congela y después, se restablece. Este problema no sucede en sesiones entre usuarios internos del organismo, ¿por qué puede ser?
    - **Respuesta correcta:** La salida a Internet está empleando NAT.
-   - **Clave:** Pregunta oficial #17 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial verificada «La salida a Internet está empleando NAT.» (repasar Tema IV.7 en el Manual).
+   - **Clave:** SIP lleva las direcciones IP y los puertos dentro de sus mensajes (SDP), así que el NAT de salida a Internet puede romper el audio (RTP) con usuarios externos. Se resuelve con STUN, TURN, ICE, ALG o un SBC.
 17. Se ha instalado un servidor de correo con Postfix y se está decidiendo si utilizar POP3 o IMAP en los clientes de correo. ¿Cuál de las siguientes opciones es INCORRECTA?
    - **Respuesta correcta:** Con POP3, si los usuarios organizan sus correos electrónicos en un dispositivo mediante carpetas, ya no tendrán que hacerlo en el resto de dispositivos porque se replica la organización en carpetas.
-   - **Clave:** Pregunta oficial #18 (TAI LI 2024 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+   - **Clave:** La afirmación incorrecta es la d): POP3 descarga los mensajes al dispositivo y no sincroniza carpetas entre dispositivos. Eso es precisamente lo que permite IMAP.
 18. Se necesita saber los usuarios que acceden a la base de datos de la biblioteca y desde qué host o IP. Para averiguarlo, en la consola de administración de la base de datos, ejecutará el comando:
    - **Respuesta correcta:** mysql> SELECT user,host FROM mysql.user
-   - **Clave:** Pregunta oficial #19 (TAI LI 2024 modelo A · Supuesto II). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** La tabla mysql.user guarda las cuentas como pares usuario@host. SELECT user, host FROM mysql.user muestra los usuarios y desde qué host o IP pueden conectarse.
 19. Se quiere aplicar políticas de seguridad al grupo de usuarios Profesores utilizando Directorio Activo y GPOs. Una buena práctica es definir primero:
    - **Respuesta correcta:** Una Unidad Organizativa (OU) para el grupo de usuarios Profesores.
-   - **Clave:** Pregunta oficial #20 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial verificada «Una Unidad Organizativa (OU) para el grupo de usuarios Profesores.» (repasar Tema IV.1 en el Manual).
+   - **Clave:** Lo recomendable es crear una unidad organizativa para los usuarios Profesores y vincularle las GPO, ya que las directivas se aplican a sitios, dominios y UO.
 20. Como administrador de correo, quiere cambiar el mensaje HELO que aparece cuando se establecen conexiones al servidor SMTP. Actualmente aparece el nombre del servidor, pero quiere que muestre "CORREOBIBLIOTECA" y además, que el cambio se aplique en todos los servidores SMTP que existan, no solo en aquel en el que está trabajando. ¿Cómo lo haría?
    - **Respuesta correcta:** Editando el parámetro $helo_name en /etc/postfix/main.cf y reiniciando posteriormente el servidor Postfix.
-   - **Clave:** Pregunta de reserva #1 (TAI LI 2024 modelo A · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+   - **Clave:** Según la plantilla oficial, la d): el nombre que Postfix anuncia en el HELO/EHLO se configura en /etc/postfix/main.cf (parámetro smtp_helo_name, que por defecto toma $myhostname) y después se recarga Postfix. master.cf define los servicios, no estos parámetros.
 21. Como no hay suficientes tomas Ethernet en la zona física donde están los profesores, se va a instalar una red WiFi con protocolo WPA3-Enterprise. En este caso, para acceder a la red WiFi habrá que utilizar:
    - **Respuesta correcta:** Un servidor RADIUS o cualquier solución que permita EAP-TLS.
-   - **Clave:** Pregunta de reserva #2 (TAI LI 2024 modelo A · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+   - **Clave:** WPA3-Enterprise autentica a cada usuario con 802.1X/EAP contra un servidor RADIUS (por ejemplo, con EAP-TLS y certificados), no con una contraseña compartida.
 22. En la base de datos MySQL de Profesores, nos piden que añadamos una tabla de los profesores para el curso de INGLES BASICO, que se llamará "ProfesoresIngles" con sus nombres y apellidos. Para ello, y tras acceder como root a MYSQL, ingresaremos el comando:
    - **Respuesta correcta:** CREATE TABLE ProfesoresIngles (id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, nombre VARCHAR(30), apellido1 VARCHAR(30), apellido2 VARCHAR(30));
-   - **Clave:** Pregunta de reserva #3 (TAI LI 2024 modelo A · Supuesto II). Clave: respuesta oficial definitiva verificada «CREATE TABLE ProfesoresIngles (id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, nombre VARCHAR(30), apellido1 VARCH».
+   - **Clave:** En MySQL, CREATE TABLE define cada columna con su tipo; id INT NOT NULL PRIMARY KEY AUTO_INCREMENT crea una clave numérica autoincremental. Las demás opciones no son SQL válido.
 23. Ha instalado el servicio Nagios para monitorizar los servidores y servicios en su sistema y quiere monitorizar, además, la URL de profesores (https://profesores.es), pero antes quiere comprobar que este servicio está configurado correctamente. Para ello, utilizará el comando:
    - **Respuesta correcta:** nagios –v /usr/local/nagios/etc/nagios.cfg
-   - **Clave:** Pregunta de reserva #4 (TAI LI 2024 modelo A · Supuesto II). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
+   - **Clave:** nagios -v fichero.cfg verifica la configuración de Nagios antes de reiniciarlo. systemctl status solo muestra el estado del servicio.
 24. Se ha instalado un servidor web con HTTPS y certificado SSL de servidor para proteger la conexión entre los clientes y el servidor, para lo cual la conexión usará TLS. Según las recomendaciones del Centro Criptológico Nacional, ¿cuál es la versión mínima y la recomendada a usar en TLS?
    - **Respuesta correcta:** La versión mínima aceptable es la 1.2 y se recomienda usar la 1.3
-   - **Clave:** Pregunta de reserva #5 (TAI LI 2024 modelo A · Supuesto II). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
+   - **Clave:** Las guías del CCN establecen TLS 1.2 como versión mínima aceptable y recomiendan TLS 1.3. Las versiones 1.0 y 1.1 están obsoletas.
 
 ## [III] TAI LI 2023 (OEP 2020-2022) · Supuesto I (Desarrollo)
 
@@ -1071,73 +1071,73 @@ Un interesado podrá solicitar representación para tantos trámites como consid
 
 1. En el diagrama de clases la relación existente entre "Solicitud Representación" y "Trámite", ¿qué multiplicidades serían compatibles con los requisitos planteados en el enunciado?
    - **Respuesta correcta:** ‘0..N' en el recuadro "SR>T" y ‘1' en el recuadro "T>SR".
-   - **Clave:** Pregunta oficial #1 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial verificada «‘0..N’ en el recuadro “SR>T” y ‘1’ en el recuadro “T>SR”.» (repasar Tema III.4 en el Manual).
+   - **Clave:** Cada representación vale solo para un trámite (multiplicidad 1 en el extremo de Trámite) y un trámite puede tener cualquier número de solicitudes de representación (0..N en el extremo de Solicitud Representación). Según la plantilla oficial, eso corresponde a 0..N en «SR>T» y 1 en «T>SR».
 2. En Java SE 17, ¿con qué visibilidad se deben generar los atributos de la clase Data Access Object Solicitudes si se quiere tener acceso directamente desde cualquier otro objeto, sin mediación de métodos?
    - **Respuesta correcta:** Se usará el modificador "public".
-   - **Clave:** Pregunta oficial #2 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «Se usará el modificador "public".».
+   - **Clave:** public permite acceder al atributo desde cualquier clase. protected limita el acceso al paquete y a las subclases, sin modificador queda en el paquete y private, en la propia clase.
 3. En Java SE 17, ¿cuál de los siguientes tipos de colección no admite duplicados?
    - **Respuesta correcta:** Set
-   - **Clave:** Pregunta oficial #3 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «Set».
+   - **Clave:** Set no admite elementos duplicados (HashSet, TreeSet…). List y Stack sí los admiten y Collection es la interfaz raíz, que no impone esa restricción.
 4. Para crear una tabla llamada Usuario, ¿qué sentencia SQL debemos ejecutar?
    - **Respuesta correcta:** CREATE TABLE Usuario (idUsuario bigint PRIMARY KEY, nombre varchar(255));
-   - **Clave:** Pregunta oficial #4 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** Las tablas se crean con CREATE TABLE. ALTER modifica una tabla existente, DROP la elimina e INSERT añade filas.
 5. Si fuese el motor de Base de Datos ORACLE, indique cuál de los siguientes es un lenguaje de procedimiento cuya sintaxis permite insertar sentencias SQL y se almacena compilado dentro de la base de datos:
    - **Respuesta correcta:** PL/SQL
-   - **Clave:** Pregunta oficial #5 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** PL/SQL es el lenguaje procedimental de Oracle que incluye sentencias SQL. Los procedimientos, funciones, paquetes y triggers se guardan compilados en la base de datos. Transact-SQL es el equivalente de SQL Server.
 6. Se ha heredado una librería compilada que realiza la conexión a un importante servicio de comprobación de Cl@ve PIN, ¿qué patrón de diseño permite reutilizar este objeto?
    - **Respuesta correcta:** Adaptador (Adapter)
-   - **Clave:** Pregunta oficial #6 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Ley 40/2015 (arts. 38–46) y RD 203/2021: sede electrónica, PAGe (administracion.gob.es), Cl@ve, sello/CSV y servicios comunes AGE (Red SARA, SIR, DIR3, FACe).
+   - **Clave:** El patrón Adaptador (Adapter) envuelve un componente que ya existe, como una librería compilada que no se puede modificar, para ofrecer la interfaz que espera nuestro sistema.
 7. La última versión del estándar de UML es:
    - **Respuesta correcta:** 2.5
-   - **Clave:** Pregunta oficial #7 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).
+   - **Clave:** De las opciones, la versión más reciente de UML es la 2.5; en concreto, la 2.5.1 de 2017. UML 3.0 no existe.
 8. En UML un diagrama de componentes:
    - **Respuesta correcta:** Describe cómo un sistema de software se divide en componentes y muestra las dependencias entre ellos.
-   - **Clave:** Pregunta oficial #8 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: POO/UML: patrones GoF (creacionales, estructurales, comportamiento); UML estructurales (clases, componentes, despliegue) vs. comportamiento (secuencia, casos de uso, actividad).
+   - **Clave:** El diagrama de componentes muestra cómo se divide el software en componentes y las dependencias entre ellos. La a) describe el diagrama de clases, la c) el de despliegue y la d) el de objetos.
 9. ¿Qué framework se puede usar para aplicaciones de escritorio nativas .NET?
    - **Respuesta correcta:** .NET MAUI
-   - **Clave:** Pregunta oficial #9 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «.NET MAUI».
+   - **Clave:** Según la plantilla oficial, .NET MAUI, el framework multiplataforma de .NET para crear apps nativas de escritorio (Windows y macOS) y móviles. Blazor Hybrid muestra componentes web dentro de una app nativa y JavaFX es de Java.
 10. ¿Cuál es la normativa que define los requisitos de accesibilidad de los sitios web y aplicaciones móviles de los organismos del sector público?
    - **Respuesta correcta:** Real Decreto 1112/2018, de 7 de septiembre.
-   - **Clave:** Pregunta oficial #10 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
+   - **Clave:** El Real Decreto 1112/2018, de 7 de septiembre, regula la accesibilidad de los sitios web y las aplicaciones móviles del sector público. Traspone la Directiva (UE) 2016/2102.
 11. En nuestra aplicación Java, ¿qué paquetes usaríamos para establecer la conexión a la base de datos de NOTIFICACION?
    - **Respuesta correcta:** javax.naming y javax.sql
-   - **Clave:** Pregunta oficial #11 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** En Java EE, la conexión a la base de datos suele obtenerse buscando un DataSource (javax.sql) mediante JNDI (javax.naming). En Jakarta EE, javax.naming y javax.sql se mantienen porque forman parte de Java SE.
 12. Se quiere desarrollar un microservicio para que el personal funcionario pueda consultar el estado de una notificación enviada. ¿Qué especificación de la comunidad, alineada con Jakarta EE Core Profile, es la indicada para desarrollarlo?
    - **Respuesta correcta:** Microprofile
-   - **Clave:** Pregunta oficial #12 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: RDL 5/2015 (TREBEP): art. 8 clases de personal; art. 55 igualdad, mérito y capacidad; art. 76 grupos (C1: Bachiller o Técnico).
+   - **Clave:** MicroProfile es la especificación de la comunidad (Eclipse) para microservicios Java, alineada con el Core Profile de Jakarta EE: REST, configuración, health checks, métricas, JWT, etc.
 13. En el equipo de desarrollo se ha decidido usar Selenium WebDriver para:
    - **Respuesta correcta:** Automatizar la ejecución de pruebas en el navegador.
-   - **Clave:** Pregunta oficial #13 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** Selenium WebDriver controla el navegador desde el código para automatizar las pruebas funcionales de interfaces web.
 14. ¿Cuál es una herramienta de análisis de seguridad y calidad de código?
    - **Respuesta correcta:** SonarQube
-   - **Clave:** Pregunta oficial #14 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «SonarQube».
+   - **Clave:** SonarQube es una plataforma de análisis estático que mide la calidad y la seguridad del código: bugs, vulnerabilidades, code smells y cobertura. Las otras opciones no existen.
 15. ¿Qué tecnología de las siguientes es adecuada para implementar la recepción de notificaciones nativas en los teléfonos inteligentes del representante y del interesado?
    - **Respuesta correcta:** Mobile push
-   - **Clave:** Pregunta oficial #16 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «Mobile push».
+   - **Clave:** Las notificaciones nativas en los móviles llegan por servicios push (APNs en iOS y FCM en Android). WebView es un componente para mostrar web y CDMA y Wi-Fi son tecnologías de comunicación.
 16. ¿Cuál de los siguientes lenguajes de estilos emplearía si le piden modificar el color de un botón en el frontal web?
    - **Respuesta correcta:** CSS
-   - **Clave:** Pregunta oficial #17 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** CSS es el lenguaje de estilos de las páginas web; el color de un botón se cambia, por ejemplo, con background-color. XSL sirve para transformar XML.
 17. ¿Cómo se conoce el conjunto de pautas, componentes y herramientas que respaldan las mejores prácticas de diseño de la interfaz de usuario, perteneciente a Google?
    - **Respuesta correcta:** Material Design
-   - **Clave:** Pregunta oficial #18 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial verificada «Material Design» (repasar Tema III.8 en el Manual).
+   - **Clave:** Material Design es el sistema de diseño de Google, con pautas, componentes y herramientas para crear interfaces de usuario.
 18. ¿A qué corresponde el ataque conocido por el acrónimo CSRF, que permite al atacante forzar al usuario a ejecutar acciones no deseadas en la aplicación web en la que está actualmente autenticado?
    - **Respuesta correcta:** Cross Site Request Forgery
-   - **Clave:** Pregunta oficial #19 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Accesibilidad/Seguridad dev: RD 1112/2018 exige WCAG 2.1 AA (POUR); OWASP: SQLi→parametrizadas, XSS→escapar salida+CSP, CSRF→tokens+SameSite.
+   - **Clave:** CSRF (Cross-Site Request Forgery) hace que el navegador de un usuario autenticado envíe peticiones no deseadas a la aplicación. Se mitiga con tokens anti-CSRF y cookies SameSite.
 19. Señale el software que permite automatizar la construcción y despliegue de un proyecto utilizando el concepto de pipelines:
    - **Respuesta correcta:** Jenkins
-   - **Clave:** Pregunta oficial #20 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Ágiles/CI-CD: Scrum (PO, SM, Developers; Sprint 1–4 sem.); Kanban limita WIP; CI/CD automatiza build, pruebas y despliegue.
+   - **Clave:** Jenkins es un servidor de automatización CI/CD que define la construcción, las pruebas y el despliegue como pipelines (Jenkinsfile). RabbitMQ y Kafka son sistemas de mensajería y Subversion, control de versiones.
 20. ¿Qué característica o atributo de seguridad de las cookies, permite que el navegador solo envíe la cookie al servidor si ésta se originó en el mismo sitio web al que estamos intentando contactar?
    - **Respuesta correcta:** SameSite
-   - **Clave:** Pregunta de reserva #2 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial definitiva verificada «SameSite».
+   - **Clave:** El atributo SameSite (Strict o Lax) hace que la cookie no se envíe en peticiones iniciadas desde otros sitios, lo que mitiga el CSRF. Secure obliga a usar HTTPS y HttpOnly impide leer la cookie desde JavaScript.
 21. En PHP, señale qué variable de entorno se puede usar para almacenar datos del inicio de sesión de un usuario:
    - **Respuesta correcta:** $_SESSION
-   - **Clave:** Pregunta de reserva #3 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: respuesta oficial verificada «$_SESSION» (repasar Tema III.7 en el Manual).
+   - **Clave:** $_SESSION es la superglobal de PHP para guardar los datos de la sesión del usuario (tras session_start()). La de variables globales es $GLOBALS.
 22. ¿Qué conjunto de herramientas de presentación y comportamiento ofrece componentes para trabajar en la parte dinámica del frontal web HTML?
    - **Respuesta correcta:** Bootstrap
-   - **Clave:** Pregunta de reserva #4 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** Bootstrap ofrece componentes CSS y JavaScript (modales, desplegables, carruseles…) para el frontal web. NumPy y TensorFlow son librerías de Python y ActiveMQ es un broker de mensajería.
 23. ¿Qué método estático usaría para convertir una cadena JSON en un valor u objeto javascript?:
    - **Respuesta correcta:** JSON.parse()
-   - **Clave:** Pregunta de reserva #5 (TAI LI 2023 (OEP 2020-2022) · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** JSON.parse() convierte una cadena JSON en un valor u objeto de JavaScript y JSON.stringify() hace lo contrario.
 
 ## [IV] TAI LI 2023 (OEP 2020-2022) · Supuesto II (Sistemas)
 
@@ -1167,79 +1167,79 @@ Nota aclaratoria: los PCs de Usuario tienen sistema operativo Windows 10 y tanto
 
 1. En los PCs de los usuarios hay que purgar la memoria caché de la resolución DNS. ¿Cuál de los siguientes comandos habría que lanzar desde la consola de PowerShell?
    - **Respuesta correcta:** ipconfig /flushdns
-   - **Clave:** Pregunta oficial #1 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.
+   - **Clave:** ipconfig /flushdns vacía la caché de resolución DNS de Windows; en PowerShell también existe Clear-DnsClientCache. ifconfig es de Unix y no tiene esa opción.
 2. En todos los PCs de usuario existe un usuario local llamado Infocentro utilizado para labores de mantenimiento. ¿Qué comando utilizaríamos desde la línea de comandos de Windows PowerShell para ver más información sobre este usuario?
    - **Respuesta correcta:** net user Infocentro
-   - **Clave:** Pregunta oficial #2 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.
+   - **Clave:** net user <nombre> muestra la información de una cuenta local: grupos, último inicio de sesión, caducidad de la contraseña, etc. En PowerShell, el equivalente es Get-LocalUser.
 3. En el contexto de la administración del almacenamiento, ¿qué es el "Thin Provisioning"?
    - **Respuesta correcta:** Es un método de virtualización de almacenamiento que permite asignar el espacio de almacenamiento de una manera flexible bajo demanda.
-   - **Clave:** Pregunta oficial #3 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial verificada «Es un método de virtualización de almacenamiento que permite asignar el espacio de almacenamiento de una maner» (repasar Tema IV.2 en el Manual).
+   - **Clave:** El thin provisioning asigna el espacio bajo demanda: el volumen se presenta con su tamaño lógico completo, pero solo ocupa espacio físico a medida que se escribe. Es lo contrario del thick provisioning.
 4. En uno de los servidores de la Subred de Aplicaciones del Modelo B se va a instalar un software de monitorización para Linux. Indique de entre los siguientes, cuál cumpliría esa función:
    - **Respuesta correcta:** Check_MK
-   - **Clave:** Pregunta oficial #4 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+   - **Clave:** Checkmk (Check_MK) es una solución de monitorización para Linux basada originalmente en Nagios. Nagstamon es solo un monitor de escritorio para consultar el estado de Nagios, Redis es una base de datos en memoria y Jenkins, una herramienta de CI/CD.
 5. ¿Qué máscara deberá tener la red 10.20.30.0 del modelo A para que haya cuatro subredes como en el Modelo B?
    - **Respuesta correcta:** 255.255.255.192
-   - **Clave:** Pregunta oficial #5 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial verificada «255.255.255.192» (repasar Tema IV.7 en el Manual).
+   - **Clave:** Para obtener cuatro subredes a partir de una /24 hacen falta 2 bits más: /26, es decir, 255.255.255.192. Cada subred tiene 64 direcciones (62 para equipos). Las otras máscaras no son válidas.
 6. Necesitamos borrar la caché de las direcciones físicas (Mac Address) en uno de los servidores que ofrece la aplicación de Intranet de la Subred de Aplicaciones del Modelo B. ¿Cuál de los siguientes comandos utilizaría?
    - **Respuesta correcta:** arp -d
-   - **Clave:** Pregunta oficial #6 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.
+   - **Clave:** arp -d elimina entradas de la caché ARP (IP→MAC). En los Linux modernos también se puede usar ip neigh flush.
 7. Si tenemos en cuenta que la primera subred para PCs de Usuario del Modelo B es la 10.20.30.0/26, ¿cuáles son las direcciones de Red y Broadcast?
    - **Respuesta correcta:** 10.20.30.0 y 10.20.30.63
-   - **Clave:** Pregunta oficial #7 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+   - **Clave:** En la red 10.20.30.0/26 (bloques de 64 direcciones), la dirección de red es la .0, la de broadcast la .63 y los equipos van de la .1 a la .62.
 8. Para optimizar el acceso a Internet, se opta por instalar un servidor proxy-caché que soporte los protocolos HTTP, HTTP/2, HTTPS. ¿Cuál de las siguientes soluciones puede realizar dicha función?
    - **Respuesta correcta:** SQUID
-   - **Clave:** Pregunta oficial #8 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.
+   - **Clave:** Squid es un proxy-caché web que soporta HTTP y HTTPS. InfluxDB es una base de datos de series temporales, Grafana una herramienta de visualización y Check_MK, de monitorización.
 9. Una vez implementado "teletrabajo" mediante VPN, se quiere dotar de mayor seguridad mediante el envío de un código por SMS al teléfono móvil del trabajador. ¿Cómo se denomina a este tipo de validación?
    - **Respuesta correcta:** Doble factor de autenticación.
-   - **Clave:** Pregunta oficial #9 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.
+   - **Clave:** Combinar la contraseña de la VPN (algo que se sabe) con un código SMS en el móvil (algo que se tiene) es autenticación de doble factor (2FA).
 10. En la subred de DMZ del Modelo B se quiere implementar un servicio de correo seguro. Cuáles, de entre los siguientes, son los puertos seguros para los protocolos POP, SMTP e IMAP:
    - **Respuesta correcta:** POP:995 / SMTP:465 / IMAP:993
-   - **Clave:** Pregunta oficial #10 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+   - **Clave:** Los puertos seguros (TLS implícito) son POP3S 995, SMTPS 465 e IMAPS 993. Para el envío también se usa el 587 con STARTTLS.
 11. Para la aplicacion AutoFirma 1.8.2 de las estaciones de trabajo de la organizacion, ¿qué algoritmo de huella para la firma se permite de los siguientes?
    - **Respuesta correcta:** SHA384
-   - **Clave:** Pregunta oficial #11 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial verificada «SHA384» (repasar Tema IV.5 en el Manual).
+   - **Clave:** AutoFirma usa como algoritmos de huella SHA-1, SHA-256, SHA-384 y SHA-512. MD5 no se admite por inseguro, y ECDSA y DSA no son algoritmos de huella, sino de firma.
 12. En la organización se están planteando instalar puntos de acceso WiFi. ¿Cuál de estos estándares puede funcionar a 2,4 GHz, 5 GHz y 6 GHz?
    - **Respuesta correcta:** 802.11be
-   - **Clave:** Pregunta oficial #12 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial definitiva verificada «802.11be».
+   - **Clave:** Según la plantilla oficial, 802.11be (Wi-Fi 7) es el estándar que funciona en las tres bandas: 2,4, 5 y 6 GHz. 802.11ax (Wi-Fi 6) trabaja en 2,4 y 5 GHz y solo su extensión Wi-Fi 6E añade los 6 GHz; 802.11ac solo usa 5 GHz.
 13. Desde su equipo en la subred de PCs de Usuarios del Modelo B y como administrador de los equipos del resto de subredes, necesita conectarse mediante SSH y SCP. ¿Qué puerto o puertos estándares deberían tener abiertos en el firewall para realizar esta labor?
    - **Respuesta correcta:** Puerto 22 tanto para SSH como SCP.
-   - **Clave:** Pregunta oficial #13 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+   - **Clave:** SCP y SFTP funcionan sobre SSH, así que basta con abrir el puerto 22. El 21 es el de control de FTP.
 14. Si hubiese instalado un IIS, ¿qué comando utilizaría para reiniciarlo?
    - **Respuesta correcta:** IISRESET
-   - **Clave:** Pregunta oficial #14 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial verificada «IISRESET» (repasar Tema IV.8 en el Manual).
+   - **Clave:** iisreset detiene y reinicia los servicios de Internet Information Services.
 15. En uno de los servidores de la Subred de Aplicaciones del Modelo B se necesita realizar una captura del tráfico que pasa por la interfaz de red eth1 y guardarlo en fichero.out para su posterior análisis, ¿cuál de las siguientes sentencias es la correcta?
    - **Respuesta correcta:** tcpdump -i eth1 -w fichero.out
-   - **Clave:** Pregunta oficial #15 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+   - **Clave:** tcpdump -i eth1 -w fichero.out captura el tráfico de la interfaz eth1 y lo guarda en formato pcap. snoop es la herramienta de Solaris y -o no sirve para escribir la captura.
 16. En el servidor de la Subred de Aplicaciones que sirve las páginas de la intranet en el dominio intranet.sgi.es y que utiliza Apache 2.4, quieren servir páginas de otros dominios. ¿Cuál de las siguientes directivas debe utilizar?
    - **Respuesta correcta:** VirtualHost
-   - **Clave:** Pregunta oficial #16 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+   - **Clave:** En Apache, cada bloque <VirtualHost> define un sitio (ServerName/ServerAlias), de modo que un servidor puede servir varios dominios.
 17. Se quiere crear una nueva vLAN en el organismo. ¿Qué opción de las vLAN hace que las tramas Ethernet incorporen la etiqueta "vLAN ID"?
    - **Respuesta correcta:** tagged
-   - **Clave:** Pregunta oficial #17 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Adm. LAN: DHCP 67/68 (DORA), DNS 53, VLAN 802.1Q (requiere L3 inter-VLAN), SNMPv3 161/162, NTP 123, 802.1X+RADIUS.
+   - **Clave:** Un puerto tagged (802.1Q) añade a las tramas la etiqueta con el VLAN ID; los puertos troncales llevan tráfico etiquetado de varias VLAN. Un puerto untagged envía las tramas sin etiqueta.
 18. Indique qué herramienta desarrollada por el CCN-CERT, es una plataforma de análisis avanzado de malware:
    - **Respuesta correcta:** ADA
-   - **Clave:** Pregunta oficial #18 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
+   - **Clave:** ADA es la plataforma de análisis avanzado de malware del CCN-CERT. Las demás opciones no son herramientas del CCN.
 19. En el clúster de Firewalls del modelo B se quiere implementar un módulo de seguridad para filtrar y monitorear el tráfico HTTP desde Internet a nuestros servidores WEB. ¿Cuál de los siguientes módulos debe implementarse para cumplir esta función?
    - **Respuesta correcta:** WAF - Web Application Firewall
-   - **Clave:** Pregunta oficial #19 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Web/TLS: HTTP 80, HTTPS 443, HTTP/3 sobre QUIC/UDP; TLS 1.3 (Forward Secrecy); HSTS fuerza HTTPS; 401 no autenticado, 403 prohibido, 404 no encontrado.
+   - **Clave:** Un WAF (Web Application Firewall) inspecciona el tráfico HTTP/HTTPS hacia las aplicaciones web y bloquea ataques como inyección SQL o XSS (por ejemplo, con las reglas OWASP CRS).
 20. En la Subred de PCs de Usuario del Modelo B, los PCs tienen el sistema operativo Windows 10. Necesitamos saber la tabla de enrutamiento de los equipos. ¿Cuál de los siguientes comandos permite ver esa información?
    - **Respuesta correcta:** route print
-   - **Clave:** Pregunta oficial #20 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+   - **Clave:** route print muestra la tabla de enrutamiento de Windows (también netstat -r). ip route es de Linux.
 21. ¿Qué comando muestra información del conjunto resultante de directivas (RSoP) para un usuario y equipo de destino en los equipos Windows 10 de la Subred de PCs de Usuario del Modelo B?
    - **Respuesta correcta:** gpresult
-   - **Clave:** Pregunta de reserva #1 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+   - **Clave:** gpresult muestra el conjunto resultante de directivas (RSoP) que se aplica a un usuario y a un equipo; por ejemplo, gpresult /r o /h informe.html.
 22. Una vez implementado el acceso telemático a la oficina o "teletrabajo" mediante VPN, en relación con esta tecnología, indique en qué RFC está definido el protocolo PPTP:
    - **Respuesta correcta:** RFC 2637
-   - **Clave:** Pregunta de reserva #2 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.
+   - **Clave:** PPTP está definido en la RFC 2637. La RFC 2661 es L2TP y la 1661, PPP.
 23. Los dispositivos de interconexión de redes de nuestro sistema, son compatibles con POE++. Señale la afirmación correcta con respecto a este término:
    - **Respuesta correcta:** Se subdivide en dos tipos: Tipo 3 y Tipo 4.
-   - **Clave:** Pregunta de reserva #3 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial verificada «Se subdivide en dos tipos: Tipo 3 y Tipo 4.» (repasar Tema IV.10 en el Manual).
+   - **Clave:** PoE++ es el estándar IEEE 802.3bt y tiene dos tipos: el Tipo 3 (hasta 60 W en el PSE) y el Tipo 4 (hasta unos 90-100 W). 802.3at es PoE+, que entrega 25,5 W al dispositivo.
 24. Si fuese el motor de Base de Datos ORACLE, indique cuál de los siguientes comandos utilizaria para crear una copia de seguridad de la base de datos origen:
    - **Respuesta correcta:** RMAN
-   - **Clave:** Pregunta de reserva #4 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: respuesta oficial definitiva verificada «RMAN».
+   - **Clave:** RMAN (Recovery Manager) es la herramienta de Oracle para hacer y restaurar copias de seguridad de la base de datos.
 25. Se ha decidido que la última IP válida de host para la Subred de Aplicaciones del Modelo B sea considerada como Puerta de Enlace o Default Gateway. Según este criterio, señale la opción correcta teniendo en cuenta que esta subred tiene el direccionamiento
    - **Respuesta correcta:** 10.20.30.190
-   - **Clave:** Pregunta de reserva #5 (TAI LI 2023 (OEP 2020-2022) · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+   - **Clave:** La subred de aplicaciones es la tercera /26: 10.20.30.128/26. Su broadcast es la .191, así que la última IP válida para equipos, y la puerta de enlace, es la 10.20.30.190.
 
 ## [III] TAI LI 2019 · Supuesto I (Desarrollo)
 
@@ -1267,10 +1267,10 @@ Salvo que el enunciado diga lo contrario, se asume que aquellas preguntas que co
 
 1. Se necesita presentar una estadística utilizando HTML5 mediante una tabla en la que una de sus columnas contendrá la descripción de cada Proceso Selectivo. Suponiendo que a dicha columna la denominamos "Proceso", ¿qué etiqueta deberá utilizar para definir la celda de encabezado de la tabla para dicha columna, con un formato de letra diferenciado?
    - **Respuesta correcta:** <th>Proceso</th>
-   - **Clave:** Pregunta oficial #1 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** <th> define una celda de encabezado de tabla; los navegadores la muestran por defecto en negrita y centrada. Las demás etiquetas no existen en HTML (sí existe <thead>, que agrupa filas de encabezado).
 2. Le indican que debe presentar también una lista de opositores con las notas correspondientes a los dos primeros ejercicios. Las notas se representarán como una lista anidada para cada opositor, debiendo ser el resultado a obtener: • Opositor ◦ Nota 1 ◦ Nota 2 ¿Cuál es el código HTML5 correcto si presentamos un solo opositor?
    - **Respuesta correcta:** <ul><li>Opositor<ul><li>Nota 1</li><li>Nota 2</li></ul></li></ul>
-   - **Clave:** Pregunta oficial #2 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** Una lista anidada se escribe con un <ul> completo dentro del <li> del elemento padre, antes de cerrar ese </li>. <li1> y <li2> no existen.
 3. En el formulario web de inscripción se le pide forzar a la introducción del nombre del opositor como campo obligatorio. Para desarrollar esta petición, de entre las siguientes opciones de código, ¿cuál debería utilizar para incorporarlo en el fragmento de código marcado como [---------------------------------------] ?
 <form>
 <label for="username">Nombre de Opositor:</label>
@@ -1278,19 +1278,19 @@ Salvo que el enunciado diga lo contrario, se asume que aquellas preguntas que co
 <input type="submit" value="Confirmar"/>
 </form>
    - **Respuesta correcta:** <input type="text" name="username" required/>
-   - **Clave:** Pregunta oficial #3 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «<input type="text" name="username" required/>».
+   - **Clave:** El atributo booleano required de HTML5 hace obligatorio el campo: el navegador no envía el formulario si está vacío. Aun así, hay que validarlo también en el servidor.
 4. En la página web a la que accederán los aspirantes, se quiere aplicar el color verde a todos los elementos que tengan etiqueta <a> que sean hijos de un elemento con etiqueta <li> ¿Cuál es el código CSS adecuado?
    - **Respuesta correcta:** li>a {color: green;}
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) li>a {color: green;}
+   - **Clave:** El combinador > selecciona los hijos directos: li > a. li.a seleccionaría li con clase «a» y li#a, li con id «a».
 5. Un compañero le consulta la forma de aplicar el modelo de Diseño de Caja Flexible (o Flexbox) a un elemento div con id="principal". De entre los siguientes, ¿cuál es el código CSS correcto que debería proponer?
    - **Respuesta correcta:** div#principal {display: flex;}
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) div#principal {display: flex;}
+   - **Clave:** Flexbox se activa con display: flex (o inline-flex) en el contenedor.
 6. Se han detectado varios errores en la exportación a XML de los diferentes listados de notas y le solicitan su ayuda. Sin tener en cuenta si la información está bien representada, ¿cuál de los siguientes XML está bien formado?
    - **Respuesta correcta:** <Opositor>Winston Churchill<Nota1/>95<Nota2/>65</Opositor>
-   - **Clave:** Pregunta oficial #6 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** La c) es la única bien formada: <Nota1/> y <Nota2/> son elementos vacíos y el resto es texto. XML distingue mayúsculas de minúsculas, así que la a) falla (<Nota1>…</nota1>); la b) cruza las etiquetas y la d) usa cierres sin nombre.
 7. En su Subdirección van a usar JSON para realizar intercambio de datos, y le preguntan, de entre los siguientes, cuál sería un fichero JSON válido.
    - **Respuesta correcta:** {"nombre": "Juana", "apellido": "Ruiz"}
-   - **Clave:** Pregunta oficial #7 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** En JSON las claves y las cadenas van siempre entre comillas dobles y los pares se separan con comas. Las comillas simples o las claves sin comillas no son válidas.
 8. Dentro de las tecnologías para el desarrollo web utilizadas en su unidad, se contempla utilizar javascript. ¿Qué valor devuelve la siguiente función javascript?
 Function prueba() {
 var i = 1;
@@ -1300,27 +1300,27 @@ j += i;
 i += 2; }
 return j; }
    - **Respuesta correcta:** 9
-   - **Clave:** Pregunta oficial #8 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** El bucle suma i = 1, 3 y 5: j = 1 + 3 + 5 = 9. Cuando i llega a 7, la condición i < 7 es falsa y se devuelve j.
 9. Utilizando el lenguaje Python, a continuación se muestra la variable opositor, en la que se almacena el nombre y las puntuaciones de tres ejercicios por orden:
 opositor = {'nombre': 'Sandra Gomez', 'notas': [27, 36, 12]}
 ¿Cómo asignaría a una variable llamada notaSegundoEjercicio el valor 36?
    - **Respuesta correcta:** notaSegundoEjercicio = opositor['notas'][1]
-   - **Clave:** Pregunta oficial #9 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «notaSegundoEjercicio = opositor['notas'][1]».
+   - **Clave:** opositor['notas'] es la lista [27, 36, 12] y los índices empiezan en 0, así que [1] devuelve 36.
 10. Se está valorando la realización de otros desarrollos de Machine Learning para Python y le preguntan cuál de las siguientes podría ser una librería válida para ello.
    - **Respuesta correcta:** Keras
-   - **Clave:** Pregunta oficial #10 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «Keras».
+   - **Clave:** Keras es una API de deep learning para Python (hoy integrada en TensorFlow). Yum es un gestor de paquetes de Linux, Mahotas una librería de visión artificial y openpyxl sirve para trabajar con Excel.
 11. Le piden opinión porque en uno de los módulos Java se detecta un bucle que concatena una cantidad muy elevada de cadenas de texto, penalizando el rendimiento. ¿Qué clase de java.lang habría que utilizar para mejorar la eficiencia?
    - **Respuesta correcta:** StringBuilder
-   - **Clave:** Pregunta oficial #11 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «StringBuilder».
+   - **Clave:** StringBuilder es una cadena mutable: concatenar con append() no crea un String nuevo en cada iteración, como pasa con +. StringBuffer es la versión sincronizada.
 12. ¿Cómo debe definir el equipo de desarrollo en Java una clase llamada Ejercicio si quiere impedir que se pueda heredar de la misma?
    - **Respuesta correcta:** final class Ejercicio
-   - **Clave:** Pregunta oficial #12 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «final class Ejercicio».
+   - **Clave:** Una clase final no se puede heredar (como String). private no se puede aplicar a clases de nivel superior y closed e immutable no son modificadores de Java.
 13. En C# debe crear un objeto de tipo SqlConnection y que se llame al método Dispose, para así liberar recursos al final del bloque de código que aparece entre llaves. ¿Qué instrucción debemos utilizar?
    - **Respuesta correcta:** using (SqlConnection conn = new SqlConnection(connString)) {conn.Open();}
-   - **Clave:** Pregunta oficial #13 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «using (SqlConnection conn = new SqlConnection(connString)) {conn.Open();}».
+   - **Clave:** La instrucción using garantiza que se llame a Dispose() al salir del bloque, aunque haya excepciones. Funciona con cualquier objeto IDisposable.
 14. Para cumplir el cometido que le ha sido asignado va a tener que definir arrays. ¿Cuál es la forma correcta de definir un array de enteros en C#?
    - **Respuesta correcta:** int[] arrayEnteros = new[] {1, 2, 3};
-   - **Clave:** Pregunta oficial #14 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «int[] arrayEnteros = new[] {1, 2, 3};».
+   - **Clave:** En C#, los corchetes van con el tipo: int[] a = new[] {1, 2, 3}; (también valen new int[] {…} o {1, 2, 3}). La sintaxis int a[] es de C y C++.
 15. Su equipo está estudiando la información existente dispersa en distintas fuentes de datos con el fin de consolidarla. En una base de datos antigua, hay una tabla que contiene el siguiente registro:
 NIF: 12345678Z
 Nombre: Emilia
@@ -1330,41 +1330,41 @@ Direccion: Atocha 106
 Telefonos: 916666666;917777777
 ¿En qué forma normal está la tabla?
    - **Respuesta correcta:** No está en ninguna forma normal.
-   - **Clave:** Pregunta oficial #15 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «No está en ninguna forma normal.».
+   - **Clave:** El campo Telefonos contiene varios valores (es multivaluado), lo que incumple la 1FN, que exige valores atómicos. Por tanto, la tabla no está en ninguna forma normal.
 16. En la base de datos, el campo "IdFormaAcceso" de la tabla "Proceso" es de tipo char(1) y puede tomar los valores "L" (Ingreso Libre) y "P" (Promocion Interna). ¿Qué instrucción deberá utilizar para obtener un listado de todos los IdProceso de forma que aparezca el nombre descriptivo de la correspondiente Forma de Acceso?
    - **Respuesta correcta:** SELECT IdProceso, CASE IdFormaAcceso WHEN 'L' THEN 'Ingreso Libre' WHEN 'P' THEN 'Promocion Interna' END AS FormaAcceso FROM Proceso
-   - **Clave:** Pregunta oficial #16 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** CASE … WHEN … THEN … END es la expresión condicional estándar de SQL. IIF existe en SQL Server, pero con otra sintaxis, y IF…ENDIF y SWITCH no son SQL estándar.
 17. También le consultan sobre la sentencia SQL a utilizar para obtener el listado del identificador de los opositores (IdOpositor) que tienen más de una entrada en la tabla Solicitud.
    - **Respuesta correcta:** SELECT IdOpositor, COUNT(IdSolicitud) FROM Solicitud GROUP BY IdOpositor HAVING COUNT(IdSolicitud) > 1
-   - **Clave:** Pregunta oficial #17 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** Para filtrar por el resultado de una función de agregado se usa HAVING después de GROUP BY. WHERE filtra filas antes de agrupar y no puede usar COUNT.
 18. ¿Con qué instrucción ANSI SQL incrementaría un diez por ciento el valor de la columna Duracion para todos los registros de la tabla Ejercicio?
    - **Respuesta correcta:** UPDATE Ejercicio SET Duracion = Duracion * 1.1
-   - **Clave:** Pregunta oficial #18 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** La sintaxis es UPDATE tabla SET columna = expresión; sin WHERE afecta a todas las filas. Multiplicar por 1.1 sube el valor un 10 %.
 19. Si el campo DNI de la tabla Opositor es de tipo char(9), ¿cuál es la instrucción SQL para obtener el listado de todos los registros de la tabla Opositor cuyo DNI empieza por 3?
    - **Respuesta correcta:** SELECT * FROM Opositor WHERE DNI LIKE '3%'
-   - **Clave:** Pregunta oficial #19 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** LIKE '3%' busca los valores que empiezan por 3: % equivale a cualquier secuencia de caracteres y _ a un solo carácter.
 20. Como repositorio de código en su unidad se utiliza Git, y le preguntan, ¿qué comando, de entre los siguientes, muestra una lista de los commits anteriores?
    - **Respuesta correcta:** git log
-   - **Clave:** Pregunta oficial #20 (TAI LI 2019 · Supuesto I). Clave: Servicios/Pruebas/Git: REST (HTTP/JSON, PUT reemplaza, PATCH parcial) vs. SOAP (XML/WSDL); Git distribuido; pruebas unitarias→integración→sistema→aceptación.
+   - **Clave:** git log muestra el historial de commits. git status muestra el estado del área de trabajo, git fetch descarga del remoto y git commit crea un commit nuevo.
 21. Dentro del código de la página web a la que acceden los opositores, se encuentra el siguiente código HTML:
 <html><body><h1 id="titulo">Primer ejercicio TAI</h1></body></html>
 ¿Cuál es el código javascript para obtener la cadena "Primer ejercicio TAI"?
    - **Respuesta correcta:** var titulo = document.getElementById("titulo").firstChild.nodeValue;
-   - **Clave:** Pregunta de reserva #1 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** getElementById('titulo') devuelve el <h1>, su firstChild es el nodo de texto y nodeValue, el texto. También valdría textContent. InnerHTML e InnerText con mayúscula no existen, porque JavaScript distingue mayúsculas de minúsculas.
 22. El equipo de proyecto está estudiando varios framework para valorar su utilización. ¿Cuál es el propósito principal del framework de javascript Jest?
    - **Respuesta correcta:** Testeado de código.
-   - **Clave:** Pregunta de reserva #2 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** Jest es un framework de pruebas de JavaScript, creado por Meta, para pruebas unitarias, mocks y cobertura.
 23. Entre los lenguajes contemplados para el nuevo sistema de información se encuentra Python. De entre los siguientes, ¿cuál es un framework para desarrollo web en Python?
    - **Respuesta correcta:** Django
-   - **Clave:** Pregunta de reserva #3 (TAI LI 2019 · Supuesto I). Clave: respuesta oficial definitiva verificada «Django».
+   - **Clave:** Django es un framework web de Python que sigue el patrón MTV e incluye ORM, panel de administración, etc. Keras es de deep learning, pip es el gestor de paquetes y NumPy, de cálculo numérico.
 24. Se ha realizado un vídeo explicativo para los opositores y se ha publicado en una página web. ¿Qué mostrará el siguiente fragmento de código en un navegador que soporte HTML5?:
 <video width="320" height="240" controls><source src="movie.mp4" type="video/mp4"><source src="movie.ogg"
 type="video/ogg">No soportado</video>
    - **Respuesta correcta:** Se mostrará el vídeo "movie.mp4" si el navegador soporta el formato mp4.
-   - **Clave:** Pregunta de reserva #4 (TAI LI 2019 · Supuesto I). Clave: Web: HTML5 semántico, DOM, Same-Origin Policy flexibilizada con CORS; XML validado con XSD/DTD, consultado con XPath y transformado con XSLT.
+   - **Clave:** El navegador usa el primer <source> cuyo formato soporte, así que si soporta MP4 reproduce movie.mp4. El texto «No soportado» solo aparece en navegadores sin soporte para <video>.
 25. Para intentar obtener información de la base de datos de aspirantes, un usuario malintencionado introduce la siguiente cadena en el campo "Número de opositor" de un formulario incluido en la página web de inscripciones al proceso: 100 OR 1=1 ¿Qué técnica está utilizando?
    - **Respuesta correcta:** SQL Injection.
-   - **Clave:** Pregunta de reserva #5 (TAI LI 2019 · Supuesto I). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** Añadir «OR 1=1» hace que la condición sea siempre verdadera: es inyección SQL. Se previene con consultas parametrizadas (PreparedStatement) y validando las entradas.
 
 ## [IV] TAI LI 2019 · Supuesto II (Sistemas)
 
@@ -1372,79 +1372,79 @@ type="video/ogg">No soportado</video>
 
 1. El equipo de comunicaciones le asigna la red 10.0.4.0 con la máscara 255.255.255.128 para el direccionamiento de la DCM. ¿Cuantos bits tiene la máscara de red?
    - **Respuesta correcta:** 25
-   - **Clave:** Pregunta oficial #1 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial verificada «25» (repasar Tema IV.7 en el Manual).
+   - **Clave:** 255.255.255.128 tiene 25 bits a 1 (24 + 1, porque 128 = 10000000). Es una /25, con 126 direcciones para equipos.
 2. También le preguntan a qué Clase pertenece la red asignada (10.0.4.0).
    - **Respuesta correcta:** Clase A.
-   - **Clave:** Pregunta oficial #2 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «Clase A.».
+   - **Clave:** La clase de una dirección depende de su primer octeto: de 1 a 126, clase A (10 lo es, y además 10.0.0.0/8 es un rango privado); de 128 a 191, clase B; de 192 a 223, clase C; de 224 a 239, clase D (multicast).
 3. Para la CHT los compañeros de redes le asignan el direccionamiento 10.0.0.0/21. ¿Cuál es el número máximo de hosts disponible?
    - **Respuesta correcta:** 2046
-   - **Clave:** Pregunta oficial #3 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «2046».
+   - **Clave:** Una /21 deja 32 − 21 = 11 bits para equipos: 2¹¹ − 2 = 2046 direcciones utilizables.
 4. Dado el direccionamiento anterior (10.0.0.0/21) su responsable le pregunta cuál es el rango de hosts, para poder calcular si el direccionamiento es el adecuado.
    - **Respuesta correcta:** 10.0.0.1 - 10.0.7.254
-   - **Clave:** Pregunta oficial #4 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «10.0.0.1 - 10.0.7.254».
+   - **Clave:** 10.0.0.0/21 abarca de 10.0.0.0 a 10.0.7.255 (ocho bloques /24). La dirección de red es la 10.0.0.0, la de broadcast la 10.0.7.255 y los equipos van de la 10.0.0.1 a la 10.0.7.254.
 5. La DCM no es capaz de especificarle la versión de RHEL que tienen sus máquinas, por lo que debe decirles el comando a ejecutar. ¿Cuál de los siguientes sería?
    - **Respuesta correcta:** cat /etc/redhat-release
-   - **Clave:** Pregunta oficial #5 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «cat /etc/redhat-release».
+   - **Clave:** El fichero /etc/redhat-release contiene la versión de RHEL. También se puede consultar /etc/os-release o usar hostnamectl.
 6. Para poder tener conectividad, la CHT necesita poner una ruta persistente en una de sus máquinas Solaris a la red 10.0.5.0/24 con una máscara de red 255.255.255.0 y usando como puerta de enlace la dirección IP 10.0.5.150 ¿Cuál sería el comando correcto?
    - **Respuesta correcta:** route -p add -net 10.0.5.0/24 -gateway 10.0.5.150
-   - **Clave:** Pregunta oficial #6 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial verificada «route -p add -net 10.0.5.0/24 -gateway 10.0.5.150» (repasar Tema IV.7 en el Manual).
+   - **Clave:** En Solaris, route -p add guarda la ruta de forma persistente (sobrevive a los reinicios); por ejemplo: route -p add -net 10.0.5.0/24 -gateway 10.0.5.150.
 7. Se está realizando una auditoría de seguridad en uno de los servidores Linux y le preguntan dónde se están guardando las contraseñas encriptadas de los usuarios:
    - **Respuesta correcta:** /etc/shadow
-   - **Clave:** Pregunta oficial #7 (TAI LI 2019 · Supuesto II). Clave: Adm. SO: Linux /etc/shadow (hashes), /etc/fstab (montaje), systemd (systemctl); Windows AD DS, GPO (LSDOU), WSUS y PowerShell.
+   - **Clave:** Los hashes de las contraseñas se guardan en /etc/shadow, que solo puede leer root. /etc/passwd contiene los datos de las cuentas, con una «x» en lugar de la contraseña.
 8. Una pieza crucial en cualquier sistema informático son las BBDD. Le han informado que tanto la DCM como la CHT utilizan Oracle, pero no le han dicho la versión. ¿Qué consulta podría hacer en la base de datos para conocer esta información?
    - **Respuesta correcta:** SELECT * FROM V$VERSION
-   - **Clave:** Pregunta oficial #8 (TAI LI 2019 · Supuesto II). Clave: SQL: DDL (CREATE/ALTER/DROP/TRUNCATE), DML (SELECT/INSERT/UPDATE/DELETE), DCL (GRANT/REVOKE); WHERE filtra filas, HAVING filtra grupos; ACID.
+   - **Clave:** La vista V$VERSION de Oracle muestra la versión de la base de datos y de sus componentes.
 9. Se le solicita crear un backup del directorio /home/opositor/temas/ comprimido con gzip en RHEL. Indique el comando correcto para realizarlo.
    - **Respuesta correcta:** tar -czf TEMAS.tar.gz /home/opositor/temas/
-   - **Clave:** Pregunta oficial #9 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial verificada «tar -czf TEMAS.tar.gz /home/opositor/temas/» (repasar Tema IV.2 en el Manual).
+   - **Clave:** tar -czf crea (c) un fichero (f) comprimido con gzip (z). -x extrae y -j comprime con bzip2.
 10. Le preguntan sobre las cuentas de usuario que pertenecen al grupo Administradores locales de una máquina, ¿qué comando de Windows debería utilizar?
    - **Respuesta correcta:** net localgroup administradores
-   - **Clave:** Pregunta oficial #10 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «net localgroup administradores».
+   - **Clave:** net localgroup <grupo> muestra los miembros de un grupo local; en Windows en español, net localgroup Administradores.
 11. También se le consulta sobre la configuración actual de las políticas de cuentas y contraseñas de una máquina local. ¿Qué comando de Windows muestra esa información?
    - **Respuesta correcta:** net accounts
-   - **Clave:** Pregunta oficial #11 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «net accounts».
+   - **Clave:** net accounts muestra la política de cuentas y contraseñas: longitud mínima, caducidad, historial, bloqueo, etc.
 12. Se están realizando en su unidad informes de las capacidades de los discos y requieren de su ayuda. Si se dispone de 5 discos duros de 6 TB, y se decide configurarlos en RAID 6, ¿qué capacidad neta de almacenamiento se obtendrá?
    - **Respuesta correcta:** 18 TB
-   - **Clave:** Pregunta oficial #12 (TAI LI 2019 · Supuesto II). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
+   - **Clave:** RAID 6 reserva el equivalente a 2 discos para la paridad doble: (5 − 2) × 6 TB = 18 TB útiles.
 13. En sus instalaciones no disponen de un Windows Server 2008, pero como tienen instalado Docker han decidido crear uno y arrancarlo a partir de una imagen llamada SW2008. ¿Con qué sentencia debería realizar esta petición?
    - **Respuesta correcta:** docker run SW2008
-   - **Clave:** Pregunta oficial #13 (TAI LI 2019 · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+   - **Clave:** docker run crea y arranca un contenedor a partir de una imagen. docker start arranca un contenedor que ya existe.
 14. No está seguro de que el contenedor se haya arrancado correctamente. ¿Qué comando utilizaría para listar todos los contenedores, estén o no en marcha?
    - **Respuesta correcta:** docker ps -a
-   - **Clave:** Pregunta oficial #14 (TAI LI 2019 · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+   - **Clave:** docker ps lista solo los contenedores en marcha; con -a muestra también los detenidos.
 15. Están estudiando el traslado de algunos equipos de la CHT a su CPD y le informan de que tienen una sonda de alrededor de 70 watios que utilizan 1 hora a la semana y que debe permanecer apagada el resto del tiempo. Le indican que sería necesario poder encenderla remotamente por red. ¿Sería posible hacerlo?
    - **Respuesta correcta:** Si, mediante PoE IEEE 802.3bt
-   - **Clave:** Pregunta oficial #15 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «Si, mediante PoE IEEE 802.3bt».
+   - **Clave:** Con unos 70 W hace falta PoE++ (IEEE 802.3bt), cuyo Tipo 4 entrega hasta unos 71-90 W al equipo. Gestionando el puerto PoE del switch, la sonda se puede encender y apagar de forma remota. 802.3at solo llega a 25,5 W.
 16. La DCM le informa que tienen un acuerdo con la Dirección General de Tráfico y alojan en sus instalaciones un medidor de tráfico que requiere una conexión Ethernet de unos 30 Gbps. Según el estándar ANSI/TIA-568, ¿qué categoría de cableado sería necesitaría?
    - **Respuesta correcta:** Categoría 8.
-   - **Clave:** Pregunta oficial #16 (TAI LI 2019 · Supuesto II). Clave: LAN/Conmutación: Ethernet 802.3 (CSMA/CD), switch decide por tabla MAC (capa 2), STP (802.1D) evita bucles, VRRP/HSRP redundancia gateway.
+   - **Clave:** Para 25/40GBASE-T hace falta cableado de categoría 8 (hasta 30 m, 2000 MHz). La categoría 6A llega a 10 Gbps.
 17. Durante el proceso de creación de reglas, se da cuenta de un grave problema de seguridad. Algunos de los equipos Windows no tienen habilitado el firewall. ¿Qué comando utilizaría para habilitarlo?
    - **Respuesta correcta:** netsh advfirewall set allprofiles state on
-   - **Clave:** Pregunta oficial #17 (TAI LI 2019 · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.
+   - **Clave:** netsh advfirewall set allprofiles state on activa el firewall de Windows en los perfiles de dominio, privado y público.
 18. Debido al creciente número de ataques, se decide implantar en su CPD un IPS que analice el comportamiento de la red y que examine el tráfico inusual para detectar posibles ataques DoS y malwares. ¿Qué tipo de IPS necesita?
    - **Respuesta correcta:** NBA
-   - **Clave:** Pregunta oficial #18 (TAI LI 2019 · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.
+   - **Clave:** Un IPS de tipo NBA (Network Behavior Analysis) analiza el comportamiento del tráfico para detectar anomalías como DoS o malware. Un WIPS protege redes inalámbricas y un HIPS protege un equipo concreto.
 19. Un aspecto importante es el protocolo de correo que se va a utilizar para las comunicaciones vía email. En la DCM están preocupados y no les parece seguro usar SMTP por lo que usted rápidamente sugiere usar SMTPS. ¿Qué puerto por defecto tendrá que solicitar a los compañero de seguridad para este protocolo SMTPS?
    - **Respuesta correcta:** 465
-   - **Clave:** Pregunta oficial #19 (TAI LI 2019 · Supuesto II). Clave: Correo/Cloud: SMTP 25/587, IMAP 143/993, MX + SPF/DKIM/DMARC; contenedores comparten kernel del host (K8s orquesta Pods); IaaS/PaaS/SaaS.
+   - **Clave:** SMTPS (SMTP sobre TLS implícito) usa el puerto 465. El 25 es SMTP entre servidores y el 587, el envío con STARTTLS.
 20. Para evitar problemas de resolución de nombres en estos equipos Windows donde se está configurando el cliente de correo, han decidido limpiar la caché DNS. ¿Cuál sería el comando adecuado?
    - **Respuesta correcta:** ipconfig /flushdns
-   - **Clave:** Pregunta oficial #20 (TAI LI 2019 · Supuesto II). Clave: Arquitectura: Von Neumann comparte memoria; SRAM=caché, DRAM=RAM volátil con refresco, Flash/NVMe=no volátil sobre PCIe.
+   - **Clave:** ipconfig /flushdns vacía la caché de resolución DNS de Windows. ifconfig es de Unix.
 21. Con el objetivo de recabar información sobre los equipos Windows, disponen de un software de inventariado que necesita acceso por el puerto 4433 (TCP) en los equipos destino. ¿Qué comando utilizaría en estos últimos para añadir la regla al firewall?
    - **Respuesta correcta:** netsh advfirewall firewall add rule name= "Inventariado" dir=in action=allow protocol=TCP localport=4433
-   - **Clave:** Pregunta de reserva #1 (TAI LI 2019 · Supuesto II). Clave: OSI/TCP-IP: L2 switch/MAC/ARP, L3 router/IP, L4 TCP (fiable)/UDP; IPv6 128 bits; hosts subred = 2^h − 2; privados RFC 1918 (10/8, 172.16/12, 192.168/16).
+   - **Clave:** La sintaxis es netsh advfirewall firewall add rule name="…" dir=in action=allow protocol=TCP localport=4433.
 22. Desde la unidad responsable de la red, le indican que por motivos de seguridad van a realizar la conexión por el puerto 422. ¿Qué comando debería utilizar en sus equipos RHEL para comprobar que la comunicación ya está abierta, si la IP destino es la 10.0.4.22 ?
    - **Respuesta correcta:** nc -v 10.0.4.22 422
-   - **Clave:** Pregunta de reserva #2 (TAI LI 2019 · Supuesto II). Clave: respuesta oficial definitiva verificada «nc -v 10.0.4.22 422».
+   - **Clave:** nc -v IP puerto intenta conectar y muestra si el puerto está abierto (con -z solo comprueba, sin enviar datos).
 23. Durante el proceso de traslado, uno de los equipos Windows más importantes de la DCM da problemas de corrupción de datos y han decidido restaurar la copia de seguridad. Le indican que el dispositivo está cifrado. ¿Qué necesita que le proporcionen para poder restaurar la copia?
    - **Respuesta correcta:** La clave de BitLocker.
-   - **Clave:** Pregunta de reserva #3 (TAI LI 2019 · Supuesto II). Clave: Seguridad/Cripto: simétrico (AES), asimétrico (RSA/ECC), hash seguro (SHA-256/SHA-3; MD5/SHA-1 rotos); firma digital usa clave privada emisor; incidentes ENS→CCN-CERT.
+   - **Clave:** Si el disco está cifrado con BitLocker, para acceder a los datos o restaurarlos hace falta la clave de recuperación de BitLocker (48 dígitos).
 24. Desde su unidad también se está valorando el uso de RAID 10, ¿cuántos discos duros son necesarios para crearlo?
    - **Respuesta correcta:** Al menos 4 discos duros.
-   - **Clave:** Pregunta de reserva #4 (TAI LI 2019 · Supuesto II). Clave: Almacenamiento/Backup: RAID 1 espejo, RAID 5 ≥3 discos (1 fallo), RAID 6 ≥4 (2 fallos); SAN=bloque, NAS=fichero; diferencial restaura con completa+última diferencial; hipervisor Tipo 1 bare-metal.
+   - **Clave:** RAID 10 (1+0) es una banda de espejos y necesita al menos 4 discos, siempre en número par.
 25. Muchas de las comunicaciones se van a realizar mediante conexiones ssh y tiene que solicitar las reglas de firewall al equipo de comunicaciones. ¿Cuál es el puerto que debe solicitar?
    - **Respuesta correcta:** 22
-   - **Clave:** Pregunta de reserva #5 (TAI LI 2019 · Supuesto II). Clave: Perímetro/VPN: DMZ aísla servicios públicos; IDS alerta, IPS bloquea; IPsec túnel encapsula paquete IP completo (sitio a sitio); SSH puerto 22.
+   - **Clave:** SSH usa por defecto el puerto TCP 22. El 21 es FTP (control) y el 69, TFTP.
 
 ## [III] TAI LI 2018 (OEP 2018) · Supuesto Bloque III (Desarrollo)
 
@@ -1735,16 +1735,16 @@ Para responder a estas, suponga que tiene todos los permisos necesarios en las d
 
 1. Se desea garantizar en la base de datos que el campo DNI de la tabla ALUMNO no contenga valores duplicados, conforme al modelo de datos definido y asegurando el máximo rendimiento en consultas de búsqueda por dicho campo. ¿Cuál es la sentencia correcta en Oracle?
    - **Respuesta correcta:** ALTER TABLE ALUMNO ADD CONSTRAINT dni_unique UNIQUE (dni);
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) ALTER TABLE ALUMNO ADD CONSTRAINT dni_unique UNIQUE (dni);
+   - **Clave:** Una restricción UNIQUE impide duplicados y Oracle crea automáticamente un índice único que acelera las búsquedas por ese campo. Un CREATE INDEX normal no impide duplicados y el DNI no debe ser la clave primaria, que ya es id_alumno.
 2. El equipo técnico desea consultar en la base de datos solamente los datos de todos los alumnos que tienen matrículas asociadas. ¿Cuál de las siguientes consultas SQL en Oracle es correcta conforme al modelo de datos?
    - **Respuesta correcta:** SELECT * FROM ALUMNO INNER JOIN MATRICULA ON ALUMNO.id_alumno = MATRICULA.id_alumno;
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) SELECT * FROM ALUMNO INNER JOIN MATRICULA ON ALUMNO.id_alumno = MATRICULA.id_alumno;
+   - **Clave:** El INNER JOIN por id_alumno devuelve solo los alumnos que tienen alguna matrícula. a) es un producto cartesiano y c) y d) no son SQL válido.
 3. El equipo técnico necesita garantizar que cada registro de la tabla MATRICULA tenga un identificador único generado automáticamente en Oracle, evitando conflictos de concurrencia cuando múltiples usuarios insertan matrículas simultáneamente desde la aplicación. Se decide utilizar una SEQUENCE para generar el valor de la clave primaria id_matricula. ¿Cuál de las siguientes sentencias SQL en Oracle es correcta para crear una secuencia que comience en 1 y se incremente en 1?
    - **Respuesta correcta:** CREATE SEQUENCE seq_matricula START WITH 1 INCREMENT BY 1;
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) CREATE SEQUENCE seq_matricula START WITH 1 INCREMENT BY 1;
+   - **Clave:** En Oracle la sintaxis es CREATE SEQUENCE nombre START WITH n INCREMENT BY m, y el siguiente valor se obtiene con seq_matricula.NEXTVAL. Desde Oracle 12c también existen las columnas IDENTITY.
 4. El equipo técnico necesita definir la clase Alumno como entidad persistente conforme al estándar Jakarta Persistence compatible con Hibernate. ¿Cuál es la anotación correcta que deben emplear para definir esa clase como entidad persistente?
    - **Respuesta correcta:** @Entity
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) @Entity
+   - **Clave:** @Entity (jakarta.persistence.Entity) marca la clase como entidad persistente. @Table es opcional y solo personaliza el nombre de la tabla; @Persistent y @DatabaseEntity no existen en JPA.
 5. El sistema implementa un servicio Java que calcula el número total de matrículas de un alumno a partir de los datos recuperados desde la base de datos. El equipo técnico desea verificar mediante una prueba unitaria utilizando JUnit 6 que el método calcularMatriculas() devuelve el valor correcto. La clase a probar es:
 public class AlumnoService {
 public int calcularMatriculas(int matriculas) {
@@ -1753,34 +1753,34 @@ return matriculas;
 }
 ¿Cuál de las siguientes implementaciones de la prueba unitaria es correcta?
    - **Respuesta correcta:** @Test void testCalcularMatriculas() { AlumnoService service = new AlumnoService(); assertEquals(3, service.calcularMatriculas(3)); }
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) @Test void testCalcularMatriculas() { AlumnoService service = new AlumnoService(); assertEquals(3, service.calcularMatriculas(3)); }
+   - **Clave:** La prueba debe crear una instancia del servicio y comparar el valor esperado con el obtenido usando assertEquals(esperado, real). assertTrue espera un boolean, la c) llama al método sin objeto y la d) produce un NullPointerException.
 6. Se necesita ejecutar la aplicación Spring Boot. ¿Cuál es el comando de Maven correcto?
    - **Respuesta correcta:** mvn spring-boot:run
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) mvn spring-boot:run
+   - **Clave:** El plugin de Spring Boot para Maven ejecuta la aplicación con mvn spring-boot:run.
 7. El equipo técnico necesita definir una estructura HTML5 válida que incluya un contenedor para mostrar el listado de alumnos, cumpliendo el estándar HTML5 W3C y asegurando compatibilidad con navegadores modernos utilizados en el Ministerio. ¿Cuál de las siguientes estructuras es correcta?
    - **Respuesta correcta:** <!DOCTYPE html><html><head><title>EducaData</title></head><body><div id="alumnos"></div></body></html>
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) <!DOCTYPE html><html><head><title>EducaData</title></head><body><div id="alumnos"></div></body></html>
+   - **Clave:** Un documento HTML5 válido empieza con <!DOCTYPE html> y necesita <title> dentro de <head>. <container> y <!HTML5> no existen.
 8. Se debe garantizar que los documentos XML generados estén bien formados conforme a la especificación XML 1.0 para permitir su procesamiento correcto por sistemas externos. ¿Cuál de los siguientes fragmentos XML está bien formado?
    - **Respuesta correcta:** <?xml version="1.0" encoding="UTF-8"?><alumno><id_alumno>10</id_alumno><nombre>Juan Pérez</nombre></alumno>
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) <?xml version="1.0" encoding="UTF-8"?><alumno><id_alumno>10</id_alumno><nombre>Juan Pérez</nombre></alumno>
+   - **Clave:** Bien formado significa que cada etiqueta abierta se cierra con el mismo nombre y en el orden correcto, con un único elemento raíz. Solo b) lo cumple.
 9. Se requiere mejorar la experiencia del usuario permitiendo interacción dinámica en EDUCA-DATA 2030. ¿Qué lenguaje permite implementar esta funcionalidad, de forma que los navegadores Google Chrome, Microsoft Edge y Mozilla Firefox la ejecuten de forma nativa?
    - **Respuesta correcta:** JavaScript ECMAScript 2022
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) JavaScript ECMAScript 2022
+   - **Clave:** JavaScript (ECMAScript) es el lenguaje que los navegadores ejecutan de forma nativa en el cliente.
 10. El sistema implementa un Web Service REST que permite registrar un nuevo alumno en la base de datos. Lo utiliza una aplicación administrativa que envía una solicitud al backend para crear el nuevo registro. Tras crear correctamente el recurso en la base de datos, el Web Service debe devolver el código HTTP adecuado conforme a los estándares REST. ¿Cuál es el código de estado HTTP que existe específicamente para responder a este caso?
    - **Respuesta correcta:** 201 Created
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) 201 Created
+   - **Clave:** 201 Created indica que se ha creado un recurso nuevo, normalmente con la cabecera Location. 200 es éxito genérico, 202 que la petición se ha aceptado para procesarla después y 204 éxito sin contenido.
 11. Se debe implementar correctamente la estructura del contenido principal del aplicativo, garantizando accesibilidad a usuarios que utilizan tecnologías de asistencia como lectores de pantalla. ¿Qué actuación se recomienda en las pautas de accesibilidad WCAG 2.1?
    - **Respuesta correcta:** Utilizar etiquetas semánticas HTML5 como <main>, <section> y <header> para estructurar el contenido.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Utilizar etiquetas semánticas HTML5 como <main>, <section> y <header> para estructurar el contenido.
+   - **Clave:** WCAG (criterio 1.3.1, información y relaciones) recomienda transmitir la estructura con marcado semántico (<header>, <main>, <nav>, <section>…), que los lectores de pantalla interpretan. Las tablas son para datos tabulares.
 12. ¿Cuál de estas opciones recomienda OWASP para prevenir ataques XSS en la aplicación?
    - **Respuesta correcta:** Validar y escapar correctamente los datos antes de mostrarlos en el navegador.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Validar y escapar correctamente los datos antes de mostrarlos en el navegador.
+   - **Clave:** OWASP recomienda validar las entradas y codificar o escapar la salida según el contexto (HTML, atributo, JavaScript, URL), además de usar una política CSP. HTTP sin cifrar no ayuda.
 13. Tras un debate sobre cómo resolver un problema en la aplicación, se ha optado por utilizar un algoritmo greedy (voraz). Este algoritmo:
    - **Respuesta correcta:** Siempre toma la decisión que parece más buena en el momento.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Siempre toma la decisión que parece más buena en el momento.
+   - **Clave:** Un algoritmo voraz elige en cada paso la opción localmente mejor sin reconsiderarla, por lo que no siempre llega al óptimo global. Dividir en subproblemas y combinar sus soluciones es «divide y vencerás».
 14. El equipo técnico necesita crear un usuario en Oracle llamado EDUCA_USER con contraseña segura, conforme a los requisitos del sistema, para que la aplicación pueda conectarse a la base de datos. ¿Cuál es la sentencia correcta en Oracle?
    - **Respuesta correcta:** CREATE USER EDUCA_USER IDENTIFIED BY password123;
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) CREATE USER EDUCA_USER IDENTIFIED BY password123;
+   - **Clave:** En Oracle los usuarios se crean con CREATE USER nombre IDENTIFIED BY contraseña; después se les da permisos con GRANT (por ejemplo, CREATE SESSION).
 
 ## [IV] TAI PI 2025 modelo A · Supuesto II (Sistemas) · PI
 
@@ -1810,53 +1810,53 @@ Salvo indicación expresa, usted dispone de los permisos necesarios para realiza
 
 1. Se le asigna la gestión de la red interna 10.30.16.0/20. Si la VLAN 10 usa la primera subred del rango de direccionamiento de esa red, con 25 bits de máscara de red, ¿cuáles son su dirección de red y broadcast, respectivamente?
    - **Respuesta correcta:** 10.30.16.0 y 10.30.16.127
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) 10.30.16.0 y 10.30.16.127
+   - **Clave:** Una /25 tiene 128 direcciones: la primera subred empieza en 10.30.16.0 (red) y termina en 10.30.16.127 (difusión). 10.30.16.1 sería el primer equipo, no la dirección de red.
 2. También se le solicita el número máximo de hosts disponibles de la red interna 10.30.16.0/20, indique la respuesta correcta:
    - **Respuesta correcta:** 4094
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) 4094
+   - **Clave:** Con /20 quedan 12 bits de host: 2¹² − 2 = 4094 equipos.
 3. En un momento determinado, la web del Ministerio deja de estar accesible. A continuación, deberá comprobar posibles problemas de servicio, rutas, puertos y/o filtrado entre máquinas.
 
 En la SVI (Switched Virtual Interface) de la VLAN 10 del router de distribución, ¿qué comando de Cisco IOS 15.x habilita el DHCP relay hacia el servidor 10.30.20.5?
    - **Respuesta correcta:** ip helper-address 10.30.20.5
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) ip helper-address 10.30.20.5
+   - **Clave:** En Cisco IOS, ip helper-address en la interfaz (aquí la SVI de la VLAN 10) reenvía las difusiones DHCP de los clientes como unidifusión al servidor DHCP indicado.
 4. También le preguntan qué comando usaría para ver la tabla de enrutamiento en el servidor web01 (RHEL):
    - **Respuesta correcta:** ip route show
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) ip route show
+   - **Clave:** En RHEL, ip route show (o ip r) muestra la tabla de rutas. route print y tracert son comandos de Windows.
 5. Para habilitar el servicio nginx automáticamente en el arranque del servidor web01, ¿qué orden de systemd resulta adecuada?
    - **Respuesta correcta:** systemctl enable nginx
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) systemctl enable nginx
+   - **Clave:** systemctl enable crea los enlaces para que el servicio arranque en cada inicio; systemctl enable --now además lo arranca en ese momento.
 6. En el servidor web01, un contenedor con ID "3f7" está consumiendo demasiados recursos y debe interrumpirse inmediatamente. ¿Cuál es el comando que debe ejecutar?
    - **Respuesta correcta:** docker kill 3f7
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) docker kill 3f7
+   - **Clave:** docker kill envía SIGKILL y detiene el contenedor de inmediato; docker stop envía antes SIGTERM y espera un tiempo de gracia.
 7. Desde web01 se le pide verificar qué ruta efectiva (interfaz/next hop) usa el kernel para llegar a db01 (10.30.20.30). ¿Qué orden sería la adecuada?
    - **Respuesta correcta:** ip route get 10.30.20.30
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) ip route get 10.30.20.30
+   - **Clave:** ip route get <destino> muestra la ruta que usaría el kernel para ese destino: interfaz de salida, siguiente salto y dirección de origen.
 8. Le solicitan listar rápidamente los puertos en escucha del sistema. En RHEL, ¿cuál indicaría que es un comando válido?
    - **Respuesta correcta:** ss -ltn
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) ss -ltn
+   - **Clave:** ss -ltn lista los sockets TCP (-t) en escucha (-l) con los puertos en formato numérico (-n). Es el sustituto moderno de netstat.
 9. En los servidores RHEL 8.8 se usa RAID por hardware y LVM para la gestión de volúmenes de datos. Para la gestión de copias de seguridad se usa el producto Veeam Backup y se sigue la política de copias 3-2-1, usando estrategias basadas en snapshots y backups. Los servidores RHEL deberán seguir las recomendaciones de seguridad del CCN-CERT.
 
 ¿Qué opción refleja correctamente la estrategia 3-2-1?
    - **Respuesta correcta:** 3 copias de los datos, en 2 soportes distintos, con 1 copia fuera de la sede.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) 3 copias de los datos, en 2 soportes distintos, con 1 copia fuera de la sede.
+   - **Clave:** Regla 3-2-1: tres copias de los datos, en dos soportes o tecnologías distintas y una de ellas fuera de la sede.
 10. Se necesita generar una copia de seguridad en formato de compresión .tar.gz, del directorio "/srv/app/config/", en un fichero llamado "config_backup.tar.gz". El comando correcto es:
    - **Respuesta correcta:** tar -czf config_backup.tar.gz /srv/app/config/
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) tar -czf config_backup.tar.gz /srv/app/config/
+   - **Clave:** tar -czf crea (-c) un fichero comprimido con gzip (-z) con el nombre indicado (-f). -x sirve para extraer.
 11. En el servidor de Windows Server 2019, se quiere agregar un usuario a un grupo global desde el Controlador de Dominio (DC), ¿qué herramienta gráfica nativa usaría?
    - **Respuesta correcta:** Active Directory Users and Computers (dsa.msc).
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Active Directory Users and Computers (dsa.msc).
+   - **Clave:** En un controlador de dominio los usuarios y grupos del dominio se gestionan con «Usuarios y equipos de Active Directory» (dsa.msc). En un DC no hay usuarios y grupos locales (lusrmgr.msc).
 12. En Windows 11, le piden copiar todo el contenido de un directorio de origen, "C:\DirectorioA", en un directorio de destino existente, "C:\DirectorioB", de forma recursiva. ¿Qué comando cmdlet de PowerShell le permite hacer lo solicitado?
    - **Respuesta correcta:** Copy-Item -Path "C:\DirectorioA\*" -Destination "C:\DirectorioB" -Recurse
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Copy-Item -Path "C:\DirectorioA\*" -Destination "C:\DirectorioB" -Recurse
+   - **Clave:** Copy-Item -Path … -Destination … -Recurse copia el contenido de forma recursiva. El parámetro es -Recurse (no -Recursive) y Copy-Path no existe.
 13. En el servidor db01 (RHEL 8.8), se desea añadir de forma persistente una regla que permita el acceso al puerto 3306/TCP solo desde la DMZ 172.19.50.0/27. La zona efectiva del servidor es public. La activación en tiempo de ejecución se realizará posteriormente según el procedimiento estándar. ¿Qué comando añade la regla persistente correcta en la zona public?
    - **Respuesta correcta:** firewall-cmd --permanent --zone=public --add-rich-rule='rule family="ipv4" source address="172.19.50.0/27" port protocol="tcp" port="3306" accept'
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) firewall-cmd --permanent --zone=public --add-rich-rule='rule family="ipv4" source address="172.19.50.0/27" port protocol="tcp" port="3306" accept'
+   - **Clave:** Las rich rules de firewalld usan la sintaxis rule family="ipv4" source address="…" port port="3306" protocol="tcp" accept; --permanent la guarda en la configuración persistente (se activa con firewall-cmd --reload).
 14. ¿Qué ajuste de sysctl del kernel resulta adecuado para mitigar ataques de suplantación de IP (IP spoofing) mediante filtrado de ruta inversa en RHEL 8.8?
    - **Respuesta correcta:** Configurar net.ipv4.conf.all.rp_filter=1
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Configurar net.ipv4.conf.all.rp_filter=1
+   - **Clave:** rp_filter=1 activa el filtrado de ruta inversa estricto: descarta los paquetes cuya dirección de origen no sería alcanzable por la interfaz de entrada, lo que mitiga el IP spoofing.
 15. En db01 (RHEL 8.8) existe un grupo de volúmenes LVM2 llamado vg_datos con 200 GiB libres. El volumen lógico lv_contenido (actualmente 500 GiB) contiene un sistema de ficheros XFS montado en /contenido. No hay snapshots activos. Se requiere ampliar la capacidad disponible en /contenido hasta 600 GiB, sin cambiar el punto de montaje ni la estructura del volumen y sin añadir discos nuevos. ¿Cuál es la secuencia de acciones correcta a nivel lógico para realizar la ampliación?
    - **Respuesta correcta:** Extender el volumen lógico a 600 GiB y, a continuación, ampliar en línea el sistema de ficheros XFS sobre /contenido.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Extender el volumen lógico a 600 GiB y, a continuación, ampliar en línea el sistema de ficheros XFS sobre /contenido.
+   - **Clave:** Con espacio libre en el grupo de volúmenes basta con extender el volumen lógico (lvextend) y ampliar el XFS en caliente (xfs_growfs, o lvextend -r para hacerlo todo de una vez). XFS se puede ampliar montado, pero no reducir.
 
 ## [IV] TAI PI 2024 modelo A · Supuesto I (Sistemas) · PI
 
@@ -1884,49 +1884,49 @@ Salvo que se indique lo contrario en el enunciado, se supone que usted posee per
 
 1. Nos anuncian que hay una vulnerabilidad que afecta a una determinada versión del kernel de Linux Ubuntu. ¿Con qué comando podemos saber qué versión del kernel tiene nuestro sistema operativo Ubuntu?
    - **Respuesta correcta:** uname -r
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) uname -r
+   - **Clave:** uname -r muestra la versión (release) del kernel. uname -o muestra el sistema operativo y uname -a toda la información.
 2. ¿Cuántas direcciones hay disponibles para hosts en la subred del organismo?
    - **Respuesta correcta:** 4094
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) 4094
+   - **Clave:** La /16 dividida en 16 subredes usa 4 bits más: /20. Cada subred tiene 2¹² − 2 = 4094 equipos; la última es 10.9.240.0/20.
 3. El CPD donde está alojado el sistema tiene una puerta cuyo control de acceso es con tarjeta inteligente y PIN, que sólo conocen los operadores. Hace dos días, se supo que alguien no autorizado había entrado esperando agazapado a que alguien autorizado entrase, pasando detrás de él sin que éste advirtiera que tenía a un intruso detrás. Este incidente de ingeniería social en seguridad física se conoce con el nombre de:
    - **Respuesta correcta:** Tailgating o piggybacking.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Tailgating o piggybacking.
+   - **Clave:** El tailgating o piggybacking consiste en colarse en una zona restringida detrás de una persona autorizada, aprovechando su acceso.
 4. El organismo tiene, para controlar la seguridad física del CPD, un circuito cerrado de televisión con cámaras que usa una red coaxial y se necesita interconectar esta red a la red local Ethernet para poder monitorizarlas. ¿Con qué dispositivo de red puede hacerlo?
    - **Respuesta correcta:** Una pasarela (gateway).
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Una pasarela (gateway).
+   - **Clave:** Una pasarela (gateway) interconecta redes con tecnologías o protocolos distintos, como la red coaxial del CCTV y la LAN Ethernet. Un switch o un repetidor trabajan con la misma tecnología.
 5. En el sistema se utilizan los protocolos DNS y FTP seguro. De acuerdo con el modelo TCP/IP, estos protocolos se diferencian en que:
    - **Respuesta correcta:** FTP es un protocolo de usuario y DNS es un protocolo de soporte.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) FTP es un protocolo de usuario y DNS es un protocolo de soporte.
+   - **Clave:** En la clasificación clásica de TCP/IP, FTP es un protocolo de usuario (aplicación final) y DNS un protocolo de soporte, porque da servicio a otras aplicaciones.
 6. En un switch Cisco que hay en la organización, se ejecuta el comando "switchport access vlan 1". Esto permitirá:
    - **Respuesta correcta:** Asignar un puerto a la VLAN 1.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Asignar un puerto a la VLAN 1.
+   - **Clave:** switchport access vlan 1, en el modo de configuración de una interfaz, asigna ese puerto a la VLAN 1 como puerto de acceso.
 7. Para descargar algunos ficheros grandes binarios del servidor BIBLIOTECA, los administradores están sopesando entre el uso de SFTP y FTTPS. Indique, de las siguientes afirmaciones, la INCORRECTA:
    - **Respuesta correcta:** SFTP usa autenticación con certificado (clave pública) mientras que FTPS usa autenticación con usuario y contraseña.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) SFTP usa autenticación con certificado (clave pública) mientras que FTPS usa autenticación con usuario y contraseña.
+   - **Clave:** La afirmación incorrecta es la b): tanto SFTP como FTPS admiten autenticación con usuario y contraseña o con claves y certificados. SFTP funciona sobre SSH en un único puerto (22) y FTPS es FTP con TLS, con canales de control y de datos.
 8. Para poder atender las llamadas de las guardias de sistemas, se han comprado veinte móviles. Su responsable le pide realizar el enrolamiento de estos móviles, pero, ¿en qué consiste esta tarea?
    - **Respuesta correcta:** Emparejar, en el sistema MDM (Mobile Device Management) de la organización, a cada usuario con su móvil.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Emparejar, en el sistema MDM (Mobile Device Management) de la organización, a cada usuario con su móvil.
+   - **Clave:** El enrolamiento (inscripción) registra cada dispositivo en el MDM de la organización y lo asocia a su usuario, para aplicarle políticas, perfiles y aplicaciones.
 9. Se ha descargado del sitio web del CCN-CERT una herramienta de antimalware y justo debajo aparece un hash de comprobación. ¿Qué tipo de medida de seguridad es este hash en este contexto?
    - **Respuesta correcta:** Una medida para asegurar la integridad del fichero de descarga, pues si al calcular nosotros el hash del fichero descargado no coincide con el que nos aparece en la página del CCN, el fichero descargado no sería válido para su uso.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Una medida para asegurar la integridad del fichero de descarga, pues si al calcular nosotros el hash del fichero descargado no coincide con el que nos aparece en la página del CCN, el fichero descargado no sería válido para su uso.
+   - **Clave:** El hash publicado permite comprobar la integridad del fichero descargado: si el hash calculado no coincide, el fichero ha sido alterado o dañado. El hash no desinfecta ni es una firma.
 10. Se ha instalado un servidor de correo con Postfix y se está decidiendo si utilizar POP3 o IMAP en los clientes de correo. ¿Cuál de las siguientes opciones es INCORRECTA?
    - **Respuesta correcta:** Con POP3, si los usuarios organizan sus correos electrónicos en un dispositivo mediante carpetas, ya no tendrán que hacerlo en el resto de dispositivos porque se replica la organización en carpetas.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Con POP3, si los usuarios organizan sus correos electrónicos en un dispositivo mediante carpetas, ya no tendrán que hacerlo en el resto de dispositivos porque se replica la organización en carpetas.
+   - **Clave:** La afirmación incorrecta es la d): POP3 descarga los mensajes al dispositivo y no sincroniza carpetas entre dispositivos. Eso es precisamente lo que permite IMAP.
 11. Se necesita saber los usuarios que acceden a la base de datos de la biblioteca y desde qué host o IP. Para averiguarlo, en la consola de administración de la base de datos, ejecutará el comando:
    - **Respuesta correcta:** mysql> SELECT user,host FROM mysql.user
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) mysql> SELECT user,host FROM mysql.user
+   - **Clave:** La tabla mysql.user guarda las cuentas como pares usuario@host. SELECT user, host FROM mysql.user muestra los usuarios y desde qué host o IP pueden conectarse.
 12. Se quiere aplicar políticas de seguridad al grupo de usuarios Profesores utilizando Directorio Activo y GPOs. Una buena práctica es definir primero:
    - **Respuesta correcta:** Una Unidad Organizativa (OU) para el grupo de usuarios Profesores.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Una Unidad Organizativa (OU) para el grupo de usuarios Profesores.
+   - **Clave:** Lo recomendable es crear una unidad organizativa para los usuarios Profesores y vincularle las GPO, ya que las directivas se aplican a sitios, dominios y UO.
 13. Ha instalado el servicio Nagios para monitorizar los servidores y servicios en su sistema y quiere monitorizar, además, la URL de profesores (https://profesores.es), pero antes quiere comprobar que este servicio está configurado correctamente. Para ello, utilizará el comando:
    - **Respuesta correcta:** nagios –v /usr/local/nagios/etc/nagios.cfg
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) nagios –v /usr/local/nagios/etc/nagios.cfg
+   - **Clave:** nagios -v fichero.cfg verifica la configuración de Nagios antes de reiniciarlo. systemctl status solo muestra el estado del servicio.
 14. Se ha instalado un servidor web con HTTPS y certificado SSL de servidor para proteger la conexión entre los clientes y el servidor, para lo cual la conexión usará TLS. Según las recomendaciones del Centro Criptológico Nacional, ¿cuál es la versión mínima y la recomendada a usar en TLS?
    - **Respuesta correcta:** La versión mínima aceptable es la 1.2 y se recomienda usar la 1.3
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) La versión mínima aceptable es la 1.2 y se recomienda usar la 1.3
+   - **Clave:** Las guías del CCN establecen TLS 1.2 como versión mínima aceptable y recomiendan TLS 1.3. Las versiones 1.0 y 1.1 están obsoletas.
 15. En la base de datos MySQL de Profesores, nos piden que añadamos una tabla de los profesores para el curso de INGLES BASICO, que se llamará "ProfesoresIngles" con sus nombres y apellidos. Para ello, y tras acceder como root a MYSQL, ingresaremos el comando:
    - **Respuesta correcta:** CREATE TABLE ProfesoresIngles (id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, nombre VARCHAR(30), apellido1 VARCHAR(30), apellido2 VARCHAR(30));
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) CREATE TABLE ProfesoresIngles (id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, nombre VARCHAR(30), apellido1 VARCHAR(30), apellido2 VARCHAR(30));
+   - **Clave:** En MySQL, CREATE TABLE define cada columna con su tipo; id INT NOT NULL PRIMARY KEY AUTO_INCREMENT crea una clave numérica autoincremental. Las demás opciones no son SQL válido.
 
 ## [III] TAI PI 2024 modelo A · Supuesto II (Desarrollo) · PI
 
@@ -1946,49 +1946,49 @@ Adicionalmente, se utilizará un gestor documental para la gestión de la docume
 
 1. ¿Qué tipo de correspondencia hay entre las tablas "SolicitudBeca" y "FicheroAdjunto"?
    - **Respuesta correcta:** Un registro de SolicitudBeca puede tener N registros de FicheroAdjunto.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Un registro de SolicitudBeca puede tener N registros de FicheroAdjunto.
+   - **Clave:** En el modelo, la «pata de gallo» (cero o muchos) del lado de FicheroAdjunto indica que una solicitud puede tener N ficheros adjuntos y que cada fichero pertenece a una sola solicitud (1:N).
 2. ¿Qué elemento HTML utilizaría para impedir que el e-mail exceda los 100 caracteres cuando el interesado lo cumplimente?
    - **Respuesta correcta:** <input type=''email'' id=''email'' name=''email'' maxlength=''100''>
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) <input type=''email'' id=''email'' name=''email'' maxlength=''100''>
+   - **Clave:** maxlength limita el número de caracteres que se pueden escribir. size solo fija el ancho visible, max es el valor máximo de los campos numéricos y de fecha y length no existe.
 3. ¿Qué ORM podría utilizar, en función de la solución de backend escogida?
    - **Respuesta correcta:** Entity Framework en .NET e Hibernate en Java.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Entity Framework en .NET e Hibernate en Java.
+   - **Clave:** Entity Framework (Core) es el ORM de .NET e Hibernate el más usado en Java, como implementación de JPA. JPA es una especificación de Java y Spring Data, un módulo de Spring.
 4. ¿Qué sentencia habría que ejecutar si se quiere añadir un nuevo registro a la tabla "CuerpoBecado"?
    - **Respuesta correcta:** INSERT INTO CuerpoBecado (Codigo, Denominacion) VALUES ('TAI', 'Técnico Auxiliar de Informática');
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) INSERT INTO CuerpoBecado (Codigo, Denominacion) VALUES ('TAI', 'Técnico Auxiliar de Informática');
+   - **Clave:** En SQL las cadenas van entre comillas simples y la sintaxis es INSERT INTO tabla (columnas) VALUES (…). a) tiene una comilla sin cerrar, b) no entrecomilla los literales y c) usa «INSERT TO».
 5. A este sistema le es de aplicación la normativa vigente de accesibilidad de sitios web. ¿Qué herramienta automatizada utilizaría para probar que la aplicación cumple con los estándares de accesibilidad?
    - **Respuesta correcta:** QualWeb.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) QualWeb.
+   - **Clave:** QualWeb es un evaluador automático de accesibilidad web según WCAG (es el motor del validador del Observatorio de Accesibilidad). Las demás opciones no son herramientas de accesibilidad conocidas.
 6. El proceso de presentación de solicitud implica la autenticación del usuario, la firma de la solicitud, el guardado en base de datos, la generación de un asiento registral y la generación de un justificante de presentación. ¿Qué diagrama UML utilizaría para representar las acciones implicadas en este flujo?
    - **Respuesta correcta:** Diagrama de secuencia.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Diagrama de secuencia.
+   - **Clave:** Según la plantilla oficial, el diagrama de secuencia, que muestra la interacción ordenada en el tiempo entre los participantes del flujo (usuario, firma, base de datos, registro y justificante). El diagrama E/R no es de UML.
 7. Necesita controlar el plazo de presentación de solicitudes. Suponiendo que utiliza Java en el backend, ¿qué clase nativa de Java puede utilizar para trabajar con una fecha y hora simultáneamente?
    - **Respuesta correcta:** LocalDateTime.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) LocalDateTime.
+   - **Clave:** java.time.LocalDateTime representa fecha y hora (sin zona horaria). LocalDate solo guarda la fecha, LocalTime solo la hora y OffsetTime, la hora con desfase UTC.
 8. Para que la aplicación de gestión pueda interactuar con esta aplicación, se va a exponer una capa de servicios web. ¿Cuál de las siguientes opciones NO es válida para documentar dichos servicios?
    - **Respuesta correcta:** REST.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) REST.
+   - **Clave:** REST es un estilo arquitectónico, no un lenguaje para documentar servicios. RAML y OpenAPI documentan APIs REST y WSDL, servicios SOAP.
 9. Se ha determinado que es necesaria la integración de la aplicación con GEISER, cuyos servicios web son de naturaleza SOAP. ¿Con qué firmará las peticiones generadas por la aplicación?
    - **Respuesta correcta:** WS-Security.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) WS-Security.
+   - **Clave:** Los servicios SOAP se firman con WS-Security (firma XML en la cabecera del mensaje). SAML es un estándar de aserciones de identidad y JWT es más propio de APIs REST.
 10. Se quiere facilitar el uso de herramientas de asistencia en la página. ¿Qué atributo utilizaría para indicar que un elemento se actualizará?
    - **Respuesta correcta:** aria-live.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) aria-live.
+   - **Clave:** aria-live marca una región cuyo contenido se actualizará dinámicamente, para que los lectores de pantalla anuncien los cambios.
 11. Según "Técnicas y Practicas" de Métrica v3, si se quisiera optimizar el modelo físico de datos para reducir o simplificar el número de accesos a la base de datos, ¿cuál de las siguientes acciones se aplicaría?
    - **Respuesta correcta:** Introducir elementos redundantes.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Introducir elementos redundantes.
+   - **Clave:** En la optimización del modelo físico, Métrica v3 contempla introducir redundancia de forma controlada (desnormalización) para reducir los accesos a la base de datos.
 12. Suponiendo que se utilizara la metodología ágil SCRUM, si durante un sprint, se da cuenta de que se está aplicando una mala práctica que puede enlentecer el proyecto, ¿en qué reunión comentará esa mala práctica, para buscar la mejora continua y evitar aplicarla en los siguientes sprints?
    - **Respuesta correcta:** En la Sprint Retrospective.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) En la Sprint Retrospective.
+   - **Clave:** En la Sprint Retrospective el equipo analiza cómo ha trabajado (personas, procesos y herramientas) y acuerda mejoras para los siguientes sprints.
 13. Quiere facilitar la incorporación de otros desarrolladores al proyecto y para ello, en el repositorio de código, va a crear un fichero en el que incluirá, entre otra información, el propósito del proyecto y cómo arrancarlo localmente. Esa información se incluirá en el fichero:
    - **Respuesta correcta:** README.MD.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) README.MD.
+   - **Clave:** El README.md describe el proyecto (propósito, instalación y cómo arrancarlo) y GitHub lo muestra en la portada del repositorio. CODEOWNERS asigna responsables y LICENSE contiene la licencia.
 14. Está escogiendo herramientas que le permitan analizar y mejorar la calidad del código. ¿Cuál de las siguientes NO le será de ayuda?
    - **Respuesta correcta:** Mercurial.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Mercurial.
+   - **Clave:** Mercurial es un sistema de control de versiones, no una herramienta de calidad de código. SonarQube, PMD y los linters sí lo son.
 15. El sistema de información a desarrollar se integrará con Cl@ve para identificar a los interesados en el procedimiento. Cl@ve utiliza el estándar abierto SAML2 para el intercambio de datos de autenticación y autorización, que está basado en XML. ¿Cuál de las siguientes afirmaciones sobre XML Schema (XSD) es correcta?
    - **Respuesta correcta:** Un XML Schema (XSD) puede definir restricciones sobre los valores de los elementos y atributos.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Un XML Schema (XSD) puede definir restricciones sobre los valores de los elementos y atributos.
+   - **Clave:** Un XML Schema puede restringir los valores de elementos y atributos con facetas (pattern, enumeration, minInclusive, maxLength…). Además permite definir tipos propios (simpleType y complexType), trabaja con espacios de nombres y puede reutilizar otros esquemas con import o include.
 
 ## [III] TAI PI 2022 · Supuesto I (Desarrollo) · PI
 
@@ -2010,49 +2010,49 @@ Un interesado podrá solicitar representación para tantos trámites como consid
 
 1. En el diagrama de clases la relación existente entre "Solicitud Representación" y "Trámite", ¿qué multiplicidades serían compatibles con los requisitos planteados en el enunciado?
    - **Respuesta correcta:** ‘0..N' en el recuadro "SR>T" y ‘1' en el recuadro "T>SR".
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) ‘0..N' en el recuadro "SR>T" y ‘1' en el recuadro "T>SR".
+   - **Clave:** Cada representación vale solo para un trámite (multiplicidad 1 en el extremo de Trámite) y un trámite puede tener cualquier número de solicitudes de representación (0..N en el extremo de Solicitud Representación). Según la plantilla oficial, eso corresponde a 0..N en «SR>T» y 1 en «T>SR».
 2. Dentro del sistema de Información que conforma nuestro servicio, ¿qué producto habitual de ORACLE utilizaría?
    - **Respuesta correcta:** Sistema Gestor de Bases de Datos (SGBD).
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Sistema Gestor de Bases de Datos (SGBD).
+   - **Clave:** El producto más habitual de Oracle en un sistema de información es su sistema gestor de bases de datos (Oracle Database).
 3. En Java SE 17, ¿cuál de los siguientes tipos de colección no admite duplicados?
    - **Respuesta correcta:** Set
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Set
+   - **Clave:** Set no admite elementos duplicados (HashSet, TreeSet…). List y Stack sí los admiten y Collection es la interfaz raíz, que no impone esa restricción.
 4. Si fuese el motor de Base de Datos ORACLE, indique cuál de los siguientes es un lenguaje de procedimiento cuya sintaxis permite insertar sentencias SQL y se almacena compilado dentro de la base de datos:
    - **Respuesta correcta:** PL/SQL
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) PL/SQL
+   - **Clave:** PL/SQL es el lenguaje procedimental de Oracle que incluye sentencias SQL. Los procedimientos, funciones, paquetes y triggers se guardan compilados en la base de datos. Transact-SQL es el equivalente de SQL Server.
 5. Si se solicitara un diagrama "centrándose en un objeto de la clase Notificación, analizando sus estados, transiciones entre estados y los eventos que los provocan", ¿qué tipo de diagrama UML debería elaborar según METRICA v3?
    - **Respuesta correcta:** Diagrama de estados, o de máquina de estados.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Diagrama de estados, o de máquina de estados.
+   - **Clave:** El diagrama de estados (máquina de estados) describe los estados de un objeto, las transiciones entre ellos y los eventos que las provocan.
 6. Indique cuál es la última versión del estándar de UML:
    - **Respuesta correcta:** 2.5
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) 2.5
+   - **Clave:** De las opciones, la versión más reciente de UML es la 2.5; en concreto, la 2.5.1 de 2017. UML 3.0 no existe.
 7. ¿A qué definición, de entre las siguientes, se ajusta el término "Jakarta EE"?
    - **Respuesta correcta:** Un conjunto de especificaciones para aplicaciones Java de entorno empresarial (enterprise).
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Un conjunto de especificaciones para aplicaciones Java de entorno empresarial (enterprise).
+   - **Clave:** Jakarta EE (antes Java EE) es el conjunto de especificaciones de la Eclipse Foundation para aplicaciones Java empresariales: servlets, JPA, CDI, REST, etc.
 8. Seleccione la opción correcta aplicable a .NET:
    - **Respuesta correcta:** Es una plataforma para desarrolladores creada por Microsoft para generar distintos tipos de aplicaciones.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Es una plataforma para desarrolladores creada por Microsoft para generar distintos tipos de aplicaciones.
+   - **Clave:** .NET es la plataforma de desarrollo de Microsoft para crear aplicaciones web, de escritorio, móviles, de nube e IoT. Es multiplataforma (también Linux), funciona en contenedores Docker y sus lenguajes son C#, F# y VB.NET, no PHP.
 9. ¿Cuál es una herramienta de análisis de seguridad y calidad de código?
    - **Respuesta correcta:** SonarQube
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) SonarQube
+   - **Clave:** SonarQube es una plataforma de análisis estático que mide la calidad y la seguridad del código: bugs, vulnerabilidades, code smells y cobertura. Las otras opciones no existen.
 10. Para conectar con los servicios de validación de Cl@ve PIN nos ofrecen una interfaz SOAP, ¿qué tipo de mensajes estaríamos intercambiando con el sistema Cl@ve PIN?
    - **Respuesta correcta:** Mensajes XML
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Mensajes XML
+   - **Clave:** SOAP intercambia mensajes XML (un sobre con cabecera y cuerpo), normalmente sobre HTTP.
 11. ¿Qué característica o atributo de seguridad de las cookies, permite que JavaScript NO tenga acceso a la cookie?
    - **Respuesta correcta:** HttpOnly
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) HttpOnly
+   - **Clave:** HttpOnly impide que JavaScript lea la cookie (document.cookie), lo que reduce el robo de sesión por XSS. Secure obliga a usar HTTPS y SameSite limita el envío entre sitios.
 12. Dos programadores están trabajando en funcionalidades y ramas distintas. ¿Qué operación del sistema de control de versiones Git permitirá mezclar ambas funcionalidades?
    - **Respuesta correcta:** git merge
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) git merge
+   - **Clave:** git merge integra en la rama actual los cambios de otra rama. git stash guarda temporalmente cambios, git checkout cambia de rama y git reset mueve la referencia HEAD.
 13. ¿Cuál es la normativa que define los requisitos de accesibilidad de los sitios web y aplicaciones móviles de los organismos del sector público?
    - **Respuesta correcta:** Real Decreto 1112/2018, de 7 de septiembre.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Real Decreto 1112/2018, de 7 de septiembre.
+   - **Clave:** El Real Decreto 1112/2018, de 7 de septiembre, regula la accesibilidad de los sitios web y las aplicaciones móviles del sector público. Traspone la Directiva (UE) 2016/2102.
 14. En PHP, señale que variable de entorno se puede usar para almacenar datos del inicio de sesión de un usuario:
    - **Respuesta correcta:** $_SESSION
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) $_SESSION
+   - **Clave:** $_SESSION es la superglobal de PHP para guardar los datos de la sesión del usuario (tras session_start()). La de variables globales es $GLOBALS.
 15. ¿Qué tienen en común las siguientes tecnologías y/o programas: GIT, SVN, Mercurial, CVS?
    - **Respuesta correcta:** Todos son software de control de versiones.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Todos son software de control de versiones.
+   - **Clave:** Git, Subversion, Mercurial y CVS son sistemas de control de versiones: Git y Mercurial son distribuidos y SVN y CVS, centralizados.
 
 ## [IV] TAI PI 2022 · Supuesto II (Sistemas) · PI
 
@@ -2082,49 +2082,49 @@ Nota aclaratoria: los PCs de Usuario tienen sistema operativo Windows 10 y tanto
 
 1. En los PCs de los usuarios hay que purgar la memoria caché de la resolución DNS. ¿Cuál de los siguientes comandos habría que lanzar desde la consola de PowerShell?
    - **Respuesta correcta:** ipconfig /flushdns
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) ipconfig /flushdns
+   - **Clave:** ipconfig /flushdns vacía la caché de resolución DNS de Windows; en PowerShell también existe Clear-DnsClientCache. ifconfig es de Unix y no tiene esa opción.
 2. En todos los PCs de usuario existe un usuario local llamado Infocentro" utilizado para labores de mantenimiento, ¿qué comando utilizaríamos desde la línea de comandos de Windows PowerShell para ver más información sobre este usuario?
    - **Respuesta correcta:** net user Infocentro
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) net user Infocentro
+   - **Clave:** net user <nombre> muestra la información de una cuenta local: grupos, último inicio de sesión, caducidad de la contraseña, etc. En PowerShell, el equivalente es Get-LocalUser.
 3. Para que las aplicaciones se puedan conectar a la Base de Datos MySql que residen en la subred de Bases de Datos del Modelo B hay que configurar las reglas del firewall, indique cuál es el puerto por defecto de MySql:
    - **Respuesta correcta:** 3306
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) 3306
+   - **Clave:** MySQL escucha por defecto en el puerto TCP 3306. PostgreSQL usa el 5432, Oracle el 1521 y SQL Server el 1433.
 4. En uno de los servidores de la Subred de Aplicaciones del Modelo B se va a instalar un software de monitorización para Linux. Indique de entre los siguientes, cuál cumpliría esa función:
    - **Respuesta correcta:** Check_MK
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Check_MK
+   - **Clave:** Checkmk (Check_MK) es una solución de monitorización para Linux basada originalmente en Nagios. Nagstamon es solo un monitor de escritorio para consultar el estado de Nagios, Redis es una base de datos en memoria y Jenkins, una herramienta de CI/CD.
 5. ¿Qué máscara deberá tener la red 10.20.30.0 del Modelo A para que haya cuatro subredes como en el Modelo B?
    - **Respuesta correcta:** 255.255.255.192
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) 255.255.255.192
+   - **Clave:** Para obtener cuatro subredes a partir de una /24 hacen falta 2 bits más: /26, es decir, 255.255.255.192. Cada subred tiene 64 direcciones (62 para equipos). Las otras máscaras no son válidas.
 6. ¿Cuántos hosts son posibles en la red 10.20.30.0/24 del Modelo A?
    - **Respuesta correcta:** 254
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) 254
+   - **Clave:** Una /24 tiene 2⁸ = 256 direcciones; quitando la de red y la de broadcast, quedan 254 para equipos.
 7. Si tenemos en cuenta que la primera subred para PCs de Usuario del Modelo B es la 10.20.30.0/26, ¿cuáles serían las direcciones de Red y Broadcast?
    - **Respuesta correcta:** 10.20.30.0 y 10.20.30.63
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) 10.20.30.0 y 10.20.30.63
+   - **Clave:** En la red 10.20.30.0/26 (bloques de 64 direcciones), la dirección de red es la .0, la de broadcast la .63 y los equipos van de la .1 a la .62.
 8. Se pretende optimizar el acceso a Internet, para ello se opta por instalar un servidor proxy-caché que soporte los protocolos HTTP, HTTP/2, HTTPS. ¿Cuál de las siguientes soluciones puede realizar dicha función?
    - **Respuesta correcta:** SQUID
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) SQUID
+   - **Clave:** Squid es un proxy-caché web que soporta HTTP y HTTPS. InfluxDB es una base de datos de series temporales, Grafana una herramienta de visualización y Check_MK, de monitorización.
 9. Se está valorando la posibildad de implementar acceso telemático a la oficina o "teletrabajo" mediante VPN y se quiere dotar de mayor seguridad mediante el envío de un código por SMS al teléfono móvil del trabajador, ¿Cómo se denomina a este tipo de validación?
    - **Respuesta correcta:** Doble factor de autenticación.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Doble factor de autenticación.
+   - **Clave:** Combinar la contraseña de la VPN (algo que se sabe) con un código SMS en el móvil (algo que se tiene) es autenticación de doble factor (2FA).
 10. En la subred de DMZ del Modelo B se quiere implementar un servicio de correo seguro para que los usuarios puedan consultar su correo desde Internet. ¿Cuáles, de entre los siguientes, son los puertos seguros para los protocolos POP, SMTP e IMAP?
    - **Respuesta correcta:** POP:995 / SMTP:465 / IMAP:993
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) POP:995 / SMTP:465 / IMAP:993
+   - **Clave:** Los puertos seguros (TLS implícito) son POP3S 995, SMTPS 465 e IMAPS 993. Para el envío también se usa el 587 con STARTTLS.
 11. Para la aplicacion AutoFirma 1.8.2 de las estaciones de trabajo de la organizacion, ¿qué algoritmo de huella para la firma se permite de los siguientes?
    - **Respuesta correcta:** SHA384
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) SHA384
+   - **Clave:** AutoFirma usa como algoritmos de huella SHA-1, SHA-256, SHA-384 y SHA-512. MD5 no se admite por inseguro, y ECDSA y DSA no son algoritmos de huella, sino de firma.
 12. En la organización se están planteando instalar puntos de acceso WiFi. ¿Cuál de estos estándares puede funcionar a 2,4 GHz, 5 GHz y 6 GHz?
    - **Respuesta correcta:** 802.11be
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) 802.11be
+   - **Clave:** Según la plantilla oficial, 802.11be (Wi-Fi 7) es el estándar que funciona en las tres bandas: 2,4, 5 y 6 GHz. 802.11ax (Wi-Fi 6) trabaja en 2,4 y 5 GHz y solo su extensión Wi-Fi 6E añade los 6 GHz; 802.11ac solo usa 5 GHz.
 13. Una vez implementado el acceso telemático a la oficina o "teletrabajo" mediante VPN, en relación con esta tecnología, indique en qué RFC está definido el protocolo PPTP:
    - **Respuesta correcta:** RFC 2637
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) RFC 2637
+   - **Clave:** PPTP está definido en la RFC 2637. La RFC 2661 es L2TP y la 1661, PPP.
 14. Los dispositivos de interconexión de redes de nuestro sistema, son compatibles con POE++. Señale la afirmación correcta con respecto a este término:
    - **Respuesta correcta:** Se subdivide en dos tipos: Tipo 3 y Tipo 4.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Se subdivide en dos tipos: Tipo 3 y Tipo 4.
+   - **Clave:** PoE++ es el estándar IEEE 802.3bt y tiene dos tipos: el Tipo 3 (hasta 60 W en el PSE) y el Tipo 4 (hasta unos 90-100 W). 802.3at es PoE+, que entrega 25,5 W al dispositivo.
 15. Si fuese el motor de Base de Datos ORACLE, indique cuál de los siguientes comandos utilizaria para crear una copia de seguridad de la base de datos origen:
    - **Respuesta correcta:** RMAN
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) RMAN
+   - **Clave:** RMAN (Recovery Manager) es la herramienta de Oracle para hacer y restaurar copias de seguridad de la base de datos.
 
 ## [III] TAI PI 2019 · Supuesto I (Desarrollo) · PI
 
@@ -2152,28 +2152,28 @@ Salvo que el enunciado diga lo contrario, se asume que aquellas preguntas que co
 
 1. Se necesita presentar una estadística utilizando HTML5 mediante una tabla en la que una de sus columnas contendrá la descripción de cada Proceso Selectivo. Suponiendo que a dicha columna la denominamos "Proceso", ¿qué etiqueta deberá utilizar para definir la celda de encabezado de la tabla para dicha columna, con un formato de letra diferenciado?
    - **Respuesta correcta:** <th>Proceso</th>
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) <th>Proceso</th>
+   - **Clave:** <th> define una celda de encabezado de tabla; los navegadores la muestran por defecto en negrita y centrada. Las demás etiquetas no existen en HTML (sí existe <thead>, que agrupa filas de encabezado).
 2. También se requiere definir en el informe un hipervínculo en HTML5. ¿Qué etiqueta debería utilizar?
    - **Respuesta correcta:** <a>
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) <a>
+   - **Clave:** Los hipervínculos se crean con <a href="…">. <link> relaciona el documento con recursos externos, como hojas de estilo, y va en el <head>.
 3. En su Subdirección van a usar JSON para realizar intercambio de datos, y le preguntan, de entre los siguientes, cuál sería un fichero JSON válido.
    - **Respuesta correcta:** {"nombre": "Juana", "apellido": "Ruiz"}
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) {"nombre": "Juana", "apellido": "Ruiz"}
+   - **Clave:** En JSON las claves y las cadenas van siempre entre comillas dobles y los pares se separan con comas. Las comillas simples o las claves sin comillas no son válidas.
 4. ¿Cómo debe definir el equipo de desarrollo en Java una clase llamada Ejercicio si quiere impedir que se pueda heredar de la misma?
    - **Respuesta correcta:** final class Ejercicio
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) final class Ejercicio
+   - **Clave:** Una clase final no se puede heredar (como String). private no se puede aplicar a clases de nivel superior y closed e immutable no son modificadores de Java.
 5. Su responsable le pregunta qué concepto hace referencia a la posibilidad de utilizar el mismo nombre de método con distintos parámetros en la programación orientada a objetos. ¿Qué debería responder?
    - **Respuesta correcta:** Polimorfismo.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Polimorfismo.
+   - **Clave:** Según la plantilla oficial, el polimorfismo. En concreto, usar el mismo nombre de método con distintos parámetros es la sobrecarga, que se considera polimorfismo ad hoc o estático. La sobrescritura con ligadura dinámica es el polimorfismo de subtipos.
 6. Revisando un programa escrito en lenguaje Python, se encuentra con el siguiente fragmento de código. [a*a for a in [3, 2, 1] if a > 1] ¿Qué se muestra?
    - **Respuesta correcta:** [9 ,4]
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) [9 ,4]
+   - **Clave:** La comprensión de lista eleva al cuadrado los elementos mayores que 1 (3 y 2), así que da [9, 4]. El 1 queda fuera por el filtro if a > 1.
 7. Le han pedido que compruebe si en el esquema de la base de datos hay tablas que no se están utilizando, y verifica que existe una con esas características llamada PruebaOLD. ¿Cuál sería la instrucción SQL para eliminarla?
    - **Respuesta correcta:** DROP TABLE PruebaOLD
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) DROP TABLE PruebaOLD
+   - **Clave:** DROP TABLE elimina la tabla, con su estructura y sus datos. TRUNCATE y DELETE solo borran filas y DELETE TABLE y ERASE TABLE no son sentencias válidas.
 8. También le consultan sobre la sentencia SQL a utilizar para obtener el listado del identificador de los opositores (IdOpositor) que tienen más de una entrada en la tabla Solicitud.
    - **Respuesta correcta:** SELECT IdOpositor, COUNT(IdSolicitud) FROM Solicitud GROUP BY IdOpositor HAVING COUNT(IdSolicitud) > 1
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) SELECT IdOpositor, COUNT(IdSolicitud) FROM Solicitud GROUP BY IdOpositor HAVING COUNT(IdSolicitud) > 1
+   - **Clave:** Para filtrar por el resultado de una función de agregado se usa HAVING después de GROUP BY. WHERE filtra filas antes de agrupar y no puede usar COUNT.
 9. Dentro de las tecnologías para el desarrollo web utilizadas en su unidad, se contempla utilizar javascript. ¿Qué valor devuelve la siguiente función javascript?
 Function prueba() {
 var i = 1;
@@ -2183,7 +2183,7 @@ j += i;
 i += 2; }
 return j; }
    - **Respuesta correcta:** 9
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) 9
+   - **Clave:** El bucle suma i = 1, 3 y 5: j = 1 + 3 + 5 = 9. Cuando i llega a 7, la condición i < 7 es falsa y se devuelve j.
 10. Su equipo está estudiando la información existente dispersa en distintas fuentes de datos con el fin de consolidarla. En una base de datos antigua, hay una tabla que contiene el siguiente registro:
 NIF: 12345678Z
 Nombre: Emilia
@@ -2193,24 +2193,24 @@ Direccion: Atocha 106
 Telefonos: 916666666;917777777
 ¿En qué forma normal está la tabla?
    - **Respuesta correcta:** No está en ninguna forma normal.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) No está en ninguna forma normal.
+   - **Clave:** El campo Telefonos contiene varios valores (es multivaluado), lo que incumple la 1FN, que exige valores atómicos. Por tanto, la tabla no está en ninguna forma normal.
 11. En una reunión departamental se está hablando de Servicios Web, y le preguntan cuál de los siguientes estándares no se usa en Servicios Web. ¿Qué debería responder?
    - **Respuesta correcta:** HEVC
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) HEVC
+   - **Clave:** HEVC (H.265) es un códec de vídeo. SOAP, WSDL y UDDI son los estándares clásicos de los servicios web.
 12. El sistema de información deberá ser accesible a través de dispositivos móviles. ¿Cómo se denomina el tipo de diseño que permite la adaptación del contenido a los distintos dispositivos?
    - **Respuesta correcta:** Diseño responsivo (Responsive Design).
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Diseño responsivo (Responsive Design).
+   - **Clave:** El diseño responsivo (responsive design) adapta la maquetación a cada tamaño de pantalla con media queries, rejillas flexibles e imágenes fluidas.
 13. Dentro del código de la página web a la que acceden los opositores, se encuentra el siguiente código HTML:
 <html><body><h1 id="titulo">Primer ejercicio TAI</h1></body></html>
 ¿Cuál es el código javascript para obtener la cadena "Primer ejercicio TAI"?
    - **Respuesta correcta:** var titulo = document.getElementById("titulo").firstChild.nodeValue;
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) var titulo = document.getElementById("titulo").firstChild.nodeValue;
+   - **Clave:** getElementById('titulo') devuelve el <h1>, su firstChild es el nodo de texto y nodeValue, el texto. También valdría textContent. InnerHTML e InnerText con mayúscula no existen, porque JavaScript distingue mayúsculas de minúsculas.
 14. El equipo de proyecto está estudiando varios framework para valorar su utilización. ¿Cuál es el propósito principal del framework de javascript Jest?
    - **Respuesta correcta:** Testeado de código.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Testeado de código.
+   - **Clave:** Jest es un framework de pruebas de JavaScript, creado por Meta, para pruebas unitarias, mocks y cobertura.
 15. Para el desarrollo de sus funciones, tiene que usar un gestor de paquetes de código desarrollado por Microsoft para .NET. ¿Cuál utilizaría?
    - **Respuesta correcta:** NuGet
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) NuGet
+   - **Clave:** NuGet es el gestor de paquetes de .NET. pip es el de Python, Maven el de Java y npm el de Node.js.
 
 ## [IV] TAI PI 2019 · Supuesto II (Sistemas) · PI
 
@@ -2218,49 +2218,49 @@ Telefonos: 916666666;917777777
 
 1. El equipo de comunicaciones le asigna la red 10.0.4.0 con la máscara 255.255.255.128 para el direccionamiento de la DCM. ¿Cuantos bits tiene la máscara de red?
    - **Respuesta correcta:** 25
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) 25
+   - **Clave:** 255.255.255.128 tiene 25 bits a 1 (24 + 1, porque 128 = 10000000). Es una /25, con 126 direcciones para equipos.
 2. También le preguntan a qué Clase pertenece la red asignada (10.0.4.0).
    - **Respuesta correcta:** Clase A.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Clase A.
+   - **Clave:** La clase de una dirección depende de su primer octeto: de 1 a 126, clase A (10 lo es, y además 10.0.0.0/8 es un rango privado); de 128 a 191, clase B; de 192 a 223, clase C; de 224 a 239, clase D (multicast).
 3. Para la CHT los compañeros de redes le asignan el direccionamiento 10.0.0.0/21. ¿Cuál es el número máximo de hosts disponible?
    - **Respuesta correcta:** 2046
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) 2046
+   - **Clave:** Una /21 deja 32 − 21 = 11 bits para equipos: 2¹¹ − 2 = 2046 direcciones utilizables.
 4. La DCM no es capaz de especificarle la versión de RHEL que tienen sus máquinas, por lo que debe decirles el comando a ejecutar. ¿Cuál de los siguientes sería?
    - **Respuesta correcta:** cat /etc/redhat-release
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) cat /etc/redhat-release
+   - **Clave:** El fichero /etc/redhat-release contiene la versión de RHEL. También se puede consultar /etc/os-release o usar hostnamectl.
 5. Una pieza crucial en cualquier sistema informático son las BBDD. Le han informado que tanto la DCM como la CHT utilizan Oracle, pero no le han dicho la versión. ¿Qué consulta podría hacer en la base de datos para conocer esta información?
    - **Respuesta correcta:** SELECT * FROM V$VERSION
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) SELECT * FROM V$VERSION
+   - **Clave:** La vista V$VERSION de Oracle muestra la versión de la base de datos y de sus componentes.
 6. Relacionado con los sistemas de backup, le preguntan por una técnica que mejore la eficiencia del almacenamiento y reduzca su coste medio. ¿Cuál propondría?
    - **Respuesta correcta:** Deduplicación
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Deduplicación
+   - **Clave:** La deduplicación guarda una sola vez los bloques repetidos y los referencia, lo que reduce el espacio y el coste de las copias. RTO y RPO son objetivos de recuperación y el vaulting es enviar soportes a una custodia externa.
 7. Desde su unidad también se está valorando el uso de RAID 10, ¿cuántos discos duros son necesarios para crearlo?
    - **Respuesta correcta:** Al menos 4 discos duros.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Al menos 4 discos duros.
+   - **Clave:** RAID 10 (1+0) es una banda de espejos y necesita al menos 4 discos, siempre en número par.
 8. Se está hablando sobre el uso de máquinas virtuales, y le piden indicar cuál de los siguientes NO es un software de virtualización.
    - **Respuesta correcta:** LVM
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) LVM
+   - **Clave:** LVM (Logical Volume Manager) gestiona volúmenes lógicos de disco en Linux; no virtualiza máquinas. VMware, VirtualBox y Hyper-V son hipervisores.
 9. En su unidad se ha decidido utilizar Docker. ¿Cuál de los siguientes comandos deberá utilizar para mostrar la información que tiene todo el sistema sobre la instalación de Docker (nº de contenedores, las imágenes…)?
    - **Respuesta correcta:** docker info
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) docker info
+   - **Clave:** docker info muestra información global de la instalación: número de contenedores e imágenes, controlador de almacenamiento, versión, etc. docker inspect da el detalle de un objeto concreto.
 10. En una reunión se habla del Directorio Activo. Defina en qué consiste este concepto.
    - **Respuesta correcta:** Es un almacén de datos estructurado que permite almacenar información sobre los objetos o recursos de una red para facilitar su localización y administración.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Es un almacén de datos estructurado que permite almacenar información sobre los objetos o recursos de una red para facilitar su localización y administración.
+   - **Clave:** Active Directory es el servicio de directorio de Microsoft: un almacén jerárquico de objetos de la red (usuarios, equipos, grupos, impresoras) que facilita su localización y su administración centralizada, por ejemplo con GPO.
 11. Le preguntan sobre las cuentas de usuario que pertenecen al grupo Administradores locales de una máquina, ¿qué comando de Windows debería utilizar?
    - **Respuesta correcta:** net localgroup administradores
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) net localgroup administradores
+   - **Clave:** net localgroup <grupo> muestra los miembros de un grupo local; en Windows en español, net localgroup Administradores.
 12. Debido al elevado volumen de peticiones e incidencias que se esperan durante la integración, se está valorando implantar un sistema de gestión específico.El único requerimiento que tienen es que sea Open Source. ¿Cuál propondría?
    - **Respuesta correcta:** osTicket
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) osTicket
+   - **Clave:** osTicket es un sistema de tickets de código abierto. Remedy (BMC) es comercial y Nagios es una herramienta de monitorización, no de gestión de incidencias.
 13. Con el objetivo de recabar información sobre los equipos Windows, disponen de un software de inventariado que necesita acceso por el puerto 4433 (TCP) en los equipos destino. ¿Qué comando utilizaría en estos últimos para añadir la regla al firewall?
    - **Respuesta correcta:** netsh advfirewall firewall add rule name= "Inventariado" dir=in action=allow protocol=TCP localport=4433
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) netsh advfirewall firewall add rule name= "Inventariado" dir=in action=allow protocol=TCP localport=4433
+   - **Clave:** La sintaxis es netsh advfirewall firewall add rule name="…" dir=in action=allow protocol=TCP localport=4433.
 14. Durante el proceso de traslado, uno de los equipos Windows más importantes de la DCM da problemas de corrupción de datos y han decidido restaurar la copia de seguridad. Le indican que el dispositivo está cifrado. ¿Qué necesita que le proporcionen para poder restaurar la copia?
    - **Respuesta correcta:** La clave de BitLocker.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) La clave de BitLocker.
+   - **Clave:** Si el disco está cifrado con BitLocker, para acceder a los datos o restaurarlos hace falta la clave de recuperación de BitLocker (48 dígitos).
 15. Muchas de las comunicaciones se van a realizar mediante conexiones ssh y tiene que solicitar las reglas de firewall al equipo de comunicaciones. ¿Cuál es el puerto que debe solicitar?
    - **Respuesta correcta:** 22
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) 22
+   - **Clave:** SSH usa por defecto el puerto TCP 22. El 21 es FTP (control) y el 69, TFTP.
 
 ## [III] TAI PI 2018 · Supuesto I (Desarrollo) · PI
 
@@ -2278,28 +2278,28 @@ A continuación, se presenta un modelo Entidad Relación extendido inacabado, en
 
 1. Indique el tipo de correspondencia necesaria para representar en el diagrama E/R la relación que falta entre los tipos de zona y los tramos de las calles.
    - **Respuesta correcta:** A través de una relación 1:N entre TipoZona y TramoCalle.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) A través de una relación 1:N entre TipoZona y TramoCalle.
+   - **Clave:** Cada tramo de calle tiene un único tipo de zona y un tipo de zona (verde, azul…) se aplica a muchos tramos, así que la relación TipoZona–TramoCalle es 1:N.
 2. Si para un municipio, tenemos la zona Azul, definida por las franjas horarias de 9:00 a 15:00 y de 17:00 a 20:00, ¿qué tipo de correspondencia se debería emplear en la relación?
    - **Respuesta correcta:** Sería una relación 1:N entre TipoZona y FranjaHoraria.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Sería una relación 1:N entre TipoZona y FranjaHoraria.
+   - **Clave:** Una zona tiene varias franjas horarias (9-15 y 17-20) y cada franja pertenece a una zona, así que la relación TipoZona–FranjaHoraria es 1:N.
 3. ¿Cuál de las siguientes tablas se obtiene de transformar la entidad Calle del modelo E/R al modelo físico, teniendo en cuenta las asociaciones que tiene? (PK es Primary Key y FK es Foreign Key)
    - **Respuesta correcta:** calle(idCalle (PK), idMunicipio (FK), nombre)
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) calle(idCalle (PK), idMunicipio (FK), nombre)
+   - **Clave:** En una relación 1:N, la clave del lado «1» pasa como clave ajena a la tabla del lado «N». La calle pertenece a un municipio (lleva idMunicipio como FK) y es el tramo el que lleva idCalle, no al revés.
 4. Se ha podido cometer un error en el traspaso del diagrama E/R al modelo físico en relación a la cardinalidad de las entidades de las calles y sus tramos. Para ello se quiere realizar una comprobación básica entre ambas tablas. ¿Qué resultado obtendremos de la siguiente sentencia ejecutada en SQL Server?
 SELECT Calle.nombre, count(TramoCalle.idTramoCalle)
 FROM TramoCalle RIGHT JOIN Calle ON Calle.idCalle = TramoCalle.idCalle
 GROUP BY Calle.idCalle, Calle.nombre
    - **Respuesta correcta:** Una fila por cada calle, tenga o no tenga tramos asignados. Y se mostrará el nombre de la calle y el número de tramos de dicho calle.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Una fila por cada calle, tenga o no tenga tramos asignados. Y se mostrará el nombre de la calle y el número de tramos de dicho calle.
+   - **Clave:** RIGHT JOIN conserva todas las filas de Calle, aunque no tengan tramos, y COUNT(TramoCalle.idTramoCalle) no cuenta los nulos. Sale una fila por calle con su número de tramos, que es 0 si no tiene ninguno.
 5. En el SGBD tiene que crear un procedimiento almacenado "calcularTarifa" cuyos parámetros de entrada sean tipo de zona (idZona) y el número de minutos (Minutos), ambos tipo entero. ¿Cuál de las siguientes declaraciones de cabecera sería correcta?
    - **Respuesta correcta:** CREATE PROCEDURE calcularTarifa @idZona int, @Minutos int
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) CREATE PROCEDURE calcularTarifa @idZona int, @Minutos int
+   - **Clave:** En T-SQL los parámetros llevan @ y su tipo: CREATE PROCEDURE calcularTarifa @idZona int, @Minutos int AS …. Los paréntesis son opcionales y la palabra PROCED no existe (la abreviatura válida es PROC).
 6. Le piden que ejecute el anterior procedimiento que ha creado. ¿Cuál de las siguientes sentencias es INCORRECTA?
    - **Respuesta correcta:** EXECUTE calcularTarifa @Minutos = 50, 1;
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) EXECUTE calcularTarifa @Minutos = 50, 1;
+   - **Clave:** En T-SQL los parámetros se pueden pasar por posición o por nombre, en cualquier orden, pero después de un parámetro con nombre ya no se puede pasar uno por posición. Por eso la d) es incorrecta.
 7. Teniendo en cuenta que el SGBD es SQL Server sobre JAVA, debe realizar una conexión JDBC. ¿Cuál sería la URL correcta para establecer la conexión con la base de datos si el servidor se encuentra en la IP 10.10.1.124 y el puerto 3306?
    - **Respuesta correcta:** jdbc:sqlserver://10.10.1.124:3306;user=MyUserName;password=*****;
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) jdbc:sqlserver://10.10.1.124:3306;user=MyUserName;password=*****;
+   - **Clave:** La URL de JDBC de SQL Server tiene la forma jdbc:sqlserver://host:puerto;propiedad=valor;…. El puerto por defecto de SQL Server es el 1433; el 3306 del enunciado suele ser el de MySQL.
 8. Le han pedido que elabore los esquemas de mensajes de respuesta de un servicio web. ¿Qué deben contener las etiquetas Z1 y Z2 en el siguiente párrafo del esquema para que los elementos Nombre de Calle (nc) y Número de Calle (numc) aparezcan en el XML en el mismo orden en el que han sido declarados?
 <xs:complexType>
 <Z1>
@@ -2316,25 +2316,25 @@ GROUP BY Calle.idCalle, Calle.nombre
 <Z2>
 </xs:complexType>
    - **Respuesta correcta:** Z1= xsd:sequence ; Z2=/xsd:sequence
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Z1= xsd:sequence ; Z2=/xsd:sequence
+   - **Clave:** xsd:sequence obliga a que los elementos hijos aparezcan en el orden en que se declaran. xsd:all permite cualquier orden y xsd:choice, solo uno de ellos.
 9. Se quieren realizar modificaciones en el sistema para posibilitar la aplicación de bonificaciones a los vehículos menos contaminantes. Para ello se debe ampliar la funcionalidad, incorporando la matrícula como nuevo parámetro a un método ya existente. ¿Cómo añadiriamos este parámetro?
    - **Respuesta correcta:** Sobrecargando el método incorporando un parámetro más con la matrícula del vehículo.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Sobrecargando el método incorporando un parámetro más con la matrícula del vehículo.
+   - **Clave:** Añadir un método con el mismo nombre y un parámetro más (la matrícula) es sobrecarga: conviven las dos firmas. La sobrescritura (override) redefine un método heredado con la misma firma.
 10. La herramienta empleada para realizar el control de versiones del proyecto será Apache Subversion. Si vamos a realizar un evolutivo con nuevas funcionalidades, sin haber finalizado el desarrollo del sistema actual, ¿qué elemento SVN utilizariamos para aislar el nuevo evolutivo del desarrollo principal?
    - **Respuesta correcta:** Se crearía una rama "Branch" paralela al "Trunk" que posteriormente sería mezclada.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) Se crearía una rama "Branch" paralela al "Trunk" que posteriormente sería mezclada.
+   - **Clave:** En Subversion, para aislar un desarrollo nuevo se crea una rama (branch, en /branches) copiando el trunk, y al terminar se fusiona (merge) con el trunk. Las etiquetas (tags) marcan versiones.
 11. Nuestra aplicación deberá interactuar con otros sistemas de información, para ello hará uso de servicios web bajo el estándar Web Services Security. ¿Cuál de los siguientes mecanismos del estándar WS-Security podríamos utilizar para garantizar la identidad del actor?
    - **Respuesta correcta:** BinarySecurityToken, que describe cómo codificar certificados X.509 y tickets de Kerberos así como la inclusión de claves cifradas opacas.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) BinarySecurityToken, que describe cómo codificar certificados X.509 y tickets de Kerberos así como la inclusión de claves cifradas opacas.
+   - **Clave:** WS-Security define el BinarySecurityToken para incluir credenciales binarias (certificados X.509, tickets Kerberos) que acreditan la identidad del actor. Para usuario y contraseña existe el UsernameToken; «CriptToken» no existe.
 12. Para garantizar la persistencia, deberá utilizar alguna implementación de la especificación de JPA. ¿Cuál de los siguientes frameworks nos ofrecen una implementación de dicha especificación?
    - **Respuesta correcta:** EclipseLink.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) EclipseLink.
+   - **Clave:** EclipseLink es la implementación de referencia de JPA (antes TopLink); Hibernate y OpenJPA son otras implementaciones. DataSource es una interfaz de JDBC.
 13. Nuestro sistema de información estará formado por diversas capas, independizando la capa de presentación, de la lógica de negocio y de acceso a datos. ¿Qué elemento emplearemos para transferir los datos de una capa a otra?
    - **Respuesta correcta:** DTO (Data Transfer Object).
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) DTO (Data Transfer Object).
+   - **Clave:** Un DTO (Data Transfer Object) es un objeto simple que transporta datos entre capas o sistemas. El DAO encapsula el acceso a la base de datos.
 14. Atendiendo al enunciado propuesto, en el diagrama de casos de uso del sistema, ¿cuáles serían los actores?
    - **Respuesta correcta:** Ayuntamiento, ciudadano y administrador del sistema.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Ayuntamiento, ciudadano y administrador del sistema.
+   - **Clave:** Los actores son roles externos que interactúan con el sistema: el ayuntamiento (publica su normativa), el ciudadano (consulta) y el administrador del sistema. Una base de datos o una librería interna no son actores.
 
 ## [IV] TAI PI 2018 · Supuesto II (Sistemas) · PI
 
@@ -2348,46 +2348,46 @@ Como personal informático se le nombra parte del comité de traslado para la re
 
 1. En el nuevo CPD tenemos un servidor con Linux llamado "servidor_del_traslado" y se ha decidido crear un usuario específico que se llamará "traslado" con contraseña "zzzz", que pertenezca al grupo ya existente "migracion" y cuyo directorio principal (HOME_DIR) sea /traslado/respaldo ¿Cómo lo haría?
    - **Respuesta correcta:** useradd -d /traslado/respaldo -g migracion -p zzzz traslado
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) useradd -d /traslado/respaldo -g migracion -p zzzz traslado
+   - **Clave:** useradd -d define el directorio personal y -g el grupo principal (que ya debe existir), y el nombre del usuario va al final. Ojo: -p espera la contraseña ya cifrada (hash), así que en la práctica se usa passwd o chpasswd.
 2. Para ver que todo es correcto, compruebe remotamente el uid y el gid del usuario "traslado" en el "servidor_del_traslado", que se ha creado anteriormente.
    - **Respuesta correcta:** ssh servidor_del_traslado -l traslado id
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) ssh servidor_del_traslado -l traslado id
+   - **Clave:** ssh host -l usuario comando ejecuta el comando en el equipo remoto con ese usuario (equivale a ssh usuario@host comando). id muestra el uid, el gid y los grupos.
 3. Le piden que en el servidor Linux añada una ruta que permita ir al destino 10.254.252.4 a través del gateway 10.253.1.254 que está conectado a un firewall. ¿Cómo lo haría?
    - **Respuesta correcta:** route add -net 10.254.252.4 netmask 255.255.255.0 gw 10.253.1.254
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: d) route add -net 10.254.252.4 netmask 255.255.255.0 gw 10.253.1.254
+   - **Clave:** La sintaxis clásica es route add -net destino netmask máscara gw puerta_de_enlace. En sistemas modernos el equivalente es ip route add 10.254.252.0/24 via 10.253.1.254.
 4. ¿Cómo podría listar las rutas existentes y así cerciorarse de que la ruta anterior está bien añadida?
    - **Respuesta correcta:** ip route list
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) ip route list
+   - **Clave:** ip route list (o ip route show, o simplemente ip route) muestra la tabla de rutas; en la herramienta antigua, route -n.
 5. Se va a dar un nuevo direccionamiento temporal para la migración. Se trata de la red 10.1.248.0 / 21. ¿Cuál es la dirección de broadcast?
    - **Respuesta correcta:** 10.1.255.255
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) 10.1.255.255
+   - **Clave:** Una /21 son bloques de 8 en el tercer octeto: 10.1.248.0/21 abarca de 10.1.248.0 a 10.1.255.255, así que el broadcast es 10.1.255.255.
 6. Parece que hay problemas a nivel 2 debido a unas MAC antiguas. ¿Qué parámetro del comando ARP hay que usar para mostrar la tabla ARP?
    - **Respuesta correcta:** arp -a
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) arp -a
+   - **Clave:** arp -a muestra la caché ARP (IP ↔ MAC). Con -d se borra una entrada y en Linux moderno se usa ip neigh.
 7. Se va a instalar el protocolo SMTP en un servidor y debe indicar qué puerto por defecto debería abrirse en el firewall.
    - **Respuesta correcta:** 25
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) 25
+   - **Clave:** SMTP usa por defecto el puerto TCP 25 entre servidores. El 53 es DNS, el 110 POP3 y el 138, NetBIOS Datagram.
 8. En el nuevo CPD se está valorando la instalación de un Cloud Computing de software libre. ¿Cuál podría utilizarse?
    - **Respuesta correcta:** Openstack
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) Openstack
+   - **Clave:** OpenStack es una plataforma libre (licencia Apache) para montar una nube IaaS propia. Azure, AWS y Salesforce son servicios comerciales.
 9. Le han solicitado información sobre virtualización, ¿a qué se refieren las siglas VDI?
    - **Respuesta correcta:** Virtual Desktop Infrastructure.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) Virtual Desktop Infrastructure.
+   - **Clave:** VDI significa Virtual Desktop Infrastructure: los escritorios se ejecutan como máquinas virtuales en el CPD y el usuario accede a ellos de forma remota.
 10. Para evitar problemas debido a las latencias, se ha decidido aumentar en el Apache a 500 el número de segundos antes de que la sesión SSL expire en la Cache de Sesión. ¿Qué variable habría que modificar?
    - **Respuesta correcta:** SSLSessionCacheTimeout
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: a) SSLSessionCacheTimeout
+   - **Clave:** En mod_ssl de Apache, SSLSessionCacheTimeout fija cuántos segundos permanece una sesión SSL/TLS en la caché de sesiones (300 por defecto).
 11. Le informan de que se está obteniendo un código 405 al intentar conectarse a ciertos servicios migrados. ¿Qué significa ese código de estado de respuesta http?
    - **Respuesta correcta:** El método solicitado es conocido por el servidor pero ha sido deshabilitado y no puede ser utilizado.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) El método solicitado es conocido por el servidor pero ha sido deshabilitado y no puede ser utilizado.
+   - **Clave:** 405 Method Not Allowed: el servidor conoce el método (por ejemplo, PUT) pero no lo permite en ese recurso. La a) es el 400, la b) el 403 y la d), el 412.
 12. Le han enviado una alerta de seguridad sobre un posible ataque de Fraggle. ¿En qué consiste?
    - **Respuesta correcta:** El atacante envía una gran cantidad de tráfico de solicitudes "echo UDP" a una dirección IP de Difusión.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) El atacante envía una gran cantidad de tráfico de solicitudes "echo UDP" a una dirección IP de Difusión.
+   - **Clave:** Fraggle es una variante del ataque Smurf que usa UDP: envía peticiones echo UDP (puerto 7) a una dirección de difusión con la IP de la víctima falsificada, y las respuestas la saturan.
 13. Antes de comenzar a apagar servidores se quiere hacer, a modo de backup local, un tar.gz de las configuraciones de los servidores ubicadas en la carpeta /backup/tomcat ¿Cómo lo haría?
    - **Respuesta correcta:** tar -czvf configuraciones.tar.gz /backup/tomcat/
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) tar -czvf configuraciones.tar.gz /backup/tomcat/
+   - **Clave:** tar -czvf crea (c) un fichero (f) comprimido con gzip (z) y muestra lo que procesa (v). Primero se indica el fichero de salida y después lo que se quiere archivar.
 14. Le indican que no se llega al servidor por el puerto 777 y las comunicaciones ya están comprobadas. ¿Cómo podría saber si el servidor está escuchando por el puerto 777?
    - **Respuesta correcta:** lsof -i :777
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: c) lsof -i :777
+   - **Clave:** lsof -i :777 lista los procesos que tienen abierto el puerto 777; también sirven ss -ltnp o netstat -ltnp.
 15. La seguridad es clave y por ello le han dicho que hay que securizar las redes filtrando las conexiones por IP y puerto. ¿Qué hardware necesita?
    - **Respuesta correcta:** Cortafuegos de capa de red.
-   - **Clave:** Respuesta según la plantilla definitiva del INAP: b) Cortafuegos de capa de red.
+   - **Clave:** Un cortafuegos de capa de red (filtrado de paquetes) permite o bloquea conexiones según la IP y el puerto de origen y destino. Un IDS detecta intrusiones y un honeypot es un señuelo.
