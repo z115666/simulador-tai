@@ -632,38 +632,59 @@ window.TAI_TEMARIO.I = [
  {
   "b": "I",
   "t": 2,
-  "tit": "Las Cortes Generales, el Tribunal Constitucional y el Defensor del Pueblo",
+  "tit": "Las Cortes Generales: composición y atribuciones del Congreso y del Senado; el Tribunal Constitucional; el Defensor del Pueblo",
   "normas": [
    {
-    "nombre": "CE, Títulos III y IX y art. 54",
+    "nombre": "CE, Título III (arts. 66-96), Título IX (arts. 159-165) y art. 54",
     "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229"
    },
    {
-    "nombre": "LO 5/1985, del Régimen Electoral General (LOREG)",
+    "nombre": "LO 5/1985, del Régimen Electoral General (LOREG), modificada por la LO 2/2026",
     "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672"
    },
    {
-    "nombre": "LO 2/1979, del Tribunal Constitucional",
+    "nombre": "Reglamento del Congreso de los Diputados (1982)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1982-5196"
+   },
+   {
+    "nombre": "Reglamento del Senado (texto refundido de 1994)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-10830"
+   },
+   {
+    "nombre": "LO 2/1979, del Tribunal Constitucional (LOTC)",
     "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1979-23709"
    },
    {
     "nombre": "LO 3/1981, del Defensor del Pueblo",
     "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1981-10325"
+   },
+   {
+    "nombre": "LO 3/1984, de la iniciativa legislativa popular",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1984-6965"
+   },
+   {
+    "nombre": "LO 2/1980, de las distintas modalidades de referéndum",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1980-1564"
    }
   ],
-  "resumen": "Composición, estatuto de sus miembros, órganos y funcionamiento del Congreso y del Senado; fuentes con rango de ley y procedimiento legislativo; tratados internacionales; el Tribunal Constitucional (composición, competencias y procesos) y el Defensor del Pueblo.",
+  "resumen": "Segundo tema del Bloque I, con 18 preguntas oficiales de 2018 a 2025, casi todas literales de la Constitución. Cubre las Cortes Generales (naturaleza, bicameralismo imperfecto, composición y elección del Congreso y del Senado, con el sistema electoral de la LOREG); el estatuto de los parlamentarios; la organización y el funcionamiento de las Cámaras (Mesa, Junta de Portavoces, grupos, Comisiones, Diputación Permanente, sesiones y mayorías); las fuentes con rango de ley y el procedimiento legislativo; el referéndum y los tratados internacionales; el Tribunal Constitucional (composición, órganos, competencias, legitimación y efectos de las sentencias) y el Defensor del Pueblo. Incluye la situación institucional a diciembre de 2026: Cortes disueltas por el RD 806/2026, elecciones del 29 de noviembre, constitución de las Cámaras de la XVI legislatura el 23 de diciembre, renovación pendiente del tercio del TC que corresponde al Senado y Defensora del Pueblo en funciones.",
   "clave": [
-   "Congreso: entre 300 y 400 diputados (la LOREG fija 350); circunscripción provincial; 4 años.",
-   "Senado: 4 por provincia, 3 en Gran Canaria, Mallorca y Tenerife, 1 en cada isla menor (Ibiza y Formentera por separado desde 2026), 2 en Ceuta y 2 en Melilla, más los autonómicos (1 + 1 por millón de habitantes).",
-   "Leyes orgánicas: mayoría absoluta del Congreso en una votación final sobre el conjunto del proyecto.",
-   "Decreto-ley: convalidación o derogación por el Congreso en 30 días. Iniciativa popular: 500.000 firmas.",
-   "TC: 12 magistrados por 9 años, renovación por tercios cada 3 (4 Congreso, 4 Senado, 2 Gobierno y 2 CGPJ).",
-   "Defensor del Pueblo: 5 años, elegido por 3/5 del Congreso y del Senado; quejas en el plazo de 1 año."
+   "Cortes Generales = Congreso + Senado (art. 66.1). Representan al pueblo español, ejercen la potestad legislativa, aprueban los Presupuestos, controlan al Gobierno y son inviolables.",
+   "Congreso: entre 300 y 400 diputados (la LOREG fija 350); circunscripción provincial; Ceuta y Melilla, 1 diputado cada una; representación proporcional (D’Hondt, barrera del 3 % por circunscripción); 4 años.",
+   "Senado: 4 por provincia; 3 en Gran Canaria, Mallorca y Tenerife; 1 en cada isla menor (Ibiza y Formentera por separado desde la reforma de 2026); 2 en Ceuta y 2 en Melilla; más los autonómicos (1 por comunidad + 1 por cada millón de habitantes).",
+   "Leyes orgánicas: mayoría absoluta del Congreso en una votación final sobre el conjunto (art. 81). Decreto-ley: el Congreso lo convalida o deroga en 30 días (art. 86). Iniciativa popular: 500.000 firmas.",
+   "Senado frente a un proyecto: 2 meses (20 días naturales si es urgente) para vetar (mayoría absoluta) o enmendar (mayoría simple). El Congreso levanta el veto por mayoría absoluta o, pasados 2 meses, por mayoría simple.",
+   "Diputación Permanente: una por Cámara, mínimo 21 miembros, presidida por el Presidente de la Cámara; actúa hasta la constitución de las nuevas Cortes.",
+   "TC: 12 magistrados nombrados por el Rey (4 Congreso y 4 Senado por 3/5, 2 Gobierno y 2 CGPJ), juristas con más de 15 años de ejercicio; mandato de 9 años, renovación por tercios cada 3; Presidente por 3 años.",
+   "Defensor del Pueblo: alto comisionado de las Cortes; 5 años; 3/5 del Congreso y del Senado; quejas en el plazo de 1 año, gratuitas; dos Adjuntos."
   ],
   "secciones": [
    {
     "h": "1. Las Cortes Generales: naturaleza y funciones",
-    "p": "Las Cortes Generales representan al pueblo español y están formadas por el Congreso de los Diputados y el Senado (bicameralismo imperfecto: el Congreso tiene la última palabra). Ejercen la potestad legislativa del Estado, aprueban sus Presupuestos, controlan la acción del Gobierno y tienen las demás competencias que les atribuye la Constitución (art. 66). Son inviolables.",
+    "p": [
+     "Según el art. 66, las Cortes Generales representan al pueblo español y están formadas por el Congreso de los Diputados y el Senado. Ejercen la potestad legislativa del Estado, aprueban sus Presupuestos, controlan la acción del Gobierno y tienen las demás competencias que les atribuye la Constitución. Son inviolables.",
+     "El sistema es bicameral imperfecto o asimétrico: el Congreso tiene la primacía. Inicia la tramitación de las leyes y tiene la última palabra frente al veto o las enmiendas del Senado, y es el único que otorga y retira la confianza al Gobierno (investidura, cuestión de confianza y moción de censura). El Senado se define como Cámara de representación territorial (art. 69.1), aunque en la práctica su papel territorial es limitado; su competencia más singular es autorizar las medidas del art. 155."
+    ],
     "tabla": {
      "cols": [
       "Aspecto",
@@ -697,36 +718,94 @@ window.TAI_TEMARIO.I = [
        "Aplicación del art. 155 (aprobación por mayoría absoluta del Senado); veto y enmiendas a los proyectos de ley"
       ]
      ]
-    },
+    }
+   },
+   {
+    "h": "2. El sistema electoral (art. 68 y 69 CE y LOREG)",
     "lista": [
-     "Elecciones: entre 30 y 60 días desde la terminación del mandato. El Congreso electo debe convocarse dentro de los 25 días siguientes a la celebración de las elecciones (art. 68.6).",
-     "Son electores y elegibles todos los españoles en pleno uso de sus derechos políticos."
+     "Sufragio universal, libre, igual, directo y secreto (arts. 68.1 y 69.2). Son electores y elegibles todos los españoles en pleno uso de sus derechos políticos (art. 68.5); la ley reconoce y el Estado facilita el voto de los españoles que residen fuera de España. La LO 12/2022 suprimió el «voto rogado» de los residentes en el extranjero.",
+     "Congreso: la LOREG asigna 2 diputados mínimos a cada provincia, 1 a Ceuta y 1 a Melilla (102 en total) y reparte los 248 restantes en proporción a la población. Listas cerradas y bloqueadas, fórmula D’Hondt y barrera del 3 % de los votos válidos en cada circunscripción.",
+     "Senado: sistema mayoritario con listas abiertas y voto limitado: en las provincias de 4 senadores cada elector puede votar hasta 3 candidatos (2 en las islas de 3, 1 en las de 1 y 1 en Ceuta y Melilla). Salen elegidos los más votados.",
+     "Senadores autonómicos (art. 69.5): cada comunidad autónoma designa 1 senador y otro más por cada millón de habitantes de su territorio, normalmente a través de su Asamblea legislativa y garantizando la representación proporcional. Su número varía con el censo.",
+     "Mandato (arts. 68.4 y 69.6): 4 años desde la elección o hasta el día de la disolución de la Cámara.",
+     "Plazos (art. 68.6): las elecciones se celebran entre 30 y 60 días desde la terminación del mandato, y el Congreso electo debe ser convocado dentro de los 25 días siguientes a la celebración de las elecciones.",
+     "Ejemplo real de 2026: el RD 806/2026, de 5 de octubre, disolvió anticipadamente el Congreso y el Senado al amparo del art. 115 y convocó elecciones para el 29 de noviembre de 2026. Las nuevas Cámaras de la XVI legislatura se constituyen el 23 de diciembre de 2026, dentro del plazo de 25 días del art. 68.6."
     ]
    },
    {
-    "h": "2. Estatuto de los parlamentarios",
+    "h": "3. Estatuto de los parlamentarios (arts. 67, 70 y 71)",
     "lista": [
      "Nadie puede ser miembro de las dos Cámaras simultáneamente ni acumular el acta de una Asamblea autonómica con la de diputado (art. 67.1). Los miembros de las Cortes no están ligados por mandato imperativo (art. 67.2).",
      "Incompatibilidades (art. 70): magistrados del TC; altos cargos que determine la ley (salvo miembros del Gobierno); Defensor del Pueblo; magistrados, jueces y fiscales en activo; militares profesionales y miembros de las Fuerzas y Cuerpos de Seguridad y Policía en activo; miembros de las Juntas Electorales.",
      "Inviolabilidad (art. 71.1): por las opiniones manifestadas en el ejercicio de sus funciones, incluso tras terminar el mandato.",
      "Inmunidad (art. 71.2): durante su mandato solo pueden ser detenidos en caso de flagrante delito; no pueden ser inculpados ni procesados sin la previa autorización de la Cámara respectiva (suplicatorio).",
-     "Fuero (art. 71.3): en las causas contra diputados y senadores es competente la Sala de lo Penal del Tribunal Supremo. Perciben una asignación fijada por las Cámaras (art. 71.4)."
+     "Fuero (art. 71.3): en las causas contra diputados y senadores es competente la Sala de lo Penal del Tribunal Supremo. Perciben una asignación fijada por las Cámaras (art. 71.4).",
+     "Causas de inelegibilidad e incompatibilidad: las fija la ley electoral (art. 70.1). La validez de las actas y credenciales está sometida al control judicial, en los términos de la ley electoral (art. 70.2).",
+     "Adquisición de la condición plena: tras presentar la credencial, prometer o jurar la Constitución y presentar las declaraciones de actividades y bienes."
     ]
    },
    {
-    "h": "3. Organización y funcionamiento de las Cámaras",
+    "h": "4. Organización interna de las Cámaras",
+    "tabla": {
+     "cols": [
+      "Órgano",
+      "Congreso",
+      "Senado"
+     ],
+     "rows": [
+      [
+       "Presidente",
+       "Preside la Cámara y las sesiones conjuntas de las Cortes Generales; ostenta la representación de la Cámara",
+       "Preside el Senado"
+      ],
+      [
+       "Mesa (órgano de gobierno)",
+       "Presidente, 4 Vicepresidentes y 4 Secretarios",
+       "Presidente, 2 Vicepresidentes y 4 Secretarios"
+      ],
+      [
+       "Junta de Portavoces",
+       "Portavoces de los grupos con el Presidente; voto ponderado según el número de miembros de cada grupo; fija el orden del día con la Mesa",
+       "Ídem"
+      ],
+      [
+       "Grupos parlamentarios",
+       "Mínimo 15 diputados, o 5 si representan al menos el 15 % de los votos en las circunscripciones donde se presentaron o el 5 % del total nacional. Los demás van al Grupo Mixto",
+       "Mínimo 10 senadores"
+      ],
+      [
+       "Pleno y Comisiones",
+       "Comisiones permanentes legislativas y no legislativas, comisiones de investigación y Comisiones Mixtas con el Senado (por ejemplo, la de Relaciones con el Defensor del Pueblo)",
+       "Incluye la Comisión General de las Comunidades Autónomas"
+      ],
+      [
+       "Diputación Permanente",
+       "Mínimo 21 miembros, en proporción a los grupos",
+       "Ídem"
+      ]
+     ]
+    },
     "lista": [
-     "Autonomía (art. 72): cada Cámara aprueba su Reglamento (mayoría absoluta en votación final sobre su totalidad), su presupuesto y el Estatuto de su personal; elige a su Presidente y a los demás miembros de la Mesa. Las sesiones conjuntas se rigen por un Reglamento de las Cortes Generales aprobado por mayoría absoluta de cada Cámara y las preside el Presidente del Congreso.",
+     "Autonomía parlamentaria (art. 72): cada Cámara aprueba su Reglamento por mayoría absoluta en una votación final sobre su totalidad, aprueba autónomamente su presupuesto y, de común acuerdo, regulan el Estatuto del Personal de las Cortes Generales. Eligen a su Presidente y a los demás miembros de la Mesa. Las sesiones conjuntas las preside el Presidente del Congreso y se rigen por un Reglamento de las Cortes Generales aprobado por mayoría absoluta de cada Cámara.",
+     "Los Presidentes ejercen en nombre de las Cámaras todos los poderes administrativos y facultades de policía en el interior de sus sedes (art. 72.3)."
+    ]
+   },
+   {
+    "h": "5. Funcionamiento: sesiones, Comisiones, Diputación Permanente y acuerdos",
+    "lista": [
      "Períodos de sesiones (art. 73): dos ordinarios al año, de septiembre a diciembre y de febrero a junio. Sesiones extraordinarias a petición del Gobierno, de la Diputación Permanente o de la mayoría absoluta de los miembros de cualquiera de las Cámaras, con orden del día determinado.",
      "Órganos: Presidente, Mesa, Junta de Portavoces, Pleno, Comisiones y Diputación Permanente. Grupos parlamentarios.",
      "Comisiones (art. 75): las Cámaras pueden delegar en las Comisiones legislativas permanentes la aprobación de proyectos o proposiciones de ley (competencia legislativa plena), salvo reforma constitucional, cuestiones internacionales, leyes orgánicas y de bases y Presupuestos Generales del Estado.",
      "Comisiones de investigación (art. 76): sobre cualquier asunto de interés público; sus conclusiones no vinculan a los tribunales; es obligatorio comparecer cuando se requiera.",
      "Diputación Permanente (art. 78): una en cada Cámara, con un mínimo de 21 miembros que representan a los grupos en proporción a su importancia numérica, presidida por el Presidente de la Cámara. Funciones: pedir sesiones extraordinarias, asumir las facultades sobre decretos-leyes (art. 86) y estados de alarma, excepción y sitio (art. 116) cuando las Cámaras estén disueltas o haya expirado su mandato, y velar por los poderes de las Cámaras cuando no estén reunidas. Actúa hasta la constitución de las nuevas Cortes.",
-     "Acuerdos (art. 79): las Cámaras deben estar reunidas reglamentariamente y con asistencia de la mayoría de sus miembros; los acuerdos se adoptan por mayoría de los miembros presentes, salvo mayorías especiales. El voto es personal e indelegable. Las sesiones plenarias son públicas salvo acuerdo en contrario (art. 80)."
+     "Acuerdos (art. 79): las Cámaras deben estar reunidas reglamentariamente y con asistencia de la mayoría de sus miembros; los acuerdos se adoptan por mayoría de los miembros presentes, salvo mayorías especiales. El voto es personal e indelegable. Las sesiones plenarias son públicas salvo acuerdo en contrario (art. 80).",
+     "Art. 74: las Cámaras se reúnen en sesión conjunta para ejercer las competencias no legislativas que el Título II atribuye expresamente a las Cortes Generales (por ejemplo, proclamar al Rey o al Príncipe heredero, art. 61). Algunas decisiones se adoptan por mayoría de cada Cámara en procedimiento iniciado en el Congreso (por ejemplo, autorizar tratados del art. 94.1 o distribuir el Fondo de Compensación Interterritorial). Si no hay acuerdo, una Comisión Mixta intenta conciliar y, si no lo consigue, decide el Congreso por mayoría absoluta.",
+     "Art. 77: las Cámaras pueden recibir peticiones individuales y colectivas, siempre por escrito; queda prohibida la presentación directa por manifestaciones ciudadanas. Pueden remitirlas al Gobierno, que está obligado a explicarse sobre su contenido cuando las Cámaras lo exijan.",
+     "Mayorías que conviene distinguir: simple (más síes que noes entre los presentes), absoluta (más de la mitad de los miembros de derecho: 176 diputados de 350) y cualificadas (3/5 o 2/3 de los miembros)."
     ]
    },
    {
-    "h": "4. Fuentes con rango de ley",
+    "h": "6. Fuentes con rango de ley (arts. 81-86)",
     "tabla": {
      "cols": [
       "Fuente",
@@ -755,22 +834,37 @@ window.TAI_TEMARIO.I = [
        "No puede afectar al ordenamiento de las instituciones básicas del Estado, a los derechos, deberes y libertades del Título I, al régimen de las CCAA ni al derecho electoral general. El Congreso debe convalidarlo o derogarlo en 30 días; puede tramitarse después como proyecto de ley por urgencia"
       ]
      ]
-    }
+    },
+    "lista": [
+     "Delegación legislativa (art. 82): debe otorgarse de forma expresa, para materia concreta y con fijación del plazo; se agota con la publicación de la norma correspondiente, no puede entenderse concedida de modo implícito ni por tiempo indeterminado y no cabe subdelegar en autoridades distintas del Gobierno. Las leyes de bases no pueden autorizar su propia modificación ni facultar para dictar normas con carácter retroactivo (art. 83).",
+     "Control de la delegación: el de los tribunales, y las leyes de delegación pueden establecer fórmulas adicionales de control (art. 82.6). Si una proposición o enmienda es contraria a una delegación vigente, el Gobierno puede oponerse a su tramitación (art. 84).",
+     "Decreto-ley: es una norma provisional que adopta el Gobierno. El Congreso debe pronunciarse expresamente en 30 días desde su promulgación, en votación de totalidad, sobre su convalidación o derogación. Durante ese plazo puede tramitarse como proyecto de ley por el procedimiento de urgencia (art. 86.3). Con la Cámara disuelta, la convalidación corresponde a la Diputación Permanente (art. 78.2)."
+    ]
    },
    {
-    "h": "5. Procedimiento legislativo y referéndum",
+    "h": "7. El procedimiento legislativo y el referéndum (arts. 87-92)",
     "lista": [
      "Iniciativa (art. 87): corresponde al Gobierno (proyectos de ley, aprobados en Consejo de Ministros con exposición de motivos y antecedentes, art. 88), al Congreso y al Senado (proposiciones de ley), a las Asambleas de las CCAA (pueden pedir al Gobierno un proyecto o remitir a la Mesa del Congreso una proposición, defendida por un máximo de tres miembros) y a la iniciativa popular (mínimo 500.000 firmas acreditadas; excluida en materias de ley orgánica, tributarias, de carácter internacional y prerrogativa de gracia; LO 3/1984).",
      "La tramitación empieza en el Congreso (las proposiciones del Senado se remiten al Congreso). Tras su aprobación, el Senado dispone de 2 meses (20 días naturales si es urgente) para aprobarlo, oponer su veto por mayoría absoluta o introducir enmiendas por mayoría simple (art. 90).",
      "El veto se levanta en el Congreso por mayoría absoluta o, pasados 2 meses desde su interposición, por mayoría simple. Las enmiendas se aceptan o rechazan por mayoría simple.",
      "Sanción, promulgación y publicación: el Rey sanciona en 15 días las leyes aprobadas por las Cortes, las promulga y ordena su inmediata publicación (art. 91).",
      "Referéndum consultivo (art. 92): para decisiones políticas de especial trascendencia; lo convoca el Rey a propuesta del Presidente del Gobierno, previamente autorizada por el Congreso. Regulado en la LO 2/1980.",
-     "Tratados internacionales: por ley orgánica se puede atribuir a organizaciones internacionales el ejercicio de competencias derivadas de la CE (art. 93, base de la integración en la UE). Requieren autorización previa de las Cortes los tratados políticos, militares, que afecten a la integridad territorial o a los derechos del Título I, que impliquen obligaciones financieras o que modifiquen leyes (art. 94.1). Un tratado contrario a la CE exige la previa revisión constitucional (art. 95). Los tratados válidamente celebrados y publicados forman parte del ordenamiento interno (art. 96)."
+     "Fases en el Congreso: publicación, plazo de enmiendas (a la totalidad y al articulado), debate de totalidad, ponencia, Comisión (dictamen) y Pleno. Las leyes orgánicas exigen además la votación final de conjunto por mayoría absoluta.",
+     "Procedimientos especiales: urgencia (plazos reducidos a la mitad), lectura única (cuando la naturaleza del proyecto lo aconseja o su redacción lo permite, por ejemplo la reforma del art. 49 en 2024) y competencia legislativa plena de las Comisiones (art. 75.2)."
     ]
    },
    {
-    "h": "6. El Tribunal Constitucional (Título IX y LO 2/1979)",
-    "p": "Es el intérprete supremo de la Constitución, independiente de los demás órganos constitucionales y sometido solo a la CE y a su Ley Orgánica.",
+    "h": "8. Los tratados internacionales (arts. 93-96)",
+    "lista": [
+     "Art. 93: mediante ley orgánica se puede autorizar la celebración de tratados por los que se atribuya a una organización o institución internacional el ejercicio de competencias derivadas de la Constitución. Es la vía de integración de España en las Comunidades Europeas (LO 10/1985) y de los tratados posteriores de la UE.",
+     "Art. 94.1: necesitan autorización previa de las Cortes los tratados de carácter político; los de carácter militar; los que afecten a la integridad territorial del Estado o a los derechos y deberes fundamentales del Título I; los que impliquen obligaciones financieras para la Hacienda Pública, y los que supongan modificar o derogar alguna ley o exijan medidas legislativas para ejecutarse. Para los demás, basta con informar inmediatamente al Congreso y al Senado (art. 94.2).",
+     "Art. 95: un tratado con estipulaciones contrarias a la Constitución exige la previa revisión constitucional. El Gobierno o cualquiera de las Cámaras pueden requerir al TC para que declare si existe esa contradicción (por ejemplo, la Declaración 1/1992 sobre Maastricht).",
+     "Art. 96: los tratados válidamente celebrados forman parte del ordenamiento interno una vez publicados oficialmente en España. Solo pueden derogarse, modificarse o suspenderse según lo previsto en ellos o en las normas generales del Derecho internacional; para denunciarlos se sigue el mismo procedimiento que para aprobarlos (art. 94)."
+    ]
+   },
+   {
+    "h": "9. El Tribunal Constitucional: naturaleza, composición y organización",
+    "p": "Es el intérprete supremo de la Constitución, independiente de los demás órganos constitucionales y sometido solo a la CE y a su Ley Orgánica. Lo regulan el Título IX de la Constitución y la LO 2/1979 (LOTC). Tiene su sede en Madrid y jurisdicción en todo el territorio nacional.",
     "tabla": {
      "cols": [
       "Aspecto",
@@ -804,23 +898,96 @@ window.TAI_TEMARIO.I = [
      ]
     },
     "lista": [
-     "Competencias (art. 161): recurso de inconstitucionalidad contra leyes y disposiciones normativas con fuerza de ley; recurso de amparo por violación de los derechos de los arts. 14 a 30; conflictos de competencia entre el Estado y las CCAA o de estas entre sí; conflictos entre órganos constitucionales; conflictos en defensa de la autonomía local; control previo de tratados internacionales y de Estatutos de Autonomía.",
-     "Art. 161.2: el Gobierno puede impugnar ante el TC las disposiciones y resoluciones de las CCAA; la impugnación produce la suspensión automática, que el TC debe ratificar o levantar en un plazo no superior a 5 meses.",
-     "Legitimación para el recurso de inconstitucionalidad (art. 162.1.a): Presidente del Gobierno, Defensor del Pueblo, 50 diputados, 50 senadores y los órganos colegiados ejecutivos de las CCAA y, en su caso, sus Asambleas. Plazo general: 3 meses desde la publicación de la norma.",
-     "Legitimación para el recurso de amparo (art. 162.1.b): toda persona natural o jurídica que invoque un interés legítimo, el Defensor del Pueblo y el Ministerio Fiscal. Exige agotar la vía judicial previa y justificar la «especial trascendencia constitucional».",
-     "Cuestión de inconstitucionalidad (art. 163): la plantea un órgano judicial que considera que una norma con rango de ley aplicable al caso puede ser contraria a la CE; nunca tiene efectos suspensivos.",
-     "Sentencias (art. 164): se publican en el BOE con los votos particulares; tienen valor de cosa juzgada a partir del día siguiente a su publicación y no cabe recurso contra ellas. Las que declaran la inconstitucionalidad de una ley tienen plenos efectos frente a todos."
+     "Los magistrados que propone el Senado se eligen entre los candidatos presentados por las Asambleas legislativas de las comunidades autónomas (art. 16.1 LOTC, desde la LO 6/2007).",
+     "Si un tercio no se renueva a tiempo, los magistrados salientes siguen en funciones hasta que toman posesión quienes les sustituyen (art. 17.2 LOTC). Si se renueva con retraso, el mandato de los nuevos se acorta en el tiempo de retraso, para mantener el calendario de tercios (art. 16.5 LOTC).",
+     "Situación a diciembre de 2026: el tercio que propone el Senado (cuatro magistrados, entre ellos el Presidente, Cándido Conde-Pumpido) tiene el mandato vencido desde diciembre de 2025 y sigue pendiente de renovación tras varios aplazamientos y la disolución de las Cortes.",
+     "El Presidente y el Vicepresidente los elige el Pleno por mayoría absoluta en primera votación (o simple en la segunda) para 3 años, y los nombra el Rey. El Vicepresidente sustituye al Presidente y preside la Sala Segunda.",
+     "Los magistrados son independientes e inamovibles y solo pueden cesar por las causas tasadas del art. 23 LOTC: renuncia, expiración del plazo, incapacidad, incompatibilidad, falta de diligencia, violación de la reserva o condena por delito doloso."
     ]
    },
    {
-    "h": "7. El Defensor del Pueblo (art. 54 CE y LO 3/1981)",
+    "h": "10. Competencias, procesos y efectos de las sentencias del TC",
+    "tabla": {
+     "cols": [
+      "Proceso",
+      "Objeto",
+      "Legitimación y plazo"
+     ],
+     "rows": [
+      [
+       "Recurso de inconstitucionalidad (art. 161.1.a)",
+       "Leyes y disposiciones normativas con fuerza de ley",
+       "Presidente del Gobierno, Defensor del Pueblo, 50 diputados, 50 senadores y los órganos colegiados ejecutivos y Asambleas de las CCAA (art. 162.1.a). Plazo: 3 meses desde la publicación (9 meses si hay negociación en la Comisión Bilateral, art. 33.2 LOTC)"
+      ],
+      [
+       "Cuestión de inconstitucionalidad (art. 163)",
+       "Norma con rango de ley aplicable a un proceso de cuya validez dependa el fallo",
+       "Jueces y tribunales, de oficio o a instancia de parte, al final del proceso y antes de dictar sentencia. Nunca tiene efectos suspensivos sobre la norma"
+      ],
+      [
+       "Recurso de amparo (arts. 161.1.b y 53.2)",
+       "Vulneración de los arts. 14 a 29 y 30.2",
+       "Personas con interés legítimo, Defensor del Pueblo y Ministerio Fiscal. Subsidiario y con «especial trascendencia constitucional». Plazos: 3 meses, 20 días o 30 días según el origen del acto (ver I.1)"
+      ],
+      [
+       "Conflictos de competencia (art. 161.1.c)",
+       "Entre el Estado y las CCAA o de estas entre sí; positivos o negativos",
+       "Gobierno y órganos ejecutivos autonómicos"
+      ],
+      [
+       "Conflictos entre órganos constitucionales",
+       "Entre el Gobierno, el Congreso, el Senado y el CGPJ",
+       "Los propios órganos"
+      ],
+      [
+       "Conflictos en defensa de la autonomía local",
+       "Normas con rango de ley del Estado o de las CCAA que lesionen la autonomía local",
+       "Municipios y provincias (con requisitos de número y población)"
+      ],
+      [
+       "Control previo de tratados (art. 95.2)",
+       "Contradicción entre un tratado y la Constitución",
+       "Gobierno o cualquiera de las Cámaras"
+      ],
+      [
+       "Recurso previo de inconstitucionalidad",
+       "Proyectos de Estatutos de Autonomía y de su reforma (reintroducido por la LO 12/2015)",
+       "Los mismos legitimados que en el recurso de inconstitucionalidad"
+      ],
+      [
+       "Impugnación del art. 161.2",
+       "Disposiciones y resoluciones sin rango de ley de las CCAA",
+       "Gobierno. Suspende automáticamente la disposición; el TC ratifica o levanta la suspensión en un plazo no superior a 5 meses"
+      ]
+     ]
+    },
+    "lista": [
+     "Sentencias (art. 164): se publican en el BOE con los votos particulares, si los hay. Tienen valor de cosa juzgada a partir del día siguiente a su publicación y no cabe recurso alguno contra ellas. Las que declaran la inconstitucionalidad de una ley o de una norma con fuerza de ley, y todas las que no se limitan a estimar un derecho subjetivo, tienen plenos efectos frente a todos. Salvo que el fallo disponga otra cosa, subsiste la vigencia de la ley en la parte no afectada.",
+     "Art. 161.1.a: la declaración de inconstitucionalidad de una norma aplicada por la jurisprudencia afecta a esta, pero las sentencias ya recaídas no pierden el valor de cosa juzgada.",
+     "Ejecución: desde la LO 15/2015, el TC puede imponer multas coercitivas, acordar la suspensión de las autoridades o empleados públicos que incumplan sus resoluciones y pedir al Gobierno su ejecución sustitutoria."
+    ]
+   },
+   {
+    "h": "11. El Defensor del Pueblo (art. 54 CE y LO 3/1981)",
     "lista": [
      "Alto comisionado de las Cortes Generales para la defensa de los derechos del Título I; puede supervisar la actividad de la Administración y dar cuenta a las Cortes.",
      "Elección: por las Cortes Generales para un período de 5 años. La Comisión Mixta Congreso-Senado de Relaciones con el Defensor del Pueblo propone el candidato; el Congreso lo elige por 3/5 y el Senado lo ratifica por la misma mayoría en 20 días. Si no se logra, el Congreso por 3/5 y el Senado por mayoría absoluta.",
      "Puede ser elegido cualquier español mayor de edad en pleno disfrute de sus derechos civiles y políticos. No está sujeto a mandato imperativo, no recibe instrucciones de ninguna autoridad y goza de inviolabilidad e inmunidad. Le auxilian dos Adjuntos (Primero y Segundo).",
      "Quejas: puede dirigirse a él toda persona natural o jurídica que invoque un interés legítimo, sin restricción por nacionalidad, residencia, sexo, minoría de edad, incapacidad legal, internamiento penitenciario o relación de dependencia con la Administración. Se presentan firmadas, en el plazo máximo de 1 año desde que se conocieron los hechos, y son gratuitas (sin abogado ni procurador).",
      "No entra en asuntos pendientes de resolución judicial y suspende su actuación si se interpone demanda o recurso ante los tribunales. No puede anular actos, pero puede formular advertencias, recomendaciones, recordatorios de deberes legales y sugerencias.",
-     "Informe anual a las Cortes (e informes extraordinarios). Está legitimado para interponer recursos de inconstitucionalidad y de amparo. Desde 2009 ejerce como Mecanismo Nacional de Prevención de la Tortura."
+     "Cese (art. 5 LO 3/1981): por renuncia, por expiración del plazo, por muerte o incapacidad sobrevenida, por actuar con notoria negligencia (decisión por 3/5 de cada Cámara) o por condena firme por delito doloso. Mientras se elige al nuevo titular, ejercen interinamente los Adjuntos por su orden.",
+     "Adjuntos: el Adjunto Primero y el Adjunto Segundo los nombra el Defensor, previa conformidad de las Cámaras, y le auxilian por delegación.",
+     "Informe anual a las Cortes (e informes extraordinarios). Está legitimado para interponer recursos de inconstitucionalidad y de amparo. Desde 2009 ejerce como Mecanismo Nacional de Prevención de la Tortura.",
+     "Relación con los comisionados autonómicos (Síndic de Greuges, Ararteko, Valedor do Pobo, etc.): Ley 36/1985, de coordinación y cooperación.",
+     "Situación a diciembre de 2026: el mandato de Ángel Gabilondo (tomó posesión el 18-11-2021) terminó el 18 de noviembre de 2026. Desde entonces, la Adjunta Primera, Teresa Jiménez-Becerril, es Defensora del Pueblo en funciones hasta que las nuevas Cortes elijan titular por 3/5."
+    ]
+   },
+   {
+    "h": "12. Cómo lo pregunta el tribunal",
+    "lista": [
+     "Lo más repetido entre 2018 y 2025: la composición del Congreso (de 300 a 400 diputados), la circunscripción (la provincia), las funciones del art. 66, la Diputación Permanente (mínimo de 21 y hasta la constitución de las nuevas Cortes), la prohibición del mandato imperativo, el fuero ante la Sala de lo Penal del TS, las peticiones del art. 77 (siempre por escrito), la mayoría de las leyes orgánicas, la ley ordinaria para refundir textos, la composición y el mandato del TC, la suspensión del art. 161.2 y los requisitos y la naturaleza del Defensor del Pueblo.",
+     "Trampas típicas: cambiar «Congreso» por «Cortes Generales» en las mayorías, «mínimo» por «máximo» en la Diputación Permanente, «5 meses» por «3» en el art. 161.2, o atribuir al Senado lo que es del Congreso.",
+     "Este tema se completa con el I.3 (Gobierno, investidura, moción de censura y cuestión de confianza) y el I.1 (garantías y amparo)."
     ]
    }
   ],
@@ -834,7 +1001,15 @@ window.TAI_TEMARIO.I = [
    "TC: 4 Congreso + 4 Senado + 2 Gobierno + 2 CGPJ; mandato 9 años; Presidente 3 años.",
    "La impugnación del art. 161.2 suspende la norma autonómica; el TC decide sobre la suspensión en máximo 5 meses.",
    "La cuestión de inconstitucionalidad la plantean los JUECES y no suspende el proceso constitucional sobre la norma.",
-   "Defensor del Pueblo: 5 años; quejas en 1 año; no actúa en asuntos pendientes de resolución judicial."
+   "Defensor del Pueblo: 5 años; quejas en 1 año; no actúa en asuntos pendientes de resolución judicial.",
+   "El Senado es la Cámara de representación territorial, pero la confianza al Gobierno (investidura, censura y cuestión de confianza) es exclusiva del Congreso.",
+   "Los senadores autonómicos son 1 por comunidad + 1 por cada millón de habitantes, no 1 por provincia.",
+   "El Congreso electo se convoca en los 25 días siguientes a las elecciones; las elecciones se celebran entre 30 y 60 días desde el fin del mandato.",
+   "Las sesiones conjuntas las preside el Presidente del CONGRESO.",
+   "Los grupos del Senado requieren 10 senadores; los del Congreso, 15 diputados (o 5 con el 15 % en sus circunscripciones o el 5 % nacional).",
+   "El TC la componen 12 magistrados y el Senado elige a los suyos entre candidatos de las Asambleas autonómicas, no de los Gobiernos autonómicos.",
+   "Las sentencias del TC no admiten recurso y producen efectos frente a todos desde el día siguiente a su publicación en el BOE.",
+   "El Defensor del Pueblo no puede anular actos administrativos ni intervenir en asuntos pendientes de resolución judicial; hace recomendaciones, advertencias y sugerencias."
   ],
   "flashcards": [
    {
@@ -880,6 +1055,42 @@ window.TAI_TEMARIO.I = [
    {
     "f": "Senadores de Ibiza y Formentera tras la reforma de 2026",
     "b": "Uno cada isla (antes, uno para la agrupación Ibiza-Formentera)."
+   },
+   {
+    "f": "Funciones de las Cortes Generales (art. 66.2)",
+    "b": "Ejercer la potestad legislativa del Estado, aprobar sus Presupuestos, controlar la acción del Gobierno y las demás competencias que les atribuya la Constitución."
+   },
+   {
+    "f": "Fórmula electoral y barrera del Congreso",
+    "b": "D’Hondt con barrera del 3 % de los votos válidos en cada circunscripción (LOREG)."
+   },
+   {
+    "f": "Senadores autonómicos (art. 69.5)",
+    "b": "Cada comunidad autónoma designa 1 senador y otro más por cada millón de habitantes."
+   },
+   {
+    "f": "Composición de la Mesa del Congreso y de la del Senado",
+    "b": "Congreso: Presidente, 4 Vicepresidentes y 4 Secretarios. Senado: Presidente, 2 Vicepresidentes y 4 Secretarios."
+   },
+   {
+    "f": "Plazo del Senado para vetar o enmendar un proyecto",
+    "b": "2 meses (20 días naturales si es urgente). Veto por mayoría absoluta; enmiendas por mayoría simple."
+   },
+   {
+    "f": "Tratados que requieren autorización previa de las Cortes (art. 94.1)",
+    "b": "Políticos, militares, los que afecten a la integridad territorial o al Título I, los que impliquen obligaciones financieras y los que modifiquen o deroguen leyes."
+   },
+   {
+    "f": "Requisitos de los magistrados del TC",
+    "b": "Magistrados, fiscales, profesores de universidad, funcionarios públicos o abogados, juristas de reconocida competencia con más de 15 años de ejercicio."
+   },
+   {
+    "f": "Elección del Defensor del Pueblo",
+    "b": "Congreso por 3/5 y ratificación del Senado por 3/5 en 20 días; si no, Congreso 3/5 y Senado mayoría absoluta. Mandato de 5 años."
+   },
+   {
+    "f": "Plazo para presentar una queja al Defensor del Pueblo",
+    "b": "1 año desde que se conocieron los hechos; es gratuita y no requiere abogado ni procurador."
    }
   ]
  },
