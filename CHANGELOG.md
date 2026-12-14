@@ -1,6 +1,8 @@
 # Registro de cambios
 
 ## 2026-12-14 — Bloque I revisado y actualizado a diciembre de 2026
+- Notas de corte oficiales (ingreso libre): la última convocatoria (examen 23-5-2026) fijó 24 y 9,67 de puntuación directa. Los simulacros y exámenes completos calculan tu calificación con la fórmula de transformación del INAP y te dicen si aprobarías; tabla histórica en Progreso y en la guía de método.
+- «Forzar actualización» en Ajustes (borra solo la caché sin conexión, no el progreso), versión visible y comprobación de versión nueva en cada apertura.
 - **App · estudio guiado (segunda tanda del 14-12):**
   - «Tu siguiente paso» en Inicio: un único botón con lo más rentable ahora (diagnóstico, repaso de fallos, repaso de chuleta, simulacro semanal, tema del plan o su test).
   - Recorrido cerrado por tema: el test del tema con ≥ 70 % (mínimo 10 respuestas) lo marca como estudiado, programa el repaso de la chuleta a 7, 21 y 45 días y ofrece el siguiente tema del plan.

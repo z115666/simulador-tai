@@ -653,6 +653,20 @@
     nlmOpen(nlmPrompt(kind, k), kind === 'audio' ? 'Orden copiada. En NotebookLM: Resumen en audio → Personalizar → pégala.' : 'Orden copiada. Pégala en el chat de NotebookLM.');
   }
 
+  /* =========================================================== Notas de corte (ingreso libre, sistema general)
+     Fuente principal: notas informativas de la Comisión Permanente de Selección (INAP). */
+  const CORTES = [
+    { conv: 'OEP 2025 (+ plazas 2023-2024) · examen 23-5-2026', p1: 24, p2: 9.67, n1: 80, n2: 20, nota: 'Puntuación directa mínima por parte. Publicado por el INAP el 29-10-2026.' },
+    { conv: 'OEP 2023-2024 · examen 14-12-2024', total: 48, nota: 'Puntuación directa mínima del ejercicio (partes 1 y 2).' },
+    { conv: 'OEP 2020-2022', total: 48, nota: 'Puntuación directa mínima del ejercicio (partes 1 y 2).' },
+    { conv: 'OEP 2019', p1: 25, p2: 8, nota: 'Puntuación directa mínima por parte.' }
+  ];
+  const CORTE = CORTES[0];
+  // Fórmula de transformación del INAP: en la nota de corte M se obtiene E/2; por debajo, proporcional; por encima, tramo lineal hasta E en N.
+  const transf = (d, M, N, E = 50) => Math.max(0, d < M ? (E / 2) * (d / M) : (E / 2) * (1 + (d - M) / (N - M)));
+  const cortesHTML = () => `<div class="table-wrap"><table><thead><tr><th scope="col">Convocatoria (ingreso libre)</th><th scope="col" class="num">1.ª parte</th><th scope="col" class="num">2.ª parte</th><th scope="col">Observaciones</th></tr></thead><tbody>${CORTES.map((c) => `<tr><th scope="row">${esc(c.conv)}</th><td class="num">${c.p1 != null ? String(c.p1).replace('.', ',') + (c.n1 ? ` / ${c.n1}` : '') : '—'}</td><td class="num">${c.p2 != null ? String(c.p2).replace('.', ',') + (c.n2 ? ` / ${c.n2}` : '') : '—'}</td><td class="small">${c.total != null ? `Mínimo conjunto: ${c.total}. ` : ''}${esc(c.nota)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="tiny muted">Puntuación directa = aciertos − errores/3. En la última convocatoria, sacar justo la nota de corte en una parte equivale a 25 sobre 50 en esa parte. Promoción interna (OEP 2023-2024): 29,40 de puntuación directa mínima. Comprueba siempre la nota informativa oficial del INAP de tu convocatoria.</p>`;
+
   /* =========================================================== Plan de estudio, siguiente paso y sesión guiada */
   const PL = Object.assign({ diag: null, rev: {}, perDay: 1, hour: '19:00', tags: {} }, LS.get('plan', {}));
   const savePlan = () => LS.set('plan', PL);
@@ -904,6 +918,9 @@ Cómo enseñas:
   function vMetodo() {
     view().innerHTML = `<article class="article"><p class="eyebrow">Método</p><h1>Cómo afrontar el examen TAI</h1><div class="prose">
       <p class="lead">El examen es un ejercicio único de 120 minutos con dos partes eliminatorias: el cuestionario (80 preguntas, máximo 50 puntos y mínimo 25) y un supuesto práctico a elegir entre dos (20 preguntas, máximo 50 y mínimo 25). Comprueba siempre los datos exactos en la convocatoria de tu año.</p>
+      <h2>Notas de corte</h2>
+      ${cortesHTML()}
+      <p>En la última convocatoria bastaban unos 24 puntos netos de 80 en el cuestionario (por ejemplo, 32 aciertos y 24 fallos) y 9,67 de 20 en el supuesto. Los simulacros de la app calculan tu nota con esa fórmula: apunta a superar el corte con margen.</p>
       <h2>Cuándo arriesgar</h2>
       <div class="table-wrap"><table><thead><tr><th scope="col">Situación</th><th scope="col">Ingreso libre (−1/3)</th><th scope="col">Promoción interna (−1/4)</th></tr></thead><tbody>
         <tr><th scope="row">No descartas ninguna opción</th><td>Valor esperado 0: no compensa, déjala en blanco</td><td>+0,06 por pregunta: casi neutro</td></tr>
@@ -1147,9 +1164,13 @@ Cómo enseñas:
       const p1 = score(ex, (q) => q.parte === 1 && scored(q)), p2 = score(ex, (q) => q.parte === 2 && scored(q)), tot = p1.n50 + p2.n50;
       const ok1 = p1.n50 >= 25, ok2 = p2.n50 >= 25;
       notaHist = { nota: tot, p1: p1.n50, p2: p2.n50 };
-      head = `<div class="notice ${ok1 && ok2 ? 'ok' : 'ko'}" style="margin-bottom:16px"><b>${ok1 && ok2 ? 'Superarías las dos partes (≥ 25/50 en cada una).' : `No alcanzarías el mínimo en ${!ok1 && !ok2 ? 'ninguna de las dos partes' : !ok1 ? 'la primera parte' : 'la segunda parte'}.`}</b> El aprobado con plaza depende además de la nota de corte que resulte del proceso.</div>
-        <div class="grid c3">
-          <div class="card kpi"><span>Nota total</span><b>${tot.toFixed(2)} <small class="muted" style="font-size:1rem">/ 100</small></b><span>Tiempo: ${fmtDur(elapsed)}</span></div>
+      const realOk = Math.abs((ex.pen ?? 1 / 3) - 1 / 3) < 1e-6 && p1.n === CORTE.n1 && p2.n === CORTE.n2;
+      const r1 = transf(p1.net, CORTE.p1, CORTE.n1), r2 = transf(p2.net, CORTE.p2, CORTE.n2);
+      if (realOk) notaHist.real = r1 + r2;
+      var realHTML = realOk ? `<div class="notice ${p1.net >= CORTE.p1 && p2.net >= CORTE.p2 ? 'ok' : 'ko'}" style="margin-top:12px"><b>Con las notas de corte reales de la última convocatoria (${String(CORTE.p1).replace('.', ',')} y ${String(CORTE.p2).replace('.', ',')} de puntuación directa):</b> 1.ª parte ${p1.net.toFixed(2).replace('.', ',')} → ${r1.toFixed(2).replace('.', ',')}/50 · 2.ª parte ${p2.net.toFixed(2).replace('.', ',')} → ${r2.toFixed(2).replace('.', ',')}/50 · <b>calificación ${(r1 + r2).toFixed(2).replace('.', ',')}/100: ${p1.net >= CORTE.p1 && p2.net >= CORTE.p2 ? 'aprobarías el ejercicio' : `no alcanzarías el corte en ${p1.net < CORTE.p1 && p2.net < CORTE.p2 ? 'ninguna parte' : p1.net < CORTE.p1 ? 'la 1.ª parte' : 'la 2.ª parte'}`}</b>. La plaza depende además del número de plazas y de la nota de los demás.</div>` : '';
+      head = `${realHTML}<div class="notice ${ok1 && ok2 ? 'ok' : 'ko'}" style="margin:12px 0 16px"><b>Escala lineal: ${ok1 && ok2 ? 'superarías las dos partes con la mitad de la puntuación (≥ 25/50 en cada una).' : `no llegarías a la mitad en ${!ok1 && !ok2 ? 'ninguna de las dos partes' : !ok1 ? 'la primera parte' : 'la segunda parte'}.`}</b> Es la referencia más exigente; la nota de corte real suele ser más baja.</div>
+        <div class="grid c3" style="margin-top:12px">
+          <div class="card kpi"><span>Nota total (escala lineal)</span><b>${tot.toFixed(2)} <small class="muted" style="font-size:1rem">/ 100</small></b><span>Tiempo: ${fmtDur(elapsed)}</span></div>
           <div class="card kpi"><span>1.ª parte · cuestionario</span><b style="color:${ok1 ? 'var(--ok)' : 'var(--ko)'}">${p1.n50.toFixed(2)} / 50</b><span>${p1.A} aciertos · ${p1.E} fallos · ${p1.B} en blanco · neto ${p1.net.toFixed(2)}</span></div>
           <div class="card kpi"><span>2.ª parte · supuesto</span><b style="color:${ok2 ? 'var(--ok)' : 'var(--ko)'}">${p2.n50.toFixed(2)} / 50</b><span>${p2.A} aciertos · ${p2.E} fallos · ${p2.B} en blanco · neto ${p2.net.toFixed(2)}</span></div>
         </div>`;
@@ -1344,6 +1365,8 @@ Cómo enseñas:
       <div class="card">${masteryGrid()}</div>
       <div class="section-title"><h2>Por qué fallas</h2></div>
       <div class="card">${tagSummaryHTML()}</div>
+      <div class="section-title"><h2>Notas de corte oficiales</h2></div>
+      <div class="card">${cortesHTML()}${sims.some((h) => h.real != null) ? `<p class="small" style="margin-bottom:0">Tu mejor simulacro con la fórmula y los cortes reales: <b>${Math.max(...sims.filter((h) => h.real != null).map((h) => h.real)).toFixed(2).replace('.', ',')}/100</b>.</p>` : ''}</div>
       <div class="section-title"><h2>Actividad (últimas 17 semanas)</h2></div>
       <div class="card">${heatmap()}</div>
       ${S.hist.length ? `<div class="section-title"><h2>Historial</h2></div><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Prueba</th><th class="num">Nota</th></tr></thead><tbody>${S.hist.slice().reverse().slice(0, 30).map((h) => `<tr><td class="nowrap">${fmtDate(h.fecha)}</td><td>${esc(h.tit || h.tipo)}</td><td class="num"><b>${(h.nota || 0).toFixed(2)}</b>${h.p1 != null ? ` <span class="small muted">(${h.p1.toFixed(1)} + ${h.p2.toFixed(1)})</span>` : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}
@@ -1362,7 +1385,7 @@ Cómo enseñas:
     const x = (i) => pts.length === 1 ? W / 2 : px + (i / (pts.length - 1)) * (W - px * 2), y = (v) => H - py - (Math.max(0, Math.min(100, v)) / 100) * (H - py * 2);
     return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Notas de los últimos ${pts.length} simulacros sobre 100">
       ${[0, 25, 50, 75, 100].map((v) => `<line class="grid-l" x1="${px}" x2="${W - px}" y1="${y(v)}" y2="${y(v)}"/><text x="4" y="${y(v) + 4}">${v}</text>`).join('')}
-      <line class="cut" x1="${px}" x2="${W - px}" y1="${y(50)}" y2="${y(50)}"/><text x="${W - px - 150}" y="${y(50) - 6}" style="fill:var(--ok)">mínimo 25 + 25</text>
+      <line class="cut" x1="${px}" x2="${W - px}" y1="${y(50)}" y2="${y(50)}"/><text x="${W - px - 230}" y="${y(50) - 6}" style="fill:var(--ok)">mitad de la puntuación (25 + 25)</text>
       <polyline class="ln" points="${pts.map((h, i) => `${x(i).toFixed(1)},${y(h.nota).toFixed(1)}`).join(' ')}"/>
       ${pts.map((h, i) => `<circle class="pt" cx="${x(i).toFixed(1)}" cy="${y(h.nota).toFixed(1)}" r="4.5"><title>${fmtDate(h.fecha)}: ${h.nota.toFixed(2)}</title></circle>`).join('')}
     </svg>`;
@@ -1398,6 +1421,7 @@ Cómo enseñas:
         <div class="row">${BLQS.map((b) => `<button class="btn secondary sm" type="button" data-nlmblq="${b}">${ico('down', 'sm')} Bloque ${b} (.md)</button>`).join('')}</div>
         <p class="small muted" style="margin-bottom:0">Cada archivo incluye el temario vigente del bloque y sus preguntas oficiales con solución. Súbelos como fuente y elimina las versiones antiguas.</p></section>
       ${gemCard()}
+      <section class="card" aria-labelledby="updTit"><h2 id="updTit">Versión de la app</h2><p class="small">Versión instalada: <b id="appVer">${esc(window.TAI_APP_SW || '—')}</b>. Si ves contenido antiguo, fuerza la actualización: se borra solo la copia sin conexión, <b>no tu progreso</b>.</p><button class="btn secondary" type="button" data-act="forceupd">${ico('repeat', 'sm')} Forzar actualización</button></section>
       <section class="card"><h2>Sobre los datos</h2><p class="small">${esc(PRG.convocatoria)}.</p><p class="small muted">Las preguntas oficiales proceden de los cuestionarios y plantillas definitivas del INAP (2018-2025), de ingreso libre y de promoción interna. Algunas preguntas antiguas pueden estar afectadas por cambios normativos posteriores: se señalan con un aviso. Contrasta siempre con el texto consolidado del BOE.</p><p class="small"><a href="${esc(PRG.boeUrl)}" target="_blank" rel="noopener noreferrer">Ver la convocatoria en el BOE</a></p></section>
       </div>`;
     applyTheme();
@@ -1416,6 +1440,7 @@ Cómo enseñas:
       if (!('caches' in window)) { el.textContent = 'Este navegador no permite el modo sin conexión.'; return; }
       const keys = await caches.keys(); const k = keys.filter((x) => x.startsWith('tai-campus')).sort().pop();
       if (!k) { el.textContent = 'Aún no se ha descargado. Abre la app con conexión una vez y vuelve a esta pantalla.'; return; }
+      const av = $('#appVer'); if (av) av.textContent = k.replace('tai-campus-', '');
       const reqs = await (await caches.open(k)).keys(); const imgs = reqs.filter((r) => /\/assets\/img\/supuestos\/.+\.png$/.test(r.url)).length;
       const core = reqs.some((r) => /temario\/data_blq4\.js$/.test(r.url)) && reqs.some((r) => /catalogo_oficiales\.js$/.test(r.url));
       el.innerHTML = `${core ? `${ico('check', 'sm')} <b>Listo para estudiar sin conexión.</b>` : 'Descarga incompleta.'} Temario, exámenes y ${imgs} diagramas de supuestos guardados en este dispositivo (versión ${esc(k.replace('tai-campus-', ''))}).`;
@@ -1515,6 +1540,7 @@ Cómo enseñas:
     else if (a === 'sess') sessStart();
     else if (a === 'ics') exportIcs();
     else if (a === 'pack') weeklyPack();
+    else if (a === 'forceupd') forceUpdate();
     else if (a === 'gemcopy') copyText(GEM_TXT).then((ok) => toast(ok ? 'Instrucciones copiadas: pégalas al crear el Gem.' : 'No se pudo copiar; despliega «Ver las instrucciones».'));
     else if (a === 'repaso') startRepaso();
     else if (a === 'quick') startQuick();
@@ -1556,8 +1582,16 @@ Cómo enseñas:
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') persistNow(); });
 
   /* =========================================================== PWA */
+  async function forceUpdate() {
+    try {
+      if ('serviceWorker' in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map((r) => r.unregister())); }
+      if ('caches' in window) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); }
+    } catch (e) { /* sigue */ }
+    toast('Actualizando a la última versión…'); setTimeout(() => location.replace(location.pathname + '?v=' + Date.now() + location.hash), 400);
+  }
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('./sw.js').then((reg) => {
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+      reg.update().catch(() => {}); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
       const ask = (w) => toast('Hay una versión nueva de la app.', { label: 'Actualizar', fn: () => w.postMessage('skipWaiting') });
       if (reg.waiting && navigator.serviceWorker.controller) ask(reg.waiting);
       reg.addEventListener('updatefound', () => { const w = reg.installing; w && w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) ask(w); }); });
