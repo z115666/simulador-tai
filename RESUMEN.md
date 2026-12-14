@@ -59,3 +59,4 @@ Descargados exclusivamente de la Sede Electrónica del INAP (`sede.inap.gob.es`)
 ## Actualización 14-12-2026 · App
 - Tema en tres modos (completo, chuleta, preguntas de examen), impresión/PDF por tema en cuatro formatos, NotebookLM integrado (fuentes .md y órdenes copiadas al abrir el cuaderno), filtro LI/PI sin preguntas repetidas (188), plan «Empieza hoy», ajustes de letra, estado sin conexión y cuadernos.
 - QA: qa_validate OK, e2e escritorio y móvil sin errores, 360 px sin desplazamiento lateral, PDFs de impresión revisados.
+- Estudio guiado: siguiente paso, recorrido cerrado por tema, diagnóstico, Mi plan con calendario .ics y pack semanal, sesión guiada de 45 min, etiquetas de fallos, escuchar el tema, Gem de Gemini y guía de método. QA completa sin errores.

@@ -1,6 +1,17 @@
 # Registro de cambios
 
 ## 2026-12-14 — Bloque I revisado y actualizado a diciembre de 2026
+- **App · estudio guiado (segunda tanda del 14-12):**
+  - «Tu siguiente paso» en Inicio: un único botón con lo más rentable ahora (diagnóstico, repaso de fallos, repaso de chuleta, simulacro semanal, tema del plan o su test).
+  - Recorrido cerrado por tema: el test del tema con ≥ 70 % (mínimo 10 respuestas) lo marca como estudiado, programa el repaso de la chuleta a 7, 21 y 45 días y ofrece el siguiente tema del plan.
+  - Resultados con enlaces al apartado exacto del tema donde se explica cada fallo y etiquetas «No lo sabía / Lo confundí / Despiste / Trampa del tribunal» con análisis en Progreso y Mi plan.
+  - Test de diagnóstico (60 oficiales, 15 por bloque, 60 min, sin penalización) que reordena el plan.
+  - Nueva sección «Mi plan»: calendario en tres vueltas hasta la fecha del examen, intercalando normativa y temas técnicos, exportable a Google Calendar u Outlook (.ics con aviso) y pack semanal para NotebookLM.
+  - Sesión guiada de 45 minutos (lectura 20, test 10, tarjetas 10, repaso 5) con barra y temporizador.
+  - Escuchar el tema o la chuleta sin conexión con la voz del sistema (pausa, retroceso y velocidad).
+  - Instrucciones para crear el Gem de Gemini «Profesor TAI» en Ajustes.
+  - Guía «Cómo afrontar el examen TAI»: cuándo arriesgar con −1/3 y −1/4, gestión de los 120 minutos y método del supuesto.
+  - La copia de seguridad incluye el plan, los repasos y las etiquetas.
 - **App (mejoras de los prototipos y las previstas para el 23-12):**
   - Tema con tres modos: *Temario completo*, *Chuleta* y *Preguntas de examen* (oficiales del tema filtrables por LI/PI, con solución y explicación). Panel «Tu dominio del tema» y test con los fallos del tema.
   - Imprimir / PDF por tema: tema completo, chuleta, preguntas oficiales con solución o todo junto.

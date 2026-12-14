@@ -409,3 +409,27 @@ ol.opts-ro li.ok { color: var(--ok); font-weight: 700; }
   #printArea .chips { display: none; }
 }
 @media print { #printArea .chuleta table, #printArea .chuleta .table-wrap { break-inside: auto; } #printArea .chuleta { font-size: 9.5pt; } }
+
+/* ---------- Siguiente paso, plan, sesión guiada, etiquetas y lectura en voz alta ---------- */
+.next-step { margin-bottom: 16px; border: 2px solid var(--brand); }
+.ns-ic { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand-strong); }
+.ns-ic .ico { width: 24px; height: 24px; }
+.sess-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--tab-h) + 10px + env(safe-area-inset-bottom)); z-index: 60; display: flex; align-items: center; gap: 10px; width: min(640px, calc(100% - 20px)); padding: 8px 10px 8px 14px; background: var(--ink); color: var(--surface); border-radius: 14px; box-shadow: var(--shadow-lg); }
+.sess-bar .iconbtn { color: var(--surface); }
+.sess-bar .sp { flex: 1; }
+@media (min-width: 900px) { .sess-bar { bottom: 16px; } }
+.tagrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.chip.sm { min-height: 36px; font-size: .8rem; padding: 0 10px; }
+.tts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tts select { width: auto; min-height: 36px; padding: 4px 8px; }
+.cal-list { list-style: none; margin: 0; padding: 0; }
+.cal-list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.cal-list li:first-child { border-top: 0; }
+.cal-list .cal-d { flex: none; width: 92px; font-weight: 700; font-size: .875rem; text-transform: capitalize; }
+.cal-list .grow { min-width: 0; overflow-wrap: anywhere; }
+.cal-list a { display: inline-block; min-height: 24px; }
+@media (max-width: 560px) { .cal-list li { flex-wrap: wrap; } .cal-list .grow { flex-basis: calc(100% - 104px); } .cal-list .tag { margin-left: 104px; } }
+.fail-links { margin: 0; padding-left: 1.2em; } .fail-links li { margin: 6px 0; }
+.fail-links a { display: inline-block; min-height: 24px; }
+@media print { .sess-bar { display: none !important; } }
+body.has-sess .main, body.has-sess .exam { padding-bottom: 96px; }
