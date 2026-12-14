@@ -1,0 +1,627 @@
+{
+ "b": "I",
+ "t": 1,
+ "tit": "La Constitución Española de 1978: estructura y contenido; derechos y deberes fundamentales, su garantía y suspensión; la Corona",
+ "normas": [
+  {
+   "nombre": "Constitución Española (texto consolidado, última modificación 20-05-2026)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229"
+  },
+  {
+   "nombre": "Reforma del art. 69.3 CE, de 19 de mayo de 2026 (Formentera)",
+   "url": "https://www.boe.es/eli/es/ref/2026/05/19/(1)"
+  },
+  {
+   "nombre": "LO 2/2026, de 30 de junio, que adapta la LOREG a la reforma del art. 69.3",
+   "url": "https://www.boe.es/eli/es/lo/2026/06/30/2"
+  },
+  {
+   "nombre": "LO 4/1981, de los estados de alarma, excepción y sitio",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1981-12774"
+  },
+  {
+   "nombre": "LO 2/1979, del Tribunal Constitucional (recurso de amparo)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1979-23709"
+  },
+  {
+   "nombre": "LO 6/1984, del procedimiento de habeas corpus",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1984-11392"
+  },
+  {
+   "nombre": "LO 3/2014, por la que se hace efectiva la abdicación de Juan Carlos I",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6476"
+  }
+ ],
+ "resumen": "Primer tema del programa y fijo en el examen: 15 preguntas oficiales entre 2018 y 2025, casi siempre literales del articulado. Cubre la elaboración, los caracteres y la estructura de la Constitución (títulos, artículos y disposiciones); el Título Preliminar; el Título I completo, con los derechos fundamentales, los derechos y deberes de los ciudadanos y los principios rectores; el sistema de garantías (arts. 53 y 54, amparo, habeas corpus) y la suspensión de derechos (art. 55 y estados del art. 116 con la LO 4/1981 y la doctrina del TC sobre la COVID-19); la Corona (sucesión, Regencia, tutela, funciones del Rey y refrendo), y la reforma constitucional con las cuatro reformas hechas (la última, la del art. 69.3 de mayo de 2026) y las que están en tramitación.",
+ "clave": [
+  "Calendario: aprobada por las Cortes el 31-10-1978, ratificada en referéndum el 6-12-1978 (Día de la Constitución), sancionada el 27-12-1978 y publicada y en vigor el 29-12-1978.",
+  "Estructura: preámbulo, 169 artículos (Título Preliminar + 10 títulos), 4 disposiciones adicionales, 9 transitorias, 1 derogatoria y 1 final.",
+  "Derechos con máxima protección (amparo y procedimiento preferente y sumario): art. 14, arts. 15-29 (Sección 1.ª) y objeción de conciencia (art. 30.2). Se desarrollan por ley orgánica (art. 81). La propiedad (art. 33) NO tiene amparo.",
+  "Suspensión: Capítulo V del Título I (art. 55). La alarma NO suspende derechos; la excepción y el sitio suspenden los del art. 55.1, y el art. 17.3 (asistencia letrada al detenido) solo en el estado de sitio.",
+  "Refrendo (art. 64): el Presidente del Gobierno y los ministros. El Presidente del Congreso refrenda la propuesta y el nombramiento del Presidente del Gobierno y la disolución del art. 99.5. No necesitan refrendo los actos del art. 65.2 (Casa del Rey).",
+  "Sucesión (art. 57.1): línea anterior > grado más próximo > varón > mayor edad. Heredera: Leonor, Princesa de Asturias, que juró la Constitución el 31-10-2023.",
+  "Reforma: ordinaria (art. 167, 3/5 de cada Cámara; referéndum solo si lo pide 1/10 de una Cámara en 15 días) o agravada (art. 168, 2/3 + disolución + 2/3 + referéndum obligatorio).",
+  "Cuatro reformas, todas por el art. 167: 1992 (art. 13.2), 2011 (art. 135), 2024 (art. 49) y 2026 (art. 69.3, senador propio para Formentera, BOE de 20-05-2026)."
+ ],
+ "secciones": [
+  {
+   "h": "1. Elaboración de la Constitución de 1978",
+   "p": [
+    "La Constitución culmina la Transición. Tras la Ley 1/1977 para la Reforma Política y las elecciones del 15 de junio de 1977, las Cortes asumieron de hecho la tarea constituyente. La Comisión de Asuntos Constitucionales y Libertades Públicas del Congreso encargó el anteproyecto a una Ponencia de siete diputados, los «padres de la Constitución»: Gabriel Cisneros, Miguel Herrero y Rodríguez de Miñón y José Pedro Pérez-Llorca (UCD), Gregorio Peces-Barba (PSOE), Jordi Solé Tura (PCE), Manuel Fraga (AP) y Miquel Roca (Minoría Catalana).",
+    "El texto se debatió en el Congreso y en el Senado; las diferencias se resolvieron en una Comisión Mixta. Ambas Cámaras lo aprobaron en sesiones separadas el 31 de octubre de 1978. Se ratificó en referéndum el 6 de diciembre de 1978, con casi un 88 % de votos a favor; el Rey Juan Carlos I lo sancionó ante las Cortes el 27 de diciembre y se publicó en el BOE el 29 de diciembre de 1978. Según la disposición final, entró en vigor ese mismo día y también se publica en las demás lenguas de España."
+   ],
+   "tabla": {
+    "cols": [
+     "Hito",
+     "Fecha"
+    ],
+    "rows": [
+     [
+      "Aprobación por el Pleno del Congreso y el Pleno del Senado",
+      "31 de octubre de 1978"
+     ],
+     [
+      "Referéndum de ratificación",
+      "6 de diciembre de 1978 (Día de la Constitución)"
+     ],
+     [
+      "Sanción por el Rey ante las Cortes",
+      "27 de diciembre de 1978"
+     ],
+     [
+      "Publicación en el BOE y entrada en vigor",
+      "29 de diciembre de 1978"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "2. Caracteres y fuentes de inspiración",
+   "lista": [
+    "Escrita y codificada, en un único texto.",
+    "Extensa: 169 artículos; es la segunda más larga de la historia de España, tras la de 1812.",
+    "Consensuada: fruto del acuerdo entre las principales fuerzas políticas, por eso utiliza a veces conceptos abiertos.",
+    "Rígida: su reforma exige mayorías reforzadas y procedimientos especiales (Título X), no basta una ley ordinaria.",
+    "Normativa: es norma jurídica directamente aplicable que vincula a los ciudadanos y a los poderes públicos (art. 9.1). Es la norma suprema y el TC controla que las leyes se ajusten a ella.",
+    "Derivada: se inspira en la Ley Fundamental de Bonn de 1949 (moción de censura constructiva, Tribunal Constitucional, contenido esencial de los derechos), en la Constitución italiana de 1947 (Estado regional), en la portuguesa de 1976, en la Constitución española de 1931 y en la Declaración Universal de Derechos Humanos (art. 10.2).",
+    "Forma de Estado y de gobierno: Estado social y democrático de Derecho, descentralizado en comunidades autónomas («Estado de las Autonomías»), con monarquía parlamentaria como forma política."
+   ]
+  },
+  {
+   "h": "3. Estructura: parte dogmática, parte orgánica y disposiciones",
+   "p": "La doctrina distingue una parte dogmática, con los valores, principios y derechos (Título Preliminar y Título I), y una parte orgánica, con la organización de los poderes del Estado (Títulos II a IX). El Título X regula la reforma.",
+   "tabla": {
+    "cols": [
+     "Parte",
+     "Artículos",
+     "Contenido"
+    ],
+    "rows": [
+     [
+      "Preámbulo",
+      "—",
+      "Voluntad de la Nación española de establecer la justicia, la libertad y la seguridad. Sin valor normativo directo, pero sí interpretativo"
+     ],
+     [
+      "Título Preliminar",
+      "1-9",
+      "Principios fundamentales: Estado, soberanía, forma política, unidad y autonomía, lenguas, bandera, capital, partidos, sindicatos, Fuerzas Armadas y art. 9"
+     ],
+     [
+      "Título I",
+      "10-55",
+      "De los derechos y deberes fundamentales (5 capítulos)"
+     ],
+     [
+      "Título II",
+      "56-65",
+      "De la Corona"
+     ],
+     [
+      "Título III",
+      "66-96",
+      "De las Cortes Generales: las Cámaras, la elaboración de las leyes y los tratados internacionales"
+     ],
+     [
+      "Título IV",
+      "97-107",
+      "Del Gobierno y de la Administración (incluye el Consejo de Estado, art. 107)"
+     ],
+     [
+      "Título V",
+      "108-116",
+      "De las relaciones entre el Gobierno y las Cortes Generales (incluye los estados del art. 116)"
+     ],
+     [
+      "Título VI",
+      "117-127",
+      "Del Poder Judicial: CGPJ, Tribunal Supremo, Ministerio Fiscal y jurado"
+     ],
+     [
+      "Título VII",
+      "128-136",
+      "Economía y Hacienda (art. 135, estabilidad presupuestaria; art. 136, Tribunal de Cuentas)"
+     ],
+     [
+      "Título VIII",
+      "137-158",
+      "De la Organización Territorial del Estado: municipios, provincias y comunidades autónomas"
+     ],
+     [
+      "Título IX",
+      "159-165",
+      "Del Tribunal Constitucional"
+     ],
+     [
+      "Título X",
+      "166-169",
+      "De la reforma constitucional"
+     ]
+    ]
+   },
+   "lista": [
+    "Disposiciones adicionales (4): 1.ª, la Constitución ampara y respeta los derechos históricos de los territorios forales; 2.ª, la mayoría de edad del art. 12 no perjudica las situaciones de los derechos forales en el Derecho privado; 3.ª, la modificación del régimen económico y fiscal de Canarias requiere informe previo de su Comunidad Autónoma; 4.ª, en las CCAA con varias Audiencias Territoriales pueden mantenerse las existentes, distribuyendo las competencias con el Tribunal Superior de Justicia.",
+    "Disposiciones transitorias (9): regulan el paso al nuevo régimen: acceso a la autonomía de los territorios con régimen provisional (1.ª), de los que plebiscitaron Estatuto en el pasado (2.ª, Cataluña, País Vasco y Galicia), Navarra (4.ª), Ceuta y Melilla (5.ª), la primera renovación del TC (9.ª), etc.",
+    "Disposición derogatoria: deroga la Ley 1/1977 para la Reforma Política, las Leyes Fundamentales del régimen anterior y, en lo que pudiera conservar vigencia, la Ley de 25 de octubre de 1839 para Álava, Guipúzcoa y Vizcaya y la Ley de 21 de julio de 1876. También deroga cualquier disposición que se oponga a la Constitución.",
+    "Disposición final: la Constitución entra en vigor el día de su publicación en el BOE y se publica también en las demás lenguas de España."
+   ]
+  },
+  {
+   "h": "4. El Título Preliminar (arts. 1-9)",
+   "lista": [
+    "Art. 1: España se constituye en un Estado social y democrático de Derecho. Sus valores superiores son la libertad, la justicia, la igualdad y el pluralismo político (1.1); la soberanía nacional reside en el pueblo español, del que emanan los poderes del Estado (1.2); la forma política es la Monarquía parlamentaria (1.3).",
+    "Art. 2: indisoluble unidad de la Nación española, patria común e indivisible de todos los españoles; reconoce y garantiza el derecho a la autonomía de las nacionalidades y regiones y la solidaridad entre todas ellas.",
+    "Art. 3: el castellano es la lengua española oficial del Estado; todos tienen el deber de conocerla y el derecho a usarla. Las demás lenguas españolas son también oficiales en sus CCAA de acuerdo con sus Estatutos. La riqueza de las distintas modalidades lingüísticas es un patrimonio cultural objeto de especial respeto y protección.",
+    "Art. 4: bandera de tres franjas horizontales, roja, amarilla y roja, la amarilla de doble anchura que cada una de las rojas. Los Estatutos pueden reconocer banderas y enseñas propias de las CCAA, que se usan junto a la de España en sus edificios públicos y actos oficiales.",
+    "Art. 5: la capital del Estado es la villa de Madrid.",
+    "Art. 6: los partidos políticos expresan el pluralismo político, concurren a la formación y manifestación de la voluntad popular y son instrumento fundamental para la participación política. Su creación y actividad son libres dentro del respeto a la Constitución y a la ley, y su estructura interna y su funcionamiento deben ser democráticos.",
+    "Art. 7: los sindicatos de trabajadores y las asociaciones empresariales contribuyen a la defensa y promoción de sus intereses económicos y sociales, con estructura y funcionamiento democráticos.",
+    "Art. 8: las Fuerzas Armadas, constituidas por el Ejército de Tierra, la Armada y el Ejército del Aire (hoy denominado «del Aire y del Espacio»), tienen como misión garantizar la soberanía e independencia de España, defender su integridad territorial y el ordenamiento constitucional. Su organización la regula una ley orgánica.",
+    "Art. 9.1: los ciudadanos y los poderes públicos están sujetos a la Constitución y al resto del ordenamiento. 9.2: los poderes públicos deben promover las condiciones para que la libertad y la igualdad del individuo y de los grupos sean reales y efectivas y remover los obstáculos que lo impidan o dificulten (igualdad material).",
+    "Art. 9.3 (muy preguntado): la Constitución garantiza el principio de legalidad, la jerarquía normativa, la publicidad de las normas, la irretroactividad de las disposiciones sancionadoras no favorables o restrictivas de derechos individuales, la seguridad jurídica, la responsabilidad y la interdicción de la arbitrariedad de los poderes públicos."
+   ]
+  },
+  {
+   "h": "5. El Título I: estructura y art. 10",
+   "p": "El art. 10.1 abre el Título: la dignidad de la persona, los derechos inviolables que le son inherentes, el libre desarrollo de la personalidad, el respeto a la ley y a los derechos de los demás son fundamento del orden político y de la paz social. El art. 10.2 obliga a interpretar los derechos fundamentales conforme a la Declaración Universal de Derechos Humanos y a los tratados y acuerdos internacionales sobre esas materias ratificados por España (por ejemplo, el Convenio Europeo de Derechos Humanos y la Carta de Derechos Fundamentales de la UE).",
+   "tabla": {
+    "cols": [
+     "Capítulo / sección",
+     "Artículos",
+     "Contenido"
+    ],
+    "rows": [
+     [
+      "Cap. I · De los españoles y los extranjeros",
+      "11-13",
+      "Nacionalidad, mayoría de edad y derechos de los extranjeros"
+     ],
+     [
+      "Cap. II · Derechos y libertades",
+      "14-38",
+      "Igualdad (art. 14) y dos secciones"
+     ],
+     [
+      "Sección 1.ª · De los derechos fundamentales y de las libertades públicas",
+      "15-29",
+      "Núcleo de máxima protección"
+     ],
+     [
+      "Sección 2.ª · De los derechos y deberes de los ciudadanos",
+      "30-38",
+      "Defensa, tributos, matrimonio, propiedad, trabajo, negociación colectiva, libertad de empresa"
+     ],
+     [
+      "Cap. III · De los principios rectores de la política social y económica",
+      "39-52",
+      "Mandatos a los poderes públicos (familia, Seguridad Social, salud, cultura, medio ambiente, vivienda, discapacidad…)"
+     ],
+     [
+      "Cap. IV · De las garantías de las libertades y derechos fundamentales",
+      "53-54",
+      "Niveles de protección y Defensor del Pueblo"
+     ],
+     [
+      "Cap. V · De la suspensión de los derechos y libertades",
+      "55",
+      "Suspensión general e individual"
+     ]
+    ]
+   },
+   "lista": [
+    "Art. 11: la nacionalidad se adquiere, conserva y pierde según la ley (Código Civil). Ningún español de origen puede ser privado de su nacionalidad. El Estado puede concertar tratados de doble nacionalidad con los países iberoamericanos o con aquellos que hayan tenido o tengan una particular vinculación con España.",
+    "Art. 12: los españoles son mayores de edad a los dieciocho años.",
+    "Art. 13: los extranjeros gozan en España de las libertades públicas del Título I en los términos de los tratados y la ley. Solo los españoles son titulares de los derechos del art. 23, salvo lo que establezcan los tratados o la ley, atendiendo a criterios de reciprocidad, para el sufragio activo y pasivo en las elecciones municipales (texto reformado en 1992). La extradición solo se concede por tratado o ley, atendiendo al principio de reciprocidad, y quedan excluidos los delitos políticos (los actos de terrorismo no se consideran tales). La ley establece los términos en que los extranjeros y apátridas pueden gozar del derecho de asilo."
+   ]
+  },
+  {
+   "h": "6. Igualdad y derechos fundamentales de la Sección 1.ª (arts. 14-29)",
+   "lista": [
+    "Art. 14: los españoles son iguales ante la ley, sin que pueda prevalecer discriminación alguna por razón de nacimiento, raza, sexo, religión, opinión o cualquier otra condición o circunstancia personal o social.",
+    "Art. 15: derecho a la vida y a la integridad física y moral; nadie puede ser sometido a tortura ni a penas o tratos inhumanos o degradantes. Queda abolida la pena de muerte, salvo lo que dispongan las leyes penales militares para tiempos de guerra; esa excepción la eliminó la LO 11/1995, de modo que hoy no existe en ningún caso.",
+    "Art. 16: libertad ideológica, religiosa y de culto, sin más limitación que el orden público protegido por la ley. Nadie puede ser obligado a declarar sobre su ideología, religión o creencias. Ninguna confesión tiene carácter estatal (aconfesionalidad), y los poderes públicos mantienen relaciones de cooperación con la Iglesia Católica y las demás confesiones.",
+    "Art. 17: libertad y seguridad. La detención preventiva no puede durar más del tiempo estrictamente necesario y, como máximo, 72 horas; después, el detenido debe quedar en libertad o a disposición judicial (17.2). El detenido debe ser informado de forma inmediata y comprensible de sus derechos y de las razones de la detención, no puede ser obligado a declarar y tiene garantizada la asistencia de abogado (17.3). La ley regula el habeas corpus para la puesta a disposición judicial inmediata de toda persona detenida ilegalmente (17.4; LO 6/1984) y fija el plazo máximo de la prisión provisional.",
+    "Art. 18: honor, intimidad personal y familiar y propia imagen (18.1); inviolabilidad del domicilio: no se puede entrar ni registrar sin consentimiento del titular o resolución judicial, salvo flagrante delito (18.2); secreto de las comunicaciones, en especial postales, telegráficas y telefónicas, salvo resolución judicial (18.3); la ley limitará el uso de la informática para garantizar el honor, la intimidad y el pleno ejercicio de sus derechos (18.4). Del 18.4 deriva el derecho fundamental autónomo a la protección de datos (STC 292/2000), base del tema I.7.",
+    "Art. 19: libre elección de residencia y libre circulación por el territorio nacional; derecho a entrar y salir libremente de España en los términos de la ley, sin limitaciones por motivos políticos o ideológicos.",
+    "Art. 20: derechos a expresar y difundir libremente pensamientos, ideas y opiniones (a); a la producción y creación literaria, artística, científica y técnica (b); a la libertad de cátedra (c), y a comunicar o recibir libremente información veraz por cualquier medio (d), con la cláusula de conciencia y el secreto profesional. No puede restringirse mediante censura previa, y el secuestro de publicaciones y grabaciones solo puede acordarse por resolución judicial. Límites: los demás derechos del Título I, especialmente el honor, la intimidad, la propia imagen y la protección de la juventud y de la infancia.",
+    "Art. 21: derecho de reunión pacífica y sin armas, que no necesita autorización previa. En lugares de tránsito público y para manifestaciones se debe comunicar previamente a la autoridad, que solo puede prohibirlas por razones fundadas de alteración del orden público con peligro para personas o bienes.",
+    "Art. 22: derecho de asociación. Son ilegales las asociaciones que persigan fines o usen medios tipificados como delito y están prohibidas las secretas y las de carácter paramilitar. Se inscriben en un registro solo a efectos de publicidad y solo pueden disolverse o suspenderse por resolución judicial motivada.",
+    "Art. 23: derecho a participar en los asuntos públicos, directamente o por medio de representantes libremente elegidos en elecciones periódicas por sufragio universal, y a acceder en condiciones de igualdad a las funciones y cargos públicos, con los requisitos que señalen las leyes (base del acceso al empleo público por mérito y capacidad, arts. 103.3 CE y 55 TREBEP).",
+    "Art. 24: tutela judicial efectiva sin que pueda producirse indefensión (24.1). Derechos procesales (24.2): juez ordinario predeterminado por la ley, defensa y asistencia de letrado, ser informado de la acusación, un proceso público sin dilaciones indebidas y con todas las garantías, utilizar los medios de prueba pertinentes, no declarar contra sí mismo, no confesarse culpable y presunción de inocencia.",
+    "Art. 25: legalidad penal y sancionadora: nadie puede ser condenado o sancionado por acciones u omisiones que en el momento de producirse no constituyan delito, falta o infracción administrativa según la legislación vigente. Las penas privativas de libertad y las medidas de seguridad se orientan a la reeducación y la reinserción social, y la Administración civil no puede imponer sanciones que, directa o subsidiariamente, impliquen privación de libertad.",
+    "Art. 26: se prohíben los Tribunales de Honor en el ámbito de la Administración civil y de las organizaciones profesionales.",
+    "Art. 27: derecho a la educación y libertad de enseñanza. La enseñanza básica es obligatoria y gratuita; se reconoce la libertad de creación de centros docentes y la autonomía de las universidades; los padres tienen derecho a que sus hijos reciban la formación religiosa y moral acorde con sus convicciones.",
+    "Art. 28: libertad sindical (28.1), que la ley puede limitar o exceptuar para las Fuerzas o Institutos armados o los demás cuerpos sometidos a disciplina militar y regular en sus peculiaridades para los funcionarios públicos; nadie puede ser obligado a afiliarse a un sindicato. Derecho de huelga (28.2), cuyo ejercicio debe asegurar el mantenimiento de los servicios esenciales de la comunidad.",
+    "Art. 29: derecho de petición individual y colectiva, por escrito. Los miembros de las Fuerzas o Institutos armados o de los cuerpos sometidos a disciplina militar solo pueden ejercerlo individualmente y con arreglo a su legislación específica. El régimen general del derecho de petición está en la LO 4/2001."
+   ]
+  },
+  {
+   "h": "7. Sección 2.ª y Capítulo III: derechos de los ciudadanos y principios rectores",
+   "tabla": {
+    "cols": [
+     "Artículo",
+     "Contenido"
+    ],
+    "rows": [
+     [
+      "30",
+      "Derecho y deber de defender a España. La ley fija las obligaciones militares y regula la objeción de conciencia (30.2, con amparo) y la prestación social sustitutoria; el servicio militar obligatorio está suspendido desde el 31-12-2001. Puede establecerse un servicio civil para fines de interés general (30.3) y, por ley, regularse los deberes de los ciudadanos en casos de grave riesgo, catástrofe o calamidad pública (30.4)"
+     ],
+     [
+      "31",
+      "Todos contribuyen al sostenimiento de los gastos públicos según su capacidad económica, mediante un sistema tributario justo, inspirado en la igualdad y la progresividad, que en ningún caso tendrá alcance confiscatorio; las prestaciones personales o patrimoniales de carácter público solo se establecen con arreglo a la ley"
+     ],
+     [
+      "32",
+      "Derecho a contraer matrimonio con plena igualdad jurídica"
+     ],
+     [
+      "33",
+      "Derecho a la propiedad privada y a la herencia, delimitado por su función social; nadie puede ser privado de sus bienes sino por causa justificada de utilidad pública o interés social, con la indemnización correspondiente (expropiación)"
+     ],
+     [
+      "34",
+      "Derecho de fundación para fines de interés general"
+     ],
+     [
+      "35",
+      "Deber de trabajar y derecho al trabajo, a la libre elección de profesión u oficio, a la promoción y a una remuneración suficiente, sin discriminación por razón de sexo. La ley regula un Estatuto de los Trabajadores"
+     ],
+     [
+      "36",
+      "Peculiaridades del régimen jurídico de los colegios profesionales, con estructura interna y funcionamiento democráticos"
+     ],
+     [
+      "37",
+      "Negociación colectiva laboral y fuerza vinculante de los convenios (37.1) y derecho a adoptar medidas de conflicto colectivo (37.2, suspendible en los estados de excepción y de sitio)"
+     ],
+     [
+      "38",
+      "Libertad de empresa en el marco de la economía de mercado"
+     ],
+     [
+      "39-52 (Cap. III)",
+      "Protección de la familia y de los hijos, iguales ante la ley con independencia de su filiación (39); distribución de la renta y pleno empleo (40); Seguridad Social pública (41); emigrantes (42); protección de la salud (43); cultura y ciencia (44); medio ambiente (45); patrimonio histórico (46); vivienda digna y adecuada (47); juventud (48); personas con discapacidad (49, reformado en 2024); suficiencia económica en la tercera edad con pensiones adecuadas y actualizadas periódicamente (50); consumidores y usuarios (51); organizaciones profesionales (52)"
+     ]
+    ]
+   },
+   "lista": [
+    "Art. 49 tras la reforma de 15 de febrero de 2024 (BOE de 17-02-2024): sustituye el término «disminuidos» por «personas con discapacidad». Establece que ejercen los derechos del Título I en condiciones de libertad e igualdad reales y efectivas, encarga a los poderes públicos las políticas de autonomía personal e inclusión social en entornos universalmente accesibles y la participación de sus organizaciones, con atención particular a las mujeres y los menores con discapacidad."
+   ]
+  },
+  {
+   "h": "8. Garantías de los derechos (Capítulo IV, arts. 53 y 54)",
+   "tabla": {
+    "cols": [
+     "Derechos",
+     "Nivel de garantía"
+    ],
+    "rows": [
+     [
+      "Todo el Capítulo II (arts. 14-38)",
+      "Vinculan a todos los poderes públicos. Su ejercicio solo puede regularse por ley que respete su contenido esencial (reserva de ley y garantía del contenido esencial). Se tutelan con el recurso de inconstitucionalidad (art. 161.1.a) frente a las leyes que los vulneren (art. 53.1)"
+     ],
+     [
+      "Art. 14, Sección 1.ª (arts. 15-29) y objeción de conciencia (art. 30.2)",
+      "Además: procedimiento preferente y sumario ante los tribunales ordinarios y recurso de amparo ante el Tribunal Constitucional (art. 53.2). Si el derecho es de la Sección 1.ª, su desarrollo requiere ley orgánica (art. 81)"
+     ],
+     [
+      "Capítulo III (arts. 39-52)",
+      "Informan la legislación positiva, la práctica judicial y la actuación de los poderes públicos. Solo pueden alegarse ante la jurisdicción ordinaria de acuerdo con las leyes que los desarrollen (art. 53.3)"
+     ]
+    ]
+   },
+   "lista": [
+    "Recurso de amparo (LO 2/1979, del TC): es subsidiario, ya que hay que agotar antes la vía judicial, y exige justificar la especial trascendencia constitucional desde la reforma de la LO 6/2007. Plazos: 3 meses frente a actos parlamentarios sin valor de ley (art. 42), 20 días frente a actos del Gobierno y las Administraciones después de agotar la vía judicial (art. 43) y 30 días frente a resoluciones judiciales (art. 44). Pueden interponerlo la persona afectada, el Defensor del Pueblo y el Ministerio Fiscal (art. 162.1.b CE).",
+    "Procedimiento preferente y sumario: en la jurisdicción contencioso-administrativa es el procedimiento especial de protección de los derechos fundamentales (arts. 114-122 de la Ley 29/1998); también hay modalidades en el orden civil, el penal y el social.",
+    "Habeas corpus (LO 6/1984): procedimiento para que cualquier persona detenida ilegalmente sea puesta de inmediato a disposición del juez, que resuelve en 24 horas.",
+    "Art. 54: una ley orgánica regula el Defensor del Pueblo como alto comisionado de las Cortes Generales, designado por ellas para la defensa de los derechos del Título I. Con ese fin puede supervisar la actividad de la Administración y dar cuenta a las Cortes. Lo regula la LO 3/1981 y se estudia en el tema I.2.",
+    "Otras garantías: la jurisdicción ordinaria, el Ministerio Fiscal (art. 124), la responsabilidad patrimonial de la Administración y, en el ámbito internacional, el Tribunal Europeo de Derechos Humanos (Estrasburgo) y el Tribunal de Justicia de la UE en aplicación de la Carta de Derechos Fundamentales."
+   ]
+  },
+  {
+   "h": "9. Suspensión de derechos (art. 55) y estados de alarma, excepción y sitio (art. 116 y LO 4/1981)",
+   "tabla": {
+    "cols": [
+     "Estado",
+     "Causas (LO 4/1981)",
+     "Quién lo declara y cómo",
+     "Duración",
+     "Derechos"
+    ],
+    "rows": [
+     [
+      "Alarma",
+      "Catástrofes y calamidades, crisis sanitarias (epidemias), paralización de servicios públicos esenciales y desabastecimiento de productos de primera necesidad",
+      "Gobierno, por decreto acordado en Consejo de Ministros, dando cuenta al Congreso",
+      "Máximo 15 días; la prórroga exige autorización expresa del Congreso, que puede fijar su alcance y condiciones",
+      "NO suspende derechos; solo permite limitarlos"
+     ],
+     [
+      "Excepción",
+      "Alteración grave del libre ejercicio de los derechos, del funcionamiento de las instituciones democráticas o de los servicios públicos esenciales o de cualquier aspecto del orden público",
+      "Gobierno, por decreto acordado en Consejo de Ministros, PREVIA autorización del Congreso",
+      "Máximo 30 días, prorrogable por otro plazo igual",
+      "Puede suspender los del art. 55.1, salvo el 17.3"
+     ],
+     [
+      "Sitio",
+      "Insurrección o acto de fuerza contra la soberanía o independencia de España, su integridad territorial o el ordenamiento constitucional que no pueda resolverse por otros medios",
+      "Congreso, por mayoría absoluta, a propuesta exclusiva del Gobierno",
+      "La que fije el Congreso, junto con el ámbito territorial y las condiciones",
+      "Los del art. 55.1, incluido el 17.3"
+     ]
+    ]
+   },
+   "lista": [
+    "Derechos suspendibles en excepción y sitio (art. 55.1): 17 (libertad personal y plazo de detención), 18.2 (domicilio), 18.3 (comunicaciones), 19 (residencia y circulación), 20.1.a y d (expresión e información veraz), 20.5 (secuestro de publicaciones), 21 (reunión), 28.2 (huelga) y 37.2 (conflicto colectivo). El 17.3 (derechos del detenido y asistencia letrada) solo se suspende en el estado de sitio.",
+    "Suspensión individual (art. 55.2): una ley orgánica puede determinar, para personas concretas y en relación con investigaciones sobre la actuación de bandas armadas o elementos terroristas, la suspensión de los arts. 17.2 (la detención puede prorrogarse hasta 48 horas más, art. 520 bis LECrim), 18.2 y 18.3. Exige intervención judicial y control parlamentario, y su uso injustificado o abusivo genera responsabilidad penal.",
+    "Garantías institucionales (art. 116.5 y 116.6): mientras esté declarado alguno de los estados no puede disolverse el Congreso; si estuviera disuelto, asume sus competencias la Diputación Permanente. Las Cámaras quedan convocadas automáticamente si no están en sesión. La declaración no modifica el principio de responsabilidad del Gobierno y de sus agentes.",
+    "No puede iniciarse la reforma constitucional en tiempo de guerra ni durante los estados del art. 116 (art. 169).",
+    "Doctrina sobre la COVID-19: el TC (STC 148/2021) declaró inconstitucionales parte de las restricciones del primer estado de alarma (RD 463/2020), porque la limitación general de la circulación equivalía a una suspensión que solo cabe en el estado de excepción. La STC 183/2021 anuló, entre otros extremos, la delegación en las comunidades autónomas y la prórroga de seis meses del segundo estado de alarma sin control parlamentario efectivo."
+   ]
+  },
+  {
+   "h": "10. La Corona (Título II, arts. 56-61): el Rey, la sucesión y la Regencia",
+   "lista": [
+    "Art. 56: el Rey es el Jefe del Estado, símbolo de su unidad y permanencia; arbitra y modera el funcionamiento regular de las instituciones y asume la más alta representación del Estado español en las relaciones internacionales, en especial con las naciones de su comunidad histórica. Su título es el de Rey de España. Su persona es inviolable y no está sujeta a responsabilidad; sus actos están siempre refrendados y no son válidos sin refrendo, salvo lo dispuesto en el art. 65.2.",
+    "Art. 57.1: la Corona es hereditaria en los sucesores de S. M. Don Juan Carlos I de Borbón, legítimo heredero de la dinastía histórica. La sucesión sigue el orden regular de primogenitura y representación: se prefiere siempre la línea anterior a las posteriores; en la misma línea, el grado más próximo al más remoto; en el mismo grado, el varón a la mujer, y en el mismo sexo, la persona de más edad a la de menos.",
+    "Art. 57.2-57.5: el heredero, desde su nacimiento o desde que se produzca el hecho que origine el llamamiento, tiene la dignidad de Príncipe de Asturias y los demás títulos vinculados tradicionalmente al sucesor. Extinguidas todas las líneas, las Cortes Generales proveen a la sucesión como más convenga a los intereses de España. Quedan excluidos, con sus descendientes, quienes contraigan matrimonio contra la expresa prohibición del Rey y de las Cortes. Las abdicaciones, renuncias y dudas de hecho o de derecho sobre la sucesión se resuelven por ley orgánica.",
+    "Abdicación de 2014: la LO 3/2014, de 18 de junio, hizo efectiva la abdicación de Juan Carlos I; Felipe VI fue proclamado ante las Cortes el 19 de junio de 2014. La Princesa Leonor juró la Constitución ante las Cortes el 31 de octubre de 2023, al cumplir los 18 años.",
+    "Art. 58: la Reina consorte o el consorte de la Reina no pueden asumir funciones constitucionales, salvo lo dispuesto para la Regencia.",
+    "Art. 59 · Regencia. Si el Rey es menor de edad, entran a ejercerla inmediatamente el padre o la madre del Rey y, en su defecto, el pariente mayor de edad más próximo a suceder en la Corona. Si el Rey se inhabilita para el ejercicio de su autoridad y las Cortes lo reconocen, la ejerce el Príncipe heredero si es mayor de edad; si no lo es, se procede como en el caso anterior hasta que lo sea. Si no hay ninguna persona a quien corresponda, la nombran las Cortes y puede estar compuesta por una, tres o cinco personas. El Regente debe ser español y mayor de edad, y ejerce la Regencia por mandato constitucional y siempre en nombre del Rey.",
+    "Art. 60 · Tutela del Rey menor: es tutor quien haya nombrado en su testamento el Rey difunto, siempre que sea mayor de edad y español de nacimiento. Si no lo ha nombrado, es tutor el padre o la madre mientras permanezcan viudos, y en su defecto lo nombran las Cortes. Los cargos de Regente y de tutor solo pueden acumularse en el padre, la madre o los ascendientes directos del Rey. El ejercicio de la tutela es incompatible con todo cargo o representación política.",
+    "Art. 61: el Rey, al ser proclamado ante las Cortes Generales, presta juramento de desempeñar fielmente sus funciones, guardar y hacer guardar la Constitución y las leyes y respetar los derechos de los ciudadanos y de las comunidades autónomas. El Príncipe heredero, al alcanzar la mayoría de edad, y el Regente o los Regentes, al hacerse cargo de sus funciones, prestan el mismo juramento y el de fidelidad al Rey."
+   ]
+  },
+  {
+   "h": "11. Funciones del Rey (arts. 62 y 63)",
+   "tabla": {
+    "cols": [
+     "Ámbito",
+     "Funciones"
+    ],
+    "rows": [
+     [
+      "Legislativo y electoral (art. 62.a-c)",
+      "Sancionar y promulgar las leyes; convocar y disolver las Cortes Generales y convocar elecciones en los términos de la Constitución; convocar a referéndum en los casos previstos en la Constitución (la autorización previa del art. 92.2 la da el Congreso)"
+     ],
+     [
+      "Respecto al Gobierno (art. 62.d-g)",
+      "Proponer el candidato a Presidente del Gobierno y, en su caso, nombrarlo y poner fin a sus funciones; nombrar y separar a los miembros del Gobierno a propuesta de su Presidente; expedir los decretos acordados en el Consejo de Ministros; ser informado de los asuntos de Estado y presidir las sesiones del Consejo de Ministros cuando lo estime oportuno, a petición del Presidente del Gobierno"
+     ],
+     [
+      "Otras (art. 62.f, h-j)",
+      "Conferir los empleos civiles y militares y conceder honores y distinciones; el mando supremo de las Fuerzas Armadas; ejercer el derecho de gracia con arreglo a la ley, que no puede autorizar indultos generales; el Alto Patronazgo de las Reales Academias"
+     ],
+     [
+      "Internacional (art. 63)",
+      "Acreditar a los embajadores y otros representantes diplomáticos (los extranjeros en España se acreditan ante él); manifestar el consentimiento del Estado para obligarse internacionalmente por medio de tratados; declarar la guerra y hacer la paz, previa autorización de las Cortes Generales"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "12. El refrendo y la Casa del Rey (arts. 64 y 65)",
+   "lista": [
+    "Art. 64.1: los actos del Rey los refrenda el Presidente del Gobierno y, en su caso, los ministros competentes. La propuesta y el nombramiento del Presidente del Gobierno y la disolución prevista en el art. 99 (cuando ningún candidato obtiene la confianza en dos meses desde la primera votación) los refrenda el Presidente del Congreso.",
+    "Art. 64.2: de los actos del Rey son responsables las personas que los refrenden. El refrendo traslada la responsabilidad, ya que el Rey es inviolable.",
+    "Formas de refrendo: expreso (firma junto al Rey), tácito (por ejemplo, la presencia del ministro de Asuntos Exteriores en un viaje oficial) y presunto.",
+    "Art. 65: el Rey recibe de los Presupuestos del Estado una cantidad global para el sostenimiento de su Familia y Casa y la distribuye libremente. También nombra y releva libremente a los miembros civiles y militares de su Casa. Son los únicos actos que no necesitan refrendo."
+   ]
+  },
+  {
+   "h": "13. La reforma constitucional (Título X, arts. 166-169) y las reformas realizadas",
+   "tabla": {
+    "cols": [
+     "Aspecto",
+     "Procedimiento ordinario (art. 167)",
+     "Procedimiento agravado (art. 168)"
+    ],
+    "rows": [
+     [
+      "Ámbito",
+      "Cualquier reforma no incluida en el art. 168",
+      "Revisión total o reforma parcial que afecte al Título Preliminar, a la Sección 1.ª del Capítulo II del Título I o al Título II"
+     ],
+     [
+      "Aprobación",
+      "3/5 de cada Cámara. Si no hay acuerdo, una Comisión paritaria de diputados y senadores presenta un texto que se vota de nuevo. Si aun así no se aprueba, basta con la mayoría absoluta del Senado si el Congreso aprueba la reforma por 2/3",
+      "Aprobación del principio por 2/3 de cada Cámara y disolución inmediata de las Cortes. Las nuevas Cámaras ratifican la decisión, estudian el nuevo texto y lo aprueban por 2/3 de cada una"
+     ],
+     [
+      "Referéndum",
+      "Solo si lo solicita una décima parte de los miembros de cualquiera de las Cámaras en los 15 días siguientes a su aprobación",
+      "Siempre obligatorio para ratificar la reforma"
+     ]
+    ]
+   },
+   "lista": [
+    "Iniciativa (art. 166, que remite al art. 87.1 y 2): el Gobierno, el Congreso, el Senado y las Asambleas de las comunidades autónomas. No cabe la iniciativa legislativa popular.",
+    "Límite temporal (art. 169): no puede iniciarse en tiempo de guerra ni durante los estados del art. 116.",
+    "Los tratados con estipulaciones contrarias a la Constitución exigen la revisión constitucional previa (art. 95.1). El Gobierno o cualquiera de las Cámaras pueden pedir al TC que declare si existe esa contradicción (art. 95.2). Así se originó la reforma de 1992, tras la Declaración del TC 1/1992 sobre el Tratado de Maastricht."
+   ]
+  },
+  {
+   "h": "14. Cronología de las reformas y novedades",
+   "tabla": {
+    "cols": [
+     "Reforma",
+     "Fecha y BOE",
+     "Contenido",
+     "Tramitación"
+    ],
+    "rows": [
+     [
+      "1.ª · Art. 13.2",
+      "27-08-1992 (BOE 28-08-1992)",
+      "Añade «y pasivo»: los ciudadanos de la UE residentes pueden ser elegidos en las elecciones municipales (Tratado de Maastricht)",
+      "Art. 167, sin referéndum"
+     ],
+     [
+      "2.ª · Art. 135",
+      "27-09-2011 (BOE 27-09-2011)",
+      "Estabilidad presupuestaria y prioridad absoluta del pago de la deuda pública; desarrollada por la LO 2/2012",
+      "Art. 167, sin referéndum"
+     ],
+     [
+      "3.ª · Art. 49",
+      "15-02-2024 (BOE 17-02-2024)",
+      "«Personas con discapacidad» en lugar de «disminuidos»; autonomía, inclusión y accesibilidad universal",
+      "Art. 167, lectura única, sin referéndum"
+     ],
+     [
+      "4.ª · Art. 69.3",
+      "19-05-2026 (BOE 20-05-2026)",
+      "Ibiza y Formentera dejan de formar una sola circunscripción y cada isla elige su propio senador. Aprobada por el Congreso el 26-03-2026 y por el Senado el 22-04-2026; la LO 2/2026 adaptó la LOREG. Se aplicará en las próximas elecciones al Senado",
+      "Art. 167, sin referéndum"
+     ]
+    ]
+   },
+   "lista": [
+    "En tramitación: el Gobierno remitió al Congreso en abril de 2026 un proyecto de reforma del art. 43 para añadir un apartado 4 que garantice el ejercicio del derecho a la interrupción voluntaria del embarazo con las prestaciones necesarias. Va por el art. 167, porque el art. 43 está en el Capítulo III, y superó el debate de totalidad el 30-04-2026. Necesita 3/5 de cada Cámara. A la fecha de esta revisión no consta su aprobación; si se aprobara, sería la 5.ª reforma.",
+    "Atención a las preguntas de «¿cuántas reformas?»: en los exámenes de la convocatoria de 2025, celebrados después del 20 de mayo de 2026, ya se contaban cuatro (la del art. 69.3 entró en vigor ese día). En cuestionarios antiguos la respuesta correcta era dos (antes de 2024) o tres (entre febrero de 2024 y mayo de 2026)."
+   ]
+  },
+  {
+   "h": "15. Cómo lo pregunta el tribunal",
+   "lista": [
+    "Pregunta casi siempre literal: «según el art. X…». Lo más repetido entre 2018 y 2025: el orden de sucesión (art. 57.1), los principios del art. 9.3, el número de reformas, los derechos suspendibles en el estado de excepción (art. 55.1), qué derecho del Capítulo II no es fundamental (la propiedad), la ubicación de la suspensión (Capítulo V del Título I), las funciones del Rey del art. 62 (con opciones alteradas, como «previa autorización de las Cortes Generales» en el referéndum), el refrendo del art. 64, el art. 30.4 y en qué Título está cada materia (el VIII, Organización Territorial).",
+    "Trucos para responder: memoriza la tabla de títulos con sus artículos frontera (9, 55, 65, 96, 107, 116, 127, 136, 158, 165 y 169) y los artículos de la Sección 1.ª (15 a 29). Ante «señale la INCORRECTA», busca la palabra cambiada: Cortes por Congreso, previa por posterior, 24 por 72 horas, alarma por excepción.",
+    "Relación con otros temas: Cortes Generales, TC y Defensor del Pueblo (I.2); Gobierno (I.3); acceso al empleo público, art. 23 y art. 103 (I.4); igualdad, art. 14 (I.5); protección de datos, art. 18.4 (I.7)."
+   ]
+  }
+ ],
+ "trampas": [
+  "El castellano es oficial «del Estado» y las demás lenguas son oficiales «en sus comunidades autónomas de acuerdo con sus Estatutos», no en todo el territorio.",
+  "Valores superiores (art. 1.1): libertad, justicia, igualdad y pluralismo político. La «seguridad jurídica» NO es un valor superior: es un principio del art. 9.3.",
+  "La soberanía nacional reside en el pueblo español (art. 1.2), no en las Cortes ni en el Rey.",
+  "Derechos con amparo: art. 14, arts. 15 a 29 y objeción de conciencia (art. 30.2). La propiedad (art. 33), el trabajo (art. 35) o la libertad de empresa (art. 38) NO tienen amparo.",
+  "El art. 14 está en el Capítulo II pero fuera de la Sección 1.ª, y aun así tiene amparo. La objeción de conciencia está en la Sección 2.ª y también lo tiene.",
+  "La detención preventiva dura como máximo 72 horas (art. 17.2), no 24 ni 48. Las 48 horas adicionales son la prórroga posible en casos de terrorismo.",
+  "El estado de alarma NO suspende derechos. En excepción no se suspende el art. 17.3; en sitio, sí.",
+  "Alarma: la declara el Gobierno dando cuenta al Congreso (15 días). Excepción: el Gobierno, con autorización PREVIA del Congreso (30 + 30 días). Sitio: el Congreso, por mayoría absoluta, a propuesta exclusiva del Gobierno.",
+  "La reunión no necesita autorización previa; las manifestaciones en lugares de tránsito público requieren solo comunicación previa.",
+  "Las asociaciones se inscriben «a los solos efectos de publicidad» y solo se disuelven por resolución judicial motivada, nunca por decisión administrativa.",
+  "Orden de sucesión: línea anterior > grado más próximo > varón > mayor edad. En la misma línea, prima el grado más próximo.",
+  "La Regencia nombrada por las Cortes puede tener una, tres o cinco personas (nunca dos ni cuatro). El Regente debe ser español y mayor de edad.",
+  "El Rey convoca el referéndum, pero la autorización previa la da el Congreso (art. 92.2), no «las Cortes Generales».",
+  "El derecho de gracia no puede autorizar indultos generales.",
+  "Refrenda el Presidente del Congreso: la propuesta y el nombramiento del Presidente del Gobierno y la disolución del art. 99.5. La disolución anticipada del art. 115 la refrenda el Presidente del Gobierno.",
+  "Sin refrendo: solo los actos del art. 65.2 (distribuir la asignación de su Casa y nombrar y relevar a sus miembros).",
+  "Reforma ordinaria: 3/5 y referéndum solo si lo pide 1/10 de cualquier Cámara en 15 días. Agravada: 2/3, disolución y referéndum obligatorio. La iniciativa popular NO puede proponer una reforma constitucional.",
+  "Reformar el art. 49 o el 43 va por el art. 167, aunque traten de derechos, porque están en el Capítulo III y no en la Sección 1.ª.",
+  "La CE se ha reformado CUATRO veces: 1992, 2011, 2024 y 2026. La reforma del art. 43 está en tramitación y NO cuenta.",
+  "Un tratado contrario a la Constitución no es nulo: exige la revisión constitucional previa (art. 95)."
+ ],
+ "flashcards": [
+  {
+   "f": "Fechas clave de la CE",
+   "b": "Aprobada por las Cortes el 31-10-1978; referéndum el 6-12-1978; sanción el 27-12-1978; BOE y entrada en vigor el 29-12-1978."
+  },
+  {
+   "f": "Estructura de la CE",
+   "b": "Preámbulo, 169 artículos (Título Preliminar + 10 títulos), 4 disposiciones adicionales, 9 transitorias, 1 derogatoria y 1 final."
+  },
+  {
+   "f": "Valores superiores (art. 1.1)",
+   "b": "Libertad, justicia, igualdad y pluralismo político."
+  },
+  {
+   "f": "Principios del art. 9.3",
+   "b": "Legalidad, jerarquía normativa, publicidad de las normas, irretroactividad de las disposiciones sancionadoras no favorables o restrictivas de derechos individuales, seguridad jurídica, responsabilidad e interdicción de la arbitrariedad de los poderes públicos."
+  },
+  {
+   "f": "¿Qué derechos tienen recurso de amparo?",
+   "b": "Art. 14, arts. 15 a 29 (Sección 1.ª) y objeción de conciencia del art. 30.2 (art. 53.2)."
+  },
+  {
+   "f": "Duración máxima de la detención preventiva",
+   "b": "72 horas (art. 17.2); en terrorismo, prorrogable hasta 48 horas más (art. 55.2 y art. 520 bis LECrim)."
+  },
+  {
+   "f": "Artículo sobre el uso de la informática",
+   "b": "Art. 18.4 CE; base del derecho fundamental a la protección de datos (STC 292/2000)."
+  },
+  {
+   "f": "Derechos suspendibles en excepción y sitio (art. 55.1)",
+   "b": "17, 18.2, 18.3, 19, 20.1.a y d, 20.5, 21, 28.2 y 37.2. El 17.3 solo en sitio."
+  },
+  {
+   "f": "Estado de alarma: declaración y duración",
+   "b": "Gobierno, por decreto acordado en Consejo de Ministros, dando cuenta al Congreso; máximo 15 días y prórroga con autorización del Congreso."
+  },
+  {
+   "f": "Estado de excepción: declaración y duración",
+   "b": "Gobierno, con autorización previa del Congreso; máximo 30 días, prorrogables otros 30."
+  },
+  {
+   "f": "Estado de sitio",
+   "b": "Lo declara el Congreso por mayoría absoluta, a propuesta exclusiva del Gobierno; fija su ámbito, duración y condiciones."
+  },
+  {
+   "f": "Plazos del recurso de amparo (LOTC)",
+   "b": "3 meses frente a actos parlamentarios (art. 42); 20 días frente a actos del Gobierno o la Administración (art. 43); 30 días frente a resoluciones judiciales (art. 44)."
+  },
+  {
+   "f": "Orden de sucesión a la Corona (art. 57.1)",
+   "b": "Línea anterior > grado más próximo > varón > mayor edad."
+  },
+  {
+   "f": "Composición de la Regencia nombrada por las Cortes",
+   "b": "Una, tres o cinco personas (art. 59.3); el Regente debe ser español y mayor de edad."
+  },
+  {
+   "f": "¿Quién expide los decretos acordados en Consejo de Ministros?",
+   "b": "El Rey (art. 62.f)."
+  },
+  {
+   "f": "¿Quién refrenda el nombramiento del Presidente del Gobierno?",
+   "b": "El Presidente del Congreso (art. 64.1), igual que la propuesta y la disolución del art. 99."
+  },
+  {
+   "f": "Actos del Rey sin refrendo",
+   "b": "Distribuir la cantidad de los Presupuestos para su Familia y Casa y nombrar y relevar a los miembros de su Casa (art. 65)."
+  },
+  {
+   "f": "Materias que exigen la reforma agravada (art. 168)",
+   "b": "Revisión total, Título Preliminar, Sección 1.ª del Capítulo II del Título I y Título II (Corona)."
+  },
+  {
+   "f": "Referéndum en la reforma ordinaria",
+   "b": "Solo si lo pide 1/10 de los miembros de cualquier Cámara en los 15 días siguientes a la aprobación (art. 167.3)."
+  },
+  {
+   "f": "Las cuatro reformas de la CE",
+   "b": "Art. 13.2 (1992), art. 135 (2011), art. 49 (2024) y art. 69.3 (2026, Formentera)."
+  },
+  {
+   "f": "Art. 30.4 CE",
+   "b": "Mediante ley podrán regularse los deberes de los ciudadanos en los casos de grave riesgo, catástrofe o calamidad pública."
+  },
+  {
+   "f": "Tratado con estipulaciones contrarias a la CE",
+   "b": "Exige la previa revisión constitucional (art. 95.1); el Gobierno o cualquiera de las Cámaras pueden requerir al TC."
+  }
+ ]
+}
