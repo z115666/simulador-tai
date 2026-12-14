@@ -1,6 +1,9 @@
 # Registro de cambios
 
 ## 2026-12-14 — Bloque I revisado y actualizado a diciembre de 2026
+- Temario III.7 (aplicaciones web) reescrito a nivel de manual: HTTP, HTML5, CSS, JavaScript/TypeScript, frameworks, navegadores, XML/JSON, servidor y sesiones, seguridad web, multiplataforma y PWA.
+- Temario IV.5: OWASP Top 10:2025, criptografía poscuántica (FIPS 203/204/205), Reglamento de Ciberresiliencia y estado de NIS2.
+- Temario IV.1: permisos de Linux, scripts Bash/PowerShell, versiones vigentes (dic. 2026), enfoque del supuesto y 15 flashcards.
 
 - Los 9 temas del Bloque I se han contrastado con el BOE, EUR-Lex y las fuentes oficiales vigentes. I.1 a I.5 se han reescrito a nivel de manual (I.1 tiene más de 7.000 palabras); I.6 a I.9 incorporan las novedades y un apartado sobre cómo pregunta el tribunal.
 - Novedades incorporadas:
