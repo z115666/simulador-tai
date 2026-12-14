@@ -20,7 +20,7 @@ window.TAI_TEMARIO.IV = [
     "url": "https://www.ccn-cert.cni.es/es/guias.html"
    }
   ],
-  "resumen": "Funciones del administrador de sistemas y software de base; administración de Linux (usuarios, permisos, procesos, servicios, paquetes, discos y LVM, red, registros, tareas y seguridad) y de Windows (herramientas, usuarios y grupos, Active Directory, directivas de grupo, PowerShell, servicios, IIS y registro de eventos); gestión de actualizaciones y parches; mantenimiento y reparación de sistemas.",
+  "resumen": "Funciones del administrador de sistemas y software de base; administración de Linux (usuarios, permisos, procesos, servicios, paquetes, discos y LVM, red, registros, tareas y seguridad) y de Windows (herramientas, usuarios y grupos, Active Directory, directivas de grupo, PowerShell, servicios, IIS y registro de eventos); gestión de actualizaciones y parches; mantenimiento y reparación de sistemas. Incluye permisos de Linux en detalle, scripts en Bash y PowerShell, versiones vigentes en diciembre de 2026 y el enfoque del supuesto práctico.",
   "clave": [
    "Linux: systemctl enable/start/status; journalctl -u servicio -n 50; ss -tulpn; ip route; chmod 755; /etc/passwd, /etc/shadow y /etc/fstab.",
    "Versión de RHEL: cat /etc/redhat-release (o /etc/os-release); núcleo: uname -r.",
@@ -186,6 +186,106 @@ window.TAI_TEMARIO.IV = [
      "Despliegue y reinstalación rápida de puestos: imágenes y despliegue automatizado (WDS/MDT, Windows Autopilot, Clonezilla, PXE), perfiles móviles y redirección de carpetas para no perder datos.",
      "Gestión de incidencias y problemas (ITIL): registro, clasificación, priorización (impacto y urgencia), diagnóstico, resolución y cierre; la gestión de problemas busca la causa raíz de incidencias repetidas. Base de datos de errores conocidos."
     ]
+   },
+   {
+    "h": "9. Permisos de Linux en detalle",
+    "tabla": {
+     "cols": [
+      "Octal",
+      "Símbolos",
+      "Significado"
+     ],
+     "rows": [
+      [
+       "7",
+       "rwx",
+       "lectura (4) + escritura (2) + ejecución (1)"
+      ],
+      [
+       "6",
+       "rw-",
+       "lectura y escritura"
+      ],
+      [
+       "5",
+       "r-x",
+       "lectura y ejecución (en un directorio: listar y entrar)"
+      ],
+      [
+       "4",
+       "r--",
+       "solo lectura"
+      ],
+      [
+       "0",
+       "---",
+       "sin permisos"
+      ]
+     ]
+    },
+    "lista": [
+     "Orden de los tríos: propietario (u), grupo (g) y otros (o). chmod 750 = rwxr-x---; chmod 644 = rw-r--r-- (habitual en ficheros); chmod 755 = rwxr-xr-x (habitual en directorios y scripts).",
+     "En ls -l, el primer carácter indica el tipo: - fichero, d directorio, l enlace simbólico, b dispositivo de bloques, c de caracteres.",
+     "umask resta permisos a los de partida (666 en ficheros y 777 en directorios): con umask 022 los ficheros nacen 644 y los directorios 755.",
+     "Permisos especiales: SUID (4xxx, el programa se ejecuta con los permisos del propietario, como /usr/bin/passwd: aparece una «s» en la x del propietario), SGID (2xxx, en directorios los ficheros heredan el grupo) y sticky bit (1xxx, en /tmp solo el propietario puede borrar sus ficheros: aparece una «t»).",
+     "Enlaces: duro (ln, mismo inodo, no cruza sistemas de ficheros ni apunta a directorios) y simbólico (ln -s, acceso directo que se rompe si se borra el original)."
+    ]
+   },
+   {
+    "h": "10. Scripts y automatización",
+    "lista": [
+     "Bash: primera línea #!/bin/bash (shebang); variables NOMBRE=valor (sin espacios) y $NOMBRE; argumentos $1, $2, $# (número) y $@ (todos); $? código de salida del último comando (0 = éxito); estructuras if [ -f fichero ]; then … fi, for i in …; do … done, while y case.",
+     "Redirecciones: > (sobrescribe), >> (añade), 2> (errores), 2>&1 (errores a la salida estándar), < (entrada) y | (tubería). Ejemplo: grep -i error /var/log/messages | wc -l cuenta las líneas con «error».",
+     "Herramientas de texto: grep (buscar), sed (editar flujos: sed 's/viejo/nuevo/g'), awk (procesar columnas: awk -F: '{print $1}' /etc/passwd lista los usuarios), cut, sort, uniq, wc, head y tail.",
+     "PowerShell: trabaja con objetos, no con texto; tubería de objetos (Get-Process | Sort-Object CPU -Descending | Select-Object -First 5); variables $nombre; directiva de ejecución (Set-ExecutionPolicy RemoteSigned); scripts .ps1; PowerShell 7 es multiplataforma.",
+     "Automatización a escala: Ansible (sin agente, por SSH, playbooks en YAML), Puppet y Chef (con agente), PowerShell DSC, Terraform (infraestructura como código) y orquestación de tareas con cron o el Programador de tareas."
+    ]
+   },
+   {
+    "h": "11. Versiones y ciclo de vida (diciembre de 2026)",
+    "tabla": {
+     "cols": [
+      "Sistema",
+      "Situación"
+     ],
+     "rows": [
+      [
+       "Windows 11",
+       "Versiones anuales de características (24H2, 25H2); requiere TPM 2.0 y arranque seguro UEFI"
+      ],
+      [
+       "Windows 10",
+       "Sin soporte desde el 14-10-2025; solo actualizaciones de seguridad extendidas (ESU) de pago o en programas concretos"
+      ],
+      [
+       "Windows Server 2025",
+       "Versión de servicio a largo plazo (LTSC) vigente, publicada en noviembre de 2024; Windows Server 2016 sale de soporte extendido en enero de 2027"
+      ],
+      [
+       "Red Hat Enterprise Linux",
+       "RHEL 10 (2025) y RHEL 9; ciclo de 10 años por versión principal. Derivados compatibles: Rocky Linux, AlmaLinux y Oracle Linux"
+      ],
+      [
+       "Ubuntu",
+       "26.04 LTS «Resolute Raccoon» (23-4-2026), con 5 años de soporte estándar (hasta 2031) ampliables con Ubuntu Pro (ESM)"
+      ],
+      [
+       "Debian",
+       "Debian 13 «trixie» (2025) como versión estable"
+      ]
+     ]
+    },
+    "lista": [
+     "Un sistema sin soporte deja de recibir parches de seguridad: el ENS obliga a mantener los sistemas actualizados o, si no es posible, a aplicar medidas compensatorias y planificar su sustitución."
+    ]
+   },
+   {
+    "h": "12. Cómo lo pregunta el tribunal",
+    "lista": [
+     "Primera parte (75 preguntas oficiales entre 2018 y 2025): órdenes de Linux (chmod, mkdir -p, kill, hostname -f, apt update, tar, fsck), de Windows (sfc, DISM, chkdsk, ipconfig, net localgroup, robocopy), Active Directory (FSMO, GPO, PSO) y tipos de mantenimiento.",
+     "Supuesto del Bloque IV: casi siempre hay preguntas de diagnóstico: «el servicio no arranca» (systemctl status y journalctl), «no hay conexión» (ip route, ss, firewall-cmd), «disco lleno» (df -h, du -sh, lvextend -r), «replicación de AD» (repadmin, dcdiag), «copia de seguridad» (tar o robocopy) y versión del sistema (cat /etc/os-release, uname -r).",
+     "Técnica: lee bien las opciones de cada orden (un solo guion, mayúsculas, el orden de origen y destino) porque las respuestas incorrectas suelen diferir en un detalle."
+    ]
    }
   ],
   "trampas": [
@@ -198,7 +298,75 @@ window.TAI_TEMARIO.IV = [
    "Directivas de contraseña distintas por grupo: PSO (no una segunda GPO de dominio).",
    "Los roles FSMO de esquema y de nomenclatura de dominios son únicos por BOSQUE.",
    "ipconfig /flushdns vacía la caché de resolución DNS; arp -d la caché de direcciones físicas.",
-   "net localgroup Administradores lista los miembros del grupo local de administradores."
+   "net localgroup Administradores lista los miembros del grupo local de administradores.",
+   "apt update solo actualiza la lista de paquetes; apt upgrade instala las nuevas versiones.",
+   "fsck se ejecuta sobre un sistema de ficheros DESMONTADO.",
+   "chmod 644: el propietario lee y escribe; grupo y otros solo leen.",
+   "El sticky bit (t) en /tmp impide borrar ficheros ajenos; SUID (s) ejecuta con los permisos del propietario.",
+   "$? devuelve el código de salida del último comando; 0 significa éxito.",
+   "Windows 10 está fuera de soporte desde el 14-10-2025."
+  ],
+  "flashcards": [
+   {
+    "f": "Arrancar un servicio ahora y dejarlo activo en cada arranque",
+    "b": "systemctl enable --now servicio."
+   },
+   {
+    "f": "Ver las últimas 50 líneas del registro de un servicio",
+    "b": "journalctl -u servicio -n 50."
+   },
+   {
+    "f": "Puertos en escucha y proceso asociado en Linux",
+    "b": "ss -tulpn (o netstat -tulpn)."
+   },
+   {
+    "f": "chmod 750",
+    "b": "rwxr-x---: el propietario todo, el grupo lee y ejecuta, otros nada."
+   },
+   {
+    "f": "Ampliar un volumen lógico y su sistema de ficheros",
+    "b": "lvextend -r -L +50G /dev/vg/lv."
+   },
+   {
+    "f": "Crear una copia comprimida con tar",
+    "b": "tar -czvf copia.tar.gz directorio/ (extraer con -xzvf)."
+   },
+   {
+    "f": "Reparar archivos de sistema en Windows",
+    "b": "sfc /scannow; si falla, DISM /Online /Cleanup-Image /RestoreHealth."
+   },
+   {
+    "f": "Errores del disco en Windows",
+    "b": "chkdsk C: /f /r."
+   },
+   {
+    "f": "Orden de aplicación de las GPO",
+    "b": "LSDOU: Local, Sitio, Dominio y UO; prevalece la última."
+   },
+   {
+    "f": "Roles FSMO por bosque y por dominio",
+    "b": "Bosque: esquema y nomenclatura de dominios. Dominio: emulador de PDC, RID e infraestructura."
+   },
+   {
+    "f": "Directiva de contraseñas distinta para un grupo",
+    "b": "Objeto de configuración de contraseña (PSO, fine-grained)."
+   },
+   {
+    "f": "Diagnóstico de la replicación de AD",
+    "b": "repadmin /replsummary, repadmin /showrepl y dcdiag."
+   },
+   {
+    "f": "Copiar un árbol de directorios con robocopy",
+    "b": "robocopy origen destino /E (incluye subdirectorios vacíos)."
+   },
+   {
+    "f": "Tipos de mantenimiento",
+    "b": "Correctivo, preventivo, predictivo y adaptativo/perfectivo (evolutivo)."
+   },
+   {
+    "f": "Versión de la distribución y del núcleo",
+    "b": "cat /etc/os-release (o /etc/redhat-release) y uname -r."
+   }
   ]
  },
  {
