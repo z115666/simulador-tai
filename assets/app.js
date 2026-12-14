@@ -504,7 +504,7 @@
     const list = nlmList(); const nf = temaFallos(k).length;
     return `<section class="card nlm" style="margin-top:16px" aria-labelledby="nlmTit">
       <h2 id="nlmTit">Estudia este tema con NotebookLM</h2>
-      <p class="small muted">1) Sube el tema como fuente a tu cuaderno (solo la primera vez). 2) Pulsa una acción: copio la orden y abro el cuaderno; pégala en el chat o en «Personalizar» del resumen en audio.</p>
+      <p class="small muted">Elige qué quieres y te guío en 3 pasos: el tema en tu cuaderno, la orden copiada y dónde pegarla.${(PL.nlmSrc || {})[k] ? ' Este tema ya está en tu cuaderno.' : ''}</p>
       ${list.length ? `<label class="field"><span>Cuaderno</span><select data-nlm-sel>${list.map((n, i) => `<option value="${i}" ${(S.cfg.nlmSel || 0) === i ? 'selected' : ''}>${esc(n.n)}</option>`).join('')}</select></label>` : `<p class="small">No tienes cuadernos guardados. <a href="#/ajustes">Añádelos en Ajustes</a>.</p>`}
       <div class="row" style="margin-bottom:10px">
         <button class="btn secondary sm" type="button" data-nlm="src" data-k="${k}">${ico('down', 'sm')} Descargar tema como fuente (.md)</button>
@@ -641,18 +641,31 @@
     return '';
   }
   const fallosText = (qs) => qs.slice(0, 25).map((q, i) => `${i + 1}. ${q.q}\n${q.o.map((o, j) => `   ${L[j]}) ${o}`).join('\n')}\n   Correcta: ${L[q.c]}`).join('\n\n');
-  function nlmOpen(prompt, okMsg) {
-    const list = nlmList(); const sel = $('[data-nlm-sel]'); const n = list[sel ? +sel.value : (S.cfg.nlmSel || 0)] || list[0];
-    const copied = prompt ? copyText(prompt) : Promise.resolve(true);
-    if (n) window.open(n.u, '_blank', 'noopener,noreferrer');
-    copied.then((ok) => { if (ok) toast(okMsg || 'Orden copiada. Pégala en NotebookLM.'); else openSheet('Copia esta orden en NotebookLM', `<textarea readonly style="min-height:240px">${esc(prompt)}</textarea>`); });
-    if (!n) toast('Añade tu cuaderno de NotebookLM en Ajustes.');
+  // Asistente en 3 pasos: 1) fuente del tema en el cuaderno, 2) copiar la orden (gesto propio, fiable también en Safari/iPad), 3) abrir el cuaderno y dónde pegarla.
+  const NLM_GUIDE = {
+    audio: { t: 'Resumen en audio', where: ['En el cuaderno, abre el panel <b>Studio</b> (a la derecha; en el móvil, pestaña Studio).', 'En <b>Resumen de audio</b> pulsa el lápiz o <b>Personalizar</b>.', 'Pega la orden en el cuadro de instrucciones, elige idioma Español y la duración, y pulsa <b>Generar</b>.', 'Tarda unos minutos. Después puedes escucharlo o descargarlo, también en la app NotebookLM del móvil.'] },
+    test: { t: 'Test tipo INAP', where: ['Pega la orden en el <b>chat</b> del cuaderno (cuadro inferior) y envíala.', 'Responde de una en una: te corrige y al final te da la nota.'] },
+    cards: { t: 'Tarjetas', where: ['Pega la orden en el <b>chat</b> del cuaderno y envíala.', 'Si tu cuaderno tiene <b>Tarjetas</b> en Studio, también puedes pulsar su lápiz y pegarla allí.'] },
+    guia: { t: 'Guía y mapa mental', where: ['Pega la orden en el <b>chat</b> del cuaderno y envíala.', 'Para el mapa visual, usa también <b>Mapa mental</b> en Studio.'] },
+    fallos: { t: 'Explicar mis fallos', where: ['Pega la orden (ya incluye tus preguntas falladas) en el <b>chat</b> del cuaderno y envíala.'] }
+  };
+  function nlmGuide(kind, k, prompt) {
+    const g = NLM_GUIDE[kind]; const list = nlmList(); const up = k && (PL.nlmSrc || {})[k];
+    const step = (n, h, body) => `<li class="nlm-step"><span class="nlm-n" aria-hidden="true">${n}</span><div class="grow"><h3>${h}</h3>${body}</div></li>`;
+    const s1 = !k ? '' : step(1, 'El tema tiene que estar en tu cuaderno', up ? `<p class="small">${ico('check', 'sm')} Marcado como subido. <button class="btn ghost sm" type="button" data-nlmsrc="${k}" data-v="0">Cambiar</button></p>` : `<p class="small">Solo la primera vez: descárgalo y en NotebookLM pulsa <b>Añadir fuente → Subir</b> (o cópialo y usa <b>Texto copiado</b>). Para que el resultado sea solo de este tema, deja marcada únicamente su fuente en la lista de Fuentes.</p>
+        <div class="row"><button class="btn secondary sm" type="button" data-nlm="src" data-k="${k}">${ico('down', 'sm')} Descargar tema (.md)</button><button class="btn secondary sm" type="button" data-nlm="copy" data-k="${k}">Copiar texto del tema</button><button class="btn ghost sm" type="button" data-nlmsrc="${k}" data-v="1">${ico('check', 'sm')} Ya lo he subido</button></div>`);
+    const n0 = k ? 2 : 1;
+    const s2 = step(n0, 'Copia la orden', `<textarea readonly class="nlm-prompt" id="nlmPrompt" aria-label="Orden para NotebookLM">${esc(prompt)}</textarea><div class="row"><button class="btn" type="button" data-nlmcopy>${ico('check', 'sm')} Copiar orden</button><span class="small" id="nlmCopied" aria-live="polite"></span></div>`);
+    const s3 = step(n0 + 1, 'Abre tu cuaderno y pégala', `${list.length ? `<div class="row"><select data-nlm-sel aria-label="Cuaderno" style="width:auto">${list.map((x, i) => `<option value="${i}" ${(S.cfg.nlmSel || 0) === i ? 'selected' : ''}>${esc(x.n)}</option>`).join('')}</select><a class="btn" id="nlmGo" href="${esc((list[S.cfg.nlmSel || 0] || list[0]).u)}" target="_blank" rel="noopener noreferrer">${ico('ext', 'sm')} Abrir NotebookLM</a></div>` : '<p class="small"><a href="#/ajustes">Añade tu cuaderno en Ajustes</a>.</p>'}<ol class="small nlm-where">${g.where.map((w) => `<li>${w}</li>`).join('')}</ol>`);
+    const alt = kind === 'audio' && k ? `<div class="notice info small" style="margin-top:12px"><b>¿Lo quieres ya?</b> Escucha el tema al momento con la voz del dispositivo (sin conexión): <button class="btn secondary sm" type="button" data-nlmtts="${k}">${ico('play', 'sm')} Escuchar ahora</button></div>` : '';
+    openSheet(`NotebookLM · ${g.t}`, `<ol class="nlm-steps">${s1}${s2}${s3}</ol>${alt}`);
   }
+  function nlmOpen(prompt) { nlmGuide('fallos', null, prompt); }
   function nlmAction(kind, k) {
-    if (kind === 'src') { const tp = TMAP[k]; download(`TAI_tema_${tp.b}_${tp.t}.md`, temaMarkdown(k)); toast('Tema descargado: súbelo a NotebookLM como fuente (Añadir fuente → Subir).'); return; }
+    if (kind === 'src') { const tp = TMAP[k]; download(`TAI_tema_${tp.b}_${tp.t}.md`, temaMarkdown(k)); toast('Tema descargado: en NotebookLM, Añadir fuente → Subir.'); return; }
     if (kind === 'copy') { copyText(temaMarkdown(k)).then((ok) => toast(ok ? 'Tema copiado: en NotebookLM, Añadir fuente → Texto copiado.' : 'No se pudo copiar; usa «Descargar tema».')); return; }
-    if (kind === 'fallos') { nlmOpen(nlmPrompt('fallos', k, fallosText(temaFallos(k))), 'Tus fallos y la orden están copiados. Pégalos en el chat de NotebookLM.'); return; }
-    nlmOpen(nlmPrompt(kind, k), kind === 'audio' ? 'Orden copiada. En NotebookLM: Resumen en audio → Personalizar → pégala.' : 'Orden copiada. Pégala en el chat de NotebookLM.');
+    if (kind === 'fallos') { nlmGuide('fallos', k, nlmPrompt('fallos', k, fallosText(temaFallos(k)))); return; }
+    nlmGuide(kind, k, nlmPrompt(kind, k));
   }
 
   /* =========================================================== Notas de corte (ingreso libre, sistema general)
@@ -1247,7 +1260,7 @@ Cómo enseñas:
       if (b.dataset.ex === 'next-tema') { closeExam(); rMode = 'full'; nav('#/temario/' + b.dataset.k); return; }
       if (b.dataset.ex === 'chuleta') { closeExam(); rMode = 'chuleta'; nav('#/temario/' + b.dataset.k); return; }
       if (b.dataset.ex === 'redo-tema') { startTema(b.dataset.k); return; }
-      if (b.dataset.ex === 'nlm') nlmOpen(nlmPrompt('fallos', null, fallosText(failed)), 'Tus fallos y la orden están copiados. Pégalos en el chat de NotebookLM.');
+      if (b.dataset.ex === 'nlm') nlmOpen(nlmPrompt('fallos', null, fallosText(failed)));
       if (b.dataset.ex === 'retry') launch({ tipo: 'retry', tit: 'Repetición de fallos', qs: shuffle(failed.map((q) => ({ ...q, parte: undefined, scored: true }))), inst: true });
     };
   }
@@ -1537,6 +1550,9 @@ Cómo enseñas:
     const pm = t.closest('[data-printmenu]'); if (pm) { printMenu(pm.dataset.printmenu); return; }
     const rm = t.closest('[data-rmode]'); if (rm) { rMode = rm.dataset.rmode; const k = (location.hash.match(/temario\/([IV]+-\d+)/) || [])[1]; if (k) { if (location.hash.includes('/sec-')) history.replaceState(null, '', '#/temario/' + k); vReader(k); const b = $(`[data-rmode="${rMode}"]`); b && b.focus(); } return; }
     const rt2 = t.closest('[data-rturno]'); if (rt2) { rTurno = rt2.dataset.rturno; const k = (location.hash.match(/temario\/([IV]+-\d+)/) || [])[1]; if (k) $('#rBody').innerHTML = examQsHTML(k); return; }
+    const nc = t.closest('[data-nlmcopy]'); if (nc) { const ta = $('#nlmPrompt'); copyText(ta.value).then((ok) => { const m = $('#nlmCopied'); if (ok) { m.textContent = '✓ Copiada. Ahora ábrela en NotebookLM.'; } else { ta.focus(); ta.select(); m.textContent = 'Selecciónala y cópiala a mano (mantén pulsado → Copiar).'; } }); return; }
+    const ns2 = t.closest('[data-nlmsrc]'); if (ns2) { PL.nlmSrc = Object.assign({}, PL.nlmSrc, { [ns2.dataset.nlmsrc]: ns2.dataset.v === '1' }); savePlan(); toast(ns2.dataset.v === '1' ? 'Anotado: este tema ya está en tu cuaderno.' : 'Marca retirada.'); const pr = $('#nlmPrompt'); const title = ($('#sheet .sheet') || {}).getAttribute ? $('#sheet .sheet').getAttribute('aria-label') : ''; const kd = Object.keys(NLM_GUIDE).find((x) => title.endsWith(NLM_GUIDE[x].t)) || 'audio'; nlmGuide(kd, ns2.dataset.nlmsrc, pr ? pr.value : nlmPrompt(kd, ns2.dataset.nlmsrc)); return; }
+    const ntt = t.closest('[data-nlmtts]'); if (ntt) { closeSheet(); ttsPlay(ntt.dataset.nlmtts, 'full'); return; }
     const nl = t.closest('[data-nlm]'); if (nl) { nlmAction(nl.dataset.nlm, nl.dataset.k); return; }
     const nlo = t.closest('[data-nlm-open]'); if (nlo) { const n = nlmList()[+nlo.dataset.nlmOpen]; if (n) window.open(n.u, '_blank', 'noopener,noreferrer'); return; }
     const xf = t.closest('[data-exf]'); if (xf) { exFilter = xf.dataset.exf; vTests(); return; }
@@ -1576,7 +1592,7 @@ Cómo enseñas:
   });
   document.addEventListener('change', (e) => {
     const tr = e.target.closest('[data-ttsrate]'); if (tr) { S.cfg.ttsRate = +tr.value; save('cfg'); if (TTS) { TTS.rate = +tr.value; speechSynthesis.cancel(); if (!TTS.paused) setTimeout(ttsSpeak, 50); } return; }
-    const ns = e.target.closest('[data-nlm-sel]'); if (ns) { S.cfg.nlmSel = +ns.value; save('cfg'); return; }
+    const ns = e.target.closest('[data-nlm-sel]'); if (ns) { S.cfg.nlmSel = +ns.value; save('cfg'); const go = $('#nlmGo'); const n = nlmList()[+ns.value]; if (go && n) go.href = n.u; return; }
     const c = e.target.closest('[data-chk]'); if (c) { const k = c.dataset.chk; if (c.checked) markStudied(k); else { delete S.check[k]; delete PL.rev[k]; savePlan(); } save('check'); toast(c.checked ? 'Tema marcado como estudiado.' : 'Marca retirada.'); }
   });
   let noteTmr; document.addEventListener('input', (e) => { const n = e.target.closest('[data-note]'); if (n) { clearTimeout(noteTmr); noteTmr = setTimeout(() => { const v = n.value; if (v.trim()) S.notas[n.dataset.note] = v; else delete S.notas[n.dataset.note]; save('notas'); }, 400); } });

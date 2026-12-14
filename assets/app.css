@@ -434,3 +434,12 @@ ol.opts-ro li.ok { color: var(--ok); font-weight: 700; }
 @media print { .sess-bar { display: none !important; } }
 body.has-sess .main, body.has-sess .exam { padding-bottom: 96px; }
 .calc { margin-top: 12px; } .calc input[type=range] { width: 100%; min-height: 44px; accent-color: var(--brand); }
+.nlm-steps { list-style: none; margin: 0; padding: 0; }
+.nlm-step { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.nlm-step:first-child { border-top: 0; padding-top: 0; }
+.nlm-step h3 { margin: 2px 0 8px; font-size: 1rem; }
+.nlm-n { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: var(--brand-ink); font-weight: 800; }
+.nlm-prompt { min-height: 120px; font-size: .85rem; margin-bottom: 8px; }
+.nlm-where { margin: 10px 0 0; padding-left: 1.2em; } .nlm-where li { margin: 4px 0; }
+.nlm-prompt { width: 100%; box-sizing: border-box; }
+.nlm-step p .ico { display: inline; vertical-align: -3px; }
