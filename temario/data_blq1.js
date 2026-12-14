@@ -29,11 +29,11 @@ window.TAI_TEMARIO.I = [
    },
    {
     "nombre": "LO 6/1984, del procedimiento de habeas corpus",
-    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1984-11392"
+    "url": "https://www.boe.es/eli/es/lo/1984/05/24/6/con"
    },
    {
     "nombre": "LO 3/2014, por la que se hace efectiva la abdicación de Juan Carlos I",
-    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6476"
+    "url": "https://www.boe.es/eli/es/lo/2014/06/18/3"
    }
   ],
   "resumen": "Primer tema del programa y fijo en el examen: 15 preguntas oficiales entre 2018 y 2025, casi siempre literales del articulado. Cubre la elaboración, los caracteres y la estructura de la Constitución (títulos, artículos y disposiciones); el Título Preliminar; el Título I completo, con los derechos fundamentales, los derechos y deberes de los ciudadanos y los principios rectores; el sistema de garantías (arts. 53 y 54, amparo, habeas corpus) y la suspensión de derechos (art. 55 y estados del art. 116 con la LO 4/1981 y la doctrina del TC sobre la COVID-19); la Corona (sucesión, Regencia, tutela, funciones del Rey y refrendo), y la reforma constitucional con las cuatro reformas hechas (la última, la del art. 69.3 de mayo de 2026) y las que están en tramitación.",
@@ -660,11 +660,11 @@ window.TAI_TEMARIO.I = [
    },
    {
     "nombre": "LO 3/1984, de la iniciativa legislativa popular",
-    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1984-6965"
+    "url": "https://www.boe.es/eli/es/lo/1984/03/26/3/con"
    },
    {
     "nombre": "LO 2/1980, de las distintas modalidades de referéndum",
-    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1980-1564"
+    "url": "https://www.boe.es/eli/es/lo/1980/01/18/2/con"
    }
   ],
   "resumen": "Segundo tema del Bloque I, con 18 preguntas oficiales de 2018 a 2025, casi todas literales de la Constitución. Cubre las Cortes Generales (naturaleza, bicameralismo imperfecto, composición y elección del Congreso y del Senado, con el sistema electoral de la LOREG); el estatuto de los parlamentarios; la organización y el funcionamiento de las Cámaras (Mesa, Junta de Portavoces, grupos, Comisiones, Diputación Permanente, sesiones y mayorías); las fuentes con rango de ley y el procedimiento legislativo; el referéndum y los tratados internacionales; el Tribunal Constitucional (composición, órganos, competencias, legitimación y efectos de las sentencias) y el Defensor del Pueblo. Incluye la situación institucional a diciembre de 2026: Cortes disueltas por el RD 806/2026, elecciones del 29 de noviembre, constitución de las Cámaras de la XVI legislatura el 23 de diciembre, renovación pendiente del tercio del TC que corresponde al Senado y Defensora del Pueblo en funciones.",
@@ -1113,11 +1113,11 @@ window.TAI_TEMARIO.I = [
    },
    {
     "nombre": "Ley 3/2015, reguladora del ejercicio del alto cargo de la AGE",
-    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-3444"
+    "url": "https://www.boe.es/eli/es/l/2015/03/30/3/con"
    },
    {
     "nombre": "LO 3/1980, del Consejo de Estado",
-    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1980-8939"
+    "url": "https://www.boe.es/eli/es/lo/1980/04/22/3/con"
    },
    {
     "nombre": "Reglamento del Congreso (investidura, art. 170 y ss.; control, art. 173 y ss.)",
@@ -1501,11 +1501,11 @@ window.TAI_TEMARIO.I = [
    },
    {
     "nombre": "Ley 20/2021, de medidas urgentes para la reducción de la temporalidad en el empleo público",
-    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-21093"
+    "url": "https://www.boe.es/eli/es/l/2021/12/28/20/con"
    },
    {
     "nombre": "Ley 3/2015, reguladora del ejercicio del alto cargo de la AGE",
-    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-3444"
+    "url": "https://www.boe.es/eli/es/l/2015/03/30/3/con"
    },
    {
     "nombre": "V Plan de Gobierno Abierto 2025-2029",
@@ -1870,7 +1870,7 @@ window.TAI_TEMARIO.I = [
  {
   "b": "I",
   "t": 5,
-  "tit": "Igualdad de género, violencia de género, igualdad de las personas trans y LGTBI, discapacidad y dependencia",
+  "tit": "Políticas de igualdad de género y contra la violencia de género; igualdad real y efectiva de las personas trans y derechos LGTBI; discapacidad y dependencia",
   "normas": [
    {
     "nombre": "LO 3/2007, para la igualdad efectiva de mujeres y hombres",
@@ -1891,15 +1891,33 @@ window.TAI_TEMARIO.I = [
    {
     "nombre": "Ley 39/2006, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia",
     "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-21990"
+   },
+   {
+    "nombre": "Ley 4/2026, de 1 de octubre, que modifica el RDL 1/2013 y la Ley 39/2006 (desarrollo del art. 49 CE)",
+    "url": "https://boe.es/boe/dias/2026/10/03/pdfs/BOE-A-2026-20528.pdf"
+   },
+   {
+    "nombre": "LO 2/2024, de representación paritaria y presencia equilibrada de mujeres y hombres",
+    "url": "https://www.boe.es/eli/es/lo/2024/08/01/2/con"
+   },
+   {
+    "nombre": "Ley 15/2022, integral para la igualdad de trato y la no discriminación",
+    "url": "https://www.boe.es/eli/es/l/2022/07/12/15/con"
+   },
+   {
+    "nombre": "LO 10/2022, de garantía integral de la libertad sexual",
+    "url": "https://www.boe.es/eli/es/lo/2022/09/06/10/con"
    }
   ],
-  "resumen": "Marco de las políticas públicas de igualdad: principio de igualdad y no discriminación, conceptos clave, medidas en el empleo público y planes de igualdad; protección integral frente a la violencia de género; derechos de las personas trans y LGTBI; derechos de las personas con discapacidad y sistema de atención a la dependencia.",
+  "resumen": "Marco de las políticas públicas de igualdad: principio de igualdad y no discriminación, conceptos clave, medidas en el empleo público y planes de igualdad; protección integral frente a la violencia de género; derechos de las personas trans y LGTBI; derechos de las personas con discapacidad y sistema de atención a la dependencia. Con 22 preguntas oficiales entre 2018 y 2025, es uno de los temas más rentables del Bloque I. Está actualizado con la Ley 4/2026 de discapacidad y dependencia, el IV Plan de Igualdad de la AGE (2025), el IV Plan Estratégico para la Igualdad Efectiva 2026-2029 y el Estatuto de la Autoridad Independiente para la Igualdad de Trato (RD 606/2026).",
   "clave": [
    "Base constitucional: arts. 9.2 y 14 CE (igualdad real y no discriminación) y art. 49 (personas con discapacidad, reformado en 2024).",
    "Presencia o composición equilibrada: ningún sexo supera el 60 % ni baja del 40 %.",
    "Violencia de género (LO 1/2004): la ejercida sobre las mujeres por quienes sean o hayan sido sus cónyuges o parejas, aun sin convivencia.",
    "Ley 4/2023: rectificación registral del sexo desde los 16 años por sí mismas; 14-16 con asistencia; 12-14 con autorización judicial.",
-   "Discapacidad reconocida: grado igual o superior al 33 %. Dependencia: grados I (moderada), II (severa) y III (gran dependencia)."
+   "Discapacidad reconocida: grado igual o superior al 33 %. Dependencia: grados I (moderada), II (severa) y III (gran dependencia).",
+   "Ley 4/2026 (vigente desde el 23-10-2026): dependencia de grado I = 33 % de discapacidad y de grados II y III = 65 % a efectos de la ley general (no a efectos fiscales); nace la figura de la persona cuidadora principal.",
+   "Planes vigentes: IV Plan de Igualdad de la AGE (2025) y IV Plan Estratégico para la Igualdad Efectiva de Mujeres y Hombres 2026-2029."
   ],
   "secciones": [
    {
@@ -1907,7 +1925,7 @@ window.TAI_TEMARIO.I = [
     "lista": [
      "Constitución: art. 14 (igualdad ante la ley y prohibición de discriminación por nacimiento, raza, sexo, religión, opinión o cualquier otra circunstancia) y art. 9.2 (los poderes públicos deben promover la igualdad real y efectiva y remover los obstáculos que la impidan).",
      "Derecho internacional y de la UE: Convención sobre la eliminación de todas las formas de discriminación contra la mujer (CEDAW, ONU, 1979), Convenio de Estambul del Consejo de Europa (2011) sobre violencia contra las mujeres, Tratados de la UE (igualdad como valor y objetivo) y directivas de igualdad de trato.",
-     "Ley 15/2022, integral para la igualdad de trato y la no discriminación: protege frente a cualquier discriminación (sexo, origen racial o étnico, religión, edad, discapacidad, orientación o identidad sexual, enfermedad, situación socioeconómica…) y crea la Autoridad Independiente para la Igualdad de Trato y la No Discriminación.",
+     "Ley 15/2022, integral para la igualdad de trato y la no discriminación: protege frente a cualquier discriminación (sexo, origen racial o étnico, religión, edad, discapacidad, orientación o identidad sexual, enfermedad, situación socioeconómica…) y crea la Autoridad Independiente para la Igualdad de Trato y la No Discriminación. Su Estatuto lo aprobó el RD 606/2026, de 22 de julio.",
      "Organismos: Ministerio de Igualdad, Instituto de las Mujeres, Delegación del Gobierno contra la Violencia de Género y Dirección General para la Igualdad Real y Efectiva de las Personas LGTBI."
     ]
    },
@@ -1947,15 +1965,20 @@ window.TAI_TEMARIO.I = [
     },
     "lista": [
      "Transversalidad del principio de igualdad: debe informar con carácter transversal la actuación de todos los poderes públicos. Informes de impacto de género en los proyectos normativos y planes de especial relevancia.",
-     "En el empleo público de la AGE (arts. 51 y siguientes): remoción de obstáculos en el acceso y la carrera, conciliación, formación en igualdad, presencia equilibrada en los órganos de selección y valoración, evaluación periódica y protocolo frente al acoso sexual y por razón de sexo. La AGE aprueba un Plan para la Igualdad (el vigente es el III Plan, de 2020).",
+     "Arts. 8 y 9: todo trato desfavorable a las mujeres relacionado con el embarazo o la maternidad es discriminación directa por razón de sexo (art. 8). También se considera discriminación por razón de sexo cualquier trato adverso o efecto negativo que sufra una persona como consecuencia de presentar una queja, reclamación, denuncia, demanda o recurso para impedir su discriminación (garantía de indemnidad, art. 9).",
+     "Plan Estratégico de Igualdad de Oportunidades (art. 17): el IV Plan Estratégico para la Igualdad Efectiva de Mujeres y Hombres 2026-2029 lo aprobó el Consejo de Ministros el 10-11-2026: 4 ejes, 16 líneas de intervención, 34 objetivos y más de 750 medidas.",
+     "En el empleo público de la AGE (arts. 51 y siguientes): remoción de obstáculos en el acceso y la carrera, conciliación, formación en igualdad, presencia equilibrada en los órganos de selección y valoración, evaluación periódica y protocolo frente al acoso sexual y por razón de sexo. El Gobierno aprueba al inicio de cada legislatura un Plan para la Igualdad en la AGE (art. 64): el IV Plan para la igualdad de género en la AGE y sus organismos públicos lo aprobó el Consejo de Ministros el 7-10-2025 (BOE de 4-11-2025), tras el III de 2020. Incluye auditorías retributivas para eliminar la brecha salarial.",
      "Empresas: obligación de elaborar y aplicar un plan de igualdad negociado en las de 50 o más personas trabajadoras (tras el RDL 6/2019), con registro y diagnóstico previo.",
-     "LO 2/2024, de representación paritaria y presencia equilibrada: extiende la paridad a listas electorales (listas cremallera), Consejo de Ministros, órganos de gobierno de grandes empresas y otras instituciones."
+     "LO 2/2024, de representación paritaria y presencia equilibrada: extiende la paridad a listas electorales (listas cremallera), Consejo de Ministros, órganos de gobierno de grandes empresas y otras instituciones.",
+     "Art. 49 LO 3/2007 (preguntado en 2023 y 2025): para impulsar la adopción voluntaria de planes de igualdad, el Gobierno establece medidas de fomento, especialmente dirigidas a las pequeñas y medianas empresas.",
+     "Art. 51 (criterios de actuación de las AAPP): remover los obstáculos que impliquen la pervivencia de cualquier discriminación en el acceso al empleo público y en la carrera; facilitar la conciliación sin menoscabo de la promoción profesional; fomentar la formación en igualdad; promover la presencia equilibrada en los órganos de selección y valoración; establecer medidas efectivas de protección frente al acoso sexual y por razón de sexo; establecer medidas efectivas para eliminar cualquier discriminación retributiva, directa o indirecta, por razón de sexo, y evaluar periódicamente la efectividad del principio de igualdad."
     ]
    },
    {
     "h": "3. LO 1/2004, de protección integral contra la violencia de género",
     "lista": [
      "Objeto: actuar contra la violencia que, como manifestación de la discriminación, la situación de desigualdad y las relaciones de poder de los hombres sobre las mujeres, se ejerce sobre estas por parte de quienes sean o hayan sido sus cónyuges o de quienes estén o hayan estado ligados a ellas por relaciones similares de afectividad, aun sin convivencia. Comprende la violencia física y psicológica, incluidas agresiones a la libertad sexual, amenazas, coacciones o privación arbitraria de libertad.",
+     "Art. 4 (ámbito educativo): el sistema educativo incluye en sus fines la formación en el respeto de los derechos y libertades fundamentales y de la igualdad entre hombres y mujeres. Las Universidades incluyen y fomentan en todos los ámbitos académicos la formación, docencia e investigación en igualdad de género y no discriminación de forma transversal (preguntado en 2025).",
      "Medidas de sensibilización, prevención y detección en los ámbitos educativo, publicitario y sanitario.",
      "Derechos de las mujeres víctimas: información, asistencia social integral, asistencia jurídica gratuita, derechos laborales y de Seguridad Social, y derechos económicos.",
      "Derechos de las funcionarias víctimas: reducción o reordenación del tiempo de trabajo, movilidad geográfica, excedencia sin necesidad de un tiempo mínimo de servicios (con reserva del puesto los primeros 6 meses, prorrogables), y faltas de asistencia justificadas por la situación física o psicológica derivada de la violencia.",
@@ -1970,7 +1993,9 @@ window.TAI_TEMARIO.I = [
      "Actuación de los poderes públicos: medidas en los ámbitos laboral, de la salud, educativo, de la cultura, el deporte, el ocio y los medios de comunicación; formación del personal; estadísticas; y planes de igualdad y no discriminación LGTBI en empresas de más de 50 personas trabajadoras.",
      "Rectificación registral de la mención relativa al sexo: puede solicitarla toda persona de nacionalidad española mayor de 16 años por sí misma; entre 14 y 16 años, asistida por sus representantes legales; entre 12 y 14 años, mediante autorización judicial. No exige informes médicos ni tratamientos. Se ratifica la solicitud en una segunda comparecencia en el plazo máximo de 3 meses.",
      "Prohibición de las terapias de conversión y régimen de infracciones y sanciones.",
-     "Personas intersexuales: prohibidas las modificaciones genitales en menores de 12 años salvo indicación médica por razones de salud."
+     "Personas intersexuales: prohibidas las modificaciones genitales en menores de 12 años salvo indicación médica por razones de salud.",
+     "Art. 45 (preguntado en PI 2024): la persona encargada de la Oficina del Registro Civil donde se presente la solicitud es la competente para tramitar y resolver la rectificación registral de la mención del sexo.",
+     "Infracciones (art. 79): leves, graves y muy graves. Por ejemplo, es grave la obstrucción o negativa absoluta a la actuación de los servicios de inspección (preguntado en LI y PI 2025). Muy graves: las terapias de conversión, el acoso discriminatorio y las represalias, entre otras."
     ]
    },
    {
@@ -1979,6 +2004,7 @@ window.TAI_TEMARIO.I = [
      "Convención de Naciones Unidas sobre los Derechos de las Personas con Discapacidad (2006), ratificada por España en 2007-2008: modelo social y de derechos humanos.",
      "Art. 49 CE (reforma de 2024): las personas con discapacidad ejercen los derechos del Título I en condiciones de libertad e igualdad reales y efectivas; los poderes públicos impulsan su autonomía personal e inclusión social con especial atención a las necesidades de mujeres y menores con discapacidad.",
      "Texto refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social (RDL 1/2013). Personas con discapacidad: quienes presentan deficiencias físicas, mentales, intelectuales o sensoriales previsiblemente permanentes que, al interactuar con diversas barreras, pueden impedir su participación plena y efectiva en igualdad de condiciones.",
+     "Ley 4/2026, de 1 de octubre (BOE de 3-10-2026, vigente desde el 23-10-2026), que desarrolla el nuevo art. 49 CE: consagra la accesibilidad universal como derecho, redefine los ajustes razonables (su denegación es discriminación), incluye la discriminación por asociación en el empleo y amplía el art. 4.2. Las personas con dependencia reconocida se asimilan como mínimo a un grado de discapacidad del 33 % (grado I) o del 65 % (grados II y III) en los ámbitos en que la ley lo prevea, pero no en el tributario.",
      "Tienen la consideración de personas con discapacidad las que tengan reconocido un grado de discapacidad igual o superior al 33 %. Se equiparan los pensionistas de incapacidad permanente total, absoluta o gran invalidez y los pensionistas de clases pasivas por incapacidad.",
      "Principios: respeto a la dignidad y autonomía individual, vida independiente, no discriminación, accesibilidad universal, diseño universal o diseño para todas las personas, participación e inclusión plenas, igualdad entre mujeres y hombres, normalización y transversalidad.",
      "Ajustes razonables: modificaciones y adaptaciones necesarias y adecuadas del entorno que no impongan una carga desproporcionada. Su denegación injustificada es discriminación.",
@@ -1994,7 +2020,19 @@ window.TAI_TEMARIO.I = [
      "Sistema para la Autonomía y Atención a la Dependencia (SAAD): colaboración entre la AGE (nivel mínimo de protección), las CCAA (nivel acordado, gestión y reconocimiento) y, en su caso, las entidades locales. El Consejo Territorial de Servicios Sociales y del SAAD es el órgano de cooperación. El IMSERSO gestiona en el ámbito estatal.",
      "Prestaciones de servicios (prioritarias): prevención y promoción de la autonomía personal, teleasistencia, ayuda a domicilio, centros de día y de noche y atención residencial.",
      "Prestaciones económicas: vinculada al servicio, para cuidados en el entorno familiar y apoyo a cuidadores no profesionales (excepcional) y de asistencia personal.",
-     "Procedimiento: solicitud del interesado, valoración del grado mediante el baremo oficial y Programa Individual de Atención (PIA). Los beneficiarios participan en la financiación según su capacidad económica (copago)."
+     "Procedimiento: solicitud del interesado, valoración del grado mediante el baremo oficial y Programa Individual de Atención (PIA). Los beneficiarios participan en la financiación según su capacidad económica (copago).",
+     "Reforma de la Ley 4/2026 en la dependencia: reconoce la figura de la persona cuidadora principal (identificada en el PIA) junto a la cuidadora no profesional, con apoyos de formación, respiro y conciliación; amplía el catálogo de servicios y crea una ventanilla única del SAAD. En 2026 se reforzó además la financiación estatal del nivel mínimo, hasta cubrir el 50 % del coste público.",
+     "Art. 30 (preguntado en 2022 y 2023): el grado de dependencia es revisable a instancia del interesado, de sus representantes o de oficio por las Administraciones competentes, por mejoría o empeoramiento, o por error de diagnóstico o en la aplicación del baremo. Las prestaciones pueden modificarse o extinguirse según cambie la situación."
+    ]
+   },
+   {
+    "h": "7. Cómo lo pregunta el tribunal",
+    "lista": [
+     "LO 3/2007: definiciones de discriminación directa (art. 6), embarazo y maternidad (art. 8), indemnidad (art. 9), presencia equilibrada (DA 1.ª, 40-60), medidas de fomento para las pymes (art. 49), criterios de actuación de las AAPP (art. 51) y empresas obligadas a tener plan de igualdad (50 o más trabajadores).",
+     "Discapacidad: el 33 % del art. 4.2 (preguntado en LI y PI 2025) y la definición de discriminación por asociación o de ajustes razonables.",
+     "Dependencia: los grados del art. 26 y la revisión del art. 30.",
+     "Ley 4/2023: órgano competente para la rectificación registral (art. 45), edades e infracciones (art. 79).",
+     "LO 1/2004: el art. 4 (educación y universidades), el concepto de violencia de género y los derechos de las funcionarias víctimas."
     ]
    }
   ],
@@ -2007,7 +2045,62 @@ window.TAI_TEMARIO.I = [
    "Grado de discapacidad para tener la consideración legal: 33 % o más.",
    "Grado I moderada, II severa, III gran dependencia (no al revés).",
    "Las prestaciones de servicios son prioritarias; la prestación por cuidados en el entorno familiar es excepcional.",
-   "La reforma del art. 49 CE (2024) sustituye «disminuidos» por «personas con discapacidad»."
+   "La reforma del art. 49 CE (2024) sustituye «disminuidos» por «personas con discapacidad».",
+   "Los planes de igualdad son obligatorios en las empresas de 50 o más personas trabajadoras; para las demás, el art. 49 prevé medidas de fomento, especialmente para las pymes.",
+   "Las represalias por reclamar contra una discriminación son también discriminación por razón de sexo (art. 9, indemnidad).",
+   "La asimilación de la dependencia a discapacidad de la Ley 4/2026 (33 % y 65 %) no se aplica en el ámbito tributario.",
+   "La rectificación registral la resuelve la persona encargada del Registro Civil, no un juez (salvo para los menores de 12 a 14 años, que necesitan autorización judicial).",
+   "El IV Plan de Igualdad de la AGE (2025) es distinto del IV Plan Estratégico para la Igualdad Efectiva de Mujeres y Hombres 2026-2029 (el del art. 17 LO 3/2007)."
+  ],
+  "flashcards": [
+   {
+    "f": "Fechas de las leyes del tema",
+    "b": "LO 1/2004 (28 de diciembre), Ley 39/2006 (14 de diciembre), LO 3/2007 (22 de marzo), RDL 1/2013 (29 de noviembre), Ley 15/2022, LO 10/2022, Ley 4/2023 (28 de febrero), LO 2/2024 y Ley 4/2026 (1 de octubre)."
+   },
+   {
+    "f": "Presencia o composición equilibrada (DA 1.ª LO 3/2007)",
+    "b": "Ningún sexo supera el 60 % ni baja del 40 %."
+   },
+   {
+    "f": "Trato desfavorable por embarazo o maternidad (art. 8 LO 3/2007)",
+    "b": "Discriminación directa por razón de sexo."
+   },
+   {
+    "f": "Empresas obligadas a tener plan de igualdad",
+    "b": "Las de 50 o más personas trabajadoras, y las que establezca su convenio o la autoridad laboral."
+   },
+   {
+    "f": "Concepto de violencia de género (LO 1/2004)",
+    "b": "La que ejercen sobre las mujeres quienes sean o hayan sido sus cónyuges o parejas, aun sin convivencia."
+   },
+   {
+    "f": "Edades para la rectificación registral del sexo (Ley 4/2023)",
+    "b": "Desde 16 años, por sí mismas; de 14 a 16, asistidas por sus representantes; de 12 a 14, con autorización judicial."
+   },
+   {
+    "f": "Grado mínimo para tener la consideración de persona con discapacidad",
+    "b": "33 % (art. 4.2 RDL 1/2013)."
+   },
+   {
+    "f": "Asimilación de la dependencia a discapacidad (Ley 4/2026)",
+    "b": "Grado I = 33 %; grados II y III = 65 %, salvo en el ámbito tributario."
+   },
+   {
+    "f": "Grados de dependencia (art. 26 Ley 39/2006)",
+    "b": "I, moderada (ayuda al menos una vez al día); II, severa (2 o 3 veces al día); III, gran dependencia (apoyo continuo)."
+   },
+   {
+    "f": "Teléfono de atención a víctimas de violencia de género",
+    "b": "016: gratuito y no deja rastro en la factura."
+   },
+   {
+    "f": "Cupo de reserva para personas con discapacidad en el empleo público",
+    "b": "No inferior al 7 %, del que al menos el 2 % es para discapacidad intelectual."
+   },
+   {
+    "f": "Planes de igualdad vigentes en 2026",
+    "b": "IV Plan de Igualdad de la AGE (Consejo de Ministros de 7-10-2025) y IV Plan Estratégico para la Igualdad Efectiva de Mujeres y Hombres 2026-2029 (10-11-2026)."
+   }
   ]
  },
  {
