@@ -2323,7 +2323,7 @@ window.TAI_TEMARIO.I = [
  {
   "b": "I",
   "t": 7,
-  "tit": "Protección de datos personales, garantía de los derechos digitales y el Reglamento europeo de inteligencia artificial",
+  "tit": "Protección de datos personales y garantía de los derechos digitales (RGPD y LO 3/2018). El Reglamento europeo de inteligencia artificial",
   "normas": [
    {
     "nombre": "Reglamento (UE) 2016/679 (RGPD)",
@@ -2340,16 +2340,20 @@ window.TAI_TEMARIO.I = [
    {
     "nombre": "Agencia Española de Protección de Datos",
     "url": "https://www.aepd.es/"
+   },
+   {
+    "nombre": "Reglamento (UE) 2026/1744 (Ómnibus Digital sobre IA), que modifica el Reglamento (UE) 2024/1689",
+    "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
    }
   ],
-  "resumen": "Principios, bases de legitimación, derechos de los interesados, obligaciones de responsables y encargados, Delegado de Protección de Datos, brechas, transferencias, autoridades y régimen sancionador del RGPD y la LOPDGDD; los derechos digitales del Título X de la LOPDGDD; y el Reglamento europeo de IA: enfoque de riesgo, prácticas prohibidas, sistemas de alto riesgo, transparencia, modelos de uso general, calendario y supervisión.",
+  "resumen": "Principios, bases de legitimación, derechos de los interesados, obligaciones de responsables y encargados, Delegado de Protección de Datos, brechas, transferencias, autoridades y régimen sancionador del RGPD y la LOPDGDD; los derechos digitales del Título X de la LOPDGDD; y el Reglamento europeo de IA: enfoque de riesgo, prácticas prohibidas, sistemas de alto riesgo, transparencia, modelos de uso general, calendario y supervisión. Actualizado a diciembre de 2026: el calendario del Reglamento de IA tras el Ómnibus Digital (Reglamento (UE) 2026/1744), las nuevas prácticas prohibidas y la situación del proyecto español de ley orgánica de IA.",
   "clave": [
    "RGPD aplicable desde el 25-5-2018; LOPDGDD de 5-12-2018.",
    "Brecha de seguridad: notificación a la autoridad en 72 horas.",
    "Derechos: acceso, rectificación, supresión, limitación, portabilidad, oposición y a no ser objeto de decisiones automatizadas; respuesta en 1 mes (prorrogable 2).",
    "Consentimiento de menores en España: desde los 14 años.",
    "Multas: hasta 20 M€ o el 4 % del volumen de negocio mundial. Las AAPP no son multadas: se les apercibe.",
-   "Reglamento de IA: prohibiciones desde el 2-2-2025; modelos de uso general desde el 2-8-2025; aplicación general desde el 2-8-2026."
+   "Reglamento de IA: prohibiciones desde el 2-2-2025; modelos de uso general desde el 2-8-2025; aplicación general desde el 2-8-2026; alto riesgo aplazado por el Ómnibus de 2026 (anexo III, 2-12-2027; anexo I, 2-8-2028)."
   ],
   "secciones": [
    {
@@ -2495,13 +2499,13 @@ window.TAI_TEMARIO.I = [
      "rows": [
       [
        "Inaceptable (art. 5)",
-       "Manipulación subliminal o engañosa; explotación de vulnerabilidades por edad, discapacidad o situación socioeconómica; puntuación social; predicción de delitos basada solo en perfiles; extracción no selectiva de imágenes faciales de internet o CCTV; reconocimiento de emociones en el trabajo y la educación; categorización biométrica por datos sensibles; identificación biométrica remota «en tiempo real» en espacios públicos con fines policiales (salvo excepciones tasadas)",
+       "Manipulación subliminal o engañosa; explotación de vulnerabilidades por edad, discapacidad o situación socioeconómica; puntuación social; predicción de delitos basada solo en perfiles; extracción no selectiva de imágenes faciales de internet o CCTV; reconocimiento de emociones en el trabajo y la educación; categorización biométrica por datos sensibles; identificación biométrica remota «en tiempo real» en espacios públicos con fines policiales (salvo excepciones tasadas); y, desde el Ómnibus de 2026, los sistemas que generan contenido sexual o íntimo no consentido («nudificación») o material de abuso sexual infantil",
        "PROHIBIDO desde el 2-2-2025"
       ],
       [
        "Alto riesgo (art. 6 y anexos I y III)",
        "Componentes de seguridad de productos regulados y ámbitos del anexo III: biometría, infraestructuras críticas, educación, empleo, acceso a servicios esenciales públicos y privados (crédito, prestaciones), aplicación de la ley, migración y fronteras, administración de justicia y procesos democráticos",
-       "Sistema de gestión de riesgos, gobernanza y calidad de los datos, documentación técnica, registros, transparencia, supervisión humana, precisión, solidez y ciberseguridad, evaluación de la conformidad, marcado CE y registro en la base de datos de la UE. Los responsables del despliegue públicos deben evaluar el impacto en los derechos fundamentales"
+       "Sistema de gestión de riesgos, gobernanza y calidad de los datos, documentación técnica, registros, transparencia, supervisión humana, precisión, solidez y ciberseguridad, evaluación de la conformidad, marcado CE y registro en la base de datos de la UE. Los responsables del despliegue públicos deben evaluar el impacto en los derechos fundamentales. Aplazado por el Ómnibus Digital: anexo III desde el 2-12-2027 y anexo I desde el 2-8-2028"
       ],
       [
        "Riesgo limitado (art. 50)",
@@ -2518,9 +2522,11 @@ window.TAI_TEMARIO.I = [
     "lista": [
      "Modelos de IA de uso general (GPAI): documentación técnica, información a los proveedores posteriores, política de respeto a los derechos de autor y resumen de los datos de entrenamiento; si presentan riesgo sistémico, además evaluación de modelos, mitigación de riesgos, notificación de incidentes graves y ciberseguridad.",
      "Alfabetización en IA (art. 4): proveedores y responsables del despliegue deben garantizar un nivel suficiente de conocimientos de su personal (aplicable desde el 2-2-2025).",
-     "Calendario: prohibiciones y alfabetización, 2-2-2025; gobernanza, sanciones y modelos de uso general, 2-8-2025; mayoría de obligaciones (incluidos los sistemas de alto riesgo del anexo III), 2-8-2026; alto riesgo vinculado a productos del anexo I, 2-8-2027. Comprueba en el texto consolidado los posibles aplazamientos que se aprueben.",
+     "Calendario (actualizado por el Reglamento (UE) 2026/1744, Ómnibus Digital sobre IA, en vigor desde el 27-7-2026): prohibiciones y alfabetización, 2-2-2025; gobernanza, sanciones y modelos de uso general, 2-8-2025; aplicación general, incluidas las obligaciones de transparencia del art. 50, 2-8-2026; sistemas de alto riesgo del anexo III, 2-12-2027 (antes 2-8-2026); alto riesgo vinculado a productos del anexo I, 2-8-2028 (antes 2-8-2027). El Ómnibus NO es una moratoria general: las prohibiciones, la alfabetización, los modelos de uso general y la transparencia ya son exigibles.",
      "Sanciones: hasta 35 millones de euros o el 7 % del volumen de negocio mundial por prácticas prohibidas; hasta 15 millones o el 3 % por otros incumplimientos; hasta 7,5 millones o el 1 % por información incorrecta.",
-     "Gobernanza: Oficina Europea de IA (en la Comisión), Comité Europeo de IA, foro consultivo y grupo de expertos científicos. En España, la Agencia Española de Supervisión de la Inteligencia Artificial (AESIA), con sede en A Coruña, es la autoridad de vigilancia del mercado; existe un entorno controlado de pruebas (sandbox) regulado por el RD 817/2023."
+     "Gobernanza: Oficina Europea de IA (en la Comisión), Comité Europeo de IA, foro consultivo y grupo de expertos científicos. En España, la Agencia Española de Supervisión de la Inteligencia Artificial (AESIA), con sede en A Coruña, es la autoridad de vigilancia del mercado; existe un entorno controlado de pruebas (sandbox) regulado por el RD 817/2023.",
+     "Ómnibus Digital sobre IA (Reglamento (UE) 2026/1744, propuesto por la Comisión el 19-11-2025, aprobado por el Consejo el 29-6-2026 y publicado en el DOUE en julio de 2026): además del aplazamiento del alto riesgo, prohíbe expresamente los sistemas de «nudificación» y de generación de material de abuso sexual infantil, aclara el periodo de gracia del art. 111.2 y facilita la coordinación con la legislación sectorial y con la evaluación de impacto del RGPD.",
+     "En España, el Proyecto de Ley Orgánica para el buen uso y la gobernanza de la IA (Consejo de Ministros de 26-5-2026, en el Congreso desde junio de 2026) designaba las autoridades de supervisión, fijaba sanciones de hasta 35 millones de euros, obligaba a etiquetar el contenido generado por IA y regulaba el buen uso de la IA en el sector público estatal. Con la disolución de las Cortes en octubre de 2026 caducan los asuntos pendientes (art. 207 del Reglamento del Congreso), así que no llegó a ser ley y tendría que volver a presentarse. Mientras tanto, el RIA se aplica directamente y la AESIA ejerce sus funciones."
     ]
    }
   ],
@@ -2534,7 +2540,27 @@ window.TAI_TEMARIO.I = [
    "Responsabilidad proactiva = cumplir y poder demostrarlo.",
    "Datos seudonimizados siguen siendo datos personales; los anonimizados no.",
    "Reglamento de IA: los chatbots son de riesgo limitado (transparencia), no de alto riesgo.",
-   "La puntuación social y el reconocimiento de emociones en el trabajo están PROHIBIDOS."
+   "La puntuación social y el reconocimiento de emociones en el trabajo están PROHIBIDOS.",
+   "El Ómnibus Digital de 2026 aplaza el alto riesgo, pero NO aplaza las prohibiciones, la alfabetización, los modelos de uso general ni la transparencia del art. 50.",
+   "El proyecto español de ley orgánica de IA (2026) caducó con la disolución de las Cortes: la norma aplicable es el Reglamento (UE) 2024/1689."
+  ],
+  "flashcards": [
+   {
+    "f": "Calendario del Reglamento de IA tras el Ómnibus de 2026",
+    "b": "Prohibiciones 2-2-2025; uso general 2-8-2025; aplicación general 2-8-2026; alto riesgo del anexo III 2-12-2027; anexo I 2-8-2028."
+   },
+   {
+    "f": "Reglamento que aplazó el alto riesgo del AI Act",
+    "b": "Reglamento (UE) 2026/1744, Ómnibus Digital sobre IA (en vigor desde el 27-7-2026)."
+   },
+   {
+    "f": "Autoridad española de supervisión de la IA",
+    "b": "AESIA (Agencia Española de Supervisión de la Inteligencia Artificial), con sede en A Coruña."
+   },
+   {
+    "f": "Sanción máxima del RIA por prácticas prohibidas",
+    "b": "35 millones de euros o el 7 % del volumen de negocio mundial."
+   }
   ]
  },
  {
