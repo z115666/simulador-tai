@@ -872,7 +872,7 @@ window.TAI_TEMARIO.IV = [
     "url": "https://www.ccn-cert.cni.es/es/guias.html"
    }
   ],
-  "resumen": "Conceptos y dimensiones de la seguridad, análisis y gestión de riesgos (MAGERIT, PILAR), seguridad física y lógica, amenazas y ataques (malware, ingeniería social, ataques de red y de aplicación, APT), criptografía simétrica, asimétrica y funciones resumen, firma digital y PKI, infraestructura física del CPD (TIA-942, Uptime Tiers, energía, climatización, incendios), gestión de incidencias y ciberincidentes (CCN-CERT, LUCIA, notificación), herramientas del CCN y control remoto de puestos.",
+  "resumen": "Conceptos y dimensiones de la seguridad, análisis y gestión de riesgos (MAGERIT, PILAR), seguridad física y lógica, amenazas y ataques (malware, ingeniería social, ataques de red y de aplicación, APT), criptografía simétrica, asimétrica y funciones resumen, firma digital y PKI, infraestructura física del CPD (TIA-942, Uptime Tiers, energía, climatización, incendios), gestión de incidencias y ciberincidentes (CCN-CERT, LUCIA, notificación), herramientas del CCN y control remoto de puestos. Actualizado a diciembre de 2026 con el OWASP Top 10:2025, la criptografía poscuántica del NIST, el Reglamento de Ciberresiliencia y el estado de NIS2.",
   "clave": [
    "Dimensiones: confidencialidad, integridad y disponibilidad (tríada CIA), más autenticidad y trazabilidad (ENS).",
    "Riesgo = probabilidad (amenaza que explota una vulnerabilidad) × impacto. MAGERIT es la metodología de la AGE; PILAR, su herramienta.",
@@ -1089,6 +1089,98 @@ window.TAI_TEMARIO.IV = [
      "Requisitos de seguridad: consentimiento o aviso al usuario, autenticación fuerte del técnico, canal cifrado, registro de las sesiones, mínimo privilegio, nunca exponer RDP directamente a internet (usar VPN o pasarela RD Gateway) y control de las herramientas autorizadas (las herramientas de acceso remoto no autorizadas son vector habitual de ataque).",
      "Control remoto masivo: despliegue de software y configuraciones con GPO, Intune, Configuration Manager, Ansible o PowerShell remoto (WinRM)."
     ]
+   },
+   {
+    "h": "9. Seguridad en el desarrollo: OWASP Top 10:2025",
+    "p": "OWASP (Open Worldwide Application Security Project) publicó la octava edición de su Top 10 en noviembre de 2025 (versión final en enero de 2026), la primera desde 2021. Introduce dos categorías nuevas e integra SSRF en el control de acceso.",
+    "tabla": {
+     "cols": [
+      "Posición",
+      "Categoría 2025",
+      "Qué cambia respecto a 2021"
+     ],
+     "rows": [
+      [
+       "A01",
+       "Pérdida de control de acceso (Broken Access Control)",
+       "Sigue la primera; absorbe la antigua A10:2021, SSRF (falsificación de peticiones del lado del servidor)"
+      ],
+      [
+       "A02",
+       "Configuración de seguridad incorrecta (Security Misconfiguration)",
+       "Sube desde la A05"
+      ],
+      [
+       "A03",
+       "Fallos en la cadena de suministro de software (Software Supply Chain Failures)",
+       "NUEVA: amplía la antigua «componentes vulnerables y desactualizados» a dependencias, compilación y distribución"
+      ],
+      [
+       "A04",
+       "Fallos criptográficos (Cryptographic Failures)",
+       "Baja desde la A02"
+      ],
+      [
+       "A05",
+       "Inyección (Injection)",
+       "Baja desde la A03; incluye SQL, comandos, LDAP y XSS"
+      ],
+      [
+       "A06",
+       "Diseño inseguro (Insecure Design)",
+       "Baja desde la A04"
+      ],
+      [
+       "A07",
+       "Fallos de autenticación (Authentication Failures)",
+       "Se mantiene en la A07"
+      ],
+      [
+       "A08",
+       "Fallos de integridad del software o de los datos",
+       "Se mantiene en la A08"
+      ],
+      [
+       "A09",
+       "Fallos de registro y alerta de seguridad (Security Logging & Alerting Failures)",
+       "Antes «registro y monitorización»; pone el acento en alertar"
+      ],
+      [
+       "A10",
+       "Gestión incorrecta de condiciones excepcionales (Mishandling of Exceptional Conditions)",
+       "NUEVA: errores mal gestionados, fallos «abiertos» y mensajes que revelan información"
+      ]
+     ]
+    },
+    "lista": [
+     "Otros proyectos de OWASP: ASVS (estándar de verificación de la seguridad de las aplicaciones), Top 10 de API, Top 10 para aplicaciones de LLM, ZAP (escáner DAST, hoy mantenido como ZAP by Checkmarx) y Dependency-Check (análisis de componentes, SCA).",
+     "En el ciclo de vida seguro se combinan SAST (código), DAST (aplicación en ejecución), IAST, SCA (dependencias y SBOM) y pruebas de penetración (tema III.9)."
+    ]
+   },
+   {
+    "h": "10. Criptografía actual y poscuántica",
+    "lista": [
+     "Recomendaciones vigentes (CCN-STIC 807 y guías del NIST): AES-128/256 (modos GCM o CCM, autenticados), SHA-2 (SHA-256 o superior) y SHA-3, RSA de al menos 3072 bits para nuevos sistemas, curvas elípticas (P-256 o superior, Ed25519) y TLS 1.2 como mínimo, mejor TLS 1.3. MD5, SHA-1, DES, 3DES y RC4 se consideran inseguros.",
+     "Criptografía poscuántica: un ordenador cuántico suficientemente grande rompería RSA y las curvas elípticas (algoritmo de Shor). En agosto de 2024 el NIST publicó los primeros estándares: FIPS 203 (ML-KEM, encapsulado de claves, derivado de CRYSTALS-Kyber), FIPS 204 (ML-DSA, firma, de CRYSTALS-Dilithium) y FIPS 205 (SLH-DSA, firma basada en hash, de SPHINCS+). La transición se hace con esquemas híbridos (clásico + poscuántico) y con agilidad criptográfica; el riesgo «capturar ahora, descifrar después» afecta ya a la información con larga vida de confidencialidad.",
+     "Los algoritmos simétricos y los hash resisten mejor: basta con duplicar la longitud de clave (AES-256) frente al algoritmo de Grover."
+    ]
+   },
+   {
+    "h": "11. Marco normativo de la ciberseguridad (diciembre de 2026)",
+    "lista": [
+     "Sector público: Esquema Nacional de Seguridad (RD 311/2022), con categorías BÁSICA, MEDIA y ALTA, 73 medidas en los marcos organizativo, operacional y de protección, declaración o certificación de conformidad e informe del estado de la seguridad con INES. Guías CCN-STIC de la serie 800 (tema I.8).",
+     "NIS2 (Directiva (UE) 2022/2555): España no la había transpuesto a finales de 2026. El anteproyecto de Ley de Coordinación y Gobernanza de la Ciberseguridad (enero de 2025) prevé un Centro Nacional de Ciberseguridad; mientras tanto rige el RD-ley 12/2018 (NIS1).",
+     "Reglamento de Ciberresiliencia (Cyber Resilience Act, Reglamento (UE) 2024/2847): requisitos de seguridad para los productos con elementos digitales (marcado CE). Las obligaciones de notificar vulnerabilidades explotadas e incidentes graves se aplican desde el 11-9-2026 y el resto, desde el 11-12-2027.",
+     "Estrategia Nacional de Ciberseguridad 2025 (Orden PJC/522/2025). Equipos de respuesta: CCN-CERT (sector público y entidades de interés estratégico), INCIBE-CERT (ciudadanos y empresas) y ESPDEF-CERT (Defensa). Teléfono 017 de INCIBE para consultas de ciberseguridad.",
+     "Protección de datos: brechas de datos personales a la AEPD en 72 horas (RGPD, tema I.7). Notificación de incidentes del ENS al CCN-CERT a través de LUCIA."
+    ]
+   },
+   {
+    "h": "12. Cómo lo pregunta el tribunal",
+    "lista": [
+     "Primera parte (74 preguntas oficiales entre 2018 y 2025): dimensiones y amenazas (phishing, vishing, smishing, tailgating, APT, ransomware, DDoS y Fraggle), herramientas del CCN, criptografía simétrica y asimétrica, firma y formatos AdES, hash, TIA-942 y TIER, RAID y copias de seguridad, honeypot, IDS e IPS.",
+     "Supuesto del Bloque IV: decidir qué dimensión afecta un incidente (por ejemplo, disponibilidad e integridad), elegir una medida del ENS, comprobar la integridad de una descarga con un hash, configurar TLS 1.2 como mínimo, aplicar 2FA, y usar comandos de copia y cifrado."
+    ]
    }
   ],
   "trampas": [
@@ -1101,7 +1193,24 @@ window.TAI_TEMARIO.IV = [
    "TIA-942: la zona donde están los servidores y el almacenamiento es la EDA.",
    "El plenum es un compartimento del sistema de distribución del aire, no un conductor ni un tipo de cable.",
    "LUCIA es la herramienta de gestión (ticketing) de ciberincidentes del CCN; PILAR, de análisis de riesgos.",
-   "MAGERIT es una metodología de análisis de riesgos; PRINCE2 no lo es."
+   "MAGERIT es una metodología de análisis de riesgos; PRINCE2 no lo es.",
+   "OWASP Top 10:2025: la primera es la pérdida de control de acceso; las nuevas son la cadena de suministro (A03) y las condiciones excepcionales (A10); SSRF ya no es una categoría propia.",
+   "ML-KEM (FIPS 203) es para el encapsulado de claves; ML-DSA (FIPS 204) y SLH-DSA (FIPS 205), para la firma.",
+   "NIS2 no estaba transpuesta en España a finales de 2026."
+  ],
+  "flashcards": [
+   {
+    "f": "OWASP Top 10:2025 (A01 a A10)",
+    "b": "Control de acceso, configuración incorrecta, cadena de suministro, fallos criptográficos, inyección, diseño inseguro, autenticación, integridad, registro y alerta, y condiciones excepcionales."
+   },
+   {
+    "f": "Estándares poscuánticos del NIST (2024)",
+    "b": "FIPS 203 ML-KEM (claves), FIPS 204 ML-DSA y FIPS 205 SLH-DSA (firmas)."
+   },
+   {
+    "f": "Reglamento de Ciberresiliencia (CRA)",
+    "b": "Reglamento (UE) 2024/2847: notificaciones desde el 11-9-2026 y requisitos completos desde el 11-12-2027."
+   }
   ]
  },
  {
