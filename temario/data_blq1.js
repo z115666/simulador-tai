@@ -1097,7 +1097,7 @@ window.TAI_TEMARIO.I = [
  {
   "b": "I",
   "t": 3,
-  "tit": "El Gobierno, sus relaciones con las Cortes y la Administración General del Estado",
+  "tit": "El Gobierno: composición, nombramiento y cese, funciones; relaciones entre el Gobierno y las Cortes Generales; la Administración General del Estado",
   "normas": [
    {
     "nombre": "CE, Títulos IV y V",
@@ -1110,16 +1110,30 @@ window.TAI_TEMARIO.I = [
    {
     "nombre": "Ley 40/2015, de Régimen Jurídico del Sector Público",
     "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566"
+   },
+   {
+    "nombre": "Ley 3/2015, reguladora del ejercicio del alto cargo de la AGE",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-3444"
+   },
+   {
+    "nombre": "LO 3/1980, del Consejo de Estado",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1980-8939"
+   },
+   {
+    "nombre": "Reglamento del Congreso (investidura, art. 170 y ss.; control, art. 173 y ss.)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1982-5196"
    }
   ],
-  "resumen": "Funciones y composición del Gobierno, investidura, nombramiento y cese, responsabilidad, Gobierno en funciones y potestad normativa; relaciones con las Cortes (control, cuestión de confianza, moción de censura y disolución); y organización de la Administración General del Estado: órganos superiores y directivos, periférica y exterior, competencia y sector público institucional.",
+  "resumen": "Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (Títulos IV y V) con la Ley 50/1997, del Gobierno, y la Ley 40/2015. Cubre la composición, las funciones y los órganos del Gobierno (Presidente, Vicepresidentes, Ministros, Consejo de Ministros, Comisiones Delegadas, Secretarios de Estado y Comisión General); los requisitos, la investidura, el nombramiento, la suplencia y el cese; la responsabilidad penal; el Gobierno en funciones; la iniciativa legislativa y la potestad reglamentaria; las relaciones con las Cortes (control, cuestión de confianza, moción de censura y disolución) con sus precedentes, y la Administración General del Estado: principios, órganos superiores y directivos, altos cargos, Administración periférica y exterior, sector público institucional, competencia y Consejo de Estado. Incluye la situación de diciembre de 2026: Gobierno en funciones tras las elecciones del 29 de noviembre.",
   "clave": [
    "El Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado; ejerce la función ejecutiva y la potestad reglamentaria (art. 97).",
    "Investidura: mayoría absoluta en primera votación; 48 horas después, mayoría simple; si en 2 meses nadie la obtiene, disolución.",
    "Moción de censura: 1/10 de los diputados, candidato incluido, mayoría absoluta; no se vota hasta pasados 5 días.",
    "Cuestión de confianza: la plantea el Presidente, previa deliberación del Consejo de Ministros; basta la mayoría simple.",
    "AGE: órganos superiores (ministros y secretarios de Estado) y directivos (subsecretarios, secretarios generales, secretarios generales técnicos, directores generales y subdirectores generales).",
-   "Delegados del Gobierno en las CCAA: rango de subsecretario; subdelegados en las provincias: nivel de subdirector general."
+   "Delegados del Gobierno en las CCAA: rango de subsecretario; subdelegados en las provincias: nivel de subdirector general.",
+   "El Gobierno cesa tras las elecciones generales (art. 101) y sigue en funciones hasta que toma posesión el nuevo. Así ocurre desde el 29 de noviembre de 2026, a la espera de la investidura en la XVI legislatura.",
+   "Secretario del Consejo de Ministros: el Ministro de la Presidencia (art. 18 Ley 50/1997). Sus deliberaciones son secretas."
   ],
   "secciones": [
    {
@@ -1134,6 +1148,57 @@ window.TAI_TEMARIO.I = [
     ]
    },
    {
+    "h": "2. Órganos del Gobierno y sus funciones (Ley 50/1997)",
+    "tabla": {
+     "cols": [
+      "Órgano",
+      "Funciones principales"
+     ],
+     "rows": [
+      [
+       "Presidente (art. 2)",
+       "Representa al Gobierno; establece el programa político y las directrices de la política interior y exterior; propone al Rey la disolución de las Cámaras y la convocatoria de referéndum consultivo (previa autorización del Congreso); plantea la cuestión de confianza; convoca, preside y fija el orden del día del Consejo de Ministros; refrenda los actos del Rey; crea, modifica y suprime departamentos ministeriales y Secretarías de Estado por real decreto; propone el nombramiento y cese de Vicepresidentes y Ministros; interpone el recurso de inconstitucionalidad"
+      ],
+      [
+       "Vicepresidentes (art. 3)",
+       "Las funciones que les encomiende el Presidente. Si asumen también un ministerio, son además Ministros"
+      ],
+      [
+       "Ministros (art. 4)",
+       "Dirigen su departamento y desarrollan la acción del Gobierno en su ámbito; ejercen la potestad reglamentaria en las materias propias; refrendan los actos del Rey en su ámbito. Puede haber Ministros sin cartera"
+      ],
+      [
+       "Consejo de Ministros (art. 5)",
+       "Aprueba los proyectos de ley y los remite al Congreso (o al Senado); aprueba el proyecto de Ley de Presupuestos; aprueba los reales decretos-leyes y los reales decretos legislativos; acuerda negociar y firmar tratados y remitirlos a las Cortes; declara los estados de alarma y de excepción y propone el de sitio; dispone la emisión de deuda pública; aprueba los reglamentos para desarrollar las leyes; crea, modifica y suprime los órganos directivos de los departamentos"
+      ],
+      [
+       "Comisiones Delegadas del Gobierno (art. 6)",
+       "Las crea, modifica y suprime el Consejo de Ministros por real decreto a propuesta del Presidente. Examinan asuntos que afectan a varios ministerios y resuelven los que no requieren elevarse al Consejo (por ejemplo, Asuntos Económicos)"
+      ],
+      [
+       "Secretarios de Estado (art. 7)",
+       "Órganos superiores de la AGE y de colaboración con el Gobierno, que dirigen un sector de actividad administrativa. Pueden comparecer ante las Cámaras"
+      ],
+      [
+       "Comisión General de Secretarios de Estado y Subsecretarios (art. 8)",
+       "La forman los Secretarios de Estado y los Subsecretarios, y la preside un Vicepresidente o, en su defecto, el Ministro de la Presidencia. Prepara las sesiones del Consejo de Ministros; no puede adoptar decisiones o acuerdos por delegación del Gobierno"
+      ],
+      [
+       "Secretariado del Gobierno (art. 9)",
+       "Órgano de apoyo a la Comisión General y al Consejo de Ministros, integrado en el Ministerio de la Presidencia. Remite las convocatorias, archiva las actas y vela por la publicación de las disposiciones en el BOE"
+      ],
+      [
+       "Gabinetes (art. 10)",
+       "Órganos de apoyo político y técnico del Presidente, los Vicepresidentes, los Ministros y los Secretarios de Estado; su personal es eventual"
+      ]
+     ]
+    },
+    "lista": [
+     "Suplencia (art. 13): al Presidente lo suplen los Vicepresidentes por su orden y, en su defecto, los Ministros según el orden de precedencia de los departamentos. La suplencia de los Ministros la determina un real decreto del Presidente.",
+     "Funcionamiento del Consejo de Ministros (arts. 17 y 18): lo convoca y preside el Presidente; el Rey puede presidirlo cuando lo estime oportuno, a petición del Presidente (art. 62.g CE). Pueden asistir los Secretarios de Estado y el Secretario General de la Presidencia cuando se les convoque. De las sesiones se levanta acta con las circunstancias de tiempo y lugar, la relación de asistentes y los acuerdos adoptados. Las deliberaciones son secretas."
+    ]
+   },
+   {
     "h": "2. Investidura, nombramiento y cese (arts. 99 a 102)",
     "lista": [
      "Tras cada renovación del Congreso, el Rey, previa consulta con los representantes designados por los grupos políticos con representación parlamentaria, y a través del Presidente del Congreso, propone un candidato a la Presidencia del Gobierno.",
@@ -1145,17 +1210,29 @@ window.TAI_TEMARIO.I = [
     ]
    },
    {
-    "h": "3. Gobierno en funciones y potestad normativa (Ley 50/1997)",
+    "h": "4. El Gobierno en funciones (art. 101.2 CE y art. 21 Ley 50/1997)",
     "lista": [
-     "El Gobierno en funciones limita su gestión al despacho ordinario de los asuntos públicos y se abstiene de adoptar otras medidas, salvo casos de urgencia o interés general debidamente acreditados.",
-     "No puede: aprobar el proyecto de Ley de Presupuestos Generales del Estado ni presentar proyectos de ley a las Cortes. Su Presidente no puede proponer al Rey la disolución de las Cámaras, plantear la cuestión de confianza ni proponer la convocatoria de un referéndum consultivo. Las delegaciones legislativas otorgadas por las Cortes quedan en suspenso.",
-     "Formas de las disposiciones y resoluciones: reales decretos legislativos y reales decretos-leyes; reales decretos del Presidente del Gobierno; reales decretos acordados en Consejo de Ministros; acuerdos del Consejo de Ministros y de las Comisiones Delegadas; y órdenes ministeriales.",
-     "Jerarquía reglamentaria: primero, las disposiciones aprobadas por real decreto del Presidente o acordadas en Consejo de Ministros; después, las aprobadas por orden ministerial. Ningún reglamento puede vulnerar la Constitución, las leyes ni regular materias reservadas a la ley.",
-     "Elaboración de normas: plan anual normativo, consulta pública previa, memoria del análisis de impacto normativo (MAIN), audiencia e información pública, informes preceptivos y, en su caso, dictamen del Consejo de Estado."
+     "El Gobierno cesa tras las elecciones generales, cuando pierde la confianza parlamentaria y por dimisión o fallecimiento del Presidente. Continúa en funciones hasta que toma posesión el nuevo Gobierno.",
+     "Facilita el normal desarrollo del proceso de formación del nuevo Gobierno y el traspaso de poderes. Limita su gestión al despacho ordinario de los asuntos públicos y no adopta otras medidas, salvo casos de urgencia debidamente acreditados o razones de interés general cuya acreditación expresa así lo justifique.",
+     "El Presidente en funciones no puede proponer al Rey la disolución de las Cámaras, plantear la cuestión de confianza ni proponer la convocatoria de un referéndum consultivo.",
+     "El Gobierno en funciones no puede aprobar el proyecto de Ley de Presupuestos Generales del Estado ni presentar proyectos de ley al Congreso o al Senado. Las delegaciones legislativas otorgadas por las Cortes quedan en suspenso durante todo el tiempo en que el Gobierno esté en funciones como consecuencia de la celebración de elecciones.",
+     "El TC (STC 124/2018) aclaró que el Gobierno en funciones sigue sometido al control parlamentario, en la medida compatible con su situación.",
+     "Situación a diciembre de 2026: tras las elecciones generales del 29 de noviembre, convocadas por el RD 806/2026 de disolución anticipada (art. 115), el Gobierno está en funciones. Las nuevas Cámaras se constituyen el 23 de diciembre de 2026; después vendrán la ronda de consultas del Rey y el debate de investidura (art. 99)."
     ]
    },
    {
-    "h": "4. Relaciones entre el Gobierno y las Cortes (Título V, arts. 108-116)",
+    "h": "5. Iniciativa legislativa y potestad reglamentaria (Título V de la Ley 50/1997)",
+    "lista": [
+     "Formas de las disposiciones y resoluciones: reales decretos legislativos y reales decretos-leyes; reales decretos del Presidente del Gobierno; reales decretos acordados en Consejo de Ministros; acuerdos del Consejo de Ministros y de las Comisiones Delegadas; y órdenes ministeriales.",
+     "Jerarquía reglamentaria: primero, las disposiciones aprobadas por real decreto del Presidente o acordadas en Consejo de Ministros; después, las aprobadas por orden ministerial. Ningún reglamento puede vulnerar la Constitución, las leyes ni regular materias reservadas a la ley.",
+     "Elaboración de normas: plan anual normativo, consulta pública previa, memoria del análisis de impacto normativo (MAIN), audiencia e información pública, informes preceptivos y, en su caso, dictamen del Consejo de Estado.",
+     "Iniciativa legislativa: el Gobierno la ejerce mediante proyectos de ley que aprueba el Consejo de Ministros, con exposición de motivos y los antecedentes necesarios (art. 88 CE). Es la vía de la gran mayoría de las leyes.",
+     "Plan Anual Normativo (art. 25): recoge las iniciativas legislativas y reglamentarias que se van a elevar al Consejo de Ministros durante el año siguiente. El Gobierno aprueba también un informe anual de evaluación normativa.",
+     "Procedimiento de elaboración (art. 26): estudios y consultas, consulta pública previa en el portal web del ministerio, memoria del análisis de impacto normativo (MAIN) con impacto presupuestario, de género, en la infancia y adolescencia, en la familia y otros, audiencia e información pública, informes de la Secretaría General Técnica y de la Oficina de Coordinación y Calidad Normativa, dictamen del Consejo de Estado cuando proceda y aprobación."
+    ]
+   },
+   {
+    "h": "6. Relaciones entre el Gobierno y las Cortes Generales (Título V CE, arts. 108-116)",
     "tabla": {
      "cols": [
       "Instrumento",
@@ -1191,7 +1268,13 @@ window.TAI_TEMARIO.I = [
        "El Presidente, previa deliberación del Consejo de Ministros y bajo su exclusiva responsabilidad, puede proponer la disolución del Congreso, del Senado o de las Cortes Generales; el decreto fija la fecha de las elecciones. No cabe con una moción de censura en trámite ni antes de que transcurra 1 año desde la anterior disolución (salvo la del art. 99.5)"
       ]
      ]
-    }
+    },
+    "lista": [
+     "Instrumentos ordinarios de control: preguntas (orales en Pleno, en Comisión o por escrito; la sesión semanal de control de los miércoles en el Congreso), interpelaciones (sobre política general, que pueden acabar en una moción consecuencia de interpelación), comparecencias, comisiones de investigación (art. 76), proposiciones no de ley y el debate sobre el estado de la Nación (práctica parlamentaria, no previsto en la CE).",
+     "Precedentes de la moción de censura: se han debatido seis (1980, 1987, 2017, 2018, 2020 y 2023) y solo prosperó la de junio de 2018, que invistió a Pedro Sánchez. Cuestiones de confianza: Adolfo Suárez (1980) y Felipe González (1990), ambas otorgadas.",
+     "La disolución anticipada la propone el Presidente bajo su exclusiva responsabilidad (art. 115) y el decreto la refrenda el propio Presidente del Gobierno. La disolución automática por investidura fallida (art. 99.5) la refrenda el Presidente del Congreso. Ejemplo de disolución del art. 115: el RD 806/2026, de 5 de octubre.",
+     "Responsabilidad política solidaria: el Gobierno responde como órgano colegiado ante el Congreso (art. 108). Los ministros pueden ser reprobados por las Cámaras, pero la reprobación no tiene efectos jurídicos de cese."
+    ]
    },
    {
     "h": "5. La Administración pública: principios (art. 103 CE y Ley 40/2015)",
@@ -1203,7 +1286,7 @@ window.TAI_TEMARIO.I = [
     ]
    },
    {
-    "h": "6. Organización de la Administración General del Estado",
+    "h": "8. Organización de la Administración General del Estado (Ley 40/2015)",
     "tabla": {
      "cols": [
       "Tipo de órgano",
@@ -1235,9 +1318,13 @@ window.TAI_TEMARIO.I = [
     },
     "lista": [
      "Los Ministerios se organizan en uno o varios sectores funcionales de actividad. En todo Ministerio existe una Subsecretaría (y, dentro de ella, una Secretaría General Técnica); pueden existir Secretarías de Estado y Secretarías Generales.",
-     "Los Delegados del Gobierno representan al Gobierno en la Comunidad Autónoma, dirigen la AGE en su territorio y la coordinan con la Administración autonómica. Dependen orgánicamente del Ministerio de Política Territorial.",
+     "Los Delegados del Gobierno representan al Gobierno en la Comunidad Autónoma, dirigen la AGE en su territorio y la coordinan con la Administración autonómica. Dependen orgánicamente del Ministerio competente en materia de política territorial y funcionalmente de los ministerios según la materia.",
      "Servicios comunes de los Ministerios: los dirige el Subsecretario (personal, presupuesto, régimen interior, informática, asesoramiento jurídico).",
-     "Sector público institucional estatal: organismos públicos (organismos autónomos y entidades públicas empresariales), autoridades administrativas independientes, sociedades mercantiles estatales, consorcios, fundaciones del sector público, fondos sin personalidad jurídica y universidades públicas no transferidas."
+     "Sector público institucional estatal: organismos públicos (organismos autónomos y entidades públicas empresariales), autoridades administrativas independientes, sociedades mercantiles estatales, consorcios, fundaciones del sector público, fondos sin personalidad jurídica y universidades públicas no transferidas.",
+     "La AGE actúa con personalidad jurídica única (art. 3.4 Ley 40/2015). La estructura de departamentos la fija el Presidente por real decreto. La de cada ministerio, hasta el nivel de subdirección general, se aprueba por real decreto del Consejo de Ministros a iniciativa del ministro y a propuesta del ministro competente en materia de organización administrativa y función pública.",
+     "Altos cargos (Ley 3/2015): miembros del Gobierno, Secretarios de Estado, Subsecretarios y asimilados, Secretarios generales, Delegados del Gobierno, Secretarios generales técnicos, Directores generales, presidentes y directores de entidades del sector público estatal, entre otros. Los Subdirectores generales y los Subdelegados del Gobierno NO son altos cargos. Deben declarar sus actividades y bienes y someterse al régimen de incompatibilidades y al de conflictos de intereses que supervisa la Oficina de Conflictos de Intereses.",
+     "Administración General del Estado en el exterior: Misiones Diplomáticas Permanentes (Embajadas), Representaciones Permanentes ante organizaciones internacionales, Oficinas Consulares e instituciones y organismos en el exterior. El Embajador es el jefe de la Misión y de todos los órganos de la AGE en ese país.",
+     "Agencias estatales: la Ley 40/2015 no las previó, pero la Ley 11/2020 de Presupuestos para 2021 las reintrodujo como tipo de organismo público (arts. 108 bis y siguientes de la Ley 40/2015), con contrato plurianual de gestión. Ejemplos: AEMET, la Agencia Estatal de Investigación y la Agencia Española de Supervisión de la Inteligencia Artificial (AESIA)."
     ]
    },
    {
@@ -1281,6 +1368,23 @@ window.TAI_TEMARIO.I = [
      "Abstención y recusación (arts. 23 y 24): interés personal, parentesco (consanguinidad hasta el cuarto grado o afinidad hasta el segundo), amistad íntima o enemistad manifiesta, intervención previa como perito o testigo, relación de servicio.",
      "Órganos colegiados (arts. 15-18): Presidente, Secretario y miembros; el quórum de constitución exige la presencia del Presidente y del Secretario (o sustitutos) y de la mitad, al menos, de sus miembros; pueden reunirse a distancia."
     ]
+   },
+   {
+    "h": "10. El Consejo de Estado y otros órganos consultivos",
+    "lista": [
+     "El Consejo de Estado es el supremo órgano consultivo del Gobierno (art. 107 CE) y lo regula la LO 3/1980. En 2026 celebró el V centenario de su creación (1526). Ejerce la función consultiva con autonomía orgánica y funcional para garantizar su objetividad e independencia.",
+     "Composición: el Presidente (nombrado por real decreto del Consejo de Ministros entre juristas de reconocido prestigio y experiencia en asuntos de Estado), el Pleno (consejeros permanentes, natos y electivos), la Comisión Permanente y la Comisión de Estudios. Los expresidentes del Gobierno pueden ser consejeros natos vitalicios si lo solicitan.",
+     "Dictamen preceptivo, entre otros, en los anteproyectos de leyes que ejecuten tratados, en los reglamentos ejecutivos de leyes, en las reclamaciones de responsabilidad patrimonial de 50.000 € o más, en la revisión de oficio de actos nulos y en los conflictos de atribuciones entre ministerios. Por regla general, sus dictámenes no son vinculantes. Las comunidades autónomas pueden tener órganos consultivos propios equivalentes.",
+     "Otros órganos: el Consejo Económico y Social (CES, de consulta en materia socioeconómica y laboral) y la Abogacía General del Estado (asesoramiento jurídico y defensa en juicio)."
+    ]
+   },
+   {
+    "h": "11. Cómo lo pregunta el tribunal",
+    "lista": [
+     "Lo más repetido entre 2018 y 2025: quién es el secretario del Consejo de Ministros (el Ministro de la Presidencia, preguntado dos veces), las causas de cese del art. 101 y cuál NO lo es (la «presentación» de una moción de censura), las funciones del Gobierno en funciones (art. 21), la mayoría de la investidura, la moción de censura (1/10 de los diputados, mayoría absoluta), la composición del art. 98, los principios del art. 103.1 y qué cargos no son altos cargos (el Subdirector general).",
+     "Trampas típicas: confundir mayorías (absoluta o simple), el cómputo del plazo de 2 meses (desde la primera votación), quién refrenda cada disolución y los órganos superiores y directivos.",
+     "Relaciones con otros temas: refrendo y funciones del Rey (I.1), Cortes y Diputación Permanente (I.2), estatuto del empleado público y art. 103.3 (I.4), y procedimiento administrativo, Ley 39/2015 (I.8)."
+    ]
    }
   ],
   "trampas": [
@@ -1292,7 +1396,13 @@ window.TAI_TEMARIO.I = [
    "Secretarios de Estado: órganos SUPERIORES. Subsecretarios y directores generales: DIRECTIVOS.",
    "Delegado del Gobierno: rango de Subsecretario. Subdelegado: nivel de Subdirector general.",
    "La avocación no es recurrible por separado; se recurre la resolución final.",
-   "La encomienda de gestión no cede la titularidad de la competencia."
+   "La encomienda de gestión no cede la titularidad de la competencia.",
+   "La «presentación» de una moción de censura NO hace cesar al Gobierno: lo hace su aprobación (pérdida de la confianza parlamentaria).",
+   "La Comisión General de Secretarios de Estado y Subsecretarios no es un órgano del Gobierno que decida: prepara el Consejo de Ministros y no puede adoptar acuerdos por delegación.",
+   "Al Presidente lo suplen los Vicepresidentes por su orden y, en su defecto, los Ministros según el orden de precedencia, no el Ministro de la Presidencia por defecto.",
+   "La disolución del art. 115 la refrenda el Presidente del Gobierno; la del art. 99.5 (investidura fallida), el Presidente del Congreso.",
+   "Los Subdirectores generales y los Subdelegados del Gobierno no son altos cargos; los Directores generales y los Delegados del Gobierno, sí.",
+   "El Consejo de Estado es el supremo órgano consultivo del GOBIERNO, no de las Cortes, y sus dictámenes en general no son vinculantes."
   ],
   "flashcards": [
    {
@@ -1334,6 +1444,30 @@ window.TAI_TEMARIO.I = [
    {
     "f": "Supremo órgano consultivo del Gobierno",
     "b": "El Consejo de Estado (art. 107 CE; LO 3/1980)."
+   },
+   {
+    "f": "Requisitos para ser miembro del Gobierno (art. 11 Ley 50/1997)",
+    "b": "Ser español, mayor de edad, disfrutar de los derechos de sufragio activo y pasivo y no estar inhabilitado para cargo público por sentencia firme."
+   },
+   {
+    "f": "¿Qué no puede hacer el Gobierno en funciones?",
+    "b": "Aprobar el proyecto de Presupuestos, presentar proyectos de ley, proponer la disolución, plantear la cuestión de confianza ni proponer un referéndum consultivo; las delegaciones legislativas quedan en suspenso."
+   },
+   {
+    "f": "Suplencia del Presidente del Gobierno",
+    "b": "Los Vicepresidentes por su orden y, en su defecto, los Ministros según el orden de precedencia de los departamentos (art. 13 Ley 50/1997)."
+   },
+   {
+    "f": "Formas de las disposiciones del Gobierno (art. 24 Ley 50/1997)",
+    "b": "Reales decretos legislativos y reales decretos-leyes; reales decretos del Presidente; reales decretos acordados en Consejo de Ministros; acuerdos del Consejo y de las Comisiones Delegadas; órdenes ministeriales."
+   },
+   {
+    "f": "Mociones de censura debatidas y prosperadas",
+    "b": "Seis debatidas (1980, 1987, 2017, 2018, 2020 y 2023); solo prosperó la de 2018."
+   },
+   {
+    "f": "Agencias estatales",
+    "b": "Reintroducidas como organismo público por la Ley 11/2020 (arts. 108 bis y ss. Ley 40/2015). Ejemplos: AEMET, la Agencia Estatal de Investigación y la AESIA."
    }
   ]
  },
