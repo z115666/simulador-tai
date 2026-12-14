@@ -443,3 +443,6 @@ body.has-sess .main, body.has-sess .exam { padding-bottom: 96px; }
 .nlm-where { margin: 10px 0 0; padding-left: 1.2em; } .nlm-where li { margin: 4px 0; }
 .nlm-prompt { width: 100%; box-sizing: border-box; }
 .nlm-step p .ico { display: inline; vertical-align: -3px; }
+.nlm-step > .grow { flex: 1 1 auto; min-width: 0; }
+.nlm-step .field, .nlm-step .field select { width: 100%; max-width: 420px; }
+.nlm-prompt { display: block; width: 100% !important; max-width: none !important; min-height: 220px; }

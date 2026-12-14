@@ -1,6 +1,7 @@
 # Registro de cambios
 
 ## 2026-12-14 — Bloque I revisado y actualizado a diciembre de 2026
+- Actualizaciones fiables: el service worker descarga la versión nueva saltándose la caché HTTP del navegador (antes podía mezclar ficheros de la versión anterior durante unos minutos). Cuadro de la orden de NotebookLM a todo el ancho.
 - Órdenes de audio para NotebookLM pensadas para escuchar sin pantalla (metro o coche): conversación entre dos presentadores con tres tipos (clase completa, repaso exprés y trampas con simulacro oral), cifras y artículos dichos en voz alta, siglas explicadas, tablas convertidas en comparaciones, trampas planteadas como preguntas y preguntas rápidas con pausa. El pack semanal usa la misma orden e incluye tus fallos.
 - Botón «Actualizar la app» siempre visible (barra superior en el móvil y menú lateral en el ordenador): descarga la última versión sin borrar el progreso y guarda antes cualquier test en curso.
 - NotebookLM: asistente de 3 pasos (tema en el cuaderno, copiar la orden con su propio botón y abrir el cuaderno con instrucciones de dónde pegarla). Corrige que en Safari/iPad la orden no se copiaba al abrirse la pestaña a la vez. Opción «Escuchar ahora» sin NotebookLM.

@@ -1,7 +1,7 @@
 /* Service worker de TAI Campus.
    HTML: red primero (siempre la última versión si hay conexión). Resto: caché primero con revalidación.
    Al publicar una versión nueva, cambia VERSION. */
-const VERSION = 'tai-campus-2026-12-14t';
+const VERSION = 'tai-campus-2026-12-14u';
 const ASSETS = [
   './', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png',
   './assets/app.css', './assets/app.js', './assets/theme.js',
@@ -11,7 +11,8 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS)));
+  // cache: 'reload' evita que la caché HTTP del navegador (GitHub Pages: 10 min) cuele ficheros antiguos en la versión nueva
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' })))));
 });
 self.addEventListener('message', (e) => { if (e.data === 'skipWaiting') self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
@@ -25,7 +26,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   e.respondWith(caches.match(req).then((hit) => {
-    const net = fetch(req).then((res) => { if (res && res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); } return res; }).catch(() => hit);
+    const net = fetch(req, { cache: 'no-cache' }).then((res) => { if (res && res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); } return res; }).catch(() => hit);
     return hit || net;
   }));
 });
