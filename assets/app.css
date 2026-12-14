@@ -433,3 +433,4 @@ ol.opts-ro li.ok { color: var(--ok); font-weight: 700; }
 .fail-links a { display: inline-block; min-height: 24px; }
 @media print { .sess-bar { display: none !important; } }
 body.has-sess .main, body.has-sess .exam { padding-bottom: 96px; }
+.calc { margin-top: 12px; } .calc input[type=range] { width: 100%; min-height: 44px; accent-color: var(--brand); }

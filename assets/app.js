@@ -266,6 +266,7 @@
     else if (sec === 'metodo') { setCurrent('plan'); vMetodo(); title = 'Método de examen'; }
     else { setCurrent('inicio'); vHome(); }
     document.title = `${title} · TAI Campus`;
+    const nt = $('#needT'); if (nt) { const up = () => { $('#needOut').innerHTML = needText(+nt.value); }; nt.addEventListener('input', () => { S.cfg.target = +nt.value; up(); }); nt.addEventListener('change', () => save('cfg')); up(); }
     if (!h.includes('#sec-')) window.scrollTo(0, 0);
     const h1 = view().querySelector('h1'); if (h1) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
   }
@@ -307,6 +308,7 @@
         <p>Tu academia en el bolsillo: lee el tema, fíjalo con tarjetas y compruébalo con preguntas reales del INAP.</p>
       </header>
       ${nextStepHTML()}
+      ${S.hist.some((h) => h.d1 != null) ? `<section class="card" style="margin-bottom:16px" aria-labelledby="chTit"><h2 id="chTit">¿Tengo opciones de plaza?</h2>${chancesHTML()}</section>` : ''}
       <div class="hero">
         <section class="card pad-lg" aria-labelledby="hoyTit">
           <div class="row between"><h2 id="hoyTit">Plan de hoy</h2><span class="tag">${ico('flame', 'sm')} Racha: ${plural(S.streak.last === dayStr() || S.streak.last === dayStr(new Date(Date.now() - DAY)) ? S.streak.days || 0 : 0, 'día', 'días')}</span></div>
@@ -656,14 +658,31 @@
   /* =========================================================== Notas de corte (ingreso libre, sistema general)
      Fuente principal: notas informativas de la Comisión Permanente de Selección (INAP). */
   const CORTES = [
-    { conv: 'OEP 2025 (+ plazas 2023-2024) · examen 23-5-2026', p1: 24, p2: 9.67, n1: 80, n2: 20, nota: 'Puntuación directa mínima por parte. Publicado por el INAP el 29-10-2026.' },
-    { conv: 'OEP 2023-2024 · examen 14-12-2024', total: 48, nota: 'Puntuación directa mínima del ejercicio (partes 1 y 2).' },
-    { conv: 'OEP 2020-2022', total: 48, nota: 'Puntuación directa mínima del ejercicio (partes 1 y 2).' },
-    { conv: 'OEP 2019', p1: 25, p2: 8, nota: 'Puntuación directa mínima por parte.' }
+    { conv: 'OEP 2025 (+ plazas 2023-2024) · examen 23-5-2026', p1: 24, p2: 9.67, n1: 80, n2: 20, nota: 'Mínimo por parte; el de la 1.ª parte coincide con el 30 % de la puntuación máxima. Publicado por el INAP el 29-10-2026.', pass: (a, b) => a >= 24 && b >= 9.67 },
+    { conv: 'OEP 2023-2024 · examen 14-12-2024', total: 48, nota: 'Mínimo del ejercicio sobre 160 (la 2.ª parte valía 4 puntos por pregunta). Coincide con el mínimo del 30 %, lo que indica que no se llegó a cubrir el cupo de 1.712 aprobados.', pass: (a, b) => a + 4 * b >= 48 },
+    { conv: 'OEP 2020-2022', total: 48, nota: 'Mínimo del ejercicio (partes 1 y 2), mismo sistema que 2023-2024.', pass: (a, b) => a + 4 * b >= 48 },
+    { conv: 'OEP 2019', p1: 25, p2: 8, nota: 'Mínimo por parte.', pass: (a, b) => a >= 25 && b >= 8 }
   ];
   const CORTE = CORTES[0];
   // Fórmula de transformación del INAP: en la nota de corte M se obtiene E/2; por debajo, proporcional; por encima, tramo lineal hasta E en N.
   const transf = (d, M, N, E = 50) => Math.max(0, d < M ? (E / 2) * (d / M) : (E / 2) * (1 + (d - M) / (N - M)));
+  // ¿Tengo opciones de plaza? Estimación orientativa con tus últimos simulacros reales (80 + 20, −1/3).
+  function chancesHTML() {
+    const sims = S.hist.filter((h) => h.d1 != null && h.d2 != null).slice(-3);
+    const calc = `<div class="calc" id="needCalc"><label class="field" style="margin:0"><span>Calificación objetivo (sobre 100)</span><input type="range" id="needT" min="50" max="100" step="5" value="${S.cfg.target || 70}" aria-describedby="needOut"></label><p class="small" id="needOut" aria-live="polite"></p></div>`;
+    if (!sims.length) return `<p class="small">Haz un simulacro completo o un examen oficial completo de ingreso libre y te diré con qué convocatorias habrías aprobado.</p>${calc}`;
+    const a = sims.reduce((x, h) => x + h.d1, 0) / sims.length, b = sims.reduce((x, h) => x + h.d2, 0) / sims.length;
+    const nPass = CORTES.filter((c) => c.pass(a, b)).length; const cal = transf(a, CORTE.p1, CORTE.n1) + transf(b, CORTE.p2, CORTE.n2);
+    const mg = Math.min(a - CORTE.p1, (b - CORTE.p2) * 4);
+    const lvl = nPass === CORTES.length && mg >= 12 ? ['ok', 'Muy altas'] : nPass === CORTES.length ? ['ok', 'Altas'] : nPass >= 2 ? ['warn', 'Posibles'] : ['ko', 'Todavía bajas'];
+    return `<div class="notice ${lvl[0]}"><b>Opciones de plaza: ${lvl[1]}.</b> Con tu media de los últimos ${plural(sims.length, 'simulacro', 'simulacros')} (${a.toFixed(1).replace('.', ',')} netos en el cuestionario y ${b.toFixed(1).replace('.', ',')} en el supuesto) sacarías <b>${cal.toFixed(1).replace('.', ',')}/100</b> con la fórmula de 2026 y habrías aprobado en <b>${nPass} de ${CORTES.length}</b> convocatorias recientes.</div>
+      <p class="tiny muted">Estimación orientativa. En las dos últimas convocatorias el corte coincidió con el mínimo del 30 % de la puntuación, señal de que había más plazas que aspirantes por encima. Puede cambiar con menos plazas o más competencia: apunta siempre a superar el corte con margen.</p>${calc}`;
+  }
+  function needText(t) {
+    const half = t / 2; const d1 = half <= 25 ? CORTE.p1 * half / 25 : CORTE.p1 + (half / 25 - 1) * (CORTE.n1 - CORTE.p1); const d2 = half <= 25 ? CORTE.p2 * half / 25 : CORTE.p2 + (half / 25 - 1) * (CORTE.n2 - CORTE.p2);
+    const ac = (d, n) => { for (let A = 0; A <= n; A++) { const E = Math.round((n - A) * 0.5); if (A - E / 3 >= d - 1e-9) return `${A} aciertos y ${E} fallos`; } return `${n} aciertos`; };
+    return `Para <b>${t}/100</b> (${String(half).replace('.', ',')}/50 en cada parte, con los cortes de 2026) necesitas unos <b>${d1.toFixed(1).replace('.', ',')} netos de 80</b> en el cuestionario (p. ej., ${ac(d1, 80)}) y <b>${d2.toFixed(1).replace('.', ',')} netos de 20</b> en el supuesto (p. ej., ${ac(d2, 20)}).`;
+  }
   const cortesHTML = () => `<div class="table-wrap"><table><thead><tr><th scope="col">Convocatoria (ingreso libre)</th><th scope="col" class="num">1.ª parte</th><th scope="col" class="num">2.ª parte</th><th scope="col">Observaciones</th></tr></thead><tbody>${CORTES.map((c) => `<tr><th scope="row">${esc(c.conv)}</th><td class="num">${c.p1 != null ? String(c.p1).replace('.', ',') + (c.n1 ? ` / ${c.n1}` : '') : '—'}</td><td class="num">${c.p2 != null ? String(c.p2).replace('.', ',') + (c.n2 ? ` / ${c.n2}` : '') : '—'}</td><td class="small">${c.total != null ? `Mínimo conjunto: ${c.total}. ` : ''}${esc(c.nota)}</td></tr>`).join('')}</tbody></table></div>
     <p class="tiny muted">Puntuación directa = aciertos − errores/3. En la última convocatoria, sacar justo la nota de corte en una parte equivale a 25 sobre 50 en esa parte. Promoción interna (OEP 2023-2024): 29,40 de puntuación directa mínima. Comprueba siempre la nota informativa oficial del INAP de tu convocatoria.</p>`;
 
@@ -1166,8 +1185,8 @@ Cómo enseñas:
       notaHist = { nota: tot, p1: p1.n50, p2: p2.n50 };
       const realOk = Math.abs((ex.pen ?? 1 / 3) - 1 / 3) < 1e-6 && p1.n === CORTE.n1 && p2.n === CORTE.n2;
       const r1 = transf(p1.net, CORTE.p1, CORTE.n1), r2 = transf(p2.net, CORTE.p2, CORTE.n2);
-      if (realOk) notaHist.real = r1 + r2;
-      var realHTML = realOk ? `<div class="notice ${p1.net >= CORTE.p1 && p2.net >= CORTE.p2 ? 'ok' : 'ko'}" style="margin-top:12px"><b>Con las notas de corte reales de la última convocatoria (${String(CORTE.p1).replace('.', ',')} y ${String(CORTE.p2).replace('.', ',')} de puntuación directa):</b> 1.ª parte ${p1.net.toFixed(2).replace('.', ',')} → ${r1.toFixed(2).replace('.', ',')}/50 · 2.ª parte ${p2.net.toFixed(2).replace('.', ',')} → ${r2.toFixed(2).replace('.', ',')}/50 · <b>calificación ${(r1 + r2).toFixed(2).replace('.', ',')}/100: ${p1.net >= CORTE.p1 && p2.net >= CORTE.p2 ? 'aprobarías el ejercicio' : `no alcanzarías el corte en ${p1.net < CORTE.p1 && p2.net < CORTE.p2 ? 'ninguna parte' : p1.net < CORTE.p1 ? 'la 1.ª parte' : 'la 2.ª parte'}`}</b>. La plaza depende además del número de plazas y de la nota de los demás.</div>` : '';
+      if (realOk) { notaHist.real = r1 + r2; notaHist.d1 = p1.net; notaHist.d2 = p2.net; }
+      var realHTML = realOk ? `<div class="notice ${p1.net >= CORTE.p1 && p2.net >= CORTE.p2 ? 'ok' : 'ko'}" style="margin-top:12px"><b>Con las notas de corte reales de la última convocatoria (${String(CORTE.p1).replace('.', ',')} y ${String(CORTE.p2).replace('.', ',')} de puntuación directa):</b> 1.ª parte ${p1.net.toFixed(2).replace('.', ',')} → ${r1.toFixed(2).replace('.', ',')}/50 · 2.ª parte ${p2.net.toFixed(2).replace('.', ',')} → ${r2.toFixed(2).replace('.', ',')}/50 · <b>calificación ${(r1 + r2).toFixed(2).replace('.', ',')}/100: ${p1.net >= CORTE.p1 && p2.net >= CORTE.p2 ? 'aprobarías el ejercicio' : `no alcanzarías el corte en ${p1.net < CORTE.p1 && p2.net < CORTE.p2 ? 'ninguna parte' : p1.net < CORTE.p1 ? 'la 1.ª parte' : 'la 2.ª parte'}`}</b>. Habrías aprobado en <b>${CORTES.filter((c) => c.pass(p1.net, p2.net)).length} de ${CORTES.length}</b> convocatorias recientes.</div>` : '';
       head = `${realHTML}<div class="notice ${ok1 && ok2 ? 'ok' : 'ko'}" style="margin:12px 0 16px"><b>Escala lineal: ${ok1 && ok2 ? 'superarías las dos partes con la mitad de la puntuación (≥ 25/50 en cada una).' : `no llegarías a la mitad en ${!ok1 && !ok2 ? 'ninguna de las dos partes' : !ok1 ? 'la primera parte' : 'la segunda parte'}.`}</b> Es la referencia más exigente; la nota de corte real suele ser más baja.</div>
         <div class="grid c3" style="margin-top:12px">
           <div class="card kpi"><span>Nota total (escala lineal)</span><b>${tot.toFixed(2)} <small class="muted" style="font-size:1rem">/ 100</small></b><span>Tiempo: ${fmtDur(elapsed)}</span></div>
@@ -1365,6 +1384,8 @@ Cómo enseñas:
       <div class="card">${masteryGrid()}</div>
       <div class="section-title"><h2>Por qué fallas</h2></div>
       <div class="card">${tagSummaryHTML()}</div>
+      <div class="section-title"><h2>¿Tengo opciones de plaza?</h2></div>
+      <div class="card">${chancesHTML()}</div>
       <div class="section-title"><h2>Notas de corte oficiales</h2></div>
       <div class="card">${cortesHTML()}${sims.some((h) => h.real != null) ? `<p class="small" style="margin-bottom:0">Tu mejor simulacro con la fórmula y los cortes reales: <b>${Math.max(...sims.filter((h) => h.real != null).map((h) => h.real)).toFixed(2).replace('.', ',')}/100</b>.</p>` : ''}</div>
       <div class="section-title"><h2>Actividad (últimas 17 semanas)</h2></div>

@@ -1,6 +1,8 @@
 # Registro de cambios
 
 ## 2026-12-14 — Bloque I revisado y actualizado a diciembre de 2026
+- «¿Tengo opciones de plaza?» en Inicio y Progreso: con la media de tus últimos simulacros reales calcula tu calificación con la fórmula de 2026 y con cuántas de las 4 últimas convocatorias habrías aprobado; calculadora de lo que necesitas para la nota objetivo (p. ej., 70/100).
+- Revisión de los 27 supuestos (22 oficiales y 5 propios): todos con enunciado, explicación de cada pregunta y las 8 figuras necesarias.
 - Notas de corte oficiales (ingreso libre): la última convocatoria (examen 23-5-2026) fijó 24 y 9,67 de puntuación directa. Los simulacros y exámenes completos calculan tu calificación con la fórmula de transformación del INAP y te dicen si aprobarías; tabla histórica en Progreso y en la guía de método.
 - «Forzar actualización» en Ajustes (borra solo la caché sin conexión, no el progreso), versión visible y comprobación de versión nueva en cada apertura.
 - **App · estudio guiado (segunda tanda del 14-12):**
