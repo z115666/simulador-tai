@@ -1620,11 +1620,13 @@ Cómo enseñas:
 
   /* =========================================================== PWA */
   async function forceUpdate() {
+    if (EX) persistNow();
+    toast('Buscando la última versión…');
     try {
       if ('serviceWorker' in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map((r) => r.unregister())); }
       if ('caches' in window) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); }
     } catch (e) { /* sigue */ }
-    toast('Actualizando a la última versión…'); setTimeout(() => location.replace(location.pathname + '?v=' + Date.now() + location.hash), 400);
+    setTimeout(() => location.replace(location.pathname + '?v=' + Date.now() + location.hash), 400);
   }
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
@@ -1637,6 +1639,7 @@ Cómo enseñas:
   }
 
   /* =========================================================== Arranque */
+  if (/[?&]v=\d+/.test(location.search)) { history.replaceState(null, '', location.pathname + location.hash); toast('App actualizada a la última versión.'); }
   applyTheme();
   setFs(0);
   route();

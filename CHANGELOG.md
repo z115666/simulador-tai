@@ -1,6 +1,7 @@
 # Registro de cambios
 
 ## 2026-12-14 — Bloque I revisado y actualizado a diciembre de 2026
+- Botón «Actualizar la app» siempre visible (barra superior en el móvil y menú lateral en el ordenador): descarga la última versión sin borrar el progreso y guarda antes cualquier test en curso.
 - NotebookLM: asistente de 3 pasos (tema en el cuaderno, copiar la orden con su propio botón y abrir el cuaderno con instrucciones de dónde pegarla). Corrige que en Safari/iPad la orden no se copiaba al abrirse la pestaña a la vez. Opción «Escuchar ahora» sin NotebookLM.
 - «¿Tengo opciones de plaza?» en Inicio y Progreso: con la media de tus últimos simulacros reales calcula tu calificación con la fórmula de 2026 y con cuántas de las 4 últimas convocatorias habrías aprobado; calculadora de lo que necesitas para la nota objetivo (p. ej., 70/100).
 - Revisión de los 27 supuestos (22 oficiales y 5 propios): todos con enunciado, explicación de cada pregunta y las 8 figuras necesarias.
