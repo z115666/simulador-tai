@@ -70,11 +70,23 @@
   const QMAP = {};
   const addQ = (q) => { if (!q || typeof q.q !== 'string' || !Array.isArray(q.o) || !Number.isInteger(q.c)) return; Q.push(q); QMAP[q.id] = q; };
   (BANK.preguntas || []).forEach((p) => addQ({ ...p, origen: 'propia', src: 'Banco propio' }));
-  EXAMS.forEach((e) => e.preguntas.forEach((p, i) => addQ({ ...p, id: `OF-${e.id}-${i}`, origen: 'oficial', src: e.titulo, anio: e.anio, exam: e.id, idx: i, reserva: !!p.reserva })));
-  SUPS.forEach((s) => s.preguntas.forEach((p, i) => addQ({ ...p, id: p.id || `${s.id}-${i}`, b: p.b || s.b, t: p.t, origen: s.id.startsWith('OF-') ? 'oficial' : 'propia', src: s.titulo, anio: s.anio, sup: s.id, reserva: !!p.reserva })));
+  const turnoOf = (id) => (/_PI_/.test(id) ? 'PI' : 'LI');
+  EXAMS.forEach((e) => { e.turno = turnoOf(e.id); e.preguntas.forEach((p, i) => addQ({ ...p, id: `OF-${e.id}-${i}`, origen: 'oficial', turno: e.turno, src: e.titulo, anio: e.anio, exam: e.id, idx: i, reserva: !!p.reserva })); });
+  SUPS.forEach((s) => s.preguntas.forEach((p, i) => addQ({ ...p, id: p.id || `${s.id}-${i}`, b: p.b || s.b, t: p.t, origen: s.id.startsWith('OF-') ? 'oficial' : 'propia', turno: s.id.startsWith('OF-') ? turnoOf(s.id) : undefined, src: s.titulo, anio: s.anio, sup: s.id, reserva: !!p.reserva })));
+  // Preguntas repetidas entre ingreso libre (LI) y promoción interna (PI): mismo enunciado y misma respuesta.
+  // Se cuentan una sola vez y se usa la versión de LI; la de PI queda enlazada con dupOf.
+  const dupKey = (q) => norm(q.q).replace(/[^a-z0-9]+/g, ' ').trim() + '|' + norm(q.o[q.c]).replace(/[^a-z0-9]+/g, ' ').trim();
+  (function dedupe() {
+    const seen = {};
+    for (const q of Q) if (q.origen === 'oficial' && q.turno === 'LI') { const k = dupKey(q); if (!seen[k]) seen[k] = q.id; }
+    for (const q of Q) if (q.origen === 'oficial' && q.turno === 'PI') { const k = dupKey(q); if (seen[k]) q.dupOf = seen[k]; else seen[k] = q.id; }
+  })();
+  const uniq = (q) => !q.dupOf;
+  const DUPS = Q.filter((q) => q.dupOf).length;
   const byTema = {};
-  for (const q of Q) if (q.b && q.t) (byTema[q.b + '-' + q.t] = byTema[q.b + '-' + q.t] || []).push(q);
+  for (const q of Q) if (q.b && q.t && uniq(q)) (byTema[q.b + '-' + q.t] = byTema[q.b + '-' + q.t] || []).push(q);
   const inapCount = Object.fromEntries(TEMAS.map((x) => [x.key, (byTema[x.key] || []).filter((q) => q.origen === 'oficial').length]));
+  const turnoTag = (t) => (t === 'PI' ? '<span class="tag pi" title="Promoción interna · 50 preguntas · −1/4">PI</span>' : t === 'LI' ? '<span class="tag li" title="Ingreso libre · 80 preguntas · −1/3">LI</span>' : '');
   const sortedCounts = Object.values(inapCount).sort((a, b) => a - b);
   const q1 = sortedCounts[Math.floor(sortedCounts.length / 3)], q2 = sortedCounts[Math.floor((2 * sortedCounts.length) / 3)];
   const pesoLabel = (k) => { const n = inapCount[k] || 0; return n > q2 ? { t: 'Frecuencia alta', c: 'brand' } : n > q1 ? { t: 'Frecuencia media', c: 'warn' } : { t: 'Frecuencia baja', c: '' }; };
@@ -84,8 +96,15 @@
     stats: LS.get('stats', {}), fallos: LS.get('fallos', {}), srs: LS.get('srs', {}), hist: LS.get('hist', []),
     streak: LS.get('streak', { days: 0, last: '' }), check: LS.get('temario_check', {}), notas: LS.get('notas', {}),
     fc: LS.get('fc', {}), fcCustom: LS.get('fc_custom', []), act: LS.get('act', {}), extra: LS.get('extra', []),
-    cfg: Object.assign({ examDate: '', goal: 30, newPerDay: 20, fs: 0, inapCards: true, last: '' }, LS.get('cfg', {}))
+    cfg: Object.assign({ examDate: '', goal: 30, newPerDay: 20, fs: 0, inapCards: true, last: '', turno: 'all', nlm: null }, LS.get('cfg', {}))
   };
+  // Cuadernos de NotebookLM (editables en Ajustes). Solo se aceptan direcciones https de notebooklm.google.com.
+  const NLM_DEFAULT = [
+    { n: 'Temario completo (bloques I-IV)', u: 'https://notebooklm.google.com/notebook/e4db027d-7b3c-4f5e-be12-3445f3c884ee' },
+    { n: 'Supuestos prácticos INAP', u: 'https://notebooklm.google.com/notebook/50214aa6-5e95-4936-b822-d76b7640c15d' }
+  ];
+  const nlmOk = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && x.hostname === 'notebooklm.google.com'; } catch (e) { return false; } };
+  const nlmList = () => (Array.isArray(S.cfg.nlm) ? S.cfg.nlm.filter((x) => x && nlmOk(x.u)) : NLM_DEFAULT);
   const KEYS = { stats: 'stats', fallos: 'fallos', srs: 'srs', hist: 'hist', streak: 'streak', check: 'temario_check', notas: 'notas', fc: 'fc', fcCustom: 'fc_custom', act: 'act', extra: 'extra', cfg: 'cfg' };
   const save = (...ks) => ks.forEach((k) => LS.set(KEYS[k], S[k]));
 
@@ -306,6 +325,7 @@
           </section>
         </aside>
       </div>
+      ${planHTML()}
       <div class="section-title"><h2>Tu avance</h2><a class="small" href="#/progreso">Ver progreso detallado</a></div>
       <div class="grid c4">
         <div class="card kpi"><b>${read}/${TEMAS.length}</b><span>temas estudiados</span><div class="progress" style="margin-top:8px"><i style="width:${Math.round((read / TEMAS.length) * 100)}%"></i></div></div>
@@ -323,6 +343,18 @@
       </div>
       <p class="tiny muted" style="margin-top:24px">Programa: ${esc(PRG.convocatoria)}. Preguntas oficiales: cuestionarios y plantillas definitivas publicados por el INAP. Las preguntas propias están marcadas como tales.</p>`;
   }
+  const temaWords = (k) => (TEMARIO[k] ? JSON.stringify(TEMARIO[k]).split(/\s+/).length : 0);
+  function planHTML() {
+    const rank = TEMAS.slice().sort((a, b) => inapCount[b.key] - inapCount[a.key]);
+    const pend = rank.filter((x) => !S.check[x.key]);
+    const show = (pend.length ? pend : rank).slice(0, 8);
+    const done = TEMAS.length - pend.length;
+    return `<div class="section-title"><h2>Empieza hoy: tu plan por rentabilidad</h2><span class="small muted">${done}/${TEMAS.length} temas estudiados</span></div>
+      <section class="card plan" aria-label="Plan de estudio ordenado por frecuencia en examen">
+        <p class="small muted" style="margin-top:0">Ordenado por las preguntas oficiales de 2018 a 2025 (sin repetidas). Cada día: 1 tema, su test y tus tarjetas. Al marcarlo como estudiado sale de la lista.</p>
+        <ol class="plan-list">${show.map((x) => { const w = temaWords(x.key); const amp = w >= 2700; const pc = mastery(x.key); return `<li><span class="grow"><b>${x.b}.${x.t} · ${esc(x.tit)}</b><span class="small muted">${inapCount[x.key]} preguntas oficiales · ${amp ? 'manual ampliado' : 'resumen (en ampliación)'}${pc != null ? ` · ${pc} % de acierto` : ''}</span></span><span class="tag ${amp ? 'ok' : 'warn'}">${amp ? 'Listo' : 'Resumen'}</span><button class="btn sm" type="button" data-act="plan" data-k="${x.key}">Estudiar</button></li>`; }).join('')}</ol>
+      </section>`;
+  }
   function masteryGrid() {
     return BLQS.map((b) => `<div style="margin-bottom:14px"><p class="label" style="margin-bottom:6px">${blqPill(b)} ${esc(PRG.bloques[b].nombre)}</p><div class="mastery">${TEMAS.filter((x) => x.b === b).map((x) => { const pc = mastery(x.key); return `<a class="m${mLevel(pc)}" href="#/temario/${x.key}" title="${esc(temaName(x.key))}: ${pc == null ? 'sin datos' : pc + ' %'}" aria-label="${esc(temaName(x.key))}: ${pc == null ? 'sin datos de test' : pc + ' por ciento de acierto'}">${x.b}.${x.t}</a>`; }).join('')}</div></div>`).join('') +
       `<div class="legend"><span><i style="background:var(--surface-2);border:1px solid var(--line)"></i>Sin datos</span><span><i style="background:var(--ko-soft)"></i>&lt; 60 %</span><span><i style="background:var(--warn-soft)"></i>60-79 %</span><span><i style="background:var(--ok-soft)"></i>≥ 80 %</span></div>`;
@@ -336,7 +368,7 @@
       <header class="page-head">
         <p class="eyebrow">Anexo V · ${esc(PRG.boe)}</p>
         <h1>Temario</h1>
-        <p>Los ${TEMAS.length} temas del programa oficial (I: 9 · II: 6 · III: 9 · IV: 10). Has estudiado ${read}. La frecuencia indica cuántas preguntas de ese tema han caído en los exámenes INAP 2019-2025.</p>
+        <p>Los ${TEMAS.length} temas del programa oficial (I: 9 · II: 6 · III: 9 · IV: 10). Has estudiado ${read}. La frecuencia indica cuántas preguntas de ese tema han caído en los exámenes INAP 2018-2025.</p>
       </header>
       <div class="card" style="margin-bottom:16px">
         <label class="field"><span>Buscar en todo el temario</span>
@@ -427,34 +459,95 @@
     </article>`;
   }
 
+  /* ---------- Modos de lectura: temario completo, chuleta y preguntas de examen */
+  let rMode = 'full', rTurno = 'all';
+  function chuletaHTML(k, { print = false } = {}) {
+    const x = TEMARIO[k] || {}; const tp = TMAP[k];
+    const tabs = (x.secciones || []).filter((s) => s.tabla).slice(0, print ? 3 : 2);
+    return `<article class="article chuleta blq-${tp.b}">
+      <p class="eyebrow">${blqPill(tp.b)} Chuleta · Tema ${tp.b}.${tp.t} · ${inapCount[k]} preguntas oficiales 2018-2025</p>
+      <h1>${esc(x.tit || tp.tit)}</h1>
+      <div class="prose">
+        ${x.clave && x.clave.length ? `<aside class="callout key"><h2>${ico('target')} Lo que tienes que saber el día del examen</h2><ul>${x.clave.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></aside>` : ''}
+        ${tabs.map((s) => `<h2>${esc(s.h.replace(/^\d+\.\s*/, ''))}</h2><div class="table-wrap"><table><thead><tr>${s.tabla.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.tabla.rows.map((r) => `<tr>${r.map((c, j) => j === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('')}
+        ${x.trampas && x.trampas.length ? `<aside class="callout trap"><h2>${ico('alert')} Trampas del tribunal</h2><ul>${x.trampas.slice(0, 12).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></aside>` : ''}
+        ${x.flashcards && x.flashcards.length ? `<h2>Preguntas rápidas</h2><dl class="qa">${x.flashcards.map((c) => `<dt>${esc(c.f)}</dt><dd>${esc(c.b)}</dd>`).join('')}</dl>` : ''}
+      </div>
+    </article>`;
+  }
+  function temaOficiales(k, turno = 'all') {
+    // Incluye las repetidas de PI para poder filtrarlas por convocatoria
+    return Q.filter((q) => q.origen === 'oficial' && q.b + '-' + q.t === k && (turno === 'all' ? uniq(q) : q.turno === turno));
+  }
+  function examQsHTML(k, { print = false } = {}) {
+    const tp = TMAP[k]; const all = temaOficiales(k, 'all');
+    const qs = temaOficiales(k, print ? 'all' : rTurno);
+    const nLI = temaOficiales(k, 'LI').length, nPI = temaOficiales(k, 'PI').length;
+    const pi = new Set(Q.filter((q) => q.dupOf).map((q) => q.dupOf));
+    return `<article class="article blq-${tp.b}">
+      <p class="eyebrow">${blqPill(tp.b)} Preguntas de examen · Tema ${tp.b}.${tp.t}</p>
+      <h1>${all.length} preguntas oficiales de este tema</h1>
+      ${print ? '' : `<div class="chips" role="group" aria-label="Filtrar por convocatoria" style="margin:8px 0 16px">${[['all', `Todas sin repetir (${all.length})`], ['LI', `Ingreso libre (${nLI})`], ['PI', `Promoción interna (${nPI})`]].map(([v, l]) => `<button class="chip" type="button" data-rturno="${v}" aria-pressed="${rTurno === v}">${l}</button>`).join('')}</div>`}
+      <ol class="exq">${qs.map((q) => `<li><div class="qmeta">${turnoTag(q.turno)}<span>${esc(q.src)}${q.sup ? ' · supuesto' : ''}</span>${pi.has(q.id) ? '<span class="tag">También en PI</span>' : ''}</div>
+        <p class="qtext">${esc(q.q)}</p>
+        <ol class="opts-ro" type="A">${q.o.map((o, j) => `<li class="${j === q.c ? 'ok' : ''}">${esc(o)}${j === q.c ? ' <b>✓</b>' : ''}</li>`).join('')}</ol>
+        ${q.e ? `<p class="small muted">${esc(q.e)}</p>` : ''}</li>`).join('') || '<p class="empty">No hay preguntas oficiales de esta convocatoria en este tema.</p>'}</ol>
+    </article>`;
+  }
+  const temaFallos = (k) => Q.filter((q) => q.b + '-' + q.t === k && S.fallos[q.id] !== undefined);
+  function nlmPanel(k) {
+    const list = nlmList(); const nf = temaFallos(k).length;
+    return `<section class="card nlm" style="margin-top:16px" aria-labelledby="nlmTit">
+      <h2 id="nlmTit">Estudia este tema con NotebookLM</h2>
+      <p class="small muted">1) Sube el tema como fuente a tu cuaderno (solo la primera vez). 2) Pulsa una acción: copio la orden y abro el cuaderno; pégala en el chat o en «Personalizar» del resumen en audio.</p>
+      ${list.length ? `<label class="field"><span>Cuaderno</span><select data-nlm-sel>${list.map((n, i) => `<option value="${i}" ${(S.cfg.nlmSel || 0) === i ? 'selected' : ''}>${esc(n.n)}</option>`).join('')}</select></label>` : `<p class="small">No tienes cuadernos guardados. <a href="#/ajustes">Añádelos en Ajustes</a>.</p>`}
+      <div class="row" style="margin-bottom:10px">
+        <button class="btn secondary sm" type="button" data-nlm="src" data-k="${k}">${ico('down', 'sm')} Descargar tema como fuente (.md)</button>
+        <button class="btn secondary sm" type="button" data-nlm="copy" data-k="${k}">Copiar el texto del tema</button>
+      </div>
+      <div class="nlm-acts">
+        <button class="btn sm" type="button" data-nlm="audio" data-k="${k}">${ico('play', 'sm')} Resumen en audio</button>
+        <button class="btn sm" type="button" data-nlm="test" data-k="${k}">${ico('test', 'sm')} Test tipo INAP</button>
+        <button class="btn sm" type="button" data-nlm="cards" data-k="${k}">${ico('cards', 'sm')} Tarjetas</button>
+        <button class="btn sm" type="button" data-nlm="guia" data-k="${k}">${ico('list', 'sm')} Guía y mapa mental</button>
+        <button class="btn sm" type="button" data-nlm="fallos" data-k="${k}" ${nf ? '' : 'disabled'}>${ico('repeat', 'sm')} Explícame mis ${nf} fallos</button>
+      </div>
+    </section>`;
+  }
+
   function vReader(k, secId) {
     const tp = TMAP[k]; const x = TEMARIO[k];
     S.cfg.last = k; save('cfg');
     const idx = TEMAS.findIndex((t) => t.key === k); const prev = TEMAS[idx - 1], next = TEMAS[idx + 1];
     const qs = byTema[k] || []; const qof = qs.filter((q) => q.origen === 'oficial');
-    const cards = cardsFor(k); const pc = mastery(k);
+    const cards = cardsFor(k); const pc = mastery(k); const nf = temaFallos(k).length;
     const sec = (location.hash.match(/\/sec-(\w+)/) || [])[1];
+    if (sec) rMode = 'full';
+    const body = rMode === 'chuleta' ? chuletaHTML(k) : rMode === 'exam' ? examQsHTML(k) : articleHTML(k);
+    const tab = (v, l) => `<button type="button" role="tab" class="seg" data-rmode="${v}" aria-controls="rBody" aria-selected="${rMode === v}">${l}</button>`;
     view().innerHTML = `
       <nav class="reader-tools" aria-label="Herramientas de lectura">
         <a class="btn ghost sm" href="#/temario">${ico('left', 'sm')} Temario</a>
         <div class="row">
           <div class="fs-ctl" role="group" aria-label="Tamaño de letra"><button type="button" data-fs="-1" aria-label="Reducir letra">A−</button><button type="button" data-fs="1" aria-label="Aumentar letra">A+</button></div>
-          <button class="btn secondary sm" type="button" data-print="${k}">${ico('print', 'sm')} Imprimir / PDF</button>
+          <button class="btn secondary sm" type="button" data-printmenu="${k}">${ico('print', 'sm')} Imprimir / PDF</button>
         </div>
       </nav>
+      <div class="segs" role="tablist" aria-label="Modo de estudio">${tab('full', 'Temario completo')}${tab('chuleta', 'Chuleta')}${tab('exam', `Preguntas de examen (${qof.length})`)}</div>
       <div class="reader">
         <div>
-          ${articleHTML(k)}
+          <div id="rBody" role="tabpanel">${body}</div>
           <section class="card" style="margin-top:16px" aria-labelledby="practTit">
             <h2 id="practTit">Practica este tema</h2>
-            <p class="small muted">${pc != null ? `Tu acierto actual: <b>${pc} %</b> en las últimas ${S.stats[k].n} respuestas. ` : ''}${qs.length} preguntas (${qof.length} oficiales INAP) y ${cards.length} tarjetas.</p>
+            <p class="small muted">${pc != null ? `Tu acierto actual: <b>${pc} %</b> en las últimas ${S.stats[k].n} respuestas. ` : ''}${qs.length} preguntas sin repetir (${qof.length} oficiales INAP 2018-2025) y ${cards.length} tarjetas.</p>
             <div class="row">
               <button class="btn" type="button" data-act="tema" data-k="${k}" ${qs.length ? '' : 'disabled'}>${ico('test', 'sm')} Test del tema</button>
+              <button class="btn secondary" type="button" data-act="temafallos" data-k="${k}" ${nf ? '' : 'disabled'}>${ico('repeat', 'sm')} Solo mis fallos (${nf})</button>
               <a class="btn secondary" href="#/tarjetas/${k}">${ico('cards', 'sm')} Tarjetas (${cards.length})</a>
               <label class="check" style="margin-left:auto"><input type="checkbox" data-chk="${k}" ${S.check[k] ? 'checked' : ''}> Marcar como estudiado</label>
             </div>
-            ${qof.length ? `<details style="margin-top:8px"><summary>Ver las ${qof.length} preguntas oficiales de este tema con su respuesta</summary><ol class="small" style="padding-left:1.3em">${qof.map((q) => `<li style="margin:10px 0"><span class="tag">${esc(q.anio || '')}</span> ${esc(q.q)}<br><b style="color:var(--ok)">${ico('check', 'sm').replace('class="ico', 'style="display:inline;vertical-align:-3px" class="ico')} ${esc(L[q.c])}) ${esc(q.o[q.c])}</b>${q.e ? `<br><span class="muted">${esc(q.e)}</span>` : ''}</li>`).join('')}</ol></details>` : ''}
           </section>
+          ${nlmPanel(k)}
           <section class="card" style="margin-top:16px">
             <label class="field"><span>${ico('note', 'sm').replace('class="ico', 'style="display:inline;vertical-align:-3px" class="ico')} Mis apuntes de este tema (se guardan solos en este dispositivo)</span>
               <textarea data-note="${k}" placeholder="Artículos que fallas, reglas mnemotécnicas, dudas para repasar…">${esc(S.notas[k] || '')}</textarea></label>
@@ -465,25 +558,97 @@
           </nav>
         </div>
         <aside class="reader-toc" aria-label="Índice del tema">
-          <p class="label">En este tema</p>
+          <div class="card flat" style="margin-bottom:16px;padding:14px"><p class="label" style="margin:0 0 4px">Tu dominio del tema</p><p style="margin:0;font-size:1.6rem;font-weight:800">${pc != null ? pc + ' %' : '—'}</p><p class="small muted" style="margin:4px 0 8px">${pc != null ? `En tus últimas ${S.stats[k].n} respuestas.` : 'Haz el test del tema para medirlo.'}${nf ? ` Tienes ${plural(nf, 'fallo pendiente', 'fallos pendientes')}.` : ''}</p>${nf ? `<button class="btn sm" type="button" data-act="temafallos" data-k="${k}">Test con tus fallos</button>` : ''}</div>
+          ${rMode === 'full' ? `<p class="label">En este tema</p>
           ${x && x.clave ? `<a href="#/temario/${k}/sec-clave" data-goto="sec-clave">Ideas clave</a>` : ''}
           ${(x && x.secciones || []).map((s, i) => `<a href="#/temario/${k}/sec-${i}" data-goto="sec-${i}">${esc(s.h)}</a>`).join('')}
-          ${x && x.trampas ? `<a href="#/temario/${k}/sec-trampas" data-goto="sec-trampas">Trampas del tribunal</a>` : ''}
-          <div class="card flat" style="margin-top:16px;padding:14px"><p class="small" style="margin:0 0 8px"><b>${esc(pesoLabel(k).t)}</b></p><p class="small muted" style="margin:0">${inapCount[k]} preguntas oficiales INAP de este tema en 2019-2025.</p></div>
+          ${x && x.trampas ? `<a href="#/temario/${k}/sec-trampas" data-goto="sec-trampas">Trampas del tribunal</a>` : ''}` : ''}
+          <div class="card flat" style="margin-top:16px;padding:14px"><p class="small" style="margin:0 0 8px"><b>${esc(pesoLabel(k).t)}</b></p><p class="small muted" style="margin:0">${inapCount[k]} preguntas oficiales INAP de este tema en 2018-2025 (sin repetidas).</p></div>
         </aside>
       </div>`;
     if (sec) setTimeout(() => { const el = document.getElementById('sec-' + sec); el && el.scrollIntoView({ block: 'start' }); }, 30);
   }
 
+  function printMenu(k) {
+    openSheet('Imprimir o guardar en PDF', `<p class="small muted">Se abre el diálogo de impresión del navegador. Para obtener un PDF elige «Guardar como PDF» como impresora (en el móvil: Compartir → Imprimir → pellizcar la vista previa → Guardar).</p>
+      <div class="stack">
+        <button class="btn" type="button" data-print="${k}">${ico('book', 'sm')} Tema completo</button>
+        <button class="btn secondary" type="button" data-print="chuleta:${k}">${ico('target', 'sm')} Chuleta (resumen para repasar)</button>
+        <button class="btn secondary" type="button" data-print="exam:${k}">${ico('test', 'sm')} Preguntas oficiales con solución</button>
+        <button class="btn secondary" type="button" data-print="pack:${k}">${ico('print', 'sm')} Todo: tema + chuleta + preguntas</button>
+      </div>`);
+  }
   function printTemas(scope) {
-    const keys = scope === 'ALL' ? TEMAS.map((t) => t.key) : BLQS.includes(scope) ? TEMAS.filter((t) => t.b === scope).map((t) => t.key) : [scope];
+    closeSheet();
+    const [kind, k1] = scope.includes(':') ? scope.split(':') : ['tema', scope];
+    const keys = k1 === 'ALL' ? TEMAS.map((t) => t.key) : BLQS.includes(k1) ? TEMAS.filter((t) => t.b === k1).map((t) => t.key) : [k1];
+    if (!keys.every((k) => TMAP[k])) return;
+    const one = (k) => kind === 'chuleta' ? chuletaHTML(k, { print: true }) : kind === 'exam' ? examQsHTML(k, { print: true }) : kind === 'pack' ? articleHTML(k, { print: true }) + chuletaHTML(k, { print: true }) + examQsHTML(k, { print: true }) : articleHTML(k, { print: true });
     const pa = $('#printArea');
-    pa.innerHTML = `${keys.length > 1 ? `<article class="article"><h1>Temario TAI (C1) · ${scope === 'ALL' ? 'completo' : 'Bloque ' + esc(scope)}</h1><p>${esc(PRG.convocatoria)}</p><ol>${keys.map((k) => `<li>${esc(temaName(k))}</li>`).join('')}</ol><p class="small">Impreso el ${new Date().toLocaleDateString('es-ES')}.</p></article>` : ''}${keys.map((k) => articleHTML(k, { print: true })).join('')}`;
+    pa.innerHTML = `${keys.length > 1 ? `<article class="article"><h1>Temario TAI (C1) · ${k1 === 'ALL' ? 'completo' : 'Bloque ' + esc(k1)}</h1><p>${esc(PRG.convocatoria)}</p><ol>${keys.map((k) => `<li>${esc(temaName(k))}</li>`).join('')}</ol><p class="small">Impreso el ${new Date().toLocaleDateString('es-ES')}.</p></article>` : ''}${keys.map(one).join('')}<p class="tiny print-foot">TAI Campus · ${esc(temaName(keys[0]))}${keys.length > 1 ? '…' : ''} · ${new Date().toLocaleDateString('es-ES')} · Contrasta la normativa con el BOE consolidado.</p>`;
     setTimeout(() => window.print(), 60);
   }
   window.addEventListener('afterprint', () => { const pa = $('#printArea'); if (pa) pa.innerHTML = ''; });
 
+
+  /* =========================================================== NotebookLM
+     No tiene API pública para cuentas personales ni permite incrustarse: la app prepara la fuente y la orden,
+     las copia al portapapeles y abre tu cuaderno en una pestaña nueva. */
+  function copyText(txt) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt).then(() => true, () => fallbackCopy(txt));
+    return Promise.resolve(fallbackCopy(txt));
+  }
+  function fallbackCopy(txt) {
+    const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } ta.remove(); return ok;
+  }
+  function download(name, txt, type = 'text/markdown') {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: type + ';charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+  function temaMarkdown(k) {
+    const x = TEMARIO[k] || {}; const tp = TMAP[k]; const out = [];
+    out.push(`# Tema ${tp.b}.${tp.t}. ${x.tit || tp.tit}`, '', `Oposición TAI (C1) de la AGE · Epígrafe oficial: ${tp.enun}`, '', x.resumen || '');
+    if (x.clave) out.push('', '## Ideas clave', ...x.clave.map((t) => '- ' + t));
+    (x.secciones || []).forEach((sc) => {
+      out.push('', '## ' + sc.h); [].concat(sc.p || []).forEach((t) => out.push('', t));
+      if (sc.tabla) { out.push('', '| ' + sc.tabla.cols.join(' | ') + ' |', '|' + sc.tabla.cols.map(() => ' --- |').join('')); sc.tabla.rows.forEach((r) => out.push('| ' + r.map((c) => String(c).replace(/\|/g, '/')).join(' | ') + ' |')); }
+      if (sc.lista) out.push('', ...sc.lista.map((t) => '- ' + t));
+    });
+    if (x.trampas) out.push('', '## Trampas del tribunal', ...x.trampas.map((t) => '- ' + t));
+    if (x.flashcards) out.push('', '## Preguntas rápidas', ...x.flashcards.map((c) => `- ${c.f} → ${c.b}`));
+    if (x.normas) out.push('', '## Normativa', ...x.normas.map((n) => `- ${n.nombre}${n.url ? ' (' + n.url + ')' : ''}`));
+    const qs = temaOficiales(k, 'all');
+    if (qs.length) { out.push('', `## Preguntas oficiales INAP 2018-2025 de este tema (${qs.length})`); qs.forEach((q, i) => out.push('', `${i + 1}. [${q.src}] ${q.q}`, ...q.o.map((o, j) => `   ${L[j]}) ${o}`), `   Respuesta correcta: ${L[q.c]}`, ...(q.e ? ['   Explicación: ' + q.e] : []))); }
+    return out.join('\n');
+  }
+  function nlmPrompt(kind, k, extra) {
+    const x = (k && TEMARIO[k]) || {}; const nm = k ? `del tema ${temaName(k)}` : 'de mis fallos';
+    const base = 'Responde en español de España. Usa solo las fuentes del cuaderno y cita la norma o el artículo cuando corresponda.';
+    if (kind === 'audio') return `Resumen en audio ${nm} para la oposición TAI (C1) de la AGE, como una clase de academia centrada en lo que pregunta el tribunal del INAP. Céntrate en: ${(x.clave || []).join(' / ')}. Menciona las trampas habituales: ${(x.trampas || []).slice(0, 6).join(' / ')}. ${base}`;
+    if (kind === 'test') return `Hazme un test de 15 preguntas ${nm} al estilo del INAP para la oposición TAI: 4 opciones, una sola correcta, penalización de −1/3. Pregúntame de una en una, espera mi respuesta, corrígeme explicando por qué es correcta y por qué fallan las demás, y al final dame la nota y lo que debo repasar. ${base}`;
+    if (kind === 'cards') return `Genera 30 tarjetas de estudio ${nm} (pregunta corta → respuesta corta) con los datos que más pregunta el tribunal: plazos, artículos, órganos, cifras, siglas, comandos y diferencias entre conceptos parecidos. ${base}`;
+    if (kind === 'guia') return `Elabora una guía de estudio ${nm}: un mapa mental en esquema jerárquico, un cuadro comparativo de los conceptos que se confunden, las 10 cosas que más pregunta el tribunal y 5 reglas mnemotécnicas. ${base}`;
+    if (kind === 'fallos') return `He fallado estas preguntas de la oposición TAI${k ? ` (${temaName(k)})` : ''}. Para cada una explícame por qué la respuesta correcta lo es, por qué las otras opciones son incorrectas y qué regla debo recordar. Al final hazme 5 preguntas nuevas parecidas para comprobar que lo he entendido. ${base}\n\n${extra}`;
+    return '';
+  }
+  const fallosText = (qs) => qs.slice(0, 25).map((q, i) => `${i + 1}. ${q.q}\n${q.o.map((o, j) => `   ${L[j]}) ${o}`).join('\n')}\n   Correcta: ${L[q.c]}`).join('\n\n');
+  function nlmOpen(prompt, okMsg) {
+    const list = nlmList(); const sel = $('[data-nlm-sel]'); const n = list[sel ? +sel.value : (S.cfg.nlmSel || 0)] || list[0];
+    const copied = prompt ? copyText(prompt) : Promise.resolve(true);
+    if (n) window.open(n.u, '_blank', 'noopener,noreferrer');
+    copied.then((ok) => { if (ok) toast(okMsg || 'Orden copiada. Pégala en NotebookLM.'); else openSheet('Copia esta orden en NotebookLM', `<textarea readonly style="min-height:240px">${esc(prompt)}</textarea>`); });
+    if (!n) toast('Añade tu cuaderno de NotebookLM en Ajustes.');
+  }
+  function nlmAction(kind, k) {
+    if (kind === 'src') { const tp = TMAP[k]; download(`TAI_tema_${tp.b}_${tp.t}.md`, temaMarkdown(k)); toast('Tema descargado: súbelo a NotebookLM como fuente (Añadir fuente → Subir).'); return; }
+    if (kind === 'copy') { copyText(temaMarkdown(k)).then((ok) => toast(ok ? 'Tema copiado: en NotebookLM, Añadir fuente → Texto copiado.' : 'No se pudo copiar; usa «Descargar tema».')); return; }
+    if (kind === 'fallos') { nlmOpen(nlmPrompt('fallos', k, fallosText(temaFallos(k))), 'Tus fallos y la orden están copiados. Pégalos en el chat de NotebookLM.'); return; }
+    nlmOpen(nlmPrompt(kind, k), kind === 'audio' ? 'Orden copiada. En NotebookLM: Resumen en audio → Personalizar → pégala.' : 'Orden copiada. Pégala en el chat de NotebookLM.');
+  }
+
   /* =========================================================== Vista: Tests */
+  let exFilter = 'all';
+  const bestFor = (e) => { const h = S.hist.filter((x) => (x.tipo === 'oficial' || x.tipo === 'oficial1') && String(x.tit || '').startsWith(e.titulo + ' ·')); return h.length ? Math.max(...h.map((x) => x.nota / 10)) : null; };
   let bld = { blqs: ['I', 'II', 'III', 'IV'], tema: '', origin: 'all', n: 20, mode: 'study', sups: false };
   function vTests() {
     const dq = dueIds().length;
@@ -517,19 +682,24 @@
           <div class="field"><span class="label">Bloques</span><div class="chips" role="group" aria-label="Bloques">${BLQS.map((b) => `<button type="button" class="chip" data-bb="${b}" aria-pressed="${bld.blqs.includes(b)}">Bloque ${b}</button>`).join('')}</div></div>
           <label class="field"><span>Tema concreto (opcional)</span><select id="bTema"><option value="">Todos los temas de los bloques elegidos</option>${BLQS.map((b) => `<optgroup label="Bloque ${b}">${TEMAS.filter((x) => x.b === b).map((x) => `<option value="${x.key}" ${bld.tema === x.key ? 'selected' : ''}>${x.b}.${x.t} ${esc(x.tit)} (${(byTema[x.key] || []).length})</option>`).join('')}</optgroup>`).join('')}</select></label>
           <label class="field"><span>Origen de las preguntas</span><select id="bOrigin">
-            <option value="all">Todas (oficiales INAP + propias)</option><option value="of">Solo oficiales INAP 2019-2025</option><option value="own">Solo banco propio</option><option value="new">Solo las que nunca he respondido</option><option value="due">Solo fallos y repasos pendientes</option></select></label>
+            <option value="all">Todas (oficiales INAP + propias)</option><option value="of">Solo oficiales INAP 2018-2025</option><option value="own">Solo banco propio</option><option value="new">Solo las que nunca he respondido</option><option value="due">Solo fallos y repasos pendientes</option></select></label>
+          <label class="field"><span>Convocatorias</span><select id="bTurno"><option value="all">Ingreso libre + promoción interna (sin repetidas)</option><option value="LI">Solo ingreso libre</option></select></label>
           <label class="field"><span>Número de preguntas</span><select id="bN">${[10, 20, 40, 60, 80].map((n) => `<option ${bld.n === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
           <label class="field"><span>Modo</span><select id="bMode"><option value="study">Estudio: corrección y explicación al momento</option><option value="exam">Examen: cronómetro y penalización −1/3 al final</option></select></label>
           <label class="check"><input type="checkbox" id="bSups" ${bld.sups ? 'checked' : ''}> Incluir preguntas de supuestos prácticos</label>
         </div>
+        <p class="small muted" style="margin:4px 0 0">Sin repetidas: ${DUPS} preguntas de promoción interna son idénticas a otras de ingreso libre; se cuentan una sola vez con la versión de ingreso libre. La elección de convocatorias se aplica también al simulacro y al test rápido.</p>
         <div class="row" style="margin-top:8px"><button class="btn" type="button" data-act="build">${ico('play', 'sm')} Generar test</button><span class="small muted" id="bAvail" aria-live="polite"></span></div>
       </section>
 
-      <div class="section-title"><h2>Exámenes oficiales INAP</h2><span class="small muted">Plantillas definitivas · ingreso libre</span></div>
-      <div class="list">
-        ${EXAMS.map((e) => { const main = e.preguntas.filter((p) => !p.reserva).length; return `
+      <div class="section-title"><h2>Exámenes oficiales INAP 2018-2025</h2><span class="small muted">Plantillas definitivas · ingreso libre y promoción interna</span></div>
+      <div class="chips" role="group" aria-label="Filtrar exámenes por convocatoria" style="margin-bottom:12px">
+        ${[['all', `Todos (${EXAMS.length})`], ['LI', `Ingreso libre · 80 preguntas · −1/3 (${EXAMS.filter((e) => e.turno === 'LI').length})`], ['PI', `Promoción interna · 50 preguntas · −1/4 (${EXAMS.filter((e) => e.turno === 'PI').length})`]].map(([v, l]) => `<button class="chip" type="button" data-exf="${v}" aria-pressed="${exFilter === v}">${l}</button>`).join('')}
+      </div>
+      <div class="list" id="exList">
+        ${EXAMS.filter((e) => exFilter === 'all' || e.turno === exFilter).map((e) => { const main = e.preguntas.filter((p) => !p.reserva).length; const best = bestFor(e); return `
           <div class="list-item" style="flex-wrap:wrap">
-            <span class="grow"><span class="title">${esc(e.titulo)}</span><br><span class="small muted">${main} preguntas + ${e.preguntas.length - main} de reserva · supuestos de Desarrollo y Sistemas${e.nota ? ` · ${esc(e.nota)}` : ''}</span></span>
+            <span class="grow"><span class="title">${turnoTag(e.turno)} ${esc(e.titulo)}</span><br><span class="small muted">${main} preguntas + ${e.preguntas.length - main} de reserva · penalización −1/${Math.round(1 / (e.pen || 1 / 3))} · supuestos de Desarrollo y Sistemas${e.nota ? ` · ${esc(e.nota)}` : ''} · ${best != null ? `<b>tu mejor nota: ${best.toFixed(1).replace('.', ',')}</b>` : 'sin intentos'}</span></span>
             <div class="row">
               <label class="sr-only" for="sup-${esc(e.id)}">Supuesto</label>
               <select id="sup-${esc(e.id)}" style="width:auto;min-height:36px;padding:4px 8px"><option value="IV">Supuesto Sistemas</option><option value="III">Supuesto Desarrollo</option></select>
@@ -549,13 +719,16 @@
         <textarea id="impTxt" spellcheck="false" style="font-family:var(--mono);font-size:.85rem"></textarea>
         <div class="row" style="margin-top:8px"><button class="btn secondary" type="button" data-act="import">Importar</button>${S.extra.length ? `<span class="small muted">Importados: ${S.extra.map((x) => esc(x.titulo)).join(', ')}</span>` : ''}</div>
       </details>`;
-    $('#bOrigin').value = bld.origin; $('#bMode').value = bld.mode;
+    $('#bOrigin').value = bld.origin; $('#bMode').value = bld.mode; $('#bTurno').value = S.cfg.turno === 'LI' ? 'LI' : 'all';
+    $('#bTurno').addEventListener('change', () => { S.cfg.turno = $('#bTurno').value; save('cfg'); });
     const upd = () => { bld.tema = $('#bTema').value; bld.origin = $('#bOrigin').value; bld.n = +$('#bN').value; bld.mode = $('#bMode').value; bld.sups = $('#bSups').checked; $('#bAvail').textContent = `${buildPool().length} preguntas disponibles con estos filtros`; };
-    ['#bTema', '#bOrigin', '#bN', '#bMode', '#bSups'].forEach((s) => $(s).addEventListener('change', upd)); upd();
+    ['#bTema', '#bOrigin', '#bN', '#bMode', '#bSups', '#bTurno'].forEach((s) => $(s).addEventListener('change', upd)); upd();
   }
   function buildPool() {
     const due = bld.origin === 'due' ? new Set(dueIds()) : null;
     return Q.filter((q) => {
+      if (q.dupOf) return false;
+      if (S.cfg.turno === 'LI' && q.turno === 'PI') return false;
       if (!bld.sups && q.sup) return false;
       if (bld.tema) { if (q.b + '-' + q.t !== bld.tema) return false; }
       else if (!bld.blqs.includes(q.b)) return false;
@@ -602,6 +775,7 @@
     openExam(); return true;
   }
   function openExam() {
+    closeSheet();
     const el = $('#exam'); el.hidden = false; document.body.style.overflow = 'hidden';
     el.innerHTML = `
       <header class="exam-top"><div class="exam-top-in">
@@ -718,7 +892,7 @@
         ${temaRows.length ? `<h2 style="margin-top:24px">Rendimiento por tema</h2><div class="table-wrap"><table><thead><tr><th>Tema</th><th class="num">Preg.</th><th class="num">Aciertos</th><th class="num">Fallos</th><th class="num">%</th><th></th></tr></thead><tbody>${temaRows.map(({ t, s }) => { const pc = Math.round((s.A / s.n) * 100); return `<tr><td>${blqPill(t.b)} ${t.b}.${t.t} ${esc(t.tit)}</td><td class="num">${s.n}</td><td class="num">${s.A}</td><td class="num">${s.E}</td><td class="num"><b style="color:${pc < 60 ? 'var(--ko)' : pc < 80 ? 'var(--warn)' : 'var(--ok)'}">${pc}</b></td><td><a href="#/temario/${t.key}" data-ex="close">Repasar</a></td></tr>`; }).join('')}</tbody></table></div>` : ''}
         <div class="row" style="margin:20px 0">
           <button class="btn" type="button" data-ex="close">Volver</button>
-          ${failed.length ? `<button class="btn secondary" type="button" data-ex="retry">${ico('repeat', 'sm')} Repetir mis ${failed.length} fallos</button>` : ''}
+          ${failed.length ? `<button class="btn secondary" type="button" data-ex="retry">${ico('repeat', 'sm')} Repetir mis ${failed.length} fallos</button><button class="btn secondary" type="button" data-ex="nlm">${ico('ext', 'sm')} Explicar mis fallos con NotebookLM</button>` : ''}
         </div>
         <h2>Revisión pregunta a pregunta</h2>
         <div class="chips" role="group" aria-label="Filtrar revisión" style="margin-bottom:12px">
@@ -736,6 +910,7 @@
       const rf = e.target.closest('[data-rf]'); if (rf) { $$('[data-rf]', el).forEach((c) => c.setAttribute('aria-pressed', c === rf)); drawRev(rf.dataset.rf); return; }
       const b = e.target.closest('[data-ex]'); if (!b) return;
       if (b.dataset.ex === 'close') { closeExam(); if (b.tagName !== 'A') route(); }
+      if (b.dataset.ex === 'nlm') nlmOpen(nlmPrompt('fallos', null, fallosText(failed)), 'Tus fallos y la orden están copiados. Pégalos en el chat de NotebookLM.');
       if (b.dataset.ex === 'retry') launch({ tipo: 'retry', tit: 'Repetición de fallos', qs: shuffle(failed.map((q) => ({ ...q, parte: undefined, scored: true }))), inst: true });
     };
   }
@@ -743,7 +918,7 @@
 
   // Lanzadores
   function startSim(supB) {
-    const pool = Q.filter((q) => !q.sup && q.b);
+    const pool = Q.filter((q) => !q.sup && q.b && uniq(q) && !(S.cfg.turno === 'LI' && q.turno === 'PI'));
     const used = new Set(); let qs = [];
     for (const b of BLQS) { const take = shuffle(pool.filter((q) => q.b === b)).slice(0, PRG.reparto[b]); take.forEach((q) => used.add(q.id)); qs = qs.concat(take); }
     if (qs.length < 80) qs = qs.concat(shuffle(pool.filter((q) => !used.has(q.id))).slice(0, 80 - qs.length));
@@ -762,7 +937,7 @@
   function startSupuesto(id) { const s = SMAP[id] || SUPS[0]; if (!s) return; launch({ tipo: 'sup', tit: s.titulo, pen: s.pen || 1 / 3, qs: supQs(s), secs: (s.min || Math.round((s.n || 20) * 1.5)) * 60, sups: [s.id] }); }
   function startTema(k) { const qs = shuffle((byTema[k] || []).map((q) => ({ ...q, parte: undefined, scored: true }))); launch({ tipo: 'tema', tit: `Test · ${temaName(k)}`, qs, inst: true }); }
   function startRepaso() { const ids = new Set(dueIds()); const qs = shuffle(Q.filter((q) => ids.has(q.id))).slice(0, 30).map((q) => ({ ...q, parte: undefined, scored: true })); launch({ tipo: 'repaso', tit: 'Repaso inteligente', qs, inst: true }); }
-  function startQuick() { const ids = new Set(dueIds()); const due = shuffle(Q.filter((q) => ids.has(q.id) && !q.sup)).slice(0, 8); const rest = shuffle(Q.filter((q) => !q.sup && !ids.has(q.id) && q.origen === 'oficial')).slice(0, 20 - due.length); launch({ tipo: 'quick', tit: 'Test rápido', qs: shuffle(due.concat(rest)).map((q) => ({ ...q, parte: undefined, scored: true })), inst: true }); }
+  function startQuick() { const ids = new Set(dueIds()); const due = shuffle(Q.filter((q) => ids.has(q.id) && !q.sup)).slice(0, 8); const rest = shuffle(Q.filter((q) => !q.sup && uniq(q) && !(S.cfg.turno === 'LI' && q.turno === 'PI') && !ids.has(q.id) && q.origen === 'oficial')).slice(0, 20 - due.length); launch({ tipo: 'quick', tit: 'Test rápido', qs: shuffle(due.concat(rest)).map((q) => ({ ...q, parte: undefined, scored: true })), inst: true }); }
   function startBuild() {
     if (!bld.blqs.length && !bld.tema) { alertDlg('Elige al menos un bloque.'); return; }
     const qs = shuffle(buildPool()).slice(0, bld.n).map((q) => ({ ...q, parte: undefined, scored: true }));
@@ -901,17 +1076,50 @@
     return `<div class="heat" role="img" aria-label="Mapa de actividad diaria">${cells.join('')}</div><p class="tiny muted" style="margin:8px 0 0">Cada casilla es un día (preguntas + tarjetas). Más verde = más práctica.</p>`;
   }
   function vSettings() {
+    const list = nlmList();
     view().innerHTML = `
       <header class="page-head"><a class="btn ghost sm" href="#/progreso">${ico('left', 'sm')} Progreso</a><h1 style="margin-top:10px">Ajustes</h1></header>
-      <form class="card pad-lg stack" id="cfgForm" style="max-width:640px">
+      <div class="stack" style="max-width:680px">
+      <form class="card pad-lg stack" id="cfgForm">
         <label class="field"><span>Fecha del examen (cuando la publique el BOE)</span><input type="date" id="cfgDate" value="${esc(S.cfg.examDate)}"></label>
         <label class="field"><span>Objetivo diario de preguntas</span><input type="number" id="cfgGoal" min="5" max="300" step="5" value="${S.cfg.goal}"></label>
         <label class="field"><span>Tarjetas nuevas por día</span><input type="number" id="cfgNew" min="0" max="200" step="5" value="${S.cfg.newPerDay}"></label>
+        <label class="field"><span>Preguntas oficiales en simulacros y tests</span><select id="cfgTurno"><option value="all">Ingreso libre + promoción interna (sin repetidas)</option><option value="LI">Solo ingreso libre</option></select></label>
         <div class="row"><button class="btn" type="submit">Guardar</button><button class="btn secondary" type="button" data-theme-toggle></button></div>
       </form>
-      <section class="card" style="max-width:640px;margin-top:16px"><h2>Sobre los datos</h2><p class="small">${esc(PRG.convocatoria)}.</p><p class="small muted">Las preguntas oficiales proceden de los cuestionarios y plantillas definitivas del INAP (2019-2025). Algunas preguntas antiguas pueden estar afectadas por cambios normativos posteriores: se señalan con un aviso. Contrasta siempre con el texto consolidado del BOE.</p><p class="small"><a href="${esc(PRG.boeUrl)}" target="_blank" rel="noopener noreferrer">Ver la convocatoria en el BOE</a></p></section>`;
+      <section class="card" aria-labelledby="fsTit"><h2 id="fsTit">Tamaño de letra del temario</h2>
+        <div class="row"><div class="fs-ctl" role="group" aria-label="Tamaño de letra"><button type="button" data-fs="-1" aria-label="Reducir letra">A−</button><button type="button" data-fs="1" aria-label="Aumentar letra">A+</button></div><b id="fsVal">${Math.round((1.0625 + S.cfg.fs * 0.0625) / 1.0625 * 100)} %</b></div>
+        <p class="small muted" style="margin-bottom:0">Se recuerda al volver a abrir la app.</p></section>
+      <section class="card" aria-labelledby="offTit"><h2 id="offTit">Sin conexión</h2><p class="small" id="offState" aria-live="polite">Comprobando…</p></section>
+      <section class="card" aria-labelledby="nlmSetTit"><h2 id="nlmSetTit">Mis cuadernos de NotebookLM</h2>
+        <p class="small muted">Se abren en una pestaña nueva con tu cuenta de Google. Pega la dirección del cuaderno tal como aparece en el navegador (https://notebooklm.google.com/notebook/…).</p>
+        <div class="stack" id="nlmRows">${list.map((n, i) => `<div class="row nlm-row"><a class="grow" href="${esc(n.u)}" target="_blank" rel="noopener noreferrer">${esc(n.n)} ${ico('ext', 'sm')}</a><button class="btn ghost sm" type="button" data-nlmdel="${i}" aria-label="Quitar ${esc(n.n)}">${ico('x', 'sm')}</button></div>`).join('') || '<p class="small">Sin cuadernos.</p>'}</div>
+        <form class="stack" id="nlmForm" style="margin-top:12px"><label class="field"><span>Nombre</span><input id="nlmName" maxlength="80" placeholder="Ej.: Bloque III · Desarrollo"></label><label class="field"><span>Dirección del cuaderno</span><input id="nlmUrl" type="url" inputmode="url" placeholder="https://notebooklm.google.com/notebook/…"></label><div class="row"><button class="btn secondary" type="submit">${ico('plus', 'sm')} Añadir cuaderno</button></div></form>
+        <p class="label" style="margin-top:16px">Fuentes actualizadas para tus cuadernos</p>
+        <div class="row">${BLQS.map((b) => `<button class="btn secondary sm" type="button" data-nlmblq="${b}">${ico('down', 'sm')} Bloque ${b} (.md)</button>`).join('')}</div>
+        <p class="small muted" style="margin-bottom:0">Cada archivo incluye el temario vigente del bloque y sus preguntas oficiales con solución. Súbelos como fuente y elimina las versiones antiguas.</p></section>
+      <section class="card"><h2>Sobre los datos</h2><p class="small">${esc(PRG.convocatoria)}.</p><p class="small muted">Las preguntas oficiales proceden de los cuestionarios y plantillas definitivas del INAP (2018-2025), de ingreso libre y de promoción interna. Algunas preguntas antiguas pueden estar afectadas por cambios normativos posteriores: se señalan con un aviso. Contrasta siempre con el texto consolidado del BOE.</p><p class="small"><a href="${esc(PRG.boeUrl)}" target="_blank" rel="noopener noreferrer">Ver la convocatoria en el BOE</a></p></section>
+      </div>`;
     applyTheme();
-    $('#cfgForm').addEventListener('submit', (e) => { e.preventDefault(); S.cfg.examDate = $('#cfgDate').value; S.cfg.goal = Math.max(5, +$('#cfgGoal').value || 30); S.cfg.newPerDay = Math.max(0, +$('#cfgNew').value || 0); save('cfg'); toast('Ajustes guardados.'); nav('#/inicio'); });
+    $('#cfgTurno').value = S.cfg.turno === 'LI' ? 'LI' : 'all';
+    $('#cfgForm').addEventListener('submit', (e) => { e.preventDefault(); S.cfg.examDate = $('#cfgDate').value; S.cfg.goal = Math.max(5, +$('#cfgGoal').value || 30); S.cfg.newPerDay = Math.max(0, +$('#cfgNew').value || 0); S.cfg.turno = $('#cfgTurno').value; save('cfg'); toast('Ajustes guardados.'); nav('#/inicio'); });
+    $('#nlmForm').addEventListener('submit', (e) => {
+      e.preventDefault(); const u = $('#nlmUrl').value.trim(); const n = $('#nlmName').value.trim() || 'Cuaderno';
+      if (!nlmOk(u)) { alertDlg('La dirección debe empezar por https://notebooklm.google.com/'); return; }
+      S.cfg.nlm = nlmList().concat({ n: n.slice(0, 80), u }); save('cfg'); vSettings(); toast('Cuaderno añadido.');
+    });
+    offlineState();
+  }
+  async function offlineState() {
+    const el = $('#offState'); if (!el) return;
+    try {
+      if (!('caches' in window)) { el.textContent = 'Este navegador no permite el modo sin conexión.'; return; }
+      const keys = await caches.keys(); const k = keys.filter((x) => x.startsWith('tai-campus')).sort().pop();
+      if (!k) { el.textContent = 'Aún no se ha descargado. Abre la app con conexión una vez y vuelve a esta pantalla.'; return; }
+      const reqs = await (await caches.open(k)).keys(); const imgs = reqs.filter((r) => /\/assets\/img\/supuestos\/.+\.png$/.test(r.url)).length;
+      const core = reqs.some((r) => /temario\/data_blq4\.js$/.test(r.url)) && reqs.some((r) => /catalogo_oficiales\.js$/.test(r.url));
+      el.innerHTML = `${core ? `${ico('check', 'sm')} <b>Listo para estudiar sin conexión.</b>` : 'Descarga incompleta.'} Temario, exámenes y ${imgs} diagramas de supuestos guardados en este dispositivo (versión ${esc(k.replace('tai-campus-', ''))}).`;
+    } catch (e) { el.textContent = 'No se pudo comprobar el modo sin conexión.'; }
   }
 
   /* =========================================================== Copias de seguridad */
@@ -972,8 +1180,16 @@
         return;
       }
     }
-    const fs = t.closest('[data-fs]'); if (fs) { setFs(+fs.dataset.fs); return; }
+    const fs = t.closest('[data-fs]'); if (fs) { setFs(+fs.dataset.fs); const fv = $('#fsVal'); if (fv) fv.textContent = Math.round((1.0625 + S.cfg.fs * 0.0625) / 1.0625 * 100) + ' %'; return; }
+    const nd = t.closest('[data-nlmdel]'); if (nd) { const l = nlmList().slice(); const [rm0] = l.splice(+nd.dataset.nlmdel, 1); if (rm0 && await confirmDlg(`¿Quitar «${rm0.n}» de tus cuadernos?`, 'Quitar')) { S.cfg.nlm = l; S.cfg.nlmSel = 0; save('cfg'); vSettings(); } return; }
+    const nbq = t.closest('[data-nlmblq]'); if (nbq) { const b = nbq.dataset.nlmblq; download(`TAI_Bloque_${b}_${dayStr()}.md`, `# Temario TAI (C1) · Bloque ${b}. ${PRG.bloques[b].nombre}\n\nVersión del ${new Date().toLocaleDateString('es-ES')}.\n\n` + TEMAS.filter((x) => x.b === b).map((x) => temaMarkdown(x.key)).join('\n\n---\n\n')); toast(`Bloque ${b} descargado.`); return; }
     const pr = t.closest('[data-print]'); if (pr) { printTemas(pr.dataset.print); return; }
+    const pm = t.closest('[data-printmenu]'); if (pm) { printMenu(pm.dataset.printmenu); return; }
+    const rm = t.closest('[data-rmode]'); if (rm) { rMode = rm.dataset.rmode; const k = (location.hash.match(/temario\/([IV]+-\d+)/) || [])[1]; if (k) { if (location.hash.includes('/sec-')) history.replaceState(null, '', '#/temario/' + k); vReader(k); const b = $(`[data-rmode="${rMode}"]`); b && b.focus(); } return; }
+    const rt2 = t.closest('[data-rturno]'); if (rt2) { rTurno = rt2.dataset.rturno; const k = (location.hash.match(/temario\/([IV]+-\d+)/) || [])[1]; if (k) $('#rBody').innerHTML = examQsHTML(k); return; }
+    const nl = t.closest('[data-nlm]'); if (nl) { nlmAction(nl.dataset.nlm, nl.dataset.k); return; }
+    const nlo = t.closest('[data-nlm-open]'); if (nlo) { const n = nlmList()[+nlo.dataset.nlmOpen]; if (n) window.open(n.u, '_blank', 'noopener,noreferrer'); return; }
+    const xf = t.closest('[data-exf]'); if (xf) { exFilter = xf.dataset.exf; vTests(); return; }
     const bq = t.closest('[data-blq]'); if (bq) { temFilter = bq.dataset.blq; vTemario(); return; }
     const bb = t.closest('[data-bb]'); if (bb) { const b = bb.dataset.bb; bld.blqs = bld.blqs.includes(b) ? bld.blqs.filter((x) => x !== b) : bld.blqs.concat(b).sort((x, y) => BLQS.indexOf(x) - BLQS.indexOf(y)); bb.setAttribute('aria-pressed', bld.blqs.includes(b)); $('#bAvail').textContent = `${buildPool().length} preguntas disponibles con estos filtros`; return; }
     const gt = t.closest('[data-goto]'); if (gt) { e.preventDefault(); const el = document.getElementById(gt.dataset.goto); if (el) { el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); history.replaceState(null, '', gt.getAttribute('href')); } return; }
@@ -986,6 +1202,8 @@
     else if (a === 'sup') startSupuesto(ac.dataset.id);
     else if (a === 'supread') { const s = SMAP[ac.dataset.id]; openSheet(s.titulo, `<div class="card" style="white-space:pre-line">${esc(s.contexto)}</div>${supImgs(s)}<div class="row" style="margin-top:14px"><button class="btn" type="button" data-act="sup" data-id="${esc(s.id)}">Practicar este supuesto</button></div><details style="margin-top:12px"><summary>Ver las ${s.preguntas.length} preguntas con solución</summary><ol class="small" style="padding-left:1.3em">${s.preguntas.map((q) => `<li style="margin:10px 0">${q.reserva ? '<span class="tiny muted">Reserva · </span>' : ''}${esc(q.q)}<br><b style="color:var(--ok)">${L[q.c]}) ${esc(q.o[q.c])}</b>${q.e ? `<br><span class="muted">${esc(q.e)}</span>` : ''}</li>`).join('')}</ol></details>`); }
     else if (a === 'tema') startTema(ac.dataset.k);
+    else if (a === 'temafallos') { const qs = shuffle(temaFallos(ac.dataset.k)).slice(0, 30).map((q) => ({ ...q, parte: undefined, scored: true })); launch({ tipo: 'repaso', tit: `Mis fallos · ${temaName(ac.dataset.k)}`, qs, inst: true }); }
+    else if (a === 'plan') { rMode = 'full'; nav('#/temario/' + ac.dataset.k); }
     else if (a === 'repaso') startRepaso();
     else if (a === 'quick') startQuick();
     else if (a === 'build') startBuild();
@@ -998,6 +1216,7 @@
     else if (a === 'reset') { if (await confirmDlg('Se borrarán estadísticas, fallos, repasos, historial y progreso de tarjetas. Tus apuntes, temas marcados y tarjetas propias se conservan. ¿Continuar?', 'Borrar')) { S.stats = {}; S.fallos = {}; S.srs = {}; S.hist = []; S.fc = {}; S.act = {}; S.streak = { days: 0, last: '' }; save('stats', 'fallos', 'srs', 'hist', 'fc', 'act', 'streak'); toast('Estadísticas borradas.'); vProgress(); } }
   });
   document.addEventListener('change', (e) => {
+    const ns = e.target.closest('[data-nlm-sel]'); if (ns) { S.cfg.nlmSel = +ns.value; save('cfg'); return; }
     const c = e.target.closest('[data-chk]'); if (c) { const k = c.dataset.chk; if (c.checked) S.check[k] = Date.now(); else delete S.check[k]; save('check'); toast(c.checked ? 'Tema marcado como estudiado.' : 'Marca retirada.'); }
   });
   let noteTmr; document.addEventListener('input', (e) => { const n = e.target.closest('[data-note]'); if (n) { clearTimeout(noteTmr); noteTmr = setTimeout(() => { const v = n.value; if (v.trim()) S.notas[n.dataset.note] = v; else delete S.notas[n.dataset.note]; save('notas'); }, 400); } });
@@ -1035,10 +1254,11 @@
 
   /* =========================================================== Arranque */
   applyTheme();
+  setFs(0);
   route();
   const pending = LS.get('session', null);
   if (pending && pending.qs && pending.qs.length) {
     confirmDlg(`Tienes un test sin terminar: «${pending.tit}» (${pending.ans.filter((x) => x !== null).length}/${pending.qs.length} respondidas). ¿Quieres continuarlo?`, 'Continuar', 'Descartar').then((y) => { if (y) restoreExam(pending); else LS.del('session'); });
   }
-  window.TAI_APP = { version: '2026.12.09', Q, TEMAS, cardsFor }; // depuración y QA
+  window.TAI_APP = { version: '2026.12.14', Q, TEMAS, cardsFor }; // depuración y QA
 })();

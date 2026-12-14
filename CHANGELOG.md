@@ -1,6 +1,14 @@
 # Registro de cambios
 
 ## 2026-12-14 — Bloque I revisado y actualizado a diciembre de 2026
+- **App (mejoras de los prototipos y las previstas para el 23-12):**
+  - Tema con tres modos: *Temario completo*, *Chuleta* y *Preguntas de examen* (oficiales del tema filtrables por LI/PI, con solución y explicación). Panel «Tu dominio del tema» y test con los fallos del tema.
+  - Imprimir / PDF por tema: tema completo, chuleta, preguntas oficiales con solución o todo junto.
+  - NotebookLM en todo el flujo: descarga del tema como fuente (.md con preguntas oficiales), copiar el tema, órdenes listas para resumen en audio, test tipo INAP, tarjetas, guía y mapa mental, y explicación de tus fallos (también desde los resultados de cualquier test). Cuadernos editables en Ajustes y descarga de cada bloque actualizado.
+  - Ingreso libre y promoción interna: etiquetas LI (80, −1/3) y PI (50, −1/4), filtro en la lista de exámenes con tu mejor nota y preferencia «Solo ingreso libre» para tests y simulacros. Las 188 preguntas de PI idénticas a otras de LI se cuentan una sola vez.
+  - Inicio: plan «Empieza hoy» ordenado por frecuencia en examen. Ajustes: tamaño de letra, estado sin conexión y cuadernos.
+  - Correcciones: se cierra cualquier panel al abrir un test; el tamaño de letra se aplica al arrancar; los 8 diagramas de supuestos quedan en caché para usarlos sin conexión; textos actualizados a 2018-2025.
+  - Copia de la versión anterior en versions/app-2026-12-14/.
 - Temario III.7 (aplicaciones web) reescrito a nivel de manual: HTTP, HTML5, CSS, JavaScript/TypeScript, frameworks, navegadores, XML/JSON, servidor y sesiones, seguridad web, multiplataforma y PWA.
 - Temario IV.5: OWASP Top 10:2025, criptografía poscuántica (FIPS 203/204/205), Reglamento de Ciberresiliencia y estado de NIS2.
 - Temario IV.1: permisos de Linux, scripts Bash/PowerShell, versiones vigentes (dic. 2026), enfoque del supuesto y 15 flashcards.

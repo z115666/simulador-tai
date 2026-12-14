@@ -39,8 +39,8 @@ Descargados exclusivamente de la Sede Electrónica del INAP (`sede.inap.gob.es`)
 - `D:\Examen_TAI\temario.html` + `D:\Examen_TAI\temario\data_blq1.js`..`data_blq4.js`: Manual completo desarrollado de los **32 temas** (Anexo V, BOE-A-2026-24839) con tablas comparativas, enlaces directos al texto consolidado del BOE, peso en exámenes INAP 2019–2025, trampas típicas del tribunal, buscador, modo tema-a-tema o completo, modo claro/oscuro sincronizado (`tai_theme`), checklist (`tai_temario_check`), CSP estricta y botones **Imprimir tema** e **Imprimir todo** (`@media print` optimizado).
 - **Publicado en GitHub Pages**: `https://z115666.github.io/simulador-tai/` y `https://z115666.github.io/simulador-tai/temario.html` (`github.com/z115666/simulador-tai`).
 - **Cuadernos NotebookLM creados y vinculados en el Hub**:
-  - Temario Completo (Bloques I–IV + CE BOE): `https://notebook.google.com/notebook/e4db027d-7b3c-4f5e-be12-3445f3c884ee`
-  - Supuestos Prácticos INAP (11 casos): `https://notebook.google.com/notebook/50214aa6-5e95-4936-b822-d76b7640c15d`
+  - Temario Completo (Bloques I–IV + CE BOE): `https://notebooklm.google.com/notebook/e4db027d-7b3c-4f5e-be12-3445f3c884ee`
+  - Supuestos Prácticos INAP (11 casos): `https://notebooklm.google.com/notebook/50214aa6-5e95-4936-b822-d76b7640c15d`
 - `D:\Examen_TAI\manifest.json`, `icon.svg`, `sw.js`, `.nojekyll`: Soporte PWA instalable/offline y GitHub Pages.
 - `D:\Examen_TAI\scripts\download_official_exams.py`, `convert_tai_exams.py`, `qa_validate.py`, `plantillas_2025_verificadas.json`.
 - `D:\Examen_TAI\README.md`: Instrucciones de publicación en GitHub Pages (`github.com/z115666`).
@@ -52,3 +52,10 @@ Descargados exclusivamente de la Sede Electrónica del INAP (`sede.inap.gob.es`)
 2. **Enriquecer explicaciones de preguntas oficiales**: las 659 preguntas oficiales ya tienen respuesta definitiva oficial verificada y aviso normativo cuando aplica, pero se pueden añadir explicaciones detalladas con artículo/norma en las que más falles.
 3. **Opcional**: aplicar OCR a `TAI_LI_2018_cuestionario_ej1.pdf` y `ej2.pdf` si quieres añadir también la convocatoria de 2018 (teniendo en cuenta que parte de su legislación de 2018 ha cambiado).
 4. **Opcional**: añadir flashcards específicas de plazos y artículos del Bloque I o sincronización automática mediante Gist privado de GitHub.
+
+
+---
+
+## Actualización 14-12-2026 · App
+- Tema en tres modos (completo, chuleta, preguntas de examen), impresión/PDF por tema en cuatro formatos, NotebookLM integrado (fuentes .md y órdenes copiadas al abrir el cuaderno), filtro LI/PI sin preguntas repetidas (188), plan «Empieza hoy», ajustes de letra, estado sin conexión y cuadernos.
+- QA: qa_validate OK, e2e escritorio y móvil sin errores, 360 px sin desplazamiento lateral, PDFs de impresión revisados.
