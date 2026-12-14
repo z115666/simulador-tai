@@ -1,5 +1,22 @@
 # Registro de cambios
 
+## 2026-12-14 — Bloque I revisado y actualizado a diciembre de 2026
+
+- Los 9 temas del Bloque I se han contrastado con el BOE, EUR-Lex y las fuentes oficiales vigentes. I.1 a I.5 se han reescrito a nivel de manual (I.1 tiene más de 7.000 palabras); I.6 a I.9 incorporan las novedades y un apartado sobre cómo pregunta el tribunal.
+- Novedades incorporadas:
+  - Reforma del art. 69.3 CE (Formentera) y LO 2/2026.
+  - Disolución de las Cortes (RD 806/2026), elecciones del 29-N-2026 y Gobierno en funciones.
+  - Defensora del Pueblo en funciones y tercio del TC pendiente de renovación.
+  - RDL 42/2026 (duelo, eutanasia y nacimiento de 20 semanas) y RDL 9/2025.
+  - V Plan de Gobierno Abierto y anteproyecto de Ley de Administración Abierta.
+  - Ley 4/2026 de discapacidad y dependencia, IV Plan de Igualdad de la AGE y IV Plan Estratégico 2026-2029.
+  - RD 255/2025 del DNI (ya no hay DNI «permanente») y MiDNI.
+  - eIDAS 2 y RD 238/2026 de factura electrónica B2B.
+  - Ómnibus Digital sobre IA (Reglamento UE 2026/1744).
+  - Estado de NIS2 y Estrategia Nacional de Ciberseguridad de 2025.
+- Explicación de LI 2023 #10 (validez del DNI) actualizada al RD 255/2025.
+- Enlaces normativos con identificador ELI del BOE.
+
 ## 2026-12-14 — Temario a nivel de academia: piloto con el tema IV.7
 
 - El tema IV.7 (TCP/IP y OSI, el más preguntado con 83 preguntas oficiales) se ha reescrito a nivel de manual de academia: pasa de unas 1.700 a unas 7.600 palabras, con 19 apartados y 15 tablas. Incluye cabeceras Ethernet, IPv4, TCP e IPv6 campo a campo, direcciones especiales (RFC 6890), 7 ejercicios resueltos de subredes y VLSM, encaminamiento con distancias administrativas, estados de TCP y control de congestión, QUIC/HTTP3, comandos de Windows y Linux, IPv6 completo, 20 trampas, 20 tarjetas y un apartado sobre cómo lo pregunta el tribunal.

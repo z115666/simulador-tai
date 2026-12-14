@@ -2587,6 +2587,13 @@ window.TAI_TEMARIO.I = [
    {
     "nombre": "Guías CCN-STIC (CCN-CERT)",
     "url": "https://www.ccn-cert.cni.es/es/guias.html"
+   },
+   {
+    "nombre": "Orden PJC/522/2025, de 23 de mayo, Estrategia Nacional de Ciberseguridad"
+   },
+   {
+    "nombre": "Directiva (UE) 2022/2555 (NIS2)",
+    "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj"
    }
   ],
   "resumen": "Derechos de las personas y obligación de relacionarse electrónicamente, representación, registros, cómputo de plazos, documentos y expediente electrónico, notificaciones, fases del procedimiento, silencio y recursos (Ley 39/2015); el Esquema Nacional de Seguridad (principios, requisitos, categorización, medidas, conformidad e incidentes); el Esquema Nacional de Interoperabilidad y sus normas técnicas; y las guías CCN-STIC de la serie 800.",
@@ -2742,6 +2749,24 @@ window.TAI_TEMARIO.I = [
      "Ejemplos: CCN-STIC 801 (responsabilidades y funciones), 803 (valoración de los sistemas), 804 (guía de implantación de las medidas), 808 (verificación del cumplimiento / auditoría), 817 (gestión de ciberincidentes) y 824 (informe del estado de la seguridad).",
      "Otras series: 400 (generales), 500-600 (entornos Windows, Linux y otros), 900 (informes técnicos) y guías de buenas prácticas (BP)."
     ]
+   },
+   {
+    "h": "9. Actualidad normativa a diciembre de 2026",
+    "lista": [
+     "NIS2 (Directiva (UE) 2022/2555): debía transponerse antes de octubre de 2024. El anteproyecto de Ley de Coordinación y Gobernanza de la Ciberseguridad (Consejo de Ministros de 14-1-2025) crea el Centro Nacional de Ciberseguridad como punto de contacto único con la UE, define las entidades esenciales e importantes y la figura del responsable de la seguridad de la información. A finales de 2026 seguía sin transponerse: no había llegado a tramitarse en las Cortes, y la disolución de octubre de 2026 obliga a reiniciar cualquier iniciativa. Mientras tanto, siguen aplicándose el RD-ley 12/2018 (NIS1) y el ENS al sector público.",
+     "Estrategia Nacional de Ciberseguridad: aprobada por la Orden PJC/522/2025, de 23 de mayo, que sustituye a la de 2019.",
+     "ENS (RD 311/2022): sigue vigente sin cambios de rango. Lo completan las guías CCN-STIC de la serie 800 y los perfiles de cumplimiento específicos. La conformidad se acredita con una declaración (categoría BÁSICA) o una certificación (MEDIA y ALTA), y la información se reporta al CCN mediante la herramienta INES.",
+     "Interoperabilidad: el Reglamento (UE) 2024/903 sobre una Europa Interoperable (Interoperable Europe Act) exige evaluaciones de interoperabilidad de los sistemas transeuropeos y crea el Consejo de la Europa Interoperable. Complementa el ENI (RD 4/2010) y sus NTI."
+    ]
+   },
+   {
+    "h": "10. Cómo lo pregunta el tribunal",
+    "lista": [
+     "Ley 39/2015: plazos, silencio, notificaciones electrónicas (10 días naturales para acceder a la notificación antes de que se entienda rechazada, art. 43.2), obligados a relacionarse electrónicamente (art. 14) y firma obligatoria (art. 11).",
+     "ENS: categorías BÁSICA, MEDIA y ALTA; dimensiones de seguridad (confidencialidad, integridad, trazabilidad, autenticidad y disponibilidad); qué dimensión afecta cada medida (por ejemplo, op.cont.1 a la disponibilidad); marco organizativo, operacional y medidas de protección.",
+     "ENI: dimensiones organizativa, semántica y técnica; NTI; protocolo SCSP v3 de intermediación de datos.",
+     "Herramientas del CCN: LUCIA (gestión de incidentes), INES (estado de la seguridad), PILAR (análisis de riesgos), CLARA (cumplimiento técnico del ENS), MARIA (análisis de malware), ADA (análisis avanzado de malware), CLAUDIA (amenazas en el puesto), EMMA (visibilidad de la red), ELENA (simulador de cibervigilancia)."
+    ]
    }
   ],
   "trampas": [
@@ -2754,7 +2779,9 @@ window.TAI_TEMARIO.I = [
    "Apoderamientos inscritos: validez máxima de 5 años.",
    "ENS: categoría = nivel más alto de cualquier dimensión. Básica: autoevaluación; media y alta: certificación por auditoría.",
    "Las dimensiones del ENS son cinco: C, I, T, A y D (la trazabilidad está incluida).",
-   "El ENS vigente es el RD 311/2022 (el RD 3/2010 está derogado); el ENI es el RD 4/2010."
+   "El ENS vigente es el RD 311/2022 (el RD 3/2010 está derogado); el ENI es el RD 4/2010.",
+   "NIS2 no estaba transpuesta en España a finales de 2026; la ley de transposición era solo un anteproyecto.",
+   "El ENS vigente es el RD 311/2022 (el RD 3/2010 está derogado)."
   ]
  },
  {
@@ -2975,6 +3002,15 @@ window.TAI_TEMARIO.I = [
      "Centro de Transferencia de Tecnología (CTT): repositorio de soluciones reutilizables de las Administraciones.",
      "Comisión Sectorial de Administración Electrónica: órgano técnico de cooperación de la AGE, las CCAA y las entidades locales en materia de administración electrónica."
     ]
+   },
+   {
+    "h": "8. Actualidad: identidad digital y servicios comunes en 2026",
+    "lista": [
+     "DNI digital (MiDNI, RD 255/2025): desde el 2-4-2026 su aceptación es obligatoria para entidades públicas y privadas en la acreditación presencial. Su uso para trámites en línea y firma se prevé en una segunda fase (ver I.6).",
+     "Cartera Europea de Identidad Digital (eIDAS 2): los Estados deben ofrecerla hacia finales de 2026. Las sedes y servicios públicos que exijan autenticación fuerte deberán aceptarla junto a Cl@ve, el DNIe y los certificados cualificados.",
+     "Factura electrónica: FACe sigue siendo el punto general de entrada para los proveedores de la AGE; el RD 238/2026 regula la factura B2B entre empresas (ver I.6).",
+     "Los servicios comunes (Cl@ve, @firma, Notific@, Carpeta Ciudadana, GEISER/ORVE, Inside, Archive, SIR, PID/SCSP…) los presta la Secretaría General de Administración Digital (SGAD) y se catalogan en el Portal de Administración Electrónica (PAe)."
+    ]
    }
   ],
   "trampas": [
@@ -2986,7 +3022,8 @@ window.TAI_TEMARIO.I = [
    "DEHú es el buzón único de notificaciones; Notific@ es la plataforma que las envía.",
    "Red SARA interconecta las AAPP españolas y conecta con la red europea sTESTA.",
    "DIR3 = directorio de unidades; SIA = inventario de procedimientos.",
-   "Principio de proactividad del RD 203/2021: servicios precumplimentados y anticiparse a las necesidades."
+   "Principio de proactividad del RD 203/2021: servicios precumplimentados y anticiparse a las necesidades.",
+   "La aceptación de MiDNI es obligatoria desde el 2-4-2026 solo para la identificación presencial; no sustituye todavía a Cl@ve o al certificado en los trámites en línea."
   ],
   "flashcards": [
    {

@@ -1,0 +1,221 @@
+{
+ "b": "I",
+ "t": 8,
+ "tit": "Acceso electrónico a los servicios públicos, gestión electrónica de procedimientos, Esquema Nacional de Seguridad e Interoperabilidad",
+ "normas": [
+  {
+   "nombre": "Ley 39/2015, del Procedimiento Administrativo Común (LPACAP)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565"
+  },
+  {
+   "nombre": "Ley 40/2015, de Régimen Jurídico del Sector Público",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566"
+  },
+  {
+   "nombre": "RD 311/2022, Esquema Nacional de Seguridad (ENS)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191"
+  },
+  {
+   "nombre": "RD 4/2010, Esquema Nacional de Interoperabilidad (ENI)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331"
+  },
+  {
+   "nombre": "Guías CCN-STIC (CCN-CERT)",
+   "url": "https://www.ccn-cert.cni.es/es/guias.html"
+  },
+  {
+   "nombre": "Orden PJC/522/2025, de 23 de mayo, Estrategia Nacional de Ciberseguridad"
+  },
+  {
+   "nombre": "Directiva (UE) 2022/2555 (NIS2)",
+   "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj"
+  }
+ ],
+ "resumen": "Derechos de las personas y obligación de relacionarse electrónicamente, representación, registros, cómputo de plazos, documentos y expediente electrónico, notificaciones, fases del procedimiento, silencio y recursos (Ley 39/2015); el Esquema Nacional de Seguridad (principios, requisitos, categorización, medidas, conformidad e incidentes); el Esquema Nacional de Interoperabilidad y sus normas técnicas; y las guías CCN-STIC de la serie 800.",
+ "clave": [
+  "Obligados a relacionarse electrónicamente: personas jurídicas, entidades sin personalidad, profesionales colegiados obligatorios, sus representantes y empleados públicos.",
+  "Plazos en días: hábiles, excluidos sábados, domingos y festivos. Registro electrónico: abierto 24 h todos los días; lo presentado en día inhábil se entiende presentado a primera hora del siguiente hábil.",
+  "Plazo máximo para resolver: el de la norma (máximo 6 meses salvo ley o UE); si no lo fija, 3 meses. Silencio positivo como regla.",
+  "Notificación electrónica rechazada: 10 días naturales sin acceder.",
+  "ENS (RD 311/2022): dimensiones C, I, T, A, D; categorías BÁSICA, MEDIA y ALTA; medidas org, op y mp; auditoría al menos cada 2 años (media y alta).",
+  "ENI (RD 4/2010): interoperabilidad organizativa, semántica y técnica (y temporal); Normas Técnicas de Interoperabilidad."
+ ],
+ "secciones": [
+  {
+   "h": "1. Derechos y relación electrónica con las Administraciones",
+   "lista": [
+    "Derechos de las personas (art. 13 Ley 39/2015): comunicarse a través de un Punto de Acceso General electrónico, ser asistidas en el uso de medios electrónicos, utilizar las lenguas oficiales, acceder a la información pública, ser tratadas con respeto, exigir responsabilidades, obtener y utilizar los medios de identificación y firma electrónica y a la protección de sus datos.",
+    "Derechos del interesado en el procedimiento (art. 53): conocer el estado de tramitación (en el Punto de Acceso General), identificar a las autoridades responsables, no presentar documentos que ya obren en poder de las AAPP, formular alegaciones, obtener información y orientación, actuar asistido de asesor y cumplir sus obligaciones de pago por medios electrónicos.",
+    "Personas físicas: pueden elegir en todo momento si se comunican por medios electrónicos o no (salvo que estén obligadas). Pueden cambiar de opción.",
+    "Obligados (art. 14.2): personas jurídicas, entidades sin personalidad jurídica, quienes ejerzan una actividad profesional con colegiación obligatoria (en los trámites de esa actividad), quienes representen a un obligado y los empleados de las AAPP en los trámites por razón de su condición. Reglamentariamente puede extenderse a colectivos de personas físicas con capacidad económica, técnica o dedicación profesional acreditada.",
+    "Si un obligado presenta su solicitud presencialmente, la Administración le requiere para que la subsane presentándola electrónicamente; se considera fecha de presentación la de la subsanación (art. 68.4).",
+    "Representación (art. 5): debe acreditarse para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir y renunciar. Registro electrónico de apoderamientos (art. 6): los poderes inscritos tienen una validez máxima de 5 años. Asistencia por funcionarios habilitados (art. 12)."
+   ]
+  },
+  {
+   "h": "2. Registros, documentos y expediente electrónico",
+   "lista": [
+    "Registro Electrónico General (art. 16): cada Administración dispone de uno (y los organismos pueden tener el suyo, interoperable). Los documentos pueden presentarse en el registro electrónico de la Administración u organismo al que se dirijan o de cualquier otro sujeto del sector público, en las oficinas de Correos, en las representaciones diplomáticas u oficinas consulares, en las oficinas de asistencia en materia de registros o en cualquier otro lugar que establezcan las disposiciones vigentes.",
+    "Funcionamiento (art. 31): el registro electrónico permite presentar documentos todos los días del año durante las 24 horas. La presentación en día inhábil se entiende realizada en la primera hora del primer día hábil siguiente (salvo que una norma permita la recepción en día inhábil). Rige la fecha y hora oficial de la sede electrónica.",
+    "Documentos administrativos electrónicos (art. 26): contienen información de cualquier naturaleza, identificada, con referencia temporal, metadatos mínimos y firmas electrónicas. Copias auténticas (art. 27): las expiden los órganos con competencia, con la misma validez y eficacia que el original (CSV, sello o firma).",
+    "Documentos aportados por los interesados (art. 28): no están obligados a aportar documentos originales ni los ya elaborados por cualquier Administración; la Administración los consulta por sus redes corporativas o plataformas de intermediación, presumiéndose autorizada la consulta salvo oposición expresa del interesado (o ley especial que exija consentimiento expreso).",
+    "Archivo electrónico único (art. 17): cada Administración conserva en formato electrónico los documentos de los procedimientos finalizados, con garantías de autenticidad, integridad, confidencialidad, disponibilidad y trazabilidad.",
+    "Expediente administrativo (art. 70): conjunto ordenado de documentos y actuaciones que sirven de antecedente y fundamento a la resolución. Se forma mediante la agregación ordenada de documentos, pruebas, dictámenes, informes, acuerdos, notificaciones y demás diligencias, con un índice numerado de todos los documentos (índice electrónico firmado). Se remite en formato electrónico."
+   ]
+  },
+  {
+   "h": "3. Términos y plazos",
+   "tabla": {
+    "cols": [
+     "Regla",
+     "Contenido (arts. 29-33 Ley 39/2015)"
+    ],
+    "rows": [
+     [
+      "Plazos en horas",
+      "Son hábiles todas las horas del día que formen parte de un día hábil; no pueden tener una duración superior a 24 horas (en ese caso se expresan en días)"
+     ],
+     [
+      "Plazos en días",
+      "Días hábiles, excluidos sábados, domingos y festivos, salvo que una ley o el Derecho de la UE los declare naturales (y entonces se indica)"
+     ],
+     [
+      "Cómputo",
+      "Desde el día siguiente a la notificación o publicación (o a la estimación o desestimación por silencio)"
+     ],
+     [
+      "Plazos en meses o años",
+      "De fecha a fecha; si en el mes del vencimiento no hay día equivalente, expira el último día del mes. Si el último día es inhábil, se prorroga al primer día hábil siguiente"
+     ],
+     [
+      "Inhábiles",
+      "Si un día es hábil en el municipio del interesado e inhábil en el de la sede del órgano, o a la inversa, se considera inhábil. Cada Administración publica su calendario de días inhábiles antes del inicio de cada año"
+     ],
+     [
+      "Ampliación (art. 32)",
+      "De oficio o a petición, sin exceder la mitad del plazo inicial, antes de su vencimiento; no es recurrible. Si hay una incidencia técnica en la sede, puede ampliarse el plazo no vencido"
+     ],
+     [
+      "Tramitación de urgencia (art. 33)",
+      "Por razones de interés público se reducen los plazos a la MITAD, salvo los de presentación de solicitudes y recursos; no cabe recurso contra el acuerdo"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "4. Obligación de resolver, silencio y notificaciones",
+   "lista": [
+    "Obligación de resolver (art. 21): la Administración debe dictar resolución expresa y notificarla. El plazo máximo es el que fije la norma reguladora, que no puede exceder de 6 meses salvo que una ley o el Derecho de la UE prevean otro mayor. Si la norma no lo fija, 3 meses. Puede suspenderse en supuestos tasados (art. 22).",
+    "Silencio en procedimientos a solicitud del interesado (art. 24): regla general, ESTIMATORIO. Es desestimatorio en el derecho de petición, cuando se transfieran facultades relativas al dominio o servicio público, en actividades que puedan dañar el medio ambiente, en la responsabilidad patrimonial y en los procedimientos de impugnación de actos (recursos). Excepción: el recurso de alzada contra una desestimación por silencio se entiende estimado si no se resuelve.",
+    "Procedimientos iniciados de oficio (art. 25): si podían producir efectos favorables, el silencio es desestimatorio; si eran sancionadores o de gravamen, se produce la CADUCIDAD.",
+    "Notificaciones (arts. 40-46): se cursan en el plazo de 10 días desde que se dicta el acto, con el texto íntegro, indicación de si pone fin a la vía administrativa y de los recursos procedentes. Se practican preferentemente por medios electrónicos y, en todo caso, a los obligados.",
+    "Práctica electrónica (art. 43): por comparecencia en la sede electrónica de la Administración o en la Dirección Electrónica Habilitada única (DEHú), o por ambos medios. Se entiende practicada cuando se accede al contenido y RECHAZADA cuando transcurren 10 días naturales desde su puesta a disposición sin que se acceda. Se envía un aviso al dispositivo o correo electrónico del interesado (su falta no impide que la notificación sea válida).",
+    "Si el interesado es desconocido, se ignora el lugar o el medio, o el intento resulta infructuoso, la notificación se hace por anuncio en el Boletín Oficial del Estado (Tablón Edictal Único) (art. 44)."
+   ]
+  },
+  {
+   "h": "5. Fases del procedimiento y recursos administrativos",
+   "tabla": {
+    "cols": [
+     "Fase o recurso",
+     "Claves"
+    ],
+    "rows": [
+     [
+      "Iniciación",
+      "De oficio (propia iniciativa, orden superior, petición razonada o denuncia) o a solicitud del interesado. Subsanación de la solicitud en 10 días (ampliable 5), con advertencia de desistimiento"
+     ],
+     [
+      "Instrucción",
+      "Alegaciones en cualquier momento antes de la audiencia; prueba (periodo de 10 a 30 días); informes (10 días salvo norma); información pública (plazo no inferior a 20 días); trámite de audiencia (10 a 15 días)"
+     ],
+     [
+      "Finalización",
+      "Resolución, desistimiento, renuncia, declaración de caducidad (a los 3 meses de paralización imputable al interesado, previo aviso) e imposibilidad material de continuarlo"
+     ],
+     [
+      "Tramitación simplificada",
+      "Por razones de interés público o falta de complejidad: resolución en 30 días"
+     ],
+     [
+      "Recurso de alzada",
+      "Contra actos que no ponen fin a la vía administrativa, ante el superior jerárquico. Plazo: 1 mes si el acto es expreso (si no, en cualquier momento). Resolución en 3 meses; silencio desestimatorio (salvo alzada contra silencio)"
+     ],
+     [
+      "Recurso potestativo de reposición",
+      "Contra actos que ponen fin a la vía administrativa, ante el mismo órgano. Plazo: 1 mes; resolución en 1 mes"
+     ],
+     [
+      "Recurso extraordinario de revisión",
+      "Contra actos firmes por error de hecho, documentos de valor esencial, falsedad o prevaricación. Plazo: 4 años (error de hecho) o 3 meses (resto)"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "6. El Esquema Nacional de Seguridad (RD 311/2022)",
+   "p": "El ENS, previsto en el art. 156 de la Ley 40/2015, establece la política de seguridad en la utilización de medios electrónicos por el sector público. Se aplica a todo el sector público y a los sistemas de las entidades privadas que le presten servicios o soluciones. Sustituyó al RD 3/2010.",
+   "lista": [
+    "Principios básicos (art. 5): seguridad como proceso integral; gestión de la seguridad basada en los riesgos; prevención, detección, respuesta y conservación; existencia de líneas de defensa; vigilancia continua; reevaluación periódica; y diferenciación de responsabilidades.",
+    "Requisitos mínimos (art. 12): organización e implantación del proceso de seguridad; análisis y gestión de los riesgos; gestión de personal; profesionalidad; autorización y control de los accesos; protección de las instalaciones; adquisición de productos de seguridad y contratación de servicios; mínimo privilegio; integridad y actualización del sistema; protección de la información almacenada y en tránsito; prevención ante otros sistemas interconectados; registro de la actividad y detección de código dañino; incidentes de seguridad; continuidad de la actividad; y mejora continua.",
+    "Roles: responsable de la información, responsable del servicio, responsable de la seguridad y responsable del sistema, con diferenciación de responsabilidades (el responsable de la seguridad debe ser distinto del del sistema). Cada organización aprueba una política de seguridad.",
+    "Dimensiones de seguridad: Confidencialidad [C], Integridad [I], Trazabilidad [T], Autenticidad [A] y Disponibilidad [D]. Cada dimensión se valora con nivel BAJO, MEDIO o ALTO según el impacto de un incidente (anexo I).",
+    "Categoría del sistema: BÁSICA, MEDIA o ALTA; es la del nivel más alto alcanzado por cualquiera de sus dimensiones.",
+    "Medidas de seguridad (anexo II), en tres grupos: marco organizativo [org] (política, normativa, procedimientos y proceso de autorización), marco operacional [op] (planificación, control de acceso, explotación, recursos externos, servicios en la nube, continuidad del servicio y monitorización del sistema) y medidas de protección [mp] (instalaciones, personal, equipos, comunicaciones, soportes, aplicaciones, información y servicios). La Declaración de Aplicabilidad recoge las medidas seleccionadas y los refuerzos.",
+    "Conformidad: los sistemas de categoría BÁSICA requieren una autoevaluación (declaración de conformidad); los de categoría MEDIA y ALTA, una auditoría formal (certificación de conformidad por entidad acreditada). Auditoría ordinaria al menos cada 2 años y extraordinaria ante modificaciones sustanciales.",
+    "Perfiles de cumplimiento específicos: conjuntos de medidas adaptados a colectivos concretos (entidades locales, universidades…), aprobados por el CCN.",
+    "Respuesta a incidentes: el CCN-CERT es la capacidad de respuesta de referencia del sector público; los incidentes significativos se notifican. El Informe del Estado de la Seguridad se elabora con la herramienta INES."
+   ]
+  },
+  {
+   "h": "7. El Esquema Nacional de Interoperabilidad (RD 4/2010)",
+   "lista": [
+    "Objeto: criterios y recomendaciones de interoperabilidad que deben tener en cuenta las AAPP para tomar decisiones tecnológicas que garanticen la interoperabilidad (art. 156 Ley 40/2015).",
+    "Principios: interoperabilidad como cualidad integral, carácter multidimensional de la interoperabilidad y enfoque de soluciones multilaterales.",
+    "Dimensiones: organizativa (capacidad de las entidades para colaborar y de los servicios para intercambiar información), semántica (que la información intercambiada se interprete igual; Centro de Interoperabilidad Semántica) y técnica (relación de sistemas y servicios); se añade la interoperabilidad en el tiempo (conservación).",
+    "Normas Técnicas de Interoperabilidad (NTI): Catálogo de estándares; Documento electrónico; Digitalización de documentos; Expediente electrónico; Política de firma y sello electrónicos y de certificados de la Administración; Protocolos de intermediación de datos; Relación de modelos de datos; Política de gestión de documentos electrónicos; Requisitos de conexión a la Red de comunicaciones de las AAPP (Red SARA); Procedimientos de copiado auténtico y conversión; Modelo de datos para el intercambio de asientos entre entidades registrales (SICRES); Reutilización de recursos de la información.",
+    "Reutilización y transferencia de tecnología: las AAPP mantienen directorios de aplicaciones para su reutilización (Centro de Transferencia de Tecnología, CTT) y pueden licenciarlas con licencias abiertas como la EUPL."
+   ]
+  },
+  {
+   "h": "8. Guías CCN-STIC de la serie 800",
+   "lista": [
+    "El Centro Criptológico Nacional (CCN, adscrito al CNI) elabora las guías CCN-STIC. La serie 800 desarrolla e interpreta el ENS: medidas, procedimientos, valoración, auditoría y gestión de incidentes.",
+    "Ejemplos: CCN-STIC 801 (responsabilidades y funciones), 803 (valoración de los sistemas), 804 (guía de implantación de las medidas), 808 (verificación del cumplimiento / auditoría), 817 (gestión de ciberincidentes) y 824 (informe del estado de la seguridad).",
+    "Otras series: 400 (generales), 500-600 (entornos Windows, Linux y otros), 900 (informes técnicos) y guías de buenas prácticas (BP)."
+   ]
+  },
+  {
+   "h": "9. Actualidad normativa a diciembre de 2026",
+   "lista": [
+    "NIS2 (Directiva (UE) 2022/2555): debía transponerse antes de octubre de 2024. El anteproyecto de Ley de Coordinación y Gobernanza de la Ciberseguridad (Consejo de Ministros de 14-1-2025) crea el Centro Nacional de Ciberseguridad como punto de contacto único con la UE, define las entidades esenciales e importantes y la figura del responsable de la seguridad de la información. A finales de 2026 seguía sin transponerse: no había llegado a tramitarse en las Cortes, y la disolución de octubre de 2026 obliga a reiniciar cualquier iniciativa. Mientras tanto, siguen aplicándose el RD-ley 12/2018 (NIS1) y el ENS al sector público.",
+    "Estrategia Nacional de Ciberseguridad: aprobada por la Orden PJC/522/2025, de 23 de mayo, que sustituye a la de 2019.",
+    "ENS (RD 311/2022): sigue vigente sin cambios de rango. Lo completan las guías CCN-STIC de la serie 800 y los perfiles de cumplimiento específicos. La conformidad se acredita con una declaración (categoría BÁSICA) o una certificación (MEDIA y ALTA), y la información se reporta al CCN mediante la herramienta INES.",
+    "Interoperabilidad: el Reglamento (UE) 2024/903 sobre una Europa Interoperable (Interoperable Europe Act) exige evaluaciones de interoperabilidad de los sistemas transeuropeos y crea el Consejo de la Europa Interoperable. Complementa el ENI (RD 4/2010) y sus NTI."
+   ]
+  },
+  {
+   "h": "10. Cómo lo pregunta el tribunal",
+   "lista": [
+    "Ley 39/2015: plazos, silencio, notificaciones electrónicas (10 días naturales para acceder a la notificación antes de que se entienda rechazada, art. 43.2), obligados a relacionarse electrónicamente (art. 14) y firma obligatoria (art. 11).",
+    "ENS: categorías BÁSICA, MEDIA y ALTA; dimensiones de seguridad (confidencialidad, integridad, trazabilidad, autenticidad y disponibilidad); qué dimensión afecta cada medida (por ejemplo, op.cont.1 a la disponibilidad); marco organizativo, operacional y medidas de protección.",
+    "ENI: dimensiones organizativa, semántica y técnica; NTI; protocolo SCSP v3 de intermediación de datos.",
+    "Herramientas del CCN: LUCIA (gestión de incidentes), INES (estado de la seguridad), PILAR (análisis de riesgos), CLARA (cumplimiento técnico del ENS), MARIA (análisis de malware), ADA (análisis avanzado de malware), CLAUDIA (amenazas en el puesto), EMMA (visibilidad de la red), ELENA (simulador de cibervigilancia)."
+   ]
+  }
+ ],
+ "trampas": [
+  "Las personas FÍSICAS pueden elegir el canal (salvo obligación reglamentaria); los profesionales colegiados solo están obligados en los trámites de su actividad.",
+  "Plazos en días: hábiles (sábado inhábil). Meses: de fecha a fecha.",
+  "Tramitación de urgencia: reduce a la mitad, salvo plazos de solicitudes y recursos.",
+  "Si la norma no fija plazo para resolver: 3 meses. Máximo general: 6 meses salvo ley o UE.",
+  "Silencio en recursos: desestimatorio, salvo alzada contra desestimación por silencio (estimatorio).",
+  "Notificación electrónica rechazada a los 10 días NATURALES.",
+  "Apoderamientos inscritos: validez máxima de 5 años.",
+  "ENS: categoría = nivel más alto de cualquier dimensión. Básica: autoevaluación; media y alta: certificación por auditoría.",
+  "Las dimensiones del ENS son cinco: C, I, T, A y D (la trazabilidad está incluida).",
+  "El ENS vigente es el RD 311/2022 (el RD 3/2010 está derogado); el ENI es el RD 4/2010.",
+  "NIS2 no estaba transpuesta en España a finales de 2026; la ley de transposición era solo un anteproyecto.",
+  "El ENS vigente es el RD 311/2022 (el RD 3/2010 está derogado)."
+ ]
+}
