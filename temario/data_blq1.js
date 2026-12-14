@@ -1474,7 +1474,7 @@ window.TAI_TEMARIO.I = [
  {
   "b": "I",
   "t": 4,
-  "tit": "El Estatuto Básico del Empleado Público, la Ley 19/2013 de transparencia, el Gobierno abierto y la Agenda 2030",
+  "tit": "El Estatuto Básico del Empleado Público; la Ley 19/2013 de transparencia, acceso a la información pública y buen gobierno; el Gobierno abierto; la Agenda 2030 y los ODS",
   "normas": [
    {
     "nombre": "RDL 5/2015, texto refundido del Estatuto Básico del Empleado Público (TREBEP)",
@@ -1491,15 +1491,37 @@ window.TAI_TEMARIO.I = [
    {
     "nombre": "Portal de la Transparencia de la AGE",
     "url": "https://transparencia.gob.es/"
+   },
+   {
+    "nombre": "Real Decreto-ley 42/2026, de 24 de noviembre (permisos de duelo, eutanasia, cuidados paliativos y nacimiento)"
+   },
+   {
+    "nombre": "Real Decreto-ley 9/2025, de 29 de julio (permiso de nacimiento y cuidado de 19 semanas)",
+    "url": "https://www.boe.es/boe/dias/2025/07/30/pdfs/BOE-A-2025-15741.pdf"
+   },
+   {
+    "nombre": "Ley 20/2021, de medidas urgentes para la reducción de la temporalidad en el empleo público",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-21093"
+   },
+   {
+    "nombre": "Ley 3/2015, reguladora del ejercicio del alto cargo de la AGE",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-3444"
+   },
+   {
+    "nombre": "V Plan de Gobierno Abierto 2025-2029",
+    "url": "https://transparencia.gob.es/"
    }
   ],
-  "resumen": "Clases de personal, derechos y deberes, código de conducta, acceso y pérdida de la condición de funcionario, carrera, retribuciones, situaciones administrativas y régimen disciplinario según el TREBEP; publicidad activa, derecho de acceso y buen gobierno según la Ley 19/2013; principios del Gobierno abierto y la Agenda 2030 con sus 17 ODS.",
+  "resumen": "Es el tema más preguntado del Bloque I: 23 preguntas oficiales entre 2018 y 2025, de libre y de promoción interna. Cubre el TREBEP completo: clases de personal, derechos (con los permisos actualizados por el RDL 9/2025 y el RDL 42/2026), deberes y código de conducta, acceso (principios, requisitos, cupo de discapacidad y órganos de selección), adquisición y pérdida de la condición de funcionario, grupos y titulaciones, carrera, provisión, retribuciones, situaciones administrativas y régimen disciplinario. También incluye la Ley 53/1984 de incompatibilidades, la Ley 19/2013 (publicidad activa, derecho de acceso, límites, procedimiento, reclamación ante el CTBG y buen gobierno), el Gobierno abierto con los Planes IV y V, y la Agenda 2030 con sus 17 ODS.",
   "clave": [
    "Clases de personal: funcionarios de carrera, interinos, personal laboral y personal eventual (art. 8).",
    "Grupos: A (A1, A2), B y C (C1, C2). El TAI es C1: título de Bachiller o Técnico.",
    "Faltas: muy graves prescriben a los 3 años, graves a los 2 y leves a los 6 meses. Sanciones: 3 años, 2 años y 1 año.",
    "Acceso a la información: resolver en 1 mes (ampliable otro); silencio desestimatorio; reclamación potestativa ante el CTBG en 1 mes.",
-   "Agenda 2030 (ONU, 2015): 17 ODS y 169 metas, agrupados en las «5 P»."
+   "Agenda 2030 (ONU, 2015): 17 ODS y 169 metas, agrupados en las «5 P».",
+   "Novedad de noviembre de 2026: el RDL 42/2026 (vigente desde el 26-11-2026) crea el permiso por duelo (10 días hábiles por el cónyuge, la pareja de hecho o un familiar de primer grado de consanguinidad) y el de acompañamiento en la eutanasia (1 día), y amplía el de nacimiento a 20 semanas (34 en familias monoparentales). Como las Cortes están disueltas, debe convalidarlo la Diputación Permanente del Congreso.",
+   "CTBG (art. 36 Ley 19/2013): Presidente, un diputado, un senador y representantes del Tribunal de Cuentas, el Defensor del Pueblo, la AEPD, la Secretaría de Estado de Función Pública y la AIReF.",
+   "Incompatibilidades (Ley 53/1984): las resoluciones de compatibilidad se inscriben en los Registros de Personal correspondientes (art. 18)."
   ],
   "secciones": [
    {
@@ -1542,6 +1564,72 @@ window.TAI_TEMARIO.I = [
      "Código de conducta (art. 52): los empleados públicos deben actuar con objetividad, integridad, neutralidad, responsabilidad, imparcialidad, confidencialidad, dedicación al servicio público, transparencia, ejemplaridad, austeridad, accesibilidad, eficacia, honradez, promoción del entorno cultural y medioambiental y respeto a la igualdad entre mujeres y hombres.",
      "Principios éticos (art. 53): respetar la Constitución; perseguir los intereses generales; lealtad y buena fe; no discriminación; abstenerse en asuntos con interés personal; no aceptar trato de favor; no influir en la agilización de procedimientos sin causa justificada; guardar secreto de las materias clasificadas.",
      "Principios de conducta (art. 54): trato atento y respetuoso, desempeño diligente de las tareas y cumplimiento de la jornada, obediencia a las instrucciones de los superiores salvo infracción manifiesta del ordenamiento, rechazar regalos que superen los usos habituales, mantener actualizada su formación, garantizar la atención al ciudadano en la lengua que este solicite siempre que sea oficial en el territorio."
+    ]
+   },
+   {
+    "h": "3. Jornada, permisos y vacaciones (arts. 47 a 51 TREBEP) — actualizado a diciembre de 2026",
+    "tabla": {
+     "cols": [
+      "Permiso o derecho",
+      "Contenido"
+     ],
+     "rows": [
+      [
+       "Duelo por fallecimiento (art. 48.a bis, RDL 42/2026)",
+       "10 días hábiles por fallecimiento del cónyuge, la pareja de hecho o un familiar de primer grado de consanguinidad, que pueden disfrutarse dentro de las 4 semanas siguientes y de forma discontinua. Para los demás familiares (primer grado de afinidad y segundo grado) siguen los plazos menores, de 2 a 5 días hábiles según el grado y la localidad: comprueba el texto consolidado"
+      ],
+      [
+       "Accidente, enfermedad grave, hospitalización o intervención sin hospitalización con reposo (art. 48.a)",
+       "Cónyuge, pareja de hecho o persona conviviente: 5 días hábiles. Familiar de primer grado: 3 días hábiles (misma localidad) o 5 (distinta). Segundo grado: 2 o 4 días hábiles"
+      ],
+      [
+       "Acompañamiento en la eutanasia (art. 48.n, nuevo)",
+       "1 día retribuido, el día en que se realiza la prestación de ayuda para morir (LO 3/2021)"
+      ],
+      [
+       "Traslado de domicilio (art. 48.b)",
+       "1 día sin cambio de localidad"
+      ],
+      [
+       "Exámenes y pruebas de aptitud (art. 48.d)",
+       "El día de su celebración"
+      ],
+      [
+       "Lactancia (art. 48.f)",
+       "1 hora diaria de ausencia (o reducción de media hora al inicio y al final) hasta que el menor cumple 12 meses; se puede acumular en jornadas completas"
+      ],
+      [
+       "Reducción de jornada por cuidado (art. 48.h)",
+       "Por guarda legal de un menor de 12 años, de una persona mayor o con discapacidad, o de un familiar que no pueda valerse por sí mismo; desde el RDL 42/2026, también por cuidados paliativos y respecto de los consanguíneos de la pareja de hecho"
+      ],
+      [
+       "Asuntos particulares (art. 48.k)",
+       "6 días al año (más los adicionales por antigüedad: 2 a partir del sexto trienio y 1 más por cada trienio desde el octavo)"
+      ],
+      [
+       "Nacimiento y cuidado de menor, adopción, guarda o acogimiento (art. 49)",
+       "19 semanas por progenitor desde el RDL 9/2025 (32 en familias monoparentales), con 6 semanas obligatorias tras el parto y 2 semanas que se pueden usar hasta que el menor cumpla 8 años. El RDL 42/2026 las amplía a 20 semanas (34 en monoparentales), con régimen transitorio para la semana adicional (aplicable a partir del 1-3-2027)"
+      ],
+      [
+       "Violencia de género o sexual y víctimas de terrorismo (art. 49.d y f)",
+       "Faltas de asistencia justificadas, reducción de jornada y reordenación del tiempo de trabajo"
+      ],
+      [
+       "Cuidado de hijo con cáncer u otra enfermedad grave (art. 49.e)",
+       "Reducción de jornada de al menos el 50 % con retribución íntegra, hasta los 23 años del hijo"
+      ],
+      [
+       "Vacaciones (art. 50)",
+       "22 días hábiles por año completo, o los que correspondan si es menos tiempo, más los días adicionales por antigüedad"
+      ],
+      [
+       "Teletrabajo (art. 47 bis, desde el RDL 29/2020)",
+       "Voluntario y reversible, salvo en supuestos excepcionales; debe garantizar la atención al público y no puede suponer incumplimiento de la jornada"
+      ]
+     ]
+    },
+    "lista": [
+     "Los dos reales decretos-leyes son de urgencia: el RDL 9/2025 se convalidó en septiembre de 2025. El RDL 42/2026 se dictó con las Cortes ya disueltas y lo debe convalidar la Diputación Permanente del Congreso en el plazo de 30 días (arts. 78 y 86 CE; ver I.2). Comprueba la versión consolidada del BOE antes del examen, porque las convocatorias aplican la normativa vigente en la fecha que fijan sus bases."
     ]
    },
    {
@@ -1633,6 +1721,16 @@ window.TAI_TEMARIO.I = [
     ]
    },
    {
+    "h": "7. Incompatibilidades (Ley 53/1984)",
+    "lista": [
+     "Principio general: el personal al servicio de las AAPP no puede compatibilizar un segundo puesto de trabajo, cargo o actividad en el sector público, salvo en los supuestos de la ley (docencia universitaria como profesor asociado a tiempo parcial, sanidad, etc.), y siempre con autorización previa.",
+     "Actividades privadas: requieren reconocimiento de compatibilidad. No se concede si se percibe un complemento específico superior al 30 % de las retribuciones básicas (excluida la antigüedad), salvo las excepciones legales (art. 16), ni cuando la actividad se relaciona directamente con el puesto público.",
+     "Actividades exceptuadas (no necesitan compatibilidad, art. 19): administrar el patrimonio personal o familiar, dirigir seminarios o dar cursos o conferencias de carácter no permanente, la producción y creación literaria, artística, científica y técnica, la participación en tribunales de selección, etc.",
+     "Art. 18 (preguntado en LI 2023 y LI 2025): las resoluciones de compatibilidad para un segundo puesto o actividad se inscriben en los Registros de Personal correspondientes.",
+     "El incumplimiento de las normas de incompatibilidad es una falta muy grave cuando da lugar a una situación de incompatibilidad (art. 95.2.n TREBEP)."
+    ]
+   },
+   {
     "h": "6. La Ley 19/2013: transparencia y derecho de acceso",
     "lista": [
      "Publicidad activa (arts. 5-11): las AAPP publican de forma periódica y actualizada, en sus sedes o webs, información institucional, organizativa y de planificación; de relevancia jurídica; y económica, presupuestaria y estadística (contratos, convenios, subvenciones, presupuestos, cuentas, retribuciones de altos cargos, declaraciones de bienes, etc.). En la AGE se canaliza en el Portal de la Transparencia.",
@@ -1657,11 +1755,32 @@ window.TAI_TEMARIO.I = [
    {
     "h": "8. Gobierno abierto y Agenda 2030",
     "lista": [
-     "Gobierno abierto: modelo de relación con la ciudadanía basado en la transparencia y rendición de cuentas, la participación y la colaboración, apoyado en la integridad pública. España forma parte de la Alianza para el Gobierno Abierto (Open Government Partnership, OGP) desde 2011 y aprueba planes de acción sucesivos (el IV Plan abarcó 2020-2024; el V Plan, 2025-2029). El Foro de Gobierno Abierto reúne Administraciones y sociedad civil.",
+     "Gobierno abierto: modelo de relación con la ciudadanía basado en la transparencia y la rendición de cuentas, la participación y la colaboración, apoyado en la integridad pública. España pertenece a la Alianza para el Gobierno Abierto (Open Government Partnership, OGP) desde su fundación en 2011. Los tres primeros planes fueron bienales; el IV Plan (2020-2024) terminó el 29 de octubre de 2024 y el V Plan de Gobierno Abierto (2025-2029) lo aprobó el Foro de Gobierno Abierto el 6 de octubre de 2025, con 10 compromisos y 218 iniciativas.",
+     "Compromisos del IV Plan (preguntados en 2023): reforma del marco regulatorio (reforma de la Ley 19/2013 y huella normativa), ampliación y mejora de los datos abiertos, participación ciudadana, integridad y rendición de cuentas (incluida la protección de los denunciantes) y sensibilización y formación. La «participación de los jóvenes en políticas públicas» NO era uno de ellos.",
+     "V Plan 2025-2029: sus compromisos incluyen un nuevo portal de transparencia, la reforma de la ley de transparencia (anteproyecto de Ley de Administración Abierta), la participación, la integridad pública y la lucha contra el fraude, y la mejora del Foro de Gobierno Abierto, que se reguló por real decreto aprobado en mayo de 2026.",
      "Ejes del IV Plan de Gobierno Abierto: transparencia y rendición de cuentas, participación, integridad y sensibilización y formación.",
      "Agenda 2030 para el Desarrollo Sostenible: aprobada por la Asamblea General de Naciones Unidas el 25 de septiembre de 2015. Contiene 17 Objetivos de Desarrollo Sostenible (ODS) y 169 metas, universales e integrados, organizados en las «5 P»: personas, planeta, prosperidad, paz y alianzas (partnerships).",
      "Los 17 ODS: 1 fin de la pobreza; 2 hambre cero; 3 salud y bienestar; 4 educación de calidad; 5 igualdad de género; 6 agua limpia y saneamiento; 7 energía asequible y no contaminante; 8 trabajo decente y crecimiento económico; 9 industria, innovación e infraestructura; 10 reducción de las desigualdades; 11 ciudades y comunidades sostenibles; 12 producción y consumo responsables; 13 acción por el clima; 14 vida submarina; 15 vida de ecosistemas terrestres; 16 paz, justicia e instituciones sólidas; 17 alianzas para lograr los objetivos.",
-     "En España: Plan de Acción para la implementación de la Agenda 2030 (2018) y Estrategia de Desarrollo Sostenible 2030 (2021), con seguimiento por la Secretaría de Estado para la Agenda 2030."
+     "En España: Plan de Acción para la implementación de la Agenda 2030 (2018) y Estrategia de Desarrollo Sostenible 2030 (2021), con seguimiento por la el ministerio competente en la Agenda 2030 y el Consejo de Desarrollo Sostenible."
+    ]
+   },
+   {
+    "h": "10. Novedades y reformas en curso",
+    "lista": [
+     "RDL 42/2026 (BOE de 25-11-2026, vigente desde el 26-11-2026): duelo, eutanasia, cuidados paliativos y nacimiento (ver apartado 3). Pendiente de convalidación por la Diputación Permanente.",
+     "RDL 9/2025: nacimiento y cuidado de 19 semanas (convalidado en septiembre de 2025).",
+     "Anteproyecto de Ley de Administración Abierta: el Consejo de Ministros lo aprobó el 7 de octubre de 2025 para sustituir y ampliar la Ley 19/2013 (más publicidad activa, agendas de los altos cargos, transparencia por defecto, reforma del CTBG). A diciembre de 2026 no es ley: la Ley 19/2013 sigue vigente. Además, la disolución de las Cortes hace caducar los proyectos que estuvieran en tramitación.",
+     "Acuerdo Marco por la mejora del empleo público y el servicio a la ciudadanía (Gobierno, UGT y CSIF, 27 de noviembre de 2025), publicado en el BOE en febrero de 2026: plan de mejora retributiva, planificación de efectivos y modernización.",
+     "Ley 20/2021: estabilización del empleo temporal, límite de 3 años para los interinos en plaza vacante y compensación económica por cese en caso de incumplimiento."
+    ]
+   },
+   {
+    "h": "11. Cómo lo pregunta el tribunal",
+    "lista": [
+     "TREBEP: clases de personal (art. 8), requisitos de acceso, órganos de selección, grupos y titulaciones, carrera (la carrera horizontal se basa, entre otros factores, en el «conocimiento», como se preguntó sobre el art. 78), situaciones, faltas y prescripción.",
+     "Ley 19/2013: contenido de la solicitud (art. 17.2: identidad, información solicitada, dirección de contacto preferentemente electrónica y modalidad de acceso), a quién se dirige (al titular del órgano que posee la información), los plazos del art. 20 y del art. 24 (3 meses para el CTBG, silencio desestimatorio), la composición de la Comisión del CTBG (art. 36), quién controla la publicidad activa de la AGE (el CTBG) y los principios del Portal (art. 11: accesibilidad, interoperabilidad y reutilización).",
+     "Agenda 2030: año (2015), número de ODS (17), cuál es el ODS 1 (fin de la pobreza) o cuál no existe (por ejemplo, «aguas residuales»).",
+     "Gobierno abierto: compromisos de los planes (el IV se preguntó en LI y PI 2022-2023)."
     ]
    }
   ],
@@ -1675,7 +1794,77 @@ window.TAI_TEMARIO.I = [
    "Excedencia por interés particular: 5 años previos de servicio; por violencia de género: sin tiempo mínimo.",
    "Acceso a la información: el silencio es DESESTIMATORIO y la reclamación al CTBG es potestativa.",
    "El derecho de acceso no exige motivación; la falta de motivación no es causa de rechazo.",
-   "La Agenda 2030 tiene 17 ODS y 169 metas (no 169 objetivos)."
+   "La Agenda 2030 tiene 17 ODS y 169 metas (no 169 objetivos).",
+   "El permiso por duelo de 10 días hábiles (RDL 42/2026) es solo para el cónyuge, la pareja de hecho y los familiares de primer grado de consanguinidad; los demás siguen con 3 o 5 días.",
+   "Nacimiento: 19 semanas por el RDL 9/2025; 20 semanas por el RDL 42/2026, con régimen transitorio. No confundir con las 16 semanas anteriores a julio de 2025.",
+   "La reclamación ante el CTBG es POTESTATIVA y el CTBG resuelve en 3 meses con silencio desestimatorio.",
+   "En el CTBG está la AIReF y la Secretaría de Estado de Función Pública (antes de Administraciones Públicas), no la «Subsecretaría».",
+   "El Portal de la Transparencia sigue los principios de accesibilidad, interoperabilidad y reutilización (no «integridad» ni «disponibilidad»).",
+   "La Agenda 2030 se aprobó en 2015 (Asamblea General de la ONU, 25 de septiembre), no en 2030.",
+   "El V Plan de Gobierno Abierto abarca 2025-2029 (cuatro años), mientras que los tres primeros planes fueron bienales.",
+   "La Ley de Administración Abierta es un anteproyecto: la norma vigente sigue siendo la Ley 19/2013."
+  ],
+  "flashcards": [
+   {
+    "f": "Clases de empleados públicos (art. 8 TREBEP)",
+    "b": "Funcionarios de carrera, funcionarios interinos, personal laboral (fijo, indefinido o temporal) y personal eventual."
+   },
+   {
+    "f": "Titulación del grupo C1",
+    "b": "Título de Bachiller o Técnico."
+   },
+   {
+    "f": "Cupo de reserva para personas con discapacidad",
+    "b": "No inferior al 7 % de las vacantes, del que al menos el 2 % es para discapacidad intelectual (art. 59)."
+   },
+   {
+    "f": "Sistemas selectivos de funcionarios de carrera",
+    "b": "Oposición y concurso-oposición; el concurso, solo excepcionalmente y por ley (art. 61)."
+   },
+   {
+    "f": "Prescripción de faltas y sanciones",
+    "b": "Faltas: muy graves 3 años, graves 2 años, leves 6 meses. Sanciones: muy graves 3 años, graves 2 años, leves 1 año."
+   },
+   {
+    "f": "Duración máxima de la suspensión firme de funciones",
+    "b": "6 años."
+   },
+   {
+    "f": "Permiso por duelo (RDL 42/2026)",
+    "b": "10 días hábiles por el cónyuge, la pareja de hecho o un familiar de primer grado de consanguinidad, dentro de las 4 semanas siguientes."
+   },
+   {
+    "f": "Permiso por nacimiento y cuidado en 2026",
+    "b": "19 semanas (RDL 9/2025) que pasan a 20 (34 en monoparentales) con el RDL 42/2026."
+   },
+   {
+    "f": "Plazo para resolver una solicitud de acceso a la información",
+    "b": "1 mes, ampliable 1 mes más; silencio desestimatorio (art. 20)."
+   },
+   {
+    "f": "Reclamación ante el CTBG",
+    "b": "Potestativa, en 1 mes; el CTBG resuelve en 3 meses; silencio desestimatorio (art. 24)."
+   },
+   {
+    "f": "Principios del Portal de la Transparencia (art. 11)",
+    "b": "Accesibilidad, interoperabilidad y reutilización."
+   },
+   {
+    "f": "Composición de la Comisión de Transparencia y Buen Gobierno (art. 36)",
+    "b": "Presidente, un diputado, un senador y representantes del Tribunal de Cuentas, el Defensor del Pueblo, la AEPD, la Secretaría de Estado de Función Pública y la AIReF."
+   },
+   {
+    "f": "Agenda 2030",
+    "b": "Aprobada por la Asamblea General de la ONU el 25-09-2015: 17 ODS y 169 metas; las «5 P»."
+   },
+   {
+    "f": "Planes de Gobierno Abierto vigente y anterior",
+    "b": "IV Plan 2020-2024; V Plan 2025-2029 (aprobado el 6-10-2025, 10 compromisos)."
+   },
+   {
+    "f": "Dónde se inscriben las resoluciones de compatibilidad",
+    "b": "En los Registros de Personal correspondientes (art. 18 Ley 53/1984)."
+   }
   ]
  },
  {
