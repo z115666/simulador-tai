@@ -630,10 +630,26 @@
     if (qs.length) { out.push('', `## Preguntas oficiales INAP 2018-2025 de este tema (${qs.length})`); qs.forEach((q, i) => out.push('', `${i + 1}. [${q.src}] ${q.q}`, ...q.o.map((o, j) => `   ${L[j]}) ${o}`), `   Respuesta correcta: ${L[q.c]}`, ...(q.e ? ['   Explicación: ' + q.e] : []))); }
     return out.join('\n');
   }
+  // Órdenes de audio pensadas para escuchar sin pantalla (metro, coche): conversación entre dos presentadores.
+  const AUDIO_VARS = {
+    clase: { t: 'Clase completa (15-25 min)', fmt: 'formato «Análisis en profundidad» (o el predeterminado) y duración «Más largo»' },
+    expres: { t: 'Repaso exprés (5-8 min)', fmt: 'formato «Breve» y duración «Más corto»' },
+    trampas: { t: 'Trampas y simulacro oral (10-15 min)', fmt: 'formato «Debate» (o el predeterminado)' }
+  };
+  function audioPrompt(k, v) {
+    const tn = k ? `el tema ${TMAP[k].b}.${TMAP[k].t} (${TMAP[k].tit})` : 'los temas de mi pack semanal y mis fallos';
+    const common = `Idioma: español de España. Usa solo las fuentes seleccionadas. Es para escuchar en el metro o en el coche, sin mirar la pantalla: no hagas referencia a tablas, imágenes ni «como se ve aquí»; convierte las tablas en comparaciones habladas («A frente a B»). Di en voz alta números, plazos, porcentajes y artículos («artículo 103 de la Constitución»), y la primera vez que salga una sigla di qué significa. Tono de profesor de academia cercano, sin relleno ni introducciones largas.`;
+    if (v === 'expres') return `Conversación breve entre dos presentadores para repasar ${tn} de la oposición TAI (C1, AGE) justo antes de un examen. ${common}
+Estructura: 1) el tema en tres frases; 2) solo las «Ideas clave» con sus cifras exactas; 3) las tres trampas más peligrosas de «Trampas del tribunal»; 4) cierre con 5 preguntas rápidas tipo examen: uno pregunta, pausa breve y el otro responde.`;
+    if (v === 'trampas') return `Conversación entre dos presentadores sobre ${tn} de la oposición TAI (C1, AGE) en formato de simulacro oral. ${common}
+Estructura: 1) uno de ellos plantea, una a una, todas las «Trampas del tribunal» como si fueran preguntas de examen con su opción incorrecta típica; el otro explica por qué es incorrecta y cuál es la buena, citando la norma o el dato; 2) después, 10 preguntas tipo INAP del tema: se lee la pregunta con sus cuatro opciones, se hace una pausa breve para pensar y se da la respuesta razonada; 3) cierre con las 3 ideas que no se pueden olvidar.`;
+    return `Conversación entre dos presentadores que explican ${tn} de la oposición TAI (C1, AGE), como una clase de academia, centrada en lo que pregunta el tribunal del INAP. ${common}
+Estructura: 1) mapa del tema en tres frases y por qué cae en el examen; 2) recorrido por los apartados en orden, con un ejemplo cotidiano de cada concepto difícil; 3) detente en todas las «Ideas clave» y en todas las «Trampas del tribunal»: uno plantea la trampa como pregunta y el otro la resuelve; 4) propón 2 o 3 reglas mnemotécnicas; 5) resumen final en un minuto y 5 preguntas rápidas tipo examen con pausa breve antes de cada respuesta.`;
+  }
   function nlmPrompt(kind, k, extra) {
     const x = (k && TEMARIO[k]) || {}; const nm = k ? `del tema ${temaName(k)}` : 'de mis fallos';
     const base = 'Responde en español de España. Usa solo las fuentes del cuaderno y cita la norma o el artículo cuando corresponda.';
-    if (kind === 'audio') return `Resumen en audio ${nm} para la oposición TAI (C1) de la AGE, como una clase de academia centrada en lo que pregunta el tribunal del INAP. Céntrate en: ${(x.clave || []).join(' / ')}. Menciona las trampas habituales: ${(x.trampas || []).slice(0, 6).join(' / ')}. ${base}`;
+    if (kind === 'audio') return audioPrompt(k, S.cfg.audioVar || 'clase');
     if (kind === 'test') return `Hazme un test de 15 preguntas ${nm} al estilo del INAP para la oposición TAI: 4 opciones, una sola correcta, penalización de −1/3. Pregúntame de una en una, espera mi respuesta, corrígeme explicando por qué es correcta y por qué fallan las demás, y al final dame la nota y lo que debo repasar. ${base}`;
     if (kind === 'cards') return `Genera 30 tarjetas de estudio ${nm} (pregunta corta → respuesta corta) con los datos que más pregunta el tribunal: plazos, artículos, órganos, cifras, siglas, comandos y diferencias entre conceptos parecidos. ${base}`;
     if (kind === 'guia') return `Elabora una guía de estudio ${nm}: un mapa mental en esquema jerárquico, un cuadro comparativo de los conceptos que se confunden, las 10 cosas que más pregunta el tribunal y 5 reglas mnemotécnicas. ${base}`;
@@ -643,7 +659,7 @@
   const fallosText = (qs) => qs.slice(0, 25).map((q, i) => `${i + 1}. ${q.q}\n${q.o.map((o, j) => `   ${L[j]}) ${o}`).join('\n')}\n   Correcta: ${L[q.c]}`).join('\n\n');
   // Asistente en 3 pasos: 1) fuente del tema en el cuaderno, 2) copiar la orden (gesto propio, fiable también en Safari/iPad), 3) abrir el cuaderno y dónde pegarla.
   const NLM_GUIDE = {
-    audio: { t: 'Resumen en audio', where: ['En el cuaderno, abre el panel <b>Studio</b> (a la derecha; en el móvil, pestaña Studio).', 'En <b>Resumen de audio</b> pulsa el lápiz o <b>Personalizar</b>.', 'Pega la orden en el cuadro de instrucciones, elige idioma Español y la duración, y pulsa <b>Generar</b>.', 'Tarda unos minutos. Después puedes escucharlo o descargarlo, también en la app NotebookLM del móvil.'] },
+    audio: { t: 'Resumen en audio', where: ['En el cuaderno, abre el panel <b>Studio</b> (a la derecha; en el móvil, pestaña Studio).', 'En <b>Resumen de audio</b> pulsa el lápiz o <b>Personalizar</b>.', 'Pega la orden en el cuadro de instrucciones, elige idioma <b>Español</b> y, si te deja, <span data-audiofmt>' + AUDIO_VARS.clase.fmt + '</span>. Pulsa <b>Generar</b>.', 'Tarda unos minutos. Descárgalo o escúchalo en la app NotebookLM del móvil, que permite oírlo con la pantalla bloqueada y en segundo plano.'] },
     test: { t: 'Test tipo INAP', where: ['Pega la orden en el <b>chat</b> del cuaderno (cuadro inferior) y envíala.', 'Responde de una en una: te corrige y al final te da la nota.'] },
     cards: { t: 'Tarjetas', where: ['Pega la orden en el <b>chat</b> del cuaderno y envíala.', 'Si tu cuaderno tiene <b>Tarjetas</b> en Studio, también puedes pulsar su lápiz y pegarla allí.'] },
     guia: { t: 'Guía y mapa mental', where: ['Pega la orden en el <b>chat</b> del cuaderno y envíala.', 'Para el mapa visual, usa también <b>Mapa mental</b> en Studio.'] },
@@ -655,10 +671,12 @@
     const s1 = !k ? '' : step(1, 'El tema tiene que estar en tu cuaderno', up ? `<p class="small">${ico('check', 'sm')} Marcado como subido. <button class="btn ghost sm" type="button" data-nlmsrc="${k}" data-v="0">Cambiar</button></p>` : `<p class="small">Solo la primera vez: descárgalo y en NotebookLM pulsa <b>Añadir fuente → Subir</b> (o cópialo y usa <b>Texto copiado</b>). Para que el resultado sea solo de este tema, deja marcada únicamente su fuente en la lista de Fuentes.</p>
         <div class="row"><button class="btn secondary sm" type="button" data-nlm="src" data-k="${k}">${ico('down', 'sm')} Descargar tema (.md)</button><button class="btn secondary sm" type="button" data-nlm="copy" data-k="${k}">Copiar texto del tema</button><button class="btn ghost sm" type="button" data-nlmsrc="${k}" data-v="1">${ico('check', 'sm')} Ya lo he subido</button></div>`);
     const n0 = k ? 2 : 1;
-    const s2 = step(n0, 'Copia la orden', `<textarea readonly class="nlm-prompt" id="nlmPrompt" aria-label="Orden para NotebookLM">${esc(prompt)}</textarea><div class="row"><button class="btn" type="button" data-nlmcopy>${ico('check', 'sm')} Copiar orden</button><span class="small" id="nlmCopied" aria-live="polite"></span></div>`);
+    const vsel = kind === 'audio' ? `<label class="field" style="margin:0 0 8px"><span>Tipo de audio</span><select data-nlmvar>${Object.entries(AUDIO_VARS).map(([v, o]) => `<option value="${v}" ${(S.cfg.audioVar || 'clase') === v ? 'selected' : ''}>${o.t}</option>`).join('')}</select></label>` : '';
+    const s2 = step(n0, 'Copia la orden', `${vsel}<textarea readonly class="nlm-prompt" id="nlmPrompt" aria-label="Orden para NotebookLM">${esc(prompt)}</textarea><div class="row"><button class="btn" type="button" data-nlmcopy>${ico('check', 'sm')} Copiar orden</button><span class="small" id="nlmCopied" aria-live="polite"></span></div>`);
     const s3 = step(n0 + 1, 'Abre tu cuaderno y pégala', `${list.length ? `<div class="row"><select data-nlm-sel aria-label="Cuaderno" style="width:auto">${list.map((x, i) => `<option value="${i}" ${(S.cfg.nlmSel || 0) === i ? 'selected' : ''}>${esc(x.n)}</option>`).join('')}</select><a class="btn" id="nlmGo" href="${esc((list[S.cfg.nlmSel || 0] || list[0]).u)}" target="_blank" rel="noopener noreferrer">${ico('ext', 'sm')} Abrir NotebookLM</a></div>` : '<p class="small"><a href="#/ajustes">Añade tu cuaderno en Ajustes</a>.</p>'}<ol class="small nlm-where">${g.where.map((w) => `<li>${w}</li>`).join('')}</ol>`);
     const alt = kind === 'audio' && k ? `<div class="notice info small" style="margin-top:12px"><b>¿Lo quieres ya?</b> Escucha el tema al momento con la voz del dispositivo (sin conexión): <button class="btn secondary sm" type="button" data-nlmtts="${k}">${ico('play', 'sm')} Escuchar ahora</button></div>` : '';
     openSheet(`NotebookLM · ${g.t}`, `<ol class="nlm-steps">${s1}${s2}${s3}</ol>${alt}`);
+    const af = $('#sheet [data-audiofmt]'); if (af) af.textContent = AUDIO_VARS[S.cfg.audioVar || 'clase'].fmt;
   }
   function nlmOpen(prompt) { nlmGuide('fallos', null, prompt); }
   function nlmAction(kind, k) {
@@ -892,7 +910,8 @@
     const fall = Q.filter((q) => S.fallos[q.id] !== undefined);
     const md = [`# Pack semanal TAI · ${new Date().toLocaleDateString('es-ES')}`, '', `Temas de la semana: ${ks.map((k) => temaName(k)).join('; ') || 'ninguno pendiente'}.`, '', ...ks.map((k) => temaMarkdown(k) + '\n\n---\n'), fall.length ? `## Mis fallos pendientes (${fall.length})\n\n` + fallosText(fall) : ''].join('\n');
     download(`TAI_pack_semana_${dayStr()}.md`, md);
-    const prompt = `Este es mi pack de estudio de la semana para la oposición TAI (C1, AGE): ${ks.map((k) => temaName(k)).join('; ')}. Crea un resumen en audio tipo clase de academia que repase estos temas centrándose en lo que pregunta el tribunal del INAP y en mis fallos. Responde en español de España y usa solo las fuentes del cuaderno.`;
+    const prompt = audioPrompt(null, 'clase') + `
+Los temas de esta semana son: ${ks.map((k) => TMAP[k].b + '.' + TMAP[k].t).join(', ')}. Dedica la parte final a explicar «Mis fallos pendientes» uno a uno.`;
     copyText(prompt).then((ok) => toast(ok ? 'Pack descargado y orden del audio copiada: súbelo a NotebookLM y pégala en «Personalizar».' : 'Pack descargado. Súbelo a NotebookLM como fuente.'));
   }
 
@@ -1592,6 +1611,7 @@ Cómo enseñas:
   });
   document.addEventListener('change', (e) => {
     const tr = e.target.closest('[data-ttsrate]'); if (tr) { S.cfg.ttsRate = +tr.value; save('cfg'); if (TTS) { TTS.rate = +tr.value; speechSynthesis.cancel(); if (!TTS.paused) setTimeout(ttsSpeak, 50); } return; }
+    const nv = e.target.closest('[data-nlmvar]'); if (nv) { S.cfg.audioVar = nv.value; save('cfg'); const ta = $('#nlmPrompt'); const k = ($('#sheet [data-nlmtts]') || {}).dataset ? $('#sheet [data-nlmtts]').dataset.nlmtts : S.cfg.last; if (ta) ta.value = audioPrompt(k, nv.value); const af = $('#sheet [data-audiofmt]'); if (af) af.textContent = AUDIO_VARS[nv.value].fmt; const m = $('#nlmCopied'); if (m) m.textContent = ''; return; }
     const ns = e.target.closest('[data-nlm-sel]'); if (ns) { S.cfg.nlmSel = +ns.value; save('cfg'); const go = $('#nlmGo'); const n = nlmList()[+ns.value]; if (go && n) go.href = n.u; return; }
     const c = e.target.closest('[data-chk]'); if (c) { const k = c.dataset.chk; if (c.checked) markStudied(k); else { delete S.check[k]; delete PL.rev[k]; savePlan(); } save('check'); toast(c.checked ? 'Tema marcado como estudiado.' : 'Marca retirada.'); }
   });
