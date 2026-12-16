@@ -372,484 +372,897 @@ window.TAI_TEMARIO.IV = [
  {
   "b": "IV",
   "t": 2,
-  "tit": "Administración de bases de datos; sistemas de almacenamiento y su virtualización; copias de seguridad y recuperación; virtualización de sistemas y puestos",
+  "tit": "Administración de bases de datos. Sistemas de almacenamiento y su virtualización. Políticas de copias de seguridad y recuperación. Virtualización de sistemas y de puestos",
   "normas": [
    {
-    "nombre": "Oracle Database Administrator’s Guide y RMAN",
+    "nombre": "CCN-STIC 804 · Guía de implantación del ENS (copias de seguridad y continuidad)",
+    "url": "https://www.ccn-cert.cni.es/es/guias/guias-series-ccn-stic/guias-de-acceso-publico-ccn-stic.html"
+   },
+   {
+    "nombre": "Real Decreto 311/2022 · Esquema Nacional de Seguridad (medida mp.info.6 copias de seguridad)",
+    "url": "https://www.boe.es/eli/es/rd/2022/05/03/311/con"
+   },
+   {
+    "nombre": "Red Hat Enterprise Linux · Gestión de volúmenes lógicos (LVM2)",
+    "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/"
+   },
+   {
+    "nombre": "PostgreSQL · Administración, psql y copias de seguridad",
+    "url": "https://www.postgresql.org/docs/current/admin.html"
+   },
+   {
+    "nombre": "Oracle · Database Administrator's Guide y RMAN",
     "url": "https://docs.oracle.com/en/database/oracle/oracle-database/"
    },
    {
-    "nombre": "SNIA · diccionario de almacenamiento",
-    "url": "https://www.snia.org/education/online-dictionary"
-   },
-   {
-    "nombre": "CCN-STIC: medidas del ENS de copias de seguridad [mp.info.6] y continuidad [op.cont]",
-    "url": "https://www.ccn-cert.cni.es/es/guias.html"
+    "nombre": "Microsoft Learn · Administración de SQL Server y Hyper-V",
+    "url": "https://learn.microsoft.com/es-es/sql/relational-databases/"
    }
   ],
-  "resumen": "Funciones del administrador de bases de datos (DBA): instalación, arquitectura de instancia, usuarios y seguridad, rendimiento, monitorización y copias (con ejemplos de Oracle, SQL Server, MySQL y PostgreSQL); almacenamiento DAS, NAS y SAN, protocolos, RAID, virtualización y aprovisionamiento; políticas de copia de seguridad y recuperación (tipos, regla 3-2-1, RPO/RTO, soportes, continuidad); y virtualización de servidores, contenedores frente a máquinas virtuales y escritorios virtuales (VDI).",
+  "resumen": "Tema fundamental del Bloque IV y pieza central de prácticamente todos los supuestos prácticos de Sistemas (57 preguntas oficiales entre 2018 y 2025). Cubre la administración diaria de los principales SGBD (Oracle, SQL Server, PostgreSQL y MySQL/MariaDB), las arquitecturas de almacenamiento (DAS, NAS, SAN), todos los niveles RAID (0, 1, 2, 3, 4, 5, 6 y 10), la virtualización del almacenamiento (LVM2, Thin Provisioning, deduplicación, SDS y VTL), las políticas de copias de seguridad y recuperación ante desastres (completa, incremental, diferencial, snapshots, regla 3-2-1-1-0, RPO/RTO y ENS) y la virtualización de servidores (hipervisores tipo 1 y 2) y de puestos de trabajo (VDI persistente y no persistente).",
   "clave": [
-   "Copia completa, incremental (lo cambiado desde la última copia de cualquier tipo) y diferencial (desde la última completa). Restaurar una diferencial exige completa + última diferencial.",
-   "Regla 3-2-1: 3 copias, 2 soportes distintos, 1 fuera de las instalaciones (y hoy, al menos una inmutable o desconectada).",
-   "RPO: datos que se pueden perder (antigüedad de la última copia). RTO: tiempo máximo para recuperar el servicio.",
-   "NAS: ficheros por red (NFS, SMB). SAN: bloques por red dedicada (Fibre Channel, iSCSI).",
-   "Hipervisor tipo 1 (nativo: ESXi, Hyper-V, KVM) frente a tipo 2 (alojado: VirtualBox, VMware Workstation)."
+   "Puertos por defecto de SGBD: SQL Server TCP 1433 · Oracle TCP 1521 · MySQL/MariaDB TCP 3306 · PostgreSQL TCP 5432.",
+   "Almacenamiento: DAS = conexión directa; NAS = nivel de FICHERO en red LAN (SMB/CIFS, NFS); SAN = nivel de BLOQUE en red dedicada (Fibre Channel, iSCSI, NVMe-oF).",
+   "RAID críticos: RAID 0 (striping, 0 tolerancia), RAID 1 (espejo, mín. 2), RAID 2 (códigos Hamming), RAID 4 (bloques + 1 disco de paridad dedicada), RAID 5 (paridad distribuida, mín. 3, tolera 1 fallo), RAID 6 (doble paridad distribuida, mín. 4, tolera 2 fallos), RAID 10 (1+0, mín. 4).",
+   "LVM2 en Linux: PV (disco/partición) → VG (grupo de volúmenes) → LV (volumen lógico). Al ampliar un LV (lvextend) hay que ampliar después el sistema de archivos (xfs_growfs o resize2fs), salvo usar lvextend -r.",
+   "Copia diferencial guarda cambios desde la ÚLTIMA COMPLETA (restaura con completa + última diferencial); incremental guarda cambios desde la ÚLTIMA DE CUALQUIER TIPO (restaura completa + todas las incrementales en orden).",
+   "Un snapshot NO es una copia de seguridad: es una captura puntual dependiente del mismo almacenamiento; si falla la cabina o se cifra el volumen, el snapshot también se pierde.",
+   "Regla 3-2-1 (evolucionada a 3-2-1-1-0): 3 copias de los datos, en 2 soportes distintos, 1 fuera de las instalaciones, 1 inmutable o desconectada (air-gapped) frente a ransomware y 0 errores en pruebas de restauración.",
+   "Hipervisor Tipo 1 (bare-metal: ESXi, Hyper-V, KVM, Xen, PowerVM) corre directo sobre el hardware sin SO anfitrión; Tipo 2 (VirtualBox, VMware Workstation) corre sobre un SO anfitrión. En VDI no persistente todos parten de la misma imagen maestra y no guardan cambios locales."
   ],
   "secciones": [
    {
-    "h": "1. El administrador de bases de datos (DBA)",
-    "lista": [
-     "Funciones: instalación y actualización del SGBD, creación de bases de datos y esquemas, gestión del almacenamiento (espacios de tablas, ficheros de datos), seguridad (usuarios, roles, privilegios, cifrado, auditoría), rendimiento (índices, estadísticas, planes de ejecución), copias de seguridad y recuperación, alta disponibilidad, monitorización y soporte a desarrollo.",
-     "Arquitectura Oracle: instancia (memoria SGA y PGA y procesos de fondo: DBWn escribe los bloques, LGWR escribe el registro de rehacer, CKPT, SMON, PMON, ARCn archiva) y base de datos (ficheros de datos, ficheros de control, ficheros de registro de rehacer —redo log— en línea y archivados). Espacios de tablas (tablespaces) SYSTEM, SYSAUX, UNDO, TEMP y de usuario. Desde 12c, arquitectura multiinquilino (CDB contenedora con PDB conectables).",
-     "SQL Server: instancias, bases de datos del sistema (master, model, msdb, tempdb), ficheros .mdf/.ndf (datos) y .ldf (registro de transacciones), modelos de recuperación (simple, completo y registro masivo), SQL Server Agent para trabajos. Puerto por defecto del motor: TCP 1433.",
-     "MySQL/MariaDB: motor InnoDB (transaccional), puerto 3306, mysqldump para copias lógicas, registro binario (binlog) para replicación y recuperación a un punto en el tiempo. PostgreSQL: puerto 5432, pg_dump/pg_basebackup, registro WAL.",
-     "Seguridad: usuarios con contraseñas robustas o autenticación integrada, roles, mínimo privilegio, cuentas por defecto deshabilitadas, cifrado transparente de datos (TDE) y en tránsito (TLS), auditoría de accesos y enmascaramiento de datos en entornos de prueba.",
-     "Consultar sesiones y usuarios conectados: en Oracle, la vista V$SESSION (columnas USERNAME, MACHINE, PROGRAM); en MySQL, SHOW PROCESSLIST o information_schema.PROCESSLIST; en SQL Server, sys.dm_exec_sessions.",
-     "Rendimiento: plan de ejecución (EXPLAIN PLAN), estadísticas del optimizador, índices adecuados, particionamiento, informes AWR (Oracle) y monitorización de esperas, bloqueos y consumo.",
-     "Alta disponibilidad: replicación, clúster (Oracle RAC), Oracle Data Guard (base en espera), Always On (SQL Server), replicación nativa de PostgreSQL y MySQL."
-    ]
-   },
-   {
-    "h": "2. Sistemas de almacenamiento",
-    "tabla": {
-     "cols": [
-      "Arquitectura",
-      "Acceso",
-      "Protocolos y características"
-     ],
-     "rows": [
-      [
-       "DAS (Direct Attached Storage)",
-       "Bloques, conectado directamente a un servidor",
-       "SATA, SAS, NVMe; sencillo, no compartido"
-      ],
-      [
-       "NAS (Network Attached Storage)",
-       "Ficheros, por la red de datos (LAN)",
-       "NFS (Unix/Linux), SMB/CIFS (Windows); el NAS gestiona su propio sistema de ficheros"
-      ],
-      [
-       "SAN (Storage Area Network)",
-       "Bloques, por una red dedicada de alta velocidad",
-       "Fibre Channel (FC, con conmutadores FC y direcciones WWN; zoning y LUN masking), iSCSI (SCSI sobre TCP/IP), FCoE, NVMe-oF. El servidor ve LUN como discos locales"
-      ],
-      [
-       "Almacenamiento de objetos",
-       "Objetos con metadatos mediante API HTTP",
-       "Compatible con Amazon S3; muy escalable, ideal para copias, archivos y contenidos"
-      ],
-      [
-       "Almacenamiento definido por software / hiperconvergencia (HCI)",
-       "Agrega los discos locales de varios servidores",
-       "VMware vSAN, Ceph, Nutanix, Storage Spaces Direct"
-      ]
-     ]
-    },
-    "lista": [
-     "RAID (tema II.2): 0 (bandas, sin redundancia), 1 (espejo), 5 (paridad distribuida, mínimo 3 discos, 1 fallo), 6 (doble paridad, mínimo 4, 2 fallos) y 10 (espejos en banda, mínimo 4 discos, capacidad útil 50 %). Discos de reserva activa (hot spare).",
-     "Virtualización del almacenamiento: abstrae los recursos físicos en un conjunto común del que se asignan volúmenes lógicos. Técnicas: aprovisionamiento fino o thin provisioning (el volumen se presenta con su tamaño total pero solo consume el espacio realmente escrito; frente al aprovisionamiento grueso o thick), deduplicación (elimina bloques repetidos), compresión, instantáneas (snapshots), replicación síncrona (sin pérdida de datos, corta distancia) y asíncrona (larga distancia), escalonado automático por niveles (tiering: SSD frente a HDD).",
-     "Sistemas de ficheros y volúmenes: LVM en Linux (tema IV.1), Espacios de almacenamiento en Windows, ZFS. Cuotas de disco.",
-     "Monitorización de la capacidad: informes de ocupación (df, herramientas del fabricante), previsiones de crecimiento y alertas por umbral."
-    ]
-   },
-   {
-    "h": "3. Políticas de copias de seguridad",
-    "tabla": {
-     "cols": [
-      "Tipo de copia",
-      "Qué copia",
-      "Ventajas e inconvenientes"
-     ],
-     "rows": [
-      [
-       "Completa (total)",
-       "Todos los datos seleccionados",
-       "Restauración más sencilla y rápida; más tiempo y espacio"
-      ],
-      [
-       "Incremental",
-       "Lo modificado desde la última copia de CUALQUIER tipo",
-       "Copias más rápidas y pequeñas; la restauración necesita la completa y TODAS las incrementales posteriores"
-      ],
-      [
-       "Diferencial",
-       "Lo modificado desde la última copia COMPLETA",
-       "Crece cada día; la restauración solo necesita la completa y la última diferencial"
-      ],
-      [
-       "Sintética e incremental perpetua",
-       "Se construye una completa a partir de la anterior y las incrementales",
-       "Evita repetir copias completas"
-      ],
-      [
-       "Instantánea (snapshot)",
-       "Imagen del estado en un instante (suele depender del almacenamiento original)",
-       "Muy rápida; NO sustituye a una copia en un soporte independiente"
-      ]
-     ]
-    },
-    "lista": [
-     "Regla 3-2-1: al menos 3 copias de los datos, en 2 tipos de soporte distintos y 1 de ellas fuera de las instalaciones. Evolución 3-2-1-1-0: una copia inmutable o desconectada (air gap) frente al ransomware y 0 errores en las pruebas de restauración.",
-     "RPO (Recovery Point Objective): pérdida máxima de datos tolerable, determina la frecuencia de las copias. RTO (Recovery Time Objective): tiempo máximo hasta restablecer el servicio. Se fijan con el análisis de impacto en el negocio (BIA).",
-     "Esquemas de rotación de soportes: abuelo-padre-hijo (GFS: diarias, semanales y mensuales) y torre de Hanoi. Política de retención según requisitos legales y de negocio.",
-     "Soportes y destinos: cinta (LTO, con WORM y cifrado), disco, NAS, appliance de copia, almacenamiento de objetos inmutable y nube. Cifrado de las copias y custodia de las claves.",
-     "Copias en caliente (con el sistema en servicio) o en frío (detenido); consistentes con la aplicación (VSS en Windows, modo copia de las bases de datos).",
-     "Herramientas: Veeam, Commvault, Veritas NetBackup, Bacula, Bareos, Windows Server Backup, Azure Backup; para bases de datos, RMAN (Oracle), copias nativas de SQL Server (BACKUP DATABASE / LOG), mysqldump y pg_dump.",
-     "Probar periódicamente la restauración es tan importante como hacer la copia. En el ENS, la medida [mp.info.6] exige copias de seguridad que permitan recuperar la información."
-    ]
-   },
-   {
-    "h": "4. Recuperación y continuidad",
-    "lista": [
-     "Oracle RMAN (Recovery Manager): copias completas e incrementales (niveles 0 y 1), copias en caliente con la base en modo ARCHIVELOG, catálogo de recuperación, validación y recuperación a un punto en el tiempo. Órdenes: BACKUP DATABASE PLUS ARCHIVELOG; RESTORE DATABASE; RECOVER DATABASE; LIST BACKUP; LIST SCRIPT NAMES (lista los scripts globales y locales almacenados). Exportación lógica con Data Pump (expdp/impdp).",
-     "Recuperación ante una base de datos corrupta: restaurar la última copia completa y aplicar las incrementales o el registro de transacciones o redo archivado hasta el último punto consistente (recuperación hacia delante, roll forward).",
-     "Plan de continuidad de negocio (PCN) y plan de recuperación ante desastres (DRP): CPD de respaldo (en frío, templado o en caliente), replicación entre sedes, procedimientos y pruebas periódicas. En el ENS: medidas [op.cont] de análisis de impacto, plan de continuidad, pruebas periódicas y medios alternativos. Norma ISO 22301 (gestión de la continuidad).",
-     "Alta disponibilidad (evitar la parada) frente a recuperación (restablecer tras la parada): ambas se complementan."
-    ]
-   },
-   {
-    "h": "5. Virtualización de sistemas",
-    "tabla": {
-     "cols": [
-      "Concepto",
-      "Descripción"
-     ],
-     "rows": [
-      [
-       "Hipervisor tipo 1 (nativo o bare metal)",
-       "Se ejecuta directamente sobre el hardware: VMware ESXi, Microsoft Hyper-V, KVM, Xen, Proxmox VE. Uso en servidores"
-      ],
-      [
-       "Hipervisor tipo 2 (alojado)",
-       "Se ejecuta como aplicación sobre un sistema operativo anfitrión: VirtualBox, VMware Workstation, Parallels"
-      ],
-      [
-       "Virtualización completa, paravirtualización y asistida por hardware",
-       "El SO invitado no se modifica / se modifica para cooperar con el hipervisor / usa extensiones Intel VT-x y AMD-V"
-      ],
-      [
-       "Gestión",
-       "VMware vCenter, System Center VMM, oVirt; migración en vivo (vMotion, Live Migration), alta disponibilidad (HA), balanceo de recursos (DRS), plantillas y clones, instantáneas"
-      ],
-      [
-       "Contenedores",
-       "Virtualización a nivel de sistema operativo: comparten el núcleo del anfitrión, son más ligeros y arrancan en segundos; menor aislamiento que una máquina virtual (tema IV.3)"
-      ]
-     ]
-    },
-    "lista": [
-     "Ventajas: consolidación de servidores y ahorro, aislamiento, aprovisionamiento rápido, alta disponibilidad, recuperación más sencilla y entornos de prueba. Riesgos: punto único de fallo en el anfitrión, proliferación descontrolada de máquinas (VM sprawl) y seguridad del hipervisor.",
-     "Formatos de disco virtual: VMDK (VMware), VHD/VHDX (Hyper-V), QCOW2 (KVM); formato de intercambio OVF/OVA."
-    ]
-   },
-   {
-    "h": "6. Virtualización de puestos de trabajo",
-    "lista": [
-     "VDI (Virtual Desktop Infrastructure): los escritorios se ejecutan como máquinas virtuales en el CPD y el usuario accede a ellos de forma remota desde cualquier dispositivo (clientes ligeros, portátiles, tabletas). Escritorios persistentes (cada usuario conserva el suyo) o no persistentes (se reinician limpios desde una imagen maestra; los datos del usuario se guardan en perfiles o almacenamiento externo).",
-     "Ventajas: gestión y parcheo centralizados, los datos no salen del CPD (seguridad), facilita el teletrabajo y la continuidad. Inconvenientes: dependencia de la red, coste de infraestructura y licencias y complejidad.",
-     "Productos: Citrix Virtual Apps and Desktops, VMware/Omnissa Horizon, Microsoft Remote Desktop Services (RDS: escritorios y aplicaciones remotas sobre sesiones compartidas) y Azure Virtual Desktop / Windows 365 (escritorio como servicio, DaaS).",
-     "Virtualización de aplicaciones (App-V, ThinApp) y de perfiles de usuario (FSLogix). Protocolos de visualización: RDP, ICA/HDX y Blast/PCoIP."
-    ]
-   }
-  ],
-  "trampas": [
-   "Incremental = desde la última copia de cualquier tipo; diferencial = desde la última COMPLETA.",
-   "Restaurar con incrementales exige la completa y todas las incrementales; con diferenciales, la completa y la última diferencial.",
-   "Un snapshot NO es una copia de seguridad independiente.",
-   "NAS comparte ficheros (NFS/SMB); SAN, bloques (FC/iSCSI).",
-   "Thin provisioning asigna el espacio bajo demanda.",
-   "RPO mide datos perdidos; RTO, tiempo de parada.",
-   "RMAN es la herramienta de copia y recuperación de Oracle; LIST SCRIPT NAMES lista los scripts almacenados.",
-   "Hyper-V y ESXi son hipervisores de tipo 1; VirtualBox, de tipo 2.",
-   "Los contenedores comparten el núcleo del anfitrión; las máquinas virtuales tienen su propio sistema operativo.",
-   "Puerto por defecto de SQL Server: 1433; MySQL: 3306; PostgreSQL: 5432; Oracle: 1521."
-  ]
- },
- {
-  "b": "IV",
-  "t": 3,
-  "tit": "Administración de servidores de correo electrónico y sus protocolos; contenedores y microservicios; cloud computing",
-  "normas": [
-   {
-    "nombre": "RFC 5321 (SMTP), RFC 9051 (IMAP4rev2), RFC 1939 (POP3)",
-    "url": "https://www.rfc-editor.org/rfc/rfc5321"
-   },
-   {
-    "nombre": "RFC 7208 (SPF), RFC 6376 (DKIM), RFC 7489 (DMARC)",
-    "url": "https://www.rfc-editor.org/rfc/rfc7489"
-   },
-   {
-    "nombre": "NIST SP 800-145 · definición de cloud computing",
-    "url": "https://csrc.nist.gov/pubs/sp/800/145/final"
-   },
-   {
-    "nombre": "Kubernetes · documentación",
-    "url": "https://kubernetes.io/es/docs/home/"
-   },
-   {
-    "nombre": "CCN-STIC 823 · utilización de servicios en la nube",
-    "url": "https://www.ccn-cert.cni.es/es/guias.html"
-   }
-  ],
-  "resumen": "Arquitectura del correo electrónico (MUA, MSA, MTA, MDA), protocolos SMTP, POP3 e IMAP y sus puertos, formato MIME, DNS y autenticación (SPF, DKIM, DMARC), seguridad y administración (Postfix, Exchange, Microsoft 365); contenedores (Docker: imágenes, contenedores, órdenes, registros) y orquestación (Kubernetes); microservicios; y cloud computing según el NIST (características, modelos de servicio y de despliegue), responsabilidad compartida, nube en la Administración y seguridad (ENS).",
-  "clave": [
-   "SMTP 25 (entre servidores), 587 (envío autenticado con STARTTLS) y 465 (SMTPS). POP3 110/995. IMAP 143/993.",
-   "Registro MX: indica el servidor de correo entrante de un dominio.",
-   "SPF publica qué servidores pueden enviar por el dominio; DKIM firma los mensajes; DMARC fija la política y los informes.",
-   "Docker: imagen (plantilla inmutable por capas) → contenedor (instancia en ejecución). docker pull, run, ps, stop, rm, images, logs, exec.",
-   "Cloud (NIST): 5 características esenciales, 3 modelos de servicio (IaaS, PaaS, SaaS) y 4 de despliegue (pública, privada, comunitaria e híbrida)."
-  ],
-  "secciones": [
-   {
-    "h": "1. Arquitectura del correo electrónico",
-    "tabla": {
-     "cols": [
-      "Componente",
-      "Función",
-      "Ejemplos"
-     ],
-     "rows": [
-      [
-       "MUA (agente de usuario)",
-       "Cliente para leer y redactar correo",
-       "Outlook, Thunderbird, Apple Mail, clientes web (webmail)"
-      ],
-      [
-       "MSA (agente de envío)",
-       "Recibe el correo del cliente autenticado (puerto 587)",
-       "Parte del servidor de correo"
-      ],
-      [
-       "MTA (agente de transferencia)",
-       "Encamina y transfiere el correo entre servidores mediante SMTP",
-       "Postfix, Sendmail, Exim, Microsoft Exchange"
-      ],
-      [
-       "MDA (agente de entrega)",
-       "Deposita el mensaje en el buzón del destinatario",
-       "Dovecot (LDA/LMTP), procmail"
-      ],
-      [
-       "Servidor de buzones",
-       "Ofrece acceso a los buzones mediante POP3 o IMAP",
-       "Dovecot, Exchange"
-      ]
-     ]
-    },
-    "lista": [
-     "Flujo: el MUA envía al MSA de su dominio por SMTP autenticado; el MTA consulta en el DNS el registro MX del dominio destino y entrega por SMTP (puerto 25) al MTA de destino; este lo entrega al MDA y el destinatario lo recupera con POP3 o IMAP (o webmail).",
-     "Formato del mensaje (RFC 5322): cabeceras (From, To, Cc, Subject, Date, Message-ID, Received) y cuerpo. MIME (Multipurpose Internet Mail Extensions) permite adjuntos, texto no ASCII, HTML y varias partes (multipart), con tipos de contenido (Content-Type) y codificación Base64.",
-     "Direcciones: parte local @ dominio. Listas de distribución y alias."
-    ]
-   },
-   {
-    "h": "2. Protocolos de correo y puertos",
-    "tabla": {
-     "cols": [
-      "Protocolo",
-      "Función",
-      "Puertos"
-     ],
-     "rows": [
-      [
-       "SMTP (Simple Mail Transfer Protocol)",
-       "Envío y transferencia entre servidores. Órdenes: HELO/EHLO, MAIL FROM, RCPT TO, DATA, QUIT. Extensiones ESMTP: STARTTLS, AUTH",
-       "25 (servidor a servidor), 587 (envío del cliente con STARTTLS, submission), 465 (SMTPS, TLS implícito)"
-      ],
-      [
-       "POP3 (Post Office Protocol v3)",
-       "Descarga los mensajes al cliente y normalmente los borra del servidor; acceso desde un único dispositivo",
-       "110 / 995 (POP3S)"
-      ],
-      [
-       "IMAP (Internet Message Access Protocol)",
-       "Gestiona los mensajes en el servidor (carpetas, estado de leído) y los sincroniza entre varios dispositivos",
-       "143 / 993 (IMAPS)"
-      ],
-      [
-       "Exchange ActiveSync, MAPI/HTTP y EWS",
-       "Protocolos propietarios de Microsoft para correo, calendario y contactos",
-       "443 (HTTPS)"
-      ],
-      [
-       "Microsoft Graph y OAuth 2.0",
-       "Acceso moderno de aplicaciones a buzones de Microsoft 365 (la autenticación básica está retirada en Exchange Online)",
-       "443"
-      ]
-     ]
-    },
-    "lista": [
-     "Para que una aplicación envíe correo mediante Microsoft 365 se usa SMTP AUTH en smtp.office365.com:587 con STARTTLS, el conector SMTP del inquilino o, preferentemente, Microsoft Graph con OAuth 2.0.",
-     "Cambio del saludo HELO/EHLO en Postfix: parámetro smtp_helo_name (por defecto, myhostname) en /etc/postfix/main.cf; el banner de bienvenida del servidor se configura con smtpd_banner."
-    ]
-   },
-   {
-    "h": "3. DNS, autenticación y seguridad del correo",
-    "tabla": {
-     "cols": [
-      "Mecanismo",
-      "Funcionamiento"
-     ],
-     "rows": [
-      [
-       "Registro MX",
-       "Indica los servidores de correo entrante de un dominio, con prioridad (menor valor = mayor preferencia)"
-      ],
-      [
-       "Registro PTR (DNS inverso)",
-       "Asocia la IP del servidor emisor a su nombre; muchos receptores lo exigen"
-      ],
-      [
-       "SPF (Sender Policy Framework)",
-       "Registro TXT con las IP o servidores autorizados a enviar correo del dominio (v=spf1 ip4:… include:… -all)"
-      ],
-      [
-       "DKIM (DomainKeys Identified Mail)",
-       "El servidor emisor firma criptográficamente el mensaje; la clave pública se publica en DNS (selector._domainkey)"
-      ],
-      [
-       "DMARC",
-       "Política del dominio ante fallos de SPF o DKIM (p=none, quarantine o reject), alineación con el remitente visible e informes"
-      ],
-      [
-       "MTA-STS y DANE",
-       "Obligan a usar TLS entre servidores; BIMI muestra el logotipo del remitente verificado"
-      ]
-     ]
-    },
-    "lista": [
-     "Amenazas: correo no deseado (spam), suplantación (spoofing), phishing, malware en adjuntos, compromiso del correo corporativo (BEC) y uso del servidor como relé abierto (open relay).",
-     "Medidas: pasarelas antispam y antimalware, listas negras (RBL) y grises (greylisting), análisis de adjuntos en entorno aislado (sandbox), cifrado TLS en el transporte, cifrado y firma de extremo a extremo con S/MIME (certificados X.509) o PGP, autenticación multifactor de los buzones, prohibición del reenvío automático externo y concienciación.",
-     "Administración: cuotas de buzón, retención y archivado, copias, registros de seguimiento de mensajes (message trace), certificados y monitorización de colas (en Postfix: postqueue -p, mailq)."
-    ]
-   },
-   {
-    "h": "4. Contenedores: Docker",
-    "lista": [
-     "Contenedor: unidad ligera que empaqueta una aplicación con sus dependencias y se ejecuta aislada sobre el núcleo del sistema anfitrión mediante espacios de nombres (namespaces: aislamiento de procesos, red, sistema de ficheros) y grupos de control (cgroups: límites de CPU y memoria). Estándares OCI para imágenes y entornos de ejecución.",
-     "Imagen: plantilla inmutable de solo lectura formada por capas, definida en un Dockerfile (FROM, RUN, COPY, ENV, EXPOSE, CMD, ENTRYPOINT). Contenedor: instancia en ejecución de una imagen con una capa de escritura.",
-     "Registros de imágenes: Docker Hub, GitHub Container Registry, Harbor, registros de la nube. Etiquetas (tags) de versión: nginx:1.27.",
-     "Volúmenes (persistencia de datos fuera del ciclo de vida del contenedor) y redes (bridge, host, overlay). Docker Compose define aplicaciones multicontenedor en un fichero YAML (docker compose up -d).",
-     "Alternativas: Podman (sin demonio y sin root, en RHEL), containerd, CRI-O. Los contenedores Windows requieren un anfitrión Windows (o el aislamiento Hyper-V).",
-     "Seguridad: imágenes mínimas y de origen confiable, análisis de vulnerabilidades (Trivy), no ejecutar como root, secretos fuera de la imagen, firmas de imágenes y límites de recursos."
+    "h": "1. Administración de bases de datos: tareas del DBA y arquitectura de los 4 SGBD",
+    "p": [
+     "El administrador de bases de datos (DBA) garantiza la disponibilidad, rendimiento, integridad y seguridad de los datos. Sus tareas abarcan la gestión de almacenamiento lógico y físico, cuentas y privilegios (mínimo privilegio), monitorización de bloqueos y consultas lentas, copias de seguridad con pruebas periódicas de restauración, alta disponibilidad (replicación, Always On, Data Guard) y parcheado."
     ],
     "tabla": {
      "cols": [
-      "Orden de Docker",
-      "Función"
+      "SGBD",
+      "Puerto TCP",
+      "Conceptos y comandos preguntados en el INAP"
      ],
      "rows": [
       [
-       "docker pull imagen",
-       "Descargar una imagen del registro (por ejemplo, de Docker Hub)"
+       "Oracle Database",
+       "1521",
+       "Tablespace = unidad lógica de almacenamiento (agrupa datafiles físicos). Memoria: SGA (compartida) y PGA (por proceso). Copias con RMAN (RMAN> list script names; lista scripts globales y locales). Exportación lógica: Data Pump (expdp/impdp)"
       ],
       [
-       "docker run -d -p 8080:80 --name web imagen",
-       "Crear y ejecutar un contenedor (en segundo plano y publicando un puerto)"
+       "Microsoft SQL Server",
+       "1433",
+       "Instantáneas de BD (Database Snapshots: vista estática de solo lectura en un punto temporal para informes/reversión rápida). Servicios: Motor BD, SQL Server Agent (jobs). Alta disponibilidad: Always On Availability Groups"
       ],
       [
-       "docker ps / docker ps -a",
-       "Listar los contenedores en ejecución / todos, incluidos los detenidos"
+       "PostgreSQL",
+       "5432",
+       "Cliente interactivo psql: \\list (o \\l) lista bases de datos, \\c bd conecta, \\dt lista tablas, \\du lista roles. WAL (Write-Ahead Logging) para recuperación PITR. VACUUM recupera espacio de tuplas muertas. Backups: pg_dump / pg_basebackup"
       ],
       [
-       "docker stop | start | restart | kill id",
-       "Detener ordenadamente / iniciar / reiniciar / detener inmediatamente"
-      ],
-      [
-       "docker rm id / docker rmi imagen",
-       "Eliminar un contenedor / una imagen"
-      ],
-      [
-       "docker images",
-       "Listar las imágenes locales"
-      ],
-      [
-       "docker logs | exec -it id bash | inspect | stats",
-       "Ver registros / abrir una consola dentro / detalles / consumo de recursos"
-      ],
-      [
-       "docker build -t nombre .",
-       "Construir una imagen a partir del Dockerfile"
+       "MySQL / MariaDB",
+       "3306",
+       "Motor transaccional por defecto InnoDB (ACID, bloqueos de fila). Usuarios y hosts permitidos: SELECT user, host FROM mysql.user;. Backups lógicos: mysqldump; replicación mediante binlog"
       ]
      ]
     }
    },
    {
-    "h": "5. Orquestación con Kubernetes",
-    "lista": [
-     "Kubernetes (K8s), creado por Google y mantenido por la CNCF, automatiza el despliegue, escalado, autorreparación y balanceo de aplicaciones en contenedores sobre un clúster.",
-     "Arquitectura: plano de control (kube-apiserver, etcd como almacén de estado, kube-scheduler, controller-manager) y nodos de trabajo (kubelet, kube-proxy y entorno de ejecución de contenedores).",
-     "Objetos: Pod (unidad mínima de despliegue: uno o varios contenedores que comparten red y almacenamiento), ReplicaSet, Deployment (despliegues y actualizaciones progresivas), StatefulSet (aplicaciones con estado), DaemonSet, Job/CronJob, Service (ClusterIP, NodePort, LoadBalancer: punto de acceso estable), Ingress (enrutamiento HTTP), ConfigMap y Secret, PersistentVolume y PersistentVolumeClaim, Namespace.",
-     "Escalado automático horizontal (HPA), RBAC para el control de acceso, políticas de red (NetworkPolicy). Herramientas: kubectl (kubectl get pods, apply -f, describe, logs), Helm (paquetes o charts). Distribuciones: OpenShift (Red Hat), Rancher, AKS, EKS y GKE."
-    ]
-   },
-   {
-    "h": "6. Arquitectura de microservicios",
-    "lista": [
-     "Aplicación compuesta por servicios pequeños y autónomos, organizados en torno a capacidades de negocio, desplegables de forma independiente y con su propia base de datos; se comunican mediante API ligeras (REST, gRPC) o mensajería (Kafka, RabbitMQ). Frente a la aplicación monolítica.",
-     "Ventajas: escalado y despliegue independientes, tolerancia a fallos, libertad tecnológica y equipos autónomos. Inconvenientes: complejidad operativa, consistencia eventual de los datos, latencia de red, pruebas y trazabilidad más difíciles.",
-     "Patrones: API Gateway (punto de entrada único), descubrimiento de servicios, circuit breaker (corta llamadas a un servicio que falla), base de datos por servicio, sagas (transacciones distribuidas compensables), CQRS, event sourcing, sidecar y service mesh (Istio, Linkerd: seguridad mTLS, observabilidad y control del tráfico).",
-     "Composición de servicios: orquestación (un servicio central coordina el flujo) y coreografía (los servicios reaccionan a eventos sin un coordinador).",
-     "Observabilidad: registros centralizados, métricas (Prometheus), trazas distribuidas (OpenTelemetry, Jaeger) y paneles (Grafana)."
-    ]
-   },
-   {
-    "h": "7. Cloud computing",
-    "p": "El NIST (SP 800-145) define la computación en la nube como un modelo que permite el acceso ubicuo, cómodo y bajo demanda a un conjunto compartido de recursos informáticos configurables (redes, servidores, almacenamiento, aplicaciones y servicios) que pueden aprovisionarse y liberarse rápidamente con un esfuerzo mínimo de gestión.",
+    "h": "2. Arquitecturas de almacenamiento: DAS, NAS y SAN",
+    "p": [
+     "Elegir entre almacenamiento directo, en red de ficheros o red de área de almacenamiento depende del tipo de carga (servidores de ficheros vs. bases de datos y clústeres de virtualización)."
+    ],
     "tabla": {
      "cols": [
-      "Modelo",
-      "Qué ofrece el proveedor",
+      "Arquitectura",
+      "Nivel de acceso",
+      "Protocolos habituales",
+      "Uso típico en la AGE"
+     ],
+     "rows": [
+      [
+       "DAS (Direct Attached Storage)",
+       "Bloque (local)",
+       "SATA, SAS, NVMe/PCIe",
+       "Discos internos del servidor o cabinas conectadas directamente sin red de por medio"
+      ],
+      [
+       "NAS (Network Attached Storage)",
+       "Fichero (compartido en LAN)",
+       "SMB/CIFS (Windows, TCP 445), NFS (Linux/Unix)",
+       "Carpetas compartidas departamentales, repositorios de documentos y copias secundarias"
+      ],
+      [
+       "SAN (Storage Area Network)",
+       "Bloque (red dedicada)",
+       "Fibre Channel (FC), iSCSI (sobre TCP/IP 3260), FCoE, NVMe-oF",
+       "Almacenamiento de alto rendimiento para BBDD críticas y datastores de hipervisores (LUNs)"
+      ]
+     ]
+    },
+    "lista": [
+     "En una SAN los servidores ven los volúmenes remotos (LUN — Logical Unit Number) como si fueran discos locales sin formato y aplican su propio sistema de archivos (VMFS, NTFS, ext4/XFS). En un NAS el sistema de archivos lo gestiona la propia cabina NAS.",
+     "Multipathing (MPIO / DM-Multipath): proporciona múltiples caminos físicos entre el servidor y la cabina SAN para tolerancia a fallos de HBA/switch y balanceo de carga."
+    ]
+   },
+   {
+    "h": "3. Sistemas RAID: todos los niveles, fórmulas y tolerancia a fallos",
+    "p": [
+     "RAID (Redundant Array of Independent Disks) combina varios discos físicos en una o varias unidades lógicas para aumentar rendimiento, redundancia o ambos. Puede implementarse por hardware (controladora dedicada con caché protegida por batería/supercondensador) o por software (mdadm en Linux, Storage Spaces en Windows, ZFS RAID-Z)."
+    ],
+    "tabla": {
+     "cols": [
+      "Nivel",
+      "Mín. discos",
+      "Técnica",
+      "Tolerancia a fallos",
+      "Capacidad útil"
+     ],
+     "rows": [
+      [
+       "RAID 0",
+       "2",
+       "Striping puro (división en bloques)",
+       "0 discos (NO tolera fallos)",
+       "N × disco (100 %)"
+      ],
+      [
+       "RAID 1",
+       "2",
+       "Mirroring (espejo exacto)",
+       "1 disco",
+       "N/2 (50 %)"
+      ],
+      [
+       "RAID 2",
+       "3+",
+       "Striping a nivel de bit + códigos de Hamming (ECC)",
+       "1 disco (en desuso)",
+       "Variable"
+      ],
+      [
+       "RAID 3 / 4",
+       "3",
+       "RAID 3: bytes + 1 disco paridad dedicada · RAID 4: bloques + 1 disco paridad dedicada",
+       "1 disco (cuello de botella en disco de paridad)",
+       "(N − 1) × disco"
+      ],
+      [
+       "RAID 5",
+       "3",
+       "Bloques con paridad DISTRIBUIDA (acceso independiente)",
+       "1 disco",
+       "(N − 1) × disco"
+      ],
+      [
+       "RAID 6",
+       "4",
+       "Bloques con DOBLE paridad distribuida (P+Q)",
+       "2 discos simultáneos",
+       "(N − 2) × disco"
+      ],
+      [
+       "RAID 10 (1+0)",
+       "4 (par)",
+       "Striping sobre parejas en espejo",
+       "1 disco por cada espejo",
+       "50 %"
+      ]
+     ]
+    },
+    "lista": [
+     "Hot Spare: disco de reserva en caliente que entra automáticamente en reconstrucción (rebuild) cuando falla un disco del array.",
+     "Trampa habitual: RAID 4 usa UN único disco dedicado de paridad (NO dos); RAID 0 NO es tolerante a fallos; RAID nunca sustituye a una copia de seguridad (si borras un fichero o entra ransomware, se replica instantáneamente en todos los discos del RAID)."
+    ]
+   },
+   {
+    "h": "4. Gestión de volúmenes en Linux (LVM2) y comprobación de sistemas de ficheros",
+    "p": [
+     "LVM2 (Logical Volume Manager) añade una capa de virtualización de almacenamiento local en Linux que permite redimensionar particiones en caliente, combinar discos distintos y crear snapshots."
+    ],
+    "lista": [
+     "Arquitectura de 3 capas LVM2: Physical Volume (PV, disco o partición inicializada con pvcreate) → Volume Group (VG, agrupación de PVs con vgcreate) → Logical Volume (LV, volumen presentable al SO con lvcreate sobre el que se crea el sistema de ficheros mkfs.xfs / mkfs.ext4).",
+     "Ampliación de un LV (preguntada en supuesto 2025 Modelo A): si vg_datos tiene 200 GiB libres y el LV ocupa 400 GiB, el procedimiento correcto es 1) extender el volumen lógico a 600 GiB (lvextend -L 600G /dev/vg_datos/lv_bd o lvextend -l +100%FREE ...) y 2) ampliar a continuación el sistema de ficheros (xfs_growfs /punto_montaje en XFS o resize2fs /dev/... en ext4). El modificador -r de lvextend ejecuta ambos pasos seguidos.",
+     "Nota crítica de XFS vs. ext4: XFS se puede ampliar en caliente pero NO se puede reducir; ext4 permite reducirse desmontado.",
+     "Reparación de errores en particiones Linux (preguntada en supuesto 2024): fsck -y /dev/sda8 (siempre con la partición desmontada o montada en solo lectura; para XFS se usa xfs_repair)."
+    ]
+   },
+   {
+    "h": "5. Virtualización del almacenamiento: Thin Provisioning, deduplicación, SDS y VTL",
+    "p": [
+     "Las cabinas modernas y plataformas hiperconvergentes abstraen los discos físicos en pools virtuales gestionados por software para optimizar espacio y rendimiento."
+    ],
+    "tabla": {
+     "cols": [
+      "Técnica",
+      "Qué hace exactamente",
+      "Ventaja / Riesgo"
+     ],
+     "rows": [
+      [
+       "Thin Provisioning (aprovisionamiento fino)",
+       "Asigna espacio lógico superior al físico disponible y solo consume bloques reales a medida que se escriben datos",
+       "Maximiza el aprovechamiento; exige monitorizar el pool para no agotarlo (overcommitment)"
+      ],
+      [
+       "Thick Provisioning",
+       "Reserva de antemano todo el espacio físico asignado al volumen",
+       "Garantiza espacio y rendimiento predecible, pero desperdicia bloques libres"
+      ],
+      [
+       "Deduplicación",
+       "Elimina bloques o ficheros idénticos guardando una sola copia y punteros (en línea o posproceso)",
+       "Ahorro masivo en VDI y backups; mayor consumo de CPU/RAM"
+      ],
+      [
+       "Storage Tiering",
+       "Mueve automáticamente datos calientes a NVMe/SSD y datos fríos a HDD/cinta",
+       "Equilibra coste y latencia"
+      ],
+      [
+       "SDS (Software-Defined Storage)",
+       "Desacopla el plano de control de almacenamiento del hardware propietario (Ceph, vSAN, Storage Spaces Direct)",
+       "Escalado horizontal en servidores estándar (hiperconvergencia)"
+      ],
+      [
+       "VTL (Virtual Tape Library)",
+       "Emula librerías y cintas magnéticas sobre almacenamiento en disco (deduplicado)",
+       "Permite sustituir cintas físicas sin cambiar el software de backup heredado (preguntado en supuesto 2025 Ext.)"
+      ]
+     ]
+    }
+   },
+   {
+    "h": "6. Políticas de copias de seguridad (Backup): tipos, rotaciones y regla 3-2-1-1-0",
+    "p": [
+     "Una política de copias de seguridad define qué se copia, con qué frecuencia, cuánto tiempo se retiene, dónde se guarda y cómo se verifica su restauración. En el sector público español es obligatoria la medida mp.info.6 del ENS (RD 311/2022)."
+    ],
+    "tabla": {
+     "cols": [
+      "Tipo de backup",
+      "Qué guarda",
+      "Velocidad de copia",
+      "Qué se necesita para restaurar"
+     ],
+     "rows": [
+      [
+       "Completa (Full)",
+       "Todos los datos seleccionados (limpia bit de archivo)",
+       "Lenta (máximo espacio)",
+       "Solo la última copia completa"
+      ],
+      [
+       "Incremental",
+       "Cambios desde la ÚLTIMA copia de CUALQUIER tipo (limpia bit)",
+       "Muy rápida (mínimo espacio)",
+       "Última completa + TODAS las incrementales posteriores en orden (si falla una, se rompe la cadena)"
+      ],
+      [
+       "Diferencial",
+       "Cambios acumulados desde la ÚLTIMA COMPLETA (NO limpia bit)",
+       "Intermedia (crece cada día)",
+       "Solo 2 juegos: última completa + última diferencial"
+      ],
+      [
+       "Completa sintética",
+       "El servidor de backup fusiona la última completa + incrementales sin volver a leer del cliente",
+       "Sin impacto en producción",
+       "Un único juego consolidado"
+      ]
+     ]
+    },
+    "lista": [
+     "Regla 3-2-1 (preguntada en 2024 y 2025): 3 copias de los datos (producción + 2 backups), en 2 soportes/medios diferentes, con al menos 1 copia fuera de las instalaciones (off-site). Su extensión moderna frente a ransomware es 3-2-1-1-0: añadir 1 copia inmutable o desconectada (air-gapped / WORM) y 0 errores verificados mediante pruebas periódicas de restauración.",
+     "Esquemas de rotación: GFS (Grandfather-Father-Son: diarias → semanales → mensuales/anuales) y Torre de Hanói.",
+     "Métricas de continuidad de negocio: RPO (Recovery Point Objective) = cantidad máxima de datos que podemos permitirnos perder (marca la frecuencia del backup/réplica); RTO (Recovery Time Objective) = tiempo máximo tolerable de interrupción hasta volver a operar."
+    ]
+   },
+   {
+    "h": "7. Snapshot vs. Backup: diferencias clave",
+    "p": [
+     "Confundir una instantánea (snapshot) con una copia de seguridad es uno de los errores operativos más graves y una pregunta directa del examen TAI 2025."
+    ],
+    "lista": [
+     "Snapshot (instantánea): captura en segundos el estado de un sistema o volumen en un momento exacto usando punteros (Copy-on-Write o Redirect-on-Write). Es ideal para revertir rápidamente antes de parchear o actualizar software, pero reside en el MISMO almacenamiento y depende del disco base (mantener snapshots abiertos mucho tiempo degrada el rendimiento).",
+     "Backup (copia de seguridad): copia independiente y completa de los datos almacenada en otro soporte y/o ubicación distinta (disco dedicado, cinta/VTL, nube inmutable), diseñada para recuperación ante fallos de hardware, borrado masivo, incendio o ransomware."
+    ]
+   },
+   {
+    "h": "8. Virtualización de sistemas: hipervisores Tipo 1 y Tipo 2 y capacidades de clúster",
+    "p": [
+     "La virtualización de servidores permite ejecutar múltiples máquinas virtuales (VMs) aisladas sobre un mismo servidor físico (host), consolidando hardware, reduciendo consumo eléctrico y agilizando despliegues. Un hipervisor o VMM (Virtual Machine Monitor) reparte CPU, RAM, red y almacenamiento entre las VMs."
+    ],
+    "tabla": {
+     "cols": [
+      "Tipo de hipervisor",
+      "Arquitectura",
+      "Ejemplos reales",
+      "Uso recomendado"
+     ],
+     "rows": [
+      [
+       "Tipo 1 (Bare-metal / Nativo)",
+       "Se ejecuta DIRECTAMENTE sobre el hardware físico sin SO anfitrión",
+       "VMware ESXi, Microsoft Hyper-V, Linux KVM (RHEL/Proxmox VE), Xen, IBM PowerVM",
+       "Servidores en producción y CPDs (máximo rendimiento, aislamiento y seguridad)"
+      ],
+      [
+       "Tipo 2 (Hosted / Alojado)",
+       "Se ejecuta como una aplicación más sobre un SO anfitrión (Windows/Linux/macOS)",
+       "Oracle VirtualBox, VMware Workstation/Fusion, Parallels Desktop",
+       "Laboratorios, formación y pruebas en puestos de escritorio"
+      ]
+     ]
+    },
+    "lista": [
+     "Tipos de virtualización: virtualización completa (el SO invitado no se modifica; usa extensiones hardware Intel VT-x / AMD-V), paravirtualización (el kernel invitado se modifica con hiperllamadas para cooperar con el hipervisor) y virtualización a nivel de SO (contenedores, tema IV.3).",
+     "Funciones clave en clústeres empresariales: Migración en vivo (vMotion / Live Migration: mueve una VM encendida entre hosts sin corte, requiere almacenamiento compartido), Alta Disponibilidad (HA: reinicia automáticamente las VMs en otro host si cae un servidor físico) y Balanceo dinámico (DRS)."
+    ]
+   },
+   {
+    "h": "9. Virtualización de puestos de trabajo (VDI y DaaS)",
+    "p": [
+     "VDI (Virtual Desktop Infrastructure) aloja sistemas operativos de escritorio completos dentro de máquinas virtuales en servidores centralizados del CPD y entrega la pantalla al usuario por red mediante protocolos remotos (RDP, Citrix HDX/ICA, VMware Blast Extreme / PCoIP, SPICE). Cuando se contrata gestionado en la nube se denomina DaaS (Desktop as a Service, ej. Windows 365 / Azure Virtual Desktop)."
+    ],
+    "tabla": {
+     "cols": [
+      "Modalidad VDI",
+      "Cómo funciona",
+      "Cuándo usarla"
+     ],
+     "rows": [
+      [
+       "VDI Persistente",
+       "Cada usuario tiene asignada su propia VM dedicada; conserva personalizaciones, apps y datos entre sesiones",
+       "Puestos técnicos o usuarios que requieren software específico y entorno propio (mayor coste de almacenamiento/mantenimiento)"
+      ],
+      [
+       "VDI No Persistente",
+       "Todos los usuarios se conectan a un pool creado desde una única imagen maestra (golden image); al cerrar sesión la VM vuelve al estado limpio original",
+       "Aulas, atención al público, call centers o puestos estandarizados (fácil parcheo y máxima higiene; los perfiles/datos se guardan fuera en red)"
+      ]
+     ]
+    },
+    "lista": [
+     "Ventajas de VDI: administración centralizada de parches, los datos sensibles nunca salen del CPD (ideal para ENS y teletrabajo), acceso desde clientes ligeros (thin clients) o equipos heterogéneos.",
+     "Inconvenientes: dependencia total de la red (latencia/caídas), inversión inicial en almacenamiento rápido (tormentas de arranque o «boot storms») y licenciamiento."
+    ]
+   },
+   {
+    "h": "10. Novedades 2025–2026 y relación con el ENS (RD 311/2022)",
+    "p": [
+     "El panorama de virtualización y copias de seguridad ha vivido cambios relevantes entre 2024 y 2026 que conviene conocer en entrevistas y supuestos prácticos:"
+    ],
+    "lista": [
+     "Ecosistema de hipervisores (2024–2026): tras la adquisición de VMware por Broadcom y el cambio a licenciamiento por suscripción, numerosas administraciones públicas han evaluado o migrado cargas a KVM/Proxmox VE, OpenShift Virtualization (KubeVirt) o Hyper-V.",
+     "ENS (RD 311/2022, medida mp.info.6): exige copias de seguridad con pruebas periódicas de recuperación, cifrado en categorías media/alta y protección frente a ransomware mediante copias inmutables o desconectadas (guía CCN-STIC 804).",
+     "Almacenamiento moderno: consolidación de NVMe-oF (NVMe over Fabrics sobre TCP o FC) frente al SCSI tradicional en cabinas all-flash."
+    ]
+   },
+   {
+    "h": "11. Cómo lo pregunta el tribunal del INAP",
+    "p": [
+     "Con 57 preguntas oficiales (2018–2025), el tema IV.2 es uno de los pilares fijos tanto de la 1.ª parte como del supuesto de Sistemas:"
+    ],
+    "lista": [
+     "Virtualización (preguntadísimo en 2025): definición exacta de hipervisor Tipo 1 (directo sobre hardware sin SO anfitrión, ej. ESXi, PowerVM) vs. Tipo 2; VDI persistente vs. no persistente (trampa habitual: invertir cuál da imagen propia).",
+     "Almacenamiento y RAID: NAS (ficheros en LAN) vs. SAN (bloques), Thin Provisioning, VTL (sustituir cintas), RAID 5 (paridad distribuida), RAID 2 (Hamming), RAID 4 (un solo disco de paridad, no dos) y RAID 0 (NO tolera fallos).",
+     "Copias de seguridad: definición de copia diferencial, regla 3-2-1, diferencia exacta entre snapshot y backup, y descartar tipos inventados («compartimental»).",
+     "Comandos reales en supuestos de Sistemas: ampliar LVM2 (lvextend + xfs_growfs/resize2fs), reparar partición (fsck -y /dev/sda8), puerto de SQL Server (TCP 1433), listar BD en psql (\\list), consultar usuarios en MySQL (SELECT user, host FROM mysql.user), tablespace y RMAN list script names en Oracle."
+    ]
+   }
+  ],
+  "trampas": [
+   "Un RAID 0 NO tiene tolerancia a fallos (si falla un solo disco se pierden todos los datos del array).",
+   "Un RAID 4 usa UN único disco dedicado de paridad (NO dos); el que usa doble paridad distribuida es RAID 6 (mínimo 4 discos).",
+   "RAID 2 emplea códigos Hamming para corrección de errores a nivel de bit (preguntado en PI 2018).",
+   "NAS opera a nivel de FICHERO (SMB/NFS) y SAN opera a nivel de BLOQUE (Fibre Channel/iSCSI). Nunca los inviertas.",
+   "Un snapshot NO es una copia de seguridad: depende del almacenamiento original y sirve para reversión rápida, no para recuperación ante fallo físico de la cabina o ransomware.",
+   "Copia DIFERENCIAL guarda cambios desde la última COMPLETA (restaura con completa + última diferencial); INCREMENTAL guarda cambios desde la última copia de CUALQUIER tipo (restaura completa + todas las incrementales).",
+   "No existe ningún tipo de backup llamado «compartimental» (distractor real de examen INAP).",
+   "La virtualización de máquinas NO requiere aumentar la inversión en hardware específico: al contrario, consolida servidores físicos y reduce hardware.",
+   "Hipervisor Tipo 1 corre directamente sobre el hardware (ESXi, Hyper-V, KVM, Xen, PowerVM); Tipo 2 corre sobre un SO anfitrión (VirtualBox, VMware Workstation).",
+   "En VDI NO persistente los usuarios NO conservan su propia imagen ni cambios locales tras cerrar sesión (eso es VDI persistente).",
+   "Al ampliar un volumen lógico LVM2 con lvextend, el sistema de archivos NO crece automáticamente salvo usar -r: hay que ejecutar después xfs_growfs (XFS) o resize2fs (ext4).",
+   "Thin Provisioning asigna más capacidad lógica que la física real y va consumiendo bloques bajo demanda (NO reserva todo el espacio al crear el volumen).",
+   "En Oracle, un tablespace es una unidad LÓGICA de almacenamiento (los ficheros físicos son los datafiles).",
+   "El puerto TCP por defecto del Motor de base de datos de SQL Server es 1433 (Oracle 1521, MySQL 3306, PostgreSQL 5432).",
+   "En psql (PostgreSQL), el metacomando para listar las bases de datos es \\list (o \\l), NO SHOW DATABASES (que es de MySQL).",
+   "VTL (Virtual Tape Library) emula cintas magnéticas sobre disco para sustituir sistemas de cinta físicos manteniendo compatibilidad con el software de backup."
+  ],
+  "flashcards": [
+   {
+    "f": "Diferencia exacta entre NAS y SAN",
+    "b": "NAS ofrece almacenamiento compartido a nivel de FICHERO por red LAN (SMB/NFS); SAN ofrece almacenamiento a nivel de BLOQUE por red dedicada (Fibre Channel, iSCSI, NVMe-oF)."
+   },
+   {
+    "f": "¿Qué caracteriza a RAID 0, RAID 1, RAID 5, RAID 6 y RAID 10?",
+    "b": "0: striping sin redundancia. 1: espejo (mín. 2). 5: paridad distribuida (mín. 3, tolera 1). 6: doble paridad (mín. 4, tolera 2). 10: espejos en striping (mín. 4)."
+   },
+   {
+    "f": "¿Qué nivel RAID utiliza códigos Hamming y cuántos discos de paridad tiene RAID 4?",
+    "b": "RAID 2 usa códigos Hamming. RAID 4 usa UN único disco dedicado de paridad a nivel de bloques."
+   },
+   {
+    "f": "Diferencia entre copia incremental y copia diferencial",
+    "b": "Incremental: cambios desde la última copia de cualquier tipo (restaura completa + todas las incrementales). Diferencial: cambios desde la última completa (restaura solo completa + última diferencial)."
+   },
+   {
+    "f": "¿En qué consiste la regla 3-2-1-1-0 de copias de seguridad?",
+    "b": "3 copias de los datos, 2 soportes distintos, 1 copia fuera del sitio, 1 copia inmutable o desconectada (air-gapped) y 0 errores verificados en restauración."
+   },
+   {
+    "f": "¿Por qué un snapshot NO sustituye a un backup?",
+    "b": "Porque el snapshot es una captura puntual dependiente del mismo disco/cabina; si falla el hardware o se cifra el volumen, el snapshot también se pierde."
+   },
+   {
+    "f": "Diferencia entre RPO y RTO",
+    "b": "RPO (Recovery Point Objective): pérdida máxima admisible de datos (tiempo desde el último backup). RTO (Recovery Time Objective): tiempo máximo de caída hasta recuperar el servicio."
+   },
+   {
+    "f": "Diferencia entre hipervisor Tipo 1 y Tipo 2 (con ejemplos)",
+    "b": "Tipo 1 (bare-metal): directo sobre hardware sin SO anfitrión (ESXi, Hyper-V, KVM, Xen, PowerVM). Tipo 2 (hosted): sobre un SO anfitrión (VirtualBox, VMware Workstation)."
+   },
+   {
+    "f": "Diferencia entre VDI persistente y VDI no persistente",
+    "b": "Persistente: cada usuario tiene su propia VM y conserva cambios. No persistente: parte de una imagen maestra común y se restablece limpia al cerrar sesión."
+   },
+   {
+    "f": "¿Qué es Thin Provisioning?",
+    "b": "Técnica de virtualización de almacenamiento que presenta más capacidad lógica que la física y asigna bloques reales bajo demanda conforme se escriben datos."
+   },
+   {
+    "f": "¿Qué pasos hay que seguir para ampliar un volumen lógico LVM2 en Linux?",
+    "b": "1) Ampliar el volumen lógico (lvextend -L 600G ...) y 2) ampliar el sistema de ficheros (xfs_growfs para XFS o resize2fs para ext4), o bien lvextend -r."
+   },
+   {
+    "f": "Puertos TCP por defecto de SQL Server, Oracle, MySQL y PostgreSQL",
+    "b": "SQL Server: 1433 · Oracle: 1521 · MySQL/MariaDB: 3306 · PostgreSQL: 5432."
+   },
+   {
+    "f": "¿Qué es un tablespace en Oracle y qué hace RMAN> list script names;?",
+    "b": "Tablespace es la unidad lógica de almacenamiento en Oracle. list script names; lista los scripts globales y locales almacenados en RMAN."
+   },
+   {
+    "f": "¿Cómo se listan las bases de datos en psql (PostgreSQL) y los usuarios/hosts en MySQL?",
+    "b": "PostgreSQL: \\list (o \\l). MySQL: SELECT user, host FROM mysql.user;."
+   },
+   {
+    "f": "¿Qué es una VTL (Virtual Tape Library)?",
+    "b": "Sistema de almacenamiento en disco que emula librerías y cintas magnéticas para sustituir hardware de cinta físico manteniendo el flujo de backup."
+   }
+  ]
+ },
+ {
+  "b": "IV",
+  "t": 3,
+  "tit": "Administración de servidores de correo electrónico y sus protocolos. Contenedores y microservicios. Cloud computing: IaaS, PaaS, SaaS y modelos de despliegue",
+  "normas": [
+   {
+    "nombre": "NIST SP 800-145 · The NIST Definition of Cloud Computing",
+    "url": "https://csrc.nist.gov/pubs/sp/800/145/final"
+   },
+   {
+    "nombre": "IETF · RFC 5321 (SMTP), RFC 9051 (IMAP4rev2) y RFC 1939 (POP3)",
+    "url": "https://www.rfc-editor.org/rfc/rfc5321"
+   },
+   {
+    "nombre": "IETF · RFC 7208 (SPF), RFC 6376 (DKIM) y RFC 7489 (DMARC)",
+    "url": "https://www.rfc-editor.org/rfc/rfc7489"
+   },
+   {
+    "nombre": "Kubernetes · Documentación oficial (Arquitectura y Objetos)",
+    "url": "https://kubernetes.io/es/docs/concepts/overview/components/"
+   },
+   {
+    "nombre": "Docker Docs · CLI Reference y arquitectura de contenedores",
+    "url": "https://docs.docker.com/reference/cli/docker/"
+   },
+   {
+    "nombre": "CCN-STIC 823 · Utilización de servicios en la nube (ENS)",
+    "url": "https://www.ccn-cert.cni.es/es/guias/guias-series-ccn-stic/guias-de-acceso-publico-ccn-stic.html"
+   }
+  ],
+  "resumen": "Tema de peso muy alto en el Bloque IV y en el supuesto práctico de Sistemas (51 preguntas oficiales entre 2018 y 2025). Reúne tres bloques muy prácticos: la arquitectura y seguridad del correo electrónico (MUA/MTA/MDA, SMTP, IMAP, POP3, puertos seguros, Exchange ActiveSync, MX, SPF, DKIM y DMARC), la contenerización y orquestación (LXC, Docker, containerd, Podman, comandos Docker y arquitectura completa de Kubernetes), las arquitecturas de microservicios (coreografía frente a orquestación) y el cloud computing según NIST SP 800-145 (5 características esenciales, IaaS/PaaS/SaaS/FaaS, 4 modelos de despliegue y cumplimiento ENS en la nube).",
+  "clave": [
+   "Puertos de correo obligatorios: SMTP 25 (servidor↔servidor), 587 (envío autenticado STARTTLS / Microsoft 365) y 465 (SMTPS); IMAP 143 / IMAPS 993; POP3 110 / POP3S 995.",
+   "IMAP mantiene y sincroniza carpetas y mensajes en el servidor (ideal multi-dispositivo); POP3 descarga al cliente sin sincronizar carpetas entre dispositivos (comando POP3 STAT devuelve número de mensajes y tamaño).",
+   "Autenticación de correo en DNS: MX dirige el correo entrante; SPF (TXT) lista IPs autorizadas; DKIM (TXT) firma criptográficamente el correo; DMARC (TXT) define la política (none/quarantine/reject) e informes.",
+   "Contenedores (LXC, Docker, containerd, Podman): virtualización a nivel de SO que comparte el kernel del anfitrión usando namespaces (aislamiento) y cgroups (límites de recursos).",
+   "Comandos Docker críticos: docker pull (descarga imagen), docker run (crea e inicia contenedor), docker ps -a (lista todos, incluidos parados), docker stop (SIGTERM ordenado) vs. docker kill (SIGKILL inmediato), docker rm (elimina contenedor).",
+   "Kubernetes plano de control: kube-apiserver (puerta de entrada REST), etcd (almacén clave-valor del estado), kube-scheduler (decide en qué nodo colocar cada Pod nuevo) y kube-controller-manager. En cada nodo: kubelet y kube-proxy.",
+   "Objetos básicos de Kubernetes: Pod, Service (soporta TCP por defecto, UDP y SCTP), Volume y Namespace. El campo metadata identifica unívocamente cada objeto (name, UID, namespace).",
+   "Cloud Computing (NIST SP 800-145): 5 características esenciales, 3 modelos de servicio (IaaS, PaaS, SaaS + FaaS/serverless) y 4 modelos de despliegue (Pública, Privada, Híbrida y Comunitaria)."
+  ],
+  "secciones": [
+   {
+    "h": "1. Arquitectura del correo electrónico: agentes y flujo completo",
+    "p": [
+     "El envío y recepción de correo electrónico en Internet se reparte entre varios agentes especializados que hablan protocolos estándar. Conocer qué protocolo actúa en cada tramo resuelve una pregunta clásica del INAP (2019)."
+    ],
+    "tabla": {
+     "cols": [
+      "Agente",
+      "Siglas",
+      "Función y ejemplos reales"
+     ],
+     "rows": [
+      [
+       "MUA",
+       "Mail User Agent",
+       "Cliente de correo del usuario (Outlook, Thunderbird, webmail). Ojo: Outlook es un cliente (MUA), NO un protocolo"
+      ],
+      [
+       "MSA",
+       "Mail Submission Agent",
+       "Recibe el correo autenticado del cliente del usuario por el puerto 587 (STARTTLS) o 465"
+      ],
+      [
+       "MTA",
+       "Mail Transfer Agent",
+       "Servidor que enruta y transfiere correo entre dominios por SMTP puerto 25 (Postfix, Exim, Exchange, Sendmail)"
+      ],
+      [
+       "MDA",
+       "Mail Delivery Agent",
+       "Deposita el mensaje en el buzón local del destinatario (Dovecot, Procmail) para lectura por IMAP/POP3"
+      ]
+     ]
+    },
+    "lista": [
+     "Flujo de extremo a extremo: Usuario origen (MUA) → [SMTP 587] → Servidor origen (MTA) → [SMTP 25, consultando DNS MX] → Servidor destino (MTA/MDA) → [IMAP 993 o POP3 995] → Usuario destino (MUA).",
+     "Formato de mensajes: RFC 5322 (cabeceras From, To, Subject, Date, Received) y MIME (Multipurpose Internet Mail Extensions, permite adjuntos binarios, HTML y juegos de caracteres UTF-8)."
+    ]
+   },
+   {
+    "h": "2. Protocolos de correo: SMTP, IMAP, POP3 y Exchange ActiveSync",
+    "p": [
+     "La comparativa entre SMTP (envío) e IMAP/POP3 (recepción) y sus puertos seguros es una de las preguntas más repetidas del Bloque IV."
+    ],
+    "tabla": {
+     "cols": [
+      "Protocolo",
+      "Puertos TCP",
+      "Función y comandos / detalles clave"
+     ],
+     "rows": [
+      [
+       "SMTP (Simple Mail Transfer Protocol)",
+       "25 (MTA↔MTA) · 587 (Submission STARTTLS) · 465 (SMTPS)",
+       "Envío y transferencia de correo (nunca para leer el buzón). Comandos: EHLO/HELO, MAIL FROM, RCPT TO, DATA, STARTTLS, QUIT"
+      ],
+      [
+       "IMAP (Internet Message Access Protocol)",
+       "143 (STARTTLS) · 993 (IMAPS sobre TLS)",
+       "Acceso y gestión remota sincronizada en el servidor: carpetas, flags (leído/respondido) y búsqueda en servidor; ideal para varios dispositivos"
+      ],
+      [
+       "POP3 (Post Office Protocol v3)",
+       "110 (STARTTLS) · 995 (POP3S sobre TLS)",
+       "Descarga el correo al cliente local (por defecto borra del servidor); NO sincroniza carpetas entre dispositivos. Comandos: USER, PASS, STAT (n.º mensajes y tamaño), LIST, RETR, DELE, QUIT"
+      ],
+      [
+       "Exchange ActiveSync (EAS)",
+       "443 (HTTPS)",
+       "Protocolo propietario de Microsoft para sincronizar correo, calendario y contactos en móviles usando WBXML (XML binario sobre HTTP/HTTPS, NO JSON)"
+      ]
+     ]
+    }
+   },
+   {
+    "h": "3. Seguridad y autenticación del correo: DNS MX, SPF, DKIM, DMARC y TLS",
+    "p": [
+     "El SMTP original no autentica al remitente, lo que facilita la suplantación (spoofing) y el phishing. Para proteger un dominio se combinan registros DNS y cifrado en tránsito."
+    ],
+    "tabla": {
+     "cols": [
+      "Mecanismo",
+      "Tipo registro DNS",
+      "Qué protege exactamente"
+     ],
+     "rows": [
+      [
+       "MX (Mail eXchanger)",
+       "MX",
+       "Indica qué servidores reciben correo del dominio y su prioridad (número menor = mayor prioridad)"
+      ],
+      [
+       "SPF (Sender Policy Framework)",
+       "TXT",
+       "Lista las direcciones IP/servidores autorizados a enviar correo en nombre del dominio"
+      ],
+      [
+       "DKIM (DomainKeys Identified Mail)",
+       "TXT",
+       "Firma criptográficamente el mensaje con clave privada del servidor emisor; el receptor verifica integridad y origen con la clave pública publicada en DNS"
+      ],
+      [
+       "DMARC",
+       "TXT (_dmarc.dom)",
+       "Combina SPF + DKIM con alineamiento de dominio y define la acción ante fallo (p=none, quarantine o reject) más envío de informes"
+      ],
+      [
+       "STARTTLS / DANE / MTA-STS",
+       "Protocolo / TLSA / TXT",
+       "Cifran el canal SMTP entre servidores y evitan ataques de degradación (downgrade) a texto plano"
+      ]
+     ]
+    }
+   },
+   {
+    "h": "4. Contenedores: virtualización a nivel de SO (LXC, Docker, containerd y Podman)",
+    "p": [
+     "A diferencia de una máquina virtual (que virtualiza hardware y arranca su propio sistema operativo completo), un contenedor virtualiza a nivel de sistema operativo: ejecuta procesos aislados que COMPARTEN el kernel del anfitrión Linux. El aislamiento se logra mediante dos mecanismos del kernel: namespaces (aíslan PID, red, montaje, usuarios, UTS, IPC) y cgroups (control groups: limitan CPU, memoria y E/S).",
+     "El estándar abierto OCI (Open Container Initiative) define el formato de imagen y de tiempo de ejecución, permitiendo que coexistan múltiples tecnologías compatibles: LXC (Linux Containers, pionero en Linux), Docker, containerd (runtime estándar de la CNCF) y Podman (sin demonio central y con soporte rootless nativo en RHEL)."
+    ],
+    "tabla": {
+     "cols": [
+      "Comando Docker",
+      "Qué hace exactamente",
+      "Observación clave de examen"
+     ],
+     "rows": [
+      [
+       "docker pull <imagen>",
+       "Descarga una imagen desde un registro (Docker Hub u otro privado) sin arrancar contenedor",
+       "Preguntado en supuesto 2025 Modelo A"
+      ],
+      [
+       "docker run [opts] <imagen>",
+       "Crea e inicia un nuevo contenedor (descargando la imagen antes si no existe en local)",
+       "-d segundo plano, -p host:cont publicar puerto, -v volumen"
+      ],
+      [
+       "docker ps / docker ps -a",
+       "docker ps lista solo contenedores en ejecución; docker ps -a lista TODOS (incluidos detenidos)",
+       "Preguntado en supuesto 2025 Extraordinario"
+      ],
+      [
+       "docker stop <id> vs. docker kill <id>",
+       "stop envía SIGTERM (parada ordenada); kill envía SIGKILL (interrupción inmediata forzosa)",
+       "En supuesto 2025 A se pide interrumpir inmediatamente → docker kill"
+      ],
+      [
+       "docker rm <id> / docker rmi <img>",
+       "rm elimina un contenedor; rmi elimina una imagen local",
+       "docker rm -f fuerza borrado si está corriendo"
+      ],
+      [
+       "docker build -t nom:tag .",
+       "Construye una imagen inmutable por capas a partir de un Dockerfile (FROM, COPY, RUN, EXPOSE, CMD/ENTRYPOINT)",
+       "Docker Compose (compose.yaml) orquesta varios contenedores en un solo host"
+      ]
+     ]
+    }
+   },
+   {
+    "h": "5. Orquestación de contenedores: Kubernetes (arquitectura y objetos)",
+    "p": [
+     "Kubernetes (K8s) es la plataforma de código abierto (CNCF) de referencia para orquestar contenedores a gran escala: automatiza despliegue, escalado horizontal, balanceo de carga, autorrecuperación (self-healing) y despliegues progresivos (rolling updates). No es una PaaS tradicional ni impone un lenguaje, framework o base de datos concretos."
+    ],
+    "tabla": {
+     "cols": [
+      "Plano / Componente K8s",
+      "Función exacta"
+     ],
+     "rows": [
+      [
+       "kube-apiserver (Control Plane)",
+       "Front-end del plano de control: expone la API REST de Kubernetes (kubectl habla con él)"
+      ],
+      [
+       "etcd (Control Plane)",
+       "Base de datos distribuida clave-valor consistente (Raft) que almacena todo el estado del clúster"
+      ],
+      [
+       "kube-scheduler (Control Plane)",
+       "Observa los Pods recién creados sin nodo asignado y decide en qué nodo ejecutarlos según recursos y afinidades"
+      ],
+      [
+       "kube-controller-manager (Control Plane)",
+       "Ejecuta controladores que reconcilian el estado actual con el deseado (nodos, réplicas, jobs)"
+      ],
+      [
+       "kubelet (Worker Node)",
+       "Agente en cada nodo que asegura que los contenedores descritos en los Pods estén arrancados y sanos"
+      ],
+      [
+       "kube-proxy (Worker Node)",
+       "Mantiene las reglas de red en cada nodo para encaminar tráfico hacia los Services"
+      ]
+     ]
+    },
+    "lista": [
+     "Los 4 objetos básicos de Kubernetes (preguntado literalmente en TAI 2023): Pod (unidad mínima desplegable; uno o más contenedores que comparten IP y volúmenes), Service (expone un conjunto de Pods con IP estable; protocolos soportados: TCP por defecto, UDP y SCTP — preguntado en supuesto 2024!), Volume (almacenamiento persistente más allá del ciclo de vida del contenedor) y Namespace (partición lógica de recursos dentro del clúster).",
+     "Estructura YAML de un objeto K8s: apiVersion, kind, metadata (identifica unívocamente al objeto mediante name, UID y namespace — preguntado en TAI 2023), spec (estado deseado) y status (estado real).",
+     "Controladores de alto nivel: Deployment (despliegues declarativos y rollbacks), ReplicaSet, StatefulSet (cargas con estado e identidad estable como BBDD), DaemonSet (un Pod por nodo, ej. agentes de logs), Job/CronJob e Ingress / Gateway API (enrutamiento HTTP/HTTPS externo)."
+    ]
+   },
+   {
+    "h": "6. Arquitecturas de microservicios: principios, coreografía y orquestación",
+    "p": [
+     "Una arquitectura de microservicios descompone una aplicación en servicios pequeños, autónomos y débilmente acoplados, alineados con capacidades de negocio, cada uno con su propia base de datos (Database per Service) y ciclo de despliegue independiente."
+    ],
+    "tabla": {
+     "cols": [
+      "Patrón de composición",
+      "Cómo coordina los microservicios",
+      "Ventaja / Riesgo"
+     ],
+     "rows": [
+      [
+       "Orquestación",
+       "Un coordinador central (orquestador) invoca secuencialmente a cada servicio indicando qué hacer (ej. REST/gRPC o motor de workflows)",
+       "Flujo fácil de visualizar y controlar; riesgo de acoplamiento y punto único de fallo"
+      ],
+      [
+       "Coreografía",
+       "Cada servicio publica y escucha eventos de dominio en un broker (Kafka, RabbitMQ) sin coordinador central",
+       "Máximo desacoplamiento y escalabilidad; trazabilidad distribuida más compleja"
+      ]
+     ]
+    },
+    "lista": [
+     "Beneficios clave: despliegue independiente, escalado selectivo de cuellos de botella, libertad tecnológica (poliglotismo: elegir el mejor lenguaje/BD para cada servicio — decir que impone «un enfoque de diseño único» es FALSO, preguntado en PI 2024) y aislamiento de fallos.",
+     "Patrones esenciales en microservicios: API Gateway (punto de entrada único, autenticación, rate limiting), Service Discovery, Circuit Breaker (evita fallos en cascada), Saga (transacciones distribuidas con acciones compensatorias) y observabilidad (logs centralizados, métricas Prometheus y trazas distribuidas OpenTelemetry)."
+    ]
+   },
+   {
+    "h": "7. Cloud Computing (NIST SP 800-145): características, modelos de servicio y despliegue",
+    "p": [
+     "La definición internacional de referencia es la publicación NIST SP 800-145, que establece 5 características esenciales, 3 modelos de servicio y 4 modelos de despliegue."
+    ],
+    "tabla": {
+     "cols": [
+      "Modelo de servicio",
+      "Qué gestiona el proveedor",
       "Qué gestiona el cliente",
       "Ejemplos"
      ],
      "rows": [
       [
-       "IaaS (infraestructura)",
-       "Servidores virtuales, almacenamiento y redes",
-       "Sistema operativo, middleware, aplicaciones y datos",
-       "Amazon EC2, Azure Virtual Machines, Google Compute Engine"
+       "IaaS (Infraestructura como servicio)",
+       "CPD físico, hardware, red física, almacenamiento e hipervisor",
+       "Sistemas operativos, middleware, runtime, datos y aplicaciones",
+       "AWS EC2, Azure VMs, Google Compute Engine, OpenStack"
       ],
       [
-       "PaaS (plataforma)",
-       "Además, sistema operativo y entorno de ejecución",
-       "Aplicaciones y datos",
-       "Azure App Service, Google App Engine, Heroku, bases de datos gestionadas"
+       "PaaS (Plataforma como servicio)",
+       "Todo lo de IaaS + SO, runtime, servidores web y BBDD gestionadas",
+       "Solo el código de la aplicación y sus datos",
+       "Azure App Service, Google App Engine, OpenShift, Heroku"
       ],
       [
-       "SaaS (software)",
-       "La aplicación completa",
-       "Configuración y datos de uso",
-       "Microsoft 365, Google Workspace, Salesforce"
+       "SaaS (Software como servicio)",
+       "Toda la pila hasta la aplicación final",
+       "Configuración de usuarios, permisos y sus propios datos",
+       "Microsoft 365, Google Workspace, Salesforce, SAP Cloud"
       ],
       [
-       "Otros (XaaS)",
-       "FaaS o computación sin servidor (serverless: AWS Lambda, Azure Functions), CaaS (contenedores), DaaS (escritorios), BaaS (copias)",
-       "—",
-       "—"
+       "FaaS / Serverless",
+       "Todo incluido el autoescalado a cero",
+       "Funciones individuales disparadas por eventos (pago por ejecución)",
+       "AWS Lambda, Azure Functions, Cloud Functions"
       ]
      ]
     },
     "lista": [
-     "Cinco características esenciales: autoservicio bajo demanda, amplio acceso a la red, agrupación de recursos (multiinquilino), elasticidad rápida y servicio medido (pago por uso).",
-     "Cuatro modelos de despliegue: nube pública (proveedor externo, recursos compartidos), privada (para una sola organización, propia o de terceros), comunitaria (compartida por organizaciones con intereses comunes, como las Administraciones) e híbrida (combinación de dos o más). Multinube: uso de varios proveedores.",
-     "Modelo de responsabilidad compartida: el proveedor es responsable de la seguridad DE la nube (infraestructura física, hipervisor) y el cliente de la seguridad EN la nube (datos, identidades, configuración); la frontera depende de si es IaaS, PaaS o SaaS.",
-     "En la Administración: Nube SARA (servicios en la nube de la Red SARA para las Administraciones), Estrategia de cloud de la AGE, servicios comunes en modo SaaS (GEISER, Notific@…). Los servicios en la nube que usen las AAPP deben cumplir el ENS (medida [op.nub.1] protección de servicios en la nube; guía CCN-STIC 823) y estar certificados en la categoría correspondiente; atención a la localización de los datos y a las transferencias internacionales (RGPD).",
-     "Riesgos y buenas prácticas: dependencia del proveedor (lock-in) y portabilidad, configuraciones erróneas, gestión de identidades y claves, cifrado, copias fuera del proveedor, acuerdos de nivel de servicio (SLA) y estrategia de salida."
+     "5 características esenciales (NIST): autoservicio bajo demanda, amplio acceso a la red, agrupación de recursos (multi-tenancy), elasticidad rápida y servicio medido (pago por uso).",
+     "4 modelos de despliegue: Nube Pública (infraestructura compartida de un proveedor comercial), Nube Privada (uso exclusivo de una organización, on-premise o alojada), Nube Comunitaria (compartida por organizaciones con intereses y requisitos comunes, p. ej. Nube SARA / administraciones públicas) y Nube Híbrida (combina dos o más nubes manteniendo portabilidad de datos y aplicaciones)."
+    ]
+   },
+   {
+    "h": "8. Seguridad y cumplimiento en la nube (ENS y CCN-STIC 823)",
+    "p": [
+     "En la Administración General del Estado la contratación y uso de servicios cloud se rige por el ENS (RD 311/2022, medida op.nub — Servicios en la nube) y la guía CCN-STIC 823:"
+    ],
+    "lista": [
+     "Modelo de responsabilidad compartida: la seguridad DE la nube corresponde al proveedor, pero la seguridad EN la nube (datos, identidades, cifrado, configuración de accesos y cumplimiento RGPD/ENS) sigue siendo responsabilidad de la Administración.",
+     "Requisitos clave: el proveedor debe contar con certificación de conformidad con el ENS de categoría al menos igual a la del sistema, residencia de datos en el Espacio Económico Europeo (RGPD), cifrado en tránsito y en reposo y estrategia de salida para evitar el bloqueo de proveedor (vendor lock-in)."
+    ]
+   },
+   {
+    "h": "9. Novedades 2025–2026 en correo, contenedores y cloud",
+    "p": [
+     "Tendencias consolidadas a diciembre de 2026 relevantes para el opositor:"
+    ],
+    "lista": [
+     "Correo corporativo: exigencia generalizada de SPF + DKIM + DMARC por los grandes proveedores (Google, Microsoft, Yahoo) y retirada progresiva de autenticación básica SMTP/IMAP en Microsoft 365 a favor de OAuth 2.0.",
+     "Contenedores y K8s: consolidación de containerd y CRI-O (Docker Engine ya no es el runtime interno directo de Kubernetes desde v1.24, aunque sigue siendo compatible con imágenes OCI) y adopción de Gateway API como sucesor moderno de Ingress.",
+     "Cloud soberano y FinOps: foco europeo en soberanía de datos (GAIA-X, EUCS) y control de costes en la nube (FinOps)."
+    ]
+   },
+   {
+    "h": "10. Cómo lo pregunta el tribunal del INAP",
+    "p": [
+     "Con 51 preguntas oficiales (2018–2025), es uno de los temas más rentables para Alberto porque combina preguntas muy directas en 1.ª parte con comandos exactos en el supuesto de Sistemas:"
+    ],
+    "lista": [
+     "Correo electrónico: puertos IMAPS (993) y SMTP autenticado (587), siglas SMTP/IMAP, ventaja de IMAP sobre POP3 (sincronización de carpetas en servidor), comando POP3 STAT, registro MX (correo entrante), registro DKIM (firma automática de correos), descartar falsos protocolos (Outlook es cliente, SNTP es tiempo) y Exchange ActiveSync (usa WBXML, NO JSON).",
+     "Docker en el supuesto de Sistemas: docker pull, docker run, docker ps -a, docker kill (parada inmediata forzosa) y docker rm.",
+     "Kubernetes: qué es (orquestador open source, NO es una PaaS monolítica), kube-scheduler (decide en qué nodo va el Pod), los 4 objetos básicos (Pod, Service, Volume, Namespace), campo metadata (identificación unívoca) y protocolos de Service (TCP por defecto, UDP y SCTP).",
+     "Contenedores y microservicios: LXC (virtualización a nivel de SO en Linux), Docker/containerd/Podman, coreografía vs. orquestación y libertad tecnológica (poliglotismo)."
     ]
    }
   ],
   "trampas": [
-   "POP3 descarga (normalmente borrando del servidor); IMAP sincroniza y mantiene los mensajes en el servidor.",
-   "IMAPS es el puerto 993; POP3S, 995; SMTP de envío autenticado, 587.",
-   "El registro MX dirige el correo entrante; SPF es un registro TXT.",
-   "DKIM firma; SPF autoriza IP; DMARC define la política.",
-   "docker ps solo lista contenedores en ejecución; con -a, todos.",
-   "docker stop detiene; docker rm elimina el contenedor; docker rmi elimina la imagen.",
-   "El pod es la unidad mínima de despliegue en Kubernetes (no el contenedor).",
-   "En SaaS el cliente no gestiona el sistema operativo ni la aplicación.",
-   "Elasticidad rápida y servicio medido son características esenciales del NIST.",
-   "Nube comunitaria: compartida por organizaciones con intereses comunes."
+   "Outlook NO es un protocolo de correo electrónico (es un cliente o MUA); SNTP tampoco (es Simple Network Time Protocol, sincronización horaria).",
+   "IMAP sobre TLS (IMAPS) usa el puerto 993 (NO el 995, que es POP3S, ni el 143, que es IMAP sin TLS implícito).",
+   "Para enviar correo autenticado desde una aplicación a Microsoft 365 u otro servidor se usa SMTP puerto 587 (STARTTLS), NO el puerto 25 (que suele bloquearse para clientes y se reserva a MTA↔MTA).",
+   "POP3 NO sincroniza carpetas creadas por el usuario entre dispositivos; esa es precisamente la ventaja de IMAP.",
+   "Exchange ActiveSync NO usa JSON para mejorar rendimiento: usa WBXML (WAP Binary XML) sobre HTTP/HTTPS (preguntado en TAI 2018).",
+   "En POP3 el comando para obtener el número de mensajes y tamaño del buzón es STAT.",
+   "DKIM firma criptográficamente el correo (integridad y origen); SPF solo valida IPs autorizadas; DMARC fija la política; MX enruta el correo entrante.",
+   "docker ps solo lista los contenedores EN EJECUCIÓN; para ver también los detenidos hay que usar docker ps -a.",
+   "docker stop realiza una parada ordenada (SIGTERM); para interrumpir inmediatamente un contenedor colgado se usa docker kill (SIGKILL) y para borrarlo docker rm.",
+   "Un contenedor NO incluye su propio sistema operativo ni kernel completo: comparte el kernel del anfitrión mediante namespaces y cgroups.",
+   "En Kubernetes, quien decide en qué nodo se coloca un Pod nuevo es kube-scheduler (NO kubelet ni etcd).",
+   "Los 4 objetos básicos clásicos de Kubernetes preguntados en el INAP son Pod, Service, Volume y Namespace; la identificación unívoca (name, UID, namespace) va en el campo metadata.",
+   "Los servicios de Kubernetes soportan TCP (por defecto), UDP y SCTP (no solo TCP).",
+   "Los microservicios NO imponen un enfoque de diseño ni lenguaje único: su ventaja es precisamente elegir la tecnología más adecuada para cada servicio.",
+   "En IaaS el cliente sigue siendo responsable de parchear el sistema operativo y sus aplicaciones; solo en PaaS/SaaS el proveedor gestiona el SO.",
+   "La nube compartida por varias administraciones públicas con requisitos comunes (ej. ENS) es una nube COMUNITARIA (no pública)."
+  ],
+  "flashcards": [
+   {
+    "f": "Puertos TCP de correo: SMTP (envío autenticado y MTA), IMAPS y POP3S",
+    "b": "SMTP: 25 (MTA↔MTA), 587 (Submission STARTTLS), 465 (SMTPS) · IMAPS: 993 · POP3S: 995."
+   },
+   {
+    "f": "Diferencia principal entre IMAP y POP3",
+    "b": "IMAP mantiene los correos y carpetas sincronizados en el servidor (multi-dispositivo); POP3 los descarga al cliente local sin sincronizar carpetas."
+   },
+   {
+    "f": "¿Qué hacen los registros DNS MX, SPF, DKIM y DMARC?",
+    "b": "MX: servidor de correo entrante · SPF: IPs autorizadas · DKIM: firma criptográfica del correo · DMARC: política ante fallos (none/quarantine/reject) e informes."
+   },
+   {
+    "f": "¿Qué comando de POP3 devuelve el número de mensajes y el tamaño total del buzón?",
+    "b": "STAT."
+   },
+   {
+    "f": "¿Qué formato usa Exchange ActiveSync para reducir el ancho de banda?",
+    "b": "WBXML (XML binario sobre HTTPS), NO JSON."
+   },
+   {
+    "f": "¿Qué diferencia a un contenedor (Docker/LXC/Podman) de una máquina virtual?",
+    "b": "El contenedor virtualiza a nivel de SO y comparte el kernel del anfitrión (namespaces + cgroups); la VM virtualiza hardware e incluye SO completo."
+   },
+   {
+    "f": "Comandos Docker: descargar imagen, crear y arrancar, listar todos, matar inmediato y borrar",
+    "b": "docker pull · docker run · docker ps -a · docker kill <id> · docker rm <id>."
+   },
+   {
+    "f": "¿Qué componente del plano de control de Kubernetes decide en qué nodo ejecutar cada Pod nuevo?",
+    "b": "kube-scheduler (etcd guarda el estado, kube-apiserver expone la API y kubelet corre en cada nodo)."
+   },
+   {
+    "f": "¿Cuáles son los 4 objetos básicos de Kubernetes y en qué campo va su identificación unívoca?",
+    "b": "Pod, Service, Volume y Namespace. La identificación unívoca (name, UID, namespace) va en el campo metadata."
+   },
+   {
+    "f": "¿Qué protocolos de transporte soportan los Services de Kubernetes?",
+    "b": "TCP (por defecto), UDP y SCTP."
+   },
+   {
+    "f": "¿Cuáles son los dos patrones de composición de servicios en microservicios?",
+    "b": "Orquestación (coordinador central) y coreografía (eventos descentralizados mediante broker)."
+   },
+   {
+    "f": "¿Cuáles son los 3 modelos de servicio y los 4 modelos de despliegue cloud según NIST SP 800-145?",
+    "b": "Servicio: IaaS, PaaS y SaaS (+ FaaS). Despliegue: Pública, Privada, Híbrida y Comunitaria."
+   },
+   {
+    "f": "¿Cuáles son las 5 características esenciales del Cloud Computing según NIST SP 800-145?",
+    "b": "Autoservicio bajo demanda, amplio acceso a la red, agrupación de recursos, elasticidad rápida y servicio medido."
+   },
+   {
+    "f": "¿Qué guía CCN-STIC regula el uso de servicios en la nube conforme al ENS?",
+    "b": "CCN-STIC 823 (junto con la medida op.nub del RD 311/2022)."
+   },
+   {
+    "f": "¿Qué tres tecnologías de contenerización modernas se agrupan habitualmente junto a LXC?",
+    "b": "Docker, containerd y Podman."
+   }
   ]
  },
  {

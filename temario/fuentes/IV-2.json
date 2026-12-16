@@ -1,0 +1,463 @@
+{
+ "b": "IV",
+ "t": 2,
+ "tit": "Administración de bases de datos. Sistemas de almacenamiento y su virtualización. Políticas de copias de seguridad y recuperación. Virtualización de sistemas y de puestos",
+ "normas": [
+  {
+   "nombre": "CCN-STIC 804 · Guía de implantación del ENS (copias de seguridad y continuidad)",
+   "url": "https://www.ccn-cert.cni.es/es/guias/guias-series-ccn-stic/guias-de-acceso-publico-ccn-stic.html"
+  },
+  {
+   "nombre": "Real Decreto 311/2022 · Esquema Nacional de Seguridad (medida mp.info.6 copias de seguridad)",
+   "url": "https://www.boe.es/eli/es/rd/2022/05/03/311/con"
+  },
+  {
+   "nombre": "Red Hat Enterprise Linux · Gestión de volúmenes lógicos (LVM2)",
+   "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/"
+  },
+  {
+   "nombre": "PostgreSQL · Administración, psql y copias de seguridad",
+   "url": "https://www.postgresql.org/docs/current/admin.html"
+  },
+  {
+   "nombre": "Oracle · Database Administrator's Guide y RMAN",
+   "url": "https://docs.oracle.com/en/database/oracle/oracle-database/"
+  },
+  {
+   "nombre": "Microsoft Learn · Administración de SQL Server y Hyper-V",
+   "url": "https://learn.microsoft.com/es-es/sql/relational-databases/"
+  }
+ ],
+ "resumen": "Tema fundamental del Bloque IV y pieza central de prácticamente todos los supuestos prácticos de Sistemas (57 preguntas oficiales entre 2018 y 2025). Cubre la administración diaria de los principales SGBD (Oracle, SQL Server, PostgreSQL y MySQL/MariaDB), las arquitecturas de almacenamiento (DAS, NAS, SAN), todos los niveles RAID (0, 1, 2, 3, 4, 5, 6 y 10), la virtualización del almacenamiento (LVM2, Thin Provisioning, deduplicación, SDS y VTL), las políticas de copias de seguridad y recuperación ante desastres (completa, incremental, diferencial, snapshots, regla 3-2-1-1-0, RPO/RTO y ENS) y la virtualización de servidores (hipervisores tipo 1 y 2) y de puestos de trabajo (VDI persistente y no persistente).",
+ "clave": [
+  "Puertos por defecto de SGBD: SQL Server TCP 1433 · Oracle TCP 1521 · MySQL/MariaDB TCP 3306 · PostgreSQL TCP 5432.",
+  "Almacenamiento: DAS = conexión directa; NAS = nivel de FICHERO en red LAN (SMB/CIFS, NFS); SAN = nivel de BLOQUE en red dedicada (Fibre Channel, iSCSI, NVMe-oF).",
+  "RAID críticos: RAID 0 (striping, 0 tolerancia), RAID 1 (espejo, mín. 2), RAID 2 (códigos Hamming), RAID 4 (bloques + 1 disco de paridad dedicada), RAID 5 (paridad distribuida, mín. 3, tolera 1 fallo), RAID 6 (doble paridad distribuida, mín. 4, tolera 2 fallos), RAID 10 (1+0, mín. 4).",
+  "LVM2 en Linux: PV (disco/partición) → VG (grupo de volúmenes) → LV (volumen lógico). Al ampliar un LV (lvextend) hay que ampliar después el sistema de archivos (xfs_growfs o resize2fs), salvo usar lvextend -r.",
+  "Copia diferencial guarda cambios desde la ÚLTIMA COMPLETA (restaura con completa + última diferencial); incremental guarda cambios desde la ÚLTIMA DE CUALQUIER TIPO (restaura completa + todas las incrementales en orden).",
+  "Un snapshot NO es una copia de seguridad: es una captura puntual dependiente del mismo almacenamiento; si falla la cabina o se cifra el volumen, el snapshot también se pierde.",
+  "Regla 3-2-1 (evolucionada a 3-2-1-1-0): 3 copias de los datos, en 2 soportes distintos, 1 fuera de las instalaciones, 1 inmutable o desconectada (air-gapped) frente a ransomware y 0 errores en pruebas de restauración.",
+  "Hipervisor Tipo 1 (bare-metal: ESXi, Hyper-V, KVM, Xen, PowerVM) corre directo sobre el hardware sin SO anfitrión; Tipo 2 (VirtualBox, VMware Workstation) corre sobre un SO anfitrión. En VDI no persistente todos parten de la misma imagen maestra y no guardan cambios locales."
+ ],
+ "secciones": [
+  {
+   "h": "1. Administración de bases de datos: tareas del DBA y arquitectura de los 4 SGBD",
+   "p": [
+    "El administrador de bases de datos (DBA) garantiza la disponibilidad, rendimiento, integridad y seguridad de los datos. Sus tareas abarcan la gestión de almacenamiento lógico y físico, cuentas y privilegios (mínimo privilegio), monitorización de bloqueos y consultas lentas, copias de seguridad con pruebas periódicas de restauración, alta disponibilidad (replicación, Always On, Data Guard) y parcheado."
+   ],
+   "tabla": {
+    "cols": [
+     "SGBD",
+     "Puerto TCP",
+     "Conceptos y comandos preguntados en el INAP"
+    ],
+    "rows": [
+     [
+      "Oracle Database",
+      "1521",
+      "Tablespace = unidad lógica de almacenamiento (agrupa datafiles físicos). Memoria: SGA (compartida) y PGA (por proceso). Copias con RMAN (RMAN> list script names; lista scripts globales y locales). Exportación lógica: Data Pump (expdp/impdp)"
+     ],
+     [
+      "Microsoft SQL Server",
+      "1433",
+      "Instantáneas de BD (Database Snapshots: vista estática de solo lectura en un punto temporal para informes/reversión rápida). Servicios: Motor BD, SQL Server Agent (jobs). Alta disponibilidad: Always On Availability Groups"
+     ],
+     [
+      "PostgreSQL",
+      "5432",
+      "Cliente interactivo psql: \\list (o \\l) lista bases de datos, \\c bd conecta, \\dt lista tablas, \\du lista roles. WAL (Write-Ahead Logging) para recuperación PITR. VACUUM recupera espacio de tuplas muertas. Backups: pg_dump / pg_basebackup"
+     ],
+     [
+      "MySQL / MariaDB",
+      "3306",
+      "Motor transaccional por defecto InnoDB (ACID, bloqueos de fila). Usuarios y hosts permitidos: SELECT user, host FROM mysql.user;. Backups lógicos: mysqldump; replicación mediante binlog"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "2. Arquitecturas de almacenamiento: DAS, NAS y SAN",
+   "p": [
+    "Elegir entre almacenamiento directo, en red de ficheros o red de área de almacenamiento depende del tipo de carga (servidores de ficheros vs. bases de datos y clústeres de virtualización)."
+   ],
+   "tabla": {
+    "cols": [
+     "Arquitectura",
+     "Nivel de acceso",
+     "Protocolos habituales",
+     "Uso típico en la AGE"
+    ],
+    "rows": [
+     [
+      "DAS (Direct Attached Storage)",
+      "Bloque (local)",
+      "SATA, SAS, NVMe/PCIe",
+      "Discos internos del servidor o cabinas conectadas directamente sin red de por medio"
+     ],
+     [
+      "NAS (Network Attached Storage)",
+      "Fichero (compartido en LAN)",
+      "SMB/CIFS (Windows, TCP 445), NFS (Linux/Unix)",
+      "Carpetas compartidas departamentales, repositorios de documentos y copias secundarias"
+     ],
+     [
+      "SAN (Storage Area Network)",
+      "Bloque (red dedicada)",
+      "Fibre Channel (FC), iSCSI (sobre TCP/IP 3260), FCoE, NVMe-oF",
+      "Almacenamiento de alto rendimiento para BBDD críticas y datastores de hipervisores (LUNs)"
+     ]
+    ]
+   },
+   "lista": [
+    "En una SAN los servidores ven los volúmenes remotos (LUN — Logical Unit Number) como si fueran discos locales sin formato y aplican su propio sistema de archivos (VMFS, NTFS, ext4/XFS). En un NAS el sistema de archivos lo gestiona la propia cabina NAS.",
+    "Multipathing (MPIO / DM-Multipath): proporciona múltiples caminos físicos entre el servidor y la cabina SAN para tolerancia a fallos de HBA/switch y balanceo de carga."
+   ]
+  },
+  {
+   "h": "3. Sistemas RAID: todos los niveles, fórmulas y tolerancia a fallos",
+   "p": [
+    "RAID (Redundant Array of Independent Disks) combina varios discos físicos en una o varias unidades lógicas para aumentar rendimiento, redundancia o ambos. Puede implementarse por hardware (controladora dedicada con caché protegida por batería/supercondensador) o por software (mdadm en Linux, Storage Spaces en Windows, ZFS RAID-Z)."
+   ],
+   "tabla": {
+    "cols": [
+     "Nivel",
+     "Mín. discos",
+     "Técnica",
+     "Tolerancia a fallos",
+     "Capacidad útil"
+    ],
+    "rows": [
+     [
+      "RAID 0",
+      "2",
+      "Striping puro (división en bloques)",
+      "0 discos (NO tolera fallos)",
+      "N × disco (100 %)"
+     ],
+     [
+      "RAID 1",
+      "2",
+      "Mirroring (espejo exacto)",
+      "1 disco",
+      "N/2 (50 %)"
+     ],
+     [
+      "RAID 2",
+      "3+",
+      "Striping a nivel de bit + códigos de Hamming (ECC)",
+      "1 disco (en desuso)",
+      "Variable"
+     ],
+     [
+      "RAID 3 / 4",
+      "3",
+      "RAID 3: bytes + 1 disco paridad dedicada · RAID 4: bloques + 1 disco paridad dedicada",
+      "1 disco (cuello de botella en disco de paridad)",
+      "(N − 1) × disco"
+     ],
+     [
+      "RAID 5",
+      "3",
+      "Bloques con paridad DISTRIBUIDA (acceso independiente)",
+      "1 disco",
+      "(N − 1) × disco"
+     ],
+     [
+      "RAID 6",
+      "4",
+      "Bloques con DOBLE paridad distribuida (P+Q)",
+      "2 discos simultáneos",
+      "(N − 2) × disco"
+     ],
+     [
+      "RAID 10 (1+0)",
+      "4 (par)",
+      "Striping sobre parejas en espejo",
+      "1 disco por cada espejo",
+      "50 %"
+     ]
+    ]
+   },
+   "lista": [
+    "Hot Spare: disco de reserva en caliente que entra automáticamente en reconstrucción (rebuild) cuando falla un disco del array.",
+    "Trampa habitual: RAID 4 usa UN único disco dedicado de paridad (NO dos); RAID 0 NO es tolerante a fallos; RAID nunca sustituye a una copia de seguridad (si borras un fichero o entra ransomware, se replica instantáneamente en todos los discos del RAID)."
+   ]
+  },
+  {
+   "h": "4. Gestión de volúmenes en Linux (LVM2) y comprobación de sistemas de ficheros",
+   "p": [
+    "LVM2 (Logical Volume Manager) añade una capa de virtualización de almacenamiento local en Linux que permite redimensionar particiones en caliente, combinar discos distintos y crear snapshots."
+   ],
+   "lista": [
+    "Arquitectura de 3 capas LVM2: Physical Volume (PV, disco o partición inicializada con pvcreate) → Volume Group (VG, agrupación de PVs con vgcreate) → Logical Volume (LV, volumen presentable al SO con lvcreate sobre el que se crea el sistema de ficheros mkfs.xfs / mkfs.ext4).",
+    "Ampliación de un LV (preguntada en supuesto 2025 Modelo A): si vg_datos tiene 200 GiB libres y el LV ocupa 400 GiB, el procedimiento correcto es 1) extender el volumen lógico a 600 GiB (lvextend -L 600G /dev/vg_datos/lv_bd o lvextend -l +100%FREE ...) y 2) ampliar a continuación el sistema de ficheros (xfs_growfs /punto_montaje en XFS o resize2fs /dev/... en ext4). El modificador -r de lvextend ejecuta ambos pasos seguidos.",
+    "Nota crítica de XFS vs. ext4: XFS se puede ampliar en caliente pero NO se puede reducir; ext4 permite reducirse desmontado.",
+    "Reparación de errores en particiones Linux (preguntada en supuesto 2024): fsck -y /dev/sda8 (siempre con la partición desmontada o montada en solo lectura; para XFS se usa xfs_repair)."
+   ]
+  },
+  {
+   "h": "5. Virtualización del almacenamiento: Thin Provisioning, deduplicación, SDS y VTL",
+   "p": [
+    "Las cabinas modernas y plataformas hiperconvergentes abstraen los discos físicos en pools virtuales gestionados por software para optimizar espacio y rendimiento."
+   ],
+   "tabla": {
+    "cols": [
+     "Técnica",
+     "Qué hace exactamente",
+     "Ventaja / Riesgo"
+    ],
+    "rows": [
+     [
+      "Thin Provisioning (aprovisionamiento fino)",
+      "Asigna espacio lógico superior al físico disponible y solo consume bloques reales a medida que se escriben datos",
+      "Maximiza el aprovechamiento; exige monitorizar el pool para no agotarlo (overcommitment)"
+     ],
+     [
+      "Thick Provisioning",
+      "Reserva de antemano todo el espacio físico asignado al volumen",
+      "Garantiza espacio y rendimiento predecible, pero desperdicia bloques libres"
+     ],
+     [
+      "Deduplicación",
+      "Elimina bloques o ficheros idénticos guardando una sola copia y punteros (en línea o posproceso)",
+      "Ahorro masivo en VDI y backups; mayor consumo de CPU/RAM"
+     ],
+     [
+      "Storage Tiering",
+      "Mueve automáticamente datos calientes a NVMe/SSD y datos fríos a HDD/cinta",
+      "Equilibra coste y latencia"
+     ],
+     [
+      "SDS (Software-Defined Storage)",
+      "Desacopla el plano de control de almacenamiento del hardware propietario (Ceph, vSAN, Storage Spaces Direct)",
+      "Escalado horizontal en servidores estándar (hiperconvergencia)"
+     ],
+     [
+      "VTL (Virtual Tape Library)",
+      "Emula librerías y cintas magnéticas sobre almacenamiento en disco (deduplicado)",
+      "Permite sustituir cintas físicas sin cambiar el software de backup heredado (preguntado en supuesto 2025 Ext.)"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "6. Políticas de copias de seguridad (Backup): tipos, rotaciones y regla 3-2-1-1-0",
+   "p": [
+    "Una política de copias de seguridad define qué se copia, con qué frecuencia, cuánto tiempo se retiene, dónde se guarda y cómo se verifica su restauración. En el sector público español es obligatoria la medida mp.info.6 del ENS (RD 311/2022)."
+   ],
+   "tabla": {
+    "cols": [
+     "Tipo de backup",
+     "Qué guarda",
+     "Velocidad de copia",
+     "Qué se necesita para restaurar"
+    ],
+    "rows": [
+     [
+      "Completa (Full)",
+      "Todos los datos seleccionados (limpia bit de archivo)",
+      "Lenta (máximo espacio)",
+      "Solo la última copia completa"
+     ],
+     [
+      "Incremental",
+      "Cambios desde la ÚLTIMA copia de CUALQUIER tipo (limpia bit)",
+      "Muy rápida (mínimo espacio)",
+      "Última completa + TODAS las incrementales posteriores en orden (si falla una, se rompe la cadena)"
+     ],
+     [
+      "Diferencial",
+      "Cambios acumulados desde la ÚLTIMA COMPLETA (NO limpia bit)",
+      "Intermedia (crece cada día)",
+      "Solo 2 juegos: última completa + última diferencial"
+     ],
+     [
+      "Completa sintética",
+      "El servidor de backup fusiona la última completa + incrementales sin volver a leer del cliente",
+      "Sin impacto en producción",
+      "Un único juego consolidado"
+     ]
+    ]
+   },
+   "lista": [
+    "Regla 3-2-1 (preguntada en 2024 y 2025): 3 copias de los datos (producción + 2 backups), en 2 soportes/medios diferentes, con al menos 1 copia fuera de las instalaciones (off-site). Su extensión moderna frente a ransomware es 3-2-1-1-0: añadir 1 copia inmutable o desconectada (air-gapped / WORM) y 0 errores verificados mediante pruebas periódicas de restauración.",
+    "Esquemas de rotación: GFS (Grandfather-Father-Son: diarias → semanales → mensuales/anuales) y Torre de Hanói.",
+    "Métricas de continuidad de negocio: RPO (Recovery Point Objective) = cantidad máxima de datos que podemos permitirnos perder (marca la frecuencia del backup/réplica); RTO (Recovery Time Objective) = tiempo máximo tolerable de interrupción hasta volver a operar."
+   ]
+  },
+  {
+   "h": "7. Snapshot vs. Backup: diferencias clave",
+   "p": [
+    "Confundir una instantánea (snapshot) con una copia de seguridad es uno de los errores operativos más graves y una pregunta directa del examen TAI 2025."
+   ],
+   "lista": [
+    "Snapshot (instantánea): captura en segundos el estado de un sistema o volumen en un momento exacto usando punteros (Copy-on-Write o Redirect-on-Write). Es ideal para revertir rápidamente antes de parchear o actualizar software, pero reside en el MISMO almacenamiento y depende del disco base (mantener snapshots abiertos mucho tiempo degrada el rendimiento).",
+    "Backup (copia de seguridad): copia independiente y completa de los datos almacenada en otro soporte y/o ubicación distinta (disco dedicado, cinta/VTL, nube inmutable), diseñada para recuperación ante fallos de hardware, borrado masivo, incendio o ransomware."
+   ]
+  },
+  {
+   "h": "8. Virtualización de sistemas: hipervisores Tipo 1 y Tipo 2 y capacidades de clúster",
+   "p": [
+    "La virtualización de servidores permite ejecutar múltiples máquinas virtuales (VMs) aisladas sobre un mismo servidor físico (host), consolidando hardware, reduciendo consumo eléctrico y agilizando despliegues. Un hipervisor o VMM (Virtual Machine Monitor) reparte CPU, RAM, red y almacenamiento entre las VMs."
+   ],
+   "tabla": {
+    "cols": [
+     "Tipo de hipervisor",
+     "Arquitectura",
+     "Ejemplos reales",
+     "Uso recomendado"
+    ],
+    "rows": [
+     [
+      "Tipo 1 (Bare-metal / Nativo)",
+      "Se ejecuta DIRECTAMENTE sobre el hardware físico sin SO anfitrión",
+      "VMware ESXi, Microsoft Hyper-V, Linux KVM (RHEL/Proxmox VE), Xen, IBM PowerVM",
+      "Servidores en producción y CPDs (máximo rendimiento, aislamiento y seguridad)"
+     ],
+     [
+      "Tipo 2 (Hosted / Alojado)",
+      "Se ejecuta como una aplicación más sobre un SO anfitrión (Windows/Linux/macOS)",
+      "Oracle VirtualBox, VMware Workstation/Fusion, Parallels Desktop",
+      "Laboratorios, formación y pruebas en puestos de escritorio"
+     ]
+    ]
+   },
+   "lista": [
+    "Tipos de virtualización: virtualización completa (el SO invitado no se modifica; usa extensiones hardware Intel VT-x / AMD-V), paravirtualización (el kernel invitado se modifica con hiperllamadas para cooperar con el hipervisor) y virtualización a nivel de SO (contenedores, tema IV.3).",
+    "Funciones clave en clústeres empresariales: Migración en vivo (vMotion / Live Migration: mueve una VM encendida entre hosts sin corte, requiere almacenamiento compartido), Alta Disponibilidad (HA: reinicia automáticamente las VMs en otro host si cae un servidor físico) y Balanceo dinámico (DRS)."
+   ]
+  },
+  {
+   "h": "9. Virtualización de puestos de trabajo (VDI y DaaS)",
+   "p": [
+    "VDI (Virtual Desktop Infrastructure) aloja sistemas operativos de escritorio completos dentro de máquinas virtuales en servidores centralizados del CPD y entrega la pantalla al usuario por red mediante protocolos remotos (RDP, Citrix HDX/ICA, VMware Blast Extreme / PCoIP, SPICE). Cuando se contrata gestionado en la nube se denomina DaaS (Desktop as a Service, ej. Windows 365 / Azure Virtual Desktop)."
+   ],
+   "tabla": {
+    "cols": [
+     "Modalidad VDI",
+     "Cómo funciona",
+     "Cuándo usarla"
+    ],
+    "rows": [
+     [
+      "VDI Persistente",
+      "Cada usuario tiene asignada su propia VM dedicada; conserva personalizaciones, apps y datos entre sesiones",
+      "Puestos técnicos o usuarios que requieren software específico y entorno propio (mayor coste de almacenamiento/mantenimiento)"
+     ],
+     [
+      "VDI No Persistente",
+      "Todos los usuarios se conectan a un pool creado desde una única imagen maestra (golden image); al cerrar sesión la VM vuelve al estado limpio original",
+      "Aulas, atención al público, call centers o puestos estandarizados (fácil parcheo y máxima higiene; los perfiles/datos se guardan fuera en red)"
+     ]
+    ]
+   },
+   "lista": [
+    "Ventajas de VDI: administración centralizada de parches, los datos sensibles nunca salen del CPD (ideal para ENS y teletrabajo), acceso desde clientes ligeros (thin clients) o equipos heterogéneos.",
+    "Inconvenientes: dependencia total de la red (latencia/caídas), inversión inicial en almacenamiento rápido (tormentas de arranque o «boot storms») y licenciamiento."
+   ]
+  },
+  {
+   "h": "10. Novedades 2025–2026 y relación con el ENS (RD 311/2022)",
+   "p": [
+    "El panorama de virtualización y copias de seguridad ha vivido cambios relevantes entre 2024 y 2026 que conviene conocer en entrevistas y supuestos prácticos:"
+   ],
+   "lista": [
+    "Ecosistema de hipervisores (2024–2026): tras la adquisición de VMware por Broadcom y el cambio a licenciamiento por suscripción, numerosas administraciones públicas han evaluado o migrado cargas a KVM/Proxmox VE, OpenShift Virtualization (KubeVirt) o Hyper-V.",
+    "ENS (RD 311/2022, medida mp.info.6): exige copias de seguridad con pruebas periódicas de recuperación, cifrado en categorías media/alta y protección frente a ransomware mediante copias inmutables o desconectadas (guía CCN-STIC 804).",
+    "Almacenamiento moderno: consolidación de NVMe-oF (NVMe over Fabrics sobre TCP o FC) frente al SCSI tradicional en cabinas all-flash."
+   ]
+  },
+  {
+   "h": "11. Cómo lo pregunta el tribunal del INAP",
+   "p": [
+    "Con 57 preguntas oficiales (2018–2025), el tema IV.2 es uno de los pilares fijos tanto de la 1.ª parte como del supuesto de Sistemas:"
+   ],
+   "lista": [
+    "Virtualización (preguntadísimo en 2025): definición exacta de hipervisor Tipo 1 (directo sobre hardware sin SO anfitrión, ej. ESXi, PowerVM) vs. Tipo 2; VDI persistente vs. no persistente (trampa habitual: invertir cuál da imagen propia).",
+    "Almacenamiento y RAID: NAS (ficheros en LAN) vs. SAN (bloques), Thin Provisioning, VTL (sustituir cintas), RAID 5 (paridad distribuida), RAID 2 (Hamming), RAID 4 (un solo disco de paridad, no dos) y RAID 0 (NO tolera fallos).",
+    "Copias de seguridad: definición de copia diferencial, regla 3-2-1, diferencia exacta entre snapshot y backup, y descartar tipos inventados («compartimental»).",
+    "Comandos reales en supuestos de Sistemas: ampliar LVM2 (lvextend + xfs_growfs/resize2fs), reparar partición (fsck -y /dev/sda8), puerto de SQL Server (TCP 1433), listar BD en psql (\\list), consultar usuarios en MySQL (SELECT user, host FROM mysql.user), tablespace y RMAN list script names en Oracle."
+   ]
+  }
+ ],
+ "trampas": [
+  "Un RAID 0 NO tiene tolerancia a fallos (si falla un solo disco se pierden todos los datos del array).",
+  "Un RAID 4 usa UN único disco dedicado de paridad (NO dos); el que usa doble paridad distribuida es RAID 6 (mínimo 4 discos).",
+  "RAID 2 emplea códigos Hamming para corrección de errores a nivel de bit (preguntado en PI 2018).",
+  "NAS opera a nivel de FICHERO (SMB/NFS) y SAN opera a nivel de BLOQUE (Fibre Channel/iSCSI). Nunca los inviertas.",
+  "Un snapshot NO es una copia de seguridad: depende del almacenamiento original y sirve para reversión rápida, no para recuperación ante fallo físico de la cabina o ransomware.",
+  "Copia DIFERENCIAL guarda cambios desde la última COMPLETA (restaura con completa + última diferencial); INCREMENTAL guarda cambios desde la última copia de CUALQUIER tipo (restaura completa + todas las incrementales).",
+  "No existe ningún tipo de backup llamado «compartimental» (distractor real de examen INAP).",
+  "La virtualización de máquinas NO requiere aumentar la inversión en hardware específico: al contrario, consolida servidores físicos y reduce hardware.",
+  "Hipervisor Tipo 1 corre directamente sobre el hardware (ESXi, Hyper-V, KVM, Xen, PowerVM); Tipo 2 corre sobre un SO anfitrión (VirtualBox, VMware Workstation).",
+  "En VDI NO persistente los usuarios NO conservan su propia imagen ni cambios locales tras cerrar sesión (eso es VDI persistente).",
+  "Al ampliar un volumen lógico LVM2 con lvextend, el sistema de archivos NO crece automáticamente salvo usar -r: hay que ejecutar después xfs_growfs (XFS) o resize2fs (ext4).",
+  "Thin Provisioning asigna más capacidad lógica que la física real y va consumiendo bloques bajo demanda (NO reserva todo el espacio al crear el volumen).",
+  "En Oracle, un tablespace es una unidad LÓGICA de almacenamiento (los ficheros físicos son los datafiles).",
+  "El puerto TCP por defecto del Motor de base de datos de SQL Server es 1433 (Oracle 1521, MySQL 3306, PostgreSQL 5432).",
+  "En psql (PostgreSQL), el metacomando para listar las bases de datos es \\list (o \\l), NO SHOW DATABASES (que es de MySQL).",
+  "VTL (Virtual Tape Library) emula cintas magnéticas sobre disco para sustituir sistemas de cinta físicos manteniendo compatibilidad con el software de backup."
+ ],
+ "flashcards": [
+  {
+   "f": "Diferencia exacta entre NAS y SAN",
+   "b": "NAS ofrece almacenamiento compartido a nivel de FICHERO por red LAN (SMB/NFS); SAN ofrece almacenamiento a nivel de BLOQUE por red dedicada (Fibre Channel, iSCSI, NVMe-oF)."
+  },
+  {
+   "f": "¿Qué caracteriza a RAID 0, RAID 1, RAID 5, RAID 6 y RAID 10?",
+   "b": "0: striping sin redundancia. 1: espejo (mín. 2). 5: paridad distribuida (mín. 3, tolera 1). 6: doble paridad (mín. 4, tolera 2). 10: espejos en striping (mín. 4)."
+  },
+  {
+   "f": "¿Qué nivel RAID utiliza códigos Hamming y cuántos discos de paridad tiene RAID 4?",
+   "b": "RAID 2 usa códigos Hamming. RAID 4 usa UN único disco dedicado de paridad a nivel de bloques."
+  },
+  {
+   "f": "Diferencia entre copia incremental y copia diferencial",
+   "b": "Incremental: cambios desde la última copia de cualquier tipo (restaura completa + todas las incrementales). Diferencial: cambios desde la última completa (restaura solo completa + última diferencial)."
+  },
+  {
+   "f": "¿En qué consiste la regla 3-2-1-1-0 de copias de seguridad?",
+   "b": "3 copias de los datos, 2 soportes distintos, 1 copia fuera del sitio, 1 copia inmutable o desconectada (air-gapped) y 0 errores verificados en restauración."
+  },
+  {
+   "f": "¿Por qué un snapshot NO sustituye a un backup?",
+   "b": "Porque el snapshot es una captura puntual dependiente del mismo disco/cabina; si falla el hardware o se cifra el volumen, el snapshot también se pierde."
+  },
+  {
+   "f": "Diferencia entre RPO y RTO",
+   "b": "RPO (Recovery Point Objective): pérdida máxima admisible de datos (tiempo desde el último backup). RTO (Recovery Time Objective): tiempo máximo de caída hasta recuperar el servicio."
+  },
+  {
+   "f": "Diferencia entre hipervisor Tipo 1 y Tipo 2 (con ejemplos)",
+   "b": "Tipo 1 (bare-metal): directo sobre hardware sin SO anfitrión (ESXi, Hyper-V, KVM, Xen, PowerVM). Tipo 2 (hosted): sobre un SO anfitrión (VirtualBox, VMware Workstation)."
+  },
+  {
+   "f": "Diferencia entre VDI persistente y VDI no persistente",
+   "b": "Persistente: cada usuario tiene su propia VM y conserva cambios. No persistente: parte de una imagen maestra común y se restablece limpia al cerrar sesión."
+  },
+  {
+   "f": "¿Qué es Thin Provisioning?",
+   "b": "Técnica de virtualización de almacenamiento que presenta más capacidad lógica que la física y asigna bloques reales bajo demanda conforme se escriben datos."
+  },
+  {
+   "f": "¿Qué pasos hay que seguir para ampliar un volumen lógico LVM2 en Linux?",
+   "b": "1) Ampliar el volumen lógico (lvextend -L 600G ...) y 2) ampliar el sistema de ficheros (xfs_growfs para XFS o resize2fs para ext4), o bien lvextend -r."
+  },
+  {
+   "f": "Puertos TCP por defecto de SQL Server, Oracle, MySQL y PostgreSQL",
+   "b": "SQL Server: 1433 · Oracle: 1521 · MySQL/MariaDB: 3306 · PostgreSQL: 5432."
+  },
+  {
+   "f": "¿Qué es un tablespace en Oracle y qué hace RMAN> list script names;?",
+   "b": "Tablespace es la unidad lógica de almacenamiento en Oracle. list script names; lista los scripts globales y locales almacenados en RMAN."
+  },
+  {
+   "f": "¿Cómo se listan las bases de datos en psql (PostgreSQL) y los usuarios/hosts en MySQL?",
+   "b": "PostgreSQL: \\list (o \\l). MySQL: SELECT user, host FROM mysql.user;."
+  },
+  {
+   "f": "¿Qué es una VTL (Virtual Tape Library)?",
+   "b": "Sistema de almacenamiento en disco que emula librerías y cintas magnéticas para sustituir hardware de cinta físico manteniendo el flujo de backup."
+  }
+ ]
+}

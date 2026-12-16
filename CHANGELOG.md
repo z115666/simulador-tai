@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## 2026-12-16
+- **Temario ampliado (borradores de Antigravity revisados por Claude):** III.5 (Java/Jakarta EE y .NET), III.3 (SQL, procedimientos y disparadores), IV.2 (BBDD, almacenamiento, copias y virtualización), III.9 (repositorios, metodologías, pruebas y CI), IV.3 (correo, contenedores y cloud) y III.1 (modelado y normalización). Correcciones de revisión: regla de integridad de entidad (faltaba la negación), diseño lógico en ASI de Métrica v3 y sustitución de fuentes de Wikipedia por el artículo original de Codd e ISO/IEC 9075. Fuentes de NotebookLM regeneradas.
+
 ## 2026-12-15
 - **Imprimir exámenes oficiales (formato academia):** cuadernillo para hacerlo en papel (portada con instrucciones y cronometraje, preguntas sin marcar, los dos supuestos con figuras, hoja de respuestas de burbujas, plantilla de corrección en página aparte y tabla para calcular la nota con la nota de corte) y solucionario comentado con la respuesta marcada y su explicación.
 - **IA a medida:** audio, test o guía de bloques enteros, temas sueltos o solo tus fallos (archivo de fuente único + orden copiada) desde Mi plan y Ajustes; botón «Explícamela con IA» en cada pregunta fallada (NotebookLM o Gemini); checklist de fuentes del cuaderno con los 123 enlaces de normativa listos para pegar.

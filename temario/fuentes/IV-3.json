@@ -1,0 +1,433 @@
+{
+ "b": "IV",
+ "t": 3,
+ "tit": "Administración de servidores de correo electrónico y sus protocolos. Contenedores y microservicios. Cloud computing: IaaS, PaaS, SaaS y modelos de despliegue",
+ "normas": [
+  {
+   "nombre": "NIST SP 800-145 · The NIST Definition of Cloud Computing",
+   "url": "https://csrc.nist.gov/pubs/sp/800/145/final"
+  },
+  {
+   "nombre": "IETF · RFC 5321 (SMTP), RFC 9051 (IMAP4rev2) y RFC 1939 (POP3)",
+   "url": "https://www.rfc-editor.org/rfc/rfc5321"
+  },
+  {
+   "nombre": "IETF · RFC 7208 (SPF), RFC 6376 (DKIM) y RFC 7489 (DMARC)",
+   "url": "https://www.rfc-editor.org/rfc/rfc7489"
+  },
+  {
+   "nombre": "Kubernetes · Documentación oficial (Arquitectura y Objetos)",
+   "url": "https://kubernetes.io/es/docs/concepts/overview/components/"
+  },
+  {
+   "nombre": "Docker Docs · CLI Reference y arquitectura de contenedores",
+   "url": "https://docs.docker.com/reference/cli/docker/"
+  },
+  {
+   "nombre": "CCN-STIC 823 · Utilización de servicios en la nube (ENS)",
+   "url": "https://www.ccn-cert.cni.es/es/guias/guias-series-ccn-stic/guias-de-acceso-publico-ccn-stic.html"
+  }
+ ],
+ "resumen": "Tema de peso muy alto en el Bloque IV y en el supuesto práctico de Sistemas (51 preguntas oficiales entre 2018 y 2025). Reúne tres bloques muy prácticos: la arquitectura y seguridad del correo electrónico (MUA/MTA/MDA, SMTP, IMAP, POP3, puertos seguros, Exchange ActiveSync, MX, SPF, DKIM y DMARC), la contenerización y orquestación (LXC, Docker, containerd, Podman, comandos Docker y arquitectura completa de Kubernetes), las arquitecturas de microservicios (coreografía frente a orquestación) y el cloud computing según NIST SP 800-145 (5 características esenciales, IaaS/PaaS/SaaS/FaaS, 4 modelos de despliegue y cumplimiento ENS en la nube).",
+ "clave": [
+  "Puertos de correo obligatorios: SMTP 25 (servidor↔servidor), 587 (envío autenticado STARTTLS / Microsoft 365) y 465 (SMTPS); IMAP 143 / IMAPS 993; POP3 110 / POP3S 995.",
+  "IMAP mantiene y sincroniza carpetas y mensajes en el servidor (ideal multi-dispositivo); POP3 descarga al cliente sin sincronizar carpetas entre dispositivos (comando POP3 STAT devuelve número de mensajes y tamaño).",
+  "Autenticación de correo en DNS: MX dirige el correo entrante; SPF (TXT) lista IPs autorizadas; DKIM (TXT) firma criptográficamente el correo; DMARC (TXT) define la política (none/quarantine/reject) e informes.",
+  "Contenedores (LXC, Docker, containerd, Podman): virtualización a nivel de SO que comparte el kernel del anfitrión usando namespaces (aislamiento) y cgroups (límites de recursos).",
+  "Comandos Docker críticos: docker pull (descarga imagen), docker run (crea e inicia contenedor), docker ps -a (lista todos, incluidos parados), docker stop (SIGTERM ordenado) vs. docker kill (SIGKILL inmediato), docker rm (elimina contenedor).",
+  "Kubernetes plano de control: kube-apiserver (puerta de entrada REST), etcd (almacén clave-valor del estado), kube-scheduler (decide en qué nodo colocar cada Pod nuevo) y kube-controller-manager. En cada nodo: kubelet y kube-proxy.",
+  "Objetos básicos de Kubernetes: Pod, Service (soporta TCP por defecto, UDP y SCTP), Volume y Namespace. El campo metadata identifica unívocamente cada objeto (name, UID, namespace).",
+  "Cloud Computing (NIST SP 800-145): 5 características esenciales, 3 modelos de servicio (IaaS, PaaS, SaaS + FaaS/serverless) y 4 modelos de despliegue (Pública, Privada, Híbrida y Comunitaria)."
+ ],
+ "secciones": [
+  {
+   "h": "1. Arquitectura del correo electrónico: agentes y flujo completo",
+   "p": [
+    "El envío y recepción de correo electrónico en Internet se reparte entre varios agentes especializados que hablan protocolos estándar. Conocer qué protocolo actúa en cada tramo resuelve una pregunta clásica del INAP (2019)."
+   ],
+   "tabla": {
+    "cols": [
+     "Agente",
+     "Siglas",
+     "Función y ejemplos reales"
+    ],
+    "rows": [
+     [
+      "MUA",
+      "Mail User Agent",
+      "Cliente de correo del usuario (Outlook, Thunderbird, webmail). Ojo: Outlook es un cliente (MUA), NO un protocolo"
+     ],
+     [
+      "MSA",
+      "Mail Submission Agent",
+      "Recibe el correo autenticado del cliente del usuario por el puerto 587 (STARTTLS) o 465"
+     ],
+     [
+      "MTA",
+      "Mail Transfer Agent",
+      "Servidor que enruta y transfiere correo entre dominios por SMTP puerto 25 (Postfix, Exim, Exchange, Sendmail)"
+     ],
+     [
+      "MDA",
+      "Mail Delivery Agent",
+      "Deposita el mensaje en el buzón local del destinatario (Dovecot, Procmail) para lectura por IMAP/POP3"
+     ]
+    ]
+   },
+   "lista": [
+    "Flujo de extremo a extremo: Usuario origen (MUA) → [SMTP 587] → Servidor origen (MTA) → [SMTP 25, consultando DNS MX] → Servidor destino (MTA/MDA) → [IMAP 993 o POP3 995] → Usuario destino (MUA).",
+    "Formato de mensajes: RFC 5322 (cabeceras From, To, Subject, Date, Received) y MIME (Multipurpose Internet Mail Extensions, permite adjuntos binarios, HTML y juegos de caracteres UTF-8)."
+   ]
+  },
+  {
+   "h": "2. Protocolos de correo: SMTP, IMAP, POP3 y Exchange ActiveSync",
+   "p": [
+    "La comparativa entre SMTP (envío) e IMAP/POP3 (recepción) y sus puertos seguros es una de las preguntas más repetidas del Bloque IV."
+   ],
+   "tabla": {
+    "cols": [
+     "Protocolo",
+     "Puertos TCP",
+     "Función y comandos / detalles clave"
+    ],
+    "rows": [
+     [
+      "SMTP (Simple Mail Transfer Protocol)",
+      "25 (MTA↔MTA) · 587 (Submission STARTTLS) · 465 (SMTPS)",
+      "Envío y transferencia de correo (nunca para leer el buzón). Comandos: EHLO/HELO, MAIL FROM, RCPT TO, DATA, STARTTLS, QUIT"
+     ],
+     [
+      "IMAP (Internet Message Access Protocol)",
+      "143 (STARTTLS) · 993 (IMAPS sobre TLS)",
+      "Acceso y gestión remota sincronizada en el servidor: carpetas, flags (leído/respondido) y búsqueda en servidor; ideal para varios dispositivos"
+     ],
+     [
+      "POP3 (Post Office Protocol v3)",
+      "110 (STARTTLS) · 995 (POP3S sobre TLS)",
+      "Descarga el correo al cliente local (por defecto borra del servidor); NO sincroniza carpetas entre dispositivos. Comandos: USER, PASS, STAT (n.º mensajes y tamaño), LIST, RETR, DELE, QUIT"
+     ],
+     [
+      "Exchange ActiveSync (EAS)",
+      "443 (HTTPS)",
+      "Protocolo propietario de Microsoft para sincronizar correo, calendario y contactos en móviles usando WBXML (XML binario sobre HTTP/HTTPS, NO JSON)"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "3. Seguridad y autenticación del correo: DNS MX, SPF, DKIM, DMARC y TLS",
+   "p": [
+    "El SMTP original no autentica al remitente, lo que facilita la suplantación (spoofing) y el phishing. Para proteger un dominio se combinan registros DNS y cifrado en tránsito."
+   ],
+   "tabla": {
+    "cols": [
+     "Mecanismo",
+     "Tipo registro DNS",
+     "Qué protege exactamente"
+    ],
+    "rows": [
+     [
+      "MX (Mail eXchanger)",
+      "MX",
+      "Indica qué servidores reciben correo del dominio y su prioridad (número menor = mayor prioridad)"
+     ],
+     [
+      "SPF (Sender Policy Framework)",
+      "TXT",
+      "Lista las direcciones IP/servidores autorizados a enviar correo en nombre del dominio"
+     ],
+     [
+      "DKIM (DomainKeys Identified Mail)",
+      "TXT",
+      "Firma criptográficamente el mensaje con clave privada del servidor emisor; el receptor verifica integridad y origen con la clave pública publicada en DNS"
+     ],
+     [
+      "DMARC",
+      "TXT (_dmarc.dom)",
+      "Combina SPF + DKIM con alineamiento de dominio y define la acción ante fallo (p=none, quarantine o reject) más envío de informes"
+     ],
+     [
+      "STARTTLS / DANE / MTA-STS",
+      "Protocolo / TLSA / TXT",
+      "Cifran el canal SMTP entre servidores y evitan ataques de degradación (downgrade) a texto plano"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "4. Contenedores: virtualización a nivel de SO (LXC, Docker, containerd y Podman)",
+   "p": [
+    "A diferencia de una máquina virtual (que virtualiza hardware y arranca su propio sistema operativo completo), un contenedor virtualiza a nivel de sistema operativo: ejecuta procesos aislados que COMPARTEN el kernel del anfitrión Linux. El aislamiento se logra mediante dos mecanismos del kernel: namespaces (aíslan PID, red, montaje, usuarios, UTS, IPC) y cgroups (control groups: limitan CPU, memoria y E/S).",
+    "El estándar abierto OCI (Open Container Initiative) define el formato de imagen y de tiempo de ejecución, permitiendo que coexistan múltiples tecnologías compatibles: LXC (Linux Containers, pionero en Linux), Docker, containerd (runtime estándar de la CNCF) y Podman (sin demonio central y con soporte rootless nativo en RHEL)."
+   ],
+   "tabla": {
+    "cols": [
+     "Comando Docker",
+     "Qué hace exactamente",
+     "Observación clave de examen"
+    ],
+    "rows": [
+     [
+      "docker pull <imagen>",
+      "Descarga una imagen desde un registro (Docker Hub u otro privado) sin arrancar contenedor",
+      "Preguntado en supuesto 2025 Modelo A"
+     ],
+     [
+      "docker run [opts] <imagen>",
+      "Crea e inicia un nuevo contenedor (descargando la imagen antes si no existe en local)",
+      "-d segundo plano, -p host:cont publicar puerto, -v volumen"
+     ],
+     [
+      "docker ps / docker ps -a",
+      "docker ps lista solo contenedores en ejecución; docker ps -a lista TODOS (incluidos detenidos)",
+      "Preguntado en supuesto 2025 Extraordinario"
+     ],
+     [
+      "docker stop <id> vs. docker kill <id>",
+      "stop envía SIGTERM (parada ordenada); kill envía SIGKILL (interrupción inmediata forzosa)",
+      "En supuesto 2025 A se pide interrumpir inmediatamente → docker kill"
+     ],
+     [
+      "docker rm <id> / docker rmi <img>",
+      "rm elimina un contenedor; rmi elimina una imagen local",
+      "docker rm -f fuerza borrado si está corriendo"
+     ],
+     [
+      "docker build -t nom:tag .",
+      "Construye una imagen inmutable por capas a partir de un Dockerfile (FROM, COPY, RUN, EXPOSE, CMD/ENTRYPOINT)",
+      "Docker Compose (compose.yaml) orquesta varios contenedores en un solo host"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "5. Orquestación de contenedores: Kubernetes (arquitectura y objetos)",
+   "p": [
+    "Kubernetes (K8s) es la plataforma de código abierto (CNCF) de referencia para orquestar contenedores a gran escala: automatiza despliegue, escalado horizontal, balanceo de carga, autorrecuperación (self-healing) y despliegues progresivos (rolling updates). No es una PaaS tradicional ni impone un lenguaje, framework o base de datos concretos."
+   ],
+   "tabla": {
+    "cols": [
+     "Plano / Componente K8s",
+     "Función exacta"
+    ],
+    "rows": [
+     [
+      "kube-apiserver (Control Plane)",
+      "Front-end del plano de control: expone la API REST de Kubernetes (kubectl habla con él)"
+     ],
+     [
+      "etcd (Control Plane)",
+      "Base de datos distribuida clave-valor consistente (Raft) que almacena todo el estado del clúster"
+     ],
+     [
+      "kube-scheduler (Control Plane)",
+      "Observa los Pods recién creados sin nodo asignado y decide en qué nodo ejecutarlos según recursos y afinidades"
+     ],
+     [
+      "kube-controller-manager (Control Plane)",
+      "Ejecuta controladores que reconcilian el estado actual con el deseado (nodos, réplicas, jobs)"
+     ],
+     [
+      "kubelet (Worker Node)",
+      "Agente en cada nodo que asegura que los contenedores descritos en los Pods estén arrancados y sanos"
+     ],
+     [
+      "kube-proxy (Worker Node)",
+      "Mantiene las reglas de red en cada nodo para encaminar tráfico hacia los Services"
+     ]
+    ]
+   },
+   "lista": [
+    "Los 4 objetos básicos de Kubernetes (preguntado literalmente en TAI 2023): Pod (unidad mínima desplegable; uno o más contenedores que comparten IP y volúmenes), Service (expone un conjunto de Pods con IP estable; protocolos soportados: TCP por defecto, UDP y SCTP — preguntado en supuesto 2024!), Volume (almacenamiento persistente más allá del ciclo de vida del contenedor) y Namespace (partición lógica de recursos dentro del clúster).",
+    "Estructura YAML de un objeto K8s: apiVersion, kind, metadata (identifica unívocamente al objeto mediante name, UID y namespace — preguntado en TAI 2023), spec (estado deseado) y status (estado real).",
+    "Controladores de alto nivel: Deployment (despliegues declarativos y rollbacks), ReplicaSet, StatefulSet (cargas con estado e identidad estable como BBDD), DaemonSet (un Pod por nodo, ej. agentes de logs), Job/CronJob e Ingress / Gateway API (enrutamiento HTTP/HTTPS externo)."
+   ]
+  },
+  {
+   "h": "6. Arquitecturas de microservicios: principios, coreografía y orquestación",
+   "p": [
+    "Una arquitectura de microservicios descompone una aplicación en servicios pequeños, autónomos y débilmente acoplados, alineados con capacidades de negocio, cada uno con su propia base de datos (Database per Service) y ciclo de despliegue independiente."
+   ],
+   "tabla": {
+    "cols": [
+     "Patrón de composición",
+     "Cómo coordina los microservicios",
+     "Ventaja / Riesgo"
+    ],
+    "rows": [
+     [
+      "Orquestación",
+      "Un coordinador central (orquestador) invoca secuencialmente a cada servicio indicando qué hacer (ej. REST/gRPC o motor de workflows)",
+      "Flujo fácil de visualizar y controlar; riesgo de acoplamiento y punto único de fallo"
+     ],
+     [
+      "Coreografía",
+      "Cada servicio publica y escucha eventos de dominio en un broker (Kafka, RabbitMQ) sin coordinador central",
+      "Máximo desacoplamiento y escalabilidad; trazabilidad distribuida más compleja"
+     ]
+    ]
+   },
+   "lista": [
+    "Beneficios clave: despliegue independiente, escalado selectivo de cuellos de botella, libertad tecnológica (poliglotismo: elegir el mejor lenguaje/BD para cada servicio — decir que impone «un enfoque de diseño único» es FALSO, preguntado en PI 2024) y aislamiento de fallos.",
+    "Patrones esenciales en microservicios: API Gateway (punto de entrada único, autenticación, rate limiting), Service Discovery, Circuit Breaker (evita fallos en cascada), Saga (transacciones distribuidas con acciones compensatorias) y observabilidad (logs centralizados, métricas Prometheus y trazas distribuidas OpenTelemetry)."
+   ]
+  },
+  {
+   "h": "7. Cloud Computing (NIST SP 800-145): características, modelos de servicio y despliegue",
+   "p": [
+    "La definición internacional de referencia es la publicación NIST SP 800-145, que establece 5 características esenciales, 3 modelos de servicio y 4 modelos de despliegue."
+   ],
+   "tabla": {
+    "cols": [
+     "Modelo de servicio",
+     "Qué gestiona el proveedor",
+     "Qué gestiona el cliente",
+     "Ejemplos"
+    ],
+    "rows": [
+     [
+      "IaaS (Infraestructura como servicio)",
+      "CPD físico, hardware, red física, almacenamiento e hipervisor",
+      "Sistemas operativos, middleware, runtime, datos y aplicaciones",
+      "AWS EC2, Azure VMs, Google Compute Engine, OpenStack"
+     ],
+     [
+      "PaaS (Plataforma como servicio)",
+      "Todo lo de IaaS + SO, runtime, servidores web y BBDD gestionadas",
+      "Solo el código de la aplicación y sus datos",
+      "Azure App Service, Google App Engine, OpenShift, Heroku"
+     ],
+     [
+      "SaaS (Software como servicio)",
+      "Toda la pila hasta la aplicación final",
+      "Configuración de usuarios, permisos y sus propios datos",
+      "Microsoft 365, Google Workspace, Salesforce, SAP Cloud"
+     ],
+     [
+      "FaaS / Serverless",
+      "Todo incluido el autoescalado a cero",
+      "Funciones individuales disparadas por eventos (pago por ejecución)",
+      "AWS Lambda, Azure Functions, Cloud Functions"
+     ]
+    ]
+   },
+   "lista": [
+    "5 características esenciales (NIST): autoservicio bajo demanda, amplio acceso a la red, agrupación de recursos (multi-tenancy), elasticidad rápida y servicio medido (pago por uso).",
+    "4 modelos de despliegue: Nube Pública (infraestructura compartida de un proveedor comercial), Nube Privada (uso exclusivo de una organización, on-premise o alojada), Nube Comunitaria (compartida por organizaciones con intereses y requisitos comunes, p. ej. Nube SARA / administraciones públicas) y Nube Híbrida (combina dos o más nubes manteniendo portabilidad de datos y aplicaciones)."
+   ]
+  },
+  {
+   "h": "8. Seguridad y cumplimiento en la nube (ENS y CCN-STIC 823)",
+   "p": [
+    "En la Administración General del Estado la contratación y uso de servicios cloud se rige por el ENS (RD 311/2022, medida op.nub — Servicios en la nube) y la guía CCN-STIC 823:"
+   ],
+   "lista": [
+    "Modelo de responsabilidad compartida: la seguridad DE la nube corresponde al proveedor, pero la seguridad EN la nube (datos, identidades, cifrado, configuración de accesos y cumplimiento RGPD/ENS) sigue siendo responsabilidad de la Administración.",
+    "Requisitos clave: el proveedor debe contar con certificación de conformidad con el ENS de categoría al menos igual a la del sistema, residencia de datos en el Espacio Económico Europeo (RGPD), cifrado en tránsito y en reposo y estrategia de salida para evitar el bloqueo de proveedor (vendor lock-in)."
+   ]
+  },
+  {
+   "h": "9. Novedades 2025–2026 en correo, contenedores y cloud",
+   "p": [
+    "Tendencias consolidadas a diciembre de 2026 relevantes para el opositor:"
+   ],
+   "lista": [
+    "Correo corporativo: exigencia generalizada de SPF + DKIM + DMARC por los grandes proveedores (Google, Microsoft, Yahoo) y retirada progresiva de autenticación básica SMTP/IMAP en Microsoft 365 a favor de OAuth 2.0.",
+    "Contenedores y K8s: consolidación de containerd y CRI-O (Docker Engine ya no es el runtime interno directo de Kubernetes desde v1.24, aunque sigue siendo compatible con imágenes OCI) y adopción de Gateway API como sucesor moderno de Ingress.",
+    "Cloud soberano y FinOps: foco europeo en soberanía de datos (GAIA-X, EUCS) y control de costes en la nube (FinOps)."
+   ]
+  },
+  {
+   "h": "10. Cómo lo pregunta el tribunal del INAP",
+   "p": [
+    "Con 51 preguntas oficiales (2018–2025), es uno de los temas más rentables para Alberto porque combina preguntas muy directas en 1.ª parte con comandos exactos en el supuesto de Sistemas:"
+   ],
+   "lista": [
+    "Correo electrónico: puertos IMAPS (993) y SMTP autenticado (587), siglas SMTP/IMAP, ventaja de IMAP sobre POP3 (sincronización de carpetas en servidor), comando POP3 STAT, registro MX (correo entrante), registro DKIM (firma automática de correos), descartar falsos protocolos (Outlook es cliente, SNTP es tiempo) y Exchange ActiveSync (usa WBXML, NO JSON).",
+    "Docker en el supuesto de Sistemas: docker pull, docker run, docker ps -a, docker kill (parada inmediata forzosa) y docker rm.",
+    "Kubernetes: qué es (orquestador open source, NO es una PaaS monolítica), kube-scheduler (decide en qué nodo va el Pod), los 4 objetos básicos (Pod, Service, Volume, Namespace), campo metadata (identificación unívoca) y protocolos de Service (TCP por defecto, UDP y SCTP).",
+    "Contenedores y microservicios: LXC (virtualización a nivel de SO en Linux), Docker/containerd/Podman, coreografía vs. orquestación y libertad tecnológica (poliglotismo)."
+   ]
+  }
+ ],
+ "trampas": [
+  "Outlook NO es un protocolo de correo electrónico (es un cliente o MUA); SNTP tampoco (es Simple Network Time Protocol, sincronización horaria).",
+  "IMAP sobre TLS (IMAPS) usa el puerto 993 (NO el 995, que es POP3S, ni el 143, que es IMAP sin TLS implícito).",
+  "Para enviar correo autenticado desde una aplicación a Microsoft 365 u otro servidor se usa SMTP puerto 587 (STARTTLS), NO el puerto 25 (que suele bloquearse para clientes y se reserva a MTA↔MTA).",
+  "POP3 NO sincroniza carpetas creadas por el usuario entre dispositivos; esa es precisamente la ventaja de IMAP.",
+  "Exchange ActiveSync NO usa JSON para mejorar rendimiento: usa WBXML (WAP Binary XML) sobre HTTP/HTTPS (preguntado en TAI 2018).",
+  "En POP3 el comando para obtener el número de mensajes y tamaño del buzón es STAT.",
+  "DKIM firma criptográficamente el correo (integridad y origen); SPF solo valida IPs autorizadas; DMARC fija la política; MX enruta el correo entrante.",
+  "docker ps solo lista los contenedores EN EJECUCIÓN; para ver también los detenidos hay que usar docker ps -a.",
+  "docker stop realiza una parada ordenada (SIGTERM); para interrumpir inmediatamente un contenedor colgado se usa docker kill (SIGKILL) y para borrarlo docker rm.",
+  "Un contenedor NO incluye su propio sistema operativo ni kernel completo: comparte el kernel del anfitrión mediante namespaces y cgroups.",
+  "En Kubernetes, quien decide en qué nodo se coloca un Pod nuevo es kube-scheduler (NO kubelet ni etcd).",
+  "Los 4 objetos básicos clásicos de Kubernetes preguntados en el INAP son Pod, Service, Volume y Namespace; la identificación unívoca (name, UID, namespace) va en el campo metadata.",
+  "Los servicios de Kubernetes soportan TCP (por defecto), UDP y SCTP (no solo TCP).",
+  "Los microservicios NO imponen un enfoque de diseño ni lenguaje único: su ventaja es precisamente elegir la tecnología más adecuada para cada servicio.",
+  "En IaaS el cliente sigue siendo responsable de parchear el sistema operativo y sus aplicaciones; solo en PaaS/SaaS el proveedor gestiona el SO.",
+  "La nube compartida por varias administraciones públicas con requisitos comunes (ej. ENS) es una nube COMUNITARIA (no pública)."
+ ],
+ "flashcards": [
+  {
+   "f": "Puertos TCP de correo: SMTP (envío autenticado y MTA), IMAPS y POP3S",
+   "b": "SMTP: 25 (MTA↔MTA), 587 (Submission STARTTLS), 465 (SMTPS) · IMAPS: 993 · POP3S: 995."
+  },
+  {
+   "f": "Diferencia principal entre IMAP y POP3",
+   "b": "IMAP mantiene los correos y carpetas sincronizados en el servidor (multi-dispositivo); POP3 los descarga al cliente local sin sincronizar carpetas."
+  },
+  {
+   "f": "¿Qué hacen los registros DNS MX, SPF, DKIM y DMARC?",
+   "b": "MX: servidor de correo entrante · SPF: IPs autorizadas · DKIM: firma criptográfica del correo · DMARC: política ante fallos (none/quarantine/reject) e informes."
+  },
+  {
+   "f": "¿Qué comando de POP3 devuelve el número de mensajes y el tamaño total del buzón?",
+   "b": "STAT."
+  },
+  {
+   "f": "¿Qué formato usa Exchange ActiveSync para reducir el ancho de banda?",
+   "b": "WBXML (XML binario sobre HTTPS), NO JSON."
+  },
+  {
+   "f": "¿Qué diferencia a un contenedor (Docker/LXC/Podman) de una máquina virtual?",
+   "b": "El contenedor virtualiza a nivel de SO y comparte el kernel del anfitrión (namespaces + cgroups); la VM virtualiza hardware e incluye SO completo."
+  },
+  {
+   "f": "Comandos Docker: descargar imagen, crear y arrancar, listar todos, matar inmediato y borrar",
+   "b": "docker pull · docker run · docker ps -a · docker kill <id> · docker rm <id>."
+  },
+  {
+   "f": "¿Qué componente del plano de control de Kubernetes decide en qué nodo ejecutar cada Pod nuevo?",
+   "b": "kube-scheduler (etcd guarda el estado, kube-apiserver expone la API y kubelet corre en cada nodo)."
+  },
+  {
+   "f": "¿Cuáles son los 4 objetos básicos de Kubernetes y en qué campo va su identificación unívoca?",
+   "b": "Pod, Service, Volume y Namespace. La identificación unívoca (name, UID, namespace) va en el campo metadata."
+  },
+  {
+   "f": "¿Qué protocolos de transporte soportan los Services de Kubernetes?",
+   "b": "TCP (por defecto), UDP y SCTP."
+  },
+  {
+   "f": "¿Cuáles son los dos patrones de composición de servicios en microservicios?",
+   "b": "Orquestación (coordinador central) y coreografía (eventos descentralizados mediante broker)."
+  },
+  {
+   "f": "¿Cuáles son los 3 modelos de servicio y los 4 modelos de despliegue cloud según NIST SP 800-145?",
+   "b": "Servicio: IaaS, PaaS y SaaS (+ FaaS). Despliegue: Pública, Privada, Híbrida y Comunitaria."
+  },
+  {
+   "f": "¿Cuáles son las 5 características esenciales del Cloud Computing según NIST SP 800-145?",
+   "b": "Autoservicio bajo demanda, amplio acceso a la red, agrupación de recursos, elasticidad rápida y servicio medido."
+  },
+  {
+   "f": "¿Qué guía CCN-STIC regula el uso de servicios en la nube conforme al ENS?",
+   "b": "CCN-STIC 823 (junto con la medida op.nub del RD 311/2022)."
+  },
+  {
+   "f": "¿Qué tres tecnologías de contenerización modernas se agrupan habitualmente junto a LXC?",
+   "b": "Docker, containerd y Podman."
+  }
+ ]
+}

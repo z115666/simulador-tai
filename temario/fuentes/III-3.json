@@ -1,0 +1,541 @@
+{
+ "b": "III",
+ "t": 3,
+ "tit": "Lenguajes de interrogación de bases de datos. Estándar ANSI SQL. Procedimientos almacenados. Eventos y disparadores",
+ "normas": [
+  {
+   "nombre": "ISO/IEC 9075:2023 · Estándar internacional SQL (SQL:2023)",
+   "url": "https://www.iso.org/standard/76583.html"
+  },
+  {
+   "nombre": "PostgreSQL · Documentación oficial de SQL y PL/pgSQL",
+   "url": "https://www.postgresql.org/docs/current/sql.html"
+  },
+  {
+   "nombre": "Microsoft Learn · Referencia de Transact-SQL (SQL Server)",
+   "url": "https://learn.microsoft.com/es-es/sql/t-sql/language-reference"
+  },
+  {
+   "nombre": "Oracle · Database SQL Language Reference y PL/SQL",
+   "url": "https://docs.oracle.com/en/database/oracle/oracle-database/"
+  },
+  {
+   "nombre": "MySQL · Reference Manual (Event Scheduler y Triggers)",
+   "url": "https://dev.mysql.com/doc/refman/8.4/en/"
+  }
+ ],
+ "resumen": "Es uno de los temas con mayor peso práctico del Bloque III (64 preguntas oficiales entre 2018 y 2025, clave tanto en la 1.ª parte como en el supuesto de Desarrollo). Abarca el estándar ANSI/ISO SQL (hasta ISO/IEC 9075:2023), la clasificación en DDL, DML, DCL y TCL, el orden lógico de evaluación de consultas, combinaciones (JOIN), agregaciones (GROUP BY y HAVING), subconsultas, CTEs y funciones de ventana, gestión de valores NULL, restricciones, vistas e índices, transacciones ACID con los cuatro niveles de aislamiento ANSI, procedimientos almacenados y funciones, disparadores (triggers DML, DDL y LOGON) y eventos programados en los SGBD más habituales de la AGE (Oracle, SQL Server, PostgreSQL y MySQL).",
+ "clave": [
+  "Sublenguajes SQL: DDL (CREATE, ALTER, DROP, TRUNCATE), DML (SELECT, INSERT, UPDATE, DELETE, MERGE), DCL (GRANT, REVOKE y DENY en T-SQL) y TCL (COMMIT, ROLLBACK, SAVEPOINT).",
+  "Orden lógico de ejecución de una consulta: FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT/FETCH/TOP. WHERE filtra filas antes de agrupar; HAVING filtra grupos tras GROUP BY.",
+  "DROP elimina tabla y estructura; TRUNCATE (DDL) vacía todas las filas sin WHERE y sin revertir fácilmente; DELETE (DML) borra filas con WHERE, dispara triggers de fila y se puede deshacer con ROLLBACK.",
+  "Niveles de aislamiento ANSI SQL: Read Uncommitted (ninguna protección), Read Committed (evita lectura sucia), Repeatable Read (evita sucia y no repetible) y Serializable (evita también lectura fantasma).",
+  "En SQL Server los triggers son de 3 tipos: DML, DDL y LOGON. Un error no capturado dentro de un trigger cancela y revierte automáticamente la sentencia/transacción que lo disparó.",
+  "En MySQL/MariaDB un evento puntual (ON SCHEDULE AT) se elimina automáticamente al ejecutarse por defecto (ON COMPLETION NOT PRESERVE); para conservarlo hay que indicar ON COMPLETION PRESERVE.",
+  "COUNT(*) cuenta todas las filas incluidos NULL; COUNT(columna) ignora los valores NULL. Con NULL nunca se usa = ni <> sino IS NULL / IS NOT NULL.",
+  "Estándar vigente (diciembre 2026): ISO/IEC 9075:2023 (SQL:2023), que incorpora consultas sobre grafos de propiedades (SQL/PGQ) y mejoras nativas para JSON."
+ ],
+ "secciones": [
+  {
+   "h": "1. Fundamentos de SQL y evolución del estándar ANSI/ISO (hasta SQL:2023)",
+   "p": [
+    "SQL (Structured Query Language) es el lenguaje declarativo estándar para definir, manipular y controlar bases de datos relacionales. El usuario indica QUÉ datos necesita, y el optimizador de consultas del SGBD decide CÓMO obtenerlos (plan de ejecución, índices y algoritmos de combinación).",
+    "Estandarizado por ANSI en 1986 e ISO en 1987 (ISO/IEC 9075), ha evolucionado en hitos clave: SQL-92 (JOIN explícitos y niveles de aislamiento), SQL:1999 (CTEs recursivas, triggers y SQL/PSM), SQL:2003 (funciones de ventana y XML), SQL:2011 (tablas temporales), SQL:2016 (soporte JSON) y la edición vigente ISO/IEC 9075:2023 (SQL:2023, junio de 2023), que añade SQL/PGQ (Property Graph Queries) y amplía el tipo y funciones JSON. En la práctica, cada SGBD añade extensiones procedimentales propias: PL/SQL (Oracle), Transact-SQL o T-SQL (SQL Server), PL/pgSQL (PostgreSQL) y SQL/PSM (MySQL/MariaDB)."
+   ]
+  },
+  {
+   "h": "2. Clasificación de sentencias SQL: DDL, DML, DCL y TCL",
+   "p": [
+    "Distinguir a qué sublenguaje pertenece cada instrucción es una de las preguntas fijas más rentables del tribunal del TAI."
+   ],
+   "tabla": {
+    "cols": [
+     "Sublenguaje",
+     "Significado",
+     "Sentencias principales",
+     "Notas de examen"
+    ],
+    "rows": [
+     [
+      "DDL",
+      "Data Definition Language",
+      "CREATE, ALTER, DROP, TRUNCATE, RENAME",
+      "Actúa sobre la estructura del esquema (tablas, vistas, índices, restricciones). Suele hacer COMMIT implícito en Oracle/MySQL"
+     ],
+     [
+      "DML",
+      "Data Manipulation Language",
+      "SELECT, INSERT, UPDATE, DELETE, MERGE",
+      "Consulta y modifica datos. En el examen TAI, SELECT se considera DML (algunos autores lo separan como DQL)"
+     ],
+     [
+      "DCL",
+      "Data Control Language",
+      "GRANT, REVOKE, DENY (T-SQL)",
+      "Gestiona privilegios y control de acceso. NO define estructuras de tablas"
+     ],
+     [
+      "TCL",
+      "Transaction Control Language",
+      "COMMIT, ROLLBACK, SAVEPOINT, SET TRANSACTION",
+      "Controla el cierre, reversión total o reversión parcial de transacciones"
+     ]
+    ]
+   },
+   "lista": [
+    "Comparativa clave de borrado: DELETE FROM tabla WHERE ... (DML, borra filas selectivamente, registra en log fila a fila, dispara triggers DELETE, admite ROLLBACK); TRUNCATE TABLE tabla (DDL, vacía toda la tabla de golpe, reinicia identidades, no admite WHERE); DROP TABLE tabla (DDL, destruye los datos y la propia definición de la tabla junto con sus índices y restricciones).",
+    "Privilegios estándar en GRANT (ANSI SQL): SELECT, INSERT, UPDATE, DELETE, REFERENCES, USAGE, EXECUTE. Ojo con distractores inexistentes como «RESOURCES» (preguntado en PI 2018)."
+   ]
+  },
+  {
+   "h": "3. Estructura de SELECT, orden lógico, filtros y lógica trivaluada (NULL)",
+   "p": [
+    "Aunque la consulta se escribe empezando por SELECT, el motor SQL la evalúa en un orden lógico estricto que explica por qué no puedes usar un alias del SELECT dentro del WHERE pero sí dentro del ORDER BY."
+   ],
+   "tabla": {
+    "cols": [
+     "Orden",
+     "Cláusula",
+     "Qué hace exactamente"
+    ],
+    "rows": [
+     [
+      "1",
+      "FROM / JOIN",
+      "Identifica tablas origen y aplica condiciones de enlace ON"
+     ],
+     [
+      "2",
+      "WHERE",
+      "Filtra FILAS individuales antes de agrupar (NO admite COUNT, SUM, AVG)"
+     ],
+     [
+      "3",
+      "GROUP BY",
+      "Agrupa las filas supervivientes por las columnas indicadas"
+     ],
+     [
+      "4",
+      "HAVING",
+      "Filtra GRUPOS ya formados (SÍ admite funciones de agregación)"
+     ],
+     [
+      "5",
+      "SELECT / DISTINCT",
+      "Proyecta expresiones/columnas, evalúa funciones de ventana y elimina duplicados"
+     ],
+     [
+      "6",
+      "ORDER BY",
+      "Ordena el resultado final (ASC por defecto, DESC descendente)"
+     ],
+     [
+      "7",
+      "LIMIT / FETCH FIRST / TOP",
+      "Recorta el número de filas devueltas (paginación con OFFSET)"
+     ]
+    ]
+   },
+   "lista": [
+    "Lógica trivaluada con NULL: NULL representa «valor desconocido o ausente» (no es cero ni cadena vacía). Cualquier comparación con = o <> frente a NULL devuelve UNKNOWN (falso en WHERE). Para comprobar nulos es obligatorio usar IS NULL o IS NOT NULL.",
+    "Funciones de manejo de nulos: COALESCE(a, b, c) devuelve el primer argumento NO NULL (estándar ANSI; equivalentes propietarios: NVL en Oracle, ISNULL en SQL Server, IFNULL en MySQL); NULLIF(a, b) devuelve NULL si a = b y a en caso contrario.",
+    "Operadores de filtro: LIKE usa % (cero o más caracteres) y _ (exactamente un carácter); BETWEEN x AND y es INCLUSIVO en ambos extremos; IN (lista) equivale a múltiples OR.",
+    "Limitación de filas por SGBD: estándar ANSI y Oracle 12c+ → FETCH FIRST 10 ROWS ONLY; PostgreSQL/MySQL → LIMIT 10 OFFSET 20; SQL Server → SELECT TOP(10) ... ORDER BY ... (preguntado en supuesto 2025 Extraordinario)."
+   ]
+  },
+  {
+   "h": "4. Combinaciones de tablas (JOIN) y operadores de conjuntos",
+   "p": [
+    "En el modelo relacional normalizado los datos están repartidos en varias tablas relacionadas por claves primarias y ajenas. Las cláusulas JOIN reconstruyen la información combinando filas."
+   ],
+   "tabla": {
+    "cols": [
+     "Tipo de JOIN",
+     "Filas que devuelve",
+     "Caso típico"
+    ],
+    "rows": [
+     [
+      "INNER JOIN",
+      "Solo las filas que tienen coincidencia en ambas tablas",
+      "Alumnos que tienen al menos una matrícula activa"
+     ],
+     [
+      "LEFT [OUTER] JOIN",
+      "Todas las filas de la tabla izquierda + las coincidentes de la derecha (NULL si no hay)",
+      "Todos los departamentos, aunque no tengan empleados; añadiendo WHERE b.id IS NULL se obtiene el anti-join"
+     ],
+     [
+      "RIGHT [OUTER] JOIN",
+      "Todas las de la derecha + coincidentes de la izquierda",
+      "Simétrico al LEFT JOIN"
+     ],
+     [
+      "FULL [OUTER] JOIN",
+      "Todas las filas de ambas tablas, rellenando con NULL donde no haya pareja",
+      "Conciliación de dos listas incompletas"
+     ],
+     [
+      "CROSS JOIN",
+      "Producto cartesiano (N × M filas, sin cláusula ON)",
+      "Generar todas las combinaciones posibles"
+     ],
+     [
+      "SELF JOIN",
+      "Una tabla combinada consigo misma mediante alias distintos",
+      "Jerarquía empleado → jefe en la misma tabla"
+     ]
+    ]
+   },
+   "lista": [
+    "Operadores de conjuntos (exigen igual número de columnas y tipos compatibles): UNION (une y ELIMINA duplicados, más costoso), UNION ALL (une y CONSERVA todos los duplicados, más rápido), INTERSECT (filas presentes en ambas consultas) y EXCEPT (en Oracle se llama MINUS: filas de la primera que no están en la segunda)."
+   ]
+  },
+  {
+   "h": "5. Agregación, subconsultas, CTEs y funciones de ventana",
+   "p": [
+    "Las funciones de agregación (COUNT, SUM, AVG, MIN, MAX) colapsan múltiples filas en un solo valor por grupo. Regla de oro ANSI SQL: toda columna que aparezca en el SELECT fuera de una función de agregación debe figurar en la cláusula GROUP BY."
+   ],
+   "lista": [
+    "Diferencia COUNT(*) vs COUNT(col) vs COUNT(DISTINCT col): COUNT(*) cuenta filas totales; COUNT(col) cuenta solo filas donde col NO es NULL; COUNT(DISTINCT col) cuenta valores distintos no nulos.",
+    "Subconsultas: pueden ir en SELECT (escalares), FROM (tablas derivadas) o WHERE/HAVING (con IN, ANY/SOME, ALL, EXISTS). Una subconsulta correlacionada referencia columnas de la consulta externa y se evalúa por fila (EXISTS suele ser más eficiente que IN cuando hay nulos o grandes volúmenes).",
+    "CTEs (Common Table Expressions, cláusula WITH): definen consultas temporales con nombre que mejoran la legibilidad; WITH RECURSIVE permite recorrer árboles y jerarquías (organigramas, listas de materiales).",
+    "Funciones de ventana (OVER (PARTITION BY ... ORDER BY ...)): calculan agregados o rankings SIN colapsar las filas. Diferencia clásica: ROW_NUMBER() numera 1,2,3,4 sin empates; RANK() en empate deja hueco (1,2,2,4); DENSE_RANK() no deja hueco (1,2,2,3). También LAG() y LEAD() acceden a filas anterior/siguiente."
+   ]
+  },
+  {
+   "h": "6. DDL avanzado: restricciones, vistas, secuencias e índices",
+   "p": [
+    "La integridad de los datos se impone en el propio SGBD mediante restricciones declarativas (constraints), tanto al crear la tabla (CREATE TABLE) como posteriormente (ALTER TABLE ... ADD CONSTRAINT)."
+   ],
+   "tabla": {
+    "cols": [
+     "Objeto / Restricción",
+     "Sintaxis / Función",
+     "Detalle clave"
+    ],
+    "rows": [
+     [
+      "PRIMARY KEY",
+      "Identifica de forma única cada fila",
+      "Implica UNIQUE + NOT NULL; solo una por tabla (puede ser compuesta)"
+     ],
+     [
+      "FOREIGN KEY",
+      "Integridad referencial hacia una PK o UNIQUE",
+      "Acciones referenciales: ON DELETE/UPDATE CASCADE, SET NULL, SET DEFAULT, RESTRICT / NO ACTION"
+     ],
+     [
+      "UNIQUE",
+      "Impide valores duplicados (ej. DNI)",
+      "ALTER TABLE ALUMNO ADD CONSTRAINT dni_unique UNIQUE (dni);"
+     ],
+     [
+      "CHECK / NOT NULL / DEFAULT",
+      "Integridad de dominio",
+      "CHECK (salario > 0) valida condiciones por fila"
+     ],
+     [
+      "Vista (VIEW)",
+      "Consulta SELECT almacenada como tabla virtual",
+      "No almacena datos (salvo vistas materializadas); simplifica consultas y restringe columnas/filas por seguridad"
+     ],
+     [
+      "Índices",
+      "Estructuras auxiliares (B-Tree, Hash, Bitmap)",
+      "Aceleran SELECT/WHERE/JOIN/ORDER BY pero penalizan INSERT/UPDATE/DELETE y ocupan espacio. Índice agrupado (clustered) determina el orden físico de la tabla (máx. 1)"
+     ]
+    ]
+   },
+   "lista": [
+    "Identidades y secuencias: estándar ANSI GENERATED ALWAYS/BY DEFAULT AS IDENTITY; en SQL Server IDENTITY(1,1) y comando DBCC CHECKIDENT('Tabla', RESEED, n) para comprobar o reajustar el contador de identidad (preguntado en supuesto 2025 Extraordinario); en Oracle/PostgreSQL CREATE SEQUENCE."
+   ]
+  },
+  {
+   "h": "7. Transacciones ACID y niveles de aislamiento ANSI SQL",
+   "p": [
+    "Una transacción es una unidad lógica de trabajo que agrupa una o más operaciones DML y debe cumplir las cuatro propiedades ACID: Atomicidad (se ejecuta entera o no se ejecuta nada), Consistencia (lleva la BD de un estado válido a otro cumpliendo todas las restricciones), Aislamiento (las transacciones concurrentes no interfieren entre sí) y Durabilidad (una vez hecho COMMIT, los cambios persisten incluso tras un corte eléctrico).",
+    "El control transaccional usa COMMIT (confirma), ROLLBACK (deshace toda la transacción) y SAVEPOINT nombre + ROLLBACK TO SAVEPOINT nombre (deshace solo hasta un punto intermedio dentro de la transacción, preguntado en TAI 2019)."
+   ],
+   "tabla": {
+    "cols": [
+     "Nivel de aislamiento ANSI SQL",
+     "Lectura sucia (Dirty Read)",
+     "Lectura no repetible",
+     "Lectura fantasma (Phantom)"
+    ],
+    "rows": [
+     [
+      "READ UNCOMMITTED",
+      "Posible",
+      "Posible",
+      "Posible"
+     ],
+     [
+      "READ COMMITTED (defecto Oracle/PostgreSQL/SQL Server)",
+      "Evitada",
+      "Posible",
+      "Posible"
+     ],
+     [
+      "REPEATABLE READ (defecto MySQL InnoDB)",
+      "Evitada",
+      "Evitada",
+      "Posible (en estándar ANSI)"
+     ],
+     [
+      "SERIALIZABLE",
+      "Evitada",
+      "Evitada",
+      "Evitada"
+     ]
+    ]
+   },
+   "lista": [
+    "Definición exacta de las 3 anomalías: Lectura sucia = leer datos modificados por otra transacción aún NO confirmada (si hace ROLLBACK, leíste datos que nunca existieron); Lectura no repetible = leer la misma fila dos veces en la misma transacción y obtener valores distintos porque otra transacción la modificó y confirmó entre medias; Lectura fantasma = repetir una consulta con rango WHERE y que aparezcan/desaparezcan filas nuevas insertadas/borradas y confirmadas por otra transacción.",
+    "Mayor aislamiento implica menor concurrencia (más bloqueos o sobrecarga MVCC). En entornos de alta concurrencia donde se exige evitar lecturas no repetibles sin bloquear todo como Serializable, se elige Repeatable Read."
+   ]
+  },
+  {
+   "h": "8. Procedimientos almacenados y funciones",
+   "p": [
+    "Un procedimiento almacenado (stored procedure) es un bloque de código SQL y lógica procedimental (variables, bucles, condicionales, cursores, manejo de excepciones) compilado y guardado en el propio SGBD. Aporta reutilización, encapsulación de reglas de negocio, menor tráfico de red y control granular de permisos (se puede conceder EXECUTE sobre el procedimiento sin dar acceso directo a las tablas).",
+    "En SQL Server (preguntado literalmente en 2025 Extraordinario) existen cuatro tipos de procedimientos almacenados: definidos por el usuario, temporales (locales #proc y globales ##proc en tempdb), de sistema (prefijo sp_ en master) y extendidos (DLL externas, obsoletos frente a CLR)."
+   ],
+   "tabla": {
+    "cols": [
+     "Característica",
+     "Procedimiento almacenado",
+     "Función almacenada"
+    ],
+    "rows": [
+     [
+      "Invocación",
+      "CALL proc(...) (ANSI/MySQL/PG) · EXEC proc ... (SQL Server)",
+      "Dentro de expresiones SQL (SELECT fn(col) FROM ...)"
+     ],
+     [
+      "Valor de retorno",
+      "Opcional (parámetros OUT / INOUT o conjuntos de resultados)",
+      "Obligatorio devolver un único valor (o tabla en funciones con valores de tabla)"
+     ],
+     [
+      "Modificación de datos / TCL",
+      "Permite INSERT/UPDATE/DELETE y COMMIT/ROLLBACK",
+      "Restringida normalmente a cálculos sin efectos secundarios en consultas"
+     ]
+    ]
+   },
+   "lista": [
+    "Modos de parámetros: IN (entrada, por defecto), OUT (salida) e INOUT (entrada/salida).",
+    "Regla de llamada en SQL Server (preguntada en TAI 2018): si un parámetro se pasa por nombre (EXEC getEmployees @LastName = N'Rojas', ...), TODOS los parámetros posteriores también deben pasarse por nombre; mezclar uno nombrado seguido de uno posicional produce error de sintaxis.",
+    "Cursores: permiten recorrer fila a fila el conjunto resultado de una consulta dentro de un procedimiento (DECLARE → OPEN → FETCH → CLOSE). Deben evitarse cuando una operación basada en conjuntos (UPDATE/JOIN) resuelve lo mismo más rápido.",
+    "PreparedStatement (JDBC) y sentencias parametrizadas: precompilan el plan de ejecución para ejecutar muchas veces la misma consulta con distintos valores y constituyen la defensa principal contra SQL Injection."
+   ]
+  },
+  {
+   "h": "9. Disparadores (Triggers): tipos, momentos y comportamiento transaccional",
+   "p": [
+    "Un disparador o trigger es un procedimiento especial asociado a una tabla, vista o evento del servidor que el SGBD ejecuta AUTOMÁTICAMENTE cuando ocurre un suceso concreto. Sirve para auditoría, validación compleja de reglas de negocio, mantenimiento de columnas derivadas o sincronización de tablas."
+   ],
+   "tabla": {
+    "cols": [
+     "Dimensión del trigger",
+     "Opciones",
+     "Uso habitual"
+    ],
+    "rows": [
+     [
+      "Momento de disparo",
+      "BEFORE · AFTER · INSTEAD OF (sobre vistas)",
+      "BEFORE para validar o modificar datos antes de grabar; AFTER para auditoría y propagación; INSTEAD OF para hacer actualizable una vista compleja"
+     ],
+     [
+      "Evento DML",
+      "INSERT · UPDATE [OF col] · DELETE",
+      "CREATE TRIGGER Validar_cambio BEFORE UPDATE ON Departamento FOR EACH ROW ..."
+     ],
+     [
+      "Granularidad",
+      "FOR EACH ROW (por fila) · FOR EACH STATEMENT (por sentencia)",
+      "FOR EACH ROW da acceso a los valores OLD y NEW de cada tupla"
+     ],
+     [
+      "Tipos en SQL Server",
+      "DML · DDL · LOGON",
+      "DML (datos en tabla/vista), DDL (CREATE/ALTER/DROP en BD o servidor), LOGON (al iniciar sesión)"
+     ]
+    ]
+   },
+   "lista": [
+    "Referencias a valores: en ANSI/Oracle/PostgreSQL/MySQL se accede a :OLD / OLD (valor anterior en UPDATE/DELETE) y :NEW / NEW (valor nuevo en INSERT/UPDATE). En SQL Server se usan las tablas virtuales INSERTED y DELETED.",
+    "Regla transaccional crítica (preguntada en TAI 2024): el trigger se ejecuta dentro de la MISMA transacción que la sentencia disparadora; un error no controlado durante la ejecución del trigger cancela y revierte automáticamente la operación original.",
+    "Riesgos de los triggers: lógica oculta difícil de depurar, triggers en cascada o recursivos (bucles infinitos) y degradación de rendimiento en cargas masivas."
+   ]
+  },
+  {
+   "h": "10. Eventos programados (Event Scheduler y trabajos en SGBD)",
+   "p": [
+    "Mientras un trigger reacciona a un cambio en los datos (evento de BD), un evento programado se dispara por TIEMPO (una fecha/hora puntual o un intervalo periódico), de forma similar a cron en Linux pero gestionado internamente por el SGBD para tareas de mantenimiento, purgado de históricos, refresco de agregados o estadísticas."
+   ],
+   "lista": [
+    "MySQL / MariaDB (Event Scheduler): requiere activar event_scheduler = ON. Sintaxis: CREATE EVENT nombre ON SCHEDULE AT '2026-12-31 23:59:00' (puntual) o ON SCHEDULE EVERY 1 DAY STARTS ... ENDS ... DO <sentencia>.",
+    "Trampa clásica de examen (PI 2024): en MySQL, por defecto un evento puntual tiene la cláusula ON COMPLETION NOT PRESERVE, lo que significa que una vez ejecutado se ELIMINA AUTOMÁTICAMENTE (no hay que borrarlo manualmente). Si deseas conservar su definición tras ejecutarse, debes especificar ON COMPLETION PRESERVE.",
+    "Equivalentes en otros SGBD: en Oracle se utiliza el paquete DBMS_SCHEDULER (sustituto moderno de DBMS_JOB); en SQL Server, el servicio SQL Server Agent (Jobs); en PostgreSQL, extensiones como pg_cron."
+   ]
+  },
+  {
+   "h": "11. Diferencias prácticas entre Oracle, SQL Server, PostgreSQL y MySQL",
+   "p": [
+    "En los supuestos de Desarrollo del INAP aparecen sentencias concretas de los cuatro SGBD principales. Tener claras sus diferencias sintácticas evita fallos tontos."
+   ],
+   "tabla": {
+    "cols": [
+     "Operación",
+     "ANSI / PostgreSQL",
+     "SQL Server (T-SQL)",
+     "Oracle",
+     "MySQL"
+    ],
+    "rows": [
+     [
+      "Limitar a 10 filas",
+      "LIMIT 10 / FETCH FIRST 10 ROWS ONLY",
+      "SELECT TOP(10) ...",
+      "FETCH FIRST 10 ROWS ONLY (12c+)",
+      "LIMIT 10"
+     ],
+     [
+      "Concatenar cadenas",
+      "|| o CONCAT()",
+      "+ o CONCAT()",
+      "|| o CONCAT()",
+      "CONCAT()"
+     ],
+     [
+      "Sustituir NULL",
+      "COALESCE(a, b)",
+      "COALESCE / ISNULL(a, b)",
+      "COALESCE / NVL(a, b)",
+      "COALESCE / IFNULL(a, b)"
+     ],
+     [
+      "Fecha actual",
+      "CURRENT_TIMESTAMP / NOW()",
+      "GETDATE() / SYSDATETIME()",
+      "SYSDATE / SYSTIMESTAMP",
+      "NOW() / CURRENT_TIMESTAMP"
+     ],
+     [
+      "Crear usuario",
+      "CREATE USER u WITH PASSWORD '...'",
+      "CREATE LOGIN / CREATE USER",
+      "CREATE USER u IDENTIFIED BY pwd",
+      "CREATE USER 'u'@'h' IDENTIFIED BY '...'"
+     ],
+     [
+      "Tabla sin FROM",
+      "SELECT 1+1;",
+      "SELECT 1+1;",
+      "SELECT 1+1 FROM DUAL; (hasta 21c; opcional en 23ai)",
+      "SELECT 1+1;"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "12. Cómo lo pregunta el tribunal del INAP",
+   "p": [
+    "Con 64 preguntas oficiales (2018–2025), el tema III.3 es el rey práctico del Bloque III. Casi todas sus preguntas se concentran en seis bloques muy reconocibles:"
+   ],
+   "lista": [
+    "Clasificación DDL/DML/DCL/TCL: SELECT es DML; DENY y GRANT son DCL; DROP y TRUNCATE son DDL; ROLLBACK y SAVEPOINT son TCL; DELETE borra datos pero NO la estructura ni otros objetos de la BD.",
+    "Redacción de consultas reales en supuestos: INNER JOIN con clave ajena, GROUP BY + COUNT(*), HAVING sobre grupos, ALTER TABLE ... ADD CONSTRAINT ... UNIQUE, CREATE VIEW, CREATE USER ... IDENTIFIED BY (Oracle), SELECT TOP(10) ... ORDER BY (SQL Server) y DBCC CHECKIDENT.",
+    "Triggers: sintaxis exacta CREATE TRIGGER ... BEFORE UPDATE [OF columna] ON tabla, los 3 tipos de SQL Server (DML, DDL y LOGON) y el hecho de que un fallo en un trigger revierte la operación.",
+    "Aislamiento ANSI SQL: qué anomalías evita Repeatable Read (lectura sucia y no repetible, pero no fantasma en ANSI) y qué nivel elegir ante alta concurrencia.",
+    "Procedimientos y eventos: los 4 tipos de procedimientos almacenados de SQL Server, paso de parámetros nombrados en EXEC, y eliminación automática de eventos puntuales en MySQL (ON COMPLETION NOT PRESERVE).",
+    "Evaluación de funciones SQL: expresiones numéricas/cadenas en Oracle (p. ej. LENGTH, SUBSTR, INSTR, ROUND, TRUNC) o resultados de consultas agregadas."
+   ]
+  }
+ ],
+ "trampas": [
+  "SELECT se clasifica como DML en el examen TAI (y GRANT, REVOKE y DENY son DCL, nunca DDL).",
+  "DELETE borra filas de una tabla, NO sirve para eliminar la definición de la tabla ni otros objetos de la base de datos (para eso está DROP).",
+  "TRUNCATE es DDL (vacía toda la tabla sin cláusula WHERE y no dispara triggers de fila); DELETE es DML.",
+  "WHERE filtra filas ANTES de agrupar y NO admite funciones de agregación (COUNT, SUM, AVG); HAVING filtra grupos DESPUÉS de GROUP BY.",
+  "COUNT(*) cuenta todas las filas incluyendo NULL; COUNT(columna) descarta los valores NULL.",
+  "En SQL nunca compares con = NULL ni <> NULL (siempre devuelven UNKNOWN); usa IS NULL / IS NOT NULL.",
+  "Un error no controlado dentro de un trigger SÍ cancela y revierte automáticamente la operación que lo disparó (trampa preguntada en 2024).",
+  "Los tres tipos de triggers en SQL Server son DML, DDL y LOGON (no existe tipo DCL ni TCL).",
+  "En MySQL, un evento puntual (ON SCHEDULE AT) se borra automáticamente al ejecutarse por defecto (ON COMPLETION NOT PRESERVE); NO hay que eliminarlo manualmente.",
+  "REPEATABLE READ protege contra lectura sucia y lectura no repetible, pero en el estándar ANSI SQL NO garantiza protección contra lecturas fantasma (eso es SERIALIZABLE).",
+  "SAVEPOINT permite deshacer solo una parte de una transacción (ROLLBACK TO SAVEPOINT), sin cancelar toda la transacción desde el principio.",
+  "En SQL Server, si al invocar un procedimiento con EXEC nombras un parámetro (@LastName = 'Rojas'), los siguientes parámetros también deben ir nombrados (no puedes mezclar nombrado seguido de posicional).",
+  "UNION elimina filas duplicadas (ordenando o haciendo hash); UNION ALL las conserva y es más rápido.",
+  "En ANSI SQL el comando GRANT asigna privilegios como SELECT, INSERT, UPDATE, DELETE o REFERENCES, NO «RESOURCES».",
+  "BETWEEN a AND b es inclusivo (equivale a >= a AND <= b), no excluye los extremos.",
+  "Los cuatro tipos de procedimientos almacenados en SQL Server son: definidos por el usuario, temporales, de sistema y extendidos."
+ ],
+ "flashcards": [
+  {
+   "f": "¿A qué sublenguaje SQL pertenecen SELECT, TRUNCATE, DENY y SAVEPOINT?",
+   "b": "SELECT = DML · TRUNCATE = DDL · DENY = DCL (T-SQL) · SAVEPOINT = TCL."
+  },
+  {
+   "f": "Orden lógico de evaluación de una consulta SELECT",
+   "b": "FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT/FETCH/TOP."
+  },
+  {
+   "f": "Diferencia exacta entre DELETE, TRUNCATE y DROP",
+   "b": "DELETE (DML): borra filas con WHERE, dispara triggers y admite ROLLBACK. TRUNCATE (DDL): vacía toda la tabla sin WHERE. DROP (DDL): elimina datos y estructura completa."
+  },
+  {
+   "f": "¿Qué anomalías evita cada nivel de aislamiento ANSI SQL?",
+   "b": "Read Committed: lectura sucia. Repeatable Read: sucia + no repetible. Serializable: sucia + no repetible + fantasma."
+  },
+  {
+   "f": "¿Qué tres tipos de triggers contempla SQL Server?",
+   "b": "Triggers DML, triggers DDL y triggers LOGON."
+  },
+  {
+   "f": "¿Qué ocurre si se produce un error no capturado durante la ejecución de un trigger?",
+   "b": "Se cancela y revierte automáticamente la sentencia/transacción que disparó el trigger."
+  },
+  {
+   "f": "¿Cuáles son los 4 tipos de procedimientos almacenados en SQL Server?",
+   "b": "Definidos por el usuario, temporales (# / ##), de sistema (sp_) y extendidos."
+  },
+  {
+   "f": "¿Qué pasa en MySQL tras ejecutarse un evento puntual (ON SCHEDULE AT) si no se indica nada más?",
+   "b": "Se elimina automáticamente (comportamiento por defecto ON COMPLETION NOT PRESERVE). Para conservarlo hay que añadir ON COMPLETION PRESERVE."
+  },
+  {
+   "f": "Diferencia entre WHERE y HAVING",
+   "b": "WHERE filtra filas individuales antes del GROUP BY (no admite agregaciones); HAVING filtra grupos después del GROUP BY (sí admite COUNT, SUM, AVG)."
+  },
+  {
+   "f": "Diferencia entre COUNT(*) y COUNT(columna)",
+   "b": "COUNT(*) cuenta todas las filas del grupo (incluyendo NULL); COUNT(columna) solo cuenta las filas donde esa columna no es NULL."
+  },
+  {
+   "f": "Diferencia entre ROW_NUMBER(), RANK() y DENSE_RANK()",
+   "b": "ROW_NUMBER: 1,2,3,4 sin empates. RANK: 1,2,2,4 (deja hueco tras empate). DENSE_RANK: 1,2,2,3 (sin huecos)."
+  },
+  {
+   "f": "¿Cómo se añade una restricción de unicidad al campo dni de la tabla ALUMNO?",
+   "b": "ALTER TABLE ALUMNO ADD CONSTRAINT dni_unique UNIQUE (dni);"
+  },
+  {
+   "f": "¿Para qué sirve SAVEPOINT dentro de una transacción?",
+   "b": "Marca un punto de salvaguarda intermedio para poder hacer ROLLBACK TO SAVEPOINT sin deshacer toda la transacción."
+  },
+  {
+   "f": "¿Qué comando de SQL Server revisa o reajusta el contador IDENTITY de una tabla?",
+   "b": "DBCC CHECKIDENT('NombreTabla' [, RESEED, nuevo_valor]);"
+  },
+  {
+   "f": "¿Cuál es la edición vigente del estándar internacional SQL (ISO/IEC 9075) y su gran novedad?",
+   "b": "SQL:2023 (ISO/IEC 9075:2023, junio 2023): añade SQL/PGQ (consultas sobre grafos de propiedades) y mejoras nativas de JSON."
+  }
+ ]
+}
