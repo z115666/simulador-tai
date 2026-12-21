@@ -337,7 +337,7 @@
       ],
       "c": 1,
       "e": "RAID 5 distribuye la paridad entre todos los discos y tolera el fallo de uno. RAID 6, con doble paridad, tolera dos.",
-      "b": "II",
+      "b": "IV",
       "t": 2
     },
     {

@@ -1067,8 +1067,8 @@
       "reserva": true,
       "c": 0,
       "e": "FACILITA RGPD es una herramienta gratuita de la AEPD para empresas que tratan datos personales de escaso riesgo: genera la documentación básica para cumplir el RGPD.",
-      "b": "I",
-      "t": 7
+      "b": "III",
+      "t": 8
     },
     {
       "q": "En JAVA podemos utilizar el interface PreparedStatement para:",
@@ -1082,7 +1082,7 @@
       "c": 2,
       "e": "PreparedStatement precompila una sentencia SQL con parámetros (?) para ejecutarla muchas veces con valores distintos, y además protege frente a la inyección SQL.",
       "b": "III",
-      "t": 3
+      "t": 5
     },
     {
       "q": "Para valorar el nivel de disponibilidad y seguridad de un CPD, el estándar ANSI EIA/TIA 942 estableció:",

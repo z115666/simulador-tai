@@ -220,8 +220,8 @@
       ],
       "c": 1,
       "e": "ELENA es el simulador de técnicas de cibervigilancia del CCN. Las descripciones de las otras opciones no corresponden a esas herramientas; por ejemplo, CLARA comprueba el cumplimiento técnico del ENS en los equipos.",
-      "b": "I",
-      "t": 8
+      "b": "IV",
+      "t": 5
     },
     {
       "q": "Señale la respuesta correcta referente a los servicios comunes en materia de administración electrónica:",
@@ -832,7 +832,7 @@
       "c": 3,
       "e": "CMIP (Common Management Information Protocol) es el protocolo de gestión de red de OSI, equivalente a SNMP en TCP/IP.",
       "b": "IV",
-      "t": 3
+      "t": 4
     },
     {
       "q": "¿Cuál es el comando usado por el administrador SNMP que se utiliza para recuperar datos voluminosos de una tabla MIB grande?",

@@ -159,7 +159,7 @@
       "c": 0,
       "e": "Eloquent es el ORM de Laravel. SQLAlchemy es de Python, iBATIS (hoy MyBatis) de Java y Web2py es un framework de Python.",
       "b": "III",
-      "t": 5
+      "t": 7
     },
     {
       "q": "Indique qué realiza el siguiente fragmento de código PHP\n<?php\n$psswd = substr(str_shuffle(\"0123abcd\"), 0, $length=5);\necho $psswd;\n?>",
@@ -224,7 +224,7 @@
       "c": 1,
       "e": "Symfony es un framework PHP (Laravel usa varios de sus componentes). Flask y Django son de Python y Vaadin, de Java.",
       "b": "III",
-      "t": 5
+      "t": 7
     },
     {
       "q": "En los módulos desarrollados en JAVA, se plantea como nuevo requisito realizar el registro de trazas a un fichero de logs. Indique qué librería podría utilizar en Java para ello:",
@@ -449,7 +449,7 @@
       "c": 2,
       "e": "Laravel se instala con Composer: composer create-project laravel/laravel nombre (o con el instalador laravel new).",
       "b": "III",
-      "t": 5,
+      "t": 7,
       "reserva": true
     }
   ],

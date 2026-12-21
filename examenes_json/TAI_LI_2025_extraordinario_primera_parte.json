@@ -311,7 +311,7 @@
       ],
       "c": 3,
       "e": "La afirmación incorrecta es la de RAID 6: necesita al menos cuatro discos y, gracias a la doble paridad, tolera el fallo simultáneo de dos.",
-      "b": "II",
+      "b": "IV",
       "t": 2
     },
     {

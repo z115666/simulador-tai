@@ -107,7 +107,7 @@
       "c": 3,
       "e": "ip address (ip a) del paquete iproute2 sustituye a ifconfig, del obsoleto net-tools.",
       "b": "IV",
-      "t": 4
+      "t": 1
     },
     {
       "q": "Si quisiera usar en Debian el comando ifconfig, debería instalar el paquete net-tools, actualmente no instalado. Con los permisos adecuados, ¿cómo lo haría?",

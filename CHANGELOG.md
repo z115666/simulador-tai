@@ -4,6 +4,9 @@
 - **Impresión de temas en formato academia:** maqueta nueva para «Tema completo», «Chuleta» (ahora «Esquema de repaso») e «Imprimir bloque/todo». Cabecera con código del tema y color del bloque, epígrafe oficial, índice numerado a dos columnas, ideas clave y trampas numeradas en cajas, conceptos en negrita al inicio de cada punto, tablas con cabecera que se repite en cada página y filas que no se cortan, normativa con su URL impresa, autoevaluación (pregunta | respuesta) y número de página. El tema I.1 pasa de 27 a 13 páginas.
 - **Arreglos de impresión:** con la app en modo oscuro salía texto casi invisible y fondos negros; ahora siempre se imprime en claro. La caja de ideas clave salía en una columna estrecha (choque con la plantilla de exámenes) y había grandes huecos en blanco y títulos sueltos al pie de página. Copia anterior en versions/app-2026-12-20/.
 
+## 2026-12-21
+- **Clasificación por tema corregida en 70 preguntas oficiales:** 37 revisadas a mano (p. ej., colas → II.3, WSDL → III.6, DOCTYPE y CSS → III.7, FACILITA y RD 1112/2018 → III.8, RAID y regla 3-2-1 → IV.2, CMIP/SNMP → IV.4, Ley 39/2015 → I.8, HTTP 3xx → IV.8) y 33 de promoción interna alineadas con su gemela de ingreso libre. Quedan en `scripts/reclasificacion_overrides.json` para que ninguna regeneración las deshaga. Copia previa en `versions/`.
+
 ## 2026-12-16
 - **Temario ampliado (borradores de Antigravity revisados por Claude):** III.5 (Java/Jakarta EE y .NET), III.3 (SQL, procedimientos y disparadores), IV.2 (BBDD, almacenamiento, copias y virtualización), III.9 (repositorios, metodologías, pruebas y CI), IV.3 (correo, contenedores y cloud) y III.1 (modelado y normalización). Correcciones de revisión: regla de integridad de entidad (faltaba la negación), diseño lógico en ASI de Métrica v3 y sustitución de fuentes de Wikipedia por el artículo original de Codd e ISO/IEC 9075. Fuentes de NotebookLM regeneradas.
 
