@@ -560,7 +560,7 @@
       <p class="pt-foot">TAI Campus · Tema ${tp.b}.${tp.t} · Preguntas oficiales INAP · Impreso el ${date}</p>
     </article>`;
   }
-  // Petición de audio sin claves: abre una incidencia rellena en GitHub con TU sesión. La tarea programada solo atiende las del propietario.
+  // Petición de audio sin claves: abre una incidencia rellena en GitHub con TU sesión. Solo se atienden las del propietario del repositorio.
   const REPO = 'z115666/simulador-tai';
   function pedirAudio(sel, v) {
     const ok = /^(?:(?:I|II|III|IV)|(?:I|II|III|IV)-(?:10|[1-9]))$/.test(sel); if (!ok) return;
@@ -570,11 +570,11 @@
   }
   function audioPedido(k) {
     const tp = TMAP[k];
-    openSheet('Pedir el audio', `<p>Lo genero en tu cuaderno de NotebookLM y te aviso cuando esté.</p>
+    openSheet('Pedir el audio', `<p>Deja la petición en cola para que Claude genere el audio en tu cuaderno de NotebookLM.</p>
       <label class="field"><span>Contenido</span><select id="pedSel"><option value="${k}">Solo el tema ${tp.b}.${tp.t}</option><option value="${tp.b}">Bloque ${tp.b} completo</option></select></label>
       <label class="field"><span>Tipo de audio</span><select id="pedVar">${Object.entries(AUDIO_VARS).map(([v, o]) => `<option value="${v}">${o.t}</option>`).join('')}</select></label>
       <div class="row" style="margin-top:14px"><button class="btn" type="button" data-pedir>${ico('ext', 'sm')} Enviar petición</button></div>
-      <p class="small muted" style="margin-top:12px">Se abre GitHub con la petición escrita: pulsa «Create» y ya está. No se guarda ninguna clave en esta web. Las peticiones se revisan una vez al día y tu ordenador tiene que estar encendido con la app de Claude abierta.</p>`);
+      <p class="small muted" style="margin-top:12px">Se abre GitHub con la petición escrita: pulsa «Create» y ya está. No se guarda ninguna clave en esta web. Después pídele a Claude «haz los audios pendientes», con el ordenador encendido y la app de Claude abierta.</p>`);
   }
   const temaFallos = (k) => Q.filter((q) => q.b + '-' + q.t === k && S.fallos[q.id] !== undefined);
   function nlmPanel(k) {
