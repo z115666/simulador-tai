@@ -1172,7 +1172,87 @@ window.TAI_TEMARIO.IV = [
     ]
    },
    {
-    "h": "10. Cómo lo pregunta el tribunal del INAP",
+    "h": "10. Administración práctica de un servidor de correo",
+    "tabla": {
+     "cols": [
+      "Código SMTP",
+      "Significado",
+      "Ejemplo"
+     ],
+     "rows": [
+      [
+       "2xx",
+       "Éxito",
+       "250 OK (comando aceptado); 220 servicio preparado; 221 cierre"
+      ],
+      [
+       "3xx",
+       "Se necesita más información",
+       "354 empiece a enviar el contenido tras DATA"
+      ],
+      [
+       "4xx",
+       "Error temporal: el remitente reintentará",
+       "421 servicio no disponible; 450 buzón no disponible temporalmente (greylisting)"
+      ],
+      [
+       "5xx",
+       "Error permanente: no se reintenta y se genera un rebote (NDR)",
+       "550 buzón inexistente o rechazado; 554 transacción fallida"
+      ]
+     ]
+    },
+    "lista": [
+     "Diálogo SMTP básico: EHLO dominio → MAIL FROM:<remitente> → RCPT TO:<destinatario> → DATA → contenido terminado en una línea con un punto → QUIT. El sobre (MAIL FROM, RCPT TO) puede diferir de las cabeceras visibles (From:, To:).",
+     "Cabeceras útiles para diagnosticar: Received (cada servidor por el que pasa, se lee de abajo arriba), Return-Path, Message-ID y Authentication-Results (resultado de SPF, DKIM y DMARC).",
+     "Postfix: cola de correo con mailq o postqueue -p; reenviar la cola con postqueue -f; borrar mensajes con postsuper -d; registros en /var/log/maillog o con journalctl. Dovecot sirve IMAP y POP3. En Exchange Online o Exchange Server la administración se hace con el centro de administración y PowerShell.",
+     "Relay abierto: servidor que reenvía correo de cualquiera a cualquiera; debe evitarse limitando el relay a redes y usuarios autenticados.",
+     "Protección: antispam y antimalware, listas negras (RBL/DNSBL), greylisting, cuarentena, sandboxing de adjuntos y concienciación frente al phishing. El registro PTR (DNS inverso) coherente mejora la reputación del servidor."
+    ]
+   },
+   {
+    "h": "11. Imágenes, Kubernetes en la práctica y seguridad de contenedores",
+    "tabla": {
+     "cols": [
+      "Objeto o comando",
+      "Para qué sirve"
+     ],
+     "rows": [
+      [
+       "Deployment / ReplicaSet",
+       "Declara el número de réplicas de un Pod y gestiona actualizaciones progresivas (rolling update) y vuelta atrás (rollback)"
+      ],
+      [
+       "StatefulSet / DaemonSet / Job",
+       "Aplicaciones con estado e identidad estable / un Pod por nodo (agentes de registro) / tareas que terminan"
+      ],
+      [
+       "ConfigMap / Secret",
+       "Configuración separada de la imagen / datos sensibles (solo codificados en base64 por defecto: hay que cifrarlos en etcd)"
+      ],
+      [
+       "Ingress",
+       "Expone servicios HTTP/HTTPS hacia el exterior con reglas por nombre o ruta"
+      ],
+      [
+       "kubectl get pods / describe / logs / apply -f / scale",
+       "Listar, inspeccionar, ver registros, aplicar un manifiesto YAML y cambiar el número de réplicas"
+      ],
+      [
+       "Helm",
+       "Gestor de paquetes (charts) de Kubernetes"
+      ]
+     ]
+    },
+    "lista": [
+     "Dockerfile: instrucciones FROM (imagen base), RUN (ejecuta al construir), COPY/ADD, ENV, EXPOSE (documenta el puerto), WORKDIR, USER, ENTRYPOINT y CMD (proceso al arrancar). Cada instrucción crea una capa; las imágenes son inmutables y se identifican por etiqueta y por resumen (digest).",
+     "Buenas prácticas de seguridad (CCN-STIC y CIS Benchmarks): imágenes base mínimas y de origen fiable, escaneo de vulnerabilidades, firma de imágenes, no ejecutar como root (USER), sistema de ficheros de solo lectura, límites de CPU y memoria, no guardar secretos en la imagen, segmentación de red (NetworkPolicy) y control de acceso por roles (RBAC).",
+     "Volúmenes: los datos dentro del contenedor son efímeros; la persistencia se consigue con volúmenes (en Kubernetes, PersistentVolume y PersistentVolumeClaim).",
+     "Registros de imágenes: Docker Hub, registros privados (Harbor) y los de los proveedores de nube."
+    ]
+   },
+   {
+    "h": "12. Cómo lo pregunta el tribunal del INAP",
     "p": [
      "Con 51 preguntas oficiales (2018–2025), es uno de los temas más rentables para Alberto porque combina preguntas muy directas en 1.ª parte con comandos exactos en el supuesto de Sistemas:"
     ],
@@ -1200,7 +1280,11 @@ window.TAI_TEMARIO.IV = [
    "Los servicios de Kubernetes soportan TCP (por defecto), UDP y SCTP (no solo TCP).",
    "Los microservicios NO imponen un enfoque de diseño ni lenguaje único: su ventaja es precisamente elegir la tecnología más adecuada para cada servicio.",
    "En IaaS el cliente sigue siendo responsable de parchear el sistema operativo y sus aplicaciones; solo en PaaS/SaaS el proveedor gestiona el SO.",
-   "La nube compartida por varias administraciones públicas con requisitos comunes (ej. ENS) es una nube COMUNITARIA (no pública)."
+   "La nube compartida por varias administraciones públicas con requisitos comunes (ej. ENS) es una nube COMUNITARIA (no pública).",
+   "Un código SMTP 4xx es temporal (se reintenta); un 5xx es permanente (rebote).",
+   "Los Secret de Kubernetes no están cifrados por defecto: solo codificados en base64.",
+   "EXPOSE no publica el puerto: solo lo documenta; se publica con docker run -p.",
+   "La cabecera Received se lee de abajo arriba para reconstruir el recorrido del mensaje."
   ],
   "flashcards": [
    {

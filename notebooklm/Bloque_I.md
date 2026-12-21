@@ -1327,7 +1327,7 @@ El Reglamento (UE) 910/2014 (eIDAS), aplicable desde julio de 2016, establece un
 - **P:** Niveles de seguridad de la identificación electrónica (art. 8 eIDAS) **R:** Bajo, sustancial y alto.
 - **P:** Reglamento de factura electrónica B2B **R:** RD 238/2026, de 25 de marzo (desarrolla la Ley 18/2022 «Crea y Crece»).
 
-### Preguntas oficiales reales INAP 2019-2025 (22 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (23 preguntas)
 1. **[2025]** ¿Qué información está almacenada en la zona de seguridad del DNI electrónico, accesible en lectura por el ciudadano en los Puntos de Actualización del DNIe?
    - **Respuesta correcta:** La imagen de la fotografía.
    - **Clave:** En la zona de seguridad del DNIe, legible por el ciudadano en los Puntos de Actualización, están los datos de filiación, la imagen de la fotografía y la imagen de la firma manuscrita. Los certificados están en la zona privada, protegida por el PIN.
@@ -1376,22 +1376,25 @@ El Reglamento (UE) 910/2014 (eIDAS), aplicable desde julio de 2016, establece un
 16. **[2025]** ¿Qué información está almacenada en la zona de seguridad del DNI electrónico, accesible en lectura por el ciudadano en los Puntos de Actualización del DNIe?
    - **Respuesta correcta:** La imagen de la fotografía.
    - **Clave:** En la zona de seguridad del DNIe, legible por el ciudadano en los Puntos de Actualización, están los datos de filiación, la imagen de la fotografía y la imagen de la firma manuscrita. Los certificados están en la zona privada, protegida por el PIN.
-17. **[2024]** La Ley 56/2007, de 28 de diciembre, de Medidas de Impulso de la Sociedad de la Información, ¿qué establece sobre la factura electrónica en el artículo 1?
+17. **[2025]** En relación con la Agenda España Digital 2026, indique la respuesta correcta:
+   - **Respuesta correcta:** Una de las prioridades de la Estrategia de Tecnologías Cuánticas de España es demostrar el impacto de la sensórica y metrología cuánticas.
+   - **Clave:** Según la plantilla oficial, una de las prioridades de la Estrategia de Tecnologías Cuánticas es demostrar el impacto de la sensórica y la metrología cuánticas. El proyecto ALIA (modelos de lenguaje en español y lenguas cooficiales) lo coordina el Barcelona Supercomputing Center, no la AESIA.
+18. **[2024]** Indique la respuesta correcta sobre la vigencia que tienen los certificados electrónicos reconocidos incorporados al documento nacional de identidad, según la legislación vigente:
+   - **Respuesta correcta:** No podrá ser superior a cinco años.
+   - **Clave:** La vigencia de los certificados electrónicos reconocidos del DNI no puede ser superior a cinco años (RD 1553/2005, que regula el DNI electrónico).
+19. **[2024]** La Ley 56/2007, de 28 de diciembre, de Medidas de Impulso de la Sociedad de la Información, ¿qué establece sobre la factura electrónica en el artículo 1?
    - **Respuesta correcta:** Los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas lenguas oficiales existentes, con la finalidad de garantizar los derechos de los usuarios.
    - **Clave:** Art. 1 de la Ley 56/2007: los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas lenguas oficiales existentes, para garantizar los derechos de los usuarios. No menciona el inglés.
-18. **[2022]** Con carácter general el documento nacional de identidad tendrá un período de validez, a contar desde la fecha de la expedición o de cada una de sus renovaciones, de:
+20. **[2022]** Con carácter general el documento nacional de identidad tendrá un período de validez, a contar desde la fecha de la expedición o de cada una de sus renovaciones, de:
    - **Respuesta correcta:** Dos años cuando el solicitante no haya cumplido los cinco años de edad.
    - **Clave:** Con el RD 1553/2005, vigente en la fecha del examen, el DNI tenía una validez de 2 años si el titular era menor de 5 años, de 5 años entre los 5 y los 30, de 10 años entre los 30 y los 70 y era permanente a partir de los 70. Actualización: el RD 255/2025 mantiene los tres primeros tramos, pero desde los 70 años da una validez superior a 10 años con fecha concreta (ya no es «permanente»).
-19. **[2022]** De acuerdo con el artículo 4 de la Ley 6/2020, de 11 de noviembre, reguladora de determinados aspectos de los servicios electrónicos de confianza, el periodo de vigencia de los certificados cualificados:
+21. **[2022]** De acuerdo con el artículo 4 de la Ley 6/2020, de 11 de noviembre, reguladora de determinados aspectos de los servicios electrónicos de confianza, el periodo de vigencia de los certificados cualificados:
    - **Respuesta correcta:** No será superior a 5 años.
    - **Clave:** Según el art. 4 de la Ley 6/2020, los certificados cualificados tienen una vigencia máxima de cinco años.
-20. **[2022]** Seleccione la respuesta INCORRECTA sobre la firma electrónica.
-   - **Respuesta correcta:** El formato PAdES (Propietario Avanzado) es el formato propio utilizado por Microsoft Office, si bien existe una implementación abierta que se aplica en Open Office.
-   - **Clave:** La afirmación incorrecta es la d): PAdES significa PDF Advanced Electronic Signatures y es el formato de firma avanzada para documentos PDF (ETSI). No es un formato propietario de Microsoft Office.
-21. **[2019]** Según el artículo 11 del Real Decreto 1553/2005, por el que se regula la expedición del documento nacional de identidad y sus certificados de firma electrónica, ¿cuáles son todos los tipos de certificados definidos que se incluyen en el chip incorporado a la tarjeta del DNI electrónico?
+22. **[2019]** Según el artículo 11 del Real Decreto 1553/2005, por el que se regula la expedición del documento nacional de identidad y sus certificados de firma electrónica, ¿cuáles son todos los tipos de certificados definidos que se incluyen en el chip incorporado a la tarjeta del DNI electrónico?
    - **Respuesta correcta:** Certificados reconocidos de Autenticación y de Firma, y certificado electrónico de la autoridad emisora.
    - **Clave:** Según el art. 11 del RD 1553/2005, el chip del DNIe incluye los certificados reconocidos de autenticación y de firma del ciudadano y el certificado electrónico de la autoridad emisora.
-22. **[2019]** La nueva Agenda Digital "España Digital 2025" recoge un conjunto de medidas, reformas e inversiones. ¿En cuántos ejes se articulan estas medidas?
+23. **[2019]** La nueva Agenda Digital "España Digital 2025" recoge un conjunto de medidas, reformas e inversiones. ¿En cuántos ejes se articulan estas medidas?
    - **Respuesta correcta:** 10
    - **Clave:** España Digital 2025 se organizaba en 10 ejes estratégicos: conectividad, 5G, competencias digitales, ciberseguridad, transformación digital de la Administración, etc.
 
@@ -1510,7 +1513,7 @@ Es la primera norma integral sobre IA del mundo. Entró en vigor el 1-8-2024 y s
 - **P:** Autoridad española de supervisión de la IA **R:** AESIA (Agencia Española de Supervisión de la Inteligencia Artificial), con sede en A Coruña.
 - **P:** Sanción máxima del RIA por prácticas prohibidas **R:** 35 millones de euros o el 7 % del volumen de negocio mundial.
 
-### Preguntas oficiales reales INAP 2019-2025 (21 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (20 preguntas)
 1. **[2025]** De conformidad con el artículo 96 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿a qué hace referencia el derecho al testamento digital?
    - **Respuesta correcta:** Al acceso a contenidos gestionados por prestadores de servicios de la sociedad de la información sobre personas fallecidas.
    - **Clave:** Art. 96 de la LOPDGDD (testamento digital): regula el acceso a los contenidos gestionados por prestadores de servicios de la sociedad de la información sobre personas fallecidas, por parte de sus herederos o personas designadas.
@@ -1535,43 +1538,40 @@ Es la primera norma integral sobre IA del mundo. Entró en vigor el 1-8-2024 y s
 8. **[2019]** Señale la respuesta correcta en relación al ámbito de aplicación material del Reglamento (UE) 2016/679 en lo que respecta al tratamiento de datos personales:
    - **Respuesta correcta:** Se aplica al tratamiento total o parcialmente automatizado de datos personales, así como al tratamiento no automatizado de datos personales contenidos o destinados a ser incluidos en un fichero.
    - **Clave:** Según el art. 2.1 RGPD, el Reglamento se aplica al tratamiento total o parcialmente automatizado y al no automatizado de datos contenidos o destinados a un fichero. Quedan excluidos los tratamientos domésticos y los de fines penales, que regula la Directiva 2016/680 (en España, la LO 7/2021).
-9. **[2019]** ¿Cuál es la funcionalidad de la herramienta "FACILITA"?
-   - **Respuesta correcta:** Una herramienta de la Agencia Española de Protección de Datos para el tratamiento de datos personales de escaso riesgo.
-   - **Clave:** FACILITA RGPD es una herramienta gratuita de la AEPD para empresas que tratan datos personales de escaso riesgo: genera la documentación básica para cumplir el RGPD.
-10. **[2018]** Según el Reglamento (UE) 2016/679, Reglamento General de Protección de Datos, el derecho a recibir los datos personales que incumban al interesado, que haya facilitado a un responsable del tratamiento, en un formato estructurado, de uso común y lectura mecánica, y a transmitirlos a otro responsable del tratamiento, se denomina:
+9. **[2018]** Según el Reglamento (UE) 2016/679, Reglamento General de Protección de Datos, el derecho a recibir los datos personales que incumban al interesado, que haya facilitado a un responsable del tratamiento, en un formato estructurado, de uso común y lectura mecánica, y a transmitirlos a otro responsable del tratamiento, se denomina:
    - **Respuesta correcta:** Derecho a la portabilidad de los datos.
    - **Clave:** Art. 20 RGPD: derecho a la portabilidad de los datos.
-11. **[2025]** De conformidad con el artículo 96 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿a qué hace referencia el derecho al testamento digital?
+10. **[2025]** De conformidad con el artículo 96 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿a qué hace referencia el derecho al testamento digital?
    - **Respuesta correcta:** Al acceso a contenidos gestionados por prestadores de servicios de la sociedad de la información sobre personas fallecidas.
    - **Clave:** Art. 96 de la LOPDGDD (testamento digital): regula el acceso a los contenidos gestionados por prestadores de servicios de la sociedad de la información sobre personas fallecidas, por parte de sus herederos o personas designadas.
-12. **[2025]** En España, según el artículo 7 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿a partir de qué edad puede un menor prestar por sí solo consentimiento para el tratamiento de sus datos personales?
+11. **[2025]** En España, según el artículo 7 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿a partir de qué edad puede un menor prestar por sí solo consentimiento para el tratamiento de sus datos personales?
    - **Respuesta correcta:** 14 años.
    - **Clave:** Según el art. 7 LOPDGDD, los mayores de 14 años pueden consentir por sí mismos el tratamiento de sus datos. Para los menores de 14, consienten los titulares de la patria potestad o la tutela. El RGPD fija 16 años, pero permite a los Estados bajar la edad hasta los 13.
-13. **[2024]** ¿Qué principio relativo al tratamiento de datos personales definido en el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos) se refiere a que los datos serán adecuados, pertinentes y limitados a lo necesario en relación con los fines para los que son tratados?
+12. **[2024]** ¿Qué principio relativo al tratamiento de datos personales definido en el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos) se refiere a que los datos serán adecuados, pertinentes y limitados a lo necesario en relación con los fines para los que son tratados?
    - **Respuesta correcta:** Minimización de datos.
    - **Clave:** Art. 5.1.c) del RGPD (minimización de datos): los datos deben ser adecuados, pertinentes y limitados a lo necesario para los fines del tratamiento.
-14. **[2024]** De acuerdo con el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos), el responsable y el encargado del tratamiento aplicarán medidas técnicas y organizativas apropiadas para garantizar un nivel de seguridad adecuado al riesgo, que en su caso incluya, entre otros:
+13. **[2024]** De acuerdo con el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos), el responsable y el encargado del tratamiento aplicarán medidas técnicas y organizativas apropiadas para garantizar un nivel de seguridad adecuado al riesgo, que en su caso incluya, entre otros:
    - **Respuesta correcta:** La capacidad de garantizar la confidencialidad, integridad, disponibilidad y resiliencia permanentes de los sistemas y servicios de tratamiento.
    - **Clave:** El art. 32.1.b RGPD menciona la capacidad de garantizar la confidencialidad, integridad, disponibilidad y resiliencia permanentes de los sistemas y servicios de tratamiento. También incluye la seudonimización y el cifrado, la restauración tras incidentes y la verificación periódica de las medidas.
-15. **[2024]** Según establece la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales, ¿quién NO puede ponerse en contacto con los prestadores de servicios de la sociedad de la información para acceder a los contenidos de la persona fallecida?
+14. **[2024]** Según establece la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales, ¿quién NO puede ponerse en contacto con los prestadores de servicios de la sociedad de la información para acceder a los contenidos de la persona fallecida?
    - **Respuesta correcta:** En caso de personas fallecidas mayores de edad, estas facultades no podrán ejercerse por sus representantes legales o, en el marco de sus competencias, por el Ministerio Fiscal, que podrá actuar de oficio o a instancia de cualquier persona física o jurídica interesada.
    - **Clave:** Según el art. 96 LOPDGDD, el enunciado c) es el falso: en el caso de los menores fallecidos, sus representantes legales y el Ministerio Fiscal sí pueden ejercer estas facultades. También pueden hacerlo los familiares, los herederos, el albacea y las personas designadas.
-16. **[2022]** Indique según el título X de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, cuál de los siguientes NO es un derecho digital:
+15. **[2022]** Indique según el título X de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, cuál de los siguientes NO es un derecho digital:
    - **Respuesta correcta:** Derecho a la igualdad y a la no discriminación en el entorno digital.
    - **Clave:** Según la plantilla oficial, la d). Los derechos al testamento digital, al olvido en redes sociales y a la desconexión digital en el ámbito laboral sí aparecen en el Título X de la LOPDGDD.
-17. **[2022]** Según establece el artículo 34 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, los responsables y encargados de tratamiento comunicarán a la Agencia Española de Protección de Datos, las designaciones, nombramientos y ceses de los delegados de protección de datos en el plazo de:
+16. **[2022]** Según establece el artículo 34 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, los responsables y encargados de tratamiento comunicarán a la Agencia Española de Protección de Datos, las designaciones, nombramientos y ceses de los delegados de protección de datos en el plazo de:
    - **Respuesta correcta:** 10 días.
    - **Clave:** Según el art. 34.3 LOPDGDD, la designación, el nombramiento y el cese del DPD se comunican a la AEPD (o a la autoridad autonómica) en un plazo de diez días.
-18. **[2019]** Con respecto a la prescripción de las sanciones referidas a la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales, señale cuál de estas afirmaciones es correcta:
+17. **[2019]** Con respecto a la prescripción de las sanciones referidas a la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales, señale cuál de estas afirmaciones es correcta:
    - **Respuesta correcta:** Las sanciones por importe igual o inferior a 40.000 euros, prescriben en el plazo de un año.
    - **Clave:** Según el art. 78 LOPDGDD, las sanciones de hasta 40.000 € prescriben al año, las de 40.001 a 300.000 € a los dos años y las de más de 300.000 €, a los tres años.
-19. **[2019]** Según la Ley Orgánica 3/2018, de Protección de Datos y garantía de los derechos digitales, en su Título III capítulo II, donde se trata el ejercicio de los derechos en materia de protección de datos, ¿cuál de los siguientes es un derecho que se puede ejercer?
+18. **[2019]** Según la Ley Orgánica 3/2018, de Protección de Datos y garantía de los derechos digitales, en su Título III capítulo II, donde se trata el ejercicio de los derechos en materia de protección de datos, ¿cuál de los siguientes es un derecho que se puede ejercer?
    - **Respuesta correcta:** Derecho de oposición.
    - **Clave:** El Capítulo II del Título III LOPDGDD regula los derechos de acceso, rectificación, supresión, limitación del tratamiento, portabilidad y oposición. El derecho a indemnización está en el RGPD, pero no en ese capítulo.
-20. **[2018]** Según el Reglamento (UE) 2016/679 sobre tratamiento de datos personales (RGPD), ¿sigue siendo obligatoria la inscripción de ficheros a la AEPD?
+19. **[2018]** Según el Reglamento (UE) 2016/679 sobre tratamiento de datos personales (RGPD), ¿sigue siendo obligatoria la inscripción de ficheros a la AEPD?
    - **Respuesta correcta:** No.
    - **Clave:** El RGPD suprimió la inscripción de ficheros en la AEPD. Se sustituyó por la responsabilidad proactiva y el registro de actividades de tratamiento (art. 30 RGPD) que lleva cada responsable.
-21. **[2018]** Según la Ley Orgánica 3/2018, de Protección de Datos Personales y Garantía de los Derechos Digitales, ¿en cuál de los siguientes entidades los responsables y encargados del tratamiento NO están obligados a la designación de un Delegado de Protección de Datos?
+20. **[2018]** Según la Ley Orgánica 3/2018, de Protección de Datos Personales y Garantía de los Derechos Digitales, ¿en cuál de los siguientes entidades los responsables y encargados del tratamiento NO están obligados a la designación de un Delegado de Protección de Datos?
    - **Respuesta correcta:** Los profesionales de la salud que ejerzan su actividad a título individual.
    - **Clave:** Según el art. 34.1.l LOPDGDD, los centros sanitarios deben designar un DPD, salvo los profesionales de la salud que ejercen a título individual. Sí están obligados, entre otros, los establecimientos financieros de crédito, los colegios profesionales y las federaciones deportivas que tratan datos de menores.
 
@@ -1693,7 +1693,7 @@ El ENS, previsto en el art. 156 de la Ley 40/2015, establece la política de seg
 - NIS2 no estaba transpuesta en España a finales de 2026; la ley de transposición era solo un anteproyecto.
 - El ENS vigente es el RD 311/2022 (el RD 3/2010 está derogado).
 
-### Preguntas oficiales reales INAP 2019-2025 (32 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (30 preguntas)
 1. **[2025]** ¿Cuál de las siguientes opciones NO está considerada una norma técnica de interoperabilidad a desarrollar, de obligado cumplimiento por parte de las Administraciones Públicas, según el Real Decreto 4/2010, de 8 de enero, por el que se regula el Esquema Nacional de Interoperabilidad en el ámbito de la Administración Electrónica?
    - **Respuesta correcta:** Norma Técnica de Interoperabilidad de Plan de Seguridad para gestión de ciberataques.
    - **Clave:** La disposición adicional primera del ENI enumera las NTI (catálogo de estándares, documento y expediente electrónico, digitalización, política de firma, plan de direccionamiento, reutilización de activos, sistema de referencia de documentos y repositorios de confianza, entre otras). No existe una NTI de «Plan de Seguridad para gestión de ciberataques»; la seguridad la regula el ENS.
@@ -1724,72 +1724,66 @@ El ENS, previsto en el art. 156 de la Ley 40/2015, establece la política de seg
 10. **[2023]** Señale la respuesta correcta sobre lo que establece la Norma Técnica de Interoperabilidad de Protocolos de Intermediación de Datos:
    - **Respuesta correcta:** Los intercambios de información se podrán implementar a través de servicios web.
    - **Clave:** La NTI de Protocolos de Intermediación de Datos permite implementar los intercambios mediante servicios web. Exige que emisores y requirentes mantengan la trazabilidad, y el protocolo de referencia es SCSP v3, no la 2.0.
-11. **[2023]** Señale qué afirmación es correcta con respecto a las soluciones de Ciberseguridad proporcionadas por el Centro Criptológico Nacional (CCN):
-   - **Respuesta correcta:** ELENA, Simulador de Técnicas de Cibervigilancia.
-   - **Clave:** ELENA es el simulador de técnicas de cibervigilancia del CCN. Las descripciones de las otras opciones no corresponden a esas herramientas; por ejemplo, CLARA comprueba el cumplimiento técnico del ENS en los equipos.
-12. **[2019]** Según el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de Trazabilidad?
+11. **[2019]** Según el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de Trazabilidad?
    - **Respuesta correcta:** Sellos de tiempo.
    - **Clave:** Los sellos de tiempo garantizan cuándo ocurrió una acción, así que contribuyen a la trazabilidad. Las copias de seguridad protegen la disponibilidad, el cifrado la confidencialidad y la firma la autenticidad y la integridad.
-13. **[2019]** Conforme al artículo 30 de la Ley 39/2015, de Procedimiento Administrativo Común de las Administraciones Públicas, el cómputo de plazos señalados en días, siempre que por Ley o en el Derecho de la Unión Europea no se exprese otro cómputo, se entienden como:
+12. **[2019]** Conforme al artículo 30 de la Ley 39/2015, de Procedimiento Administrativo Común de las Administraciones Públicas, el cómputo de plazos señalados en días, siempre que por Ley o en el Derecho de la Unión Europea no se exprese otro cómputo, se entienden como:
    - **Respuesta correcta:** Días hábiles, contados a partir del día siguiente a aquel que tenga la notificación o publicación del acto de que se trate.
    - **Clave:** Según el art. 30.2 de la Ley 39/2015, los plazos en días son hábiles (se excluyen los sábados, domingos y festivos) y se cuentan desde el día siguiente al de la notificación o publicación.
-14. **[2019]** La guía de auditoría, que identifica los requisitos a cumplir en conformidad con el Esquema Nacional de Interoperabilidad (ENI), contiene un conjunto de controles apropiados para evaluar el cumplimiento de lo previsto en el ENI, agrupados en tres categorías:
+13. **[2019]** La guía de auditoría, que identifica los requisitos a cumplir en conformidad con el Esquema Nacional de Interoperabilidad (ENI), contiene un conjunto de controles apropiados para evaluar el cumplimiento de lo previsto en el ENI, agrupados en tres categorías:
    - **Respuesta correcta:** Marco organizativo, Marco operacional y Medidas técnicas.
    - **Clave:** La guía de auditoría del ENI agrupa los controles en marco organizativo, marco operacional y medidas técnicas.
-15. **[2019]** ¿Cuál de las siguientes NO es una Norma Técnica de Interoperabilidad?
+14. **[2019]** ¿Cuál de las siguientes NO es una Norma Técnica de Interoperabilidad?
    - **Respuesta correcta:** Protocolo de gestión de recursos de la Administración.
    - **Clave:** «Protocolo de gestión de recursos de la Administración» no es una NTI. Sí lo son, entre otras, las de Catálogo de estándares, Expediente electrónico y Modelo de datos para el intercambio de asientos registrales (SICRES).
-16. **[2018]** De acuerdo con lo establecido en la Ley 40/2015, de Régimen Jurídico del Sector Público, podemos definir el Esquema Nacional de Interoperabilidad como:
+15. **[2018]** De acuerdo con lo establecido en la Ley 40/2015, de Régimen Jurídico del Sector Público, podemos definir el Esquema Nacional de Interoperabilidad como:
    - **Respuesta correcta:** El conjunto de criterios y recomendaciones en materia de seguridad, conservación y normalización de la información, de los formatos y de las aplicaciones que deberán ser tenidos en cuenta por las Administraciones Públicas para la toma de decisiones tecnológicas que garanticen la interoperabilidad.
    - **Clave:** Art. 156.1 Ley 40/2015: el ENI comprende los criterios y recomendaciones de seguridad, conservación y normalización de la información, formatos y aplicaciones para garantizar la interoperabilidad. La opción b) describe el ENS.
-17. **[2018]** Conforme a la Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, las personas físicas que no estén obligadas a relacionarse a través de medios electrónicos con las Administraciones Públicas:
+16. **[2018]** Conforme a la Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, las personas físicas que no estén obligadas a relacionarse a través de medios electrónicos con las Administraciones Públicas:
    - **Respuesta correcta:** Podrán elegir en todo momento si se comunican con las Administraciones Públicas para el ejercicio de sus derechos y obligaciones a través de medios electrónicos o no, y modificar el medio elegido en cualquier momento del procedimiento.
    - **Clave:** Art. 14.1 Ley 39/2015: las personas físicas no obligadas pueden elegir en todo momento si se comunican por medios electrónicos o no, y cambiar el medio en cualquier momento.
-18. **[2018]** Atendiendo a lo que establece el Esquema Nacional de Interoperabilidad en su Disposición Adicional Primera, señale cuál NO es una Norma Técnica de Interoperabilidad:
+17. **[2018]** Atendiendo a lo que establece el Esquema Nacional de Interoperabilidad en su Disposición Adicional Primera, señale cuál NO es una Norma Técnica de Interoperabilidad:
    - **Respuesta correcta:** Política de Reutilización de Formatos utilizados por Gestores Documentales.
    - **Clave:** Según la plantilla oficial, «Política de Reutilización de Formatos utilizados por Gestores Documentales» no es una NTI. Sí lo son, entre otras, el Catálogo de estándares, la Política de firma y certificados y la Reutilización de recursos de información.
-19. **[2025]** Con base en el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de disponibilidad?
+18. **[2025]** Con base en el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de disponibilidad?
    - **Respuesta correcta:** Análisis de impacto.
    - **Clave:** El análisis de impacto (op.cont.1, continuidad del servicio) afecta a la disponibilidad. El registro de actividad afecta a la trazabilidad y los requisitos de acceso y el bloqueo de puesto, al control de acceso.
-20. **[2025]** Con base en el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, indique qué se define como un incidente de seguridad en el que, debido a una violación de las medidas técnicas u organizativas de seguridad, una información o un servicio quedan expuestos, o potencialmente expuestos, a un acceso no autorizado.
+19. **[2025]** Con base en el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, indique qué se define como un incidente de seguridad en el que, debido a una violación de las medidas técnicas u organizativas de seguridad, una información o un servicio quedan expuestos, o potencialmente expuestos, a un acceso no autorizado.
    - **Respuesta correcta:** Compromiso de la seguridad.
    - **Clave:** Según el glosario del ENS (RD 311/2022), el «compromiso de la seguridad» es el incidente en que, por violación de medidas técnicas u organizativas, la información o un servicio quedan expuestos, o potencialmente expuestos, a un acceso no autorizado.
-21. **[2025]** En Linux, para ver en tiempo real el contenido de un fichero de registro a medida que crece, se puede usar el comando:
-   - **Respuesta correcta:** tail -f
-   - **Clave:** tail -f muestra las últimas líneas del fichero y sigue mostrando lo que se añade (útil para logs). tail -n N fija el número de líneas.
-22. **[2024]** El artículo 6 del Real Decreto 4/2010, de 8 de enero, por el que se regula el Esquema Nacional de Interoperabilidad en el ámbito de la Administración Electrónica hace referencia al carácter multidimensional de la interoperabilidad. ¿Cuáles son las dimensiones que recoge este artículo?
+20. **[2024]** El artículo 6 del Real Decreto 4/2010, de 8 de enero, por el que se regula el Esquema Nacional de Interoperabilidad en el ámbito de la Administración Electrónica hace referencia al carácter multidimensional de la interoperabilidad. ¿Cuáles son las dimensiones que recoge este artículo?
    - **Respuesta correcta:** Organizativa, semántica y técnica.
    - **Clave:** El art. 6 del ENI (RD 4/2010) recoge tres dimensiones de la interoperabilidad: organizativa, semántica y técnica. A menudo se añade la temporal, ligada a la conservación a largo plazo.
-23. **[2024]** Indique cuál NO es uno de los 17 Objetivos de Desarrollo Sostenible:
+21. **[2024]** Indique cuál NO es uno de los 17 Objetivos de Desarrollo Sostenible:
    - **Respuesta correcta:** Crecimiento de la producción y reducción del paro.
    - **Clave:** «Crecimiento de la producción y reducción del paro» no es un ODS; el ODS 8 es «Trabajo decente y crecimiento económico». Fin de la pobreza (1), Ciudades y comunidades sostenibles (11) y Acción por el clima (13) sí lo son.
-24. **[2024]** Señale la respuesta correcta respecto a las notificaciones según la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas:
+22. **[2024]** Señale la respuesta correcta respecto a las notificaciones según la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas:
    - **Respuesta correcta:** Cuando los interesados en un procedimiento sean desconocidos, se ignore el lugar de la notificación o bien, intentada ésta, no se hubiese podido practicar, la notificación se hará por medio de un anuncio publicado en el BOE.
    - **Clave:** Art. 44 de la Ley 39/2015: cuando los interesados son desconocidos, se ignora el lugar o la notificación no se ha podido practicar, se notifica mediante anuncio en el BOE. Las notificaciones se cursan en diez días, preferentemente por medios electrónicos, y en el domicilio puede recibirlas cualquier persona mayor de catorce años.
-25. **[2024]** ¿Qué es la taxonomía de Flynn?
-   - **Respuesta correcta:** Una clasificación para las computadoras con arquitectura paralela atendiendo al flujo de datos e instrucciones en un sistema.
-   - **Clave:** La taxonomía de Flynn clasifica las arquitecturas según los flujos de instrucciones y datos: SISD, SIMD, MISD y MIMD.
-26. **[2022]** ¿Qué es una red POLAN?
+23. **[2022]** ¿Qué es una red POLAN?
    - **Respuesta correcta:** Es un tipo de red que utiliza fibra óptica pasiva para transportar señales de datos entre el equipamiento central y los dispositivos de usuario, eliminando la necesidad de equipos intermedios.
    - **Clave:** POLAN (Passive Optical LAN) es una red de área local con fibra óptica pasiva (GPON): un OLT central llega a los ONT de los usuarios mediante divisores pasivos, sin switches intermedios.
-27. **[2019]** La guía de auditoría, que identifica los requisitos a cumplir en conformidad con el Esquema Nacional de Interoperabilidad (ENI), contiene un conjunto de controles apropiados para evaluar el cumplimiento de lo previsto en el ENI, agrupados en tres categorías:
+24. **[2019]** La guía de auditoría, que identifica los requisitos a cumplir en conformidad con el Esquema Nacional de Interoperabilidad (ENI), contiene un conjunto de controles apropiados para evaluar el cumplimiento de lo previsto en el ENI, agrupados en tres categorías:
    - **Respuesta correcta:** Marco organizativo, Marco operacional y Medidas técnicas.
    - **Clave:** La guía de auditoría del ENI agrupa los controles en marco organizativo, marco operacional y medidas técnicas.
-28. **[2019]** Según el artículo 11 de la Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, éstas NO requerirán a los interesados el uso obligatorio de firma para:
+25. **[2019]** Según el artículo 11 de la Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, éstas NO requerirán a los interesados el uso obligatorio de firma para:
    - **Respuesta correcta:** Acceso a notificaciones.
    - **Clave:** Según el art. 11.2 de la Ley 39/2015, la firma solo es obligatoria para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir de acciones y renunciar a derechos. Para acceder a las notificaciones basta con identificarse.
-29. **[2019]** Según el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de Trazabilidad?
+26. **[2019]** Según el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de Trazabilidad?
    - **Respuesta correcta:** Sellos de tiempo.
    - **Clave:** Los sellos de tiempo garantizan cuándo ocurrió una acción, así que contribuyen a la trazabilidad. Las copias de seguridad protegen la disponibilidad, el cifrado la confidencialidad y la firma la autenticidad y la integridad.
-30. **[2018]** Según el artículo 11 de la ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, ¿para cuál de los siguientes supuestos NO se requiere a los interesados el uso obligatorio de firma?
+27. **[2018]** Según el artículo 11 de la ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, ¿para cuál de los siguientes supuestos NO se requiere a los interesados el uso obligatorio de firma?
    - **Respuesta correcta:** Consultar datos fiscales.
    - **Clave:** Según el art. 11.2 de la Ley 39/2015, la firma solo es obligatoria para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir de acciones y renunciar a derechos. Para consultar datos basta con identificarse.
-31. **[2018]** ¿Qué nombre recibe el proyecto europeo que supuso el establecimiento de una plataforma europea de interoperabilidad de identidades electrónicas?
+28. **[2018]** ¿Qué nombre recibe el proyecto europeo que supuso el establecimiento de una plataforma europea de interoperabilidad de identidades electrónicas?
    - **Respuesta correcta:** STORK.
    - **Clave:** STORK fue el proyecto piloto europeo que creó una plataforma de interoperabilidad de identidades electrónicas entre Estados miembros, antecedente del nodo eIDAS. sTESTA es la red transeuropea entre administraciones, INSIDE el sistema de gestión de documentos y expedientes electrónicos de la AGE e INSPIRE, la directiva de información geográfica.
-32. **[2018]** La práctica de las notificaciones por medios electrónicos se realizará:
+29. **[2018]** La práctica de las notificaciones por medios electrónicos se realizará:
    - **Respuesta correcta:** Mediante comparecencia en la sede electrónica de la Administración, a través de la dirección electrónica habilitada única o mediante ambos sistemas.
    - **Clave:** Según el art. 43.1 de la Ley 39/2015, las notificaciones electrónicas se practican por comparecencia en la sede electrónica, por la dirección electrónica habilitada única o por ambos sistemas. El dispositivo o el correo que indica el interesado solo sirven para recibir avisos.
+30. **[2018]** Conforme a la Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, las personas físicas que no estén obligadas a relacionarse a través de medios electrónicos con las Administraciones Públicas:
+   - **Respuesta correcta:** Podrán elegir en todo momento si se comunican con las Administraciones Públicas para el ejercicio de sus derechos y obligaciones a través de medios electrónicos o no, y modificar el medio elegido en cualquier momento del procedimiento.
+   - **Clave:** Art. 14.1 Ley 39/2015: las personas físicas no obligadas pueden elegir en todo momento si se comunican por medios electrónicos o no, y cambiar el medio en cualquier momento.
 
 ## Tema I.9: Sedes electrónicas, canales y puntos de acceso, identificación y autenticación, e infraestructuras y servicios comunes
 
@@ -1897,7 +1891,7 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 - **P:** Principio de proactividad (art. 2 RD 203/2021) **R:** Proporcionar servicios precumplimentados y anticiparse a las posibles necesidades del usuario.
 - **P:** Sistemas de firma de la actuación administrativa automatizada (art. 42 Ley 40/2015) **R:** Sello electrónico de Administración, órgano u organismo, o Código Seguro de Verificación (CSV).
 
-### Preguntas oficiales reales INAP 2019-2025 (14 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (15 preguntas)
 1. **[2025]** ¿Cuál de los siguientes NO es uno de los servicios de la Plataforma de Intermediación de Datos?
    - **Respuesta correcta:** Consulta de datos de patrimonio.
    - **Clave:** La Plataforma de Intermediación de Datos ofrece, entre otros, la consulta de identidad, de prestaciones por desempleo y de títulos no universitarios. Según la plantilla oficial, la «consulta de datos de patrimonio» no es uno de sus servicios.
@@ -1940,3 +1934,6 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 14. **[2018]** Con respecto a la solución horizontal Port@firmas AGE, señale la INCORRECTA:
    - **Respuesta correcta:** La versión para clientes o aplicaciones móviles estará disponible a principios de 2020.
    - **Clave:** Port@firmas es la solución de la AGE para firmar en flujos de trabajo e integrarse por servicios web. La afirmación sobre una versión móvil «a principios de 2020» es la incorrecta, según la plantilla oficial.
+15. **[2022]** Señale la respuesta correcta referente a los servicios comunes en materia de administración electrónica:
+   - **Respuesta correcta:** CIRCAB poderosa herramienta de trabajo en grupo para intercambio de información y trabajo colaborativo.
+   - **Clave:** CIRCABC es una herramienta colaborativa de la Comisión Europea, ofrecida también como servicio común, para que grupos de trabajo compartan documentos e información.

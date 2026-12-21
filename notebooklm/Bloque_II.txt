@@ -115,7 +115,7 @@ Arquitectura Von Neumann: programa almacenado en una memoria única compartida p
 - **P:** RISC frente a CISC **R:** RISC: instrucciones simples de longitud fija, muchos registros, load/store (ARM, RISC-V). CISC: instrucciones complejas de longitud variable (x86).
 - **P:** ¿Qué aporta UEFI frente a BIOS? **R:** Discos GPT mayores de 2 TiB, Secure Boot, arranque más rápido e interfaz gráfica.
 
-### Preguntas oficiales reales INAP 2019-2025 (20 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (23 preguntas)
 1. **[2025]** ¿Qué nivel de caché está integrado físicamente dentro del núcleo del procesador, es el más rápido y tiene la menor capacidad de almacenamiento?
    - **Respuesta correcta:** Caché L1.
    - **Clave:** La caché L1 está dentro de cada núcleo: es la más rápida y la de menor capacidad. L2 suele ser por núcleo y L3, compartida.
@@ -158,24 +158,33 @@ Arquitectura Von Neumann: programa almacenado en una memoria única compartida p
 14. **[2018]** En una transmisión se envían secuencialmente dos tramas (A:0111011 ; B:0011100). Para incorporar un mecanismo de detección de errores se va a añadir un bit de paridad impar a cada una. ¿Cuáles serían los bits de paridad impar en cada caso?
    - **Respuesta correcta:** A:0 ; B:0
    - **Clave:** Paridad impar: el total de unos debe ser impar. A tiene cinco unos (bit 0) y B tiene tres (bit 0).
-15. **[2024]** Según el estándar IEEE 754-2008, un número en coma flotante de doble precisión es:
+15. **[2025]** En relación con los componentes de un ordenador, ¿cuál es la función principal del bus del sistema?
+   - **Respuesta correcta:** Transferir datos, direcciones y señales de control entre la CPU, la memoria y los periféricos.
+   - **Clave:** El bus del sistema transporta datos, direcciones y señales de control entre la CPU, la memoria y la E/S. Ejecutar instrucciones es tarea de la CPU.
+16. **[2024]** ¿Qué es la taxonomía de Flynn?
+   - **Respuesta correcta:** Una clasificación para las computadoras con arquitectura paralela atendiendo al flujo de datos e instrucciones en un sistema.
+   - **Clave:** La taxonomía de Flynn clasifica las arquitecturas según los flujos de instrucciones y datos: SISD, SIMD, MISD y MIMD.
+17. **[2024]** Según el estándar IEEE 754-2008, un número en coma flotante de doble precisión es:
    - **Respuesta correcta:** Una aproximación de 64 bits de un número real.
    - **Clave:** En IEEE 754 la doble precisión (binary64) usa 64 bits: 1 de signo, 11 de exponente y 52 de mantisa. La simple precisión usa 32 bits.
-16. **[2024]** ¿Cuál de las siguientes respuestas se corresponden con el número 450 estando este representado en base decimal?
+18. **[2024]** ¿Cuál de las siguientes respuestas se corresponden con el número 450 estando este representado en base decimal?
    - **Respuesta correcta:** 111000010 en binario.
    - **Clave:** 450 = 256 + 128 + 64 + 2 = 111000010₂. En octal es 702 y en hexadecimal, 1C2; 1F4 sería 500.
-17. **[2022]** La unidad de medida de la potencia de un microprocesador, FLOPS, indica:
+19. **[2022]** La unidad de medida de la potencia de un microprocesador, FLOPS, indica:
    - **Respuesta correcta:** El número de operaciones de coma flotante por segundo que puede realizar.
    - **Clave:** FLOPS son las operaciones de coma flotante por segundo; los supercomputadores se miden en petaFLOPS o exaFLOPS. Las instrucciones por segundo se miden en MIPS y la frecuencia de reloj, en Hz.
-18. **[2022]** ¿Cómo se denomina a la agrupación de 4 bits?
+20. **[2022]** ¿Cómo se denomina a la agrupación de 4 bits?
    - **Respuesta correcta:** Nibble
    - **Clave:** Un nibble (o cuarteto) son 4 bits, medio byte, y equivale a un dígito hexadecimal.
-19. **[2019]** La arquitectura de ordenadores Harvard:
+21. **[2019]** La arquitectura de ordenadores Harvard:
    - **Respuesta correcta:** Tiene dos espacios de memoria separados, uno para datos y otro para instrucciones.
    - **Clave:** La arquitectura Harvard separa la memoria y los buses de instrucciones y de datos. Von Neumann usa una memoria única para ambos.
-20. **[2018]** Indique qué ordenación es correcta respecto a la velocidad de acceso a los datos en distintos tipos de memoria de más rápida a menos rápida:
+22. **[2018]** Indique qué ordenación es correcta respecto a la velocidad de acceso a los datos en distintos tipos de memoria de más rápida a menos rápida:
    - **Respuesta correcta:** Registros de la CPU, Memoria Caché, Memoria Principal (RAM), Discos magnéticos.
    - **Clave:** Orden de más rápida a más lenta: registros de la CPU, caché (L1, L2, L3), RAM, SSD y discos magnéticos. Cuanto más rápida es la memoria, más cara y de menor capacidad.
+23. **[2018]** En una transmisión se envían secuencialmente dos tramas (A:0111011 ; B:0011100). Para incorporar un mecanismo de detección de errores se va a añadir un bit de paridad impar a cada una. ¿Cuáles serían los bits de paridad impar en cada caso?
+   - **Respuesta correcta:** A:0 ; B:0
+   - **Clave:** Paridad impar: el total de unos debe ser impar. A tiene cinco unos (bit 0) y B tiene tres (bit 0).
 
 ## Tema II.2: Periféricos, impresión, almacenamiento, visualización y videoconferencia
 
@@ -291,95 +300,86 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 - **P:** Panel LCD con mejor color y ángulos de visión **R:** IPS. TN es más rápido y barato; VA ofrece más contraste.
 - **P:** Límite de tamaño de fichero en FAT32 **R:** 4 GiB por fichero. exFAT lo supera y es nativo en Windows y macOS.
 
-### Preguntas oficiales reales INAP 2019-2025 (30 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (27 preguntas)
 1. **[2025]** ¿Cuál de las siguientes características describe correctamente una unidad de estado sólido (SSD)?
    - **Respuesta correcta:** Es un dispositivo para almacenar datos en memoria no volátil sin partes móviles.
    - **Clave:** Un SSD guarda los datos en memoria flash no volátil y no tiene partes móviles.
 2. **[2025]** ¿Cuál es el ancho de banda máximo de la especificación HDMI 2.1?
    - **Respuesta correcta:** 48 Gbps.
    - **Clave:** HDMI 2.1 llega a 48 Gbit/s (FRL); HDMI 2.0 se quedaba en 18 Gbit/s.
-3. **[2025]** ¿Cuántos fallos de dispositivo puede tolerar un conjunto RAID 5 sin pérdida de datos?
-   - **Respuesta correcta:** Un fallo de dispositivo.
-   - **Clave:** RAID 5 distribuye la paridad entre todos los discos y tolera el fallo de uno. RAID 6, con doble paridad, tolera dos.
-4. **[2025]** ¿Qué es el Internet Printing Protocol (IPP)?
+3. **[2025]** ¿Qué es el Internet Printing Protocol (IPP)?
    - **Respuesta correcta:** Una colección de estándares abiertos que define un protocolo de impresión en red de alto nivel.
    - **Clave:** IPP (Internet Printing Protocol) es un conjunto de estándares abiertos de impresión en red basado en HTTP; usa el puerto 631 y es el protocolo de CUPS.
-5. **[2025]** ¿Qué es la latencia rotacional en los discos duros HDD?
+4. **[2025]** ¿Qué es la latencia rotacional en los discos duros HDD?
    - **Respuesta correcta:** El tiempo medio que tarda la aguja en situarse en el sector físico deseado.
    - **Clave:** La latencia rotacional es el tiempo que tarda el sector deseado en pasar bajo el cabezal; de media, media vuelta. Mover el cabezal hasta el cilindro o pista es el tiempo de búsqueda (seek).
-6. **[2025]** Respecto a los sistemas RAID, señale la respuesta INCORRECTA:
-   - **Respuesta correcta:** RAID 6 es una variante de RAID 5 que implementa un doble sistema de paridad distribuida, lo que le permite funcionar con un mínimo de tres discos y tolerar el fallo simultáneo de hasta un solo disco.
-   - **Clave:** La afirmación incorrecta es la de RAID 6: necesita al menos cuatro discos y, gracias a la doble paridad, tolera el fallo simultáneo de dos.
-7. **[2024]** Señale cuál de las siguientes es un formato de interfaz SSD:
+5. **[2024]** Señale cuál de las siguientes es un formato de interfaz SSD:
    - **Respuesta correcta:** M.2
    - **Clave:** M.2 es un formato de conexión y tarjeta para SSD, que pueden usar la interfaz SATA o PCIe/NVMe.
-8. **[2024]** Señale cuál es una resolución válida para una pantalla:
+6. **[2024]** Señale cuál es una resolución válida para una pantalla:
    - **Respuesta correcta:** WQHD - 2560 x 1440 píxeles.
    - **Clave:** WQHD es 2560 × 1440. 8K UHD es 7680 × 4320 y 1920 × 1080 es Full HD; el HD es 1280 × 720.
-9. **[2024]** ¿Cuál es un tipo de panel de una pantalla LCD?
+7. **[2024]** ¿Cuál es un tipo de panel de una pantalla LCD?
    - **Respuesta correcta:** IPS (In-Plane Switching).
    - **Clave:** Los paneles LCD habituales son TN, VA e IPS (In-Plane Switching), este último con mejor color y ángulo de visión.
-10. **[2023]** ¿Cuál de los siguientes es el nombre de un conector usado para carga y datos creado por el fabricante Apple?
+8. **[2023]** ¿Cuál de los siguientes es el nombre de un conector usado para carga y datos creado por el fabricante Apple?
    - **Respuesta correcta:** Lightning
    - **Clave:** Lightning es el conector propietario de Apple para carga y datos (2012). En los iPhone 15 y posteriores se sustituyó por USB-C.
-11. **[2023]** ¿Cuál de las siguientes es una tecnología de almacenamiento en disco mediante bus serie?
+9. **[2023]** ¿Cuál de las siguientes es una tecnología de almacenamiento en disco mediante bus serie?
    - **Respuesta correcta:** SATA
    - **Clave:** SATA (Serial ATA) es un bus serie. ATA (PATA) y el SCSI clásico son paralelos y DLT es una tecnología de cinta.
-12. **[2023]** Respecto a la norma USB indique la respuesta INCORRECTA:
+10. **[2023]** Respecto a la norma USB indique la respuesta INCORRECTA:
    - **Respuesta correcta:** USB Type-C es lo mismo que USB 3.1
    - **Clave:** La afirmación incorrecta es la a): USB Type-C es un tipo de conector, no una versión del estándar. Puede usarse con USB 2.0, 3.x o USB4.
-13. **[2019]** Indique la velocidad máxima de transferencia del USB 4.0:
+11. **[2019]** Indique la velocidad máxima de transferencia del USB 4.0:
    - **Respuesta correcta:** Hasta 40 Gbps.
    - **Clave:** USB4 alcanza hasta 40 Gbps; la versión USB4 v2 llega a 80 Gbps.
-14. **[2019]** Indique cuál de las siguientes es una tecnología de interfaz hardware:
+12. **[2019]** Indique cuál de las siguientes es una tecnología de interfaz hardware:
    - **Respuesta correcta:** Thunderbolt
    - **Clave:** Thunderbolt es una interfaz hardware de Intel y Apple; Thunderbolt 3 y 4 usan el conector USB-C. Thunderbird es el cliente de correo de Mozilla y RISC, un tipo de arquitectura de procesador.
-15. **[2019]** En relación con el almacenamiento, ¿qué es un SSD?
+13. **[2019]** En relación con el almacenamiento, ¿qué es un SSD?
    - **Respuesta correcta:** Solid State Drive. Es un dispositivo de almacenamiento de datos que utiliza memoria no volátil.
    - **Clave:** SSD (Solid State Drive) es un dispositivo de almacenamiento sin partes móviles que usa memoria flash no volátil, normalmente NAND.
-16. **[2018]** En cuanto a las características del formato de imagen JPEG original, señale la opción correcta:
+14. **[2018]** En cuanto a las características del formato de imagen JPEG original, señale la opción correcta:
    - **Respuesta correcta:** Ofrece flexibilidad para ajustar el grado de compresión de la imagen.
    - **Clave:** JPEG comprime con pérdidas y permite ajustar el grado de compresión (calidad). Admite millones de colores (24 bits) pero no transparencias.
-17. **[2018]** Indique cuál de las siguientes afirmaciones, respecto a los distintos tipos de conexión, es correcta:
+15. **[2018]** Indique cuál de las siguientes afirmaciones, respecto a los distintos tipos de conexión, es correcta:
    - **Respuesta correcta:** FireWire sirve tanto para conectar videocámaras digitales como para conectar discos duros externos.
    - **Clave:** FireWire (IEEE 1394) se usa para videocámaras digitales y discos externos. HDMI es digital y eSATA conecta almacenamiento externo.
-18. **[2018]** ¿Cuál de las siguientes respuestas NO es una interfaz de conexión válida para discos SSD?
+16. **[2018]** ¿Cuál de las siguientes respuestas NO es una interfaz de conexión válida para discos SSD?
    - **Respuesta correcta:** DVI
    - **Clave:** SAS, SATA y PCIe (NVMe) conectan discos SSD; DVI es una interfaz de vídeo.
-19. **[2018]** La tecnología Thunderbolt 3 permite transferencias de datos de hasta:
+17. **[2018]** La tecnología Thunderbolt 3 permite transferencias de datos de hasta:
    - **Respuesta correcta:** 40 Gbps.
    - **Clave:** Thunderbolt 3 alcanza 40 Gbit/s sobre conector USB-C.
-20. **[2025]** ¿Cuál de las siguientes características describe correctamente una unidad de estado sólido (SSD)?
+18. **[2025]** ¿Cuál de las siguientes características describe correctamente una unidad de estado sólido (SSD)?
    - **Respuesta correcta:** Es un dispositivo para almacenar datos en memoria no volátil sin partes móviles.
    - **Clave:** Un SSD guarda los datos en memoria flash no volátil y no tiene partes móviles.
-21. **[2025]** En relación con los componentes de un ordenador, ¿cuál es la función principal del bus del sistema?
-   - **Respuesta correcta:** Transferir datos, direcciones y señales de control entre la CPU, la memoria y los periféricos.
-   - **Clave:** El bus del sistema transporta datos, direcciones y señales de control entre la CPU, la memoria y la E/S. Ejecutar instrucciones es tarea de la CPU.
-22. **[2024]** Señale la respuesta correcta en relación con la digitalización de imágenes:
+19. **[2024]** Señale la respuesta correcta en relación con la digitalización de imágenes:
    - **Respuesta correcta:** La resolución del escáner se mide en puntos por pulgada (ppp) o píxeles por pulgada (ppi).
    - **Clave:** La resolución del escáner se mide en ppp (ppi o dpi). Más píxeles dan más resolución pero ficheros más grandes. La profundidad de bit es el número de bits por píxel (niveles de color o de gris). Para guardar imágenes sirven muchos formatos, como PNG o PDF.
-23. **[2022]** ¿Cuál de estos tipos de cable NO ofrece ningún tipo de apantallamiento?
+20. **[2022]** ¿Cuál de estos tipos de cable NO ofrece ningún tipo de apantallamiento?
    - **Respuesta correcta:** UTP
    - **Clave:** UTP (Unshielded Twisted Pair) no tiene ningún apantallamiento. FTP tiene una lámina general y STP apantalla cada par.
-24. **[2019]** ¿Cuál de los siguientes es un tipo de almacenamiento de datos volátil?
+21. **[2019]** ¿Cuál de los siguientes es un tipo de almacenamiento de datos volátil?
    - **Respuesta correcta:** Memoria de acceso aleatorio dinámico.
    - **Clave:** La DRAM (memoria dinámica de acceso aleatorio) es volátil: pierde los datos sin alimentación. Las memorias USB y flash y los discos ópticos no son volátiles.
-25. **[2019]** Indique la velocidad máxima de transferencia del USB 4.0:
+22. **[2019]** Indique la velocidad máxima de transferencia del USB 4.0:
    - **Respuesta correcta:** Hasta 40 Gbps.
    - **Clave:** USB4 alcanza hasta 40 Gbps; la versión USB4 v2 llega a 80 Gbps.
-26. **[2019]** En tecnologías de almacenamiento, el término SAS se corresponde con:
+23. **[2019]** En tecnologías de almacenamiento, el término SAS se corresponde con:
    - **Respuesta correcta:** Serial Attached SCSI.
    - **Clave:** SAS significa Serial Attached SCSI: SCSI serie, punto a punto, compatible con discos SATA.
-27. **[2019]** En el contexto de HTML5, si queremos ocultar una parte de la pantalla hasta que un usuario haya hecho "log in", utilizaremos:
+24. **[2019]** En el contexto de HTML5, si queremos ocultar una parte de la pantalla hasta que un usuario haya hecho "log in", utilizaremos:
    - **Respuesta correcta:** El atributo hidden.
    - **Clave:** El atributo global hidden de HTML5 oculta el elemento, que no se muestra hasta que se quita el atributo, por ejemplo desde JavaScript. Aun así, la información debe protegerse también en el servidor.
-28. **[2018]** La especificación USB 3.2:
+25. **[2018]** La especificación USB 3.2:
    - **Respuesta correcta:** Aumenta la velocidad de transferencia de datos sobre la versión anterior.
    - **Clave:** USB 3.2 (2017) aumenta la velocidad de transferencia: hasta 20 Gbps en el modo Gen 2x2, que usa los dos carriles del conector USB-C. Los 40 Gbps son de USB4/Thunderbolt 3.
-29. **[2018]** En relación con las funciones lógicas básicas. Suponiendo que a=1 y b=1, ¿cuál de las siguientes sentencias es correcta?
+26. **[2018]** En relación con las funciones lógicas básicas. Suponiendo que a=1 y b=1, ¿cuál de las siguientes sentencias es correcta?
    - **Respuesta correcta:** a XNOR b = 1
    - **Clave:** XNOR vale 1 cuando las dos entradas son iguales, así que 1 XNOR 1 = 1. En cambio, 1 XOR 1 = 0, 1 NOR 1 = 0 y 1 NAND 1 = 0.
-30. **[2018]** Cuál de los siguientes sistemas de archivos, especialmente diseñado para optimizar dispositivos con memorias SSD, es el sucesor de HFS+
+27. **[2018]** Cuál de los siguientes sistemas de archivos, especialmente diseñado para optimizar dispositivos con memorias SSD, es el sucesor de HFS+
    - **Respuesta correcta:** APFS
    - **Clave:** APFS (Apple File System) sustituye a HFS+ desde macOS High Sierra e iOS 10.3 y está optimizado para SSD (copy-on-write, instantáneas, cifrado nativo).
 
@@ -559,21 +559,21 @@ La notación O grande expresa cómo crece el coste con el tamaño n. Orden de me
 19. **[2025]** Según la definición estándar de JSON, RFC 8259, un valor JSON debe pertenecer a uno de estos tipos o literales. ¿Cuál es el conjunto correcto?
    - **Respuesta correcta:** object, array, number, string, true, false y null.
    - **Clave:** RFC 8259: un valor JSON es un objeto, un array, un número, una cadena o uno de los literales true, false y null. JSON no tiene fechas, undefined, funciones ni NaN.
-20. **[2025]** ¿Cuál de los siguientes algoritmos de ordenación se ejecuta en tiempo lineal?
+20. **[2025]** Una cola se caracteriza por:
+   - **Respuesta correcta:** Tener cabecera y cola.
+   - **Clave:** Una cola tiene una cabecera, por donde salen los elementos, y un final, por donde entran, y sigue la política FIFO. LIFO es la pila.
+21. **[2025]** ¿Cuál de los siguientes algoritmos de ordenación se ejecuta en tiempo lineal?
    - **Respuesta correcta:** Radix.
    - **Clave:** Radix sort ordena dígito a dígito sin comparar elementos y su coste es lineal, O(n·k). Heapsort, mergesort y quicksort son de comparación, O(n log n) en el caso medio.
-21. **[2024]** Señale la respuesta correcta referente al tipo abstracto de datos (TAD) Pila:
+22. **[2024]** Señale la respuesta correcta referente al tipo abstracto de datos (TAD) Pila:
    - **Respuesta correcta:** Se puede implementar usando arrays.
    - **Clave:** Una pila (LIFO) se puede implementar con un array o con una lista enlazada (estructura dinámica). push y pop actúan siempre sobre la cima.
-22. **[2024]** Señale la respuesta INCORRECTA acerca de los tipos abstractos de datos (TAD):
+23. **[2024]** Señale la respuesta INCORRECTA acerca de los tipos abstractos de datos (TAD):
    - **Respuesta correcta:** En JAVA, una estructura de datos (interface) debe implementar todas las operaciones definidas en su TAD (class).
    - **Clave:** La opción d) intercambia los papeles: en Java el TAD se especifica con una interfaz y la estructura de datos concreta es una clase que la implementa.
-23. **[2022]** Cuál es la respuesta correcta con respecto al formato de imagen JPG:
+24. **[2022]** Cuál es la respuesta correcta con respecto al formato de imagen JPG:
    - **Respuesta correcta:** Es un estándar internacional.
    - **Clave:** JPEG es un estándar internacional (ISO/IEC 10918) con compresión con pérdida, que genera ficheros ligeros. Cada vez que se vuelve a guardar pierde calidad y no admite transparencias (PNG y GIF sí).
-24. **[2022]** Cuál de las siguientes afirmaciones NO es correcta:
-   - **Respuesta correcta:** En una lista simple enlazada el primer y el último nodo están unidos juntos.
-   - **Clave:** La afirmación incorrecta es la d): unir el último nodo con el primero es propio de una lista circular, no de una lista simplemente enlazada, cuyo último nodo apunta a null.
 25. **[2022]** OpenDocument V.1.0 (ODF) fue aprobado por las organizaciones ISO e IEC como estándar internacional:
    - **Respuesta correcta:** ISO/IEC 26300:2006
    - **Clave:** OpenDocument (ODF) 1.0 se aprobó como norma ISO/IEC 26300:2006. Más tarde se aprobaron ODF 1.2 (2015) y ODF 1.3.
@@ -699,7 +699,7 @@ El sistema operativo gestiona los recursos del equipo (CPU, memoria, E/S, ficher
 - **P:** Requisitos de seguridad de hardware de Windows 11 **R:** UEFI con Secure Boot y TPM 2.0.
 - **P:** Versión de macOS de 2025 **R:** macOS 26 Tahoe (Apple numera por año).
 
-### Preguntas oficiales reales INAP 2019-2025 (36 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (33 preguntas)
 1. **[2025]** ¿Cuál es el kernel sobre el que se basa Android?
    - **Respuesta correcta:** Kernel de Linux.
    - **Clave:** Android usa un kernel de Linux modificado. Mach (XNU) es la base de macOS e iOS.
@@ -766,48 +766,39 @@ El sistema operativo gestiona los recursos del equipo (CPU, memoria, E/S, ficher
 22. **[2025]** En el sistema operativo Linux, ¿cuál es la función principal del comando chmod?
    - **Respuesta correcta:** Cambiar los permisos de acceso de un archivo o directorio.
    - **Clave:** chmod cambia los permisos (lectura, escritura y ejecución) de ficheros y directorios. chown cambia el propietario, ln -s crea enlaces simbólicos y usermod -g modifica el grupo de un usuario.
-23. **[2024]** Señale la respuesta INCORRECTA sobre el lenguaje Swift:
-   - **Respuesta correcta:** Se utiliza exclusivamente para la construcción de aplicaciones para iOS.
-   - **Clave:** La afirmación incorrecta es la c): Swift sirve para iOS, pero también para macOS, watchOS, tvOS, visionOS, Linux y servidor. Es de Apple y tiene licencia Apache 2.0.
-24. **[2024]** Señale la respuesta INCORRECTA. Android NDK:
+23. **[2024]** Señale la respuesta INCORRECTA. Android NDK:
    - **Respuesta correcta:** No permite la reutilización de código, no pudiendo usar bibliotecas de otros desarrolladores.
    - **Clave:** El Android NDK permite escribir partes de la app en C/C++, invocadas mediante JNI, y reutilizar bibliotecas nativas existentes. Por eso es incorrecto que impida reutilizar código.
-25. **[2024]** Señale la opción correcta sobre la arquitectura de servicios web REST:
-   - **Respuesta correcta:** En la arquitectura REST, el servicio no almacena información sobre el estado del cliente entre peticiones.
-   - **Clave:** REST es sin estado: cada petición contiene todo lo necesario y el servidor no guarda el contexto del cliente entre peticiones. Está orientada a recursos identificados por URI y usa HTTP.
-26. **[2024]** En sistemas operativos, cuando hablamos de Registro de Instrucción, ¿a qué nos estamos refiriendo?
+24. **[2024]** En sistemas operativos, cuando hablamos de Registro de Instrucción, ¿a qué nos estamos refiriendo?
    - **Respuesta correcta:** Al registro que contiene la última instrucción leída.
    - **Clave:** El registro de instrucción (IR) contiene la instrucción que se acaba de leer de memoria y que se va a decodificar y ejecutar. El contador de programa (PC) contiene la dirección de la siguiente instrucción.
-27. **[2022]** Entre las funciones de un Sistema Operativo NO se encuentra:
+25. **[2022]** Cuál de las siguientes afirmaciones NO es correcta:
+   - **Respuesta correcta:** En una lista simple enlazada el primer y el último nodo están unidos juntos.
+   - **Clave:** La afirmación incorrecta es la d): unir el último nodo con el primero es propio de una lista circular, no de una lista simplemente enlazada, cuyo último nodo apunta a null.
+26. **[2022]** Entre las funciones de un Sistema Operativo NO se encuentra:
    - **Respuesta correcta:** Constituir el conjunto de software y hardware necesario para el funcionamiento del ordenador.
    - **Clave:** El sistema operativo es software: gestiona el hardware, pero no lo incluye. Sí son funciones suyas planificar la CPU, controlar los permisos de los usuarios y atender las interrupciones.
-28. **[2022]** ¿Cuál de los siguientes NO es un algoritmo de planificación utilizado en sistemas Windows y Linux?
+27. **[2022]** ¿Cuál de los siguientes NO es un algoritmo de planificación utilizado en sistemas Windows y Linux?
    - **Respuesta correcta:** Algoritmo de agrupación
    - **Clave:** FCFS, SJF y Round Robin son algoritmos de planificación de procesos; los sistemas reales usan variantes, como la planificación por prioridades con quantum. El «algoritmo de agrupación» no es un algoritmo de planificación.
-29. **[2019]** ¿En Linux, qué tipo de proceso se corresponde con la característica de que, habiendo concluido, aún está presente en la tabla de procesos?
+28. **[2019]** ¿En Linux, qué tipo de proceso se corresponde con la característica de que, habiendo concluido, aún está presente en la tabla de procesos?
    - **Respuesta correcta:** Proceso zombie.
    - **Clave:** Un proceso zombi ya ha terminado, pero sigue en la tabla de procesos porque su padre no ha recogido su estado con wait(). Un huérfano es un proceso cuyo padre ha muerto y que adopta init.
-30. **[2019]** En un entorno UNIX, tenemos los permisos "rwxr-x-r–" sobre un determinado fichero. ¿Qué acción o acciones puede hacer un usuario del grupo del propietario del fichero?
+29. **[2019]** En un entorno UNIX, tenemos los permisos "rwxr-x-r–" sobre un determinado fichero. ¿Qué acción o acciones puede hacer un usuario del grupo del propietario del fichero?
    - **Respuesta correcta:** Sólo leer y ejecutar.
    - **Clave:** Los permisos rwx r-x r-- dan al propietario lectura, escritura y ejecución, al grupo lectura y ejecución (r-x) y a los demás, solo lectura.
-31. **[2019]** ¿Qué comando se debe ejecutar para mostrar un listado de los servicios en ejecución en un ordenador con sistema operativo Windows 10?
-   - **Respuesta correcta:** Net start
-   - **Clave:** net start, sin argumentos, lista los servicios de Windows que se están ejecutando. En PowerShell también existe Get-Service.
-32. **[2018]** Señale cuál de los siguientes formatos de archivo de configuración de inicialización de Windows 10:
+30. **[2018]** Señale cuál de los siguientes formatos de archivo de configuración de inicialización de Windows 10:
    - **Respuesta correcta:** .ini
    - **Clave:** Los ficheros .ini son ficheros de configuración de inicialización en Windows, con secciones [sección] y pares clave=valor, como desktop.ini. Hoy la mayor parte de la configuración está en el Registro. Los .msi son paquetes de instalación.
-33. **[2018]** En Linux, el directorio /boot:
+31. **[2018]** En Linux, el directorio /boot:
    - **Respuesta correcta:** Es el directorio que incluye todos los ejecutables y archivos necesarios en el proceso de arranque del sistema.
    - **Clave:** /boot contiene lo necesario para arrancar el sistema: el núcleo (vmlinuz), el initramfs y la configuración del gestor de arranque (GRUB). La a) describe /etc, la c) /root y la d) /proc.
-34. **[2018]** La utilidad del comando 'tail' en UNIX es:
+32. **[2018]** La utilidad del comando 'tail' en UNIX es:
    - **Respuesta correcta:** Permite ver las últimas líneas de un fichero.
    - **Clave:** tail muestra las últimas líneas de un fichero (10 por defecto, o -n N); tail -f sigue el fichero en tiempo real, algo muy útil con los logs.
-35. **[2018]** La versión Pie de Android se corresponde con la versión:
+33. **[2018]** La versión Pie de Android se corresponde con la versión:
    - **Respuesta correcta:** 9.0
    - **Clave:** Android 9 se llamó Pie (2018). Android 8 fue Oreo y Android 7, Nougat.
-36. **[2018]** El estándar de accesibilidad para productos y servicios TIC que aplica a las Administraciones Públicas españolas es:
-   - **Respuesta correcta:** UNE-EN 301549:2019
-   - **Clave:** La norma armonizada para la accesibilidad TIC es la UNE-EN 301 549, que recoge los requisitos de WCAG para la web.
 
 ## Tema II.5: Sistemas de gestión de bases de datos relacionales, orientados a objetos y NoSQL
 
@@ -947,46 +938,140 @@ NoSQL («not only SQL») agrupa SGBD no relacionales pensados para escalar horiz
 
 ## Tema II.6: Inteligencia artificial e inteligencia de negocio (cuadros de mando, OLTP y OLAP)
 
-Fundamentos de la IA (aprendizaje automático, redes neuronales, IA generativa y LLM), tecnologías y áreas de aplicación, evaluación de modelos, uso responsable y riesgos; e inteligencia de negocio: data warehouse, modelado dimensional (Kimball e Inmon), OLAP frente a OLTP, cuadros de mando, minería de datos y big data.
+Tema nuevo del programa de 2026 que mezcla dos mundos. Por un lado, la inteligencia artificial: conceptos y evolución, aprendizaje automático, redes neuronales, IA generativa y grandes modelos de lenguaje (LLM), evaluación de modelos, aplicaciones en la Administración, riesgos y uso responsable, y el marco normativo (Reglamento europeo de IA con el Ómnibus de 2026, AESIA, RGPD, ISO/IEC 42001). Por otro, la inteligencia de negocio: data warehouse (Inmon y Kimball), modelado dimensional, ETL, big data, OLTP frente a OLAP y cuadros de mando. El tribunal ya pregunta por Kimball (dimensión outrigger) y Machine Learning Services de SQL Server, y la IA aparece en los supuestos de 2025.
 
 ### Ideas clave para el examen
-- Aprendizaje supervisado (clasificación y regresión), no supervisado (clustering) y por refuerzo.
-- LLM sobre Transformer; RAG = recuperar documentos y generar con ellos.
-- Precisión = VP/(VP+FP); exhaustividad (recall) = VP/(VP+FN).
-- Reglamento de IA: riesgo inaceptable (prohibido), alto, limitado (transparencia) y mínimo.
-- Inmon: top-down y normalizado; Kimball: bottom-up y dimensional (estrella, dimensiones conformadas, outrigger).
-- OLTP transaccional y normalizado; OLAP analítico (MOLAP, ROLAP, HOLAP; drill-down, roll-up, slice, dice).
+- Aprendizaje supervisado = datos etiquetados (clasificación si la salida es una categoría; regresión si es un número). No supervisado = sin etiquetas (clustering, reducción de dimensionalidad, reglas de asociación). Por refuerzo = un agente aprende con recompensas.
+- Los LLM se basan en la arquitectura Transformer (mecanismo de atención, 2017) y predicen el siguiente token. RAG recupera documentos propios y los usa para responder: no reentrena el modelo. El ajuste fino (fine-tuning) sí modifica los pesos.
+- Métricas: exactitud = (VP+VN)/total; precisión = VP/(VP+FP); exhaustividad o sensibilidad (recall) = VP/(VP+FN); F1 = media armónica de precisión y recall. Sobreajuste = aprende de memoria y generaliza mal.
+- Reglamento de IA (UE) 2024/1689: en vigor desde el 1-8-2024; prohibiciones y alfabetización en IA desde el 2-2-2025; modelos de uso general desde el 2-8-2025. El Ómnibus (Reglamento (UE) 2026/1744, en vigor el 27-7-2026) aplaza el alto riesgo al 2-12-2027 (anexo III) y al 2-8-2028 (anexo I) y añade prohibiciones desde el 2-12-2026.
+- Niveles de riesgo del RIA: inaceptable (prohibido), alto (requisitos estrictos), limitado (transparencia) y mínimo. Multas de hasta 35 millones de euros o el 7 % del volumen de negocio mundial por prácticas prohibidas.
+- AESIA (A Coruña; Estatuto: RD 729/2023) es la autoridad española de supervisión de la IA. ISO/IEC 42001:2023 es la norma de sistema de gestión de la IA.
+- Inmon: top-down, DW corporativo normalizado (3FN); DW = orientado a temas, integrado, no volátil y variante en el tiempo. Kimball: bottom-up, data marts dimensionales (estrella) unidos por dimensiones conformadas.
+- Tabla de HECHOS (medidas) en el centro; DIMENSIONES alrededor. Estrella = dimensiones desnormalizadas; copo de nieve = normalizadas; outrigger = dimensión enlazada desde otra dimensión. SCD tipo 1 sobrescribe, tipo 2 añade fila con histórico, tipo 3 añade columna.
+- OLTP = transaccional, normalizado, muchas escrituras cortas. OLAP = analítico, desnormalizado, consultas de agregación. MOLAP (cubo multidimensional), ROLAP (sobre relacional), HOLAP (híbrido). Operaciones: drill-down, roll-up, slice, dice y pivot.
 
 ### Normativa y referencias oficiales
-- Reglamento (UE) 2024/1689 de Inteligencia Artificial (https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689)
+- Reglamento (UE) 2024/1689 de Inteligencia Artificial (RIA) (https://eur-lex.europa.eu/eli/reg/2024/1689/oj?locale=es)
+- Reglamento (UE) 2026/1744, Ómnibus digital sobre IA (modifica el RIA) (https://eur-lex.europa.eu/eli/reg/2026/1744/oj?locale=es)
+- Real Decreto 729/2023, Estatuto de la Agencia Española de Supervisión de la Inteligencia Artificial (AESIA) (https://www.boe.es/eli/es/rd/2023/08/22/729)
+- Reglamento (UE) 2016/679 (RGPD), art. 22: decisiones individuales automatizadas (https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=es)
 - Directrices éticas para una IA fiable (Comisión Europea, 2019) (https://digital-strategy.ec.europa.eu/es/library/ethics-guidelines-trustworthy-ai)
-- Estrategia de Inteligencia Artificial 2024 (Gobierno de España)
+- ISO/IEC 42001:2023, sistema de gestión de la IA (https://www.iso.org/standard/81230.html)
+- NIST AI Risk Management Framework (AI RMF 1.0) (https://www.nist.gov/itl/ai-risk-management-framework)
+- OWASP Top 10 para aplicaciones de LLM (https://genai.owasp.org/llm-top-10/)
 
-### 1. Fundamentos de inteligencia artificial
-La IA es la disciplina que desarrolla sistemas capaces de realizar tareas que requieren inteligencia humana: percibir, razonar, aprender, comprender el lenguaje o decidir. La IA actual es «débil» o estrecha (especializada en tareas); la IA general (AGI) sigue siendo un objetivo de investigación.
+### 1. Concepto, evolución y enfoques de la inteligencia artificial
+La inteligencia artificial (IA) es la rama de la informática que desarrolla sistemas capaces de realizar tareas que asociamos con la inteligencia humana: percibir, razonar, aprender, comprender y generar lenguaje o tomar decisiones. El Reglamento europeo de IA define el sistema de IA como un sistema basado en máquinas que, con distintos niveles de autonomía, infiere de la información que recibe cómo generar resultados (predicciones, contenidos, recomendaciones o decisiones) que pueden influir en entornos físicos o virtuales.
 
-- Enfoques: simbólico (reglas, lógica y sistemas expertos con base de conocimiento y motor de inferencia) y conexionista o estadístico (aprendizaje a partir de datos).
-- Aprendizaje automático (machine learning): supervisado (datos etiquetados; clasificación si la salida es una categoría, regresión si es un número), no supervisado (sin etiquetas: clustering como k-means, reducción de dimensionalidad como PCA, reglas de asociación), por refuerzo (un agente aprende por recompensas y castigos) y semisupervisado o autosupervisado.
-- Algoritmos clásicos: regresión lineal y logística, árboles de decisión, random forest, gradient boosting (XGBoost), SVM, k vecinos más próximos (k-NN), Naive Bayes.
-- Redes neuronales: el perceptrón es la neurona artificial; el aprendizaje profundo (deep learning) usa muchas capas ocultas entrenadas con retropropagación. CNN (convolucionales: imagen), RNN y LSTM (secuencias), Transformer (mecanismo de atención, 2017: base de los LLM), GAN (generador frente a discriminador) y modelos de difusión (imagen).
-- IA generativa: crea contenido nuevo (texto, imagen, audio, código). Un LLM (gran modelo de lenguaje) predice el siguiente token; conceptos: prompt, token, ventana de contexto, embeddings (vectores que representan significado), ajuste fino (fine-tuning), RAG (generación aumentada por recuperación: el modelo consulta documentos propios para responder con fuentes y reducir alucinaciones) y agentes que usan herramientas.
-- Herramientas: Python con scikit-learn, TensorFlow/Keras y PyTorch; Machine Learning Services de SQL Server (ejecuta scripts de Python y R dentro de la base de datos).
+Hitos que conviene conocer: Alan Turing propone en 1950 el test que lleva su nombre; el término «inteligencia artificial» nace en la conferencia de Dartmouth (1956); los sistemas expertos dominan los años 70 y 80; el aprendizaje profundo despega hacia 2012 gracias a los datos masivos y a las GPU; en 2017 se publica la arquitectura Transformer, base de los grandes modelos de lenguaje que popularizan la IA generativa desde 2022.
 
-### 2. Tecnologías asociadas, áreas de aplicación y evaluación
-- Tecnologías: procesamiento del lenguaje natural (PLN: traducción, chatbots, análisis de sentimiento), visión artificial (reconocimiento de imágenes, OCR inteligente), reconocimiento y síntesis de voz, robótica, sistemas de recomendación, planificación y optimización.
-- Aplicaciones en la Administración: asistentes virtuales de atención ciudadana, clasificación automática de documentos y expedientes, detección de fraude, análisis predictivo, traducción automática a lenguas cooficiales, ciberseguridad (detección de anomalías) y apoyo a la programación.
-- Datos: conjuntos de entrenamiento, validación y prueba. Sobreajuste (overfitting): el modelo memoriza el entrenamiento y generaliza mal; subajuste (underfitting): el modelo es demasiado simple. Se mitigan con más datos, regularización y validación cruzada.
-- Métricas de clasificación (matriz de confusión: VP, FP, VN, FN): exactitud o accuracy = (VP+VN)/total; precisión = VP/(VP+FP); exhaustividad o sensibilidad (recall) = VP/(VP+FN); F1 = media armónica de precisión y recall.
+| Concepto | Qué es | Ejemplo |
+| --- | --- | --- |
+| IA débil o estrecha | Especializada en una tarea concreta: es toda la IA real actual | Clasificar correos, traducir, reconocer caras |
+| IA general (AGI) o fuerte | Capacidad cognitiva general comparable a la humana; objetivo de investigación, no existe hoy | — |
+| IA simbólica | Conocimiento explícito con reglas y lógica | Sistema experto: base de conocimiento + motor de inferencia (encadenamiento hacia delante, guiado por datos, o hacia atrás, guiado por objetivos) |
+| IA conexionista o estadística | Aprende patrones a partir de datos | Redes neuronales, aprendizaje automático |
+| IA generativa | Crea contenido nuevo (texto, imagen, audio, código) a partir de lo aprendido | Asistentes conversacionales, generadores de imágenes |
 
-### 3. Uso responsable y riesgos de la IA
-- Riesgos: sesgos y discriminación (datos de entrenamiento sesgados), opacidad o «caja negra» (frente a la IA explicable, XAI), alucinaciones (respuestas falsas pero verosímiles), privacidad y uso de datos personales, deepfakes y desinformación, propiedad intelectual, ataques específicos (inyección de instrucciones o prompt injection, envenenamiento de datos, ejemplos adversarios), dependencia tecnológica, impacto laboral y consumo energético.
-- Principios de una IA fiable (Comisión Europea): lícita, ética y robusta. Siete requisitos: acción y supervisión humanas; solidez técnica y seguridad; gestión de la privacidad y de los datos; transparencia; diversidad, no discriminación y equidad; bienestar social y ambiental; y rendición de cuentas.
-- Reglamento (UE) 2024/1689 (en vigor desde el 1-8-2024): enfoque basado en el riesgo. Riesgo inaceptable (prácticas PROHIBIDAS, como la puntuación social o la manipulación subliminal; aplicables desde el 2-2-2025), alto riesgo (requisitos estrictos: gestión de riesgos, datos de calidad, documentación, supervisión humana), riesgo limitado (obligaciones de transparencia: avisar de que se interactúa con una IA y etiquetar contenido generado) y riesgo mínimo. Obligaciones para modelos de uso general desde el 2-8-2025. El detalle jurídico se estudia en el tema I.7; comprueba siempre el calendario vigente en el texto consolidado.
-- En España, la AESIA (Agencia Española de Supervisión de la Inteligencia Artificial, con sede en A Coruña) es la autoridad de vigilancia del mercado de la IA.
-- Buenas prácticas en la Administración: supervisión humana de las decisiones, evaluación de impacto, no introducir datos personales o confidenciales en servicios no autorizados, transparencia algorítmica y cumplimiento del RGPD y del ENS.
+### 2. Aprendizaje automático (machine learning)
+El aprendizaje automático permite que un sistema mejore su rendimiento en una tarea a partir de la experiencia (datos) sin programar explícitamente cada regla. Es el núcleo de la IA moderna.
 
-### 4. Inteligencia de negocio y data warehouse
-La inteligencia de negocio (BI) es el conjunto de procesos y herramientas que transforman los datos en información para la toma de decisiones. Arquitectura típica: fuentes operacionales → ETL/ELT (extracción, transformación y carga) → almacén de datos (data warehouse) y data marts → servidor OLAP → informes, cuadros de mando y análisis.
+| Tipo | Datos | Problemas típicos | Algoritmos |
+| --- | --- | --- | --- |
+| Supervisado | Etiquetados (cada ejemplo tiene la respuesta correcta) | Clasificación (spam / no spam) y regresión (predecir un importe) | Regresión lineal y logística, árboles de decisión, random forest, gradient boosting (XGBoost), SVM, k-NN, Naive Bayes, redes neuronales |
+| No supervisado | Sin etiquetas | Agrupamiento (clustering), reducción de dimensionalidad, detección de anomalías, reglas de asociación (cesta de la compra) | k-means, DBSCAN, clustering jerárquico, PCA, Apriori |
+| Por refuerzo | Interacción con un entorno: el agente recibe recompensas o penalizaciones | Juegos, robótica, control, optimización de decisiones secuenciales | Q-learning, gradiente de políticas |
+| Semisupervisado y autosupervisado | Pocos datos etiquetados o etiquetas generadas a partir de los propios datos | Preentrenamiento de los grandes modelos de lenguaje (predecir la palabra siguiente) | Modelos fundacionales |
+
+- Clasificación frente a regresión: si la salida es una categoría es clasificación (aunque la categoría sea un número de clase); si es un valor continuo es regresión. La regresión LOGÍSTICA, pese a su nombre, es un algoritmo de clasificación.
+- Ingeniería de características: elegir y transformar las variables de entrada (normalización, codificación de categorías, tratamiento de valores ausentes) suele mejorar más un modelo que cambiar de algoritmo.
+- Aprendizaje por transferencia (transfer learning): reutilizar un modelo preentrenado y adaptarlo a una tarea nueva con pocos datos.
+
+### 3. Redes neuronales y aprendizaje profundo
+Una red neuronal artificial está formada por neuronas organizadas en capas (entrada, ocultas y salida). Cada neurona calcula una suma ponderada de sus entradas y aplica una función de activación (sigmoide, tanh, ReLU). El entrenamiento ajusta los pesos minimizando una función de pérdida mediante descenso del gradiente y retropropagación (backpropagation). El aprendizaje profundo (deep learning) usa redes con muchas capas ocultas.
+
+| Arquitectura | Idea clave | Uso típico |
+| --- | --- | --- |
+| Perceptrón (Rosenblatt, 1958) | Una sola neurona; solo separa clases linealmente separables (no resuelve XOR) | Origen histórico de las redes |
+| Perceptrón multicapa (MLP) | Capas totalmente conectadas | Datos tabulares, clasificación general |
+| Red convolucional (CNN) | Filtros que detectan patrones locales; capas de convolución y agrupamiento (pooling) | Visión artificial: imágenes, OCR, diagnóstico por imagen |
+| Red recurrente (RNN, LSTM, GRU) | Memoria de pasos anteriores; LSTM evita el desvanecimiento del gradiente | Secuencias: series temporales, voz (hoy desplazadas por Transformer en texto) |
+| Transformer (2017) | Mecanismo de atención (self-attention) que relaciona todos los elementos de la secuencia en paralelo | Grandes modelos de lenguaje, traducción, también visión |
+| GAN | Dos redes compiten: generador y discriminador | Generación de imágenes sintéticas |
+| Modelos de difusión | Aprenden a eliminar ruido paso a paso | Generación de imágenes a partir de texto |
+| Autoencoder | Comprime la entrada y la reconstruye | Reducción de dimensionalidad, detección de anomalías |
+
+### 4. IA generativa y grandes modelos de lenguaje (LLM)
+- Un LLM es un modelo Transformer preentrenado con enormes cantidades de texto para predecir el siguiente token (fragmento de palabra). Después se ajusta para seguir instrucciones y se alinea con preferencias humanas (por ejemplo, con aprendizaje por refuerzo a partir de retroalimentación humana, RLHF).
+- Conceptos: prompt (instrucción de entrada), token, ventana de contexto (cuánto texto puede tener en cuenta a la vez), temperatura (más alta = respuestas más variadas; más baja = más deterministas), embeddings (vectores numéricos que representan el significado y permiten buscar por similitud en bases de datos vectoriales) y modelos multimodales (texto, imagen y audio).
+- Formas de adaptar un modelo: ingeniería de prompts (instrucciones claras, ejemplos o few-shot, pedir razonamiento paso a paso), RAG (Retrieval-Augmented Generation: busca documentos relevantes en una base propia y los añade al prompt para responder con fuentes y reducir alucinaciones; NO reentrena el modelo) y ajuste fino (fine-tuning: reentrena parte de los pesos con datos propios).
+- Agentes: sistemas basados en un LLM que planifican y usan herramientas (búsquedas, APIs, ejecución de código) para completar tareas de varios pasos.
+- Alucinación: respuesta falsa pero verosímil. Se mitiga con RAG, citas a las fuentes, temperatura baja y revisión humana.
+- Modelos abiertos frente a cerrados: los de pesos abiertos pueden ejecutarse en infraestructura propia (útil para datos sensibles); los cerrados se usan como servicio en la nube.
+
+### 5. Ciclo de vida de un modelo y evaluación
+Un proyecto de aprendizaje automático sigue un ciclo: definir el problema, obtener y preparar los datos, entrenar, evaluar, desplegar y monitorizar. MLOps aplica las prácticas DevOps a este ciclo (versionado de datos y modelos, despliegue automatizado y vigilancia de la degradación o «deriva» del modelo).
+
+| Métrica | Fórmula o definición | Cuándo importa |
+| --- | --- | --- |
+| Exactitud (accuracy) | (VP + VN) / total | Clases equilibradas; engaña con clases desequilibradas |
+| Precisión (precision) | VP / (VP + FP): de lo que marco como positivo, cuánto acierto | Cuando un falso positivo es caro (bloquear un correo legítimo) |
+| Exhaustividad, sensibilidad (recall) | VP / (VP + FN): de los positivos reales, cuántos encuentro | Cuando un falso negativo es caro (no detectar un fraude o una enfermedad) |
+| Especificidad | VN / (VN + FP) | Capacidad de reconocer los negativos |
+| F1 | 2 · precisión · recall / (precisión + recall) | Equilibrio entre precisión y recall |
+| AUC-ROC | Área bajo la curva ROC (tasa de verdaderos frente a falsos positivos) | Comparar clasificadores con independencia del umbral |
+| MAE, RMSE | Error absoluto medio; raíz del error cuadrático medio | Problemas de regresión |
+
+- Datos de entrenamiento, validación (ajustar hiperparámetros) y prueba (evaluación final, nunca vista en el entrenamiento). La validación cruzada (k-fold) divide los datos en k partes y rota la de prueba.
+- Sobreajuste (overfitting): el modelo memoriza el entrenamiento y falla con datos nuevos (error bajo en entrenamiento y alto en prueba). Subajuste (underfitting): demasiado simple, falla en ambos. Remedios del sobreajuste: más datos, regularización, simplificar el modelo, parada temprana (early stopping) y dropout en redes.
+- Sesgo y varianza: un modelo simple tiene mucho sesgo; uno muy complejo, mucha varianza.
+
+### 6. Tecnologías asociadas y áreas de aplicación
+- Procesamiento del lenguaje natural (PLN): traducción automática, resumen, clasificación de textos, análisis de sentimiento, extracción de entidades, asistentes conversacionales.
+- Visión artificial: reconocimiento y clasificación de imágenes, detección de objetos, OCR inteligente y lectura de documentos.
+- Voz: reconocimiento (voz a texto) y síntesis (texto a voz).
+- Otros: sistemas de recomendación, detección de anomalías y fraude, mantenimiento predictivo, robótica, optimización y planificación.
+- En la Administración: asistentes de atención a la ciudadanía, clasificación y extracción de datos de documentos y expedientes, detección de fraude en subvenciones y prestaciones, traducción a lenguas cooficiales, apoyo a la redacción, análisis de grandes volúmenes de datos, ciberseguridad (detección de anomalías en registros) y ayuda a la programación.
+- Herramientas: Python (scikit-learn, PyTorch, TensorFlow/Keras, pandas), notebooks Jupyter, R. Machine Learning Services de SQL Server ejecuta scripts de Python y R dentro de la propia base de datos, sin sacar los datos (preguntado en 2023). Plataformas en la nube de los grandes proveedores para entrenar y desplegar modelos.
+
+### 7. Uso responsable y riesgos de la IA
+| Riesgo | Descripción | Medidas |
+| --- | --- | --- |
+| Sesgo y discriminación | El modelo reproduce sesgos de los datos de entrenamiento | Datos representativos, auditorías de equidad, supervisión humana |
+| Opacidad («caja negra») | No se sabe por qué el modelo decide | IA explicable (XAI), documentación, transparencia algorítmica |
+| Alucinaciones | Respuestas falsas pero verosímiles | RAG con fuentes, revisión humana, no usar para decisiones sin verificación |
+| Privacidad | Uso indebido de datos personales o fuga de información introducida en el prompt | RGPD, minimización, no introducir datos personales o confidenciales en servicios no autorizados, modelos en infraestructura propia |
+| Seguridad | Inyección de instrucciones (prompt injection), envenenamiento de datos, ejemplos adversarios, robo del modelo, salida insegura | OWASP Top 10 para LLM, validar entradas y salidas, mínimo privilegio para los agentes |
+| Desinformación y deepfakes | Contenido sintético engañoso | Marcado y etiquetado del contenido generado (obligación del RIA) |
+| Otros | Propiedad intelectual, dependencia tecnológica, impacto laboral y consumo energético | Evaluación de impacto, gobernanza, formación |
+
+- Directrices de la Comisión Europea para una IA fiable (2019): debe ser lícita, ética y robusta, con siete requisitos: acción y supervisión humanas; solidez técnica y seguridad; gestión de la privacidad y de los datos; transparencia; diversidad, no discriminación y equidad; bienestar social y ambiental; y rendición de cuentas.
+- RGPD, artículo 22: derecho a no ser objeto de una decisión basada únicamente en un tratamiento automatizado que produzca efectos jurídicos o afecte significativamente a la persona, salvo excepciones y con garantías (intervención humana, expresar su punto de vista e impugnar la decisión).
+- Buenas prácticas en la Administración: supervisión humana de las decisiones, evaluación de impacto (también de protección de datos), registro de los sistemas usados, transparencia algorítmica, formación del personal (alfabetización en IA) y cumplimiento del ENS.
+
+### 8. Marco normativo y de gobernanza de la IA (diciembre de 2026)
+| Fecha | Hito del Reglamento de IA (UE) 2024/1689, con las modificaciones del Ómnibus |
+| --- | --- |
+| 1-8-2024 | Entrada en vigor del Reglamento de IA |
+| 2-2-2025 | Prácticas prohibidas (riesgo inaceptable) y obligación de alfabetización en IA |
+| 2-8-2025 | Obligaciones de los modelos de IA de uso general (GPAI), gobernanza y sanciones |
+| 27-7-2026 | Entrada en vigor del Reglamento (UE) 2026/1744 (Ómnibus digital sobre IA), publicado en el DOUE el 24-7-2026 |
+| 2-12-2026 | Nuevas prohibiciones añadidas por el Ómnibus (contenido sexual íntimo no consentido generado con IA y material de abuso sexual de menores) y plazo para que los sistemas generativos ya comercializados marquen su contenido |
+| 2-12-2027 | Obligaciones de los sistemas de alto riesgo del anexo III (empleo, educación, biometría, servicios esenciales, migración, justicia…) |
+| 2-8-2028 | Obligaciones de los sistemas de alto riesgo integrados en productos regulados (anexo I) |
+
+- Enfoque basado en el riesgo: riesgo inaceptable (prácticas prohibidas, como la puntuación social, la manipulación subliminal o la explotación de vulnerabilidades), alto riesgo (gestión de riesgos, calidad de los datos, documentación técnica, registro de actividad, transparencia, supervisión humana, precisión y ciberseguridad, evaluación de la conformidad y, para ciertos responsables del despliegue, evaluación de impacto en los derechos fundamentales), riesgo limitado (transparencia: informar de que se interactúa con una IA y marcar el contenido sintético) y riesgo mínimo (sin obligaciones específicas).
+- Sanciones máximas: hasta 35 millones de euros o el 7 % del volumen de negocios mundial por prácticas prohibidas; hasta 15 millones o el 3 % por otros incumplimientos; hasta 7,5 millones o el 1 % por facilitar información incorrecta.
+- Agentes: proveedor (desarrolla el sistema y lo comercializa) y responsable del despliegue (lo usa bajo su autoridad, por ejemplo una Administración pública).
+- España: AESIA (Agencia Española de Supervisión de la Inteligencia Artificial, con sede en A Coruña; Estatuto aprobado por el RD 729/2023) es la autoridad de vigilancia del mercado; la Estrategia de Inteligencia Artificial 2024 orienta las políticas públicas. El proyecto de ley española de IA decayó con la disolución de las Cortes en 2026.
+- Normas y marcos: ISO/IEC 42001:2023 (sistema de gestión de la IA, certificable), ISO/IEC 23894 (gestión del riesgo de la IA) y NIST AI RMF 1.0 (2023: funciones gobernar, mapear, medir y gestionar).
+- El detalle jurídico de protección de datos se estudia en el tema I.7; comprueba siempre el calendario en el texto consolidado del Reglamento.
+
+### 9. Inteligencia de negocio y almacén de datos (data warehouse)
+La inteligencia de negocio (Business Intelligence, BI) es el conjunto de procesos, arquitecturas y herramientas que transforman los datos de la organización en información útil para tomar decisiones. Arquitectura típica: fuentes operacionales → proceso ETL o ELT → almacén de datos (data warehouse) y data marts → servidor OLAP → informes, cuadros de mando y análisis.
+
+Bill Inmon define el data warehouse como una colección de datos orientada a temas, integrada, no volátil y variante en el tiempo, que sirve de apoyo a la toma de decisiones.
 
 | Enfoque | Bill Inmon | Ralph Kimball |
 | --- | --- | --- |
@@ -994,13 +1079,38 @@ La inteligencia de negocio (BI) es el conjunto de procesos y herramientas que tr
 | Modelo del DW | Normalizado (3FN), CIF (Corporate Information Factory) | Modelado dimensional (esquemas en estrella) |
 | Definición de DW | Colección de datos orientada a temas, integrada, no volátil y variante en el tiempo | Copia de los datos transaccionales estructurada para consulta y análisis |
 
-- Tabla de hechos: medidas numéricas del proceso (importe, unidades) y claves ajenas a las dimensiones. Medidas aditivas, semiaditivas (saldos: no se suman en el tiempo) y no aditivas (porcentajes).
-- Tablas de dimensiones: contexto descriptivo (tiempo, producto, territorio, cliente). Esquema en estrella: dimensiones desnormalizadas alrededor de la tabla de hechos. Copo de nieve: dimensiones normalizadas en varias tablas. Constelación o galaxia: varias tablas de hechos que comparten dimensiones.
-- Dimensiones especiales de Kimball: conformadas (compartidas por varios data marts), degeneradas (atributo sin tabla propia, como el número de factura), basura o junk (agrupa indicadores sueltos), de rol (role-playing: una misma dimensión fecha como fecha de pedido y de envío) y outrigger (dimensión secundaria a la que hace referencia otra dimensión).
-- Dimensiones lentamente cambiantes (SCD): tipo 1 (se sobrescribe el valor), tipo 2 (nueva fila con vigencia: conserva el histórico) y tipo 3 (columna con el valor anterior).
-- Data mart: subconjunto departamental del DW. Data lake: almacena datos brutos de cualquier formato (esquema en lectura). Lakehouse: combina data lake y DW.
+- Orientado a temas: se organiza por áreas de negocio (ciudadanos, expedientes), no por aplicaciones. Integrado: unifica formatos y códigos de varias fuentes. No volátil: los datos se cargan y consultan, no se modifican. Variante en el tiempo: guarda el histórico.
+- Data mart: subconjunto del DW para un departamento o proceso. Dependiente (se alimenta del DW, enfoque Inmon) o independiente.
+- ODS (Operational Data Store): almacén intermedio con datos operativos integrados y casi en tiempo real.
+- Metadatos: describen el origen, la transformación y el significado de cada dato (linaje).
 
-### 5. OLTP, OLAP y cuadros de mando
+### 10. Modelado dimensional (Kimball)
+| Elemento | Qué es | Ejemplo |
+| --- | --- | --- |
+| Tabla de hechos | Centro del esquema: medidas numéricas de un proceso y claves ajenas a las dimensiones; define un grano (nivel de detalle) | Ventas: importe, unidades |
+| Dimensión | Contexto descriptivo para filtrar y agrupar | Tiempo, producto, territorio, cliente |
+| Esquema en estrella | Dimensiones desnormalizadas unidas directamente a los hechos | Consulta sencilla y rápida |
+| Copo de nieve | Dimensiones normalizadas en varias tablas | Menos redundancia, más JOIN |
+| Constelación o galaxia | Varias tablas de hechos que comparten dimensiones | Ventas y devoluciones con fecha y producto comunes |
+| Dimensión conformada | Compartida con el mismo significado por varios data marts (bus de Kimball) | Fecha, cliente |
+| Dimensión degenerada | Atributo de dimensión sin tabla propia, guardado en los hechos | Número de factura |
+| Dimensión basura (junk) | Agrupa indicadores y banderas sueltas de baja cardinalidad | Tipo de pago, urgente sí/no |
+| Dimensión de rol (role-playing) | Una misma dimensión usada con papeles distintos | Fecha de pedido y fecha de envío |
+| Dimensión outrigger | Dimensión secundaria referenciada desde OTRA dimensión, no desde la tabla de hechos (preguntado en 2025) | Cliente → fecha de alta del cliente |
+
+- Tipos de medidas: aditivas (se suman por todas las dimensiones: importe), semiaditivas (no se suman en el tiempo: saldos, existencias) y no aditivas (porcentajes, ratios).
+- Tipos de tablas de hechos: transaccionales (un evento por fila), de instantánea periódica (situación al cierre de cada periodo) e instantánea acumulativa (seguimiento de un proceso con varias fechas, como un expediente) y sin hechos (factless: registra que algo ocurrió, como una asistencia).
+- Dimensiones lentamente cambiantes (SCD): tipo 0 (no cambia), tipo 1 (sobrescribe: pierde el histórico), tipo 2 (añade una fila nueva con fechas de vigencia y clave subrogada: conserva el histórico), tipo 3 (añade una columna con el valor anterior). Las claves subrogadas son identificadores propios del DW, independientes de las claves de origen.
+
+### 11. ETL, big data y nuevas arquitecturas de datos
+- ETL: extracción de las fuentes, transformación (limpieza, homogeneización, cálculo, deduplicación) en un área intermedia (staging) y carga en el DW. ELT: se carga primero en bruto y se transforma dentro del destino (habitual en la nube). Carga completa frente a incremental; captura de cambios (CDC).
+- Calidad de datos: exactitud, completitud, coherencia, actualidad y unicidad. Gobierno del dato: responsables, catálogo, linaje y políticas.
+- Big data, las «V»: volumen, velocidad, variedad (las tres originales), veracidad y valor. Procesamiento por lotes (batch) frente a flujo en tiempo real (streaming).
+- Ecosistema: Hadoop (HDFS como sistema de ficheros distribuido y MapReduce como modelo de procesamiento; YARN gestiona los recursos), Apache Spark (procesamiento en memoria, más rápido que MapReduce), Kafka (flujos de eventos), Hive (SQL sobre Hadoop) y bases NoSQL (tema II.5).
+- Data lake: almacena datos en bruto de cualquier formato con esquema en lectura (schema-on-read), frente al esquema en escritura (schema-on-write) del DW. Lakehouse: combina el data lake con las capacidades transaccionales y de rendimiento del DW. Data mesh: enfoque organizativo que reparte la propiedad de los datos por dominios.
+- Minería de datos: descubrir patrones en grandes volúmenes (clasificación, agrupamiento, asociación, detección de anomalías). Metodología CRISP-DM, seis fases: comprensión del negocio, comprensión de los datos, preparación de los datos, modelado, evaluación y despliegue.
+
+### 12. OLTP, OLAP y operaciones sobre cubos
 | Característica | OLTP (transaccional) | OLAP (analítico) |
 | --- | --- | --- |
 | Finalidad | Operativa diaria (altas, pagos, registros) | Análisis histórico y toma de decisiones |
@@ -1009,12 +1119,21 @@ La inteligencia de negocio (BI) es el conjunto de procesos y herramientas que tr
 | Modelo | Relacional normalizado (3FN), ACID | Multidimensional desnormalizado (cubos, estrella) |
 | Usuarios | Muchos usuarios operativos | Analistas y directivos |
 
-- Implementaciones OLAP: MOLAP (cubos multidimensionales precalculados: muy rápido), ROLAP (sobre tablas relacionales: más escalable) y HOLAP (híbrido).
-- Operaciones sobre el cubo: drill-down (bajar al detalle), roll-up (agregar, subir de nivel), slice (fijar una dimensión: corte), dice (seleccionar un subcubo con varias dimensiones), pivot (rotar ejes), drill-across (entre cubos) y drill-through (hasta los datos de origen).
-- Cuadro de mando (dashboard): presenta visualmente los indicadores clave (KPI) para el seguimiento. Tipos: operativo, táctico y estratégico. Los KPI deben ser SMART (específicos, medibles, alcanzables, relevantes y acotados en el tiempo).
-- Cuadro de Mando Integral (Balanced Scorecard, Kaplan y Norton): cuatro perspectivas: financiera, de clientes, de procesos internos y de aprendizaje y crecimiento, enlazadas en un mapa estratégico.
-- Minería de datos: descubrimiento de patrones (proceso KDD; metodología CRISP-DM: comprensión del negocio, comprensión de los datos, preparación, modelado, evaluación y despliegue).
-- Big data (las «V»: volumen, velocidad, variedad, veracidad y valor): Hadoop (HDFS y MapReduce), Apache Spark (en memoria), Kafka (flujos de eventos). Herramientas de BI: Power BI, Tableau, Qlik, Looker, Pentaho, Apache Superset.
+- Cubo OLAP: estructura multidimensional con medidas en las celdas y dimensiones como ejes, organizadas en jerarquías (año → trimestre → mes → día).
+- Operaciones: drill-down (bajar de nivel de detalle, de año a mes), roll-up o drill-up (subir agregando), slice (fijar UN valor de una dimensión: corte), dice (seleccionar un subcubo con condiciones sobre VARIAS dimensiones), pivot (rotar ejes) y drill-across (combinar hechos de varios cubos con dimensiones conformadas).
+- Implementaciones: MOLAP (cubo multidimensional precalculado: consultas muy rápidas, más almacenamiento), ROLAP (sobre tablas relacionales con SQL: escala mejor, más lento) y HOLAP (híbrido: agregados en MOLAP y detalle en ROLAP). DOLAP: OLAP de escritorio.
+
+### 13. Cuadros de mando, indicadores y herramientas
+- Cuadro de mando (dashboard): presentación visual y resumida de los indicadores clave para seguir el cumplimiento de objetivos. Operativo (día a día), táctico (departamental) o estratégico (dirección).
+- Cuadro de mando integral (Balanced Scorecard, Kaplan y Norton, 1992): traduce la estrategia en objetivos e indicadores desde cuatro perspectivas: financiera, clientes, procesos internos, y aprendizaje y crecimiento. En el sector público la perspectiva de clientes suele ser la de la ciudadanía.
+- KPI (indicador clave de rendimiento): debe ser específico, medible, alcanzable, relevante y acotado en el tiempo (SMART), con valor objetivo, umbrales (semáforo) y responsable. Indicadores de resultado (lagging) frente a indicadores de impulso o tendencia (leading).
+- Herramientas de BI: Microsoft Power BI, Tableau, Qlik, Looker Studio, Oracle Analytics, SAP BusinessObjects; y de código abierto, Apache Superset y Metabase. Informes estáticos, análisis ad hoc y autoservicio (self-service BI).
+- Visualización: elegir el gráfico según el mensaje (barras para comparar, líneas para tendencias, mapas para territorio), evitar adornos que distorsionen y garantizar la accesibilidad de los informes.
+
+### 14. Cómo lo pregunta el tribunal
+- Primera parte: preguntas cortas de definición: tipos de aprendizaje, métricas (precisión frente a recall), qué es RAG o un LLM, niveles de riesgo y fechas del Reglamento de IA, Kimball frente a Inmon, tipos de dimensiones (outrigger, conformada, degenerada), OLTP frente a OLAP y operaciones OLAP. Ya han caído la dimensión outrigger (2025) y Machine Learning Services de SQL Server (2023).
+- Supuestos: en los de 2025 aparece la IA aplicada a un sistema de la Administración (uso de modelos, protección de datos y supervisión humana). Razona siempre con el Reglamento de IA y el RGPD y desconfía de las opciones que permitan decisiones totalmente automatizadas sin garantías.
+- Trampas típicas: confundir clasificación y regresión, precisión y exactitud, slice y dice, estrella y copo de nieve, o pensar que RAG reentrena el modelo. En las fechas del RIA, recuerda que el Ómnibus de 2026 aplazó el alto riesgo.
 
 ### Trampas típicas del tribunal INAP
 - Supervisado = datos ETIQUETADOS (clasificación y regresión); no supervisado = sin etiquetas (clustering).
@@ -1026,21 +1145,33 @@ La inteligencia de negocio (BI) es el conjunto de procesos y herramientas que tr
 - OLTP está normalizado y orientado a transacciones; OLAP está desnormalizado y orientado al análisis.
 - Slice fija UNA dimensión; dice selecciona un subcubo sobre varias.
 - Las prácticas prohibidas del Reglamento de IA se aplican desde el 2-2-2025.
+- La regresión LOGÍSTICA es un algoritmo de CLASIFICACIÓN, no de regresión.
+- El perceptrón simple no puede resolver XOR porque no es linealmente separable.
+- El ajuste fino (fine-tuning) modifica los pesos del modelo; RAG y la ingeniería de prompts no.
+- Sobreajuste = error bajo en entrenamiento y alto en prueba; se combate con más datos, regularización o simplificando el modelo, no añadiendo complejidad.
+- El alto riesgo del anexo III del Reglamento de IA se aplica desde el 2-12-2027 (no el 2-8-2026 del texto original): lo aplazó el Ómnibus (Reglamento (UE) 2026/1744).
+- AESIA tiene su sede en A Coruña; su Estatuto es el RD 729/2023.
+- El DW de Inmon es no volátil: los datos no se modifican, se añaden.
+- SCD tipo 2 conserva el histórico añadiendo filas; el tipo 1 lo pierde al sobrescribir.
+- Los saldos y las existencias son medidas SEMIADITIVAS: no se suman a lo largo del tiempo.
+- Las 3 V originales del big data son volumen, velocidad y variedad; veracidad y valor se añadieron después.
+- Las cuatro perspectivas del Balanced Scorecard son financiera, clientes, procesos internos y aprendizaje y crecimiento.
 
 ### Flashcards de memorización rápida
-- **P:** Diferencia entre clasificación y regresión **R:** Ambas son aprendizaje supervisado: la clasificación predice una categoría y la regresión un valor numérico.
-- **P:** ¿Qué es RAG? **R:** Retrieval-Augmented Generation: el LLM recupera documentos propios relevantes y genera la respuesta apoyándose en ellos.
-- **P:** Arquitectura en que se basan los LLM **R:** Transformer (mecanismo de atención, 2017).
-- **P:** Fórmula del recall (sensibilidad) **R:** VP / (VP + FN).
-- **P:** Sobreajuste (overfitting) **R:** El modelo memoriza los datos de entrenamiento y generaliza mal con datos nuevos.
-- **P:** Cuatro niveles de riesgo del Reglamento de IA **R:** Inaceptable (prohibido), alto, limitado (transparencia) y mínimo.
-- **P:** Autoridad española de supervisión de la IA **R:** AESIA (Agencia Española de Supervisión de la Inteligencia Artificial), con sede en A Coruña.
-- **P:** Definición de data warehouse según Inmon **R:** Colección de datos orientada a temas, integrada, no volátil y variante en el tiempo, para apoyar decisiones.
-- **P:** Dimensión outrigger (Kimball) **R:** Dimensión secundaria a la que hace referencia otra dimensión, no la tabla de hechos.
-- **P:** SCD tipo 2 **R:** Inserta una nueva fila con fechas de vigencia y conserva el histórico.
-- **P:** MOLAP, ROLAP y HOLAP **R:** MOLAP: cubos multidimensionales. ROLAP: sobre tablas relacionales. HOLAP: híbrido.
-- **P:** Perspectivas del Cuadro de Mando Integral **R:** Financiera, clientes, procesos internos y aprendizaje y crecimiento (Kaplan y Norton).
-- **P:** Operación OLAP que desciende al detalle **R:** Drill-down (la inversa es roll-up).
+- **P:** Tipos de aprendizaje automático **R:** Supervisado (datos etiquetados: clasificación y regresión), no supervisado (sin etiquetas: clustering), por refuerzo (recompensas) y semi/autosupervisado.
+- **P:** Precisión frente a exhaustividad (recall) **R:** Precisión = VP/(VP+FP); recall = VP/(VP+FN).
+- **P:** F1 **R:** Media armónica de precisión y recall: 2·P·R/(P+R).
+- **P:** Qué es RAG **R:** Generación aumentada por recuperación: busca documentos propios y los incluye en el prompt; no reentrena el modelo.
+- **P:** Arquitectura de los LLM **R:** Transformer (2017), basada en el mecanismo de atención; predicen el siguiente token.
+- **P:** Sobreajuste **R:** El modelo memoriza el entrenamiento y generaliza mal: error bajo en entrenamiento y alto en prueba.
+- **P:** Niveles de riesgo del Reglamento de IA **R:** Inaceptable (prohibido), alto, limitado (transparencia) y mínimo.
+- **P:** Calendario del alto riesgo tras el Ómnibus **R:** Anexo III: 2-12-2027. Anexo I (productos regulados): 2-8-2028.
+- **P:** Autoridad española de supervisión de la IA **R:** AESIA, con sede en A Coruña (Estatuto: RD 729/2023).
+- **P:** Definición de DW según Inmon **R:** Orientado a temas, integrado, no volátil y variante en el tiempo.
+- **P:** Dimensión outrigger **R:** Dimensión secundaria referenciada desde otra dimensión, no desde la tabla de hechos.
+- **P:** SCD tipos 1, 2 y 3 **R:** 1 sobrescribe; 2 añade fila con vigencia (histórico); 3 añade columna con el valor anterior.
+- **P:** MOLAP, ROLAP y HOLAP **R:** Cubo multidimensional; sobre relacional; híbrido.
+- **P:** Slice frente a dice **R:** Slice fija un valor de una dimensión; dice selecciona un subcubo con condiciones en varias dimensiones.
 - **P:** Fases de CRISP-DM **R:** Comprensión del negocio, comprensión de los datos, preparación, modelado, evaluación y despliegue.
 
 ### Preguntas oficiales reales INAP 2019-2025 (2 preguntas)

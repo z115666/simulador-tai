@@ -240,21 +240,21 @@ Este tema es fijo en la 1.ª parte y abre casi todos los supuestos del Bloque II
 23. **[2024]** De acuerdo con Métrica v3, en el Modelo Entidad/Relación Extendido, ¿cuál es el término que representa la participación en la relación de cada una de las entidades afectadas?
    - **Respuesta correcta:** Cardinalidad.
    - **Clave:** En Métrica v3, la cardinalidad de una entidad en una relación indica su participación (mínima y máxima). El tipo de correspondencia es el número máximo de ocurrencias relacionadas (1:1, 1:N o N:M).
-24. **[2024]** En CSS3, ¿cuál de las siguientes unidades de medida NO es relativa?
-   - **Respuesta correcta:** Q
-   - **Clave:** Q (cuartos de milímetro) es una unidad absoluta de CSS, como cm, mm, in, pt, pc y px. vw, ex y ch son relativas.
-25. **[2024]** Señale la respuesta correcta sobre la normalización de bases de datos en Métrica v3:
+24. **[2024]** Señale la respuesta correcta sobre la normalización de bases de datos en Métrica v3:
    - **Respuesta correcta:** Una entidad está en 2FN si está en 1FN y todos los atributos que no forman parte de las claves candidatas tienen dependencia funcional completa respecto de éstas.
    - **Clave:** 2FN: estar en 1FN y que los atributos no clave tengan dependencia funcional completa de las claves candidatas. Depender «a través de otro atributo» es una dependencia transitiva, la 1FN prohíbe los grupos repetitivos y toda relación en 3FN está también en 2FN y 1FN.
-26. **[2022]** Según describe METRICA v3 referente al Modelo Entidad/Relación Extendido, el número máximo de ocurrencias de cada tipo de entidad que pueden intervenir en una ocurrencia de la relación que se está tratando se llama:
+25. **[2022]** Según describe METRICA v3 referente al Modelo Entidad/Relación Extendido, el número máximo de ocurrencias de cada tipo de entidad que pueden intervenir en una ocurrencia de la relación que se está tratando se llama:
    - **Respuesta correcta:** Tipo de correspondencia.
    - **Clave:** En el modelo E/R de Métrica v3, el tipo de correspondencia es el número máximo de ocurrencias de cada entidad que pueden intervenir en una ocurrencia de la relación (1:1, 1:N, N:M). La cardinalidad indica el mínimo y el máximo de una entidad respecto a la otra.
-27. **[2022]** Señale la respuesta correcta relativa al Modelo Entidad/Relación Extendido según establece METRICA v3:
+26. **[2022]** Señale la respuesta correcta relativa al Modelo Entidad/Relación Extendido según establece METRICA v3:
    - **Respuesta correcta:** La entidad es aquel objeto, real o abstracto, acerca del cual se desea almacenar información en la base de datos.
    - **Clave:** En el modelo E/R extendido de Métrica v3, una entidad es un objeto, real o abstracto, sobre el que se quiere almacenar información. Cada atributo se define sobre un único dominio y el dominio tiene existencia propia.
-28. **[2022]** Relacionado con las bases de datos, cuál es el significado del término CRUD:
+27. **[2022]** Relacionado con las bases de datos, cuál es el significado del término CRUD:
    - **Respuesta correcta:** Create, Read, Update and Delete.
    - **Clave:** CRUD son las cuatro operaciones básicas sobre datos: Create, Read, Update y Delete. En SQL corresponden a INSERT, SELECT, UPDATE y DELETE.
+28. **[2022]** Señale la respuesta INCORRECTA. Los tipos más corrientes de anomalías de base de datos son:
+   - **Respuesta correcta:** Lecturas hundidas.
+   - **Clave:** Las anomalías de concurrencia son las lecturas sucias, las lecturas no repetibles y las lecturas fantasma. Las «lecturas hundidas» no existen.
 29. **[2019]** Entre las restricciones aplicables al modelo relacional de datos, "la integridad de la entidad" hace referencia a que:
    - **Respuesta correcta:** Una clave primaria no puede ser nula, ni ninguno de los atributos que la componen.
    - **Clave:** La integridad de entidad exige que ningún atributo de la clave primaria sea nulo. La regla de integridad referencial es la que se refiere a las claves ajenas.
@@ -452,19 +452,19 @@ integer x=0; while x<100 do (x=x+1; print x; x=x-1;)
 18. **[2025]** El slice de un array es:
    - **Respuesta correcta:** Una subestructura del array.
    - **Clave:** Un slice es una porción o subestructura de un array, delimitada por un índice de inicio y otro de fin; por ejemplo, lista[1:3] en Python o arr.slice(1, 3) en JavaScript.
-19. **[2024]** Suponga el siguiente programa escrito en un lenguaje de programación estándar:
+19. **[2024]** Señale la respuesta INCORRECTA sobre el lenguaje Swift:
+   - **Respuesta correcta:** Se utiliza exclusivamente para la construcción de aplicaciones para iOS.
+   - **Clave:** La afirmación incorrecta es la c): Swift sirve para iOS, pero también para macOS, watchOS, tvOS, visionOS, Linux y servidor. Es de Apple y tiene licencia Apache 2.0.
+20. **[2024]** Suponga el siguiente programa escrito en un lenguaje de programación estándar:
 integer x=0; while x<100 do (x=x+1; print x; x=x-1;)
    - **Respuesta correcta:** Este programa es un bucle infinito.
    - **Clave:** En cada vuelta x pasa a 1, se imprime 1 y vuelve a 0, así que la condición x<100 siempre se cumple: bucle infinito que imprime 1.
-20. **[2024]** Indique la respuesta correcta respecto al lenguaje de programación F#:
+21. **[2024]** Indique la respuesta correcta respecto al lenguaje de programación F#:
    - **Respuesta correcta:** La palabra clave let enlaza un nombre a un valor o función.
    - **Clave:** En F#, let enlaza un nombre a un valor o a una función, que son inmutables por defecto; para hacerlos mutables se usa let mutable. sbyte es un entero de 8 bits con signo y los comentarios multilínea van entre (* y *).
-21. **[2022]** Indique, de las siguientes afirmaciones, cuál es verdadera:
+22. **[2022]** Indique, de las siguientes afirmaciones, cuál es verdadera:
    - **Respuesta correcta:** Un array o vector es un tipo de dato estructurado que permite almacenar un conjunto de datos homogéneo donde cada elemento se almacena de forma consecutiva en memoria.
    - **Clave:** Un array guarda elementos del mismo tipo en posiciones de memoria consecutivas. El bytecode de Java es un código intermedio para la JVM, no código máquina, C++ es un lenguaje de tercera generación y esa declaración del array es válida.
-22. **[2022]** Señale la respuesta INCORRECTA. Los tipos más corrientes de anomalías de base de datos son:
-   - **Respuesta correcta:** Lecturas hundidas.
-   - **Clave:** Las anomalías de concurrencia son las lecturas sucias, las lecturas no repetibles y las lecturas fantasma. Las «lecturas hundidas» no existen.
 23. **[2019]** En el lenguaje C++, si hablamos de un bucle con estructura do…while:
    - **Respuesta correcta:** Se ejecuta una vez antes de evaluar la condición del bucle.
    - **Clave:** do…while ejecuta el cuerpo una vez y después evalúa la condición, así que se ejecuta como mínimo una vez. while evalúa la condición antes de ejecutar.
@@ -681,7 +681,7 @@ Con 64 preguntas oficiales (2018–2025), el tema III.3 es el rey práctico del 
 - **P:** ¿Qué comando de SQL Server revisa o reajusta el contador IDENTITY de una tabla? **R:** DBCC CHECKIDENT('NombreTabla' [, RESEED, nuevo_valor]);
 - **P:** ¿Cuál es la edición vigente del estándar internacional SQL (ISO/IEC 9075) y su gran novedad? **R:** SQL:2023 (ISO/IEC 9075:2023, junio 2023): añade SQL/PGQ (consultas sobre grafos de propiedades) y mejoras nativas de JSON.
 
-### Preguntas oficiales reales INAP 2019-2025 (30 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (28 preguntas)
 1. **[2025]** ¿A qué tipo de comandos SQL pertenece la instrucción DENY en Transact-SQL?
    - **Respuesta correcta:** DCL.
    - **Clave:** En Transact-SQL, DENY pertenece al DCL junto con GRANT y REVOKE: niega explícitamente un permiso.
@@ -728,51 +728,45 @@ SELECT INSTR('Corporate Floor','or', 3, 2) "Prueba" FROM DUAL;
 15. **[2019]** Si utilizamos el gestor de base de datos Oracle (v.10g), ¿qué podríamos hacer si dentro de una transacción de la base de datos se quiere establecer un punto de recuperación?
    - **Respuesta correcta:** Utilizar la sentencia SAVEPOINT y así definir un punto de salvaguarda dentro de una transacción.
    - **Clave:** SAVEPOINT nombre define un punto intermedio dentro de una transacción, y ROLLBACK TO SAVEPOINT nombre deshace los cambios hasta ese punto.
-16. **[2019]** En JAVA podemos utilizar el interface PreparedStatement para:
-   - **Respuesta correcta:** Permitir ejecutar muchas veces una sentencia SQL.
-   - **Clave:** PreparedStatement precompila una sentencia SQL con parámetros (?) para ejecutarla muchas veces con valores distintos, y además protege frente a la inyección SQL.
-17. **[2018]** Dada una tabla 'Personal' con una columna 'lugar', se quiere obtener el número de personas en cada lugar, cuando haya más de 10 personas en el mismo. Señale la sentencia SQL correcta:
+16. **[2018]** Dada una tabla 'Personal' con una columna 'lugar', se quiere obtener el número de personas en cada lugar, cuando haya más de 10 personas en el mismo. Señale la sentencia SQL correcta:
    - **Respuesta correcta:** SELECT lugar, Count(*) AS numPersonas FROM Personal GROUP BY lugar HAVING Count(*)>10
    - **Clave:** El filtro sobre un agregado se hace con HAVING tras GROUP BY; WHERE no admite funciones de agregado.
-18. **[2018]** En relación a las sentencias utilizadas en SQL y su tipología, indique la afirmación INCORRECTA:
+17. **[2018]** En relación a las sentencias utilizadas en SQL y su tipología, indique la afirmación INCORRECTA:
    - **Respuesta correcta:** Las sentencias de tipo DCL permiten la definición de estructuras de datos mediante CREATE TABLE o DROP TABLE.
    - **Clave:** CREATE y DROP son DDL (definición de datos); DCL son GRANT y REVOKE.
-19. **[2018]** Dado un procedimiento almacenado en SQL Server con la cabecera
+18. **[2018]** Dado un procedimiento almacenado en SQL Server con la cabecera
 CREATE PROCEDURE getEmployees @LastName varchar(50), @FirstName nvarchar(50)
 ¿Cuál NO sería una instrucción válida para ejecutar dicho procedimiento?
    - **Respuesta correcta:** EXEC getEmployees @LastName = N'Rojas', N'Pilar';
    - **Clave:** En T-SQL, si un parámetro se pasa por nombre (@param = valor), los siguientes también deben pasarse por nombre. Mezclarlos como en d) no es válido.
-20. **[2025]** Una cola se caracteriza por:
-   - **Respuesta correcta:** Tener cabecera y cola.
-   - **Clave:** Una cola tiene una cabecera, por donde salen los elementos, y un final, por donde entran, y sigue la política FIFO. LIFO es la pila.
-21. **[2025]** En relación a SQL, indique cuál de los siguientes comandos permite asignar permisos a las tablas:
+19. **[2025]** En relación a SQL, indique cuál de los siguientes comandos permite asignar permisos a las tablas:
    - **Respuesta correcta:** GRANT
    - **Clave:** GRANT concede permisos (SELECT, INSERT, UPDATE…) sobre tablas y otros objetos y REVOKE los retira. Ambos pertenecen al DCL.
-22. **[2025]** En SQL, si se quiere restituir todas las modificaciones de datos realizadas desde el inicio de una transacción, o desde un punto de retorno, se debe usar la sentencia:
+20. **[2025]** En SQL, si se quiere restituir todas las modificaciones de datos realizadas desde el inicio de una transacción, o desde un punto de retorno, se debe usar la sentencia:
    - **Respuesta correcta:** ROLLBACK
    - **Clave:** ROLLBACK deshace los cambios de la transacción, completa o hasta un SAVEPOINT (ROLLBACK TO SAVEPOINT). SAVEPOINT solo marca el punto.
-23. **[2025]** En una base de datos relacional existe una tabla "Departamento". Si lo que se quiere validar es un cambio antes del evento, indique cuál sería una forma válida de comenzar la creación de un Trigger en el estándar ANSI SQL:
+21. **[2025]** En una base de datos relacional existe una tabla "Departamento". Si lo que se quiere validar es un cambio antes del evento, indique cuál sería una forma válida de comenzar la creación de un Trigger en el estándar ANSI SQL:
    - **Respuesta correcta:** CREATE TRIGGER Validar_cambio BEFORE UPDATE ON Departamento
    - **Clave:** Sintaxis estándar: CREATE TRIGGER nombre {BEFORE | AFTER} {INSERT | UPDATE [OF columnas] | DELETE} ON tabla. La palabra TABLE no va antes del nombre de la tabla y «OF» se usa para listar columnas, no la tabla.
-24. **[2024]** Señale la respuesta INCORRECTA referente a los eventos en SQL:
+22. **[2024]** Referente a los comandos DML del lenguaje SQL, señale la respuesta correcta:
+   - **Respuesta correcta:** El comando SELECT es un comando DML.
+   - **Clave:** DML (Data Manipulation Language) incluye SELECT, INSERT, UPDATE y DELETE. TRUNCATE y CREATE son DDL.
+23. **[2024]** Señale la respuesta INCORRECTA referente a los eventos en SQL:
    - **Respuesta correcta:** Una vez que el evento se ha ejecutado hay que eliminarlo manualmente.
    - **Clave:** La afirmación incorrecta es la d): en MySQL, un evento puntual se elimina solo tras ejecutarse (ON COMPLETION NOT PRESERVE, la opción por defecto). Se crea con CREATE EVENT … ON SCHEDULE … DO ….
-25. **[2022]** La cláusula que se utiliza para especificar el criterio de ordenación de la respuesta a una consulta en SQL es:
+24. **[2022]** La cláusula que se utiliza para especificar el criterio de ordenación de la respuesta a una consulta en SQL es:
    - **Respuesta correcta:** ORDER BY
    - **Clave:** ORDER BY columna [ASC|DESC] ordena el resultado de una consulta y va al final de la sentencia SELECT.
-26. **[2019]** En SQL, ¿cuál es la sentencia correcta para actualizar la columna 'City' de la tabla 'Customers' con el valor 'PARIS'?
+25. **[2019]** En SQL, ¿cuál es la sentencia correcta para actualizar la columna 'City' de la tabla 'Customers' con el valor 'PARIS'?
    - **Respuesta correcta:** UPDATE Customers SET City='PARIS'
    - **Clave:** La sintaxis es UPDATE tabla SET columna = valor [WHERE condición]; sin WHERE afecta a todas las filas.
-27. **[2019]** En relación al lenguaje SQL, ¿cuál de las siguientes afirmaciones es verdadera?
+26. **[2019]** En relación al lenguaje SQL, ¿cuál de las siguientes afirmaciones es verdadera?
    - **Respuesta correcta:** GRANT es una sentencia de Lenguaje de Control de Datos (DCL).
    - **Clave:** GRANT y REVOKE son DCL. CREATE, ALTER y DROP son DDL e INSERT, UPDATE y DELETE son DML.
-28. **[2019]** Indique cuáles de las siguientes etiquetas NO fueron introducidas como novedad en HTML5.
-   - **Respuesta correcta:** <details> y <mark>
-   - **Clave:** La plantilla definitiva del INAP da la c), aunque <details> y <mark> sí son etiquetas nuevas de HTML5. Técnicamente, la única etiqueta que no es nueva es <caption> (de la opción d), que ya existía en HTML 4. <footer>, <header> y <nav> también son nuevas. Para el examen, cuenta la plantilla oficial.
-29. **[2018]** En el estándar ANSI SQL, la cláusula HAVING:
+27. **[2018]** En el estándar ANSI SQL, la cláusula HAVING:
    - **Respuesta correcta:** Permite incluir condiciones en las consultas a los grupos definidos.
    - **Clave:** HAVING filtra los grupos que forma GROUP BY y puede usar funciones de agregado. DISTINCT elimina duplicados y WHERE filtra filas antes de agrupar.
-30. **[2018]** En ANSI SQL. De entre los siguientes, ¿qué privilegio NO es posible asignar utilizando el comando GRANT?
+28. **[2018]** En ANSI SQL. De entre los siguientes, ¿qué privilegio NO es posible asignar utilizando el comando GRANT?
    - **Respuesta correcta:** RESOURCES
    - **Clave:** Con GRANT se conceden privilegios sobre objetos como SELECT, INSERT, UPDATE, DELETE, REFERENCES o EXECUTE. RESOURCE es un rol predefinido de Oracle, no un privilegio de ANSI SQL.
 
@@ -1199,7 +1193,7 @@ En las convocatorias 2018–2025 el tema III.5 ha sumado 67 preguntas oficiales 
 - **P:** Diferencia entre JAXB y StAX en Java **R:** JAXB mapea elementos XML a clases/objetos Java; StAX procesa documentos XML en flujo (streaming) tipo pull.
 - **P:** ¿Cómo se garantiza en C# que un objeto SqlConnection libere sus recursos (Dispose) automáticamente? **R:** Envolviéndolo en un bloque using (SqlConnection conn = new SqlConnection(cs)) { ... } (implementa IDisposable).
 
-### Preguntas oficiales reales INAP 2019-2025 (29 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (28 preguntas)
 1. **[2025]** ¿Cuál es el componente encargado de compilar el código intermedio a código máquina en tiempo de ejecución en la arquitectura Java EE/Jakarta EE?
    - **Respuesta correcta:** El JIT (Just-In-Time Compiler).
    - **Clave:** La JVM compila a código máquina en tiempo de ejecución el bytecode más usado mediante el compilador JIT (Just-In-Time). El recolector de basura libera memoria y el bytecode es el código intermedio.
@@ -1251,24 +1245,24 @@ En las convocatorias 2018–2025 el tema III.5 ha sumado 67 preguntas oficiales 
 17. **[2019]** Indique cuál de las siguientes opciones corresponde a una API de Java para el procesamiento de documentos en formato XML.
    - **Respuesta correcta:** StAX
    - **Clave:** StAX (Streaming API for XML, JSR-173) procesa XML en streaming mediante un modelo pull. JNA y JNI sirven para llamar a código nativo y JPaX no existe; la API de procesamiento XML es JAXP.
-18. **[2018]** En el contexto de Java EE (ahora Jakarta EE), ¿en qué paquete se encuentran las clases e interfaces de Enterprise JavaBeans?
+18. **[2019]** En JAVA podemos utilizar el interface PreparedStatement para:
+   - **Respuesta correcta:** Permitir ejecutar muchas veces una sentencia SQL.
+   - **Clave:** PreparedStatement precompila una sentencia SQL con parámetros (?) para ejecutarla muchas veces con valores distintos, y además protege frente a la inyección SQL.
+19. **[2018]** En el contexto de Java EE (ahora Jakarta EE), ¿en qué paquete se encuentran las clases e interfaces de Enterprise JavaBeans?
    - **Respuesta correcta:** javax.ejb
    - **Clave:** Las clases e interfaces EJB estaban en javax.ejb (en Jakarta EE 9 y posteriores, jakarta.ejb).
-19. **[2018]** ¿Cuál de las siguientes opciones sobre ADO.NET y los proveedores de datos del framework .NET es FALSA?
+20. **[2018]** ¿Cuál de las siguientes opciones sobre ADO.NET y los proveedores de datos del framework .NET es FALSA?
    - **Respuesta correcta:** El objeto Operation permite invocar peticiones para recuperación y/o modificación de información sobre la fuente de datos.
    - **Clave:** En ADO.NET el objeto que ejecuta peticiones contra la fuente de datos es Command; «Operation» no existe.
-20. **[2018]** Spring Boot es:
+21. **[2018]** Spring Boot es:
    - **Respuesta correcta:** Una plataforma que permite el desarrollo de aplicaciones web "autocontenidas" que llevan embebido el contenedor de servlets.
    - **Clave:** Spring Boot crea aplicaciones autocontenidas con el contenedor de servlets (Tomcat, Jetty…) embebido.
-21. **[2025]** Dentro de la plataforma .NET, ¿cómo se denomina el componente encargado de ejecutar el manejo de excepciones y la recolección de basura (Garbage Collection)?
+22. **[2025]** Dentro de la plataforma .NET, ¿cómo se denomina el componente encargado de ejecutar el manejo de excepciones y la recolección de basura (Garbage Collection)?
    - **Respuesta correcta:** CLR (Common Language Runtime).
    - **Clave:** El CLR (Common Language Runtime) es la máquina virtual de .NET: compila JIT y gestiona la memoria (recolección de basura), las excepciones y la seguridad de tipos. Kestrel es el servidor web de ASP.NET Core y MSBuild, el sistema de compilación.
-22. **[2024]** ¿Cuál es la última versión de .NET con soporte a largo plazo?
+23. **[2024]** ¿Cuál es la última versión de .NET con soporte a largo plazo?
    - **Respuesta correcta:** .NET 8.0
    - **Clave:** En la fecha del examen, la versión LTS más reciente era .NET 8 (noviembre de 2023). Las versiones LTS son las pares y tienen 3 años de soporte; después ha salido .NET 10 (noviembre de 2025), también LTS.
-23. **[2024]** ¿Qué hará el siguiente código de JavaScript console.log(10 === ‘10')?
-   - **Respuesta correcta:** Imprimirá false.
-   - **Clave:** === es la igualdad estricta: compara valor y tipo sin convertirlos. 10 es un número y '10' una cadena, así que devuelve false. Con ==, que convierte tipos, daría true.
 24. **[2024]** En el ámbito de ASP.NET Core, señale la respuesta correcta respecto a Razor:
    - **Respuesta correcta:** Razor es la sintaxis de plantillas utilizada en ASP.NET Core para crear vistas dinámicas en aplicaciones web.
    - **Clave:** Razor es la sintaxis de plantillas de ASP.NET Core que mezcla HTML y C# para generar vistas en el servidor (.cshtml). No es un lenguaje, no se ejecuta en el navegador (eso es Blazor WebAssembly) y @ sirve para pasar de HTML a C#, no al revés.
@@ -1281,10 +1275,7 @@ En las convocatorias 2018–2025 el tema III.5 ha sumado 67 preguntas oficiales 
 27. **[2019]** Indique cuál de las siguientes opciones corresponde a una API de Java para el procesamiento de documentos en formato XML.
    - **Respuesta correcta:** StAX
    - **Clave:** StAX (Streaming API for XML, JSR-173) procesa XML en streaming mediante un modelo pull. JNA y JNI sirven para llamar a código nativo y JPaX no existe; la API de procesamiento XML es JAXP.
-28. **[2019]** ¿Cuál es la funcionalidad de la herramienta "FACILITA"?
-   - **Respuesta correcta:** Una herramienta de la Agencia Española de Protección de Datos para el tratamiento de datos personales de escaso riesgo.
-   - **Clave:** FACILITA RGPD es una herramienta gratuita de la AEPD para empresas que tratan datos personales de escaso riesgo: genera la documentación básica para cumplir el RGPD.
-29. **[2018]** En la plataforma .NET, ¿cuál es la unidad mínima de ejecución en el CLR?
+28. **[2018]** En la plataforma .NET, ¿cuál es la unidad mínima de ejecución en el CLR?
    - **Respuesta correcta:** Assembly
    - **Clave:** El ensamblado (assembly, .dll o .exe) es la unidad mínima de despliegue, versionado y ejecución del CLR. Contiene el código MSIL y un manifiesto con sus metadatos.
 
@@ -1399,7 +1390,7 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 - En tres capas, la presentación no accede directamente a los datos.
 - GraphQL usa un único punto final y el cliente define los campos de la respuesta.
 
-### Preguntas oficiales reales INAP 2019-2025 (16 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (18 preguntas)
 1. **[2025]** ¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?
    - **Respuesta correcta:** Ser un lenguaje XML para describir servicios web, permitiendo describir el servicio a partir de un modelo abstracto de lo que ofrece.
    - **Clave:** WSDL 2.0 es un lenguaje XML para describir servicios web a partir de un modelo abstracto (interfaces y operaciones) y su vinculación concreta. La opción b) describe SOAP, la c) HTTP/REST y la d) WebSocket.
@@ -1436,16 +1427,22 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 12. **[2025]** En una arquitectura microservicios con Jakarta EE, ¿qué especificación se utiliza para crear servicios REST?
    - **Respuesta correcta:** Jakarta RESTful Web Services.
    - **Clave:** Jakarta RESTful Web Services (antes JAX-RS) es la especificación para crear servicios REST con anotaciones como @Path o @GET.
-13. **[2022]** En una arquitectura cliente/servidor, cuál de las siguientes afirmaciones es INCORRECTA en el ámbito de las arquitecturas multinivel:
+13. **[2025]** ¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?
+   - **Respuesta correcta:** Ser un lenguaje XML para describir servicios web, permitiendo describir el servicio a partir de un modelo abstracto de lo que ofrece.
+   - **Clave:** WSDL 2.0 es un lenguaje XML para describir servicios web a partir de un modelo abstracto (interfaces y operaciones) y su vinculación concreta. La opción b) describe SOAP, la c) HTTP/REST y la d) WebSocket.
+14. **[2024]** Señale la opción correcta sobre la arquitectura de servicios web REST:
+   - **Respuesta correcta:** En la arquitectura REST, el servicio no almacena información sobre el estado del cliente entre peticiones.
+   - **Clave:** REST es sin estado: cada petición contiene todo lo necesario y el servidor no guarda el contexto del cliente entre peticiones. Está orientada a recursos identificados por URI y usa HTTP.
+15. **[2022]** En una arquitectura cliente/servidor, cuál de las siguientes afirmaciones es INCORRECTA en el ámbito de las arquitecturas multinivel:
    - **Respuesta correcta:** Menor coste de comunicaciones ya que consumen menos ancho de banda.
    - **Clave:** La afirmación incorrecta es la d): al haber más niveles hay más comunicación entre ellos, así que el coste de comunicaciones no disminuye. Las ventajas son la flexibilidad, la escalabilidad y la extensibilidad.
-14. **[2022]** Señale la afirmación correcta con respecto a WSIL:
+16. **[2022]** Señale la afirmación correcta con respecto a WSIL:
    - **Respuesta correcta:** Es un método alternativo al descubrimiento de servicios Web.
    - **Clave:** WSIL (WS-Inspection Language) es un método alternativo a UDDI para descubrir servicios web, mediante documentos de inspección publicados en el propio sitio. La c) describe UDDI y la d), la organización WS-I.
-15. **[2018]** La API de Java para la implementación de servicios web RestFul es:
+17. **[2018]** La API de Java para la implementación de servicios web RestFul es:
    - **Respuesta correcta:** JAX-RS
    - **Clave:** JAX-RS (hoy Jakarta RESTful Web Services) es la API de Java para servicios REST. JTA es para transacciones, JPA para persistencia y JSTL, la librería de etiquetas de JSP.
-16. **[2018]** De la pila de especificaciones de los servicios web, indique cuál de los siguientes lenguajes se utiliza para la descripción de los mismos:
+18. **[2018]** De la pila de especificaciones de los servicios web, indique cuál de los siguientes lenguajes se utiliza para la descripción de los mismos:
    - **Respuesta correcta:** WSDL
    - **Clave:** WSDL describe un servicio web: sus operaciones, mensajes, tipos y puntos de acceso. SOAP es el protocolo de mensajes y UDDI, el registro de servicios.
 
@@ -1690,7 +1687,7 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 - **P:** Atributos de seguridad de las cookies **R:** Secure, HttpOnly y SameSite (Strict o Lax).
 - **P:** Sucesor de Xamarin **R:** .NET MAUI (Xamarin dejó de tener soporte en mayo de 2024).
 
-### Preguntas oficiales reales INAP 2019-2025 (25 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (29 preguntas)
 1. **[2025]** En JavaScript, siendo a = 10, b = 4 y c = 4, la expresión condicional (a + b) % 2 == 0 ? c + 4 : c - 2 da como resultado:
    - **Respuesta correcta:** 8
    - **Clave:** (10 + 4) % 2 vale 0, así que la condición es verdadera y el operador ternario devuelve c + 4 = 8.
@@ -1752,21 +1749,33 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 <a href="https://www.boe.es"><img src="foto.jpg" alt="Acceso al BOE"/></a>
    - **Respuesta correcta:** Mostraría la imagen foto.jpg siendo esta un hipervínculo a la página https://www.boe.es
    - **Clave:** Si la imagen existe se muestra y actúa como enlace; el texto alt solo aparece si la imagen no carga o para tecnologías de apoyo.
-21. **[2022]** ¿Cuál de estos elementos permiten definir la presentación y estilos de una página web?
+21. **[2025]** Según el HTML Living Standard de WHATWG, ¿en qué posición debe aparecer la declaración DOCTYPE dentro de la estructura de un documento HTML?
+   - **Respuesta correcta:** En la primera línea, antes del elemento raíz <html>.
+   - **Clave:** La declaración <!DOCTYPE html> va al principio del documento, antes del elemento raíz <html>.
+22. **[2024]** ¿Qué hará el siguiente código de JavaScript console.log(10 === ‘10')?
+   - **Respuesta correcta:** Imprimirá false.
+   - **Clave:** === es la igualdad estricta: compara valor y tipo sin convertirlos. 10 es un número y '10' una cadena, así que devuelve false. Con ==, que convierte tipos, daría true.
+23. **[2024]** En CSS3, ¿cuál de las siguientes unidades de medida NO es relativa?
+   - **Respuesta correcta:** Q
+   - **Clave:** Q (cuartos de milímetro) es una unidad absoluta de CSS, como cm, mm, in, pt, pc y px. vw, ex y ch son relativas.
+24. **[2022]** ¿Cuál de estos elementos permiten definir la presentación y estilos de una página web?
    - **Respuesta correcta:** CSS
    - **Clave:** CSS (hojas de estilo en cascada) define la presentación de las páginas web. XSS es un ataque (Cross-Site Scripting).
-22. **[2022]** Cuál es una de las restricciones básicas que introduce XHTML referente a la sintaxis de sus etiquetas:
+25. **[2022]** Cuál es una de las restricciones básicas que introduce XHTML referente a la sintaxis de sus etiquetas:
    - **Respuesta correcta:** Para elementos vacíos, se requieren etiquetas finales.
    - **Clave:** XHTML exige cerrar todos los elementos, también los vacíos (<br />). Además, las etiquetas van en minúscula, el anidamiento debe ser correcto y los atributos no se pueden minimizar.
-23. **[2019]** Señale la respuesta correcta en relación a las tecnologías y herramientas de desarrollo front-end:
+26. **[2019]** Indique cuáles de las siguientes etiquetas NO fueron introducidas como novedad en HTML5.
+   - **Respuesta correcta:** <details> y <mark>
+   - **Clave:** La plantilla definitiva del INAP da la c), aunque <details> y <mark> sí son etiquetas nuevas de HTML5. Técnicamente, la única etiqueta que no es nueva es <caption> (de la opción d), que ya existía en HTML 4. <footer>, <header> y <nav> también son nuevas. Para el examen, cuenta la plantilla oficial.
+27. **[2019]** Señale la respuesta correcta en relación a las tecnologías y herramientas de desarrollo front-end:
    - **Respuesta correcta:** Sass, Less y Stylus, son preprocesadores de CSS.
    - **Clave:** Sass, Less y Stylus son preprocesadores de CSS. Postman sirve para probar APIs REST, Node.js está construido sobre el motor V8 de Chrome y Bootstrap es un framework de interfaz.
-24. **[2019]** ¿Cuál de los siguientes registros DNS proporciona información sobre las características básicas del dominio y de la zona en la que se encuentra?
-   - **Respuesta correcta:** SOA
-   - **Clave:** El registro SOA (Start of Authority) contiene los datos básicos de la zona: servidor primario, correo del responsable, número de serie y temporizadores (refresh, retry, expire, TTL mínimo).
-25. **[2018]** Señale cuál de las siguientes es una plataforma para el desarrollo de apps multiplataforma de Microsoft:
+28. **[2018]** Señale cuál de las siguientes es una plataforma para el desarrollo de apps multiplataforma de Microsoft:
    - **Respuesta correcta:** Xamarin
    - **Clave:** Xamarin era la plataforma de Microsoft para crear apps multiplataforma en C#; su sucesora es .NET MAUI (el soporte de Xamarin terminó en mayo de 2024). PhoneGap, Titanium e Ionic no son de Microsoft.
+29. **[2018]** Señale cuál de las siguientes etiquetas ha sido eliminada en HTML5:
+   - **Respuesta correcta:** <big>
+   - **Clave:** HTML5 eliminó etiquetas de presentación como <big>, <center>, <font> y <strike>, porque el estilo se define con CSS. <article> es nueva en HTML5.
 
 ## Tema III.8: Accesibilidad, diseño universal y usabilidad; confidencialidad y disponibilidad en puestos de usuario; seguridad en el desarrollo
 
@@ -1878,7 +1887,7 @@ Las Pautas de Accesibilidad para el Contenido Web (WCAG) son la recomendación d
 - En OWASP 2021, XSS se agrupa dentro de A03 Inyección.
 - Las contraseñas se almacenan con funciones de derivación lentas y sal (bcrypt, Argon2), nunca con MD5 o SHA-1 a secas.
 
-### Preguntas oficiales reales INAP 2019-2025 (18 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (22 preguntas)
 1. **[2025]** De acuerdo con el artículo 3 del Real Decreto 1112/2018, de 7 de septiembre, sobre accesibilidad de los sitios web y aplicaciones para dispositivos móviles del sector público, indique la opción correcta acerca del contenido accesible de sitios web y apps móviles:
    - **Respuesta correcta:** Incluye la información textual y no textual, documentos y formularios descargables, contenidos multimedia pregrabados, interacción bidireccional y la cumplimentación de procesos de identificación, autenticación, firma y pago.
    - **Clave:** El RD 1112/2018 considera contenido accesible la información textual y no textual, los documentos y formularios descargables, los contenidos multimedia pregrabados, la interacción bidireccional y la cumplimentación de los procesos de identificación, autenticación, firma y pago.
@@ -1909,30 +1918,42 @@ Las Pautas de Accesibilidad para el Contenido Web (WCAG) son la recomendación d
 10. **[2019]** Según las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.1, ¿cuál es el objetivo de que un contenido sea Distinguible?
    - **Respuesta correcta:** Facilitar a los usuarios ver y oír el contenido, incluyendo la separación entre el primer plano y el fondo.
    - **Clave:** La pauta 1.4 Distinguible de WCAG 2.1 busca que el usuario pueda ver y oír el contenido, lo que incluye separar el primer plano del fondo (contraste, tamaño del texto, audio). La a) es la pauta Adaptable (1.3), la c) Alternativas textuales (1.1) y la d) Medios tempodependientes (1.2).
-11. **[2018]** Señale cuál NO es una pauta del Principio Perceptible de WCAG 2.1:
+11. **[2019]** ¿Cuál es la funcionalidad de la herramienta "FACILITA"?
+   - **Respuesta correcta:** Una herramienta de la Agencia Española de Protección de Datos para el tratamiento de datos personales de escaso riesgo.
+   - **Clave:** FACILITA RGPD es una herramienta gratuita de la AEPD para empresas que tratan datos personales de escaso riesgo: genera la documentación básica para cumplir el RGPD.
+12. **[2018]** Señale cuál NO es una pauta del Principio Perceptible de WCAG 2.1:
    - **Respuesta correcta:** Ataques epilépticos: No diseñar contenido que pueda causar ataques epilépticos.
    - **Clave:** El principio Perceptible tiene las pautas 1.1 Alternativas textuales, 1.2 Medios tempodependientes, 1.3 Adaptable y 1.4 Distinguible. «Convulsiones» (2.3) pertenece al principio Operable.
-12. **[2018]** Con respecto a SonarQube, señale la INCORRECTA:
+13. **[2018]** Con respecto a SonarQube, señale la INCORRECTA:
    - **Respuesta correcta:** Solución diseñada para realizar análisis dinámico del código fuente de manera automática.
    - **Clave:** SonarQube hace análisis estático, no dinámico, del código fuente.
-13. **[2018]** Señale cuál de las siguientes descripciones se corresponde con la amenaza denominada "Clickjacking":
+14. **[2018]** Señale cuál de las siguientes descripciones se corresponde con la amenaza denominada "Clickjacking":
    - **Respuesta correcta:** Un usuario malicioso secuestra las pulsaciones de ratón dirigidas a un sitio aparentemente inocente y las redirige a otro sitio, engañando a usuarios de Internet.
    - **Clave:** El clickjacking oculta elementos de una web bajo otra aparentemente inocente para secuestrar los clics del usuario.
-14. **[2018]** El estándar de accesibilidad para productos y servicios TIC que aplica a las Administraciones Públicas españolas es:
+15. **[2018]** El estándar de accesibilidad para productos y servicios TIC que aplica a las Administraciones Públicas españolas es:
    - **Respuesta correcta:** UNE-EN 301549:2019
    - **Clave:** La norma armonizada para la accesibilidad TIC es la UNE-EN 301 549, que recoge los requisitos de WCAG para la web.
-15. **[2024]** Uno de los expertos más reconocidos en usabilidad web, Jakob Nielsen, estableció 10 principios clave que todo diseñador web debe tener en cuenta. ¿Cuál de los siguientes NO es uno de ellos?
+16. **[2025]** De acuerdo con el artículo 3 del Real Decreto 1112/2018, de 7 de septiembre, sobre accesibilidad de los sitios web y aplicaciones para dispositivos móviles del sector público, indique la opción correcta acerca del contenido accesible de sitios web y apps móviles:
+   - **Respuesta correcta:** Incluye la información textual y no textual, documentos y formularios descargables, contenidos multimedia pregrabados, interacción bidireccional y la cumplimentación de procesos de identificación, autenticación, firma y pago.
+   - **Clave:** El RD 1112/2018 considera contenido accesible la información textual y no textual, los documentos y formularios descargables, los contenidos multimedia pregrabados, la interacción bidireccional y la cumplimentación de los procesos de identificación, autenticación, firma y pago.
+17. **[2024]** Uno de los expertos más reconocidos en usabilidad web, Jakob Nielsen, estableció 10 principios clave que todo diseñador web debe tener en cuenta. ¿Cuál de los siguientes NO es uno de ellos?
    - **Respuesta correcta:** Reconocimiento después que recuerdo.
    - **Clave:** El principio de Nielsen es «reconocimiento antes que recuerdo»: mostrar las opciones en lugar de obligar al usuario a recordarlas. La opción c) lo invierte.
-16. **[2022]** Indique cuántos son los principios generales de usabilidad Web definidos por Jakob Nielsen:
+18. **[2022]** Indique cuántos son los principios generales de usabilidad Web definidos por Jakob Nielsen:
    - **Respuesta correcta:** 10
    - **Clave:** Jakob Nielsen definió 10 heurísticas de usabilidad: visibilidad del estado del sistema, adecuación al mundo real, control y libertad, consistencia, prevención de errores, reconocimiento antes que recuerdo, flexibilidad, diseño minimalista, ayuda ante los errores y ayuda y documentación.
-17. **[2019]** Según el WCAG 2.1, ¿qué pauta de las siguientes pertenece al principio Comprensible?
+19. **[2019]** Según el WCAG 2.1, ¿qué pauta de las siguientes pertenece al principio Comprensible?
    - **Respuesta correcta:** Predecible
    - **Clave:** El principio Comprensible agrupa las pautas Legible, Predecible y Asistencia a la entrada de datos. Adaptable y Distinguible son del principio Perceptible y Navegable, del Operable.
-18. **[2019]** Las siglas UI y UX hacen referencia a:
+20. **[2019]** Las siglas UI y UX hacen referencia a:
    - **Respuesta correcta:** Interfaz de usuario (User Interface) y experiencia de usuario (User eXperience).
    - **Clave:** UI (User Interface) es la interfaz visual con la que se interactúa y UX (User Experience), la experiencia global del usuario con el producto.
+21. **[2019]** ¿Cuál es la funcionalidad de la herramienta "FACILITA"?
+   - **Respuesta correcta:** Una herramienta de la Agencia Española de Protección de Datos para el tratamiento de datos personales de escaso riesgo.
+   - **Clave:** FACILITA RGPD es una herramienta gratuita de la AEPD para empresas que tratan datos personales de escaso riesgo: genera la documentación básica para cumplir el RGPD.
+22. **[2018]** El estándar de accesibilidad para productos y servicios TIC que aplica a las Administraciones Públicas españolas es:
+   - **Respuesta correcta:** UNE-EN 301549:2019
+   - **Clave:** La norma armonizada para la accesibilidad TIC es la UNE-EN 301 549, que recoge los requisitos de WCAG para la web.
 
 ## Tema III.9: Repositorios: estructura y control de versiones. Generación de código y documentación. Metodologías de desarrollo clásicas y ágiles. Pruebas. Integración continua. Plataformas colaborativas
 
@@ -2072,7 +2093,30 @@ Para mantener software a largo plazo en equipos de la AGE se combinan estándare
 - Segregación de entornos (exigida también por el ENS): Desarrollo (DEV) → Integración / Pruebas (QA / PRE) → Producción (PRO), impidiendo que datos reales de producción se mezclen en desarrollo sin anonimizar.
 - Conventional Commits (feat:, fix:, docs:, refactor:, test:): convención que permite generar automáticamente CHANGELOGs y calcular la siguiente versión SemVer.
 
-### 10. Cómo lo pregunta el tribunal del INAP
+### 10. Técnicas de diseño de pruebas, TDD y BDD
+| Técnica | Tipo | Idea clave |
+| --- | --- | --- |
+| Partición en clases de equivalencia | Caja negra | Dividir las entradas en grupos que el sistema trata igual y probar un valor de cada clase (válidas e inválidas) |
+| Análisis de valores límite | Caja negra | Probar justo en los bordes de cada clase (mínimo, mínimo-1, máximo, máximo+1): es donde más fallos aparecen |
+| Tablas de decisión y transición de estados | Caja negra | Combinar condiciones y acciones; probar los cambios de estado permitidos y prohibidos |
+| Cobertura de sentencias, decisiones (ramas) y condiciones | Caja blanca | Medir qué parte del código ejecutan las pruebas; la cobertura de decisiones exige probar cada rama verdadera y falsa |
+| Complejidad ciclomática (McCabe) | Caja blanca | V(G) = aristas − nodos + 2 (o número de decisiones + 1): número de caminos independientes y mínimo de casos para cubrirlos |
+| Pruebas exploratorias | Basadas en la experiencia | Aprender, diseñar y ejecutar a la vez, sin guion detallado |
+
+- Caja negra: se prueba la funcionalidad sin conocer el código (a partir de requisitos). Caja blanca: se diseña a partir de la estructura interna del código. Caja gris: combinación.
+- TDD (desarrollo guiado por pruebas): ciclo rojo-verde-refactorizar: primero se escribe una prueba que falla, después el código mínimo que la supera y finalmente se mejora el diseño. BDD (guiado por comportamiento): escenarios en lenguaje natural con Gherkin (Dado-Cuando-Entonces / Given-When-Then), ejecutados con Cucumber.
+- Pirámide de pruebas (Mike Cohn): muchas pruebas unitarias en la base, menos de integración y pocas de extremo a extremo en la cima, porque estas son lentas y frágiles.
+- Verificación («¿construimos el producto correctamente?», frente a la especificación) y validación («¿construimos el producto correcto?», frente a lo que necesita el usuario).
+- Dobles de prueba: dummy, stub (respuestas preparadas), spy, mock (verifica interacciones) y fake (implementación simplificada, como una base de datos en memoria).
+
+### 11. Estimación, métricas y seguimiento de proyectos
+- Puntos de función (Albrecht, IFPUG): miden el tamaño funcional desde el punto de vista del usuario contando entradas, salidas, consultas, ficheros lógicos internos y ficheros de interfaz externos, ajustados por complejidad. Son independientes del lenguaje.
+- COCOMO (Boehm): estima el esfuerzo en función del tamaño en miles de líneas de código; COCOMO II añade modelos para las primeras fases.
+- En ágil: puntos de historia (estimación relativa, a menudo con la serie de Fibonacci y Planning Poker), velocidad (puntos completados por sprint), gráfico de trabajo pendiente (burndown) y de trabajo completado (burnup).
+- Kanban: tablero visual, límites de trabajo en curso (WIP), sistema de arrastre (pull); métricas de tiempo de entrega (lead time) y de ciclo (cycle time).
+- Gestión de proyectos clásica: diagramas de Gantt, PERT y método del camino crítico (CPM: la secuencia de tareas sin holgura que fija la duración mínima del proyecto). Métrica v3 incluye estas técnicas en la interfaz de Gestión de Proyectos.
+
+### 12. Cómo lo pregunta el tribunal del INAP
 Este tema aparece con fuerza tanto en la 1.ª parte como en los supuestos prácticos de Desarrollo (donde el equipo configura Git, pruebas unitarias y pipelines):
 
 - Git práctico: estado Staged, qué hace git commit, git clone, git fetch (descarga sin mezclar), git tag (listar etiquetas), git cherry-pick (traer un commit concreto), estructura interna (Objects, References, Index, Reflogs) y repositorio bare.
@@ -2097,6 +2141,11 @@ Este tema aparece con fuerza tanto en la 1.ª parte como en los supuestos práct
 - Prettier es un formateador de código (estilo/indentación), no un compilador ni un servidor.
 - En Angular, los ficheros de pruebas unitarias siguen la convención *.spec.ts.
 - En una matriz RACI, solo debe existir UN único Accountable (A) por tarea, aunque pueda haber varios Responsible (R).
+- En la pirámide de pruebas, las más numerosas son las UNITARIAS; las de extremo a extremo, las menos.
+- TDD empieza escribiendo la PRUEBA (que falla), no el código.
+- Complejidad ciclomática = decisiones + 1: es el número mínimo de casos para cubrir los caminos independientes.
+- Verificación compara con la especificación; validación, con las necesidades del usuario.
+- El camino crítico es el de holgura cero y determina la duración mínima del proyecto.
 
 ### Flashcards de memorización rápida
 - **P:** ¿Qué significa el estado «Staged» en Git y qué comando lo pasa al repositorio local? **R:** Staged (Index) indica que los cambios están marcados para incluirse en la próxima instantánea; git commit guarda esa instantánea en el repositorio local.
@@ -2115,7 +2164,7 @@ Este tema aparece con fuerza tanto en la 1.ª parte como en los supuestos práct
 - **P:** ¿Qué comando Git lista todas las etiquetas de un proyecto y qué es una Pull Request? **R:** git tag lista las etiquetas. Una Pull Request es una propuesta en una plataforma colaborativa para revisar y fusionar cambios de una rama en otra.
 - **P:** ¿Qué significa el principio de simplicidad del Manifiesto Ágil? **R:** «La simplicidad, o el arte de maximizar la cantidad de trabajo NO realizado, es esencial».
 
-### Preguntas oficiales reales INAP 2019-2025 (27 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (25 preguntas)
 1. **[2025]** ¿Cuál de los siguientes NO es un producto orientado a las pruebas de software?
    - **Respuesta correcta:** OneTrust.
    - **Clave:** Avocado, Cucumber y TestLink son herramientas de pruebas. OneTrust es una plataforma de gestión de la privacidad y del cumplimiento normativo.
@@ -2179,21 +2228,15 @@ Este tema aparece con fuerza tanto en la 1.ª parte como en los supuestos práct
 21. **[2025]** ¿Cuál de los siguientes NO es un producto orientado a las pruebas de software?
    - **Respuesta correcta:** OneTrust.
    - **Clave:** Avocado, Cucumber y TestLink son herramientas de pruebas. OneTrust es una plataforma de gestión de la privacidad y del cumplimiento normativo.
-22. **[2025]** ¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?
-   - **Respuesta correcta:** Ser un lenguaje XML para describir servicios web, permitiendo describir el servicio a partir de un modelo abstracto de lo que ofrece.
-   - **Clave:** WSDL 2.0 es un lenguaje XML para describir servicios web a partir de un modelo abstracto (interfaces y operaciones) y su vinculación concreta. La opción b) describe SOAP, la c) HTTP/REST y la d) WebSocket.
-23. **[2025]** En el ámbito de los sistemas de control de versiones como Git, ¿qué se entiende por un repositorio?
+22. **[2025]** En el ámbito de los sistemas de control de versiones como Git, ¿qué se entiende por un repositorio?
    - **Respuesta correcta:** Un espacio que contiene el conjunto de archivos de un proyecto y el historial completo de cambios de cada uno de ellos, permitiendo almacenar, versionar y gestionar su evolución a lo largo del tiempo.
    - **Clave:** Un repositorio contiene los ficheros del proyecto y el historial completo de sus cambios (commits, ramas y etiquetas). En Git cada clon local es un repositorio completo.
-24. **[2025]** Según el HTML Living Standard de WHATWG, ¿en qué posición debe aparecer la declaración DOCTYPE dentro de la estructura de un documento HTML?
-   - **Respuesta correcta:** En la primera línea, antes del elemento raíz <html>.
-   - **Clave:** La declaración <!DOCTYPE html> va al principio del documento, antes del elemento raíz <html>.
-25. **[2024]** En el contexto de las metodologías de desarrollo de software, ¿cuál de los siguientes es un principio del Manifiesto Ágil?
+23. **[2024]** En el contexto de las metodologías de desarrollo de software, ¿cuál de los siguientes es un principio del Manifiesto Ágil?
    - **Respuesta correcta:** Son bienvenidos los requisitos cambiantes, incluso si llegan tarde al desarrollo.
    - **Clave:** El segundo principio del Manifiesto Ágil dice que se aceptan los requisitos cambiantes, incluso en etapas tardías del desarrollo. La medida principal de progreso es el software que funciona y los mejores diseños surgen de equipos autoorganizados.
-26. **[2024]** Indique la opción correcta sobre un "repositorio bare" en el sistema de control de versiones Git:
+24. **[2024]** Indique la opción correcta sobre un "repositorio bare" en el sistema de control de versiones Git:
    - **Respuesta correcta:** Un repositorio bare se suele usar para crear un repositorio central de Git remoto.
    - **Clave:** Un repositorio bare (git init --bare) no tiene directorio de trabajo, solo el contenido de .git, y se usa como repositorio central o remoto al que se hace push. La a) describe los hooks.
-27. **[2019]** ¿Cuál de los siguientes NO es un principio del Manifiesto Ágil?
+25. **[2019]** ¿Cuál de los siguientes NO es un principio del Manifiesto Ágil?
    - **Respuesta correcta:** El arte de maximizar la cantidad de trabajo realizado es esencial.
    - **Clave:** El principio dice «la simplicidad, o el arte de maximizar la cantidad de trabajo no realizado, es esencial». La opción b) cambia «no realizado» por «realizado».

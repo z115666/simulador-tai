@@ -3681,7 +3681,66 @@ window.TAI_TEMARIO.III = [
     ]
    },
    {
-    "h": "10. Cómo lo pregunta el tribunal del INAP",
+    "h": "10. Técnicas de diseño de pruebas, TDD y BDD",
+    "tabla": {
+     "cols": [
+      "Técnica",
+      "Tipo",
+      "Idea clave"
+     ],
+     "rows": [
+      [
+       "Partición en clases de equivalencia",
+       "Caja negra",
+       "Dividir las entradas en grupos que el sistema trata igual y probar un valor de cada clase (válidas e inválidas)"
+      ],
+      [
+       "Análisis de valores límite",
+       "Caja negra",
+       "Probar justo en los bordes de cada clase (mínimo, mínimo-1, máximo, máximo+1): es donde más fallos aparecen"
+      ],
+      [
+       "Tablas de decisión y transición de estados",
+       "Caja negra",
+       "Combinar condiciones y acciones; probar los cambios de estado permitidos y prohibidos"
+      ],
+      [
+       "Cobertura de sentencias, decisiones (ramas) y condiciones",
+       "Caja blanca",
+       "Medir qué parte del código ejecutan las pruebas; la cobertura de decisiones exige probar cada rama verdadera y falsa"
+      ],
+      [
+       "Complejidad ciclomática (McCabe)",
+       "Caja blanca",
+       "V(G) = aristas − nodos + 2 (o número de decisiones + 1): número de caminos independientes y mínimo de casos para cubrirlos"
+      ],
+      [
+       "Pruebas exploratorias",
+       "Basadas en la experiencia",
+       "Aprender, diseñar y ejecutar a la vez, sin guion detallado"
+      ]
+     ]
+    },
+    "lista": [
+     "Caja negra: se prueba la funcionalidad sin conocer el código (a partir de requisitos). Caja blanca: se diseña a partir de la estructura interna del código. Caja gris: combinación.",
+     "TDD (desarrollo guiado por pruebas): ciclo rojo-verde-refactorizar: primero se escribe una prueba que falla, después el código mínimo que la supera y finalmente se mejora el diseño. BDD (guiado por comportamiento): escenarios en lenguaje natural con Gherkin (Dado-Cuando-Entonces / Given-When-Then), ejecutados con Cucumber.",
+     "Pirámide de pruebas (Mike Cohn): muchas pruebas unitarias en la base, menos de integración y pocas de extremo a extremo en la cima, porque estas son lentas y frágiles.",
+     "Verificación («¿construimos el producto correctamente?», frente a la especificación) y validación («¿construimos el producto correcto?», frente a lo que necesita el usuario).",
+     "Dobles de prueba: dummy, stub (respuestas preparadas), spy, mock (verifica interacciones) y fake (implementación simplificada, como una base de datos en memoria)."
+    ]
+   },
+   {
+    "h": "11. Estimación, métricas y seguimiento de proyectos",
+    "lista": [
+     "Puntos de función (Albrecht, IFPUG): miden el tamaño funcional desde el punto de vista del usuario contando entradas, salidas, consultas, ficheros lógicos internos y ficheros de interfaz externos, ajustados por complejidad. Son independientes del lenguaje.",
+     "COCOMO (Boehm): estima el esfuerzo en función del tamaño en miles de líneas de código; COCOMO II añade modelos para las primeras fases.",
+     "En ágil: puntos de historia (estimación relativa, a menudo con la serie de Fibonacci y Planning Poker), velocidad (puntos completados por sprint), gráfico de trabajo pendiente (burndown) y de trabajo completado (burnup).",
+     "Kanban: tablero visual, límites de trabajo en curso (WIP), sistema de arrastre (pull); métricas de tiempo de entrega (lead time) y de ciclo (cycle time).",
+     "Gestión de proyectos clásica: diagramas de Gantt, PERT y método del camino crítico (CPM: la secuencia de tareas sin holgura que fija la duración mínima del proyecto). Métrica v3 incluye estas técnicas en la interfaz de Gestión de Proyectos."
+    ]
+   },
+   {
+    "h": "12. Cómo lo pregunta el tribunal del INAP",
     "p": [
      "Este tema aparece con fuerza tanto en la 1.ª parte como en los supuestos prácticos de Desarrollo (donde el equipo configura Git, pruebas unitarias y pipelines):"
     ],
@@ -3709,7 +3768,12 @@ window.TAI_TEMARIO.III = [
    "En Métrica v3, las pruebas que verifican el ensamblado e interacción entre componentes son las pruebas de INTEGRACIÓN (no las unitarias).",
    "Prettier es un formateador de código (estilo/indentación), no un compilador ni un servidor.",
    "En Angular, los ficheros de pruebas unitarias siguen la convención *.spec.ts.",
-   "En una matriz RACI, solo debe existir UN único Accountable (A) por tarea, aunque pueda haber varios Responsible (R)."
+   "En una matriz RACI, solo debe existir UN único Accountable (A) por tarea, aunque pueda haber varios Responsible (R).",
+   "En la pirámide de pruebas, las más numerosas son las UNITARIAS; las de extremo a extremo, las menos.",
+   "TDD empieza escribiendo la PRUEBA (que falla), no el código.",
+   "Complejidad ciclomática = decisiones + 1: es el número mínimo de casos para cubrir los caminos independientes.",
+   "Verificación compara con la especificación; validación, con las necesidades del usuario.",
+   "El camino crítico es el de holgura cero y determina la duración mínima del proyecto."
   ],
   "flashcards": [
    {

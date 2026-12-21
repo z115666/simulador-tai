@@ -164,7 +164,7 @@ Funciones del administrador de sistemas y software de base; administración de L
 - **P:** Tipos de mantenimiento **R:** Correctivo, preventivo, predictivo y adaptativo/perfectivo (evolutivo).
 - **P:** Versión de la distribución y del núcleo **R:** cat /etc/os-release (o /etc/redhat-release) y uname -r.
 
-### Preguntas oficiales reales INAP 2019-2025 (18 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (21 preguntas)
 1. **[2025]** En Linux, para ver en tiempo real el contenido de un fichero de registro a medida que crece, se puede usar el comando:
    - **Respuesta correcta:** tail -f
    - **Clave:** tail -f muestra las últimas líneas del fichero y sigue mostrando lo que se añade (útil para logs). tail -n N fija el número de líneas.
@@ -204,21 +204,30 @@ Funciones del administrador de sistemas y software de base; administración de L
 13. **[2018]** Desde línea de comandos, en Windows 10, con los privilegios adecuados, ¿cómo podemos cambiar la contraseña de un usuario llamado pepe?
    - **Respuesta correcta:** net user pepe *
    - **Clave:** net user pepe * pide la nueva contraseña de forma interactiva sin mostrarla.
-14. **[2019]** En los sistemas Linux, el comando pwd permite:
+14. **[2025]** En Linux, para ver en tiempo real el contenido de un fichero de registro a medida que crece, se puede usar el comando:
+   - **Respuesta correcta:** tail -f
+   - **Clave:** tail -f muestra las últimas líneas del fichero y sigue mostrando lo que se añade (útil para logs). tail -n N fija el número de líneas.
+15. **[2019]** En los sistemas Linux, el comando pwd permite:
    - **Respuesta correcta:** Mostrar el nombre del directorio de trabajo actual.
    - **Clave:** pwd (print working directory) muestra la ruta del directorio actual. passwd cambia la contraseña, ps muestra los procesos y cd cambia de directorio.
-15. **[2018]** En el lenguaje de script Powershell, indique qué comando (cmdlet) utilizaría si quisiera crear un alias de otro cmdlet:
+16. **[2019]** En Linux, ¿cuál de las siguientes opciones utilizaría para conocer qué puertos tiene abiertos un servidor?
+   - **Respuesta correcta:** nmap
+   - **Clave:** nmap es un escáner de red que detecta los puertos abiertos y los servicios de un equipo. En local también pueden usarse ss -tuln o netstat.
+17. **[2019]** ¿Qué comando se debe ejecutar para mostrar un listado de los servicios en ejecución en un ordenador con sistema operativo Windows 10?
+   - **Respuesta correcta:** Net start
+   - **Clave:** net start, sin argumentos, lista los servicios de Windows que se están ejecutando. En PowerShell también existe Get-Service.
+18. **[2018]** En el lenguaje de script Powershell, indique qué comando (cmdlet) utilizaría si quisiera crear un alias de otro cmdlet:
    - **Respuesta correcta:** set-alias
    - **Clave:** Set-Alias crea o cambia un alias de un cmdlet; por ejemplo, Set-Alias np notepad. New-Alias también crea alias, pero falla si el alias ya existe.
-16. **[2018]** Indique cuál de las siguientes herramientas se utilizaría en caso de querer garantizar la confidencialidad de la información:
-   - **Respuesta correcta:** Cifrado.
-   - **Clave:** El cifrado garantiza la confidencialidad. La firma electrónica aporta autenticidad e integridad, el CSV permite verificar documentos y el hash, la integridad.
-17. **[2018]** En sistemas Linux, ¿qué comando muestra en pantalla por cada archivo el nombre de archivo, propietario y grupo, entre otra información?
+19. **[2018]** En sistemas Linux, ¿qué comando muestra en pantalla por cada archivo el nombre de archivo, propietario y grupo, entre otra información?
    - **Respuesta correcta:** getfacl
    - **Clave:** getfacl muestra, para cada fichero, su nombre, propietario y grupo (como comentarios) y sus listas de control de acceso (ACL). file identifica el tipo de fichero y modprobe carga módulos del kernel.
-18. **[2018]** Indique cuál de los siguientes términos se corresponde con un servicio que permite a los administradores de tecnologías de la información implementar las actualizaciones de productos de Microsoft más recientes:
+20. **[2018]** Indique cuál de los siguientes términos se corresponde con un servicio que permite a los administradores de tecnologías de la información implementar las actualizaciones de productos de Microsoft más recientes:
    - **Respuesta correcta:** WSUS
    - **Clave:** WSUS (Windows Server Update Services) permite a los administradores gestionar y distribuir las actualizaciones de Microsoft dentro de la red. apt-get y yum son gestores de paquetes de Linux.
+21. **[2018]** ¿Desde línea de comandos, en Windows 10, con los privilegios adecuados, cómo podemos cambiar la contraseña de un usuario llamado "pepe"?
+   - **Respuesta correcta:** net user pepe *
+   - **Clave:** net user pepe * pide la nueva contraseña de forma interactiva sin mostrarla.
 
 ## Tema IV.2: Administración de bases de datos. Sistemas de almacenamiento y su virtualización. Políticas de copias de seguridad y recuperación. Virtualización de sistemas y de puestos
 
@@ -392,92 +401,95 @@ Con 57 preguntas oficiales (2018–2025), el tema IV.2 es uno de los pilares fij
 - **P:** ¿Cómo se listan las bases de datos en psql (PostgreSQL) y los usuarios/hosts en MySQL? **R:** PostgreSQL: \list (o \l). MySQL: SELECT user, host FROM mysql.user;.
 - **P:** ¿Qué es una VTL (Virtual Tape Library)? **R:** Sistema de almacenamiento en disco que emula librerías y cintas magnéticas para sustituir hardware de cinta físico manteniendo el flujo de backup.
 
-### Preguntas oficiales reales INAP 2019-2025 (29 preguntas)
-1. **[2025]** En el ámbito de la virtualización de sistemas, un hipervisor de tipo 1 se caracteriza por:
+### Preguntas oficiales reales INAP 2019-2025 (30 preguntas)
+1. **[2025]** ¿Cuántos fallos de dispositivo puede tolerar un conjunto RAID 5 sin pérdida de datos?
+   - **Respuesta correcta:** Un fallo de dispositivo.
+   - **Clave:** RAID 5 distribuye la paridad entre todos los discos y tolera el fallo de uno. RAID 6, con doble paridad, tolera dos.
+2. **[2025]** En el ámbito de la virtualización de sistemas, un hipervisor de tipo 1 se caracteriza por:
    - **Respuesta correcta:** Ejecutarse directamente sobre el hardware físico sin necesidad de un sistema operativo anfitrión.
    - **Clave:** El hipervisor de tipo 1 (bare metal) se ejecuta directamente sobre el hardware (ESXi, Hyper-V, KVM). El de tipo 2 se ejecuta sobre un sistema operativo anfitrión (VirtualBox, VMware Workstation).
-2. **[2025]** En sistemas de almacenamiento virtualizado, ¿cuál de las siguientes es una diferencia entre un snapshot y una copia de seguridad?
+3. **[2025]** En sistemas de almacenamiento virtualizado, ¿cuál de las siguientes es una diferencia entre un snapshot y una copia de seguridad?
    - **Respuesta correcta:** Un snapshot es una captura del estado completo de un sistema o conjunto de datos en un momento específico, mientras que un backup consiste en crear una réplica exacta de los datos originales con el propósito de restaurarlos en caso de pérdida, daño o error.
    - **Clave:** Una instantánea captura el estado del sistema en un momento dado y depende del almacenamiento original, así que no sustituye a la copia de seguridad, que es una réplica independiente para restaurar los datos.
-3. **[2025]** En virtualización de sistemas, ¿qué caracteriza a un hipervisor de tipo 1?
+4. **[2025]** Respecto a los sistemas RAID, señale la respuesta INCORRECTA:
+   - **Respuesta correcta:** RAID 6 es una variante de RAID 5 que implementa un doble sistema de paridad distribuida, lo que le permite funcionar con un mínimo de tres discos y tolerar el fallo simultáneo de hasta un solo disco.
+   - **Clave:** La afirmación incorrecta es la de RAID 6: necesita al menos cuatro discos y, gracias a la doble paridad, tolera el fallo simultáneo de dos.
+5. **[2025]** En virtualización de sistemas, ¿qué caracteriza a un hipervisor de tipo 1?
    - **Respuesta correcta:** Se ejecuta directamente sobre el hardware físico y permite ejecutar sistemas operativos invitados.
    - **Clave:** El hipervisor de tipo 1 (bare metal) se ejecuta directamente sobre el hardware y aloja los sistemas operativos invitados.
-4. **[2025]** ¿En qué arquitectura de almacenamiento se permite que varios usuarios y dispositivos en la red de área local accedan a los datos desde un área de almacenamiento centralizada en la red?
+6. **[2025]** ¿En qué arquitectura de almacenamiento se permite que varios usuarios y dispositivos en la red de área local accedan a los datos desde un área de almacenamiento centralizada en la red?
    - **Respuesta correcta:** Arquitectura NAS.
    - **Clave:** Un NAS ofrece almacenamiento centralizado en red a nivel de fichero (NFS, SMB) para usuarios y equipos de la LAN. La SAN da acceso a nivel de bloque por una red dedicada y el DAS va conectado directamente al servidor.
-5. **[2025]** ¿Cuál de las siguientes opciones es un ejemplo de hipervisor de tipo 1?
+7. **[2025]** ¿Cuál de las siguientes opciones es un ejemplo de hipervisor de tipo 1?
    - **Respuesta correcta:** VMware ESXi.
    - **Clave:** VMware ESXi es un hipervisor de tipo 1. VirtualBox, VMware Workstation y Parallels Desktop son de tipo 2.
-6. **[2025]** Señale la respuesta correcta en el ámbito de la infraestructura de escritorio virtual (VDI):
+8. **[2025]** Señale la respuesta correcta en el ámbito de la infraestructura de escritorio virtual (VDI):
    - **Respuesta correcta:** VDI es el alojamiento de entornos de escritorio en un servidor central.
    - **Clave:** VDI aloja los escritorios de los usuarios como máquinas virtuales en servidores centrales. En VDI persistente el usuario vuelve siempre a su escritorio con sus cambios; en el no persistente recibe uno limpio en cada sesión. Además requiere conexión continua.
-7. **[2025]** En Oracle 11g, ¿cuál es el comando de RMAN para listar los scripts globales y locales disponibles para ejecutar?
+9. **[2025]** En Oracle 11g, ¿cuál es el comando de RMAN para listar los scripts globales y locales disponibles para ejecutar?
    - **Respuesta correcta:** RMAN> list script names;
    - **Clave:** En RMAN, LIST SCRIPT NAMES muestra los scripts almacenados, tanto globales como locales; LIST GLOBAL SCRIPT NAMES muestra solo los globales.
-8. **[2024]** La regla 3-2-1 de las copias de seguridad consiste en:
+10. **[2024]** La regla 3-2-1 de las copias de seguridad consiste en:
    - **Respuesta correcta:** Conservar 3 copias de los datos, en 2 medios diferentes con 1 copia almacenada en un lugar externo a la organización.
    - **Clave:** Regla 3-2-1: tres copias de los datos, en dos medios distintos y una de ellas fuera de la organización.
-9. **[2024]** Señale la respuesta correcta referente a los sistemas de almacenamiento SAN y NAS:
+11. **[2024]** Señale la respuesta correcta referente a los sistemas de almacenamiento SAN y NAS:
    - **Respuesta correcta:** NAS es un dispositivo de almacenamiento compartido basado en archivos.
    - **Clave:** Un NAS (Network Attached Storage) ofrece almacenamiento compartido a nivel de fichero. SAN significa Storage Area Network: es a nivel de bloque, más cara y más compleja de configurar.
-10. **[2024]** Señale la respuesta correcta:
+12. **[2024]** Señale la respuesta correcta:
    - **Respuesta correcta:** Los backups pueden almacenarse en localizaciones y medios distintos.
    - **Clave:** Las copias de seguridad son réplicas independientes que pueden guardarse en otras ubicaciones y soportes. Una instantánea (snapshot) es la representación del estado en un momento concreto y depende del almacenamiento original.
-11. **[2023]** En relación con los sistemas RAID señale la respuesta INCORRECTA:
+13. **[2023]** En relación con los sistemas RAID señale la respuesta INCORRECTA:
    - **Respuesta correcta:** Un RAID 4 distribuye la información a nivel de bloques con dos discos de paridad dedicados.
    - **Clave:** La afirmación incorrecta es la d): RAID 4 reparte los datos en bloques con un único disco de paridad dedicado. Dos paridades son propias de RAID 6, que además las distribuye entre los discos.
-12. **[2023]** Respecto a la virtualización de máquinas, indique la opción FALSA:
+14. **[2023]** Respecto a la virtualización de máquinas, indique la opción FALSA:
    - **Respuesta correcta:** Requiere aumentar la inversión en hardware específico para la virtualización.
    - **Clave:** La afirmación falsa es la b): la virtualización suele reducir la inversión en hardware, porque consolida varias máquinas en un servidor físico, y no exige hardware específico.
-13. **[2023]** Una copia de seguridad (backup) diferencial:
+15. **[2023]** Una copia de seguridad (backup) diferencial:
    - **Respuesta correcta:** Partiendo de una copia de backup completa, realiza una copia de todos los datos modificados desde que se hizo ese backup completo.
    - **Clave:** La copia diferencial guarda todo lo modificado desde la última copia completa. La incremental (opción c) guarda lo modificado desde la última copia de cualquier tipo y la a) describe un espejo.
-14. **[2019]** En el contexto de la administración del almacenamiento, ¿qué es el "Thin Provisioning"?
+16. **[2019]** En el contexto de la administración del almacenamiento, ¿qué es el "Thin Provisioning"?
    - **Respuesta correcta:** Es método de virtualización de almacenamiento que permite que el espacio se asigne de forma justa y puntual.
    - **Clave:** El thin provisioning asigna el espacio físico «justo a tiempo», a medida que se escribe, aunque el volumen se presente con su tamaño lógico completo.
-15. **[2019]** En relación a los sistemas RAID, indique qué configuración permite acceso independiente con paridad distribuida:
+17. **[2019]** En relación a los sistemas RAID, indique qué configuración permite acceso independiente con paridad distribuida:
    - **Respuesta correcta:** RAID 5
    - **Clave:** RAID 5 usa acceso independiente con la paridad distribuida entre todos los discos. RAID 4 también usa acceso independiente, pero con un disco de paridad dedicado; RAID 3 usa acceso paralelo con paridad dedicada.
-16. **[2018]** En relación al gestor de base de datos ORACLE, señale la correcta:
+18. **[2018]** En relación al gestor de base de datos ORACLE, señale la correcta:
    - **Respuesta correcta:** Un tablespace es una unidad lógica de almacenamiento.
    - **Clave:** En Oracle un tablespace es una unidad lógica de almacenamiento formada por uno o varios datafiles; cada datafile pertenece a un único tablespace. La unidad mínima es el bloque.
-17. **[2018]** En PostgreSQL 9.2, una vez conectado al terminal interactivo de PostgreSQL mediante el comando psql, ¿qué opción se puede ejecutar para obtener las bases de datos disponibles?
+19. **[2018]** En PostgreSQL 9.2, una vez conectado al terminal interactivo de PostgreSQL mediante el comando psql, ¿qué opción se puede ejecutar para obtener las bases de datos disponibles?
    - **Respuesta correcta:** \list
    - **Clave:** En psql, \list (o \l) lista las bases de datos. SHOW DATABASES es de MySQL.
-18. **[2018]** De entre las siguientes, señale cuál es una ventaja de las instantáneas de Base de Datos (snapshot) en SQLSERVER:
+20. **[2018]** De entre las siguientes, señale cuál es una ventaja de las instantáneas de Base de Datos (snapshot) en SQLSERVER:
    - **Respuesta correcta:** Permiten crear instantáneas de un momento temporal determinado permitiendo, entre otros, la generación de informes a partir de los datos contenidos en las mismas.
    - **Clave:** Una instantánea de base de datos de SQL Server es una vista estática y de solo lectura de la base de datos en un momento dado, útil, por ejemplo, para informes.
-19. **[2018]** De las siguientes, ¿cuál es una solución de virtualización?
+21. **[2018]** De las siguientes, ¿cuál es una solución de virtualización?
    - **Respuesta correcta:** PowerVM
    - **Clave:** PowerVM es la solución de virtualización de IBM para servidores Power. Roundcube es webmail y Mattermost, mensajería.
-20. **[2018]** Señale la respuesta INCORRECTA con respecto a los sistemas RAID:
+22. **[2018]** Señale la respuesta INCORRECTA con respecto a los sistemas RAID:
    - **Respuesta correcta:** RAID 0 es tolerante a fallos.
    - **Clave:** RAID 0 reparte datos sin redundancia: no tolera fallos.
-21. **[2018]** En relación a la virtualización de escritorio, ¿qué opción NO es correcta?:
+23. **[2018]** En relación a la virtualización de escritorio, ¿qué opción NO es correcta?:
    - **Respuesta correcta:** VDI en modo no persistente cada usuario tiene su propia imagen de escritorio, que mantiene su configuración una vez cerrada la sesión.
    - **Clave:** En VDI no persistente el escritorio se descarta al cerrar la sesión; conservar la configuración es propio del modo persistente.
-22. **[2022]** Señale la opción FALSA respecto a la virtualización del escritorio:
+24. **[2024]** La regla 3-2-1 de las copias de seguridad consiste en:
+   - **Respuesta correcta:** Conservar 3 copias de los datos, en 2 medios diferentes con 1 copia almacenada en un lugar externo a la organización.
+   - **Clave:** Regla 3-2-1: tres copias de los datos, en dos medios distintos y una de ellas fuera de la organización.
+25. **[2022]** Señale la opción FALSA respecto a la virtualización del escritorio:
    - **Respuesta correcta:** Ofrece a los usuarios acceso remoto a escritorios completos, por lo que requiere acceder desde de un hardware potente para poder ejecutarlo.
    - **Clave:** La afirmación falsa es la d): con VDI el escritorio se ejecuta en el servidor, así que se puede acceder desde equipos poco potentes (clientes ligeros, tabletas, móviles).
-23. **[2022]** Una copia de seguridad (backup) diferencial:
+26. **[2022]** Una copia de seguridad (backup) diferencial:
    - **Respuesta correcta:** Partiendo de una copia de backup completa, realiza una copia de todos los datos modificados desde que se hizo ese backup completo.
    - **Clave:** La copia diferencial guarda todo lo modificado desde la última copia completa. La incremental (opción c) guarda lo modificado desde la última copia de cualquier tipo y la a) describe un espejo.
-24. **[2019]** En Linux, ¿cuál de las siguientes opciones utilizaría para conocer qué puertos tiene abiertos un servidor?
-   - **Respuesta correcta:** nmap
-   - **Clave:** nmap es un escáner de red que detecta los puertos abiertos y los servicios de un equipo. En local también pueden usarse ss -tuln o netstat.
-25. **[2019]** ¿Cuál de los siguientes NO es un tipo de backup?
+27. **[2019]** ¿Cuál de los siguientes NO es un tipo de backup?
    - **Respuesta correcta:** Compartimental
    - **Clave:** Los tipos de copia de seguridad son completa, incremental y diferencial (también existen la sintética y la espejo). «Compartimental» no es un tipo de copia.
-26. **[2019]** En relación a los sistemas RAID, indique qué configuración permite acceso independiente con paridad distribuida:
+28. **[2019]** En relación a los sistemas RAID, indique qué configuración permite acceso independiente con paridad distribuida:
    - **Respuesta correcta:** RAID 5
    - **Clave:** RAID 5 usa acceso independiente con la paridad distribuida entre todos los discos. RAID 4 también usa acceso independiente, pero con un disco de paridad dedicado; RAID 3 usa acceso paralelo con paridad dedicada.
-27. **[2018]** Conforme a la Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, las personas físicas que no estén obligadas a relacionarse a través de medios electrónicos con las Administraciones Públicas:
-   - **Respuesta correcta:** Podrán elegir en todo momento si se comunican con las Administraciones Públicas para el ejercicio de sus derechos y obligaciones a través de medios electrónicos o no, y modificar el medio elegido en cualquier momento del procedimiento.
-   - **Clave:** Art. 14.1 Ley 39/2015: las personas físicas no obligadas pueden elegir en todo momento si se comunican por medios electrónicos o no, y cambiar el medio en cualquier momento.
-28. **[2018]** En el contexto de la virtualización de sistemas, indique cuál de los siguientes hipervisores se comportaría como un programa más ejecutándose sobre el sistema operativo instalado sobre la máquina real:
+29. **[2018]** En el contexto de la virtualización de sistemas, indique cuál de los siguientes hipervisores se comportaría como un programa más ejecutándose sobre el sistema operativo instalado sobre la máquina real:
    - **Respuesta correcta:** Hipervisor tipo 2.
    - **Clave:** El hipervisor de tipo 2 (hosted) se ejecuta como una aplicación sobre un sistema operativo anfitrión, como VirtualBox o VMware Workstation. El de tipo 1 (nativo o bare-metal) se instala directamente sobre el hardware.
-29. **[2018]** Seleccione, de entre los siguientes niveles de array de discos RAID, aquel que emplee códigos Hamming para la corrección de errores en disco:
+30. **[2018]** Seleccione, de entre los siguientes niveles de array de discos RAID, aquel que emplee códigos Hamming para la corrección de errores en disco:
    - **Respuesta correcta:** RAID 2
    - **Clave:** RAID 2 reparte los datos a nivel de bit y usa códigos Hamming para corregir errores. Hoy no se usa.
 
@@ -604,7 +616,36 @@ Tendencias consolidadas a diciembre de 2026 relevantes para el opositor:
 - Contenedores y K8s: consolidación de containerd y CRI-O (Docker Engine ya no es el runtime interno directo de Kubernetes desde v1.24, aunque sigue siendo compatible con imágenes OCI) y adopción de Gateway API como sucesor moderno de Ingress.
 - Cloud soberano y FinOps: foco europeo en soberanía de datos (GAIA-X, EUCS) y control de costes en la nube (FinOps).
 
-### 10. Cómo lo pregunta el tribunal del INAP
+### 10. Administración práctica de un servidor de correo
+| Código SMTP | Significado | Ejemplo |
+| --- | --- | --- |
+| 2xx | Éxito | 250 OK (comando aceptado); 220 servicio preparado; 221 cierre |
+| 3xx | Se necesita más información | 354 empiece a enviar el contenido tras DATA |
+| 4xx | Error temporal: el remitente reintentará | 421 servicio no disponible; 450 buzón no disponible temporalmente (greylisting) |
+| 5xx | Error permanente: no se reintenta y se genera un rebote (NDR) | 550 buzón inexistente o rechazado; 554 transacción fallida |
+
+- Diálogo SMTP básico: EHLO dominio → MAIL FROM:<remitente> → RCPT TO:<destinatario> → DATA → contenido terminado en una línea con un punto → QUIT. El sobre (MAIL FROM, RCPT TO) puede diferir de las cabeceras visibles (From:, To:).
+- Cabeceras útiles para diagnosticar: Received (cada servidor por el que pasa, se lee de abajo arriba), Return-Path, Message-ID y Authentication-Results (resultado de SPF, DKIM y DMARC).
+- Postfix: cola de correo con mailq o postqueue -p; reenviar la cola con postqueue -f; borrar mensajes con postsuper -d; registros en /var/log/maillog o con journalctl. Dovecot sirve IMAP y POP3. En Exchange Online o Exchange Server la administración se hace con el centro de administración y PowerShell.
+- Relay abierto: servidor que reenvía correo de cualquiera a cualquiera; debe evitarse limitando el relay a redes y usuarios autenticados.
+- Protección: antispam y antimalware, listas negras (RBL/DNSBL), greylisting, cuarentena, sandboxing de adjuntos y concienciación frente al phishing. El registro PTR (DNS inverso) coherente mejora la reputación del servidor.
+
+### 11. Imágenes, Kubernetes en la práctica y seguridad de contenedores
+| Objeto o comando | Para qué sirve |
+| --- | --- |
+| Deployment / ReplicaSet | Declara el número de réplicas de un Pod y gestiona actualizaciones progresivas (rolling update) y vuelta atrás (rollback) |
+| StatefulSet / DaemonSet / Job | Aplicaciones con estado e identidad estable / un Pod por nodo (agentes de registro) / tareas que terminan |
+| ConfigMap / Secret | Configuración separada de la imagen / datos sensibles (solo codificados en base64 por defecto: hay que cifrarlos en etcd) |
+| Ingress | Expone servicios HTTP/HTTPS hacia el exterior con reglas por nombre o ruta |
+| kubectl get pods / describe / logs / apply -f / scale | Listar, inspeccionar, ver registros, aplicar un manifiesto YAML y cambiar el número de réplicas |
+| Helm | Gestor de paquetes (charts) de Kubernetes |
+
+- Dockerfile: instrucciones FROM (imagen base), RUN (ejecuta al construir), COPY/ADD, ENV, EXPOSE (documenta el puerto), WORKDIR, USER, ENTRYPOINT y CMD (proceso al arrancar). Cada instrucción crea una capa; las imágenes son inmutables y se identifican por etiqueta y por resumen (digest).
+- Buenas prácticas de seguridad (CCN-STIC y CIS Benchmarks): imágenes base mínimas y de origen fiable, escaneo de vulnerabilidades, firma de imágenes, no ejecutar como root (USER), sistema de ficheros de solo lectura, límites de CPU y memoria, no guardar secretos en la imagen, segmentación de red (NetworkPolicy) y control de acceso por roles (RBAC).
+- Volúmenes: los datos dentro del contenedor son efímeros; la persistencia se consigue con volúmenes (en Kubernetes, PersistentVolume y PersistentVolumeClaim).
+- Registros de imágenes: Docker Hub, registros privados (Harbor) y los de los proveedores de nube.
+
+### 12. Cómo lo pregunta el tribunal del INAP
 Con 51 preguntas oficiales (2018–2025), es uno de los temas más rentables para Alberto porque combina preguntas muy directas en 1.ª parte con comandos exactos en el supuesto de Sistemas:
 
 - Correo electrónico: puertos IMAPS (993) y SMTP autenticado (587), siglas SMTP/IMAP, ventaja de IMAP sobre POP3 (sincronización de carpetas en servidor), comando POP3 STAT, registro MX (correo entrante), registro DKIM (firma automática de correos), descartar falsos protocolos (Outlook es cliente, SNTP es tiempo) y Exchange ActiveSync (usa WBXML, NO JSON).
@@ -629,6 +670,10 @@ Con 51 preguntas oficiales (2018–2025), es uno de los temas más rentables par
 - Los microservicios NO imponen un enfoque de diseño ni lenguaje único: su ventaja es precisamente elegir la tecnología más adecuada para cada servicio.
 - En IaaS el cliente sigue siendo responsable de parchear el sistema operativo y sus aplicaciones; solo en PaaS/SaaS el proveedor gestiona el SO.
 - La nube compartida por varias administraciones públicas con requisitos comunes (ej. ENS) es una nube COMUNITARIA (no pública).
+- Un código SMTP 4xx es temporal (se reintenta); un 5xx es permanente (rebote).
+- Los Secret de Kubernetes no están cifrados por defecto: solo codificados en base64.
+- EXPOSE no publica el puerto: solo lo documenta; se publica con docker run -p.
+- La cabecera Received se lee de abajo arriba para reconstruir el recorrido del mensaje.
 
 ### Flashcards de memorización rápida
 - **P:** Puertos TCP de correo: SMTP (envío autenticado y MTA), IMAPS y POP3S **R:** SMTP: 25 (MTA↔MTA), 587 (Submission STARTTLS), 465 (SMTPS) · IMAPS: 993 · POP3S: 995.
@@ -647,7 +692,7 @@ Con 51 preguntas oficiales (2018–2025), es uno de los temas más rentables par
 - **P:** ¿Qué guía CCN-STIC regula el uso de servicios en la nube conforme al ENS? **R:** CCN-STIC 823 (junto con la medida op.nub del RD 311/2022).
 - **P:** ¿Qué tres tecnologías de contenerización modernas se agrupan habitualmente junto a LXC? **R:** Docker, containerd y Podman.
 
-### Preguntas oficiales reales INAP 2019-2025 (26 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (23 preguntas)
 1. **[2025]** ¿Qué comando de Docker permite crear e iniciar un nuevo contenedor, descargando la imagen si es necesario, y ejecutar en el contenedor un comando especificado?
    - **Respuesta correcta:** docker run
    - **Clave:** docker run crea e inicia un contenedor a partir de una imagen (descargándola si no está) y ejecuta el comando indicado. docker start arranca un contenedor ya existente y docker exec ejecuta un comando en uno en marcha.
@@ -672,60 +717,51 @@ Con 51 preguntas oficiales (2018–2025), es uno de los temas más rentables par
 8. **[2023]** ¿Cuál de los siguientes NO es un protocolo de correo electrónico?
    - **Respuesta correcta:** Outlook
    - **Clave:** Outlook es un cliente de correo de Microsoft, no un protocolo. IMAP y POP3 sirven para acceder al buzón y SMTP para enviar correo.
-9. **[2023]** De los siguientes protocolos, ¿cuál se utiliza para administrar dispositivos de una red?
-   - **Respuesta correcta:** CMIP
-   - **Clave:** CMIP (Common Management Information Protocol) es el protocolo de gestión de red de OSI, equivalente a SNMP en TCP/IP.
-10. **[2019]** Considerando que tanto en el punto de origen como en el punto de destino disponemos de un ordenador de usuario con un cliente de correo electrónico instalado y un servidor de correo electrónico, ¿qué papel juegan los protocolos SMTP, POP3 e IMAP durante el envío de uno de estos correos electrónicos?
+9. **[2019]** Considerando que tanto en el punto de origen como en el punto de destino disponemos de un ordenador de usuario con un cliente de correo electrónico instalado y un servidor de correo electrónico, ¿qué papel juegan los protocolos SMTP, POP3 e IMAP durante el envío de uno de estos correos electrónicos?
    - **Respuesta correcta:** SMTP se usa desde el ordenador del usuario de origen al servidor de correo electrónico en el origen, así como desde el servidor de origen al servidor de destino. POP3 o IMAP se usan desde el servidor de correo en el destino hasta el ordenador del destinatario, para enviarle el mensaje cuando se conecte.
    - **Clave:** SMTP se usa para enviar: del cliente a su servidor y de servidor a servidor. POP3 o IMAP los usa el destinatario para recoger el correo de su servidor.
-11. **[2019]** En las arquitecturas de microservicios las funcionalidades se implementan mediante la composición de distintos microservicios. Existen dos estrategias para gestionar esta composición, que son:
+10. **[2019]** En las arquitecturas de microservicios las funcionalidades se implementan mediante la composición de distintos microservicios. Existen dos estrategias para gestionar esta composición, que son:
    - **Respuesta correcta:** Coreografía y orquestación.
    - **Clave:** Los microservicios se componen por orquestación, con un coordinador central que dirige el flujo, o por coreografía, en la que cada servicio reacciona a eventos sin un control central.
-12. **[2018]** ¿Cuál es el puerto por defecto usado por IMAP sobre TLS?
+11. **[2018]** ¿Cuál es el puerto por defecto usado por IMAP sobre TLS?
    - **Respuesta correcta:** 993
    - **Clave:** IMAP sobre TLS implícito (IMAPS) usa el puerto 993; POP3S usa el 995.
-13. **[2018]** ¿Cuál de las siguientes opciones sobre el protocolo Exchange ActiveSync es FALSA?
+12. **[2018]** ¿Cuál de las siguientes opciones sobre el protocolo Exchange ActiveSync es FALSA?
    - **Respuesta correcta:** Consigue un mayor rendimiento gracias al empleo de JSON para la reducción del peso de los mensajes.
    - **Clave:** Exchange ActiveSync se basa en HTTP y en XML codificado en binario (WBXML), no en JSON.
-14. **[2018]** En el protocolo de correo electrónico POP3, el comando que permite obtener información acerca del número de mensajes del servidor y lo que ocupan en total en bytes es:
+13. **[2018]** En el protocolo de correo electrónico POP3, el comando que permite obtener información acerca del número de mensajes del servidor y lo que ocupan en total en bytes es:
    - **Respuesta correcta:** STAT
    - **Clave:** STAT devuelve el número de mensajes y el tamaño total; RETR recupera un mensaje.
-15. **[2025]** ¿Qué comando de Docker permite crear e iniciar un nuevo contenedor, descargando la imagen si es necesario, y ejecutar en el contenedor un comando especificado?
+14. **[2025]** ¿Qué comando de Docker permite crear e iniciar un nuevo contenedor, descargando la imagen si es necesario, y ejecutar en el contenedor un comando especificado?
    - **Respuesta correcta:** docker run
    - **Clave:** docker run crea e inicia un contenedor a partir de una imagen (descargándola si no está) y ejecuta el comando indicado. docker start arranca un contenedor ya existente y docker exec ejecuta un comando en uno en marcha.
-16. **[2025]** ¿Qué registro DNS permite a los propietarios de dominios firmar automáticamente los correos electrónicos de su dominio?
+15. **[2025]** ¿Qué registro DNS permite a los propietarios de dominios firmar automáticamente los correos electrónicos de su dominio?
    - **Respuesta correcta:** DKIM.
    - **Clave:** DKIM añade a cada correo una firma criptográfica cuya clave pública se publica en un registro TXT del DNS. SPF indica qué servidores pueden enviar en nombre del dominio y DMARC define la política a aplicar con los resultados de SPF y DKIM.
-17. **[2024]** Indique cuál de los siguientes NO es un protocolo de acceso al correo electrónico:
+16. **[2024]** Indique cuál de los siguientes NO es un protocolo de acceso al correo electrónico:
    - **Respuesta correcta:** SNTP.
    - **Clave:** SNTP (Simple Network Time Protocol) sirve para sincronizar la hora y no tiene nada que ver con el correo. IMAP y POP3 son protocolos de acceso al buzón y SMTP, de envío.
-18. **[2024]** Indique cuál NO es uno de los beneficios de la arquitectura de microservicios:
+17. **[2024]** Indique cuál NO es uno de los beneficios de la arquitectura de microservicios:
    - **Respuesta correcta:** El enfoque de diseño único, sin posibilidad de elegir la tecnología.
    - **Clave:** Los microservicios permiten elegir la tecnología de cada servicio (son políglotas), así que un diseño único sin posibilidad de elegir tecnología no es una de sus ventajas.
-19. **[2022]** Señale la respuesta correcta acerca del concepto de Kubernetes:
+18. **[2022]** Señale la respuesta correcta acerca del concepto de Kubernetes:
    - **Respuesta correcta:** No provee ni adopta un sistema exhaustivo de mantenimiento, administración o corrección automática de errores.
    - **Clave:** La documentación de Kubernetes aclara que no compila ni despliega código fuente, que no impone soluciones de registros ni de monitorización y que no limita el tipo de aplicaciones. Tampoco es un sistema exhaustivo de configuración, mantenimiento o autorreparación.
-20. **[2022]** ¿Cuál de los siguientes NO es un protocolo de correo electrónico?
+19. **[2022]** ¿Cuál de los siguientes NO es un protocolo de correo electrónico?
    - **Respuesta correcta:** Outlook
    - **Clave:** Outlook es un cliente de correo de Microsoft, no un protocolo. IMAP y POP3 sirven para acceder al buzón y SMTP para enviar correo.
-21. **[2022]** En Linux, ¿qué es LXC?
+20. **[2022]** En Linux, ¿qué es LXC?
    - **Respuesta correcta:** Es una tecnología de virtualización en el nivel de sistema operativo para Linux.
    - **Clave:** LXC (Linux Containers) es una tecnología de virtualización a nivel de sistema operativo basada en cgroups y namespaces del kernel. Es anterior a Docker y no depende de él.
-22. **[2019]** El protocolo SMTP es acrónimo de:
+21. **[2019]** El protocolo SMTP es acrónimo de:
    - **Respuesta correcta:** Simple Mail Transfer Protocol.
    - **Clave:** SMTP significa Simple Mail Transfer Protocol y es el protocolo de envío de correo (puertos 25, 465 y 587).
-23. **[2019]** Indique cuál de los siguientes es un protocolo orientado a la gestión de los dispositivos de una red:
-   - **Respuesta correcta:** SNMP
-   - **Clave:** SNMP (Simple Network Management Protocol) se usa para gestionar y monitorizar dispositivos de red mediante agentes y MIB. IGMPv3 gestiona la pertenencia a grupos multicast.
-24. **[2018]** ¿A qué se corresponden las siglas del protocolo IMAP?
+22. **[2018]** ¿A qué se corresponden las siglas del protocolo IMAP?
    - **Respuesta correcta:** Internet Message Access Protocol.
    - **Clave:** IMAP significa Internet Message Access Protocol y usa los puertos 143 y 993 (con TLS).
-25. **[2018]** Seleccione entre los protocolos siguientes aquel que se emplea en el envío de correos electrónicos entre servidores de correo:
+23. **[2018]** Seleccione entre los protocolos siguientes aquel que se emplea en el envío de correos electrónicos entre servidores de correo:
    - **Respuesta correcta:** SMTP
    - **Clave:** Los servidores de correo se envían los mensajes entre sí por SMTP, localizando el servidor de destino con el registro MX del DNS. POP3 e IMAP sirven al usuario para leer su buzón.
-26. **[2018]** ¿Desde línea de comandos, en Windows 10, con los privilegios adecuados, cómo podemos cambiar la contraseña de un usuario llamado "pepe"?
-   - **Respuesta correcta:** net user pepe *
-   - **Clave:** net user pepe * pide la nueva contraseña de forma interactiva sin mostrarla.
 
 ## Tema IV.4: Administración de redes de área local; gestión de usuarios y de dispositivos; monitorización y control de tráfico
 
@@ -813,7 +849,7 @@ Tareas de administración de una LAN; configuración de conmutadores (VLAN, tron
 - Incidente ≠ problema: el problema es la causa de los incidentes.
 - Jamf es la solución de gestión de dispositivos exclusiva para Apple.
 
-### Preguntas oficiales reales INAP 2019-2025 (11 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (14 preguntas)
 1. **[2025]** ¿Qué es Active Directory Domain Services (AD DS) en el ecosistema Windows Server?
    - **Respuesta correcta:** Un servicio que almacena información sobre los objetos de la red y facilita a los administradores y usuarios la búsqueda y uso.
    - **Clave:** Active Directory Domain Services almacena la información de los objetos de la red (usuarios, equipos, grupos…) y permite a administradores y usuarios encontrarla y usarla.
@@ -826,25 +862,34 @@ Tareas de administración de una LAN; configuración de conmutadores (VLAN, tron
 4. **[2025]** La gestión de una red de comunicaciones, según el modelo OSI, puede descomponerse en cinco áreas funcionales conocidas por el acrónimo FCAPS. Señale cuál NO es una de ellas:
    - **Respuesta correcta:** Gestión del Almacenamiento (Storage).
    - **Clave:** FCAPS: Fault (fallos), Configuration (configuración), Accounting (contabilidad), Performance (rendimiento) y Security (seguridad). El almacenamiento no es una de las áreas.
-5. **[2023]** ¿Cuál es el comando usado por el administrador SNMP que se utiliza para recuperar datos voluminosos de una tabla MIB grande?
+5. **[2023]** De los siguientes protocolos, ¿cuál se utiliza para administrar dispositivos de una red?
+   - **Respuesta correcta:** CMIP
+   - **Clave:** CMIP (Common Management Information Protocol) es el protocolo de gestión de red de OSI, equivalente a SNMP en TCP/IP.
+6. **[2023]** ¿Cuál es el comando usado por el administrador SNMP que se utiliza para recuperar datos voluminosos de una tabla MIB grande?
    - **Respuesta correcta:** GET BULK
    - **Clave:** GetBulk (SNMPv2c y v3) recupera grandes bloques de datos de una tabla MIB en una sola petición, en lugar de encadenar GetNext.
-6. **[2019]** ¿Cuál es la última versión del protocolo de administración de red SNMP?
+7. **[2019]** ¿Cuál es la última versión del protocolo de administración de red SNMP?
    - **Respuesta correcta:** SNMP v3
    - **Clave:** La última versión de SNMP es la v3, que añade autenticación y cifrado (modelo USM). No existen las versiones v4 ni v5.
-7. **[2019]** Indique cuál de las siguientes opciones se corresponde con el concepto de ITIL:
+8. **[2019]** Indique cuál de las siguientes opciones se corresponde con el concepto de ITIL:
    - **Respuesta correcta:** Es una colección de mejores prácticas de gestión de servicios de tecnologías de la información.
    - **Clave:** ITIL (IT Infrastructure Library) es un marco de buenas prácticas para la gestión de servicios de TI; la versión actual es ITIL 4. La d) describe metodologías como MAGERIT.
-8. **[2019]** ¿Qué modalidad de gestión de dispositivos móviles se basa en permitir al usuario usar su propio dispositivo personal para tareas profesionales o educativas?
+9. **[2019]** ¿Qué modalidad de gestión de dispositivos móviles se basa en permitir al usuario usar su propio dispositivo personal para tareas profesionales o educativas?
    - **Respuesta correcta:** BYOD
    - **Clave:** BYOD (Bring Your Own Device) significa que el usuario trabaja con su propio dispositivo. COPE es un dispositivo corporativo con uso personal permitido, COBO uno corporativo solo para trabajo y CYOD, un dispositivo que el usuario elige de un catálogo de la empresa.
-9. **[2018]** Señale la respuesta que refleja, de forma ordenada, la estructura jerárquica del Directorio Activo de Microsoft.
+10. **[2018]** Señale la respuesta que refleja, de forma ordenada, la estructura jerárquica del Directorio Activo de Microsoft.
    - **Respuesta correcta:** Bosque, árbol, dominio, unidad organizativa.
    - **Clave:** Jerarquía de Active Directory: bosque, árbol, dominio y unidad organizativa.
-10. **[2018]** Dentro del protocolo SNMP v3, ¿cómo se denomina a los mensajes no solicitados por el administrador SNMP que remiten los agentes cuando ocurre algún evento inesperado?
+11. **[2018]** Dentro del protocolo SNMP v3, ¿cómo se denomina a los mensajes no solicitados por el administrador SNMP que remiten los agentes cuando ocurre algún evento inesperado?
    - **Respuesta correcta:** Trap
    - **Clave:** Los traps son notificaciones no solicitadas que envía el agente al gestor ante un evento.
-11. **[2019]** En el contexto de la gestión de dispositivos móviles, qué significan las siglas BYOD:
+12. **[2022]** De los siguientes protocolos, ¿cuál se utiliza para administrar dispositivos de una red?
+   - **Respuesta correcta:** CMIP
+   - **Clave:** CMIP (Common Management Information Protocol) es el protocolo de gestión de red de OSI, equivalente a SNMP en TCP/IP.
+13. **[2019]** Indique cuál de los siguientes es un protocolo orientado a la gestión de los dispositivos de una red:
+   - **Respuesta correcta:** SNMP
+   - **Clave:** SNMP (Simple Network Management Protocol) se usa para gestionar y monitorizar dispositivos de red mediante agentes y MIB. IGMPv3 gestiona la pertenencia a grupos multicast.
+14. **[2019]** En el contexto de la gestión de dispositivos móviles, qué significan las siglas BYOD:
    - **Respuesta correcta:** Bring Your Own Device.
    - **Clave:** BYOD significa Bring Your Own Device: el empleado usa su propio dispositivo para trabajar.
 
@@ -1004,7 +1049,7 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - **P:** Estándares poscuánticos del NIST (2024) **R:** FIPS 203 ML-KEM (claves), FIPS 204 ML-DSA y FIPS 205 SLH-DSA (firmas).
 - **P:** Reglamento de Ciberresiliencia (CRA) **R:** Reglamento (UE) 2024/2847: notificaciones desde el 11-9-2026 y requisitos completos desde el 11-12-2027.
 
-### Preguntas oficiales reales INAP 2019-2025 (50 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (49 preguntas)
 1. **[2025]** De acuerdo con el CCN-CERT, ¿cuál de los siguientes NO se considera un mecanismo de Autenticación Multi-Factor (MFA)?
    - **Respuesta correcta:** Escáner de Iris + Huella dactilar.
    - **Clave:** La MFA combina factores de distinta naturaleza (algo que se sabe, se tiene o se es). Iris y huella son ambos biométricos, «algo que se es», así que no constituyen MFA.
@@ -1050,36 +1095,36 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 15. **[2024]** La herramienta del CCN que proporciona visibilidad y control sobre la red es:
    - **Respuesta correcta:** EMMA.
    - **Clave:** EMMA es la herramienta del CCN para tener visibilidad y control sobre la red (control de acceso y detección de dispositivos). CARMEN detecta amenazas persistentes y MONICA y OLVIDO son otras herramientas del CCN.
-16. **[2023]** ¿Qué es ECDSA?
+16. **[2023]** Señale qué afirmación es correcta con respecto a las soluciones de Ciberseguridad proporcionadas por el Centro Criptológico Nacional (CCN):
+   - **Respuesta correcta:** ELENA, Simulador de Técnicas de Cibervigilancia.
+   - **Clave:** ELENA es el simulador de técnicas de cibervigilancia del CCN. Las descripciones de las otras opciones no corresponden a esas herramientas; por ejemplo, CLARA comprueba el cumplimiento técnico del ENS en los equipos.
+17. **[2023]** ¿Qué es ECDSA?
    - **Respuesta correcta:** Un algoritmo de firma.
    - **Clave:** ECDSA (Elliptic Curve Digital Signature Algorithm) es un algoritmo de firma digital basado en curvas elípticas.
-17. **[2023]** Seleccione la respuesta INCORRECTA sobre la firma electrónica:
+18. **[2023]** Seleccione la respuesta INCORRECTA sobre la firma electrónica:
    - **Respuesta correcta:** El formato PAdES (Propietario Avanzado) es el formato propio utilizado por Microsoft Office, si bien existe una implementación abierta que se aplica en Open Office.
    - **Clave:** La afirmación incorrecta es la d): PAdES significa PDF Advanced Electronic Signatures y es el formato de firma avanzada para documentos PDF (ETSI). No es un formato propietario de Microsoft Office.
-18. **[2019]** ¿Indique la afirmación FALSA con respecto al proceso de firma digital?
+19. **[2019]** ¿Indique la afirmación FALSA con respecto al proceso de firma digital?
    - **Respuesta correcta:** La aplicación cifra el documento a firmar asegurando la confidencialidad.
    - **Clave:** La afirmación falsa es la b): la firma digital no cifra el documento, así que no aporta confidencialidad. Se calcula el hash del documento y se cifra con la clave privada; aporta integridad, autenticidad y no repudio.
-19. **[2019]** Señale cuál de los siguientes NO es un algoritmo asimétrico:
+20. **[2019]** Señale cuál de los siguientes NO es un algoritmo asimétrico:
    - **Respuesta correcta:** GOST
    - **Clave:** Según la plantilla oficial, GOST se refiere al cifrado simétrico por bloques soviético GOST 28147-89. RSA, ECDSA y ElGamal son algoritmos asimétricos.
-20. **[2019]** La herramienta del CCN-CERT que permite realizar análisis estático de código dañino a través de múltiples motores antivirus y antimalware para plataformas Windows y Linux es:
+21. **[2019]** La herramienta del CCN-CERT que permite realizar análisis estático de código dañino a través de múltiples motores antivirus y antimalware para plataformas Windows y Linux es:
    - **Respuesta correcta:** MARIA
    - **Clave:** MARIA es la plataforma del CCN-CERT para el análisis estático de código dañino con varios motores antivirus. PILAR sirve para el análisis de riesgos y CLARA para comprobar el cumplimiento técnico del ENS.
-21. **[2019]** Para valorar el nivel de disponibilidad y seguridad de un CPD, el estándar ANSI EIA/TIA 942 estableció:
+22. **[2019]** Para valorar el nivel de disponibilidad y seguridad de un CPD, el estándar ANSI EIA/TIA 942 estableció:
    - **Respuesta correcta:** Cuatro niveles, siendo TIER I el de menor disponibilidad y TIER IV el de mayor.
    - **Clave:** La norma TIA-942 define cuatro niveles de CPD: TIER I (básico, el de menor disponibilidad) hasta TIER IV (tolerante a fallos, el de mayor disponibilidad).
-22. **[2018]** Seleccione la respuesta adecuada respecto al uso de Bitlocker en Windows:
+23. **[2018]** Seleccione la respuesta adecuada respecto al uso de Bitlocker en Windows:
    - **Respuesta correcta:** Característica de protección de la información que ayuda a mitigar el acceso no autorizado a datos mejorando las protecciones de archivo y de sistema.
    - **Clave:** BitLocker es la característica de Windows que cifra volúmenes para impedir el acceso no autorizado a los datos.
-23. **[2018]** La herramienta del CCN-CERT dedicada al análisis automatizado de ficheros que puedan tener un comportamiento malicioso se llama:
+24. **[2018]** La herramienta del CCN-CERT dedicada al análisis automatizado de ficheros que puedan tener un comportamiento malicioso se llama:
    - **Respuesta correcta:** MARTA
    - **Clave:** MARTA es la plataforma del CCN-CERT de análisis automatizado de ficheros sospechosos (sandbox).
-24. **[2018]** ¿Cómo se llama la causa potencial de un incidente que puede causar daños a un sistema de información o a una organización?
+25. **[2018]** ¿Cómo se llama la causa potencial de un incidente que puede causar daños a un sistema de información o a una organización?
    - **Respuesta correcta:** Amenaza
    - **Clave:** La amenaza es la causa potencial de un incidente; la vulnerabilidad es la debilidad que la amenaza puede explotar.
-25. **[2025]** De acuerdo con el artículo 3 del Real Decreto 1112/2018, de 7 de septiembre, sobre accesibilidad de los sitios web y aplicaciones para dispositivos móviles del sector público, indique la opción correcta acerca del contenido accesible de sitios web y apps móviles:
-   - **Respuesta correcta:** Incluye la información textual y no textual, documentos y formularios descargables, contenidos multimedia pregrabados, interacción bidireccional y la cumplimentación de procesos de identificación, autenticación, firma y pago.
-   - **Clave:** El RD 1112/2018 considera contenido accesible la información textual y no textual, los documentos y formularios descargables, los contenidos multimedia pregrabados, la interacción bidireccional y la cumplimentación de los procesos de identificación, autenticación, firma y pago.
 26. **[2025]** De acuerdo con el CCN-CERT, ¿cuál de los siguientes NO se considera un mecanismo de Autenticación Multi-Factor (MFA)?
    - **Respuesta correcta:** Escáner de Iris + Huella dactilar.
    - **Clave:** La MFA combina factores de distinta naturaleza (algo que se sabe, se tiene o se es). Iris y huella son ambos biométricos, «algo que se es», así que no constituyen MFA.
@@ -1107,52 +1152,49 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 34. **[2024]** Indique la respuesta correcta sobre el instrumento para medir la eficiencia de los CPD, conocido como variable PUE (Power Usage Effectiveness):
    - **Respuesta correcta:** Sirve para comparar el total de energía consumida por el CPD con la cantidad de energía que realmente consume el equipamiento de TI (tecnologías de la información).
    - **Clave:** PUE = energía total del CPD / energía de los equipos de TI. El valor ideal es 1; cuanto más cerca de 1, menos energía se va en refrigeración y otros consumos.
-35. **[2024]** Indique la respuesta correcta sobre el significado del conjunto de códigos de respuesta 3xx del protocolo HTTP:
-   - **Respuesta correcta:** Redirecciones: el cliente tiene que tomar una acción adicional para completar la petición.
-   - **Clave:** Los códigos 3xx son redirecciones: el cliente debe hacer algo más, como seguir la cabecera Location (301, 302, 304…). 2xx indica éxito, 4xx errores del cliente y 5xx errores del servidor.
-36. **[2024]** La herramienta del CCN que proporciona visibilidad y control sobre la red es:
+35. **[2024]** La herramienta del CCN que proporciona visibilidad y control sobre la red es:
    - **Respuesta correcta:** EMMA.
    - **Clave:** EMMA es la herramienta del CCN para tener visibilidad y control sobre la red (control de acceso y detección de dispositivos). CARMEN detecta amenazas persistentes y MONICA y OLVIDO son otras herramientas del CCN.
-37. **[2024]** La norma IEEE 802.11 se refiere a:
-   - **Respuesta correcta:** Redes inalámbricas.
-   - **Clave:** IEEE 802.11 son las redes de área local inalámbricas (Wi-Fi). 802.16 es WiMAX (redes metropolitanas inalámbricas).
-38. **[2024]** La regla 3-2-1 de las copias de seguridad consiste en:
-   - **Respuesta correcta:** Conservar 3 copias de los datos, en 2 medios diferentes con 1 copia almacenada en un lugar externo a la organización.
-   - **Clave:** Regla 3-2-1: tres copias de los datos, en dos medios distintos y una de ellas fuera de la organización.
-39. **[2024]** Referente a la Infraestructura Convergente (CI), señale la respuesta correcta:
+36. **[2024]** Referente a la Infraestructura Convergente (CI), señale la respuesta correcta:
    - **Respuesta correcta:** Es una solución definida por hardware que combina cómputo, redes, almacenamiento, administración de sistemas y software en un paquete preconfigurado que funciona como un sistema singular.
    - **Clave:** La infraestructura convergente es un paquete preconfigurado de hardware que integra cómputo, red, almacenamiento y gestión, y funciona como un único sistema. Simplifica la gestión y el escalado. La hiperconvergente va más allá y lo define todo por software.
-40. **[2022]** Señale qué afirmación es correcta con respecto a las soluciones de Ciberseguridad proporcionadas por el Centro Criptológico Nacional (CCN):
+37. **[2022]** Señale qué afirmación es correcta con respecto a las soluciones de Ciberseguridad proporcionadas por el Centro Criptológico Nacional (CCN):
    - **Respuesta correcta:** ELENA, Simulador de Técnicas de Cibervigilancia.
    - **Clave:** ELENA es el simulador de técnicas de cibervigilancia del CCN. Las descripciones de las otras opciones no corresponden a esas herramientas; por ejemplo, CLARA comprueba el cumplimiento técnico del ENS en los equipos.
-41. **[2022]** Dentro de la topología de las redes de área local, aquella que se caracteriza por existir un enlace punto a punto directo entre los Equipos Terminal de Datos (DTE) vecinos que operan en un solo sentido, se denomina:
+38. **[2022]** Dentro de la topología de las redes de área local, aquella que se caracteriza por existir un enlace punto a punto directo entre los Equipos Terminal de Datos (DTE) vecinos que operan en un solo sentido, se denomina:
    - **Respuesta correcta:** Topología de anillo.
    - **Clave:** En la topología en anillo, cada equipo se conecta punto a punto con sus vecinos y los datos circulan en un solo sentido (por ejemplo, Token Ring o FDDI).
-42. **[2022]** Señale la respuesta INCORRECTA con respecto al ataque KRACK:
+39. **[2022]** Seleccione la respuesta INCORRECTA sobre la firma electrónica.
+   - **Respuesta correcta:** El formato PAdES (Propietario Avanzado) es el formato propio utilizado por Microsoft Office, si bien existe una implementación abierta que se aplica en Open Office.
+   - **Clave:** La afirmación incorrecta es la d): PAdES significa PDF Advanced Electronic Signatures y es el formato de firma avanzada para documentos PDF (ETSI). No es un formato propietario de Microsoft Office.
+40. **[2022]** Señale la respuesta INCORRECTA con respecto al ataque KRACK:
    - **Respuesta correcta:** Distinta clave de cifrado es utilizada con valores NONCE que ya han sido utilizados en pasado.
    - **Clave:** La afirmación incorrecta es la c): KRACK fuerza la reinstalación de la misma clave ya en uso, lo que reinicia los nonces y permite reutilizarlos con esa clave. Ataca el handshake de 4 vías de WPA2.
-43. **[2022]** ¿Cuál de las siguientes herramientas se utiliza para la detección y prevención de intrusiones (HIDS)?
+41. **[2022]** ¿Cuál de las siguientes herramientas se utiliza para la detección y prevención de intrusiones (HIDS)?
    - **Respuesta correcta:** OSSEC
    - **Clave:** OSSEC es un HIDS de código abierto: analiza registros, comprueba la integridad de ficheros, detecta rootkits y puede responder de forma activa. Wazuh deriva de él.
-44. **[2019]** ¿Cuál de los siguientes protocolos está asociado al descubrimiento de servicios web?
+42. **[2019]** ¿Cuál de los siguientes protocolos está asociado al descubrimiento de servicios web?
    - **Respuesta correcta:** UDDI (Universal Description Discovery and Integration).
    - **Clave:** UDDI es el registro para publicar y descubrir servicios web SOAP/WSDL. LLDP descubre vecinos en la capa 2 y SSDP se usa en UPnP.
-45. **[2019]** En relación a los riesgos de seguridad en aplicaciones, según OWASP, ¿qué tipo de fallo ocurre cuando datos no confiables son enviados a un intérprete como parte de un comando o consulta?
+43. **[2019]** En relación a los riesgos de seguridad en aplicaciones, según OWASP, ¿qué tipo de fallo ocurre cuando datos no confiables son enviados a un intérprete como parte de un comando o consulta?
    - **Respuesta correcta:** Inyección.
    - **Clave:** La inyección (SQL, comandos, LDAP…) ocurre cuando datos no confiables llegan a un intérprete dentro de un comando o una consulta. Ocupa el puesto A03 del OWASP Top 10 de 2021.
-46. **[2019]** ¿Qué tipo de ataque lleva a cabo el virus Ryuk?
+44. **[2019]** ¿Qué tipo de ataque lleva a cabo el virus Ryuk?
    - **Respuesta correcta:** Ransomware
    - **Clave:** Ryuk es un ransomware dirigido contra organizaciones; en 2021 afectó, por ejemplo, al SEPE.
-47. **[2019]** ¿Cuál de los siguientes algoritmos de cifrado es de clave pública?
+45. **[2019]** ¿Cuál de los siguientes algoritmos de cifrado es de clave pública?
    - **Respuesta correcta:** RSA
    - **Clave:** RSA es de clave pública (asimétrico). Blowfish, IDEA y Twofish son cifrados simétricos.
-48. **[2019]** ¿Cuál de las siguientes herramientas del CCN-CERT se utiliza para la detección de amenazas complejas en el puesto del usuario?
+46. **[2019]** ¿Cuál de las siguientes herramientas del CCN-CERT se utiliza para la detección de amenazas complejas en el puesto del usuario?
    - **Respuesta correcta:** CLAUDIA
    - **Clave:** CLAUDIA es la herramienta del CCN-CERT para detectar amenazas complejas en el puesto de usuario (basada en microCLAUDIA y en un EDR). MARIA analiza malware de forma estática y GLORIA es un SIEM.
-49. **[2018]** ¿Cuál de los siguientes es un algoritmo de cifrado asimétrico?
+47. **[2018]** Indique cuál de las siguientes herramientas se utilizaría en caso de querer garantizar la confidencialidad de la información:
+   - **Respuesta correcta:** Cifrado.
+   - **Clave:** El cifrado garantiza la confidencialidad. La firma electrónica aporta autenticidad e integridad, el CSV permite verificar documentos y el hash, la integridad.
+48. **[2018]** ¿Cuál de los siguientes es un algoritmo de cifrado asimétrico?
    - **Respuesta correcta:** ElGamal
    - **Clave:** ElGamal es un algoritmo asimétrico basado en el logaritmo discreto. AES, Blowfish y TDES son simétricos.
-50. **[2018]** Según estándar ANSI/TIA 942, ¿a qué TIER debe corresponderse un CPD para cumplir con un grado de disponibilidad del 99,741%?
+49. **[2018]** Según estándar ANSI/TIA 942, ¿a qué TIER debe corresponderse un CPD para cumplir con un grado de disponibilidad del 99,741%?
    - **Respuesta correcta:** TIER 2
    - **Clave:** Disponibilidad según TIA-942: Tier I, 99,671 %; Tier II, 99,741 %; Tier III, 99,982 %; Tier IV, 99,995 %.
 
@@ -1330,18 +1372,18 @@ Elementos de un sistema de comunicación, conceptos de señal (ancho de banda, v
 19. **[2025]** ¿Cuántos canales Bluetooth Low Energy (LE) utiliza el mecanismo Extended Advertising introducido en Bluetooth Core 5.0?
    - **Respuesta correcta:** 40 canales.
    - **Clave:** Bluetooth LE usa 40 canales de 2 MHz: 3 primarios de anuncio y 37 de datos. Con Extended Advertising (Bluetooth 5.0), los 37 canales de datos también se usan como canales secundarios de anuncio, así que se emplean los 40.
-20. **[2019]** Sobre redes inalámbricas, indique cuál de las siguientes afirmaciones es INCORRECTA:
+20. **[2024]** La norma IEEE 802.11 se refiere a:
+   - **Respuesta correcta:** Redes inalámbricas.
+   - **Clave:** IEEE 802.11 son las redes de área local inalámbricas (Wi-Fi). 802.16 es WiMAX (redes metropolitanas inalámbricas).
+21. **[2019]** Sobre redes inalámbricas, indique cuál de las siguientes afirmaciones es INCORRECTA:
    - **Respuesta correcta:** La seguridad del protocolo WEP es superior a la del protocolo WPA2.
    - **Clave:** La afirmación incorrecta es la b): WEP es mucho menos seguro que WPA2 y se rompe en minutos. Lo demás es cierto: la banda de 5 GHz tiene menos alcance y los 2,4 GHz comparten espectro con Bluetooth.
-21. **[2019]** El estándar comercializado con el nombre de Wi-Fi 6 se corresponde con el estándar de IEEE:
+22. **[2019]** El estándar comercializado con el nombre de Wi-Fi 6 se corresponde con el estándar de IEEE:
    - **Respuesta correcta:** 802.11ax
    - **Clave:** Wi-Fi 6 es el estándar IEEE 802.11ax. Wi-Fi 5 es 802.11ac y Wi-Fi 7, 802.11be.
-22. **[2018]** Indique qué longitudes de onda son las apropiadas para utilizar con fibra monomodo:
+23. **[2018]** Indique qué longitudes de onda son las apropiadas para utilizar con fibra monomodo:
    - **Respuesta correcta:** 1310 y 1550 nm.
    - **Clave:** La fibra monomodo trabaja en las segunda y tercera ventanas (1310 y 1550 nm). La multimodo usa sobre todo 850 y 1300 nm.
-23. **[2018]** En una transmisión se envían secuencialmente dos tramas (A:0111011 ; B:0011100). Para incorporar un mecanismo de detección de errores se va a añadir un bit de paridad impar a cada una. ¿Cuáles serían los bits de paridad impar en cada caso?
-   - **Respuesta correcta:** A:0 ; B:0
-   - **Clave:** Paridad impar: el total de unos debe ser impar. A tiene cinco unos (bit 0) y B tiene tres (bit 0).
 24. **[2018]** Señale la respuesta INCORRECTA en relación con la tecnología Bluetooth:
    - **Respuesta correcta:** Los sistemas Bluetooth operan en la banda ISM de los 5 GHz.
    - **Clave:** La afirmación incorrecta es la d): Bluetooth opera en la banda ISM de 2,4 GHz, no en la de 5 GHz.
@@ -1733,7 +1775,7 @@ Las rutas pueden ser directamente conectadas, estáticas (configuradas a mano: s
 - **P:** Prefijos IPv6 de enlace local, ULA, multicast y documentación **R:** fe80::/10, fc00::/7, ff00::/8 y 2001:db8::/32.
 - **P:** MTU mínima de IPv6 **R:** 1280 bytes.
 
-### Preguntas oficiales reales INAP 2019-2025 (40 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (39 preguntas)
 1. **[2025]** Dentro del modelo de referencia OSI, ¿qué capa tiene como función principal la negociación de la sintaxis de transferencia y la aplicación de transformaciones de datos tales como el cifrado y la compresión?
    - **Respuesta correcta:** Capa de presentación.
    - **Clave:** La capa de presentación (6) negocia la sintaxis de transferencia y transforma los datos: codificación, cifrado y compresión.
@@ -1827,31 +1869,28 @@ Las rutas pueden ser directamente conectadas, estáticas (configuradas a mano: s
 31. **[2024]** Sobre el protocolo RSVP, es correcto decir:
    - **Respuesta correcta:** Desarrollado en la RFC 2205, es un protocolo de configuración de reserva de recursos diseñado para servicios integrados de Internet.
    - **Clave:** RSVP (RFC 2205) reserva recursos de red para el modelo de Servicios Integrados (IntServ). La a) describe SDP, la b) RTSP 2.0 y la d) SAP.
-32. **[2022]** De los siguientes protocolos, ¿cuál se utiliza para administrar dispositivos de una red?
-   - **Respuesta correcta:** CMIP
-   - **Clave:** CMIP (Common Management Information Protocol) es el protocolo de gestión de red de OSI, equivalente a SNMP en TCP/IP.
-33. **[2022]** ¿Cuál de los siguientes NO es un protocolo de nivel de Red (OSI nivel 3)?
+32. **[2022]** ¿Cuál de los siguientes NO es un protocolo de nivel de Red (OSI nivel 3)?
    - **Respuesta correcta:** FTP
    - **Clave:** FTP es un protocolo de aplicación (nivel 7). RIP y BGP son protocolos de encaminamiento y ARP se asocia al nivel de red, aunque se sitúa entre el 2 y el 3.
-34. **[2022]** ¿Cuál es la el prefijo de dirección de Multicast en IPv6?
+33. **[2022]** ¿Cuál es la el prefijo de dirección de Multicast en IPv6?
    - **Respuesta correcta:** FF00::/8
    - **Clave:** FF00::/8 son las direcciones multicast de IPv6. ::1/128 es loopback, FC00::/7 las direcciones únicas locales y 224.0.0.0/4 es el multicast de IPv4.
-35. **[2022]** Señale cuál es el valor del campo Tipo del protocolo ICMPv6 cuyo mensaje de error es "Paquete demasiado Grande":
+34. **[2022]** Señale cuál es el valor del campo Tipo del protocolo ICMPv6 cuyo mensaje de error es "Paquete demasiado Grande":
    - **Respuesta correcta:** 2
    - **Clave:** En ICMPv6, el tipo 2 es «Packet Too Big» y es clave para el descubrimiento de la MTU de la ruta. El 1 es destino inalcanzable, el 3 tiempo excedido y el 4, problema de parámetros.
-36. **[2019]** ¿Cuál de los siguientes es un protocolo de nivel de transporte de TCP/IP?
+35. **[2019]** ¿Cuál de los siguientes es un protocolo de nivel de transporte de TCP/IP?
    - **Respuesta correcta:** UDP
    - **Clave:** UDP es un protocolo de transporte, como TCP. SMTP y FTP son de aplicación y ARP, de acceso a red o enlace.
-37. **[2019]** El orden ascendente que siguen las capas del modelo OSI es:
+36. **[2019]** El orden ascendente que siguen las capas del modelo OSI es:
    - **Respuesta correcta:** Física, Enlace, Red, Transporte, Sesión, Presentación y Aplicación.
    - **Clave:** De abajo arriba, las capas OSI son física, enlace, red, transporte, sesión, presentación y aplicación.
-38. **[2018]** En IPv6, el campo "Clase de Tráfico" tiene un tamaño de:
+37. **[2018]** En IPv6, el campo "Clase de Tráfico" tiene un tamaño de:
    - **Respuesta correcta:** 8 bits.
    - **Clave:** En la cabecera IPv6, Traffic Class ocupa 8 bits (DSCP + ECN) y Flow Label, 20 bits.
-39. **[2018]** Según el modelo OSI, ¿en qué capa quedaría encuadrado el protocolo RPC?
+38. **[2018]** Según el modelo OSI, ¿en qué capa quedaría encuadrado el protocolo RPC?
    - **Respuesta correcta:** Capa sesión.
    - **Clave:** RPC (llamada a procedimiento remoto) se encuadra en la capa de sesión del modelo OSI.
-40. **[2018]** Indique cuál de las siguientes direcciones IPv4 es una dirección IP clase B asignable:
+39. **[2018]** Indique cuál de las siguientes direcciones IPv4 es una dirección IP clase B asignable:
    - **Respuesta correcta:** 183.45.33.12
    - **Clave:** La clase B va de 128 a 191 en el primer octeto, así que 183.45.33.12 es clase B y pública. 10.x es clase A, 192.168.x es clase C privada y 172.16.256.22 no es válida porque 256 supera 255.
 
@@ -1963,7 +2002,7 @@ HTTP (HyperText Transfer Protocol) es un protocolo de aplicación cliente-servid
 - HSTS obliga al navegador a usar HTTPS.
 - FTP activo: el servidor inicia la conexión de datos; pasivo: la inicia el cliente.
 
-### Preguntas oficiales reales INAP 2019-2025 (20 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (21 preguntas)
 1. **[2025]** Según la categorización habitual de métodos HTTP, ¿cuál de los siguientes métodos es idempotente pero NO seguro?
    - **Respuesta correcta:** PUT
    - **Clave:** PUT es idempotente (repetirlo deja el mismo estado) pero no seguro, porque modifica el recurso. GET es seguro e idempotente y POST no es ninguna de las dos cosas.
@@ -2009,19 +2048,22 @@ HTTP (HyperText Transfer Protocol) es un protocolo de aplicación cliente-servid
 15. **[2025]** En una interacción cliente-servidor mediante HTTP, ¿qué clase de códigos de estado indican que se ha producido un error por parte del cliente?
    - **Respuesta correcta:** Códigos 4xx
    - **Clave:** 4xx son errores del cliente (400, 401, 403, 404…). 5xx son errores del servidor, 2xx éxito y 3xx redirecciones.
-16. **[2022]** ¿Qué información NO contiene un certificado SSL/TLS?
+16. **[2024]** Indique la respuesta correcta sobre el significado del conjunto de códigos de respuesta 3xx del protocolo HTTP:
+   - **Respuesta correcta:** Redirecciones: el cliente tiene que tomar una acción adicional para completar la petición.
+   - **Clave:** Los códigos 3xx son redirecciones: el cliente debe hacer algo más, como seguir la cabecera Location (301, 302, 304…). 2xx indica éxito, 4xx errores del cliente y 5xx errores del servidor.
+17. **[2022]** ¿Qué información NO contiene un certificado SSL/TLS?
    - **Respuesta correcta:** La clave privada.
    - **Clave:** El certificado contiene la clave pública, el sujeto o dominio, el emisor (la CA), el periodo de validez, el número de serie y la firma de la CA. La clave privada nunca forma parte del certificado.
-17. **[2022]** ¿Qué parte de un certificado de sitio web necesita un navegador para establecer una conexión segura HTTPS?
+18. **[2022]** ¿Qué parte de un certificado de sitio web necesita un navegador para establecer una conexión segura HTTPS?
    - **Respuesta correcta:** La clave pública del certificado del sitio web, para que el navegador descifre los mensajes enviados por ese sitio web.
    - **Clave:** El navegador solo necesita la clave pública que va en el certificado del servidor. La clave privada nunca sale del servidor. En TLS la clave pública sirve para verificar la identidad del servidor y para el intercambio de claves; los datos se cifran después con claves de sesión simétricas.
-18. **[2018]** ¿Qué puerto utiliza por defecto HTTPS?
+19. **[2019]** ¿Cuál de los siguientes registros DNS proporciona información sobre las características básicas del dominio y de la zona en la que se encuentra?
+   - **Respuesta correcta:** SOA
+   - **Clave:** El registro SOA (Start of Authority) contiene los datos básicos de la zona: servidor primario, correo del responsable, número de serie y temporizadores (refresh, retry, expire, TTL mínimo).
+20. **[2018]** ¿Qué puerto utiliza por defecto HTTPS?
    - **Respuesta correcta:** 443
    - **Clave:** HTTPS usa por defecto el puerto TCP 443. El 80 es HTTP, el 25 SMTP y el 143, IMAP.
-19. **[2018]** Señale cuál de las siguientes etiquetas ha sido eliminada en HTML5:
-   - **Respuesta correcta:** <big>
-   - **Clave:** HTML5 eliminó etiquetas de presentación como <big>, <center>, <font> y <strike>, porque el estilo se define con CSS. <article> es nueva en HTML5.
-20. **[2018]** En un protocolo de conexión TLS v1.3, ¿quién inicia la conexión en el proceso Handshake?
+21. **[2018]** En un protocolo de conexión TLS v1.3, ¿quién inicia la conexión en el proceso Handshake?
    - **Respuesta correcta:** El cliente.
    - **Clave:** En TLS 1.3 el cliente inicia el handshake con ClientHello, en el que ya incluye su parte del intercambio de claves; el servidor responde con ServerHello.
 
@@ -2120,7 +2162,7 @@ Una VPN crea un canal seguro (túnel) sobre una red pública, proporcionando con
 - Zero Trust elimina la confianza implícita por ubicación en la red.
 - Pharming redirige a una web falsa aunque el usuario escriba bien la dirección.
 
-### Preguntas oficiales reales INAP 2019-2025 (22 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (18 preguntas)
 1. **[2025]** Dentro de las amenazas dirigidas al puesto del usuario, ¿en qué consiste la técnica de "Pharming" para la obtención ilícita de credenciales?
    - **Respuesta correcta:** En la alteración del proceso de resolución de nombres (fichero hosts o caché DNS) para redirigir al usuario a una página web falsa, incluso si este escribe la dirección correcta en el navegador.
    - **Clave:** El pharming manipula la resolución de nombres (fichero hosts o DNS) para llevar al usuario a una web falsa aunque escriba bien la dirección. La opción b) es phishing, la c) un keylogger y la d) vishing.
@@ -2157,34 +2199,22 @@ Una VPN crea un canal seguro (túnel) sobre una red pública, proporcionando con
 12. **[2025]** En el diseño de una arquitectura de red segura, ¿qué configuración perimetral permite aislar los servidores que ofrecen servicios al exterior, impidiendo que una intrusión en estos comprometa directamente la red interna?
    - **Respuesta correcta:** La creación de una zona desmilitarizada (DMZ) mediante el uso de cortafuegos que segmenten el tráfico.
    - **Clave:** Una DMZ, delimitada por cortafuegos, aloja los servidores expuestos a Internet y los separa de la red interna, de modo que su compromiso no da acceso directo a esta.
-13. **[2025]** En relación con la Agenda España Digital 2026, indique la respuesta correcta:
-   - **Respuesta correcta:** Una de las prioridades de la Estrategia de Tecnologías Cuánticas de España es demostrar el impacto de la sensórica y metrología cuánticas.
-   - **Clave:** Según la plantilla oficial, una de las prioridades de la Estrategia de Tecnologías Cuánticas es demostrar el impacto de la sensórica y la metrología cuánticas. El proyecto ALIA (modelos de lenguaje en español y lenguas cooficiales) lo coordina el Barcelona Supercomputing Center, no la AESIA.
-14. **[2024]** Indique la respuesta correcta sobre la vigencia que tienen los certificados electrónicos reconocidos incorporados al documento nacional de identidad, según la legislación vigente:
-   - **Respuesta correcta:** No podrá ser superior a cinco años.
-   - **Clave:** La vigencia de los certificados electrónicos reconocidos del DNI no puede ser superior a cinco años (RD 1553/2005, que regula el DNI electrónico).
-15. **[2024]** Referente a los comandos DML del lenguaje SQL, señale la respuesta correcta:
-   - **Respuesta correcta:** El comando SELECT es un comando DML.
-   - **Clave:** DML (Data Manipulation Language) incluye SELECT, INSERT, UPDATE y DELETE. TRUNCATE y CREATE son DDL.
-16. **[2024]** En Linux, ¿qué comando usaremos para ver la información relativa a una interfaz de red en particular (por ejemplo, 'eth0')?
+13. **[2024]** En Linux, ¿qué comando usaremos para ver la información relativa a una interfaz de red en particular (por ejemplo, 'eth0')?
    - **Respuesta correcta:** ifconfig eth0
    - **Clave:** ifconfig eth0 (o ip addr show eth0) muestra la configuración de esa interfaz: IP, máscara, MAC y estadísticas. dhclient pide una IP por DHCP y tcpdump captura tráfico.
-17. **[2022]** Señale la respuesta correcta referente a los servicios comunes en materia de administración electrónica:
-   - **Respuesta correcta:** CIRCAB poderosa herramienta de trabajo en grupo para intercambio de información y trabajo colaborativo.
-   - **Clave:** CIRCABC es una herramienta colaborativa de la Comisión Europea, ofrecida también como servicio común, para que grupos de trabajo compartan documentos e información.
-18. **[2022]** En cuanto a las conexiones de acceso remoto, ¿cuál NO sería una recomendación para mitigar el riesgo?
+14. **[2022]** En cuanto a las conexiones de acceso remoto, ¿cuál NO sería una recomendación para mitigar el riesgo?
    - **Respuesta correcta:** Los privilegios de acceso remoto a recursos por parte del teletrabajador serán los mismos que cuando se trabaja en local.
    - **Clave:** Para el acceso remoto se recomienda dar los privilegios mínimos imprescindibles, normalmente menos que en local. También se recomienda cifrar el canal, usar un segundo factor y registrar las conexiones.
-19. **[2022]** Los protocolos AAA se descomponen en tres procesos entrelazados. Señale la respuesta correcta:
+15. **[2022]** Los protocolos AAA se descomponen en tres procesos entrelazados. Señale la respuesta correcta:
    - **Respuesta correcta:** Autenticación, Autorización, Contabilización.
    - **Clave:** AAA son la autenticación (quién eres), la autorización (qué puedes hacer) y la contabilización o registro (Accounting, qué has hecho). Ejemplos son RADIUS y TACACS+.
-20. **[2022]** ¿Cuál de las siguientes Guias de Seguridad CCN-STIC trata sobre la "Seguridad en Redes Privadas Virtuales"?
+16. **[2022]** ¿Cuál de las siguientes Guias de Seguridad CCN-STIC trata sobre la "Seguridad en Redes Privadas Virtuales"?
    - **Respuesta correcta:** 836
    - **Clave:** Según la plantilla oficial, la guía CCN-STIC 836 trata la seguridad en las redes privadas virtuales (VPN).
-21. **[2022]** De los siguientes protocolos de seguridad, indique cuál es el más empleado por las VPN de nivel de transporte:
+17. **[2022]** De los siguientes protocolos de seguridad, indique cuál es el más empleado por las VPN de nivel de transporte:
    - **Respuesta correcta:** TLS
    - **Clave:** Las VPN de nivel de transporte (SSL/TLS VPN, como OpenVPN o las de acceso web) usan TLS. IPsec es de nivel de red y MACsec, de enlace.
-22. **[2022]** Indique la respuesta correcta respecto a correspondencia entre los grupos de trabajo de la familia IEEE 802 y su nomenclatura:
+18. **[2022]** Indique la respuesta correcta respecto a correspondencia entre los grupos de trabajo de la familia IEEE 802 y su nomenclatura:
    - **Respuesta correcta:** 802.11 – Wireless LAN
    - **Clave:** 802.11 son las redes de área local inalámbricas. 802.1 son los protocolos de capa superior y de puenteo, 802.3 Ethernet y 802.19 la coexistencia inalámbrica.
 
