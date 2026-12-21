@@ -1,0 +1,492 @@
+{
+ "b": "IV",
+ "t": 4,
+ "tit": "Administración de redes de área local. Gestión de usuarios. Gestión de dispositivos. Monitorización y control de tráfico",
+ "normas": [
+  {
+   "nombre": "RFC 3411 a 3418: arquitectura y protocolos de SNMPv3 (STD 62)",
+   "url": "https://www.rfc-editor.org/rfc/rfc3411"
+  },
+  {
+   "nombre": "RFC 2819: RMON (Remote Network Monitoring MIB)",
+   "url": "https://www.rfc-editor.org/rfc/rfc2819"
+  },
+  {
+   "nombre": "RFC 7011: IPFIX, exportación de información de flujos IP",
+   "url": "https://www.rfc-editor.org/rfc/rfc7011"
+  },
+  {
+   "nombre": "Recomendación UIT-T M.3400: funciones de gestión de la RGT (modelo FCAPS)",
+   "url": "https://www.itu.int/rec/T-REC-M.3400"
+  },
+  {
+   "nombre": "IEEE 802.1X: control de acceso a red basado en puertos",
+   "url": "https://standards.ieee.org/ieee/802.1X/7345/"
+  },
+  {
+   "nombre": "IEEE 802.1Q: puentes y redes con VLAN",
+   "url": "https://standards.ieee.org/ieee/802.1Q/10323/"
+  },
+  {
+   "nombre": "Documentación de Active Directory Domain Services (Microsoft Learn)",
+   "url": "https://learn.microsoft.com/es-es/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview"
+  },
+  {
+   "nombre": "Guía CCN-STIC 827: gestión y uso de dispositivos móviles",
+   "url": "https://www.ccn-cert.cni.es/es/series-ccn-stic/800-guia-esquema-nacional-de-seguridad.html"
+  }
+ ],
+ "resumen": "Tema práctico del Bloque IV que aparece tanto en la primera parte como, sobre todo, en el supuesto de sistemas. Abarca qué hace el administrador de una red local; la gestión de usuarios con servicios de directorio (Active Directory, LDAP), políticas de grupo y control de acceso 802.1X; la gestión de dispositivos (inventario, configuración, VLAN, MDM y modalidades BYOD); y la monitorización y el control del tráfico: modelo FCAPS, SNMP (versiones, operaciones, MIB, traps), RMON, NetFlow e IPFIX, herramientas (Nagios, Zabbix, Wireshark) y calidad de servicio. Incluye los comandos de Windows Server, Linux y Cisco IOS que pide el tribunal.",
+ "clave": [
+  "FCAPS (modelo de gestión OSI/UIT-T): Fallos (Fault), Configuración, Contabilidad (Accounting), Prestaciones o rendimiento (Performance) y Seguridad. «Almacenamiento» NO es una de las áreas.",
+  "Protocolos de gestión de red: SNMP (el más usado, sobre UDP 161 para consultas y 162 para traps) y CMIP (el del modelo OSI, sobre CMIS). NETCONF/YANG y RESTCONF son los modernos de configuración.",
+  "SNMP: gestor (manager) + agentes + MIB (base de información de gestión: el conjunto de objetos con su OID). Operaciones: Get, GetNext, GetBulk (v2c y v3: recuperar tablas grandes), Set, Response, Trap (aviso no solicitado del agente) e Inform (trap con confirmación). La última versión es SNMPv3, que añade autenticación y cifrado (modelo USM).",
+  "Active Directory Domain Services (AD DS): servicio de directorio de Windows Server que almacena los objetos de la red (usuarios, equipos, grupos, impresoras) y facilita su búsqueda y uso. Jerarquía: bosque → árbol → dominio → unidad organizativa (OU). Las GPO se vinculan a sitios, dominios y OU.",
+  "Herramientas Windows: dsa.msc (Usuarios y equipos de Active Directory), gpmc.msc (directivas de grupo), repadmin /replsummary (estado de la replicación entre controladores de dominio), dcdiag (diagnóstico del DC), gpupdate /force y gpresult /r.",
+  "Cisco: switchport mode access + switchport access vlan 10 asigna un puerto de acceso a la VLAN 10; un puerto trunk lleva varias VLAN etiquetadas (tagged) con 802.1Q; ip helper-address reenvía el DHCP a otra subred (DHCP relay).",
+  "MDM (gestión de dispositivos móviles): enrolar = dar de alta cada dispositivo en el MDM y asociarlo a su usuario. Soluciones: Microsoft Intune, Jamf (exclusivo de Apple), Ivanti (antes MobileIron), VMware/Omnissa Workspace ONE. BYOD = Bring Your Own Device.",
+  "Monitorización: Nagios (comprobar la configuración con nagios -v nagios.cfg), Zabbix, PRTG, Prometheus y Grafana, Datadog (plataforma SaaS de monitorización y seguridad con APM); captura de tráfico con Wireshark y tcpdump; análisis de flujos con NetFlow, sFlow e IPFIX.",
+  "ITIL es una colección de buenas prácticas de gestión de servicios de TI (ITIL 4 desde 2019); se aplica a la gestión de incidencias y cambios de la red."
+ ],
+ "secciones": [
+  {
+   "h": "1. La administración de redes de área local",
+   "p": [
+    "Administrar una red local consiste en planificar, configurar, mantener, supervisar y proteger sus elementos (cableado, conmutadores, routers, puntos de acceso, servidores y puestos) y sus servicios (direccionamiento, nombres, directorio, impresión, ficheros) para garantizar la disponibilidad, el rendimiento y la seguridad acordados. El administrador trabaja con inventario y documentación actualizados (topología, direccionamiento IP, VLAN, configuraciones) y con procedimientos de gestión de incidencias, problemas y cambios."
+   ],
+   "tabla": {
+    "cols": [
+     "Área FCAPS",
+     "Objetivo",
+     "Ejemplos de tareas"
+    ],
+    "rows": [
+     [
+      "F · Gestión de fallos (Fault)",
+      "Detectar, aislar, diagnosticar y corregir fallos",
+      "Alarmas, traps SNMP, registro de eventos, diagnóstico con ping y traceroute"
+     ],
+     [
+      "C · Gestión de configuración",
+      "Inventario y control de la configuración de los elementos",
+      "Copias de configuración, gestión de versiones de firmware, alta de equipos, VLAN"
+     ],
+     [
+      "A · Gestión de contabilidad (Accounting)",
+      "Registrar el uso de recursos por usuario o servicio",
+      "Consumo por departamento, cuotas, facturación interna"
+     ],
+     [
+      "P · Gestión de prestaciones (Performance)",
+      "Medir y optimizar el rendimiento",
+      "Ancho de banda, latencia, pérdida de paquetes, uso de CPU, planificación de capacidad"
+     ],
+     [
+      "S · Gestión de seguridad",
+      "Proteger la red y sus recursos",
+      "Control de acceso, registros de auditoría, gestión de claves, cortafuegos"
+     ]
+    ]
+   },
+   "lista": [
+    "FCAPS procede del modelo de gestión OSI (ISO/IEC 7498-4) y de la recomendación UIT-T M.3400. La pregunta trampa típica incluye «gestión del almacenamiento», que NO es un área FCAPS.",
+    "ITIL (Information Technology Infrastructure Library) es una colección de buenas prácticas de gestión de servicios de TI; en la red se aplica a la gestión de incidencias, problemas, cambios, configuración (CMDB) y niveles de servicio (SLA). La versión vigente es ITIL 4.",
+    "Documentación imprescindible: mapa de topología física y lógica, plan de direccionamiento IP y VLAN, inventario de electrónica de red con versiones y números de serie, contraseñas en un gestor seguro y procedimientos de recuperación."
+   ]
+  },
+  {
+   "h": "2. Servicios básicos de la red local",
+   "tabla": {
+    "cols": [
+     "Servicio",
+     "Función",
+     "Datos clave"
+    ],
+    "rows": [
+     [
+      "DHCP",
+      "Asigna automáticamente IP, máscara, puerta de enlace y DNS",
+      "Proceso DORA: Discover, Offer, Request, Acknowledge; puertos UDP 67 (servidor) y 68 (cliente). Reservas por MAC y ámbitos"
+     ],
+     [
+      "DHCP relay",
+      "Reenvía las peticiones DHCP (difusión) a un servidor en otra subred",
+      "En Cisco IOS: ip helper-address 10.30.20.5 en la interfaz o SVI de la VLAN"
+     ],
+     [
+      "DNS",
+      "Traduce nombres a direcciones IP",
+      "Puerto 53 UDP/TCP; registros A, AAAA, CNAME, MX, PTR, NS, SOA, SRV, TXT. Active Directory depende de DNS"
+     ],
+     [
+      "NTP",
+      "Sincroniza la hora",
+      "Puerto UDP 123; imprescindible para Kerberos y para correlacionar registros"
+     ],
+     [
+      "Directorio (LDAP / AD)",
+      "Identidades, autenticación y autorización centralizadas",
+      "LDAP 389, LDAPS 636, Kerberos 88"
+     ],
+     [
+      "Ficheros e impresión",
+      "Compartición de recursos",
+      "SMB/CIFS (445) en Windows, NFS (2049) en Unix/Linux"
+     ],
+     [
+      "Syslog",
+      "Recogida centralizada de registros",
+      "UDP 514 (TLS en 6514)"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "3. Gestión de usuarios: servicios de directorio",
+   "p": "Un servicio de directorio es una base de datos jerárquica, optimizada para lectura, que almacena información sobre los objetos de la red (usuarios, grupos, equipos, impresoras, servicios) y permite autenticarse una sola vez y acceder a los recursos autorizados. LDAP (Lightweight Directory Access Protocol) es el protocolo estándar para consultarlo; los objetos se identifican por su nombre distinguido (DN), por ejemplo cn=Ana,ou=Profesores,dc=organismo,dc=es.",
+   "tabla": {
+    "cols": [
+     "Elemento de Active Directory",
+     "Descripción"
+    ],
+    "rows": [
+     [
+      "Bosque (forest)",
+      "Nivel superior: uno o varios árboles que comparten esquema, catálogo global y relaciones de confianza. Límite de seguridad"
+     ],
+     [
+      "Árbol (tree)",
+      "Dominios con un espacio de nombres DNS contiguo (organismo.es, madrid.organismo.es)"
+     ],
+     [
+      "Dominio",
+      "Unidad administrativa y de replicación con su propia base de usuarios y políticas"
+     ],
+     [
+      "Unidad organizativa (OU)",
+      "Contenedor dentro del dominio para organizar objetos, delegar la administración y vincular GPO"
+     ],
+     [
+      "Controlador de dominio (DC)",
+      "Servidor que ejecuta AD DS, autentica (Kerberos) y replica la base de datos NTDS.dit"
+     ],
+     [
+      "Catálogo global",
+      "Índice parcial de todos los objetos del bosque para búsquedas"
+     ],
+     [
+      "Roles FSMO",
+      "Cinco roles de operación de maestro único: maestro de esquema y de nombres de dominio (bosque); RID, emulador de PDC e infraestructura (dominio)"
+     ],
+     [
+      "Sitios",
+      "Representan la topología física para optimizar la replicación y la autenticación"
+     ]
+    ]
+   },
+   "lista": [
+    "Orden jerárquico que pregunta el tribunal: bosque, árbol, dominio y unidad organizativa.",
+    "Grupos: por ámbito, de dominio local, globales y universales; por tipo, de seguridad (permisos) y de distribución (correo). Buena práctica AGDLP: cuentas en grupos globales, grupos globales en grupos de dominio local y permisos a estos últimos.",
+    "Directivas de grupo (GPO): configuraciones de equipo y de usuario que se aplican en el orden LSDOU (local, sitio, dominio, OU); la última aplicada prevalece. Para aplicar políticas a los profesores, lo recomendable es crear primero una OU Profesores con sus cuentas y vincular allí la GPO.",
+    "Herramientas: Usuarios y equipos de Active Directory (dsa.msc), Administración de directivas de grupo (gpmc.msc), Centro de administración de Active Directory, PowerShell (New-ADUser, Add-ADGroupMember, Get-ADUser), y en línea de comandos dsadd, net user y net group.",
+    "Diagnóstico: repadmin /replsummary (resumen del estado de replicación entre DC), repadmin /showrepl, dcdiag (pruebas de salud del DC), gpupdate /force (forzar la aplicación de directivas) y gpresult /r (directivas aplicadas).",
+    "Entra ID (antes Azure AD) es el servicio de identidad en la nube de Microsoft; con Entra Connect se sincroniza con el AD local. En Linux: OpenLDAP, FreeIPA y Samba como controlador de dominio compatible con AD."
+   ]
+  },
+  {
+   "h": "4. Políticas de cuentas y control de acceso a la red",
+   "lista": [
+    "Ciclo de vida de la cuenta: alta (con la autorización del responsable), modificación de permisos por cambio de puesto, bloqueo y baja inmediata al cesar. Revisión periódica de cuentas y privilegios; cuentas de administración separadas de las de uso diario; nada de cuentas genéricas o compartidas.",
+    "Políticas de contraseñas y bloqueo: longitud mínima, historial, caducidad según el ENS y bloqueo tras varios intentos fallidos. Se recomienda doble factor (MFA) para administradores y accesos remotos.",
+    "Principio de mínimo privilegio y segregación de funciones (ENS, medida op.acc).",
+    "IEEE 802.1X: control de acceso a red basado en puertos. Tres papeles: suplicante (el equipo o usuario), autenticador (el switch o el punto de acceso) y servidor de autenticación (normalmente RADIUS). Usa EAP (EAP-TLS con certificados, PEAP). Si no se autentica, el puerto queda bloqueado o en una VLAN de invitados.",
+    "NAC (Network Access Control): comprueba además el estado del equipo (antivirus, parches) antes de admitirlo.",
+    "Protocolos AAA (autenticación, autorización y contabilidad): RADIUS (UDP 1812/1813, cifra solo la contraseña) y TACACS+ (TCP 49, cifra todo el paquete; habitual para administrar equipos de red)."
+   ]
+  },
+  {
+   "h": "5. Gestión de dispositivos de red",
+   "tabla": {
+    "cols": [
+     "Tarea",
+     "Cómo se hace"
+    ],
+    "rows": [
+     [
+      "Acceso de administración",
+      "SSH (no Telnet), HTTPS, consola serie; red o VLAN de gestión separada (fuera de banda)"
+     ],
+     [
+      "Copias y versiones de configuración",
+      "copy running-config startup-config en Cisco; herramientas como Oxidized o RANCID"
+     ],
+     [
+      "Inventario y descubrimiento",
+      "LLDP (estándar IEEE 802.1AB) y CDP (de Cisco) para descubrir vecinos; escaneo con Nmap"
+     ],
+     [
+      "Actualizaciones",
+      "Firmware y sistema operativo de red al día, con ventana de mantenimiento y plan de vuelta atrás"
+     ],
+     [
+      "Automatización",
+      "Ansible, scripts con Python, NETCONF/RESTCONF con modelos YANG"
+     ],
+     [
+      "Redes definidas por software (SDN)",
+      "Separa el plano de control (controlador centralizado) del plano de datos; OpenFlow"
+     ]
+    ]
+   },
+   "lista": [
+    "VLAN (802.1Q): segmentan la red en dominios de difusión lógicos independientes de la ubicación física. Puerto de acceso (access): pertenece a una sola VLAN y sus tramas van sin etiqueta (untagged). Puerto troncal (trunk): transporta varias VLAN y añade a cada trama la etiqueta con el VLAN ID (tagged), salvo la VLAN nativa.",
+    "Configuración en Cisco IOS de un puerto para un PC de la VLAN 10: interface Gi0/5 → switchport mode access → switchport access vlan 10. «switchport access vlan 1» asigna el puerto a la VLAN 1 (la VLAN por defecto, que conviene no usar para usuarios).",
+    "Comunicación entre VLAN (inter-VLAN): necesita un router (router on a stick) o un switch de capa 3 con interfaces virtuales (SVI: interface vlan 10).",
+    "Luces de la tarjeta de red: en muchas tarjetas Gigabit Ethernet el LED verde indica enlace a la máxima velocidad y el naranja o ámbar que el enlace negocia a una velocidad menor (100 o 10 Mbit/s); también puede indicar un cable de categoría inferior o un dúplex mal negociado.",
+    "Seguridad del switch: port security (limita las MAC por puerto; las MAC sticky aprendidas se guardan en la configuración), DHCP snooping, inspección ARP dinámica, apagar puertos sin uso y BPDU guard (tema IV.10)."
+   ]
+  },
+  {
+   "h": "6. Gestión de dispositivos móviles y de usuario (MDM y UEM)",
+   "tabla": {
+    "cols": [
+     "Modalidad",
+     "Significado",
+     "Quién es el propietario"
+    ],
+    "rows": [
+     [
+      "BYOD (Bring Your Own Device)",
+      "El usuario usa su propio dispositivo para tareas profesionales o educativas",
+      "Usuario"
+     ],
+     [
+      "CYOD (Choose Your Own Device)",
+      "El usuario elige entre un catálogo de dispositivos aprobados",
+      "Organización"
+     ],
+     [
+      "COPE (Corporate Owned, Personally Enabled)",
+      "Dispositivo corporativo que admite uso personal",
+      "Organización"
+     ],
+     [
+      "COBO (Corporate Owned, Business Only)",
+      "Dispositivo corporativo solo para uso profesional",
+      "Organización"
+     ]
+    ]
+   },
+   "lista": [
+    "MDM (Mobile Device Management): gestión centralizada de dispositivos móviles: inventario, políticas (PIN, cifrado), distribución de aplicaciones y certificados, configuración de wifi y VPN, y bloqueo o borrado remoto en caso de pérdida. MAM (Mobile Application Management) gestiona solo las aplicaciones corporativas; UEM (Unified Endpoint Management) unifica móviles, portátiles y equipos de sobremesa.",
+    "Enrolar (inscribir) un dispositivo: darlo de alta en el MDM y emparejarlo con su usuario para que reciba las políticas. En Apple se automatiza con Apple Business Manager o Apple School Manager (inscripción automática); en Android, con Android Enterprise (inscripción sin intervención o zero-touch).",
+    "Soluciones MDM y UEM: Microsoft Intune, Jamf Pro y Jamf Now (exclusivas para dispositivos Apple), Ivanti EPMM (antes MobileIron), Omnissa Workspace ONE (antes VMware AirWatch), Google Endpoint Management, SOTI MobiControl y Kandji (Apple).",
+    "En BYOD conviene separar los datos corporativos de los personales (contenedor o perfil de trabajo) para proteger la información sin invadir la privacidad del usuario, y contar con una política firmada de uso. Referencia: guía CCN-STIC 827."
+   ]
+  },
+  {
+   "h": "7. SNMP y otros protocolos de gestión",
+   "p": "El protocolo simple de gestión de red (SNMP) es el estándar de facto para supervisar y configurar dispositivos de red. La arquitectura tiene un gestor o NMS (Network Management Station), agentes en cada dispositivo y la MIB (Management Information Base), base de información de gestión con los objetos que expone cada dispositivo, identificados por OID (Object Identifier) en un árbol jerárquico (por ejemplo 1.3.6.1.2.1 es MIB-II). La sintaxis de los objetos se define con SMI.",
+   "tabla": {
+    "cols": [
+     "Operación (PDU)",
+     "Quién la envía",
+     "Para qué"
+    ],
+    "rows": [
+     [
+      "GetRequest",
+      "Gestor",
+      "Leer el valor de uno o varios objetos"
+     ],
+     [
+      "GetNextRequest",
+      "Gestor",
+      "Leer el objeto siguiente en el árbol (recorrer tablas)"
+     ],
+     [
+      "GetBulkRequest (v2c y v3)",
+      "Gestor",
+      "Recuperar en una sola petición grandes volúmenes de datos de una tabla MIB"
+     ],
+     [
+      "SetRequest",
+      "Gestor",
+      "Modificar el valor de un objeto (configurar)"
+     ],
+     [
+      "Response",
+      "Agente",
+      "Respuesta a las peticiones anteriores"
+     ],
+     [
+      "Trap",
+      "Agente",
+      "Notificación NO solicitada cuando ocurre un evento (caída de enlace, reinicio); sin confirmación"
+     ],
+     [
+      "InformRequest (v2c y v3)",
+      "Agente o gestor",
+      "Notificación con confirmación de recepción"
+     ]
+    ]
+   },
+   "lista": [
+    "Puertos: UDP 161 en el agente (consultas) y UDP 162 en el gestor (traps).",
+    "Versiones: SNMPv1 (seguridad por cadena de comunidad en claro, por ejemplo public o private), SNMPv2c (añade GetBulk e Inform, sigue con comunidades) y SNMPv3, la última y la única segura: modelo de seguridad por usuario USM con autenticación (HMAC con SHA) y cifrado (AES), y control de acceso por vistas (VACM). Niveles: noAuthNoPriv, authNoPriv y authPriv.",
+    "RMON (Remote Network Monitoring, RFC 2819): extensión de la MIB que permite a una sonda recoger estadísticas de un segmento completo (alarmas, historial, hosts) sin consultar dispositivo a dispositivo.",
+    "CMIP (Common Management Information Protocol): protocolo de gestión del modelo OSI (UIT-T X.711) que usa el servicio CMIS; más completo pero menos implantado que SNMP. CMOT era CMIP sobre TCP/IP.",
+    "NETCONF (RFC 6241, sobre SSH, con XML) y RESTCONF (RFC 8040, sobre HTTPS) configuran equipos con modelos de datos YANG; la telemetría en streaming sustituye al sondeo periódico de SNMP en redes grandes."
+   ]
+  },
+  {
+   "h": "8. Monitorización y análisis del tráfico",
+   "tabla": {
+    "cols": [
+     "Técnica o herramienta",
+     "Qué ofrece"
+    ],
+    "rows": [
+     [
+      "Sondeo SNMP (polling)",
+      "Contadores de interfaces, CPU, memoria y estado de los equipos cada pocos minutos"
+     ],
+     [
+      "NetFlow (Cisco), IPFIX (RFC 7011, estándar IETF) y sFlow (muestreo)",
+      "Información de flujos: quién habla con quién, por qué puerto y cuánto; útil para detectar consumos anómalos y ataques"
+     ],
+     [
+      "Captura de paquetes",
+      "Wireshark (gráfica), tcpdump y tshark (línea de comandos); necesitan un puerto espejo (SPAN) o un TAP de red"
+     ],
+     [
+      "Nagios / Icinga",
+      "Monitorización de equipos y servicios con plugins y alertas; nagios -v /usr/local/nagios/etc/nagios.cfg verifica la configuración antes de reiniciar"
+     ],
+     [
+      "Zabbix",
+      "Monitorización con agentes, SNMP, plantillas y gráficas; código abierto"
+     ],
+     [
+      "PRTG, SolarWinds, Cacti, LibreNMS, MRTG",
+      "Monitorización de red basada en SNMP y gráficas de tráfico"
+     ],
+     [
+      "Prometheus + Grafana",
+      "Métricas en series temporales y paneles; habitual en entornos de contenedores"
+     ],
+     [
+      "Datadog, Dynatrace, New Relic",
+      "Plataformas SaaS de observabilidad: infraestructura, APM (monitorización del rendimiento de aplicaciones), registros y seguridad"
+     ],
+     [
+      "Pila ELK / OpenSearch, Graylog",
+      "Centralización y análisis de registros; un SIEM correlaciona eventos de seguridad"
+     ]
+    ]
+   },
+   "lista": [
+    "Métricas habituales: ancho de banda y utilización de enlaces, latencia (retardo), jitter (variación del retardo), pérdida de paquetes, errores y colisiones de interfaz, disponibilidad (porcentaje de tiempo en servicio) y tiempos de respuesta de los servicios.",
+    "Línea base (baseline): comportamiento normal de la red medido durante un periodo; permite fijar umbrales de alerta y detectar anomalías.",
+    "Comandos de diagnóstico: ping (alcance y latencia, ICMP), tracert / traceroute (ruta salto a salto), ipconfig / ip addr, arp -a, netstat o ss (conexiones y puertos), nslookup o dig (DNS), pathping (Windows), mtr (Linux) e iperf (medir ancho de banda).",
+    "Procedimiento ante «la web no responde»: comprobar la conectividad (ping a la puerta de enlace y al servidor), la resolución de nombres, la ruta (traceroute), el puerto (telnet, nc o Test-NetConnection) y las reglas de filtrado del cortafuegos; después, los registros del servicio."
+   ]
+  },
+  {
+   "h": "9. Control del tráfico y calidad de servicio",
+   "lista": [
+    "Calidad de servicio (QoS): mecanismos para priorizar el tráfico sensible (voz, vídeo) frente al menos urgente. Modelos: best effort (sin garantías), IntServ (reserva de recursos extremo a extremo con RSVP) y DiffServ (marcado de cada paquete con el campo DSCP de la cabecera IP y tratamiento por salto; EF para voz). En la capa 2, el campo PCP de 802.1Q (802.1p) da 8 niveles de prioridad.",
+    "Técnicas: clasificación y marcado, colas (prioridad estricta, WFQ, CBWFQ, LLQ), conformado del tráfico (traffic shaping: retiene en cola el exceso para suavizarlo) y vigilancia (policing: descarta o remarca lo que excede el límite), y evitación de congestión (WRED).",
+    "Control de acceso al tráfico: listas de control de acceso (ACL) en routers y switches, cortafuegos, proxy web con filtrado de contenidos, y limitación de ancho de banda por usuario o aplicación.",
+    "Segmentación: VLAN y subredes por tipo de usuario o servicio (usuarios, servidores, voz, invitados, gestión) para reducir los dominios de difusión y limitar la propagación de incidentes.",
+    "Planificación de capacidad: con las tendencias de uso se anticipa cuándo ampliar enlaces o equipos antes de que haya saturación."
+   ]
+  },
+  {
+   "h": "10. Cómo lo pregunta el tribunal",
+   "lista": [
+    "Primera parte: áreas FCAPS, protocolos de gestión (SNMP, CMIP), operaciones y versiones de SNMP (GetBulk, Trap, MIB, v3), qué es AD DS y su jerarquía, ITIL, MDM (Jamf solo para Apple, BYOD) y plataformas de monitorización (Datadog).",
+    "Supuesto de sistemas: comandos concretos de Cisco IOS (switchport, ip helper-address), Windows Server (dsa.msc, repadmin /replsummary, GPO sobre una OU), Nagios, etiquetado de VLAN (tagged), enrolamiento en MDM y diagnóstico de problemas físicos (LED naranja de la tarjeta).",
+    "Método: lee qué capa falla (física, enlace, red, servicio) y elige la herramienta de esa capa."
+   ]
+  }
+ ],
+ "trampas": [
+  "«Gestión del almacenamiento» NO es un área FCAPS (fallos, configuración, contabilidad, prestaciones y seguridad).",
+  "GetBulk sirve para recuperar tablas MIB grandes; no existía en SNMPv1.",
+  "Un trap lo envía el AGENTE sin que se lo pida el gestor y sin confirmación; el inform sí se confirma.",
+  "SNMP usa UDP (161 y 162), no TCP.",
+  "La última versión de SNMP es la v3, la única con autenticación y cifrado reales.",
+  "Jerarquía de AD: bosque, árbol, dominio, unidad organizativa (de mayor a menor).",
+  "Las GPO no se vinculan a grupos de seguridad, sino a sitios, dominios u OU.",
+  "repadmin /replsummary resume el estado de la replicación; dcdiag diagnostica el controlador.",
+  "Jamf (Now y Pro) es exclusivo de Apple; Intune y Workspace ONE son multiplataforma.",
+  "Enrolar un móvil es darlo de alta en el MDM asociado a su usuario, no instalarle la tarjeta SIM.",
+  "Un puerto de acceso lleva tramas sin etiquetar; las etiquetadas (tagged) van por los troncales.",
+  "ip helper-address hace de relay DHCP; no asigna direcciones por sí mismo.",
+  "CMIP es el protocolo de gestión del modelo OSI, no un protocolo de enrutamiento.",
+  "Datadog es una plataforma de monitorización y seguridad en la nube con APM, no un antivirus."
+ ],
+ "flashcards": [
+  {
+   "f": "Áreas FCAPS",
+   "b": "Fallos, configuración, contabilidad, prestaciones y seguridad."
+  },
+  {
+   "f": "Puertos SNMP",
+   "b": "UDP 161 (consultas al agente) y UDP 162 (traps al gestor)."
+  },
+  {
+   "f": "Operación SNMP para tablas grandes",
+   "b": "GetBulk."
+  },
+  {
+   "f": "Mensaje SNMP no solicitado por un evento",
+   "b": "Trap."
+  },
+  {
+   "f": "MIB",
+   "b": "Base de información de gestión: conjunto de objetos (OID) que expone un dispositivo."
+  },
+  {
+   "f": "Novedad de SNMPv3",
+   "b": "Seguridad: autenticación y cifrado por usuario (USM) y control de acceso (VACM)."
+  },
+  {
+   "f": "Jerarquía de Active Directory",
+   "b": "Bosque, árbol, dominio y unidad organizativa."
+  },
+  {
+   "f": "Comando para el estado de la replicación de AD",
+   "b": "repadmin /replsummary."
+  },
+  {
+   "f": "Herramienta gráfica para usuarios y grupos de AD",
+   "b": "Usuarios y equipos de Active Directory (dsa.msc)."
+  },
+  {
+   "f": "Configurar un puerto Cisco para la VLAN 10",
+   "b": "switchport mode access y switchport access vlan 10."
+  },
+  {
+   "f": "Relay DHCP en Cisco",
+   "b": "ip helper-address <IP del servidor DHCP>."
+  },
+  {
+   "f": "BYOD",
+   "b": "Bring Your Own Device: el usuario trabaja con su propio dispositivo."
+  },
+  {
+   "f": "MDM exclusivo de Apple",
+   "b": "Jamf (Jamf Now, Jamf Pro)."
+  },
+  {
+   "f": "Verificar la configuración de Nagios",
+   "b": "nagios -v /usr/local/nagios/etc/nagios.cfg."
+  },
+  {
+   "f": "Tres papeles de 802.1X",
+   "b": "Suplicante, autenticador (switch o AP) y servidor de autenticación (RADIUS)."
+  }
+ ]
+}

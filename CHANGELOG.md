@@ -1,6 +1,8 @@
 # Registro de cambios
 
 ## 2026-12-21
+- **Bloque IV: temas IV.4, IV.6, IV.8, IV.9 e IV.10 reescritos a nivel de manual** (2.970-3.510 palabras cada uno): gestión de red y SNMP, comunicaciones y móviles, Internet/HTTP/TLS, seguridad perimetral y VPN, y redes locales. Se ha comprobado que cubren los conceptos de todas las preguntas oficiales INAP 2018-2025 de cada tema.
+- La pregunta sobre registros telemáticos (RD 209/2003) de TAI PI 2025 pasa de IV.6 a I.9.
 - **III.2 (lenguajes de programación) y III.4 (orientación a objetos, patrones y UML) reescritos a nivel de manual** (4.012 y 3.472 palabras), cubriendo todos los conceptos de las preguntas oficiales INAP 2018-2025 de ambos temas.
 - **Impresión de las preguntas oficiales de cada tema en formato academia**: misma cabecera que los temas, numeración legible de dos cifras, opciones A)–D), solución destacada en recuadro y maqueta compacta (p. ej. III.1 pasa de 14 a 9 páginas). También en el «pack» tema + chuleta + preguntas. Copia anterior en versions/app-2026-12-21.*
 - **III.9 ampliado** (3.732 palabras): técnicas de diseño de pruebas, TDD/BDD, pirámide de pruebas, estimación (puntos de función, COCOMO, puntos de historia) y camino crítico.

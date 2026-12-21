@@ -1352,163 +1352,493 @@ window.TAI_TEMARIO.IV = [
  {
   "b": "IV",
   "t": 4,
-  "tit": "Administración de redes de área local; gestión de usuarios y de dispositivos; monitorización y control de tráfico",
+  "tit": "Administración de redes de área local. Gestión de usuarios. Gestión de dispositivos. Monitorización y control de tráfico",
   "normas": [
    {
-    "nombre": "IEEE 802.1Q (VLAN) e IEEE 802.1X (control de acceso por puerto)",
-    "url": "https://standards.ieee.org/"
+    "nombre": "RFC 3411 a 3418: arquitectura y protocolos de SNMPv3 (STD 62)",
+    "url": "https://www.rfc-editor.org/rfc/rfc3411"
    },
    {
-    "nombre": "RFC 2131 (DHCP), RFC 3411 (SNMPv3)",
-    "url": "https://www.rfc-editor.org/rfc/rfc2131"
+    "nombre": "RFC 2819: RMON (Remote Network Monitoring MIB)",
+    "url": "https://www.rfc-editor.org/rfc/rfc2819"
    },
    {
-    "nombre": "ITIL 4 · gestión de servicios",
-    "url": "https://www.axelos.com/certifications/itil-service-management"
+    "nombre": "RFC 7011: IPFIX, exportación de información de flujos IP",
+    "url": "https://www.rfc-editor.org/rfc/rfc7011"
+   },
+   {
+    "nombre": "Recomendación UIT-T M.3400: funciones de gestión de la RGT (modelo FCAPS)",
+    "url": "https://www.itu.int/rec/T-REC-M.3400"
+   },
+   {
+    "nombre": "IEEE 802.1X: control de acceso a red basado en puertos",
+    "url": "https://standards.ieee.org/ieee/802.1X/7345/"
+   },
+   {
+    "nombre": "IEEE 802.1Q: puentes y redes con VLAN",
+    "url": "https://standards.ieee.org/ieee/802.1Q/10323/"
+   },
+   {
+    "nombre": "Documentación de Active Directory Domain Services (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/es-es/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview"
+   },
+   {
+    "nombre": "Guía CCN-STIC 827: gestión y uso de dispositivos móviles",
+    "url": "https://www.ccn-cert.cni.es/es/series-ccn-stic/800-guia-esquema-nacional-de-seguridad.html"
    }
   ],
-  "resumen": "Tareas de administración de una LAN; configuración de conmutadores (VLAN, troncales, seguridad de puertos) con ejemplos de Cisco IOS; servicios de red (DHCP, DNS, NTP) y control de acceso (802.1X, RADIUS, NAC); gestión de usuarios (directorio, LDAP, ciclo de vida de las identidades); gestión de dispositivos (inventario, MDM/UEM, modelos BYOD, COPE…); gestión de servicios TI (ITIL, mesa de ayuda); y monitorización y control del tráfico (SNMP, NetFlow, analizadores, herramientas, QoS).",
+  "resumen": "Tema práctico del Bloque IV que aparece tanto en la primera parte como, sobre todo, en el supuesto de sistemas. Abarca qué hace el administrador de una red local; la gestión de usuarios con servicios de directorio (Active Directory, LDAP), políticas de grupo y control de acceso 802.1X; la gestión de dispositivos (inventario, configuración, VLAN, MDM y modalidades BYOD); y la monitorización y el control del tráfico: modelo FCAPS, SNMP (versiones, operaciones, MIB, traps), RMON, NetFlow e IPFIX, herramientas (Nagios, Zabbix, Wireshark) y calidad de servicio. Incluye los comandos de Windows Server, Linux y Cisco IOS que pide el tribunal.",
   "clave": [
-   "VLAN 802.1Q: segmentación lógica; puertos de acceso (una VLAN, sin etiquetar) y troncales (varias VLAN etiquetadas con 4 bytes; VLAN nativa sin etiquetar).",
-   "DHCP: DORA (Discover, Offer, Request, Ack), UDP 67 (servidor) y 68 (cliente).",
-   "SNMP: UDP 161 (consultas) y 162 (traps); MIB = conjunto de objetos (OID) gestionables; SNMPv3 añade autenticación y cifrado.",
-   "802.1X: suplicante (equipo), autenticador (switch o punto de acceso) y servidor de autenticación (RADIUS).",
-   "MDM exclusivo de Apple: Jamf (con Apple Business Manager o Apple School Manager). ITSM: ITIL; herramientas GLPI, ServiceNow, OTRS."
+   "FCAPS (modelo de gestión OSI/UIT-T): Fallos (Fault), Configuración, Contabilidad (Accounting), Prestaciones o rendimiento (Performance) y Seguridad. «Almacenamiento» NO es una de las áreas.",
+   "Protocolos de gestión de red: SNMP (el más usado, sobre UDP 161 para consultas y 162 para traps) y CMIP (el del modelo OSI, sobre CMIS). NETCONF/YANG y RESTCONF son los modernos de configuración.",
+   "SNMP: gestor (manager) + agentes + MIB (base de información de gestión: el conjunto de objetos con su OID). Operaciones: Get, GetNext, GetBulk (v2c y v3: recuperar tablas grandes), Set, Response, Trap (aviso no solicitado del agente) e Inform (trap con confirmación). La última versión es SNMPv3, que añade autenticación y cifrado (modelo USM).",
+   "Active Directory Domain Services (AD DS): servicio de directorio de Windows Server que almacena los objetos de la red (usuarios, equipos, grupos, impresoras) y facilita su búsqueda y uso. Jerarquía: bosque → árbol → dominio → unidad organizativa (OU). Las GPO se vinculan a sitios, dominios y OU.",
+   "Herramientas Windows: dsa.msc (Usuarios y equipos de Active Directory), gpmc.msc (directivas de grupo), repadmin /replsummary (estado de la replicación entre controladores de dominio), dcdiag (diagnóstico del DC), gpupdate /force y gpresult /r.",
+   "Cisco: switchport mode access + switchport access vlan 10 asigna un puerto de acceso a la VLAN 10; un puerto trunk lleva varias VLAN etiquetadas (tagged) con 802.1Q; ip helper-address reenvía el DHCP a otra subred (DHCP relay).",
+   "MDM (gestión de dispositivos móviles): enrolar = dar de alta cada dispositivo en el MDM y asociarlo a su usuario. Soluciones: Microsoft Intune, Jamf (exclusivo de Apple), Ivanti (antes MobileIron), VMware/Omnissa Workspace ONE. BYOD = Bring Your Own Device.",
+   "Monitorización: Nagios (comprobar la configuración con nagios -v nagios.cfg), Zabbix, PRTG, Prometheus y Grafana, Datadog (plataforma SaaS de monitorización y seguridad con APM); captura de tráfico con Wireshark y tcpdump; análisis de flujos con NetFlow, sFlow e IPFIX.",
+   "ITIL es una colección de buenas prácticas de gestión de servicios de TI (ITIL 4 desde 2019); se aplica a la gestión de incidencias y cambios de la red."
   ],
   "secciones": [
    {
-    "h": "1. Tareas de administración de una red local",
+    "h": "1. La administración de redes de área local",
+    "p": [
+     "Administrar una red local consiste en planificar, configurar, mantener, supervisar y proteger sus elementos (cableado, conmutadores, routers, puntos de acceso, servidores y puestos) y sus servicios (direccionamiento, nombres, directorio, impresión, ficheros) para garantizar la disponibilidad, el rendimiento y la seguridad acordados. El administrador trabaja con inventario y documentación actualizados (topología, direccionamiento IP, VLAN, configuraciones) y con procedimientos de gestión de incidencias, problemas y cambios."
+    ],
+    "tabla": {
+     "cols": [
+      "Área FCAPS",
+      "Objetivo",
+      "Ejemplos de tareas"
+     ],
+     "rows": [
+      [
+       "F · Gestión de fallos (Fault)",
+       "Detectar, aislar, diagnosticar y corregir fallos",
+       "Alarmas, traps SNMP, registro de eventos, diagnóstico con ping y traceroute"
+      ],
+      [
+       "C · Gestión de configuración",
+       "Inventario y control de la configuración de los elementos",
+       "Copias de configuración, gestión de versiones de firmware, alta de equipos, VLAN"
+      ],
+      [
+       "A · Gestión de contabilidad (Accounting)",
+       "Registrar el uso de recursos por usuario o servicio",
+       "Consumo por departamento, cuotas, facturación interna"
+      ],
+      [
+       "P · Gestión de prestaciones (Performance)",
+       "Medir y optimizar el rendimiento",
+       "Ancho de banda, latencia, pérdida de paquetes, uso de CPU, planificación de capacidad"
+      ],
+      [
+       "S · Gestión de seguridad",
+       "Proteger la red y sus recursos",
+       "Control de acceso, registros de auditoría, gestión de claves, cortafuegos"
+      ]
+     ]
+    },
     "lista": [
-     "Diseño y documentación (topología física y lógica, plan de direccionamiento IP, inventario de electrónica de red y de cableado), configuración y copia de configuraciones, gestión de cambios, actualización de firmware, seguridad (segmentación, control de acceso, bastionado), monitorización del rendimiento y la disponibilidad, resolución de incidencias y gestión de la capacidad.",
-     "Modelo FCAPS de gestión de red (ISO): gestión de fallos, configuración, contabilidad (accounting), prestaciones (performance) y seguridad.",
-     "Diseño jerárquico de la LAN corporativa: núcleo (core), distribución (enrutamiento entre VLAN, políticas) y acceso (conexión de los usuarios); en redes pequeñas, núcleo colapsado.",
-     "Acceso a la gestión de equipos: consola, SSH (nunca Telnet), red de gestión separada (fuera de banda), autenticación centralizada (TACACS+ o RADIUS) y registro de las acciones."
+     "FCAPS procede del modelo de gestión OSI (ISO/IEC 7498-4) y de la recomendación UIT-T M.3400. La pregunta trampa típica incluye «gestión del almacenamiento», que NO es un área FCAPS.",
+     "ITIL (Information Technology Infrastructure Library) es una colección de buenas prácticas de gestión de servicios de TI; en la red se aplica a la gestión de incidencias, problemas, cambios, configuración (CMDB) y niveles de servicio (SLA). La versión vigente es ITIL 4.",
+     "Documentación imprescindible: mapa de topología física y lógica, plan de direccionamiento IP y VLAN, inventario de electrónica de red con versiones y números de serie, contraseñas en un gestor seguro y procedimientos de recuperación."
     ]
    },
    {
-    "h": "2. Conmutación y VLAN",
-    "lista": [
-     "VLAN (IEEE 802.1Q): divide una red física en varias redes lógicas independientes (dominios de difusión separados) por función o departamento (usuarios, servidores, voz, gestión, invitados). Mejora la seguridad y el rendimiento; la comunicación entre VLAN requiere un router o un conmutador de capa 3 (interfaz virtual SVI).",
-     "Puerto de acceso: pertenece a una sola VLAN y transmite tramas sin etiquetar (equipos finales). Puerto troncal (trunk): transporta varias VLAN añadiendo a la trama Ethernet una etiqueta 802.1Q de 4 bytes (con el VLAN ID de 12 bits: hasta 4094 VLAN). La VLAN nativa viaja sin etiquetar.",
-     "Cisco IOS: interface Gi0/1 → switchport mode access → switchport access vlan 10 (asigna el puerto a la VLAN 10; «switchport access vlan 1» lo deja en la VLAN por defecto); switchport mode trunk y switchport trunk allowed vlan 10,20 para troncales. SVI: interface vlan 10 → ip address 10.30.16.1 255.255.255.0 → no shutdown. show vlan brief, show interfaces trunk, show running-config, copy running-config startup-config.",
-     "Seguridad de puertos (port security): limita las MAC permitidas en un puerto; con «sticky» el conmutador aprende dinámicamente la MAC conectada y la incorpora a la configuración como dirección segura. Acciones ante violación: protect, restrict o shutdown (err-disable).",
-     "Otras protecciones: DHCP snooping (solo puertos de confianza responden DHCP), inspección dinámica de ARP (DAI), protección de BPDU y root guard para STP, desactivar puertos no usados y asignarlos a una VLAN sin uso.",
-     "Redundancia: Spanning Tree (STP 802.1D, RSTP 802.1w, MSTP 802.1s; tema IV.10) y agregación de enlaces LACP (802.3ad/802.1AX).",
-     "Autonegociación de velocidad y dúplex: si un dispositivo nuevo no negocia correctamente con Gigabit Ethernet, revisar cableado, dúplex y velocidad configurados en ambos extremos."
-    ]
-   },
-   {
-    "h": "3. Servicios básicos de red",
+    "h": "2. Servicios básicos de la red local",
     "tabla": {
      "cols": [
       "Servicio",
-      "Funcionamiento y claves"
+      "Función",
+      "Datos clave"
      ],
      "rows": [
       [
        "DHCP",
-       "Asigna automáticamente IP, máscara, puerta de enlace, DNS y otros parámetros. Proceso DORA: Discover (difusión del cliente), Offer, Request y Acknowledge. UDP 67/68. Ámbitos, exclusiones, reservas por MAC y concesiones (lease). Agente de retransmisión (DHCP relay o ip helper-address) para servir a otras subredes"
+       "Asigna automáticamente IP, máscara, puerta de enlace y DNS",
+       "Proceso DORA: Discover, Offer, Request, Acknowledge; puertos UDP 67 (servidor) y 68 (cliente). Reservas por MAC y ámbitos"
+      ],
+      [
+       "DHCP relay",
+       "Reenvía las peticiones DHCP (difusión) a un servidor en otra subred",
+       "En Cisco IOS: ip helper-address 10.30.20.5 en la interfaz o SVI de la VLAN"
       ],
       [
        "DNS",
-       "Resolución de nombres (tema IV.8): servidores internos (Active Directory integra DNS), reenviadores y zonas directas e inversas"
+       "Traduce nombres a direcciones IP",
+       "Puerto 53 UDP/TCP; registros A, AAAA, CNAME, MX, PTR, NS, SOA, SRV, TXT. Active Directory depende de DNS"
       ],
       [
        "NTP",
-       "Sincronización horaria (UDP 123); imprescindible para Kerberos, registros y certificados"
+       "Sincroniza la hora",
+       "Puerto UDP 123; imprescindible para Kerberos y para correlacionar registros"
       ],
       [
-       "Directorio (LDAP)",
-       "Base de identidades: Active Directory u OpenLDAP; LDAP 389, LDAPS 636"
+       "Directorio (LDAP / AD)",
+       "Identidades, autenticación y autorización centralizadas",
+       "LDAP 389, LDAPS 636, Kerberos 88"
       ],
       [
-       "Servidores de ficheros e impresión",
-       "Recursos compartidos SMB (445) o NFS (2049); colas de impresión (tema II.2)"
+       "Ficheros e impresión",
+       "Compartición de recursos",
+       "SMB/CIFS (445) en Windows, NFS (2049) en Unix/Linux"
+      ],
+      [
+       "Syslog",
+       "Recogida centralizada de registros",
+       "UDP 514 (TLS en 6514)"
       ]
      ]
     }
    },
    {
-    "h": "4. Gestión de usuarios y control de acceso a la red",
-    "lista": [
-     "Gestión de identidades y accesos (IAM): ciclo de vida de los usuarios (alta, modificación, baja inmediata al cesar), cuentas nominativas, roles y grupos, mínimo privilegio, revisiones periódicas de permisos y segregación de funciones. Autenticación multifactor (exigida por el ENS para accesos remotos y privilegiados).",
-     "Servicio de directorio centralizado (Active Directory, Entra ID, OpenLDAP) e inicio de sesión único (SSO con Kerberos, SAML u OpenID Connect).",
-     "Control de acceso a la red por puerto IEEE 802.1X: el suplicante (equipo del usuario) se autentica ante el autenticador (conmutador o punto de acceso), que consulta a un servidor de autenticación RADIUS (Microsoft NPS, FreeRADIUS, Cisco ISE) mediante EAP (EAP-TLS con certificados, PEAP). Hasta autenticarse, el puerto solo deja pasar tráfico EAP. Permite asignar la VLAN dinámicamente.",
-     "RADIUS (UDP 1812 autenticación y 1813 contabilidad): AAA (autenticación, autorización y contabilidad). TACACS+ (TCP 49): separa las tres funciones y cifra todo el paquete; habitual para administrar equipos de red.",
-     "NAC (control de acceso a la red): comprueba además el estado de seguridad del equipo (antivirus, parches) antes de admitirlo, y lo aísla en una VLAN de cuarentena si no cumple. Portal cautivo para invitados."
-    ]
-   },
-   {
-    "h": "5. Gestión de dispositivos",
-    "lista": [
-     "Inventario y gestión de activos (CMDB): hardware y software, licencias, ubicación y responsable; herramientas como GLPI con su agente, OCS Inventory, Microsoft Intune o Configuration Manager. Es la primera medida de seguridad del ENS [op.exp.1 inventario de activos].",
-     "Gestión de dispositivos móviles (MDM) y gestión unificada de puntos finales (UEM): inscripción, aplicación de configuraciones y restricciones, distribución de aplicaciones, cifrado, código de bloqueo, localización y borrado remoto. Productos: Microsoft Intune, Omnissa Workspace ONE, Ivanti, Jamf (exclusivo para dispositivos Apple: iPhone, iPad y Mac) y Google Endpoint Management.",
-     "Inscripción automática: Apple Business Manager y Apple School Manager con inscripción automatizada de dispositivos (ADE), Android Enterprise (zero-touch) y Windows Autopilot.",
-     "Modelos de uso: BYOD (Bring Your Own Device: el usuario usa su dispositivo personal para el trabajo; se separan los datos corporativos en un contenedor o perfil de trabajo), CYOD (el usuario elige entre un catálogo de la organización), COPE (dispositivo corporativo que permite uso personal) y COBO (corporativo de uso exclusivamente profesional).",
-     "Gestión de aplicaciones móviles (MAM): protege los datos corporativos dentro de las aplicaciones sin gestionar todo el dispositivo."
-    ]
-   },
-   {
-    "h": "6. Gestión de servicios TI: ITIL y mesa de ayuda",
-    "lista": [
-     "ITIL (Information Technology Infrastructure Library): marco de buenas prácticas para la gestión de servicios TI (ITSM). ITIL 4 se basa en el sistema de valor del servicio, la cadena de valor y 34 prácticas (gestión de incidentes, problemas, cambios, peticiones de servicio, configuración, niveles de servicio, mesa de servicio, continuidad…). Norma relacionada: ISO/IEC 20000.",
-     "Incidente: interrupción no planificada o reducción de la calidad de un servicio (objetivo: restaurar cuanto antes). Problema: causa de uno o más incidentes (objetivo: eliminar la causa raíz). Petición de servicio: solicitud estándar (alta de usuario, acceso). Cambio: modificación controlada (normales, estándar y de emergencia; comité CAB).",
-     "Acuerdo de nivel de servicio (SLA) con el usuario, acuerdo de nivel operativo (OLA) interno y contratos de soporte (UC) con proveedores. Prioridad = impacto × urgencia.",
-     "Herramientas ITSM: ServiceNow, GLPI, OTRS/Znuny, Jira Service Management, BMC Helix, Remedy. Control remoto de puestos para el soporte (tema IV.5)."
-    ]
-   },
-   {
-    "h": "7. Monitorización y control del tráfico",
+    "h": "3. Gestión de usuarios: servicios de directorio",
+    "p": "Un servicio de directorio es una base de datos jerárquica, optimizada para lectura, que almacena información sobre los objetos de la red (usuarios, grupos, equipos, impresoras, servicios) y permite autenticarse una sola vez y acceder a los recursos autorizados. LDAP (Lightweight Directory Access Protocol) es el protocolo estándar para consultarlo; los objetos se identifican por su nombre distinguido (DN), por ejemplo cn=Ana,ou=Profesores,dc=organismo,dc=es.",
     "tabla": {
      "cols": [
-      "Técnica",
+      "Elemento de Active Directory",
       "Descripción"
      ],
      "rows": [
       [
-       "SNMP",
-       "Protocolo de gestión: el gestor (NMS) consulta a los agentes de los dispositivos (GET, GETNEXT, GETBULK, SET; UDP 161) y estos envían notificaciones asíncronas (traps e informs; UDP 162). La MIB (Management Information Base) es el conjunto de objetos gestionables del dispositivo, identificados por OID en un árbol jerárquico. v1 y v2c usan comunidades en claro; v3 añade autenticación, integridad y cifrado (USM)"
+       "Bosque (forest)",
+       "Nivel superior: uno o varios árboles que comparten esquema, catálogo global y relaciones de confianza. Límite de seguridad"
       ],
       [
-       "Flujos (NetFlow, sFlow, IPFIX)",
-       "Los routers exportan estadísticas de las conversaciones (origen, destino, puertos, bytes) para analizar quién consume el ancho de banda"
+       "Árbol (tree)",
+       "Dominios con un espacio de nombres DNS contiguo (organismo.es, madrid.organismo.es)"
       ],
       [
-       "Captura de paquetes",
-       "Analizadores como Wireshark y tcpdump (tcpdump -i eth0 port 443 -w captura.pcap); puertos espejo (SPAN) o TAP en los conmutadores"
+       "Dominio",
+       "Unidad administrativa y de replicación con su propia base de usuarios y políticas"
       ],
       [
-       "Registros (syslog)",
-       "Centralización de registros (UDP/TCP 514) en un servidor o SIEM"
+       "Unidad organizativa (OU)",
+       "Contenedor dentro del dominio para organizar objetos, delegar la administración y vincular GPO"
       ],
       [
-       "Monitorización de disponibilidad",
-       "Comprobaciones periódicas de equipos y servicios (ping, puertos, HTTP), alertas y paneles: Nagios (comandos check_http para vigilar una URL), Zabbix, PRTG, Icinga, LibreNMS, Prometheus con Grafana"
+       "Controlador de dominio (DC)",
+       "Servidor que ejecuta AD DS, autentica (Kerberos) y replica la base de datos NTDS.dit"
       ],
       [
-       "Monitorización de la seguridad",
-       "IDS/IPS (Snort, Suricata), SIEM; en el sector público, sondas del CCN-CERT y la solución EMMA (visibilidad y control de la red)"
+       "Catálogo global",
+       "Índice parcial de todos los objetos del bosque para búsquedas"
+      ],
+      [
+       "Roles FSMO",
+       "Cinco roles de operación de maestro único: maestro de esquema y de nombres de dominio (bosque); RID, emulador de PDC e infraestructura (dominio)"
+      ],
+      [
+       "Sitios",
+       "Representan la topología física para optimizar la replicación y la autenticación"
       ]
      ]
     },
     "lista": [
-     "Calidad de servicio (QoS): clasificación y marcado del tráfico (DSCP en IP, CoS 802.1p en Ethernet), colas con prioridad para voz y vídeo, limitación (policing) y conformado (shaping) del ancho de banda.",
-     "Control del tráfico: listas de control de acceso (ACL) en routers y conmutadores de capa 3, cortafuegos internos entre segmentos, proxies web con filtrado de contenidos y limitación de ancho de banda por aplicación.",
-     "Métricas de rendimiento: ancho de banda y utilización, latencia, variación de la latencia (jitter), pérdida de paquetes, errores en interfaces y disponibilidad."
+     "Orden jerárquico que pregunta el tribunal: bosque, árbol, dominio y unidad organizativa.",
+     "Grupos: por ámbito, de dominio local, globales y universales; por tipo, de seguridad (permisos) y de distribución (correo). Buena práctica AGDLP: cuentas en grupos globales, grupos globales en grupos de dominio local y permisos a estos últimos.",
+     "Directivas de grupo (GPO): configuraciones de equipo y de usuario que se aplican en el orden LSDOU (local, sitio, dominio, OU); la última aplicada prevalece. Para aplicar políticas a los profesores, lo recomendable es crear primero una OU Profesores con sus cuentas y vincular allí la GPO.",
+     "Herramientas: Usuarios y equipos de Active Directory (dsa.msc), Administración de directivas de grupo (gpmc.msc), Centro de administración de Active Directory, PowerShell (New-ADUser, Add-ADGroupMember, Get-ADUser), y en línea de comandos dsadd, net user y net group.",
+     "Diagnóstico: repadmin /replsummary (resumen del estado de replicación entre DC), repadmin /showrepl, dcdiag (pruebas de salud del DC), gpupdate /force (forzar la aplicación de directivas) y gpresult /r (directivas aplicadas).",
+     "Entra ID (antes Azure AD) es el servicio de identidad en la nube de Microsoft; con Entra Connect se sincroniza con el AD local. En Linux: OpenLDAP, FreeIPA y Samba como controlador de dominio compatible con AD."
+    ]
+   },
+   {
+    "h": "4. Políticas de cuentas y control de acceso a la red",
+    "lista": [
+     "Ciclo de vida de la cuenta: alta (con la autorización del responsable), modificación de permisos por cambio de puesto, bloqueo y baja inmediata al cesar. Revisión periódica de cuentas y privilegios; cuentas de administración separadas de las de uso diario; nada de cuentas genéricas o compartidas.",
+     "Políticas de contraseñas y bloqueo: longitud mínima, historial, caducidad según el ENS y bloqueo tras varios intentos fallidos. Se recomienda doble factor (MFA) para administradores y accesos remotos.",
+     "Principio de mínimo privilegio y segregación de funciones (ENS, medida op.acc).",
+     "IEEE 802.1X: control de acceso a red basado en puertos. Tres papeles: suplicante (el equipo o usuario), autenticador (el switch o el punto de acceso) y servidor de autenticación (normalmente RADIUS). Usa EAP (EAP-TLS con certificados, PEAP). Si no se autentica, el puerto queda bloqueado o en una VLAN de invitados.",
+     "NAC (Network Access Control): comprueba además el estado del equipo (antivirus, parches) antes de admitirlo.",
+     "Protocolos AAA (autenticación, autorización y contabilidad): RADIUS (UDP 1812/1813, cifra solo la contraseña) y TACACS+ (TCP 49, cifra todo el paquete; habitual para administrar equipos de red)."
+    ]
+   },
+   {
+    "h": "5. Gestión de dispositivos de red",
+    "tabla": {
+     "cols": [
+      "Tarea",
+      "Cómo se hace"
+     ],
+     "rows": [
+      [
+       "Acceso de administración",
+       "SSH (no Telnet), HTTPS, consola serie; red o VLAN de gestión separada (fuera de banda)"
+      ],
+      [
+       "Copias y versiones de configuración",
+       "copy running-config startup-config en Cisco; herramientas como Oxidized o RANCID"
+      ],
+      [
+       "Inventario y descubrimiento",
+       "LLDP (estándar IEEE 802.1AB) y CDP (de Cisco) para descubrir vecinos; escaneo con Nmap"
+      ],
+      [
+       "Actualizaciones",
+       "Firmware y sistema operativo de red al día, con ventana de mantenimiento y plan de vuelta atrás"
+      ],
+      [
+       "Automatización",
+       "Ansible, scripts con Python, NETCONF/RESTCONF con modelos YANG"
+      ],
+      [
+       "Redes definidas por software (SDN)",
+       "Separa el plano de control (controlador centralizado) del plano de datos; OpenFlow"
+      ]
+     ]
+    },
+    "lista": [
+     "VLAN (802.1Q): segmentan la red en dominios de difusión lógicos independientes de la ubicación física. Puerto de acceso (access): pertenece a una sola VLAN y sus tramas van sin etiqueta (untagged). Puerto troncal (trunk): transporta varias VLAN y añade a cada trama la etiqueta con el VLAN ID (tagged), salvo la VLAN nativa.",
+     "Configuración en Cisco IOS de un puerto para un PC de la VLAN 10: interface Gi0/5 → switchport mode access → switchport access vlan 10. «switchport access vlan 1» asigna el puerto a la VLAN 1 (la VLAN por defecto, que conviene no usar para usuarios).",
+     "Comunicación entre VLAN (inter-VLAN): necesita un router (router on a stick) o un switch de capa 3 con interfaces virtuales (SVI: interface vlan 10).",
+     "Luces de la tarjeta de red: en muchas tarjetas Gigabit Ethernet el LED verde indica enlace a la máxima velocidad y el naranja o ámbar que el enlace negocia a una velocidad menor (100 o 10 Mbit/s); también puede indicar un cable de categoría inferior o un dúplex mal negociado.",
+     "Seguridad del switch: port security (limita las MAC por puerto; las MAC sticky aprendidas se guardan en la configuración), DHCP snooping, inspección ARP dinámica, apagar puertos sin uso y BPDU guard (tema IV.10)."
+    ]
+   },
+   {
+    "h": "6. Gestión de dispositivos móviles y de usuario (MDM y UEM)",
+    "tabla": {
+     "cols": [
+      "Modalidad",
+      "Significado",
+      "Quién es el propietario"
+     ],
+     "rows": [
+      [
+       "BYOD (Bring Your Own Device)",
+       "El usuario usa su propio dispositivo para tareas profesionales o educativas",
+       "Usuario"
+      ],
+      [
+       "CYOD (Choose Your Own Device)",
+       "El usuario elige entre un catálogo de dispositivos aprobados",
+       "Organización"
+      ],
+      [
+       "COPE (Corporate Owned, Personally Enabled)",
+       "Dispositivo corporativo que admite uso personal",
+       "Organización"
+      ],
+      [
+       "COBO (Corporate Owned, Business Only)",
+       "Dispositivo corporativo solo para uso profesional",
+       "Organización"
+      ]
+     ]
+    },
+    "lista": [
+     "MDM (Mobile Device Management): gestión centralizada de dispositivos móviles: inventario, políticas (PIN, cifrado), distribución de aplicaciones y certificados, configuración de wifi y VPN, y bloqueo o borrado remoto en caso de pérdida. MAM (Mobile Application Management) gestiona solo las aplicaciones corporativas; UEM (Unified Endpoint Management) unifica móviles, portátiles y equipos de sobremesa.",
+     "Enrolar (inscribir) un dispositivo: darlo de alta en el MDM y emparejarlo con su usuario para que reciba las políticas. En Apple se automatiza con Apple Business Manager o Apple School Manager (inscripción automática); en Android, con Android Enterprise (inscripción sin intervención o zero-touch).",
+     "Soluciones MDM y UEM: Microsoft Intune, Jamf Pro y Jamf Now (exclusivas para dispositivos Apple), Ivanti EPMM (antes MobileIron), Omnissa Workspace ONE (antes VMware AirWatch), Google Endpoint Management, SOTI MobiControl y Kandji (Apple).",
+     "En BYOD conviene separar los datos corporativos de los personales (contenedor o perfil de trabajo) para proteger la información sin invadir la privacidad del usuario, y contar con una política firmada de uso. Referencia: guía CCN-STIC 827."
+    ]
+   },
+   {
+    "h": "7. SNMP y otros protocolos de gestión",
+    "p": "El protocolo simple de gestión de red (SNMP) es el estándar de facto para supervisar y configurar dispositivos de red. La arquitectura tiene un gestor o NMS (Network Management Station), agentes en cada dispositivo y la MIB (Management Information Base), base de información de gestión con los objetos que expone cada dispositivo, identificados por OID (Object Identifier) en un árbol jerárquico (por ejemplo 1.3.6.1.2.1 es MIB-II). La sintaxis de los objetos se define con SMI.",
+    "tabla": {
+     "cols": [
+      "Operación (PDU)",
+      "Quién la envía",
+      "Para qué"
+     ],
+     "rows": [
+      [
+       "GetRequest",
+       "Gestor",
+       "Leer el valor de uno o varios objetos"
+      ],
+      [
+       "GetNextRequest",
+       "Gestor",
+       "Leer el objeto siguiente en el árbol (recorrer tablas)"
+      ],
+      [
+       "GetBulkRequest (v2c y v3)",
+       "Gestor",
+       "Recuperar en una sola petición grandes volúmenes de datos de una tabla MIB"
+      ],
+      [
+       "SetRequest",
+       "Gestor",
+       "Modificar el valor de un objeto (configurar)"
+      ],
+      [
+       "Response",
+       "Agente",
+       "Respuesta a las peticiones anteriores"
+      ],
+      [
+       "Trap",
+       "Agente",
+       "Notificación NO solicitada cuando ocurre un evento (caída de enlace, reinicio); sin confirmación"
+      ],
+      [
+       "InformRequest (v2c y v3)",
+       "Agente o gestor",
+       "Notificación con confirmación de recepción"
+      ]
+     ]
+    },
+    "lista": [
+     "Puertos: UDP 161 en el agente (consultas) y UDP 162 en el gestor (traps).",
+     "Versiones: SNMPv1 (seguridad por cadena de comunidad en claro, por ejemplo public o private), SNMPv2c (añade GetBulk e Inform, sigue con comunidades) y SNMPv3, la última y la única segura: modelo de seguridad por usuario USM con autenticación (HMAC con SHA) y cifrado (AES), y control de acceso por vistas (VACM). Niveles: noAuthNoPriv, authNoPriv y authPriv.",
+     "RMON (Remote Network Monitoring, RFC 2819): extensión de la MIB que permite a una sonda recoger estadísticas de un segmento completo (alarmas, historial, hosts) sin consultar dispositivo a dispositivo.",
+     "CMIP (Common Management Information Protocol): protocolo de gestión del modelo OSI (UIT-T X.711) que usa el servicio CMIS; más completo pero menos implantado que SNMP. CMOT era CMIP sobre TCP/IP.",
+     "NETCONF (RFC 6241, sobre SSH, con XML) y RESTCONF (RFC 8040, sobre HTTPS) configuran equipos con modelos de datos YANG; la telemetría en streaming sustituye al sondeo periódico de SNMP en redes grandes."
+    ]
+   },
+   {
+    "h": "8. Monitorización y análisis del tráfico",
+    "tabla": {
+     "cols": [
+      "Técnica o herramienta",
+      "Qué ofrece"
+     ],
+     "rows": [
+      [
+       "Sondeo SNMP (polling)",
+       "Contadores de interfaces, CPU, memoria y estado de los equipos cada pocos minutos"
+      ],
+      [
+       "NetFlow (Cisco), IPFIX (RFC 7011, estándar IETF) y sFlow (muestreo)",
+       "Información de flujos: quién habla con quién, por qué puerto y cuánto; útil para detectar consumos anómalos y ataques"
+      ],
+      [
+       "Captura de paquetes",
+       "Wireshark (gráfica), tcpdump y tshark (línea de comandos); necesitan un puerto espejo (SPAN) o un TAP de red"
+      ],
+      [
+       "Nagios / Icinga",
+       "Monitorización de equipos y servicios con plugins y alertas; nagios -v /usr/local/nagios/etc/nagios.cfg verifica la configuración antes de reiniciar"
+      ],
+      [
+       "Zabbix",
+       "Monitorización con agentes, SNMP, plantillas y gráficas; código abierto"
+      ],
+      [
+       "PRTG, SolarWinds, Cacti, LibreNMS, MRTG",
+       "Monitorización de red basada en SNMP y gráficas de tráfico"
+      ],
+      [
+       "Prometheus + Grafana",
+       "Métricas en series temporales y paneles; habitual en entornos de contenedores"
+      ],
+      [
+       "Datadog, Dynatrace, New Relic",
+       "Plataformas SaaS de observabilidad: infraestructura, APM (monitorización del rendimiento de aplicaciones), registros y seguridad"
+      ],
+      [
+       "Pila ELK / OpenSearch, Graylog",
+       "Centralización y análisis de registros; un SIEM correlaciona eventos de seguridad"
+      ]
+     ]
+    },
+    "lista": [
+     "Métricas habituales: ancho de banda y utilización de enlaces, latencia (retardo), jitter (variación del retardo), pérdida de paquetes, errores y colisiones de interfaz, disponibilidad (porcentaje de tiempo en servicio) y tiempos de respuesta de los servicios.",
+     "Línea base (baseline): comportamiento normal de la red medido durante un periodo; permite fijar umbrales de alerta y detectar anomalías.",
+     "Comandos de diagnóstico: ping (alcance y latencia, ICMP), tracert / traceroute (ruta salto a salto), ipconfig / ip addr, arp -a, netstat o ss (conexiones y puertos), nslookup o dig (DNS), pathping (Windows), mtr (Linux) e iperf (medir ancho de banda).",
+     "Procedimiento ante «la web no responde»: comprobar la conectividad (ping a la puerta de enlace y al servidor), la resolución de nombres, la ruta (traceroute), el puerto (telnet, nc o Test-NetConnection) y las reglas de filtrado del cortafuegos; después, los registros del servicio."
+    ]
+   },
+   {
+    "h": "9. Control del tráfico y calidad de servicio",
+    "lista": [
+     "Calidad de servicio (QoS): mecanismos para priorizar el tráfico sensible (voz, vídeo) frente al menos urgente. Modelos: best effort (sin garantías), IntServ (reserva de recursos extremo a extremo con RSVP) y DiffServ (marcado de cada paquete con el campo DSCP de la cabecera IP y tratamiento por salto; EF para voz). En la capa 2, el campo PCP de 802.1Q (802.1p) da 8 niveles de prioridad.",
+     "Técnicas: clasificación y marcado, colas (prioridad estricta, WFQ, CBWFQ, LLQ), conformado del tráfico (traffic shaping: retiene en cola el exceso para suavizarlo) y vigilancia (policing: descarta o remarca lo que excede el límite), y evitación de congestión (WRED).",
+     "Control de acceso al tráfico: listas de control de acceso (ACL) en routers y switches, cortafuegos, proxy web con filtrado de contenidos, y limitación de ancho de banda por usuario o aplicación.",
+     "Segmentación: VLAN y subredes por tipo de usuario o servicio (usuarios, servidores, voz, invitados, gestión) para reducir los dominios de difusión y limitar la propagación de incidentes.",
+     "Planificación de capacidad: con las tendencias de uso se anticipa cuándo ampliar enlaces o equipos antes de que haya saturación."
+    ]
+   },
+   {
+    "h": "10. Cómo lo pregunta el tribunal",
+    "lista": [
+     "Primera parte: áreas FCAPS, protocolos de gestión (SNMP, CMIP), operaciones y versiones de SNMP (GetBulk, Trap, MIB, v3), qué es AD DS y su jerarquía, ITIL, MDM (Jamf solo para Apple, BYOD) y plataformas de monitorización (Datadog).",
+     "Supuesto de sistemas: comandos concretos de Cisco IOS (switchport, ip helper-address), Windows Server (dsa.msc, repadmin /replsummary, GPO sobre una OU), Nagios, etiquetado de VLAN (tagged), enrolamiento en MDM y diagnóstico de problemas físicos (LED naranja de la tarjeta).",
+     "Método: lee qué capa falla (física, enlace, red, servicio) y elige la herramienta de esa capa."
     ]
    }
   ],
   "trampas": [
-   "Las VLAN separan dominios de DIFUSIÓN; para comunicar VLAN hace falta enrutamiento (capa 3).",
-   "La etiqueta 802.1Q añade 4 bytes y solo se usa en enlaces troncales; la VLAN nativa no se etiqueta.",
-   "«switchport access vlan 1» asigna el puerto de acceso a la VLAN 1.",
-   "Port security «sticky» aprende las MAC dinámicamente y las guarda como seguras.",
-   "SNMP usa UDP 161 para consultas y 162 para traps.",
-   "La MIB es el conjunto de objetos (OID) disponibles en un dispositivo SNMP.",
-   "En 802.1X el switch es el AUTENTICADOR; el servidor RADIUS autentica.",
-   "BYOD: dispositivo PERSONAL usado para trabajar; COPE: corporativo con uso personal.",
-   "Incidente ≠ problema: el problema es la causa de los incidentes.",
-   "Jamf es la solución de gestión de dispositivos exclusiva para Apple."
+   "«Gestión del almacenamiento» NO es un área FCAPS (fallos, configuración, contabilidad, prestaciones y seguridad).",
+   "GetBulk sirve para recuperar tablas MIB grandes; no existía en SNMPv1.",
+   "Un trap lo envía el AGENTE sin que se lo pida el gestor y sin confirmación; el inform sí se confirma.",
+   "SNMP usa UDP (161 y 162), no TCP.",
+   "La última versión de SNMP es la v3, la única con autenticación y cifrado reales.",
+   "Jerarquía de AD: bosque, árbol, dominio, unidad organizativa (de mayor a menor).",
+   "Las GPO no se vinculan a grupos de seguridad, sino a sitios, dominios u OU.",
+   "repadmin /replsummary resume el estado de la replicación; dcdiag diagnostica el controlador.",
+   "Jamf (Now y Pro) es exclusivo de Apple; Intune y Workspace ONE son multiplataforma.",
+   "Enrolar un móvil es darlo de alta en el MDM asociado a su usuario, no instalarle la tarjeta SIM.",
+   "Un puerto de acceso lleva tramas sin etiquetar; las etiquetadas (tagged) van por los troncales.",
+   "ip helper-address hace de relay DHCP; no asigna direcciones por sí mismo.",
+   "CMIP es el protocolo de gestión del modelo OSI, no un protocolo de enrutamiento.",
+   "Datadog es una plataforma de monitorización y seguridad en la nube con APM, no un antivirus."
+  ],
+  "flashcards": [
+   {
+    "f": "Áreas FCAPS",
+    "b": "Fallos, configuración, contabilidad, prestaciones y seguridad."
+   },
+   {
+    "f": "Puertos SNMP",
+    "b": "UDP 161 (consultas al agente) y UDP 162 (traps al gestor)."
+   },
+   {
+    "f": "Operación SNMP para tablas grandes",
+    "b": "GetBulk."
+   },
+   {
+    "f": "Mensaje SNMP no solicitado por un evento",
+    "b": "Trap."
+   },
+   {
+    "f": "MIB",
+    "b": "Base de información de gestión: conjunto de objetos (OID) que expone un dispositivo."
+   },
+   {
+    "f": "Novedad de SNMPv3",
+    "b": "Seguridad: autenticación y cifrado por usuario (USM) y control de acceso (VACM)."
+   },
+   {
+    "f": "Jerarquía de Active Directory",
+    "b": "Bosque, árbol, dominio y unidad organizativa."
+   },
+   {
+    "f": "Comando para el estado de la replicación de AD",
+    "b": "repadmin /replsummary."
+   },
+   {
+    "f": "Herramienta gráfica para usuarios y grupos de AD",
+    "b": "Usuarios y equipos de Active Directory (dsa.msc)."
+   },
+   {
+    "f": "Configurar un puerto Cisco para la VLAN 10",
+    "b": "switchport mode access y switchport access vlan 10."
+   },
+   {
+    "f": "Relay DHCP en Cisco",
+    "b": "ip helper-address <IP del servidor DHCP>."
+   },
+   {
+    "f": "BYOD",
+    "b": "Bring Your Own Device: el usuario trabaja con su propio dispositivo."
+   },
+   {
+    "f": "MDM exclusivo de Apple",
+    "b": "Jamf (Jamf Now, Jamf Pro)."
+   },
+   {
+    "f": "Verificar la configuración de Nagios",
+    "b": "nagios -v /usr/local/nagios/etc/nagios.cfg."
+   },
+   {
+    "f": "Tres papeles de 802.1X",
+    "b": "Suplicante, autenticador (switch o AP) y servidor de autenticación (RADIUS)."
+   }
   ]
  },
  {
@@ -1884,177 +2214,280 @@ window.TAI_TEMARIO.IV = [
   "tit": "Comunicaciones: medios de transmisión, modos de comunicación, equipos terminales y de interconexión, redes de conmutación y de difusión, comunicaciones móviles e inalámbricas",
   "normas": [
    {
-    "nombre": "ANSI/TIA-568 e ISO/IEC 11801 (cableado estructurado)",
-    "url": "https://tiaonline.org/"
+    "nombre": "Ley 11/2022, de 28 de junio, General de Telecomunicaciones",
+    "url": "https://www.boe.es/eli/es/l/2022/06/28/11/con"
    },
    {
-    "nombre": "IEEE 802.11 (Wi-Fi) e IEEE 802.15 (WPAN)",
-    "url": "https://www.ieee802.org/11/"
+    "nombre": "IEEE 802.11-2024: redes inalámbricas de área local (wifi)",
+    "url": "https://standards.ieee.org/ieee/802.11/10548/"
    },
    {
-    "nombre": "3GPP (redes móviles 4G y 5G)",
-    "url": "https://www.3gpp.org/"
+    "nombre": "Bluetooth Core Specification (Bluetooth SIG)",
+    "url": "https://www.bluetooth.com/specifications/specs/"
    },
    {
-    "nombre": "Unión Internacional de Telecomunicaciones (UIT)",
-    "url": "https://www.itu.int/es/"
+    "nombre": "RFC 3261: SIP, protocolo de inicio de sesión",
+    "url": "https://www.rfc-editor.org/rfc/rfc3261"
+   },
+   {
+    "nombre": "RFC 3550: RTP, protocolo de transporte en tiempo real",
+    "url": "https://www.rfc-editor.org/rfc/rfc3550"
+   },
+   {
+    "nombre": "Recomendación UIT-T H.323 (y H.225 y H.245)",
+    "url": "https://www.itu.int/rec/T-REC-H.323"
+   },
+   {
+    "nombre": "Wi-Fi Alliance: WPA3 y Wi-Fi Protected Setup",
+    "url": "https://www.wi-fi.org/discover-wi-fi/security"
+   },
+   {
+    "nombre": "Guía CCN-STIC 816: seguridad en redes inalámbricas",
+    "url": "https://www.ccn-cert.cni.es/es/series-ccn-stic/800-guia-esquema-nacional-de-seguridad.html"
    }
   ],
-  "resumen": "Elementos de un sistema de comunicación, conceptos de señal (ancho de banda, velocidad, atenuación, ruido), modulación y multiplexación; medios guiados (par trenzado, coaxial, fibra óptica) y no guiados; modos de comunicación (símplex, semidúplex, dúplex; serie/paralelo; síncrona/asíncrona); equipos terminales y de interconexión; redes de conmutación de circuitos y de paquetes y redes de difusión; tecnologías de acceso (xDSL, FTTH); comunicaciones móviles (2G a 5G) e inalámbricas (Wi-Fi, Bluetooth y otras), su seguridad y la VoIP; organismos de normalización.",
+  "resumen": "Tema amplio de fundamentos de telecomunicaciones que el INAP pregunta con datos muy concretos: longitudes de onda de la fibra, canales de Bluetooth, estándares wifi y sus nombres comerciales, bandas del dividendo digital, puertos de SIP o qué tecnologías son LPWAN. Cubre la transmisión de señales (perturbaciones, capacidad de un canal, multiplexación), los medios guiados y no guiados, los modos de comunicación, los equipos terminales y de interconexión, la conmutación de circuitos y de paquetes y las redes de difusión, las comunicaciones móviles de 1G a 5G, las tecnologías inalámbricas (wifi, Bluetooth, IoT) y la voz sobre IP.",
   "clave": [
-   "Fibra monomodo: núcleo de ≈ 9 µm, láser, larga distancia. Multimodo: 50/62,5 µm, LED o VCSEL, corta distancia. La fibra es inmune a interferencias electromagnéticas.",
-   "Conmutación de circuitos: camino dedicado durante toda la comunicación (telefonía clásica). Conmutación de paquetes: recursos compartidos (datagramas o circuitos virtuales).",
-   "Wi-Fi 4 = 802.11n (2,4 y 5 GHz) · Wi-Fi 5 = 802.11ac (5 GHz) · Wi-Fi 6 = 802.11ax (2,4 y 5; 6E añade 6 GHz) · Wi-Fi 7 = 802.11be.",
-   "Bluetooth: piconet (1 maestro y hasta 7 esclavos activos); scatternet = varias piconets interconectadas.",
-   "Multiplexación: FDM (frecuencia), TDM (tiempo), WDM (longitud de onda, en fibra) y CDMA (por código: todos a la vez en la misma banda)."
+   "Medios guiados: par trenzado, coaxial y fibra óptica. No guiados: radio, microondas, satélite e infrarrojos; necesitan antenas que emitan y capten la señal.",
+   "Perturbaciones: atenuación (pérdida de energía con la distancia), distorsión (por la distinta velocidad de las frecuencias), ruido (térmico, impulsivo, de intermodulación) y diafonía (interferencia entre pares). Capacidad máxima de un canal con ruido (Shannon): C = B·log₂(1 + S/N).",
+   "Fibra óptica: multimodo (núcleo 50 o 62,5 µm, ventanas de 850 y 1300 nm, distancias cortas) y monomodo (núcleo unos 9 µm, ventanas de 1310 y 1550 nm, largas distancias). La fibra óptica plástica (POF) tiene un núcleo MAYOR (alrededor de 1 mm), más barata, para distancias cortas.",
+   "Modos: símplex (un solo sentido), semidúplex o half-duplex (ambos sentidos, no a la vez) y dúplex o full-duplex (ambos a la vez). Transmisión serie o paralelo, síncrona o asíncrona.",
+   "Conmutación de circuitos: camino dedicado y exclusivo durante toda la comunicación (telefonía clásica). Conmutación de paquetes: datos troceados que comparten los enlaces, por datagramas (IP) o por circuitos virtuales (MPLS, antiguamente X.25, Frame Relay y ATM).",
+   "Wifi: 802.11n = Wi-Fi 4, 802.11ac = Wi-Fi 5, 802.11ax = Wi-Fi 6 (6E en 6 GHz) y 802.11be = Wi-Fi 7, que funciona en 2,4, 5 y 6 GHz. Seguridad: WEP (rota) < WPA < WPA2 (AES-CCMP) < WPA3 (SAE). WPA3-Enterprise exige 802.1X con un servidor RADIUS (EAP-TLS).",
+   "Bluetooth: banda ISM de 2,4 GHz (NO 5 GHz). Piconet = un maestro y hasta 7 esclavos activos; scatternet = grupo de piconets interconectadas. Bluetooth LE usa 40 canales de 2 MHz (3 de anuncio primario).",
+   "Móviles: 2G GSM, 3G UMTS, 4G LTE, 5G NR. El segundo dividendo digital liberó la banda de 700 MHz de la TDT para el 5G (en España, en 2020). Bandas 5G pioneras: 700 MHz, 3,5 GHz y 26 GHz.",
+   "VoIP: SIP (puerto 5060 en UDP y TCP; 5061 con TLS) y la familia H.323 de la UIT-T (H.225 señalización, H.245 control de la comunicación multimedia); la voz viaja en RTP. El NAT provoca cortes en las llamadas SIP con el exterior (se resuelve con STUN, TURN, ICE o un SBC)."
   ],
   "secciones": [
    {
-    "h": "1. Fundamentos de la transmisión",
+    "h": "1. Conceptos básicos de transmisión",
+    "p": "Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o canal y un receptor (receptor y destino). La información se transmite mediante señales eléctricas, ópticas o electromagnéticas, analógicas (continuas) o digitales (discretas).",
+    "tabla": {
+     "cols": [
+      "Concepto",
+      "Definición"
+     ],
+     "rows": [
+      [
+       "Ancho de banda (Hz)",
+       "Rango de frecuencias que deja pasar un canal sin atenuarlas en exceso"
+      ],
+      [
+       "Velocidad de transmisión (bit/s)",
+       "Bits transmitidos por segundo. Velocidad de modulación (baudios): cambios de señal por segundo; con varios niveles, cada baudio lleva varios bits"
+      ],
+      [
+       "Teorema de Nyquist",
+       "Canal sin ruido: C = 2B·log₂M (M = número de niveles de la señal)"
+      ],
+      [
+       "Teorema de Shannon-Hartley",
+       "Canal con ruido: C = B·log₂(1 + S/N); la relación señal/ruido en dB = 10·log₁₀(S/N)"
+      ],
+      [
+       "Atenuación",
+       "Pérdida de energía de la señal a medida que se propaga; se compensa con amplificadores (analógicas) o repetidores (digitales)"
+      ],
+      [
+       "Distorsión",
+       "Deformación de la señal porque las distintas frecuencias viajan a distinta velocidad o se atenúan de forma diferente"
+      ],
+      [
+       "Ruido",
+       "Señales no deseadas: térmico (inevitable), impulsivo, de intermodulación"
+      ],
+      [
+       "Diafonía (crosstalk)",
+       "Acoplamiento de la señal de un par en otro cercano; el trenzado la reduce (NEXT y FEXT)"
+      ],
+      [
+       "Latencia y jitter",
+       "Retardo extremo a extremo y su variación; críticos para voz y vídeo"
+      ]
+     ]
+    },
     "lista": [
-     "Sistema de comunicación: emisor, transmisor (adapta la señal), canal o medio, receptor y destino, con ruido e interferencias. Protocolo: reglas que rigen la comunicación.",
-     "Señal analógica (continua) y digital (discreta). Parámetros: amplitud, frecuencia (Hz), fase y periodo. Ancho de banda: rango de frecuencias que transmite un medio (Hz) o, coloquialmente, la capacidad (bit/s).",
-     "Velocidad de transmisión (bit/s) frente a velocidad de modulación (baudios: cambios de estado por segundo). Con n bits por símbolo, bit/s = baudios × n.",
-     "Teorema de Nyquist: en un canal sin ruido, C = 2B · log₂ M (M niveles). Teorema de Shannon-Hartley: capacidad máxima de un canal con ruido, C = B · log₂ (1 + S/N).",
-     "Perturbaciones: atenuación (pérdida de potencia con la distancia, en dB), distorsión, ruido térmico, diafonía (crosstalk entre pares) e interferencias electromagnéticas. Se compensan con amplificadores (analógico) y repetidores o regeneradores (digital).",
-     "Modulación: adapta la señal al medio. Analógica: AM, FM, PM. Digital: ASK, FSK, PSK y QAM (combina amplitud y fase; usada en Wi-Fi, cable y 4G/5G). Codificación de línea en banda base: NRZ, Manchester (Ethernet 10 Mbit/s), 4B/5B, 8B/10B.",
-     "Multiplexación: compartir un medio entre varias comunicaciones. FDM (por división de frecuencia), TDM (por división de tiempo: síncrona o estadística), WDM y DWDM (por longitud de onda en fibra), OFDM (subportadoras ortogonales: Wi-Fi, 4G, 5G, DSL) y CDMA (acceso múltiple por división de código: todos los usuarios transmiten a la vez en la misma banda con códigos ortogonales distintos; usado en 3G UMTS)."
+     "Modulación: adaptar la señal al medio variando una portadora. Analógicas: AM (amplitud), FM (frecuencia), PM (fase). Digitales: ASK, FSK, PSK y QAM (amplitud y fase combinadas; 256-QAM o 1024-QAM en wifi moderno). OFDM reparte los datos en muchas subportadoras ortogonales (wifi, 4G, 5G, TDT); OFDMA asigna subportadoras a varios usuarios a la vez (Wi-Fi 6, 4G).",
+     "Codificación digital en banda base: NRZ, Manchester (Ethernet 10 Mbit/s), 4B/5B, 8B/10B, PAM-4 (Ethernet de alta velocidad)."
     ]
    },
    {
-    "h": "2. Medios de transmisión guiados",
+    "h": "2. Multiplexación",
+    "tabla": {
+     "cols": [
+      "Técnica",
+      "Cómo comparte el medio",
+      "Uso"
+     ],
+     "rows": [
+      [
+       "FDM (por división de frecuencia)",
+       "Cada canal ocupa una banda de frecuencias distinta",
+       "Radio y televisión analógicas, ADSL"
+      ],
+      [
+       "TDM (por división de tiempo)",
+       "Cada canal transmite en ranuras de tiempo; síncrona o estadística",
+       "Jerarquías PDH (E1 = 2 Mbit/s, 30 canales de voz) y SDH"
+      ],
+      [
+       "WDM (por longitud de onda)",
+       "Varias longitudes de onda (colores) por una misma fibra; CWDM (pocas, separadas) y DWDM (muchas, muy juntas)",
+       "Redes troncales de fibra"
+      ],
+      [
+       "CDMA (por división de código)",
+       "Cada señal se codifica con una secuencia de bits o chips propia; todas comparten la misma banda a la vez",
+       "3G UMTS (W-CDMA), GPS"
+      ],
+      [
+       "OFDMA",
+       "Subportadoras ortogonales asignadas a distintos usuarios",
+       "4G, 5G y Wi-Fi 6"
+      ]
+     ]
+    }
+   },
+   {
+    "h": "3. Medios de transmisión guiados",
     "tabla": {
      "cols": [
       "Medio",
       "Características",
-      "Usos"
+      "Datos clave"
      ],
      "rows": [
       [
-       "Par trenzado UTP (sin apantallar)",
-       "Pares de cobre trenzados para reducir la diafonía; conector RJ-45; máximo 100 m por segmento en Ethernet",
-       "Cableado horizontal de las LAN"
-      ],
-      [
-       "Par trenzado apantallado (F/UTP, S/FTP)",
-       "Pantalla global o por par: más inmunidad a interferencias",
-       "Entornos con ruido electromagnético, Cat 6A/7"
-      ],
-      [
-       "Categorías",
-       "Cat 5e (1 Gbit/s, 100 MHz), Cat 6 (1 Gbit/s; 10 Gbit/s hasta ≈ 55 m; 250 MHz), Cat 6A (10 Gbit/s a 100 m, 500 MHz), Cat 7/7A (600/1000 MHz), Cat 8 (25-40 Gbit/s hasta 30 m, 2000 MHz)",
-       "Según la velocidad requerida"
+       "Par trenzado UTP / FTP / STP",
+       "Pares de cobre trenzados para reducir interferencias; con o sin apantallar",
+       "Categorías: Cat 5e (1 Gbit/s, 100 MHz), Cat 6 (250 MHz; 10 Gbit/s hasta 55 m), Cat 6A (10 Gbit/s a 100 m, 500 MHz), Cat 7 y 7A (600 y 1000 MHz), Cat 8 (25 y 40 Gbit/s, 2000 MHz, hasta 30 m). Conector RJ45. Norma ANSI/TIA-568 e ISO/IEC 11801"
       ],
       [
        "Coaxial",
-       "Conductor central, dieléctrico, malla y cubierta; buen aislamiento",
-       "Televisión por cable (HFC), redes antiguas (10BASE2/10BASE5)"
+       "Conductor central, dieléctrico, malla y cubierta; más inmune al ruido",
+       "Televisión por cable (HFC, DOCSIS), antiguas redes 10BASE2 y 10BASE5"
       ],
       [
-       "Fibra óptica monomodo (SMF)",
-       "Núcleo ≈ 9 µm, un solo modo de propagación, láser, baja dispersión; decenas de km",
-       "Troncales, enlaces entre edificios y operadores, FTTH"
+       "Fibra multimodo",
+       "Núcleo grande (50 o 62,5 µm); varios modos de propagación (dispersión modal); fuente LED o VCSEL",
+       "Ventanas de 850 y 1300 nm; distancias de cientos de metros a 2 km; categorías OM1 a OM5"
       ],
       [
-       "Fibra óptica multimodo (MMF)",
-       "Núcleo de 50 o 62,5 µm, varios modos, LED o VCSEL; cientos de metros. Categorías OM1 a OM5",
-       "Centros de datos y troncales de edificio"
+       "Fibra monomodo",
+       "Núcleo muy fino (8-10 µm); un solo modo; láser",
+       "Ventanas de 1310 y 1550 nm; decenas a cientos de km; OS1 y OS2"
       ],
       [
-       "Fibra óptica de plástico (POF)",
-       "Núcleo grande de polímero, muy flexible y barata, pero con gran atenuación: solo distancias cortas (decenas de metros)",
-       "Domótica, automoción, redes domésticas"
+       "Fibra óptica plástica (POF)",
+       "Núcleo de plástico mucho mayor que el de vidrio (alrededor de 1 mm), fácil de instalar",
+       "Corta distancia (decenas de metros): hogar, automoción"
       ]
      ]
     },
     "lista": [
-     "La fibra óptica transmite pulsos de luz por reflexión total interna; ventajas: enorme ancho de banda, baja atenuación, inmunidad a interferencias electromagnéticas, seguridad frente a escuchas, ligereza. Conectores LC, SC, ST y MPO; ventanas de 850, 1310 y 1550 nm.",
-     "Cableado estructurado (TIA-568, ISO/IEC 11801): subsistemas de campus, vertical o troncal y horizontal; armarios de telecomunicaciones (rack) y paneles de parcheo; esquemas T568A y T568B."
+     "Ventajas de la fibra: enorme ancho de banda, baja atenuación, inmunidad a interferencias electromagnéticas, no radia (más segura), ligera. Inconvenientes: conectorización y empalmes más delicados y caros.",
+     "Conectores de fibra: LC (el más habitual en centros de datos), SC, ST, MPO/MTP (multifibra para 40 y 100 Gbit/s). Transceptores enchufables: SFP (1 Gbit/s), SFP+ (10 Gbit/s), SFP28 (25 Gbit/s), QSFP+ (40 Gbit/s), QSFP28 (100 Gbit/s).",
+     "FTTH (fibra hasta el hogar) con redes GPON y XGS-PON: un único hilo de fibra se reparte mediante divisores ópticos pasivos entre varios usuarios."
     ]
    },
    {
-    "h": "3. Medios no guiados y espectro",
+    "h": "4. Medios no guiados",
     "lista": [
-     "Radiofrecuencia (omnidireccional, atraviesa obstáculos), microondas terrestres (enlaces punto a punto con visión directa) y por satélite (geoestacionarios GEO a ≈ 36.000 km con gran latencia; constelaciones LEO de órbita baja con menor latencia), e infrarrojos y luz visible (Li-Fi), de corto alcance y sin atravesar paredes.",
-     "Bandas sin licencia ISM: 2,4 GHz y 5 GHz (Wi-Fi, Bluetooth); 6 GHz para Wi-Fi 6E y 7. El espectro radioeléctrico es un bien de dominio público gestionado por el Estado (Ley 11/2022, General de Telecomunicaciones; Cuadro Nacional de Atribución de Frecuencias)."
+     "En los medios no guiados (inalámbricos) la señal se propaga por el aire o el vacío y hacen falta antenas para emitirla y captarla. Las antenas pueden ser omnidireccionales o direccionales.",
+     "Radio: ondas que atraviesan obstáculos, omnidireccionales; bandas ISM (industrial, científica y médica) de uso libre: 2,4 GHz y 5 GHz, además de 6 GHz para wifi.",
+     "Microondas terrestres: enlaces punto a punto con visión directa entre antenas parabólicas.",
+     "Satélite: geoestacionarios (GEO, a unos 35.786 km, latencia alta, alrededor de 250 ms por trayecto), de órbita media (MEO, como GPS y Galileo) y de órbita baja (LEO, como Starlink o OneWeb, menor latencia).",
+     "Infrarrojos y luz visible (Li-Fi): corto alcance, no atraviesan paredes.",
+     "Espectro radioeléctrico: bien de dominio público; en España lo gestiona el Ministerio para la Transformación Digital y de la Función Pública a través del Cuadro Nacional de Atribución de Frecuencias (CNAF), conforme a la Ley 11/2022, General de Telecomunicaciones."
     ]
    },
    {
-    "h": "4. Modos de comunicación y equipos",
+    "h": "5. Modos de comunicación y equipos",
     "tabla": {
      "cols": [
-      "Clasificación",
-      "Modos"
+      "Modo",
+      "Descripción",
+      "Ejemplo"
      ],
      "rows": [
       [
-       "Sentido",
-       "Símplex (un solo sentido: radiodifusión), semidúplex o half-duplex (ambos sentidos, pero no a la vez: walkie-talkie, Wi-Fi tradicional) y dúplex o full-duplex (ambos sentidos a la vez: telefonía, Ethernet conmutada)"
+       "Símplex",
+       "Un solo sentido",
+       "Radiodifusión, TDT"
       ],
       [
-       "Forma",
-       "Serie (bit a bit por una línea) y paralelo (varios bits a la vez por varias líneas)"
+       "Semidúplex (half-duplex)",
+       "Ambos sentidos, pero no a la vez",
+       "Walkie-talkie, Ethernet con hub, wifi clásico"
       ],
       [
-       "Sincronización",
-       "Asíncrona (cada carácter lleva bits de inicio y parada) y síncrona (bloques con reloj común)"
+       "Dúplex (full-duplex)",
+       "Ambos sentidos simultáneamente",
+       "Teléfono, Ethernet conmutada"
       ],
       [
-       "Destinatarios",
-       "Unidifusión (unicast), multidifusión (multicast), difusión (broadcast) y anycast"
+       "Serie / paralelo",
+       "Un bit tras otro / varios bits a la vez por varias líneas",
+       "USB y SATA son serie; los antiguos puertos de impresora, paralelo"
+      ],
+      [
+       "Asíncrona / síncrona",
+       "Sincroniza carácter a carácter con bits de inicio y parada / con una señal de reloj común y bloques",
+       "RS-232 asíncrona; enlaces SDH síncronos"
       ]
      ]
     },
     "lista": [
-     "Equipos terminales de datos (ETD/DTE): ordenadores, teléfonos IP, terminales. Equipos de terminación del circuito de datos (ETCD/DCE): módems, routers de acceso, ONT de fibra, que adaptan la señal a la red.",
-     "Equipos de interconexión (tema IV.10): repetidores y concentradores (capa 1), puentes y conmutadores (capa 2), routers (capa 3) y pasarelas (gateways) de capas superiores.",
-     "Telefonía: centralitas (PBX) analógicas y digitales y centralitas IP (IP-PBX, como Asterisk), con troncales SIP hacia los operadores."
+     "Equipos terminales: ETD (equipo terminal de datos, DTE: ordenador, terminal) y ETCD (equipo terminal del circuito de datos, DCE: módem, que modula y demodula, o el ONT de la fibra).",
+     "Equipos de interconexión por capa: repetidor y concentrador o hub (física), puente y conmutador o switch (enlace), router o encaminador (red) y pasarela o gateway (capas superiores: convierte protocolos). Se detallan en el tema IV.10.",
+     "Centralitas: PBX tradicional e IP-PBX (Asterisk, centralitas en la nube); pasarelas VoIP para conectar con la red telefónica."
     ]
    },
    {
-    "h": "5. Redes de conmutación y de difusión",
+    "h": "6. Redes de conmutación y de difusión",
     "tabla": {
      "cols": [
       "Tipo",
       "Funcionamiento",
-      "Ejemplos"
+      "Ventajas e inconvenientes"
      ],
      "rows": [
       [
        "Conmutación de circuitos",
-       "Se establece un camino físico DEDICADO de extremo a extremo antes de transmitir, que permanece reservado durante toda la comunicación aunque no se transmita. Retardo constante; desaprovecha recursos",
-       "Red telefónica conmutada (RTC), RDSI"
+       "Se establece un camino físico o lógico dedicado y exclusivo entre los extremos durante toda la comunicación (establecimiento, transferencia y liberación)",
+       "Retardo constante y garantizado; desaprovecha el canal en los silencios. Telefonía clásica (RTC/RTB, RDSI)"
       ],
       [
        "Conmutación de mensajes",
-       "El mensaje completo se almacena y reenvía nodo a nodo",
-       "Télex, correo electrónico (a nivel de aplicación)"
+       "El mensaje completo se almacena y reenvía en cada nodo",
+       "Uso eficiente pero gran retardo; histórica (télex)"
       ],
       [
-       "Conmutación de paquetes con datagramas",
-       "Cada paquete se encamina de forma independiente y puede seguir rutas distintas y llegar desordenado; sin conexión",
-       "IP"
+       "Conmutación de paquetes por datagramas",
+       "Cada paquete se encamina de forma independiente; pueden llegar desordenados",
+       "Flexible y robusta: Internet (IP)"
       ],
       [
-       "Conmutación de paquetes con circuitos virtuales",
-       "Se establece una ruta lógica y todos los paquetes la siguen en orden, compartiendo los enlaces",
-       "X.25, Frame Relay, ATM (celdas fijas de 53 bytes), MPLS (etiquetas)"
+       "Conmutación de paquetes por circuito virtual",
+       "Se establece una ruta lógica y todos los paquetes la siguen, en orden",
+       "X.25, Frame Relay, ATM (celdas de 53 bytes) y MPLS"
       ],
       [
        "Redes de difusión",
-       "Medio compartido: todos los nodos reciben lo que se transmite y cada uno toma lo que le corresponde (necesitan control de acceso al medio)",
-       "Ethernet compartida, Wi-Fi, satélite, radio y TV"
+       "Un medio compartido: lo que transmite un equipo lo reciben todos y cada uno decide si es para él",
+       "Redes locales compartidas, wifi, satélite, radio y televisión; necesitan métodos de acceso al medio (CSMA/CD, CSMA/CA)"
       ]
      ]
     },
     "lista": [
-     "Redes según su extensión: PAN (personal), LAN (local), CAN (campus), MAN (metropolitana) y WAN (área extensa). SOHO (Small Office/Home Office): red de oficina pequeña o doméstica.",
-     "Tecnologías WAN actuales: MPLS (conmutación por etiquetas, VPN de operador de nivel 2 y 3; VPLS ofrece un servicio de LAN privada virtual multipunto de capa 2 sobre MPLS), Metro Ethernet, SD-WAN (gestión por software de varios enlaces) y líneas dedicadas.",
-     "Acceso: xDSL sobre par de cobre (ADSL asimétrico, VDSL), HFC (fibra y coaxial), FTTH con redes ópticas pasivas GPON y XGS-PON (divisores ópticos, OLT en la central y ONT en el usuario), acceso radio fijo y satélite."
+     "MPLS (Multiprotocol Label Switching): conmuta paquetes por etiquetas en lugar de por la dirección IP; permite ingeniería de tráfico, calidad de servicio y redes privadas virtuales de operador (VPN de capa 3).",
+     "VPLS (Virtual Private LAN Service): servicio sobre MPLS que une redes Ethernet geográficamente dispersas como si compartieran un mismo dominio de difusión (VPN de capa 2 multipunto).",
+     "SD-WAN: gestión centralizada por software de la red WAN que combina varios enlaces (MPLS, fibra, 4G/5G) eligiendo el camino según la aplicación.",
+     "Por su extensión: PAN (personal), LAN (local), MAN (metropolitana), WAN (extensa). Por su titularidad: públicas y privadas. La Red SARA interconecta las Administraciones públicas españolas."
     ]
    },
    {
-    "h": "6. Comunicaciones móviles",
+    "h": "7. Comunicaciones móviles",
     "tabla": {
      "cols": [
       "Generación",
@@ -2064,119 +2497,283 @@ window.TAI_TEMARIO.IV = [
      "rows": [
       [
        "1G",
-       "Analógica (TACS en España)",
-       "Solo voz"
+       "AMPS, TACS, NMT",
+       "Analógica, solo voz"
       ],
       [
        "2G",
-       "GSM, GPRS (2,5G), EDGE",
-       "Digital, conmutación de circuitos, SMS; acceso TDMA/FDMA"
+       "GSM (2,5G GPRS; 2,75G EDGE)",
+       "Digital, voz y SMS; TDMA; tarjeta SIM; conmutación de circuitos (GPRS añade paquetes)"
       ],
       [
        "3G",
-       "UMTS, HSPA",
-       "Datos móviles de banda ancha; acceso WCDMA (CDMA)"
+       "UMTS (W-CDMA), HSPA (3,5G)",
+       "Datos móviles de banda ancha; CDMA"
       ],
       [
        "4G",
        "LTE y LTE-Advanced",
-       "Todo IP (voz por VoLTE), OFDMA, MIMO; centenares de Mbit/s"
+       "Totalmente IP (voz con VoLTE), OFDMA; cientos de Mbit/s"
       ],
       [
        "5G",
-       "5G NR (3GPP, desde la versión 15); núcleo 5G autónomo (SA) o no autónomo (NSA)",
-       "Bandas de 700 MHz, 3,5 GHz y 26 GHz (milimétricas); latencia de pocos ms; segmentación de red (network slicing) y computación en el borde (edge)"
+       "5G NR (New Radio): no autónomo (NSA, apoyado en 4G) y autónomo (SA)",
+       "Tres escenarios: eMBB (banda ancha mejorada), URLLC (comunicaciones ultrafiables y de baja latencia, ~1 ms) y mMTC (comunicaciones masivas de máquinas, IoT). Network slicing y edge computing"
+      ],
+      [
+       "6G",
+       "En estandarización (UIT IMT-2030)",
+       "Despliegue previsto hacia 2030"
       ]
      ]
     },
     "lista": [
-     "Escenarios de uso del 5G definidos por la UIT (IMT-2020): eMBB (banda ancha móvil mejorada), URLLC (comunicaciones ultrafiables y de baja latencia) y mMTC (comunicaciones masivas tipo máquina, IoT).",
-     "Arquitectura celular: celdas con estaciones base (BTS, NodeB, eNodeB, gNodeB), reutilización de frecuencias y traspaso (handover) entre celdas. Tarjeta SIM y eSIM. Redes IoT de bajo consumo: NB-IoT y LTE-M (celulares), LoRaWAN y Sigfox (bandas libres)."
+     "Estructura celular: el territorio se divide en celdas con su estación base (BTS en 2G, Nodo B en 3G, eNodeB en 4G, gNodeB en 5G); la reutilización de frecuencias y el traspaso (handover) entre celdas permiten la movilidad. La itinerancia (roaming) permite usar redes de otros operadores.",
+     "Dividendo digital: liberación de bandas de la televisión digital terrestre (TDT) para servicios móviles. El primero liberó la banda de 800 MHz (para 4G); el segundo, la de 700 MHz (694-790 MHz), para el 5G, completado en España en 2020.",
+     "Bandas 5G en España: 700 MHz (cobertura), 3,5 GHz (3,4-3,8 GHz, la principal en capacidad) y 26 GHz (ondas milimétricas, muy alta capacidad y poco alcance).",
+     "Organismos: UIT (Unión Internacional de Telecomunicaciones, organismo especializado de la ONU que regula las telecomunicaciones a nivel internacional), 3GPP (especifica GSM, UMTS, LTE y 5G), ETSI (normalización europea), IEEE (redes locales y personales), IETF (protocolos de Internet)."
     ]
    },
    {
-    "h": "7. Redes inalámbricas",
+    "h": "8. Redes inalámbricas de área local (wifi)",
     "tabla": {
      "cols": [
-      "Estándar IEEE 802.11",
+      "Estándar IEEE",
       "Nombre comercial",
-      "Banda",
+      "Bandas",
       "Velocidad máxima teórica"
      ],
      "rows": [
       [
-       "802.11b",
-       "— (sin nombre oficial)",
+       "802.11b (1999)",
+       "Wi-Fi 1",
        "2,4 GHz",
        "11 Mbit/s"
       ],
       [
-       "802.11a",
-       "—",
+       "802.11a (1999)",
+       "Wi-Fi 2",
        "5 GHz",
        "54 Mbit/s"
       ],
       [
-       "802.11g",
-       "—",
+       "802.11g (2003)",
+       "Wi-Fi 3",
        "2,4 GHz",
        "54 Mbit/s"
       ],
       [
-       "802.11n",
+       "802.11n (2009)",
        "Wi-Fi 4",
        "2,4 y 5 GHz",
        "600 Mbit/s (MIMO)"
       ],
       [
-       "802.11ac",
+       "802.11ac (2013)",
        "Wi-Fi 5",
        "5 GHz",
-       "≈ 3,5-6,9 Gbit/s (MU-MIMO)"
+       "Unos 6,9 Gbit/s (MU-MIMO de bajada)"
       ],
       [
-       "802.11ax",
-       "Wi-Fi 6 / 6E",
-       "2,4 y 5 GHz (6E: también 6 GHz)",
-       "9,6 Gbit/s (OFDMA, BSS Coloring, TWT)"
+       "802.11ax (2021)",
+       "Wi-Fi 6 y Wi-Fi 6E (en 6 GHz)",
+       "2,4, 5 y 6 GHz",
+       "Unos 9,6 Gbit/s; OFDMA y TWT (ahorro de energía)"
       ],
       [
-       "802.11be",
+       "802.11be (2024)",
        "Wi-Fi 7",
        "2,4, 5 y 6 GHz",
-       "≈ 46 Gbit/s (canales de 320 MHz, MLO)"
+       "Unos 46 Gbit/s; canales de 320 MHz, 4096-QAM y MLO (operación multienlace)"
       ]
      ]
     },
     "lista": [
-     "Modos: infraestructura (con punto de acceso, BSS/ESS e identificador SSID) y ad hoc (entre equipos, IBSS). Acceso al medio con CSMA/CA (evitación de colisiones, con RTS/CTS opcional). Controladoras Wi-Fi para gestionar muchos puntos de acceso; roaming 802.11r/k/v.",
-     "Seguridad Wi-Fi: WEP (roto, no usar), WPA (TKIP, obsoleto), WPA2 (AES-CCMP) y WPA3 (SAE, más resistente a ataques de diccionario; cifrado de 192 bits en modo Enterprise). Modos Personal (clave compartida PSK) y Enterprise (802.1X con RADIUS). WPS (configuración simplificada por PIN, pulsación de botón PBC o NFC) es vulnerable y debe desactivarse. Ocultar el SSID o filtrar por MAC no son medidas de seguridad eficaces.",
-     "Bluetooth (IEEE 802.15.1 en su origen, hoy Bluetooth SIG): 2,4 GHz con salto de frecuencia (FHSS). Piconet: un maestro y hasta 7 esclavos activos; scatternet: dos o más piconets interconectadas mediante dispositivos que participan en varias. Bluetooth Low Energy (BLE) para dispositivos de bajo consumo.",
-     "Otras: Zigbee (802.15.4, domótica y sensores), NFC (pocos centímetros, 13,56 MHz), RFID, UWB (localización precisa), Li-Fi.",
-     "Portal cautivo: página web a la que se redirige a los usuarios de una red (normalmente de invitados) para que se autentiquen o acepten condiciones antes de acceder a internet."
+     "Componentes: estaciones (clientes), puntos de acceso (AP), controlador inalámbrico (WLC) en arquitecturas centralizadas, y SSID (nombre de la red). Modos: infraestructura (con AP) y ad hoc (entre clientes). Acceso al medio: CSMA/CA, con RTS/CTS opcional.",
+     "Seguridad: WEP (RC4, roto, no usar), WPA (TKIP, transitorio), WPA2 (AES-CCMP; Personal con clave compartida PSK o Enterprise con 802.1X), WPA3 (2018): en modo Personal usa SAE (Simultaneous Authentication of Equals), que resiste los ataques de diccionario fuera de línea; en modo Enterprise usa 802.1X con un servidor RADIUS y EAP (EAP-TLS con certificados) y ofrece un modo de 192 bits.",
+     "WPS (Wi-Fi Protected Setup): conexión simplificada con PIN, botón (PBC), NFC o USB. El método PIN es vulnerable a fuerza bruta: debe desactivarse.",
+     "Amenazas: punto de acceso falso o gemelo malvado (evil twin), desautenticación, escucha, wardriving. Medidas: WPA3 o WPA2-Enterprise, segmentar invitados, WIPS (sistema de prevención de intrusiones inalámbricas), y la guía CCN-STIC 816.",
+     "Portal cautivo: página web que controla el acceso de los usuarios a una red, normalmente inalámbrica y de invitados."
     ]
    },
    {
-    "h": "8. Voz sobre IP y organismos de normalización",
+    "h": "9. Redes inalámbricas personales e IoT",
+    "tabla": {
+     "cols": [
+      "Tecnología",
+      "Datos clave"
+     ],
+     "rows": [
+      [
+       "Bluetooth clásico (IEEE 802.15.1 en su origen)",
+       "Banda ISM de 2,4 GHz, 79 canales de 1 MHz con salto de frecuencia. Piconet: un maestro y hasta 7 esclavos activos; scatternet: varias piconets interconectadas"
+      ],
+      [
+       "Bluetooth Low Energy (BLE, desde 4.0)",
+       "Bajo consumo; 40 canales de 2 MHz (3 de anuncio primario: 37, 38 y 39). Bluetooth 5.0 añadió el anuncio extendido (extended advertising), que usa también los canales secundarios, y mayor alcance y velocidad"
+      ],
+      [
+       "Zigbee (IEEE 802.15.4)",
+       "Bajo consumo y baja velocidad; redes en malla para domótica"
+      ],
+      [
+       "Thread y Matter",
+       "Malla IPv6 sobre 802.15.4 / estándar de interoperabilidad del hogar conectado"
+      ],
+      [
+       "NFC",
+       "Campo cercano (unos centímetros) a 13,56 MHz; pagos y emparejamiento"
+      ],
+      [
+       "RFID",
+       "Identificación por radiofrecuencia con etiquetas pasivas o activas"
+      ],
+      [
+       "LPWAN (redes de área amplia de baja potencia)",
+       "Largo alcance y muy bajo consumo para IoT: LoRaWAN, Sigfox, NB-IoT y LTE-M. Bluetooth LE NO es LPWAN (es de corto alcance)"
+      ]
+     ]
+    }
+   },
+   {
+    "h": "10. Voz sobre IP y comunicaciones unificadas",
+    "tabla": {
+     "cols": [
+      "Protocolo",
+      "Función",
+      "Datos clave"
+     ],
+     "rows": [
+      [
+       "SIP (RFC 3261)",
+       "Señalización: establecer, modificar y terminar sesiones multimedia; textual, similar a HTTP",
+       "Puerto 5060 en UDP y TCP; 5061 con TLS (SIPS). Mensajes INVITE, ACK, BYE, REGISTER, CANCEL, OPTIONS"
+      ],
+      [
+       "H.323 (UIT-T)",
+       "Familia de protocolos para comunicación multimedia sobre redes de paquetes",
+       "H.225 (señalización y registro con el gatekeeper), H.245 (protocolo de control para la comunicación multimedia: negocia capacidades y canales)"
+      ],
+      [
+       "RTP y RTCP (RFC 3550)",
+       "Transporte de la voz y el vídeo en tiempo real (sobre UDP) y su control de calidad",
+       "—"
+      ],
+      [
+       "SRTP",
+       "RTP cifrado",
+       "—"
+      ],
+      [
+       "MGCP y H.248/Megaco",
+       "Control de pasarelas de medios",
+       "—"
+      ],
+      [
+       "SDP",
+       "Describe la sesión (códecs, puertos) dentro de SIP",
+       "—"
+      ],
+      [
+       "IAX2",
+       "Protocolo de Asterisk entre centralitas",
+       "—"
+      ]
+     ]
+    },
     "lista": [
-     "VoIP: transmisión de voz sobre redes IP. Señalización: SIP (IETF, RFC 3261; puertos 5060 UDP/TCP y 5061 con TLS) o H.323 (UIT-T; incluye H.225 y H.245, este último de control de la comunicación multimedia: negociación de capacidades y apertura de canales lógicos). Medio: RTP/RTCP (SRTP cifrado). Códecs G.711, G.729, Opus.",
-     "Atravesar NAT con VoIP: los mensajes SIP llevan direcciones IP privadas en su interior; se resuelve con STUN, TURN, ICE, controladores de sesión de frontera (SBC) o ALG en el cortafuegos.",
-     "Calidad: latencia (≤ 150 ms recomendados en un sentido), jitter y pérdida de paquetes; QoS con prioridad para la voz.",
-     "Organismos: UIT (ITU, Unión Internacional de Telecomunicaciones: organismo especializado de la ONU para las telecomunicaciones; sectores UIT-T, UIT-R y UIT-D), ISO, IEC, IEEE (familia 802), IETF (RFC), ETSI (Europa: GSM), 3GPP (estándares móviles), W3C, TIA/EIA. En España, el Ministerio competente en telecomunicaciones y la CNMC."
+     "Códecs de voz: G.711 (64 kbit/s, sin compresión), G.729 (8 kbit/s), G.722 (banda ancha) y Opus.",
+     "Problema del NAT: SIP transporta direcciones IP privadas dentro de sus mensajes y los flujos RTP usan puertos dinámicos, de modo que a través de NAT la llamada se corta, se congela o se oye en un solo sentido; con usuarios internos no ocurre. Soluciones: STUN, TURN, ICE, SIP ALG o un SBC (Session Border Controller).",
+     "Comunicaciones unificadas: integran voz, vídeo, mensajería, presencia y colaboración (Teams, Webex). WebRTC permite comunicaciones en tiempo real desde el navegador.",
+     "Protocolos que NO son de telefonía IP: NetCDF (formato de datos científicos), SNMP, FTP."
+    ]
+   },
+   {
+    "h": "11. Cómo lo pregunta el tribunal",
+    "lista": [
+     "Datos concretos: longitudes de onda de la fibra monomodo (1310 y 1550 nm), categoría de cable para una velocidad (Cat 6A para 10 Gbit/s a 100 m y 500 MHz; Cat 8 para 25 a 40 Gbit/s), nombre comercial de cada 802.11 (Wi-Fi 6 = 802.11ax; 802.11be funciona en 2,4, 5 y 6 GHz), canales de BLE, puerto de SIP, banda del segundo dividendo digital (700 MHz).",
+     "Definiciones: atenuación, conmutación de circuitos, scatternet, VPLS, CDMA, medios no guiados, UIT.",
+     "Supuesto: wifi para profesores con WPA3-Enterprise (RADIUS y EAP-TLS), cortes de VoIP con el exterior por NAT, elección de estándar wifi o de cableado."
     ]
    }
   ],
   "trampas": [
-   "La fibra monomodo es para LARGA distancia (láser); la multimodo para corta.",
-   "La fibra óptica de plástico (POF) tiene gran atenuación y solo sirve para distancias cortas.",
-   "Conmutación de circuitos: recurso dedicado durante toda la comunicación aunque no se transmita.",
-   "802.11ac (Wi-Fi 5) solo funciona en 5 GHz; 802.11n y 802.11ax, en 2,4 y 5 GHz.",
-   "WPA3 usa SAE; WPS es inseguro.",
-   "Scatternet = varias piconets interconectadas; piconet = 1 maestro + 7 esclavos activos.",
-   "CDMA: todos transmiten a la vez y en la misma banda, separados por códigos.",
-   "La UIT es el organismo de la ONU para las telecomunicaciones.",
-   "Baudios = símbolos por segundo; no siempre coinciden con bit/s.",
-   "SOHO = Small Office / Home Office."
+   "Bluetooth trabaja en la banda ISM de 2,4 GHz, no en la de 5 GHz.",
+   "Bluetooth LE no es una tecnología LPWAN; LoRaWAN, Sigfox, NB-IoT y LTE-M sí.",
+   "La fibra plástica (POF) tiene un núcleo MAYOR que la de vidrio, no menor.",
+   "Fibra monomodo: 1310 y 1550 nm; multimodo: 850 y 1300 nm.",
+   "WEP es menos seguro que WPA2; WPA3 es el más seguro.",
+   "Wi-Fi 6 es 802.11ax; Wi-Fi 5 es 802.11ac; Wi-Fi 7 es 802.11be.",
+   "El segundo dividendo digital liberó la banda de 700 MHz (el primero, la de 800 MHz).",
+   "SIP usa el puerto 5060 tanto en UDP como en TCP (5061 con TLS).",
+   "H.245 es el protocolo de control de la comunicación multimedia; H.225, el de señalización.",
+   "La pérdida de energía con la distancia es la atenuación, no la distorsión.",
+   "La conmutación de circuitos reserva un camino exclusivo; la de paquetes comparte los enlaces.",
+   "Una scatternet es un grupo de piconets.",
+   "El organismo de la ONU para las telecomunicaciones es la UIT (ITU), no el IEEE ni el IETF.",
+   "WPA3-Enterprise necesita RADIUS (802.1X), no una clave compartida."
+  ],
+  "flashcards": [
+   {
+    "f": "Medios guiados y no guiados",
+    "b": "Guiados: par trenzado, coaxial y fibra. No guiados: radio, microondas, satélite e infrarrojos (necesitan antenas)."
+   },
+   {
+    "f": "Atenuación",
+    "b": "Pérdida de energía de la señal a medida que se propaga."
+   },
+   {
+    "f": "Teorema de Shannon",
+    "b": "C = B·log₂(1 + S/N): capacidad máxima de un canal con ruido."
+   },
+   {
+    "f": "Ventanas de la fibra monomodo",
+    "b": "1310 y 1550 nm."
+   },
+   {
+    "f": "Categoría para 10 Gbit/s a 100 m",
+    "b": "Cat 6A (500 MHz)."
+   },
+   {
+    "f": "Conmutación de circuitos",
+    "b": "Camino dedicado y exclusivo entre los extremos durante toda la comunicación."
+   },
+   {
+    "f": "VPLS",
+    "b": "Une redes Ethernet dispersas sobre MPLS como un mismo dominio de difusión."
+   },
+   {
+    "f": "CDMA",
+    "b": "Cada señal usa una secuencia de chips propia y todas comparten la misma banda."
+   },
+   {
+    "f": "Wi-Fi 6 y Wi-Fi 7",
+    "b": "802.11ax y 802.11be (este último en 2,4, 5 y 6 GHz)."
+   },
+   {
+    "f": "Métodos de WPS",
+    "b": "PIN, botón (PBC), NFC y USB."
+   },
+   {
+    "f": "Scatternet",
+    "b": "Grupo de piconets Bluetooth interconectadas."
+   },
+   {
+    "f": "Tecnologías LPWAN",
+    "b": "LoRaWAN, Sigfox, NB-IoT y LTE-M."
+   },
+   {
+    "f": "Banda del segundo dividendo digital",
+    "b": "700 MHz (para el 5G)."
+   },
+   {
+    "f": "Puerto de SIP",
+    "b": "5060 en UDP y TCP (5061 con TLS)."
+   },
+   {
+    "f": "Escenarios del 5G",
+    "b": "eMBB, URLLC y mMTC."
+   }
   ]
  },
  {
@@ -3377,46 +3974,115 @@ window.TAI_TEMARIO.IV = [
  {
   "b": "IV",
   "t": 8,
-  "tit": "Internet: arquitectura, origen, evolución y servicios; los protocolos HTTP, HTTPS y SSL/TLS",
+  "tit": "Internet: arquitectura de red, origen, evolución y estado actual. Principales servicios. Protocolos HTTP, HTTPS y SSL/TLS",
   "normas": [
    {
-    "nombre": "RFC 9110 (semántica HTTP), RFC 9112 (HTTP/1.1), RFC 9113 (HTTP/2), RFC 9114 (HTTP/3)",
+    "nombre": "RFC 9110: semántica de HTTP (métodos, códigos de estado, cabeceras)",
     "url": "https://www.rfc-editor.org/rfc/rfc9110"
    },
    {
-    "nombre": "RFC 8446 (TLS 1.3)",
+    "nombre": "RFC 9112, 9113 y 9114: HTTP/1.1, HTTP/2 y HTTP/3",
+    "url": "https://www.rfc-editor.org/rfc/rfc9114"
+   },
+   {
+    "nombre": "RFC 9000: QUIC, transporte multiplexado y seguro sobre UDP",
+    "url": "https://www.rfc-editor.org/rfc/rfc9000"
+   },
+   {
+    "nombre": "RFC 8446: TLS 1.3",
     "url": "https://www.rfc-editor.org/rfc/rfc8446"
    },
    {
-    "nombre": "RFC 1034/1035 (DNS)",
-    "url": "https://www.rfc-editor.org/rfc/rfc1035"
+    "nombre": "RFC 8996: retirada de TLS 1.0 y TLS 1.1",
+    "url": "https://www.rfc-editor.org/rfc/rfc8996"
    },
    {
-    "nombre": "Guía CCN-STIC 807 · criptología de empleo en el ENS",
-    "url": "https://www.ccn-cert.cni.es/es/guias.html"
+    "nombre": "RFC 6797: HSTS (HTTP Strict Transport Security)",
+    "url": "https://www.rfc-editor.org/rfc/rfc6797"
+   },
+   {
+    "nombre": "Guía CCN-STIC 807: criptología de empleo en el ENS",
+    "url": "https://www.ccn-cert.cni.es/es/series-ccn-stic/800-guia-esquema-nacional-de-seguridad.html"
+   },
+   {
+    "nombre": "Real Decreto 311/2022, Esquema Nacional de Seguridad",
+    "url": "https://www.boe.es/eli/es/rd/2022/05/03/311/con"
    }
   ],
-  "resumen": "Origen y evolución de internet, organismos de gobierno (ICANN, IANA, IETF, W3C, RIR), arquitectura (sistemas autónomos, IXP, proveedores); el sistema de nombres de dominio (DNS: jerarquía, resolución, registros, seguridad); servicios principales; el protocolo HTTP (mensajes, métodos, códigos, cabeceras, cookies, caché, versiones 1.1, 2 y 3); HTTPS y SSL/TLS (versiones, negociación, certificados, cifrados, HSTS); y proxies y CDN.",
+  "resumen": "Tema muy preguntado y con respuestas memorizables: códigos de estado HTTP, métodos seguros e idempotentes, puertos, novedades de HTTP/2 y HTTP/3, mensajes del handshake de TLS 1.3 y versiones que recomienda el CCN. Repasa el origen y la evolución de Internet y su gobernanza (IETF, ICANN, W3C), la arquitectura (TCP/IP, sistemas autónomos, BGP, IXP), los servicios principales (DNS, web, correo, transferencia de ficheros, acceso remoto, proxy y CDN), el protocolo HTTP en detalle (versiones, métodos, códigos, cabeceras y cookies) y la seguridad con HTTPS y SSL/TLS (certificados X.509, handshake, configuración segura).",
   "clave": [
-   "ARPANET (1969) → TCP/IP (1983) → WWW de Tim Berners-Lee en el CERN (1989-1991).",
-   "IETF elabora los RFC; W3C, los estándares web; ICANN/IANA coordinan nombres, números y puertos.",
-   "Registros DNS: A, AAAA, CNAME, MX, NS, SOA (información básica de la zona), PTR, TXT, SRV, CAA.",
-   "Códigos HTTP: 1xx informativo, 2xx éxito, 3xx redirección, 4xx error del cliente, 5xx error del servidor.",
-   "TLS 1.3 (RFC 8446): negociación en 1 RTT, solo cifrados AEAD con secreto perfecto hacia adelante; SSL 2.0/3.0 y TLS 1.0/1.1 están obsoletos."
+   "Origen: ARPANET (1969, Departamento de Defensa de EE. UU.); paso a TCP/IP el 1 de enero de 1983; la web (WWW) la crea Tim Berners-Lee en el CERN (1989-1991) con HTML, HTTP y URL.",
+   "Gobernanza: IETF crea los estándares de Internet (RFC); IAB supervisa la arquitectura; ISOC los acoge; ICANN e IANA coordinan nombres de dominio, direcciones IP y números de protocolo; los RIR (en Europa, RIPE NCC) reparten las direcciones; el W3C estandariza la web (HTML, CSS, accesibilidad).",
+   "Puertos: HTTP 80, HTTPS 443, FTP 21 (control) y 20 (datos en modo activo), SSH y SFTP 22, Telnet 23, SMTP 25, DNS 53, POP3 110, IMAP 143, LDAP 389, IMAPS 993, POP3S 995.",
+   "Métodos HTTP: seguros (no modifican el estado) GET, HEAD, OPTIONS y TRACE; idempotentes además PUT y DELETE (repetirlos deja el mismo resultado); POST y PATCH no son ni seguros ni idempotentes. PUT es idempotente pero NO seguro.",
+   "Códigos de estado: 1xx informativos, 2xx éxito (200, 201, 204), 3xx redirecciones (301, 302, 304), 4xx error del cliente (400, 401 no autenticado, 403 prohibido: sin autorización, 404, 429) y 5xx error del servidor (500, 502, 503 servicio no disponible, 504).",
+   "HTTP/2 (2015): binario (no textual), multiplexación de flujos en una sola conexión TCP, compresión de cabeceras HPACK y server push. HTTP/3 (2022): sobre QUIC (UDP), sin bloqueo de cabeza de línea y con TLS 1.3 integrado.",
+   "TLS 1.3 (RFC 8446, 2018) es la última versión: handshake en 1-RTT (y 0-RTT al reanudar), solo cifrados AEAD y secreto perfecto hacia adelante (ECDHE). El cliente inicia con ClientHello; el servidor responde con ServerHello. HelloRequest ya NO existe en TLS 1.3.",
+   "CCN-CERT: TLS mínimo 1.2 y recomendado 1.3; mantener el puerto 80 abierto solo para redirigir automáticamente a HTTPS y aplicar HSTS.",
+   "Un certificado X.509 contiene la clave PÚBLICA del sitio (nunca la privada), el sujeto, el emisor (la autoridad de certificación), el periodo de validez, el número de serie y la firma de la CA."
   ],
   "secciones": [
    {
-    "h": "1. Origen y evolución de internet",
+    "h": "1. Origen y evolución de Internet",
+    "tabla": {
+     "cols": [
+      "Fecha",
+      "Hito"
+     ],
+     "rows": [
+      [
+       "1969",
+       "ARPANET, red de la agencia ARPA del Departamento de Defensa de EE. UU., conecta 4 nodos con conmutación de paquetes"
+      ],
+      [
+       "1971-1973",
+       "Primer correo electrónico (Ray Tomlinson, uso de la @); Cerf y Kahn diseñan TCP/IP"
+      ],
+      [
+       "1 de enero de 1983",
+       "ARPANET adopta oficialmente TCP/IP; se separa MILNET para uso militar"
+      ],
+      [
+       "1984",
+       "Nace el DNS (Paul Mockapetris)"
+      ],
+      [
+       "1986",
+       "NSFNET, red troncal académica"
+      ],
+      [
+       "1989-1991",
+       "Tim Berners-Lee crea la World Wide Web en el CERN (HTML, HTTP, URL y el primer navegador y servidor)"
+      ],
+      [
+       "1993",
+       "Navegador Mosaic; la web se populariza. 1994: nace el W3C"
+      ],
+      [
+       "1998",
+       "Se crea ICANN; se publica IPv6 (hoy RFC 8200)"
+      ],
+      [
+       "2000 en adelante",
+       "Banda ancha (ADSL, cable, fibra), web 2.0, móviles, nube, Internet de las cosas"
+      ],
+      [
+       "2011",
+       "IANA agota el último bloque de direcciones IPv4 libre"
+      ],
+      [
+       "2015-2022",
+       "HTTP/2 (2015), TLS 1.3 (2018), QUIC y HTTP/3 (2021-2022)"
+      ]
+     ]
+    },
     "lista": [
-     "1969: ARPANET, red de la agencia ARPA del Departamento de Defensa de EE. UU., con conmutación de paquetes (primer mensaje entre UCLA y Stanford).",
-     "1974: Vinton Cerf y Robert Kahn publican el diseño de TCP/IP; el 1 de enero de 1983 ARPANET adopta TCP/IP. 1983-1984: DNS (Paul Mockapetris).",
-     "1989-1991: Tim Berners-Lee crea la World Wide Web en el CERN (HTML, HTTP y URL); 1993: navegador Mosaic. Años 90: comercialización de internet.",
-     "2000 en adelante: web 2.0 (participación, redes sociales), banda ancha y móvil, computación en la nube, internet de las cosas, IPv6 y web semántica; hoy, servicios en tiempo real, streaming e inteligencia artificial.",
-     "En España: RedIRIS (red académica y de investigación, desde 1988) y el dominio .es gestionado por Red.es."
+     "Estado actual: más de 5.500 millones de usuarios, mayoría de tráfico desde móviles y de vídeo, cifrado HTTPS generalizado, despliegue progresivo de IPv6, concentración en grandes plataformas y CDN, y retos de neutralidad de la red, privacidad y ciberseguridad.",
+     "En España, la red académica es RedIRIS y la red de las Administraciones públicas es la Red SARA, conectada con la red europea TESTA-ng; el registro de dominios .es lo gestiona Red.es."
     ]
    },
    {
-    "h": "2. Gobierno y arquitectura de internet",
+    "h": "2. Gobernanza y organismos de Internet",
     "tabla": {
      "cols": [
       "Organismo",
@@ -3425,234 +4091,672 @@ window.TAI_TEMARIO.IV = [
      "rows": [
       [
        "IETF (Internet Engineering Task Force)",
-       "Desarrolla los estándares técnicos de los protocolos de internet, publicados como RFC (Request for Comments); grupos de trabajo abiertos, organizados en áreas; supervisado por el IESG y el IAB"
+       "Organismo abierto que crea los estándares técnicos de Internet, publicados como RFC (Request for Comments)"
       ],
       [
-       "IAB e ISOC",
-       "Junta de Arquitectura de Internet (supervisión técnica) e Internet Society (marco organizativo del IETF)"
+       "IESG e IAB",
+       "Dirección del proceso de estándares del IETF / supervisión de la arquitectura de Internet"
       ],
       [
-       "W3C (World Wide Web Consortium)",
-       "Estándares de la web: HTML (con el WHATWG), CSS, XML, WCAG, SVG"
+       "ISOC (Internet Society)",
+       "Asociación que da cobertura organizativa al IETF y promueve Internet"
+      ],
+      [
+       "IRTF",
+       "Investigación a largo plazo"
       ],
       [
        "ICANN",
-       "Coordina los identificadores únicos de internet: dominios de primer nivel, servidores raíz, direcciones IP y números de protocolo"
+       "Coordina el sistema de nombres de dominio (DNS raíz, dominios de primer nivel) y las direcciones IP"
       ],
       [
        "IANA",
-       "Función, operada por ICANN, que asigna los bloques de direcciones IP a los RIR, gestiona la zona raíz del DNS y los registros de puertos y protocolos"
+       "Funciones técnicas: asigna bloques de direcciones a los RIR, números de puerto y de protocolo, y gestiona la zona raíz"
       ],
       [
        "RIR (registros regionales)",
-       "RIPE NCC (Europa, Oriente Medio y Asia Central), ARIN, APNIC, LACNIC y AFRINIC: asignan direcciones IP y números de sistema autónomo"
-      ]
-     ]
-    },
-    "lista": [
-     "Internet es una red de redes: miles de sistemas autónomos (AS: redes bajo una misma administración, con número ASN) interconectados que intercambian rutas mediante BGP.",
-     "Jerarquía de proveedores: operadores de nivel 1 (troncales globales), nivel 2 y nivel 3 (acceso). Puntos neutros de intercambio de tráfico (IXP), como ESpanix y DE-CIX Madrid. Redes de distribución de contenidos (CDN) que acercan el contenido al usuario."
-    ]
-   },
-   {
-    "h": "3. El sistema de nombres de dominio (DNS)",
-    "lista": [
-     "Base de datos distribuida y jerárquica que traduce nombres de dominio en direcciones IP (y otros datos). Jerarquía: raíz (.), dominios de primer nivel (TLD: genéricos .com, .org, .gob; geográficos .es; patrocinados), segundo nivel (administracion.gob.es) y subdominios. FQDN: nombre de dominio completamente cualificado (web01.ejemplo.es.).",
-     "Servidores: raíz (13 identidades lógicas, de A a M, replicadas por anycast), de TLD, autoritativos (primario y secundarios, con transferencias de zona AXFR/IXFR) y resolutores recursivos con caché (los del proveedor, de la organización o públicos).",
-     "Resolución: el cliente (stub) pregunta al resolutor; consulta recursiva (el resolutor obtiene la respuesta completa) e iterativa (cada servidor remite al siguiente: raíz → TLD → autoritativo). Las respuestas se guardan en caché durante su TTL. Fichero local hosts.",
-     "Herramientas: nslookup, dig (dig MX ejemplo.es), host; en Windows, Resolve-DnsName e ipconfig /displaydns y /flushdns.",
-     "Seguridad: envenenamiento de caché y suplantación; DNSSEC firma las zonas (registros RRSIG, DNSKEY, DS) para garantizar autenticidad e integridad (no confidencialidad); DNS cifrado sobre TLS (DoT, puerto 853) o HTTPS (DoH). Filtrado de dominios maliciosos."
-    ],
-    "tabla": {
-     "cols": [
-      "Registro",
-      "Contenido"
-     ],
-     "rows": [
-      [
-       "A / AAAA",
-       "Dirección IPv4 / IPv6 de un nombre"
+       "Reparten direcciones IP y números de sistema autónomo: RIPE NCC (Europa, Oriente Medio), ARIN, LACNIC, APNIC, AFRINIC"
       ],
       [
-       "CNAME",
-       "Alias que apunta a otro nombre canónico"
+       "W3C (World Wide Web Consortium)",
+       "Estándares de la web: HTML, CSS, XML, WCAG (accesibilidad)"
       ],
       [
-       "MX",
-       "Servidores de correo del dominio, con prioridad"
-      ],
-      [
-       "NS",
-       "Servidores de nombres autoritativos de la zona"
-      ],
-      [
-       "SOA (Start of Authority)",
-       "Información básica de la zona: servidor primario, correo del responsable, número de serie y temporizadores (refresco, reintento, expiración y TTL mínimo)"
-      ],
-      [
-       "PTR",
-       "Resolución inversa: IP → nombre (zonas in-addr.arpa e ip6.arpa)"
-      ],
-      [
-       "TXT",
-       "Texto libre: SPF, DKIM, DMARC, verificaciones de dominio"
-      ],
-      [
-       "SRV",
-       "Ubicación de servicios (servidor y puerto), usado por Active Directory y SIP"
-      ],
-      [
-       "CAA",
-       "Autoridades de certificación autorizadas a emitir certificados para el dominio"
+       "UIT, IEEE, ISO",
+       "Normalización de telecomunicaciones, redes locales y estándares generales"
       ]
      ]
     }
    },
    {
-    "h": "4. Servicios de internet",
+    "h": "3. Arquitectura de Internet",
     "lista": [
-     "World Wide Web (HTTP/HTTPS), correo electrónico (SMTP, IMAP, POP3; tema IV.3), transferencia de ficheros (FTP en puertos 20 y 21: modo activo, en el que el servidor abre la conexión de datos desde el puerto 20 hacia el cliente, y pasivo, en el que el cliente abre ambas conexiones; tipos de transferencia ASCII y binario. Variantes seguras: SFTP sobre SSH y FTPS con TLS), acceso remoto (SSH; Telnet sin cifrar en desuso), DNS, mensajería instantánea, voz y vídeo sobre IP, streaming, servicios en la nube y API web.",
-     "URL (localizador uniforme de recursos): esquema://usuario@servidor:puerto/ruta?consulta#fragmento (https://www.boe.es:443/buscar/act.php?id=BOE-A-1978-31229). URI es el término general; URN, un nombre persistente.",
-     "Proxy de reenvío (forward proxy): intermediario de los clientes para acceder a internet (caché, filtrado de contenidos, control y registro; protocolos HTTP, HTTPS mediante CONNECT, FTP). Proxy inverso (reverse proxy): delante de los servidores (balanceo, terminación TLS, caché, WAF): Nginx, HAProxy, Apache."
+     "Internet es una red de redes que usa la pila TCP/IP: capa de acceso a la red (Ethernet, wifi, 4G/5G), capa de Internet (IP, ICMP), capa de transporte (TCP, orientado a conexión y fiable; UDP, sin conexión; QUIC, sobre UDP) y capa de aplicación (HTTP, DNS, SMTP…). Principio extremo a extremo: la inteligencia está en los extremos y la red solo encamina.",
+     "Sistemas autónomos (AS): redes bajo una misma administración con un número ASN. Entre ellos se encamina con BGP (Border Gateway Protocol, el protocolo de enrutamiento exterior de Internet); dentro de cada uno, con OSPF o IS-IS.",
+     "Jerarquía de proveedores: operadores de nivel 1 (tier 1, red troncal mundial), de nivel 2 y de acceso (ISP). Se conectan mediante tránsito (pagado) o intercambio de tráfico (peering), a menudo en puntos neutros (IXP; en España, ESpanix y DE-CIX Madrid).",
+     "Direccionamiento: IPv4 (32 bits, agotado; se alarga con NAT y direcciones privadas RFC 1918: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) e IPv6 (128 bits, notación hexadecimal, autoconfiguración SLAAC, sin difusiones). Detalles en el tema IV.7.",
+     "Modelo cliente-servidor frente a P2P (entre iguales). Hoy predominan la nube, las CDN (redes de distribución de contenidos que sirven copias desde servidores cercanos al usuario) y la computación en el borde (edge)."
+    ]
+   },
+   {
+    "h": "4. Principales servicios de Internet",
+    "tabla": {
+     "cols": [
+      "Servicio",
+      "Protocolos y puertos",
+      "Notas"
+     ],
+     "rows": [
+      [
+       "Resolución de nombres",
+       "DNS (53 UDP; TCP para respuestas grandes y transferencias de zona). DoH (DNS sobre HTTPS, 443) y DoT (DNS sobre TLS, 853)",
+       "Traduce nombres legibles por personas en direcciones IP que procesan las máquinas. Jerarquía: raíz, dominios de primer nivel (TLD: .es, .com), segundo nivel y subdominios. DNSSEC firma las respuestas"
+      ],
+      [
+       "Web",
+       "HTTP (80), HTTPS (443)",
+       "Servidores Apache, Nginx, IIS; navegadores"
+      ],
+      [
+       "Correo electrónico",
+       "SMTP (25, 587 envío con autenticación, 465 SMTPS), POP3 (110/995), IMAP (143/993)",
+       "Detalle en el tema IV.3"
+      ],
+      [
+       "Transferencia de ficheros",
+       "FTP (21 control, 20 datos en modo activo), FTPS (FTP sobre TLS: 990 implícito o 21 con AUTH TLS explícito), SFTP (sobre SSH, 22), SCP",
+       "FTP transfiere en ASCII (texto plano, adapta los saltos de línea) o binario (imágenes, ejecutables, comprimidos). Modo activo (el servidor abre la conexión de datos) y pasivo (la abre el cliente; mejor con cortafuegos)"
+      ],
+      [
+       "Acceso remoto",
+       "SSH (22), Telnet (23, sin cifrar: no usar), RDP (3389)",
+       "—"
+      ],
+      [
+       "Proxy y caché",
+       "Squid (proxy-caché que soporta HTTP, HTTP/2 y HTTPS), Varnish (acelerador inverso)",
+       "Proxy directo (de los clientes hacia Internet: filtrado y caché) y proxy inverso (delante de los servidores: balanceo, TLS, WAF)"
+      ],
+      [
+       "Otros",
+       "NTP (123), LDAP (389), mensajería instantánea, videoconferencia (WebRTC), streaming",
+       "—"
+      ]
+     ]
+    },
+    "lista": [
+     "Registros DNS: A (IPv4), AAAA (IPv6), CNAME (alias), MX (servidor de correo), NS (servidores de nombres de la zona), PTR (resolución inversa), SOA (inicio de autoridad: información básica de la zona, servidor primario, correo del responsable, número de serie y temporizadores), TXT (texto; SPF, DKIM, DMARC), SRV (servicios), CAA (qué CA puede emitir certificados para el dominio).",
+     "Comandos: nslookup y dig para consultar DNS; ipconfig /flushdns (Windows) para vaciar la caché DNS; ipconfig /displaydns para verla; en Linux con systemd, resolvectl flush-caches.",
+     "SFTP frente a FTPS: SFTP es un protocolo distinto que funciona sobre SSH por un único puerto (22); FTPS es el FTP de siempre protegido con TLS y usa varios puertos. AMBOS admiten autenticación con usuario y contraseña y con claves o certificados: es falso que SFTP use solo certificados y FTPS solo contraseña."
     ]
    },
    {
     "h": "5. El protocolo HTTP",
-    "p": "HTTP (HyperText Transfer Protocol) es un protocolo de aplicación cliente-servidor, sin estado, de petición y respuesta. Puerto 80 (HTTPS: 443). Petición: línea inicial (método, ruta y versión), cabeceras y cuerpo opcional. Respuesta: línea de estado (versión, código y frase), cabeceras y cuerpo.",
+    "p": "HTTP (Hypertext Transfer Protocol) es el protocolo de aplicación de la web: cliente-servidor, basado en petición y respuesta y SIN ESTADO (cada petición es independiente; el estado se mantiene con cookies, sesiones o tokens). Una petición tiene línea de petición (método, URI, versión), cabeceras y cuerpo opcional; la respuesta, línea de estado (versión, código y frase), cabeceras y cuerpo.",
     "tabla": {
      "cols": [
-      "Código",
-      "Significado"
+      "Versión",
+      "Año y RFC",
+      "Novedades"
      ],
      "rows": [
       [
-       "1xx informativos",
-       "100 Continue, 101 Switching Protocols (paso a WebSocket)"
+       "HTTP/0.9",
+       "1991",
+       "Solo GET y HTML; sin cabeceras"
       ],
       [
-       "2xx éxito",
-       "200 OK, 201 Created, 204 No Content, 206 Partial Content"
+       "HTTP/1.0",
+       "1996, RFC 1945",
+       "Cabeceras, códigos de estado, tipos MIME; una conexión por petición"
       ],
       [
-       "3xx redirección",
-       "301 Moved Permanently, 302 Found (temporal), 304 Not Modified (usar la caché), 307 y 308 (temporal y permanente conservando el método)"
+       "HTTP/1.1",
+       "1997; hoy RFC 9112",
+       "Conexiones persistentes (keep-alive), cabecera Host obligatoria (alojamiento virtual), pipelining, transferencia por trozos (chunked), caché más rica"
       ],
       [
-       "4xx error del cliente",
-       "400 Bad Request, 401 Unauthorized (requiere autenticación), 403 Forbidden (autenticado pero sin permiso), 404 Not Found, 405 Method Not Allowed, 408 Request Timeout, 409 Conflict, 429 Too Many Requests"
+       "HTTP/2",
+       "2015; hoy RFC 9113",
+       "Protocolo BINARIO (tramas), multiplexación de varios flujos en una sola conexión TCP, compresión de cabeceras HPACK, priorización y server push. En la práctica siempre sobre TLS"
       ],
       [
-       "5xx error del servidor",
-       "500 Internal Server Error, 501 Not Implemented, 502 Bad Gateway, 503 Service Unavailable, 504 Gateway Timeout"
+       "HTTP/3",
+       "2022, RFC 9114",
+       "Sobre QUIC (UDP, RFC 9000) con TLS 1.3 integrado: elimina el bloqueo de cabeza de línea de TCP, conexión más rápida y migración de conexión al cambiar de red; compresión QPACK"
       ]
      ]
     },
     "lista": [
-     "Métodos: GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS, CONNECT (túnel a través de un proxy) y TRACE (tema III.6 para seguridad e idempotencia).",
-     "Cabeceras: Host (obligatoria en HTTP/1.1; permite alojamiento virtual), User-Agent, Accept, Content-Type, Content-Length, Authorization, Cookie y Set-Cookie, Location (redirecciones), Cache-Control, ETag, Last-Modified e If-None-Match/If-Modified-Since (peticiones condicionales), Connection y cabeceras de seguridad (Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy).",
-     "Estado: HTTP no guarda estado; se mantiene con cookies (atributos Secure, HttpOnly, SameSite, Domain, Path, Expires) y tokens.",
-     "Autenticación HTTP: básica (usuario y contraseña en Base64, solo con TLS), digest, bearer (tokens OAuth), y negociada (Kerberos/NTLM)."
+     "Una URL tiene esquema, autoridad (usuario, servidor y puerto), ruta, consulta (?clave=valor) y fragmento (#): https://www.ejemplo.es:443/ruta/recurso?id=5#seccion."
     ]
    },
    {
-    "h": "6. Versiones de HTTP",
+    "h": "6. Métodos y códigos de estado HTTP",
+    "tabla": {
+     "cols": [
+      "Método",
+      "Uso",
+      "¿Seguro?",
+      "¿Idempotente?"
+     ],
+     "rows": [
+      [
+       "GET",
+       "Obtener un recurso",
+       "Sí",
+       "Sí"
+      ],
+      [
+       "HEAD",
+       "Como GET pero solo cabeceras",
+       "Sí",
+       "Sí"
+      ],
+      [
+       "OPTIONS",
+       "Consultar los métodos admitidos (preflight de CORS)",
+       "Sí",
+       "Sí"
+      ],
+      [
+       "TRACE",
+       "Eco de la petición para diagnóstico (debe deshabilitarse)",
+       "Sí",
+       "Sí"
+      ],
+      [
+       "PUT",
+       "Crear o reemplazar por completo un recurso en una URI conocida",
+       "No",
+       "Sí"
+      ],
+      [
+       "DELETE",
+       "Eliminar un recurso",
+       "No",
+       "Sí"
+      ],
+      [
+       "POST",
+       "Enviar datos para que el servidor los procese o cree un recurso",
+       "No",
+       "No"
+      ],
+      [
+       "PATCH",
+       "Modificar parcialmente un recurso",
+       "No",
+       "No (en general)"
+      ],
+      [
+       "CONNECT",
+       "Abrir un túnel (HTTPS a través de un proxy)",
+       "No",
+       "No"
+      ]
+     ]
+    },
+    "lista": [
+     "1xx informativos: 100 Continue, 101 Switching Protocols (paso a WebSocket).",
+     "2xx éxito: 200 OK, 201 Created, 202 Accepted, 204 No Content, 206 Partial Content.",
+     "3xx redirección (el cliente debe realizar una acción adicional para completar la petición): 301 Moved Permanently, 302 Found, 303 See Other, 304 Not Modified (usar la caché), 307 y 308 (temporal y permanente conservando el método).",
+     "4xx error del cliente: 400 Bad Request, 401 Unauthorized (falta autenticación o es incorrecta), 403 Forbidden (autenticado o no, NO tiene autorización para el recurso), 404 Not Found, 405 Method Not Allowed, 408 Request Timeout, 409 Conflict, 413 Content Too Large, 415 Unsupported Media Type, 429 Too Many Requests.",
+     "5xx error del servidor: 500 Internal Server Error, 501 Not Implemented, 502 Bad Gateway, 503 Service Unavailable (servicio no disponible, por sobrecarga o mantenimiento), 504 Gateway Timeout."
+    ]
+   },
+   {
+    "h": "7. Cabeceras, cookies y seguridad de la aplicación web",
+    "tabla": {
+     "cols": [
+      "Cabecera",
+      "Para qué sirve"
+     ],
+     "rows": [
+      [
+       "Host",
+       "Nombre del servidor (obligatoria en HTTP/1.1)"
+      ],
+      [
+       "Content-Type / Accept",
+       "Tipo MIME del cuerpo / tipos que acepta el cliente"
+      ],
+      [
+       "Cache-Control, ETag, Last-Modified",
+       "Control de la caché y validación condicional"
+      ],
+      [
+       "Authorization / WWW-Authenticate",
+       "Credenciales (Basic, Bearer con token) / desafío de autenticación"
+      ],
+      [
+       "Set-Cookie / Cookie",
+       "El servidor crea una cookie / el navegador la reenvía"
+      ],
+      [
+       "Strict-Transport-Security (HSTS)",
+       "Obliga al navegador a usar solo HTTPS con el dominio durante un tiempo (max-age)"
+      ],
+      [
+       "Content-Security-Policy (CSP)",
+       "Limita los orígenes de scripts y recursos: mitiga XSS"
+      ],
+      [
+       "X-Frame-Options / frame-ancestors",
+       "Impide que la página se incruste en marcos ajenos: mitiga el clickjacking"
+      ],
+      [
+       "X-Content-Type-Options: nosniff",
+       "Evita que el navegador adivine el tipo de contenido"
+      ],
+      [
+       "Access-Control-Allow-Origin",
+       "CORS: qué orígenes pueden consumir el recurso desde otro dominio"
+      ]
+     ]
+    },
+    "lista": [
+     "Atributos de las cookies: HttpOnly (los scripts del cliente no pueden leer la cookie: mitiga el robo de sesión por XSS), Secure (solo se envía por HTTPS), SameSite (Strict, Lax o None: mitiga CSRF), Expires o Max-Age, Domain y Path.",
+     "WAF (Web Application Firewall, cortafuegos de aplicación web): filtra y monitoriza el tráfico HTTP hacia los servidores web y bloquea ataques de la capa de aplicación (inyección SQL, XSS); por ejemplo ModSecurity. Ver OWASP Top 10 en los temas III.8 y IV.5.",
+     "Autenticación en la web: sesiones con cookies, tokens JWT, OAuth 2.0 y OpenID Connect; en la Administración, Cl@ve y certificados electrónicos."
+    ]
+   },
+   {
+    "h": "8. SSL y TLS",
+    "p": "TLS (Transport Layer Security) proporciona confidencialidad (cifrado simétrico), integridad (MAC o cifrado autenticado AEAD) y autenticación (certificados X.509 y criptografía asimétrica) a las comunicaciones sobre TCP. HTTPS es HTTP sobre TLS (puerto 443). SSL fue su predecesor, de Netscape.",
     "tabla": {
      "cols": [
       "Versión",
       "Año",
-      "Características"
+      "Estado"
      ],
      "rows": [
       [
-       "HTTP/0.9 y 1.0",
-       "1991 / 1996",
-       "Una conexión TCP por petición; cabeceras desde 1.0"
+       "SSL 2.0 y SSL 3.0",
+       "1995 y 1996",
+       "Obsoletas e inseguras (SSL 3.0 vulnerable a POODLE; prohibido por la RFC 7568)"
       ],
       [
-       "HTTP/1.1",
-       "1997 (RFC 9112 actual)",
-       "Conexiones persistentes (keep-alive), cabecera Host obligatoria, transferencia por fragmentos (chunked), canalización (pipelining, poco usada); bloqueo de cabeza de línea"
+       "TLS 1.0 y TLS 1.1",
+       "1999 y 2006",
+       "Retiradas por la RFC 8996 (2021); no deben usarse"
       ],
       [
-       "HTTP/2",
-       "2015 (RFC 9113)",
-       "Protocolo binario, multiplexación de varias peticiones y respuestas en una sola conexión TCP mediante flujos, compresión de cabeceras HPACK, priorización; en la práctica siempre con TLS"
+       "TLS 1.2",
+       "2008, RFC 5246",
+       "Mínimo aceptable; solo con suites robustas (ECDHE y AES-GCM)"
       ],
       [
-       "HTTP/3",
-       "2022 (RFC 9114)",
-       "Sobre QUIC (UDP 443): integra TLS 1.3, establecimiento más rápido, multiplexación sin bloqueo de cabeza de línea a nivel de transporte y migración de conexiones; compresión QPACK"
+       "TLS 1.3",
+       "2018, RFC 8446",
+       "Última versión estable y la recomendada"
       ]
      ]
-    }
+    },
+    "lista": [
+     "Novedades de TLS 1.3: handshake en un solo viaje de ida y vuelta (1-RTT), con lo que se reduce la latencia; reanudación en 0-RTT (con riesgo de repetición); elimina algoritmos débiles (RSA para intercambio de claves, SHA-1, RC4, 3DES, modo CBC, compresión, renegociación); solo suites AEAD (AES-GCM, ChaCha20-Poly1305); secreto perfecto hacia adelante obligatorio (Diffie-Hellman efímero, ECDHE); cifra casi todo el handshake, incluido el certificado del servidor.",
+     "Handshake de TLS 1.3: lo inicia SIEMPRE el cliente con ClientHello (versiones, suites, key_share con su parte de la clave); si el servidor acepta los parámetros responde con ServerHello (y su key_share), seguido de mensajes ya cifrados: EncryptedExtensions, CertificateRequest (opcional), Certificate, CertificateVerify y Finished; el cliente termina con su Finished. Después pueden enviarse NewSessionTicket y KeyUpdate. Si el servidor necesita otro grupo de claves, responde con HelloRetryRequest.",
+     "Mensajes que NO existen en TLS 1.3: HelloRequest, ServerHelloDone, ServerKeyExchange, ClientKeyExchange y ChangeCipherSpec (este solo por compatibilidad).",
+     "TLS 1.2: el handshake necesita 2-RTT; el intercambio de claves puede ser RSA (sin secreto hacia adelante) o (EC)DHE.",
+     "SNI (Server Name Indication): el cliente indica el nombre del sitio en el ClientHello para que un mismo servidor aloje varios certificados. ECH (Encrypted Client Hello) lo cifra.",
+     "Otras capas seguras: DTLS (TLS sobre UDP), STARTTLS (eleva a TLS una conexión en claro en SMTP, IMAP, LDAP), mTLS (autenticación mutua con certificado de cliente)."
+    ]
    },
    {
-    "h": "7. HTTPS y SSL/TLS",
+    "h": "9. Certificados y despliegue seguro de HTTPS",
     "lista": [
-     "HTTPS es HTTP sobre TLS (puerto 443): proporciona confidencialidad (cifrado), integridad (MAC/AEAD) y autenticación del servidor (y opcionalmente del cliente) mediante certificados X.509.",
-     "Evolución: SSL 2.0 y 3.0 (Netscape, 1995-1996; inseguros, prohibidos), TLS 1.0 (1999) y 1.1 (2006), obsoletos desde 2021 (RFC 8996), TLS 1.2 (2008, RFC 5246; aceptable con suites robustas) y TLS 1.3 (2018, RFC 8446; la recomendada).",
-     "Negociación (handshake) en TLS 1.2: ClientHello (versiones, suites de cifrado, aleatorio, SNI) → ServerHello, certificado del servidor y parámetros del intercambio de claves → el cliente verifica la cadena de certificación → intercambio de claves (ECDHE o RSA) → Finished. 2 RTT.",
-     "TLS 1.3: el servidor responde en el primer viaje con ServerHello, la clave compartida, su certificado (ya cifrado) y Finished: 1 RTT, y opción 0-RTT para reanudaciones (con riesgo de repetición). Elimina el intercambio de claves RSA estático, los cifrados CBC, RC4, SHA-1, MD5 y la compresión; solo admite intercambio efímero (ECDHE/DHE: secreto perfecto hacia adelante, PFS) y cifrados autenticados AEAD (AES-GCM, ChaCha20-Poly1305). Cinco suites de cifrado.",
-     "Suite de cifrado (TLS 1.2): algoritmo de intercambio de claves, autenticación, cifrado simétrico y MAC (por ejemplo, TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384).",
-     "Certificados: de validación de dominio (DV), de organización (OV) y extendida (EV); certificados cualificados de autenticación de sitio web (QWAC, eIDAS) obligatorios para las sedes electrónicas. Comodín (*.dominio) y multidominio (SAN). Validación por CRL y OCSP (OCSP stapling). Autoridades públicas y Let’s Encrypt (protocolo ACME).",
-     "HSTS (HTTP Strict Transport Security): cabecera que obliga al navegador a usar siempre HTTPS con ese dominio durante un tiempo (evita ataques de degradación y SSL stripping); lista de precarga. En un servidor expuesto, el puerto 80 suele mantenerse abierto solo para redirigir (301) a HTTPS.",
-     "Ataques históricos: POODLE (SSL 3.0), BEAST, CRIME, Heartbleed (OpenSSL), FREAK y Logjam (cifrados débiles de exportación). Verificación de configuraciones con SSL Labs o testssl.sh y las recomendaciones del CCN (guía CCN-STIC 807).",
-     "mTLS (TLS mutuo): el cliente también presenta certificado; habitual en integraciones entre Administraciones y en microservicios."
+     "Certificado X.509 v3: número de serie, algoritmo de firma, emisor (CA), periodo de validez, sujeto (con el nombre de dominio en el campo SAN), clave PÚBLICA del sujeto, extensiones (uso de clave, restricciones) y firma de la CA. NUNCA contiene la clave privada, que se queda en el servidor.",
+     "Para establecer la conexión, el navegador necesita la clave pública del certificado del sitio y valida la cadena de confianza hasta una CA raíz de su almacén. En TLS 1.3 la clave pública sirve para verificar la firma del servidor (CertificateVerify); la clave de sesión se acuerda con Diffie-Hellman efímero.",
+     "Tipos de validación: DV (solo dominio), OV (organización) y EV (validación extendida). En la Administración española se usan certificados cualificados de sede electrónica (eIDAS). Let's Encrypt emite certificados DV gratuitos automatizados con ACME.",
+     "Revocación: CRL (listas de revocación) y OCSP (consulta en línea; OCSP stapling).",
+     "Recomendaciones del CCN-CERT y del ENS: TLS 1.2 como mínimo y TLS 1.3 recomendado; suites con secreto hacia adelante y AEAD; claves RSA de 3072 bits o ECDSA P-256 o superior; certificados de CA reconocida; HSTS; mantener el puerto TCP 80 abierto solo para redirigir automáticamente a HTTPS; deshabilitar SSL, TLS 1.0 y 1.1 y los métodos HTTP innecesarios. Comprobar la configuración con herramientas como SSL Labs, testssl.sh o nmap --script ssl-enum-ciphers."
+    ]
+   },
+   {
+    "h": "10. Cómo lo pregunta el tribunal",
+    "lista": [
+     "Primera parte: códigos HTTP (403, 503, 3xx, 4xx), métodos seguros e idempotentes (PUT), HTTP/2 binario, ventajas de TLS 1.3 (1-RTT), mensajes del handshake (HelloRequest no existe en 1.3), quién inicia el handshake (el cliente), puerto de HTTPS, qué no contiene un certificado (la clave privada), atributo HttpOnly, registro SOA, IETF.",
+     "Supuesto de sistemas: recomendaciones del CCN sobre TLS y el puerto 80, SFTP frente a FTPS, proxy-caché Squid, WAF para filtrar el HTTP hacia los servidores web, ipconfig /flushdns."
     ]
    }
   ],
   "trampas": [
-   "El IETF publica los RFC; el W3C, los estándares de la web.",
-   "El registro SOA contiene la información básica de la zona; el MX, los servidores de correo.",
-   "DNSSEC aporta autenticidad e integridad, no confidencialidad.",
-   "401 = no autenticado; 403 = autenticado sin permiso; 404 = no encontrado.",
-   "304 Not Modified indica que se use la copia en caché.",
-   "HTTP/2 multiplexa sobre TCP; HTTP/3 funciona sobre QUIC (UDP).",
-   "TLS 1.3 negocia en 1 RTT y no admite intercambio de claves RSA estático.",
-   "SSL 3.0, TLS 1.0 y TLS 1.1 están obsoletos.",
-   "HSTS obliga al navegador a usar HTTPS.",
-   "FTP activo: el servidor inicia la conexión de datos; pasivo: la inicia el cliente."
+   "PUT es idempotente pero NO seguro; POST no es ni seguro ni idempotente.",
+   "401 = no autenticado; 403 = no tiene autorización (prohibido).",
+   "503 = servicio no disponible; 500 = error interno; 502 = puerta de enlace incorrecta.",
+   "3xx son redirecciones; los errores del cliente son 4xx.",
+   "HTTP/2 es BINARIO; HTTP/1.1 es textual.",
+   "HTTP/3 va sobre QUIC (UDP), no sobre TCP.",
+   "HelloRequest no existe en TLS 1.3.",
+   "El handshake TLS lo inicia el CLIENTE con ClientHello.",
+   "Un certificado nunca contiene la clave privada.",
+   "El CCN recomienda TLS 1.3 y acepta como mínimo TLS 1.2.",
+   "El CCN recomienda mantener el puerto 80 SOLO para redirigir a HTTPS, no cerrarlo sin más.",
+   "SFTP no es FTP sobre TLS: es un protocolo sobre SSH (puerto 22). FTPS sí es FTP con TLS.",
+   "HttpOnly impide leer la cookie desde JavaScript; Secure obliga a enviarla solo por HTTPS.",
+   "El registro SOA describe la zona; el MX indica el servidor de correo.",
+   "El IETF crea los estándares de Internet; ICANN coordina nombres y direcciones."
+  ],
+  "flashcards": [
+   {
+    "f": "Métodos HTTP seguros",
+    "b": "GET, HEAD, OPTIONS y TRACE."
+   },
+   {
+    "f": "Métodos idempotentes no seguros",
+    "b": "PUT y DELETE."
+   },
+   {
+    "f": "Código HTTP sin autorización",
+    "b": "403 Forbidden (401 es falta de autenticación)."
+   },
+   {
+    "f": "Código HTTP de servicio no disponible",
+    "b": "503."
+   },
+   {
+    "f": "Clase 3xx",
+    "b": "Redirecciones: el cliente debe realizar una acción adicional."
+   },
+   {
+    "f": "HTTP/2",
+    "b": "Binario, multiplexación en una conexión, HPACK y server push."
+   },
+   {
+    "f": "HTTP/3",
+    "b": "Sobre QUIC (UDP) con TLS 1.3 integrado."
+   },
+   {
+    "f": "Principal ventaja de TLS 1.3",
+    "b": "Handshake en 1-RTT (menor latencia) y solo algoritmos robustos con secreto hacia adelante."
+   },
+   {
+    "f": "Primer mensaje del handshake TLS",
+    "b": "ClientHello, enviado por el cliente; el servidor responde con ServerHello."
+   },
+   {
+    "f": "Recomendación CCN para TLS",
+    "b": "Mínimo 1.2; recomendada 1.3."
+   },
+   {
+    "f": "Atributo HttpOnly",
+    "b": "Impide que los scripts del cliente accedan a la cookie (mitiga XSS)."
+   },
+   {
+    "f": "Registro DNS SOA",
+    "b": "Inicio de autoridad: datos básicos de la zona (primario, responsable, serie, temporizadores)."
+   },
+   {
+    "f": "Vaciar la caché DNS en Windows",
+    "b": "ipconfig /flushdns."
+   },
+   {
+    "f": "SFTP frente a FTPS",
+    "b": "SFTP: sobre SSH, puerto 22. FTPS: FTP sobre TLS. Ambos admiten contraseña y claves o certificados."
+   },
+   {
+    "f": "Proxy-caché de software libre para HTTP y HTTPS",
+    "b": "Squid."
+   }
   ]
  },
  {
   "b": "IV",
   "t": 9,
-  "tit": "Seguridad en redes: seguridad perimetral, acceso remoto seguro, redes privadas virtuales (VPN) y seguridad en el puesto de usuario",
+  "tit": "Seguridad y protección en redes de comunicaciones. Seguridad perimetral. Acceso remoto seguro a redes. Redes privadas virtuales (VPN). Seguridad en el puesto del usuario",
   "normas": [
    {
-    "nombre": "RFC 4301 (arquitectura IPsec), RFC 7296 (IKEv2)",
+    "nombre": "Real Decreto 311/2022, Esquema Nacional de Seguridad (medidas op.acc, mp.com, mp.eq)",
+    "url": "https://www.boe.es/eli/es/rd/2022/05/03/311/con"
+   },
+   {
+    "nombre": "Guía CCN-STIC 836: seguridad en redes privadas virtuales (VPN)",
+    "url": "https://www.ccn-cert.cni.es/es/series-ccn-stic/800-guia-esquema-nacional-de-seguridad.html"
+   },
+   {
+    "nombre": "Guías CCN-STIC 811 (interconexión) y 408 (seguridad perimetral, cortafuegos)",
+    "url": "https://www.ccn-cert.cni.es/es/series-ccn-stic.html"
+   },
+   {
+    "nombre": "RFC 4301: arquitectura de seguridad IPsec; RFC 7296: IKEv2",
     "url": "https://www.rfc-editor.org/rfc/rfc4301"
    },
    {
-    "nombre": "NIST SP 800-207 (Zero Trust Architecture)",
+    "nombre": "RFC 2637 (PPTP) y RFC 3931 (L2TPv3)",
+    "url": "https://www.rfc-editor.org/rfc/rfc2637"
+   },
+   {
+    "nombre": "IEEE 802.1AE (MACsec) e IEEE 802.1X",
+    "url": "https://standards.ieee.org/ieee/802.1AE/7184/"
+   },
+   {
+    "nombre": "NIST SP 800-207: arquitectura de confianza cero (Zero Trust)",
     "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
    },
    {
-    "nombre": "Guías CCN-STIC de seguridad en redes y VPN",
-    "url": "https://www.ccn-cert.cni.es/es/guias.html"
+    "nombre": "WireGuard: protocolo y documentación",
+    "url": "https://www.wireguard.com/protocol/"
    }
   ],
-  "resumen": "Principios de la seguridad en redes (defensa en profundidad, segmentación, Zero Trust); arquitectura perimetral (DMZ, tipos de cortafuegos, proxies, WAF, IDS/IPS, NGFW, UTM, honeypots, NAC); acceso remoto seguro (SSH, RDP con pasarela, ZTNA, autenticación multifactor); VPN (IPsec con AH, ESP, IKE y sus modos; VPN SSL/TLS; WireGuard; VPN de nivel de enlace); seguridad inalámbrica; y seguridad del puesto de usuario (antimalware, EDR, bastionado, cortafuegos local, cifrado, control de aplicaciones y amenazas típicas).",
+  "resumen": "Tema central del supuesto de sistemas: el tribunal pide comandos reales de cortafuegos (firewall-cmd en RHEL, netsh advfirewall en Windows), comprobar puertos con nc, conectar por SSH y diseñar accesos remotos con VPN y doble factor. Abarca las amenazas a la red y al puesto de usuario, los principios de defensa en profundidad y confianza cero, la seguridad perimetral (cortafuegos y sus tipos, DMZ, IDS/IPS, proxy, WAF), los protocolos AAA, el acceso remoto seguro, las VPN por capas (L2TP, PPTP, IPsec, TLS, WireGuard) y la protección del puesto (EDR, bastionado, mínimo privilegio, cifrado), con las referencias del ENS y del CCN-CERT.",
   "clave": [
-   "DMZ: segmento entre la red interna y el exterior donde se ubican los servicios expuestos (web, correo, proxy inverso).",
-   "IDS detecta y alerta (pasivo); IPS detecta y bloquea en línea (activo). Por firmas o por anomalías.",
-   "IPsec: AH = integridad y autenticación sin cifrado; ESP = cifrado (y autenticación). Modo transporte (protege la carga útil) y modo túnel (encapsula todo el paquete IP: VPN sitio a sitio). IKE negocia las claves (UDP 500 y 4500).",
-   "VPN de nivel de enlace (capa 2): PPTP, L2TP y L2F. IPsec es de capa 3; las VPN SSL/TLS trabajan por encima de transporte.",
-   "Zero Trust: «nunca confiar, verificar siempre»: autenticación y autorización continuas, mínimo privilegio y microsegmentación."
+   "Defensa en profundidad: varias capas de protección independientes. Confianza cero (Zero Trust, NIST SP 800-207): «nunca confíes, verifica siempre»; cada acceso se autentica y autoriza según identidad, dispositivo y contexto, sin confiar en estar dentro de la red.",
+   "DMZ (zona desmilitarizada): segmento entre cortafuegos donde se colocan los servidores que dan servicio al exterior (web, correo, DNS), de modo que una intrusión en ellos no comprometa directamente la red interna.",
+   "Tipos de cortafuegos: filtrado de paquetes sin estado (IP y puerto: capa de red), con inspección de estado (stateful), pasarela de aplicación o proxy, de nueva generación (NGFW) con inspección profunda de paquetes (DPI: examina el contenido completo) y WAF para aplicaciones web.",
+   "VPN por capas: de enlace (L2TP, PPTP, L2F; «P2TP» no existe), de red (IPsec: AH y ESP, modo transporte y túnel, IKE para las claves) y de transporte o aplicación (TLS: OpenVPN y VPN SSL). WireGuard: túnel de capa de red integrado en el kernel de Linux como interfaz virtual. OpenVPN NO es compatible con IPsec, PPTP ni L2TP.",
+   "La confidencialidad de una VPN la garantiza un algoritmo de cifrado simétrico como AES; la integridad, un HMAC o un cifrado autenticado; la autenticación, certificados o claves precompartidas más doble factor.",
+   "AAA: autenticación (quién eres), autorización (qué puedes hacer) y contabilización o auditoría (qué has hecho). Protocolos: RADIUS y TACACS+ (y Diameter).",
+   "MACsec (IEEE 802.1AE) cifra y protege la integridad en la capa de enlace de las redes Ethernet. 802.1X controla el acceso por puerto.",
+   "Comandos: firewall-cmd --zone=public --list-services; firewall-cmd --permanent --add-rich-rule=… y luego --reload; netsh advfirewall show currentprofile; netsh advfirewall set allprofiles state on; netsh advfirewall firewall add rule name=… dir=in action=allow protocol=TCP localport=8443; nc -v IP puerto; ssh usuario@host 'comando'.",
+   "Puesto de usuario: mínimo privilegio (ENS), actualizaciones, antimalware y EDR, cifrado del disco, bloqueo de sesión, control de USB y concienciación frente a phishing y pharming (alteración del fichero hosts o de la caché DNS para llevar al usuario a una web falsa aunque escriba la dirección correcta)."
   ],
   "secciones": [
    {
-    "h": "1. Principios de la seguridad en redes",
+    "h": "1. Amenazas y principios de seguridad en redes",
+    "tabla": {
+     "cols": [
+      "Ataque",
+      "Descripción"
+     ],
+     "rows": [
+      [
+       "Escucha (sniffing)",
+       "Captura del tráfico que circula por la red; se combate cifrando"
+      ],
+      [
+       "Suplantación (spoofing)",
+       "Falsificar la identidad: IP, MAC, ARP (envenenamiento ARP para hombre en el medio), DNS, correo"
+      ],
+      [
+       "Hombre en el medio (MitM)",
+       "El atacante se interpone entre dos partes, lee y modifica los mensajes"
+      ],
+      [
+       "Denegación de servicio (DoS y DDoS)",
+       "Agotar recursos para dejar el servicio inaccesible; SYN flood, amplificación DNS o NTP, botnets"
+      ],
+      [
+       "Escaneo de puertos y reconocimiento",
+       "Descubrir equipos y servicios (Nmap) como paso previo al ataque"
+      ],
+      [
+       "Secuestro de sesión",
+       "Robar el identificador de una sesión ya autenticada"
+      ],
+      [
+       "Pharming",
+       "Alterar la resolución de nombres (fichero hosts o caché o servidor DNS) para redirigir a una web falsa aunque se escriba la dirección correcta"
+      ],
+      [
+       "Phishing y spear phishing",
+       "Engaño por correo o mensaje para robar credenciales o instalar malware; dirigido a personas concretas en el segundo caso"
+      ],
+      [
+       "Malware y ransomware",
+       "Código malicioso; el ransomware cifra los datos y pide rescate"
+      ],
+      [
+       "Movimiento lateral",
+       "Tras entrar en un equipo, el atacante avanza hacia otros dentro de la red"
+      ]
+     ]
+    },
     "lista": [
-     "Defensa en profundidad: varias capas de protección (perímetro, red interna, servidores, puestos, aplicaciones y datos) para que el fallo de una no comprometa el conjunto.",
-     "Segmentación y microsegmentación: dividir la red en zonas por nivel de confianza y función (usuarios, servidores, gestión, invitados, OT, DMZ) con control del tráfico entre ellas (VLAN, cortafuegos internos, ACL). Limita el movimiento lateral de un atacante.",
-     "Mínimo privilegio y denegación por defecto: solo se permite el tráfico expresamente autorizado.",
-     "Modelo Zero Trust (NIST SP 800-207): no hay confianza implícita por estar dentro del perímetro; cada acceso se autentica, autoriza y cifra según la identidad, el dispositivo y el contexto, de forma continua. Ejemplos: ZTNA (acceso a la red de confianza cero) y SASE (servicios de red y seguridad en la nube).",
-     "Visibilidad: registro, monitorización y correlación de eventos (SIEM, SOC). En el ENS, medidas de protección de las comunicaciones [mp.com] (perímetro seguro, protección de la confidencialidad, autenticidad e integridad, segregación de redes) y de monitorización del sistema [op.mon]."
+     "Dimensiones de la seguridad (ENS): confidencialidad, integridad, disponibilidad, autenticidad y trazabilidad.",
+     "Principios: defensa en profundidad, mínimo privilegio, mínima funcionalidad (solo los servicios necesarios), segregación de redes, seguridad por defecto, vigilancia continua y confianza cero.",
+     "Segmentación: VLAN y subredes separadas por función (usuarios, servidores, gestión, invitados, voz) con filtrado entre ellas; la microsegmentación aplica reglas por carga de trabajo."
     ]
    },
    {
-    "h": "2. Arquitectura perimetral y cortafuegos",
+    "h": "2. Seguridad perimetral: cortafuegos",
+    "p": "El perímetro es la frontera entre la red de la organización y redes no confiables (Internet, terceros). Un cortafuegos (firewall) es el elemento hardware o software que controla el tráfico entre zonas aplicando una política de reglas; la política recomendada es denegar por defecto y permitir solo lo necesario.",
+    "tabla": {
+     "cols": [
+      "Tipo de cortafuegos",
+      "Capa",
+      "Cómo decide"
+     ],
+     "rows": [
+      [
+       "Filtrado de paquetes sin estado",
+       "Red y transporte (3-4)",
+       "Reglas por IP de origen y destino, protocolo y puerto, paquete a paquete. Filtrar por IP y puerto = cortafuegos de capa de red"
+      ],
+      [
+       "Con inspección de estado (stateful)",
+       "3-4",
+       "Además lleva una tabla de conexiones: admite las respuestas a conexiones establecidas"
+      ],
+      [
+       "Pasarela de aplicación (proxy)",
+       "Aplicación (7)",
+       "Intermedia en la conexión y entiende el protocolo (HTTP, FTP, SMTP)"
+      ],
+      [
+       "De nueva generación (NGFW)",
+       "3-7",
+       "Inspección profunda de paquetes (DPI: examina el contenido completo, no solo las cabeceras), identificación de aplicaciones y usuarios, IPS integrado, inspección TLS"
+      ],
+      [
+       "WAF (cortafuegos de aplicación web)",
+       "7",
+       "Protege servidores web frente a inyección SQL, XSS y otros ataques del OWASP Top 10"
+      ],
+      [
+       "Cortafuegos personal o de host",
+       "Equipo",
+       "Firewall de Windows Defender, firewalld, nftables, ufw"
+      ]
+     ]
+    },
+    "lista": [
+     "Arquitecturas: router con filtrado (screening router); host bastión de doble conexión (dual-homed); host apantallado (screened host); subred apantallada o DMZ entre dos cortafuegos (screened subnet), la más segura; y DMZ en una tercera pata del cortafuegos. Conviene que los dos cortafuegos sean de fabricantes distintos.",
+     "En la DMZ van los servidores expuestos (web, correo, DNS externo, proxy inverso); desde la DMZ no se permiten conexiones iniciadas hacia la red interna salvo las imprescindibles.",
+     "Filtrado de salida (egress), además del de entrada: evita que equipos comprometidos se comuniquen con el exterior.",
+     "Alta disponibilidad: clúster de cortafuegos en activo-pasivo o activo-activo.",
+     "Otros elementos perimetrales: proxy directo con filtrado de contenidos, proxy inverso, pasarela de correo antispam, protección anti-DDoS, diodo de datos (comunicación en un solo sentido entre redes clasificadas)."
+    ]
+   },
+   {
+    "h": "3. Detección y prevención de intrusiones y vigilancia",
+    "tabla": {
+     "cols": [
+      "Sistema",
+      "Qué hace"
+     ],
+     "rows": [
+      [
+       "IDS (detección de intrusiones)",
+       "Analiza el tráfico o la actividad y genera alertas; es pasivo. NIDS (de red, con puerto espejo) y HIDS (en el equipo, como OSSEC o Wazuh)"
+      ],
+      [
+       "IPS (prevención de intrusiones)",
+       "Se sitúa en línea y bloquea el tráfico malicioso"
+      ],
+      [
+       "Detección por firmas",
+       "Compara con patrones conocidos: preciso pero no detecta ataques nuevos"
+      ],
+      [
+       "Detección por anomalías",
+       "Compara con el comportamiento normal: detecta lo nuevo pero da más falsos positivos"
+      ],
+      [
+       "Snort, Suricata, Zeek",
+       "Herramientas libres de IDS/IPS y análisis de red"
+      ],
+      [
+       "SIEM",
+       "Centraliza y correlaciona registros y eventos de seguridad (Splunk, QRadar, Elastic, Wazuh). El CCN-CERT ofrece al sector público herramientas como LUCIA (gestión de ciberincidentes), CLAUDIA (detección de amenazas en el puesto) y microCLAUDIA (protección antirransomware)"
+      ],
+      [
+       "Honeypot (señuelo)",
+       "Sistema trampa para atraer y estudiar a los atacantes"
+      ],
+      [
+       "SOC",
+       "Centro de operaciones de seguridad que vigila de forma continua"
+      ]
+     ]
+    }
+   },
+   {
+    "h": "4. Autenticación y control de acceso a la red: AAA",
+    "lista": [
+     "AAA: autenticación (comprobar la identidad), autorización (determinar a qué puede acceder) y contabilización o auditoría (accounting: registrar lo que hace, para trazabilidad y facturación).",
+     "RADIUS: UDP 1812 (autenticación) y 1813 (contabilidad); cifra solo la contraseña; muy usado con 802.1X y VPN. TACACS+ (Cisco): TCP 49, cifra todo el paquete y separa las tres funciones; habitual para administrar equipos de red. Diameter: sucesor de RADIUS en redes móviles.",
+     "Factores de autenticación: algo que sabes (contraseña, PIN), algo que tienes (token, móvil, tarjeta) y algo que eres (biometría). Doble factor (2FA) o multifactor (MFA): combinar dos o más factores distintos, por ejemplo contraseña más un código enviado por SMS al móvil o generado por una aplicación (TOTP). El SMS es el segundo factor más débil; son preferibles las aplicaciones autenticadoras o las llaves FIDO2 (passkeys).",
+     "802.1X (control de acceso por puerto) con EAP-TLS y NAC; MACsec (IEEE 802.1AE) cifra y protege la integridad en la capa de enlace entre equipos Ethernet, normalmente junto a 802.1X (MKA para el intercambio de claves).",
+     "Portal cautivo: página web que gestiona el acceso de los usuarios a una red, normalmente inalámbrica o de invitados.",
+     "Grupos de trabajo IEEE 802: 802.1 (puentes, VLAN, seguridad), 802.3 (Ethernet), 802.11 (redes inalámbricas de área local), 802.15 (redes personales: Bluetooth, Zigbee)."
+    ]
+   },
+   {
+    "h": "5. Acceso remoto seguro",
+    "lista": [
+     "Opciones: VPN de acceso remoto, escritorios virtuales (VDI) o aplicaciones publicadas, pasarelas de escritorio remoto (RD Gateway), acceso ZTNA (confianza cero a cada aplicación, sin poner al usuario «dentro» de la red) y bastiones de administración (jump servers) con grabación de sesiones.",
+     "SSH (Secure Shell, TCP 22): acceso remoto cifrado a la línea de comandos, transferencia de ficheros (SCP, SFTP) y túneles. Autenticación con contraseña o, mejor, con claves públicas (ssh-keygen, ssh-copy-id). Ejecutar un comando remoto: ssh u@s1 'who' o ssh servidor -l usuario id. Buenas prácticas: deshabilitar el acceso directo de root (PermitRootLogin no), solo claves, cambiar o filtrar el puerto y limitar con AllowUsers.",
+     "Comprobar si un puerto está abierto: nc -v 10.0.4.22 422 (netcat), telnet IP puerto, Test-NetConnection -Port en PowerShell, nmap -p. Ver la configuración de una interfaz: ifconfig eth0 o, en sistemas modernos, ip addr show eth0.",
+     "Recomendaciones para el teletrabajo (CCN-CERT): equipos corporativos bastionados y actualizados, VPN con doble factor, privilegios de acceso remoto MÍNIMOS (nunca los mismos que en local por defecto), cifrado del disco, bloqueo de sesión, no usar redes públicas sin VPN, separar el uso personal y el profesional, y registro de las conexiones.",
+     "No exponer nunca directamente a Internet RDP (3389), SMB ni las interfaces de administración."
+    ]
+   },
+   {
+    "h": "6. Redes privadas virtuales (VPN)",
+    "p": "Una VPN crea un túnel cifrado sobre una red pública (Internet) para comunicar de forma segura una sede con otra (sitio a sitio) o un usuario con la red de la organización (acceso remoto). Aporta confidencialidad (cifrado simétrico como AES), integridad (HMAC o AEAD) y autenticación de los extremos (certificados, claves precompartidas, usuario con doble factor).",
+    "tabla": {
+     "cols": [
+      "Capa de la VPN",
+      "Protocolos",
+      "Notas"
+     ],
+     "rows": [
+      [
+       "Enlace (capa 2)",
+       "PPTP (RFC 2637), L2F (de Cisco), L2TP (RFC 2661; L2TPv3 en la RFC 3931)",
+       "L2TP no cifra por sí mismo: se combina con IPsec (L2TP/IPsec). PPTP es inseguro y obsoleto. «P2TP» no existe"
+      ],
+      [
+       "Red (capa 3)",
+       "IPsec (con IKE para negociar las claves); WireGuard",
+       "Protege todo el tráfico IP; típico en VPN sitio a sitio"
+      ],
+      [
+       "Transporte o aplicación",
+       "TLS: VPN SSL/TLS, OpenVPN, SSTP (Microsoft); también SSH",
+       "TLS es el protocolo más empleado por las VPN de nivel de transporte; atraviesa bien cortafuegos y NAT (puerto 443)"
+      ]
+     ]
+    },
+    "lista": [
+     "Protocolos de cifrado en VPN: IPsec, TLS, SSH, WireGuard, PPTP (con MPPE) y L2TP/IPsec. «KSEC» NO es un protocolo de VPN.",
+     "OpenVPN: VPN de código abierto basada en TLS (biblioteca OpenSSL), sobre UDP 1194 por defecto o TCP; no es compatible con IPsec, IKE, PPTP ni L2TP (necesita su propio cliente).",
+     "WireGuard: túnel de red seguro que opera en la capa de red y se implementa como una interfaz de red virtual en el kernel de Linux (desde la versión 5.6). Código muy pequeño y criptografía moderna fija (Curve25519, ChaCha20-Poly1305), sobre UDP. El CCN-CERT lo recoge en sus recomendaciones sobre VPN.",
+     "Guía de referencia: CCN-STIC 836, Seguridad en redes privadas virtuales (VPN). Para la interconexión de sistemas, CCN-STIC 811."
+    ]
+   },
+   {
+    "h": "7. IPsec en detalle",
     "tabla": {
      "cols": [
       "Elemento",
@@ -3660,144 +4764,190 @@ window.TAI_TEMARIO.IV = [
      ],
      "rows": [
       [
-       "Cortafuegos de filtrado de paquetes",
-       "Filtra por cabeceras de capa 3 y 4 (IP, protocolo y puertos de origen y destino) mediante reglas o ACL, sin estado"
+       "AH (Authentication Header, protocolo IP 51)",
+       "Integridad y autenticación del origen de todo el paquete (incluida la cabecera IP) y protección antirrepetición; NO cifra. Incompatible con NAT"
       ],
       [
-       "Cortafuegos de inspección de estado (stateful)",
-       "Mantiene una tabla de conexiones y permite automáticamente el tráfico de vuelta de las sesiones establecidas"
+       "ESP (Encapsulating Security Payload, protocolo IP 50)",
+       "Confidencialidad (cifrado), integridad y autenticación de la carga; el más usado"
       ],
       [
-       "Pasarela de aplicación o proxy",
-       "Intermedia a nivel de aplicación (HTTP, SMTP), inspecciona el contenido y oculta la red interna"
+       "Modo transporte",
+       "Protege solo la carga útil; se conserva la cabecera IP original. Entre dos equipos"
       ],
       [
-       "Cortafuegos de nueva generación (NGFW)",
-       "Inspección profunda de paquetes, identificación de aplicaciones y usuarios, IPS integrado, inspección de TLS y reputación"
+       "Modo túnel",
+       "Encapsula el paquete IP completo dentro de uno nuevo. Entre pasarelas (sitio a sitio)"
       ],
       [
-       "UTM (gestión unificada de amenazas)",
-       "Cortafuegos, antivirus, antispam, filtrado web, VPN e IPS en un solo equipo"
+       "IKE (IKEv1 e IKEv2, UDP 500 y 4500 con NAT-T)",
+       "Negocia los parámetros y las claves y crea las asociaciones de seguridad (SA)"
       ],
       [
-       "WAF (cortafuegos de aplicaciones web)",
-       "Protege aplicaciones web frente a inyección SQL, XSS y otros ataques de capa 7 (ModSecurity con reglas OWASP CRS)"
-      ],
-      [
-       "Proxy web y filtrado de contenidos",
-       "Control y registro de la navegación de los usuarios, categorías bloqueadas, caché"
-      ],
-      [
-       "IDS / IPS",
-       "Sistemas de detección o prevención de intrusiones: de red (NIDS/NIPS: Snort, Suricata, Zeek) o de equipo (HIDS: Wazuh, OSSEC). Detección por firmas (patrones conocidos) o por anomalías y comportamiento (detecta ataques nuevos, con más falsos positivos)"
-      ],
-      [
-       "Honeypot y honeynet",
-       "Señuelos para atraer, detectar y estudiar a los atacantes"
-      ],
-      [
-       "Protección DDoS",
-       "Servicios de limpieza de tráfico del operador o de la CDN, limitación de tasa"
+       "SA, SPI, SAD y SPD",
+       "Asociación de seguridad (unidireccional), su índice, la base de datos de SA y la de políticas"
       ]
      ]
-    },
-    "lista": [
-     "DMZ (zona desmilitarizada): red intermedia entre internet y la red interna donde se sitúan los servicios accesibles desde el exterior. Arquitecturas: cortafuegos de tres patas (una interfaz por zona) o DMZ entre dos cortafuegos (de fabricantes distintos para mayor seguridad). Desde la DMZ no se debe iniciar tráfico hacia la red interna salvo lo imprescindible.",
-     "Arquitecturas clásicas: router de filtrado (screening router), host bastión (equipo expuesto y fuertemente bastionado), host de doble base (dual-homed) y subred apantallada (screened subnet, es decir, la DMZ).",
-     "Diseño de reglas: denegar todo por defecto, reglas específicas antes que generales, revisión periódica, registro de lo denegado y documentación. En Linux: firewalld/nftables; en Windows: Firewall de Windows Defender (netsh advfirewall, New-NetFirewallRule).",
-     "En la Administración: sondas del Sistema de Alerta Temprana del CCN-CERT (SAT INET en la salida a internet, SAT SARA en la Red SARA) y CARMEN para la detección de amenazas persistentes avanzadas."
-    ]
+    }
    },
    {
-    "h": "3. Acceso remoto seguro",
-    "lista": [
-     "SSH (Secure Shell, TCP 22): acceso remoto cifrado a la línea de órdenes, transferencia de ficheros (SFTP, SCP) y túneles (redirección de puertos local -L, remota -R y dinámica -D). Buenas prácticas: autenticación por clave pública (ssh-keygen, ssh-copy-id), deshabilitar el acceso directo de root (PermitRootLogin no) y la autenticación por contraseña, cambiar o limitar el puerto (por ejemplo, a uno no estándar, sin que ello sustituya a las demás medidas), fail2ban y bastiones de salto (jump host).",
-     "Escritorio remoto (RDP, TCP 3389): nunca expuesto directamente a internet; acceso a través de VPN o de una pasarela (RD Gateway sobre HTTPS), con autenticación a nivel de red (NLA) y multifactor.",
-     "Telnet (TCP 23) y rlogin transmiten en claro: no deben usarse.",
-     "Teletrabajo en el sector público: equipos corporativos gestionados, VPN o escritorio virtual (VDI) con autenticación multifactor, perfiles de seguridad del CCN para el puesto remoto y formación del usuario.",
-     "Autenticación multifactor (MFA) en todo acceso remoto: algo que sabes (contraseña o PIN), algo que tienes (token, móvil, tarjeta o certificado) y algo que eres (biometría). Las claves de acceso (passkeys, FIDO2) resisten el phishing.",
-     "Acceso privilegiado: gestores de acceso privilegiado (PAM) con grabación de sesiones y credenciales temporales."
-    ]
-   },
-   {
-    "h": "4. Redes privadas virtuales (VPN)",
-    "p": "Una VPN crea un canal seguro (túnel) sobre una red pública, proporcionando confidencialidad, integridad y autenticación. Tipos según el uso: de acceso remoto (usuario a red) y sitio a sitio (red a red), y en el operador, VPN MPLS.",
+    "h": "8. Comandos de cortafuegos que pide el tribunal",
     "tabla": {
      "cols": [
-      "Tecnología",
-      "Capa",
-      "Características"
+      "Sistema",
+      "Comando",
+      "Qué hace"
      ],
      "rows": [
       [
-       "PPTP",
-       "2 (enlace)",
-       "Protocolo de túnel punto a punto de Microsoft; inseguro (MS-CHAPv2), en desuso"
+       "RHEL / firewalld",
+       "firewall-cmd --state; firewall-cmd --get-active-zones",
+       "Estado del servicio y zonas activas"
       ],
       [
-       "L2TP / L2F",
-       "2 (enlace)",
-       "Túnel de capa 2 sin cifrado propio; L2TP se combina con IPsec (L2TP/IPsec). L2F es el predecesor de Cisco"
+       "RHEL / firewalld",
+       "firewall-cmd --zone=public --list-services (o --list-all)",
+       "Ver si un servicio (por ejemplo https) está permitido en la zona"
       ],
       [
-       "IPsec",
-       "3 (red)",
-       "Estándar del IETF; protege el tráfico IP de forma transparente para las aplicaciones. Sitio a sitio y acceso remoto"
+       "RHEL / firewalld",
+       "firewall-cmd --permanent --zone=public --add-service=https",
+       "Permitir un servicio de forma persistente"
       ],
       [
-       "VPN SSL/TLS",
-       "Por encima de transporte",
-       "Sobre TLS (puerto 443): portal web sin cliente o cliente ligero (OpenVPN, AnyConnect, FortiClient, GlobalProtect); atraviesa bien NAT y cortafuegos"
+       "RHEL / firewalld",
+       "firewall-cmd --permanent --zone=public --add-rich-rule='rule family=\"ipv4\" source address=\"172.19.50.0/27\" port protocol=\"tcp\" port=\"3306\" accept'",
+       "Permitir el puerto 3306/TCP solo desde una subred; con --permanent no se aplica hasta firewall-cmd --reload"
       ],
       [
-       "WireGuard",
-       "3 (red)",
-       "Moderna, sencilla y de alto rendimiento sobre UDP, con criptografía actual (Curve25519, ChaCha20-Poly1305)"
+       "Linux (otros)",
+       "iptables -L -n; nft list ruleset; ufw allow 22/tcp",
+       "Reglas con iptables, nftables o UFW (Ubuntu)"
+      ],
+      [
+       "Windows",
+       "netsh advfirewall show currentprofile (o allprofiles)",
+       "Estado del perfil activo del firewall"
+      ],
+      [
+       "Windows",
+       "netsh advfirewall set currentprofile state on; netsh advfirewall set allprofiles state on",
+       "Activar el firewall en el perfil actual o en todos"
+      ],
+      [
+       "Windows",
+       "netsh advfirewall firewall add rule name=\"Puerto8443\" dir=in action=allow protocol=TCP localport=8443",
+       "Regla de entrada para un puerto"
+      ],
+      [
+       "Windows (PowerShell)",
+       "New-NetFirewallRule; Get-NetFirewallProfile; Set-NetFirewallProfile -Enabled True",
+       "Equivalentes modernos"
       ]
      ]
-    },
+    }
+   },
+   {
+    "h": "9. Seguridad en el puesto del usuario",
     "lista": [
-     "IPsec: AH (cabecera de autenticación, protocolo IP 51): integridad y autenticación del origen de todo el paquete (incluida la cabecera IP), sin confidencialidad; incompatible con NAT. ESP (carga de seguridad encapsulada, protocolo IP 50): confidencialidad (cifrado) y, opcionalmente, integridad y autenticación.",
-     "Modos: transporte (protege solo la carga útil y mantiene la cabecera IP original; extremo a extremo entre equipos) y túnel (encapsula el paquete IP COMPLETO dentro de uno nuevo; entre pasarelas: VPN sitio a sitio). Según las recomendaciones del CCN-CERT, el túnel seguro que opera en la capa de red es IPsec.",
-     "IKE (Internet Key Exchange, IKEv2 recomendado): negocia de forma segura las asociaciones de seguridad (SA) y las claves mediante Diffie-Hellman, con autenticación por certificados o clave precompartida. Puertos UDP 500 y 4500 (NAT-Traversal).",
-     "Túnel dividido (split tunneling): solo el tráfico corporativo va por la VPN; mejora el rendimiento pero reduce el control. Túnel completo: todo el tráfico pasa por la organización.",
-     "Mejora de la seguridad de la VPN de teletrabajo: autenticación multifactor (por ejemplo, envío de un código de un solo uso o notificación al móvil además de la contraseña o el certificado), comprobación del estado del equipo antes de conectar y cifrado robusto."
+     "Bastionado (hardening) según las guías CCN-STIC de la serie 500 y 600 (Windows, Linux, macOS): eliminar software y servicios innecesarios, configuración segura, aplicaciones permitidas (lista blanca, AppLocker), bloqueo de macros y control de dispositivos USB.",
+     "Principio de mínimo privilegio (ENS, RD 311/2022): conceder a cada usuario solo los permisos estrictamente necesarios para sus funciones; los usuarios no son administradores de sus equipos y la administración se hace con cuentas separadas (LAPS para las contraseñas de administrador local).",
+     "Actualizaciones: sistema operativo, navegador y aplicaciones parcheados con prontitud (WSUS, Intune, gestor de parches).",
+     "Protección frente a malware: antivirus y, sobre todo, EDR (detección y respuesta en el punto final; en el sector público, CLAUDIA y microCLAUDIA del CCN-CERT, junto con EDR comerciales). XDR extiende la detección a red, correo y nube.",
+     "Cifrado del disco (BitLocker, FileVault, LUKS) y de los soportes extraíbles; copias de seguridad.",
+     "Bloqueo automático de sesión, protector de pantalla con contraseña y política de mesas y pantallas limpias.",
+     "Navegación y correo: filtrado web, sandbox de adjuntos, desactivar la ejecución automática, no reutilizar contraseñas, gestor de contraseñas.",
+     "Concienciación y formación (ENS, mp.per): reconocer phishing, pharming, ingeniería social y fraude del CEO; el CCN ofrece la plataforma ÁNGELES de formación. Fichero hosts protegido y DNS corporativo con filtrado frente al pharming.",
+     "Dispositivos móviles: MDM con cifrado, PIN y borrado remoto (tema IV.4)."
     ]
    },
    {
-    "h": "5. Seguridad en redes inalámbricas",
+    "h": "10. Cómo lo pregunta el tribunal",
     "lista": [
-     "Usar WPA3 (o WPA2-AES) y, en la empresa, modo Enterprise con 802.1X/RADIUS y EAP-TLS; nunca WEP ni WPA-TKIP; desactivar WPS.",
-     "Separar la red de invitados (con portal cautivo y aislamiento de clientes) de la corporativa.",
-     "Detección de puntos de acceso no autorizados (rogue AP) y de ataques de gemelo malvado (evil twin) con WIPS. Ajustar la potencia para limitar la cobertura exterior.",
-     "Ocultar el SSID y filtrar por MAC no son medidas de seguridad eficaces por sí solas."
-    ]
-   },
-   {
-    "h": "6. Seguridad en el puesto de usuario",
-    "lista": [
-     "Antimalware y EDR/XDR (detección y respuesta en el punto final: monitoriza el comportamiento, aísla el equipo y permite investigar): Microsoft Defender for Endpoint, CrowdStrike, SentinelOne; en la Administración, soluciones del CCN como microCLAUDIA (vacuna frente a ransomware).",
-     "Bastionado (hardening): configuraciones seguras de referencia (guías CCN-STIC para Windows y Linux, CIS Benchmarks), desinstalar software innecesario, deshabilitar servicios y macros de Office de origen externo, Secure Boot, BitLocker, control de cuentas de usuario.",
-     "Usuarios sin privilegios de administrador; soluciones LAPS para las contraseñas del administrador local.",
-     "Actualizaciones de seguridad del sistema y de las aplicaciones (navegadores, ofimática, lectores de PDF) de forma automática y centralizada.",
-     "Control de aplicaciones (listas blancas con AppLocker o WDAC), control de dispositivos (USB), cortafuegos local, filtrado de navegación y de correo.",
-     "Cifrado del disco y de los soportes extraíbles; bloqueo de pantalla; copias de la información.",
-     "Amenazas dirigidas al puesto: phishing y pharming (redirección a una web falsa mediante manipulación de DNS o del fichero hosts para robar credenciales), malware en adjuntos, descargas maliciosas (drive-by), ingeniería social por teléfono, USB infectados y extensiones de navegador maliciosas.",
-     "Concienciación y formación de los usuarios: es el factor humano el eslabón más explotado."
+     "Primera parte: definiciones (pharming, DMZ, portal cautivo, DPI, AAA, mínimo privilegio), protocolos VPN por capa (cuál no es de capa 2, cuál usa TLS), WireGuard, MACsec (802.1AE), guía CCN-STIC de VPN (836), RFC de PPTP (2637).",
+     "Supuesto de sistemas: comandos de firewall-cmd y netsh advfirewall, comprobar un puerto con nc, ejecutar comandos remotos con ssh, puerto de SSH (22), doble factor en el teletrabajo, AES para la confidencialidad, qué hardware filtra por IP y puerto.",
+     "Fíjate en --permanent (persistente, requiere --reload) frente a la regla en tiempo de ejecución, y en currentprofile frente a allprofiles."
     ]
    }
   ],
   "trampas": [
-   "AH no cifra; ESP sí.",
-   "Modo túnel de IPsec encapsula el paquete IP completo; el modo transporte solo protege la carga útil.",
-   "IPsec es una VPN de capa 3; PPTP, L2TP y L2F son de capa 2.",
-   "IKE usa UDP 500 (y 4500 con NAT-T); no confundir con los protocolos IP 50 (ESP) y 51 (AH).",
-   "Un IDS solo alerta; un IPS bloquea.",
-   "La DMZ aloja los servicios expuestos; no es la red interna.",
-   "Un WAF protege aplicaciones web en la capa 7.",
-   "RDP nunca debe exponerse directamente a internet.",
-   "Zero Trust elimina la confianza implícita por ubicación en la red.",
-   "Pharming redirige a una web falsa aunque el usuario escriba bien la dirección."
+   "La DMZ aloja los servidores expuestos al exterior, no la red interna de usuarios.",
+   "Un cortafuegos DPI inspecciona el contenido completo del paquete; el filtrado de paquetes solo las cabeceras.",
+   "Filtrar por IP y puerto lo hace un cortafuegos de capa de red (o de transporte), no un proxy de aplicación.",
+   "«P2TP» no existe: los protocolos de VPN de capa 2 son PPTP, L2TP y L2F.",
+   "«KSEC» no es un protocolo de VPN.",
+   "OpenVPN usa TLS y NO es compatible con IPsec, IKE, PPTP ni L2TP.",
+   "WireGuard trabaja en la capa de red y está integrado en el kernel de Linux.",
+   "L2TP no cifra por sí solo: se combina con IPsec.",
+   "AH no cifra; ESP sí cifra.",
+   "MACsec es IEEE 802.1AE (802.1X es el control de acceso por puerto).",
+   "AAA = autenticación, autorización y contabilización (accounting).",
+   "El teletrabajador NO debe tener los mismos privilegios remotos que en local: mínimos.",
+   "Contraseña + código por SMS es doble factor de autenticación.",
+   "Con firewall-cmd --permanent la regla no se activa hasta hacer --reload.",
+   "Pharming manipula el DNS o el fichero hosts; phishing engaña con un mensaje."
+  ],
+  "flashcards": [
+   {
+    "f": "DMZ",
+    "b": "Zona entre cortafuegos con los servidores que dan servicio al exterior, aislada de la red interna."
+   },
+   {
+    "f": "Pharming",
+    "b": "Alterar el fichero hosts o el DNS para llevar al usuario a una web falsa aunque escriba la dirección correcta."
+   },
+   {
+    "f": "Cortafuegos DPI",
+    "b": "Inspección profunda: analiza el contenido completo del paquete."
+   },
+   {
+    "f": "Protocolos VPN de capa 2",
+    "b": "PPTP, L2TP y L2F."
+   },
+   {
+    "f": "Protocolo más usado por las VPN de transporte",
+    "b": "TLS (OpenVPN, VPN SSL)."
+   },
+   {
+    "f": "WireGuard",
+    "b": "Túnel de capa de red implementado como interfaz virtual en el kernel de Linux."
+   },
+   {
+    "f": "MACsec",
+    "b": "IEEE 802.1AE: seguridad en la capa de enlace de Ethernet."
+   },
+   {
+    "f": "AH frente a ESP",
+    "b": "AH: integridad y autenticación sin cifrado. ESP: además cifra."
+   },
+   {
+    "f": "Guía CCN-STIC de VPN",
+    "b": "CCN-STIC 836."
+   },
+   {
+    "f": "RFC de PPTP",
+    "b": "RFC 2637."
+   },
+   {
+    "f": "Procesos AAA",
+    "b": "Autenticación, autorización y contabilización."
+   },
+   {
+    "f": "Ver los servicios permitidos en la zona public",
+    "b": "firewall-cmd --zone=public --list-services."
+   },
+   {
+    "f": "Activar el firewall de Windows en todos los perfiles",
+    "b": "netsh advfirewall set allprofiles state on."
+   },
+   {
+    "f": "Comprobar un puerto remoto en Linux",
+    "b": "nc -v <IP> <puerto>."
+   },
+   {
+    "f": "Principio de mínimo privilegio (ENS)",
+    "b": "Cada usuario recibe solo los permisos estrictamente necesarios para sus funciones."
+   }
   ]
  },
  {
@@ -3806,33 +4956,71 @@ window.TAI_TEMARIO.IV = [
   "tit": "Redes locales: tipología, técnicas de transmisión, métodos de acceso y dispositivos de interconexión",
   "normas": [
    {
-    "nombre": "IEEE 802.3 (Ethernet)",
-    "url": "https://www.ieee802.org/3/"
+    "nombre": "IEEE 802.3: Ethernet (incluye PoE 802.3af, 802.3at y 802.3bt)",
+    "url": "https://standards.ieee.org/ieee/802.3/10422/"
    },
    {
-    "nombre": "IEEE 802.1 (puentes, VLAN, STP, LACP)",
-    "url": "https://www.ieee802.org/1/"
+    "nombre": "IEEE 802.1Q: VLAN y puentes; incluye RSTP (antes 802.1w) y MSTP",
+    "url": "https://standards.ieee.org/ieee/802.1Q/10323/"
    },
    {
-    "nombre": "ANSI/TIA-568 e ISO/IEC 11801 (cableado estructurado)",
+    "nombre": "IEEE 802.1AX: agregación de enlaces (LACP, antes 802.3ad)",
+    "url": "https://standards.ieee.org/ieee/802.1AX/6768/"
+   },
+   {
+    "nombre": "ANSI/TIA-568 (cableado estructurado de telecomunicaciones)",
     "url": "https://tiaonline.org/"
+   },
+   {
+    "nombre": "ISO/IEC 11801: cableado genérico para instalaciones de clientes",
+    "url": "https://www.iso.org/standard/66182.html"
+   },
+   {
+    "nombre": "Guía CCN-STIC 641: seguridad en equipos de comunicaciones (routers y switches)",
+    "url": "https://www.ccn-cert.cni.es/es/series-ccn-stic.html"
    }
   ],
-  "resumen": "Concepto y características de una LAN; topologías físicas y lógicas; la familia IEEE 802 y la subdivisión de la capa de enlace (LLC y MAC); técnicas de transmisión (banda base y banda ancha, codificaciones); métodos de acceso al medio (CSMA/CD, CSMA/CA, paso de testigo, conmutación); Ethernet y sus variantes de velocidad y medio, tramas y transceptores; dispositivos de interconexión (repetidor, concentrador, puente, conmutador, router, pasarela) y conceptos asociados (dominios de colisión y de difusión, STP, agregación de enlaces, PoE); cableado estructurado.",
+  "resumen": "Tema de redes de área local con mucho dato técnico memorizable: topologías y sus elementos, la familia IEEE 802 (Ethernet, wifi), formato de la trama Ethernet y tramas jumbo, estándares de velocidad y su medio (1000BASE-SX, QSFP+), categorías de cableado, PoE y sus versiones, métodos de acceso al medio (CSMA/CD, CSMA/CA, paso de testigo), VLAN y la cabecera 802.1Q (campo PCP), protocolo de árbol de expansión (STP, RSTP, BPDU), agregación de enlaces, seguridad de puertos (MAC sticky) y la diferencia entre repetidor, concentrador, puente, conmutador, router y pasarela.",
   "clave": [
-   "Topologías: bus, anillo, estrella (la habitual hoy, con un conmutador central), árbol, malla (total o parcial) e híbrida.",
-   "CSMA/CD: Ethernet cableada semidúplex (detección de colisiones). CSMA/CA: Wi-Fi (evitación de colisiones). En Ethernet conmutada dúplex no hay colisiones.",
-   "Hub (capa 1): un dominio de colisión. Switch (capa 2): un dominio de colisión por puerto. Router (capa 3): separa dominios de difusión.",
-   "STP 802.1D, RSTP 802.1w (convergencia rápida), MSTP 802.1s; LACP 802.3ad/802.1AX agrega enlaces.",
-   "PoE 802.3af (15,4 W), PoE+ 802.3at (30 W), PoE++ 802.3bt (60 W tipo 3 y 90 W tipo 4). QSFP+ = 40 Gbit/s."
+   "Topologías: bus (un cable común con terminadores en los extremos que absorben la señal y evitan reflexiones), estrella (todos los nodos a un nodo central; la más usada hoy, en estrella extendida o jerárquica), anillo, árbol, malla (total o parcial) e híbrida.",
+   "IEEE 802: 802.1 (puentes, VLAN, seguridad), 802.3 (Ethernet: métodos de acceso y transmisión), 802.11 (wifi), 802.15 (redes personales), 802.5 (Token Ring, histórica). 802.2 es la subcapa LLC.",
+   "CSMA/CD = acceso múltiple con detección de portadora y detección de colisiones (Ethernet semidúplex). CSMA/CA = con prevención o evitación de colisiones (wifi). En Ethernet conmutada full-duplex no hay colisiones.",
+   "Trama Ethernet: preámbulo (7 B) + SFD (1 B) + MAC destino (6) + MAC origen (6) + [etiqueta 802.1Q, 4] + tipo o longitud (2) + datos (46-1500) + FCS (4, CRC). Trama jumbo: hasta unos 9.000 bytes de carga útil.",
+   "Etiqueta 802.1Q (4 bytes): TPID 0x8100 (16 bits), PCP (3 bits, 8 niveles de prioridad o clase de servicio), DEI (1 bit) y VID (12 bits, VLAN 1 a 4094).",
+   "STP (802.1D) evita los bucles de capa 2 intercambiando BPDU (Bridge Protocol Data Units) y bloqueando enlaces redundantes; RSTP es 802.1w (convergencia rápida) y MSTP 802.1s (un árbol por grupo de VLAN), hoy integrados en 802.1Q.",
+   "PoE: 802.3af (PoE, 15,4 W por puerto), 802.3at (PoE+, 30 W) y 802.3bt (PoE++ o 4PPoE, el último: Tipo 3 hasta 60 W y Tipo 4 hasta 90-100 W, usando los 4 pares).",
+   "Medios y transceptores: 1000BASE-SX = Gigabit sobre fibra MULTIMODO (850 nm); 1000BASE-LX = fibra monomodo o multimodo (1310 nm); 1000BASE-T = cobre Cat 5e. SFP 1G, SFP+ 10G, SFP28 25G, QSFP+ 40G, QSFP28 100G. Cat 6A: 10 Gbit/s a 100 m (500 MHz); Cat 8: 25-40 Gbit/s hasta 30 m (2000 MHz).",
+   "Dispositivos: repetidor y concentrador o hub (capa 1, un único dominio de colisión), puente y conmutador o switch (capa 2, tabla de direcciones MAC; cada puerto es un dominio de colisión), router o encaminador (capa 3, tabla de encaminamiento; separa dominios de difusión) y pasarela o gateway (capas superiores, traduce protocolos)."
   ],
   "secciones": [
    {
-    "h": "1. Las redes de área local",
+    "h": "1. Concepto y características de las redes locales",
+    "p": [
+     "Una red de área local (LAN) interconecta equipos en un área limitada (un edificio o un campus), es de titularidad privada, ofrece alta velocidad y baja tasa de errores, y tradicionalmente comparte un medio de transmisión, lo que exige un método de acceso al medio. Se diferencia de las redes PAN (personales), MAN (metropolitanas) y WAN (extensas). Una red SOHO (Small Office, Home Office) es la de una pequeña oficina u hogar, con un único equipo que suele hacer de router, switch, punto de acceso y cortafuegos."
+    ],
+    "tabla": {
+     "cols": [
+      "Subcapa (IEEE 802 sobre el modelo OSI)",
+      "Función"
+     ],
+     "rows": [
+      [
+       "LLC (control del enlace lógico, IEEE 802.2)",
+       "Interfaz con la capa de red, control de flujo y de errores opcional; común a todas las LAN 802"
+      ],
+      [
+       "MAC (control de acceso al medio)",
+       "Direccionamiento físico (direcciones MAC de 48 bits), formato de trama y método de acceso al medio; específica de cada tecnología (802.3, 802.11)"
+      ],
+      [
+       "Capa física",
+       "Medio, codificación, señalización y conectores"
+      ]
+     ]
+    },
     "lista": [
-     "Una LAN (red de área local) interconecta equipos en un área geográfica limitada (edificio o campus), con alta velocidad, baja tasa de errores, propiedad privada de la organización y gestión propia.",
-     "Componentes: equipos finales con tarjeta de red (NIC) identificada por su dirección MAC de 48 bits (los 24 primeros identifican al fabricante: OUI), medio de transmisión, dispositivos de interconexión, protocolos y sistema de cableado.",
-     "Clasificación por extensión: PAN, LAN, CAN (campus), MAN y WAN; SOHO para oficinas pequeñas y domésticas. Por medio: cableadas o inalámbricas (WLAN)."
+     "Dirección MAC: 48 bits en hexadecimal (00:1A:2B:3C:4D:5E); los 24 primeros identifican al fabricante (OUI). FF:FF:FF:FF:FF:FF es la dirección de difusión.",
+     "Grupos de trabajo IEEE 802: 802.1 (puentes, VLAN, seguridad: 802.1Q, 802.1X, 802.1AE), 802.2 (LLC), 802.3 (Ethernet), 802.5 (Token Ring), 802.11 (wifi), 802.15 (redes personales: Bluetooth, Zigbee), 802.16 (WiMAX)."
     ]
    },
    {
@@ -3846,134 +5034,210 @@ window.TAI_TEMARIO.IV = [
      "rows": [
       [
        "Bus",
-       "Todos los equipos conectados a un medio común lineal con terminadores (Ethernet coaxial 10BASE2/10BASE5)",
-       "Sencilla y barata; un fallo del cable cae toda la red; colisiones"
-      ],
-      [
-       "Anillo",
-       "Cada equipo conectado a dos vecinos formando un círculo; la información circula en un sentido (Token Ring, FDDI con doble anillo)",
-       "Acceso ordenado y determinista; un fallo puede romper el anillo (salvo doble anillo)"
+       "Todos los nodos conectados a un mismo cable troncal; en los extremos, terminadores que absorben la energía de la señal y evitan interferencias por reflexión",
+       "Barata y sencilla; un corte del cable deja la red sin servicio y las colisiones aumentan con los equipos (10BASE2, 10BASE5)"
       ],
       [
        "Estrella",
-       "Todos conectados a un nodo central (concentrador o conmutador)",
-       "Fácil gestión y aislamiento de fallos; el nodo central es punto único de fallo. Es la topología física de Ethernet actual"
+       "Todos los nodos conectados directamente a un nodo central (switch)",
+       "La más usada: fácil de gestionar y ampliar, un fallo de un cable solo afecta a un equipo; el nodo central es un punto único de fallo"
       ],
       [
-       "Árbol o estrella extendida",
-       "Estrellas jerárquicas conectadas entre sí",
-       "Escalable; diseño jerárquico de núcleo, distribución y acceso"
+       "Estrella extendida o jerárquica / árbol",
+       "Varias estrellas unidas en niveles (núcleo, distribución y acceso)",
+       "Escalable; la habitual en edificios y campus"
+      ],
+      [
+       "Anillo",
+       "Cada nodo conectado a dos vecinos formando un círculo; los datos circulan en un sentido",
+       "Token Ring y FDDI (doble anillo para tolerancia a fallos)"
       ],
       [
        "Malla",
-       "Varios caminos entre nodos: total (todos con todos, n(n−1)/2 enlaces) o parcial",
-       "Máxima redundancia; coste elevado. Típica en troncales y redes inalámbricas mesh"
+       "Cada nodo conectado a varios (malla parcial) o a todos (malla completa: n(n−1)/2 enlaces)",
+       "Máxima redundancia y coste; en redes troncales y redes inalámbricas en malla"
       ],
       [
        "Híbrida",
        "Combinación de las anteriores",
-       "Adaptada a cada organización"
+       "La más común en redes reales"
       ]
      ]
     },
-    "p": "Topología física (disposición del cableado) frente a lógica (cómo circula la información): una red Token Ring era físicamente una estrella (con MAU) y lógicamente un anillo; Ethernet con concentrador era una estrella física y un bus lógico."
+    "lista": [
+     "Topología física (cómo están los cables) frente a lógica (cómo circulan los datos): un hub en estrella física se comporta como un bus lógico.",
+     "Diseño jerárquico de Cisco en tres capas: núcleo (core, alta velocidad y redundancia), distribución (políticas, enrutamiento entre VLAN) y acceso (conexión de los usuarios). En centros de datos se usa la arquitectura spine-leaf."
+    ]
    },
    {
-    "h": "3. La familia IEEE 802 y la capa de enlace",
+    "h": "3. Técnicas de transmisión y medios en las LAN",
+    "lista": [
+     "Transmisión en banda base: la señal digital ocupa todo el ancho de banda del medio (Ethernet). Banda ancha: el medio se divide en canales de frecuencia (por ejemplo, la televisión por cable).",
+     "Codificación: Manchester (10 Mbit/s), 4B/5B con MLT-3 (100BASE-TX), PAM-5 (1000BASE-T, por los 4 pares), PAM-16 (10GBASE-T), 8B/10B y 64B/66B en fibra.",
+     "Semidúplex (con hub, colisiones) frente a dúplex completo (con switch, sin colisiones). La autonegociación ajusta velocidad y dúplex; un desajuste de dúplex provoca errores y lentitud.",
+     "Cableado estructurado (ANSI/TIA-568, ISO/IEC 11801, EN 50173): subsistemas de campus o backbone de campus, vertical o troncal de edificio y horizontal; salas de equipos y armarios de telecomunicaciones (racks con paneles de parcheo). Longitud máxima del canal de cobre: 100 m (90 m de enlace permanente más 10 m de latiguillos).",
+     "Etiquetado y documentación del cableado según TIA-606; certificación de los enlaces con equipos de medida."
+    ]
+   },
+   {
+    "h": "4. Ethernet (IEEE 802.3)",
     "tabla": {
      "cols": [
       "Estándar",
-      "Contenido"
+      "Velocidad",
+      "Medio y alcance"
      ],
      "rows": [
       [
-       "802.1",
-       "Arquitectura, puentes y gestión: 802.1D (puentes y STP), 802.1Q (VLAN), 802.1p (prioridad), 802.1w (RSTP), 802.1s (MSTP), 802.1X (control de acceso por puerto), 802.1AX (agregación de enlaces)"
+       "10BASE-T",
+       "10 Mbit/s",
+       "Par trenzado Cat 3, 100 m"
       ],
       [
-       "802.2",
-       "Control lógico del enlace (LLC)"
+       "100BASE-TX (Fast Ethernet)",
+       "100 Mbit/s",
+       "Cat 5, 100 m"
       ],
       [
-       "802.3",
-       "Ethernet: capa física y subcapa MAC con CSMA/CD"
+       "100BASE-FX",
+       "100 Mbit/s",
+       "Fibra multimodo"
       ],
       [
-       "802.5",
-       "Token Ring (en desuso)"
+       "1000BASE-T (Gigabit)",
+       "1 Gbit/s",
+       "Cat 5e, 100 m, 4 pares"
       ],
       [
-       "802.11",
-       "Redes inalámbricas (Wi-Fi)"
+       "1000BASE-SX",
+       "1 Gbit/s",
+       "SOLO fibra multimodo, 850 nm, hasta unos 550 m"
       ],
       [
-       "802.15",
-       "Redes de área personal: 802.15.1 (Bluetooth), 802.15.4 (base de Zigbee)"
+       "1000BASE-LX",
+       "1 Gbit/s",
+       "Fibra monomodo (hasta 5-10 km) o multimodo, 1310 nm"
       ],
       [
-       "802.16",
-       "WiMAX (acceso inalámbrico metropolitano, en desuso)"
+       "10GBASE-T",
+       "10 Gbit/s",
+       "Cat 6A a 100 m (Cat 6 hasta 55 m)"
+      ],
+      [
+       "10GBASE-SR / LR / ER",
+       "10 Gbit/s",
+       "Multimodo corto alcance / monomodo 10 km / monomodo 40 km"
+      ],
+      [
+       "25GBASE-T y 40GBASE-T",
+       "25 y 40 Gbit/s",
+       "Cat 8, hasta 30 m"
+      ],
+      [
+       "40GBASE-SR4 (QSFP+)",
+       "40 Gbit/s",
+       "Fibra multimodo con conector MPO"
+      ],
+      [
+       "100GBASE-SR4 / LR4 (QSFP28)",
+       "100 Gbit/s",
+       "Multimodo / monomodo"
+      ],
+      [
+       "200, 400 y 800 GbE",
+       "200 a 800 Gbit/s",
+       "Centros de datos (QSFP-DD, OSFP)"
       ]
      ]
     },
     "lista": [
-     "El IEEE divide la capa de enlace de datos de OSI en dos subcapas: LLC (control lógico del enlace, común e independiente del medio: multiplexación de protocolos, control de flujo y errores) y MAC (control de acceso al medio, específica de cada tecnología: direccionamiento físico, entramado y acceso al medio compartido)."
+     "Nomenclatura: velocidad + tipo de señal (BASE = banda base) + medio (T = par trenzado; S = short, láser de onda corta en multimodo; L = long, onda larga; F o X = fibra).",
+     "Formato de la trama Ethernet II: preámbulo (7 bytes) y delimitador de inicio SFD (1), dirección MAC de destino (6), de origen (6), tipo o longitud (2: 0x0800 IPv4, 0x86DD IPv6, 0x0806 ARP), datos (46 a 1500 bytes; se rellena si hay menos) y secuencia de comprobación FCS (4, CRC-32). Tamaño de trama: 64 a 1518 bytes (1522 con etiqueta 802.1Q). MTU estándar: 1500 bytes.",
+     "Tramas jumbo: tramas con carga útil de hasta unos 9.000 bytes, no estandarizadas por IEEE; reducen la sobrecarga en redes de almacenamiento (iSCSI) y centros de datos. Todos los equipos del camino deben admitirlas.",
+     "Ethernet de energía eficiente (802.3az) reduce el consumo en los periodos de inactividad."
     ]
    },
    {
-    "h": "4. Técnicas de transmisión",
-    "lista": [
-     "Banda base: la señal digital ocupa todo el ancho de banda del medio y se transmite sin modular (Ethernet). Banda ancha: la señal se modula sobre portadoras y el medio se divide en canales por frecuencia (televisión por cable, xDSL).",
-     "Codificación de línea en Ethernet: Manchester (10 Mbit/s: transición en mitad de cada bit, autosincronizable), 4B/5B con MLT-3 (100BASE-TX), 8B/10B (Gigabit sobre fibra), PAM-5 (1000BASE-T, que usa los 4 pares a la vez en ambos sentidos), 64B/66B y PAM-16 (10GBASE-T), PAM-4 (25 Gbit/s y superiores).",
-     "Modos de funcionamiento: semidúplex (half-duplex, con detección de colisiones) y dúplex completo (full-duplex: sin colisiones en enlaces conmutados punto a punto). La autonegociación acuerda velocidad y modo; una discordancia de dúplex provoca errores y lentitud.",
-     "Detección de errores: secuencia de comprobación de trama (FCS) con CRC de 32 bits en Ethernet; las tramas erróneas se descartan."
-    ]
-   },
-   {
-    "h": "5. Métodos de acceso al medio",
+    "h": "5. Alimentación a través de Ethernet (PoE)",
     "tabla": {
      "cols": [
-      "Método",
-      "Funcionamiento",
-      "Uso"
+      "Estándar",
+      "Nombre",
+      "Potencia en el equipo de origen (PSE)",
+      "Potencia en el dispositivo (PD)"
      ],
      "rows": [
       [
-       "CSMA/CD (detección de colisiones)",
-       "Escuchar antes de transmitir; si el medio está libre, transmitir; si se detecta una colisión, enviar una señal de atasco (jam), detenerse y esperar un tiempo aleatorio (retroceso exponencial binario) antes de reintentar",
-       "Ethernet compartida (semidúplex): bus y concentradores"
+       "IEEE 802.3af (2003)",
+       "PoE (Tipo 1)",
+       "15,4 W",
+       "12,95 W"
       ],
       [
-       "CSMA/CA (evitación de colisiones)",
-       "Escuchar, esperar intervalos (DIFS) y un tiempo aleatorio, transmitir y esperar un acuse de recibo (ACK); opcionalmente reservar el medio con RTS/CTS (problema del nodo oculto). No puede detectar colisiones en radio",
-       "Wi-Fi (802.11)"
+       "IEEE 802.3at (2009)",
+       "PoE+ (Tipo 2)",
+       "30 W",
+       "25,5 W"
+      ],
+      [
+       "IEEE 802.3bt (2018), Tipo 3",
+       "PoE++ o 4PPoE",
+       "60 W",
+       "51 W"
+      ],
+      [
+       "IEEE 802.3bt (2018), Tipo 4",
+       "PoE++ o 4PPoE",
+       "90 W (hasta unos 100 W)",
+       "71,3 W"
+      ]
+     ]
+    },
+    "lista": [
+     "El último estándar de PoE es el 802.3bt (PoE++), que usa los 4 pares del cable y se subdivide en dos tipos: Tipo 3 y Tipo 4. Es falso que el último sea el 802.3at.",
+     "PSE (equipo que suministra la energía: switch PoE o inyector) y PD (dispositivo alimentado: teléfono IP, cámara, punto de acceso). El PSE detecta y clasifica al PD antes de darle energía; la distancia sigue siendo 100 m.",
+     "Usos: teléfonos IP, puntos de acceso wifi, cámaras de vigilancia, iluminación y sensores IoT."
+    ]
+   },
+   {
+    "h": "6. Métodos de acceso al medio",
+    "tabla": {
+     "cols": [
+      "Método",
+      "Cómo funciona",
+      "Tecnología"
+     ],
+     "rows": [
+      [
+       "CSMA/CD (acceso múltiple con detección de portadora y detección de colisiones)",
+       "Escucha antes de transmitir; si detecta una colisión, envía una señal de atasco (jam) y espera un tiempo aleatorio (retroceso exponencial binario) antes de reintentar",
+       "Ethernet en semidúplex (con hubs). En full-duplex no se usa"
+      ],
+      [
+       "CSMA/CA (con prevención o evitación de colisiones)",
+       "Escucha, espera un tiempo aleatorio y confirma cada trama con ACK; opcionalmente reserva el canal con RTS/CTS (problema del nodo oculto)",
+       "Wifi (802.11)"
       ],
       [
        "Paso de testigo (token passing)",
-       "Un testigo circula entre las estaciones y solo transmite quien lo posee; acceso determinista y sin colisiones",
-       "Token Ring (802.5), FDDI, Token Bus"
+       "Solo transmite quien posee una trama especial (testigo) que circula entre las estaciones: acceso determinista, sin colisiones",
+       "Token Ring (802.5), FDDI, Token Bus (802.4)"
       ],
       [
-       "Sondeo (polling) y TDMA",
-       "Un nodo maestro concede turnos / ranuras de tiempo fijas",
-       "Redes industriales, telefonía móvil"
+       "Sondeo (polling)",
+       "Una estación principal pregunta por turnos a las demás",
+       "Sistemas centralizados, Bluetooth (maestro y esclavos)"
       ],
       [
-       "Conmutación",
-       "Cada equipo tiene un enlace dedicado dúplex con el conmutador: no hay medio compartido ni colisiones",
-       "Ethernet actual"
+       "Acceso por división (TDMA, FDMA, CDMA, OFDMA)",
+       "Reparte el medio por tiempo, frecuencia, código o subportadoras",
+       "Redes móviles, Wi-Fi 6"
       ]
      ]
-    }
-   },
-   {
-    "h": "6. Ethernet",
+    },
     "lista": [
-     "Creada en Xerox PARC (Robert Metcalfe, 1973) y estandarizada como IEEE 802.3. Trama: preámbulo y delimitador, MAC de destino (6 bytes), MAC de origen (6), etiqueta 802.1Q opcional (4), tipo o longitud (2), datos (de 46 a 1500 bytes) y FCS (4). Tamaño mínimo de trama 64 bytes y máximo 1518 (1522 con VLAN). Jumbo frames: carga útil de hasta unos 9000 bytes en redes que lo admitan.",
-     "Nomenclatura: velocidad + BASE (banda base) + medio. Ejemplos: 10BASE-T, 100BASE-TX (Fast Ethernet), 1000BASE-T (Gigabit sobre cobre Cat 5e, 100 m), 1000BASE-SX y LX (Gigabit sobre fibra multimodo y monomodo), 10GBASE-T (Cat 6A, 100 m), 10GBASE-SR/LR (fibra), 25G, 40G (40GBASE-SR4 sobre transceptores QSFP+), 100G, 400G y 800G.",
-     "Transceptores intercambiables: SFP (1 Gbit/s), SFP+ (10 Gbit/s), SFP28 (25), QSFP+ (40 Gbit/s agregados: 4 × 10), QSFP28 (100), QSFP-DD y OSFP (400/800). Cables DAC de cobre para distancias cortas.",
-     "Dirección MAC: unidifusión, multidifusión (bit menos significativo del primer octeto a 1) y difusión (FF:FF:FF:FF:FF:FF).",
-     "Ethernet eficiente energéticamente (802.3az) y Ethernet industrial (PROFINET, EtherCAT)."
+     "Métodos de contienda (aleatorios): ALOHA, ALOHA ranurado, CSMA, CSMA/CD y CSMA/CA. Métodos deterministas: paso de testigo y sondeo.",
+     "Dominio de colisión: conjunto de equipos cuyas transmisiones pueden colisionar (los puertos de un hub). Dominio de difusión: conjunto de equipos que reciben una trama de difusión (todos los de una VLAN o subred; lo delimitan los routers)."
     ]
    },
    {
@@ -3982,80 +5246,165 @@ window.TAI_TEMARIO.IV = [
      "cols": [
       "Dispositivo",
       "Capa OSI",
-      "Funcionamiento"
+      "Función"
      ],
      "rows": [
       [
        "Repetidor",
        "1 (física)",
-       "Regenera y amplifica la señal para extender la distancia; no filtra nada"
+       "Regenera y amplifica la señal para ampliar la distancia"
       ],
       [
        "Concentrador (hub)",
-       "1 (física)",
-       "Repetidor multipuerto: reenvía lo que recibe por todos los puertos. Todos los puertos forman un único dominio de colisión y de difusión; semidúplex"
+       "1",
+       "Repetidor multipuerto: reenvía todo por todos los puertos; un único dominio de colisión. Obsoleto"
       ],
       [
        "Puente (bridge)",
        "2 (enlace)",
-       "Une segmentos y filtra tramas por dirección MAC aprendiendo dónde está cada equipo; separa dominios de colisión"
+       "Une dos segmentos y filtra por dirección MAC"
       ],
       [
        "Conmutador (switch)",
-       "2 (enlace)",
-       "Puente multipuerto de alto rendimiento: tabla MAC (CAM), cada puerto es un dominio de colisión independiente, dúplex completo, VLAN. Modos de reenvío: almacenamiento y reenvío (store-and-forward: comprueba la FCS), corte (cut-through) y libre de fragmentos. Reenvía la difusión a todos los puertos de la VLAN"
-      ],
-      [
-       "Conmutador de capa 3 (multicapa)",
-       "2 y 3",
-       "Conmuta y además enruta entre VLAN en hardware"
-      ],
-      [
-       "Router (encaminador)",
-       "3 (red)",
-       "Interconecta redes distintas y elige la ruta según la dirección IP (tabla de encaminamiento); separa dominios de difusión; NAT, ACL, VPN"
-      ],
-      [
-       "Pasarela (gateway)",
-       "4-7",
-       "Traduce entre protocolos o arquitecturas diferentes (pasarela de aplicación, de correo, VoIP)"
+       "2 (y 3 los multicapa)",
+       "Puente multipuerto: aprende las MAC de origen en su tabla (CAM) y reenvía cada trama solo por el puerto de destino; cada puerto es un dominio de colisión. Inunda las tramas de destino desconocido y las de difusión"
       ],
       [
        "Punto de acceso (AP)",
        "2",
-       "Conecta equipos inalámbricos a la red cableada (puente 802.11 ↔ 802.3)"
+       "Conecta los clientes inalámbricos con la red cableada"
+      ],
+      [
+       "Router o encaminador",
+       "3 (red)",
+       "Interconecta redes distintas y decide el camino con su tabla de encaminamiento (rutas estáticas o protocolos dinámicos como OSPF o BGP); separa dominios de difusión"
+      ],
+      [
+       "Switch de capa 3",
+       "2-3",
+       "Conmuta y enruta entre VLAN a velocidad de hardware (interfaces SVI)"
+      ],
+      [
+       "Pasarela (gateway)",
+       "4-7",
+       "Interconecta redes con protocolos distintos y traduce entre ellos (por ejemplo, pasarela VoIP). En TCP/IP se llama también pasarela a la puerta de enlace por defecto"
+      ],
+      [
+       "Cortafuegos y balanceador",
+       "3-7",
+       "Filtrado de seguridad / reparto de la carga entre servidores"
       ]
      ]
     },
     "lista": [
-     "Dominio de colisión: zona donde dos tramas simultáneas colisionan (cada puerto de un switch es uno). Dominio de difusión: zona a la que llega una trama de difusión; lo delimitan los routers y las VLAN.",
-     "Spanning Tree Protocol (STP, IEEE 802.1D): evita bucles en redes de conmutadores con enlaces redundantes eligiendo un puente raíz y bloqueando los puertos redundantes (estados de bloqueo, escucha, aprendizaje y envío; convergencia de 30-50 s). RSTP (IEEE 802.1w) converge en segundos; MSTP (802.1s) crea instancias por grupos de VLAN. Sin STP, un bucle provoca tormentas de difusión.",
-     "Agregación de enlaces (LACP, IEEE 802.3ad, hoy 802.1AX; EtherChannel en Cisco): combina varios puertos físicos en un enlace lógico de mayor capacidad y redundancia.",
-     "Alimentación a través de Ethernet (PoE): IEEE 802.3af (PoE, hasta 15,4 W por puerto), 802.3at (PoE+, 30 W) y 802.3bt (PoE++: tipo 3 hasta 60 W y tipo 4 hasta 90-100 W, usando los 4 pares). Alimenta teléfonos IP, puntos de acceso y cámaras.",
-     "Apilamiento (stacking) de conmutadores y chasis modulares para alta densidad; conmutadores gestionables frente a no gestionables."
+     "Modos de conmutación de un switch: almacenamiento y reenvío (store-and-forward: recibe la trama completa y comprueba el FCS), corte (cut-through: reenvía al leer la MAC de destino, menor latencia pero propaga errores) y libre de fragmentos (fragment-free: lee los primeros 64 bytes).",
+     "Switches gestionables (VLAN, SNMP, QoS, seguridad) frente a no gestionables.",
+     "Formatos de transceptor según el estándar: QSFP+ admite velocidades de hasta 40 Gbit/s."
     ]
    },
    {
-    "h": "8. Cableado estructurado",
+    "h": "8. VLAN, árbol de expansión y agregación de enlaces",
     "lista": [
-     "Sistema de cableado normalizado (ANSI/TIA-568, ISO/IEC 11801, EN 50173) independiente de las aplicaciones, que permite conectar cualquier equipo en cualquier punto. Subsistemas: acometida o entrada al edificio, sala de equipos, cableado troncal o vertical (backbone, normalmente fibra), armarios o cuartos de telecomunicaciones por planta, cableado horizontal (máximo 90 m de enlace permanente más 10 m de latiguillos: 100 m de canal) y área de trabajo (tomas RJ-45).",
-     "Elementos: armarios rack de 19 pulgadas (unidades U), paneles de parcheo, latiguillos, canalizaciones y etiquetado. Certificación del cableado con equipos de medida.",
-     "Categorías y clases: Cat 5e/Clase D (100 MHz), Cat 6/Clase E (250 MHz), Cat 6A/Clase EA (500 MHz, 10GBASE-T a 100 m), Cat 7/Clase F y Cat 8 (centros de datos). Fibra: OM3, OM4 y OM5 multimodo; OS2 monomodo.",
-     "Esquemas de conexión T568A y T568B: cable directo (ambos extremos iguales) y cruzado (uno de cada; hoy innecesario gracias a Auto-MDIX)."
+     "VLAN (IEEE 802.1Q): divide un switch físico en varias redes lógicas, cada una con su dominio de difusión. Los enlaces troncales transportan varias VLAN insertando en la trama una etiqueta de 4 bytes: TPID (identificador del protocolo, 0x8100, 16 bits), PCP (Priority Code Point, 3 bits: 8 niveles de prioridad o clase de servicio, el antiguo 802.1p), DEI (1 bit, elegible para descarte) y VID (12 bits: VLAN 1 a 4094; la 0 y la 4095 están reservadas). La VLAN nativa viaja sin etiquetar.",
+     "STP (Spanning Tree Protocol, IEEE 802.1D): evita los bucles de capa 2 (que provocan tormentas de difusión) en redes con enlaces redundantes. Los switches intercambian BPDU (Bridge Protocol Data Units), eligen un puente raíz (el de menor identificador de puente: prioridad + MAC) y bloquean los enlaces que formarían bucles. Estados de puerto en STP: bloqueo, escucha, aprendizaje, reenvío y desactivado; la convergencia tarda de 30 a 50 segundos.",
+     "RSTP (Rapid Spanning Tree, IEEE 802.1w): converge en pocos segundos; puertos raíz, designados, alternativos y de respaldo. MSTP (IEEE 802.1s): varias instancias de árbol para grupos de VLAN. Hoy ambos están integrados en IEEE 802.1Q. Cisco tiene PVST+ y Rapid PVST+ (un árbol por VLAN).",
+     "Protecciones: PortFast (el puerto de un equipo final pasa directo a reenvío), BPDU Guard (desactiva un puerto de acceso que reciba BPDU), Root Guard.",
+     "Agregación de enlaces (IEEE 802.3ad, hoy 802.1AX; protocolo LACP): une varios enlaces físicos en uno lógico para sumar ancho de banda y dar redundancia (EtherChannel en Cisco)."
+    ]
+   },
+   {
+    "h": "9. Seguridad en los conmutadores",
+    "lista": [
+     "Port security: limita el número de direcciones MAC permitidas en un puerto y define la acción ante una violación (protect, restrict o shutdown). Las MAC pueden ser estáticas (configuradas a mano), dinámicas (aprendidas y olvidadas al reiniciar) o «sticky»: aprendidas dinámicamente que se convierten en parte de la configuración en ejecución y pueden guardarse de forma permanente en la de arranque.",
+     "Ataques de capa 2 y defensas: desbordamiento de la tabla MAC (port security), suplantación DHCP (DHCP snooping), envenenamiento ARP (inspección ARP dinámica, DAI), salto de VLAN o VLAN hopping (no usar la VLAN nativa para usuarios, desactivar DTP y la negociación automática de troncales), ataques a STP (BPDU Guard, Root Guard).",
+     "Buenas prácticas (guía CCN-STIC 641): apagar los puertos no usados y asignarlos a una VLAN sin uso, administración solo por SSH y desde una VLAN de gestión, 802.1X en los puertos de acceso, copias de la configuración, firmware actualizado y registro en un syslog central."
+    ]
+   },
+   {
+    "h": "10. Cómo lo pregunta el tribunal",
+    "lista": [
+     "Primera parte: definiciones de topologías (estrella, función de los terminadores en bus), qué especifica 802.3, CSMA/CD, el campo PCP de 802.1Q, número de estándar de RSTP (802.1w), BPDU, trama jumbo (9.000 bytes), 1000BASE-SX, QSFP+ (40 Gbit/s), PoE (último estándar 802.3bt, PoE++ en Tipos 3 y 4), SOHO, qué dispositivo usa tablas de encaminamiento (router), MAC sticky.",
+     "Supuesto: elegir la categoría de cableado para una velocidad y distancia (Cat 6A para 10 Gbit/s a 100 m; Cat 8 para unos 30 Gbit/s), dimensionar PoE para cámaras o puntos de acceso, diseñar VLAN y troncales."
     ]
    }
   ],
   "trampas": [
-   "El estándar IEEE 802.3 define Ethernet (capa física y MAC); 802.11, Wi-Fi; 802.1Q, las VLAN.",
-   "CSMA/CD es de Ethernet cableada; CSMA/CA, de Wi-Fi.",
-   "Un hub reenvía por todos los puertos (un dominio de colisión); un switch aprende las MAC.",
-   "El router separa dominios de difusión; el switch no (salvo con VLAN).",
-   "RSTP es IEEE 802.1w; STP, 802.1D; MSTP, 802.1s.",
-   "Jumbo frame: hasta unos 9000 bytes de carga útil; MTU estándar de Ethernet: 1500.",
-   "PoE++ (802.3bt) llega a 60 W (tipo 3) y 90 W (tipo 4).",
-   "Cableado horizontal: 90 m de enlace permanente + 10 m de latiguillos.",
-   "La topología física habitual de Ethernet es en estrella.",
-   "QSFP+ ofrece 40 Gbit/s agregados; SFP+, 10 Gbit/s."
+   "El último estándar PoE es el 802.3bt (PoE++), no el 802.3at (PoE+).",
+   "PoE++ se divide en Tipo 3 (60 W) y Tipo 4 (90-100 W).",
+   "1000BASE-SX es fibra MULTIMODO; 1000BASE-LX admite monomodo.",
+   "QSFP+ es 40 Gbit/s; QSFP28 es 100 Gbit/s; SFP+ es 10 Gbit/s.",
+   "RSTP es 802.1w; STP es 802.1D; MSTP es 802.1s.",
+   "La prioridad (CoS) en la etiqueta 802.1Q va en el campo PCP (3 bits), no en el VID.",
+   "CSMA/CD detecta colisiones (Ethernet); CSMA/CA las evita (wifi).",
+   "802.3 es Ethernet; 802.11 es wifi; 802.5 es Token Ring.",
+   "Los terminadores de un bus absorben la señal para evitar reflexiones; no amplifican.",
+   "Un hub es de capa 1 y forma un único dominio de colisión; el switch separa dominios de colisión; el router, de difusión.",
+   "El dispositivo que usa tablas de encaminamiento es el router (el switch usa una tabla MAC).",
+   "Una MAC sticky se aprende dinámicamente pero queda en la configuración.",
+   "Las tramas jumbo llevan unos 9.000 bytes de carga útil; la MTU estándar es 1500.",
+   "SOHO significa Small Office, Home Office."
+  ],
+  "flashcards": [
+   {
+    "f": "Topología en estrella",
+    "b": "Todos los nodos conectados directamente a un nodo central."
+   },
+   {
+    "f": "Función de los terminadores en un bus",
+    "b": "Absorber la energía de la señal al final del cable y evitar reflexiones."
+   },
+   {
+    "f": "Qué especifica IEEE 802.3",
+    "b": "Ethernet: métodos de acceso y transmisión."
+   },
+   {
+    "f": "CSMA/CD",
+    "b": "Acceso múltiple con detección de portadora y detección de colisiones."
+   },
+   {
+    "f": "Campos de la etiqueta 802.1Q",
+    "b": "TPID (0x8100), PCP (3 bits, prioridad), DEI (1 bit) y VID (12 bits)."
+   },
+   {
+    "f": "Paquetes de STP",
+    "b": "BPDU (Bridge Protocol Data Units)."
+   },
+   {
+    "f": "Estándar de RSTP",
+    "b": "IEEE 802.1w."
+   },
+   {
+    "f": "Trama jumbo",
+    "b": "Carga útil de hasta unos 9.000 bytes."
+   },
+   {
+    "f": "1000BASE-SX",
+    "b": "Gigabit Ethernet sobre fibra multimodo (850 nm)."
+   },
+   {
+    "f": "Velocidad de QSFP+",
+    "b": "Hasta 40 Gbit/s."
+   },
+   {
+    "f": "Versiones de PoE",
+    "b": "802.3af (15,4 W), 802.3at PoE+ (30 W), 802.3bt PoE++ (Tipo 3 60 W, Tipo 4 90-100 W)."
+   },
+   {
+    "f": "Cable para unos 30 Gbit/s",
+    "b": "Categoría 8 (hasta 30 m)."
+   },
+   {
+    "f": "MAC sticky",
+    "b": "Aprendida dinámicamente, pasa a la configuración en ejecución y puede guardarse."
+   },
+   {
+    "f": "Dispositivo con tabla de encaminamiento",
+    "b": "Router (capa 3)."
+   },
+   {
+    "f": "Agregación de enlaces",
+    "b": "IEEE 802.3ad / 802.1AX con LACP."
+   }
   ]
  }
 ];
