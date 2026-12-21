@@ -448,281 +448,677 @@ window.TAI_TEMARIO.III = [
  {
   "b": "III",
   "t": 2,
-  "tit": "Lenguajes de programación: tipos de datos, operadores, estructuras de control, recursividad, subprogramas y estructura de un programa",
+  "tit": "Lenguajes de programación: tipos de datos, operadores, estructuras de control, recursividad, subprogramas, vectores y registros. Estructura de un programa",
   "normas": [
    {
-    "nombre": "ISO/IEC 9899 (C), ISO/IEC 14882 (C++), Java Language Specification",
+    "nombre": "The Java Language Specification, Java SE 25",
     "url": "https://docs.oracle.com/javase/specs/"
    },
    {
-    "nombre": "Documentación oficial de Python",
+    "nombre": "Documentación oficial de Python 3 (tutorial y referencia del lenguaje)",
     "url": "https://docs.python.org/es/3/"
+   },
+   {
+    "nombre": "ISO/IEC 9899:2024, lenguaje de programación C (C23)",
+    "url": "https://www.iso.org/standard/82075.html"
+   },
+   {
+    "nombre": "ISO/IEC 14882:2024, lenguaje de programación C++ (C++23)",
+    "url": "https://www.iso.org/standard/83626.html"
+   },
+   {
+    "nombre": "Documentación de C# (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/es-es/dotnet/csharp/"
+   },
+   {
+    "nombre": "Manual de PHP: operadores de comparación",
+    "url": "https://www.php.net/manual/es/language.operators.comparison.php"
+   },
+   {
+    "nombre": "The Swift Programming Language",
+    "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
    }
   ],
-  "resumen": "Clasificación de los lenguajes (generaciones, paradigmas, nivel, traducción y tipado), tipos de datos simples y estructurados, operadores y precedencia, estructuras de control, subprogramas y paso de parámetros, recursividad, ámbito y gestión de memoria, estructura de un programa, programación estructurada y diseño modular (acoplamiento y cohesión), con ejemplos en Java, C/C++ y Python.",
+  "resumen": "Tema de base para todo el Bloque III y muy rentable: el INAP lo pregunta en la primera parte y, sobre todo, en los supuestos prácticos, donde pide leer código corto en Java, Python, C, C# o PHP y decir qué hace. Cubre la clasificación de los lenguajes (nivel, paradigma, compilados frente a interpretados), tipos de datos primitivos y estructurados (vectores, registros, cadenas), operadores y su precedencia, estructuras de control, subprogramas y paso de parámetros, recursividad y algoritmia básica (voraces, divide y vencerás), estructura de un programa, diseño modular (cohesión y acoplamiento), gestión de errores y un repaso de los lenguajes y frameworks que más caen.",
   "clave": [
-   "Generaciones: 1.ª máquina · 2.ª ensamblador · 3.ª alto nivel (C, C++, Java, Python) · 4.ª orientados a problema (SQL) · 5.ª lógicos/IA (Prolog).",
-   "Compilador: traduce todo antes de ejecutar. Intérprete: traduce y ejecuta sentencia a sentencia. Java y C# compilan a código intermedio (bytecode, CIL) que ejecuta una máquina virtual con JIT.",
-   "Paso por valor (copia) frente a paso por referencia (dirección).",
-   "do…while se ejecuta al menos una vez; while, cero o más veces.",
-   "Acoplamiento: mejor el de datos y peor el de contenido; el común comparte datos globales. Cohesión: mejor la funcional, peor la coincidental."
+   "Compilador: traduce todo el código fuente a código objeto antes de ejecutar. Intérprete: traduce y ejecuta instrucción a instrucción. Java y C# compilan a un código intermedio (bytecode / CIL) que ejecuta una máquina virtual (JVM / CLR) con compilación JIT. Transpilador: traduce de un lenguaje de alto nivel a otro (TypeScript → JavaScript); NO es «intérprete y compilador a la vez».",
+   "Java tiene 8 tipos primitivos: byte, short, int, long, float, double, char y boolean. «simple», «string» o «integer» NO son primitivos (String e Integer son clases).",
+   "Vector (array): estructura homogénea, de tamaño fijo, con elementos contiguos en memoria y acceso por índice (desde 0 en C, Java, Python, C#). Registro (struct): estructura heterogénea de campos con nombre. Slice: subestructura (porción) de un array.",
+   "Operadores: == es relacional (en Java compara referencias en objetos; el contenido se compara con equals()); en PHP y JavaScript === compara valor Y tipo. En Java, C y C# ^ es el XOR a nivel de bits (6^3 = 5), no la potencia.",
+   "do…while ejecuta el cuerpo al menos una vez (la condición se evalúa al final); while y for pueden no ejecutarse nunca.",
+   "Paso por valor: el subprograma recibe una copia (entrada). Paso por referencia: recibe la dirección; sirve como parámetro de entrada/salida. Función devuelve valor; procedimiento no.",
+   "Recursividad: un subprograma se llama a sí mismo; necesita caso base y caso recursivo que se acerque a él. Fibonacci recursivo: fib(6) = 8.",
+   "Diseño modular: se busca ALTA cohesión y BAJO acoplamiento. Acoplamiento común (global) = varios módulos comparten datos globales; el mejor es el de datos (solo parámetros simples) y el peor el de contenido.",
+   "Python delimita los bloques por la sangría (indentación), no por llaves; \"Java\"*4 repite la cadena; las listas por comprensión filtran y transforman: [a*a for a in [3,2,1] if a>1] → [9, 4]."
   ],
   "secciones": [
    {
-    "h": "1. Clasificación de los lenguajes",
+    "h": "1. Concepto y clasificación de los lenguajes de programación",
+    "p": [
+     "Un lenguaje de programación es un lenguaje formal, con su léxico, sintaxis y semántica, que permite expresar algoritmos para que los ejecute un ordenador. Un algoritmo es una secuencia finita y ordenada de pasos no ambiguos que resuelve un problema; el programa es su expresión en un lenguaje concreto."
+    ],
     "tabla": {
      "cols": [
       "Criterio",
-      "Tipos"
+      "Tipos",
+      "Ejemplos y notas"
      ],
      "rows": [
       [
+       "Nivel de abstracción",
+       "Bajo nivel (código máquina, ensamblador), nivel medio y alto nivel",
+       "C se considera de nivel medio; Java, Python o C# son de alto nivel"
+      ],
+      [
        "Generación",
-       "1GL lenguaje máquina (binario) · 2GL ensamblador (mnemotécnicos) · 3GL alto nivel imperativos (Fortran, COBOL, C, Pascal, C++, Java, Python) · 4GL orientados al problema, declarativos (SQL, generadores de informes) · 5GL basados en restricciones y lógica (Prolog)"
+       "1GL máquina, 2GL ensamblador, 3GL procedimentales, 4GL orientados a dominio, 5GL declarativos/IA",
+       "SQL y herramientas de informes suelen citarse como 4GL; Prolog como 5GL"
       ],
       [
-       "Paradigma",
-       "Imperativo o procedural (C, Pascal), orientado a objetos (Java, C#, Smalltalk), funcional (Haskell, Lisp, Erlang, F#), lógico (Prolog), declarativo (SQL, HTML), orientado a eventos y multiparadigma (C++, Python, JavaScript, Kotlin, Scala)"
+       "Paradigma imperativo",
+       "Se indica CÓMO resolver el problema mediante instrucciones que cambian el estado",
+       "Procedimental o estructurado (C, Pascal, COBOL, Fortran) y orientado a objetos (Java, C#, C++, Smalltalk)"
       ],
       [
-       "Nivel",
-       "Bajo nivel (cercanos al hardware) y alto nivel (cercanos al lenguaje humano)"
+       "Paradigma declarativo",
+       "Se indica QUÉ se quiere obtener",
+       "Funcional (Haskell, Lisp, F#, Erlang), lógico (Prolog) y de consulta (SQL)"
       ],
       [
        "Traducción",
-       "Compilados (C, C++, Go, Rust), interpretados (Python, JavaScript, PHP en su forma clásica) y mixtos con código intermedio y máquina virtual (Java → bytecode en la JVM; C# → CIL en el CLR), normalmente con compilación JIT"
+       "Compilados, interpretados e híbridos (bytecode + máquina virtual)",
+       "C/C++ compilados; Python, PHP o JavaScript interpretados (con JIT en muchos motores); Java y C# híbridos"
       ],
       [
        "Tipado",
-       "Estático (los tipos se comprueban al compilar: Java, C, C#) o dinámico (en ejecución: Python, JavaScript); fuerte (no hay conversiones implícitas inseguras: Python, Java) o débil (JavaScript, C)"
+       "Estático (se comprueba en compilación) o dinámico (en ejecución); fuerte o débil",
+       "Java, C#, C estáticos; Python, PHP, JavaScript dinámicos. Python es dinámico pero fuerte"
+      ],
+      [
+       "Multiparadigma",
+       "Combinan varios estilos",
+       "Python, C++, Scala, Kotlin, Swift, F#, JavaScript"
       ]
      ]
     },
     "lista": [
-     "Proceso de compilación: análisis léxico (tokens), sintáctico (árbol), semántico (tipos), generación de código intermedio, optimización y generación de código objeto; el enlazador (linker) une los módulos y bibliotecas y genera el ejecutable.",
-     "Errores: de compilación (sintaxis, tipos), de ejecución (división por cero, desbordamiento, null) y lógicos (el programa funciona pero da un resultado incorrecto)."
+     "Pascal es un lenguaje estructurado clásico, NO orientado a objetos (Object Pascal/Delphi sí lo es). Lenguajes orientados a objetos: Smalltalk, Java, C++, C#, Python, Ruby, Swift, Kotlin.",
+     "Fases de la compilación: análisis léxico (tokens), sintáctico (árbol según la gramática), semántico (tipos), generación de código intermedio, optimización y generación de código objeto; después el enlazador (linker) une los módulos y bibliotecas y el cargador lo lleva a memoria.",
+     "Compilación JIT (just in time): la máquina virtual compila a código nativo las partes que más se ejecutan, mientras el programa corre. La compilación AOT (ahead of time) lo hace antes de ejecutar.",
+     "Lenguajes de marcas (HTML, XML) y de estilos (CSS) NO son lenguajes de programación: describen contenido o presentación, no algoritmos."
     ]
    },
    {
     "h": "2. Tipos de datos",
+    "p": "Un tipo de dato define el conjunto de valores que puede tomar una variable y las operaciones permitidas sobre ella. Se distinguen tipos simples o primitivos (un único valor) y tipos estructurados o compuestos (varios valores).",
     "tabla": {
      "cols": [
-      "Categoría",
-      "Ejemplos",
-      "Notas"
+      "Tipo primitivo en Java",
+      "Tamaño",
+      "Rango o nota"
      ],
      "rows": [
       [
-       "Simples o primitivos",
-       "Enteros (byte 8 bits, short 16, int 32, long 64 en Java), reales (float 32, double 64), carácter (char: 16 bits Unicode en Java, 8 bits en C), lógico (boolean/bool)",
-       "En Java los tipos primitivos tienen tamaño fijo en todas las plataformas"
+       "byte",
+       "8 bits",
+       "−128 a 127"
       ],
       [
-       "Enumerados",
-       "enum Color { ROJO, VERDE }",
-       "Conjunto finito de valores con nombre"
+       "short",
+       "16 bits",
+       "−32.768 a 32.767"
       ],
       [
-       "Estructurados homogéneos",
-       "Vector o array (unidimensional), matriz (bidimensional), cadena (string)",
-       "Elementos del mismo tipo, en posiciones consecutivas de memoria y acceso por índice (desde 0 en C, Java y Python)"
+       "int",
+       "32 bits",
+       "Unos ±2.147 millones; tipo entero por defecto"
       ],
       [
-       "Estructurados heterogéneos",
-       "Registro (struct en C, record en Pascal y Java), clase, tupla",
-       "Campos de distinto tipo"
+       "long",
+       "64 bits",
+       "Literales con sufijo L: 10L"
       ],
       [
-       "Punteros y referencias",
-       "int *p en C; referencias a objetos en Java",
-       "Guardan direcciones de memoria"
+       "float",
+       "32 bits",
+       "Coma flotante de precisión simple (IEEE 754); sufijo f"
       ],
       [
-       "Colecciones dinámicas",
-       "Listas, conjuntos, diccionarios o mapas",
-       "Tamaño variable (ArrayList, HashMap, list, dict)"
+       "double",
+       "64 bits",
+       "Coma flotante de doble precisión; tipo decimal por defecto"
+      ],
+      [
+       "char",
+       "16 bits",
+       "Carácter Unicode (UTF-16), entre comillas simples: 'a'"
+      ],
+      [
+       "boolean",
+       "—",
+       "true o false; no se convierte a número (en C sí: 0 es falso)"
       ]
      ]
     },
     "lista": [
-     "Variables y constantes: una variable tiene nombre, tipo, valor, ámbito y tiempo de vida; las constantes no cambian (final en Java, const en C/C++).",
-     "Conversión de tipos: implícita o promoción (int → long) y explícita o cast ((int) 3.7 = 3, trunca).",
-     "Declaración de arrays: en Java int[] v = new int[10]; o int[] v = {1, 2, 3}; en C int v[] = {1, 2, 3}; (el compilador calcula el tamaño); en Python las listas son dinámicas: v = [1, 2, 3]."
+     "Tipos primitivos frente a tipos referencia: en Java las clases envoltorio (Integer, Double, Boolean…) son objetos y el autoboxing convierte automáticamente entre int e Integer. Un int no tiene métodos: idAlumno.equals(id) con idAlumno de tipo int da ERROR DE COMPILACIÓN; se compara con ==.",
+     "Cadenas: en Java String es una clase inmutable; para concatenar muchas veces en un bucle se usa StringBuilder (no sincronizado, más rápido) o StringBuffer (sincronizado). En Python str también es inmutable.",
+     "Tipos en Python: int (precisión arbitraria), float, complex, bool, str, y colecciones list (ordenada y mutable), tuple (ordenada e inmutable), dict (pares clave-valor) y set (sin duplicados). Acceso anidado: opositor['notas'][1].",
+     "Fechas en Java moderno (java.time): LocalDate (solo fecha), LocalTime (solo hora), LocalDateTime (fecha y hora sin zona), ZonedDateTime (con zona) e Instant (instante UTC).",
+     "Tipos enumerados (enum): conjunto cerrado de constantes con nombre. Tipos puntero (C/C++): guardan direcciones de memoria.",
+     "Constantes: final en Java, const en C/C++/C#/JavaScript, let (inmutable por defecto) en F#; en Swift, let declara constantes y var variables.",
+     "Conversión de tipos: implícita o ampliación (int → long) y explícita o casting ((int) 3.9 vale 3, trunca)."
     ]
    },
    {
-    "h": "3. Operadores y expresiones",
+    "h": "3. Tipos estructurados: vectores, matrices, registros y otras estructuras",
+    "tabla": {
+     "cols": [
+      "Estructura",
+      "Características",
+      "Ejemplo"
+     ],
+     "rows": [
+      [
+       "Vector o array unidimensional",
+       "Homogéneo, tamaño fijo, elementos contiguos en memoria, acceso directo por índice",
+       "Java: int[] v = new int[5]; C#: int[] a = new[] {1, 2, 3};"
+      ],
+      [
+       "Matriz (array multidimensional)",
+       "Array de arrays; acceso con dos o más índices",
+       "int[][] m = new int[3][4];"
+      ],
+      [
+       "Registro (struct, record)",
+       "Heterogéneo: agrupa campos de distinto tipo con nombre",
+       "struct en C; record en Java 16+ y C#"
+      ],
+      [
+       "Cadena",
+       "Secuencia de caracteres; en C es un array de char terminado en '\\0'",
+       "\"Hola\""
+      ],
+      [
+       "Lista enlazada",
+       "Nodos con dato y puntero al siguiente; tamaño dinámico, acceso secuencial",
+       "LinkedList en Java"
+      ],
+      [
+       "Pila (stack)",
+       "LIFO: último en entrar, primero en salir (push/pop)",
+       "Llamadas a subprogramas, deshacer"
+      ],
+      [
+       "Cola (queue)",
+       "FIFO: primero en entrar, primero en salir",
+       "Colas de impresión, mensajería"
+      ],
+      [
+       "Árbol / grafo",
+       "Estructuras no lineales jerárquicas / en red",
+       "Árbol binario de búsqueda, índices B-tree"
+      ],
+      [
+       "Tabla hash (diccionario)",
+       "Acceso por clave en tiempo medio constante",
+       "HashMap en Java, dict en Python"
+      ]
+     ]
+    },
+    "lista": [
+     "Índices: en C, Java, C#, Python y JavaScript el primer elemento es el 0; en un array de n elementos el último es el n−1 y acceder fuera da error (ArrayIndexOutOfBoundsException en Java, IndexError en Python).",
+     "Slice (rebanada): subestructura de un array o lista. En Python lista[1:3] devuelve los elementos de índice 1 y 2 (el extremo final no se incluye); lista[::-1] la invierte.",
+     "En Java la longitud de un array es el atributo length (v.length) y la de un String el método length(); en Python, len().",
+     "Algoritmos clásicos sobre vectores: búsqueda secuencial (O(n)) y búsqueda binaria o dicotómica (O(log n), exige el vector ordenado); ordenación por burbuja, selección e inserción (O(n²)) y quicksort y mergesort (O(n log n) de media)."
+    ]
+   },
+   {
+    "h": "4. Operadores y expresiones",
     "tabla": {
      "cols": [
       "Tipo",
-      "Operadores (sintaxis C/Java)",
-      "Observaciones"
+      "Operadores (Java/C/C#)",
+      "Notas"
      ],
      "rows": [
       [
        "Aritméticos",
-       "+  −  *  /  % (resto)",
-       "Entre enteros, / es división entera (7/2 = 3); en Python // es la entera y / la real"
-      ],
-      [
-       "Incremento",
-       "++ y −−",
-       "Prefijo (++i: incrementa y luego usa) o sufijo (i++: usa y luego incrementa)"
+       "+ − * / % ++ --",
+       "/ entre enteros trunca (7/2 = 3); % es el resto (7%2 = 1). En Python // es la división entera y ** la potencia"
       ],
       [
        "Relacionales",
-       "==  !=  <  >  <=  >=",
-       "Devuelven un booleano. En Java, == entre objetos compara referencias; para el contenido, equals()"
+       "== != < > <= >=",
+       "Devuelven booleano. == en objetos Java compara referencias"
       ],
       [
        "Lógicos",
-       "&& (y), || (o), ! (no)",
-       "Evaluación en cortocircuito: si el primer operando decide, no se evalúa el segundo"
+       "&& || ! (and, or, not en Python)",
+       "Evaluación en cortocircuito: si el primer operando decide el resultado, no se evalúa el segundo"
       ],
       [
        "A nivel de bits",
-       "& (AND), | (OR), ^ (XOR), ~ (NOT), << y >> (desplazamientos)",
-       "En Java 6 ^ 3 = 5 (110 XOR 011 = 101); el operador de potencia NO es ^ (en Python es **)"
+       "& | ^ ~ << >> (>>> en Java)",
+       "^ es XOR: 6 (110) ^ 3 (011) = 5 (101). << 1 multiplica por 2"
       ],
       [
        "Asignación",
-       "=  +=  −=  *=  /=",
-       "a += 2 equivale a a = a + 2"
+       "= += -= *= /= %=",
+       "x += 1 equivale a x = x + 1"
       ],
       [
        "Condicional (ternario)",
-       "condición ? valor1 : valor2",
-       "Expresión que devuelve un valor"
+       "cond ? a : b",
+       "En Python: a if cond else b"
+      ],
+      [
+       "Tipo e identidad",
+       "instanceof (Java), is (Python, C#), typeof (JavaScript)",
+       "En Python, is compara identidad y == igualdad de valor"
       ]
      ]
     },
-    "p": "Precedencia habitual (de mayor a menor): paréntesis, unarios (!, ++, −−), multiplicativos (* / %), aditivos (+ −), desplazamientos, relacionales, igualdad, AND de bits, XOR, OR de bits, AND lógico (&&), OR lógico (||), ternario y asignación. Ejemplo: con a=1, b=2, c=3, d=1, la expresión (a == d) && (b < c) es true."
+    "lista": [
+     "Precedencia habitual (de mayor a menor): paréntesis, unarios (!, ++), multiplicativos (* / %), aditivos (+ −), desplazamientos, relacionales, igualdad, AND de bits, XOR, OR de bits, AND lógico, OR lógico, ternario y asignación.",
+     "Ejemplo resuelto del INAP: con a=1, b=2, c=3, d=1, not (a==c) and (c>b) → not(false) and true → true.",
+     "PHP y JavaScript: == compara valores tras convertir tipos (\"5\" == 5 es verdadero); === exige mismo valor y mismo tipo (\"5\" === 5 es falso).",
+     "Preincremento y postincremento: con x=5, y = ++x deja y=6, x=6; y = x++ deja y=5, x=6.",
+     "Concatenación: + en Java, JavaScript y Python con cadenas; . en PHP. En Python \"Java\"*4+\"Linux\" da JavaJavaJavaJavaLinux."
+    ]
    },
    {
-    "h": "4. Estructuras de control (programación estructurada)",
-    "p": "Teorema de Böhm-Jacopini (1966): todo algoritmo puede expresarse con solo tres estructuras: secuencia, selección e iteración. La programación estructurada evita el salto incondicional (goto).",
+    "h": "5. Estructuras de control (programación estructurada)",
+    "p": "El teorema de la estructura (Böhm y Jacopini, 1966) demuestra que cualquier algoritmo puede escribirse con solo tres estructuras: secuencial, selectiva (alternativa) y repetitiva (iterativa). La programación estructurada evita el salto incondicional goto y usa bloques con una sola entrada y una sola salida.",
     "tabla": {
      "cols": [
       "Estructura",
-      "Formas",
-      "Comportamiento"
+      "Sintaxis típica",
+      "Clave para el examen"
      ],
      "rows": [
       [
        "Secuencial",
        "Instrucciones una tras otra",
-       "Ejecución en orden"
+       "Orden de ejecución lineal"
       ],
       [
-       "Selectiva o condicional",
-       "if, if-else, if-else if; switch/case (selección múltiple)",
-       "En switch, sin break se «cae» al caso siguiente"
+       "Selectiva simple y doble",
+       "if (c) {…} else {…}",
+       "En Python: if c: con bloque sangrado; elif para encadenar"
       ],
       [
-       "Repetitiva: while",
-       "while (cond) { … }",
-       "Evalúa la condición ANTES: puede ejecutarse 0 veces"
+       "Selectiva múltiple",
+       "switch (x) { case 1: …; break; default: … }",
+       "Sin break, la ejecución «cae» al siguiente case. Python 3.10+ tiene match/case"
       ],
       [
-       "Repetitiva: do…while",
-       "do { … } while (cond);",
-       "Evalúa DESPUÉS: se ejecuta al menos 1 vez"
+       "Repetitiva con condición inicial",
+       "while (c) {…}",
+       "Puede ejecutarse 0 veces"
       ],
       [
-       "Repetitiva: for",
-       "for (inicio; condición; incremento); for-each (for (x : lista) en Java, for x in lista en Python)",
-       "Número de iteraciones conocido"
+       "Repetitiva con condición final",
+       "do {…} while (c);",
+       "Se ejecuta al menos 1 vez. En Pascal, repeat…until (hasta que se cumpla)"
       ],
       [
-       "Control de bucles",
+       "Repetitiva con contador",
+       "for (i=1; i<=n; i++) {…}",
+       "Al salir, i vale n+1. Python: for i in range(1, n+1)"
+      ],
+      [
+       "Iteración sobre colecciones",
+       "for (T x : lista) en Java; foreach en C#/PHP; for x in lista en Python",
+       "No necesita índice"
+      ],
+      [
+       "Ruptura",
        "break (sale del bucle), continue (salta a la siguiente iteración), return",
-       "—"
+       "Abusar de ellos rompe la estructura"
       ]
      ]
-    }
-   },
-   {
-    "h": "5. Subprogramas y paso de parámetros",
+    },
     "lista": [
-     "Subprograma: bloque de código con nombre que resuelve una tarea y puede reutilizarse. Función: devuelve un valor. Procedimiento: no devuelve valor (en C/Java, función void). En POO se llaman métodos.",
-     "Parámetros formales (en la definición) y reales o argumentos (en la llamada).",
-     "Paso por valor: el subprograma recibe una copia; los cambios no afectan al original. Paso por referencia: recibe la dirección de la variable; los cambios sí afectan. En C se simula con punteros; en C++ existen referencias (int &x); en Java TODO se pasa por valor, pero el valor de una variable objeto es una referencia (se puede modificar el objeto, no reasignar la variable del llamador).",
-     "Sobrecarga: varias funciones con el mismo nombre y distinta lista de parámetros en el mismo ámbito (C++, Java, C#). Se resuelve en compilación.",
-     "Ámbito (scope): local (dentro del bloque o función), global y de clase. Tiempo de vida: automático (pila), estático y dinámico (montículo o heap, con new/malloc).",
-     "Gestión de memoria: manual (malloc/free en C, new/delete en C++) o automática con recolector de basura (Java, C#, Python). Fugas de memoria y punteros colgantes son errores típicos de la gestión manual."
+     "Traza resuelta del INAP en C: s=1; n=5; for (i=1; i<=n; i++) s=s*i; → al terminar i=6 y s=120 (5!).",
+     "Bucle infinito: integer x=0; while x<100 do (x=x+1; print x; x=x−1;) nunca termina porque x vuelve a 0 en cada vuelta (imprime siempre 1).",
+     "Python identifica el bloque de un if, for, while o def por la sangría: todas las líneas del bloque con el mismo número de espacios (se recomiendan 4). Mezclar sangrías da IndentationError.",
+     "Bloque de control: la parte del programa donde están las instrucciones condicionales e iterativas (frente a los bloques de declaraciones y de entrada/salida).",
+     "Listas por comprensión en Python: [expresión for x in iterable if condición]; ejemplo: [a*a for a in [3, 2, 1] if a > 1] → [9, 4]."
     ]
    },
    {
-    "h": "6. Recursividad",
-    "lista": [
-     "Un subprograma es recursivo cuando se llama a sí mismo directa o indirectamente. Necesita un caso base (que termina sin recursión) y un caso recursivo que se acerque al caso base.",
-     "Ejemplo: factorial(n) = 1 si n = 0; n · factorial(n − 1) si n > 0. Fibonacci recursivo ingenuo tiene coste exponencial; con memoización, lineal.",
-     "Cada llamada ocupa un marco en la pila de llamadas; una recursión sin caso base provoca desbordamiento de pila (StackOverflowError en Java).",
-     "Recursividad de cola: la llamada recursiva es la última operación; algunos compiladores la optimizan como un bucle. Toda recursión puede transformarse en iteración (usando una pila explícita)."
-    ]
-   },
-   {
-    "h": "7. Estructura de un programa y diseño modular",
-    "lista": [
-     "Estructura típica: cabecera o declaración del paquete/módulo, importaciones de bibliotecas, declaraciones de constantes, tipos y variables globales, subprogramas y programa principal (main en C, C++ y Java; en Python, el bloque if __name__ == \"__main__\").",
-     "Ejemplo Java: package; import; public class Programa { public static void main(String[] args) { … } }.",
-     "Diseño modular: dividir el sistema en módulos con alta cohesión y bajo acoplamiento, ocultación de información y una interfaz bien definida."
-    ],
+    "h": "6. Subprogramas y paso de parámetros",
+    "p": "Un subprograma es un bloque de código con nombre que realiza una tarea y puede invocarse desde varios puntos. Favorece la reutilización, la legibilidad y el diseño descendente (top-down: dividir el problema en subproblemas).",
     "tabla": {
      "cols": [
-      "Acoplamiento (de peor a mejor)",
+      "Concepto",
       "Descripción"
      ],
      "rows": [
       [
-       "De contenido",
-       "Un módulo accede o modifica el interior de otro"
+       "Función",
+       "Devuelve un valor (return) y puede usarse dentro de una expresión"
       ],
       [
-       "Común",
-       "Varios módulos comparten una estructura de datos GLOBAL"
+       "Procedimiento",
+       "No devuelve valor (void en C/Java/C#); se invoca como una instrucción"
       ],
       [
-       "Externo",
-       "Comparten un formato o protocolo impuesto externamente"
+       "Parámetros formales y reales",
+       "Formales: los declarados en la cabecera. Reales o argumentos: los valores que se pasan en la llamada"
       ],
       [
-       "De control",
-       "Un módulo pasa a otro un indicador que controla su lógica"
+       "Paso por valor",
+       "Se copia el valor: los cambios dentro no afectan al original. Parámetros de entrada"
+      ],
+      [
+       "Paso por referencia",
+       "Se pasa la dirección: los cambios afectan al original. Sirven como entrada/salida (var en Pascal, & en C++, ref/out en C#)"
+      ],
+      [
+       "Java",
+       "Siempre paso por valor; con objetos se copia la referencia, así que se puede modificar el objeto pero no hacer que la variable original apunte a otro"
+      ],
+      [
+       "Python",
+       "Paso «por asignación» (por referencia al objeto): los objetos mutables (listas, dict) pueden modificarse dentro; los inmutables no"
+      ],
+      [
+       "Ámbito (scope)",
+       "Variables locales (solo dentro del subprograma, en la pila) frente a globales (en todo el programa)"
+      ],
+      [
+       "Sobrecarga",
+       "Varias funciones con el mismo nombre y distinta lista de parámetros en el mismo ámbito (C++, Java, C#): funciones sobrecargadas"
+      ]
+     ]
+    },
+    "lista": [
+     "Cada llamada crea un registro de activación en la pila (parámetros, variables locales y dirección de retorno). Demasiadas llamadas anidadas provocan desbordamiento de pila (StackOverflowError en Java).",
+     "Efecto lateral: un subprograma modifica algo fuera de su ámbito (una variable global). Una función pura no tiene efectos laterales y siempre devuelve lo mismo para los mismos argumentos (base de la programación funcional).",
+     "Funciones anónimas o lambdas: x -> x * 2 en Java, lambda x: x * 2 en Python, x => x * 2 en C# y JavaScript.",
+     "Funciones de orden superior: reciben o devuelven funciones (map, filter, reduce).",
+     "En F#, let enlaza un nombre a un valor o a una función: let suma a b = a + b."
+    ]
+   },
+   {
+    "h": "7. Recursividad y algoritmia",
+    "p": "Un subprograma es recursivo cuando se llama a sí mismo, directa o indirectamente (A llama a B y B a A). Toda recursión necesita un caso base, que termina sin llamarse, y un caso recursivo que reduzca el problema hacia el caso base; sin caso base la recursión es infinita y desborda la pila.",
+    "tabla": {
+     "cols": [
+      "n",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "rows": [
+      [
+       "fib(n) = fib(n−1) + fib(n−2), con fib(1) = fib(2) = 1",
+       "1",
+       "1",
+       "2",
+       "3",
+       "5",
+       "8",
+       "13"
+      ],
+      [
+       "n! = n · (n−1)!, con 0! = 1",
+       "1",
+       "2",
+       "6",
+       "24",
+       "120",
+       "720",
+       "5040"
+      ]
+     ]
+    },
+    "lista": [
+     "Pregunta del INAP: la función secuencia(n) que devuelve 1 si n es 1 o 2 y si no secuencia(n−1)+secuencia(n−2) es Fibonacci; para obtener 8 hay que pasarle 6.",
+     "Recursión de cola: la llamada recursiva es la última operación; algunos compiladores la convierten en un bucle. Toda recursión puede transformarse en iteración (con una pila explícita si hace falta).",
+     "Ventajas de la recursión: código más claro para problemas recursivos por naturaleza (árboles, Torres de Hanói, divide y vencerás). Inconvenientes: más memoria y llamadas (Fibonacci recursivo ingenuo es exponencial; con memorización o programación dinámica pasa a lineal).",
+     "Estrategias algorítmicas: voraz o greedy (en cada paso toma la decisión que parece mejor en ese momento, sin volver atrás; no siempre da el óptimo), divide y vencerás (divide en subproblemas, los resuelve y combina: mergesort, quicksort, búsqueda binaria), programación dinámica (guarda resultados de subproblemas que se repiten), vuelta atrás o backtracking (prueba alternativas y retrocede) y ramificación y poda.",
+     "Complejidad (notación O grande): O(1) constante, O(log n) logarítmica, O(n) lineal, O(n log n), O(n²) cuadrática, O(2ⁿ) exponencial."
+    ]
+   },
+   {
+    "h": "8. Estructura de un programa, diseño modular y calidad del código",
+    "lista": [
+     "Estructura clásica: cabecera o identificación, bloque de declaraciones (constantes, tipos, variables, importaciones), bloque de instrucciones (entrada de datos, proceso o control con las estructuras condicionales e iterativas, y salida de resultados) y subprogramas. En Java: package, import, clase y método main(String[] args); en C: #include, declaraciones y int main(); en Python: imports, definiciones y el bloque if __name__ == \"__main__\":.",
+     "Programación modular: dividir el programa en módulos con una función clara y una interfaz definida. Se busca máxima cohesión (todo el módulo trabaja para un único fin) y mínimo acoplamiento (poca dependencia entre módulos).",
+     "Ocultación de información (Parnas): cada módulo oculta su implementación y expone solo su interfaz."
+    ],
+    "tabla": {
+     "cols": [
+      "Acoplamiento (de mejor a peor)",
+      "Se produce cuando…"
+     ],
+     "rows": [
+      [
+       "De datos",
+       "Los módulos se comunican solo con parámetros de datos simples (el deseable)"
       ],
       [
        "De marca o estampado",
-       "Se pasa una estructura de datos completa de la que solo se usa una parte"
+       "Se pasa una estructura completa (registro) aunque solo se use una parte"
       ],
       [
-       "De datos",
-       "Solo se pasan los parámetros elementales necesarios (el deseable)"
+       "De control",
+       "Un módulo pasa a otro un indicador (flag) que dirige su lógica interna"
+      ],
+      [
+       "Externo",
+       "Comparten un formato, protocolo o dispositivo externo"
+      ],
+      [
+       "Común (global)",
+       "Varios módulos comparten una estructura global de datos"
+      ],
+      [
+       "De contenido",
+       "Un módulo accede o modifica directamente el interior de otro (el peor)"
       ]
      ]
     }
    },
    {
-    "h": "8. Cohesión y lenguajes más preguntados",
+    "h": "9. Cohesión, gestión de errores y buenas prácticas",
+    "tabla": {
+     "cols": [
+      "Cohesión (de mejor a peor)",
+      "El módulo agrupa elementos que…"
+     ],
+     "rows": [
+      [
+       "Funcional",
+       "Contribuyen todos a una única tarea bien definida (la deseable)"
+      ],
+      [
+       "Secuencial",
+       "Forman una cadena: la salida de uno es la entrada del siguiente"
+      ],
+      [
+       "Comunicacional",
+       "Trabajan sobre los mismos datos"
+      ],
+      [
+       "Procedimental",
+       "Siguen un orden de ejecución aunque hagan cosas distintas"
+      ],
+      [
+       "Temporal",
+       "Se ejecutan en el mismo momento (por ejemplo, inicialización)"
+      ],
+      [
+       "Lógica",
+       "Hacen cosas parecidas y se elige cuál con un parámetro"
+      ],
+      [
+       "Coincidental o casual",
+       "No tienen relación alguna (la peor)"
+      ]
+     ]
+    },
     "lista": [
-     "Cohesión (de mejor a peor): funcional (el módulo hace una sola tarea), secuencial, comunicacional, procedimental, temporal, lógica y coincidental (elementos sin relación).",
-     "C: imperativo y de bajo/medio nivel; punteros; sin clases. C++: C con orientación a objetos, plantillas (templates), sobrecarga de operadores y herencia múltiple. Ambos son lenguajes de tercera generación.",
-     "Java: orientado a objetos, compilado a bytecode, «escribe una vez, ejecuta en cualquier lugar», recolector de basura, sin herencia múltiple de clases (sí de interfaces). La concatenación masiva de cadenas en bucles debe hacerse con StringBuilder (String es inmutable).",
-     "Python: interpretado, tipado dinámico y fuerte, sangrado significativo, listas, tuplas (inmutables), diccionarios y conjuntos; muy usado en datos e IA (NumPy, pandas, scikit-learn, TensorFlow, PyTorch).",
-     "JavaScript: lenguaje de script del navegador y del servidor (Node.js), tipado dinámico y débil; no tiene relación con Java (tema III.7)."
+     "Excepciones en Java: todas heredan de Throwable, que tiene dos ramas: Error (fallos graves de la JVM, como OutOfMemoryError, que no se suelen capturar) y Exception. Las excepciones comprobadas (checked, como IOException) obligan a capturarlas o declararlas con throws; las no comprobadas heredan de RuntimeException (NullPointerException, ArithmeticException, ArrayIndexOutOfBoundsException).",
+     "Bloques try / catch / finally: finally se ejecuta siempre. try-with-resources (Java 7+) cierra automáticamente los recursos. En Python: try / except / else / finally y raise; en C#: try / catch / finally y throw.",
+     "Buenas prácticas: nombres significativos, funciones cortas con una única responsabilidad, no repetirse (DRY), mantenerlo simple (KISS), comentarios que expliquen el porqué, pruebas unitarias y análisis estático (tema III.9).",
+     "Programación segura: validar todas las entradas, usar consultas parametrizadas, gestionar errores sin revelar información interna y no dejar credenciales en el código (OWASP, tema III.8 y IV.5)."
+    ]
+   },
+   {
+    "h": "10. Lenguajes y frameworks que más pregunta el tribunal",
+    "tabla": {
+     "cols": [
+      "Lenguaje o framework",
+      "Claves para el examen"
+     ],
+     "rows": [
+      [
+       "Java",
+       "Orientado a objetos, tipado estático, compila a bytecode para la JVM («escribe una vez, ejecuta en cualquier sitio»). Versiones LTS recientes: 17, 21 y 25. Visibilidad: public, protected (clase, subclases y mismo paquete), sin modificador o package-private (mismo paquete) y private (solo la clase)"
+      ],
+      [
+       "C y C++",
+       "C: estructurado, de nivel medio, punteros y gestión manual de memoria. C++: añade clases, plantillas y sobrecarga de funciones y operadores"
+      ],
+      [
+       "C# (.NET)",
+       "De Microsoft, orientado a objetos, tipado estático, compila a CIL para el CLR. Arrays: int[] a = new[] {1, 2, 3}; ASP.NET Core para web"
+      ],
+      [
+       "Python",
+       "Interpretado, tipado dinámico y fuerte, bloques por sangría, multiparadigma. Web: Django y Flask (y FastAPI). Ciencia de datos e IA: NumPy, pandas, scikit-learn, TensorFlow (import tensorflow as tf), Keras, PyTorch"
+      ],
+      [
+       "JavaScript y TypeScript",
+       "Lenguaje del navegador; Node.js en servidor. TypeScript añade tipado estático y se transpila a JavaScript"
+      ],
+      [
+       "PHP",
+       "Lenguaje de servidor para web; variables con $; concatenación con punto; === compara valor y tipo. Frameworks: Laravel, Symfony"
+      ],
+      [
+       "Swift y SwiftUI",
+       "Swift: lenguaje de Apple, de código abierto, multiplataforma (también Linux y Windows), NO exclusivo de iOS. SwiftUI: framework declarativo para crear interfaces en cualquier dispositivo Apple"
+      ],
+      [
+       "Kotlin",
+       "Lenguaje preferido por Google para Android; interoperable con Java en la JVM"
+      ],
+      [
+       "Ruby on Rails",
+       "Framework web de Ruby basado en el patrón MVC, con «convención sobre configuración»"
+      ],
+      [
+       "F#",
+       "Lenguaje funcional de .NET; let enlaza nombres a valores o funciones, inmutables por defecto"
+      ],
+      [
+       "COBOL",
+       "Orientado a gestión, aún presente en sistemas heredados (mainframe) de la Administración y la banca"
+      ],
+      [
+       "Go y Rust",
+       "Go: de Google, compilado, con concurrencia ligera (goroutines). Rust: seguridad de memoria sin recolector de basura"
+      ]
+     ]
+    }
+   },
+   {
+    "h": "11. Cómo lo pregunta el tribunal",
+    "lista": [
+     "Primera parte: definiciones (compilador, intérprete, transpilador), tipos primitivos de Java, operadores (^, ===, ==), estructuras de control (do…while), paso de parámetros, cohesión y acoplamiento, y qué lenguaje no es orientado a objetos.",
+     "Supuestos prácticos: fragmentos de código para trazar a mano (bucles, recursión, listas por comprensión en Python, acceso a diccionarios), detectar errores de compilación (equals sobre int), elegir la clase adecuada (StringBuilder, LocalDateTime, Throwable) o el framework o librería (Django, Keras, TensorFlow).",
+     "Método: haz la traza en una tabla con el valor de cada variable en cada vuelta; comprueba el valor final del contador al salir del bucle; fíjate si el enunciado pide la opción INCORRECTA."
     ]
    }
   ],
   "trampas": [
-   "C++ es un lenguaje de TERCERA generación (no de segunda).",
-   "Bytecode es código intermedio, no código máquina binario nativo.",
-   "En Java, ^ es XOR: 6 ^ 3 = 5 (no 216).",
-   "do…while siempre se ejecuta al menos una vez.",
-   "Java pasa siempre por valor (también las referencias a objetos).",
-   "Acoplamiento común = datos globales compartidos; de contenido = el peor.",
-   "Cohesión funcional es la mejor; coincidental la peor.",
-   "La sobrecarga se resuelve en compilación; la sobrescritura (polimorfismo), en ejecución.",
-   "int vector2[] = {1,2,3}; es una declaración CORRECTA en C/C++.",
-   "Un array almacena datos homogéneos en posiciones consecutivas de memoria."
+   "Un transpilador NO es «intérprete y compilador a la vez»: traduce de un lenguaje de alto nivel a otro.",
+   "En Java «simple», «String» e «Integer» no son tipos primitivos; los 8 primitivos son byte, short, int, long, float, double, char y boolean.",
+   "En Java, C y C# el operador ^ es XOR, no la potencia: 6^3 = 5.",
+   "do…while se ejecuta al menos una vez; while puede no ejecutarse ninguna.",
+   "Al terminar for (i=1; i<=5; i++) el contador vale 6, no 5.",
+   "Llamar a equals() sobre un int da error de COMPILACIÓN, no de ejecución.",
+   "protected en Java da acceso a la clase, a sus subclases Y a las clases del mismo paquete.",
+   "El acoplamiento por datos globales compartidos es el COMÚN; el de contenido es el peor.",
+   "Se busca ALTA cohesión y BAJO acoplamiento (no al revés).",
+   "Swift no es exclusivo de iOS: es de código abierto y multiplataforma.",
+   "Pascal no es orientado a objetos; Smalltalk, Java, C++ y C# sí.",
+   "=== en PHP compara valor y tipo; == convierte tipos antes de comparar.",
+   "En Python el bloque se marca con la sangría, no con llaves ni con end.",
+   "Un algoritmo voraz no garantiza siempre la solución óptima.",
+   "La clase raíz de las excepciones Java es Throwable, no Exception.",
+   "En Python, lista[1:3] no incluye el elemento de índice 3."
+  ],
+  "flashcards": [
+   {
+    "f": "Compilador, intérprete y transpilador",
+    "b": "Compilador: traduce todo antes de ejecutar. Intérprete: traduce y ejecuta línea a línea. Transpilador: de un lenguaje de alto nivel a otro."
+   },
+   {
+    "f": "Los 8 tipos primitivos de Java",
+    "b": "byte, short, int, long, float, double, char y boolean."
+   },
+   {
+    "f": "6 ^ 3 en Java",
+    "b": "5 (XOR bit a bit: 110 ^ 011 = 101)."
+   },
+   {
+    "f": "Diferencia entre while y do…while",
+    "b": "do…while evalúa la condición al final: se ejecuta al menos una vez."
+   },
+   {
+    "f": "Paso por valor y por referencia",
+    "b": "Valor: copia, parámetro de entrada. Referencia: dirección, parámetro de entrada/salida."
+   },
+   {
+    "f": "Elementos de una función recursiva",
+    "b": "Caso base (termina) y caso recursivo que se acerca al caso base."
+   },
+   {
+    "f": "fib(6)",
+    "b": "8 (1, 1, 2, 3, 5, 8)."
+   },
+   {
+    "f": "Acoplamiento común",
+    "b": "Varios módulos comparten una estructura global de datos."
+   },
+   {
+    "f": "Cohesión ideal",
+    "b": "Funcional: todo el módulo realiza una única tarea."
+   },
+   {
+    "f": "Clase Java para concatenar muchas cadenas",
+    "b": "StringBuilder (StringBuffer si hace falta sincronización)."
+   },
+   {
+    "f": "Clase Java para fecha y hora a la vez",
+    "b": "LocalDateTime (paquete java.time)."
+   },
+   {
+    "f": "Raíz de las excepciones en Java",
+    "b": "Throwable (ramas Error y Exception)."
+   },
+   {
+    "f": "=== en PHP",
+    "b": "Verdadero si ambos valores son iguales y del mismo tipo."
+   },
+   {
+    "f": "Algoritmo voraz (greedy)",
+    "b": "Toma en cada paso la decisión que parece mejor en ese momento, sin volver atrás."
+   },
+   {
+    "f": "[a*a for a in [3, 2, 1] if a > 1]",
+    "b": "[9, 4]."
+   }
   ]
  },
  {
@@ -1269,114 +1665,276 @@ window.TAI_TEMARIO.III = [
  {
   "b": "III",
   "t": 4,
-  "tit": "Diseño y programación orientada a objetos, patrones de diseño y lenguaje de modelado unificado (UML)",
+  "tit": "Diseño y programación orientada a objetos: elementos, herencia, sobrecarga, ventajas e inconvenientes. Patrones de diseño. Lenguaje de modelado unificado (UML)",
   "normas": [
    {
-    "nombre": "OMG Unified Modeling Language 2.5.1",
+    "nombre": "OMG Unified Modeling Language (UML) 2.5.1 (también ISO/IEC 19505)",
     "url": "https://www.omg.org/spec/UML/"
    },
    {
-    "nombre": "Gamma, Helm, Johnson y Vlissides (1994): Design Patterns (GoF)"
+    "nombre": "Métrica versión 3: técnicas (diagramas UML en el análisis y diseño orientado a objetos)",
+    "url": "https://administracionelectronica.gob.es/pae_Home/pae_Documentacion/pae_Metodolog/pae_Metrica_v3.html"
    },
    {
-    "nombre": "C. Larman: Applying UML and Patterns (GRASP)"
+    "nombre": "The Java Language Specification, Java SE 25",
+    "url": "https://docs.oracle.com/javase/specs/"
+   },
+   {
+    "nombre": "Documentación de JUnit 6",
+    "url": "https://docs.junit.org/"
    }
   ],
-  "resumen": "Conceptos de la orientación a objetos (clase, objeto, atributos, métodos, mensajes), principios (abstracción, encapsulamiento, herencia, polimorfismo), sobrecarga y sobrescritura, clases abstractas e interfaces, ventajas e inconvenientes; principios SOLID y GRASP; patrones de diseño GoF y arquitectónicos; y UML 2.5: los 14 diagramas, relaciones entre clases y notación.",
+  "resumen": "Uno de los temas con más preguntas oficiales del Bloque III (más de 40 entre 2018 y 2025) y fijo en los supuestos prácticos de desarrollo. Hay que dominar los conceptos de la orientación a objetos (clase, objeto, encapsulación, herencia, polimorfismo, sobrecarga frente a sobrescritura, clases abstractas e interfaces), los principios de diseño SOLID y GRASP, los 23 patrones del GoF agrupados en creacionales, estructurales y de comportamiento, y UML 2.5: los 14 diagramas, la notación del diagrama de clases (visibilidad, multiplicidad, asociación, agregación, composición, generalización) y los diagramas de casos de uso, secuencia y estados que pide Métrica v3.",
   "clave": [
-   "Pilares: abstracción, encapsulamiento, herencia y polimorfismo.",
-   "Sobrecarga: mismo nombre y distinta firma (compilación). Sobrescritura (override): la subclase redefine el método (ejecución, ligadura dinámica).",
-   "SOLID: responsabilidad única, abierto/cerrado, sustitución de Liskov, segregación de interfaces e inversión de dependencias.",
-   "GoF: 23 patrones en 3 familias: creacionales (5), estructurales (7) y de comportamiento (11).",
-   "UML 2.5: 14 diagramas (7 de estructura y 7 de comportamiento, de los que 4 son de interacción)."
+   "Clase = plantilla (atributos y métodos). Objeto o instancia = ejemplar concreto de una clase con su propio estado, comportamiento e identidad.",
+   "Pilares: abstracción, encapsulación (ocultar el estado y exponer una interfaz), herencia (la subclase hereda atributos, métodos y relaciones y puede añadir o especializar) y polimorfismo. Modularidad y jerarquía completan el modelo de Booch. La «durabilidad» NO es una característica de la orientación a objetos.",
+   "Sobrecarga (overloading): mismo nombre, DISTINTOS parámetros, en la misma clase; se resuelve en compilación. Sobrescritura (overriding): la subclase redefine un método heredado con la MISMA firma; se resuelve en ejecución (enlace dinámico).",
+   "Java: herencia simple de clases (extends) y múltiple de interfaces (implements). La raíz es Object. final en una clase impide heredar de ella; en un método impide sobrescribirlo.",
+   "SOLID: responsabilidad única, abierto/cerrado, sustitución de Liskov, segregación de interfaces e inversión de dependencias (los módulos de alto nivel y los de bajo nivel dependen de abstracciones). GRASP: patrones para asignar responsabilidades.",
+   "Patrones GoF (23). Creacionales: Singleton, Factory Method, Abstract Factory, Builder, Prototype. Estructurales: Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy. De comportamiento: Observer, Strategy, Iterator, Command, State, Template Method, Chain of Responsibility, Mediator, Memento, Visitor, Interpreter.",
+   "Factory Method crea objetos de un tipo dejando a las subclases decidir la clase concreta; Abstract Factory crea FAMILIAS de objetos relacionados.",
+   "UML 2.5 (vigente 2.5.1) tiene 14 diagramas: 7 de estructura (clases, objetos, componentes, despliegue, paquetes, estructura compuesta, perfiles) y 7 de comportamiento (casos de uso, actividad, máquina de estados y 4 de interacción: secuencia, comunicación, tiempos y visión global).",
+   "Visibilidad UML: + pública, − privada, # protegida, ~ de paquete. Rombo vacío = agregación; rombo relleno = composición; triángulo hueco = generalización (herencia)."
   ],
   "secciones": [
    {
-    "h": "1. Conceptos básicos",
+    "h": "1. El paradigma orientado a objetos",
+    "p": [
+     "La programación orientada a objetos (POO) organiza el software en objetos que combinan datos (estado) y comportamiento (métodos) y que colaboran enviándose mensajes. Nace con Simula 67 y Smalltalk (Alan Kay, años 70) y se generaliza con C++, Java y C#. El análisis y diseño orientado a objetos (Booch, Rumbaugh y Jacobson, los «tres amigos») dio lugar a UML y al Proceso Unificado.",
+     "Frente a la programación estructurada, que separa datos y procedimientos, la POO encapsula ambos en la misma unidad, lo que facilita modelar el mundo real, reutilizar y mantener."
+    ],
     "tabla": {
      "cols": [
-      "Concepto",
+      "Elemento",
       "Definición"
      ],
      "rows": [
       [
        "Clase",
-       "Plantilla o molde que define los atributos (estado) y métodos (comportamiento) comunes de un conjunto de objetos"
+       "Plantilla o molde que define los atributos y métodos comunes a un conjunto de objetos"
       ],
       [
-       "Objeto (instancia)",
-       "Entidad concreta creada a partir de una clase, con estado propio, comportamiento e identidad"
+       "Objeto o instancia",
+       "Ejemplar concreto e individualizado de una clase, con su propio estado (valores de los atributos), comportamiento e identidad"
       ],
       [
        "Atributo",
-       "Variable que forma parte del estado del objeto (de instancia) o de la clase (estático, compartido por todas las instancias)"
+       "Dato o propiedad de la clase. De instancia (cada objeto tiene el suyo) o de clase (static, compartido por todos)"
       ],
       [
        "Método",
-       "Operación que puede realizar el objeto. Constructor: inicializa el objeto; destructor o finalizador: libera recursos"
+       "Operación que define el comportamiento. Puede ser de instancia o de clase (static)"
       ],
       [
        "Mensaje",
        "Invocación de un método de un objeto por parte de otro"
       ],
       [
-       "Visibilidad",
-       "public (+), private (−), protected (#: la clase y sus subclases) y de paquete (~). En Java, sin modificador = paquete"
+       "Constructor",
+       "Método especial que inicializa el objeto al crearlo (new); en Java tiene el nombre de la clase y no devuelve tipo. Destructor: libera recursos (C++); en Java y C# hay recolector de basura"
+      ],
+      [
+       "Interfaz",
+       "Contrato: conjunto de métodos que una clase se compromete a implementar"
+      ],
+      [
+       "Clase abstracta",
+       "No puede instanciarse; puede tener métodos abstractos (sin cuerpo) y métodos implementados"
+      ],
+      [
+       "Paquete o espacio de nombres",
+       "Agrupa clases relacionadas (package en Java, namespace en C#)"
       ]
      ]
     }
    },
    {
-    "h": "2. Los cuatro pilares",
-    "lista": [
-     "Abstracción: representar solo las características esenciales de un objeto, ignorando los detalles irrelevantes.",
-     "Encapsulamiento (ocultación de información): el estado interno se protege (atributos privados) y solo se accede mediante métodos públicos (getters y setters). Reduce el acoplamiento.",
-     "Herencia: una subclase (clase hija o derivada) hereda atributos y métodos de una superclase (padre o base) y puede añadir o redefinir. Relación «es un». Simple (Java, C#: una sola superclase) o múltiple (C++; Java y C# la permiten solo entre interfaces).",
-     "Polimorfismo: un mismo mensaje produce comportamientos distintos según el objeto que lo recibe. Polimorfismo de inclusión o subtipo (una referencia de la superclase apunta a objetos de subclases; ligadura dinámica), paramétrico (genéricos: List<T>) y ad hoc (sobrecarga)."
-    ],
+    "h": "2. Propiedades del modelo orientado a objetos",
     "tabla": {
      "cols": [
-      "",
+      "Propiedad",
+      "En qué consiste"
+     ],
+     "rows": [
+      [
+       "Abstracción",
+       "Quedarse con las características esenciales de una entidad, ignorando los detalles irrelevantes"
+      ],
+      [
+       "Encapsulación",
+       "Agrupar datos y comportamiento y ocultar el estado interno: se accede mediante métodos (getters y setters). Se apoya en los modificadores de visibilidad"
+      ],
+      [
+       "Ocultación de información",
+       "Los detalles de implementación no son visibles desde fuera; solo la interfaz"
+      ],
+      [
+       "Herencia",
+       "Una subclase (clase hija o derivada) hereda atributos, métodos y relaciones de la superclase (padre o base) y puede añadir los suyos o especializarlos. Relación «es un»"
+      ],
+      [
+       "Polimorfismo",
+       "Un mismo mensaje produce comportamientos distintos según el objeto que lo recibe. Incluye la sobrescritura (polimorfismo de inclusión o dinámico), la sobrecarga (ad hoc) y los genéricos (paramétrico)"
+      ],
+      [
+       "Modularidad",
+       "Descomponer el sistema en módulos cohesivos y poco acoplados"
+      ],
+      [
+       "Jerarquía",
+       "Ordenar las abstracciones: «es un» (generalización) y «parte de» (agregación y composición)"
+      ],
+      [
+       "Identidad",
+       "Cada objeto es distinguible de los demás aunque tenga los mismos valores"
+      ],
+      [
+       "Persistencia (propiedad secundaria)",
+       "Capacidad de un objeto de sobrevivir al programa que lo creó (en base de datos o fichero, mediante ORM como JPA/Hibernate)"
+      ]
+     ]
+    },
+    "lista": [
+     "Las propiedades fundamentales según Booch son abstracción, encapsulación, modularidad y jerarquía; las secundarias, tipificación, concurrencia y persistencia. La DURABILIDAD no es una característica del modelo orientado a objetos (es una propiedad ACID de las transacciones).",
+     "Generalización y especialización: la subclase hereda propiedades, comportamiento y relaciones y puede añadir los suyos; la superclase reúne lo común.",
+     "Herencia simple (una superclase) frente a herencia múltiple (varias superclases: C++ y Python la permiten; Java y C# solo con interfaces). La herencia múltiple puede provocar el problema del diamante.",
+     "Composición frente a herencia: «favorece la composición sobre la herencia» (GoF) porque reduce el acoplamiento entre clases."
+    ]
+   },
+   {
+    "h": "3. Sobrecarga, sobrescritura y otros mecanismos",
+    "tabla": {
+     "cols": [
+      "Concepto",
       "Sobrecarga (overloading)",
       "Sobrescritura (overriding)"
      ],
      "rows": [
       [
+       "Qué es",
+       "Varios métodos con el mismo nombre y distinta lista de parámetros (número, tipo u orden)",
+       "La subclase redefine un método heredado con la misma firma para especializar su comportamiento"
+      ],
+      [
        "Dónde",
-       "Misma clase (o jerarquía)",
-       "Subclase respecto de su superclase"
+       "En la misma clase (o heredados)",
+       "Entre superclase y subclase"
       ],
       [
-       "Firma",
-       "Mismo nombre, DISTINTOS parámetros",
-       "Misma firma"
-      ],
-      [
-       "Resolución",
-       "En compilación (ligadura estática)",
-       "En ejecución (ligadura dinámica)"
+       "Cuándo se resuelve",
+       "En compilación (enlace estático)",
+       "En ejecución (enlace dinámico)"
       ],
       [
        "Ejemplo",
-       "sumar(int, int) y sumar(double, double)",
-       "toString() redefinido con @Override"
+       "calcular(int a) y calcular(int a, String matricula)",
+       "toString() redefinido en una subclase; en Java con @Override"
+      ],
+      [
+       "Tipo de polimorfismo",
+       "Ad hoc",
+       "De inclusión o de subtipo"
+      ]
+     ]
+    },
+    "lista": [
+     "Ejemplo del INAP: para añadir la matrícula como nuevo parámetro de un método existente sin romper las llamadas actuales, se SOBRECARGA el método con un parámetro más.",
+     "El valor de retorno por sí solo no distingue métodos sobrecargados en Java: debe cambiar la lista de parámetros.",
+     "Sobrecarga de operadores: redefinir + o == para una clase (C++, C#, Python con __add__). Java no la permite.",
+     "super llama al constructor o a un método de la superclase; this se refiere al objeto actual.",
+     "Clases y métodos finales (Java): final class Ejercicio impide heredar de ella; un método final no puede sobrescribirse; un atributo final no puede cambiar. En C#, sealed.",
+     "Métodos virtuales: en Java todos los métodos no estáticos, no privados y no finales lo son por defecto; en C# y C++ hay que marcarlos con virtual.",
+     "Genéricos: clases parametrizadas por tipo (List<String>) que dan seguridad de tipos en compilación.",
+     "Programación orientada a aspectos (POA): separa los aspectos transversales (registro, seguridad, transacciones) para evitar el código disperso (scattered: el mismo comportamiento duplicado por toda la aplicación) y el código enmarañado (tangled: varios intereses mezclados en un módulo)."
+    ]
+   },
+   {
+    "h": "4. Visibilidad y elementos de Java más preguntados",
+    "tabla": {
+     "cols": [
+      "Modificador Java",
+      "Misma clase",
+      "Mismo paquete",
+      "Subclase (otro paquete)",
+      "Cualquier clase",
+      "UML"
+     ],
+     "rows": [
+      [
+       "public",
+       "Sí",
+       "Sí",
+       "Sí",
+       "Sí",
+       "+"
+      ],
+      [
+       "protected",
+       "Sí",
+       "Sí",
+       "Sí",
+       "No",
+       "#"
+      ],
+      [
+       "Sin modificador (package-private)",
+       "Sí",
+       "Sí",
+       "No",
+       "No",
+       "~"
+      ],
+      [
+       "private",
+       "Sí",
+       "No",
+       "No",
+       "No",
+       "−"
+      ]
+     ]
+    },
+    "lista": [
+     "Para acceder directamente a los atributos desde cualquier otro objeto sin pasar por métodos, deberían ser public (aunque la buena práctica de encapsulación es private + getters y setters).",
+     "Object es la clase raíz de toda la jerarquía en Java: aporta equals(), hashCode(), toString(), getClass() y clone(). Si se sobrescribe equals() hay que sobrescribir también hashCode().",
+     "Clases e interfaces: desde Java 8 las interfaces pueden tener métodos default y static; desde Java 9, privados. Una clase puede implementar varias interfaces.",
+     "Novedades útiles: record (Java 16, clases inmutables de datos), clases selladas sealed / permits (Java 17), pattern matching con instanceof y switch (Java 21).",
+     "Pruebas unitarias con JUnit (versiones 5 y 6): métodos anotados con @Test y aserciones como assertEquals(esperado, real); por ejemplo, assertEquals(3, service.calcularMatriculas(3))."
+    ]
+   },
+   {
+    "h": "5. Ventajas e inconvenientes de la orientación a objetos",
+    "tabla": {
+     "cols": [
+      "Ventajas",
+      "Inconvenientes"
+     ],
+     "rows": [
+      [
+       "Reutilización (herencia, composición, bibliotecas de clases)",
+       "Curva de aprendizaje y diseño inicial más costoso"
+      ],
+      [
+       "Mantenimiento y extensibilidad: los cambios quedan localizados",
+       "Jerarquías de herencia profundas difíciles de entender y frágiles (clase base frágil)"
+      ],
+      [
+       "Modelado cercano al mundo real y al lenguaje del usuario",
+       "Cierta sobrecarga de rendimiento y memoria (enlace dinámico, objetos)"
+      ],
+      [
+       "Encapsulación: más seguridad y menos errores por accesos indebidos",
+       "Riesgo de sobreingeniería (demasiadas clases y patrones)"
+      ],
+      [
+       "Facilita el trabajo en equipo y la modularidad",
+       "Desajuste con las bases de datos relacionales (impedance mismatch), que se resuelve con ORM"
       ]
      ]
     }
    },
    {
-    "h": "3. Clases abstractas, interfaces y otros elementos",
-    "lista": [
-     "Clase abstracta: no puede instanciarse; puede tener métodos abstractos (sin implementación) y concretos. Sirve de base a subclases concretas.",
-     "Interfaz: contrato que define métodos que deben implementar las clases (desde Java 8 puede tener métodos default y static). Una clase Java extiende una sola clase (extends) pero puede implementar varias interfaces (implements).",
-     "Clase final (Java) o sealed (C#): no puede heredarse. Método final: no puede sobrescribirse.",
-     "Clase genérica: parametrizada por tipos (List<String>). Clase interna y anónima. Miembros estáticos (de clase).",
-     "Ventajas de la POO: reutilización, modularidad, mantenimiento y extensibilidad, correspondencia con el mundo real, encapsulamiento. Inconvenientes: curva de aprendizaje, posible sobrecarga de rendimiento y memoria, riesgo de jerarquías complejas (herencia frágil).",
-     "Principio «composición mejor que herencia»: favorecer la composición de objetos frente a la herencia para reducir el acoplamiento."
-    ]
-   },
-   {
-    "h": "4. Principios de diseño: SOLID y GRASP",
+    "h": "6. Principios de diseño: SOLID, GRASP y otros",
     "tabla": {
      "cols": [
       "Principio SOLID",
@@ -1384,233 +1942,399 @@ window.TAI_TEMARIO.III = [
      ],
      "rows": [
       [
-       "S · Responsabilidad única",
-       "Una clase debe tener una sola razón para cambiar"
+       "S · Responsabilidad única (SRP)",
+       "Una clase debe tener un único motivo para cambiar"
       ],
       [
-       "O · Abierto/cerrado",
-       "Las entidades deben estar abiertas a la extensión y cerradas a la modificación"
+       "O · Abierto/cerrado (OCP, Meyer)",
+       "Abierto a la extensión, cerrado a la modificación"
       ],
       [
-       "L · Sustitución de Liskov",
-       "Los objetos de una subclase deben poder sustituir a los de la superclase sin alterar el comportamiento correcto"
+       "L · Sustitución de Liskov (LSP)",
+       "Los objetos de una subclase deben poder sustituir a los de la superclase sin alterar el correcto funcionamiento"
       ],
       [
-       "I · Segregación de interfaces",
-       "Mejor muchas interfaces específicas que una general; ningún cliente debe depender de métodos que no usa"
+       "I · Segregación de interfaces (ISP)",
+       "Mejor varias interfaces específicas que una general: ningún cliente debe depender de métodos que no usa"
       ],
       [
-       "D · Inversión de dependencias",
-       "Los módulos de alto nivel no deben depender de los de bajo nivel; ambos deben depender de abstracciones. Las abstracciones no dependen de los detalles"
+       "D · Inversión de dependencias (DIP)",
+       "Los módulos de alto nivel no deben depender de los de bajo nivel; ambos deben depender de abstracciones"
       ]
      ]
     },
     "lista": [
-     "GRASP (General Responsibility Assignment Software Patterns, Craig Larman): patrones generales de asignación de responsabilidades: Experto en información, Creador, Controlador, Bajo acoplamiento, Alta cohesión, Polimorfismo, Fabricación pura, Indirección y Variaciones protegidas.",
-     "Otros principios: DRY (no te repitas), KISS (mantenlo simple), YAGNI (no lo vas a necesitar), ley de Demeter (habla solo con tus amigos inmediatos).",
-     "Inyección de dependencias: las dependencias se suministran desde fuera (constructor, setter) en lugar de crearlas dentro; facilita las pruebas y aplica la inversión de dependencias (Spring, CDI, contenedor de .NET)."
+     "GRASP (General Responsibility Assignment Software Patterns, Craig Larman): patrones generales para asignar responsabilidades en el diseño orientado a objetos. Experto en información (la responsabilidad va a la clase que tiene los datos), Creador, Controlador, Bajo acoplamiento, Alta cohesión, Polimorfismo, Fabricación pura, Indirección y Variaciones protegidas.",
+     "Otros principios: DRY (no repetirse), KISS (mantenerlo simple), YAGNI (no lo vas a necesitar), ley de Deméter (habla solo con tus colaboradores inmediatos) y «programa contra la interfaz, no contra la implementación».",
+     "Inyección de dependencias: el objeto recibe sus dependencias desde fuera (constructor o setter) en lugar de crearlas; la aplican frameworks como Spring o .NET. Es una forma de inversión de control (IoC)."
     ]
    },
    {
-    "h": "5. Patrones de diseño GoF",
-    "p": "Un patrón de diseño es una solución probada y reutilizable a un problema recurrente de diseño en un contexto. El catálogo de la «Banda de los Cuatro» (Gang of Four, 1994) recoge 23 patrones.",
+    "h": "7. Patrones de diseño GoF",
+    "p": "Un patrón de diseño es una solución probada y reutilizable a un problema de diseño recurrente en un contexto. El libro de Gamma, Helm, Johnson y Vlissides (la «banda de los cuatro», Gang of Four, 1994) cataloga 23 patrones en tres grupos según su propósito.",
     "tabla": {
      "cols": [
-      "Familia",
       "Patrón",
+      "Tipo",
       "Propósito"
      ],
      "rows": [
       [
-       "Creacionales",
        "Singleton",
-       "Garantiza una única instancia de una clase con un punto de acceso global"
+       "Creacional",
+       "Garantiza que una clase tenga una única instancia y un punto de acceso global a ella"
       ],
       [
-       "Creacionales",
        "Factory Method",
-       "Delega en las subclases la decisión de qué clase instanciar"
+       "Creacional",
+       "Define una interfaz para crear un objeto y deja que las subclases decidan qué clase concreta instanciar"
       ],
       [
-       "Creacionales",
        "Abstract Factory",
+       "Creacional",
        "Crea familias de objetos relacionados sin especificar sus clases concretas"
       ],
       [
-       "Creacionales",
        "Builder",
-       "Construye objetos complejos paso a paso"
+       "Creacional",
+       "Construye un objeto complejo paso a paso; el mismo proceso puede crear representaciones distintas (crearCarpetas(), crearDocumentos(), crearIndice())"
       ],
       [
-       "Creacionales",
        "Prototype",
+       "Creacional",
        "Crea objetos clonando un prototipo"
       ],
       [
-       "Estructurales",
-       "Adapter",
-       "Convierte la interfaz de una clase en otra que esperan los clientes"
+       "Adapter (adaptador o wrapper)",
+       "Estructural",
+       "Convierte la interfaz de una clase en otra que espera el cliente; permite reutilizar una librería ya compilada con interfaz incompatible"
       ],
       [
-       "Estructurales",
        "Bridge",
-       "Separa una abstracción de su implementación para que varíen de forma independiente"
+       "Estructural",
+       "Desacopla una abstracción de su implementación para que varíen independientemente"
       ],
       [
-       "Estructurales",
        "Composite",
-       "Compone objetos en estructuras de árbol y trata igual a hojas y compuestos"
+       "Estructural",
+       "Compone objetos en estructuras de árbol y trata igual a objetos individuales y compuestos (parte-todo)"
       ],
       [
-       "Estructurales",
        "Decorator",
-       "Añade responsabilidades a un objeto dinámicamente, sin herencia"
+       "Estructural",
+       "Añade responsabilidades a un objeto concreto de forma dinámica y transparente, sin afectar a otros objetos (alternativa a la herencia)"
       ],
       [
-       "Estructurales",
-       "Facade",
-       "Interfaz simplificada a un subsistema complejo"
+       "Facade (fachada)",
+       "Estructural",
+       "Interfaz simplificada y unificada para un subsistema complejo"
       ],
       [
-       "Estructurales",
        "Flyweight",
-       "Comparte objetos para soportar eficientemente gran número de ellos"
+       "Estructural",
+       "Comparte objetos para soportar eficientemente muchos objetos pequeños"
       ],
       [
-       "Estructurales",
        "Proxy",
-       "Sustituto que controla el acceso a otro objeto (remoto, virtual, de protección)"
+       "Estructural",
+       "Sustituto o representante que controla el acceso a otro objeto (remoto, virtual o de protección)"
       ],
       [
-       "Comportamiento",
        "Observer",
-       "Al cambiar el estado de un objeto se notifica a todos sus dependientes (publicación/suscripción)"
+       "Comportamiento",
+       "Cuando un sujeto cambia de estado, notifica automáticamente a sus observadores con bajo acoplamiento (publicación-suscripción)"
       ],
       [
-       "Comportamiento",
        "Strategy",
-       "Familia de algoritmos intercambiables encapsulados"
+       "Comportamiento",
+       "Encapsula algoritmos intercambiables y permite elegir cuál usar en tiempo de ejecución"
       ],
       [
-       "Comportamiento",
-       "Command",
-       "Encapsula una petición como objeto (deshacer, colas)"
-      ],
-      [
-       "Comportamiento",
        "Iterator",
-       "Recorre una colección sin exponer su representación"
+       "Comportamiento",
+       "Recorre los elementos de una colección sin exponer su estructura interna"
       ],
       [
+       "Command",
        "Comportamiento",
+       "Encapsula una petición como un objeto (permite colas, registro y deshacer)"
+      ],
+      [
        "State",
-       "El objeto cambia su comportamiento al cambiar su estado interno"
+       "Comportamiento",
+       "El objeto cambia su comportamiento cuando cambia su estado interno"
       ],
       [
-       "Comportamiento",
        "Template Method",
-       "Define el esqueleto de un algoritmo y deja pasos a las subclases"
+       "Comportamiento",
+       "Define el esqueleto de un algoritmo y delega pasos concretos en las subclases"
       ],
       [
+       "Chain of Responsibility",
        "Comportamiento",
-       "Chain of Responsibility, Mediator, Memento, Visitor, Interpreter",
-       "Cadena de manejadores, mediador entre objetos, guardar y restaurar estado, operaciones sobre estructuras, gramáticas"
+       "Pasa una petición por una cadena de manejadores hasta que uno la atiende"
+      ],
+      [
+       "Mediator",
+       "Comportamiento",
+       "Centraliza la comunicación entre objetos para reducir el acoplamiento"
+      ],
+      [
+       "Memento",
+       "Comportamiento",
+       "Captura y restaura el estado interno de un objeto sin violar la encapsulación"
+      ],
+      [
+       "Visitor",
+       "Comportamiento",
+       "Añade operaciones a una estructura de objetos sin modificar sus clases"
+      ],
+      [
+       "Interpreter",
+       "Comportamiento",
+       "Representa la gramática de un lenguaje y la interpreta"
       ]
      ]
     },
     "lista": [
-     "Patrones arquitectónicos: Modelo-Vista-Controlador (MVC: el modelo contiene los datos y la lógica, la vista los presenta y el controlador gestiona la interacción), MVVM, MVP, capas, inyección de dependencias, repositorio, DAO (Data Access Object: abstrae el acceso a datos) y DTO (objeto de transferencia de datos).",
-     "Antipatrones: soluciones habituales pero contraproducentes (objeto Dios o God Object, código espagueti, martillo de oro)."
+     "Regla nemotécnica de los creacionales: «Si Fabricas Abstractamente, Construyes Prototipos» (Singleton, Factory Method, Abstract Factory, Builder, Prototype).",
+     "Estructurales: «A Bri Co De Fa Fly Pro» (Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy). El resto (11) son de comportamiento.",
+     "Decorator frente a Composite: añadir responsabilidades dinámicamente a un objeto es Decorator; tratar igual partes y todos de un árbol es Composite.",
+     "Decorator frente a Adapter frente a Proxy: Decorator añade funcionalidad con la misma interfaz; Adapter cambia la interfaz; Proxy mantiene la interfaz y controla el acceso.",
+     "Patrones arquitectónicos (no son GoF): MVC (Modelo-Vista-Controlador), capas, cliente-servidor, microservicios, DAO (Data Access Object: encapsula el acceso a datos) y DTO. Antipatrones: objeto dios (God object), código espagueti, martillo de oro."
     ]
    },
    {
-    "h": "6. UML 2.5: diagramas",
-    "p": "UML (Unified Modeling Language) es un lenguaje gráfico estándar del OMG (también ISO/IEC 19505) para especificar, visualizar, construir y documentar sistemas. Lo crearon Booch, Rumbaugh y Jacobson («los tres amigos»). No es una metodología: es una notación (la metodología asociada es el Proceso Unificado, RUP).",
+    "h": "8. UML: lenguaje y tipos de diagramas",
+    "p": [
+     "UML (Unified Modeling Language) es el lenguaje gráfico estándar para especificar, visualizar, construir y documentar sistemas software. Lo mantiene el OMG (Object Management Group); también es la norma ISO/IEC 19505. La versión vigente es UML 2.5.1 (2017); el tribunal la ha preguntado como «2.5». UML es un lenguaje, no una metodología, y modela tanto la estructura (estática) como el comportamiento (dinámica) en todas las fases del ciclo de vida."
+    ],
     "tabla": {
      "cols": [
-      "Tipo",
-      "Diagramas"
+      "Categoría",
+      "Diagrama",
+      "Para qué sirve"
      ],
      "rows": [
       [
-       "Estructura (7)",
-       "Clases, objetos, componentes, despliegue (nodos físicos y artefactos), paquetes, estructura compuesta y perfiles"
+       "Estructura",
+       "Clases",
+       "Clases, atributos, operaciones y relaciones: el diagrama central del diseño"
       ],
       [
-       "Comportamiento (3)",
-       "Casos de uso, actividades y máquina de estados"
+       "Estructura",
+       "Objetos",
+       "Instancias y sus enlaces en un momento concreto"
       ],
       [
-       "Interacción (4, subtipo de comportamiento)",
-       "Secuencia (orden temporal de los mensajes con líneas de vida), comunicación (antes «de colaboración»: enlaces entre objetos), tiempos y visión global de la interacción"
+       "Estructura",
+       "Componentes",
+       "Cómo se divide el sistema en componentes y las dependencias entre ellos"
+      ],
+      [
+       "Estructura",
+       "Despliegue",
+       "Nodos físicos (hardware, servidores) y artefactos instalados en ellos"
+      ],
+      [
+       "Estructura",
+       "Paquetes",
+       "Organización de los elementos en paquetes y sus dependencias"
+      ],
+      [
+       "Estructura",
+       "Estructura compuesta",
+       "Estructura interna de una clase y sus colaboraciones"
+      ],
+      [
+       "Estructura",
+       "Perfiles",
+       "Extensiones de UML con estereotipos para un dominio"
+      ],
+      [
+       "Comportamiento",
+       "Casos de uso",
+       "Funcionalidad vista desde fuera: actores, casos de uso y sus relaciones"
+      ],
+      [
+       "Comportamiento",
+       "Actividad",
+       "Flujo de acciones y decisiones de un proceso (similar a un diagrama de flujo, con calles o particiones)"
+      ],
+      [
+       "Comportamiento",
+       "Máquina de estados",
+       "Estados de un objeto, transiciones y eventos que las provocan"
+      ],
+      [
+       "Interacción",
+       "Secuencia",
+       "Interacción entre objetos o participantes ordenada en el tiempo, con énfasis en la secuencia de mensajes (líneas de vida verticales)"
+      ],
+      [
+       "Interacción",
+       "Comunicación (antes colaboración)",
+       "Interacción con énfasis en los enlaces entre objetos; mensajes numerados"
+      ],
+      [
+       "Interacción",
+       "Tiempos (timing)",
+       "Cambios de estado a lo largo de un eje temporal"
+      ],
+      [
+       "Interacción",
+       "Visión global de la interacción",
+       "Combina diagramas de actividad y de interacción"
       ]
      ]
     },
     "lista": [
-     "Diagrama de casos de uso: actores (roles externos), casos de uso y relaciones: asociación actor-caso, «include» (el caso base SIEMPRE incluye el comportamiento del incluido), «extend» (el caso extendido añade comportamiento OPCIONAL o condicional en puntos de extensión) y generalización.",
-     "Diagrama de secuencia: líneas de vida, mensajes síncronos y asíncronos, retornos, activaciones y fragmentos combinados (alt, opt, loop, par).",
-     "Diagrama de estados: estados, transiciones disparadas por eventos con condiciones de guarda y acciones, estado inicial y final.",
-     "Diagrama de actividades: flujo de control y de objetos, decisiones, bifurcaciones (fork) y uniones (join), calles (swimlanes)."
+     "Relaciones en el diagrama de casos de uso: asociación (actor–caso de uso), «include» (el caso base SIEMPRE incluye al otro), «extend» (el caso extendido añade comportamiento opcional bajo una condición) y generalización entre actores o entre casos de uso. Un actor es un rol externo (persona, sistema u organización), por ejemplo ciudadano, ayuntamiento o administrador del sistema.",
+     "En Métrica v3 el escenario concreto de un caso de uso se detalla con diagramas de interacción (secuencia o comunicación); el ciclo de vida de los objetos de una clase, con el diagrama de transición de estados.",
+     "Mecanismos de extensión de UML: estereotipos («entity», «boundary», «control»), valores etiquetados y restricciones (OCL, Object Constraint Language)."
     ]
    },
    {
-    "h": "7. Relaciones en el diagrama de clases",
+    "h": "9. El diagrama de clases en detalle",
     "tabla": {
      "cols": [
       "Relación",
-      "Significado",
-      "Notación"
+      "Notación",
+      "Significado"
      ],
      "rows": [
       [
        "Asociación",
-       "Vínculo estructural entre clases, con multiplicidad (1, 0..1, *, 1..*) y navegabilidad",
-       "Línea continua (con flecha si es navegable)"
+       "Línea continua, con nombre, roles y multiplicidad",
+       "Relación estructural entre clases"
       ],
       [
        "Agregación",
-       "Todo-parte débil: las partes pueden existir sin el todo y compartirse",
-       "Línea con rombo HUECO en el lado del todo"
+       "Línea con rombo VACÍO en el lado del todo",
+       "«Tiene un»: relación todo-parte débil; las partes pueden existir sin el todo"
       ],
       [
        "Composición",
-       "Todo-parte fuerte: las partes nacen y mueren con el todo y pertenecen a un solo todo",
-       "Línea con rombo RELLENO en el lado del todo"
+       "Línea con rombo RELLENO en el lado del todo",
+       "Todo-parte fuerte: las partes nacen y mueren con el todo"
       ],
       [
        "Generalización (herencia)",
-       "Relación «es un» entre subclase y superclase",
-       "Línea continua con triángulo hueco apuntando a la superclase"
+       "Línea con triángulo hueco apuntando a la superclase",
+       "«Es un»"
       ],
       [
        "Realización",
-       "Una clase implementa una interfaz",
-       "Línea discontinua con triángulo hueco"
+       "Línea discontinua con triángulo hueco",
+       "Una clase implementa una interfaz"
       ],
       [
        "Dependencia",
-       "Una clase usa a otra de forma temporal (parámetro, variable local)",
-       "Línea discontinua con flecha abierta"
+       "Línea discontinua con flecha abierta",
+       "Una clase usa a otra de forma temporal"
+      ],
+      [
+       "Clase asociación",
+       "Clase unida con línea discontinua a una asociación",
+       "Atributos propios de la relación"
       ]
      ]
     },
     "lista": [
-     "Clase en UML: rectángulo con tres compartimentos (nombre, atributos y operaciones). Las clases abstractas se escriben en cursiva o con {abstract}; los miembros estáticos, subrayados; las interfaces, con el estereotipo «interface».",
-     "Clase asociación: una asociación con atributos propios. Restricciones entre llaves {ordered}, {xor}. Estereotipos entre comillas angulares «entity», «control», «boundary»."
+     "Compartimentos de una clase: nombre, atributos y operaciones. Formato: visibilidad nombre : tipo = valor inicial. Elementos static subrayados; abstractos en cursiva o con {abstract}.",
+     "Visibilidad: + public, − private, # protected, ~ package.",
+     "Multiplicidad: 1 (exactamente uno), 0..1 (cero o uno), * o 0..* (cero o muchos), 1..* (uno o muchos), n..m (rango). En una relación en la que un trámite puede tener cero o muchas solicitudes de representación y cada solicitud pertenece a un único trámite, la multiplicidad es 0..* en un extremo y 1 en el otro.",
+     "Los tipos de asociación son: asociación simple, agregación, composición, generalización, realización y dependencia; la «dispersión» NO es un tipo de relación UML."
+    ]
+   },
+   {
+    "h": "10. Cómo lo pregunta el tribunal",
+    "lista": [
+     "Primera parte: definiciones (instancia, sobrecarga frente a sobrescritura, polimorfismo), qué no es una propiedad de la OO (durabilidad), principios (DIP, GRASP), clasificación de patrones (¿Singleton es creacional?, ¿Iterator de comportamiento?), versión de UML y diagramas de cada categoría.",
+     "Supuestos de desarrollo: identificar el patrón en un fragmento de código (Builder, Adapter, Strategy), elegir el diagrama UML adecuado (secuencia para un flujo de mensajes, estados para el ciclo de vida, casos de uso con sus actores), poner multiplicidades, modificadores Java (public, final), clases de la API (LocalDateTime, Object) y pruebas con JUnit.",
+     "Truco: si la pregunta habla de «mensajes entre participantes en el tiempo» es secuencia; de «estados y eventos de un objeto», máquina de estados; de «flujo de acciones de un proceso», actividad."
     ]
    }
   ],
   "trampas": [
-   "Sobrecarga ≠ sobrescritura: la sobrecarga cambia los parámetros; la sobrescritura mantiene la firma en la subclase.",
-   "Java no tiene herencia múltiple de clases, pero una clase puede implementar varias interfaces.",
-   "Una clase abstracta no puede instanciarse, aunque puede tener constructores y métodos concretos.",
-   "Una generalización en UML es una relación de herencia («es un»), no de composición.",
-   "Composición: rombo RELLENO; agregación: rombo HUECO.",
-   "«include» es obligatorio; «extend» es opcional o condicional.",
-   "UML es una notación, no una metodología.",
-   "GRASP son patrones de asignación de responsabilidades; GoF son patrones de diseño.",
-   "Singleton es creacional; Adapter y Decorator, estructurales; Observer y Strategy, de comportamiento.",
-   "La D de SOLID es la inversión de dependencias (no la inyección, aunque esta la aplica)."
+   "La durabilidad NO es una característica del modelo orientado a objetos (es una propiedad ACID).",
+   "Sobrecarga = mismo nombre y distintos parámetros; sobrescritura = misma firma en la subclase.",
+   "El tribunal ha llamado «polimorfismo» al uso del mismo nombre de método con distintos parámetros: la sobrecarga es polimorfismo ad hoc.",
+   "Factory Method crea objetos de un tipo; Abstract Factory, familias de objetos relacionados.",
+   "Añadir responsabilidades dinámicamente a un objeto es Decorator, no Composite.",
+   "Adapter reutiliza una clase con interfaz incompatible (una librería ya compilada).",
+   "Singleton es creacional; Iterator, Observer y Strategy son de comportamiento.",
+   "Builder construye un objeto complejo paso a paso.",
+   "UML modela estructura Y comportamiento; no es solo estático ni es una metodología.",
+   "La última versión de UML es la 2.5 (2.5.1, de 2017).",
+   "El diagrama de paquetes es de estructura; el de secuencia es de interacción (comportamiento).",
+   "En UML, − es private, # protected, ~ package y + public.",
+   "Rombo vacío = agregación; rombo relleno = composición.",
+   "final class impide que otras clases hereden de ella.",
+   "La clase raíz de Java es Object (Throwable es la raíz de las excepciones).",
+   "«include» es obligatorio; «extend» es opcional y condicionado."
+  ],
+  "flashcards": [
+   {
+    "f": "Instancia",
+    "b": "Ejemplar concreto e individualizado de una clase con su propio estado."
+   },
+   {
+    "f": "Sobrecarga frente a sobrescritura",
+    "b": "Sobrecarga: mismo nombre, distintos parámetros (compilación). Sobrescritura: misma firma en la subclase (ejecución)."
+   },
+   {
+    "f": "Principio de inversión de dependencias",
+    "b": "Alto y bajo nivel dependen de abstracciones, no unos de otros."
+   },
+   {
+    "f": "GRASP",
+    "b": "Patrones de Larman para asignar responsabilidades: Experto, Creador, Controlador, Bajo acoplamiento, Alta cohesión…"
+   },
+   {
+    "f": "Patrones creacionales GoF",
+    "b": "Singleton, Factory Method, Abstract Factory, Builder y Prototype."
+   },
+   {
+    "f": "Patrones estructurales GoF",
+    "b": "Adapter, Bridge, Composite, Decorator, Facade, Flyweight y Proxy."
+   },
+   {
+    "f": "Observer",
+    "b": "Notifica automáticamente a los observadores cuando cambia el estado del sujeto."
+   },
+   {
+    "f": "Strategy",
+    "b": "Algoritmos intercambiables elegidos en tiempo de ejecución."
+   },
+   {
+    "f": "Decorator",
+    "b": "Añade funcionalidad a un objeto dinámicamente, sin afectar a otros."
+   },
+   {
+    "f": "Diagramas de estructura UML",
+    "b": "Clases, objetos, componentes, despliegue, paquetes, estructura compuesta y perfiles."
+   },
+   {
+    "f": "Diagrama UML para la secuencia de mensajes",
+    "b": "Diagrama de secuencia."
+   },
+   {
+    "f": "Visibilidad UML",
+    "b": "+ public, − private, # protected, ~ package."
+   },
+   {
+    "f": "Agregación frente a composición",
+    "b": "Agregación: rombo vacío, partes independientes. Composición: rombo relleno, partes ligadas al todo."
+   },
+   {
+    "f": "Cómo impedir heredar de una clase Java",
+    "b": "Declararla final: final class Ejercicio."
+   },
+   {
+    "f": "Código disperso (scattered)",
+    "b": "Comportamiento transversal duplicado por toda la aplicación; lo resuelve la programación orientada a aspectos."
+   }
   ]
  },
  {

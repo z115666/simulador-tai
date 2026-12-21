@@ -1,0 +1,675 @@
+{
+ "b": "III",
+ "t": 4,
+ "tit": "Diseño y programación orientada a objetos: elementos, herencia, sobrecarga, ventajas e inconvenientes. Patrones de diseño. Lenguaje de modelado unificado (UML)",
+ "normas": [
+  {
+   "nombre": "OMG Unified Modeling Language (UML) 2.5.1 (también ISO/IEC 19505)",
+   "url": "https://www.omg.org/spec/UML/"
+  },
+  {
+   "nombre": "Métrica versión 3: técnicas (diagramas UML en el análisis y diseño orientado a objetos)",
+   "url": "https://administracionelectronica.gob.es/pae_Home/pae_Documentacion/pae_Metodolog/pae_Metrica_v3.html"
+  },
+  {
+   "nombre": "The Java Language Specification, Java SE 25",
+   "url": "https://docs.oracle.com/javase/specs/"
+  },
+  {
+   "nombre": "Documentación de JUnit 6",
+   "url": "https://docs.junit.org/"
+  }
+ ],
+ "resumen": "Uno de los temas con más preguntas oficiales del Bloque III (más de 40 entre 2018 y 2025) y fijo en los supuestos prácticos de desarrollo. Hay que dominar los conceptos de la orientación a objetos (clase, objeto, encapsulación, herencia, polimorfismo, sobrecarga frente a sobrescritura, clases abstractas e interfaces), los principios de diseño SOLID y GRASP, los 23 patrones del GoF agrupados en creacionales, estructurales y de comportamiento, y UML 2.5: los 14 diagramas, la notación del diagrama de clases (visibilidad, multiplicidad, asociación, agregación, composición, generalización) y los diagramas de casos de uso, secuencia y estados que pide Métrica v3.",
+ "clave": [
+  "Clase = plantilla (atributos y métodos). Objeto o instancia = ejemplar concreto de una clase con su propio estado, comportamiento e identidad.",
+  "Pilares: abstracción, encapsulación (ocultar el estado y exponer una interfaz), herencia (la subclase hereda atributos, métodos y relaciones y puede añadir o especializar) y polimorfismo. Modularidad y jerarquía completan el modelo de Booch. La «durabilidad» NO es una característica de la orientación a objetos.",
+  "Sobrecarga (overloading): mismo nombre, DISTINTOS parámetros, en la misma clase; se resuelve en compilación. Sobrescritura (overriding): la subclase redefine un método heredado con la MISMA firma; se resuelve en ejecución (enlace dinámico).",
+  "Java: herencia simple de clases (extends) y múltiple de interfaces (implements). La raíz es Object. final en una clase impide heredar de ella; en un método impide sobrescribirlo.",
+  "SOLID: responsabilidad única, abierto/cerrado, sustitución de Liskov, segregación de interfaces e inversión de dependencias (los módulos de alto nivel y los de bajo nivel dependen de abstracciones). GRASP: patrones para asignar responsabilidades.",
+  "Patrones GoF (23). Creacionales: Singleton, Factory Method, Abstract Factory, Builder, Prototype. Estructurales: Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy. De comportamiento: Observer, Strategy, Iterator, Command, State, Template Method, Chain of Responsibility, Mediator, Memento, Visitor, Interpreter.",
+  "Factory Method crea objetos de un tipo dejando a las subclases decidir la clase concreta; Abstract Factory crea FAMILIAS de objetos relacionados.",
+  "UML 2.5 (vigente 2.5.1) tiene 14 diagramas: 7 de estructura (clases, objetos, componentes, despliegue, paquetes, estructura compuesta, perfiles) y 7 de comportamiento (casos de uso, actividad, máquina de estados y 4 de interacción: secuencia, comunicación, tiempos y visión global).",
+  "Visibilidad UML: + pública, − privada, # protegida, ~ de paquete. Rombo vacío = agregación; rombo relleno = composición; triángulo hueco = generalización (herencia)."
+ ],
+ "secciones": [
+  {
+   "h": "1. El paradigma orientado a objetos",
+   "p": [
+    "La programación orientada a objetos (POO) organiza el software en objetos que combinan datos (estado) y comportamiento (métodos) y que colaboran enviándose mensajes. Nace con Simula 67 y Smalltalk (Alan Kay, años 70) y se generaliza con C++, Java y C#. El análisis y diseño orientado a objetos (Booch, Rumbaugh y Jacobson, los «tres amigos») dio lugar a UML y al Proceso Unificado.",
+    "Frente a la programación estructurada, que separa datos y procedimientos, la POO encapsula ambos en la misma unidad, lo que facilita modelar el mundo real, reutilizar y mantener."
+   ],
+   "tabla": {
+    "cols": [
+     "Elemento",
+     "Definición"
+    ],
+    "rows": [
+     [
+      "Clase",
+      "Plantilla o molde que define los atributos y métodos comunes a un conjunto de objetos"
+     ],
+     [
+      "Objeto o instancia",
+      "Ejemplar concreto e individualizado de una clase, con su propio estado (valores de los atributos), comportamiento e identidad"
+     ],
+     [
+      "Atributo",
+      "Dato o propiedad de la clase. De instancia (cada objeto tiene el suyo) o de clase (static, compartido por todos)"
+     ],
+     [
+      "Método",
+      "Operación que define el comportamiento. Puede ser de instancia o de clase (static)"
+     ],
+     [
+      "Mensaje",
+      "Invocación de un método de un objeto por parte de otro"
+     ],
+     [
+      "Constructor",
+      "Método especial que inicializa el objeto al crearlo (new); en Java tiene el nombre de la clase y no devuelve tipo. Destructor: libera recursos (C++); en Java y C# hay recolector de basura"
+     ],
+     [
+      "Interfaz",
+      "Contrato: conjunto de métodos que una clase se compromete a implementar"
+     ],
+     [
+      "Clase abstracta",
+      "No puede instanciarse; puede tener métodos abstractos (sin cuerpo) y métodos implementados"
+     ],
+     [
+      "Paquete o espacio de nombres",
+      "Agrupa clases relacionadas (package en Java, namespace en C#)"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "2. Propiedades del modelo orientado a objetos",
+   "tabla": {
+    "cols": [
+     "Propiedad",
+     "En qué consiste"
+    ],
+    "rows": [
+     [
+      "Abstracción",
+      "Quedarse con las características esenciales de una entidad, ignorando los detalles irrelevantes"
+     ],
+     [
+      "Encapsulación",
+      "Agrupar datos y comportamiento y ocultar el estado interno: se accede mediante métodos (getters y setters). Se apoya en los modificadores de visibilidad"
+     ],
+     [
+      "Ocultación de información",
+      "Los detalles de implementación no son visibles desde fuera; solo la interfaz"
+     ],
+     [
+      "Herencia",
+      "Una subclase (clase hija o derivada) hereda atributos, métodos y relaciones de la superclase (padre o base) y puede añadir los suyos o especializarlos. Relación «es un»"
+     ],
+     [
+      "Polimorfismo",
+      "Un mismo mensaje produce comportamientos distintos según el objeto que lo recibe. Incluye la sobrescritura (polimorfismo de inclusión o dinámico), la sobrecarga (ad hoc) y los genéricos (paramétrico)"
+     ],
+     [
+      "Modularidad",
+      "Descomponer el sistema en módulos cohesivos y poco acoplados"
+     ],
+     [
+      "Jerarquía",
+      "Ordenar las abstracciones: «es un» (generalización) y «parte de» (agregación y composición)"
+     ],
+     [
+      "Identidad",
+      "Cada objeto es distinguible de los demás aunque tenga los mismos valores"
+     ],
+     [
+      "Persistencia (propiedad secundaria)",
+      "Capacidad de un objeto de sobrevivir al programa que lo creó (en base de datos o fichero, mediante ORM como JPA/Hibernate)"
+     ]
+    ]
+   },
+   "lista": [
+    "Las propiedades fundamentales según Booch son abstracción, encapsulación, modularidad y jerarquía; las secundarias, tipificación, concurrencia y persistencia. La DURABILIDAD no es una característica del modelo orientado a objetos (es una propiedad ACID de las transacciones).",
+    "Generalización y especialización: la subclase hereda propiedades, comportamiento y relaciones y puede añadir los suyos; la superclase reúne lo común.",
+    "Herencia simple (una superclase) frente a herencia múltiple (varias superclases: C++ y Python la permiten; Java y C# solo con interfaces). La herencia múltiple puede provocar el problema del diamante.",
+    "Composición frente a herencia: «favorece la composición sobre la herencia» (GoF) porque reduce el acoplamiento entre clases."
+   ]
+  },
+  {
+   "h": "3. Sobrecarga, sobrescritura y otros mecanismos",
+   "tabla": {
+    "cols": [
+     "Concepto",
+     "Sobrecarga (overloading)",
+     "Sobrescritura (overriding)"
+    ],
+    "rows": [
+     [
+      "Qué es",
+      "Varios métodos con el mismo nombre y distinta lista de parámetros (número, tipo u orden)",
+      "La subclase redefine un método heredado con la misma firma para especializar su comportamiento"
+     ],
+     [
+      "Dónde",
+      "En la misma clase (o heredados)",
+      "Entre superclase y subclase"
+     ],
+     [
+      "Cuándo se resuelve",
+      "En compilación (enlace estático)",
+      "En ejecución (enlace dinámico)"
+     ],
+     [
+      "Ejemplo",
+      "calcular(int a) y calcular(int a, String matricula)",
+      "toString() redefinido en una subclase; en Java con @Override"
+     ],
+     [
+      "Tipo de polimorfismo",
+      "Ad hoc",
+      "De inclusión o de subtipo"
+     ]
+    ]
+   },
+   "lista": [
+    "Ejemplo del INAP: para añadir la matrícula como nuevo parámetro de un método existente sin romper las llamadas actuales, se SOBRECARGA el método con un parámetro más.",
+    "El valor de retorno por sí solo no distingue métodos sobrecargados en Java: debe cambiar la lista de parámetros.",
+    "Sobrecarga de operadores: redefinir + o == para una clase (C++, C#, Python con __add__). Java no la permite.",
+    "super llama al constructor o a un método de la superclase; this se refiere al objeto actual.",
+    "Clases y métodos finales (Java): final class Ejercicio impide heredar de ella; un método final no puede sobrescribirse; un atributo final no puede cambiar. En C#, sealed.",
+    "Métodos virtuales: en Java todos los métodos no estáticos, no privados y no finales lo son por defecto; en C# y C++ hay que marcarlos con virtual.",
+    "Genéricos: clases parametrizadas por tipo (List<String>) que dan seguridad de tipos en compilación.",
+    "Programación orientada a aspectos (POA): separa los aspectos transversales (registro, seguridad, transacciones) para evitar el código disperso (scattered: el mismo comportamiento duplicado por toda la aplicación) y el código enmarañado (tangled: varios intereses mezclados en un módulo)."
+   ]
+  },
+  {
+   "h": "4. Visibilidad y elementos de Java más preguntados",
+   "tabla": {
+    "cols": [
+     "Modificador Java",
+     "Misma clase",
+     "Mismo paquete",
+     "Subclase (otro paquete)",
+     "Cualquier clase",
+     "UML"
+    ],
+    "rows": [
+     [
+      "public",
+      "Sí",
+      "Sí",
+      "Sí",
+      "Sí",
+      "+"
+     ],
+     [
+      "protected",
+      "Sí",
+      "Sí",
+      "Sí",
+      "No",
+      "#"
+     ],
+     [
+      "Sin modificador (package-private)",
+      "Sí",
+      "Sí",
+      "No",
+      "No",
+      "~"
+     ],
+     [
+      "private",
+      "Sí",
+      "No",
+      "No",
+      "No",
+      "−"
+     ]
+    ]
+   },
+   "lista": [
+    "Para acceder directamente a los atributos desde cualquier otro objeto sin pasar por métodos, deberían ser public (aunque la buena práctica de encapsulación es private + getters y setters).",
+    "Object es la clase raíz de toda la jerarquía en Java: aporta equals(), hashCode(), toString(), getClass() y clone(). Si se sobrescribe equals() hay que sobrescribir también hashCode().",
+    "Clases e interfaces: desde Java 8 las interfaces pueden tener métodos default y static; desde Java 9, privados. Una clase puede implementar varias interfaces.",
+    "Novedades útiles: record (Java 16, clases inmutables de datos), clases selladas sealed / permits (Java 17), pattern matching con instanceof y switch (Java 21).",
+    "Pruebas unitarias con JUnit (versiones 5 y 6): métodos anotados con @Test y aserciones como assertEquals(esperado, real); por ejemplo, assertEquals(3, service.calcularMatriculas(3))."
+   ]
+  },
+  {
+   "h": "5. Ventajas e inconvenientes de la orientación a objetos",
+   "tabla": {
+    "cols": [
+     "Ventajas",
+     "Inconvenientes"
+    ],
+    "rows": [
+     [
+      "Reutilización (herencia, composición, bibliotecas de clases)",
+      "Curva de aprendizaje y diseño inicial más costoso"
+     ],
+     [
+      "Mantenimiento y extensibilidad: los cambios quedan localizados",
+      "Jerarquías de herencia profundas difíciles de entender y frágiles (clase base frágil)"
+     ],
+     [
+      "Modelado cercano al mundo real y al lenguaje del usuario",
+      "Cierta sobrecarga de rendimiento y memoria (enlace dinámico, objetos)"
+     ],
+     [
+      "Encapsulación: más seguridad y menos errores por accesos indebidos",
+      "Riesgo de sobreingeniería (demasiadas clases y patrones)"
+     ],
+     [
+      "Facilita el trabajo en equipo y la modularidad",
+      "Desajuste con las bases de datos relacionales (impedance mismatch), que se resuelve con ORM"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "6. Principios de diseño: SOLID, GRASP y otros",
+   "tabla": {
+    "cols": [
+     "Principio SOLID",
+     "Enunciado"
+    ],
+    "rows": [
+     [
+      "S · Responsabilidad única (SRP)",
+      "Una clase debe tener un único motivo para cambiar"
+     ],
+     [
+      "O · Abierto/cerrado (OCP, Meyer)",
+      "Abierto a la extensión, cerrado a la modificación"
+     ],
+     [
+      "L · Sustitución de Liskov (LSP)",
+      "Los objetos de una subclase deben poder sustituir a los de la superclase sin alterar el correcto funcionamiento"
+     ],
+     [
+      "I · Segregación de interfaces (ISP)",
+      "Mejor varias interfaces específicas que una general: ningún cliente debe depender de métodos que no usa"
+     ],
+     [
+      "D · Inversión de dependencias (DIP)",
+      "Los módulos de alto nivel no deben depender de los de bajo nivel; ambos deben depender de abstracciones"
+     ]
+    ]
+   },
+   "lista": [
+    "GRASP (General Responsibility Assignment Software Patterns, Craig Larman): patrones generales para asignar responsabilidades en el diseño orientado a objetos. Experto en información (la responsabilidad va a la clase que tiene los datos), Creador, Controlador, Bajo acoplamiento, Alta cohesión, Polimorfismo, Fabricación pura, Indirección y Variaciones protegidas.",
+    "Otros principios: DRY (no repetirse), KISS (mantenerlo simple), YAGNI (no lo vas a necesitar), ley de Deméter (habla solo con tus colaboradores inmediatos) y «programa contra la interfaz, no contra la implementación».",
+    "Inyección de dependencias: el objeto recibe sus dependencias desde fuera (constructor o setter) en lugar de crearlas; la aplican frameworks como Spring o .NET. Es una forma de inversión de control (IoC)."
+   ]
+  },
+  {
+   "h": "7. Patrones de diseño GoF",
+   "p": "Un patrón de diseño es una solución probada y reutilizable a un problema de diseño recurrente en un contexto. El libro de Gamma, Helm, Johnson y Vlissides (la «banda de los cuatro», Gang of Four, 1994) cataloga 23 patrones en tres grupos según su propósito.",
+   "tabla": {
+    "cols": [
+     "Patrón",
+     "Tipo",
+     "Propósito"
+    ],
+    "rows": [
+     [
+      "Singleton",
+      "Creacional",
+      "Garantiza que una clase tenga una única instancia y un punto de acceso global a ella"
+     ],
+     [
+      "Factory Method",
+      "Creacional",
+      "Define una interfaz para crear un objeto y deja que las subclases decidan qué clase concreta instanciar"
+     ],
+     [
+      "Abstract Factory",
+      "Creacional",
+      "Crea familias de objetos relacionados sin especificar sus clases concretas"
+     ],
+     [
+      "Builder",
+      "Creacional",
+      "Construye un objeto complejo paso a paso; el mismo proceso puede crear representaciones distintas (crearCarpetas(), crearDocumentos(), crearIndice())"
+     ],
+     [
+      "Prototype",
+      "Creacional",
+      "Crea objetos clonando un prototipo"
+     ],
+     [
+      "Adapter (adaptador o wrapper)",
+      "Estructural",
+      "Convierte la interfaz de una clase en otra que espera el cliente; permite reutilizar una librería ya compilada con interfaz incompatible"
+     ],
+     [
+      "Bridge",
+      "Estructural",
+      "Desacopla una abstracción de su implementación para que varíen independientemente"
+     ],
+     [
+      "Composite",
+      "Estructural",
+      "Compone objetos en estructuras de árbol y trata igual a objetos individuales y compuestos (parte-todo)"
+     ],
+     [
+      "Decorator",
+      "Estructural",
+      "Añade responsabilidades a un objeto concreto de forma dinámica y transparente, sin afectar a otros objetos (alternativa a la herencia)"
+     ],
+     [
+      "Facade (fachada)",
+      "Estructural",
+      "Interfaz simplificada y unificada para un subsistema complejo"
+     ],
+     [
+      "Flyweight",
+      "Estructural",
+      "Comparte objetos para soportar eficientemente muchos objetos pequeños"
+     ],
+     [
+      "Proxy",
+      "Estructural",
+      "Sustituto o representante que controla el acceso a otro objeto (remoto, virtual o de protección)"
+     ],
+     [
+      "Observer",
+      "Comportamiento",
+      "Cuando un sujeto cambia de estado, notifica automáticamente a sus observadores con bajo acoplamiento (publicación-suscripción)"
+     ],
+     [
+      "Strategy",
+      "Comportamiento",
+      "Encapsula algoritmos intercambiables y permite elegir cuál usar en tiempo de ejecución"
+     ],
+     [
+      "Iterator",
+      "Comportamiento",
+      "Recorre los elementos de una colección sin exponer su estructura interna"
+     ],
+     [
+      "Command",
+      "Comportamiento",
+      "Encapsula una petición como un objeto (permite colas, registro y deshacer)"
+     ],
+     [
+      "State",
+      "Comportamiento",
+      "El objeto cambia su comportamiento cuando cambia su estado interno"
+     ],
+     [
+      "Template Method",
+      "Comportamiento",
+      "Define el esqueleto de un algoritmo y delega pasos concretos en las subclases"
+     ],
+     [
+      "Chain of Responsibility",
+      "Comportamiento",
+      "Pasa una petición por una cadena de manejadores hasta que uno la atiende"
+     ],
+     [
+      "Mediator",
+      "Comportamiento",
+      "Centraliza la comunicación entre objetos para reducir el acoplamiento"
+     ],
+     [
+      "Memento",
+      "Comportamiento",
+      "Captura y restaura el estado interno de un objeto sin violar la encapsulación"
+     ],
+     [
+      "Visitor",
+      "Comportamiento",
+      "Añade operaciones a una estructura de objetos sin modificar sus clases"
+     ],
+     [
+      "Interpreter",
+      "Comportamiento",
+      "Representa la gramática de un lenguaje y la interpreta"
+     ]
+    ]
+   },
+   "lista": [
+    "Regla nemotécnica de los creacionales: «Si Fabricas Abstractamente, Construyes Prototipos» (Singleton, Factory Method, Abstract Factory, Builder, Prototype).",
+    "Estructurales: «A Bri Co De Fa Fly Pro» (Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy). El resto (11) son de comportamiento.",
+    "Decorator frente a Composite: añadir responsabilidades dinámicamente a un objeto es Decorator; tratar igual partes y todos de un árbol es Composite.",
+    "Decorator frente a Adapter frente a Proxy: Decorator añade funcionalidad con la misma interfaz; Adapter cambia la interfaz; Proxy mantiene la interfaz y controla el acceso.",
+    "Patrones arquitectónicos (no son GoF): MVC (Modelo-Vista-Controlador), capas, cliente-servidor, microservicios, DAO (Data Access Object: encapsula el acceso a datos) y DTO. Antipatrones: objeto dios (God object), código espagueti, martillo de oro."
+   ]
+  },
+  {
+   "h": "8. UML: lenguaje y tipos de diagramas",
+   "p": [
+    "UML (Unified Modeling Language) es el lenguaje gráfico estándar para especificar, visualizar, construir y documentar sistemas software. Lo mantiene el OMG (Object Management Group); también es la norma ISO/IEC 19505. La versión vigente es UML 2.5.1 (2017); el tribunal la ha preguntado como «2.5». UML es un lenguaje, no una metodología, y modela tanto la estructura (estática) como el comportamiento (dinámica) en todas las fases del ciclo de vida."
+   ],
+   "tabla": {
+    "cols": [
+     "Categoría",
+     "Diagrama",
+     "Para qué sirve"
+    ],
+    "rows": [
+     [
+      "Estructura",
+      "Clases",
+      "Clases, atributos, operaciones y relaciones: el diagrama central del diseño"
+     ],
+     [
+      "Estructura",
+      "Objetos",
+      "Instancias y sus enlaces en un momento concreto"
+     ],
+     [
+      "Estructura",
+      "Componentes",
+      "Cómo se divide el sistema en componentes y las dependencias entre ellos"
+     ],
+     [
+      "Estructura",
+      "Despliegue",
+      "Nodos físicos (hardware, servidores) y artefactos instalados en ellos"
+     ],
+     [
+      "Estructura",
+      "Paquetes",
+      "Organización de los elementos en paquetes y sus dependencias"
+     ],
+     [
+      "Estructura",
+      "Estructura compuesta",
+      "Estructura interna de una clase y sus colaboraciones"
+     ],
+     [
+      "Estructura",
+      "Perfiles",
+      "Extensiones de UML con estereotipos para un dominio"
+     ],
+     [
+      "Comportamiento",
+      "Casos de uso",
+      "Funcionalidad vista desde fuera: actores, casos de uso y sus relaciones"
+     ],
+     [
+      "Comportamiento",
+      "Actividad",
+      "Flujo de acciones y decisiones de un proceso (similar a un diagrama de flujo, con calles o particiones)"
+     ],
+     [
+      "Comportamiento",
+      "Máquina de estados",
+      "Estados de un objeto, transiciones y eventos que las provocan"
+     ],
+     [
+      "Interacción",
+      "Secuencia",
+      "Interacción entre objetos o participantes ordenada en el tiempo, con énfasis en la secuencia de mensajes (líneas de vida verticales)"
+     ],
+     [
+      "Interacción",
+      "Comunicación (antes colaboración)",
+      "Interacción con énfasis en los enlaces entre objetos; mensajes numerados"
+     ],
+     [
+      "Interacción",
+      "Tiempos (timing)",
+      "Cambios de estado a lo largo de un eje temporal"
+     ],
+     [
+      "Interacción",
+      "Visión global de la interacción",
+      "Combina diagramas de actividad y de interacción"
+     ]
+    ]
+   },
+   "lista": [
+    "Relaciones en el diagrama de casos de uso: asociación (actor–caso de uso), «include» (el caso base SIEMPRE incluye al otro), «extend» (el caso extendido añade comportamiento opcional bajo una condición) y generalización entre actores o entre casos de uso. Un actor es un rol externo (persona, sistema u organización), por ejemplo ciudadano, ayuntamiento o administrador del sistema.",
+    "En Métrica v3 el escenario concreto de un caso de uso se detalla con diagramas de interacción (secuencia o comunicación); el ciclo de vida de los objetos de una clase, con el diagrama de transición de estados.",
+    "Mecanismos de extensión de UML: estereotipos («entity», «boundary», «control»), valores etiquetados y restricciones (OCL, Object Constraint Language)."
+   ]
+  },
+  {
+   "h": "9. El diagrama de clases en detalle",
+   "tabla": {
+    "cols": [
+     "Relación",
+     "Notación",
+     "Significado"
+    ],
+    "rows": [
+     [
+      "Asociación",
+      "Línea continua, con nombre, roles y multiplicidad",
+      "Relación estructural entre clases"
+     ],
+     [
+      "Agregación",
+      "Línea con rombo VACÍO en el lado del todo",
+      "«Tiene un»: relación todo-parte débil; las partes pueden existir sin el todo"
+     ],
+     [
+      "Composición",
+      "Línea con rombo RELLENO en el lado del todo",
+      "Todo-parte fuerte: las partes nacen y mueren con el todo"
+     ],
+     [
+      "Generalización (herencia)",
+      "Línea con triángulo hueco apuntando a la superclase",
+      "«Es un»"
+     ],
+     [
+      "Realización",
+      "Línea discontinua con triángulo hueco",
+      "Una clase implementa una interfaz"
+     ],
+     [
+      "Dependencia",
+      "Línea discontinua con flecha abierta",
+      "Una clase usa a otra de forma temporal"
+     ],
+     [
+      "Clase asociación",
+      "Clase unida con línea discontinua a una asociación",
+      "Atributos propios de la relación"
+     ]
+    ]
+   },
+   "lista": [
+    "Compartimentos de una clase: nombre, atributos y operaciones. Formato: visibilidad nombre : tipo = valor inicial. Elementos static subrayados; abstractos en cursiva o con {abstract}.",
+    "Visibilidad: + public, − private, # protected, ~ package.",
+    "Multiplicidad: 1 (exactamente uno), 0..1 (cero o uno), * o 0..* (cero o muchos), 1..* (uno o muchos), n..m (rango). En una relación en la que un trámite puede tener cero o muchas solicitudes de representación y cada solicitud pertenece a un único trámite, la multiplicidad es 0..* en un extremo y 1 en el otro.",
+    "Los tipos de asociación son: asociación simple, agregación, composición, generalización, realización y dependencia; la «dispersión» NO es un tipo de relación UML."
+   ]
+  },
+  {
+   "h": "10. Cómo lo pregunta el tribunal",
+   "lista": [
+    "Primera parte: definiciones (instancia, sobrecarga frente a sobrescritura, polimorfismo), qué no es una propiedad de la OO (durabilidad), principios (DIP, GRASP), clasificación de patrones (¿Singleton es creacional?, ¿Iterator de comportamiento?), versión de UML y diagramas de cada categoría.",
+    "Supuestos de desarrollo: identificar el patrón en un fragmento de código (Builder, Adapter, Strategy), elegir el diagrama UML adecuado (secuencia para un flujo de mensajes, estados para el ciclo de vida, casos de uso con sus actores), poner multiplicidades, modificadores Java (public, final), clases de la API (LocalDateTime, Object) y pruebas con JUnit.",
+    "Truco: si la pregunta habla de «mensajes entre participantes en el tiempo» es secuencia; de «estados y eventos de un objeto», máquina de estados; de «flujo de acciones de un proceso», actividad."
+   ]
+  }
+ ],
+ "trampas": [
+  "La durabilidad NO es una característica del modelo orientado a objetos (es una propiedad ACID).",
+  "Sobrecarga = mismo nombre y distintos parámetros; sobrescritura = misma firma en la subclase.",
+  "El tribunal ha llamado «polimorfismo» al uso del mismo nombre de método con distintos parámetros: la sobrecarga es polimorfismo ad hoc.",
+  "Factory Method crea objetos de un tipo; Abstract Factory, familias de objetos relacionados.",
+  "Añadir responsabilidades dinámicamente a un objeto es Decorator, no Composite.",
+  "Adapter reutiliza una clase con interfaz incompatible (una librería ya compilada).",
+  "Singleton es creacional; Iterator, Observer y Strategy son de comportamiento.",
+  "Builder construye un objeto complejo paso a paso.",
+  "UML modela estructura Y comportamiento; no es solo estático ni es una metodología.",
+  "La última versión de UML es la 2.5 (2.5.1, de 2017).",
+  "El diagrama de paquetes es de estructura; el de secuencia es de interacción (comportamiento).",
+  "En UML, − es private, # protected, ~ package y + public.",
+  "Rombo vacío = agregación; rombo relleno = composición.",
+  "final class impide que otras clases hereden de ella.",
+  "La clase raíz de Java es Object (Throwable es la raíz de las excepciones).",
+  "«include» es obligatorio; «extend» es opcional y condicionado."
+ ],
+ "flashcards": [
+  {
+   "f": "Instancia",
+   "b": "Ejemplar concreto e individualizado de una clase con su propio estado."
+  },
+  {
+   "f": "Sobrecarga frente a sobrescritura",
+   "b": "Sobrecarga: mismo nombre, distintos parámetros (compilación). Sobrescritura: misma firma en la subclase (ejecución)."
+  },
+  {
+   "f": "Principio de inversión de dependencias",
+   "b": "Alto y bajo nivel dependen de abstracciones, no unos de otros."
+  },
+  {
+   "f": "GRASP",
+   "b": "Patrones de Larman para asignar responsabilidades: Experto, Creador, Controlador, Bajo acoplamiento, Alta cohesión…"
+  },
+  {
+   "f": "Patrones creacionales GoF",
+   "b": "Singleton, Factory Method, Abstract Factory, Builder y Prototype."
+  },
+  {
+   "f": "Patrones estructurales GoF",
+   "b": "Adapter, Bridge, Composite, Decorator, Facade, Flyweight y Proxy."
+  },
+  {
+   "f": "Observer",
+   "b": "Notifica automáticamente a los observadores cuando cambia el estado del sujeto."
+  },
+  {
+   "f": "Strategy",
+   "b": "Algoritmos intercambiables elegidos en tiempo de ejecución."
+  },
+  {
+   "f": "Decorator",
+   "b": "Añade funcionalidad a un objeto dinámicamente, sin afectar a otros."
+  },
+  {
+   "f": "Diagramas de estructura UML",
+   "b": "Clases, objetos, componentes, despliegue, paquetes, estructura compuesta y perfiles."
+  },
+  {
+   "f": "Diagrama UML para la secuencia de mensajes",
+   "b": "Diagrama de secuencia."
+  },
+  {
+   "f": "Visibilidad UML",
+   "b": "+ public, − private, # protected, ~ package."
+  },
+  {
+   "f": "Agregación frente a composición",
+   "b": "Agregación: rombo vacío, partes independientes. Composición: rombo relleno, partes ligadas al todo."
+  },
+  {
+   "f": "Cómo impedir heredar de una clase Java",
+   "b": "Declararla final: final class Ejercicio."
+  },
+  {
+   "f": "Código disperso (scattered)",
+   "b": "Comportamiento transversal duplicado por toda la aplicación; lo resuelve la programación orientada a aspectos."
+  }
+ ]
+}
