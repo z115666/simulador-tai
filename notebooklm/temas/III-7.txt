@@ -1,0 +1,333 @@
+# TAI 2027 · Tema III.7
+Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
+
+## Tema III.7: Aplicaciones web de front-end y de servidor, multiplataforma y multidispositivo. HTML, XML, navegadores y lenguajes de script
+
+Es el segundo tema más preguntado del examen (78 preguntas oficiales entre 2018 y 2025, muchas en el supuesto del Bloque III). Cubre la arquitectura de las aplicaciones web (cliente-servidor, SPA, SSR, APIs); HTTP (métodos, códigos y cabeceras); HTML5 (estructura, semántica, formularios, multimedia y APIs); CSS3 (especificidad, modelo de caja, Flexbox, Grid, unidades y diseño adaptable); JavaScript y TypeScript (tipos, ámbito, asincronía, DOM, JSON); los frameworks de front-end (Angular, React, Vue); los navegadores y sus motores; XML con DTD, XSD, XPath y XSLT; el desarrollo de servidor y las sesiones (PHP, Java, .NET, Python, Node.js), la seguridad web básica y las aplicaciones multiplataforma (nativas, híbridas, multiplataforma y PWA).
+
+### Ideas clave para el examen
+- Motores de renderizado: Blink (Chrome, Edge, Opera), Gecko (Firefox) y WebKit (Safari). Motores JavaScript: V8, SpiderMonkey y JavaScriptCore.
+- Especificidad CSS (id-clase-tipo): estilo en línea > id (1-0-0) > clase, atributo o pseudoclase (0-1-0) > elemento o pseudoelemento (0-0-1). !important lo anula todo.
+- JavaScript: === compara valor y tipo; let y const tienen ámbito de bloque; typeof null es "object"; NaN !== NaN; JSON.parse convierte texto en objeto y JSON.stringify, al revés.
+- XML bien formado = sintaxis correcta (raíz única, etiquetas cerradas y bien anidadas, distingue mayúsculas, atributos entre comillas). Válido = además cumple su DTD o XSD.
+- xs:sequence obliga al orden; xs:all, cualquier orden; xs:choice, solo uno. XPath: / raíz, // en cualquier nivel, @ atributo.
+- Cookies: Secure (solo HTTPS), HttpOnly (no accesible desde JavaScript) y SameSite (Strict o Lax, mitiga CSRF).
+- PWA = HTTPS + manifiesto web + service worker: instalable y con funcionamiento sin conexión.
+- Angular (Google, TypeScript, framework completo), React (Meta, biblioteca, JSX y DOM virtual) y Vue (progresivo). Angular: {{ }} interpolación, [prop], (evento) y [(ngModel)] doble enlace.
+
+### Normativa y referencias oficiales
+- WHATWG · HTML Living Standard (https://html.spec.whatwg.org/)
+- W3C · CSS (especificaciones vigentes) (https://www.w3.org/Style/CSS/)
+- ECMAScript (ECMA-262, edición anual) (https://tc39.es/ecma262/)
+- W3C · XML 1.0, XML Schema, XPath y XSLT (https://www.w3.org/XML/)
+- RFC 8259 · JSON (https://www.rfc-editor.org/rfc/rfc8259)
+- RFC 9110 · Semántica de HTTP (https://www.rfc-editor.org/rfc/rfc9110)
+- MDN Web Docs (referencia práctica) (https://developer.mozilla.org/es/)
+
+### 1. Arquitectura de las aplicaciones web
+Una aplicación web se ejecuta repartida entre un cliente (el navegador, el front-end, que se ocupa de la presentación y la interacción) y uno o varios servidores (el back-end, con la lógica de negocio, el acceso a datos y la seguridad), que se comunican por HTTP(S). El front-end usa HTML (estructura), CSS (presentación) y JavaScript (comportamiento).
+
+| Modelo | Cómo funciona | Ventajas e inconvenientes |
+| --- | --- | --- |
+| MPA (multipágina, clásico) | Cada navegación pide una página HTML completa al servidor | Sencillo y bueno para SEO; recargas completas |
+| SPA (aplicación de página única) | Se carga una vez y después JavaScript pide datos (JSON) y actualiza el DOM; el enrutado es del cliente | Experiencia fluida; primera carga pesada y SEO más difícil |
+| CSR (renderizado en cliente) | El HTML se genera en el navegador con JavaScript | Menos carga para el servidor; peor tiempo hasta el primer contenido |
+| SSR (renderizado en servidor) | El servidor genera el HTML de cada petición y el cliente lo «hidrata» para hacerlo interactivo | Mejor SEO y primera carga; más trabajo de servidor (Next.js, Nuxt, Angular SSR) |
+| SSG (generación estática) | Las páginas se generan al compilar y se sirven como ficheros | Muy rápido y barato (CDN); contenido que cambia poco |
+
+- APIs: REST (recursos con URI, métodos HTTP, sin estado, normalmente JSON), SOAP (mensajes XML con WSDL), GraphQL (el cliente pide exactamente los campos que necesita, un único endpoint) y gRPC (binario sobre HTTP/2 con Protocol Buffers).
+- Comunicación en tiempo real: AJAX y fetch (peticiones asíncronas), WebSocket (canal bidireccional y persistente, ws:// y wss://) y Server-Sent Events (SSE, flujo solo del servidor al cliente).
+- Capas habituales: presentación, lógica de negocio y datos (arquitectura en tres capas, tema III.6). Patrones de presentación: MVC, MVVM y MVP.
+
+### 2. HTTP para el desarrollador web
+| Método | Uso | Seguro / idempotente |
+| --- | --- | --- |
+| GET | Obtener un recurso (los parámetros van en la URL) | Sí / sí |
+| HEAD | Como GET pero solo devuelve las cabeceras | Sí / sí |
+| POST | Crear un recurso o enviar datos a procesar | No / no |
+| PUT | Sustituir un recurso completo | No / sí |
+| PATCH | Modificar parcialmente un recurso | No / no (en general) |
+| DELETE | Eliminar un recurso | No / sí |
+| OPTIONS | Consultar las opciones del recurso (se usa en la comprobación previa de CORS) | Sí / sí |
+
+- Códigos de estado: 1xx informativos; 2xx éxito (200 OK, 201 Created, 204 No Content); 3xx redirección (301 permanente, 302 temporal, 304 Not Modified); 4xx error del cliente (400 Bad Request, 401 Unauthorized, falta autenticarse; 403 Forbidden, sin permiso; 404 Not Found; 405 Method Not Allowed; 409 Conflict; 429 Too Many Requests); 5xx error del servidor (500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable, 504 Gateway Timeout).
+- Cabeceras clave: Content-Type (tipo MIME, por ejemplo application/json o text/html; charset=utf-8), Accept, Authorization (Bearer token), Cache-Control y ETag (caché), Set-Cookie y Cookie, Location (redirecciones), User-Agent.
+- Cabeceras de seguridad: Content-Security-Policy (de dónde puede cargar recursos la página), Strict-Transport-Security (HSTS, obliga a usar HTTPS), X-Content-Type-Options: nosniff, frame-ancestors o X-Frame-Options (contra el clickjacking) y Referrer-Policy.
+- CORS: el navegador aplica la política del mismo origen (esquema, host y puerto). Para permitir peticiones de otro origen, el servidor responde con Access-Control-Allow-Origin y, en peticiones no simples, el navegador hace antes una comprobación previa con OPTIONS.
+- Versiones: HTTP/1.1 (conexiones persistentes, cabecera Host obligatoria), HTTP/2 (binario, multiplexado, compresión de cabeceras) y HTTP/3 (sobre QUIC/UDP). HTTP es sin estado: el estado se mantiene con cookies, tokens o sesiones del servidor.
+
+### 3. HTML5: estructura y semántica
+- HTML lo mantiene hoy el WHATWG como «HTML Living Standard» (estándar vivo, sin versiones numeradas). Un documento empieza por <!DOCTYPE html> y tiene <html lang="es">, <head> (metadatos: <meta charset="utf-8">, <title>, <meta name="viewport" content="width=device-width, initial-scale=1">, <link> a hojas de estilo) y <body>.
+- Elementos semánticos nuevos de HTML5: <header>, <nav>, <main>, <article>, <section>, <aside>, <footer>, <figure> y <figcaption>, <time>, <mark>, <details> y <summary>, <dialog>, <progress>, <meter>, <output>, <canvas>, <audio>, <video>, <source> y <track>.
+- Elementos eliminados u obsoletos por ser de presentación: <big>, <center>, <font>, <strike>, <tt>, <acronym>, <applet>, <frame> y <frameset>. <caption> NO es nuevo: ya existía en HTML 4 (título de una tabla).
+- Hipervínculos con <a href>; <link> enlaza recursos externos en el <head> (por ejemplo, CSS). Listas: <ul> (no ordenada), <ol> (ordenada), <li> y <dl>, <dt>, <dd>; una lista anidada va dentro de un <li>.
+- Tablas: <table>, <caption>, <thead>, <tbody>, <tfoot>, <tr>, <th> (celda de encabezado, en negrita y centrada por defecto, con scope="col" o "row") y <td>; colspan y rowspan combinan celdas.
+- Atributos globales: id, class, style, title, lang, hidden (oculta el elemento), data-* (datos propios), tabindex, contenteditable, draggable, accesskey y los atributos ARIA.
+- XHTML: es HTML con las reglas de XML: etiquetas en minúscula, todos los elementos cerrados (también los vacíos, <br />), anidamiento correcto, atributos entre comillas y sin minimizar, y <head> obligatorio.
+
+### 4. HTML5: formularios, multimedia y APIs
+| Elemento o atributo | Para qué sirve |
+| --- | --- |
+| <form action method> | Envía los datos por GET (en la URL) o POST (en el cuerpo); enctype="multipart/form-data" para subir ficheros |
+| Tipos de input de HTML5 | email, url, tel, number, range, date, time, datetime-local, month, week, color, search; además text, password, checkbox, radio, file, hidden y submit |
+| required | Campo obligatorio: el navegador no envía el formulario si está vacío |
+| pattern | Expresión regular que debe cumplir el valor |
+| placeholder / autocomplete / autofocus | Texto de ayuda, autocompletado y foco inicial |
+| min, max, step / maxlength, minlength | Límites de valores numéricos y de fecha / de longitud del texto (size solo fija el ancho visible) |
+| multiple / readonly / disabled | Varios valores / solo lectura (sí se envía) / desactivado (no se envía) |
+| <label for> y <fieldset>/<legend> | Asocian etiquetas a campos y agrupan controles: imprescindibles para la accesibilidad |
+| <datalist>, <select>, <textarea>, <button> | Sugerencias, listas desplegables, texto multilínea y botones (type submit, reset o button) |
+| novalidate | Desactiva la validación nativa del navegador |
+
+- La validación en el navegador mejora la experiencia, pero NO sustituye a la validación en el servidor, porque el cliente se puede manipular.
+- Multimedia: <video controls> y <audio controls> con varios <source> (el navegador usa el primer formato que soporta: MP4/H.264, WebM/VP9 o AV1, Ogg) y <track> para subtítulos (WebVTT). El texto dentro del elemento solo se ve si el navegador no lo soporta.
+- Gráficos: <canvas> (mapa de bits que se dibuja con JavaScript) y SVG (gráficos vectoriales en XML, accesibles y escalables).
+- APIs del navegador: Web Storage (localStorage, persistente por origen, y sessionStorage, por pestaña; unos 5 MB, solo texto), IndexedDB (base de datos NoSQL en el navegador), Geolocation, History (pushState para las SPA), Fetch, Web Workers (JavaScript en segundo plano), Service Workers (proxy programable para caché y funcionamiento sin conexión), Notifications y Push, Drag and Drop, WebRTC (audio, vídeo y datos entre navegadores) y WebAssembly (código compilado de alto rendimiento).
+
+### 5. CSS3: selectores, especificidad y modelo de caja
+- Formas de aplicar CSS: en línea (atributo style), interna (<style>) y externa (<link rel="stylesheet">, la recomendada). Cascada: importancia (!important), especificidad y, a igualdad, la última regla declarada.
+- Selectores: de tipo (p), clase (.nota), id (#menu), universal (*), atributo ([type="email"]), descendiente (nav a), hijo directo (ul > li), hermano adyacente (h2 + p), hermanos generales (h2 ~ p), pseudoclases (:hover, :focus, :required, :nth-child(2n), :not(), :has()) y pseudoelementos (::before, ::after, ::first-line, ::placeholder).
+- Especificidad como (id, clase, tipo): #menu a = (1,0,1); .btn:hover = (0,2,0); input:required = (0,1,1); ul li a = (0,0,3). El estilo en línea gana a todos y !important gana incluso al en línea.
+- Modelo de caja: content + padding + border + margin. Con box-sizing: content-box (por defecto) el width solo incluye el contenido; con border-box incluye padding y borde. Los márgenes verticales adyacentes colapsan.
+- display: block, inline, inline-block, none (no ocupa espacio), flex, grid. visibility: hidden oculta pero mantiene el espacio.
+- position: static (por defecto), relative (respecto a su posición normal), absolute (respecto al ancestro posicionado más cercano), fixed (respecto a la ventana) y sticky (relativo hasta un umbral de desplazamiento y luego fijo). z-index ordena las capas.
+
+### 6. CSS3: maquetación, unidades y diseño adaptable
+| Técnica | Claves |
+| --- | --- |
+| Flexbox (una dimensión) | display: flex en el contenedor; flex-direction (row, column), justify-content (eje principal), align-items (eje transversal), flex-wrap, gap; en los hijos, flex-grow, flex-shrink, flex-basis y order |
+| Grid (dos dimensiones) | display: grid; grid-template-columns: repeat(3, 1fr) (fr = fracción del espacio libre), grid-template-areas, gap; en los hijos, grid-column y grid-row |
+| Unidades absolutas | px, pt, pc, cm, mm, Q (cuartos de milímetro) e in |
+| Unidades relativas | em (tamaño de fuente del elemento), rem (del elemento raíz), %, vw y vh (1 % del ancho y alto de la ventana), ch (ancho del «0»), ex (altura de la «x»), lh |
+| Media queries | @media (max-width: 600px) { … }: estilos según el ancho, la orientación, la resolución, prefers-color-scheme (modo oscuro) o prefers-reduced-motion |
+| Variables CSS | --color-marca: #b3262e; y var(--color-marca); se heredan y se pueden cambiar en tiempo de ejecución |
+
+- Diseño adaptable (responsive design, Ethan Marcotte, 2010): rejillas fluidas, imágenes flexibles (max-width: 100%, srcset y <picture>) y media queries. El enfoque mobile first diseña primero para el móvil y amplía con min-width.
+- Preprocesadores: Sass/SCSS, Less y Stylus (variables, anidamiento, mixins) que compilan a CSS. Frameworks: Bootstrap (rejilla de 12 columnas y componentes CSS y JS) y Tailwind (clases de utilidad). Metodología de nombres BEM (bloque__elemento--modificador).
+- Rendimiento y accesibilidad: contraste mínimo de 4,5:1 para el texto normal (WCAG AA), foco visible y no transmitir información solo con el color (tema III.8).
+
+### 7. JavaScript: el lenguaje
+- JavaScript (Brendan Eich, Netscape, 1995) está estandarizado como ECMAScript (ECMA-262). Desde ES2015 (ES6) se publica una edición al año, cada junio; ES6 trajo let y const, funciones flecha, clases, módulos, promesas, plantillas de cadena, desestructuración y el operador spread. No tiene relación con Java.
+- Es interpretado con compilación JIT, de tipado dinámico y débil, multiparadigma (imperativo, funcional y orientado a objetos basado en prototipos) y con funciones de primera clase (se asignan a variables, se pasan como argumento y se devuelven).
+- Tipos primitivos: string, number (coma flotante IEEE 754 de 64 bits), bigint, boolean, undefined, null y symbol; todo lo demás es object (también arrays y funciones). typeof null devuelve "object" (un error histórico) y typeof function devuelve "function".
+- Declaraciones: var (ámbito de función, se eleva con hoisting y vale undefined antes de asignarse), let (ámbito de bloque, reasignable) y const (ámbito de bloque, no reasignable, aunque el objeto al que apunta sí puede cambiar).
+- Igualdad: == compara tras convertir tipos ("10" == 10 es true) y === compara valor y tipo ("10" === 10 es false). NaN no es igual a nada, ni a sí mismo: se comprueba con Number.isNaN(); isNaN("hola") devuelve true porque convierte antes.
+- Valores falsy: false, 0, -0, 0n, "", null, undefined y NaN; todo lo demás es truthy.
+- Funciones: declaraciones, expresiones y flecha (no tienen this propio). Closures: una función recuerda las variables del ámbito donde se creó.
+- Asincronía: un único hilo con bucle de eventos (event loop). Callbacks, promesas (then, catch, Promise.all) y async/await. setTimeout no bloquea.
+- Estructuras: arrays con map, filter, reduce, forEach, find, some, every, push, pop, slice (no modifica) y splice (modifica); objetos, Map, Set; desestructuración y operador ?. (encadenamiento opcional) y ?? (fusión de nulos).
+- Errores: try/catch/finally y throw. Modo estricto con "use strict" (implícito en las clases y los módulos).
+
+### 8. JavaScript en el navegador, TypeScript y Node.js
+- DOM: document.getElementById, querySelector y querySelectorAll; textContent (texto), innerHTML (HTML, con riesgo de XSS si se insertan datos sin depurar), nodeValue (valor de un nodo de texto, por ejemplo firstChild.nodeValue); createElement, appendChild y remove; classList.add y toggle; addEventListener('click', fn). JavaScript distingue mayúsculas: InnerHTML no existe.
+- Eventos: click, dblclick, input, change, submit, keydown, load, DOMContentLoaded, mouseover y mouseout (entrar y salir), focus y blur. Propagación en fase de captura y de burbuja; event.preventDefault() y event.stopPropagation().
+- JSON: JSON.parse(texto) devuelve un valor u objeto JavaScript y JSON.stringify(objeto) lo convierte en texto. fetch(url) devuelve una promesa; response.json() obtiene el cuerpo.
+- Módulos ES: export e import, y <script type="module">. En el navegador también se usan <script defer> (se ejecuta tras analizar el HTML, en orden) y <script async> (en cuanto se descarga).
+- TypeScript (Microsoft, 2012): superconjunto de JavaScript con tipado estático opcional, interfaces, genéricos y enumeraciones; se transpila a JavaScript (un transpilador traduce de código fuente a código fuente). Babel transpila JavaScript moderno a versiones antiguas.
+- Node.js (2009): entorno de ejecución de JavaScript en el servidor basado en el motor V8, orientado a eventos y con E/S no bloqueante; gestor de paquetes npm (package.json). Alternativas: Deno y Bun. Frameworks de servidor: Express y NestJS.
+- Herramientas: Vite y Webpack (empaquetado), ESLint (linter) y Prettier (formato). Pruebas: Jest y Vitest (unitarias), Cypress, Playwright y Selenium WebDriver (de extremo a extremo).
+
+### 9. Frameworks y bibliotecas de front-end
+| Tecnología | Origen y tipo | Claves para el examen |
+| --- | --- | --- |
+| Angular | Google; framework completo en TypeScript (sucesor de AngularJS) | Componentes con plantilla, estilos y clase; inyección de dependencias; servicios; enrutador; formularios; RxJS. Enlace: {{ }} interpolación, [propiedad], (evento) y [(ngModel)] doble enlace. Directivas *ngIf y *ngFor, y el control de flujo @if y @for de las versiones recientes. Angular CLI (ng new, ng serve) |
+| React | Meta; biblioteca de código abierto para interfaces | JSX, componentes funcionales, props (de padre a hijo, flujo unidireccional) y estado; hooks (useState, useEffect, useContext); DOM virtual y reconciliación. Frameworks sobre React: Next.js (SSR). React Native para móviles |
+| Vue.js | Evan You; framework progresivo | Plantillas con directivas v-if, v-for, v-bind (:) y v-on (@); v-model para el doble enlace; Single File Components (.vue). Nuxt para SSR |
+| Svelte | Compilador | Genera JavaScript optimizado sin DOM virtual en tiempo de ejecución |
+| jQuery | Biblioteca de JavaScript (2006) | Selección del DOM con $(), eventos y AJAX simplificados; NO es un lenguaje |
+| Bootstrap | Framework CSS (creado en Twitter) | Rejilla adaptable de 12 columnas y componentes (modales, desplegables, carruseles) |
+
+- Diseño de interfaces: Material Design (sistema de diseño de Google) y las Human Interface Guidelines de Apple.
+
+### 10. Navegadores
+| Navegador | Motor de renderizado | Motor JavaScript |
+| --- | --- | --- |
+| Chrome, Edge, Opera, Brave | Blink (derivado de WebKit en 2013) | V8 |
+| Firefox | Gecko | SpiderMonkey |
+| Safari (y todos los navegadores de iOS hasta la apertura de la UE) | WebKit | JavaScriptCore |
+
+- Proceso de renderizado: análisis del HTML (árbol DOM) y del CSS (CSSOM), árbol de renderizado, maquetación (layout), pintado y composición. El JavaScript síncrono bloquea el análisis del HTML: por eso se usan defer y async.
+- Herramientas de desarrollo (F12): inspector de elementos, consola, red, rendimiento, almacenamiento y Lighthouse (auditorías de rendimiento, accesibilidad, buenas prácticas y SEO).
+- Compatibilidad: comprobar el soporte (Can I use), detección de características, polyfills y transpilación. User-Agent como cadena de identificación (no fiable para detectar funciones).
+- Seguridad del navegador: política del mismo origen, CORS, aislamiento de sitios y gestión de cookies de terceros, que los navegadores restringen cada vez más.
+
+### 11. XML y tecnologías asociadas
+- XML (eXtensible Markup Language, W3C, 1998) es un metalenguaje para estructurar e intercambiar datos. Prólogo opcional: <?xml version="1.0" encoding="UTF-8"?>.
+- Bien formado: un único elemento raíz, todas las etiquetas cerradas (o vacías con />), anidamiento correcto, distingue mayúsculas de minúsculas (<Nota1>…</nota1> es un error), valores de los atributos entre comillas y sin atributos repetidos en el mismo elemento.
+- Entidades predefinidas: &lt; (<), &gt; (>), &amp; (&), &quot; (") y &apos; ('). Las secciones <![CDATA[ … ]]> no se analizan. Comentarios <!-- … --> (no pueden contener «--»). Espacios de nombres con xmlns:prefijo="URI".
+- DTD: <!ELEMENT libro (titulo, autor+, isbn?)> con cardinalidades ? (0 o 1), * (0 o más) y + (1 o más), #PCDATA para texto, EMPTY y ANY; <!ATTLIST libro id ID #REQUIRED> con #REQUIRED, #IMPLIED, #FIXED o un valor por defecto. No admite tipos de datos ni espacios de nombres.
+- XML Schema (XSD): está escrito en XML, admite tipos de datos (xs:string, xs:integer, xs:date, xs:boolean…), espacios de nombres, minOccurs y maxOccurs, tipos simples con restricciones (facetas pattern, enumeration, minInclusive, maxLength…) y tipos complejos con xs:sequence (orden fijo), xs:all (cualquier orden) o xs:choice (solo uno). Permite reutilizar esquemas con import e include.
+- XPath: lenguaje para seleccionar nodos: /libreria/libro (ruta absoluta), //autor (en cualquier nivel), @id (atributo), libro[precio>20] (predicado), text(), count() y position().
+- XSLT: transforma XML en otro XML, HTML o texto mediante plantillas (xsl:template match, xsl:value-of select, xsl:for-each, xsl:apply-templates, xsl:if, xsl:choose). XQuery consulta colecciones XML. XSL-FO da formato para impresión.
+- Procesamiento: DOM (carga el árbol completo en memoria, permite navegar y modificar), SAX (lectura secuencial por eventos, push, poca memoria) y StAX (streaming pull, el programa pide el siguiente evento). En Java, JAXP es la API de procesamiento y JAXB enlaza XML con objetos.
+- JSON (RFC 8259): objetos {}, arrays [], cadenas entre comillas DOBLES, números, true, false y null; las claves siempre van entre comillas dobles; no admite comentarios ni comas finales. Es más ligero que XML y es el formato habitual de las API REST. JSON Schema valida su estructura. YAML es otro formato de datos legible, basado en la sangría, muy usado en configuración.
+
+### 12. Desarrollo de servidor y sesiones
+| Tecnología | Lenguaje | Claves |
+| --- | --- | --- |
+| Jakarta EE / Spring | Java | Servlets, JSP/JSF, JAX-RS, JPA; Spring Boot; servidores Tomcat, WildFly o Payara (tema III.5) |
+| ASP.NET Core | C# | MVC, Razor Pages, Web API y Blazor; servidor Kestrel; IIS como proxy inverso |
+| PHP | PHP | Interpretado y embebido en HTML; superglobales $_GET, $_POST, $_REQUEST, $_COOKIE, $_SESSION (tras session_start()), $_SERVER, $_FILES y $GLOBALS; === igualdad estricta; frameworks Laravel y Symfony |
+| Python | Python | Django (patrón MTV, ORM y panel de administración), Flask (microframework) y FastAPI (APIs asíncronas con tipado) |
+| Node.js | JavaScript/TypeScript | Express y NestJS; E/S no bloqueante |
+| Ruby on Rails | Ruby | MVC y convención sobre configuración (David Heinemeier Hansson) |
+
+- Servidores web (Apache HTTP Server, Nginx, IIS) frente a servidores de aplicaciones (Tomcat, WildFly, WebLogic). Nginx se usa mucho como proxy inverso y balanceador.
+- Sesiones: HTTP no tiene estado. El servidor crea una sesión con un identificador que viaja en una cookie (por ejemplo, JSESSIONID o PHPSESSID) y guarda los datos en el servidor. Alternativa sin estado: un token JWT firmado (cabecera, carga útil y firma) enviado en la cabecera Authorization.
+- Buenas prácticas con las cookies de sesión: Secure, HttpOnly y SameSite; regenerar el identificador al iniciar sesión (contra la fijación de sesión) y caducidad por inactividad.
+- Motores de plantillas: JSP y Thymeleaf (Java), Razor (.NET), Blade (Laravel) y Jinja2 (Python).
+
+### 13. Seguridad básica de las aplicaciones web
+| Ataque | Qué es | Defensa principal |
+| --- | --- | --- |
+| Inyección SQL | Datos del usuario que se interpretan como parte de una consulta (por ejemplo, añadir ' OR 1=1) | Consultas parametrizadas (PreparedStatement), ORM, validación y mínimo privilegio |
+| XSS (Cross-Site Scripting) | Inyección de JavaScript que se ejecuta en el navegador de otros usuarios (reflejado, almacenado o basado en el DOM) | Codificar la salida según el contexto, CSP, cookies HttpOnly y evitar innerHTML con datos no fiables |
+| CSRF (falsificación de peticiones) | El navegador de un usuario autenticado envía, sin saberlo, una petición a la aplicación | Tokens anti-CSRF, cookies SameSite y comprobar el origen |
+| Clickjacking | La página se carga en un marco invisible para engañar al usuario | frame-ancestors en la CSP o X-Frame-Options |
+| Fijación y robo de sesión | Reutilizar o capturar el identificador de sesión | HTTPS, HttpOnly, Secure y regenerar el identificador |
+
+- Referencias: OWASP Top 10 (los riesgos más críticos de las aplicaciones web), OWASP ASVS (requisitos de verificación) y las guías del CCN-CERT. Las pruebas SAST analizan el código y las DAST, la aplicación en ejecución (temas III.9 y IV.5).
+
+### 14. Aplicaciones multiplataforma y multidispositivo
+| Enfoque | Tecnologías | Ventajas e inconvenientes |
+| --- | --- | --- |
+| Nativas | iOS: Swift con SwiftUI o UIKit (Xcode). Android: Kotlin con Jetpack Compose (Android Studio) | Máximo rendimiento y acceso al dispositivo; un desarrollo por plataforma |
+| Multiplataforma con interfaz nativa o propia | React Native (JavaScript), Flutter (Dart, Google), .NET MAUI (C#, sucesor de Xamarin desde 2024) y Kotlin Multiplatform | Un código para varias plataformas con rendimiento casi nativo |
+| Híbridas | Apache Cordova (antes PhoneGap), Ionic y Capacitor: una web dentro de una WebView | Reutilizan la web; menos rendimiento |
+| PWA (aplicación web progresiva) | HTTPS + manifiesto web (nombre, iconos, display standalone) + service worker (caché y sin conexión) | Instalables desde el navegador, sin tienda y con una sola base de código; acceso al hardware más limitado |
+
+- Multidispositivo: diseño adaptable, puntos de corte, imágenes adaptables (srcset), objetivos táctiles de al menos 44 px y entrada por teclado, ratón, táctil y voz.
+- Las notificaciones push nativas usan los servicios de cada plataforma: APNs (Apple) y FCM (Google). Una WebView muestra contenido web dentro de una app nativa.
+- Escritorio: Electron y Tauri (aplicaciones con tecnologías web) y .NET MAUI o WinUI.
+
+### 15. Cómo lo pregunta el tribunal
+- Primera parte: motor de cada navegador (Gecko es de Firefox), qué es jQuery o React, isNaN, === en PHP y JavaScript, requisitos de XHTML, eventos (onmouseover), unidades CSS absolutas y relativas, etiquetas nuevas y eliminadas de HTML5 (la plantilla de PI 2019 sobre <caption> fue discutible), etiquetas de tabla (<th>), atributos de formularios (required, maxlength), JSON frente a XML, PWA y frameworks multiplataforma (Xamarin, .NET MAUI).
+- Supuesto del Bloque III: código HTML, CSS o JavaScript para completar (selector correcto, especificidad, getElementById(...).firstChild.nodeValue, JSON.parse), XML bien formado, XSD (xs:sequence), JSON válido, cookies seguras (HttpOnly, SameSite) y su relación con XSS y CSRF, $_SESSION, Bootstrap, Django, Jest, <video> con varios <source>, inyección SQL.
+- Consejo: en las preguntas de código, sigue la ejecución línea a línea en un papel y comprueba mayúsculas, comillas y puntos y comas: el tribunal suele poner opciones con un error mínimo de sintaxis.
+
+### Trampas típicas del tribunal INAP
+- Firefox usa Gecko; Safari, WebKit; Chrome y Edge, Blink. V8 es el motor JavaScript de Chrome y Node.js.
+- jQuery es una BIBLIOTECA y React también; Angular es un framework. Ninguno es un lenguaje.
+- JavaScript no tiene relación con Java; TypeScript es un superconjunto de JavaScript, no al revés.
+- == convierte tipos y === no: "10" === 10 es false.
+- typeof null es "object" y NaN === NaN es false; isNaN("hola") es true.
+- let y const tienen ámbito de bloque; var, de función.
+- En XML se distingue mayúsculas de minúsculas y debe haber un único elemento raíz. Bien formado no es lo mismo que válido.
+- xs:sequence fija el orden; xs:all no; xs:choice permite solo uno.
+- En JSON las claves y cadenas van entre comillas DOBLES; las simples no son válidas y no hay comentarios.
+- HttpOnly impide leer la cookie desde JavaScript; Secure obliga a HTTPS; SameSite mitiga CSRF. Ninguna sustituye a validar los datos.
+- required hace obligatorio un campo; maxlength limita los caracteres; size solo es el ancho visible.
+- <caption> ya existía en HTML 4; <article>, <nav>, <details> y <mark> son nuevos en HTML5; <big> se eliminó.
+- Especificidad: un id (1-0-0) gana a cualquier número de clases; :required cuenta como clase.
+- Q, cm, mm, in, pt, pc y px son unidades absolutas; em, rem, %, vw, vh, ch y ex son relativas.
+- readonly envía el valor del campo; disabled no lo envía.
+- PUT y DELETE son idempotentes; POST no lo es.
+- 401 = falta autenticarse; 403 = autenticado pero sin permiso; 405 = método no permitido.
+- Xamarin está retirado desde mayo de 2024: su sucesor es .NET MAUI.
+
+### Flashcards de memorización rápida
+- **P:** Motores de renderizado de los navegadores **R:** Blink (Chrome, Edge, Opera), Gecko (Firefox) y WebKit (Safari).
+- **P:** Especificidad de #menu a y de input:required **R:** (1,0,1) y (0,1,1).
+- **P:** Diferencia entre box-sizing content-box y border-box **R:** En content-box el width solo incluye el contenido; en border-box incluye también el padding y el borde.
+- **P:** Flexbox frente a Grid **R:** Flexbox maqueta en una dimensión (fila o columna); Grid, en dos (filas y columnas).
+- **P:** Tipos primitivos de JavaScript **R:** string, number, bigint, boolean, undefined, null y symbol.
+- **P:** Valores falsy de JavaScript **R:** false, 0, -0, 0n, "", null, undefined y NaN.
+- **P:** Leer el texto del primer hijo de un elemento con id «titulo» **R:** document.getElementById('titulo').firstChild.nodeValue (o textContent).
+- **P:** Requisitos de un XML bien formado **R:** Raíz única, etiquetas cerradas y bien anidadas, distingue mayúsculas, atributos entre comillas y sin repetir.
+- **P:** Cardinalidades de una DTD **R:** ? (0 o 1), * (0 o más) y + (1 o más).
+- **P:** Parsers XML **R:** DOM (árbol en memoria), SAX (eventos push secuenciales) y StAX (streaming pull).
+- **P:** Componentes de una PWA **R:** HTTPS, manifiesto web y service worker.
+- **P:** Enlace de datos en Angular **R:** {{ }} interpolación, [propiedad], (evento) y [(ngModel)] doble enlace.
+- **P:** Superglobal de PHP para la sesión **R:** $_SESSION, tras session_start().
+- **P:** Atributos de seguridad de las cookies **R:** Secure, HttpOnly y SameSite (Strict o Lax).
+- **P:** Sucesor de Xamarin **R:** .NET MAUI (Xamarin dejó de tener soporte en mayo de 2024).
+
+### Preguntas oficiales reales INAP 2019-2025 (29 preguntas)
+1. **[2025]** En JavaScript, siendo a = 10, b = 4 y c = 4, la expresión condicional (a + b) % 2 == 0 ? c + 4 : c - 2 da como resultado:
+   - **Respuesta correcta:** 8
+   - **Clave:** (10 + 4) % 2 vale 0, así que la condición es verdadera y el operador ternario devuelve c + 4 = 8.
+2. **[2025]** Según el HTML Living Standard de WHATWG, ¿en qué posición debe aparecer la declaración DOCTYPE dentro de la estructura de un documento HTML?
+   - **Respuesta correcta:** En la primera línea, antes del elemento raíz <html>.
+   - **Clave:** La declaración <!DOCTYPE html> va al principio del documento, antes del elemento raíz <html>.
+3. **[2025]** Según la especificación XML del W3C, ¿cuántos elementos raíz puede contener un documento XML bien formado?
+   - **Respuesta correcta:** Solo uno: el elemento raíz, cuyas etiquetas de apertura y cierre no se encuentran dentro del contenido de ningún otro elemento.
+   - **Clave:** Un documento XML bien formado tiene un único elemento raíz que contiene a todos los demás.
+4. **[2025]** Indique cuál de las siguientes afirmaciones es INCORRECTA:
+   - **Respuesta correcta:** jQuery es un lenguaje de programación que permite la mejora de JavaScript.
+   - **Clave:** jQuery es una biblioteca de JavaScript, no un lenguaje de programación. Lo demás es correcto: XSD define esquemas XML, una DTD permite validar un documento y en XHTML todos los elementos deben cerrarse.
+5. **[2025]** En JavaScript, cuál de las siguientes afirmaciones es INCORRECTA:
+   - **Respuesta correcta:** 123 == '123' devolverá falso.
+   - **Clave:** 123 == '123' devuelve true, porque == convierte los tipos antes de comparar; con === el resultado sería false.
+6. **[2025]** ¿Cuál de las siguientes afirmaciones es FALSA?
+   - **Respuesta correcta:** El lenguaje de programación JavaScript forma parte de la plataforma Java.
+   - **Clave:** JavaScript no forma parte de la plataforma Java: son lenguajes distintos con un nombre parecido. isNaN("hola") devuelve true porque "hola" no se puede convertir a número.
+7. **[2024]** ¿Cuál de las siguientes es una diferencia entre HTML y XHTML?
+   - **Respuesta correcta:** En XHTML es obligatoria la presencia del elemento <head>.
+   - **Clave:** XHTML sigue las reglas de XML: el elemento <head> es obligatorio, las etiquetas van en minúscula, todos los elementos se cierran y los valores de los atributos van entre comillas. En HTML algunas de estas reglas son opcionales.
+8. **[2024]** ¿Qué evento de HTML utilizaría para producir un efecto al situar el puntero del ratón sobre un elemento?
+   - **Respuesta correcta:** onmouseover.
+   - **Clave:** onmouseover se dispara al situar el puntero sobre el elemento y onmouseout, al salir de él. onmousedown se dispara al pulsar el botón.
+9. **[2024]** En CSS3, ¿cuál de las siguientes unidades de medida NO es relativa?
+   - **Respuesta correcta:** Q
+   - **Clave:** Q (cuartos de milímetro) es una unidad absoluta de CSS, como cm, mm, in, pt, pc y px. vw, ex y ch son relativas.
+10. **[2023]** ¿Cuál es el motor web desarrollado por The Mozilla Foundation?
+   - **Respuesta correcta:** Gecko
+   - **Clave:** Gecko es el motor de renderizado de Mozilla, el que usa Firefox. WebKit es el de Safari y Blink, el de Chrome y Edge.
+11. **[2023]** ¿Qué término está relacionado con XML-binary Optimized Packaging (XOP)?
+   - **Respuesta correcta:** XOP Package
+   - **Clave:** XOP empaqueta los datos binarios de un documento XML fuera del infoset, en un «XOP Package» (normalmente MIME multipart, como en MTOM), y los referencia con xop:Include.
+12. **[2023]** ¿Cuál de los siguientes NO es un framework para javascript?
+   - **Respuesta correcta:** JDBC
+   - **Clave:** JDBC es la API de Java para conectarse a bases de datos. Angular y React son frameworks o librerías de JavaScript y Bootstrap, un framework de CSS y JS.
+13. **[2023]** ¿Cuál de los siguientes lenguajes está relacionado con el desarrollo en backend?
+   - **Respuesta correcta:** GO
+   - **Clave:** Go es un lenguaje muy usado en el backend (servicios y APIs). Sass es un preprocesador CSS, XML un lenguaje de marcado y Angular, un framework de frontend.
+14. **[2019]** Señale la respuesta correcta en relación a las tecnologías y herramientas de desarrollo front-end:
+   - **Respuesta correcta:** Sass, Less y Stylus, son preprocesadores de CSS.
+   - **Clave:** Sass, Less y Stylus son preprocesadores de CSS. Postman sirve para probar APIs REST, Node.js está construido sobre el motor V8 de Chrome y Bootstrap es un framework de interfaz.
+15. **[2019]** En el lenguaje XML, ¿cuál de las siguientes sentencias sería correcta para añadir comentarios?
+   - **Respuesta correcta:** <!-- Aquí va el comentario -->
+   - **Clave:** En XML los comentarios se escriben <!-- comentario --> y no pueden contener la secuencia «--».
+16. **[2019]** Indique cuál de las siguientes característica de JavaScript es INCORRECTA:
+   - **Respuesta correcta:** Proporciona funciones de segunda clase.
+   - **Clave:** La afirmación incorrecta es la b): en JavaScript las funciones son de primera clase, es decir, se pueden asignar a variables, pasar como argumento y devolver.
+17. **[2018]** Con respecto a JSON, señale la correcta:
+   - **Respuesta correcta:** Es un formato de intercambio de datos.
+   - **Clave:** JSON (JavaScript Object Notation) es un formato ligero de intercambio de datos, independiente del lenguaje.
+18. **[2018]** Señale cuál NO es una opción a la hora de desarrollar una aplicación móvil:
+   - **Respuesta correcta:** Desarrollo de aplicaciones web graduales.
+   - **Clave:** Las apps móviles pueden ser nativas, híbridas o web progresivas (PWA). «Web graduales» no existe.
+19. **[2018]** ¿Cuál de las siguientes opciones representa una de las nuevas etiquetas introducidas por HTML5?
+   - **Respuesta correcta:** <progress>
+   - **Clave:** <progress> es una etiqueta nueva de HTML5; <socialmedia>, <blog> y <navigation> no existen (la de navegación es <nav>).
+20. **[2018]** Considerando como premisa la existencia del archivo foto.jpg en la misma ubicación que el archivo que contiene el código HTML indicado a continuación, ¿qué mostraría en pantalla el siguiente código?
+<a href="https://www.boe.es"><img src="foto.jpg" alt="Acceso al BOE"/></a>
+   - **Respuesta correcta:** Mostraría la imagen foto.jpg siendo esta un hipervínculo a la página https://www.boe.es
+   - **Clave:** Si la imagen existe se muestra y actúa como enlace; el texto alt solo aparece si la imagen no carga o para tecnologías de apoyo.
+21. **[2025]** Según el HTML Living Standard de WHATWG, ¿en qué posición debe aparecer la declaración DOCTYPE dentro de la estructura de un documento HTML?
+   - **Respuesta correcta:** En la primera línea, antes del elemento raíz <html>.
+   - **Clave:** La declaración <!DOCTYPE html> va al principio del documento, antes del elemento raíz <html>.
+22. **[2024]** ¿Qué hará el siguiente código de JavaScript console.log(10 === ‘10')?
+   - **Respuesta correcta:** Imprimirá false.
+   - **Clave:** === es la igualdad estricta: compara valor y tipo sin convertirlos. 10 es un número y '10' una cadena, así que devuelve false. Con ==, que convierte tipos, daría true.
+23. **[2024]** En CSS3, ¿cuál de las siguientes unidades de medida NO es relativa?
+   - **Respuesta correcta:** Q
+   - **Clave:** Q (cuartos de milímetro) es una unidad absoluta de CSS, como cm, mm, in, pt, pc y px. vw, ex y ch son relativas.
+24. **[2022]** ¿Cuál de estos elementos permiten definir la presentación y estilos de una página web?
+   - **Respuesta correcta:** CSS
+   - **Clave:** CSS (hojas de estilo en cascada) define la presentación de las páginas web. XSS es un ataque (Cross-Site Scripting).
+25. **[2022]** Cuál es una de las restricciones básicas que introduce XHTML referente a la sintaxis de sus etiquetas:
+   - **Respuesta correcta:** Para elementos vacíos, se requieren etiquetas finales.
+   - **Clave:** XHTML exige cerrar todos los elementos, también los vacíos (<br />). Además, las etiquetas van en minúscula, el anidamiento debe ser correcto y los atributos no se pueden minimizar.
+26. **[2019]** Indique cuáles de las siguientes etiquetas NO fueron introducidas como novedad en HTML5.
+   - **Respuesta correcta:** <details> y <mark>
+   - **Clave:** La plantilla definitiva del INAP da la c), aunque <details> y <mark> sí son etiquetas nuevas de HTML5. Técnicamente, la única etiqueta que no es nueva es <caption> (de la opción d), que ya existía en HTML 4. <footer>, <header> y <nav> también son nuevas. Para el examen, cuenta la plantilla oficial.
+27. **[2019]** Señale la respuesta correcta en relación a las tecnologías y herramientas de desarrollo front-end:
+   - **Respuesta correcta:** Sass, Less y Stylus, son preprocesadores de CSS.
+   - **Clave:** Sass, Less y Stylus son preprocesadores de CSS. Postman sirve para probar APIs REST, Node.js está construido sobre el motor V8 de Chrome y Bootstrap es un framework de interfaz.
+28. **[2018]** Señale cuál de las siguientes es una plataforma para el desarrollo de apps multiplataforma de Microsoft:
+   - **Respuesta correcta:** Xamarin
+   - **Clave:** Xamarin era la plataforma de Microsoft para crear apps multiplataforma en C#; su sucesora es .NET MAUI (el soporte de Xamarin terminó en mayo de 2024). PhoneGap, Titanium e Ionic no son de Microsoft.
+29. **[2018]** Señale cuál de las siguientes etiquetas ha sido eliminada en HTML5:
+   - **Respuesta correcta:** <big>
+   - **Clave:** HTML5 eliminó etiquetas de presentación como <big>, <center>, <font> y <strike>, porque el estilo se define con CSS. <article> es nueva en HTML5.

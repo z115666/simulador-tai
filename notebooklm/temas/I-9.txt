@@ -1,0 +1,161 @@
+# TAI 2027 · Tema I.9
+Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
+
+## Tema I.9: Sedes electrónicas, canales y puntos de acceso, identificación y autenticación, e infraestructuras y servicios comunes
+
+Principios y estructura del RD 203/2021; portal de internet, sede electrónica y sede asociada; Punto de Acceso General y Carpeta Ciudadana; canales de asistencia; identificación y firma de interesados y de las Administraciones (sello, CSV, actuación automatizada); Cl@ve y nodo eIDAS; y el catálogo de infraestructuras y servicios comunes (Red SARA, SIR, Notific@, DEHú, PID, @firma, Apodera, Habilit@, INSIDE, ARCHIVE, DIR3, SIA, FACe…).
+
+### Ideas clave para el examen
+- Portal de internet (art. 39 Ley 40/2015) ≠ sede electrónica (art. 38): la sede tiene responsabilidad sobre integridad, veracidad y actualización y se identifica con certificado cualificado de autenticación de sitio web.
+- Punto de Acceso General electrónico de la AGE: administracion.gob.es, con su sede asociada y la Carpeta Ciudadana.
+- Actuación administrativa automatizada: sello electrónico de Administración u órgano, o Código Seguro de Verificación (CSV).
+- Cl@ve: Cl@ve PIN, Cl@ve Permanente y Cl@ve Firma (certificados en la nube).
+- PID: verificación de datos entre Administraciones (el ciudadano no aporta certificados). SIR: interconexión de registros. DEHú: buzón único de notificaciones.
+
+### Normativa y referencias oficiales
+- RD 203/2021, Reglamento de actuación y funcionamiento del sector público por medios electrónicos (https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032)
+- Ley 40/2015 (arts. 38-46 y 155-158) (https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566)
+- Portal de Administración Electrónica (PAe): catálogo de servicios comunes (https://administracionelectronica.gob.es/)
+- Punto de Acceso General (https://administracion.gob.es/)
+- RD 1118/2024, Estatuto de la Agencia Estatal de Administración Digital (https://www.boe.es/buscar/act.php?id=BOE-A-2024-22929)
+
+### 1. El RD 203/2021: objeto y principios
+- Desarrolla la Ley 39/2015 y la Ley 40/2015 en lo relativo a la actuación y el funcionamiento electrónico del sector público. Se aplica a todo el sector público (con matices en las universidades y el sector institucional).
+- Principios generales de la actuación electrónica (art. 2): neutralidad tecnológica y adaptabilidad al progreso de las tecnologías; accesibilidad; facilidad de uso; interoperabilidad; proporcionalidad (garantías y medidas de seguridad adecuadas a la naturaleza de cada trámite); y personalización y proactividad (servicios precumplimentados y anticipación a las necesidades del usuario).
+- Canales de asistencia para el acceso a los servicios electrónicos: presencial (oficinas de asistencia en materia de registros), portales de internet y sedes electrónicas, redes sociales, telefónico, correo electrónico y cualquier otro canal que pueda establecerse.
+- Las AAPP deben garantizar la asistencia en el uso de medios electrónicos, en particular en la identificación, la firma, la presentación en el registro y la obtención de copias auténticas, y mantener un registro de funcionarios habilitados.
+
+### 2. Portal de internet, sede electrónica y sede asociada
+| Concepto | Regulación | Claves |
+| --- | --- | --- |
+| Portal de internet | Art. 39 Ley 40/2015 y RD 203/2021 | Punto de acceso electrónico cuya titularidad corresponde a una Administración que permite el acceso a través de internet a la información publicada y, en su caso, a la sede |
+| Sede electrónica | Art. 38 Ley 40/2015 y RD 203/2021 | Dirección electrónica disponible para los ciudadanos a través de redes de telecomunicaciones cuya titularidad corresponde a una Administración u organismo en el ejercicio de sus competencias. El titular responde de la integridad, veracidad y actualización de la información y servicios. Se identifica con certificado cualificado de autenticación de sitio web o equivalente y garantiza comunicaciones seguras |
+| Sede electrónica asociada | RD 203/2021 | Se crea por razones técnicas y organizativas, vinculada a una sede principal |
+| Creación de sedes en la AGE | RD 203/2021 | Por orden de la persona titular del Departamento o resolución del titular del organismo, publicada en el BOE; se incluyen en el directorio del Punto de Acceso General |
+
+- Contenido mínimo de la sede (RD 203/2021): identificación del órgano titular y del responsable de la gestión; normativa de creación; información para su correcta utilización (mapa, fecha y hora oficial y calendario de días inhábiles); servicios disponibles y carta de servicios; relación de sistemas de identificación y firma admitidos; acceso al registro electrónico; verificación de los sellos electrónicos y del CSV; notificaciones; acceso al estado de tramitación; formulario de quejas y sugerencias; tablón de anuncios y edictos; y declaración de accesibilidad.
+- Sistemas de identificación de las sedes: certificados cualificados de autenticación de sitio web (art. 38.6 Ley 40/2015).
+
+### 3. Punto de Acceso General y Carpeta Ciudadana
+- Punto de Acceso General electrónico (PAGe) de la AGE: administracion.gob.es, gestionado por el Ministerio competente en función pública. Facilita el acceso a los servicios, trámites e información de los órganos de la AGE y de su sector público, y dispone de una sede electrónica asociada.
+- Carpeta Ciudadana del sector público estatal: área personalizada en la sede del PAGe donde, previa identificación, el interesado accede a sus expedientes, notificaciones (DEHú), registros, apoderamientos y datos que obran en poder de las Administraciones. Disponible también como app (Mi Carpeta Ciudadana).
+- Cada Administración (autonómica, local) dispone de su propio punto de acceso general.
+
+### 4. Identificación y firma de los interesados
+- Sistemas de identificación (art. 9 Ley 39/2015): certificados electrónicos cualificados de firma, certificados cualificados de sello y sistemas de clave concertada u otros que las Administraciones consideren válidos, con registro previo de usuario. Para los sistemas distintos de los certificados (como las claves concertadas), la Ley 39/2015 exige desde el 30-6-2022 (Ley 11/2022) una COMUNICACIÓN previa con declaración responsable a la Secretaría General de Administración Digital, y el sistema no produce efectos hasta pasados dos meses. Hasta esa fecha exigía autorización previa, y el RD 203/2021 (arts. 26 a 28) todavía conserva esa redacción: ante la duda prevalece la ley.
+- Cl@ve, plataforma común del sector público estatal para la identificación y firma con claves concertadas: Cl@ve PIN (para uso esporádico: código de validez limitada en el tiempo recibido en la app o por SMS), Cl@ve Permanente (usuario y contraseña reforzados con código de un solo uso) y Cl@ve Firma (firma con certificados electrónicos centralizados custodiados en la nube). Permite además el acceso con DNIe y certificado electrónico, y la identificación de ciudadanos de la UE.
+- Registro en Cl@ve: presencial en oficinas de registro, por internet con certificado o DNIe, por internet con carta de invitación o mediante videollamada.
+- Nodo eIDAS español: conecta Cl@ve con los nodos de otros Estados miembros para el reconocimiento transfronterizo de la identificación electrónica.
+- Los interesados pueden ser identificados y firmar a través de funcionario público habilitado cuando no dispongan de medios (art. 12 Ley 39/2015).
+
+### 5. Identificación y firma de las Administraciones
+| Instrumento | Regulación | Uso |
+| --- | --- | --- |
+| Sello electrónico de Administración, órgano u organismo | Art. 40 Ley 40/2015 | Identificación de la Administración y firma de actuaciones automatizadas; basado en certificado cualificado; relación de sellos publicada en la sede |
+| Código Seguro de Verificación (CSV) | Art. 42 Ley 40/2015 | Vincula el documento con su emisor y permite comprobar su integridad accediendo a la sede |
+| Actuación administrativa automatizada | Art. 41 Ley 40/2015 | Actos realizados íntegramente por medios electrónicos sin intervención directa de un empleado público. Debe establecerse previamente el órgano responsable a efectos de impugnación. Se firma con sello electrónico o CSV |
+| Firma del personal | Art. 43 Ley 40/2015 | Firma del titular del órgano o empleado público con certificado de empleado público (puede incluir seudónimo en casos justificados) |
+| Intercambio de datos en entornos cerrados | Art. 44 Ley 40/2015 | Documentos electrónicos transmitidos en entornos cerrados de comunicación, válidos para identificación y autenticación de emisor y receptor |
+
+### 6. Infraestructuras y servicios comunes de administración electrónica
+La AGE pone a disposición de todas las Administraciones un catálogo de soluciones comunes, coordinado por la Agencia Estatal de Administración Digital (AEAD) y publicado en el Portal de Administración Electrónica (PAe) y en el Centro de Transferencia de Tecnología (CTT).
+
+| Servicio | Función |
+| --- | --- |
+| Red SARA | Red de comunicaciones que interconecta las Administraciones españolas (AGE, CCAA, entidades locales) y las conecta con la red europea sTESTA |
+| SIR (Sistema de Interconexión de Registros) | Intercambio electrónico de asientos registrales entre Administraciones conforme a la norma SICRES |
+| GEISER y ORVE | GEISER: aplicación integral de registro en la nube. ORVE: oficina de registro virtual para digitalizar y remitir documentos en papel. Ambas integradas en SIR |
+| REG-AGE / Registro Electrónico General de la AGE | Presentación electrónica de escritos dirigidos a la AGE cuando no existe procedimiento específico |
+| Notific@ y DEHú | Notific@: plataforma que gestiona y envía notificaciones y comunicaciones. DEHú (Dirección Electrónica Habilitada única): punto único donde el ciudadano consulta todas sus notificaciones |
+| PID (Plataforma de Intermediación de Datos) y SVD | Verificación y consulta de datos (identidad, residencia, títulos, estar al corriente con Hacienda y Seguridad Social…) para que el ciudadano no aporte certificados; protocolo SCSP |
+| @firma, AutoFirma, VALIDe, FIRe y Portafirmas | @firma: plataforma de validación de certificados y firmas. AutoFirma: aplicación cliente de firma. VALIDe: validación en línea. FIRe: integración de firma. Port@firmas: circuitos de firma de documentos |
+| Cl@ve | Identificación y firma con claves concertadas y certificados en la nube |
+| Apodera (REA) | Registro Electrónico de Apoderamientos |
+| Habilit@ | Registro de funcionarios habilitados para asistir a los ciudadanos |
+| INSIDE | Gestión de documentos y expedientes electrónicos conforme al ENI |
+| ARCHIVE | Archivo electrónico de documentos y expedientes |
+| DIR3 | Directorio común de unidades orgánicas y oficinas de las Administraciones |
+| SIA (Sistema de Información Administrativa) | Inventario de procedimientos y servicios de las Administraciones |
+| FACe | Punto general de entrada de facturas electrónicas de la AGE |
+| NEDAES | Solución común para la gestión de la nómina de los empleados públicos |
+| Carpeta Ciudadana | Área personal del ciudadano en el Punto de Acceso General |
+
+### 7. Cooperación y reutilización
+- Relaciones electrónicas entre Administraciones (arts. 155-158 Ley 40/2015): transmisión de datos entre Administraciones con garantías de seguridad, integridad y disponibilidad; ENS y ENI como marcos comunes; reutilización de sistemas y aplicaciones (las Administraciones mantienen directorios actualizados de aplicaciones para su libre reutilización) y transferencia de tecnología.
+- Centro de Transferencia de Tecnología (CTT): repositorio de soluciones reutilizables de las Administraciones.
+- Comisión Sectorial de Administración Electrónica: órgano técnico de cooperación de la AGE, las CCAA y las entidades locales en materia de administración electrónica.
+
+### 8. Actualidad: identidad digital y servicios comunes en 2026
+- Agencia Estatal de Administración Digital (AEAD): Estatuto aprobado por el RD 1118/2024, de 5 de noviembre, y constituida el 21-2-2025. Sustituye a la Secretaría General de Administración Digital (SGAD), que quedó suprimida, y se subroga en sus funciones. Las leyes y reglamentos (Ley 39/2015, RD 203/2021, ENS, ENI) siguen citando a la SGAD: esas menciones se entienden hechas a la Agencia. El RD 1125/2024 regula la organización y los instrumentos operativos de la administración digital de la AGE.
+- DNI digital (MiDNI, RD 255/2025): desde el 2-4-2026 su aceptación es obligatoria para entidades públicas y privadas en la acreditación presencial. Su uso para trámites en línea y firma se prevé en una segunda fase (ver I.6).
+- Cartera Europea de Identidad Digital (eIDAS 2): los Estados deben ofrecerla hacia finales de 2026. Las sedes y servicios públicos que exijan autenticación fuerte deberán aceptarla junto a Cl@ve, el DNIe y los certificados cualificados.
+- Factura electrónica: FACe sigue siendo el punto general de entrada para los proveedores de la AGE; el RD 238/2026 regula la factura B2B entre empresas (ver I.6).
+- Los servicios comunes (Cl@ve, @firma, Notific@, Carpeta Ciudadana, GEISER/ORVE, Inside, Archive, SIR, PID/SCSP…) los presta la Agencia Estatal de Administración Digital (AEAD) y se catalogan en el Portal de Administración Electrónica (PAe).
+
+### Trampas típicas del tribunal INAP
+- Sede y portal se regulan en la Ley 40/2015 (arts. 38 y 39), no en la Ley 39/2015.
+- Las sedes de la AGE se crean por orden del titular del Departamento o resolución del titular del organismo, publicada en el BOE.
+- Actuación automatizada: sello electrónico o CSV (no firma de un funcionario concreto).
+- Cl@ve PIN es para uso esporádico; Cl@ve Permanente para uso habitual; Cl@ve Firma usa certificados en la nube.
+- La PID sirve para VERIFICAR datos que ya tienen las Administraciones; SIR intercambia ASIENTOS registrales.
+- DEHú es el buzón único de notificaciones; Notific@ es la plataforma que las envía.
+- Red SARA interconecta las AAPP españolas y conecta con la red europea sTESTA.
+- DIR3 = directorio de unidades; SIA = inventario de procedimientos.
+- Principio de proactividad del RD 203/2021: servicios precumplimentados y anticiparse a las necesidades.
+- La aceptación de MiDNI es obligatoria desde el 2-4-2026 solo para la identificación presencial; no sustituye todavía a Cl@ve o al certificado en los trámites en línea.
+- La SGAD está suprimida: sus funciones las ejerce la Agencia Estatal de Administración Digital (RD 1118/2024), aunque las normas anteriores sigan nombrando a la SGAD.
+
+### Flashcards de memorización rápida
+- **P:** ¿Dónde se accede a la Carpeta Ciudadana del sector público estatal? **R:** En la sede electrónica asociada del Punto de Acceso General de la AGE (administracion.gob.es).
+- **P:** Principio de proactividad (art. 2 RD 203/2021) **R:** Proporcionar servicios precumplimentados y anticiparse a las posibles necesidades del usuario.
+- **P:** Sistemas de firma de la actuación administrativa automatizada (art. 42 Ley 40/2015) **R:** Sello electrónico de Administración, órgano u organismo, o Código Seguro de Verificación (CSV).
+
+### Preguntas oficiales reales INAP 2019-2025 (16 preguntas)
+1. **[2025]** ¿Cuál de los siguientes NO es uno de los servicios de la Plataforma de Intermediación de Datos?
+   - **Respuesta correcta:** Consulta de datos de patrimonio.
+   - **Clave:** La Plataforma de Intermediación de Datos ofrece, entre otros, la consulta de identidad, de prestaciones por desempleo y de títulos no universitarios. Según la plantilla oficial, la «consulta de datos de patrimonio» no es uno de sus servicios.
+2. **[2025]** Según el artículo 2 del Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos, el principio de personalización y proactividad se entiende como la capacidad de las Administraciones Públicas para:
+   - **Respuesta correcta:** Proporcionar servicios precumplimentados y anticiparse a las posibles necesidades del usuario final, partiendo del conocimiento adquirido de este último.
+   - **Clave:** Art. 2 del RD 203/2021: el principio de personalización y proactividad es la capacidad de las Administraciones para ofrecer servicios precumplimentados y anticiparse a las necesidades del usuario a partir de lo que ya saben de él.
+3. **[2025]** De acuerdo con lo que establece el artículo 4 del Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos, entre los canales de asistencia para el acceso a los servicios electrónicos NO se encuentra:
+   - **Respuesta correcta:** Cita previa.
+   - **Clave:** Art. 4 del RD 203/2021: los canales de asistencia son el presencial (oficinas de asistencia en materia de registros), los portales de Internet y sedes electrónicas, las redes sociales, el teléfono, el correo electrónico y cualquier otro que se establezca. La cita previa no es un canal de asistencia.
+4. **[2025]** Señale la respuesta correcta sobre la Carpeta Ciudadana del sector público estatal:
+   - **Respuesta correcta:** Es accesible a través de la sede electrónica del PAGe de la Administración General del Estado.
+   - **Clave:** La Carpeta Ciudadana del sector público estatal es accesible a través de la sede electrónica del Punto de Acceso General (PAGe). Permite consultar los expedientes y datos propios del interesado, con los límites que establece la ley.
+5. **[2025]** Según establece el Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos, indique qué afirmación es correcta sobre el funcionamiento del Registro de Funcionarios Habilitados:
+   - **Respuesta correcta:** Deberá ser plenamente interoperable con los registros u otros sistemas equivalentes que se creen por las comunidades autónomas y las entidades locales a los efectos de comprobar la validez de las habilitaciones de los funcionarios habilitados.
+   - **Clave:** El RD 203/2021 exige que el registro de funcionarios habilitados de la AGE sea plenamente interoperable con los registros equivalentes de las comunidades autónomas y las entidades locales, para comprobar la validez de las habilitaciones.
+6. **[2025]** Señale cuál de los siguientes NO es un producto incluido dentro del Portfolio SCSPv3 (Sustitución de Certificados en Soporte Papel):
+   - **Respuesta correcta:** SCSP – SOAP.
+   - **Clave:** Según la plantilla oficial, el portfolio SCSPv3 incluye las librerías SCSPv3, el cliente ligero y SCSP-WS. «SCSP – SOAP» no es uno de sus productos.
+7. **[2024]** Tal y como se recoge en la Resolución de 14 de diciembre de 2015, de la Dirección de Tecnologías de la Información y las Comunicaciones, por la que se establecen las prescripciones técnicas necesarias para el desarrollo y aplicación del sistema Cl@ve, señale la respuesta correcta:
+   - **Respuesta correcta:** Permitirá también el acceso a servicios de firma electrónica, en particular, a servicios de firma de documentos electrónicos mediante certificados electrónicos centralizados.
+   - **Clave:** Cl@ve integra también el acceso a la firma electrónica con certificados centralizados en la nube (Cl@ve Firma). Ofrece dos modalidades de claves concertadas (Cl@ve PIN y Cl@ve permanente) y dos niveles de registro (básico y avanzado).
+8. **[2024]** De acuerdo con el Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos, ¿cuál de las siguientes opciones forma parte del contenido mínimo que debe contener una sede electrónica?
+   - **Respuesta correcta:** Normativa reguladora del Registro al que se acceda a través de la sede electrónica.
+   - **Clave:** Según la plantilla oficial, la normativa reguladora del registro al que se accede a través de la sede forma parte del contenido mínimo de una sede electrónica (RD 203/2021).
+9. **[2024]** Marque la respuesta correcta relacionada con el nodo eIDAS español:
+   - **Respuesta correcta:** Utiliza un sistema de intercambio de mensajes conforme al estándar SAML 2.0.
+   - **Clave:** El nodo eIDAS español intercambia mensajes con el estándar SAML 2.0. Las Administraciones se integran con él a través de Cl@ve y permite reconocer identidades electrónicas notificadas de otros Estados de la UE, no de la OCDE.
+10. **[2023]** Señale la respuesta correcta referente a los servicios comunes en materia de administración electrónica:
+   - **Respuesta correcta:** CIRCAB poderosa herramienta de trabajo en grupo para intercambio de información y trabajo colaborativo.
+   - **Clave:** CIRCABC es una herramienta colaborativa de la Comisión Europea, ofrecida también como servicio común, para que grupos de trabajo compartan documentos e información.
+11. **[2019]** Dentro de los servicios horizontales de Administración Electrónica, indique la afirmación correcta respecto a la funcionalidad principal del producto eVisor:
+   - **Respuesta correcta:** Es una aplicación web de generación de copia auténtica en papel de documentos con firma electrónica y de justificantes de firma electrónica.
+   - **Clave:** eVisor genera copias auténticas en papel de documentos firmados electrónicamente y justificantes de firma, con un CSV para comprobarlos.
+12. **[2019]** ¿Qué solución común permite la gestión de la nómina de empleados públicos?
+   - **Respuesta correcta:** NEDAES
+   - **Clave:** NEDAES es la aplicación estándar de la AGE para gestionar la nómina de los empleados públicos. SOROLLA2 es de gestión económico-presupuestaria y BADARAL es la base de datos de órganos de representación.
+13. **[2018]** Indique cuál es la solución que proporciona un inventario unificado y común de las unidades orgánicas y oficinas asociadas de las Administraciones públicas:
+   - **Respuesta correcta:** DIR3
+   - **Clave:** DIR3 es el Directorio Común de unidades orgánicas y oficinas de las Administraciones públicas.
+14. **[2018]** Con respecto a la solución horizontal Port@firmas AGE, señale la INCORRECTA:
+   - **Respuesta correcta:** La versión para clientes o aplicaciones móviles estará disponible a principios de 2020.
+   - **Clave:** Port@firmas es la solución de la AGE para firmar en flujos de trabajo e integrarse por servicios web. La afirmación sobre una versión móvil «a principios de 2020» es la incorrecta, según la plantilla oficial.
+15. **[2025]** De conformidad con el artículo 17 del Real Decreto 209/2003, de 21 de febrero, por el que se regulan los registros y las notificaciones telemáticas, así como la utilización de medios telemáticos para la sustitución de la aportación de certificados por los ciudadanos, ¿cuándo podrá realizarse la presentación de solicitudes, escritos y comunicaciones en los registros telemáticos?
+   - **Respuesta correcta:** Durante las 24 horas de todos los días del año.
+   - **Clave:** Según el art. 17 del RD 209/2003 (hoy derogado), los registros telemáticos admitían presentaciones las 24 horas de todos los días del año. La Ley 39/2015 mantiene la misma regla para el registro electrónico (art. 31).
+16. **[2022]** Señale la respuesta correcta referente a los servicios comunes en materia de administración electrónica:
+   - **Respuesta correcta:** CIRCAB poderosa herramienta de trabajo en grupo para intercambio de información y trabajo colaborativo.
+   - **Clave:** CIRCABC es una herramienta colaborativa de la Comisión Europea, ofrecida también como servicio común, para que grupos de trabajo compartan documentos e información.

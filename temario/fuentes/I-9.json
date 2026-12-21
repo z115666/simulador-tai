@@ -18,6 +18,10 @@
   {
    "nombre": "Punto de Acceso General",
    "url": "https://administracion.gob.es/"
+  },
+  {
+   "nombre": "RD 1118/2024, Estatuto de la Agencia Estatal de Administración Digital",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2024-22929"
   }
  ],
  "resumen": "Principios y estructura del RD 203/2021; portal de internet, sede electrónica y sede asociada; Punto de Acceso General y Carpeta Ciudadana; canales de asistencia; identificación y firma de interesados y de las Administraciones (sello, CSV, actuación automatizada); Cl@ve y nodo eIDAS; y el catálogo de infraestructuras y servicios comunes (Red SARA, SIR, Notific@, DEHú, PID, @firma, Apodera, Habilit@, INSIDE, ARCHIVE, DIR3, SIA, FACe…).",
@@ -85,7 +89,7 @@
   {
    "h": "4. Identificación y firma de los interesados",
    "lista": [
-    "Sistemas de identificación (art. 9 Ley 39/2015): certificados electrónicos cualificados de firma, certificados cualificados de sello y sistemas de clave concertada u otros que las Administraciones consideren válidos, con registro previo de usuario. Los sistemas distintos de los certificados (como las claves concertadas) requieren autorización previa de la Secretaría General de Administración Digital, que solo puede denegarla por motivos de seguridad pública.",
+    "Sistemas de identificación (art. 9 Ley 39/2015): certificados electrónicos cualificados de firma, certificados cualificados de sello y sistemas de clave concertada u otros que las Administraciones consideren válidos, con registro previo de usuario. Para los sistemas distintos de los certificados (como las claves concertadas), la Ley 39/2015 exige desde el 30-6-2022 (Ley 11/2022) una COMUNICACIÓN previa con declaración responsable a la Secretaría General de Administración Digital, y el sistema no produce efectos hasta pasados dos meses. Hasta esa fecha exigía autorización previa, y el RD 203/2021 (arts. 26 a 28) todavía conserva esa redacción: ante la duda prevalece la ley.",
     "Cl@ve, plataforma común del sector público estatal para la identificación y firma con claves concertadas: Cl@ve PIN (para uso esporádico: código de validez limitada en el tiempo recibido en la app o por SMS), Cl@ve Permanente (usuario y contraseña reforzados con código de un solo uso) y Cl@ve Firma (firma con certificados electrónicos centralizados custodiados en la nube). Permite además el acceso con DNIe y certificado electrónico, y la identificación de ciudadanos de la UE.",
     "Registro en Cl@ve: presencial en oficinas de registro, por internet con certificado o DNIe, por internet con carta de invitación o mediante videollamada.",
     "Nodo eIDAS español: conecta Cl@ve con los nodos de otros Estados miembros para el reconocimiento transfronterizo de la identificación electrónica.",
@@ -131,7 +135,7 @@
   },
   {
    "h": "6. Infraestructuras y servicios comunes de administración electrónica",
-   "p": "La AGE pone a disposición de todas las Administraciones un catálogo de soluciones comunes, coordinado por la Secretaría General de Administración Digital (SGAD) y publicado en el Portal de Administración Electrónica (PAe) y en el Centro de Transferencia de Tecnología (CTT).",
+   "p": "La AGE pone a disposición de todas las Administraciones un catálogo de soluciones comunes, coordinado por la Agencia Estatal de Administración Digital (AEAD) y publicado en el Portal de Administración Electrónica (PAe) y en el Centro de Transferencia de Tecnología (CTT).",
    "tabla": {
     "cols": [
      "Servicio",
@@ -220,10 +224,11 @@
   {
    "h": "8. Actualidad: identidad digital y servicios comunes en 2026",
    "lista": [
+    "Agencia Estatal de Administración Digital (AEAD): Estatuto aprobado por el RD 1118/2024, de 5 de noviembre, y constituida el 21-2-2025. Sustituye a la Secretaría General de Administración Digital (SGAD), que quedó suprimida, y se subroga en sus funciones. Las leyes y reglamentos (Ley 39/2015, RD 203/2021, ENS, ENI) siguen citando a la SGAD: esas menciones se entienden hechas a la Agencia. El RD 1125/2024 regula la organización y los instrumentos operativos de la administración digital de la AGE.",
     "DNI digital (MiDNI, RD 255/2025): desde el 2-4-2026 su aceptación es obligatoria para entidades públicas y privadas en la acreditación presencial. Su uso para trámites en línea y firma se prevé en una segunda fase (ver I.6).",
     "Cartera Europea de Identidad Digital (eIDAS 2): los Estados deben ofrecerla hacia finales de 2026. Las sedes y servicios públicos que exijan autenticación fuerte deberán aceptarla junto a Cl@ve, el DNIe y los certificados cualificados.",
     "Factura electrónica: FACe sigue siendo el punto general de entrada para los proveedores de la AGE; el RD 238/2026 regula la factura B2B entre empresas (ver I.6).",
-    "Los servicios comunes (Cl@ve, @firma, Notific@, Carpeta Ciudadana, GEISER/ORVE, Inside, Archive, SIR, PID/SCSP…) los presta la Secretaría General de Administración Digital (SGAD) y se catalogan en el Portal de Administración Electrónica (PAe)."
+    "Los servicios comunes (Cl@ve, @firma, Notific@, Carpeta Ciudadana, GEISER/ORVE, Inside, Archive, SIR, PID/SCSP…) los presta la Agencia Estatal de Administración Digital (AEAD) y se catalogan en el Portal de Administración Electrónica (PAe)."
    ]
   }
  ],
@@ -237,7 +242,8 @@
   "Red SARA interconecta las AAPP españolas y conecta con la red europea sTESTA.",
   "DIR3 = directorio de unidades; SIA = inventario de procedimientos.",
   "Principio de proactividad del RD 203/2021: servicios precumplimentados y anticiparse a las necesidades.",
-  "La aceptación de MiDNI es obligatoria desde el 2-4-2026 solo para la identificación presencial; no sustituye todavía a Cl@ve o al certificado en los trámites en línea."
+  "La aceptación de MiDNI es obligatoria desde el 2-4-2026 solo para la identificación presencial; no sustituye todavía a Cl@ve o al certificado en los trámites en línea.",
+  "La SGAD está suprimida: sus funciones las ejerce la Agencia Estatal de Administración Digital (RD 1118/2024), aunque las normas anteriores sigan nombrando a la SGAD."
  ],
  "flashcards": [
   {

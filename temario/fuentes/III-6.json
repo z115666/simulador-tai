@@ -1,0 +1,614 @@
+{
+ "b": "III",
+ "t": 6,
+ "tit": "Arquitectura cliente/servidor y multicapa; arquitecturas de servicios web y protocolos asociados",
+ "normas": [
+  {
+   "nombre": "W3C · SOAP 1.2",
+   "url": "https://www.w3.org/TR/soap12/"
+  },
+  {
+   "nombre": "W3C · WSDL 2.0",
+   "url": "https://www.w3.org/TR/wsdl20/"
+  },
+  {
+   "nombre": "OASIS · WS-Security, WS-SecureConversation, SAML 2.0 y UDDI",
+   "url": "https://www.oasis-open.org/standards/"
+  },
+  {
+   "nombre": "R. Fielding (2000): tesis doctoral que define REST",
+   "url": "https://ics.uci.edu/~fielding/pubs/dissertation/top.htm"
+  },
+  {
+   "nombre": "OpenAPI Specification",
+   "url": "https://spec.openapis.org/oas/latest.html"
+  },
+  {
+   "nombre": "RFC 9110: semántica de HTTP",
+   "url": "https://www.rfc-editor.org/rfc/rfc9110"
+  },
+  {
+   "nombre": "RFC 6749 (OAuth 2.0) y RFC 7519 (JWT)",
+   "url": "https://www.rfc-editor.org/rfc/rfc6749"
+  },
+  {
+   "nombre": "PAe · Plataforma de Intermediación de Datos y protocolo SCSP",
+   "url": "https://administracionelectronica.gob.es/ctt/svd"
+  }
+ ],
+ "resumen": "Tema muy presente en los supuestos de desarrollo porque los sistemas de la Administración se integran con servicios web (Cl@ve, Notific@, GEISER, la Plataforma de Intermediación). Cubre el modelo cliente/servidor y el reparto de funciones, las arquitecturas de dos, tres y n capas, el middleware, la escalabilidad y el balanceo, SOA y microservicios, los servicios web SOAP (WSDL, UDDI, WSIL y WS-*), REST y el diseño de API, los códigos HTTP, la comparación entre estilos, las herramientas para documentar y probar, y la seguridad (WS-Security, SAML, OAuth 2.0, OpenID Connect, JWT y CORS).",
+ "clave": [
+  "Tres capas: presentación, lógica de negocio y datos; cada capa solo habla con la contigua. Los datos pasan de una a otra en DTO. Inconveniente: MÁS comunicaciones entre capas, no menos.",
+  "SOA tiene cuatro componentes: servicio, proveedor, consumidor y registro de servicios.",
+  "SOAP 1.2 es la última versión. Mensaje siempre XML: Envelope (obligatorio), Header (opcional), Body (obligatorio) y Fault (opcional, dentro de Body). «Title» no existe.",
+  "WSDL describe el servicio; UDDI lo publica y localiza en un registro; WSIL es la alternativa descentralizada. Operaciones WSDL: one-way, request-response, solicit-response y notification.",
+  "REST es un estilo arquitectónico (Fielding, 2000), sin estado, con interfaz uniforme. Admite JSON, XML y otros formatos. No usa UDDI ni sirve para documentar servicios: se documenta con OpenAPI (YAML o JSON).",
+  "Seguros: GET, HEAD, OPTIONS, TRACE. Idempotentes: los anteriores más PUT y DELETE. POST y PATCH, no.",
+  "Códigos: 200 correcto; 201 recurso creado (con Location); 204 sin contenido; 400 petición incorrecta; 401 sin autenticar; 403 sin permiso; 404 no encontrado; 409 conflicto; 429 demasiadas peticiones; 500 error interno; 503 no disponible.",
+  "WS-Security firma, cifra e incorpora credenciales al mensaje SOAP (BinarySecurityToken lleva certificados X.509 o tickets Kerberos). WS-SecureConversation establece contextos de seguridad y deriva claves.",
+  "Java: JAX-RS (Jakarta RESTful Web Services) para REST y JAX-WS para SOAP; wsimport -p paquete fichero.wsdl genera las clases cliente. Spring Boot: @RestController y @GetMapping."
+ ],
+ "secciones": [
+  {
+   "h": "1. El modelo cliente/servidor",
+   "p": "Arquitectura en la que los clientes solicitan servicios y los servidores los prestan, comunicándose a través de una red mediante un protocolo. El servidor espera peticiones de forma pasiva; el cliente toma la iniciativa.",
+   "tabla": {
+    "cols": [
+     "Concepto",
+     "Descripción"
+    ],
+    "rows": [
+     [
+      "Cliente ligero (thin)",
+      "Solo presentación; la lógica está en el servidor (navegador web)"
+     ],
+     [
+      "Cliente pesado (fat/rich)",
+      "Contiene gran parte de la lógica (aplicaciones de escritorio clásicas)"
+     ],
+     [
+      "Cliente híbrido o enriquecido",
+      "Aplicaciones web enriquecidas (SPA) que ejecutan lógica en el navegador"
+     ],
+     [
+      "Servidor",
+      "Atiende peticiones concurrentes; puede ser iterativo (una a la vez) o concurrente (procesos o hilos por petición, o asíncrono por eventos)"
+     ],
+     [
+      "Middleware",
+      "Software intermedio que oculta la heterogeneidad y facilita la comunicación (RPC, ORB/CORBA, mensajería MOM, servidores de aplicaciones, ESB)"
+     ]
+    ]
+   },
+   "lista": [
+    "Ventajas: centralización del control y de los datos, escalabilidad, mantenimiento más sencillo, seguridad. Inconvenientes: el servidor puede ser cuello de botella o punto único de fallo, y la red introduce latencia.",
+    "Modelo alternativo: entre iguales (peer-to-peer, P2P), donde cada nodo es cliente y servidor.",
+    "Reparto de funciones entre cliente y servidor (de menos a más carga en el cliente): presentación distribuida, presentación remota, lógica distribuida, gestión de datos remota y base de datos distribuida.",
+    "Cliente y servidor son PAPELES, no máquinas: un servidor de aplicaciones es cliente de la base de datos.",
+    "La validación en el cliente mejora la experiencia, pero no es un control de seguridad: se repite en el servidor."
+   ]
+  },
+  {
+   "h": "2. Arquitecturas de dos, tres y n capas",
+   "tabla": {
+    "cols": [
+     "Arquitectura",
+     "Reparto"
+    ],
+    "rows": [
+     [
+      "Dos capas",
+      "Cliente (presentación y lógica) + servidor de base de datos. Sencilla, pero escala mal y la lógica está distribuida en los clientes"
+     ],
+     [
+      "Tres capas",
+      "Presentación (interfaz) + lógica de negocio (servidor de aplicaciones) + datos (SGBD). Cada capa solo se comunica con la adyacente"
+     ],
+     [
+      "N capas",
+      "Se añaden capas (servidor web, servicios, integración, caché, balanceo…); mayor escalabilidad y separación de responsabilidades"
+     ]
+    ]
+   },
+   "lista": [
+    "Capa (tier) física frente a nivel (layer) lógico: varias capas lógicas pueden residir en la misma máquina.",
+    "Componentes típicos: balanceador de carga, servidor web (Apache httpd, Nginx, IIS: contenido estático y proxy inverso), servidor de aplicaciones (Tomcat, WildFly, Kestrel), servidor de bases de datos, caché (Redis) y colas de mensajes.",
+    "Escalabilidad vertical (más recursos a la máquina) y horizontal (más máquinas detrás de un balanceador). Alta disponibilidad mediante redundancia y sesiones sin estado o compartidas.",
+    "Ventajas de la arquitectura multinivel: modularidad, mantenimiento, reutilización, escalabilidad independiente por capa y seguridad (la base de datos no se expone). Inconvenientes: más saltos de red, más latencia y más complejidad. El examen da como INCORRECTO «menor coste de comunicaciones».",
+    "DTO (Data Transfer Object): objeto sin lógica que transporta datos entre capas. DAO: encapsula el acceso a datos. MVC organiza la capa de presentación; no es lo mismo que tres capas."
+   ]
+  },
+  {
+   "h": "3. Middleware, escalabilidad y alta disponibilidad",
+   "tabla": {
+    "cols": [
+     "Tipo de middleware",
+     "Ejemplos"
+    ],
+    "rows": [
+     [
+      "Acceso a datos",
+      "ODBC, JDBC, ADO.NET"
+     ],
+     [
+      "Llamada a procedimiento remoto",
+      "RPC, Java RMI (solo Java), CORBA (OMG: IDL y ORB, multilenguaje), DCOM (Microsoft), gRPC"
+     ],
+     [
+      "Orientado a mensajes (MOM)",
+      "JMS, AMQP (RabbitMQ), Apache Kafka, MQTT"
+     ],
+     [
+      "Monitor de transacciones",
+      "CICS, Tuxedo"
+     ],
+     [
+      "Servidor de aplicaciones",
+      "Tomcat (contenedor web), WildFly, WebLogic, IIS"
+     ],
+     [
+      "Bus de servicios (ESB)",
+      "Enrutado, transformación y orquestación entre sistemas"
+     ]
+    ]
+   },
+   "lista": [
+    "RPC: el stub del cliente empaqueta los parámetros (marshalling), los envía y el esqueleto del servidor los desempaqueta.",
+    "Mensajería: cola punto a punto (un único consumidor por mensaje) frente a publicación-suscripción (cada suscriptor recibe una copia). Desacopla en el tiempo y absorbe picos de carga.",
+    "Escalado vertical: más recursos en la misma máquina (tiene techo y no elimina el punto único de fallo). Escalado horizontal: más máquinas tras un balanceador; en los sistemas distribuidos la capacidad crece añadiendo máquinas (preguntado).",
+    "Balanceo: turno rotatorio (round robin), ponderado, menos conexiones o por IP de origen, con comprobaciones de salud. Problema de la sesión: sesiones pegajosas (sticky), sesión compartida (Redis) o servidor sin estado con token.",
+    "Proxy inverso (Nginx, Apache, HAProxy): delante de los servidores; termina TLS, almacena en caché y balancea. Proxy directo (Squid): delante de los clientes.",
+    "Alta disponibilidad: redundancia, conmutación por error (failover) y ausencia de puntos únicos de fallo. Un 99,9 % anual equivale a unas 8 horas y 46 minutos de parada."
+   ]
+  },
+  {
+   "h": "4. Sistemas distribuidos, SOA y microservicios",
+   "lista": [
+    "Sistema distribuido: conjunto de computadores independientes que se comunican por red y se coordinan para aparecer ante el usuario como un sistema único. Características: transparencia (de acceso, ubicación, replicación, fallos…), concurrencia, ausencia de reloj global, fallos independientes y escalabilidad. Teorema CAP (tema II.5).",
+    "SOA (arquitectura orientada a servicios): la funcionalidad se expone como servicios reutilizables, débilmente acoplados y con contratos estándar; suele usar un bus de servicios empresarial (ESB) para orquestar, transformar y enrutar mensajes.",
+    "Microservicios: aplicación compuesta por servicios pequeños, desplegables de forma independiente, cada uno con su propia base de datos, comunicados por API ligeras (REST, gRPC) o mensajería. Patrones: API Gateway, descubrimiento de servicios, circuit breaker, configuración centralizada, sagas para transacciones distribuidas. Se despliegan en contenedores (tema IV.3).",
+    "Comunicación síncrona (petición-respuesta: REST, gRPC) frente a asíncrona (mensajería y eventos: colas JMS, RabbitMQ con AMQP, Apache Kafka, MQTT para IoT). Orquestación (un coordinador central) frente a coreografía (cada servicio reacciona a eventos).",
+    "RPC (llamada a procedimiento remoto) y sus evoluciones: Java RMI, CORBA (ORB e IDL, del OMG), DCOM, XML-RPC, JSON-RPC y gRPC.",
+    "Principios de SOA: contrato normalizado, bajo acoplamiento, abstracción, reutilización, autonomía, ausencia de estado, capacidad de ser descubierto y de componerse. Componentes: servicio, proveedor, consumidor y registro (preguntado con la PID).",
+    "Jakarta EE en microservicios: Jakarta RESTful Web Services para REST y MicroProfile para configuración, salud, métricas y tolerancia a fallos."
+   ],
+   "tabla": {
+    "cols": [
+     "Aspecto",
+     "SOA",
+     "Microservicios"
+    ],
+    "rows": [
+     [
+      "Tamaño",
+      "Servicios empresariales amplios",
+      "Servicios pequeños, uno por capacidad de negocio"
+     ],
+     [
+      "Comunicación",
+      "ESB, a menudo SOAP",
+      "API ligeras (REST, gRPC) y eventos"
+     ],
+     [
+      "Datos",
+      "Suelen compartirse",
+      "Base de datos propia por servicio"
+     ],
+     [
+      "Despliegue",
+      "Conjunto",
+      "Independiente, en contenedores"
+     ],
+     [
+      "Lógica de integración",
+      "En el bus",
+      "En los propios servicios («extremos inteligentes, tuberías simples»)"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "5. Servicios web SOAP",
+   "p": "Un servicio web es un componente software que ofrece funcionalidad a través de la red mediante protocolos estándar e interoperables, con independencia de la plataforma y del lenguaje.",
+   "tabla": {
+    "cols": [
+     "Estándar",
+     "Función"
+    ],
+    "rows": [
+     [
+      "SOAP (W3C)",
+      "Protocolo de mensajería basado en XML. Mensaje: Envelope (sobre), Header (cabecera opcional: seguridad, transacciones) y Body (cuerpo), con elemento Fault para errores. Transporte habitual HTTP (también SMTP o JMS)"
+     ],
+     [
+      "WSDL (W3C)",
+      "Lenguaje XML que describe el servicio: tipos, mensajes, operaciones (portType/interface), enlaces (binding) y puntos de acceso (service/port). Es el contrato"
+     ],
+     [
+      "UDDI (OASIS)",
+      "Registro para publicar y descubrir servicios (páginas blancas, amarillas y verdes); hoy en desuso"
+     ],
+     [
+      "WSIL (Web Services Inspection Language)",
+      "Permite inspeccionar un sitio para descubrir los servicios que ofrece, de forma descentralizada"
+     ],
+     [
+      "XML Schema (XSD)",
+      "Define los tipos de datos de los mensajes"
+     ]
+    ]
+   },
+   "lista": [
+    "Mensaje SOAP: Envelope (raíz, obligatorio), Header (opcional), Body (obligatorio) y Fault (opcional, dentro de Body, para errores). SOAP 1.2 es la última versión; no existen 2.0 ni 2.1.",
+    "WSDL 1.1 frente a 2.0: portType pasa a llamarse interface; port, endpoint; definitions, description; y desaparece message. WSDL 2.0 describe el servicio a partir de un modelo abstracto de lo que ofrece y lo separa de los detalles concretos (binding y service).",
+    "Operaciones en WSDL 1.1: one-way (el servicio recibe y no responde), request-response (recibe y responde), solicit-response (envía y espera respuesta) y notification (envía y no espera respuesta).",
+    "UDDI: páginas blancas (contacto), amarillas (categoría) y verdes (información técnica). WSIL: documento de inspección en el propio sitio del proveedor; es un método alternativo de descubrimiento.",
+    "Estilos: documento/literal (el recomendado por WS-I) y RPC/encoded. Enfoques de desarrollo: contract-first (primero el WSDL) o code-first.",
+    "Pila WS-*: WS-Security (OASIS: firma y cifrado XML de los mensajes y tokens de seguridad: usuario/contraseña, X.509, SAML), WS-Trust (emisión de tokens por un STS), WS-SecureConversation (establecer y compartir contextos de seguridad y derivar claves de sesión), WS-Policy, WS-Addressing, WS-ReliableMessaging, WS-AtomicTransaction y WS-I Basic Profile (interoperabilidad).",
+    "Ejemplos en la Administración: la Plataforma de Intermediación de Datos y los servicios SCSP, SIR, Notific@ y @firma exponen servicios web SOAP firmados con WS-Security (y cada vez más REST).",
+    "Java: wsimport genera las clases cliente a partir de un WSDL (-p indica el paquete, -d el directorio de salida, -keep conserva los fuentes): wsimport -p notificaciones notifica.wsdl. wsgen hace lo contrario: genera los artefactos del servicio a partir de la clase. xjc genera clases desde un XSD.",
+    "En la Administración: Cl@ve, GEISER, Notific@ y la Plataforma de Intermediación (protocolo SCSP, Sustitución de Certificados en Soporte Papel, versión 3) exponen servicios SOAP; las peticiones se firman con WS-Security."
+   ]
+  },
+  {
+   "h": "6. REST y API web",
+   "p": "REST (Representational State Transfer) es un estilo arquitectónico definido por Roy Fielding en su tesis doctoral (2000). Una API REST expone recursos identificados por URI que se manipulan mediante representaciones (JSON, XML) con los métodos de HTTP.",
+   "lista": [
+    "Restricciones: cliente-servidor; sin estado (stateless: cada petición contiene toda la información necesaria); cacheable; interfaz uniforme (identificación de recursos, manipulación mediante representaciones, mensajes autodescriptivos e hipermedia como motor del estado, HATEOAS); sistema en capas; y código bajo demanda (opcional).",
+    "Modelo de madurez de Richardson: nivel 0 (un único punto final), 1 (recursos), 2 (verbos HTTP y códigos de estado) y 3 (hipermedia).",
+    "Diseño: sustantivos en plural en las URI (/alumnos/25/notas), filtrado y paginación con parámetros de consulta (?curso=3&page=2), versionado (/v1/) y códigos de estado coherentes (200 OK, 201 Created, 204 No Content, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 409 Conflict, 500 Internal Server Error).",
+    "Documentación y contratos: OpenAPI (antes Swagger) en YAML o JSON; generación de clientes y servidores. Llamada desde JavaScript: fetch('/api/alumnos').then(r => r.json()).",
+    "Otras API: GraphQL (lenguaje de consulta en el que el cliente pide exactamente los campos que necesita, con un único punto final y un esquema tipado), gRPC (Google: HTTP/2, Protocol Buffers, streaming bidireccional) y WebSocket (comunicación bidireccional persistente)."
+   ],
+   "tabla": {
+    "cols": [
+     "Método HTTP",
+     "Uso en REST",
+     "Seguro",
+     "Idempotente"
+    ],
+    "rows": [
+     [
+      "GET",
+      "Obtener un recurso o colección",
+      "Sí",
+      "Sí"
+     ],
+     [
+      "POST",
+      "Crear un recurso subordinado o ejecutar una acción",
+      "No",
+      "No"
+     ],
+     [
+      "PUT",
+      "Sustituir completamente un recurso (o crearlo en una URI conocida)",
+      "No",
+      "Sí"
+     ],
+     [
+      "PATCH",
+      "Modificar parcialmente un recurso",
+      "No",
+      "No necesariamente"
+     ],
+     [
+      "DELETE",
+      "Eliminar un recurso",
+      "No",
+      "Sí"
+     ],
+     [
+      "HEAD / OPTIONS",
+      "Cabeceras sin cuerpo / métodos permitidos (CORS)",
+      "Sí",
+      "Sí"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "7. Códigos de estado y buen diseño de una API REST",
+   "tabla": {
+    "cols": [
+     "Operación",
+     "Petición",
+     "Respuesta correcta"
+    ],
+    "rows": [
+     [
+      "Listar",
+      "GET /alumnos",
+      "200 OK con la colección"
+     ],
+     [
+      "Consultar uno",
+      "GET /alumnos/25",
+      "200 OK, o 404 Not Found"
+     ],
+     [
+      "Crear",
+      "POST /alumnos",
+      "201 Created, con la cabecera Location del nuevo recurso (no 200, 202 ni 204)"
+     ],
+     [
+      "Reemplazar",
+      "PUT /alumnos/25",
+      "200 OK o 204 No Content"
+     ],
+     [
+      "Modificar en parte",
+      "PATCH /alumnos/25",
+      "200 OK o 204 No Content"
+     ],
+     [
+      "Borrar",
+      "DELETE /alumnos/25",
+      "204 No Content"
+     ],
+     [
+      "Trabajo aceptado, aún sin terminar",
+      "POST /informes",
+      "202 Accepted"
+     ],
+     [
+      "Datos con formato incorrecto",
+      "Cualquiera",
+      "400 Bad Request"
+     ],
+     [
+      "Sin credenciales o no válidas",
+      "Cualquiera",
+      "401 Unauthorized"
+     ],
+     [
+      "Autenticado pero sin permiso",
+      "Cualquiera",
+      "403 Forbidden"
+     ],
+     [
+      "Conflicto (duplicado, versión)",
+      "POST o PUT",
+      "409 Conflict"
+     ],
+     [
+      "Tipo de contenido no admitido",
+      "POST o PUT",
+      "415 Unsupported Media Type"
+     ],
+     [
+      "Límite de peticiones superado",
+      "Cualquiera",
+      "429 Too Many Requests, con Retry-After"
+     ]
+    ]
+   },
+   "lista": [
+    "Ejemplo en Spring Boot (preguntado): @RestController en la clase y @GetMapping(\"/alumnos\") en el método que devuelve List<Alumno>. @RestController equivale a @Controller más @ResponseBody. En JAX-RS: @Path(\"/alumnos\"), @GET, @Produces(\"application/json\").",
+    "Documentación: OpenAPI (antes Swagger), en YAML o JSON; también RAML y API Blueprint. En SOAP, WSDL. REST no es un formato de documentación (preguntado).",
+    "Pruebas: Postman (para enviar JSON se elige Body → raw → JSON), curl, Insomnia; para SOAP, SoapUI.",
+    "Versionado: en la ruta (/v1/), en una cabecera o en un parámetro. Versionado semántico: MAYOR (cambios incompatibles), MENOR (funciones nuevas compatibles) y PARCHE (correcciones).",
+    "Formatos: se negocian con Accept (lo que el cliente admite) y Content-Type (lo que se envía). REST puede usar XML: la afirmación contraria es falsa (preguntado)."
+   ]
+  },
+  {
+   "h": "8. SOAP frente a REST",
+   "tabla": {
+    "cols": [
+     "Aspecto",
+     "SOAP",
+     "REST"
+    ],
+    "rows": [
+     [
+      "Naturaleza",
+      "Protocolo",
+      "Estilo arquitectónico"
+     ],
+     [
+      "Formato",
+      "Solo XML",
+      "JSON (habitual), XML, texto, binario"
+     ],
+     [
+      "Contrato",
+      "WSDL obligatorio",
+      "Opcional (OpenAPI)"
+     ],
+     [
+      "Transporte",
+      "HTTP, SMTP, JMS…",
+      "HTTP"
+     ],
+     [
+      "Estado",
+      "Puede mantener contexto",
+      "Sin estado"
+     ],
+     [
+      "Seguridad",
+      "WS-Security a nivel de mensaje",
+      "TLS a nivel de transporte, OAuth 2.0 y JWT"
+     ],
+     [
+      "Uso típico",
+      "Integraciones empresariales con requisitos formales (transacciones, firma de mensajes)",
+      "API web y móviles, microservicios"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "9. Seguridad e identidad en servicios",
+   "lista": [
+    "SAML 2.0 (OASIS): estándar XML para intercambiar aserciones de autenticación y autorización entre un proveedor de identidad (IdP) y un proveedor de servicios (SP); base del inicio de sesión único (SSO) federado. Cl@ve usa SAML para las pasarelas de identificación.",
+    "OAuth 2.0 (RFC 6749): marco de AUTORIZACIÓN delegada. Roles: propietario del recurso, cliente, servidor de autorización y servidor de recursos. Flujos: código de autorización (con PKCE para aplicaciones públicas), credenciales de cliente y dispositivo; tokens de acceso y de refresco.",
+    "OpenID Connect: capa de AUTENTICACIÓN sobre OAuth 2.0; emite un ID token en formato JWT.",
+    "JWT (JSON Web Token, RFC 7519): cabecera, carga útil (claims) y firma, codificados en Base64URL y separados por puntos. Firmado (JWS), no necesariamente cifrado (JWE).",
+    "Buenas prácticas: TLS siempre, autenticación mutua con certificados en integraciones entre organismos, limitación de peticiones (rate limiting) frente a la denegación de servicio, pasarela de API, validación de esquemas y registro de auditoría.",
+    "CORS (Cross-Origin Resource Sharing): el SERVIDOR autoriza con cabeceras (Access-Control-Allow-Origin) y el NAVEGADOR lo aplica. Origen = protocolo + dominio + puerto. Las peticiones no simples envían antes una consulta previa (preflight) con OPTIONS. No protege al servidor de peticiones hechas fuera del navegador."
+   ],
+   "tabla": {
+    "cols": [
+     "Mecanismo",
+     "Para qué sirve"
+    ],
+    "rows": [
+     [
+      "WS-Security (OASIS)",
+      "Integridad (firma XML), confidencialidad (cifrado XML) y credenciales en la cabecera SOAP: UsernameToken y BinarySecurityToken (certificados X.509 y tickets Kerberos). Seguridad de extremo a extremo"
+     ],
+     [
+      "WS-SecureConversation",
+      "Establecer y compartir contextos de seguridad y derivar claves"
+     ],
+     [
+      "TLS / HTTPS",
+      "Protege el canal punto a punto, no el mensaje una vez entregado"
+     ],
+     [
+      "SAML 2.0",
+      "Aserciones XML entre proveedor de identidad y de servicio; SSO (Cl@ve)"
+     ],
+     [
+      "OAuth 2.0",
+      "Autorización delegada"
+     ],
+     [
+      "OpenID Connect",
+      "Autenticación sobre OAuth 2.0"
+     ],
+     [
+      "JWT",
+      "Token firmado; se envía en Authorization: Bearer"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "10. Otros estilos de comunicación",
+   "tabla": {
+    "cols": [
+     "Estilo",
+     "Transporte",
+     "Cuándo conviene"
+    ],
+    "rows": [
+     [
+      "GraphQL",
+      "HTTP, un único punto final",
+      "El cliente elige los campos; evita pedir datos de más o de menos"
+     ],
+     [
+      "gRPC",
+      "HTTP/2 con Protocol Buffers (binario)",
+      "Comunicación interna de alto rendimiento y streaming"
+     ],
+     [
+      "WebSocket",
+      "Conexión TCP persistente que nace de una petición HTTP (101 Switching Protocols)",
+      "Comunicación bidireccional en tiempo real: chat, tableros"
+     ],
+     [
+      "SSE (Server-Sent Events)",
+      "HTTP",
+      "Avisos en un solo sentido, del servidor al cliente"
+     ],
+     [
+      "Webhook",
+      "HTTP",
+      "El servidor llama a la dirección del cliente cuando ocurre un evento"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "11. Cómo lo pregunta el tribunal",
+   "lista": [
+    "Primera parte: última versión de SOAP, partes del mensaje, finalidad de WSDL 2.0, operación one-way, WSIL, qué no es característico de REST (UDDI), WS-SecureConversation, API de Java para REST (JAX-RS) y ventaja falsa de la arquitectura multinivel.",
+    "Supuestos: integración con Cl@ve, Notific@, GEISER y PID (SOAP, XML, WS-Security, wsimport), componentes de SOA, controlador REST en Spring Boot, código 201 al crear, documentación OpenAPI en YAML o JSON, Postman con cuerpo raw y DTO entre capas.",
+    "Pista: si el enunciado habla de sobre, contrato o firma del mensaje, es SOAP; si habla de recursos, URI y verbos HTTP, es REST. HEVC es un códec de vídeo, no un estándar de servicios web (preguntado)."
+   ]
+  }
+ ],
+ "trampas": [
+  "WSDL describe el servicio; UDDI es el registro; SOAP es el protocolo de mensajes.",
+  "REST es un estilo arquitectónico, no un protocolo ni un estándar.",
+  "PUT es idempotente; POST no.",
+  "REST es SIN ESTADO: el servidor no guarda el contexto de sesión del cliente entre peticiones.",
+  "OAuth 2.0 es de autorización; OpenID Connect añade la autenticación.",
+  "Un JWT firmado no está cifrado: su contenido es legible.",
+  "WS-SecureConversation establece contextos de seguridad compartidos; WS-Security firma y cifra mensajes.",
+  "En tres capas, la presentación no accede directamente a los datos.",
+  "GraphQL usa un único punto final y el cliente define los campos de la respuesta.",
+  "SOAP 1.2 es la última versión; no hay SOAP 2.0 (WSDL sí tiene versión 2.0).",
+  "REST puede devolver XML, JSON u otros formatos; no está limitado a JSON.",
+  "Al crear un recurso se responde 201 Created, no 200 ni 204.",
+  "401 = no autenticado; 403 = sin permiso.",
+  "wsimport parte del WSDL y genera clases; wsgen parte de la clase y genera el WSDL.",
+  "CORS lo autoriza el servidor y lo aplica el navegador; no es una defensa del servidor.",
+  "WS-Security protege el mensaje de extremo a extremo; HTTPS solo el canal."
+ ],
+ "flashcards": [
+  {
+   "f": "Componentes de SOA",
+   "b": "Servicio, proveedor, consumidor y registro de servicios."
+  },
+  {
+   "f": "Partes de un mensaje SOAP",
+   "b": "Envelope, Header (opcional), Body y Fault (opcional, dentro de Body)."
+  },
+  {
+   "f": "Última versión de SOAP",
+   "b": "SOAP 1.2."
+  },
+  {
+   "f": "Operación WSDL one-way",
+   "b": "El servicio recibe un mensaje y no responde."
+  },
+  {
+   "f": "WSIL",
+   "b": "Método alternativo y descentralizado de descubrimiento de servicios web."
+  },
+  {
+   "f": "Autor y año de REST",
+   "b": "Roy Fielding, tesis doctoral de 2000."
+  },
+  {
+   "f": "Única restricción opcional de REST",
+   "b": "Código bajo demanda."
+  },
+  {
+   "f": "Código HTTP al crear un recurso",
+   "b": "201 Created."
+  },
+  {
+   "f": "Formatos de OpenAPI",
+   "b": "YAML y JSON."
+  },
+  {
+   "f": "API de Java para REST y para SOAP",
+   "b": "JAX-RS (Jakarta RESTful Web Services) y JAX-WS."
+  },
+  {
+   "f": "wsimport -p paquete fichero.wsdl",
+   "b": "Genera las clases cliente de un servicio SOAP en ese paquete."
+  },
+  {
+   "f": "BinarySecurityToken",
+   "b": "Elemento de WS-Security para certificados X.509 y tickets Kerberos."
+  },
+  {
+   "f": "WS-SecureConversation",
+   "b": "Establece y comparte contextos de seguridad y deriva claves."
+  },
+  {
+   "f": "DTO",
+   "b": "Objeto sin lógica que transporta datos entre capas."
+  },
+  {
+   "f": "Cuerpo JSON en Postman",
+   "b": "Body → raw."
+  }
+ ]
+}

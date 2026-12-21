@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 2026-12-22
+- **Verificación contra el BOE**: `scripts/boe_sync.py` descarga 41 normas consolidadas y `scripts/verificar_boe.py` contrasta los datos que citan artículos. Cada tema muestra si está contrastado o pendiente.
+- **Correcciones del Bloque I**: permisos por enfermedad de familiares (art. 48.a TREBEP: 5 y 4 días) y por duelo; permiso de nacimiento de 20 semanas (RDL 42/2026); prestación de cuidados en el entorno familiar (Ley 4/2026); régimen del art. 77 LOPDGDD; fecha de las nuevas prohibiciones de IA; claves concertadas (comunicación previa, Ley 11/2022); la SGAD se sustituye por la Agencia Estatal de Administración Digital.
+- **III.6 y III.8 ampliados a nivel de manual**; OWASP Top 10 actualizado a la edición de 2025.
+- **Vigilante del BOE** semanal, con aviso por incidencia, y **comprobación automática** en cada publicación, que además regenera las fuentes de NotebookLM.
+- **Pedir audio**: botón que abre una petición en GitHub, sin claves en la web. Una fuente por tema en `notebooklm/temas/`.
+- Copia anterior en versions/app-2026-12-22.* y versions/temario-2026-12-22/.
+
 ## 2026-12-21
 - Texto del temario sin ligaduras tipográficas: «->» y «=>» ya no se muestran ni se imprimen como flechas en los ejemplos de código.
 - Pack de NotebookLM regenerado con los temas nuevos (v=20261221b).

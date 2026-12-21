@@ -1,0 +1,215 @@
+# TAI 2027 · Tema IV.10
+Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
+
+## Tema IV.10: Redes locales: tipología, técnicas de transmisión, métodos de acceso y dispositivos de interconexión
+
+Tema de redes de área local con mucho dato técnico memorizable: topologías y sus elementos, la familia IEEE 802 (Ethernet, wifi), formato de la trama Ethernet y tramas jumbo, estándares de velocidad y su medio (1000BASE-SX, QSFP+), categorías de cableado, PoE y sus versiones, métodos de acceso al medio (CSMA/CD, CSMA/CA, paso de testigo), VLAN y la cabecera 802.1Q (campo PCP), protocolo de árbol de expansión (STP, RSTP, BPDU), agregación de enlaces, seguridad de puertos (MAC sticky) y la diferencia entre repetidor, concentrador, puente, conmutador, router y pasarela.
+
+### Ideas clave para el examen
+- Topologías: bus (un cable común con terminadores en los extremos que absorben la señal y evitan reflexiones), estrella (todos los nodos a un nodo central; la más usada hoy, en estrella extendida o jerárquica), anillo, árbol, malla (total o parcial) e híbrida.
+- IEEE 802: 802.1 (puentes, VLAN, seguridad), 802.3 (Ethernet: métodos de acceso y transmisión), 802.11 (wifi), 802.15 (redes personales), 802.5 (Token Ring, histórica). 802.2 es la subcapa LLC.
+- CSMA/CD = acceso múltiple con detección de portadora y detección de colisiones (Ethernet semidúplex). CSMA/CA = con prevención o evitación de colisiones (wifi). En Ethernet conmutada full-duplex no hay colisiones.
+- Trama Ethernet: preámbulo (7 B) + SFD (1 B) + MAC destino (6) + MAC origen (6) + [etiqueta 802.1Q, 4] + tipo o longitud (2) + datos (46-1500) + FCS (4, CRC). Trama jumbo: hasta unos 9.000 bytes de carga útil.
+- Etiqueta 802.1Q (4 bytes): TPID 0x8100 (16 bits), PCP (3 bits, 8 niveles de prioridad o clase de servicio), DEI (1 bit) y VID (12 bits, VLAN 1 a 4094).
+- STP (802.1D) evita los bucles de capa 2 intercambiando BPDU (Bridge Protocol Data Units) y bloqueando enlaces redundantes; RSTP es 802.1w (convergencia rápida) y MSTP 802.1s (un árbol por grupo de VLAN), hoy integrados en 802.1Q.
+- PoE: 802.3af (PoE, 15,4 W por puerto), 802.3at (PoE+, 30 W) y 802.3bt (PoE++ o 4PPoE, el último: Tipo 3 hasta 60 W y Tipo 4 hasta 90-100 W, usando los 4 pares).
+- Medios y transceptores: 1000BASE-SX = Gigabit sobre fibra MULTIMODO (850 nm); 1000BASE-LX = fibra monomodo o multimodo (1310 nm); 1000BASE-T = cobre Cat 5e. SFP 1G, SFP+ 10G, SFP28 25G, QSFP+ 40G, QSFP28 100G. Cat 6A: 10 Gbit/s a 100 m (500 MHz); Cat 8: 25-40 Gbit/s hasta 30 m (2000 MHz).
+- Dispositivos: repetidor y concentrador o hub (capa 1, un único dominio de colisión), puente y conmutador o switch (capa 2, tabla de direcciones MAC; cada puerto es un dominio de colisión), router o encaminador (capa 3, tabla de encaminamiento; separa dominios de difusión) y pasarela o gateway (capas superiores, traduce protocolos).
+
+### Normativa y referencias oficiales
+- IEEE 802.3: Ethernet (incluye PoE 802.3af, 802.3at y 802.3bt) (https://standards.ieee.org/ieee/802.3/10422/)
+- IEEE 802.1Q: VLAN y puentes; incluye RSTP (antes 802.1w) y MSTP (https://standards.ieee.org/ieee/802.1Q/10323/)
+- IEEE 802.1AX: agregación de enlaces (LACP, antes 802.3ad) (https://standards.ieee.org/ieee/802.1AX/6768/)
+- ANSI/TIA-568 (cableado estructurado de telecomunicaciones) (https://tiaonline.org/)
+- ISO/IEC 11801: cableado genérico para instalaciones de clientes (https://www.iso.org/standard/66182.html)
+- Guía CCN-STIC 641: seguridad en equipos de comunicaciones (routers y switches) (https://www.ccn-cert.cni.es/es/series-ccn-stic.html)
+
+### 1. Concepto y características de las redes locales
+Una red de área local (LAN) interconecta equipos en un área limitada (un edificio o un campus), es de titularidad privada, ofrece alta velocidad y baja tasa de errores, y tradicionalmente comparte un medio de transmisión, lo que exige un método de acceso al medio. Se diferencia de las redes PAN (personales), MAN (metropolitanas) y WAN (extensas). Una red SOHO (Small Office, Home Office) es la de una pequeña oficina u hogar, con un único equipo que suele hacer de router, switch, punto de acceso y cortafuegos.
+
+| Subcapa (IEEE 802 sobre el modelo OSI) | Función |
+| --- | --- |
+| LLC (control del enlace lógico, IEEE 802.2) | Interfaz con la capa de red, control de flujo y de errores opcional; común a todas las LAN 802 |
+| MAC (control de acceso al medio) | Direccionamiento físico (direcciones MAC de 48 bits), formato de trama y método de acceso al medio; específica de cada tecnología (802.3, 802.11) |
+| Capa física | Medio, codificación, señalización y conectores |
+
+- Dirección MAC: 48 bits en hexadecimal (00:1A:2B:3C:4D:5E); los 24 primeros identifican al fabricante (OUI). FF:FF:FF:FF:FF:FF es la dirección de difusión.
+- Grupos de trabajo IEEE 802: 802.1 (puentes, VLAN, seguridad: 802.1Q, 802.1X, 802.1AE), 802.2 (LLC), 802.3 (Ethernet), 802.5 (Token Ring), 802.11 (wifi), 802.15 (redes personales: Bluetooth, Zigbee), 802.16 (WiMAX).
+
+### 2. Topologías
+| Topología | Descripción | Ventajas e inconvenientes |
+| --- | --- | --- |
+| Bus | Todos los nodos conectados a un mismo cable troncal; en los extremos, terminadores que absorben la energía de la señal y evitan interferencias por reflexión | Barata y sencilla; un corte del cable deja la red sin servicio y las colisiones aumentan con los equipos (10BASE2, 10BASE5) |
+| Estrella | Todos los nodos conectados directamente a un nodo central (switch) | La más usada: fácil de gestionar y ampliar, un fallo de un cable solo afecta a un equipo; el nodo central es un punto único de fallo |
+| Estrella extendida o jerárquica / árbol | Varias estrellas unidas en niveles (núcleo, distribución y acceso) | Escalable; la habitual en edificios y campus |
+| Anillo | Cada nodo conectado a dos vecinos formando un círculo; los datos circulan en un sentido | Token Ring y FDDI (doble anillo para tolerancia a fallos) |
+| Malla | Cada nodo conectado a varios (malla parcial) o a todos (malla completa: n(n−1)/2 enlaces) | Máxima redundancia y coste; en redes troncales y redes inalámbricas en malla |
+| Híbrida | Combinación de las anteriores | La más común en redes reales |
+
+- Topología física (cómo están los cables) frente a lógica (cómo circulan los datos): un hub en estrella física se comporta como un bus lógico.
+- Diseño jerárquico de Cisco en tres capas: núcleo (core, alta velocidad y redundancia), distribución (políticas, enrutamiento entre VLAN) y acceso (conexión de los usuarios). En centros de datos se usa la arquitectura spine-leaf.
+
+### 3. Técnicas de transmisión y medios en las LAN
+- Transmisión en banda base: la señal digital ocupa todo el ancho de banda del medio (Ethernet). Banda ancha: el medio se divide en canales de frecuencia (por ejemplo, la televisión por cable).
+- Codificación: Manchester (10 Mbit/s), 4B/5B con MLT-3 (100BASE-TX), PAM-5 (1000BASE-T, por los 4 pares), PAM-16 (10GBASE-T), 8B/10B y 64B/66B en fibra.
+- Semidúplex (con hub, colisiones) frente a dúplex completo (con switch, sin colisiones). La autonegociación ajusta velocidad y dúplex; un desajuste de dúplex provoca errores y lentitud.
+- Cableado estructurado (ANSI/TIA-568, ISO/IEC 11801, EN 50173): subsistemas de campus o backbone de campus, vertical o troncal de edificio y horizontal; salas de equipos y armarios de telecomunicaciones (racks con paneles de parcheo). Longitud máxima del canal de cobre: 100 m (90 m de enlace permanente más 10 m de latiguillos).
+- Etiquetado y documentación del cableado según TIA-606; certificación de los enlaces con equipos de medida.
+
+### 4. Ethernet (IEEE 802.3)
+| Estándar | Velocidad | Medio y alcance |
+| --- | --- | --- |
+| 10BASE-T | 10 Mbit/s | Par trenzado Cat 3, 100 m |
+| 100BASE-TX (Fast Ethernet) | 100 Mbit/s | Cat 5, 100 m |
+| 100BASE-FX | 100 Mbit/s | Fibra multimodo |
+| 1000BASE-T (Gigabit) | 1 Gbit/s | Cat 5e, 100 m, 4 pares |
+| 1000BASE-SX | 1 Gbit/s | SOLO fibra multimodo, 850 nm, hasta unos 550 m |
+| 1000BASE-LX | 1 Gbit/s | Fibra monomodo (hasta 5-10 km) o multimodo, 1310 nm |
+| 10GBASE-T | 10 Gbit/s | Cat 6A a 100 m (Cat 6 hasta 55 m) |
+| 10GBASE-SR / LR / ER | 10 Gbit/s | Multimodo corto alcance / monomodo 10 km / monomodo 40 km |
+| 25GBASE-T y 40GBASE-T | 25 y 40 Gbit/s | Cat 8, hasta 30 m |
+| 40GBASE-SR4 (QSFP+) | 40 Gbit/s | Fibra multimodo con conector MPO |
+| 100GBASE-SR4 / LR4 (QSFP28) | 100 Gbit/s | Multimodo / monomodo |
+| 200, 400 y 800 GbE | 200 a 800 Gbit/s | Centros de datos (QSFP-DD, OSFP) |
+
+- Nomenclatura: velocidad + tipo de señal (BASE = banda base) + medio (T = par trenzado; S = short, láser de onda corta en multimodo; L = long, onda larga; F o X = fibra).
+- Formato de la trama Ethernet II: preámbulo (7 bytes) y delimitador de inicio SFD (1), dirección MAC de destino (6), de origen (6), tipo o longitud (2: 0x0800 IPv4, 0x86DD IPv6, 0x0806 ARP), datos (46 a 1500 bytes; se rellena si hay menos) y secuencia de comprobación FCS (4, CRC-32). Tamaño de trama: 64 a 1518 bytes (1522 con etiqueta 802.1Q). MTU estándar: 1500 bytes.
+- Tramas jumbo: tramas con carga útil de hasta unos 9.000 bytes, no estandarizadas por IEEE; reducen la sobrecarga en redes de almacenamiento (iSCSI) y centros de datos. Todos los equipos del camino deben admitirlas.
+- Ethernet de energía eficiente (802.3az) reduce el consumo en los periodos de inactividad.
+
+### 5. Alimentación a través de Ethernet (PoE)
+| Estándar | Nombre | Potencia en el equipo de origen (PSE) | Potencia en el dispositivo (PD) |
+| --- | --- | --- | --- |
+| IEEE 802.3af (2003) | PoE (Tipo 1) | 15,4 W | 12,95 W |
+| IEEE 802.3at (2009) | PoE+ (Tipo 2) | 30 W | 25,5 W |
+| IEEE 802.3bt (2018), Tipo 3 | PoE++ o 4PPoE | 60 W | 51 W |
+| IEEE 802.3bt (2018), Tipo 4 | PoE++ o 4PPoE | 90 W (hasta unos 100 W) | 71,3 W |
+
+- El último estándar de PoE es el 802.3bt (PoE++), que usa los 4 pares del cable y se subdivide en dos tipos: Tipo 3 y Tipo 4. Es falso que el último sea el 802.3at.
+- PSE (equipo que suministra la energía: switch PoE o inyector) y PD (dispositivo alimentado: teléfono IP, cámara, punto de acceso). El PSE detecta y clasifica al PD antes de darle energía; la distancia sigue siendo 100 m.
+- Usos: teléfonos IP, puntos de acceso wifi, cámaras de vigilancia, iluminación y sensores IoT.
+
+### 6. Métodos de acceso al medio
+| Método | Cómo funciona | Tecnología |
+| --- | --- | --- |
+| CSMA/CD (acceso múltiple con detección de portadora y detección de colisiones) | Escucha antes de transmitir; si detecta una colisión, envía una señal de atasco (jam) y espera un tiempo aleatorio (retroceso exponencial binario) antes de reintentar | Ethernet en semidúplex (con hubs). En full-duplex no se usa |
+| CSMA/CA (con prevención o evitación de colisiones) | Escucha, espera un tiempo aleatorio y confirma cada trama con ACK; opcionalmente reserva el canal con RTS/CTS (problema del nodo oculto) | Wifi (802.11) |
+| Paso de testigo (token passing) | Solo transmite quien posee una trama especial (testigo) que circula entre las estaciones: acceso determinista, sin colisiones | Token Ring (802.5), FDDI, Token Bus (802.4) |
+| Sondeo (polling) | Una estación principal pregunta por turnos a las demás | Sistemas centralizados, Bluetooth (maestro y esclavos) |
+| Acceso por división (TDMA, FDMA, CDMA, OFDMA) | Reparte el medio por tiempo, frecuencia, código o subportadoras | Redes móviles, Wi-Fi 6 |
+
+- Métodos de contienda (aleatorios): ALOHA, ALOHA ranurado, CSMA, CSMA/CD y CSMA/CA. Métodos deterministas: paso de testigo y sondeo.
+- Dominio de colisión: conjunto de equipos cuyas transmisiones pueden colisionar (los puertos de un hub). Dominio de difusión: conjunto de equipos que reciben una trama de difusión (todos los de una VLAN o subred; lo delimitan los routers).
+
+### 7. Dispositivos de interconexión
+| Dispositivo | Capa OSI | Función |
+| --- | --- | --- |
+| Repetidor | 1 (física) | Regenera y amplifica la señal para ampliar la distancia |
+| Concentrador (hub) | 1 | Repetidor multipuerto: reenvía todo por todos los puertos; un único dominio de colisión. Obsoleto |
+| Puente (bridge) | 2 (enlace) | Une dos segmentos y filtra por dirección MAC |
+| Conmutador (switch) | 2 (y 3 los multicapa) | Puente multipuerto: aprende las MAC de origen en su tabla (CAM) y reenvía cada trama solo por el puerto de destino; cada puerto es un dominio de colisión. Inunda las tramas de destino desconocido y las de difusión |
+| Punto de acceso (AP) | 2 | Conecta los clientes inalámbricos con la red cableada |
+| Router o encaminador | 3 (red) | Interconecta redes distintas y decide el camino con su tabla de encaminamiento (rutas estáticas o protocolos dinámicos como OSPF o BGP); separa dominios de difusión |
+| Switch de capa 3 | 2-3 | Conmuta y enruta entre VLAN a velocidad de hardware (interfaces SVI) |
+| Pasarela (gateway) | 4-7 | Interconecta redes con protocolos distintos y traduce entre ellos (por ejemplo, pasarela VoIP). En TCP/IP se llama también pasarela a la puerta de enlace por defecto |
+| Cortafuegos y balanceador | 3-7 | Filtrado de seguridad / reparto de la carga entre servidores |
+
+- Modos de conmutación de un switch: almacenamiento y reenvío (store-and-forward: recibe la trama completa y comprueba el FCS), corte (cut-through: reenvía al leer la MAC de destino, menor latencia pero propaga errores) y libre de fragmentos (fragment-free: lee los primeros 64 bytes).
+- Switches gestionables (VLAN, SNMP, QoS, seguridad) frente a no gestionables.
+- Formatos de transceptor según el estándar: QSFP+ admite velocidades de hasta 40 Gbit/s.
+
+### 8. VLAN, árbol de expansión y agregación de enlaces
+- VLAN (IEEE 802.1Q): divide un switch físico en varias redes lógicas, cada una con su dominio de difusión. Los enlaces troncales transportan varias VLAN insertando en la trama una etiqueta de 4 bytes: TPID (identificador del protocolo, 0x8100, 16 bits), PCP (Priority Code Point, 3 bits: 8 niveles de prioridad o clase de servicio, el antiguo 802.1p), DEI (1 bit, elegible para descarte) y VID (12 bits: VLAN 1 a 4094; la 0 y la 4095 están reservadas). La VLAN nativa viaja sin etiquetar.
+- STP (Spanning Tree Protocol, IEEE 802.1D): evita los bucles de capa 2 (que provocan tormentas de difusión) en redes con enlaces redundantes. Los switches intercambian BPDU (Bridge Protocol Data Units), eligen un puente raíz (el de menor identificador de puente: prioridad + MAC) y bloquean los enlaces que formarían bucles. Estados de puerto en STP: bloqueo, escucha, aprendizaje, reenvío y desactivado; la convergencia tarda de 30 a 50 segundos.
+- RSTP (Rapid Spanning Tree, IEEE 802.1w): converge en pocos segundos; puertos raíz, designados, alternativos y de respaldo. MSTP (IEEE 802.1s): varias instancias de árbol para grupos de VLAN. Hoy ambos están integrados en IEEE 802.1Q. Cisco tiene PVST+ y Rapid PVST+ (un árbol por VLAN).
+- Protecciones: PortFast (el puerto de un equipo final pasa directo a reenvío), BPDU Guard (desactiva un puerto de acceso que reciba BPDU), Root Guard.
+- Agregación de enlaces (IEEE 802.3ad, hoy 802.1AX; protocolo LACP): une varios enlaces físicos en uno lógico para sumar ancho de banda y dar redundancia (EtherChannel en Cisco).
+
+### 9. Seguridad en los conmutadores
+- Port security: limita el número de direcciones MAC permitidas en un puerto y define la acción ante una violación (protect, restrict o shutdown). Las MAC pueden ser estáticas (configuradas a mano), dinámicas (aprendidas y olvidadas al reiniciar) o «sticky»: aprendidas dinámicamente que se convierten en parte de la configuración en ejecución y pueden guardarse de forma permanente en la de arranque.
+- Ataques de capa 2 y defensas: desbordamiento de la tabla MAC (port security), suplantación DHCP (DHCP snooping), envenenamiento ARP (inspección ARP dinámica, DAI), salto de VLAN o VLAN hopping (no usar la VLAN nativa para usuarios, desactivar DTP y la negociación automática de troncales), ataques a STP (BPDU Guard, Root Guard).
+- Buenas prácticas (guía CCN-STIC 641): apagar los puertos no usados y asignarlos a una VLAN sin uso, administración solo por SSH y desde una VLAN de gestión, 802.1X en los puertos de acceso, copias de la configuración, firmware actualizado y registro en un syslog central.
+
+### 10. Cómo lo pregunta el tribunal
+- Primera parte: definiciones de topologías (estrella, función de los terminadores en bus), qué especifica 802.3, CSMA/CD, el campo PCP de 802.1Q, número de estándar de RSTP (802.1w), BPDU, trama jumbo (9.000 bytes), 1000BASE-SX, QSFP+ (40 Gbit/s), PoE (último estándar 802.3bt, PoE++ en Tipos 3 y 4), SOHO, qué dispositivo usa tablas de encaminamiento (router), MAC sticky.
+- Supuesto: elegir la categoría de cableado para una velocidad y distancia (Cat 6A para 10 Gbit/s a 100 m; Cat 8 para unos 30 Gbit/s), dimensionar PoE para cámaras o puntos de acceso, diseñar VLAN y troncales.
+
+### Trampas típicas del tribunal INAP
+- El último estándar PoE es el 802.3bt (PoE++), no el 802.3at (PoE+).
+- PoE++ se divide en Tipo 3 (60 W) y Tipo 4 (90-100 W).
+- 1000BASE-SX es fibra MULTIMODO; 1000BASE-LX admite monomodo.
+- QSFP+ es 40 Gbit/s; QSFP28 es 100 Gbit/s; SFP+ es 10 Gbit/s.
+- RSTP es 802.1w; STP es 802.1D; MSTP es 802.1s.
+- La prioridad (CoS) en la etiqueta 802.1Q va en el campo PCP (3 bits), no en el VID.
+- CSMA/CD detecta colisiones (Ethernet); CSMA/CA las evita (wifi).
+- 802.3 es Ethernet; 802.11 es wifi; 802.5 es Token Ring.
+- Los terminadores de un bus absorben la señal para evitar reflexiones; no amplifican.
+- Un hub es de capa 1 y forma un único dominio de colisión; el switch separa dominios de colisión; el router, de difusión.
+- El dispositivo que usa tablas de encaminamiento es el router (el switch usa una tabla MAC).
+- Una MAC sticky se aprende dinámicamente pero queda en la configuración.
+- Las tramas jumbo llevan unos 9.000 bytes de carga útil; la MTU estándar es 1500.
+- SOHO significa Small Office, Home Office.
+
+### Flashcards de memorización rápida
+- **P:** Topología en estrella **R:** Todos los nodos conectados directamente a un nodo central.
+- **P:** Función de los terminadores en un bus **R:** Absorber la energía de la señal al final del cable y evitar reflexiones.
+- **P:** Qué especifica IEEE 802.3 **R:** Ethernet: métodos de acceso y transmisión.
+- **P:** CSMA/CD **R:** Acceso múltiple con detección de portadora y detección de colisiones.
+- **P:** Campos de la etiqueta 802.1Q **R:** TPID (0x8100), PCP (3 bits, prioridad), DEI (1 bit) y VID (12 bits).
+- **P:** Paquetes de STP **R:** BPDU (Bridge Protocol Data Units).
+- **P:** Estándar de RSTP **R:** IEEE 802.1w.
+- **P:** Trama jumbo **R:** Carga útil de hasta unos 9.000 bytes.
+- **P:** 1000BASE-SX **R:** Gigabit Ethernet sobre fibra multimodo (850 nm).
+- **P:** Velocidad de QSFP+ **R:** Hasta 40 Gbit/s.
+- **P:** Versiones de PoE **R:** 802.3af (15,4 W), 802.3at PoE+ (30 W), 802.3bt PoE++ (Tipo 3 60 W, Tipo 4 90-100 W).
+- **P:** Cable para unos 30 Gbit/s **R:** Categoría 8 (hasta 30 m).
+- **P:** MAC sticky **R:** Aprendida dinámicamente, pasa a la configuración en ejecución y puede guardarse.
+- **P:** Dispositivo con tabla de encaminamiento **R:** Router (capa 3).
+- **P:** Agregación de enlaces **R:** IEEE 802.3ad / 802.1AX con LACP.
+
+### Preguntas oficiales reales INAP 2019-2025 (15 preguntas)
+1. **[2025]** Dentro de la administración de seguridad en switches, ¿en qué consiste una dirección MAC de tipo "sticky"?
+   - **Respuesta correcta:** Es una dirección aprendida dinámicamente que se convierte en parte de la configuración en ejecución y puede guardarse de forma permanente.
+   - **Clave:** Con port security «sticky», las MAC aprendidas dinámicamente pasan a la configuración en ejecución y pueden guardarse en la de inicio para que persistan tras un reinicio. La opción c) describe BPDU Guard y la d), PortFast.
+2. **[2025]** ¿Cuál es una función de los terminadores en una topología física de bus?
+   - **Respuesta correcta:** Absorber la energía de la señal al final de la transmisión y evitar interferencias causadas por la reflexión de la señal.
+   - **Clave:** En una topología de bus, los terminadores de cada extremo absorben la señal para que no rebote y provoque interferencias.
+3. **[2025]** El estándar IEEE 802.1Q es un estándar internacional para el etiquetado de VLANs (Virtual LANs) en redes Ethernet. ¿Qué campo de la cabecera 802.1Q (VLAN) permite definir 8 niveles de prioridad de tráfico (Class of Service)?
+   - **Respuesta correcta:** PCP (Priority Code Point).
+   - **Clave:** La etiqueta 802.1Q tiene TPID (0x8100), PCP (3 bits de prioridad, 8 niveles, usado por 802.1p), DEI (antes CFI) y VID (12 bits de identificador de VLAN).
+4. **[2025]** ¿Qué especifica el estándar IEEE 802.3 dentro de la familia de normas IEEE 802?
+   - **Respuesta correcta:** Los métodos de acceso y transmisión para redes Ethernet.
+   - **Clave:** IEEE 802.3 es Ethernet (CSMA/CD y medios físicos). 802.11 es Wi-Fi y 802.15, las redes de área personal (Bluetooth, Zigbee).
+5. **[2025]** En redes Ethernet, ¿qué velocidad agregada se asocia habitualmente al formato QSFP+?
+   - **Respuesta correcta:** Admite velocidades de datos de hasta 40 Gbps.
+   - **Clave:** QSFP+ agrega 4 canales de 10 Gbit/s y alcanza 40 Gbit/s; QSFP28 llega a 100 Gbit/s.
+6. **[2024]** ¿Cuánta carga útil puede almacenar un jumboframe?
+   - **Respuesta correcta:** 9.000 bytes.
+   - **Clave:** Una trama jumbo admite hasta 9000 bytes de carga útil, frente a los 1500 de la MTU estándar de Ethernet.
+7. **[2024]** ¿Qué topología de red consiste en conectar todos los nodos directamente a un nodo central?
+   - **Respuesta correcta:** Estrella.
+   - **Clave:** En la topología en estrella todos los nodos se conectan directamente a un nodo central (switch o hub).
+8. **[2024]** Indique la respuesta INCORRECTA respecto a PoE (Power over Ethernet):
+   - **Respuesta correcta:** El último estándar de PoE activo es el IEEE 802.3at.
+   - **Clave:** El estándar PoE activo más reciente es IEEE 802.3bt (PoE++, hasta 60 o 90 W), posterior a 802.3af (15,4 W) y 802.3at (30 W).
+9. **[2024]** El protocolo de IEEE para Rapid Spanning Tree Protocol es:
+   - **Respuesta correcta:** 802.1w.
+   - **Clave:** IEEE 802.1w es Rapid Spanning Tree (RSTP). 802.1D es STP, 802.1Q el etiquetado de VLAN y 802.1aq, Shortest Path Bridging.
+10. **[2023]** ¿Qué significa CSMA/CD?
+   - **Respuesta correcta:** Acceso múltiple con detección de portadora y detección de colisiones.
+   - **Clave:** CSMA/CD significa acceso múltiple con detección de portadora y detección de colisiones. Es el método de acceso del Ethernet clásico semidúplex.
+11. **[2023]** ¿A qué se corresponden las siglas de Red SOHO?
+   - **Respuesta correcta:** Small Office, Home Office.
+   - **Clave:** SOHO significa Small Office, Home Office: redes de oficinas pequeñas o domésticas.
+12. **[2018]** Seleccione cuál de las siguientes tecnologías Ethernet está basada exclusivamente en fibra óptica multimodo con una velocidad de transmisión de 1000 Mbps:
+   - **Respuesta correcta:** 1000BASE-SX.
+   - **Clave:** 1000BASE-SX usa fibra multimodo; LX admite multimodo y monomodo, ZX es monomodo de largo alcance y T usa cobre.
+13. **[2018]** De entre los siguientes, ¿qué dispositivo utiliza tablas de encaminamiento?
+   - **Respuesta correcta:** Un router.
+   - **Clave:** El router encamina en la capa 3 usando tablas de encaminamiento; el switch usa tablas MAC.
+14. **[2018]** ¿Cuál de las siguientes opciones representa el nombre de los paquetes que utiliza el protocolo STP para determinar la topología de la red y evitar la aparición de bucles en redes de datos?
+   - **Respuesta correcta:** BPDUs (Bridge Protocol Data Units)
+   - **Clave:** STP intercambia BPDU (Bridge Protocol Data Units) para elegir el puente raíz y bloquear enlaces redundantes.
+15. **[2024]** Indique la respuesta INCORRECTA respecto a PoE (Power over Ethernet):
+   - **Respuesta correcta:** El último estándar de PoE activo es el IEEE 802.3at.
+   - **Clave:** El estándar PoE activo más reciente es IEEE 802.3bt (PoE++, hasta 60 o 90 W), posterior a 802.3af (15,4 W) y 802.3at (30 W).

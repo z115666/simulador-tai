@@ -1,0 +1,230 @@
+# TAI 2027 · Tema IV.1
+Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
+
+## Tema IV.1: Administración del sistema operativo y del software de base; actualización, mantenimiento y reparación
+
+Funciones del administrador de sistemas y software de base; administración de Linux (usuarios, permisos, procesos, servicios, paquetes, discos y LVM, red, registros, tareas y seguridad) y de Windows (herramientas, usuarios y grupos, Active Directory, directivas de grupo, PowerShell, servicios, IIS y registro de eventos); gestión de actualizaciones y parches; mantenimiento y reparación de sistemas. Incluye permisos de Linux en detalle, scripts en Bash y PowerShell, versiones vigentes en diciembre de 2026 y el enfoque del supuesto práctico.
+
+### Ideas clave para el examen
+- Linux: systemctl enable/start/status; journalctl -u servicio -n 50; ss -tulpn; ip route; chmod 755; /etc/passwd, /etc/shadow y /etc/fstab.
+- Versión de RHEL: cat /etc/redhat-release (o /etc/os-release); núcleo: uname -r.
+- Windows: sfc /scannow repara archivos de sistema; DISM /Online /Cleanup-Image /RestoreHealth repara la imagen; chkdsk /f /r el disco.
+- Active Directory: bosque > árbol > dominio > unidades organizativas; GPO en orden LSDOU; directivas de contraseña específicas con objetos PSO.
+- Replicación de controladores de dominio: repadmin /replsummary y dcdiag.
+
+### Normativa y referencias oficiales
+- Documentación de Windows Server (Microsoft Learn) (https://learn.microsoft.com/es-es/windows-server/)
+- Red Hat Enterprise Linux · documentación (https://docs.redhat.com/es/documentation/red_hat_enterprise_linux/)
+- Guías CCN-STIC de bastionado (series 500 y 600) (https://www.ccn-cert.cni.es/es/guias.html)
+
+### 1. El administrador de sistemas y el software de base
+- Software de base: sistema operativo, controladores, utilidades, intérpretes de órdenes, gestores de bases de datos, servidores de aplicaciones, middleware y herramientas de copia, monitorización y seguridad sobre los que funcionan las aplicaciones.
+- Funciones del administrador: instalación y configuración, altas y bajas de usuarios y permisos, gestión de almacenamiento y copias, actualizaciones y parches, monitorización del rendimiento y la capacidad, gestión de incidencias y problemas, seguridad (bastionado, auditoría), documentación y automatización (scripts, infraestructura como código: Ansible, PowerShell DSC).
+- Principios: mínimo privilegio (cuentas nominativas; uso de sudo o de cuentas administrativas separadas), trazabilidad de las acciones, gestión de cambios y entornos separados (desarrollo, preproducción y producción).
+
+### 2. Linux: usuarios, permisos y procesos
+| Tarea | Órdenes y ficheros |
+| --- | --- |
+| Usuarios y grupos | useradd / adduser, usermod (-aG grupo usuario), userdel, passwd, groupadd, id, who, last. Ficheros: /etc/passwd (cuentas), /etc/shadow (contraseñas cifradas), /etc/group |
+| Privilegios | su (cambiar de usuario), sudo (ejecutar como root según /etc/sudoers, que se edita con visudo) |
+| Permisos | chmod 750 fichero o chmod u+x script.sh (dar ejecución), chown usuario:grupo, chgrp, umask (permisos por defecto), ACL con setfacl/getfacl. Permisos especiales: SUID (4), SGID (2), sticky bit (1) |
+| Ficheros y directorios | ls -l, cd, pwd, mkdir -p (crea también los directorios padre), cp -r, mv (mover y renombrar), rm -r, find / -name, locate, cat, less, tail -f, grep, ln -s (enlace simbólico) |
+| Procesos | ps aux, top / htop, kill -15 PID (terminación ordenada, SIGTERM) o kill -9 PID (forzada, SIGKILL), pkill, nice / renice (prioridad), jobs, bg, fg, nohup |
+| Sistema | uname -a (núcleo), hostnamectl, hostname -f (nombre completo FQDN), cat /etc/os-release o /etc/redhat-release (versión de la distribución), uptime, free -h (memoria), lscpu, lsblk, dmesg |
+
+### 3. Linux: servicios, paquetes, almacenamiento y red
+- Arranque: firmware (BIOS/UEFI) → gestor de arranque (GRUB2) → núcleo e initramfs → systemd (PID 1), que alcanza un objetivo (target): multi-user.target (antes nivel de ejecución 3) o graphical.target (5); rescue.target y emergency.target para reparación.
+- Servicios con systemd: systemctl start | stop | restart | reload | status nginx; systemctl enable nginx (arranque automático; --now además lo inicia); systemctl list-units --type=service. Registros: journalctl -u nginx -n 50 (últimas 50 líneas), journalctl -f (en tiempo real), journalctl -b (arranque actual).
+- Paquetes: Debian/Ubuntu: apt update (descarga la información de paquetes de todas las fuentes configuradas), apt upgrade, apt install, dpkg -i. RHEL/Fedora/Rocky: dnf (antes yum) install | update | remove, rpm -qa. Repositorios en /etc/apt/sources.list y /etc/yum.repos.d/.
+- Discos y sistemas de ficheros: fdisk / parted / gdisk (particiones), mkfs.ext4 / mkfs.xfs (formatear), mount y /etc/fstab (montaje permanente), df -h (espacio por sistema de ficheros), du -sh (tamaño de directorios), fsck (comprobar y reparar un sistema de ficheros desmontado; xfs_repair en XFS), blkid.
+- LVM (gestor de volúmenes lógicos): volúmenes físicos (pvcreate), grupos de volúmenes (vgcreate, vgextend) y volúmenes lógicos (lvcreate, lvextend -r -L +50G /dev/vg_datos/lv_contenido amplía el volumen y su sistema de ficheros). Permite ampliar en caliente e instantáneas.
+- Red: ip addr, ip link, ip route (tabla de rutas; route -n y netstat -r en sistemas antiguos), ip route get 10.30.20.30 (ruta efectiva hacia un destino), ss -tulpn o netstat -tulpn (puertos en escucha), ping, traceroute / tracepath, dig y nslookup (DNS), nc -zv host puerto (comprobar conexión TCP), curl, nmcli (NetworkManager). Ficheros: /etc/hosts, /etc/resolv.conf, /etc/hostname. Rutas persistentes en la configuración de NetworkManager.
+- Cortafuegos: firewalld (firewall-cmd --zone=public --list-services; --permanent --add-port=3306/tcp; --reload), nftables / iptables, ufw en Ubuntu.
+- Registros: /var/log (messages o syslog, secure o auth.log con los accesos, dmesg), rsyslog y logrotate. Auditoría detallada con auditd (auditctl -w /etc/passwd -p wa).
+- Tareas programadas: cron (crontab -e; formato minuto hora día-del-mes mes día-de-la-semana orden: 0 2 * * * /backup.sh se ejecuta a las 2:00 todos los días), anacron, at y temporizadores de systemd.
+- Copias y compresión: tar -czvf copia.tar.gz /home/opositor/temas/ (crea y comprime con gzip), tar -xzvf (extrae), rsync -av (sincroniza), gzip, zip.
+- Seguridad: SELinux (getenforce, setenforce, restorecon, contextos de seguridad: un error «permission denied» en un servicio puede deberse a SELinux), AppArmor (Ubuntu), SSH con claves y sin acceso de root.
+
+### 4. Windows: herramientas y usuarios locales
+| Herramienta | Uso |
+| --- | --- |
+| Administrador del servidor / Windows Admin Center | Roles y características, gestión centralizada |
+| Consolas MMC | compmgmt.msc (administración de equipos), devmgmt.msc (dispositivos), diskmgmt.msc (discos), services.msc (servicios), eventvwr.msc (Visor de eventos: registros de Aplicación, Seguridad y Sistema), lusrmgr.msc (usuarios y grupos locales), gpedit.msc (directiva local), secpol.msc (directiva de seguridad local), taskschd.msc (tareas programadas), perfmon (rendimiento) |
+| Símbolo del sistema | ipconfig /all, ipconfig /flushdns (vaciar la caché DNS), ipconfig /release /renew, ping, tracert, nslookup, netstat -ano, route print, arp -a / arp -d (borrar la caché ARP), hostname, systeminfo, tasklist, taskkill /PID n /F, net user, net localgroup Administradores (miembros del grupo de administradores locales), net accounts (directivas de cuentas y contraseñas locales), net start (servicios en ejecución), sc query, shutdown /r /t 0, robocopy C:\DirectorioA D:\DirectorioB /E (copia con subdirectorios, también vacíos), xcopy |
+| PowerShell | Cmdlets verbo-sustantivo: Get-Service / Where-Object Status -eq Running, Restart-Service, Get-Process, Get-EventLog / Get-WinEvent, Get-NetIPAddress, Test-NetConnection host -Port 443, New-LocalUser, Get-ChildItem, Copy-Item, Invoke-Command (remoto), Get-Help. Comunicación remota con WinRM (Enter-PSSession) |
+| Cortafuegos | wf.msc; netsh advfirewall show currentprofile / set currentprofile state on; New-NetFirewallRule -DisplayName "Puerto8443" -Direction Inbound -Protocol TCP -LocalPort 8443 -Action Allow |
+| Registro | regedit; ramas HKEY_LOCAL_MACHINE y HKEY_CURRENT_USER; reg query / reg add |
+
+### 5. Active Directory y directivas de grupo
+- Active Directory Domain Services (AD DS): servicio de directorio de Windows Server que almacena información de usuarios, grupos, equipos y otros objetos y proporciona autenticación (Kerberos y NTLM) y autorización centralizadas. Se accede mediante LDAP y depende de DNS.
+- Estructura lógica: bosque (límite de seguridad; uno o varios árboles con esquema y catálogo global comunes) > árbol > dominio (límite de administración y de replicación) > unidades organizativas (UO: contenedores para delegar administración y aplicar GPO). Estructura física: controladores de dominio y sitios (replicación entre sitios).
+- Controladores de dominio (DC): contienen una copia del directorio y replican en modo multimaestro. Cinco roles FSMO: maestro de esquema y de nomenclatura de dominios (uno por bosque) y emulador de PDC, maestro RID y maestro de infraestructura (uno por dominio). Catálogo global: índice parcial de todos los objetos del bosque. DC de solo lectura (RODC) para sedes poco seguras.
+- Instalación con PowerShell: Install-WindowsFeature AD-Domain-Services; Install-ADDSForest (nuevo bosque) o Install-ADDSDomainController (DC adicional en un dominio existente). Diagnóstico de replicación: repadmin /replsummary, repadmin /showrepl y dcdiag.
+- Grupos: de seguridad o de distribución; ámbitos local de dominio, global y universal. Estrategia AGDLP: cuentas en grupos globales, estos en grupos locales de dominio, que reciben los permisos. Add-ADGroupMember -Identity Profesores -Members usuario; New-ADUser; Get-ADUser.
+- Directivas de grupo (GPO): configuraciones de equipo y de usuario vinculadas a sitios, dominios o UO. Orden de aplicación LSDOU: Local, Sitio, Dominio y UO (la última aplicada prevalece, salvo «forzada» o bloqueo de herencia). Filtrado por grupos de seguridad y WMI. gpupdate /force aplica; gpresult /r o rsop.msc muestran el conjunto resultante de directivas (RSoP).
+- Directiva de contraseñas: la del dominio se define en la Default Domain Policy; para aplicar directivas distintas a usuarios o grupos concretos se usan los objetos de configuración de contraseña (PSO, Password Settings Objects: directivas de contraseña específicas o fine-grained).
+- Microsoft Entra ID (antes Azure AD): servicio de identidad en la nube; se sincroniza con AD local mediante Entra Connect (identidad híbrida).
+
+### 6. Servicios de Internet Information Services (IIS) y otros servicios
+- IIS: servidor web de Windows. Administración con inetmgr y con appcmd: appcmd add backup «nombre» crea una copia de la configuración y appcmd list backup lista las copias; appcmd restore backup restaura. iisreset reinicia IIS (iisreset /restart).
+- Servicios de aplicaciones Java (Tomcat) en Linux: systemctl restart tomcat; en Windows como servicio: net stop/start o Restart-Service.
+- Servidores web en Linux: Apache httpd (apachectl configtest) y Nginx (nginx -t comprueba la sintaxis; ficheros en /etc/nginx/).
+
+### 7. Actualización: gestión de parches y versiones
+- La gestión de parches es una medida obligatoria del ENS [op.exp.4 mantenimiento y actualizaciones de seguridad]: inventario, evaluación del riesgo, pruebas en preproducción, despliegue en ventanas de mantenimiento y verificación, con plan de marcha atrás.
+- Windows: Windows Update, WSUS (servidor de actualizaciones local), Windows Update for Business, Microsoft Intune y Configuration Manager (MECM/SCCM). Actualizaciones de calidad (mensuales, «martes de parches», el segundo martes de cada mes) y de características (anuales). Fin de soporte de Windows 10: 14-10-2025 (con actualizaciones de seguridad extendidas de pago).
+- Linux: repositorios oficiales o espejos internos, Red Hat Satellite, actualizaciones automáticas de seguridad (unattended-upgrades, dnf-automatic) y parcheo del núcleo en caliente (kpatch, Livepatch).
+- Antes de actualizar: comprobar avisos de seguridad (CVE, boletines del fabricante y avisos del CCN-CERT), compatibilidad y copias de seguridad. Comprobar la versión del núcleo afectada por una vulnerabilidad: uname -r.
+- Ciclo de vida del software: fin de soporte y obsolescencia son riesgos de seguridad; planificar migraciones.
+
+### 8. Mantenimiento y reparación
+| Tipo de mantenimiento | Objetivo |
+| --- | --- |
+| Correctivo | Reparar averías o errores una vez producidos |
+| Preventivo | Evitar fallos con revisiones periódicas (limpieza, comprobación de discos, actualizaciones) |
+| Predictivo | Anticipar fallos con monitorización (SMART de discos, temperaturas, tendencias) |
+| Adaptativo y perfectivo o evolutivo | Adaptar a cambios del entorno y mejorar prestaciones o funcionalidades |
+
+- Reparación en Windows: sfc /scannow (examina la integridad de los archivos protegidos del sistema y repara los dañados), DISM /Online /Cleanup-Image /ScanHealth y /RestoreHealth (repara el almacén de componentes de la imagen), chkdsk C: /f /r (errores del sistema de ficheros y sectores defectuosos), Entorno de recuperación de Windows (WinRE), Restaurar sistema, bootrec /fixmbr /fixboot /rebuildbcd, modo seguro, Visor de eventos y diagnóstico de memoria (mdsched).
+- Reparación en Linux: arrancar en modo rescate o emergencia, fsck en sistemas de ficheros desmontados (errores en una partición como sda8: umount y fsck /dev/sda8), reinstalar GRUB, revisar journalctl y dmesg, y restaurar desde copias o instantáneas.
+- Despliegue y reinstalación rápida de puestos: imágenes y despliegue automatizado (WDS/MDT, Windows Autopilot, Clonezilla, PXE), perfiles móviles y redirección de carpetas para no perder datos.
+- Gestión de incidencias y problemas (ITIL): registro, clasificación, priorización (impacto y urgencia), diagnóstico, resolución y cierre; la gestión de problemas busca la causa raíz de incidencias repetidas. Base de datos de errores conocidos.
+
+### 9. Permisos de Linux en detalle
+| Octal | Símbolos | Significado |
+| --- | --- | --- |
+| 7 | rwx | lectura (4) + escritura (2) + ejecución (1) |
+| 6 | rw- | lectura y escritura |
+| 5 | r-x | lectura y ejecución (en un directorio: listar y entrar) |
+| 4 | r-- | solo lectura |
+| 0 | --- | sin permisos |
+
+- Orden de los tríos: propietario (u), grupo (g) y otros (o). chmod 750 = rwxr-x---; chmod 644 = rw-r--r-- (habitual en ficheros); chmod 755 = rwxr-xr-x (habitual en directorios y scripts).
+- En ls -l, el primer carácter indica el tipo: - fichero, d directorio, l enlace simbólico, b dispositivo de bloques, c de caracteres.
+- umask resta permisos a los de partida (666 en ficheros y 777 en directorios): con umask 022 los ficheros nacen 644 y los directorios 755.
+- Permisos especiales: SUID (4xxx, el programa se ejecuta con los permisos del propietario, como /usr/bin/passwd: aparece una «s» en la x del propietario), SGID (2xxx, en directorios los ficheros heredan el grupo) y sticky bit (1xxx, en /tmp solo el propietario puede borrar sus ficheros: aparece una «t»).
+- Enlaces: duro (ln, mismo inodo, no cruza sistemas de ficheros ni apunta a directorios) y simbólico (ln -s, acceso directo que se rompe si se borra el original).
+
+### 10. Scripts y automatización
+- Bash: primera línea #!/bin/bash (shebang); variables NOMBRE=valor (sin espacios) y $NOMBRE; argumentos $1, $2, $# (número) y $@ (todos); $? código de salida del último comando (0 = éxito); estructuras if [ -f fichero ]; then … fi, for i in …; do … done, while y case.
+- Redirecciones: > (sobrescribe), >> (añade), 2> (errores), 2>&1 (errores a la salida estándar), < (entrada) y | (tubería). Ejemplo: grep -i error /var/log/messages | wc -l cuenta las líneas con «error».
+- Herramientas de texto: grep (buscar), sed (editar flujos: sed 's/viejo/nuevo/g'), awk (procesar columnas: awk -F: '{print $1}' /etc/passwd lista los usuarios), cut, sort, uniq, wc, head y tail.
+- PowerShell: trabaja con objetos, no con texto; tubería de objetos (Get-Process | Sort-Object CPU -Descending | Select-Object -First 5); variables $nombre; directiva de ejecución (Set-ExecutionPolicy RemoteSigned); scripts .ps1; PowerShell 7 es multiplataforma.
+- Automatización a escala: Ansible (sin agente, por SSH, playbooks en YAML), Puppet y Chef (con agente), PowerShell DSC, Terraform (infraestructura como código) y orquestación de tareas con cron o el Programador de tareas.
+
+### 11. Versiones y ciclo de vida (diciembre de 2026)
+| Sistema | Situación |
+| --- | --- |
+| Windows 11 | Versiones anuales de características (24H2, 25H2); requiere TPM 2.0 y arranque seguro UEFI |
+| Windows 10 | Sin soporte desde el 14-10-2025; solo actualizaciones de seguridad extendidas (ESU) de pago o en programas concretos |
+| Windows Server 2025 | Versión de servicio a largo plazo (LTSC) vigente, publicada en noviembre de 2024; Windows Server 2016 sale de soporte extendido en enero de 2027 |
+| Red Hat Enterprise Linux | RHEL 10 (2025) y RHEL 9; ciclo de 10 años por versión principal. Derivados compatibles: Rocky Linux, AlmaLinux y Oracle Linux |
+| Ubuntu | 26.04 LTS «Resolute Raccoon» (23-4-2026), con 5 años de soporte estándar (hasta 2031) ampliables con Ubuntu Pro (ESM) |
+| Debian | Debian 13 «trixie» (2025) como versión estable |
+
+- Un sistema sin soporte deja de recibir parches de seguridad: el ENS obliga a mantener los sistemas actualizados o, si no es posible, a aplicar medidas compensatorias y planificar su sustitución.
+
+### 12. Cómo lo pregunta el tribunal
+- Primera parte (75 preguntas oficiales entre 2018 y 2025): órdenes de Linux (chmod, mkdir -p, kill, hostname -f, apt update, tar, fsck), de Windows (sfc, DISM, chkdsk, ipconfig, net localgroup, robocopy), Active Directory (FSMO, GPO, PSO) y tipos de mantenimiento.
+- Supuesto del Bloque IV: casi siempre hay preguntas de diagnóstico: «el servicio no arranca» (systemctl status y journalctl), «no hay conexión» (ip route, ss, firewall-cmd), «disco lleno» (df -h, du -sh, lvextend -r), «replicación de AD» (repadmin, dcdiag), «copia de seguridad» (tar o robocopy) y versión del sistema (cat /etc/os-release, uname -r).
+- Técnica: lee bien las opciones de cada orden (un solo guion, mayúsculas, el orden de origen y destino) porque las respuestas incorrectas suelen diferir en un detalle.
+
+### Trampas típicas del tribunal INAP
+- systemctl enable configura el arranque automático; no arranca el servicio ahora (para eso, start o enable --now).
+- kill -15 pide la terminación ordenada; kill -9 la fuerza.
+- mkdir -p crea los directorios intermedios necesarios.
+- hostname -f muestra el nombre completo (FQDN) del equipo.
+- sfc /scannow repara archivos protegidos del sistema; chkdsk repara el sistema de ficheros del disco.
+- GPO: orden de aplicación Local, Sitio, Dominio, UO; prevalece la última.
+- Directivas de contraseña distintas por grupo: PSO (no una segunda GPO de dominio).
+- Los roles FSMO de esquema y de nomenclatura de dominios son únicos por BOSQUE.
+- ipconfig /flushdns vacía la caché de resolución DNS; arp -d la caché de direcciones físicas.
+- net localgroup Administradores lista los miembros del grupo local de administradores.
+- apt update solo actualiza la lista de paquetes; apt upgrade instala las nuevas versiones.
+- fsck se ejecuta sobre un sistema de ficheros DESMONTADO.
+- chmod 644: el propietario lee y escribe; grupo y otros solo leen.
+- El sticky bit (t) en /tmp impide borrar ficheros ajenos; SUID (s) ejecuta con los permisos del propietario.
+- $? devuelve el código de salida del último comando; 0 significa éxito.
+- Windows 10 está fuera de soporte desde el 14-10-2025.
+
+### Flashcards de memorización rápida
+- **P:** Arrancar un servicio ahora y dejarlo activo en cada arranque **R:** systemctl enable --now servicio.
+- **P:** Ver las últimas 50 líneas del registro de un servicio **R:** journalctl -u servicio -n 50.
+- **P:** Puertos en escucha y proceso asociado en Linux **R:** ss -tulpn (o netstat -tulpn).
+- **P:** chmod 750 **R:** rwxr-x---: el propietario todo, el grupo lee y ejecuta, otros nada.
+- **P:** Ampliar un volumen lógico y su sistema de ficheros **R:** lvextend -r -L +50G /dev/vg/lv.
+- **P:** Crear una copia comprimida con tar **R:** tar -czvf copia.tar.gz directorio/ (extraer con -xzvf).
+- **P:** Reparar archivos de sistema en Windows **R:** sfc /scannow; si falla, DISM /Online /Cleanup-Image /RestoreHealth.
+- **P:** Errores del disco en Windows **R:** chkdsk C: /f /r.
+- **P:** Orden de aplicación de las GPO **R:** LSDOU: Local, Sitio, Dominio y UO; prevalece la última.
+- **P:** Roles FSMO por bosque y por dominio **R:** Bosque: esquema y nomenclatura de dominios. Dominio: emulador de PDC, RID e infraestructura.
+- **P:** Directiva de contraseñas distinta para un grupo **R:** Objeto de configuración de contraseña (PSO, fine-grained).
+- **P:** Diagnóstico de la replicación de AD **R:** repadmin /replsummary, repadmin /showrepl y dcdiag.
+- **P:** Copiar un árbol de directorios con robocopy **R:** robocopy origen destino /E (incluye subdirectorios vacíos).
+- **P:** Tipos de mantenimiento **R:** Correctivo, preventivo, predictivo y adaptativo/perfectivo (evolutivo).
+- **P:** Versión de la distribución y del núcleo **R:** cat /etc/os-release (o /etc/redhat-release) y uname -r.
+
+### Preguntas oficiales reales INAP 2019-2025 (21 preguntas)
+1. **[2025]** En Linux, para ver en tiempo real el contenido de un fichero de registro a medida que crece, se puede usar el comando:
+   - **Respuesta correcta:** tail -f
+   - **Clave:** tail -f muestra las últimas líneas del fichero y sigue mostrando lo que se añade (útil para logs). tail -n N fija el número de líneas.
+2. **[2025]** Una tarea en el Crontab de Linux con la especificación de tiempo 0 5 8 11 * se ejecutará:
+   - **Respuesta correcta:** A las 05:00 del día 8 de noviembre.
+   - **Clave:** Los campos de cron son minuto, hora, día del mes, mes y día de la semana: «0 5 8 11 *» se ejecuta a las 05:00 del 8 de noviembre.
+3. **[2025]** Al administrar la seguridad de usuarios en Windows Server, ¿qué objeto de Directorio Activo (AD) permite aplicar políticas de contraseña diferentes a usuarios o grupos específicos dentro de un mismo dominio?
+   - **Respuesta correcta:** Password Settings Object (PSO).
+   - **Clave:** Los Password Settings Objects (directivas de contraseña específicas o «fine-grained») permiten aplicar políticas de contraseña y bloqueo distintas a usuarios o grupos globales dentro del mismo dominio.
+4. **[2024]** El comando sfc /scannow:
+   - **Respuesta correcta:** Examina todos los archivos de sistema protegidos y reemplaza los archivos dañados con una copia en caché.
+   - **Clave:** sfc /scannow (System File Checker) examina los archivos protegidos del sistema y sustituye los dañados por una copia en caché.
+5. **[2019]** En una distribución Linux, ¿qué directorio contiene, entre otros, los ficheros de configuración tanto a nivel de componentes del sistema operativo en sí, como de los programas y aplicaciones instaladas a posteriori?
+   - **Respuesta correcta:** /etc
+   - **Clave:** /etc contiene los ficheros de configuración del sistema y de las aplicaciones. /root es el directorio personal del superusuario, /bin contiene binarios básicos y /dev, los dispositivos.
+6. **[2019]** En los sistemas Linux, si se ejecuta el comando chmod 640 para modificar los permisos de un archivo, ¿qué permisos estoy asignando?
+   - **Respuesta correcta:** Acceso de lectura y escritura al propietario, acceso de lectura al grupo, y ningún acceso al resto de usuarios.
+   - **Clave:** En chmod 640, el 6 (rw-) es para el propietario, el 4 (r--) para el grupo y el 0 (---) para los demás.
+7. **[2019]** En Linux, ¿cuál de las siguientes opciones utilizaría para conocer qué puertos tiene abiertos un servidor?
+   - **Respuesta correcta:** nmap
+   - **Clave:** nmap es un escáner de red que detecta los puertos abiertos y los servicios de un equipo. En local también pueden usarse ss -tuln o netstat.
+8. **[2019]** En sistemas Debian, ¿cuál de los siguientes comandos permitiría descargar la información de los paquetes desde todas las fuentes configuradas?
+   - **Respuesta correcta:** apt update
+   - **Clave:** apt update descarga la lista de paquetes de todas las fuentes configuradas. apt upgrade instala las actualizaciones y full-upgrade puede además añadir o quitar paquetes.
+9. **[2019]** ¿Qué comando se debe ejecutar para mostrar un listado de los servicios en ejecución en un ordenador con sistema operativo Windows 10?
+   - **Respuesta correcta:** Net start
+   - **Clave:** net start, sin argumentos, lista los servicios de Windows que se están ejecutando. En PowerShell también existe Get-Service.
+10. **[2018]** En Linux, ¿cuál de los siguientes comandos se debe utilizar para listar los ficheros contenidos en el archivo "fichero.tar"?
+   - **Respuesta correcta:** tar tvf fichero.tar
+   - **Clave:** tar -t lista el contenido; -x extrae y -c crea. v es modo detallado y f indica el fichero.
+11. **[2018]** En Debian GNU/Linux, ¿cómo se puede obtener la versión de Linux instalada?
+   - **Respuesta correcta:** lsb_release -a
+   - **Clave:** lsb_release -a muestra toda la información de la distribución (también cat /etc/os-release).
+12. **[2018]** En relación al framework PowerShell Core de administración y configuración de sistemas Windows, indique la afirmación correcta:
+   - **Respuesta correcta:** Es un proyecto open source y se encuentra disponible para Linux y macOS.
+   - **Clave:** PowerShell Core (PowerShell 7) es de código abierto y multiplataforma (Windows, Linux y macOS), y trabaja con objetos, no con texto.
+13. **[2018]** Desde línea de comandos, en Windows 10, con los privilegios adecuados, ¿cómo podemos cambiar la contraseña de un usuario llamado pepe?
+   - **Respuesta correcta:** net user pepe *
+   - **Clave:** net user pepe * pide la nueva contraseña de forma interactiva sin mostrarla.
+14. **[2025]** En Linux, para ver en tiempo real el contenido de un fichero de registro a medida que crece, se puede usar el comando:
+   - **Respuesta correcta:** tail -f
+   - **Clave:** tail -f muestra las últimas líneas del fichero y sigue mostrando lo que se añade (útil para logs). tail -n N fija el número de líneas.
+15. **[2019]** En los sistemas Linux, el comando pwd permite:
+   - **Respuesta correcta:** Mostrar el nombre del directorio de trabajo actual.
+   - **Clave:** pwd (print working directory) muestra la ruta del directorio actual. passwd cambia la contraseña, ps muestra los procesos y cd cambia de directorio.
+16. **[2019]** En Linux, ¿cuál de las siguientes opciones utilizaría para conocer qué puertos tiene abiertos un servidor?
+   - **Respuesta correcta:** nmap
+   - **Clave:** nmap es un escáner de red que detecta los puertos abiertos y los servicios de un equipo. En local también pueden usarse ss -tuln o netstat.
+17. **[2019]** ¿Qué comando se debe ejecutar para mostrar un listado de los servicios en ejecución en un ordenador con sistema operativo Windows 10?
+   - **Respuesta correcta:** Net start
+   - **Clave:** net start, sin argumentos, lista los servicios de Windows que se están ejecutando. En PowerShell también existe Get-Service.
+18. **[2018]** En el lenguaje de script Powershell, indique qué comando (cmdlet) utilizaría si quisiera crear un alias de otro cmdlet:
+   - **Respuesta correcta:** set-alias
+   - **Clave:** Set-Alias crea o cambia un alias de un cmdlet; por ejemplo, Set-Alias np notepad. New-Alias también crea alias, pero falla si el alias ya existe.
+19. **[2018]** En sistemas Linux, ¿qué comando muestra en pantalla por cada archivo el nombre de archivo, propietario y grupo, entre otra información?
+   - **Respuesta correcta:** getfacl
+   - **Clave:** getfacl muestra, para cada fichero, su nombre, propietario y grupo (como comentarios) y sus listas de control de acceso (ACL). file identifica el tipo de fichero y modprobe carga módulos del kernel.
+20. **[2018]** Indique cuál de los siguientes términos se corresponde con un servicio que permite a los administradores de tecnologías de la información implementar las actualizaciones de productos de Microsoft más recientes:
+   - **Respuesta correcta:** WSUS
+   - **Clave:** WSUS (Windows Server Update Services) permite a los administradores gestionar y distribuir las actualizaciones de Microsoft dentro de la red. apt-get y yum son gestores de paquetes de Linux.
+21. **[2018]** ¿Desde línea de comandos, en Windows 10, con los privilegios adecuados, cómo podemos cambiar la contraseña de un usuario llamado "pepe"?
+   - **Respuesta correcta:** net user pepe *
+   - **Clave:** net user pepe * pide la nueva contraseña de forma interactiva sin mostrarla.

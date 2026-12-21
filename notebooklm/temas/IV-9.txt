@@ -1,0 +1,233 @@
+# TAI 2027 · Tema IV.9
+Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
+
+## Tema IV.9: Seguridad y protección en redes de comunicaciones. Seguridad perimetral. Acceso remoto seguro a redes. Redes privadas virtuales (VPN). Seguridad en el puesto del usuario
+
+Tema central del supuesto de sistemas: el tribunal pide comandos reales de cortafuegos (firewall-cmd en RHEL, netsh advfirewall en Windows), comprobar puertos con nc, conectar por SSH y diseñar accesos remotos con VPN y doble factor. Abarca las amenazas a la red y al puesto de usuario, los principios de defensa en profundidad y confianza cero, la seguridad perimetral (cortafuegos y sus tipos, DMZ, IDS/IPS, proxy, WAF), los protocolos AAA, el acceso remoto seguro, las VPN por capas (L2TP, PPTP, IPsec, TLS, WireGuard) y la protección del puesto (EDR, bastionado, mínimo privilegio, cifrado), con las referencias del ENS y del CCN-CERT.
+
+### Ideas clave para el examen
+- Defensa en profundidad: varias capas de protección independientes. Confianza cero (Zero Trust, NIST SP 800-207): «nunca confíes, verifica siempre»; cada acceso se autentica y autoriza según identidad, dispositivo y contexto, sin confiar en estar dentro de la red.
+- DMZ (zona desmilitarizada): segmento entre cortafuegos donde se colocan los servidores que dan servicio al exterior (web, correo, DNS), de modo que una intrusión en ellos no comprometa directamente la red interna.
+- Tipos de cortafuegos: filtrado de paquetes sin estado (IP y puerto: capa de red), con inspección de estado (stateful), pasarela de aplicación o proxy, de nueva generación (NGFW) con inspección profunda de paquetes (DPI: examina el contenido completo) y WAF para aplicaciones web.
+- VPN por capas: de enlace (L2TP, PPTP, L2F; «P2TP» no existe), de red (IPsec: AH y ESP, modo transporte y túnel, IKE para las claves) y de transporte o aplicación (TLS: OpenVPN y VPN SSL). WireGuard: túnel de capa de red integrado en el kernel de Linux como interfaz virtual. OpenVPN NO es compatible con IPsec, PPTP ni L2TP.
+- La confidencialidad de una VPN la garantiza un algoritmo de cifrado simétrico como AES; la integridad, un HMAC o un cifrado autenticado; la autenticación, certificados o claves precompartidas más doble factor.
+- AAA: autenticación (quién eres), autorización (qué puedes hacer) y contabilización o auditoría (qué has hecho). Protocolos: RADIUS y TACACS+ (y Diameter).
+- MACsec (IEEE 802.1AE) cifra y protege la integridad en la capa de enlace de las redes Ethernet. 802.1X controla el acceso por puerto.
+- Comandos: firewall-cmd --zone=public --list-services; firewall-cmd --permanent --add-rich-rule=… y luego --reload; netsh advfirewall show currentprofile; netsh advfirewall set allprofiles state on; netsh advfirewall firewall add rule name=… dir=in action=allow protocol=TCP localport=8443; nc -v IP puerto; ssh usuario@host 'comando'.
+- Puesto de usuario: mínimo privilegio (ENS), actualizaciones, antimalware y EDR, cifrado del disco, bloqueo de sesión, control de USB y concienciación frente a phishing y pharming (alteración del fichero hosts o de la caché DNS para llevar al usuario a una web falsa aunque escriba la dirección correcta).
+
+### Normativa y referencias oficiales
+- Real Decreto 311/2022, Esquema Nacional de Seguridad (medidas op.acc, mp.com, mp.eq) (https://www.boe.es/eli/es/rd/2022/05/03/311/con)
+- Guía CCN-STIC 836: seguridad en redes privadas virtuales (VPN) (https://www.ccn-cert.cni.es/es/series-ccn-stic/800-guia-esquema-nacional-de-seguridad.html)
+- Guías CCN-STIC 811 (interconexión) y 408 (seguridad perimetral, cortafuegos) (https://www.ccn-cert.cni.es/es/series-ccn-stic.html)
+- RFC 4301: arquitectura de seguridad IPsec; RFC 7296: IKEv2 (https://www.rfc-editor.org/rfc/rfc4301)
+- RFC 2637 (PPTP) y RFC 3931 (L2TPv3) (https://www.rfc-editor.org/rfc/rfc2637)
+- IEEE 802.1AE (MACsec) e IEEE 802.1X (https://standards.ieee.org/ieee/802.1AE/7184/)
+- NIST SP 800-207: arquitectura de confianza cero (Zero Trust) (https://csrc.nist.gov/pubs/sp/800/207/final)
+- WireGuard: protocolo y documentación (https://www.wireguard.com/protocol/)
+
+### 1. Amenazas y principios de seguridad en redes
+| Ataque | Descripción |
+| --- | --- |
+| Escucha (sniffing) | Captura del tráfico que circula por la red; se combate cifrando |
+| Suplantación (spoofing) | Falsificar la identidad: IP, MAC, ARP (envenenamiento ARP para hombre en el medio), DNS, correo |
+| Hombre en el medio (MitM) | El atacante se interpone entre dos partes, lee y modifica los mensajes |
+| Denegación de servicio (DoS y DDoS) | Agotar recursos para dejar el servicio inaccesible; SYN flood, amplificación DNS o NTP, botnets |
+| Escaneo de puertos y reconocimiento | Descubrir equipos y servicios (Nmap) como paso previo al ataque |
+| Secuestro de sesión | Robar el identificador de una sesión ya autenticada |
+| Pharming | Alterar la resolución de nombres (fichero hosts o caché o servidor DNS) para redirigir a una web falsa aunque se escriba la dirección correcta |
+| Phishing y spear phishing | Engaño por correo o mensaje para robar credenciales o instalar malware; dirigido a personas concretas en el segundo caso |
+| Malware y ransomware | Código malicioso; el ransomware cifra los datos y pide rescate |
+| Movimiento lateral | Tras entrar en un equipo, el atacante avanza hacia otros dentro de la red |
+
+- Dimensiones de la seguridad (ENS): confidencialidad, integridad, disponibilidad, autenticidad y trazabilidad.
+- Principios: defensa en profundidad, mínimo privilegio, mínima funcionalidad (solo los servicios necesarios), segregación de redes, seguridad por defecto, vigilancia continua y confianza cero.
+- Segmentación: VLAN y subredes separadas por función (usuarios, servidores, gestión, invitados, voz) con filtrado entre ellas; la microsegmentación aplica reglas por carga de trabajo.
+
+### 2. Seguridad perimetral: cortafuegos
+El perímetro es la frontera entre la red de la organización y redes no confiables (Internet, terceros). Un cortafuegos (firewall) es el elemento hardware o software que controla el tráfico entre zonas aplicando una política de reglas; la política recomendada es denegar por defecto y permitir solo lo necesario.
+
+| Tipo de cortafuegos | Capa | Cómo decide |
+| --- | --- | --- |
+| Filtrado de paquetes sin estado | Red y transporte (3-4) | Reglas por IP de origen y destino, protocolo y puerto, paquete a paquete. Filtrar por IP y puerto = cortafuegos de capa de red |
+| Con inspección de estado (stateful) | 3-4 | Además lleva una tabla de conexiones: admite las respuestas a conexiones establecidas |
+| Pasarela de aplicación (proxy) | Aplicación (7) | Intermedia en la conexión y entiende el protocolo (HTTP, FTP, SMTP) |
+| De nueva generación (NGFW) | 3-7 | Inspección profunda de paquetes (DPI: examina el contenido completo, no solo las cabeceras), identificación de aplicaciones y usuarios, IPS integrado, inspección TLS |
+| WAF (cortafuegos de aplicación web) | 7 | Protege servidores web frente a inyección SQL, XSS y otros ataques del OWASP Top 10 |
+| Cortafuegos personal o de host | Equipo | Firewall de Windows Defender, firewalld, nftables, ufw |
+
+- Arquitecturas: router con filtrado (screening router); host bastión de doble conexión (dual-homed); host apantallado (screened host); subred apantallada o DMZ entre dos cortafuegos (screened subnet), la más segura; y DMZ en una tercera pata del cortafuegos. Conviene que los dos cortafuegos sean de fabricantes distintos.
+- En la DMZ van los servidores expuestos (web, correo, DNS externo, proxy inverso); desde la DMZ no se permiten conexiones iniciadas hacia la red interna salvo las imprescindibles.
+- Filtrado de salida (egress), además del de entrada: evita que equipos comprometidos se comuniquen con el exterior.
+- Alta disponibilidad: clúster de cortafuegos en activo-pasivo o activo-activo.
+- Otros elementos perimetrales: proxy directo con filtrado de contenidos, proxy inverso, pasarela de correo antispam, protección anti-DDoS, diodo de datos (comunicación en un solo sentido entre redes clasificadas).
+
+### 3. Detección y prevención de intrusiones y vigilancia
+| Sistema | Qué hace |
+| --- | --- |
+| IDS (detección de intrusiones) | Analiza el tráfico o la actividad y genera alertas; es pasivo. NIDS (de red, con puerto espejo) y HIDS (en el equipo, como OSSEC o Wazuh) |
+| IPS (prevención de intrusiones) | Se sitúa en línea y bloquea el tráfico malicioso |
+| Detección por firmas | Compara con patrones conocidos: preciso pero no detecta ataques nuevos |
+| Detección por anomalías | Compara con el comportamiento normal: detecta lo nuevo pero da más falsos positivos |
+| Snort, Suricata, Zeek | Herramientas libres de IDS/IPS y análisis de red |
+| SIEM | Centraliza y correlaciona registros y eventos de seguridad (Splunk, QRadar, Elastic, Wazuh). El CCN-CERT ofrece al sector público herramientas como LUCIA (gestión de ciberincidentes), CLAUDIA (detección de amenazas en el puesto) y microCLAUDIA (protección antirransomware) |
+| Honeypot (señuelo) | Sistema trampa para atraer y estudiar a los atacantes |
+| SOC | Centro de operaciones de seguridad que vigila de forma continua |
+
+### 4. Autenticación y control de acceso a la red: AAA
+- AAA: autenticación (comprobar la identidad), autorización (determinar a qué puede acceder) y contabilización o auditoría (accounting: registrar lo que hace, para trazabilidad y facturación).
+- RADIUS: UDP 1812 (autenticación) y 1813 (contabilidad); cifra solo la contraseña; muy usado con 802.1X y VPN. TACACS+ (Cisco): TCP 49, cifra todo el paquete y separa las tres funciones; habitual para administrar equipos de red. Diameter: sucesor de RADIUS en redes móviles.
+- Factores de autenticación: algo que sabes (contraseña, PIN), algo que tienes (token, móvil, tarjeta) y algo que eres (biometría). Doble factor (2FA) o multifactor (MFA): combinar dos o más factores distintos, por ejemplo contraseña más un código enviado por SMS al móvil o generado por una aplicación (TOTP). El SMS es el segundo factor más débil; son preferibles las aplicaciones autenticadoras o las llaves FIDO2 (passkeys).
+- 802.1X (control de acceso por puerto) con EAP-TLS y NAC; MACsec (IEEE 802.1AE) cifra y protege la integridad en la capa de enlace entre equipos Ethernet, normalmente junto a 802.1X (MKA para el intercambio de claves).
+- Portal cautivo: página web que gestiona el acceso de los usuarios a una red, normalmente inalámbrica o de invitados.
+- Grupos de trabajo IEEE 802: 802.1 (puentes, VLAN, seguridad), 802.3 (Ethernet), 802.11 (redes inalámbricas de área local), 802.15 (redes personales: Bluetooth, Zigbee).
+
+### 5. Acceso remoto seguro
+- Opciones: VPN de acceso remoto, escritorios virtuales (VDI) o aplicaciones publicadas, pasarelas de escritorio remoto (RD Gateway), acceso ZTNA (confianza cero a cada aplicación, sin poner al usuario «dentro» de la red) y bastiones de administración (jump servers) con grabación de sesiones.
+- SSH (Secure Shell, TCP 22): acceso remoto cifrado a la línea de comandos, transferencia de ficheros (SCP, SFTP) y túneles. Autenticación con contraseña o, mejor, con claves públicas (ssh-keygen, ssh-copy-id). Ejecutar un comando remoto: ssh u@s1 'who' o ssh servidor -l usuario id. Buenas prácticas: deshabilitar el acceso directo de root (PermitRootLogin no), solo claves, cambiar o filtrar el puerto y limitar con AllowUsers.
+- Comprobar si un puerto está abierto: nc -v 10.0.4.22 422 (netcat), telnet IP puerto, Test-NetConnection -Port en PowerShell, nmap -p. Ver la configuración de una interfaz: ifconfig eth0 o, en sistemas modernos, ip addr show eth0.
+- Recomendaciones para el teletrabajo (CCN-CERT): equipos corporativos bastionados y actualizados, VPN con doble factor, privilegios de acceso remoto MÍNIMOS (nunca los mismos que en local por defecto), cifrado del disco, bloqueo de sesión, no usar redes públicas sin VPN, separar el uso personal y el profesional, y registro de las conexiones.
+- No exponer nunca directamente a Internet RDP (3389), SMB ni las interfaces de administración.
+
+### 6. Redes privadas virtuales (VPN)
+Una VPN crea un túnel cifrado sobre una red pública (Internet) para comunicar de forma segura una sede con otra (sitio a sitio) o un usuario con la red de la organización (acceso remoto). Aporta confidencialidad (cifrado simétrico como AES), integridad (HMAC o AEAD) y autenticación de los extremos (certificados, claves precompartidas, usuario con doble factor).
+
+| Capa de la VPN | Protocolos | Notas |
+| --- | --- | --- |
+| Enlace (capa 2) | PPTP (RFC 2637), L2F (de Cisco), L2TP (RFC 2661; L2TPv3 en la RFC 3931) | L2TP no cifra por sí mismo: se combina con IPsec (L2TP/IPsec). PPTP es inseguro y obsoleto. «P2TP» no existe |
+| Red (capa 3) | IPsec (con IKE para negociar las claves); WireGuard | Protege todo el tráfico IP; típico en VPN sitio a sitio |
+| Transporte o aplicación | TLS: VPN SSL/TLS, OpenVPN, SSTP (Microsoft); también SSH | TLS es el protocolo más empleado por las VPN de nivel de transporte; atraviesa bien cortafuegos y NAT (puerto 443) |
+
+- Protocolos de cifrado en VPN: IPsec, TLS, SSH, WireGuard, PPTP (con MPPE) y L2TP/IPsec. «KSEC» NO es un protocolo de VPN.
+- OpenVPN: VPN de código abierto basada en TLS (biblioteca OpenSSL), sobre UDP 1194 por defecto o TCP; no es compatible con IPsec, IKE, PPTP ni L2TP (necesita su propio cliente).
+- WireGuard: túnel de red seguro que opera en la capa de red y se implementa como una interfaz de red virtual en el kernel de Linux (desde la versión 5.6). Código muy pequeño y criptografía moderna fija (Curve25519, ChaCha20-Poly1305), sobre UDP. El CCN-CERT lo recoge en sus recomendaciones sobre VPN.
+- Guía de referencia: CCN-STIC 836, Seguridad en redes privadas virtuales (VPN). Para la interconexión de sistemas, CCN-STIC 811.
+
+### 7. IPsec en detalle
+| Elemento | Función |
+| --- | --- |
+| AH (Authentication Header, protocolo IP 51) | Integridad y autenticación del origen de todo el paquete (incluida la cabecera IP) y protección antirrepetición; NO cifra. Incompatible con NAT |
+| ESP (Encapsulating Security Payload, protocolo IP 50) | Confidencialidad (cifrado), integridad y autenticación de la carga; el más usado |
+| Modo transporte | Protege solo la carga útil; se conserva la cabecera IP original. Entre dos equipos |
+| Modo túnel | Encapsula el paquete IP completo dentro de uno nuevo. Entre pasarelas (sitio a sitio) |
+| IKE (IKEv1 e IKEv2, UDP 500 y 4500 con NAT-T) | Negocia los parámetros y las claves y crea las asociaciones de seguridad (SA) |
+| SA, SPI, SAD y SPD | Asociación de seguridad (unidireccional), su índice, la base de datos de SA y la de políticas |
+
+### 8. Comandos de cortafuegos que pide el tribunal
+| Sistema | Comando | Qué hace |
+| --- | --- | --- |
+| RHEL / firewalld | firewall-cmd --state; firewall-cmd --get-active-zones | Estado del servicio y zonas activas |
+| RHEL / firewalld | firewall-cmd --zone=public --list-services (o --list-all) | Ver si un servicio (por ejemplo https) está permitido en la zona |
+| RHEL / firewalld | firewall-cmd --permanent --zone=public --add-service=https | Permitir un servicio de forma persistente |
+| RHEL / firewalld | firewall-cmd --permanent --zone=public --add-rich-rule='rule family="ipv4" source address="172.19.50.0/27" port protocol="tcp" port="3306" accept' | Permitir el puerto 3306/TCP solo desde una subred; con --permanent no se aplica hasta firewall-cmd --reload |
+| Linux (otros) | iptables -L -n; nft list ruleset; ufw allow 22/tcp | Reglas con iptables, nftables o UFW (Ubuntu) |
+| Windows | netsh advfirewall show currentprofile (o allprofiles) | Estado del perfil activo del firewall |
+| Windows | netsh advfirewall set currentprofile state on; netsh advfirewall set allprofiles state on | Activar el firewall en el perfil actual o en todos |
+| Windows | netsh advfirewall firewall add rule name="Puerto8443" dir=in action=allow protocol=TCP localport=8443 | Regla de entrada para un puerto |
+| Windows (PowerShell) | New-NetFirewallRule; Get-NetFirewallProfile; Set-NetFirewallProfile -Enabled True | Equivalentes modernos |
+
+### 9. Seguridad en el puesto del usuario
+- Bastionado (hardening) según las guías CCN-STIC de la serie 500 y 600 (Windows, Linux, macOS): eliminar software y servicios innecesarios, configuración segura, aplicaciones permitidas (lista blanca, AppLocker), bloqueo de macros y control de dispositivos USB.
+- Principio de mínimo privilegio (ENS, RD 311/2022): conceder a cada usuario solo los permisos estrictamente necesarios para sus funciones; los usuarios no son administradores de sus equipos y la administración se hace con cuentas separadas (LAPS para las contraseñas de administrador local).
+- Actualizaciones: sistema operativo, navegador y aplicaciones parcheados con prontitud (WSUS, Intune, gestor de parches).
+- Protección frente a malware: antivirus y, sobre todo, EDR (detección y respuesta en el punto final; en el sector público, CLAUDIA y microCLAUDIA del CCN-CERT, junto con EDR comerciales). XDR extiende la detección a red, correo y nube.
+- Cifrado del disco (BitLocker, FileVault, LUKS) y de los soportes extraíbles; copias de seguridad.
+- Bloqueo automático de sesión, protector de pantalla con contraseña y política de mesas y pantallas limpias.
+- Navegación y correo: filtrado web, sandbox de adjuntos, desactivar la ejecución automática, no reutilizar contraseñas, gestor de contraseñas.
+- Concienciación y formación (ENS, mp.per): reconocer phishing, pharming, ingeniería social y fraude del CEO; el CCN ofrece la plataforma ÁNGELES de formación. Fichero hosts protegido y DNS corporativo con filtrado frente al pharming.
+- Dispositivos móviles: MDM con cifrado, PIN y borrado remoto (tema IV.4).
+
+### 10. Cómo lo pregunta el tribunal
+- Primera parte: definiciones (pharming, DMZ, portal cautivo, DPI, AAA, mínimo privilegio), protocolos VPN por capa (cuál no es de capa 2, cuál usa TLS), WireGuard, MACsec (802.1AE), guía CCN-STIC de VPN (836), RFC de PPTP (2637).
+- Supuesto de sistemas: comandos de firewall-cmd y netsh advfirewall, comprobar un puerto con nc, ejecutar comandos remotos con ssh, puerto de SSH (22), doble factor en el teletrabajo, AES para la confidencialidad, qué hardware filtra por IP y puerto.
+- Fíjate en --permanent (persistente, requiere --reload) frente a la regla en tiempo de ejecución, y en currentprofile frente a allprofiles.
+
+### Trampas típicas del tribunal INAP
+- La DMZ aloja los servidores expuestos al exterior, no la red interna de usuarios.
+- Un cortafuegos DPI inspecciona el contenido completo del paquete; el filtrado de paquetes solo las cabeceras.
+- Filtrar por IP y puerto lo hace un cortafuegos de capa de red (o de transporte), no un proxy de aplicación.
+- «P2TP» no existe: los protocolos de VPN de capa 2 son PPTP, L2TP y L2F.
+- «KSEC» no es un protocolo de VPN.
+- OpenVPN usa TLS y NO es compatible con IPsec, IKE, PPTP ni L2TP.
+- WireGuard trabaja en la capa de red y está integrado en el kernel de Linux.
+- L2TP no cifra por sí solo: se combina con IPsec.
+- AH no cifra; ESP sí cifra.
+- MACsec es IEEE 802.1AE (802.1X es el control de acceso por puerto).
+- AAA = autenticación, autorización y contabilización (accounting).
+- El teletrabajador NO debe tener los mismos privilegios remotos que en local: mínimos.
+- Contraseña + código por SMS es doble factor de autenticación.
+- Con firewall-cmd --permanent la regla no se activa hasta hacer --reload.
+- Pharming manipula el DNS o el fichero hosts; phishing engaña con un mensaje.
+
+### Flashcards de memorización rápida
+- **P:** DMZ **R:** Zona entre cortafuegos con los servidores que dan servicio al exterior, aislada de la red interna.
+- **P:** Pharming **R:** Alterar el fichero hosts o el DNS para llevar al usuario a una web falsa aunque escriba la dirección correcta.
+- **P:** Cortafuegos DPI **R:** Inspección profunda: analiza el contenido completo del paquete.
+- **P:** Protocolos VPN de capa 2 **R:** PPTP, L2TP y L2F.
+- **P:** Protocolo más usado por las VPN de transporte **R:** TLS (OpenVPN, VPN SSL).
+- **P:** WireGuard **R:** Túnel de capa de red implementado como interfaz virtual en el kernel de Linux.
+- **P:** MACsec **R:** IEEE 802.1AE: seguridad en la capa de enlace de Ethernet.
+- **P:** AH frente a ESP **R:** AH: integridad y autenticación sin cifrado. ESP: además cifra.
+- **P:** Guía CCN-STIC de VPN **R:** CCN-STIC 836.
+- **P:** RFC de PPTP **R:** RFC 2637.
+- **P:** Procesos AAA **R:** Autenticación, autorización y contabilización.
+- **P:** Ver los servicios permitidos en la zona public **R:** firewall-cmd --zone=public --list-services.
+- **P:** Activar el firewall de Windows en todos los perfiles **R:** netsh advfirewall set allprofiles state on.
+- **P:** Comprobar un puerto remoto en Linux **R:** nc -v <IP> <puerto>.
+- **P:** Principio de mínimo privilegio (ENS) **R:** Cada usuario recibe solo los permisos estrictamente necesarios para sus funciones.
+
+### Preguntas oficiales reales INAP 2019-2025 (18 preguntas)
+1. **[2025]** Dentro de las amenazas dirigidas al puesto del usuario, ¿en qué consiste la técnica de "Pharming" para la obtención ilícita de credenciales?
+   - **Respuesta correcta:** En la alteración del proceso de resolución de nombres (fichero hosts o caché DNS) para redirigir al usuario a una página web falsa, incluso si este escribe la dirección correcta en el navegador.
+   - **Clave:** El pharming manipula la resolución de nombres (fichero hosts o DNS) para llevar al usuario a una web falsa aunque escriba bien la dirección. La opción b) es phishing, la c) un keylogger y la d) vishing.
+2. **[2025]** En el diseño de una arquitectura de red segura, ¿qué configuración perimetral permite aislar los servidores que ofrecen servicios al exterior, impidiendo que una intrusión en estos comprometa directamente la red interna?
+   - **Respuesta correcta:** La creación de una zona desmilitarizada (DMZ) mediante el uso de cortafuegos que segmenten el tráfico.
+   - **Clave:** Una DMZ, delimitada por cortafuegos, aloja los servidores expuestos a Internet y los separa de la red interna, de modo que su compromiso no da acceso directo a esta.
+3. **[2025]** Según las recomendaciones del CCN-CERT sobre seguridad en redes privadas virtuales, ¿qué nombre recibe el túnel de red seguro que opera en la capa de red y que se implementa como un kernel de interfaz virtual de red para Linux?
+   - **Respuesta correcta:** WireGuard.
+   - **Clave:** WireGuard es una VPN de capa 3 que se implementa como interfaz de red virtual en el kernel de Linux y usa criptografía moderna (Curve25519 y ChaCha20).
+4. **[2025]** Señale cuál es un estándar que especifica un conjunto de protocolos que proporcionan medidas de seguridad para la protección de los datos en la capa de enlace de redes de área local tipo Ethernet, conocido como MAC Security:
+   - **Respuesta correcta:** IEEE 802.1AE
+   - **Clave:** IEEE 802.1AE (MACsec) cifra y autentica las tramas en la capa de enlace de Ethernet; se complementa con 802.1X-2010 (MKA) para la gestión de claves.
+5. **[2023]** ¿Qué es un portal cautivo?
+   - **Respuesta correcta:** Una página web que gestiona el acceso de los usuarios a una red, generalmente inalámbrica.
+   - **Clave:** Un portal cautivo es una página web que el usuario tiene que pasar (aceptar condiciones, iniciar sesión) antes de acceder a la red, algo habitual en las wifis públicas o de invitados.
+6. **[2023]** Entre los protocolos que puede usar una VPN para proporcionar cifrado NO se encuentra:
+   - **Respuesta correcta:** KSEC 1.1
+   - **Clave:** PPTP/MPPE, IPsec y L2TP/IPsec son protocolos de VPN (también OpenVPN, WireGuard o SSL VPN). «KSEC 1.1» no existe.
+7. **[2019]** En relación con las VPN de nivel de enlace, ¿cuál de los siguientes protocolos NO se utiliza para la implementación de dicha VPN?
+   - **Respuesta correcta:** P2TP (Point two Tunneling Protocol).
+   - **Clave:** PPTP, L2F y L2TP son protocolos de túnel de capa 2. «P2TP» no existe.
+8. **[2018]** De entre las siguientes afirmaciones relacionadas con el uso de cortafuegos, seleccione la afirmación correcta:
+   - **Respuesta correcta:** Un cortafuegos DPI permite una inspección profunda del contenido completo del paquete.
+   - **Clave:** La inspección profunda de paquetes (DPI) analiza el contenido completo. Los cortafuegos con estado sí guardan las sesiones y los de nueva generación integran NAT y VPN.
+9. **[2018]** ¿Cuál de las siguientes opciones es cierta con respecto a los protocolos IPSec, PPTP y OpenVPN?
+   - **Respuesta correcta:** El protocolo OpenVPN no es compatible con IPSec, IKE, PPTP y L2TP.
+   - **Clave:** Según la plantilla oficial, la opción correcta es b). La a) es errónea porque IPsec usa AH y ESP (no «ESK»), PPTP es el más débil y ninguno protege solo en nivel 2.
+10. **[2018]** ¿Cuál de las siguientes afirmaciones es correcta?
+   - **Respuesta correcta:** L2TP se refiere a Layer 2 Tunneling Protocol.
+   - **Clave:** L2TP significa Layer 2 Tunneling Protocol. IKE es Internet Key Exchange, ESP Encapsulating Security Payload y SSTP Secure Socket Tunneling Protocol.
+11. **[2025]** En el contexto de la seguridad del puesto de trabajo, ¿en qué consiste el principio de mínimo privilegio que debe aplicarse a los usuarios de un sistema informático según el Esquema Nacional de Seguridad (ENS) regulado en el Real Decreto 311/2022, de 3 de mayo?
+   - **Respuesta correcta:** En conceder a cada usuario únicamente los permisos estrictamente necesarios para el desempeño de sus funciones.
+   - **Clave:** El mínimo privilegio consiste en dar a cada usuario solo los permisos estrictamente necesarios para sus funciones. El ENS lo recoge en sus principios y en la medida op.acc.4.
+12. **[2025]** En el diseño de una arquitectura de red segura, ¿qué configuración perimetral permite aislar los servidores que ofrecen servicios al exterior, impidiendo que una intrusión en estos comprometa directamente la red interna?
+   - **Respuesta correcta:** La creación de una zona desmilitarizada (DMZ) mediante el uso de cortafuegos que segmenten el tráfico.
+   - **Clave:** Una DMZ, delimitada por cortafuegos, aloja los servidores expuestos a Internet y los separa de la red interna, de modo que su compromiso no da acceso directo a esta.
+13. **[2024]** En Linux, ¿qué comando usaremos para ver la información relativa a una interfaz de red en particular (por ejemplo, 'eth0')?
+   - **Respuesta correcta:** ifconfig eth0
+   - **Clave:** ifconfig eth0 (o ip addr show eth0) muestra la configuración de esa interfaz: IP, máscara, MAC y estadísticas. dhclient pide una IP por DHCP y tcpdump captura tráfico.
+14. **[2022]** En cuanto a las conexiones de acceso remoto, ¿cuál NO sería una recomendación para mitigar el riesgo?
+   - **Respuesta correcta:** Los privilegios de acceso remoto a recursos por parte del teletrabajador serán los mismos que cuando se trabaja en local.
+   - **Clave:** Para el acceso remoto se recomienda dar los privilegios mínimos imprescindibles, normalmente menos que en local. También se recomienda cifrar el canal, usar un segundo factor y registrar las conexiones.
+15. **[2022]** Los protocolos AAA se descomponen en tres procesos entrelazados. Señale la respuesta correcta:
+   - **Respuesta correcta:** Autenticación, Autorización, Contabilización.
+   - **Clave:** AAA son la autenticación (quién eres), la autorización (qué puedes hacer) y la contabilización o registro (Accounting, qué has hecho). Ejemplos son RADIUS y TACACS+.
+16. **[2022]** ¿Cuál de las siguientes Guias de Seguridad CCN-STIC trata sobre la "Seguridad en Redes Privadas Virtuales"?
+   - **Respuesta correcta:** 836
+   - **Clave:** Según la plantilla oficial, la guía CCN-STIC 836 trata la seguridad en las redes privadas virtuales (VPN).
+17. **[2022]** De los siguientes protocolos de seguridad, indique cuál es el más empleado por las VPN de nivel de transporte:
+   - **Respuesta correcta:** TLS
+   - **Clave:** Las VPN de nivel de transporte (SSL/TLS VPN, como OpenVPN o las de acceso web) usan TLS. IPsec es de nivel de red y MACsec, de enlace.
+18. **[2022]** Indique la respuesta correcta respecto a correspondencia entre los grupos de trabajo de la familia IEEE 802 y su nomenclatura:
+   - **Respuesta correcta:** 802.11 – Wireless LAN
+   - **Clave:** 802.11 son las redes de área local inalámbricas. 802.1 son los protocolos de capa superior y de puenteo, 802.3 Ethernet y 802.19 la coexistencia inalámbrica.

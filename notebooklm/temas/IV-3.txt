@@ -1,0 +1,272 @@
+# TAI 2027 · Tema IV.3
+Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
+
+## Tema IV.3: Administración de servidores de correo electrónico y sus protocolos. Contenedores y microservicios. Cloud computing: IaaS, PaaS, SaaS y modelos de despliegue
+
+Tema de peso muy alto en el Bloque IV y en el supuesto práctico de Sistemas (51 preguntas oficiales entre 2018 y 2025). Reúne tres bloques muy prácticos: la arquitectura y seguridad del correo electrónico (MUA/MTA/MDA, SMTP, IMAP, POP3, puertos seguros, Exchange ActiveSync, MX, SPF, DKIM y DMARC), la contenerización y orquestación (LXC, Docker, containerd, Podman, comandos Docker y arquitectura completa de Kubernetes), las arquitecturas de microservicios (coreografía frente a orquestación) y el cloud computing según NIST SP 800-145 (5 características esenciales, IaaS/PaaS/SaaS/FaaS, 4 modelos de despliegue y cumplimiento ENS en la nube).
+
+### Ideas clave para el examen
+- Puertos de correo obligatorios: SMTP 25 (servidor↔servidor), 587 (envío autenticado STARTTLS / Microsoft 365) y 465 (SMTPS); IMAP 143 / IMAPS 993; POP3 110 / POP3S 995.
+- IMAP mantiene y sincroniza carpetas y mensajes en el servidor (ideal multi-dispositivo); POP3 descarga al cliente sin sincronizar carpetas entre dispositivos (comando POP3 STAT devuelve número de mensajes y tamaño).
+- Autenticación de correo en DNS: MX dirige el correo entrante; SPF (TXT) lista IPs autorizadas; DKIM (TXT) firma criptográficamente el correo; DMARC (TXT) define la política (none/quarantine/reject) e informes.
+- Contenedores (LXC, Docker, containerd, Podman): virtualización a nivel de SO que comparte el kernel del anfitrión usando namespaces (aislamiento) y cgroups (límites de recursos).
+- Comandos Docker críticos: docker pull (descarga imagen), docker run (crea e inicia contenedor), docker ps -a (lista todos, incluidos parados), docker stop (SIGTERM ordenado) vs. docker kill (SIGKILL inmediato), docker rm (elimina contenedor).
+- Kubernetes plano de control: kube-apiserver (puerta de entrada REST), etcd (almacén clave-valor del estado), kube-scheduler (decide en qué nodo colocar cada Pod nuevo) y kube-controller-manager. En cada nodo: kubelet y kube-proxy.
+- Objetos básicos de Kubernetes: Pod, Service (soporta TCP por defecto, UDP y SCTP), Volume y Namespace. El campo metadata identifica unívocamente cada objeto (name, UID, namespace).
+- Cloud Computing (NIST SP 800-145): 5 características esenciales, 3 modelos de servicio (IaaS, PaaS, SaaS + FaaS/serverless) y 4 modelos de despliegue (Pública, Privada, Híbrida y Comunitaria).
+
+### Normativa y referencias oficiales
+- NIST SP 800-145 · The NIST Definition of Cloud Computing (https://csrc.nist.gov/pubs/sp/800/145/final)
+- IETF · RFC 5321 (SMTP), RFC 9051 (IMAP4rev2) y RFC 1939 (POP3) (https://www.rfc-editor.org/rfc/rfc5321)
+- IETF · RFC 7208 (SPF), RFC 6376 (DKIM) y RFC 7489 (DMARC) (https://www.rfc-editor.org/rfc/rfc7489)
+- Kubernetes · Documentación oficial (Arquitectura y Objetos) (https://kubernetes.io/es/docs/concepts/overview/components/)
+- Docker Docs · CLI Reference y arquitectura de contenedores (https://docs.docker.com/reference/cli/docker/)
+- CCN-STIC 823 · Utilización de servicios en la nube (ENS) (https://www.ccn-cert.cni.es/es/guias/guias-series-ccn-stic/guias-de-acceso-publico-ccn-stic.html)
+
+### 1. Arquitectura del correo electrónico: agentes y flujo completo
+El envío y recepción de correo electrónico en Internet se reparte entre varios agentes especializados que hablan protocolos estándar. Conocer qué protocolo actúa en cada tramo resuelve una pregunta clásica del INAP (2019).
+
+| Agente | Siglas | Función y ejemplos reales |
+| --- | --- | --- |
+| MUA | Mail User Agent | Cliente de correo del usuario (Outlook, Thunderbird, webmail). Ojo: Outlook es un cliente (MUA), NO un protocolo |
+| MSA | Mail Submission Agent | Recibe el correo autenticado del cliente del usuario por el puerto 587 (STARTTLS) o 465 |
+| MTA | Mail Transfer Agent | Servidor que enruta y transfiere correo entre dominios por SMTP puerto 25 (Postfix, Exim, Exchange, Sendmail) |
+| MDA | Mail Delivery Agent | Deposita el mensaje en el buzón local del destinatario (Dovecot, Procmail) para lectura por IMAP/POP3 |
+
+- Flujo de extremo a extremo: Usuario origen (MUA) → [SMTP 587] → Servidor origen (MTA) → [SMTP 25, consultando DNS MX] → Servidor destino (MTA/MDA) → [IMAP 993 o POP3 995] → Usuario destino (MUA).
+- Formato de mensajes: RFC 5322 (cabeceras From, To, Subject, Date, Received) y MIME (Multipurpose Internet Mail Extensions, permite adjuntos binarios, HTML y juegos de caracteres UTF-8).
+
+### 2. Protocolos de correo: SMTP, IMAP, POP3 y Exchange ActiveSync
+La comparativa entre SMTP (envío) e IMAP/POP3 (recepción) y sus puertos seguros es una de las preguntas más repetidas del Bloque IV.
+
+| Protocolo | Puertos TCP | Función y comandos / detalles clave |
+| --- | --- | --- |
+| SMTP (Simple Mail Transfer Protocol) | 25 (MTA↔MTA) · 587 (Submission STARTTLS) · 465 (SMTPS) | Envío y transferencia de correo (nunca para leer el buzón). Comandos: EHLO/HELO, MAIL FROM, RCPT TO, DATA, STARTTLS, QUIT |
+| IMAP (Internet Message Access Protocol) | 143 (STARTTLS) · 993 (IMAPS sobre TLS) | Acceso y gestión remota sincronizada en el servidor: carpetas, flags (leído/respondido) y búsqueda en servidor; ideal para varios dispositivos |
+| POP3 (Post Office Protocol v3) | 110 (STARTTLS) · 995 (POP3S sobre TLS) | Descarga el correo al cliente local (por defecto borra del servidor); NO sincroniza carpetas entre dispositivos. Comandos: USER, PASS, STAT (n.º mensajes y tamaño), LIST, RETR, DELE, QUIT |
+| Exchange ActiveSync (EAS) | 443 (HTTPS) | Protocolo propietario de Microsoft para sincronizar correo, calendario y contactos en móviles usando WBXML (XML binario sobre HTTP/HTTPS, NO JSON) |
+
+### 3. Seguridad y autenticación del correo: DNS MX, SPF, DKIM, DMARC y TLS
+El SMTP original no autentica al remitente, lo que facilita la suplantación (spoofing) y el phishing. Para proteger un dominio se combinan registros DNS y cifrado en tránsito.
+
+| Mecanismo | Tipo registro DNS | Qué protege exactamente |
+| --- | --- | --- |
+| MX (Mail eXchanger) | MX | Indica qué servidores reciben correo del dominio y su prioridad (número menor = mayor prioridad) |
+| SPF (Sender Policy Framework) | TXT | Lista las direcciones IP/servidores autorizados a enviar correo en nombre del dominio |
+| DKIM (DomainKeys Identified Mail) | TXT | Firma criptográficamente el mensaje con clave privada del servidor emisor; el receptor verifica integridad y origen con la clave pública publicada en DNS |
+| DMARC | TXT (_dmarc.dom) | Combina SPF + DKIM con alineamiento de dominio y define la acción ante fallo (p=none, quarantine o reject) más envío de informes |
+| STARTTLS / DANE / MTA-STS | Protocolo / TLSA / TXT | Cifran el canal SMTP entre servidores y evitan ataques de degradación (downgrade) a texto plano |
+
+### 4. Contenedores: virtualización a nivel de SO (LXC, Docker, containerd y Podman)
+A diferencia de una máquina virtual (que virtualiza hardware y arranca su propio sistema operativo completo), un contenedor virtualiza a nivel de sistema operativo: ejecuta procesos aislados que COMPARTEN el kernel del anfitrión Linux. El aislamiento se logra mediante dos mecanismos del kernel: namespaces (aíslan PID, red, montaje, usuarios, UTS, IPC) y cgroups (control groups: limitan CPU, memoria y E/S).
+
+El estándar abierto OCI (Open Container Initiative) define el formato de imagen y de tiempo de ejecución, permitiendo que coexistan múltiples tecnologías compatibles: LXC (Linux Containers, pionero en Linux), Docker, containerd (runtime estándar de la CNCF) y Podman (sin demonio central y con soporte rootless nativo en RHEL).
+
+| Comando Docker | Qué hace exactamente | Observación clave de examen |
+| --- | --- | --- |
+| docker pull <imagen> | Descarga una imagen desde un registro (Docker Hub u otro privado) sin arrancar contenedor | Preguntado en supuesto 2025 Modelo A |
+| docker run [opts] <imagen> | Crea e inicia un nuevo contenedor (descargando la imagen antes si no existe en local) | -d segundo plano, -p host:cont publicar puerto, -v volumen |
+| docker ps / docker ps -a | docker ps lista solo contenedores en ejecución; docker ps -a lista TODOS (incluidos detenidos) | Preguntado en supuesto 2025 Extraordinario |
+| docker stop <id> vs. docker kill <id> | stop envía SIGTERM (parada ordenada); kill envía SIGKILL (interrupción inmediata forzosa) | En supuesto 2025 A se pide interrumpir inmediatamente → docker kill |
+| docker rm <id> / docker rmi <img> | rm elimina un contenedor; rmi elimina una imagen local | docker rm -f fuerza borrado si está corriendo |
+| docker build -t nom:tag . | Construye una imagen inmutable por capas a partir de un Dockerfile (FROM, COPY, RUN, EXPOSE, CMD/ENTRYPOINT) | Docker Compose (compose.yaml) orquesta varios contenedores en un solo host |
+
+### 5. Orquestación de contenedores: Kubernetes (arquitectura y objetos)
+Kubernetes (K8s) es la plataforma de código abierto (CNCF) de referencia para orquestar contenedores a gran escala: automatiza despliegue, escalado horizontal, balanceo de carga, autorrecuperación (self-healing) y despliegues progresivos (rolling updates). No es una PaaS tradicional ni impone un lenguaje, framework o base de datos concretos.
+
+| Plano / Componente K8s | Función exacta |
+| --- | --- |
+| kube-apiserver (Control Plane) | Front-end del plano de control: expone la API REST de Kubernetes (kubectl habla con él) |
+| etcd (Control Plane) | Base de datos distribuida clave-valor consistente (Raft) que almacena todo el estado del clúster |
+| kube-scheduler (Control Plane) | Observa los Pods recién creados sin nodo asignado y decide en qué nodo ejecutarlos según recursos y afinidades |
+| kube-controller-manager (Control Plane) | Ejecuta controladores que reconcilian el estado actual con el deseado (nodos, réplicas, jobs) |
+| kubelet (Worker Node) | Agente en cada nodo que asegura que los contenedores descritos en los Pods estén arrancados y sanos |
+| kube-proxy (Worker Node) | Mantiene las reglas de red en cada nodo para encaminar tráfico hacia los Services |
+
+- Los 4 objetos básicos de Kubernetes (preguntado literalmente en TAI 2023): Pod (unidad mínima desplegable; uno o más contenedores que comparten IP y volúmenes), Service (expone un conjunto de Pods con IP estable; protocolos soportados: TCP por defecto, UDP y SCTP — preguntado en supuesto 2024!), Volume (almacenamiento persistente más allá del ciclo de vida del contenedor) y Namespace (partición lógica de recursos dentro del clúster).
+- Estructura YAML de un objeto K8s: apiVersion, kind, metadata (identifica unívocamente al objeto mediante name, UID y namespace — preguntado en TAI 2023), spec (estado deseado) y status (estado real).
+- Controladores de alto nivel: Deployment (despliegues declarativos y rollbacks), ReplicaSet, StatefulSet (cargas con estado e identidad estable como BBDD), DaemonSet (un Pod por nodo, ej. agentes de logs), Job/CronJob e Ingress / Gateway API (enrutamiento HTTP/HTTPS externo).
+
+### 6. Arquitecturas de microservicios: principios, coreografía y orquestación
+Una arquitectura de microservicios descompone una aplicación en servicios pequeños, autónomos y débilmente acoplados, alineados con capacidades de negocio, cada uno con su propia base de datos (Database per Service) y ciclo de despliegue independiente.
+
+| Patrón de composición | Cómo coordina los microservicios | Ventaja / Riesgo |
+| --- | --- | --- |
+| Orquestación | Un coordinador central (orquestador) invoca secuencialmente a cada servicio indicando qué hacer (ej. REST/gRPC o motor de workflows) | Flujo fácil de visualizar y controlar; riesgo de acoplamiento y punto único de fallo |
+| Coreografía | Cada servicio publica y escucha eventos de dominio en un broker (Kafka, RabbitMQ) sin coordinador central | Máximo desacoplamiento y escalabilidad; trazabilidad distribuida más compleja |
+
+- Beneficios clave: despliegue independiente, escalado selectivo de cuellos de botella, libertad tecnológica (poliglotismo: elegir el mejor lenguaje/BD para cada servicio — decir que impone «un enfoque de diseño único» es FALSO, preguntado en PI 2024) y aislamiento de fallos.
+- Patrones esenciales en microservicios: API Gateway (punto de entrada único, autenticación, rate limiting), Service Discovery, Circuit Breaker (evita fallos en cascada), Saga (transacciones distribuidas con acciones compensatorias) y observabilidad (logs centralizados, métricas Prometheus y trazas distribuidas OpenTelemetry).
+
+### 7. Cloud Computing (NIST SP 800-145): características, modelos de servicio y despliegue
+La definición internacional de referencia es la publicación NIST SP 800-145, que establece 5 características esenciales, 3 modelos de servicio y 4 modelos de despliegue.
+
+| Modelo de servicio | Qué gestiona el proveedor | Qué gestiona el cliente | Ejemplos |
+| --- | --- | --- | --- |
+| IaaS (Infraestructura como servicio) | CPD físico, hardware, red física, almacenamiento e hipervisor | Sistemas operativos, middleware, runtime, datos y aplicaciones | AWS EC2, Azure VMs, Google Compute Engine, OpenStack |
+| PaaS (Plataforma como servicio) | Todo lo de IaaS + SO, runtime, servidores web y BBDD gestionadas | Solo el código de la aplicación y sus datos | Azure App Service, Google App Engine, OpenShift, Heroku |
+| SaaS (Software como servicio) | Toda la pila hasta la aplicación final | Configuración de usuarios, permisos y sus propios datos | Microsoft 365, Google Workspace, Salesforce, SAP Cloud |
+| FaaS / Serverless | Todo incluido el autoescalado a cero | Funciones individuales disparadas por eventos (pago por ejecución) | AWS Lambda, Azure Functions, Cloud Functions |
+
+- 5 características esenciales (NIST): autoservicio bajo demanda, amplio acceso a la red, agrupación de recursos (multi-tenancy), elasticidad rápida y servicio medido (pago por uso).
+- 4 modelos de despliegue: Nube Pública (infraestructura compartida de un proveedor comercial), Nube Privada (uso exclusivo de una organización, on-premise o alojada), Nube Comunitaria (compartida por organizaciones con intereses y requisitos comunes, p. ej. Nube SARA / administraciones públicas) y Nube Híbrida (combina dos o más nubes manteniendo portabilidad de datos y aplicaciones).
+
+### 8. Seguridad y cumplimiento en la nube (ENS y CCN-STIC 823)
+En la Administración General del Estado la contratación y uso de servicios cloud se rige por el ENS (RD 311/2022, medida op.nub — Servicios en la nube) y la guía CCN-STIC 823:
+
+- Modelo de responsabilidad compartida: la seguridad DE la nube corresponde al proveedor, pero la seguridad EN la nube (datos, identidades, cifrado, configuración de accesos y cumplimiento RGPD/ENS) sigue siendo responsabilidad de la Administración.
+- Requisitos clave: el proveedor debe contar con certificación de conformidad con el ENS de categoría al menos igual a la del sistema, residencia de datos en el Espacio Económico Europeo (RGPD), cifrado en tránsito y en reposo y estrategia de salida para evitar el bloqueo de proveedor (vendor lock-in).
+
+### 9. Novedades 2025–2026 en correo, contenedores y cloud
+Tendencias consolidadas a diciembre de 2026 relevantes para el opositor:
+
+- Correo corporativo: exigencia generalizada de SPF + DKIM + DMARC por los grandes proveedores (Google, Microsoft, Yahoo) y retirada progresiva de autenticación básica SMTP/IMAP en Microsoft 365 a favor de OAuth 2.0.
+- Contenedores y K8s: consolidación de containerd y CRI-O (Docker Engine ya no es el runtime interno directo de Kubernetes desde v1.24, aunque sigue siendo compatible con imágenes OCI) y adopción de Gateway API como sucesor moderno de Ingress.
+- Cloud soberano y FinOps: foco europeo en soberanía de datos (GAIA-X, EUCS) y control de costes en la nube (FinOps).
+
+### 10. Administración práctica de un servidor de correo
+| Código SMTP | Significado | Ejemplo |
+| --- | --- | --- |
+| 2xx | Éxito | 250 OK (comando aceptado); 220 servicio preparado; 221 cierre |
+| 3xx | Se necesita más información | 354 empiece a enviar el contenido tras DATA |
+| 4xx | Error temporal: el remitente reintentará | 421 servicio no disponible; 450 buzón no disponible temporalmente (greylisting) |
+| 5xx | Error permanente: no se reintenta y se genera un rebote (NDR) | 550 buzón inexistente o rechazado; 554 transacción fallida |
+
+- Diálogo SMTP básico: EHLO dominio → MAIL FROM:<remitente> → RCPT TO:<destinatario> → DATA → contenido terminado en una línea con un punto → QUIT. El sobre (MAIL FROM, RCPT TO) puede diferir de las cabeceras visibles (From:, To:).
+- Cabeceras útiles para diagnosticar: Received (cada servidor por el que pasa, se lee de abajo arriba), Return-Path, Message-ID y Authentication-Results (resultado de SPF, DKIM y DMARC).
+- Postfix: cola de correo con mailq o postqueue -p; reenviar la cola con postqueue -f; borrar mensajes con postsuper -d; registros en /var/log/maillog o con journalctl. Dovecot sirve IMAP y POP3. En Exchange Online o Exchange Server la administración se hace con el centro de administración y PowerShell.
+- Relay abierto: servidor que reenvía correo de cualquiera a cualquiera; debe evitarse limitando el relay a redes y usuarios autenticados.
+- Protección: antispam y antimalware, listas negras (RBL/DNSBL), greylisting, cuarentena, sandboxing de adjuntos y concienciación frente al phishing. El registro PTR (DNS inverso) coherente mejora la reputación del servidor.
+
+### 11. Imágenes, Kubernetes en la práctica y seguridad de contenedores
+| Objeto o comando | Para qué sirve |
+| --- | --- |
+| Deployment / ReplicaSet | Declara el número de réplicas de un Pod y gestiona actualizaciones progresivas (rolling update) y vuelta atrás (rollback) |
+| StatefulSet / DaemonSet / Job | Aplicaciones con estado e identidad estable / un Pod por nodo (agentes de registro) / tareas que terminan |
+| ConfigMap / Secret | Configuración separada de la imagen / datos sensibles (solo codificados en base64 por defecto: hay que cifrarlos en etcd) |
+| Ingress | Expone servicios HTTP/HTTPS hacia el exterior con reglas por nombre o ruta |
+| kubectl get pods / describe / logs / apply -f / scale | Listar, inspeccionar, ver registros, aplicar un manifiesto YAML y cambiar el número de réplicas |
+| Helm | Gestor de paquetes (charts) de Kubernetes |
+
+- Dockerfile: instrucciones FROM (imagen base), RUN (ejecuta al construir), COPY/ADD, ENV, EXPOSE (documenta el puerto), WORKDIR, USER, ENTRYPOINT y CMD (proceso al arrancar). Cada instrucción crea una capa; las imágenes son inmutables y se identifican por etiqueta y por resumen (digest).
+- Buenas prácticas de seguridad (CCN-STIC y CIS Benchmarks): imágenes base mínimas y de origen fiable, escaneo de vulnerabilidades, firma de imágenes, no ejecutar como root (USER), sistema de ficheros de solo lectura, límites de CPU y memoria, no guardar secretos en la imagen, segmentación de red (NetworkPolicy) y control de acceso por roles (RBAC).
+- Volúmenes: los datos dentro del contenedor son efímeros; la persistencia se consigue con volúmenes (en Kubernetes, PersistentVolume y PersistentVolumeClaim).
+- Registros de imágenes: Docker Hub, registros privados (Harbor) y los de los proveedores de nube.
+
+### 12. Cómo lo pregunta el tribunal del INAP
+Con 51 preguntas oficiales (2018–2025), es uno de los temas más rentables para Alberto porque combina preguntas muy directas en 1.ª parte con comandos exactos en el supuesto de Sistemas:
+
+- Correo electrónico: puertos IMAPS (993) y SMTP autenticado (587), siglas SMTP/IMAP, ventaja de IMAP sobre POP3 (sincronización de carpetas en servidor), comando POP3 STAT, registro MX (correo entrante), registro DKIM (firma automática de correos), descartar falsos protocolos (Outlook es cliente, SNTP es tiempo) y Exchange ActiveSync (usa WBXML, NO JSON).
+- Docker en el supuesto de Sistemas: docker pull, docker run, docker ps -a, docker kill (parada inmediata forzosa) y docker rm.
+- Kubernetes: qué es (orquestador open source, NO es una PaaS monolítica), kube-scheduler (decide en qué nodo va el Pod), los 4 objetos básicos (Pod, Service, Volume, Namespace), campo metadata (identificación unívoca) y protocolos de Service (TCP por defecto, UDP y SCTP).
+- Contenedores y microservicios: LXC (virtualización a nivel de SO en Linux), Docker/containerd/Podman, coreografía vs. orquestación y libertad tecnológica (poliglotismo).
+
+### Trampas típicas del tribunal INAP
+- Outlook NO es un protocolo de correo electrónico (es un cliente o MUA); SNTP tampoco (es Simple Network Time Protocol, sincronización horaria).
+- IMAP sobre TLS (IMAPS) usa el puerto 993 (NO el 995, que es POP3S, ni el 143, que es IMAP sin TLS implícito).
+- Para enviar correo autenticado desde una aplicación a Microsoft 365 u otro servidor se usa SMTP puerto 587 (STARTTLS), NO el puerto 25 (que suele bloquearse para clientes y se reserva a MTA↔MTA).
+- POP3 NO sincroniza carpetas creadas por el usuario entre dispositivos; esa es precisamente la ventaja de IMAP.
+- Exchange ActiveSync NO usa JSON para mejorar rendimiento: usa WBXML (WAP Binary XML) sobre HTTP/HTTPS (preguntado en TAI 2018).
+- En POP3 el comando para obtener el número de mensajes y tamaño del buzón es STAT.
+- DKIM firma criptográficamente el correo (integridad y origen); SPF solo valida IPs autorizadas; DMARC fija la política; MX enruta el correo entrante.
+- docker ps solo lista los contenedores EN EJECUCIÓN; para ver también los detenidos hay que usar docker ps -a.
+- docker stop realiza una parada ordenada (SIGTERM); para interrumpir inmediatamente un contenedor colgado se usa docker kill (SIGKILL) y para borrarlo docker rm.
+- Un contenedor NO incluye su propio sistema operativo ni kernel completo: comparte el kernel del anfitrión mediante namespaces y cgroups.
+- En Kubernetes, quien decide en qué nodo se coloca un Pod nuevo es kube-scheduler (NO kubelet ni etcd).
+- Los 4 objetos básicos clásicos de Kubernetes preguntados en el INAP son Pod, Service, Volume y Namespace; la identificación unívoca (name, UID, namespace) va en el campo metadata.
+- Los servicios de Kubernetes soportan TCP (por defecto), UDP y SCTP (no solo TCP).
+- Los microservicios NO imponen un enfoque de diseño ni lenguaje único: su ventaja es precisamente elegir la tecnología más adecuada para cada servicio.
+- En IaaS el cliente sigue siendo responsable de parchear el sistema operativo y sus aplicaciones; solo en PaaS/SaaS el proveedor gestiona el SO.
+- La nube compartida por varias administraciones públicas con requisitos comunes (ej. ENS) es una nube COMUNITARIA (no pública).
+- Un código SMTP 4xx es temporal (se reintenta); un 5xx es permanente (rebote).
+- Los Secret de Kubernetes no están cifrados por defecto: solo codificados en base64.
+- EXPOSE no publica el puerto: solo lo documenta; se publica con docker run -p.
+- La cabecera Received se lee de abajo arriba para reconstruir el recorrido del mensaje.
+
+### Flashcards de memorización rápida
+- **P:** Puertos TCP de correo: SMTP (envío autenticado y MTA), IMAPS y POP3S **R:** SMTP: 25 (MTA↔MTA), 587 (Submission STARTTLS), 465 (SMTPS) · IMAPS: 993 · POP3S: 995.
+- **P:** Diferencia principal entre IMAP y POP3 **R:** IMAP mantiene los correos y carpetas sincronizados en el servidor (multi-dispositivo); POP3 los descarga al cliente local sin sincronizar carpetas.
+- **P:** ¿Qué hacen los registros DNS MX, SPF, DKIM y DMARC? **R:** MX: servidor de correo entrante · SPF: IPs autorizadas · DKIM: firma criptográfica del correo · DMARC: política ante fallos (none/quarantine/reject) e informes.
+- **P:** ¿Qué comando de POP3 devuelve el número de mensajes y el tamaño total del buzón? **R:** STAT.
+- **P:** ¿Qué formato usa Exchange ActiveSync para reducir el ancho de banda? **R:** WBXML (XML binario sobre HTTPS), NO JSON.
+- **P:** ¿Qué diferencia a un contenedor (Docker/LXC/Podman) de una máquina virtual? **R:** El contenedor virtualiza a nivel de SO y comparte el kernel del anfitrión (namespaces + cgroups); la VM virtualiza hardware e incluye SO completo.
+- **P:** Comandos Docker: descargar imagen, crear y arrancar, listar todos, matar inmediato y borrar **R:** docker pull · docker run · docker ps -a · docker kill <id> · docker rm <id>.
+- **P:** ¿Qué componente del plano de control de Kubernetes decide en qué nodo ejecutar cada Pod nuevo? **R:** kube-scheduler (etcd guarda el estado, kube-apiserver expone la API y kubelet corre en cada nodo).
+- **P:** ¿Cuáles son los 4 objetos básicos de Kubernetes y en qué campo va su identificación unívoca? **R:** Pod, Service, Volume y Namespace. La identificación unívoca (name, UID, namespace) va en el campo metadata.
+- **P:** ¿Qué protocolos de transporte soportan los Services de Kubernetes? **R:** TCP (por defecto), UDP y SCTP.
+- **P:** ¿Cuáles son los dos patrones de composición de servicios en microservicios? **R:** Orquestación (coordinador central) y coreografía (eventos descentralizados mediante broker).
+- **P:** ¿Cuáles son los 3 modelos de servicio y los 4 modelos de despliegue cloud según NIST SP 800-145? **R:** Servicio: IaaS, PaaS y SaaS (+ FaaS). Despliegue: Pública, Privada, Híbrida y Comunitaria.
+- **P:** ¿Cuáles son las 5 características esenciales del Cloud Computing según NIST SP 800-145? **R:** Autoservicio bajo demanda, amplio acceso a la red, agrupación de recursos, elasticidad rápida y servicio medido.
+- **P:** ¿Qué guía CCN-STIC regula el uso de servicios en la nube conforme al ENS? **R:** CCN-STIC 823 (junto con la medida op.nub del RD 311/2022).
+- **P:** ¿Qué tres tecnologías de contenerización modernas se agrupan habitualmente junto a LXC? **R:** Docker, containerd y Podman.
+
+### Preguntas oficiales reales INAP 2019-2025 (23 preguntas)
+1. **[2025]** ¿Qué comando de Docker permite crear e iniciar un nuevo contenedor, descargando la imagen si es necesario, y ejecutar en el contenedor un comando especificado?
+   - **Respuesta correcta:** docker run
+   - **Clave:** docker run crea e inicia un contenedor a partir de una imagen (descargándola si no está) y ejecuta el comando indicado. docker start arranca un contenedor ya existente y docker exec ejecuta un comando en uno en marcha.
+2. **[2025]** De los componentes de Kubernetes que forman el plano de control y que toman decisiones globales sobre el clúster, ¿cuál es responsable de decidir en qué nodo debe ejecutarse un Pod basándose en los recursos disponibles?
+   - **Respuesta correcta:** kube-scheduler
+   - **Clave:** kube-scheduler asigna a cada Pod un nodo según los recursos y restricciones. kube-apiserver expone la API, etcd guarda el estado del clúster y kube-controller-manager ejecuta los controladores.
+3. **[2025]** ¿Qué es Kubernetes?
+   - **Respuesta correcta:** Una plataforma de orquestación de contenedores de código abierto.
+   - **Clave:** Kubernetes es una plataforma de código abierto para orquestar contenedores: despliegue, escalado, balanceo y autorreparación. La virtualización a nivel de sistema operativo la hacen los motores de contenedores, como containerd.
+4. **[2024]** ¿Cuál es una ventaja del uso del protocolo IMAP en lugar de POP3?
+   - **Respuesta correcta:** Permite visualizar los correos directamente en el servidor sin descargarlos.
+   - **Clave:** IMAP mantiene el correo en el servidor y permite consultarlo y organizarlo desde varios dispositivos sin descargarlo. POP3 suele descargar los mensajes y borrarlos del servidor.
+5. **[2024]** Señale cuáles de las siguientes son tecnologías relacionadas con la contenerización y la gestión de contenedores:
+   - **Respuesta correcta:** Docker, Containerd y Podman.
+   - **Clave:** Docker, containerd y Podman son tecnologías de contenedores. nginx es un servidor web y Ubuntu y Debian, distribuciones de Linux.
+6. **[2023]** Cuál de los siguientes son los objetos básicos de Kubernetes:
+   - **Respuesta correcta:** Pod, Service, Volume, Namespace.
+   - **Clave:** Los objetos básicos de Kubernetes son Pod, Service, Volume y Namespace. Deployment, Job o StatefulSet son controladores de nivel superior.
+7. **[2023]** ¿En qué campo del objeto de Kubernetes hay que incluir los valores que permiten identificar unívocamente al objeto?
+   - **Respuesta correcta:** metadata
+   - **Clave:** El campo metadata contiene los datos que identifican al objeto: name, namespace y uid. kind es el tipo de objeto y spec, el estado deseado.
+8. **[2023]** ¿Cuál de los siguientes NO es un protocolo de correo electrónico?
+   - **Respuesta correcta:** Outlook
+   - **Clave:** Outlook es un cliente de correo de Microsoft, no un protocolo. IMAP y POP3 sirven para acceder al buzón y SMTP para enviar correo.
+9. **[2019]** Considerando que tanto en el punto de origen como en el punto de destino disponemos de un ordenador de usuario con un cliente de correo electrónico instalado y un servidor de correo electrónico, ¿qué papel juegan los protocolos SMTP, POP3 e IMAP durante el envío de uno de estos correos electrónicos?
+   - **Respuesta correcta:** SMTP se usa desde el ordenador del usuario de origen al servidor de correo electrónico en el origen, así como desde el servidor de origen al servidor de destino. POP3 o IMAP se usan desde el servidor de correo en el destino hasta el ordenador del destinatario, para enviarle el mensaje cuando se conecte.
+   - **Clave:** SMTP se usa para enviar: del cliente a su servidor y de servidor a servidor. POP3 o IMAP los usa el destinatario para recoger el correo de su servidor.
+10. **[2019]** En las arquitecturas de microservicios las funcionalidades se implementan mediante la composición de distintos microservicios. Existen dos estrategias para gestionar esta composición, que son:
+   - **Respuesta correcta:** Coreografía y orquestación.
+   - **Clave:** Los microservicios se componen por orquestación, con un coordinador central que dirige el flujo, o por coreografía, en la que cada servicio reacciona a eventos sin un control central.
+11. **[2018]** ¿Cuál es el puerto por defecto usado por IMAP sobre TLS?
+   - **Respuesta correcta:** 993
+   - **Clave:** IMAP sobre TLS implícito (IMAPS) usa el puerto 993; POP3S usa el 995.
+12. **[2018]** ¿Cuál de las siguientes opciones sobre el protocolo Exchange ActiveSync es FALSA?
+   - **Respuesta correcta:** Consigue un mayor rendimiento gracias al empleo de JSON para la reducción del peso de los mensajes.
+   - **Clave:** Exchange ActiveSync se basa en HTTP y en XML codificado en binario (WBXML), no en JSON.
+13. **[2018]** En el protocolo de correo electrónico POP3, el comando que permite obtener información acerca del número de mensajes del servidor y lo que ocupan en total en bytes es:
+   - **Respuesta correcta:** STAT
+   - **Clave:** STAT devuelve el número de mensajes y el tamaño total; RETR recupera un mensaje.
+14. **[2025]** ¿Qué comando de Docker permite crear e iniciar un nuevo contenedor, descargando la imagen si es necesario, y ejecutar en el contenedor un comando especificado?
+   - **Respuesta correcta:** docker run
+   - **Clave:** docker run crea e inicia un contenedor a partir de una imagen (descargándola si no está) y ejecuta el comando indicado. docker start arranca un contenedor ya existente y docker exec ejecuta un comando en uno en marcha.
+15. **[2025]** ¿Qué registro DNS permite a los propietarios de dominios firmar automáticamente los correos electrónicos de su dominio?
+   - **Respuesta correcta:** DKIM.
+   - **Clave:** DKIM añade a cada correo una firma criptográfica cuya clave pública se publica en un registro TXT del DNS. SPF indica qué servidores pueden enviar en nombre del dominio y DMARC define la política a aplicar con los resultados de SPF y DKIM.
+16. **[2024]** Indique cuál de los siguientes NO es un protocolo de acceso al correo electrónico:
+   - **Respuesta correcta:** SNTP.
+   - **Clave:** SNTP (Simple Network Time Protocol) sirve para sincronizar la hora y no tiene nada que ver con el correo. IMAP y POP3 son protocolos de acceso al buzón y SMTP, de envío.
+17. **[2024]** Indique cuál NO es uno de los beneficios de la arquitectura de microservicios:
+   - **Respuesta correcta:** El enfoque de diseño único, sin posibilidad de elegir la tecnología.
+   - **Clave:** Los microservicios permiten elegir la tecnología de cada servicio (son políglotas), así que un diseño único sin posibilidad de elegir tecnología no es una de sus ventajas.
+18. **[2022]** Señale la respuesta correcta acerca del concepto de Kubernetes:
+   - **Respuesta correcta:** No provee ni adopta un sistema exhaustivo de mantenimiento, administración o corrección automática de errores.
+   - **Clave:** La documentación de Kubernetes aclara que no compila ni despliega código fuente, que no impone soluciones de registros ni de monitorización y que no limita el tipo de aplicaciones. Tampoco es un sistema exhaustivo de configuración, mantenimiento o autorreparación.
+19. **[2022]** ¿Cuál de los siguientes NO es un protocolo de correo electrónico?
+   - **Respuesta correcta:** Outlook
+   - **Clave:** Outlook es un cliente de correo de Microsoft, no un protocolo. IMAP y POP3 sirven para acceder al buzón y SMTP para enviar correo.
+20. **[2022]** En Linux, ¿qué es LXC?
+   - **Respuesta correcta:** Es una tecnología de virtualización en el nivel de sistema operativo para Linux.
+   - **Clave:** LXC (Linux Containers) es una tecnología de virtualización a nivel de sistema operativo basada en cgroups y namespaces del kernel. Es anterior a Docker y no depende de él.
+21. **[2019]** El protocolo SMTP es acrónimo de:
+   - **Respuesta correcta:** Simple Mail Transfer Protocol.
+   - **Clave:** SMTP significa Simple Mail Transfer Protocol y es el protocolo de envío de correo (puertos 25, 465 y 587).
+22. **[2018]** ¿A qué se corresponden las siglas del protocolo IMAP?
+   - **Respuesta correcta:** Internet Message Access Protocol.
+   - **Clave:** IMAP significa Internet Message Access Protocol y usa los puertos 143 y 993 (con TLS).
+23. **[2018]** Seleccione entre los protocolos siguientes aquel que se emplea en el envío de correos electrónicos entre servidores de correo:
+   - **Respuesta correcta:** SMTP
+   - **Clave:** Los servidores de correo se envían los mensajes entre sí por SMTP, localizando el servidor de destino con el registro MX del DNS. POP3 e IMAP sirven al usuario para leer su buzón.

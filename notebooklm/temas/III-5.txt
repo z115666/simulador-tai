@@ -1,0 +1,310 @@
+# TAI 2027 · Tema III.5
+Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
+
+## Tema III.5: Arquitectura Java EE/Jakarta EE y plataforma .NET: componentes, persistencia, seguridad e interfaces
+
+Tema troncal del Bloque III con altísima presencia en el test y en el supuesto práctico de Desarrollo (67 preguntas oficiales entre 2018 y 2025). Cubre los dos grandes ecosistemas empresariales utilizados en la Administración General del Estado: la arquitectura Java / Jakarta EE (JVM, compilador JIT, perfiles de Jakarta EE, transición javax.* a jakarta.*, Servlets, Faces, CDI, EJB, JAX-RS, JMS, JPA/Hibernate/EclipseLink, JDBC y sus 4 tipos de drivers, JAXB, StAX, MicroProfile, Spring Boot, Maven y servidores de aplicaciones) y la plataforma .NET de código abierto (CLI, CLR, CIL, CTS, CLS, ensamblados bajo demanda, lenguajes C#/F#/VB, NuGet, ASP.NET Core, Razor, Blazor, ADO.NET, Entity Framework Core, .NET MAUI, POCO, tipos anulables, seguridad y despliegue).
+
+### Ideas clave para el examen
+- Versiones vigentes (diciembre 2026): Java 25 LTS (sept. 2025, tras Java 21 LTS y 17 LTS), Jakarta EE 11 (Platform GA junio 2025), .NET 10 LTS (nov. 2025, soporte hasta nov. 2028) y .NET 11 STS (nov. 2026). En .NET las versiones pares son LTS (3 años) y las impares STS (2 años).
+- En la JVM y en el CLR, el compilador JIT (Just-In-Time) traduce el bytecode (.class) o el código intermedio (CIL/MSIL) a código máquina nativo en tiempo de ejecución.
+- Jakarta EE es la evolución de Java EE bajo la Eclipse Foundation. Desde Jakarta EE 9 el espacio de nombres cambió de javax.* a jakarta.* (cuidado con preguntas INAP anteriores a 2022 que aún citan javax.ejb o javax.sql).
+- Equivalencias clave de examen: JVM ↔ CLR · Bytecode ↔ CIL/MSIL · JAR/WAR/EAR ↔ Ensamblado (.dll/.exe) · Maven/Gradle ↔ NuGet (dotnet add package) · Jakarta Persistence (JPA) ↔ Entity Framework Core · JDBC ↔ ADO.NET.
+- Drivers JDBC: Tipo 1 (puente JDBC-ODBC, obsoleto), Tipo 2 (API nativa del cliente de BD), Tipo 3 (protocolo de red + middleware) y Tipo 4 (100 % puro Java, protocolo nativo directo del SGBD).
+- Los ensamblados en .NET son la unidad mínima de despliegue, versionado y seguridad, y solo se cargan en memoria cuando son necesarios.
+- En .NET 10/11 se programa en C#, F# (multiparadigma/funcional) y Visual Basic. ASP.NET Core usa Razor (.cshtml) para vistas y .NET MAUI para aplicaciones multiplataforma de escritorio y móvil.
+- Apache Tomcat es un contenedor de Servlets/JSP (no un servidor Jakarta EE completo como WildFly, Payara o Open Liberty). Spring Boot permite crear aplicaciones Java autocontenidas con servidor embebido (mvn spring-boot:run).
+
+### Normativa y referencias oficiales
+- Eclipse Foundation · Jakarta EE 11 Platform Specification (https://jakarta.ee/specifications/platform/11/)
+- Eclipse MicroProfile (microservicios sobre Jakarta EE) (https://microprofile.io/)
+- Oracle · Java SE Documentation (Java 25 LTS / Java 21 LTS) (https://docs.oracle.com/en/java/javase/)
+- Microsoft Learn · Documentación oficial de .NET (.NET 10 LTS / .NET 11 STS) (https://learn.microsoft.com/es-es/dotnet/)
+- Microsoft Learn · ASP.NET Core, Entity Framework Core y .NET MAUI (https://learn.microsoft.com/es-es/aspnet/core/)
+- Spring · Spring Boot Reference Documentation (https://docs.spring.io/spring-boot/)
+
+### 1. Fundamentos de la plataforma Java: JDK, JRE, JVM y compilador JIT
+Java se diseñó bajo el principio «escribe una vez, ejecuta en cualquier lugar» (WORA). El código fuente (.java) se compila con javac a un código intermedio independiente de la arquitectura denominado bytecode (.class), que posteriormente ejecuta la Máquina Virtual de Java (JVM) específica de cada sistema operativo.
+
+Dentro de la JVM intervienen tres piezas fundamentales: el Class Loader (carga las clases dinámicamente en memoria), las áreas de memoria en ejecución (Heap para objetos gestionados por el Garbage Collector, Stack por hilo para marcos de llamada y Metaspace para metadatos de clases) y el motor de ejecución, que combina interpretación inicial con el compilador JIT (Just-In-Time). El JIT detecta los fragmentos más ejecutados (hotspots) y los compila a código máquina nativo en tiempo de ejecución para maximizar el rendimiento.
+
+| Componente | Qué incluye | Función principal |
+| --- | --- | --- |
+| JVM (Java Virtual Machine) | Class Loader, Heap/Stack, Garbage Collector, intérprete y JIT | Ejecuta el bytecode y gestiona memoria y seguridad en tiempo de ejecución |
+| JRE (Java Runtime Environment) | JVM + bibliotecas estándar de Java SE | Entorno mínimo para ejecutar aplicaciones Java (desde Java 11 se distribuyen imágenes a medida con jlink) |
+| JDK (Java Development Kit) | JRE + compilador (javac), depurador, empaquetador (jar), javadoc | Kit completo para desarrollar, compilar y empaquetar aplicaciones |
+| Compilador JIT | Subsistema interno de la JVM (HotSpot C1/C2) | Traduce bytecode a código máquina nativo en tiempo de ejecución |
+
+- En el lenguaje Java (preguntado en INAP): los identificadores pueden empezar por letra, guion bajo (_) o signo dólar ($); una clase abstract puede carecer de implementación completa y no puede instanciarse directamente; una clase hereda de una sola superclase (extends) pero puede implementar múltiples interfaces (implements).
+- Colecciones clave de Java SE (java.util): List (ordenada, admite duplicados: ArrayList, LinkedList), Set (NO admite duplicados: HashSet, TreeSet) y Map (pares clave-valor sin claves duplicadas: HashMap, TreeMap).
+
+### 2. De J2EE y Java EE a Jakarta EE: historia, perfiles y espacio de nombres
+La plataforma empresarial Java nació en Sun Microsystems como J2EE (1999), pasó a denominarse Java EE desde la versión 5 (Oracle adquirió Sun en 2010) y en 2017 fue transferida a la Eclipse Foundation bajo el nombre Jakarta EE. No es un producto concreto ni un único servidor, sino un conjunto abierto de especificaciones estándar que implementan distintos proveedores.
+
+El hito técnico más importante para el opositor ocurrió en Jakarta EE 9 (2020): por motivos de marca registrada de Oracle, todos los paquetes empresariales migraron del espacio de nombres javax.* a jakarta.* (por ejemplo, javax.servlet → jakarta.servlet, javax.persistence → jakarta.persistence, javax.ejb → jakarta.ejb). Jakarta EE 10 (2022) introdujo el Core Profile para microservicios y Jakarta EE 11 (GA en junio de 2025) incorporó soporte para Java 17/21, hilos virtuales y la nueva especificación Jakarta Data.
+
+| Perfil de Jakarta EE | Alcance | Caso de uso habitual |
+| --- | --- | --- |
+| Core Profile (desde EE 10) | Subconjunto mínimo: CDI Lite, JAX-RS, JSON-P/B, Annotations | Microservicios ligeros y compilación nativa (AOT) |
+| Web Profile | Core + Servlet, Faces (JSF), Pages (JSP), Persistence (JPA), Transactions (JTA), Security | Aplicaciones web empresariales estándar sin mensajería ni conectores heredados |
+| Full Platform | Web Profile + Messaging (JMS), Batch, Mail, Connectors (JCA), SOAP (XML Web Services) | Sistemas corporativos complejos con integración asíncrona y mensajería |
+
+### 3. Arquitectura multicapa y especificaciones clave de Jakarta EE
+Una aplicación Jakarta EE se organiza en capas lógicas ejecutadas dentro de contenedores gestionados: el contenedor web (aloja Servlets, JSP y Faces), el contenedor de negocio/CDI (gestiona la inyección de dependencias, transacciones y EJB) y la capa de persistencia e integración (JPA, JMS, JCA). Los contenedores proporcionan de forma declarativa servicios transversales como pooling de conexiones, transacciones distribuidas (JTA) y control de seguridad.
+
+| Especificación Jakarta EE | Nombre clásico Java EE | Función principal |
+| --- | --- | --- |
+| Jakarta Servlet | Java Servlet | Procesa peticiones y respuestas HTTP en el servidor (base del contenedor web) |
+| Jakarta Faces / Pages | JSF / JSP | Interfaces web orientadas a componentes (Faces) y plantillas HTML dinámicas (JSP) |
+| Jakarta CDI | CDI (Contexts and Dependency Injection) | Inyección de dependencias y gestión del ciclo de vida de beans en toda la plataforma |
+| Jakarta Enterprise Beans | EJB (paquete clásico javax.ejb) | Componentes de lógica de negocio (Stateless, Stateful, Singleton y Message-Driven Beans) |
+| Jakarta RESTful Web Services | JAX-RS | Creación de APIs REST mediante anotaciones (@Path, @GET, @POST, @Produces) |
+| Jakarta Persistence | JPA | Mapeo objeto-relacional (ORM) estándar; equivalente funcional a Entity Framework Core |
+| Jakarta Messaging | JMS | Mensajería asíncrona orientada a colas (punto a punto) y tópicos (publicación/suscripción) |
+| Jakarta XML Binding | JAXB | Mapeo bidireccional (marshalling/unmarshalling) entre clases Java y documentos XML |
+| Jakarta Security | Java EE Security API | Autenticación, autorización declarativa (@RolesAllowed) y almacenes de identidad |
+
+- Procesamiento XML en Java (muy preguntado): DOM carga todo el árbol en memoria; SAX es orientado a eventos tipo push (solo lectura secuencial); StAX (Streaming API for XML) es orientado a eventos tipo pull controlado por la aplicación; JAXB mapea XML a objetos Java.
+- Empaquetado estándar: JAR (Java Archive, bibliotecas y módulos EJB/Spring Boot), WAR (Web Application Archive, aplicación web con WEB-INF/web.xml) y EAR (Enterprise Archive, agrupa varios WAR y JAR en una única unidad de despliegue).
+
+### 4. Persistencia en Java: JDBC (4 tipos de drivers), JNDI y JPA
+El acceso a bases de datos relacionales en Java se apoya en dos niveles: JDBC (Java Database Connectivity, paquete java.sql / javax.sql) como API de bajo nivel para ejecutar SQL, y JPA (Jakarta Persistence) como capa ORM de alto nivel que mapea tablas a clases anotadas con @Entity.
+
+En servidores de aplicaciones corporativos, las conexiones a base de datos no se abren con credenciales fijas en cada clase, sino mediante un DataSource (paquete javax.sql) localizado por nombre en el directorio del servidor mediante JNDI (paquete javax.naming), aprovechando así el pool de conexiones gestionado.
+
+| Tipo de driver JDBC | Nombre técnico | Cómo funciona y uso actual |
+| --- | --- | --- |
+| Tipo 1 | Puente JDBC-ODBC | Traduce llamadas JDBC a ODBC; requiere driver ODBC en el cliente. Eliminado desde Java 8 |
+| Tipo 2 | API nativa (parcialmente Java) | Traduce JDBC a llamadas de la biblioteca cliente nativa del SGBD (C/C++) instalada en el equipo |
+| Tipo 3 | Protocolo de red (middleware) | Envía llamadas JDBC por red a un servidor middleware intermedio que las traduce al protocolo del SGBD |
+| Tipo 4 | Protocolo nativo 100 % Java (Thin) | Habla directamente el protocolo de red del SGBD en Java puro, sin middleware ni librerías nativas. Es el estándar actual |
+
+- Formato de URL JDBC: jdbc:<subprotocolo>://<host>:<puerto>/<bd> (por ejemplo, jdbc:postgresql://localhost:5432/app o jdbc:sqlserver://10.10.1.124:1433;databaseName=app;user=...;password=...).
+- JPA (Jakarta Persistence): es una ESPECIFICACIÓN, no una implementación. Sus dos implementaciones más preguntadas son Hibernate ORM y EclipseLink (implementación de referencia clásica). Anotaciones clave: @Entity (marca la clase persistente asociada a una tabla), @Id (clave primaria), @Table, @Column, @OneToMany / @ManyToOne.
+- EntityManager gestiona el ciclo de vida de las entidades (persist, find, merge, remove) y las consultas en JPQL (lenguaje orientado a entidades, no a nombres físicos de tablas).
+- Patrón DTO (Data Transfer Object): objeto plano usado para transferir datos entre capas (por ejemplo, de servicio a presentación/REST) evitando exponer directamente las entidades JPA.
+
+### 5. Ecosistema Java en la práctica: servidores, MicroProfile, Spring Boot y herramientas
+En la Administración del Estado conviven servidores Jakarta EE tradicionales con arquitecturas de microservicios basadas en Eclipse MicroProfile y Spring Boot. Conocer la diferencia entre un contenedor de servlets y un servidor de aplicaciones completo evita una de las trampas más frecuentes del tribunal.
+
+| Herramienta / Servidor | Categoría | Detalle clave de examen |
+| --- | --- | --- |
+| Apache Tomcat / Eclipse Jetty | Contenedor web (Servlets/JSP) | NO son servidores Jakarta EE completos (carecen de EJB/JMS de serie) |
+| WildFly (JBoss), Payara, GlassFish, Open Liberty, WebLogic | Servidores de aplicaciones Jakarta EE | Implementan Web Profile o Full Platform completos |
+| Eclipse MicroProfile | Especificación de microservicios | Complementa Jakarta EE con Config, Health, Metrics, Fault Tolerance, JWT Auth y OpenAPI (Quarkus, Helidon, Open Liberty) |
+| Spring Boot | Framework Java (VMware/Broadcom) | Aplicaciones autocontenidas con servidor embebido (Tomcat/Jetty/Undertow), autoconfiguración y arranque con mvn spring-boot:run |
+| Maven / Gradle | Gestión de construcción y dependencias | Maven usa pom.xml (ciclo validate, compile, test, package, install); Gradle usa Groovy/Kotlin DSL |
+
+- Logging en Java: SLF4J actúa como fachada estándar sobre implementaciones como Logback o Apache Log4j 2 (la Apache Software Foundation mantiene proyectos como Tomcat, Maven, Log4j, Commons, Struts, Kafka o HTTPClient; ojo con distractores inventados en el test como «Mockete» o «Ruby Hibernation»).
+- Pruebas unitarias en Java: JUnit (ejecución de tests) y Mockito (creación de mocks).
+
+### 6. Plataforma .NET: evolución histórica, código abierto y lenguajes
+Microsoft lanzó originalmente .NET Framework (2002) exclusivamente para Windows (su última versión es la 4.8.1, en mantenimiento). Para dar soporte multiplataforma (Windows, Linux y macOS) y código abierto bajo licencia MIT, Microsoft creó .NET Core (2016) y, a partir de .NET 5 (2020), unificó toda la plataforma bajo el nombre único .NET.
+
+La política de ciclo de vida de Microsoft es muy predecible y preguntable: cada noviembre sale una versión mayor; las versiones PARES son LTS (Long-Term Support, 3 años de soporte: .NET 8 LTS, .NET 10 LTS) y las IMPARES son STS (Standard Term Support, 2 años de soporte: .NET 9 STS, .NET 11 STS). Los tres lenguajes oficiales soportados en .NET 10 y .NET 11 son C# (orientado a objetos y predominante), F# (multiparadigma con foco funcional) y Visual Basic.
+
+- .NET es un proyecto de código abierto (open source) liderado por Microsoft y la .NET Foundation.
+- Entornos de desarrollo: Microsoft Visual Studio (IDE completo en Windows) y Visual Studio Code (editor ligero multiplataforma con C# Dev Kit).
+- CLI de .NET (dotnet): herramienta unificada en línea de comandos para crear proyectos (dotnet new), compilar (dotnet build), ejecutar (dotnet run), probar (dotnet test), publicar (dotnet publish) y gestionar paquetes NuGet (dotnet add package <paquete>).
+
+### 7. Arquitectura interna de .NET: CLI, CLR, CIL, CTS, CLS y ensamblados
+La arquitectura de .NET se apoya en el estándar ECMA-335 (Common Language Infrastructure, CLI). Cuando compilas código C#, F# o VB no se genera código máquina directo (salvo compilación Native AOT), sino un código intermedio independiente de la CPU llamado CIL (Common Intermediate Language, históricamente MSIL) empaquetado junto con metadatos dentro de un ensamblado (.dll o .exe).
+
+En tiempo de ejecución interviene el CLR (Common Language Runtime), la máquina virtual de .NET que gestiona la carga de ensamblados, la verificación de tipos, el manejo de excepciones, la seguridad, la recolección de basura (Garbage Collector) y la compilación JIT (Just-In-Time) del CIL a código máquina nativo.
+
+| Componente .NET | Siglas | Función exacta |
+| --- | --- | --- |
+| CLR | Common Language Runtime | Motor de ejecución: JIT, gestión de memoria (GC), hilos, excepciones y seguridad |
+| CIL / MSIL | Common Intermediate Language | Código intermedio independiente de CPU generado por los compiladores C#/F#/VB |
+| CTS | Common Type System | Define cómo se declaran y gestionan los tipos de datos (valor y referencia) en todos los lenguajes .NET |
+| CLS | Common Language Specification | Subconjunto común de reglas del CTS para garantizar interoperabilidad entre distintos lenguajes .NET |
+| BCL | Base Class Library | Biblioteca estándar de clases (System.*: colecciones, E/S, red, criptografía, LINQ) |
+| Ensamblado (Assembly) | .dll / .exe | Unidad mínima de despliegue, versionado y carga; contiene manifiesto, metadatos y CIL. Solo se carga en memoria si se necesita |
+
+- Espacios de nombres (namespaces): mecanismo lógico para organizar clases y evitar colisiones de nombres (no equivalen necesariamente a un único fichero físico).
+- NuGet: gestor de paquetes oficial del ecosistema .NET (equivalente a Maven/npm). Comando para instalar una librería como iText: dotnet add package iText.
+- POCO (Plain Old CLR Object): clase sencilla de dominio sin dependencias de frameworks ni atributos de persistencia acoplados; contiene propiedades y lógica simple (ojo con preguntas sobre limitaciones de POCO en serialización/ORM).
+- Detalles de C# preguntados en supuestos TAI: tipos valor anulables con «?» (int? Telefono permite almacenar null), liberación determinista de recursos (IDisposable) mediante bloque using (SqlConnection conn = new SqlConnection(cs)) { ... } que garantiza la llamada a Dispose(), conversión de texto a fecha/número con Parse/TryParse (DateTime.Parse), y programación orientada a aspectos (POA) en .NET con herramientas como PostSharp.
+
+### 8. Persistencia en .NET: ADO.NET y Entity Framework Core
+Al igual que Java separa JDBC y JPA, .NET ofrece dos niveles complementarios de acceso a datos: ADO.NET para control directo con SQL y Entity Framework Core (EF Core) como ORM estándar.
+
+ADO.NET se estructura en dos modelos: conectado (DataReader, lectura rápida hacia delante manteniendo la conexión abierta) y desconectado (DataSet y DataTable, caché relacional en memoria rellenada por un DataAdapter).
+
+| Objeto ADO.NET | Función | Ejemplo en SQL Server / MySQL |
+| --- | --- | --- |
+| Connection | Establece y gestiona la conexión física con el SGBD | SqlConnection / MySqlConnection |
+| Command | Ejecuta sentencias SQL o procedimientos almacenados (ExecuteReader, ExecuteNonQuery, ExecuteScalar) | SqlCommand / MySqlCommand(query, conn) |
+| DataReader | Flujo conectado de solo lectura y solo avance (máximo rendimiento) | SqlDataReader |
+| DataAdapter + DataSet | Puente entre BD y memoria desconectada (DataSet contiene DataTables) | SqlDataAdapter.Fill(dataSet) |
+
+- En ADO.NET NO existe un objeto llamado «Operation» (distractor clásico de examen INAP).
+- Entity Framework Core (EF Core): ORM multiplataforma de código abierto, homólogo funcional de Jakarta Persistence (JPA). Trabaja con DbContext, DbSet<T>, migraciones de esquema y consultas tipadas mediante LINQ (Language Integrated Query). Soporta enfoques Code-First y Database-First.
+- Dapper: micro-ORM muy extendido en .NET cuando se requiere el rendimiento de SQL puro con mapeo automático a objetos POCO.
+
+### 9. Interfaces de usuario y desarrollo web en .NET: ASP.NET Core, Razor, Blazor y .NET MAUI
+El ecosistema .NET cubre tanto aplicaciones web y APIs como clientes de escritorio y móviles desde una misma base de código.
+
+| Tecnología .NET | Ámbito | Características clave |
+| --- | --- | --- |
+| ASP.NET Core | Web y APIs REST (multiplataforma) | Incluye MVC, Razor Pages, Minimal APIs y SignalR (tiempo real). Usa el servidor Kestrel (a menudo detrás de IIS o Nginx) |
+| Razor | Sintaxis de plantillas (.cshtml / .razor) | Combina marcado HTML con código C# precedido de @ para generar vistas dinámicas |
+| Blazor | UI web interactiva en C# | Permite escribir componentes front-end en C# sin JavaScript (ejecutados en servidor por SignalR o en navegador vía WebAssembly) |
+| .NET MAUI | Escritorio y móvil multiplataforma | Multi-platform App UI (evolución de Xamarin.Forms): crea apps nativas para Android, iOS, macOS y Windows desde un único proyecto |
+| WPF / Windows Forms | Escritorio solo Windows | Marcos clásicos de escritorio Windows que siguen soportados en .NET moderno |
+
+### 10. Seguridad en Jakarta EE y .NET
+Ambas plataformas integran la seguridad a nivel de contenedor o middleware, separando autenticación (verificar quién es el usuario: cookies, OIDC/OAuth 2.0, JWT, certificados X.509, Kerberos/Active Directory) de autorización (verificar qué puede hacer: roles y políticas).
+
+- Jakarta EE (Jakarta Security): soporta seguridad declarativa mediante anotaciones (@RolesAllowed, @PermitAll, @DenyAll) o descriptores (web.xml), y seguridad programática (SecurityContext.isCallerInRole). En entornos AGE es habitual la integración con Cl@ve (SAML 2.0 / OIDC) y certificados X.509.
+- ASP.NET Core: pipeline de middleware (app.UseAuthentication() siempre ANTES de app.UseAuthorization()), atributo [Authorize(Roles = "...")] y políticas basadas en Claims. ASP.NET Core Identity gestiona usuarios, contraseñas con PBKDF2, MFA y bloqueos; incluye protección anti-CSRF automática en formularios Razor y API de Data Protection para cifrar cookies y tokens.
+- Consultas parametrizadas: obligatorias tanto en JDBC (PreparedStatement) / JPA como en ADO.NET (SqlParameter) / EF Core para prevenir inyección SQL.
+
+### 11. Comparativa directa Jakarta EE vs. .NET y novedades 2025–2026
+Esta tabla sintetiza las equivalencias funcionales directas entre ambas plataformas, que el tribunal del INAP pregunta con frecuencia cruzando términos de una y otra.
+
+| Concepto | Ecosistema Java / Jakarta EE | Ecosistema .NET |
+| --- | --- | --- |
+| Máquina virtual | JVM (HotSpot) | CLR (CoreCLR) |
+| Código intermedio | Bytecode (.class) | CIL / MSIL |
+| Compilación en ejecución | JIT Compiler | JIT Compiler (RyuJIT) + opción Native AOT |
+| Unidad de empaquetado | JAR / WAR / EAR | Ensamblado (.dll / .exe) |
+| Gestor de paquetes | Maven / Gradle | NuGet (dotnet add package) |
+| Acceso BD bajo nivel | JDBC (Drivers tipos 1–4) | ADO.NET (Connection, Command, DataReader) |
+| ORM estándar | Jakarta Persistence (JPA: Hibernate, EclipseLink) | Entity Framework Core (EF Core) |
+| Web / Vistas / APIs | Servlet, Faces (JSF), JAX-RS, Spring Boot | ASP.NET Core, Razor, Blazor, Minimal APIs |
+| Microservicios | Eclipse MicroProfile / Quarkus / Spring Boot | ASP.NET Core + .NET Aspire |
+| Versiones vigentes (dic. 2026) | Java 25 LTS (2025) · Jakarta EE 11 (jun. 2025) | .NET 10 LTS (nov. 2025) · .NET 11 STS (nov. 2026) |
+
+- Novedad 2025–2026 en Jakarta EE: Jakarta EE 11 (26/06/2025) incorpora Jakarta Data 1.0 (repositorios de datos estandarizados al estilo Spring Data) y adopta plenamente Java 17/21 con hilos virtuales (Project Loom).
+- Novedad 2025–2026 en .NET: .NET 10 LTS (11/11/2025, soporte hasta nov. 2028) y .NET 11 STS (10/11/2026) consolidan Native AOT, C# 14/15 y .NET Aspire para orquestación local de aplicaciones distribuidas.
+
+### 12. Cómo lo pregunta el tribunal del INAP
+En las convocatorias 2018–2025 el tema III.5 ha sumado 67 preguntas oficiales (tanto en 1.ª parte como en los supuestos de Desarrollo). El patrón del tribunal es muy claro y repetitivo:
+
+- Definiciones de arquitectura interna: qué hace el JIT (compila código intermedio a código máquina en tiempo de ejecución), qué hace el CLR (excepciones, memoria, hilos), cómo cargan los ensamblados (bajo demanda, solo si se necesitan) y qué es .NET (plataforma abierta y multiplataforma de Microsoft).
+- Versiones y lenguajes vigentes: lenguajes de .NET 10 (C#, F# y Visual Basic), última versión LTS de .NET (en 2024 fue .NET 8; hoy en diciembre de 2026 la última LTS es .NET 10) y qué es .NET MAUI o Razor.
+- Equivalencias y herramientas: homólogo de Entity Framework Core en Jakarta EE (Jakarta Persistence / JPA), implementaciones de JPA (Hibernate, EclipseLink), qué es NuGet y cómo se instala un paquete (dotnet add package), qué es Spring Boot y cómo se ejecuta con Maven (mvn spring-boot:run).
+- Drivers JDBC y acceso a datos: diferenciar los 4 tipos de drivers JDBC (especialmente tipo 3 middleware vs. tipo 4 puro Java), paquetes javax.naming y javax.sql para DataSource/JNDI, y los 4 objetos de ADO.NET (cazando distractores falsos como «Operation»).
+- Código y XML en el supuesto de Desarrollo: @Entity en JPA, bloques using para IDisposable en C#, tipos anulables (int?), DateTime.Parse, Set sin duplicados en Java, JAXB (XML↔clases) y StAX (streaming XML).
+
+### Trampas típicas del tribunal INAP
+- Apache Tomcat NO es un servidor de aplicaciones Jakarta EE completo: es un contenedor de Servlets y JSP.
+- JPA (Jakarta Persistence) NO es un framework ni una implementación concreta, sino una especificación; Hibernate y EclipseLink son sus implementaciones.
+- En .NET las versiones PARES son LTS (3 años: .NET 8, .NET 10) y las IMPARES son STS (2 años: .NET 9, .NET 11). En preguntas de 2024 la respuesta correcta era .NET 8 LTS, pero a diciembre de 2026 la última LTS es .NET 10.
+- Los ensamblados .NET NO se cargan todos al arrancar el programa: solo se cargan en memoria cuando son necesarios.
+- No confundir el compilador javac (compila .java a bytecode antes de ejecutar) con el compilador JIT (traduce bytecode/CIL a código máquina EN TIEMPO DE EJECUCIÓN).
+- JDBC Tipo 3 usa protocolo de red + servidor middleware intermedio; JDBC Tipo 4 es 100 % puro Java y habla directo con el SGBD sin middleware.
+- En ADO.NET los objetos básicos son Connection, Command, DataReader y DataAdapter/DataSet; NO existe ningún objeto «Operation».
+- Desde Jakarta EE 9 el paquete de especificaciones es jakarta.* (jakarta.persistence, jakarta.ejb, jakarta.servlet), aunque en preguntas antiguas (2018–2023) siga apareciendo javax.*.
+- En ASP.NET Core, app.UseAuthentication() debe ir SIEMPRE antes de app.UseAuthorization() en el pipeline.
+- Razor NO es un lenguaje de programación independiente ni un servidor web: es la sintaxis de plantillas que combina HTML y C# en ASP.NET Core.
+- .NET MAUI sirve tanto para aplicaciones móviles (Android/iOS) como de escritorio nativas (Windows/macOS), no solo para móvil.
+- En Java, una clase solo puede heredar de UNA clase (extends), pero puede implementar MÚLTIPLES interfaces (implements).
+- En colecciones Java, Set NO admite duplicados (List sí los admite).
+- StAX es streaming XML tipo pull; SAX es tipo push; DOM carga todo el documento en memoria; JAXB mapea XML a clases Java.
+- En C#, un tipo de valor como int no acepta null por defecto; para hacerlo anulable se escribe int? (Nullable<int>).
+- NuGet es el gestor de paquetes de .NET (no de Java); el comando CLI moderno es dotnet add package <nombre>.
+
+### Flashcards de memorización rápida
+- **P:** ¿Qué hace el compilador JIT en la JVM y en el CLR? **R:** Compila el código intermedio (bytecode o CIL) a código máquina nativo en tiempo de ejecución.
+- **P:** ¿Cuáles son los 3 lenguajes oficiales de .NET 10/11? **R:** C#, F# (multiparadigma/funcional) y Visual Basic.
+- **P:** ¿Qué versión de .NET es la última LTS vigente en diciembre de 2026 y cuál es la última STS? **R:** .NET 10 es la última LTS (nov. 2025, soporte hasta nov. 2028); .NET 11 es la última STS (nov. 2026). Pares = LTS, impares = STS.
+- **P:** ¿Qué versión de Jakarta EE y de Java LTS están vigentes en diciembre de 2026? **R:** Jakarta EE 11 (Platform GA junio 2025) y Java 25 LTS (septiembre 2025, tras Java 21 LTS y 17 LTS).
+- **P:** ¿Cuál es el homólogo funcional de Entity Framework Core (.NET) en Jakarta EE? **R:** Jakarta Persistence (JPA), implementado por Hibernate ORM o EclipseLink.
+- **P:** Diferencia entre driver JDBC Tipo 3 y Tipo 4 **R:** Tipo 3 usa un protocolo de red y un servidor middleware intermedio; Tipo 4 es 100 % puro Java y habla directamente el protocolo nativo del SGBD.
+- **P:** ¿Cómo se cargan en memoria los ensamblados (.dll/.exe) en .NET? **R:** Bajo demanda: solo se cargan en memoria si son necesarios; si no se usan, no se cargan.
+- **P:** ¿Qué es .NET MAUI? **R:** Framework multiplataforma de .NET para crear aplicaciones nativas móviles (Android, iOS) y de escritorio (Windows, macOS) desde un único código.
+- **P:** ¿Qué es Razor en ASP.NET Core? **R:** Sintaxis de plantillas (.cshtml/.razor) que mezcla HTML y C# (con @) para generar vistas web dinámicas.
+- **P:** ¿Qué diferencia hay entre WAR, JAR y EAR en Java? **R:** JAR empaqueta bibliotecas/clases o apps autocontenidas; WAR empaqueta una aplicación web; EAR agrupa varios WAR y módulos empresariales.
+- **P:** ¿Qué comando de Maven arranca una aplicación Spring Boot y qué comando .NET añade un paquete NuGet? **R:** Spring Boot: mvn spring-boot:run · .NET NuGet: dotnet add package <NombrePaquete>.
+- **P:** ¿Qué paquetes Java se usan para obtener una conexión a BD por JNDI/DataSource? **R:** javax.naming (JNDI) y javax.sql (DataSource).
+- **P:** ¿Qué especificación complementa a Jakarta EE para microservicios? **R:** Eclipse MicroProfile (Config, Health, Metrics, Fault Tolerance, JWT, OpenAPI).
+- **P:** Diferencia entre JAXB y StAX en Java **R:** JAXB mapea elementos XML a clases/objetos Java; StAX procesa documentos XML en flujo (streaming) tipo pull.
+- **P:** ¿Cómo se garantiza en C# que un objeto SqlConnection libere sus recursos (Dispose) automáticamente? **R:** Envolviéndolo en un bloque using (SqlConnection conn = new SqlConnection(cs)) { ... } (implementa IDisposable).
+
+### Preguntas oficiales reales INAP 2019-2025 (28 preguntas)
+1. **[2025]** ¿Cuál es el componente encargado de compilar el código intermedio a código máquina en tiempo de ejecución en la arquitectura Java EE/Jakarta EE?
+   - **Respuesta correcta:** El JIT (Just-In-Time Compiler).
+   - **Clave:** La JVM compila a código máquina en tiempo de ejecución el bytecode más usado mediante el compilador JIT (Just-In-Time). El recolector de basura libera memoria y el bytecode es el código intermedio.
+2. **[2025]** Dentro de la plataforma .NET, ¿cómo se denomina el componente encargado de ejecutar el manejo de excepciones y la recolección de basura?
+   - **Respuesta correcta:** CLR (Common Language Runtime).
+   - **Clave:** El CLR es el entorno de ejecución de .NET: compila con JIT el código CIL y gestiona la memoria (recolector de basura), las excepciones y la seguridad. Kestrel es el servidor web de ASP.NET Core y NuGet, el gestor de paquetes.
+3. **[2025]** Los ensamblados son, entre otras cosas, las unidades fundamentales de implementación para aplicaciones basadas en la plataforma .NET. Señale cuál es una de sus características:
+   - **Respuesta correcta:** Solo se cargan en memoria si son necesarios. Si no se usan, no se cargan.
+   - **Clave:** Los ensamblados (.dll o .exe) solo se cargan en memoria cuando se necesitan. En .NET Framework se comparten instalándolos en la caché global de ensamblados (GAC), no «GAP».
+4. **[2025]** Las aplicaciones de .NET 10 se pueden escribir en los siguientes lenguajes de programación:
+   - **Respuesta correcta:** C#, F# y Visual Basic.
+   - **Clave:** Los lenguajes de .NET soportados por Microsoft son C#, F# y Visual Basic.
+5. **[2025]** ¿Qué especificación de la Arquitectura Jakarta EE es la homóloga funcional a 'Entity Framework Core' en la plataforma .NET para la gestión de la persistencia?
+   - **Respuesta correcta:** Jakarta Persistence.
+   - **Clave:** Jakarta Persistence (JPA) es la especificación de mapeo objeto-relacional de Jakarta EE, equivalente a Entity Framework Core; Hibernate y EclipseLink son implementaciones suyas.
+6. **[2024]** ¿Qué es .NET MAUI?
+   - **Respuesta correcta:** .NET MAUI es un marco multiplataforma para crear aplicaciones móviles y de escritorio nativas con C# y XAML.
+   - **Clave:** .NET MAUI (Multi-platform App UI) permite crear apps nativas para Android, iOS, macOS y Windows con C# y XAML; sucede a Xamarin.Forms.
+7. **[2024]** En el ámbito de ASP.NET Core, señale la respuesta correcta respecto a Razor:
+   - **Respuesta correcta:** Razor es la sintaxis de plantillas utilizada en ASP.NET Core para crear vistas dinámicas en aplicaciones web.
+   - **Clave:** Razor es la sintaxis de plantillas de ASP.NET Core que mezcla HTML y C# para generar vistas en el servidor (.cshtml). No es un lenguaje, no se ejecuta en el navegador (eso es Blazor WebAssembly) y @ sirve para pasar de HTML a C#, no al revés.
+8. **[2024]** La persistencia en Jakarta EE se gestiona principalmente a través de la especificación Jakarta Persistence API (JPA). Indique la respuesta correcta:
+   - **Respuesta correcta:** Normalmente, una entidad representa una tabla en una base de datos relacional y cada instancia de la entidad corresponde a una fila de esa tabla.
+   - **Clave:** En JPA, una entidad suele corresponder a una tabla y cada instancia, a una fila. Necesita un proveedor (Hibernate, EclipseLink), su lenguaje de consulta es JPQL y admite relaciones @OneToMany, @ManyToOne, etc.
+9. **[2023]** Señale la respuesta correcta sobre los tipos de controladores (drivers) JDBC:
+   - **Respuesta correcta:** Los drivers tipo 3 utilizan un protocolo de red y middleware para comunicarse con un servidor.
+   - **Clave:** Hay cuatro tipos de controladores JDBC: tipo 1 (puente JDBC-ODBC), tipo 2 (API nativa), tipo 3 (protocolo de red con middleware) y tipo 4 (Java puro con el protocolo del SGBD).
+10. **[2023]** Indique cuál de las siguientes NO es una librería de Java proporcionada por la Apache Foundation:
+   - **Respuesta correcta:** Mockete
+   - **Clave:** Log4j, HttpClient (HttpComponents) y Commons IO son proyectos de la Apache Software Foundation. «Mockete» no existe; la librería de mocks conocida es Mockito, que no es de Apache.
+11. **[2023]** Seleccione la respuesta correcta sobre .NET:
+   - **Respuesta correcta:** .NET es un proyecto de código abierto.
+   - **Clave:** .NET es una plataforma gratuita, de código abierto y multiplataforma de Microsoft, gestionada por la .NET Foundation. Sirve para web, escritorio, móvil, nube, etc., y C# es su lenguaje principal.
+12. **[2023]** Señale la respuesta INCORRECTA referente al objeto POCO en .NET:
+   - **Respuesta correcta:** Podrá contener miembros como: métodos. eventos y delegados.
+   - **Clave:** Según la plantilla oficial, la d). Un POCO (Plain Old CLR Object) es una clase sencilla que no depende de ningún framework: no hereda de clases ni implementa interfaces especiales y se centra en sus propiedades de datos.
+13. **[2019]** ¿Cuál de los siguientes NO es un ORM (Mapeador Objeto-Relacional)?
+   - **Respuesta correcta:** Ruby Hibernation
+   - **Clave:** «Ruby Hibernation» no existe; el ORM de Ruby on Rails es Active Record. Entity Framework, NHibernate y Hibernate sí son ORM.
+14. **[2019]** En Java, una clase declarada como 'abstract':
+   - **Respuesta correcta:** Puede no estar implementada o estarlo de manera incompleta.
+   - **Clave:** Una clase abstract no se puede instanciar y puede tener métodos sin implementar. Está pensada para que la extiendan subclases.
+15. **[2019]** En la declaración de una clase en java, ¿mediante qué cláusula es posible definir un listado de uno o varios interfaces para la clase en cuestión?
+   - **Respuesta correcta:** Mediante la cláusula 'implements'.
+   - **Clave:** En Java, una clase declara las interfaces que implementa con implements, que admite varias: class A extends B implements I1, I2.
+16. **[2019]** En el entorno de programación .Net, indique que es un NuGet:
+   - **Respuesta correcta:** Un administrador de paquetes.
+   - **Clave:** NuGet es el administrador de paquetes de .NET: permite publicar, instalar y actualizar librerías (por ejemplo, con dotnet add package).
+17. **[2019]** Indique cuál de las siguientes opciones corresponde a una API de Java para el procesamiento de documentos en formato XML.
+   - **Respuesta correcta:** StAX
+   - **Clave:** StAX (Streaming API for XML, JSR-173) procesa XML en streaming mediante un modelo pull. JNA y JNI sirven para llamar a código nativo y JPaX no existe; la API de procesamiento XML es JAXP.
+18. **[2019]** En JAVA podemos utilizar el interface PreparedStatement para:
+   - **Respuesta correcta:** Permitir ejecutar muchas veces una sentencia SQL.
+   - **Clave:** PreparedStatement precompila una sentencia SQL con parámetros (?) para ejecutarla muchas veces con valores distintos, y además protege frente a la inyección SQL.
+19. **[2018]** En el contexto de Java EE (ahora Jakarta EE), ¿en qué paquete se encuentran las clases e interfaces de Enterprise JavaBeans?
+   - **Respuesta correcta:** javax.ejb
+   - **Clave:** Las clases e interfaces EJB estaban en javax.ejb (en Jakarta EE 9 y posteriores, jakarta.ejb).
+20. **[2018]** ¿Cuál de las siguientes opciones sobre ADO.NET y los proveedores de datos del framework .NET es FALSA?
+   - **Respuesta correcta:** El objeto Operation permite invocar peticiones para recuperación y/o modificación de información sobre la fuente de datos.
+   - **Clave:** En ADO.NET el objeto que ejecuta peticiones contra la fuente de datos es Command; «Operation» no existe.
+21. **[2018]** Spring Boot es:
+   - **Respuesta correcta:** Una plataforma que permite el desarrollo de aplicaciones web "autocontenidas" que llevan embebido el contenedor de servlets.
+   - **Clave:** Spring Boot crea aplicaciones autocontenidas con el contenedor de servlets (Tomcat, Jetty…) embebido.
+22. **[2025]** Dentro de la plataforma .NET, ¿cómo se denomina el componente encargado de ejecutar el manejo de excepciones y la recolección de basura (Garbage Collection)?
+   - **Respuesta correcta:** CLR (Common Language Runtime).
+   - **Clave:** El CLR (Common Language Runtime) es la máquina virtual de .NET: compila JIT y gestiona la memoria (recolección de basura), las excepciones y la seguridad de tipos. Kestrel es el servidor web de ASP.NET Core y MSBuild, el sistema de compilación.
+23. **[2024]** ¿Cuál es la última versión de .NET con soporte a largo plazo?
+   - **Respuesta correcta:** .NET 8.0
+   - **Clave:** En la fecha del examen, la versión LTS más reciente era .NET 8 (noviembre de 2023). Las versiones LTS son las pares y tienen 3 años de soporte; después ha salido .NET 10 (noviembre de 2025), también LTS.
+24. **[2024]** En el ámbito de ASP.NET Core, señale la respuesta correcta respecto a Razor:
+   - **Respuesta correcta:** Razor es la sintaxis de plantillas utilizada en ASP.NET Core para crear vistas dinámicas en aplicaciones web.
+   - **Clave:** Razor es la sintaxis de plantillas de ASP.NET Core que mezcla HTML y C# para generar vistas en el servidor (.cshtml). No es un lenguaje, no se ejecuta en el navegador (eso es Blazor WebAssembly) y @ sirve para pasar de HTML a C#, no al revés.
+25. **[2022]** ¿Qué es ADO.NET?
+   - **Respuesta correcta:** Un componente del framework .NET para comunicación con bases de datos.
+   - **Clave:** ADO.NET es el conjunto de clases de .NET para acceder a datos (Connection, Command, DataReader, DataSet). Entity Framework funciona por encima de ADO.NET.
+26. **[2022]** Indique la respuesta correcta relativa al lenguaje Java 2:
+   - **Respuesta correcta:** Los nombres de las variables pueden contener el carácter $
+   - **Clave:** En Java los identificadores pueden contener letras, dígitos, _ y $, pero no pueden empezar por un dígito ni ser palabras reservadas como static. Los comentarios multilínea van entre /* y */.
+27. **[2019]** Indique cuál de las siguientes opciones corresponde a una API de Java para el procesamiento de documentos en formato XML.
+   - **Respuesta correcta:** StAX
+   - **Clave:** StAX (Streaming API for XML, JSR-173) procesa XML en streaming mediante un modelo pull. JNA y JNI sirven para llamar a código nativo y JPaX no existe; la API de procesamiento XML es JAXP.
+28. **[2018]** En la plataforma .NET, ¿cuál es la unidad mínima de ejecución en el CLR?
+   - **Respuesta correcta:** Assembly
+   - **Clave:** El ensamblado (assembly, .dll o .exe) es la unidad mínima de despliegue, versionado y ejecución del CLR. Contiene el código MSIL y un manifiesto con sus metadatos.

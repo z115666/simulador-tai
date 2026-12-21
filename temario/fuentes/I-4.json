@@ -103,11 +103,11 @@
     "rows": [
      [
       "Duelo por fallecimiento (art. 48.a bis, RDL 42/2026)",
-      "10 días hábiles por fallecimiento del cónyuge, la pareja de hecho o un familiar de primer grado de consanguinidad, que pueden disfrutarse dentro de las 4 semanas siguientes y de forma discontinua. Para los demás familiares (primer grado de afinidad y segundo grado) siguen los plazos menores, de 2 a 5 días hábiles según el grado y la localidad: comprueba el texto consolidado"
+      "10 días hábiles por fallecimiento del cónyuge, la pareja de hecho o un familiar de primer grado de consanguinidad, que pueden disfrutarse dentro de las 4 semanas siguientes y de forma discontinua. Familiar de primer grado de afinidad o de segundo grado (consanguinidad o afinidad): 3 días hábiles en la misma localidad y 5 en distinta localidad"
      ],
      [
       "Accidente, enfermedad grave, hospitalización o intervención sin hospitalización con reposo (art. 48.a)",
-      "Cónyuge, pareja de hecho o persona conviviente: 5 días hábiles. Familiar de primer grado: 3 días hábiles (misma localidad) o 5 (distinta). Segundo grado: 2 o 4 días hábiles"
+      "Cónyuge, pareja de hecho, parientes hasta el primer grado (consanguinidad o afinidad) y persona conviviente que requiera cuidado efectivo: 5 días hábiles. Familiar de segundo grado: 4 días hábiles. Ya no depende de la localidad"
      ],
      [
       "Acompañamiento en la eutanasia (art. 48.n, nuevo)",
@@ -115,7 +115,7 @@
      ],
      [
       "Traslado de domicilio (art. 48.b)",
-      "1 día sin cambio de localidad"
+      "1 día, si no hay cambio de residencia"
      ],
      [
       "Exámenes y pruebas de aptitud (art. 48.d)",
@@ -135,7 +135,7 @@
      ],
      [
       "Nacimiento y cuidado de menor, adopción, guarda o acogimiento (art. 49)",
-      "19 semanas por progenitor desde el RDL 9/2025 (32 en familias monoparentales), con 6 semanas obligatorias tras el parto y 2 semanas que se pueden usar hasta que el menor cumpla 8 años. El RDL 42/2026 las amplía a 20 semanas (34 en monoparentales), con régimen transitorio para la semana adicional (aplicable a partir del 1-3-2027)"
+      "Texto vigente (RDL 42/2026, desde el 26-11-2026): 20 semanas para cada progenitor (34 en familias monoparentales). Se reparten en 6 obligatorias e ininterrumpidas tras el parto, a jornada completa; 11 (22 en monoparentales) hasta que el menor cumpla 12 meses; y 3 (6 en monoparentales) hasta que cumpla 8 años. La semana añadida se aplica a los nacimientos desde el 26-11-2026 y puede solicitarse a partir del 1-3-2027. Antes: 19 semanas (32), RDL 9/2025"
      ],
      [
       "Violencia de género o sexual y víctimas de terrorismo (art. 49.d y f)",
@@ -143,7 +143,7 @@
      ],
      [
       "Cuidado de hijo con cáncer u otra enfermedad grave (art. 49.e)",
-      "Reducción de jornada de al menos el 50 % con retribución íntegra, hasta los 23 años del hijo"
+      "Reducción de jornada de al menos la mitad con retribución íntegra, como máximo hasta los 23 años del hijo (26 si antes acredita una discapacidad igual o superior al 65 %; sin límite de edad, excepcionalmente, en gran discapacidad o dependencia de grado III)"
      ],
      [
       "Vacaciones (art. 50)",
@@ -323,7 +323,7 @@
   "El derecho de acceso no exige motivación; la falta de motivación no es causa de rechazo.",
   "La Agenda 2030 tiene 17 ODS y 169 metas (no 169 objetivos).",
   "El permiso por duelo de 10 días hábiles (RDL 42/2026) es solo para el cónyuge, la pareja de hecho y los familiares de primer grado de consanguinidad; los demás siguen con 3 o 5 días.",
-  "Nacimiento: 19 semanas por el RDL 9/2025; 20 semanas por el RDL 42/2026, con régimen transitorio. No confundir con las 16 semanas anteriores a julio de 2025.",
+  "Nacimiento: el texto vigente del art. 49 dice 20 semanas (34 en monoparentales), por el RDL 42/2026; eran 19 (32) con el RDL 9/2025. No confundir con las 16 semanas anteriores a julio de 2025.",
   "La reclamación ante el CTBG es POTESTATIVA y el CTBG resuelve en 3 meses con silencio desestimatorio.",
   "En el CTBG está la AIReF y la Secretaría de Estado de Función Pública (antes de Administraciones Públicas), no la «Subsecretaría».",
   "El Portal de la Transparencia sigue los principios de accesibilidad, interoperabilidad y reutilización (no «integridad» ni «disponibilidad»).",
@@ -362,7 +362,7 @@
   },
   {
    "f": "Permiso por nacimiento y cuidado en 2026",
-   "b": "19 semanas (RDL 9/2025) que pasan a 20 (34 en monoparentales) con el RDL 42/2026."
+   "b": "20 semanas por progenitor (34 en monoparentales): 6 obligatorias + 11 hasta los 12 meses + 3 hasta los 8 años (RDL 42/2026). Antes, 19."
   },
   {
    "f": "Plazo para resolver una solicitud de acceso a la información",

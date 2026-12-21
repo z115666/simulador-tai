@@ -1,0 +1,195 @@
+# TAI 2027 · Tema I.5
+Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
+
+## Tema I.5: Políticas de igualdad de género y contra la violencia de género; igualdad real y efectiva de las personas trans y derechos LGTBI; discapacidad y dependencia
+
+Marco de las políticas públicas de igualdad: principio de igualdad y no discriminación, conceptos clave, medidas en el empleo público y planes de igualdad; protección integral frente a la violencia de género; derechos de las personas trans y LGTBI; derechos de las personas con discapacidad y sistema de atención a la dependencia. Con 22 preguntas oficiales entre 2018 y 2025, es uno de los temas más rentables del Bloque I. Está actualizado con la Ley 4/2026 de discapacidad y dependencia, el IV Plan de Igualdad de la AGE (2025), el IV Plan Estratégico para la Igualdad Efectiva 2026-2029 y el Estatuto de la Autoridad Independiente para la Igualdad de Trato (RD 606/2026).
+
+### Ideas clave para el examen
+- Base constitucional: arts. 9.2 y 14 CE (igualdad real y no discriminación) y art. 49 (personas con discapacidad, reformado en 2024).
+- Presencia o composición equilibrada: ningún sexo supera el 60 % ni baja del 40 %.
+- Violencia de género (LO 1/2004): la ejercida sobre las mujeres por quienes sean o hayan sido sus cónyuges o parejas, aun sin convivencia.
+- Ley 4/2023: rectificación registral del sexo desde los 16 años por sí mismas; 14-16 con asistencia; 12-14 con autorización judicial.
+- Discapacidad reconocida: grado igual o superior al 33 %. Dependencia: grados I (moderada), II (severa) y III (gran dependencia).
+- Ley 4/2026 (vigente desde el 23-10-2026): dependencia de grado I = 33 % de discapacidad y de grados II y III = 65 % a efectos de la ley general (no a efectos fiscales); nace la figura de la persona cuidadora principal.
+- Planes vigentes: IV Plan de Igualdad de la AGE (2025) y IV Plan Estratégico para la Igualdad Efectiva de Mujeres y Hombres 2026-2029.
+
+### Normativa y referencias oficiales
+- LO 3/2007, para la igualdad efectiva de mujeres y hombres (https://www.boe.es/buscar/act.php?id=BOE-A-2007-6115)
+- LO 1/2004, de Medidas de Protección Integral contra la Violencia de Género (https://www.boe.es/buscar/act.php?id=BOE-A-2004-21760)
+- Ley 4/2023, para la igualdad real y efectiva de las personas trans y para la garantía de los derechos de las personas LGTBI (https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366)
+- RDL 1/2013, Ley General de derechos de las personas con discapacidad (https://www.boe.es/buscar/act.php?id=BOE-A-2013-12632)
+- Ley 39/2006, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia (https://www.boe.es/buscar/act.php?id=BOE-A-2006-21990)
+- Ley 4/2026, de 1 de octubre, que modifica el RDL 1/2013 y la Ley 39/2006 (desarrollo del art. 49 CE) (https://boe.es/boe/dias/2026/10/03/pdfs/BOE-A-2026-20528.pdf)
+- LO 2/2024, de representación paritaria y presencia equilibrada de mujeres y hombres (https://www.boe.es/eli/es/lo/2024/08/01/2/con)
+- Ley 15/2022, integral para la igualdad de trato y la no discriminación (https://www.boe.es/eli/es/l/2022/07/12/15/con)
+- LO 10/2022, de garantía integral de la libertad sexual (https://www.boe.es/eli/es/lo/2022/09/06/10/con)
+
+### 1. Marco general de las políticas de igualdad
+- Constitución: art. 14 (igualdad ante la ley y prohibición de discriminación por nacimiento, raza, sexo, religión, opinión o cualquier otra circunstancia) y art. 9.2 (los poderes públicos deben promover la igualdad real y efectiva y remover los obstáculos que la impidan).
+- Derecho internacional y de la UE: Convención sobre la eliminación de todas las formas de discriminación contra la mujer (CEDAW, ONU, 1979), Convenio de Estambul del Consejo de Europa (2011) sobre violencia contra las mujeres, Tratados de la UE (igualdad como valor y objetivo) y directivas de igualdad de trato.
+- Ley 15/2022, integral para la igualdad de trato y la no discriminación: protege frente a cualquier discriminación (sexo, origen racial o étnico, religión, edad, discapacidad, orientación o identidad sexual, enfermedad, situación socioeconómica…) y crea la Autoridad Independiente para la Igualdad de Trato y la No Discriminación. Su Estatuto lo aprobó el RD 606/2026, de 22 de julio.
+- Organismos: Ministerio de Igualdad, Instituto de las Mujeres, Delegación del Gobierno contra la Violencia de Género y Dirección General para la Igualdad Real y Efectiva de las Personas LGTBI.
+
+### 2. LO 3/2007, para la igualdad efectiva de mujeres y hombres
+| Concepto | Definición |
+| --- | --- |
+| Discriminación directa | Situación de una persona que es, ha sido o podría ser tratada, en atención a su sexo, de manera menos favorable que otra en situación comparable |
+| Discriminación indirecta | Disposición, criterio o práctica aparentemente neutros que ponen a personas de un sexo en desventaja particular, salvo justificación objetiva con medios adecuados y necesarios |
+| Acoso sexual | Comportamiento verbal o físico de naturaleza sexual que atenta contra la dignidad, en particular si crea un entorno intimidatorio, degradante u ofensivo |
+| Acoso por razón de sexo | Comportamiento realizado en función del sexo de una persona con el propósito o efecto de atentar contra su dignidad |
+| Acciones positivas | Medidas específicas a favor de las mujeres para corregir situaciones patentes de desigualdad, razonables y proporcionadas, mientras subsistan dichas situaciones |
+| Presencia equilibrada (DA 1.ª) | En el conjunto a que se refiera, las personas de cada sexo no superan el 60 % ni son menos del 40 % |
+
+- Transversalidad del principio de igualdad: debe informar con carácter transversal la actuación de todos los poderes públicos. Informes de impacto de género en los proyectos normativos y planes de especial relevancia.
+- Arts. 8 y 9: todo trato desfavorable a las mujeres relacionado con el embarazo o la maternidad es discriminación directa por razón de sexo (art. 8). También se considera discriminación por razón de sexo cualquier trato adverso o efecto negativo que sufra una persona como consecuencia de presentar una queja, reclamación, denuncia, demanda o recurso para impedir su discriminación (garantía de indemnidad, art. 9).
+- Plan Estratégico de Igualdad de Oportunidades (art. 17): el IV Plan Estratégico para la Igualdad Efectiva de Mujeres y Hombres 2026-2029 lo aprobó el Consejo de Ministros el 10-11-2026: 4 ejes, 16 líneas de intervención, 34 objetivos y más de 750 medidas.
+- En el empleo público de la AGE (arts. 51 y siguientes): remoción de obstáculos en el acceso y la carrera, conciliación, formación en igualdad, presencia equilibrada en los órganos de selección y valoración, evaluación periódica y protocolo frente al acoso sexual y por razón de sexo. El Gobierno aprueba al inicio de cada legislatura un Plan para la Igualdad en la AGE (art. 64): el IV Plan para la igualdad de género en la AGE y sus organismos públicos lo aprobó el Consejo de Ministros el 7-10-2025 (BOE de 4-11-2025), tras el III de 2020. Incluye auditorías retributivas para eliminar la brecha salarial.
+- Empresas: obligación de elaborar y aplicar un plan de igualdad negociado en las de 50 o más personas trabajadoras (tras el RDL 6/2019), con registro y diagnóstico previo.
+- LO 2/2024, de representación paritaria y presencia equilibrada: extiende la paridad a listas electorales (listas cremallera), Consejo de Ministros, órganos de gobierno de grandes empresas y otras instituciones.
+- Art. 49 LO 3/2007 (preguntado en 2023 y 2025): para impulsar la adopción voluntaria de planes de igualdad, el Gobierno establece medidas de fomento, especialmente dirigidas a las pequeñas y medianas empresas.
+- Art. 51 (criterios de actuación de las AAPP): remover los obstáculos que impliquen la pervivencia de cualquier discriminación en el acceso al empleo público y en la carrera; facilitar la conciliación sin menoscabo de la promoción profesional; fomentar la formación en igualdad; promover la presencia equilibrada en los órganos de selección y valoración; establecer medidas efectivas de protección frente al acoso sexual y por razón de sexo; establecer medidas efectivas para eliminar cualquier discriminación retributiva, directa o indirecta, por razón de sexo, y evaluar periódicamente la efectividad del principio de igualdad.
+
+### 3. LO 1/2004, de protección integral contra la violencia de género
+- Objeto: actuar contra la violencia que, como manifestación de la discriminación, la situación de desigualdad y las relaciones de poder de los hombres sobre las mujeres, se ejerce sobre estas por parte de quienes sean o hayan sido sus cónyuges o de quienes estén o hayan estado ligados a ellas por relaciones similares de afectividad, aun sin convivencia. Comprende la violencia física y psicológica, incluidas agresiones a la libertad sexual, amenazas, coacciones o privación arbitraria de libertad.
+- Art. 4 (ámbito educativo): el sistema educativo incluye en sus fines la formación en el respeto de los derechos y libertades fundamentales y de la igualdad entre hombres y mujeres. Las Universidades incluyen y fomentan en todos los ámbitos académicos la formación, docencia e investigación en igualdad de género y no discriminación de forma transversal (preguntado en 2025).
+- Medidas de sensibilización, prevención y detección en los ámbitos educativo, publicitario y sanitario.
+- Derechos de las mujeres víctimas: información, asistencia social integral, asistencia jurídica gratuita, derechos laborales y de Seguridad Social, y derechos económicos.
+- Derechos de las funcionarias víctimas: reducción o reordenación del tiempo de trabajo, movilidad geográfica, excedencia sin necesidad de un tiempo mínimo de servicios (con reserva del puesto los primeros 6 meses, prorrogables), y faltas de asistencia justificadas por la situación física o psicológica derivada de la violencia.
+- Tutela institucional: Delegación del Gobierno contra la Violencia de Género y Observatorio Estatal. Tutela judicial: Juzgados de Violencia sobre la Mujer (convertidos en Secciones de Violencia sobre la Mujer de los Tribunales de Instancia por la LO 1/2025; la LO 1/2004 conserva la denominación antigua), Fiscal contra la Violencia sobre la Mujer y orden de protección. Teléfono de atención: 016 (gratuito y que no deja rastro en la factura).
+- Pacto de Estado contra la Violencia de Género (2017, renovado en 2025). Otras normas: LO 10/2022, de garantía integral de la libertad sexual (consentimiento expreso) y LO 8/2021 de protección de la infancia frente a la violencia.
+
+### 4. Ley 4/2023: personas trans y derechos LGTBI
+- Objeto: desarrollar y garantizar los derechos de las personas lesbianas, gais, bisexuales, trans e intersexuales (LGTBI) erradicando las situaciones de discriminación, y garantizar la igualdad real y efectiva de las personas trans.
+- Actuación de los poderes públicos: medidas en los ámbitos laboral, de la salud, educativo, de la cultura, el deporte, el ocio y los medios de comunicación; formación del personal; estadísticas; y planes de igualdad y no discriminación LGTBI en empresas de más de 50 personas trabajadoras.
+- Rectificación registral de la mención relativa al sexo: puede solicitarla toda persona de nacionalidad española mayor de 16 años por sí misma; entre 14 y 16 años, asistida por sus representantes legales; entre 12 y 14 años, mediante autorización judicial. No exige informes médicos ni tratamientos. Se ratifica la solicitud en una segunda comparecencia en el plazo máximo de 3 meses.
+- Prohibición de las terapias de conversión y régimen de infracciones y sanciones.
+- Personas intersexuales: prohibidas las modificaciones genitales en menores de 12 años salvo indicación médica por razones de salud.
+- Art. 45 (preguntado en PI 2024): la persona encargada de la Oficina del Registro Civil donde se presente la solicitud es la competente para tramitar y resolver la rectificación registral de la mención del sexo.
+- Infracciones (art. 79): leves, graves y muy graves. Por ejemplo, es grave la obstrucción o negativa absoluta a la actuación de los servicios de inspección (preguntado en LI y PI 2025). Muy graves: las terapias de conversión, el acoso discriminatorio y las represalias, entre otras.
+
+### 5. Derechos de las personas con discapacidad
+- Convención de Naciones Unidas sobre los Derechos de las Personas con Discapacidad (2006), ratificada por España en 2007-2008: modelo social y de derechos humanos.
+- Art. 49 CE (reforma de 2024): las personas con discapacidad ejercen los derechos del Título I en condiciones de libertad e igualdad reales y efectivas; los poderes públicos impulsan su autonomía personal e inclusión social con especial atención a las necesidades de mujeres y menores con discapacidad.
+- Texto refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social (RDL 1/2013). Personas con discapacidad: quienes presentan deficiencias físicas, mentales, intelectuales o sensoriales previsiblemente permanentes que, al interactuar con diversas barreras, pueden impedir su participación plena y efectiva en igualdad de condiciones.
+- Ley 4/2026, de 1 de octubre (BOE de 3-10-2026, vigente desde el 23-10-2026), que desarrolla el nuevo art. 49 CE: consagra la accesibilidad universal como derecho, redefine los ajustes razonables (su denegación es discriminación), incluye la discriminación por asociación en el empleo y amplía el art. 4.2. Las personas con dependencia reconocida se asimilan como mínimo a un grado de discapacidad del 33 % (grado I) o del 65 % (grados II y III) en los ámbitos en que la ley lo prevea, pero no en el tributario.
+- Tienen la consideración de personas con discapacidad las que tengan reconocido un grado de discapacidad igual o superior al 33 %. Se equiparan los pensionistas de incapacidad permanente total, absoluta o gran invalidez y los pensionistas de clases pasivas por incapacidad.
+- Principios: respeto a la dignidad y autonomía individual, vida independiente, no discriminación, accesibilidad universal, diseño universal o diseño para todas las personas, participación e inclusión plenas, igualdad entre mujeres y hombres, normalización y transversalidad.
+- Ajustes razonables: modificaciones y adaptaciones necesarias y adecuadas del entorno que no impongan una carga desproporcionada. Su denegación injustificada es discriminación.
+- Empleo: cuota de reserva del 2 % en empresas de 50 o más trabajadores; en el empleo público, cupo no inferior al 7 % (2 % para discapacidad intelectual) y adaptaciones de tiempos y medios en los procesos selectivos.
+- Accesibilidad digital: Real Decreto 1112/2018 sobre accesibilidad de sitios web y aplicaciones móviles del sector público (tema III.8).
+
+### 6. Atención a las personas en situación de dependencia (Ley 39/2006)
+- Dependencia: estado de carácter permanente en que se encuentran las personas que, por razones de edad, enfermedad o discapacidad, ligadas a la falta o pérdida de autonomía física, mental, intelectual o sensorial, precisan la atención de otra u otras personas o ayudas importantes para realizar actividades básicas de la vida diaria.
+- Grados: Grado I, dependencia moderada (ayuda al menos una vez al día); Grado II, dependencia severa (ayuda dos o tres veces al día, sin apoyo permanente de un cuidador); Grado III, gran dependencia (ayuda varias veces al día y apoyo indispensable y continuo de otra persona).
+- Sistema para la Autonomía y Atención a la Dependencia (SAAD): colaboración entre la AGE (nivel mínimo de protección), las CCAA (nivel acordado, gestión y reconocimiento) y, en su caso, las entidades locales. El Consejo Territorial de Servicios Sociales y del SAAD es el órgano de cooperación. El IMSERSO gestiona en el ámbito estatal.
+- Prestaciones de servicios (prioritarias): prevención y promoción de la autonomía personal, teleasistencia, ayuda a domicilio, asistencia personal, centros de día y de noche, cuidados y apoyos en viviendas, atención residencial y provisión de productos de apoyo (art. 15, catálogo ampliado por la Ley 4/2026).
+- Prestaciones económicas: vinculada al servicio, para cuidados en el entorno familiar (art. 18: cuando la persona lo desee, esté atendida por su entorno y se den condiciones adecuadas; la Ley 4/2026 suprimió su carácter «excepcional») y de asistencia personal.
+- Procedimiento: solicitud del interesado, valoración del grado mediante el baremo oficial y Programa Individual de Atención (PIA). Los beneficiarios participan en la financiación según su capacidad económica (copago).
+- Reforma de la Ley 4/2026 en la dependencia: reconoce la figura de la persona cuidadora principal (identificada en el PIA) junto a la cuidadora no profesional, con apoyos de formación, respiro y conciliación; amplía el catálogo de servicios y crea una ventanilla única del SAAD. En 2026 se reforzó además la financiación estatal del nivel mínimo, hasta cubrir el 50 % del coste público.
+- Art. 30 (preguntado en 2022 y 2023): el grado de dependencia es revisable a instancia del interesado, de sus representantes o de oficio por las Administraciones competentes, por mejoría o empeoramiento, o por error de diagnóstico o en la aplicación del baremo. Las prestaciones pueden modificarse o extinguirse según cambie la situación.
+
+### 7. Cómo lo pregunta el tribunal
+- LO 3/2007: definiciones de discriminación directa (art. 6), embarazo y maternidad (art. 8), indemnidad (art. 9), presencia equilibrada (DA 1.ª, 40-60), medidas de fomento para las pymes (art. 49), criterios de actuación de las AAPP (art. 51) y empresas obligadas a tener plan de igualdad (50 o más trabajadores).
+- Discapacidad: el 33 % del art. 4.2 (preguntado en LI y PI 2025) y la definición de discriminación por asociación o de ajustes razonables.
+- Dependencia: los grados del art. 26 y la revisión del art. 30.
+- Ley 4/2023: órgano competente para la rectificación registral (art. 45), edades e infracciones (art. 79).
+- LO 1/2004: el art. 4 (educación y universidades), el concepto de violencia de género y los derechos de las funcionarias víctimas.
+
+### Trampas típicas del tribunal INAP
+- La LO 3/2007 es de 22 de marzo; la LO 1/2004, de 28 de diciembre; la Ley 4/2023, de 28 de febrero; la Ley 39/2006, de 14 de diciembre.
+- Presencia equilibrada: 40-60, no 50-50.
+- La violencia de género de la LO 1/2004 exige relación de pareja o expareja (aun sin convivencia).
+- La excedencia por violencia de género no exige tiempo mínimo de servicios.
+- Rectificación registral: 16 años por sí mismas; 14-16 asistidas; 12-14 con autorización judicial.
+- Grado de discapacidad para tener la consideración legal: 33 % o más.
+- Grado I moderada, II severa, III gran dependencia (no al revés).
+- Los servicios del catálogo son prioritarios (art. 14.3). La prestación por cuidados en el entorno familiar ya NO se define como excepcional desde la Ley 4/2026 (23-10-2026): en exámenes anteriores la respuesta era «excepcional».
+- La reforma del art. 49 CE (2024) sustituye «disminuidos» por «personas con discapacidad».
+- Los planes de igualdad son obligatorios en las empresas de 50 o más personas trabajadoras; para las demás, el art. 49 prevé medidas de fomento, especialmente para las pymes.
+- Las represalias por reclamar contra una discriminación son también discriminación por razón de sexo (art. 9, indemnidad).
+- La asimilación de la dependencia a discapacidad de la Ley 4/2026 (33 % y 65 %) no se aplica en el ámbito tributario.
+- La rectificación registral la resuelve la persona encargada del Registro Civil, no un juez (salvo para los menores de 12 a 14 años, que necesitan autorización judicial).
+- El IV Plan de Igualdad de la AGE (2025) es distinto del IV Plan Estratégico para la Igualdad Efectiva de Mujeres y Hombres 2026-2029 (el del art. 17 LO 3/2007).
+
+### Flashcards de memorización rápida
+- **P:** Fechas de las leyes del tema **R:** LO 1/2004 (28 de diciembre), Ley 39/2006 (14 de diciembre), LO 3/2007 (22 de marzo), RDL 1/2013 (29 de noviembre), Ley 15/2022, LO 10/2022, Ley 4/2023 (28 de febrero), LO 2/2024 y Ley 4/2026 (1 de octubre).
+- **P:** Presencia o composición equilibrada (DA 1.ª LO 3/2007) **R:** Ningún sexo supera el 60 % ni baja del 40 %.
+- **P:** Trato desfavorable por embarazo o maternidad (art. 8 LO 3/2007) **R:** Discriminación directa por razón de sexo.
+- **P:** Empresas obligadas a tener plan de igualdad **R:** Las de 50 o más personas trabajadoras, y las que establezca su convenio o la autoridad laboral.
+- **P:** Concepto de violencia de género (LO 1/2004) **R:** La que ejercen sobre las mujeres quienes sean o hayan sido sus cónyuges o parejas, aun sin convivencia.
+- **P:** Edades para la rectificación registral del sexo (Ley 4/2023) **R:** Desde 16 años, por sí mismas; de 14 a 16, asistidas por sus representantes; de 12 a 14, con autorización judicial.
+- **P:** Grado mínimo para tener la consideración de persona con discapacidad **R:** 33 % (art. 4.2 RDL 1/2013).
+- **P:** Asimilación de la dependencia a discapacidad (Ley 4/2026) **R:** Grado I = 33 %; grados II y III = 65 %, salvo en el ámbito tributario.
+- **P:** Grados de dependencia (art. 26 Ley 39/2006) **R:** I, moderada (ayuda al menos una vez al día); II, severa (2 o 3 veces al día); III, gran dependencia (apoyo continuo).
+- **P:** Teléfono de atención a víctimas de violencia de género **R:** 016: gratuito y no deja rastro en la factura.
+- **P:** Cupo de reserva para personas con discapacidad en el empleo público **R:** No inferior al 7 %, del que al menos el 2 % es para discapacidad intelectual.
+- **P:** Planes de igualdad vigentes en 2026 **R:** IV Plan de Igualdad de la AGE (Consejo de Ministros de 7-10-2025) y IV Plan Estratégico para la Igualdad Efectiva de Mujeres y Hombres 2026-2029 (10-11-2026).
+
+### Preguntas oficiales reales INAP 2019-2025 (22 preguntas)
+1. **[2025]** De conformidad con el artículo 4 de la Ley Orgánica 1/2004, de 28 de diciembre, de Medidas de Protección Integral contra la Violencia de Género, indique cuál de las siguientes opciones es correcta en relación con los principios y valores del sistema educativo:
+   - **Respuesta correcta:** Las Universidades incluirán y fomentarán en todos los ámbitos académicos la formación, docencia e investigación en igualdad de género y no discriminación de forma transversal.
+   - **Clave:** Art. 4.7 de la LO 1/2004: las universidades incluirán y fomentarán la formación, docencia e investigación en igualdad de género de forma transversal. Las demás opciones mezclan lo que la ley atribuye a cada etapa: lo de a) es de Primaria, lo de b) de Secundaria Obligatoria y lo de c) de Bachillerato y FP.
+2. **[2025]** De conformidad con el artículo 4.2 del Real Decreto Legislativo 1/2013, de 29 de noviembre, por el que se aprueba el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, a los efectos de esta ley, ¿cuál es el grado minimo reconocido a partir del cual se tiene la consideración de persona con discapacidad?
+   - **Respuesta correcta:** 33 por ciento.
+   - **Clave:** Art. 4.2 del RDL 1/2013: tienen la consideración de personas con discapacidad las que tengan reconocido un grado igual o superior al 33 %.
+3. **[2025]** De conformidad con el artículo 79 de la Ley 4/2023, de 28 de febrero, para la igualdad real y efectiva de las personas trans y para la garantía de los derechos de las personas LGTBI, ¿cuál de las siguientes infracciones se califica como grave?
+   - **Respuesta correcta:** La obstrucción o negativa absoluta a la actuación de los servicios de inspección correspondientes en el cumplimiento de los mandatos establecidos en esta ley.
+   - **Clave:** Según la plantilla oficial, la obstrucción o negativa absoluta a la actuación de la inspección es una infracción grave del art. 79 de la Ley 4/2023, que clasifica las infracciones en leves, graves y muy graves.
+4. **[2025]** Según establece el artículo 9 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, cualquier trato adverso o efecto negativo que se produzca en una persona como consecuencia de la presentación por su parte de queja, reclamación, denuncia, demanda o recurso, de cualquier tipo, destinados a impedir su discriminación y a exigir el cumplimiento efectivo del principio de igualdad de trato entre mujeres y hombres, se considerará:
+   - **Respuesta correcta:** Discriminación por razón de sexo.
+   - **Clave:** Art. 9 de la LO 3/2007 (indemnidad frente a represalias): las represalias por presentar quejas o reclamaciones para exigir la igualdad de trato se consideran también discriminación por razón de sexo.
+5. **[2025]** Según establece el artículo 49 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, para impulsar la adopción voluntaria de planes de igualdad el Gobierno establecerá:
+   - **Respuesta correcta:** Medidas de fomento, especialmente dirigidas a las pequeñas y las medianas empresas, que incluirán el apoyo técnico necesario.
+   - **Clave:** Art. 49 de la LO 3/2007: el Gobierno establecerá medidas de fomento, con el apoyo técnico necesario, especialmente dirigidas a las pequeñas y medianas empresas, para que adopten voluntariamente planes de igualdad.
+6. **[2023]** De acuerdo con el artículo 30 de la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, el grado de dependencia será revisable:
+   - **Respuesta correcta:** Todas las respuestas anteriores son correctas.
+   - **Clave:** Según el art. 30 de la Ley 39/2006, el grado de dependencia se puede revisar a instancia del interesado, a instancia de sus representantes o de oficio por las Administraciones competentes.
+7. **[2023]** Conforme el artículo 49 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, para impulsar la adopción voluntaria de planes de igualdad, el Gobierno establecerá:
+   - **Respuesta correcta:** Medidas de fomento, especialmente dirigidas a las pequeñas y las medianas empresas.
+   - **Clave:** Para impulsar los planes de igualdad voluntarios, el art. 49 de la LO 3/2007 prevé que el Gobierno establezca medidas de fomento, especialmente para las pequeñas y medianas empresas.
+8. **[2019]** En el artículo 51 de la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres, se definen criterios de actuación de las Administraciones públicas. ¿Cuál de los siguientes es uno de ellos?
+   - **Respuesta correcta:** Establecer medidas efectivas para eliminar cualquier discriminación retributiva, directa o indirecta, por razón de sexo.
+   - **Clave:** El art. 51 LO 3/2007 incluye entre sus criterios establecer medidas efectivas para eliminar cualquier discriminación retributiva por razón de sexo. Las demás opciones están alteradas: habla de «promoción profesional», de «fomentar la formación en igualdad» y de medidas «efectivas» (no cautelares) frente al acoso sexual.
+9. **[2019]** Según el artículo 8 de la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres, todo trato desfavorable a las mujeres relacionado con el embarazo o la maternidad constituye:
+   - **Respuesta correcta:** Discriminación directa por razón de sexo.
+   - **Clave:** Según el art. 8 LO 3/2007, todo trato desfavorable a las mujeres relacionado con el embarazo o la maternidad constituye discriminación directa por razón de sexo.
+10. **[2019]** Según el artículo 26 de la Ley 39/2006, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, señale la opción correcta en relación a la clasificación de los grados de dependencia:
+   - **Respuesta correcta:** Grado I. Dependencia moderada: cuando la persona necesita ayuda para realizar varias actividades básicas de la vida diaria, al menos una vez al día o tiene necesidades de apoyo intermitente o limitado para su autonomía personal.
+   - **Clave:** El art. 26 de la Ley 39/2006 establece tres grados: I (dependencia moderada), II (dependencia severa) y III (gran dependencia). No existe un grado IV.
+11. **[2018]** A los efectos de lo dispuesto en la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres, se entenderá por composición equilibrada:
+   - **Respuesta correcta:** La presencia de mujeres y hombres de forma que, en el conjunto a que se refiera, las personas de cada sexo no superen el sesenta por ciento ni sean menos del cuarenta por ciento.
+   - **Clave:** Disposición adicional primera de la LO 3/2007: composición equilibrada es la que no supera el 60 % ni baja del 40 % para cada sexo.
+12. **[2025]** De conformidad con el artículo 4.2 del Real Decreto Legislativo 1/2013, de 29 de noviembre, por el que se aprueba el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, a los efectos de esta ley, ¿cuál es el grado minimo reconocido a partir del cual se tiene la consideración de persona con discapacidad?
+   - **Respuesta correcta:** 33 por ciento.
+   - **Clave:** Art. 4.2 del RDL 1/2013: tienen la consideración de personas con discapacidad las que tengan reconocido un grado igual o superior al 33 %.
+13. **[2025]** De conformidad con el artículo 6 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, indique la opción correcta:
+   - **Respuesta correcta:** Se considera discriminación directa por razón de sexo la situación en que se encuentra una persona que sea, haya sido o pudiera ser tratada, en atención a su sexo, de manera menos favorable que otra en situación comparable.
+   - **Clave:** Según el art. 6.1 LO 3/2007, es discriminación directa tratar a una persona de manera menos favorable que a otra en situación comparable por razón de su sexo. La indirecta es una disposición o práctica aparentemente neutra que perjudica a las personas de un sexo.
+14. **[2025]** De conformidad con el artículo 79 de la Ley 4/2023, de 28 de febrero, para la igualdad real y efectiva de las personas trans y para la garantía de los derechos de las personas LGTBI, ¿cuál de las siguientes infracciones se califica como grave?
+   - **Respuesta correcta:** La obstrucción o negativa absoluta a la actuación de los servicios de inspección correspondientes en el cumplimiento de los mandatos establecidos en esta ley.
+   - **Clave:** Según la plantilla oficial, la obstrucción o negativa absoluta a la actuación de la inspección es una infracción grave del art. 79 de la Ley 4/2023, que clasifica las infracciones en leves, graves y muy graves.
+15. **[2024]** Según el artículo 45 de la Ley 4/2023, de 28 de febrero, para la igualdad real y efectiva de las personas trans y para la garantía de los derechos de las personas LGTBI, la autoridad competente para la tramitación del procedimiento de rectificación registral de la mención del sexo corresponderá a:
+   - **Respuesta correcta:** La persona encargada de la Oficina del Registro Civil en la que se hubiera presentado la solicitud.
+   - **Clave:** Según la Ley 4/2023, la rectificación registral de la mención del sexo la tramita y resuelve la persona encargada de la Oficina del Registro Civil donde se presentó la solicitud.
+16. **[2024]** Según el Real Decreto Legislativo 1/2013, de 29 de noviembre, por el que se aprueba el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social, es discriminación directa:
+   - **Respuesta correcta:** La situación en que se encuentra una persona con discapacidad cuando es tratada de manera menos favorable que otra en situación análoga por motivo de o por razón de su discapacidad.
+   - **Clave:** El RDL 1/2013 define la discriminación directa como tratar a una persona con discapacidad de manera menos favorable que a otra en situación análoga por razón de su discapacidad. La a) es la discriminación por asociación, la c) la indirecta y la d) el acoso.
+17. **[2022]** Según establece el artículo 9 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, cualquier trato adverso o efecto negativo que se produzca en una persona como consecuencia de la presentación por su parte de queja, reclamación, denuncia, demanda o recurso, de cualquier tipo, destinados a impedir su discriminación y a exigir el cumplimiento efectivo del principio de igualdad de trato entre mujeres y hombres, se considerará:
+   - **Respuesta correcta:** Discriminación por razón de sexo.
+   - **Clave:** Según el art. 9 LO 3/2007 (garantía de indemnidad), cualquier represalia contra quien reclama por discriminación se considera también discriminación por razón de sexo.
+18. **[2022]** De acuerdo con el artículo 30 de la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, el grado de dependencia será revisable:
+   - **Respuesta correcta:** Todas las respuestas anteriores son correctas.
+   - **Clave:** Según el art. 30 de la Ley 39/2006, el grado de dependencia se puede revisar a instancia del interesado, a instancia de sus representantes o de oficio por las Administraciones competentes.
+19. **[2019]** En relación a la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres. En el caso de las empresas, ¿cuándo se debe elaborar y aplicar un plan de igualdad?
+   - **Respuesta correcta:** En el caso de las empresas de cincuenta o más trabajadores o, adicionalmente, cuando así se establezca en el convenio colectivo que sea de aplicación en los términos previstos en el mismo.
+   - **Clave:** Según el art. 45 LO 3/2007, el plan de igualdad es obligatorio en las empresas de 50 o más trabajadores (antes de 2019, de más de 250) y cuando lo establezca el convenio colectivo aplicable. También puede imponerlo la autoridad laboral, en sustitución de una sanción.
+20. **[2019]** Según el artículo 26 de la Ley 39/2006, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, señale la opción correcta en relación a la clasificación de los grados de dependencia:
+   - **Respuesta correcta:** Grado I. Dependencia moderada: cuando la persona necesita ayuda para realizar varias actividades básicas de la vida diaria, al menos una vez al día o tiene necesidades de apoyo intermitente o limitado para su autonomía personal.
+   - **Clave:** El art. 26 de la Ley 39/2006 establece tres grados: I (dependencia moderada), II (dependencia severa) y III (gran dependencia). No existe un grado IV.
+21. **[2018]** A los efectos de lo dispuesto en la Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres, se entenderá por composición equilibrada:
+   - **Respuesta correcta:** La presencia de mujeres y hombres de forma que, en el conjunto a que se refiera, las personas de cada sexo no superen el sesenta por ciento ni sean menos del cuarenta por ciento.
+   - **Clave:** Disposición adicional primera de la LO 3/2007: composición equilibrada es la que no supera el 60 % ni baja del 40 % para cada sexo.
+22. **[2018]** Según la Ley de Dependencia, ésta se puede definir como:
+   - **Respuesta correcta:** Estado de carácter permanente en que se encuentran las personas que, por distintas razones y ligadas a la falta o a la pérdida de autonomía fisica, mental, intelectual o sensorial, precisan de la atención de otra u otras personas o ayudas importantes para realizar actividades básicas de la vida diaria.
+   - **Clave:** El art. 2 de la Ley 39/2006 define la dependencia como el estado permanente de quienes, por la falta o pérdida de autonomía física, mental, intelectual o sensorial, necesitan la atención de otras personas o ayudas importantes para las actividades básicas de la vida diaria.

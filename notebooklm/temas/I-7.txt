@@ -1,0 +1,179 @@
+# TAI 2027 · Tema I.7
+Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
+
+## Tema I.7: Protección de datos personales y garantía de los derechos digitales (RGPD y LO 3/2018). El Reglamento europeo de inteligencia artificial
+
+Principios, bases de legitimación, derechos de los interesados, obligaciones de responsables y encargados, Delegado de Protección de Datos, brechas, transferencias, autoridades y régimen sancionador del RGPD y la LOPDGDD; los derechos digitales del Título X de la LOPDGDD; y el Reglamento europeo de IA: enfoque de riesgo, prácticas prohibidas, sistemas de alto riesgo, transparencia, modelos de uso general, calendario y supervisión. Actualizado a diciembre de 2026: el calendario del Reglamento de IA tras el Ómnibus Digital (Reglamento (UE) 2026/1744), las nuevas prácticas prohibidas y la situación del proyecto español de ley orgánica de IA.
+
+### Ideas clave para el examen
+- RGPD aplicable desde el 25-5-2018; LOPDGDD de 5-12-2018.
+- Brecha de seguridad: notificación a la autoridad en 72 horas.
+- Derechos: acceso, rectificación, supresión, limitación, portabilidad, oposición y a no ser objeto de decisiones automatizadas; respuesta en 1 mes (prorrogable 2).
+- Consentimiento de menores en España: desde los 14 años.
+- Multas: hasta 20 M€ o el 4 % del volumen de negocio mundial. Las AAPP no son multadas: la autoridad dicta una resolución que declara la infracción (art. 77 LOPDGDD).
+- Reglamento de IA: prohibiciones desde el 2-2-2025; modelos de uso general desde el 2-8-2025; aplicación general desde el 2-8-2026; alto riesgo aplazado por el Ómnibus de 2026 (anexo III, 2-12-2027; anexo I, 2-8-2028).
+
+### Normativa y referencias oficiales
+- Reglamento (UE) 2016/679 (RGPD) (https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+- LO 3/2018, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD) (https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673)
+- Reglamento (UE) 2024/1689 de Inteligencia Artificial (https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
+- Agencia Española de Protección de Datos (https://www.aepd.es/)
+- Reglamento (UE) 2026/1744 (Ómnibus Digital sobre IA), que modifica el Reglamento (UE) 2024/1689 (https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
+
+### 1. Marco normativo y conceptos
+- Art. 18.4 CE y doctrina del TC (STC 292/2000): derecho fundamental autónomo a la protección de datos (autodeterminación informativa). Art. 8 de la Carta de Derechos Fundamentales de la UE.
+- Reglamento General de Protección de Datos (RGPD, Reglamento (UE) 2016/679): en vigor desde el 25-5-2016 y aplicable desde el 25-5-2018; directamente aplicable en todos los Estados. La LOPDGDD (LO 3/2018, de 5 de diciembre) adapta y completa el RGPD y regula los derechos digitales.
+- Dato personal: toda información sobre una persona física identificada o identificable. No se aplica a las personas jurídicas ni, en principio, a las fallecidas (la LOPDGDD permite a familiares y herederos ejercer ciertos derechos).
+- Tratamiento: cualquier operación sobre datos personales (recogida, registro, conservación, consulta, comunicación, supresión…). Seudonimización: los datos ya no pueden atribuirse a un interesado sin información adicional (siguen siendo datos personales). Anonimización: imposibilidad de reidentificar (ya no son datos personales).
+- Responsable del tratamiento: determina los fines y medios. Encargado: trata datos por cuenta del responsable, en virtud de un contrato o acto jurídico (art. 28). Corresponsables: determinan conjuntamente fines y medios.
+- Categorías especiales (art. 9): origen étnico o racial, opiniones políticas, convicciones religiosas o filosóficas, afiliación sindical, datos genéticos, biométricos dirigidos a identificar de manera unívoca, de salud, vida sexual u orientación sexual. Su tratamiento está prohibido salvo excepciones tasadas.
+
+### 2. Principios y bases de legitimación
+| Principio (art. 5 RGPD) | Significado |
+| --- | --- |
+| Licitud, lealtad y transparencia | Tratamiento con base jurídica, leal e informado |
+| Limitación de la finalidad | Fines determinados, explícitos y legítimos; sin tratamiento ulterior incompatible |
+| Minimización de datos | Adecuados, pertinentes y limitados a lo necesario |
+| Exactitud | Exactos y actualizados |
+| Limitación del plazo de conservación | Solo el tiempo necesario para los fines |
+| Integridad y confidencialidad | Seguridad adecuada frente a tratamientos no autorizados, pérdida o daño |
+| Responsabilidad proactiva (accountability) | El responsable cumple y debe poder DEMOSTRAR el cumplimiento |
+
+- Bases de licitud (art. 6): consentimiento; ejecución de un contrato o medidas precontractuales; cumplimiento de una obligación legal; protección de intereses vitales; cumplimiento de una misión de interés público o ejercicio de poderes públicos; e interés legítimo del responsable o de un tercero (que NO pueden invocar las autoridades públicas en el ejercicio de sus funciones).
+- En las Administraciones públicas las bases habituales son la obligación legal y la misión de interés público o el ejercicio de poderes públicos, que deben derivar de una norma con rango de ley (art. 8 LOPDGDD).
+- Consentimiento: manifestación de voluntad libre, específica, informada e inequívoca mediante una declaración o una clara acción afirmativa (no valen las casillas premarcadas ni el silencio). En España, los menores pueden consentir a partir de los 14 años (art. 7 LOPDGDD).
+
+### 3. Derechos de los interesados
+| Derecho | Contenido |
+| --- | --- |
+| Información (arts. 13-14) | Identidad del responsable y del DPD, fines, base jurídica, destinatarios, plazos, derechos. La LOPDGDD admite la información por capas |
+| Acceso (art. 15) | Confirmar si se tratan sus datos y obtener copia e información sobre el tratamiento |
+| Rectificación (art. 16) | Corregir los datos inexactos y completar los incompletos |
+| Supresión u «olvido» (art. 17) | Cuando ya no sean necesarios, se retire el consentimiento, haya oposición, tratamiento ilícito, etc. |
+| Limitación del tratamiento (art. 18) | Marcar los datos para que solo se conserven mientras se resuelve una impugnación o reclamación |
+| Portabilidad (art. 20) | Recibir los datos facilitados en formato estructurado, de uso común y lectura mecánica y transmitirlos a otro responsable. Solo si el tratamiento se basa en consentimiento o contrato y es automatizado |
+| Oposición (art. 21) | Frente a tratamientos basados en interés público o legítimo; y siempre frente a la mercadotecnia directa |
+| Decisiones individuales automatizadas (art. 22) | No ser objeto de decisiones basadas únicamente en tratamiento automatizado, incluida la elaboración de perfiles, con efectos jurídicos o significativos (salvo excepciones con garantías: intervención humana) |
+
+- Ejercicio: gratuito (salvo solicitudes manifiestamente infundadas o excesivas). El responsable responde en el plazo de 1 mes, prorrogable 2 meses más en caso de complejidad o número de solicitudes, informando de la prórroga en el primer mes (art. 12.3 RGPD).
+- Si no se atiende, el interesado puede reclamar ante la autoridad de control (AEPD), con carácter previo, en su caso, ante el DPD.
+
+### 4. Obligaciones del responsable y del encargado
+- Protección de datos desde el diseño y por defecto (art. 25): medidas técnicas y organizativas desde la concepción del tratamiento y, por defecto, tratar solo los datos necesarios.
+- Registro de actividades de tratamiento (art. 30): fines, categorías de interesados y datos, destinatarios, transferencias, plazos de supresión y medidas de seguridad. Las AAPP deben hacer público un inventario de sus actividades de tratamiento (art. 31.2 LOPDGDD).
+- Seguridad del tratamiento (art. 32): medidas adecuadas al riesgo (seudonimización y cifrado, confidencialidad, integridad, disponibilidad y resiliencia, restauración y verificación periódica). En el sector público, se aplican las medidas del Esquema Nacional de Seguridad (DA 1.ª LOPDGDD).
+- Notificación de violaciones de seguridad (brechas): a la autoridad de control sin dilación indebida y, a ser posible, en 72 horas desde que se tenga constancia, salvo que sea improbable que constituya un riesgo (art. 33). Comunicación a los interesados sin dilación cuando entrañe un alto riesgo para sus derechos (art. 34).
+- Evaluación de impacto (EIPD, art. 35): obligatoria cuando sea probable un alto riesgo (perfiles con efectos significativos, tratamiento a gran escala de categorías especiales, observación sistemática a gran escala de zonas públicas). Consulta previa a la autoridad si el riesgo sigue siendo alto (art. 36).
+- Delegado de Protección de Datos (DPD, arts. 37-39): obligatorio en autoridades y organismos públicos, en entidades cuya actividad principal sea la observación habitual y sistemática a gran escala y en tratamientos a gran escala de categorías especiales; la LOPDGDD (art. 34) amplía la lista (colegios profesionales, centros docentes, proveedores de internet, entidades financieras y aseguradoras, centros sanitarios, etc.). Funciones: informar y asesorar, supervisar el cumplimiento, asesorar sobre la EIPD, cooperar con la autoridad y ser su punto de contacto. Actúa con independencia y no puede ser destituido por desempeñar sus funciones.
+- Transferencias internacionales (arts. 44-50): permitidas a países con decisión de adecuación de la Comisión o con garantías adecuadas (cláusulas contractuales tipo, normas corporativas vinculantes, códigos de conducta, certificaciones) o excepciones específicas.
+
+### 5. Autoridades de control y régimen sancionador
+- Agencia Española de Protección de Datos (AEPD): autoridad administrativa independiente, con personalidad jurídica propia; su Presidencia y su Adjunto tienen un mandato de 5 años, renovable por otro periodo igual, y los nombra el Consejo de Ministros por real decreto (art. 48). Existen autoridades autonómicas (Cataluña, País Vasco, Andalucía…). En la UE coordina el Comité Europeo de Protección de Datos (CEPD), con mecanismo de ventanilla única para tratamientos transfronterizos.
+- Multas del RGPD (art. 83): hasta 10 millones de euros o el 2 % del volumen de negocio total anual mundial (obligaciones de responsable y encargado), y hasta 20 millones o el 4 % (principios, bases, derechos y transferencias), la cuantía mayor.
+- Prescripción de infracciones según la LOPDGDD: muy graves, 3 años; graves, 2 años; leves, 1 año. De las sanciones: hasta 40.000 €, 1 año; de 40.001 a 300.000 €, 2 años; más de 300.000 €, 3 años.
+- Administraciones públicas (art. 77 LOPDGDD): no se les imponen multas administrativas; la autoridad dicta una resolución que DECLARA LA INFRACCIÓN y fija las medidas para que cese la conducta o se corrijan sus efectos. También propone actuaciones disciplinarias si hay indicios suficientes, comunica la resolución al Defensor del Pueblo y la publica en su web. El texto original de 2018 hablaba de «apercibimiento»; el vigente ya no.
+
+### 6. Disposiciones específicas y derechos digitales de la LOPDGDD
+- Tratamientos específicos: datos de contacto de empresarios individuales y profesionales, sistemas de información crediticia, videovigilancia (las imágenes se suprimen en el plazo máximo de 1 mes desde su captación, salvo que se conserven para acreditar actos contra personas o instalaciones), sistemas de exclusión publicitaria (listas Robinson), denuncias internas (whistleblowing) y datos de personas fallecidas.
+- Título X, garantía de los derechos digitales (arts. 79-97): neutralidad de internet (80), acceso universal (81), seguridad digital (82), educación digital (83), protección de los menores en internet (84), rectificación en internet (85), actualización de informaciones en medios digitales (86), intimidad y uso de dispositivos digitales en el ámbito laboral (87), desconexión digital (88), intimidad frente a la videovigilancia y la grabación de sonidos en el trabajo (89), intimidad ante la geolocalización en el trabajo (90), derechos digitales en la negociación colectiva (91), protección de datos de los menores en internet (92), olvido en búsquedas de internet (93), olvido en redes sociales (94), portabilidad en redes sociales (95), testamento digital (96) y políticas de impulso (97).
+- El derecho a la desconexión digital de los empleados públicos se recoge también en el TREBEP (art. 14.j bis).
+
+### 7. El Reglamento europeo de inteligencia artificial (Reglamento (UE) 2024/1689)
+Es la primera norma integral sobre IA del mundo. Entró en vigor el 1-8-2024 y se aplica de forma escalonada. Sigue un enfoque basado en el riesgo y se aplica a proveedores, responsables del despliegue (usuarios profesionales), importadores y distribuidores, incluidos los de fuera de la UE cuyos sistemas se usen en la Unión. No se aplica a usos exclusivamente militares, de defensa o seguridad nacional, a la investigación científica ni a la actividad personal no profesional.
+
+| Nivel de riesgo | Ejemplos | Consecuencia |
+| --- | --- | --- |
+| Inaceptable (art. 5) | Manipulación subliminal o engañosa; explotación de vulnerabilidades por edad, discapacidad o situación socioeconómica; puntuación social; predicción de delitos basada solo en perfiles; extracción no selectiva de imágenes faciales de internet o CCTV; reconocimiento de emociones en el trabajo y la educación; categorización biométrica por datos sensibles; identificación biométrica remota «en tiempo real» en espacios públicos con fines policiales (salvo excepciones tasadas); y, desde el Ómnibus de 2026, los sistemas que generan contenido sexual o íntimo no consentido («nudificación») o material de abuso sexual infantil | PROHIBIDO desde el 2-2-2025; las dos prohibiciones añadidas por el Ómnibus, desde el 2-12-2026 |
+| Alto riesgo (art. 6 y anexos I y III) | Componentes de seguridad de productos regulados y ámbitos del anexo III: biometría, infraestructuras críticas, educación, empleo, acceso a servicios esenciales públicos y privados (crédito, prestaciones), aplicación de la ley, migración y fronteras, administración de justicia y procesos democráticos | Sistema de gestión de riesgos, gobernanza y calidad de los datos, documentación técnica, registros, transparencia, supervisión humana, precisión, solidez y ciberseguridad, evaluación de la conformidad, marcado CE y registro en la base de datos de la UE. Los responsables del despliegue públicos deben evaluar el impacto en los derechos fundamentales. Aplazado por el Ómnibus Digital: anexo III desde el 2-12-2027 y anexo I desde el 2-8-2028 |
+| Riesgo limitado (art. 50) | Chatbots, ultrasuplantaciones (deepfakes), contenido generado por IA | Obligaciones de TRANSPARENCIA: informar de que se interactúa con una IA y marcar el contenido sintético |
+| Riesgo mínimo | Filtros de spam, videojuegos | Sin obligaciones específicas (códigos de conducta voluntarios) |
+
+- Modelos de IA de uso general (GPAI): documentación técnica, información a los proveedores posteriores, política de respeto a los derechos de autor y resumen de los datos de entrenamiento; si presentan riesgo sistémico, además evaluación de modelos, mitigación de riesgos, notificación de incidentes graves y ciberseguridad.
+- Alfabetización en IA (art. 4): proveedores y responsables del despliegue deben garantizar un nivel suficiente de conocimientos de su personal (aplicable desde el 2-2-2025).
+- Calendario (actualizado por el Reglamento (UE) 2026/1744, Ómnibus Digital sobre IA, en vigor desde el 27-7-2026): prohibiciones y alfabetización, 2-2-2025; gobernanza, sanciones y modelos de uso general, 2-8-2025; aplicación general, incluidas las obligaciones de transparencia del art. 50, 2-8-2026; sistemas de alto riesgo del anexo III, 2-12-2027 (antes 2-8-2026); alto riesgo vinculado a productos del anexo I, 2-8-2028 (antes 2-8-2027). El Ómnibus NO es una moratoria general: las prohibiciones, la alfabetización, los modelos de uso general y la transparencia ya son exigibles.
+- Sanciones: hasta 35 millones de euros o el 7 % del volumen de negocio mundial por prácticas prohibidas; hasta 15 millones o el 3 % por otros incumplimientos; hasta 7,5 millones o el 1 % por información incorrecta.
+- Gobernanza: Oficina Europea de IA (en la Comisión), Comité Europeo de IA, foro consultivo y grupo de expertos científicos. En España, la Agencia Española de Supervisión de la Inteligencia Artificial (AESIA), con sede en A Coruña, es la autoridad de vigilancia del mercado; existe un entorno controlado de pruebas (sandbox) regulado por el RD 817/2023.
+- Ómnibus Digital sobre IA (Reglamento (UE) 2026/1744, propuesto por la Comisión el 19-11-2025, aprobado por el Consejo el 29-6-2026 y publicado en el DOUE en julio de 2026): además del aplazamiento del alto riesgo, prohíbe expresamente los sistemas de «nudificación» y de generación de material de abuso sexual infantil, aclara el periodo de gracia del art. 111.2 y facilita la coordinación con la legislación sectorial y con la evaluación de impacto del RGPD.
+- En España, el Proyecto de Ley Orgánica para el buen uso y la gobernanza de la IA (Consejo de Ministros de 26-5-2026, en el Congreso desde junio de 2026) designaba las autoridades de supervisión, fijaba sanciones de hasta 35 millones de euros, obligaba a etiquetar el contenido generado por IA y regulaba el buen uso de la IA en el sector público estatal. Con la disolución de las Cortes en octubre de 2026 caducan los asuntos pendientes (art. 207 del Reglamento del Congreso), así que no llegó a ser ley y tendría que volver a presentarse. Mientras tanto, el RIA se aplica directamente y la AESIA ejerce sus funciones.
+
+### Trampas típicas del tribunal INAP
+- La notificación de una brecha a la autoridad es en 72 HORAS; a los afectados, «sin dilación indebida» si hay alto riesgo.
+- La edad para consentir en España es 14 años (el RGPD permite entre 13 y 16).
+- Las autoridades públicas no pueden usar el interés legítimo como base jurídica en el ejercicio de sus funciones.
+- Portabilidad solo si el tratamiento se basa en consentimiento o contrato y se realiza por medios automatizados.
+- Las AAPP no reciben multas por infringir la protección de datos: resolución que declara la infracción con medidas correctoras (el «apercibimiento» del art. 77 es la redacción antigua).
+- El DPD es obligatorio en TODAS las autoridades y organismos públicos.
+- Responsabilidad proactiva = cumplir y poder demostrarlo.
+- Datos seudonimizados siguen siendo datos personales; los anonimizados no.
+- Reglamento de IA: los chatbots son de riesgo limitado (transparencia), no de alto riesgo.
+- La puntuación social y el reconocimiento de emociones en el trabajo están PROHIBIDOS.
+- El Ómnibus Digital de 2026 aplaza el alto riesgo, pero NO aplaza las prohibiciones, la alfabetización, los modelos de uso general ni la transparencia del art. 50.
+- El proyecto español de ley orgánica de IA (2026) caducó con la disolución de las Cortes: la norma aplicable es el Reglamento (UE) 2024/1689.
+
+### Flashcards de memorización rápida
+- **P:** Calendario del Reglamento de IA tras el Ómnibus de 2026 **R:** Prohibiciones 2-2-2025; uso general 2-8-2025; aplicación general 2-8-2026; alto riesgo del anexo III 2-12-2027; anexo I 2-8-2028.
+- **P:** Reglamento que aplazó el alto riesgo del AI Act **R:** Reglamento (UE) 2026/1744, Ómnibus Digital sobre IA (en vigor desde el 27-7-2026).
+- **P:** Autoridad española de supervisión de la IA **R:** AESIA (Agencia Española de Supervisión de la Inteligencia Artificial), con sede en A Coruña.
+- **P:** Sanción máxima del RIA por prácticas prohibidas **R:** 35 millones de euros o el 7 % del volumen de negocio mundial.
+
+### Preguntas oficiales reales INAP 2019-2025 (20 preguntas)
+1. **[2025]** De conformidad con el artículo 96 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿a qué hace referencia el derecho al testamento digital?
+   - **Respuesta correcta:** Al acceso a contenidos gestionados por prestadores de servicios de la sociedad de la información sobre personas fallecidas.
+   - **Clave:** Art. 96 de la LOPDGDD (testamento digital): regula el acceso a los contenidos gestionados por prestadores de servicios de la sociedad de la información sobre personas fallecidas, por parte de sus herederos o personas designadas.
+2. **[2025]** Según el artículo 79 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, indique cuándo son aplicables los derechos y libertades consagrados en la Constitución y en los Tratados y Convenios Internacionales:
+   - **Respuesta correcta:** Son plenamente aplicables en Internet, con la colaboración de los prestadores de servicios de la sociedad de la información.
+   - **Clave:** Art. 79 de la LOPDGDD: los derechos y libertades de la Constitución y de los tratados internacionales son plenamente aplicables en Internet, y los prestadores de servicios de la sociedad de la información procurarán su aplicación.
+3. **[2025]** Señale la respuesta correcta respecto a la garantía de los derechos digitales reflejada en la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales:
+   - **Respuesta correcta:** Los trabajadores y los empleados públicos tendrán derecho a la desconexión digital a fin de garantizar, fuera del tiempo de trabajo legal o convencionalmente establecido, el respeto de su tiempo de descanso, permisos y vacaciones, así como de su intimidad personal y familiar.
+   - **Clave:** Art. 88 de la LOPDGDD: trabajadores y empleados públicos tienen derecho a la desconexión digital fuera del tiempo de trabajo. Las demás son incorrectas: el acceso a Internet atenderá a la realidad de los entornos rurales; el empleador solo puede acceder a los dispositivos que él mismo facilita, y el derecho al olvido no impide encontrar la información con criterios de búsqueda distintos del nombre.
+4. **[2024]** ¿Qué principio relativo al tratamiento de datos personales definido en el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos) se refiere a que los datos serán adecuados, pertinentes y limitados a lo necesario en relación con los fines para los que son tratados?
+   - **Respuesta correcta:** Minimización de datos.
+   - **Clave:** Art. 5.1.c) del RGPD (minimización de datos): los datos deben ser adecuados, pertinentes y limitados a lo necesario para los fines del tratamiento.
+5. **[2023]** Indique según el título X de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿cuál de los siguientes NO es un derecho digital?
+   - **Respuesta correcta:** Derecho a la igualdad y a la no discriminación en el entorno digital.
+   - **Clave:** Según la plantilla oficial, la d). Los derechos al testamento digital, al olvido en redes sociales y a la desconexión digital en el ámbito laboral sí aparecen en el Título X de la LOPDGDD.
+6. **[2023]** Según establece el artículo 34 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, los responsables y encargados de tratamiento comunicarán a la Agencia Española de Protección de Datos, las designaciones, nombramientos y ceses de los delegados de protección de datos en el plazo de:
+   - **Respuesta correcta:** 10 días.
+   - **Clave:** Según el art. 34.3 LOPDGDD, la designación, el nombramiento y el cese del DPD se comunican a la AEPD (o a la autoridad autonómica) en un plazo de diez días.
+7. **[2019]** Con respecto a la prescripción de las sanciones referidas a la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales, señale cuál de estas afirmaciones es correcta:
+   - **Respuesta correcta:** Las sanciones por importe igual o inferior a 40.000 euros, prescriben en el plazo de un año.
+   - **Clave:** Según el art. 78 LOPDGDD, las sanciones de hasta 40.000 € prescriben al año, las de 40.001 a 300.000 € a los dos años y las de más de 300.000 €, a los tres años.
+8. **[2019]** Señale la respuesta correcta en relación al ámbito de aplicación material del Reglamento (UE) 2016/679 en lo que respecta al tratamiento de datos personales:
+   - **Respuesta correcta:** Se aplica al tratamiento total o parcialmente automatizado de datos personales, así como al tratamiento no automatizado de datos personales contenidos o destinados a ser incluidos en un fichero.
+   - **Clave:** Según el art. 2.1 RGPD, el Reglamento se aplica al tratamiento total o parcialmente automatizado y al no automatizado de datos contenidos o destinados a un fichero. Quedan excluidos los tratamientos domésticos y los de fines penales, que regula la Directiva 2016/680 (en España, la LO 7/2021).
+9. **[2018]** Según el Reglamento (UE) 2016/679, Reglamento General de Protección de Datos, el derecho a recibir los datos personales que incumban al interesado, que haya facilitado a un responsable del tratamiento, en un formato estructurado, de uso común y lectura mecánica, y a transmitirlos a otro responsable del tratamiento, se denomina:
+   - **Respuesta correcta:** Derecho a la portabilidad de los datos.
+   - **Clave:** Art. 20 RGPD: derecho a la portabilidad de los datos.
+10. **[2025]** De conformidad con el artículo 96 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿a qué hace referencia el derecho al testamento digital?
+   - **Respuesta correcta:** Al acceso a contenidos gestionados por prestadores de servicios de la sociedad de la información sobre personas fallecidas.
+   - **Clave:** Art. 96 de la LOPDGDD (testamento digital): regula el acceso a los contenidos gestionados por prestadores de servicios de la sociedad de la información sobre personas fallecidas, por parte de sus herederos o personas designadas.
+11. **[2025]** En España, según el artículo 7 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿a partir de qué edad puede un menor prestar por sí solo consentimiento para el tratamiento de sus datos personales?
+   - **Respuesta correcta:** 14 años.
+   - **Clave:** Según el art. 7 LOPDGDD, los mayores de 14 años pueden consentir por sí mismos el tratamiento de sus datos. Para los menores de 14, consienten los titulares de la patria potestad o la tutela. El RGPD fija 16 años, pero permite a los Estados bajar la edad hasta los 13.
+12. **[2024]** ¿Qué principio relativo al tratamiento de datos personales definido en el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos) se refiere a que los datos serán adecuados, pertinentes y limitados a lo necesario en relación con los fines para los que son tratados?
+   - **Respuesta correcta:** Minimización de datos.
+   - **Clave:** Art. 5.1.c) del RGPD (minimización de datos): los datos deben ser adecuados, pertinentes y limitados a lo necesario para los fines del tratamiento.
+13. **[2024]** De acuerdo con el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos), el responsable y el encargado del tratamiento aplicarán medidas técnicas y organizativas apropiadas para garantizar un nivel de seguridad adecuado al riesgo, que en su caso incluya, entre otros:
+   - **Respuesta correcta:** La capacidad de garantizar la confidencialidad, integridad, disponibilidad y resiliencia permanentes de los sistemas y servicios de tratamiento.
+   - **Clave:** El art. 32.1.b RGPD menciona la capacidad de garantizar la confidencialidad, integridad, disponibilidad y resiliencia permanentes de los sistemas y servicios de tratamiento. También incluye la seudonimización y el cifrado, la restauración tras incidentes y la verificación periódica de las medidas.
+14. **[2024]** Según establece la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales, ¿quién NO puede ponerse en contacto con los prestadores de servicios de la sociedad de la información para acceder a los contenidos de la persona fallecida?
+   - **Respuesta correcta:** En caso de personas fallecidas mayores de edad, estas facultades no podrán ejercerse por sus representantes legales o, en el marco de sus competencias, por el Ministerio Fiscal, que podrá actuar de oficio o a instancia de cualquier persona física o jurídica interesada.
+   - **Clave:** Según el art. 96 LOPDGDD, el enunciado c) es el falso: en el caso de los menores fallecidos, sus representantes legales y el Ministerio Fiscal sí pueden ejercer estas facultades. También pueden hacerlo los familiares, los herederos, el albacea y las personas designadas.
+15. **[2022]** Indique según el título X de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, cuál de los siguientes NO es un derecho digital:
+   - **Respuesta correcta:** Derecho a la igualdad y a la no discriminación en el entorno digital.
+   - **Clave:** Según la plantilla oficial, la d). Los derechos al testamento digital, al olvido en redes sociales y a la desconexión digital en el ámbito laboral sí aparecen en el Título X de la LOPDGDD.
+16. **[2022]** Según establece el artículo 34 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, los responsables y encargados de tratamiento comunicarán a la Agencia Española de Protección de Datos, las designaciones, nombramientos y ceses de los delegados de protección de datos en el plazo de:
+   - **Respuesta correcta:** 10 días.
+   - **Clave:** Según el art. 34.3 LOPDGDD, la designación, el nombramiento y el cese del DPD se comunican a la AEPD (o a la autoridad autonómica) en un plazo de diez días.
+17. **[2019]** Con respecto a la prescripción de las sanciones referidas a la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales, señale cuál de estas afirmaciones es correcta:
+   - **Respuesta correcta:** Las sanciones por importe igual o inferior a 40.000 euros, prescriben en el plazo de un año.
+   - **Clave:** Según el art. 78 LOPDGDD, las sanciones de hasta 40.000 € prescriben al año, las de 40.001 a 300.000 € a los dos años y las de más de 300.000 €, a los tres años.
+18. **[2019]** Según la Ley Orgánica 3/2018, de Protección de Datos y garantía de los derechos digitales, en su Título III capítulo II, donde se trata el ejercicio de los derechos en materia de protección de datos, ¿cuál de los siguientes es un derecho que se puede ejercer?
+   - **Respuesta correcta:** Derecho de oposición.
+   - **Clave:** El Capítulo II del Título III LOPDGDD regula los derechos de acceso, rectificación, supresión, limitación del tratamiento, portabilidad y oposición. El derecho a indemnización está en el RGPD, pero no en ese capítulo.
+19. **[2018]** Según el Reglamento (UE) 2016/679 sobre tratamiento de datos personales (RGPD), ¿sigue siendo obligatoria la inscripción de ficheros a la AEPD?
+   - **Respuesta correcta:** No.
+   - **Clave:** El RGPD suprimió la inscripción de ficheros en la AEPD. Se sustituyó por la responsabilidad proactiva y el registro de actividades de tratamiento (art. 30 RGPD) que lleva cada responsable.
+20. **[2018]** Según la Ley Orgánica 3/2018, de Protección de Datos Personales y Garantía de los Derechos Digitales, ¿en cuál de los siguientes entidades los responsables y encargados del tratamiento NO están obligados a la designación de un Delegado de Protección de Datos?
+   - **Respuesta correcta:** Los profesionales de la salud que ejerzan su actividad a título individual.
+   - **Clave:** Según el art. 34.1.l LOPDGDD, los centros sanitarios deben designar un DPD, salvo los profesionales de la salud que ejercen a título individual. Sí están obligados, entre otros, los establecimientos financieros de crédito, los colegios profesionales y las federaciones deportivas que tratan datos de menores.

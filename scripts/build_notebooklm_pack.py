@@ -197,6 +197,15 @@ for ext in ("txt", "md"):
         f.write(sup_text)
 print(f"OK Supuestos_Practicos.txt ({len(sup_text):6d} chars)")
 
+# Una fuente por tema: permite pedir audios y repasos de un único tema con su dirección web
+os.makedirs(os.path.join(OUT_DIR, "temas"), exist_ok=True)
+for b in ("I", "II", "III", "IV"):
+    for x in temario[b]:
+        cab = f"# TAI 2027 · Tema {x['b']}.{x['t']}\nFuente de estudio de un solo tema (oposición TAI, C1, AGE).\n\n"
+        with open(os.path.join(OUT_DIR, "temas", f"{x['b']}-{x['t']}.txt"), "w", encoding="utf-8") as f:
+            f.write(cab + render_topic_md(x))
+print("OK 34 fuentes por tema")
+
 full_text = "\n".join(all_md)
 with open(os.path.join(OUT_DIR, "Manual_Completo_34_Temas.txt"), "w", encoding="utf-8") as f:
     f.write(full_text)

@@ -1,0 +1,508 @@
+# TAI 2027 · Tema IV.7
+Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
+
+## Tema IV.7: El modelo TCP/IP y el modelo de referencia OSI de ISO; protocolos TCP/IP
+
+Es el tema más preguntado del Bloque IV: 83 de las 1.260 preguntas oficiales de 2018 a 2025, entre la primera parte y los supuestos. Cubre los conceptos de las arquitecturas por capas (servicio, protocolo, interfaz, SAP, PDU y primitivas); el modelo OSI capa a capa; la arquitectura TCP/IP y su comparación con OSI; Ethernet y ARP; la cabecera IPv4 y la fragmentación; el direccionamiento IPv4 (clases, direcciones especiales, CIDR, VLSM y agregación) con ejercicios resueltos de subredes para el supuesto; ICMP y las herramientas de diagnóstico; el encaminamiento (RIP, OSPF, EIGRP, IS-IS y BGP) y NAT; TCP en detalle (cabecera, estados, control de flujo y de congestión), UDP, SCTP y QUIC; los puertos imprescindibles; un repaso de los protocolos de aplicación, e IPv6 completo (formato, tipos, cabecera, NDP, SLAAC y transición).
+
+### Ideas clave para el examen
+- OSI, de abajo arriba: 1 física, 2 enlace, 3 red, 4 transporte, 5 sesión, 6 presentación y 7 aplicación. Regla mnemotécnica: «Fíjate En Rojo, Todo Se Pinta Azul».
+- TCP/IP (RFC 1122) tiene 4 capas: acceso a red (enlace), internet, transporte y aplicación. La aplicación de TCP/IP asume las capas 5, 6 y 7 de OSI.
+- Unidades de datos: bit (1), trama (2), paquete (3), segmento TCP o datagrama UDP (4) y mensaje o datos (5-7). Dispositivos: hub y repetidor en la capa 1, switch y puente en la 2, router en la 3.
+- Servicio confirmado: Request → Indication → Response → Confirm. Servicio no confirmado: solo Request e Indication. La capa N presta servicio a la N+1 a través de un SAP.
+- Hosts de una subred = 2^(32 − prefijo) − 2. /30 → 2, /29 → 6, /28 → 14, /27 → 30, /26 → 62, /25 → 126, /24 → 254, /23 → 510, /22 → 1022, /21 → 2046, /20 → 4094.
+- Privadas (RFC 1918): 10/8, 172.16/12 (de 172.16 a 172.31) y 192.168/16. Otras especiales: 127/8 loopback, 169.254/16 APIPA y 100.64/10 CGNAT.
+- TCP: orientado a conexión y fiable, con establecimiento en tres pasos (SYN, SYN+ACK, ACK) y cierre en cuatro (FIN, ACK, FIN, ACK). UDP: sin conexión, con cabecera de 8 bytes. QUIC (HTTP/3) va sobre UDP e integra TLS 1.3.
+- IPv6: 128 bits, cabecera fija de 40 bytes y sin broadcast. Enlace local fe80::/10, ULA fc00::/7, multicast ff00::/8 y documentación 2001:db8::/32. NDP (ICMPv6, tipos 133 a 137) sustituye a ARP.
+
+### Normativa y referencias oficiales
+- ISO/IEC 7498-1:1994 · Modelo básico de referencia OSI
+- RFC 1122 y RFC 1123 · Requisitos de los hosts de internet (capas de TCP/IP) (https://www.rfc-editor.org/rfc/rfc1122)
+- RFC 791 · IPv4 (https://www.rfc-editor.org/rfc/rfc791)
+- RFC 8200 · IPv6 (estándar de internet STD 86) (https://www.rfc-editor.org/rfc/rfc8200)
+- RFC 9293 · TCP (2022, sustituye a la RFC 793) (https://www.rfc-editor.org/rfc/rfc9293)
+- RFC 768 · UDP (https://www.rfc-editor.org/rfc/rfc768)
+- RFC 9000 · QUIC y RFC 9114 · HTTP/3 (https://www.rfc-editor.org/rfc/rfc9000)
+- RFC 1918 (direcciones privadas), RFC 4632 (CIDR) y RFC 6890 (direcciones de uso especial) (https://www.rfc-editor.org/rfc/rfc6890)
+- RFC 4861 (NDP) y RFC 4862 (SLAAC) (https://www.rfc-editor.org/rfc/rfc4861)
+- IANA · registro de puertos y de números de protocolo (https://www.iana.org/assignments/service-names-port-numbers/)
+
+### 1. Arquitecturas de comunicaciones por capas: conceptos
+Una arquitectura de red divide la comunicación en capas o niveles jerárquicos. Cada capa N presta servicios a la capa N+1 usando los de la capa N−1, y dialoga con su capa homóloga (par o peer) del otro sistema mediante un protocolo. Así se reduce la complejidad y se puede cambiar la implementación de una capa sin afectar a las demás, siempre que se mantenga la interfaz.
+
+Al enviar, cada capa añade su información de control (cabecera y, a veces, cola) a los datos que recibe de la capa superior: es la encapsulación. Al recibir, cada capa quita su cabecera (desencapsulación) y entrega el resto hacia arriba.
+
+| Concepto | Definición |
+| --- | --- |
+| Entidad | Elemento activo de una capa (proceso o hardware). Las entidades del mismo nivel en sistemas distintos son entidades pares. |
+| Servicio | Conjunto de funciones que una capa ofrece a la superior («qué» se hace). Puede ser orientado a conexión o sin conexión, y confirmado o no confirmado. |
+| Protocolo | Reglas (sintaxis, semántica y temporización) que siguen las entidades pares para comunicarse («cómo» se hace). |
+| Interfaz | Frontera entre dos capas adyacentes del mismo sistema, por la que se accede al servicio. |
+| SAP (punto de acceso al servicio) | Punto de la interfaz donde la capa N+1 accede al servicio de la capa N; se identifica con una dirección (por ejemplo, un puerto en transporte o una dirección IP en red). |
+| SDU, PCI y PDU | SDU: datos que recibe la capa desde arriba. PCI: información de control que añade (cabecera). PDU = PCI + SDU, la unidad que intercambian las entidades pares. La PDU de la capa N+1 es la SDU de la capa N. |
+| Primitivas de servicio | Request (la entidad usuaria pide el servicio), Indication (se notifica el evento al otro extremo), Response (el otro extremo responde) y Confirm (el solicitante recibe la confirmación). |
+
+- Servicio confirmado: usa las cuatro primitivas, como el establecimiento de una conexión. Servicio no confirmado: solo Request e Indication, como el envío de un datagrama.
+- Orientado a conexión: tiene tres fases (establecimiento, transferencia y liberación) y suele mantener el orden, como TCP. Sin conexión: cada unidad viaja por separado, como IP o UDP.
+- Las arquitecturas propietarias históricas fueron SNA (IBM, 1974), DECnet (DEC) y AppleTalk; las abiertas, OSI (ISO) y TCP/IP (DARPA/IETF).
+
+### 2. El modelo de referencia OSI
+El modelo OSI (Open Systems Interconnection) lo publicó ISO en 1984 como ISO 7498; la versión vigente es ISO/IEC 7498-1:1994 (equivalente a la Recomendación X.200 de la UIT-T). Es un modelo de referencia: define capas y funciones, no protocolos concretos. Sus protocolos propios (X.400, X.500, FTAM, CMIP…) tuvieron poca implantación, pero el modelo se usa como vocabulario común: «un switch de capa 3», «un firewall de capa 7».
+
+Las capas 1 a 3 forman la subred de comunicaciones (están en todos los nodos del camino) y las capas 4 a 7 son extremo a extremo (solo en los sistemas finales). La capa 4 hace de frontera entre la red y las aplicaciones.
+
+| Capa | Funciones principales | PDU | Protocolos y dispositivos de ejemplo |
+| --- | --- | --- | --- |
+| 7 · Aplicación | Interfaz con los procesos de usuario y servicios de red: transferencia de ficheros, correo, directorio, gestión | Mensaje / datos | HTTP, SMTP, FTP, DNS, SNMP, LDAP; X.400, X.500, FTAM y CMIP en OSI; pasarelas de aplicación y proxies |
+| 6 · Presentación | Representación de los datos: sintaxis abstracta y de transferencia, conversión de códigos, cifrado y compresión | Datos | ASN.1 con BER/DER, XDR, MIME; conversión EBCDIC/ASCII |
+| 5 · Sesión | Gestión del diálogo (símplex, semidúplex, dúplex), testigos, puntos de sincronización y recuperación, apertura y cierre de sesiones | Datos | RPC, NetBIOS, SQL*Net, PPTP (control) |
+| 4 · Transporte | Comunicación extremo a extremo entre procesos: segmentación y reensamblado, multiplexación (puertos), control de errores y de flujo extremo a extremo, calidad de servicio | Segmento (TCP) / datagrama (UDP) | TCP, UDP, SCTP, QUIC |
+| 3 · Red | Direccionamiento lógico, encaminamiento entre redes, control de congestión de la subred, fragmentación | Paquete | IP, ICMP, IGMP, IPsec, OSPF, IS-IS; routers y switches de capa 3 |
+| 2 · Enlace de datos | Entramado, direccionamiento físico (MAC), detección de errores (CRC/FCS), control de flujo en el enlace y de acceso al medio. Subcapas LLC (IEEE 802.2) y MAC | Trama | Ethernet 802.3, Wi-Fi 802.11, PPP, HDLC, 802.1Q (VLAN), STP; switches y puentes |
+| 1 · Física | Transmisión de bits por el medio: características mecánicas, eléctricas, funcionales y de procedimiento (conectores, niveles de tensión, codificación, sincronización) | Bit | RS-232, 10/100/1000BASE-T, fibra, radio; repetidores, hubs, módems, transceptores |
+
+- Subcapa LLC (Logical Link Control, IEEE 802.2): independiente del medio; multiplexa protocolos de red y puede dar control de flujo y de errores. Subcapa MAC: dependiente del medio; controla el acceso (CSMA/CD en Ethernet clásico, CSMA/CA en Wi-Fi) y usa direcciones MAC.
+- Control de errores en varias capas: la capa 2 detecta errores salto a salto (FCS) y la capa 4 garantiza la fiabilidad extremo a extremo (TCP).
+- Seguridad por capas: cifrado en la capa 2 (MACsec, WPA3), en la 3 (IPsec) y en la 4-7 (TLS). Por eso un firewall «de capa 3/4» filtra por IP y puerto y un WAF trabaja en la capa 7.
+- TLS no encaja bien en OSI: se sitúa entre el transporte y la aplicación. Muchos temarios lo asocian a la capa de presentación (cifrado) y otros a la de sesión. En el examen, si piden «la capa que cifra y comprime», la respuesta es presentación.
+
+### 3. La arquitectura TCP/IP y su comparación con OSI
+TCP/IP nace de los trabajos de Vinton Cerf y Robert Kahn (1974) para ARPANET, financiada por DARPA. El 1 de enero de 1983 ARPANET adoptó TCP/IP en sustitución de NCP («flag day»), y la implementación de BSD Unix lo extendió. Lo normaliza el IETF mediante RFC. Las RFC 1122 y 1123 (1989) describen cuatro capas: enlace (link), internet, transporte y aplicación. Muchos libros usan un modelo híbrido de cinco capas, que separa la física del enlace.
+
+| Capa TCP/IP | Equivale en OSI a | Protocolos |
+| --- | --- | --- |
+| Aplicación | 7 Aplicación + 6 Presentación + 5 Sesión | HTTP/HTTPS, DNS, DHCP, SMTP, POP3, IMAP, FTP, SFTP, SSH, Telnet, SNMP, NTP, LDAP, RDP, SIP, TLS |
+| Transporte | 4 Transporte | TCP, UDP, SCTP, QUIC (sobre UDP) |
+| Internet | 3 Red | IPv4, IPv6, ICMP, ICMPv6, IGMP, IPsec (AH/ESP); OSPF va directamente sobre IP (protocolo 89) |
+| Acceso a red (enlace) | 2 Enlace + 1 Física | Ethernet, Wi-Fi, PPP, ARP (frontera 2-3), NDP en IPv6 (va sobre ICMPv6) |
+
+- OSI se diseñó antes que sus protocolos (modelo de jure) y distingue con rigor servicio, interfaz y protocolo. TCP/IP se formalizó después de implementar los protocolos y es el estándar de facto de internet.
+- OSI admite servicios con y sin conexión en la capa de red y solo orientados a conexión en transporte. TCP/IP es al revés: la red es solo sin conexión (IP) y el transporte ofrece las dos opciones (TCP y UDP).
+- En TCP/IP no hay capas de sesión ni de presentación: esas funciones las asume cada aplicación (por ejemplo, TLS o la codificación de HTTP).
+- Encapsulación completa al enviar una página web: datos HTTP → segmento TCP (puertos 49152→443) → paquete IP (IP de origen y de destino, protocolo 6) → trama Ethernet (MAC de origen, MAC de la puerta de enlace, EtherType 0x0800, FCS) → bits por el cable.
+- La MAC de destino de la trama es la del siguiente salto (la puerta de enlace si el destino está en otra red), mientras que la IP de destino es la del equipo final. Por eso la MAC cambia en cada salto y la IP no (salvo que haya NAT).
+
+### 4. Capa de acceso a red: Ethernet y ARP
+| Campo de la trama Ethernet II | Tamaño | Contenido |
+| --- | --- | --- |
+| Preámbulo + SFD | 7 + 1 bytes | Sincronización (10101010…) y delimitador de inicio (10101011). No cuentan en el tamaño de la trama. |
+| MAC de destino | 6 bytes | Unicast, multicast o difusión (FF:FF:FF:FF:FF:FF) |
+| MAC de origen | 6 bytes | Siempre unicast |
+| Etiqueta 802.1Q (opcional) | 4 bytes | TPID 0x8100 + prioridad (PCP, 3 bits, 802.1p) + DEI + VLAN ID (12 bits: 4094 VLAN útiles) |
+| EtherType / longitud | 2 bytes | 0x0800 IPv4, 0x86DD IPv6, 0x0806 ARP, 0x8100 VLAN, 0x888E 802.1X (EAPOL). Si el valor es ≤ 1500, indica longitud (trama 802.3 con LLC). |
+| Datos | 46-1500 bytes | Si hay menos de 46, se rellena (padding). 1500 bytes es la MTU estándar; las jumbo frames llegan a unos 9000. |
+| FCS | 4 bytes | CRC-32 para detectar errores; la trama errónea se descarta, no se corrige |
+
+- Tamaño de trama: mínimo 64 bytes y máximo 1518 bytes (1522 con etiqueta 802.1Q), sin contar el preámbulo. El mínimo de 64 bytes garantizaba la detección de colisiones en CSMA/CD.
+- Dirección MAC: 48 bits. Los 24 primeros son el OUI del fabricante (asignado por el IEEE) y los 24 últimos los asigna el fabricante. El bit menos significativo del primer octeto indica individual (0) o grupo (1) y el siguiente, universal (0) o administrada localmente (1); los móviles usan MAC aleatorias con este bit a 1.
+- ARP (RFC 826) resuelve IPv4 → MAC en la red local. El equipo envía un ARP Request por difusión («¿quién tiene 192.168.1.1?») y el dueño responde con un ARP Reply en unicast. La respuesta se guarda en la caché ARP con un tiempo de vida.
+- Si el destino está en otra red, el equipo pide por ARP la MAC de su puerta de enlace, no la del destino final.
+- ARP gratuito (gratuitous ARP): un equipo anuncia su propia IP para detectar duplicados o actualizar las cachés tras un cambio (por ejemplo, en una conmutación por error de un clúster). Proxy ARP: un router responde por equipos de otra red.
+- ARP no tiene autenticación, lo que permite el ARP spoofing o envenenamiento (ataque de intermediario). Se mitiga con Dynamic ARP Inspection (DAI) en los switches, entradas estáticas o 802.1X.
+- RARP (MAC → IP) y BOOTP son los antecesores de DHCP. En IPv6, ARP lo sustituye NDP (mensajes Neighbor Solicitation y Advertisement).
+
+### 5. Capa de internet: el protocolo IPv4
+IPv4 (RFC 791, 1981) es un protocolo sin conexión, no fiable y de «mejor esfuerzo» (best effort): no garantiza la entrega, ni el orden, ni la ausencia de duplicados. Esas garantías, si hacen falta, las aporta TCP.
+
+| Campo de la cabecera IPv4 | Bits | Función |
+| --- | --- | --- |
+| Versión | 4 | Vale 4 |
+| IHL (longitud de cabecera) | 4 | En palabras de 32 bits: mínimo 5 (20 bytes) y máximo 15 (60 bytes, con opciones) |
+| DSCP + ECN (antiguo ToS) | 6 + 2 | Calidad de servicio (DiffServ, por ejemplo EF 46 para voz) y notificación explícita de congestión |
+| Longitud total | 16 | Cabecera + datos: máximo 65.535 bytes |
+| Identificación | 16 | Identifica los fragmentos de un mismo datagrama |
+| Indicadores (flags) | 3 | Reservado, DF (no fragmentar) y MF (más fragmentos) |
+| Desplazamiento de fragmento | 13 | Posición del fragmento en unidades de 8 bytes |
+| TTL (tiempo de vida) | 8 | Se decrementa en cada router; al llegar a 0 se descarta el paquete y se envía ICMP tipo 11. Valores iniciales típicos: 64 (Linux, macOS) y 128 (Windows) |
+| Protocolo | 8 | 1 ICMP, 2 IGMP, 6 TCP, 17 UDP, 41 IPv6 encapsulado, 47 GRE, 50 ESP, 51 AH, 88 EIGRP, 89 OSPF, 132 SCTP |
+| Suma de comprobación | 16 | Solo de la cabecera; se recalcula en cada salto porque cambia el TTL |
+| Dirección de origen / destino | 32 + 32 | Direcciones IPv4 |
+| Opciones + relleno | variable | Registro de ruta, encaminamiento de origen, marca de tiempo (casi no se usan) |
+
+- Fragmentación: si un paquete supera la MTU del siguiente enlace, el router lo divide en fragmentos y el destino los reensambla. Todos los fragmentos comparten la Identificación, MF = 1 salvo en el último, y el desplazamiento se mide en múltiplos de 8 bytes.
+- Si DF = 1 y el paquete no cabe, el router lo descarta y devuelve un ICMP tipo 3 código 4 («fragmentation needed»). En eso se basa el descubrimiento de la MTU de la ruta (PMTUD).
+- Ejemplo: un datagrama de 4000 bytes (20 de cabecera + 3980 de datos) que cruza una MTU de 1500 se divide en fragmentos de 1480 + 1480 + 1020 bytes de datos, con desplazamientos 0, 185 y 370.
+
+### 6. Direccionamiento IPv4: clases, direcciones especiales, CIDR y VLSM
+| Bloque | Uso (RFC 6890) |
+| --- | --- |
+| 0.0.0.0/8 | «Esta red»; 0.0.0.0 como origen sin dirección (cliente DHCP) o como ruta por defecto 0.0.0.0/0 |
+| 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16 | Privadas (RFC 1918): no se enrutan en internet y necesitan NAT para salir |
+| 100.64.0.0/10 | Espacio compartido para CGNAT de los operadores (RFC 6598) |
+| 127.0.0.0/8 | Loopback (127.0.0.1 = localhost) |
+| 169.254.0.0/16 | Enlace local o APIPA: se autoasigna cuando no responde ningún servidor DHCP |
+| 192.0.2.0/24, 198.51.100.0/24 y 203.0.113.0/24 | TEST-NET-1, 2 y 3: para documentación y ejemplos |
+| 198.18.0.0/15 | Pruebas de rendimiento (benchmarking) |
+| 224.0.0.0/4 | Multicast; 224.0.0.0/24 es el de enlace local (224.0.0.1 todos los hosts, 224.0.0.2 todos los routers, 224.0.0.5/6 OSPF, 224.0.0.9 RIPv2 y 224.0.0.10 EIGRP) |
+| 240.0.0.0/4 | Reservado (antigua clase E) |
+| 255.255.255.255 | Difusión limitada: no la reenvían los routers |
+
+- Una dirección IPv4 tiene 32 bits, escritos en notación decimal con puntos (cuatro octetos de 0 a 255). La máscara indica qué bits son de red (a 1) y cuáles de host (a 0); se escribe como 255.255.255.0 o con prefijo CIDR (/24).
+- Dirección de red: todos los bits de host a 0. Dirección de difusión dirigida: todos a 1. Por eso los hosts útiles son 2^h − 2. Excepciones: un /31 se usa en enlaces punto a punto con 2 direcciones (RFC 3021) y un /32 identifica un solo equipo (loopbacks y rutas de host).
+- Clases históricas, según los primeros bits: A (0…, 1-126, /8), B (10…, 128-191, /16), C (110…, 192-223, /24), D (1110…, 224-239, multicast) y E (1111…, 240-255, experimental). La 127 está reservada para el loopback.
+- CIDR (Classless Inter-Domain Routing, RFC 4632, que actualiza la RFC 1519 de 1993) eliminó las clases. Permite prefijos de cualquier longitud y agregar rutas (superredes).
+- VLSM (máscaras de longitud variable): subredes de distinto tamaño dentro de una misma red, para ajustarse a las necesidades y no desperdiciar direcciones.
+- Agregación o sumarización: 192.168.0.0/24, .1.0/24, .2.0/24 y .3.0/24 se anuncian como 192.168.0.0/22. Se buscan los bits comunes y debe ser un bloque alineado.
+- Máscara comodín (wildcard), que se usa en las ACL y en OSPF de Cisco: es el inverso de la máscara. Para un /27 (255.255.255.224) es 0.0.0.31.
+
+### 7. Subredes paso a paso: método y ejercicios resueltos
+| Prefijo | Máscara | Bloque (salto) | Hosts útiles |
+| --- | --- | --- | --- |
+| /30 | 255.255.255.252 | 4 | 2 |
+| /29 | 255.255.255.248 | 8 | 6 |
+| /28 | 255.255.255.240 | 16 | 14 |
+| /27 | 255.255.255.224 | 32 | 30 |
+| /26 | 255.255.255.192 | 64 | 62 |
+| /25 | 255.255.255.128 | 128 | 126 |
+| /24 | 255.255.255.0 | 256 (1 en el 3.er octeto) | 254 |
+| /23 | 255.255.254.0 | 2 en el 3.er octeto | 510 |
+| /22 | 255.255.252.0 | 4 en el 3.er octeto | 1.022 |
+| /21 | 255.255.248.0 | 8 en el 3.er octeto | 2.046 |
+| /20 | 255.255.240.0 | 16 en el 3.er octeto | 4.094 |
+| /19 | 255.255.224.0 | 32 en el 3.er octeto | 8.190 |
+| /16 | 255.255.0.0 | 1 en el 2.º octeto | 65.534 |
+| /8 | 255.0.0.0 | 1 en el 1.er octeto | 16.777.214 |
+
+- Método en tres pasos. (1) Localiza el octeto «interesante» de la máscara, el que no es 255 ni 0, y calcula el salto = 256 − ese valor. (2) La red es el múltiplo del salto igual o inmediatamente inferior al valor de la IP en ese octeto. (3) La difusión es la siguiente red − 1, el primer host la red + 1 y el último host la difusión − 1.
+- Memoriza los valores posibles de un octeto de máscara: 128, 192, 224, 240, 248, 252, 254 y 255 (1 a 8 bits a 1), y las potencias de 2: 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048 y 4096.
+- Ejercicio 1. 172.16.45.200/20 → salto 16 en el 3.er octeto; el múltiplo de 16 por debajo de 45 es 32. Red 172.16.32.0; difusión 172.16.47.255; hosts de 172.16.32.1 a 172.16.47.254; 4.094 hosts.
+- Ejercicio 2. Dividir 192.168.10.0/24 en al menos 6 subredes iguales → 2^3 = 8 ≥ 6, así que se toman 3 bits: /27. Hay 8 subredes de 30 hosts: .0, .32, .64, .96, .128, .160, .192 y .224. La tercera es 192.168.10.64/27 (hosts .65 a .94, difusión .95).
+- Ejercicio 3 (VLSM). Repartir 192.168.1.0/24 entre redes de 100, 50 y 20 hosts y dos enlaces punto a punto, de mayor a menor: 100 → /25 (192.168.1.0-127); 50 → /26 (.128-.191); 20 → /27 (.192-.223); los enlaces → /30 (.224-.227 y .228-.231). Quedan libres de .232 a .255.
+- Ejercicio 4. ¿Están 10.1.1.70/26 y 10.1.1.130/26 en la misma subred? Con salto 64, la .70 cae en .64-.127 y la .130 en .128-.191: no. Necesitan un router para comunicarse (este tipo de pregunta cayó en LI 2024).
+- Ejercicio 5. Dividir 10.9.0.0/16 en 16 subredes → 4 bits → /20 con 4.094 hosts cada una. La última es 10.9.240.0/20 (supuesto IV de LI 2024).
+- Ejercicio 6. Una puerta de enlace como «última IP útil» de 10.20.30.128/26: difusión .191, así que la puerta es 10.20.30.190 (supuesto IV de LI 2023).
+- Ejercicio 7. Agregar 172.20.8.0/24 a 172.20.15.0/24 (8 redes) → 8 = 2^3 → /21. 172.20.8.0/21, porque 8 es múltiplo de 8.
+- Trucos del examen: «subredes de al menos N hosts» → busca 2^h − 2 ≥ N; «al menos N subredes» → 2^s ≥ N. Comprueba que la dirección de red sea múltiplo del salto: 10.30.20.0/22 no es una red válida, porque 20 no es múltiplo de 4.
+
+### 8. ICMP y herramientas de diagnóstico
+ICMP (RFC 792) transporta mensajes de error y de control de IP. Va encapsulado en IP (protocolo 1), pero se considera parte de la capa de internet. No usa puertos.
+
+| Tipo ICMP | Mensaje | Uso |
+| --- | --- | --- |
+| 0 / 8 | Echo Reply / Echo Request | ping |
+| 3 | Destino inalcanzable | Códigos: 0 red, 1 host, 3 puerto (respuesta a UDP cerrado), 4 fragmentación necesaria con DF, 13 prohibido por el administrador |
+| 5 | Redirección | El router indica una puerta de enlace mejor en la misma red |
+| 11 | Tiempo excedido | TTL a 0 en tránsito (código 0, en el que se basa traceroute) o tiempo de reensamblado agotado (código 1) |
+| 12 | Problema de parámetros | Cabecera errónea |
+| 9 / 10 | Anuncio / solicitud de router | Descubrimiento de routers (IRDP); en IPv6 lo hacen RA y RS |
+
+- traceroute (Linux) envía por defecto datagramas UDP a puertos altos (desde el 33434) con TTL 1, 2, 3…; cada router devuelve un ICMP 11 y el destino, un ICMP 3 de puerto inalcanzable. tracert (Windows) usa ICMP Echo. traceroute -I usa ICMP y tcptraceroute, TCP.
+- pathping (Windows) y mtr (Linux) combinan ping y traceroute y calculan la pérdida por salto.
+- Que un ping no responda no prueba que el equipo esté caído: los firewall suelen bloquear ICMP. Bloquear todo ICMP rompe el PMTUD; lo recomendable es filtrarlo de forma selectiva.
+
+### 9. Comandos de red: Windows frente a Linux
+| Tarea | Windows | Linux |
+| --- | --- | --- |
+| Ver la configuración IP | ipconfig /all · Get-NetIPConfiguration | ip addr (ip a) · ifconfig (obsoleto) |
+| Renovar o liberar DHCP | ipconfig /renew · /release | dhclient -r / dhclient · nmcli |
+| Vaciar la caché DNS | ipconfig /flushdns · Clear-DnsClientCache | resolvectl flush-caches (systemd-resolved) |
+| Tabla de rutas | route print · netstat -r · Get-NetRoute | ip route · route -n |
+| Añadir una ruta | route add 10.0.5.0 mask 255.255.255.0 10.0.0.1 [-p persistente] | ip route add 10.0.5.0/24 via 10.0.0.1 |
+| Caché ARP / vecinos | arp -a · arp -d * | ip neigh · ip neigh flush all · arp -n |
+| Conexiones y puertos en escucha | netstat -ano · Get-NetTCPConnection | ss -tulpn · netstat -tulpn · lsof -i :puerto |
+| Ruta hasta un destino | tracert · pathping | traceroute · tracepath · mtr |
+| Consultas DNS | nslookup · Resolve-DnsName | dig · host · nslookup |
+| Probar un puerto TCP | Test-NetConnection host -Port 443 | nc -zv host 443 · telnet host 443 |
+| Capturar tráfico | Wireshark · pktmon · netsh trace | tcpdump -i eth0 -w captura.pcap · Wireshark/tshark |
+
+### 10. Encaminamiento: estático, dinámico y protocolos
+El router decide el siguiente salto consultando su tabla de rutas y aplica la regla del prefijo más largo (longest prefix match): si hay rutas a 10.0.0.0/8 y a 10.1.2.0/24, un paquete a 10.1.2.7 sigue la /24. La ruta por defecto (0.0.0.0/0) se usa cuando no coincide ninguna otra.
+
+Las rutas pueden ser directamente conectadas, estáticas (configuradas a mano: sencillas y seguras, pero no se adaptan a los fallos) o dinámicas (aprendidas por un protocolo de encaminamiento). Si dos fuentes ofrecen el mismo prefijo, gana la de menor distancia administrativa.
+
+| Protocolo | Tipo | Métrica y algoritmo | Detalles para el examen |
+| --- | --- | --- | --- |
+| RIP v1 / v2 / RIPng | IGP, vector de distancia | Saltos (máximo 15; 16 = inalcanzable), Bellman-Ford | UDP 520 (RIPng, 521). Actualizaciones cada 30 s. v1 con clases y por difusión; v2 sin clases (envía la máscara), multicast 224.0.0.9 y con autenticación. Converge lento. Distancia administrativa 120 |
+| OSPF v2 / v3 | IGP, estado de enlace | Coste según el ancho de banda, Dijkstra (SPF) | Va sobre IP (protocolo 89). Áreas jerárquicas con un área 0 troncal. Elige DR y BDR en redes multiacceso. Hello por 224.0.0.5 (al DR, 224.0.0.6). Converge rápido, es abierto y sin clases. OSPFv3 es para IPv6. Distancia administrativa 110 |
+| IS-IS | IGP, estado de enlace | Coste, Dijkstra | Procede de OSI y va directamente sobre la capa 2 (no sobre IP). Lo usan mucho los operadores. Distancia administrativa 115 |
+| EIGRP | IGP, vector de distancia avanzado (híbrido) | Ancho de banda y retardo, algoritmo DUAL | Era propietario de Cisco y se publicó en parte como RFC 7868. Protocolo IP 88, multicast 224.0.0.10. Distancia administrativa 90 |
+| BGP-4 | EGP, vector de rutas (path vector) | Atributos (AS_PATH, LOCAL_PREF, MED…) | Encamina entre sistemas autónomos y es el protocolo de internet. Va sobre TCP 179. Hay eBGP (entre AS, distancia administrativa 20) e iBGP (dentro de un AS, 200). Los AS se numeran con 16 o 32 bits |
+
+- Vector de distancia: cada router conoce solo la distancia y la dirección (el vecino) y envía su tabla a los vecinos periódicamente («encaminamiento por rumor»). Estado de enlace: cada router difunde el estado de sus enlaces (LSA), todos construyen el mapa completo y calculan el árbol de caminos más cortos.
+- Mecanismos contra bucles en vector de distancia: horizonte dividido (split horizon: no anunciar una ruta por la interfaz por la que se aprendió), envenenamiento inverso (poison reverse: anunciarla con métrica infinita), temporizadores de retención (hold-down) y actualizaciones desencadenadas (triggered updates). El problema que evitan es la «cuenta hasta infinito».
+- Distancias administrativas por defecto en Cisco: conectada 0, estática 1, eBGP 20, EIGRP 90, OSPF 110, IS-IS 115, RIP 120 e iBGP 200. A menor valor, más confianza.
+- IGP (Interior Gateway Protocol): dentro de un sistema autónomo (RIP, OSPF, IS-IS, EIGRP). EGP (Exterior Gateway Protocol): entre sistemas autónomos (BGP). Un AS es un conjunto de redes con una política de encaminamiento común, por ejemplo la de un operador.
+
+### 11. NAT y PAT
+- NAT (Network Address Translation, RFC 3022) reescribe las direcciones IP, y a menudo los puertos, al cruzar un router o firewall. Nació para ahorrar direcciones IPv4 públicas.
+- NAT estática: correspondencia fija 1:1 entre una IP privada y una pública; se usa para publicar un servidor. NAT dinámica: asigna temporalmente direcciones de un grupo de públicas. PAT, NAPT o NAT con sobrecarga (overload): muchas IP privadas salen con una sola pública y se distinguen por el puerto de origen. Es la que usan los routers domésticos.
+- Redirección de puertos (port forwarding, DNAT): las conexiones entrantes a la IP pública en un puerto se dirigen a un servidor interno, por ejemplo 443 → 192.168.1.10:443. SNAT o masquerade (en iptables/nftables) cambia el origen al salir.
+- CGNAT (Carrier-Grade NAT): el operador aplica una segunda NAT usando 100.64.0.0/10, de modo que el cliente no tiene IP pública propia.
+- Inconvenientes: rompe el principio extremo a extremo y complica los protocolos que llevan direcciones en su carga útil, como SIP/RTP, FTP activo o IPsec AH. Se resuelve con ALG, NAT-T (IPsec sobre UDP 4500) y STUN, TURN e ICE para la voz y el vídeo. NAT no es un mecanismo de seguridad, aunque oculte la red interna.
+
+### 12. Capa de transporte: puertos y TCP en detalle
+| Campo de la cabecera TCP | Bits | Función |
+| --- | --- | --- |
+| Puerto de origen / destino | 16 + 16 | Identifican los procesos |
+| Número de secuencia | 32 | Posición del primer byte del segmento. El inicial (ISN) es aleatorio |
+| Número de acuse (ACK) | 32 | Siguiente byte que se espera recibir (acuse acumulativo) |
+| Longitud de cabecera (data offset) | 4 | En palabras de 32 bits: de 20 a 60 bytes |
+| Indicadores (flags) | 8 (+ reservados) | CWR, ECE, URG, ACK, PSH, RST, SYN y FIN |
+| Ventana | 16 | Bytes que el receptor puede aceptar (control de flujo). Con la opción de escalado de ventana llega hasta 1 GiB |
+| Suma de comprobación | 16 | Sobre la cabecera, los datos y una pseudocabecera IP |
+| Puntero urgente | 16 | Válido si URG = 1 |
+| Opciones | variable | MSS (tamaño máximo de segmento, normalmente 1460 en Ethernet), escalado de ventana, SACK (acuses selectivos) y marcas de tiempo |
+
+- La capa de transporte comunica procesos: multiplexa por números de puerto de 16 bits. Rangos de la IANA: bien conocidos o de sistema (0-1023), registrados o de usuario (1024-49151) y dinámicos, privados o efímeros (49152-65535). Linux usa por defecto como efímeros los puertos 32768-60999.
+- Un socket es la combinación de una IP y un puerto. Una conexión TCP se identifica por la tupla IP de origen, puerto de origen, IP de destino y puerto de destino (con el protocolo, una quíntupla).
+
+### 13. TCP: conexión, estados, fiabilidad y congestión
+- Establecimiento en tres pasos (three-way handshake): el cliente envía SYN (seq = x); el servidor responde SYN+ACK (seq = y, ack = x+1), y el cliente confirma con ACK (ack = y+1). El SYN y el FIN consumen un número de secuencia.
+- Cierre ordenado en cuatro pasos: FIN → ACK → FIN → ACK, porque cada sentido se cierra por separado (half-close). Cierre abrupto: RST, que también es la respuesta a un SYN dirigido a un puerto cerrado.
+- Estados (RFC 9293): CLOSED, LISTEN, SYN-SENT, SYN-RECEIVED, ESTABLISHED, FIN-WAIT-1, FIN-WAIT-2, CLOSE-WAIT, CLOSING, LAST-ACK y TIME-WAIT. Quien cierra primero pasa por TIME-WAIT durante 2·MSL (alrededor de 1 a 4 minutos) para absorber los segmentos retrasados. Muchas conexiones en CLOSE-WAIT suelen indicar una aplicación que no cierra sus sockets.
+- Fiabilidad: números de secuencia, acuses acumulativos, temporizador de retransmisión (RTO, calculado a partir del RTT), descarte de duplicados y entrega ordenada. Retransmisión rápida: al recibir 3 ACK duplicados se reenvía sin esperar al temporizador.
+- Control de flujo (para no saturar al receptor): ventana deslizante anunciada por el receptor. Una ventana 0 detiene al emisor hasta que se reabre.
+- Control de congestión (para no saturar la red): ventana de congestión (cwnd). Arranque lento (slow start: crecimiento exponencial hasta el umbral ssthresh), evitación de congestión (crecimiento lineal, AIMD), y retransmisión y recuperación rápidas (Reno, NewReno). Algoritmos actuales: CUBIC, por defecto en Linux y en Windows modernos, y BBR (Google), basado en el ancho de banda y el RTT. ECN marca la congestión sin descartar paquetes.
+- Ataque SYN flood: muchas peticiones SYN sin completar llenan la cola de conexiones semiabiertas. Se mitiga con SYN cookies, límites y protección antiDDoS (tema IV.9).
+
+### 14. UDP, SCTP y QUIC
+| Característica | TCP | UDP | SCTP | QUIC |
+| --- | --- | --- | --- | --- |
+| Conexión | Sí (3 pasos) | No | Sí (4 pasos, con cookie) | Sí, integrada con TLS 1.3 (1-RTT; 0-RTT al reanudar) |
+| Fiabilidad y orden | Fiable y ordenado | Ninguna | Fiable; orden por flujo | Fiable; orden por flujo, sin bloqueo entre flujos |
+| Unidad | Flujo de bytes | Datagrama (mensaje) | Mensajes en varios flujos (multi-streaming) | Flujos dentro de una conexión |
+| Cabecera | 20-60 bytes | 8 bytes | 12 bytes + bloques (chunks) | Variable, cifrada en gran parte |
+| Rasgos propios | Control de flujo y de congestión | Ligero; admite difusión y multicast | Multihoming (varias IP por extremo) | Va sobre UDP (443), migración de conexión entre redes, cifrado obligatorio |
+| Usos | Web (HTTP/1.1 y 2), correo, SSH, bases de datos, SMB | DNS, DHCP, SNMP, NTP, TFTP, syslog, RTP (voz y vídeo), juegos | Señalización de telefonía (SIGTRAN, Diameter, 4G/5G), WebRTC (canales de datos) | HTTP/3 (RFC 9114), DNS over QUIC |
+
+- La cabecera UDP tiene 4 campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de comprobación (opcional en IPv4 y obligatoria en IPv6).
+- UDP se elige cuando importa más la latencia que la fiabilidad (voz, vídeo en directo) o cuando el intercambio es de una petición y una respuesta (DNS). Si hace falta fiabilidad, la implementa la aplicación (como TFTP o QUIC).
+- QUIC (RFC 9000, 2021) nació en Google, lo normalizó el IETF y es la base de HTTP/3 (RFC 9114, 2022). Evita el bloqueo de cabeza de línea de TCP, reduce el tiempo de establecimiento y cifra incluso parte de la cabecera de transporte.
+
+### 15. Puertos imprescindibles
+| Puerto | Servicio | Puerto | Servicio |
+| --- | --- | --- | --- |
+| 20/21 TCP | FTP datos/control (990 FTPS implícito) | 389 TCP/UDP | LDAP (636 LDAPS; 3268/3269 catálogo global de AD) |
+| 22 TCP | SSH, SFTP, SCP | 443 TCP / UDP | HTTPS / HTTP/3 (QUIC) |
+| 23 TCP | Telnet (sin cifrar) | 445 TCP | SMB/CIFS (137-139 NetBIOS) |
+| 25 TCP | SMTP entre servidores (587 envío con STARTTLS, 465 SMTPS) | 500 / 4500 UDP | IKE / NAT-T de IPsec |
+| 53 UDP/TCP | DNS (853 DoT; DoH va por 443) | 514 UDP | Syslog (6514 syslog con TLS) |
+| 67/68 UDP | DHCP servidor/cliente (547/546 DHCPv6) | 873 TCP | rsync |
+| 69 UDP | TFTP | 993 / 995 TCP | IMAPS / POP3S |
+| 80 TCP | HTTP | 1433 TCP | Microsoft SQL Server |
+| 88 TCP/UDP | Kerberos | 1521 TCP | Oracle (listener) |
+| 110 TCP | POP3 | 1812/1813 UDP | RADIUS autenticación/contabilidad |
+| 123 UDP | NTP | 2049 TCP/UDP | NFS |
+| 143 TCP | IMAP | 3306 TCP | MySQL / MariaDB |
+| 161/162 UDP | SNMP / traps | 3389 TCP/UDP | RDP (escritorio remoto) |
+| 179 TCP | BGP | 5060/5061 | SIP / SIP sobre TLS |
+| 49 TCP | TACACS+ | 5432 TCP | PostgreSQL |
+| 3128 TCP | Proxy Squid | 5985/5986 TCP | WinRM (HTTP/HTTPS) |
+| 5900 TCP | VNC | 8080 / 8443 TCP | HTTP/HTTPS alternativos (Tomcat, proxies) |
+| 27017 TCP | MongoDB | 6443 TCP | API de Kubernetes |
+
+### 16. Protocolos de la capa de aplicación (repaso)
+- DNS: resuelve nombres en direcciones (registros A, AAAA, CNAME, MX, NS, PTR, SOA, TXT, SRV). Las consultas van por UDP 53 y las transferencias de zona (AXFR/IXFR) y las respuestas grandes, por TCP 53. Para consultas cifradas existen DoT (853) y DoH (443). Se detalla en el tema IV.8.
+- DHCP: asignación automática de IP, máscara, puerta de enlace y DNS en cuatro mensajes DORA (Discover por difusión, Offer, Request, Ack). Si el servidor está en otra red, hace falta un agente de retransmisión (DHCP relay o ip helper-address). Las direcciones se conceden por un tiempo (lease) y se pueden reservar por MAC.
+- HTTP: HTTP/1.0 abre una conexión por recurso; HTTP/1.1 tiene conexiones persistentes y la cabecera Host obligatoria; HTTP/2 (RFC 9113) es binario, multiplexado y comprime cabeceras (HPACK); HTTP/3 funciona sobre QUIC.
+- FTP: usa dos conexiones, una de control (21) y otra de datos. En modo activo el servidor abre la de datos desde el puerto 20 hacia el cliente; en modo pasivo (PASV) el cliente abre la de datos hacia un puerto alto del servidor, lo que funciona mejor con firewalls y NAT. Tipos de transferencia: ASCII y binario (imagen).
+- Correo: SMTP para enviar y entre servidores; POP3 (descarga) e IMAP (sincroniza carpetas en el servidor) para leer. Tema IV.3.
+- SNMP: gestión de red con un gestor, agentes y MIB (identificadores OID). Operaciones Get, GetNext, GetBulk (v2c/v3), Set, Trap e Inform. Seguridad: v1 y v2c usan comunidades en claro; v3 añade autenticación y cifrado (USM).
+- NTP (UDP 123): sincroniza los relojes en una jerarquía de estratos (stratum 0 = reloj de referencia, 1 = servidor conectado a él…). Es imprescindible para Kerberos, los logs y los certificados.
+- SSH (22) sustituye a Telnet y rlogin con un canal cifrado. Permite túneles (-L local, -R remoto, -D proxy SOCKS) y autenticación por clave pública.
+
+### 17. IPv6: direcciones y tipos
+| Tipo | Prefijo | Comentario |
+| --- | --- | --- |
+| Unicast global (GUA) | 2000::/3 | Enrutables en internet; en la práctica empiezan por 2 o 3 |
+| Enlace local (link-local) | fe80::/10 | Obligatoria en toda interfaz IPv6 y no se enruta. NDP y los protocolos de encaminamiento la usan como siguiente salto |
+| Únicas locales (ULA) | fc00::/7 (se usa fd00::/8) | Equivalentes a las privadas de IPv4 y no se enrutan en internet |
+| Multicast | ff00::/8 | ff02::1 todos los nodos del enlace; ff02::2 todos los routers; ff02::1:ff00:0/104 nodo solicitado (NDP); ff02::5/6 OSPFv3; ff02::1:2 servidores y agentes DHCPv6 |
+| Anycast | (del espacio unicast) | La misma dirección en varios nodos; se entrega al más cercano (raíces DNS, CDN) |
+| Loopback / no especificada | ::1/128 · ::/128 | Equivalen a 127.0.0.1 y a 0.0.0.0 |
+| IPv4 mapeada | ::ffff:0:0/96 | Representa una IPv4 en sockets IPv6 (::ffff:192.0.2.1) |
+| Documentación | 2001:db8::/32 | Para ejemplos (en 2024 se añadió 3fff::/20, RFC 9637) |
+| Mecanismos de transición | 2002::/16 (6to4) · 2001::/32 (Teredo) · 64:ff9b::/96 (NAT64) | 6to4 y Teredo están en desuso |
+
+- Direcciones de 128 bits: 8 grupos de 16 bits en hexadecimal separados por «:». Reglas de simplificación (RFC 5952): se quitan los ceros a la izquierda de cada grupo y una sola secuencia de grupos consecutivos de ceros (la más larga) se sustituye por «::», que solo puede aparecer una vez. Se escriben en minúsculas. Ejemplo: 2001:0db8:0000:0000:0000:ff00:0042:8329 → 2001:db8::ff00:42:8329.
+- Estructura típica de una dirección global: prefijo de enrutamiento global (/48 para una organización), ID de subred (16 bits, hasta 65.536 subredes) e ID de interfaz (64 bits). Las redes locales usan /64, necesario para SLAAC.
+- ID de interfaz EUI-64: se toma la MAC de 48 bits, se inserta FFFE en medio y se invierte el 7.º bit (U/L). Hoy se prefieren identificadores aleatorios o estables y opacos por privacidad (RFC 4941 y RFC 7217).
+- En una URL, la dirección IPv6 va entre corchetes: https://[2001:db8::1]:8443/.
+
+### 18. IPv6: cabecera, NDP, autoconfiguración y transición
+| Campo de la cabecera IPv6 (40 bytes fijos) | Bits | Equivalente en IPv4 |
+| --- | --- | --- |
+| Versión | 4 | Versión (vale 6) |
+| Clase de tráfico (Traffic Class) | 8 | DSCP + ECN |
+| Etiqueta de flujo (Flow Label) | 20 | Nuevo: identifica flujos para darles el mismo tratamiento |
+| Longitud de la carga útil | 16 | Longitud total (sin contar la cabecera fija) |
+| Siguiente cabecera (Next Header) | 8 | Protocolo (6 TCP, 17 UDP, 58 ICMPv6) o una cabecera de extensión |
+| Límite de saltos (Hop Limit) | 8 | TTL |
+| Dirección de origen / destino | 128 + 128 | Direcciones |
+
+- Desaparecen de la cabecera base la suma de comprobación (la hacen las capas 2 y 4), la fragmentación en routers y las opciones. Las opciones van en cabeceras de extensión encadenadas, en este orden recomendado: salto a salto (Hop-by-Hop), opciones de destino, encaminamiento (Routing), fragmento, AH, ESP y opciones de destino finales.
+- Fragmentación: solo la hace el origen, con la cabecera de extensión Fragment, y apoyándose en PMTUD (ICMPv6 tipo 2 «Packet Too Big»). La MTU mínima de IPv6 es 1280 bytes.
+- ICMPv6 (Next Header 58) es imprescindible: no se puede bloquear entero. Tipos: 1 destino inalcanzable, 2 paquete demasiado grande, 3 tiempo excedido, 4 problema de parámetros, 128/129 eco, y NDP.
+- NDP (Neighbor Discovery, RFC 4861), sobre ICMPv6: 133 Router Solicitation (RS), 134 Router Advertisement (RA), 135 Neighbor Solicitation (NS), 136 Neighbor Advertisement (NA) y 137 Redirect. Sustituye a ARP, a ICMP Router Discovery y a Redirect, y hace la detección de direcciones duplicadas (DAD).
+- Autoconfiguración: SLAAC (RFC 4862, sin estado): el host toma el prefijo /64 del RA y genera su ID de interfaz. DHCPv6 sin estado: SLAAC más datos adicionales como el DNS. DHCPv6 con estado: el servidor asigna la dirección (puertos UDP 546 cliente y 547 servidor). Los indicadores M (managed) y O (other) del RA indican qué método usar. RDNSS (RFC 8106) permite anunciar el DNS en el propio RA.
+- IPsec forma parte del diseño de IPv6 (cabeceras AH y ESP). Los requisitos de nodo de 2006 (RFC 4294) obligaban a implementarlo, pero desde la RFC 6434 (2011) solo es recomendado. Que se implemente no significa que se use por defecto.
+- Transición: doble pila (dual stack), la más habitual; túneles de IPv6 sobre IPv4 (6in4 con protocolo 41, 6to4, ISATAP, Teredo sobre UDP 3544 y 6rd), y traducción (NAT64 con DNS64, y 464XLAT en móviles). NAT-PT está obsoleto.
+- Estado actual: el 28 de marzo de 2026, por primera vez, más del 50 % de los usuarios accedía a Google por IPv6 nativo (según Google; APNIC mide en torno al 42 %). El despliegue es muy desigual: Francia o la India superan el 70 % y España ronda el 10 %. Por eso conviene dominar la doble pila y los mecanismos de transición.
+
+### 19. Cómo lo pregunta el tribunal
+- Primera parte: capa OSI de un protocolo o dispositivo (RPC en sesión, ICMP en internet, el router en la 3); número y nombre de las capas; norma ISO/IEC 7498-1; primitivas de servicio; puertos; tipos de direcciones IPv6 y prefijos; campos de cabecera (Traffic Class de 8 bits, Flow Label de 20); diferencias entre TCP y UDP; clases de direcciones; tipos ICMP.
+- Supuesto práctico del Bloque IV: casi siempre hay 1 a 3 preguntas de subredes (hosts de un prefijo, dirección de red o de difusión, última IP para la puerta de enlace, dividir en N subredes, comprobar si dos IP están en la misma red) y alguna de comandos (ip route, route print, arp -a, tracert, netstat, nc).
+- Estrategia: en subredes escribe siempre las potencias de 2 y el salto antes de mirar las opciones; las opciones trampa suelen dar 2^h en lugar de 2^h − 2, o la red de al lado. En «capa de…» desconfía de las opciones que mezclan modelos (por ejemplo «capa de red de TCP/IP», que se llama internet).
+
+### Trampas típicas del tribunal INAP
+- La capa de PRESENTACIÓN (6) cifra, comprime y convierte formatos; la de SESIÓN (5) gestiona el diálogo y los puntos de sincronización. No las confundas.
+- TCP/IP tiene 4 capas según la RFC 1122, no 5 ni 7. La de red de TCP/IP se llama «internet» y la de abajo, «acceso a red» o «enlace».
+- ICMP pertenece a la capa de internet o de red aunque vaya encapsulado en IP; ARP se sitúa entre la 2 y la 3 y en TCP/IP suele colocarse en acceso a red.
+- RPC se sitúa en la capa de sesión; ASN.1, en la de presentación.
+- El router trabaja en la capa 3, el switch en la 2 y el hub y el repetidor en la 1. Un switch multicapa o de capa 3 también encamina.
+- Servicio confirmado = 4 primitivas (Request, Indication, Response y Confirm); no confirmado = 2. La capa N da servicio a la N+1, no al revés.
+- Hosts = 2^h − 2: un /20 tiene 4094 hosts, no 4096, y un /26 tiene 62, no 64.
+- 172.16.0.0/12 llega hasta 172.31.255.255: 172.32.x.x ya es pública. 169.254.x.x no es privada RFC 1918, sino APIPA.
+- 127.0.0.0/8 entera es loopback, no solo 127.0.0.1. La 0.0.0.0/0 es la ruta por defecto.
+- IPv6 no tiene difusión (broadcast): usa multicast (ff02::1). El «::» solo puede aparecer una vez en una dirección.
+- fe80::/10 es de enlace local y fc00::/7 son las únicas locales (ULA). Las «site-local» fec0::/10 están obsoletas.
+- La cabecera IPv6 es fija de 40 bytes y no tiene suma de comprobación; la IPv4 mínima es de 20 bytes. La de TCP mínima es de 20 bytes y la de UDP, de 8.
+- En IPv6 los routers no fragmentan: solo el origen, con PMTUD. La MTU mínima es 1280 bytes (en IPv4, 576 para el reensamblado).
+- ARP resuelve IP → MAC; RARP, MAC → IP (obsoleto); DNS, nombre → IP. En IPv6 no hay ARP: lo hace NDP.
+- Las consultas DNS van por UDP 53 y las transferencias de zona, por TCP 53. DHCP usa UDP 67 (servidor) y 68 (cliente).
+- RIP: métrica en saltos con máximo de 15 (16 = infinito) y UDP 520. OSPF va directamente sobre IP (protocolo 89), no sobre TCP ni UDP. BGP va sobre TCP 179.
+- A menor distancia administrativa, más preferida: la estática (1) gana a OSPF (110) y a RIP (120).
+- El TTL lo decrementa cada router; al llegar a 0 se descarta el paquete y se envía ICMP tipo 11 (en el que se basa traceroute). ping usa ICMP 8/0, no TCP.
+- El cierre normal de TCP tiene 4 segmentos (FIN, ACK, FIN, ACK). RST corta la conexión de golpe.
+- QUIC no es un protocolo de capa 3 ni sustituye a IP: es de transporte, va sobre UDP y lo usa HTTP/3.
+
+### Flashcards de memorización rápida
+- **P:** Capas OSI de abajo arriba **R:** Física, enlace de datos, red, transporte, sesión, presentación y aplicación (ISO/IEC 7498-1:1994).
+- **P:** Capas de TCP/IP (RFC 1122) **R:** Acceso a red (enlace), internet, transporte y aplicación.
+- **P:** Primitivas de un servicio confirmado **R:** Request, Indication, Response y Confirm.
+- **P:** PDU de cada capa **R:** Bit (1), trama (2), paquete (3), segmento o datagrama (4), datos o mensaje (5-7).
+- **P:** Tamaños mínimo y máximo de una trama Ethernet **R:** 64 y 1518 bytes (1522 con 802.1Q); datos de 46 a 1500 bytes.
+- **P:** EtherType de IPv4, IPv6 y ARP **R:** 0x0800, 0x86DD y 0x0806.
+- **P:** Números de protocolo IP de ICMP, TCP, UDP, OSPF, ESP y AH **R:** 1, 6, 17, 89, 50 y 51 (ICMPv6 es el 58).
+- **P:** Rangos privados IPv4 (RFC 1918) **R:** 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16.
+- **P:** Bloque APIPA y bloque CGNAT **R:** 169.254.0.0/16 y 100.64.0.0/10.
+- **P:** Hosts útiles de /27, /26, /23 y /21 **R:** 30, 62, 510 y 2046.
+- **P:** ¿Cómo se calcula el salto de una subred? **R:** 256 − el valor de la máscara en el octeto interesante (por ejemplo, /20 → 255.255.240.0 → 16).
+- **P:** Tipos ICMP de ping y de traceroute **R:** ping: 8 (Echo Request) y 0 (Echo Reply). traceroute se basa en el 11 (Time Exceeded) y el 3 (puerto inalcanzable).
+- **P:** Distancias administrativas por defecto (Cisco) **R:** Conectada 0, estática 1, eBGP 20, EIGRP 90, OSPF 110, IS-IS 115, RIP 120, iBGP 200.
+- **P:** Establecimiento y cierre de TCP **R:** SYN → SYN+ACK → ACK; cierre FIN → ACK → FIN → ACK (con TIME-WAIT de 2·MSL).
+- **P:** Rangos de puertos de la IANA **R:** 0-1023 bien conocidos, 1024-49151 registrados y 49152-65535 dinámicos o efímeros.
+- **P:** QUIC **R:** Transporte sobre UDP con TLS 1.3 integrado (RFC 9000, 2021); base de HTTP/3 (RFC 9114).
+- **P:** Campos nuevos de la cabecera IPv6 y su tamaño **R:** Traffic Class (8 bits) y Flow Label (20 bits); cabecera fija de 40 bytes.
+- **P:** Mensajes NDP (ICMPv6) **R:** 133 RS, 134 RA, 135 NS, 136 NA y 137 Redirect.
+- **P:** Prefijos IPv6 de enlace local, ULA, multicast y documentación **R:** fe80::/10, fc00::/7, ff00::/8 y 2001:db8::/32.
+- **P:** MTU mínima de IPv6 **R:** 1280 bytes.
+
+### Preguntas oficiales reales INAP 2019-2025 (39 preguntas)
+1. **[2025]** Dentro del modelo de referencia OSI, ¿qué capa tiene como función principal la negociación de la sintaxis de transferencia y la aplicación de transformaciones de datos tales como el cifrado y la compresión?
+   - **Respuesta correcta:** Capa de presentación.
+   - **Clave:** La capa de presentación (6) negocia la sintaxis de transferencia y transforma los datos: codificación, cifrado y compresión.
+2. **[2025]** Dada la red 10.0.0.0/8, se necesitan crear 600 subredes. ¿Cuál es la máscara de subred mínima que satisface este requisito?
+   - **Respuesta correcta:** /18
+   - **Clave:** Para 600 subredes hacen falta 10 bits (2¹⁰ = 1024 ≥ 600; con 9 bits solo hay 512). De /8 se pasa a /18.
+3. **[2025]** Según establece la RFC 8200, ¿cuál es el propósito del campo "Hop Limit" en la cabecera fija de IPv6?
+   - **Respuesta correcta:** Indicar el número máximo de saltos que un paquete puede dar antes de ser descartado.
+   - **Clave:** El campo Hop Limit de IPv6 (equivalente al TTL de IPv4) se decrementa en cada salto y el paquete se descarta al llegar a 0.
+4. **[2025]** Señale la respuesta correcta con respecto a CG-NAT:
+   - **Respuesta correcta:** Es una solución de los operadores que hace que muchos clientes se conecten a Internet utilizando la misma dirección IPv4.
+   - **Clave:** CG-NAT (Carrier-Grade NAT) lo usan los operadores para que muchos clientes salgan a Internet con la misma IPv4 pública, ante la escasez de direcciones.
+5. **[2025]** De entre las siguientes direcciones IPv4, ¿cuál es la que pertenece a la Clase A?
+   - **Respuesta correcta:** 2.17.39.162
+   - **Clave:** La clase A va de 1.0.0.0 a 126.255.255.255 (primer bit 0). 142.x es de clase B, 192.168.x de clase C y 239.x de clase D (multidifusión).
+6. **[2025]** ¿Qué protocolo usa por defecto el puerto TCP/23?
+   - **Respuesta correcta:** TELNET.
+   - **Clave:** Telnet usa el puerto TCP 23. FTP usa el 20 y el 21, SSH el 22 y SMTP el 25.
+7. **[2024]** ¿Qué protocolo hay que utilizar para obtener una dirección física a partir de una dirección lógica?
+   - **Respuesta correcta:** ARP.
+   - **Clave:** ARP obtiene la dirección física (MAC) a partir de la lógica (IPv4); RARP hacía lo contrario.
+8. **[2024]** ¿Cuál de las siguientes respuestas es correcta respecto al modelo OSI de ISO?
+   - **Respuesta correcta:** La versión actual del estándar OSI es la ISO/IEC 7498-1:1994.
+   - **Clave:** El modelo OSI es la norma ISO/IEC 7498-1:1994. Tiene siete capas (falta la de enlace en a)), el encaminamiento es de la capa de red y las subcapas MAC y LLC son de la capa de enlace.
+9. **[2024]** ¿Cuál es la respuesta correcta con respecto modelo TCP/IP?
+   - **Respuesta correcta:** ICMP es un protocolo de la capa de Internet.
+   - **Clave:** ICMP es de la capa de Internet del modelo TCP/IP. Este modelo tiene cuatro capas (acceso a red, Internet, transporte y aplicación); TCP y UDP son de transporte y Telnet, de aplicación.
+10. **[2024]** Relativa al direccionamiento IPv4, indique la respuesta INCORRECTA:
+   - **Respuesta correcta:** Las direcciones 192.168.123.71 y 192.168.123.133 con máscara de subred 255.255.255.192 se encuentran en la misma red.
+   - **Clave:** Con máscara 255.255.255.192 (/26), 192.168.123.71 pertenece a la red .64 (64-127) y 192.168.123.133 a la red .128 (128-191). Están en redes distintas.
+11. **[2023]** ¿Cuál de estos equipos de interconexión trabaja a nivel de red (nivel 3 del modelo OSI)?
+   - **Respuesta correcta:** Enrutadores (Routers).
+   - **Clave:** Los routers trabajan en la capa 3 (red). Los puentes y switches trabajan en la capa 2 y los hubs, en la capa 1.
+12. **[2023]** ¿Cuál es el prefijo de dirección de Multicast en IPv6?
+   - **Respuesta correcta:** FF00::/8
+   - **Clave:** FF00::/8 son las direcciones multicast de IPv6. ::1/128 es loopback, FC00::/7 las direcciones únicas locales y 224.0.0.0/4 es el multicast de IPv4.
+13. **[2023]** Seleccione la respuesta correcta sobre los niveles y servicios del modelo OSI:
+   - **Respuesta correcta:** Un servicio confirmado utiliza las 4 primitivas de comunicación entre capas: Request, Indication, Response, Confirm.
+   - **Clave:** Un servicio confirmado usa las cuatro primitivas (Request, Indication, Response y Confirm) y uno no confirmado solo Request e Indication. El nivel N ofrece servicios al N+1, y no al revés.
+14. **[2019]** ¿Cuál es el prefijo para las direcciones multicast en el protocolo IPv6?
+   - **Respuesta correcta:** FF00::/8
+   - **Clave:** Las direcciones multicast de IPv6 son FF00::/8. FE80::/10 son las de enlace local.
+15. **[2019]** De los siguientes protocolos de enrutamiento, ¿cuál utiliza un algoritmo de vector de distancia?
+   - **Respuesta correcta:** IGRP
+   - **Clave:** IGRP, de Cisco, es un protocolo de vector de distancia, como RIP. OSPF e IS-IS son de estado de enlace y OLSR es de estado de enlace optimizado para redes ad hoc.
+16. **[2019]** En relación a TCP y UDP indique cuál de las siguientes características NO es correcta:
+   - **Respuesta correcta:** UDP obliga al nivel de red a verificar que el envío es correcto.
+   - **Clave:** La afirmación incorrecta es la b): UDP no garantiza la entrega ni obliga a ninguna capa a verificarla; si hace falta fiabilidad, la añade la aplicación. TCP es fiable, orientado a conexión y trabaja con un flujo de bytes.
+17. **[2018]** Indique el protocolo que permite conocer la dirección IP asociada a una dirección MAC:
+   - **Respuesta correcta:** RARP
+   - **Clave:** RARP obtiene la IP a partir de la MAC; ARP hace lo contrario.
+18. **[2018]** Indique cuál de las siguientes afirmaciones sobre RIPng es verdadera:
+   - **Respuesta correcta:** Es un protocolo de enrutamiento para IPv6.
+   - **Clave:** RIPng (RFC 2080) es la versión de RIP para IPv6; usa UDP, puerto 521.
+19. **[2018]** En cuanto al modelo de interconexión de sistemas abiertos OSI, escoja la opción correcta:
+   - **Respuesta correcta:** La capa de presentación se encarga del formato de los datos que se van a intercambiar entre las aplicaciones.
+   - **Clave:** La capa de presentación da formato a los datos (sintaxis, cifrado y compresión). Cada capa presta servicios a la superior.
+20. **[2018]** Señale la opción INCORRECTA con respecto al protocolo IPv4:
+   - **Respuesta correcta:** Es orientado a conexión, por lo que los paquetes son tratados de forma conjunta.
+   - **Clave:** IPv4 no está orientado a conexión: cada datagrama se encamina de forma independiente.
+21. **[2018]** De entre las siguientes opciones de direcciones IPv4, ¿cuáles son dos direcciones asignables a dos host en distintas redes?
+   - **Respuesta correcta:** 213.45.128.8 y 213.45.126.74
+   - **Clave:** 213.45.128.8 y 213.45.126.74 son de clase C y pertenecen a redes distintas. 190.11.255.255 es una difusión, 19.x pertenecen a la misma red de clase A y 246.x es de clase E.
+22. **[2025]** ¿Qué dispositivo de interconexión de redes es capaz de segmentar los dominios de colisión, pero mantiene un único dominio de difusión?
+   - **Respuesta correcta:** Un switch.
+   - **Clave:** Cada puerto de un switch es un dominio de colisión distinto, pero todos los puertos (sin VLAN) comparten un mismo dominio de difusión. El router separa también los dominios de difusión y el hub no separa ninguno.
+23. **[2025]** Dentro del modelo de referencia OSI, ¿qué capa tiene como función principal la negociación de la sintaxis de transferencia y la aplicación de transformaciones de datos tales como el cifrado y la compresión?
+   - **Respuesta correcta:** Capa de presentación.
+   - **Clave:** La capa de presentación (6) negocia la sintaxis de transferencia y transforma los datos: codificación, cifrado y compresión.
+24. **[2025]** En el saludo de tres vías (Three-way handshake) de TCP, ¿qué flag o flags se activan en el segundo paso?
+   - **Respuesta correcta:** SYN y ACK.
+   - **Clave:** Saludo de tres vías: el cliente envía SYN, el servidor responde con SYN+ACK y el cliente confirma con ACK.
+25. **[2025]** Según establece la RFC 8200, ¿cuál es el propósito del campo "Hop Limit" en la cabecera fija de IPv6?
+   - **Respuesta correcta:** Indicar el número máximo de saltos que un paquete puede dar antes de ser descartado.
+   - **Clave:** El campo Hop Limit de IPv6 (equivalente al TTL de IPv4) se decrementa en cada salto y el paquete se descarta al llegar a 0.
+26. **[2024]** ¿Qué mecanismo de solución a bucles de enrutamiento consiste en implementar un temporizador para que la distancia al destino deje de ser infinita y, en caso de que expirado el temporizador la distancia siga siendo infinita, eliminar la ruta de la tabla de enrutamiento?
+   - **Respuesta correcta:** Hold down.
+   - **Clave:** El temporizador de retención (hold down) congela durante un tiempo una ruta que se ha marcado como inalcanzable, para que no se acepten actualizaciones antiguas y se eviten bucles. Split horizon, poison reverse y triggered updates son otros mecanismos.
+27. **[2024]** ¿Qué puerto utiliza Telnet?
+   - **Respuesta correcta:** 23
+   - **Clave:** Telnet usa el puerto TCP 23. El 21 y el 20 son FTP y el 25, SMTP.
+28. **[2024]** El fenómeno que se produce cuando la señal eléctrica transmitida por un par induce corrientes en otros pares vecinos, se conoce como:
+   - **Respuesta correcta:** Diafonía.
+   - **Clave:** La diafonía (crosstalk) es la interferencia que induce la señal de un par en los pares cercanos; se reduce con el trenzado y el apantallamiento.
+29. **[2024]** Indique la respuesta INCORRECTA:
+   - **Respuesta correcta:** La capa de acceso de red del modelo TCP/IP se corresponde con la capa de red del modelo OSI.
+   - **Clave:** La afirmación incorrecta es la b): la capa de acceso a red de TCP/IP corresponde a las capas física y de enlace de OSI. La capa de red de OSI corresponde a la capa de Internet.
+30. **[2024]** Relativa al direccionamiento IPv4, indique la respuesta INCORRECTA:
+   - **Respuesta correcta:** Las direcciones 192.168.123.71 y 192.168.123.133 con máscara de subred 255.255.255.192 se encuentran en la misma red.
+   - **Clave:** Con máscara 255.255.255.192 (/26), 192.168.123.71 pertenece a la red .64 (64-127) y 192.168.123.133 a la red .128 (128-191). Están en redes distintas.
+31. **[2024]** Sobre el protocolo RSVP, es correcto decir:
+   - **Respuesta correcta:** Desarrollado en la RFC 2205, es un protocolo de configuración de reserva de recursos diseñado para servicios integrados de Internet.
+   - **Clave:** RSVP (RFC 2205) reserva recursos de red para el modelo de Servicios Integrados (IntServ). La a) describe SDP, la b) RTSP 2.0 y la d) SAP.
+32. **[2022]** ¿Cuál de los siguientes NO es un protocolo de nivel de Red (OSI nivel 3)?
+   - **Respuesta correcta:** FTP
+   - **Clave:** FTP es un protocolo de aplicación (nivel 7). RIP y BGP son protocolos de encaminamiento y ARP se asocia al nivel de red, aunque se sitúa entre el 2 y el 3.
+33. **[2022]** ¿Cuál es la el prefijo de dirección de Multicast en IPv6?
+   - **Respuesta correcta:** FF00::/8
+   - **Clave:** FF00::/8 son las direcciones multicast de IPv6. ::1/128 es loopback, FC00::/7 las direcciones únicas locales y 224.0.0.0/4 es el multicast de IPv4.
+34. **[2022]** Señale cuál es el valor del campo Tipo del protocolo ICMPv6 cuyo mensaje de error es "Paquete demasiado Grande":
+   - **Respuesta correcta:** 2
+   - **Clave:** En ICMPv6, el tipo 2 es «Packet Too Big» y es clave para el descubrimiento de la MTU de la ruta. El 1 es destino inalcanzable, el 3 tiempo excedido y el 4, problema de parámetros.
+35. **[2019]** ¿Cuál de los siguientes es un protocolo de nivel de transporte de TCP/IP?
+   - **Respuesta correcta:** UDP
+   - **Clave:** UDP es un protocolo de transporte, como TCP. SMTP y FTP son de aplicación y ARP, de acceso a red o enlace.
+36. **[2019]** El orden ascendente que siguen las capas del modelo OSI es:
+   - **Respuesta correcta:** Física, Enlace, Red, Transporte, Sesión, Presentación y Aplicación.
+   - **Clave:** De abajo arriba, las capas OSI son física, enlace, red, transporte, sesión, presentación y aplicación.
+37. **[2018]** En IPv6, el campo "Clase de Tráfico" tiene un tamaño de:
+   - **Respuesta correcta:** 8 bits.
+   - **Clave:** En la cabecera IPv6, Traffic Class ocupa 8 bits (DSCP + ECN) y Flow Label, 20 bits.
+38. **[2018]** Según el modelo OSI, ¿en qué capa quedaría encuadrado el protocolo RPC?
+   - **Respuesta correcta:** Capa sesión.
+   - **Clave:** RPC (llamada a procedimiento remoto) se encuadra en la capa de sesión del modelo OSI.
+39. **[2018]** Indique cuál de las siguientes direcciones IPv4 es una dirección IP clase B asignable:
+   - **Respuesta correcta:** 183.45.33.12
+   - **Clave:** La clase B va de 128 a 191 en el primer octeto, así que 183.45.33.12 es clase B y pública. 10.x es clase A, 192.168.x es clase C privada y 172.16.256.22 no es válida porque 256 supera 255.

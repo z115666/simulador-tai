@@ -1,0 +1,199 @@
+# TAI 2027 · Tema II.2
+Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
+
+## Tema II.2: Periféricos, impresión, almacenamiento, visualización y videoconferencia
+
+Interfaces y administración de periféricos, tecnologías de impresión y sus protocolos, dispositivos de almacenamiento (HDD, SSD, NVMe, RAID, cinta), pantallas y resoluciones, digitalización de documentos y videoconferencia.
+
+### Ideas clave para el examen
+- USB 2.0: 480 Mbit/s · USB 3.2 Gen 1/2/2x2: 5/10/20 Gbit/s · USB4: 40 (v2: 80). HDMI 2.1: 48 Gbit/s. DisplayPort 2.1: 80 Gbit/s.
+- NVMe es un protocolo sobre PCIe, no un tipo de memoria.
+- Latencia rotacional: espera a que el sector pase bajo el cabezal (media vuelta: 4,17 ms a 7200 rpm).
+- RAID 5: mínimo 3 discos y 1 fallo; RAID 6: mínimo 4 y 2 fallos; RAID 10: mínimo 4.
+- IPP: impresión en red, puerto 631. NTI de Digitalización: mínimo 200 ppp.
+- H.323 (UIT): H.225 señalización y H.245 control; SIP (IETF) y WebRTC.
+
+### Normativa y referencias oficiales
+- USB-IF: especificaciones USB y USB4 (https://www.usb.org/documents)
+- NTI de Digitalización de Documentos (Resolución de 19-07-2011) (https://administracionelectronica.gob.es/pae_Home/pae_Estrategias/pae_Interoperabilidad_Inicio/pae_Normas_tecnicas_de_interoperabilidad.html)
+- IETF RFC 8011 · Internet Printing Protocol/1.1 (https://www.rfc-editor.org/rfc/rfc8011)
+
+### 1. Periféricos: clasificación, conectividad y administración
+Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, escáner, micrófono, lector de tarjetas), de salida (monitor, impresora, altavoces), de entrada/salida (pantalla táctil, multifunción), de almacenamiento y de comunicación (tarjeta de red, módem).
+
+| Interfaz | Velocidad máxima | Notas de examen |
+| --- | --- | --- |
+| USB 1.1 / 2.0 | 12 Mbit/s (Full Speed) / 480 Mbit/s (High Speed) | Conectores tipo A, B, mini y micro |
+| USB 3.2 Gen 1 / Gen 2 / Gen 2x2 | 5 / 10 / 20 Gbit/s | USB 3.0 y 3.1 Gen 1 se renombraron como USB 3.2 Gen 1 |
+| USB4 (v1) / USB4 v2 | 40 Gbit/s / 80 Gbit/s (hasta 120 en modo asimétrico) | Solo con conector USB-C; basado en Thunderbolt 3 |
+| USB Power Delivery | Hasta 100 W (PD 3.0) y 240 W (PD 3.1, EPR 48 V) | Carga de portátiles por USB-C |
+| Thunderbolt 3 / 4 / 5 | 40 / 40 / 80 Gbit/s (120 Gbit/s en modo Bandwidth Boost) | Intel; conector USB-C; transporta PCIe y DisplayPort |
+| HDMI 2.0 / 2.1 / 2.2 | 18 / 48 / 96 Gbit/s | HDMI 2.1 permite 4K a 120 Hz y 8K a 60 Hz |
+| DisplayPort 1.4 / 2.1 | 32,4 / 80 Gbit/s (UHBR20) | Estándar VESA; admite encadenamiento MST |
+| Lightning | Velocidad USB 2.0 en la mayoría de modelos | Conector propietario de Apple de 8 pines para carga y datos; sustituido por USB-C desde el iPhone 15 (2023) |
+| SATA III | 6 Gbit/s (≈ 600 MB/s) | Bus serie para discos; SAS (serial attached SCSI) llega a 12-24 Gbit/s en servidores |
+
+- Administración: el sistema operativo usa controladores (drivers) y Plug and Play para reconocer el dispositivo. Windows: Administrador de dispositivos (devmgmt.msc). Linux: lsusb, lspci, dmesg y udev. Inventario y políticas de bloqueo de USB por GPO o MDM.
+- Inalámbricos: Bluetooth (corto alcance, 2,4 GHz; perfiles HID, A2DP), NFC (pocos centímetros, pagos y DNIe 3.0/4.0) y Wi-Fi Direct.
+
+### 2. Elementos de impresión
+| Tecnología | Funcionamiento | Uso típico |
+| --- | --- | --- |
+| Matricial (impacto) | Agujas golpean una cinta entintada | Formularios autocopiativos; ruidosa |
+| Inyección de tinta | Gotas de tinta por cabezal térmico o piezoeléctrico | Doméstico, fotografía, gran formato (plóter) |
+| Láser / LED | Tambor fotoconductor cargado electrostáticamente, tóner en polvo y fusor por calor | Oficina, alto volumen; lo normal en la Administración |
+| Térmica | Papel termosensible (directa) o cinta (transferencia) | Tiques, etiquetas, códigos de barras |
+| Sublimación | La tinta pasa de sólido a gas | Fotografía y tarjetas |
+| 3D | Fabricación aditiva: FDM (filamento), SLA (resina con láser UV) | Prototipos |
+
+- Métricas: resolución en ppp/dpi (puntos por pulgada), velocidad en ppm (páginas por minuto), ciclo de trabajo mensual y coste por página.
+- Color: impresión en CMYK (cian, magenta, amarillo y negro; síntesis sustractiva); las pantallas usan RGB (síntesis aditiva).
+- Lenguajes de descripción de página: PCL (HP), PostScript (Adobe) y PDF.
+- Protocolos de impresión en red: IPP (Internet Printing Protocol, sobre HTTP, puerto TCP 631; IPPS con TLS), LPD/LPR (puerto 515), impresión directa RAW/JetDirect (puerto 9100) y SMB en entornos Windows. CUPS (Linux y macOS) se basa en IPP; IPP Everywhere y AirPrint permiten imprimir sin controlador.
+- Gestión: servidores de impresión, colas, cuotas, impresión segura con PIN o tarjeta (follow-me) y monitorización por SNMP.
+
+### 3. Elementos de almacenamiento
+| Dispositivo | Características clave |
+| --- | --- |
+| HDD (disco duro magnético) | Platos que giran (5400, 7200, 10 000 o 15 000 rpm) y cabezales. Tiempo de acceso = tiempo de búsqueda (mover el cabezal a la pista) + latencia rotacional (esperar a que el sector pase bajo el cabezal; de media, media vuelta: ≈ 4,17 ms a 7200 rpm) + transferencia |
+| SSD (estado sólido) | Memoria flash NAND sin partes móviles: menor latencia, más resistente a golpes y menor consumo. Celdas SLC (1 bit), MLC (2), TLC (3) y QLC (4): más bits por celda = más capacidad pero menos durabilidad. Usa TRIM y nivelación de desgaste (wear leveling) |
+| NVMe | PROTOCOLO de acceso a SSD sobre PCIe con hasta 64K colas de 64K comandos (frente a 1 cola de 32 en AHCI/SATA). No es un tipo de memoria |
+| Formatos de SSD | 2,5" SATA, M.2 (SATA o NVMe; ranuras con llave B o M), U.2 en servidores, mSATA (antiguo) |
+| Ópticos | CD 700 MB · DVD 4,7 GB (una capa) / 8,5 GB (doble) · Blu-ray 25 GB por capa (láser azul-violeta de 405 nm) |
+| Cinta LTO | Copias de seguridad y archivo a largo plazo; LTO-9: 18 TB nativos (45 TB comprimidos); permite WORM y cifrado |
+| Memorias USB y tarjetas | Flash; SD, SDHC (hasta 32 GB), SDXC (hasta 2 TB), microSD |
+
+- RAID 0 (striping): reparte datos sin redundancia, mínimo 2 discos, NO tolera fallos. RAID 1 (espejo): mínimo 2, tolera la caída de un disco, capacidad útil 50 %.
+- RAID 5: paridad distribuida, mínimo 3 discos, tolera el fallo de 1 disco, capacidad útil (n−1)·disco. RAID 6: doble paridad, mínimo 4, tolera 2 fallos, capacidad (n−2)·disco.
+- RAID 10 (1+0): espejos agrupados en banda, mínimo 4 discos, alto rendimiento y tolera 1 fallo por espejo. El RAID no sustituye a la copia de seguridad.
+- Sistemas de ficheros para soportes extraíbles: FAT32 (máximo 4 GiB por fichero), exFAT (sin ese límite, nativo en Windows y macOS) y NTFS.
+
+### 4. Visualización y digitalización
+| Resolución | Píxeles | Relación de aspecto |
+| --- | --- | --- |
+| HD (720p) | 1280 × 720 | 16:9 |
+| Full HD (1080p) | 1920 × 1080 | 16:9 |
+| WUXGA | 1920 × 1200 | 16:10 |
+| QHD / 2K (1440p) | 2560 × 1440 | 16:9 |
+| 4K UHD | 3840 × 2160 | 16:9 (DCI 4K de cine: 4096 × 2160) |
+| 8K UHD | 7680 × 4320 | 16:9 |
+
+- Paneles LCD: TN (rápido, peores ángulos y color), IPS (mejor color y ángulos de visión) y VA (mejor contraste). OLED: cada píxel emite su luz (negros puros, sin retroiluminación). Mini-LED: LCD con miles de zonas de retroiluminación. Tinta electrónica (e-ink): bajo consumo, lectores.
+- Parámetros: tamaño en pulgadas (diagonal), densidad (ppp), tasa de refresco (Hz), tiempo de respuesta (ms), brillo (nits), contraste, profundidad de color y HDR.
+- Escáneres: plano, con alimentador automático (ADF), de documentos dúplex, de rodillo y de libros. Sensores CCD (más calidad y profundidad de campo) y CIS (más compactos). Resolución óptica real frente a interpolada. El OCR convierte la imagen en texto.
+- NTI de Digitalización de Documentos: resolución mínima de 200 píxeles por pulgada, tanto en blanco y negro como en color o escala de grises; formatos según la NTI de Catálogo de estándares; la imagen se acompaña de metadatos mínimos obligatorios y, si procede, de firma electrónica (copia auténtica).
+
+### 5. Videoconferencia
+- Componentes: cámara, micrófono y altavoces (o barra de videoconferencia), códec, red y, para varias salas, una MCU (Multipoint Control Unit) o un servidor en la nube que mezcla o reenvía los flujos (SFU).
+- H.323 (UIT-T): familia de protocolos de videoconferencia sobre redes IP. Incluye H.225 (señalización de llamada y RAS con el gatekeeper), H.245 (control: negociación de capacidades y apertura de canales lógicos) y transporte RTP/RTCP.
+- SIP (IETF, RFC 3261): protocolo de señalización de sesiones (inicio, modificación y fin), base de VoIP y de muchas plataformas. El medio viaja por RTP o SRTP (cifrado).
+- WebRTC: videoconferencia en el navegador sin plugins; cifra siempre con DTLS-SRTP y atraviesa NAT con ICE, STUN y TURN.
+- Códecs de vídeo: H.264/AVC, H.265/HEVC, VP8, VP9 y AV1. De audio: G.711, G.722 (banda ancha) y Opus.
+- Seguridad: salas con contraseña o sala de espera, cifrado extremo a extremo cuando se trate información sensible, y cumplimiento del ENS en las soluciones corporativas.
+
+### Trampas típicas del tribunal INAP
+- NVMe es un PROTOCOLO sobre PCIe, no un tipo de memoria ni un conector (el conector suele ser M.2 o U.2).
+- Latencia rotacional ≠ tiempo de búsqueda: la búsqueda mueve el cabezal; la latencia rotacional es la espera por el giro del plato.
+- HDMI 2.1 = 48 Gbit/s; DisplayPort 2.1 = 80 Gbit/s; USB4 = 40 Gbit/s (USB4 v2: 80).
+- Lightning es de Apple; USB-C es un CONECTOR, no una velocidad (puede ir a USB 2.0 o a USB4).
+- RAID 5 tolera 1 fallo (mínimo 3 discos); RAID 6 tolera 2 (mínimo 4). RAID 0 no tolera ninguno.
+- IPP usa el puerto 631; el 9100 es impresión RAW/JetDirect; LPD usa el 515.
+- NTI de Digitalización: resolución mínima 200 ppp.
+- H.245 es el protocolo de CONTROL de H.323 (negocia capacidades y canales lógicos); la señalización de llamada es H.225.
+
+### Flashcards de memorización rápida
+- **P:** Velocidad de USB 2.0 y de USB4 **R:** USB 2.0: 480 Mbit/s. USB4: 40 Gbit/s (USB4 v2: 80 Gbit/s).
+- **P:** Ancho de banda de HDMI 2.1 **R:** 48 Gbit/s (4K a 120 Hz y 8K a 60 Hz).
+- **P:** ¿Qué es el Internet Printing Protocol (IPP)? **R:** Protocolo estándar de impresión en red sobre HTTP (puerto TCP 631) para enviar y gestionar trabajos; base de CUPS y de la impresión sin controlador.
+- **P:** Latencia rotacional de un HDD **R:** Tiempo que tarda el sector buscado en pasar bajo el cabezal por el giro del plato; de media, media vuelta (≈ 4,17 ms a 7200 rpm).
+- **P:** ¿Qué es NVMe? **R:** Un protocolo de acceso a SSD sobre PCIe, con muchas colas paralelas y baja latencia.
+- **P:** RAID 5: discos mínimos y fallos tolerados **R:** Mínimo 3 discos; tolera el fallo de 1. Capacidad útil (n−1) discos.
+- **P:** Resolución 4K UHD **R:** 3840 × 2160 píxeles (16:9).
+- **P:** Resolución mínima de la NTI de Digitalización **R:** 200 píxeles por pulgada (ppp), en B/N, color o escala de grises.
+- **P:** Conector de Apple para carga y datos (hasta el iPhone 14) **R:** Lightning (8 pines). Desde el iPhone 15 se usa USB-C.
+- **P:** Función de H.245 **R:** Protocolo de control de H.323: negociación de capacidades y apertura y cierre de canales lógicos multimedia.
+- **P:** Panel LCD con mejor color y ángulos de visión **R:** IPS. TN es más rápido y barato; VA ofrece más contraste.
+- **P:** Límite de tamaño de fichero en FAT32 **R:** 4 GiB por fichero. exFAT lo supera y es nativo en Windows y macOS.
+
+### Preguntas oficiales reales INAP 2019-2025 (27 preguntas)
+1. **[2025]** ¿Cuál de las siguientes características describe correctamente una unidad de estado sólido (SSD)?
+   - **Respuesta correcta:** Es un dispositivo para almacenar datos en memoria no volátil sin partes móviles.
+   - **Clave:** Un SSD guarda los datos en memoria flash no volátil y no tiene partes móviles.
+2. **[2025]** ¿Cuál es el ancho de banda máximo de la especificación HDMI 2.1?
+   - **Respuesta correcta:** 48 Gbps.
+   - **Clave:** HDMI 2.1 llega a 48 Gbit/s (FRL); HDMI 2.0 se quedaba en 18 Gbit/s.
+3. **[2025]** ¿Qué es el Internet Printing Protocol (IPP)?
+   - **Respuesta correcta:** Una colección de estándares abiertos que define un protocolo de impresión en red de alto nivel.
+   - **Clave:** IPP (Internet Printing Protocol) es un conjunto de estándares abiertos de impresión en red basado en HTTP; usa el puerto 631 y es el protocolo de CUPS.
+4. **[2025]** ¿Qué es la latencia rotacional en los discos duros HDD?
+   - **Respuesta correcta:** El tiempo medio que tarda la aguja en situarse en el sector físico deseado.
+   - **Clave:** La latencia rotacional es el tiempo que tarda el sector deseado en pasar bajo el cabezal; de media, media vuelta. Mover el cabezal hasta el cilindro o pista es el tiempo de búsqueda (seek).
+5. **[2024]** Señale cuál de las siguientes es un formato de interfaz SSD:
+   - **Respuesta correcta:** M.2
+   - **Clave:** M.2 es un formato de conexión y tarjeta para SSD, que pueden usar la interfaz SATA o PCIe/NVMe.
+6. **[2024]** Señale cuál es una resolución válida para una pantalla:
+   - **Respuesta correcta:** WQHD - 2560 x 1440 píxeles.
+   - **Clave:** WQHD es 2560 × 1440. 8K UHD es 7680 × 4320 y 1920 × 1080 es Full HD; el HD es 1280 × 720.
+7. **[2024]** ¿Cuál es un tipo de panel de una pantalla LCD?
+   - **Respuesta correcta:** IPS (In-Plane Switching).
+   - **Clave:** Los paneles LCD habituales son TN, VA e IPS (In-Plane Switching), este último con mejor color y ángulo de visión.
+8. **[2023]** ¿Cuál de los siguientes es el nombre de un conector usado para carga y datos creado por el fabricante Apple?
+   - **Respuesta correcta:** Lightning
+   - **Clave:** Lightning es el conector propietario de Apple para carga y datos (2012). En los iPhone 15 y posteriores se sustituyó por USB-C.
+9. **[2023]** ¿Cuál de las siguientes es una tecnología de almacenamiento en disco mediante bus serie?
+   - **Respuesta correcta:** SATA
+   - **Clave:** SATA (Serial ATA) es un bus serie. ATA (PATA) y el SCSI clásico son paralelos y DLT es una tecnología de cinta.
+10. **[2023]** Respecto a la norma USB indique la respuesta INCORRECTA:
+   - **Respuesta correcta:** USB Type-C es lo mismo que USB 3.1
+   - **Clave:** La afirmación incorrecta es la a): USB Type-C es un tipo de conector, no una versión del estándar. Puede usarse con USB 2.0, 3.x o USB4.
+11. **[2019]** Indique la velocidad máxima de transferencia del USB 4.0:
+   - **Respuesta correcta:** Hasta 40 Gbps.
+   - **Clave:** USB4 alcanza hasta 40 Gbps; la versión USB4 v2 llega a 80 Gbps.
+12. **[2019]** Indique cuál de las siguientes es una tecnología de interfaz hardware:
+   - **Respuesta correcta:** Thunderbolt
+   - **Clave:** Thunderbolt es una interfaz hardware de Intel y Apple; Thunderbolt 3 y 4 usan el conector USB-C. Thunderbird es el cliente de correo de Mozilla y RISC, un tipo de arquitectura de procesador.
+13. **[2019]** En relación con el almacenamiento, ¿qué es un SSD?
+   - **Respuesta correcta:** Solid State Drive. Es un dispositivo de almacenamiento de datos que utiliza memoria no volátil.
+   - **Clave:** SSD (Solid State Drive) es un dispositivo de almacenamiento sin partes móviles que usa memoria flash no volátil, normalmente NAND.
+14. **[2018]** En cuanto a las características del formato de imagen JPEG original, señale la opción correcta:
+   - **Respuesta correcta:** Ofrece flexibilidad para ajustar el grado de compresión de la imagen.
+   - **Clave:** JPEG comprime con pérdidas y permite ajustar el grado de compresión (calidad). Admite millones de colores (24 bits) pero no transparencias.
+15. **[2018]** Indique cuál de las siguientes afirmaciones, respecto a los distintos tipos de conexión, es correcta:
+   - **Respuesta correcta:** FireWire sirve tanto para conectar videocámaras digitales como para conectar discos duros externos.
+   - **Clave:** FireWire (IEEE 1394) se usa para videocámaras digitales y discos externos. HDMI es digital y eSATA conecta almacenamiento externo.
+16. **[2018]** ¿Cuál de las siguientes respuestas NO es una interfaz de conexión válida para discos SSD?
+   - **Respuesta correcta:** DVI
+   - **Clave:** SAS, SATA y PCIe (NVMe) conectan discos SSD; DVI es una interfaz de vídeo.
+17. **[2018]** La tecnología Thunderbolt 3 permite transferencias de datos de hasta:
+   - **Respuesta correcta:** 40 Gbps.
+   - **Clave:** Thunderbolt 3 alcanza 40 Gbit/s sobre conector USB-C.
+18. **[2025]** ¿Cuál de las siguientes características describe correctamente una unidad de estado sólido (SSD)?
+   - **Respuesta correcta:** Es un dispositivo para almacenar datos en memoria no volátil sin partes móviles.
+   - **Clave:** Un SSD guarda los datos en memoria flash no volátil y no tiene partes móviles.
+19. **[2024]** Señale la respuesta correcta en relación con la digitalización de imágenes:
+   - **Respuesta correcta:** La resolución del escáner se mide en puntos por pulgada (ppp) o píxeles por pulgada (ppi).
+   - **Clave:** La resolución del escáner se mide en ppp (ppi o dpi). Más píxeles dan más resolución pero ficheros más grandes. La profundidad de bit es el número de bits por píxel (niveles de color o de gris). Para guardar imágenes sirven muchos formatos, como PNG o PDF.
+20. **[2022]** ¿Cuál de estos tipos de cable NO ofrece ningún tipo de apantallamiento?
+   - **Respuesta correcta:** UTP
+   - **Clave:** UTP (Unshielded Twisted Pair) no tiene ningún apantallamiento. FTP tiene una lámina general y STP apantalla cada par.
+21. **[2019]** ¿Cuál de los siguientes es un tipo de almacenamiento de datos volátil?
+   - **Respuesta correcta:** Memoria de acceso aleatorio dinámico.
+   - **Clave:** La DRAM (memoria dinámica de acceso aleatorio) es volátil: pierde los datos sin alimentación. Las memorias USB y flash y los discos ópticos no son volátiles.
+22. **[2019]** Indique la velocidad máxima de transferencia del USB 4.0:
+   - **Respuesta correcta:** Hasta 40 Gbps.
+   - **Clave:** USB4 alcanza hasta 40 Gbps; la versión USB4 v2 llega a 80 Gbps.
+23. **[2019]** En tecnologías de almacenamiento, el término SAS se corresponde con:
+   - **Respuesta correcta:** Serial Attached SCSI.
+   - **Clave:** SAS significa Serial Attached SCSI: SCSI serie, punto a punto, compatible con discos SATA.
+24. **[2019]** En el contexto de HTML5, si queremos ocultar una parte de la pantalla hasta que un usuario haya hecho "log in", utilizaremos:
+   - **Respuesta correcta:** El atributo hidden.
+   - **Clave:** El atributo global hidden de HTML5 oculta el elemento, que no se muestra hasta que se quita el atributo, por ejemplo desde JavaScript. Aun así, la información debe protegerse también en el servidor.
+25. **[2018]** La especificación USB 3.2:
+   - **Respuesta correcta:** Aumenta la velocidad de transferencia de datos sobre la versión anterior.
+   - **Clave:** USB 3.2 (2017) aumenta la velocidad de transferencia: hasta 20 Gbps en el modo Gen 2x2, que usa los dos carriles del conector USB-C. Los 40 Gbps son de USB4/Thunderbolt 3.
+26. **[2018]** En relación con las funciones lógicas básicas. Suponiendo que a=1 y b=1, ¿cuál de las siguientes sentencias es correcta?
+   - **Respuesta correcta:** a XNOR b = 1
+   - **Clave:** XNOR vale 1 cuando las dos entradas son iguales, así que 1 XNOR 1 = 1. En cambio, 1 XOR 1 = 0, 1 NOR 1 = 0 y 1 NAND 1 = 0.
+27. **[2018]** Cuál de los siguientes sistemas de archivos, especialmente diseñado para optimizar dispositivos con memorias SSD, es el sucesor de HFS+
+   - **Respuesta correcta:** APFS
+   - **Clave:** APFS (Apple File System) sustituye a HFS+ desde macOS High Sierra e iOS 10.3 y está optimizado para SSD (copy-on-write, instantáneas, cifrado nativo).

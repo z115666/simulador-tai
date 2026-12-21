@@ -809,17 +809,17 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 ### 3. Jornada, permisos y vacaciones (arts. 47 a 51 TREBEP) — actualizado a diciembre de 2026
 | Permiso o derecho | Contenido |
 | --- | --- |
-| Duelo por fallecimiento (art. 48.a bis, RDL 42/2026) | 10 días hábiles por fallecimiento del cónyuge, la pareja de hecho o un familiar de primer grado de consanguinidad, que pueden disfrutarse dentro de las 4 semanas siguientes y de forma discontinua. Para los demás familiares (primer grado de afinidad y segundo grado) siguen los plazos menores, de 2 a 5 días hábiles según el grado y la localidad: comprueba el texto consolidado |
-| Accidente, enfermedad grave, hospitalización o intervención sin hospitalización con reposo (art. 48.a) | Cónyuge, pareja de hecho o persona conviviente: 5 días hábiles. Familiar de primer grado: 3 días hábiles (misma localidad) o 5 (distinta). Segundo grado: 2 o 4 días hábiles |
+| Duelo por fallecimiento (art. 48.a bis, RDL 42/2026) | 10 días hábiles por fallecimiento del cónyuge, la pareja de hecho o un familiar de primer grado de consanguinidad, que pueden disfrutarse dentro de las 4 semanas siguientes y de forma discontinua. Familiar de primer grado de afinidad o de segundo grado (consanguinidad o afinidad): 3 días hábiles en la misma localidad y 5 en distinta localidad |
+| Accidente, enfermedad grave, hospitalización o intervención sin hospitalización con reposo (art. 48.a) | Cónyuge, pareja de hecho, parientes hasta el primer grado (consanguinidad o afinidad) y persona conviviente que requiera cuidado efectivo: 5 días hábiles. Familiar de segundo grado: 4 días hábiles. Ya no depende de la localidad |
 | Acompañamiento en la eutanasia (art. 48.n, nuevo) | 1 día retribuido, el día en que se realiza la prestación de ayuda para morir (LO 3/2021) |
-| Traslado de domicilio (art. 48.b) | 1 día sin cambio de localidad |
+| Traslado de domicilio (art. 48.b) | 1 día, si no hay cambio de residencia |
 | Exámenes y pruebas de aptitud (art. 48.d) | El día de su celebración |
 | Lactancia (art. 48.f) | 1 hora diaria de ausencia (o reducción de media hora al inicio y al final) hasta que el menor cumple 12 meses; se puede acumular en jornadas completas |
 | Reducción de jornada por cuidado (art. 48.h) | Por guarda legal de un menor de 12 años, de una persona mayor o con discapacidad, o de un familiar que no pueda valerse por sí mismo; desde el RDL 42/2026, también por cuidados paliativos y respecto de los consanguíneos de la pareja de hecho |
 | Asuntos particulares (art. 48.k) | 6 días al año (más los adicionales por antigüedad: 2 a partir del sexto trienio y 1 más por cada trienio desde el octavo) |
-| Nacimiento y cuidado de menor, adopción, guarda o acogimiento (art. 49) | 19 semanas por progenitor desde el RDL 9/2025 (32 en familias monoparentales), con 6 semanas obligatorias tras el parto y 2 semanas que se pueden usar hasta que el menor cumpla 8 años. El RDL 42/2026 las amplía a 20 semanas (34 en monoparentales), con régimen transitorio para la semana adicional (aplicable a partir del 1-3-2027) |
+| Nacimiento y cuidado de menor, adopción, guarda o acogimiento (art. 49) | Texto vigente (RDL 42/2026, desde el 26-11-2026): 20 semanas para cada progenitor (34 en familias monoparentales). Se reparten en 6 obligatorias e ininterrumpidas tras el parto, a jornada completa; 11 (22 en monoparentales) hasta que el menor cumpla 12 meses; y 3 (6 en monoparentales) hasta que cumpla 8 años. La semana añadida se aplica a los nacimientos desde el 26-11-2026 y puede solicitarse a partir del 1-3-2027. Antes: 19 semanas (32), RDL 9/2025 |
 | Violencia de género o sexual y víctimas de terrorismo (art. 49.d y f) | Faltas de asistencia justificadas, reducción de jornada y reordenación del tiempo de trabajo |
-| Cuidado de hijo con cáncer u otra enfermedad grave (art. 49.e) | Reducción de jornada de al menos el 50 % con retribución íntegra, hasta los 23 años del hijo |
+| Cuidado de hijo con cáncer u otra enfermedad grave (art. 49.e) | Reducción de jornada de al menos la mitad con retribución íntegra, como máximo hasta los 23 años del hijo (26 si antes acredita una discapacidad igual o superior al 65 %; sin límite de edad, excepcionalmente, en gran discapacidad o dependencia de grado III) |
 | Vacaciones (art. 50) | 22 días hábiles por año completo, o los que correspondan si es menos tiempo, más los días adicionales por antigüedad |
 | Teletrabajo (art. 47 bis, desde el RDL 29/2020) | Voluntario y reversible, salvo en supuestos excepcionales; debe garantizar la atención al público y no puede suponer incumplimiento de la jornada |
 
@@ -921,7 +921,7 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 - El derecho de acceso no exige motivación; la falta de motivación no es causa de rechazo.
 - La Agenda 2030 tiene 17 ODS y 169 metas (no 169 objetivos).
 - El permiso por duelo de 10 días hábiles (RDL 42/2026) es solo para el cónyuge, la pareja de hecho y los familiares de primer grado de consanguinidad; los demás siguen con 3 o 5 días.
-- Nacimiento: 19 semanas por el RDL 9/2025; 20 semanas por el RDL 42/2026, con régimen transitorio. No confundir con las 16 semanas anteriores a julio de 2025.
+- Nacimiento: el texto vigente del art. 49 dice 20 semanas (34 en monoparentales), por el RDL 42/2026; eran 19 (32) con el RDL 9/2025. No confundir con las 16 semanas anteriores a julio de 2025.
 - La reclamación ante el CTBG es POTESTATIVA y el CTBG resuelve en 3 meses con silencio desestimatorio.
 - En el CTBG está la AIReF y la Secretaría de Estado de Función Pública (antes de Administraciones Públicas), no la «Subsecretaría».
 - El Portal de la Transparencia sigue los principios de accesibilidad, interoperabilidad y reutilización (no «integridad» ni «disponibilidad»).
@@ -937,7 +937,7 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 - **P:** Prescripción de faltas y sanciones **R:** Faltas: muy graves 3 años, graves 2 años, leves 6 meses. Sanciones: muy graves 3 años, graves 2 años, leves 1 año.
 - **P:** Duración máxima de la suspensión firme de funciones **R:** 6 años.
 - **P:** Permiso por duelo (RDL 42/2026) **R:** 10 días hábiles por el cónyuge, la pareja de hecho o un familiar de primer grado de consanguinidad, dentro de las 4 semanas siguientes.
-- **P:** Permiso por nacimiento y cuidado en 2026 **R:** 19 semanas (RDL 9/2025) que pasan a 20 (34 en monoparentales) con el RDL 42/2026.
+- **P:** Permiso por nacimiento y cuidado en 2026 **R:** 20 semanas por progenitor (34 en monoparentales): 6 obligatorias + 11 hasta los 12 meses + 3 hasta los 8 años (RDL 42/2026). Antes, 19.
 - **P:** Plazo para resolver una solicitud de acceso a la información **R:** 1 mes, ampliable 1 mes más; silencio desestimatorio (art. 20).
 - **P:** Reclamación ante el CTBG **R:** Potestativa, en 1 mes; el CTBG resuelve en 3 meses; silencio desestimatorio (art. 24).
 - **P:** Principios del Portal de la Transparencia (art. 11) **R:** Accesibilidad, interoperabilidad y reutilización.
@@ -1072,7 +1072,7 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 - Medidas de sensibilización, prevención y detección en los ámbitos educativo, publicitario y sanitario.
 - Derechos de las mujeres víctimas: información, asistencia social integral, asistencia jurídica gratuita, derechos laborales y de Seguridad Social, y derechos económicos.
 - Derechos de las funcionarias víctimas: reducción o reordenación del tiempo de trabajo, movilidad geográfica, excedencia sin necesidad de un tiempo mínimo de servicios (con reserva del puesto los primeros 6 meses, prorrogables), y faltas de asistencia justificadas por la situación física o psicológica derivada de la violencia.
-- Tutela institucional: Delegación del Gobierno contra la Violencia de Género y Observatorio Estatal. Tutela judicial: Juzgados de Violencia sobre la Mujer, Fiscal contra la Violencia sobre la Mujer y orden de protección. Teléfono de atención: 016 (gratuito y que no deja rastro en la factura).
+- Tutela institucional: Delegación del Gobierno contra la Violencia de Género y Observatorio Estatal. Tutela judicial: Juzgados de Violencia sobre la Mujer (convertidos en Secciones de Violencia sobre la Mujer de los Tribunales de Instancia por la LO 1/2025; la LO 1/2004 conserva la denominación antigua), Fiscal contra la Violencia sobre la Mujer y orden de protección. Teléfono de atención: 016 (gratuito y que no deja rastro en la factura).
 - Pacto de Estado contra la Violencia de Género (2017, renovado en 2025). Otras normas: LO 10/2022, de garantía integral de la libertad sexual (consentimiento expreso) y LO 8/2021 de protección de la infancia frente a la violencia.
 
 ### 4. Ley 4/2023: personas trans y derechos LGTBI
@@ -1099,8 +1099,8 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 - Dependencia: estado de carácter permanente en que se encuentran las personas que, por razones de edad, enfermedad o discapacidad, ligadas a la falta o pérdida de autonomía física, mental, intelectual o sensorial, precisan la atención de otra u otras personas o ayudas importantes para realizar actividades básicas de la vida diaria.
 - Grados: Grado I, dependencia moderada (ayuda al menos una vez al día); Grado II, dependencia severa (ayuda dos o tres veces al día, sin apoyo permanente de un cuidador); Grado III, gran dependencia (ayuda varias veces al día y apoyo indispensable y continuo de otra persona).
 - Sistema para la Autonomía y Atención a la Dependencia (SAAD): colaboración entre la AGE (nivel mínimo de protección), las CCAA (nivel acordado, gestión y reconocimiento) y, en su caso, las entidades locales. El Consejo Territorial de Servicios Sociales y del SAAD es el órgano de cooperación. El IMSERSO gestiona en el ámbito estatal.
-- Prestaciones de servicios (prioritarias): prevención y promoción de la autonomía personal, teleasistencia, ayuda a domicilio, centros de día y de noche y atención residencial.
-- Prestaciones económicas: vinculada al servicio, para cuidados en el entorno familiar y apoyo a cuidadores no profesionales (excepcional) y de asistencia personal.
+- Prestaciones de servicios (prioritarias): prevención y promoción de la autonomía personal, teleasistencia, ayuda a domicilio, asistencia personal, centros de día y de noche, cuidados y apoyos en viviendas, atención residencial y provisión de productos de apoyo (art. 15, catálogo ampliado por la Ley 4/2026).
+- Prestaciones económicas: vinculada al servicio, para cuidados en el entorno familiar (art. 18: cuando la persona lo desee, esté atendida por su entorno y se den condiciones adecuadas; la Ley 4/2026 suprimió su carácter «excepcional») y de asistencia personal.
 - Procedimiento: solicitud del interesado, valoración del grado mediante el baremo oficial y Programa Individual de Atención (PIA). Los beneficiarios participan en la financiación según su capacidad económica (copago).
 - Reforma de la Ley 4/2026 en la dependencia: reconoce la figura de la persona cuidadora principal (identificada en el PIA) junto a la cuidadora no profesional, con apoyos de formación, respiro y conciliación; amplía el catálogo de servicios y crea una ventanilla única del SAAD. En 2026 se reforzó además la financiación estatal del nivel mínimo, hasta cubrir el 50 % del coste público.
 - Art. 30 (preguntado en 2022 y 2023): el grado de dependencia es revisable a instancia del interesado, de sus representantes o de oficio por las Administraciones competentes, por mejoría o empeoramiento, o por error de diagnóstico o en la aplicación del baremo. Las prestaciones pueden modificarse o extinguirse según cambie la situación.
@@ -1120,7 +1120,7 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 - Rectificación registral: 16 años por sí mismas; 14-16 asistidas; 12-14 con autorización judicial.
 - Grado de discapacidad para tener la consideración legal: 33 % o más.
 - Grado I moderada, II severa, III gran dependencia (no al revés).
-- Las prestaciones de servicios son prioritarias; la prestación por cuidados en el entorno familiar es excepcional.
+- Los servicios del catálogo son prioritarios (art. 14.3). La prestación por cuidados en el entorno familiar ya NO se define como excepcional desde la Ley 4/2026 (23-10-2026): en exámenes anteriores la respuesta era «excepcional».
 - La reforma del art. 49 CE (2024) sustituye «disminuidos» por «personas con discapacidad».
 - Los planes de igualdad son obligatorios en las empresas de 50 o más personas trabajadoras; para las demás, el art. 49 prevé medidas de fomento, especialmente para las pymes.
 - Las represalias por reclamar contra una discriminación son también discriminación por razón de sexo (art. 9, indemnidad).
@@ -1407,7 +1407,7 @@ Principios, bases de legitimación, derechos de los interesados, obligaciones de
 - Brecha de seguridad: notificación a la autoridad en 72 horas.
 - Derechos: acceso, rectificación, supresión, limitación, portabilidad, oposición y a no ser objeto de decisiones automatizadas; respuesta en 1 mes (prorrogable 2).
 - Consentimiento de menores en España: desde los 14 años.
-- Multas: hasta 20 M€ o el 4 % del volumen de negocio mundial. Las AAPP no son multadas: se les apercibe.
+- Multas: hasta 20 M€ o el 4 % del volumen de negocio mundial. Las AAPP no son multadas: la autoridad dicta una resolución que declara la infracción (art. 77 LOPDGDD).
 - Reglamento de IA: prohibiciones desde el 2-2-2025; modelos de uso general desde el 2-8-2025; aplicación general desde el 2-8-2026; alto riesgo aplazado por el Ómnibus de 2026 (anexo III, 2-12-2027; anexo I, 2-8-2028).
 
 ### Normativa y referencias oficiales
@@ -1465,10 +1465,10 @@ Principios, bases de legitimación, derechos de los interesados, obligaciones de
 - Transferencias internacionales (arts. 44-50): permitidas a países con decisión de adecuación de la Comisión o con garantías adecuadas (cláusulas contractuales tipo, normas corporativas vinculantes, códigos de conducta, certificaciones) o excepciones específicas.
 
 ### 5. Autoridades de control y régimen sancionador
-- Agencia Española de Protección de Datos (AEPD): autoridad administrativa independiente, con personalidad jurídica propia; su Presidencia y su Adjunto se eligen por un mandato de 5 años. Existen autoridades autonómicas (Cataluña, País Vasco, Andalucía…). En la UE coordina el Comité Europeo de Protección de Datos (CEPD), con mecanismo de ventanilla única para tratamientos transfronterizos.
+- Agencia Española de Protección de Datos (AEPD): autoridad administrativa independiente, con personalidad jurídica propia; su Presidencia y su Adjunto tienen un mandato de 5 años, renovable por otro periodo igual, y los nombra el Consejo de Ministros por real decreto (art. 48). Existen autoridades autonómicas (Cataluña, País Vasco, Andalucía…). En la UE coordina el Comité Europeo de Protección de Datos (CEPD), con mecanismo de ventanilla única para tratamientos transfronterizos.
 - Multas del RGPD (art. 83): hasta 10 millones de euros o el 2 % del volumen de negocio total anual mundial (obligaciones de responsable y encargado), y hasta 20 millones o el 4 % (principios, bases, derechos y transferencias), la cuantía mayor.
 - Prescripción de infracciones según la LOPDGDD: muy graves, 3 años; graves, 2 años; leves, 1 año. De las sanciones: hasta 40.000 €, 1 año; de 40.001 a 300.000 €, 2 años; más de 300.000 €, 3 años.
-- Administraciones públicas (art. 77 LOPDGDD): no se les imponen multas; la autoridad dicta una resolución sancionadora con apercibimiento, medidas para corregir y, en su caso, propuesta de actuaciones disciplinarias, y se publica.
+- Administraciones públicas (art. 77 LOPDGDD): no se les imponen multas administrativas; la autoridad dicta una resolución que DECLARA LA INFRACCIÓN y fija las medidas para que cese la conducta o se corrijan sus efectos. También propone actuaciones disciplinarias si hay indicios suficientes, comunica la resolución al Defensor del Pueblo y la publica en su web. El texto original de 2018 hablaba de «apercibimiento»; el vigente ya no.
 
 ### 6. Disposiciones específicas y derechos digitales de la LOPDGDD
 - Tratamientos específicos: datos de contacto de empresarios individuales y profesionales, sistemas de información crediticia, videovigilancia (las imágenes se suprimen en el plazo máximo de 1 mes desde su captación, salvo que se conserven para acreditar actos contra personas o instalaciones), sistemas de exclusión publicitaria (listas Robinson), denuncias internas (whistleblowing) y datos de personas fallecidas.
@@ -1480,7 +1480,7 @@ Es la primera norma integral sobre IA del mundo. Entró en vigor el 1-8-2024 y s
 
 | Nivel de riesgo | Ejemplos | Consecuencia |
 | --- | --- | --- |
-| Inaceptable (art. 5) | Manipulación subliminal o engañosa; explotación de vulnerabilidades por edad, discapacidad o situación socioeconómica; puntuación social; predicción de delitos basada solo en perfiles; extracción no selectiva de imágenes faciales de internet o CCTV; reconocimiento de emociones en el trabajo y la educación; categorización biométrica por datos sensibles; identificación biométrica remota «en tiempo real» en espacios públicos con fines policiales (salvo excepciones tasadas); y, desde el Ómnibus de 2026, los sistemas que generan contenido sexual o íntimo no consentido («nudificación») o material de abuso sexual infantil | PROHIBIDO desde el 2-2-2025 |
+| Inaceptable (art. 5) | Manipulación subliminal o engañosa; explotación de vulnerabilidades por edad, discapacidad o situación socioeconómica; puntuación social; predicción de delitos basada solo en perfiles; extracción no selectiva de imágenes faciales de internet o CCTV; reconocimiento de emociones en el trabajo y la educación; categorización biométrica por datos sensibles; identificación biométrica remota «en tiempo real» en espacios públicos con fines policiales (salvo excepciones tasadas); y, desde el Ómnibus de 2026, los sistemas que generan contenido sexual o íntimo no consentido («nudificación») o material de abuso sexual infantil | PROHIBIDO desde el 2-2-2025; las dos prohibiciones añadidas por el Ómnibus, desde el 2-12-2026 |
 | Alto riesgo (art. 6 y anexos I y III) | Componentes de seguridad de productos regulados y ámbitos del anexo III: biometría, infraestructuras críticas, educación, empleo, acceso a servicios esenciales públicos y privados (crédito, prestaciones), aplicación de la ley, migración y fronteras, administración de justicia y procesos democráticos | Sistema de gestión de riesgos, gobernanza y calidad de los datos, documentación técnica, registros, transparencia, supervisión humana, precisión, solidez y ciberseguridad, evaluación de la conformidad, marcado CE y registro en la base de datos de la UE. Los responsables del despliegue públicos deben evaluar el impacto en los derechos fundamentales. Aplazado por el Ómnibus Digital: anexo III desde el 2-12-2027 y anexo I desde el 2-8-2028 |
 | Riesgo limitado (art. 50) | Chatbots, ultrasuplantaciones (deepfakes), contenido generado por IA | Obligaciones de TRANSPARENCIA: informar de que se interactúa con una IA y marcar el contenido sintético |
 | Riesgo mínimo | Filtros de spam, videojuegos | Sin obligaciones específicas (códigos de conducta voluntarios) |
@@ -1498,7 +1498,7 @@ Es la primera norma integral sobre IA del mundo. Entró en vigor el 1-8-2024 y s
 - La edad para consentir en España es 14 años (el RGPD permite entre 13 y 16).
 - Las autoridades públicas no pueden usar el interés legítimo como base jurídica en el ejercicio de sus funciones.
 - Portabilidad solo si el tratamiento se basa en consentimiento o contrato y se realiza por medios automatizados.
-- Las AAPP no reciben multas por infringir la protección de datos: apercibimiento.
+- Las AAPP no reciben multas por infringir la protección de datos: resolución que declara la infracción con medidas correctoras (el «apercibimiento» del art. 77 es la redacción antigua).
 - El DPD es obligatorio en TODAS las autoridades y organismos públicos.
 - Responsabilidad proactiva = cumplir y poder demostrarlo.
 - Datos seudonimizados siguen siendo datos personales; los anonimizados no.
@@ -1801,6 +1801,7 @@ Principios y estructura del RD 203/2021; portal de internet, sede electrónica y
 - Ley 40/2015 (arts. 38-46 y 155-158) (https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566)
 - Portal de Administración Electrónica (PAe): catálogo de servicios comunes (https://administracionelectronica.gob.es/)
 - Punto de Acceso General (https://administracion.gob.es/)
+- RD 1118/2024, Estatuto de la Agencia Estatal de Administración Digital (https://www.boe.es/buscar/act.php?id=BOE-A-2024-22929)
 
 ### 1. El RD 203/2021: objeto y principios
 - Desarrolla la Ley 39/2015 y la Ley 40/2015 en lo relativo a la actuación y el funcionamiento electrónico del sector público. Se aplica a todo el sector público (con matices en las universidades y el sector institucional).
@@ -1825,7 +1826,7 @@ Principios y estructura del RD 203/2021; portal de internet, sede electrónica y
 - Cada Administración (autonómica, local) dispone de su propio punto de acceso general.
 
 ### 4. Identificación y firma de los interesados
-- Sistemas de identificación (art. 9 Ley 39/2015): certificados electrónicos cualificados de firma, certificados cualificados de sello y sistemas de clave concertada u otros que las Administraciones consideren válidos, con registro previo de usuario. Los sistemas distintos de los certificados (como las claves concertadas) requieren autorización previa de la Secretaría General de Administración Digital, que solo puede denegarla por motivos de seguridad pública.
+- Sistemas de identificación (art. 9 Ley 39/2015): certificados electrónicos cualificados de firma, certificados cualificados de sello y sistemas de clave concertada u otros que las Administraciones consideren válidos, con registro previo de usuario. Para los sistemas distintos de los certificados (como las claves concertadas), la Ley 39/2015 exige desde el 30-6-2022 (Ley 11/2022) una COMUNICACIÓN previa con declaración responsable a la Secretaría General de Administración Digital, y el sistema no produce efectos hasta pasados dos meses. Hasta esa fecha exigía autorización previa, y el RD 203/2021 (arts. 26 a 28) todavía conserva esa redacción: ante la duda prevalece la ley.
 - Cl@ve, plataforma común del sector público estatal para la identificación y firma con claves concertadas: Cl@ve PIN (para uso esporádico: código de validez limitada en el tiempo recibido en la app o por SMS), Cl@ve Permanente (usuario y contraseña reforzados con código de un solo uso) y Cl@ve Firma (firma con certificados electrónicos centralizados custodiados en la nube). Permite además el acceso con DNIe y certificado electrónico, y la identificación de ciudadanos de la UE.
 - Registro en Cl@ve: presencial en oficinas de registro, por internet con certificado o DNIe, por internet con carta de invitación o mediante videollamada.
 - Nodo eIDAS español: conecta Cl@ve con los nodos de otros Estados miembros para el reconocimiento transfronterizo de la identificación electrónica.
@@ -1841,7 +1842,7 @@ Principios y estructura del RD 203/2021; portal de internet, sede electrónica y
 | Intercambio de datos en entornos cerrados | Art. 44 Ley 40/2015 | Documentos electrónicos transmitidos en entornos cerrados de comunicación, válidos para identificación y autenticación de emisor y receptor |
 
 ### 6. Infraestructuras y servicios comunes de administración electrónica
-La AGE pone a disposición de todas las Administraciones un catálogo de soluciones comunes, coordinado por la Secretaría General de Administración Digital (SGAD) y publicado en el Portal de Administración Electrónica (PAe) y en el Centro de Transferencia de Tecnología (CTT).
+La AGE pone a disposición de todas las Administraciones un catálogo de soluciones comunes, coordinado por la Agencia Estatal de Administración Digital (AEAD) y publicado en el Portal de Administración Electrónica (PAe) y en el Centro de Transferencia de Tecnología (CTT).
 
 | Servicio | Función |
 | --- | --- |
@@ -1869,10 +1870,11 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 - Comisión Sectorial de Administración Electrónica: órgano técnico de cooperación de la AGE, las CCAA y las entidades locales en materia de administración electrónica.
 
 ### 8. Actualidad: identidad digital y servicios comunes en 2026
+- Agencia Estatal de Administración Digital (AEAD): Estatuto aprobado por el RD 1118/2024, de 5 de noviembre, y constituida el 21-2-2025. Sustituye a la Secretaría General de Administración Digital (SGAD), que quedó suprimida, y se subroga en sus funciones. Las leyes y reglamentos (Ley 39/2015, RD 203/2021, ENS, ENI) siguen citando a la SGAD: esas menciones se entienden hechas a la Agencia. El RD 1125/2024 regula la organización y los instrumentos operativos de la administración digital de la AGE.
 - DNI digital (MiDNI, RD 255/2025): desde el 2-4-2026 su aceptación es obligatoria para entidades públicas y privadas en la acreditación presencial. Su uso para trámites en línea y firma se prevé en una segunda fase (ver I.6).
 - Cartera Europea de Identidad Digital (eIDAS 2): los Estados deben ofrecerla hacia finales de 2026. Las sedes y servicios públicos que exijan autenticación fuerte deberán aceptarla junto a Cl@ve, el DNIe y los certificados cualificados.
 - Factura electrónica: FACe sigue siendo el punto general de entrada para los proveedores de la AGE; el RD 238/2026 regula la factura B2B entre empresas (ver I.6).
-- Los servicios comunes (Cl@ve, @firma, Notific@, Carpeta Ciudadana, GEISER/ORVE, Inside, Archive, SIR, PID/SCSP…) los presta la Secretaría General de Administración Digital (SGAD) y se catalogan en el Portal de Administración Electrónica (PAe).
+- Los servicios comunes (Cl@ve, @firma, Notific@, Carpeta Ciudadana, GEISER/ORVE, Inside, Archive, SIR, PID/SCSP…) los presta la Agencia Estatal de Administración Digital (AEAD) y se catalogan en el Portal de Administración Electrónica (PAe).
 
 ### Trampas típicas del tribunal INAP
 - Sede y portal se regulan en la Ley 40/2015 (arts. 38 y 39), no en la Ley 39/2015.
@@ -1885,6 +1887,7 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 - DIR3 = directorio de unidades; SIA = inventario de procedimientos.
 - Principio de proactividad del RD 203/2021: servicios precumplimentados y anticiparse a las necesidades.
 - La aceptación de MiDNI es obligatoria desde el 2-4-2026 solo para la identificación presencial; no sustituye todavía a Cl@ve o al certificado en los trámites en línea.
+- La SGAD está suprimida: sus funciones las ejerce la Agencia Estatal de Administración Digital (RD 1118/2024), aunque las normas anteriores sigan nombrando a la SGAD.
 
 ### Flashcards de memorización rápida
 - **P:** ¿Dónde se accede a la Carpeta Ciudadana del sector público estatal? **R:** En la sede electrónica asociada del Punto de Acceso General de la AGE (administracion.gob.es).

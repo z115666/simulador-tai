@@ -1,0 +1,209 @@
+# TAI 2027 · Tema II.4
+Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
+
+## Tema II.4: Sistemas operativos: Windows, Unix/Linux y móviles
+
+Funciones y elementos de un sistema operativo, gestión de procesos e hilos, concurrencia e interbloqueo, planificación, memoria virtual y sistemas de ficheros. Particularidades de Windows, Unix/Linux, macOS y de los sistemas para móviles (Android, iOS).
+
+### Ideas clave para el examen
+- El PCB guarda la información de cada proceso (PID, estado, PC, registros…).
+- Round Robin: quantum de CPU rotatorio y expulsivo.
+- Interbloqueo: exclusión mutua, retención y espera, no expulsión y espera circular (Coffman).
+- Linux: /etc configuración, /var/log registros; mv renombra; permisos r=4, w=2, x=1.
+- Android: núcleo Linux, ART y ficheros .dex; iOS: XNU y sandboxing.
+- exFAT: soportes grandes en Windows y macOS; FAT32 limita los ficheros a 4 GiB.
+
+### Normativa y referencias oficiales
+- POSIX · IEEE Std 1003.1 (https://pubs.opengroup.org/onlinepubs/9799919799/)
+- Filesystem Hierarchy Standard 3.0 (https://refspecs.linuxfoundation.org/fhs.shtml)
+- Android · arquitectura de la plataforma (https://developer.android.com/guide/platform)
+
+### 1. Concepto, funciones y elementos constitutivos
+El sistema operativo gestiona los recursos del equipo (CPU, memoria, E/S, ficheros) y ofrece una interfaz a usuarios y programas. Funciona en dos modos: núcleo o supervisor (acceso total al hardware) y usuario (restringido). Los programas piden servicios al núcleo mediante llamadas al sistema.
+
+| Tipo de núcleo (kernel) | Descripción | Ejemplos |
+| --- | --- | --- |
+| Monolítico | Todos los servicios (drivers, ficheros, red) se ejecutan en modo núcleo; rápido pero menos aislado | Linux (con módulos cargables), Unix clásicos |
+| Microkernel | Núcleo mínimo (IPC, planificación, memoria); el resto, como servidores en modo usuario | Minix, QNX, seL4 |
+| Híbrido | Mezcla de ambos | Windows NT (Windows 10/11, Server), XNU de macOS e iOS |
+
+- Funciones del kernel: gestión de procesos y planificación, gestión de memoria, controladores de E/S, sistema de ficheros, comunicación entre procesos (IPC), red y seguridad.
+- Shell o intérprete de órdenes: interfaz de texto (bash, zsh, PowerShell, cmd). La interfaz gráfica es otra capa (GNOME, KDE, el Explorador de Windows).
+- Clasificación: monousuario/multiusuario, monotarea/multitarea, de tiempo real, distribuidos, embebidos y móviles.
+
+### 2. Procesos, hilos y concurrencia
+- Proceso: programa en ejecución con su propio espacio de direcciones. Estados: nuevo → listo → en ejecución → bloqueado (esperando E/S) → terminado.
+- PCB (bloque de control de proceso): estructura del SO con toda la información de un proceso: PID, estado, contador de programa, registros, prioridad, memoria asignada, ficheros abiertos y E/S. Se guarda y se restaura en cada cambio de contexto.
+- Hilo (thread): unidad de ejecución dentro de un proceso; los hilos de un mismo proceso comparten memoria y recursos. El multihilo permite que un proceso ejecute varias tareas de forma concurrente.
+- Sección crítica y exclusión mutua: semáforos (Dijkstra, operaciones P/wait y V/signal), mutex, monitores y variables de condición. Problemas clásicos: productor-consumidor, lectores-escritores, filósofos comensales.
+- Interbloqueo (deadlock): exige las 4 condiciones de Coffman a la vez: exclusión mutua, retención y espera, no expulsión (no apropiación) y espera circular. Estrategias: prevención (romper una condición), evitación (algoritmo del banquero), detección y recuperación, o ignorarlo («algoritmo del avestruz»).
+- Inanición (starvation): un proceso nunca obtiene el recurso; se soluciona con envejecimiento (aging).
+
+### 3. Planificación de la CPU
+| Algoritmo | Funcionamiento | Observaciones |
+| --- | --- | --- |
+| FCFS / FIFO | Por orden de llegada; no expulsivo | Simple; sufre efecto convoy |
+| SJF | Primero el trabajo más corto; no expulsivo | Tiempo medio de espera mínimo; inanición de los largos |
+| SRTF | Versión expulsiva de SJF (menor tiempo restante) | Requiere estimar duraciones |
+| Round Robin (turno rotatorio) | Cada proceso recibe un QUANTUM de CPU; al agotarlo vuelve al final de la cola | Expulsivo; propio de sistemas de tiempo compartido. Quantum muy pequeño = demasiados cambios de contexto |
+| Prioridades | Se ejecuta el de mayor prioridad (expulsivo o no) | Inanición → envejecimiento |
+| Colas multinivel (con realimentación) | Varias colas con distintas políticas; los procesos pueden cambiar de cola | Lo usan los SO de propósito general |
+
+### 4. Memoria y sistemas de ficheros
+- Memoria virtual: cada proceso ve un espacio de direcciones propio y mayor que la RAM física; la MMU traduce direcciones lógicas a físicas y la TLB es la caché de esa traducción.
+- Paginación: páginas lógicas de tamaño fijo en marcos físicos; elimina la fragmentación externa (puede haber interna). Segmentación: segmentos de tamaño variable con significado lógico (código, datos, pila).
+- Algoritmos de reemplazo de páginas: FIFO (sufre la anomalía de Belady: más marcos pueden dar más fallos), LRU (la menos usada recientemente), reloj o segunda oportunidad y Óptimo (teórico). Hiperpaginación (thrashing): el sistema pasa más tiempo paginando que ejecutando.
+- Sistemas de ficheros: FAT32 (ficheros de hasta 4 GiB), exFAT (soportes extraíbles grandes, nativo en Windows y macOS), NTFS (journaling, ACL, cifrado EFS, compresión, cuotas), ReFS (servidores Windows), ext4, XFS y Btrfs (Linux), ZFS y APFS (macOS, iOS; instantáneas y cifrado).
+
+### 5. Sistemas Windows
+- Familia NT de núcleo híbrido. Cliente: Windows 10 (fin de soporte el 14-10-2025, salvo ESU) y Windows 11 (requiere UEFI con Secure Boot y TPM 2.0). Servidor: Windows Server 2019, 2022 y 2025.
+- Ediciones de Windows 11: Home, Pro, Enterprise, Education. Pro/Enterprise añaden unión a dominio, BitLocker completo, Hyper-V y directivas de grupo.
+- Registro de Windows: base de datos jerárquica de configuración (HKEY_LOCAL_MACHINE, HKEY_CURRENT_USER, HKEY_CLASSES_ROOT, HKEY_USERS, HKEY_CURRENT_CONFIG).
+- Servicios (services.msc), Administrador de tareas, Visor de eventos, consola MMC, PowerShell (cmdlets verbo-sustantivo: Get-Service, Get-Process) y Windows Terminal. La administración avanzada (Active Directory, GPO, sfc, DISM) se estudia en el tema IV.1.
+
+### 6. Sistemas Unix y Linux
+- Unix nació en 1969 en los Bell Labs (Ken Thompson y Dennis Ritchie; reescrito en C en 1973). Linux es un núcleo creado por Linus Torvalds en 1991 (licencia GPLv2); junto con las herramientas GNU forma GNU/Linux. POSIX estandariza la interfaz.
+- Distribuciones: Debian, Ubuntu (paquetes .deb, gestor apt), Red Hat Enterprise Linux, Fedora, Rocky y Alma (.rpm, gestor dnf/yum), SUSE (zypper).
+- Jerarquía FHS: / (raíz), /bin y /sbin (binarios), /etc (ficheros de configuración del sistema), /home (usuarios), /root (administrador), /var (datos variables: /var/log para registros), /tmp (temporales), /usr (programas y bibliotecas), /boot (arranque), /dev (dispositivos), /proc y /sys (sistemas de ficheros virtuales del kernel), /opt (software adicional), /mnt y /media (montajes).
+- Todo es un fichero: también los dispositivos. Permisos u/g/o con r=4, w=2, x=1 (754 = rwxr-xr--); especiales SUID (4), SGID (2) y sticky bit (1, en /tmp).
+- Órdenes básicas: ls, cd, pwd, cp, mv (mover y también RENOMBRAR: mv PAGOS RECIBOS), rm, mkdir, cat, less, grep, find, ps, top, kill, chmod, chown, df, du. El arranque y los servicios los gestiona systemd (systemctl) en la mayoría de distribuciones.
+- macOS es un Unix certificado con núcleo XNU (Darwin). Versiones recientes: 13 Ventura, 14 Sonoma, 15 Sequoia y, desde 2025, macOS 26 Tahoe (Apple numera todos sus sistemas por el año).
+
+### 7. Sistemas operativos para dispositivos móviles
+| Aspecto | Android | iOS / iPadOS |
+| --- | --- | --- |
+| Núcleo | Linux (modificado) | XNU (Darwin), el mismo de macOS |
+| Ejecución de apps | ART (Android Runtime) desde Android 5.0; sustituyó a la máquina virtual Dalvik. Bytecode en ficheros .dex (Dalvik Executable) | Código nativo compilado (Swift, Objective-C) |
+| Paquetes y tiendas | APK y AAB (Android App Bundle); Google Play y otras tiendas | IPA; App Store (y tiendas alternativas en la UE por la DMA) |
+| Arquitectura | Kernel Linux → HAL (capa de abstracción del hardware) → bibliotecas nativas y ART → framework Java/Kotlin → apps | Core OS → Core Services → Media → Cocoa Touch |
+| Seguridad | Sandbox por UID de Linux, SELinux, permisos en tiempo de ejecución, cifrado basado en ficheros | Sandboxing de apps (cada app solo accede a sus propios recursos), firma de código, Secure Enclave, cifrado de datos |
+| Desarrollo | Android SDK (Java/Kotlin); NDK para código nativo C/C++ | Xcode, Swift/SwiftUI |
+
+- Capas de personalización de Android: One UI (Samsung), HyperOS y antes MIUI (Xiaomi), OxygenOS (OnePlus), ColorOS (Oppo), EMUI (Huawei). Pixel UI es la de Google.
+- Gestión corporativa de móviles mediante MDM/UEM (Intune, Workspace ONE, Jamf, Apple Business/School Manager) y modelos BYOD, COPE y COBO (tema IV.4).
+
+### Trampas típicas del tribunal INAP
+- El PCB es la estructura de datos que contiene la información de cada proceso.
+- Round Robin es el planificador del quantum; es expulsivo.
+- Las 4 condiciones de Coffman deben darse A LA VEZ para que haya interbloqueo.
+- FIFO de reemplazo de páginas sufre la anomalía de Belady; LRU no.
+- En Linux, renombrar un fichero es mv (no existe la orden «rename» estándar POSIX con esa sintaxis).
+- /etc guarda la CONFIGURACIÓN del sistema; los registros están en /var/log.
+- Android usa el kernel LINUX; iOS usa XNU. Los ejecutables Dalvik tienen extensión .dex.
+- exFAT es el formato nativo de Windows y macOS para unidades grandes; FAT32 limita los ficheros a 4 GiB.
+
+### Flashcards de memorización rápida
+- **P:** ¿Qué es el PCB? **R:** Bloque de control de proceso: estructura con PID, estado, contador de programa, registros, memoria y E/S de un proceso.
+- **P:** Planificador que asigna un quantum de CPU de forma rotatoria **R:** Round Robin (expulsivo).
+- **P:** Condiciones de Coffman **R:** Exclusión mutua, retención y espera, no expulsión y espera circular.
+- **P:** Algoritmo para evitar el interbloqueo **R:** Algoritmo del banquero (Dijkstra).
+- **P:** Anomalía de Belady **R:** Con reemplazo FIFO, aumentar los marcos puede aumentar los fallos de página.
+- **P:** Contenido del directorio /etc **R:** Ficheros de configuración del sistema y de los servicios.
+- **P:** Renombrar en Linux el fichero PAGOS como RECIBOS **R:** mv PAGOS RECIBOS
+- **P:** Núcleo de Android y de iOS **R:** Android: Linux. iOS: XNU (Darwin).
+- **P:** Extensión de los ejecutables Dalvik **R:** .dex (Dalvik Executable). Hoy los ejecuta ART.
+- **P:** ¿Para qué sirve el Android NDK? **R:** Para desarrollar partes de la app en código nativo C/C++.
+- **P:** Tipo de núcleo de Windows NT **R:** Híbrido.
+- **P:** Requisitos de seguridad de hardware de Windows 11 **R:** UEFI con Secure Boot y TPM 2.0.
+- **P:** Versión de macOS de 2025 **R:** macOS 26 Tahoe (Apple numera por año).
+
+### Preguntas oficiales reales INAP 2019-2025 (33 preguntas)
+1. **[2025]** ¿Cuál es el kernel sobre el que se basa Android?
+   - **Respuesta correcta:** Kernel de Linux.
+   - **Clave:** Android usa un kernel de Linux modificado. Mach (XNU) es la base de macOS e iOS.
+2. **[2025]** En el contexto de iOS, ¿cómo se denomina la técnica que garantiza que las aplicaciones solo accedan a sus propios recursos y datos, mejorando la seguridad del sistema?
+   - **Respuesta correcta:** Sandboxing.
+   - **Clave:** El sandboxing aísla cada app en su contenedor para que solo acceda a sus propios recursos. El jailbreak elimina esas restricciones y el sideloading instala apps fuera de la App Store.
+3. **[2025]** ¿Qué formato de disco se puede usar de manera nativa tanto en sistemas operativos Windows, en volúmenes de más de 32 GB, como en macOS Tahoe?
+   - **Respuesta correcta:** ExFAT
+   - **Clave:** exFAT se lee y escribe de forma nativa en Windows y macOS sin el límite de 4 GiB por fichero de FAT32. APFS y HFS+ son de Apple y ReFS, de Windows Server.
+4. **[2025]** ¿Cuál de los siguientes algoritmos de planificación de CPU asigna un quantum de tiempo de CPU a cada proceso?
+   - **Respuesta correcta:** Round Robin.
+   - **Clave:** Round Robin asigna a cada proceso un quantum de CPU y, al agotarlo, lo pasa al final de la cola de listos. FCFS, SJF y prioridades no usan quantum.
+5. **[2025]** En un sistema Linux, el directorio /etc contiene:
+   - **Respuesta correcta:** Los ficheros de configuración del sistema.
+   - **Clave:** /etc contiene los ficheros de configuración del sistema. Los directorios de usuario están en /home y los binarios esenciales, en /bin y /sbin.
+6. **[2025]** En Linux si queremos renombrar el archivo denominado "PAGOS" con el nuevo nombre "RECIBOS", ejecutaremos el comando:
+   - **Respuesta correcta:** mv PAGOS RECIBOS
+   - **Clave:** mv origen destino mueve o renombra: mv PAGOS RECIBOS.
+7. **[2025]** El framework de Wi-Fi en Android 14 y superior tiene tres HAL de Wi-Fi. Señale cuál es uno de ellos:
+   - **Respuesta correcta:** HAL de Hostapd.
+   - **Clave:** En Android 14 y posteriores hay tres HAL de Wi-Fi: Vendor HAL, Supplicant HAL y Hostapd HAL.
+8. **[2025]** Dentro de los elementos constitutivos de un sistema operativo, ¿cómo se denomina a la estructura de datos que contiene información sobre un proceso?
+   - **Respuesta correcta:** Bloque de control de proceso.
+   - **Clave:** El bloque de control de proceso (PCB) guarda el estado de cada proceso: PID, estado, registros, contador de programa, información de memoria y de E/S, etc.
+9. **[2025]** En el sistema operativo Android, ¿qué extensión tienen los archivos ejecutables Dalvik?
+   - **Respuesta correcta:** .dex
+   - **Clave:** Los ejecutables de Android tienen formato Dalvik Executable (.dex) y van empaquetados dentro del .apk.
+10. **[2024]** ¿Cuál es la función del kernel en un sistema operativo Unix/Linux?
+   - **Respuesta correcta:** Controlar los procesos, la memoria y la administración de dispositivos.
+   - **Clave:** El kernel gestiona los procesos (planificación), la memoria, los dispositivos y el sistema de ficheros, y ofrece las llamadas al sistema.
+11. **[2024]** Señale la respuesta INCORRECTA. Android NDK:
+   - **Respuesta correcta:** No permite la reutilización de código, no pudiendo usar bibliotecas de otros desarrolladores.
+   - **Clave:** El Android NDK permite escribir partes de la app en C/C++, invocadas mediante JNI, y reutilizar bibliotecas nativas existentes. Por eso es incorrecto que impida reutilizar código.
+12. **[2024]** ¿Cuál de los siguientes conceptos permite que un proceso ejecute múltiples tareas de manera simultánea o concurrente en un sistema operativo?
+   - **Respuesta correcta:** Hilos.
+   - **Clave:** Los hilos (threads) permiten que un proceso ejecute varias tareas de forma concurrente compartiendo su espacio de memoria. La segmentación y la paginación son técnicas de gestión de memoria.
+13. **[2023]** ¿Cuál de las versiones siguientes es la más reciente del sistema operativo macOS?
+   - **Respuesta correcta:** macOS Ventura
+   - **Clave:** El orden es Sierra (2016), Big Sur (2020), Monterey (2021) y Ventura (2022). De las opciones, la más reciente es Ventura.
+14. **[2023]** Cuál de las siguientes afirmaciones NO es correcta:
+   - **Respuesta correcta:** En Windows de 64 bits se admiten llamadas a procedimientos remotos (RPC) entre procesos de 64 y 32 bits solo en el mismo equipo.
+   - **Clave:** La afirmación incorrecta es la c): en Windows de 64 bits las RPC entre procesos de 32 y 64 bits funcionan tanto en el mismo equipo como entre equipos distintos. Lo que no se puede es cargar una DLL de otra arquitectura en un proceso.
+15. **[2023]** Señale la respuesta INCORRECTA sobre el kernel de un Sistema Operativo:
+   - **Respuesta correcta:** Es el núcleo del procesador.
+   - **Clave:** La afirmación incorrecta es la c): el kernel es el núcleo del sistema operativo, no del procesador. Gestiona el hardware, la planificación de procesos y las llamadas al sistema.
+16. **[2023]** En un sistema UNIX, cuál es la respuesta INCORRECTA:
+   - **Respuesta correcta:** El proceso init se refiere al proceso de arranque de un usuario.
+   - **Clave:** La afirmación incorrecta es la d): init (o systemd) es el primer proceso del sistema (PID 1), arrancado por el kernel, y de él descienden los demás. No es el arranque de un usuario.
+17. **[2023]** Dentro de los dispositivos Android, es posible encontrar un gran número de capas de personalización. Señale cuál NO es una de ellas:
+   - **Respuesta correcta:** PenPoint OS
+   - **Clave:** MIUI (Xiaomi), One UI (Samsung) y OriginOS (vivo) son capas de personalización de Android. PenPoint OS fue un sistema operativo para ordenadores con lápiz de los años 90.
+18. **[2018]** Indique cuál de las siguientes opciones NO corresponde con un identificador vinculado a información sobre un proceso en Linux:
+   - **Respuesta correcta:** TPID: identificador del hilo (thread) del proceso.
+   - **Clave:** Según la plantilla oficial, «TPID» no es un identificador de proceso. Linux usa PID, PPID, UID/GID y TID para los hilos.
+19. **[2018]** En un sistema operativo, indique el scheduler que decide qué proceso entra en el procesador para su ejecución:
+   - **Respuesta correcta:** Short term scheduler.
+   - **Clave:** El planificador a corto plazo (dispatcher) elige qué proceso listo pasa a la CPU; el de largo plazo admite trabajos y el de medio plazo gestiona la suspensión.
+20. **[2018]** La versión Pie de Android se corresponde con la versión:
+   - **Respuesta correcta:** 9.0
+   - **Clave:** Android 9 se llamó Pie (2018). Android 8 fue Oreo y Android 7, Nougat.
+21. **[2025]** ¿Cuál es el kernel sobre el que se basa Android?
+   - **Respuesta correcta:** Kernel de Linux.
+   - **Clave:** Android usa un kernel de Linux modificado. Mach (XNU) es la base de macOS e iOS.
+22. **[2025]** En el sistema operativo Linux, ¿cuál es la función principal del comando chmod?
+   - **Respuesta correcta:** Cambiar los permisos de acceso de un archivo o directorio.
+   - **Clave:** chmod cambia los permisos (lectura, escritura y ejecución) de ficheros y directorios. chown cambia el propietario, ln -s crea enlaces simbólicos y usermod -g modifica el grupo de un usuario.
+23. **[2024]** Señale la respuesta INCORRECTA. Android NDK:
+   - **Respuesta correcta:** No permite la reutilización de código, no pudiendo usar bibliotecas de otros desarrolladores.
+   - **Clave:** El Android NDK permite escribir partes de la app en C/C++, invocadas mediante JNI, y reutilizar bibliotecas nativas existentes. Por eso es incorrecto que impida reutilizar código.
+24. **[2024]** En sistemas operativos, cuando hablamos de Registro de Instrucción, ¿a qué nos estamos refiriendo?
+   - **Respuesta correcta:** Al registro que contiene la última instrucción leída.
+   - **Clave:** El registro de instrucción (IR) contiene la instrucción que se acaba de leer de memoria y que se va a decodificar y ejecutar. El contador de programa (PC) contiene la dirección de la siguiente instrucción.
+25. **[2022]** Cuál de las siguientes afirmaciones NO es correcta:
+   - **Respuesta correcta:** En una lista simple enlazada el primer y el último nodo están unidos juntos.
+   - **Clave:** La afirmación incorrecta es la d): unir el último nodo con el primero es propio de una lista circular, no de una lista simplemente enlazada, cuyo último nodo apunta a null.
+26. **[2022]** Entre las funciones de un Sistema Operativo NO se encuentra:
+   - **Respuesta correcta:** Constituir el conjunto de software y hardware necesario para el funcionamiento del ordenador.
+   - **Clave:** El sistema operativo es software: gestiona el hardware, pero no lo incluye. Sí son funciones suyas planificar la CPU, controlar los permisos de los usuarios y atender las interrupciones.
+27. **[2022]** ¿Cuál de los siguientes NO es un algoritmo de planificación utilizado en sistemas Windows y Linux?
+   - **Respuesta correcta:** Algoritmo de agrupación
+   - **Clave:** FCFS, SJF y Round Robin son algoritmos de planificación de procesos; los sistemas reales usan variantes, como la planificación por prioridades con quantum. El «algoritmo de agrupación» no es un algoritmo de planificación.
+28. **[2019]** ¿En Linux, qué tipo de proceso se corresponde con la característica de que, habiendo concluido, aún está presente en la tabla de procesos?
+   - **Respuesta correcta:** Proceso zombie.
+   - **Clave:** Un proceso zombi ya ha terminado, pero sigue en la tabla de procesos porque su padre no ha recogido su estado con wait(). Un huérfano es un proceso cuyo padre ha muerto y que adopta init.
+29. **[2019]** En un entorno UNIX, tenemos los permisos "rwxr-x-r–" sobre un determinado fichero. ¿Qué acción o acciones puede hacer un usuario del grupo del propietario del fichero?
+   - **Respuesta correcta:** Sólo leer y ejecutar.
+   - **Clave:** Los permisos rwx r-x r-- dan al propietario lectura, escritura y ejecución, al grupo lectura y ejecución (r-x) y a los demás, solo lectura.
+30. **[2018]** Señale cuál de los siguientes formatos de archivo de configuración de inicialización de Windows 10:
+   - **Respuesta correcta:** .ini
+   - **Clave:** Los ficheros .ini son ficheros de configuración de inicialización en Windows, con secciones [sección] y pares clave=valor, como desktop.ini. Hoy la mayor parte de la configuración está en el Registro. Los .msi son paquetes de instalación.
+31. **[2018]** En Linux, el directorio /boot:
+   - **Respuesta correcta:** Es el directorio que incluye todos los ejecutables y archivos necesarios en el proceso de arranque del sistema.
+   - **Clave:** /boot contiene lo necesario para arrancar el sistema: el núcleo (vmlinuz), el initramfs y la configuración del gestor de arranque (GRUB). La a) describe /etc, la c) /root y la d) /proc.
+32. **[2018]** La utilidad del comando 'tail' en UNIX es:
+   - **Respuesta correcta:** Permite ver las últimas líneas de un fichero.
+   - **Clave:** tail muestra las últimas líneas de un fichero (10 por defecto, o -n N); tail -f sigue el fichero en tiempo real, algo muy útil con los logs.
+33. **[2018]** La versión Pie de Android se corresponde con la versión:
+   - **Respuesta correcta:** 9.0
+   - **Clave:** Android 9 se llamó Pie (2018). Android 8 fue Oreo y Android 7, Nougat.

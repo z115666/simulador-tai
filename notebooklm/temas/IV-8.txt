@@ -1,0 +1,257 @@
+# TAI 2027 · Tema IV.8
+Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
+
+## Tema IV.8: Internet: arquitectura de red, origen, evolución y estado actual. Principales servicios. Protocolos HTTP, HTTPS y SSL/TLS
+
+Tema muy preguntado y con respuestas memorizables: códigos de estado HTTP, métodos seguros e idempotentes, puertos, novedades de HTTP/2 y HTTP/3, mensajes del handshake de TLS 1.3 y versiones que recomienda el CCN. Repasa el origen y la evolución de Internet y su gobernanza (IETF, ICANN, W3C), la arquitectura (TCP/IP, sistemas autónomos, BGP, IXP), los servicios principales (DNS, web, correo, transferencia de ficheros, acceso remoto, proxy y CDN), el protocolo HTTP en detalle (versiones, métodos, códigos, cabeceras y cookies) y la seguridad con HTTPS y SSL/TLS (certificados X.509, handshake, configuración segura).
+
+### Ideas clave para el examen
+- Origen: ARPANET (1969, Departamento de Defensa de EE. UU.); paso a TCP/IP el 1 de enero de 1983; la web (WWW) la crea Tim Berners-Lee en el CERN (1989-1991) con HTML, HTTP y URL.
+- Gobernanza: IETF crea los estándares de Internet (RFC); IAB supervisa la arquitectura; ISOC los acoge; ICANN e IANA coordinan nombres de dominio, direcciones IP y números de protocolo; los RIR (en Europa, RIPE NCC) reparten las direcciones; el W3C estandariza la web (HTML, CSS, accesibilidad).
+- Puertos: HTTP 80, HTTPS 443, FTP 21 (control) y 20 (datos en modo activo), SSH y SFTP 22, Telnet 23, SMTP 25, DNS 53, POP3 110, IMAP 143, LDAP 389, IMAPS 993, POP3S 995.
+- Métodos HTTP: seguros (no modifican el estado) GET, HEAD, OPTIONS y TRACE; idempotentes además PUT y DELETE (repetirlos deja el mismo resultado); POST y PATCH no son ni seguros ni idempotentes. PUT es idempotente pero NO seguro.
+- Códigos de estado: 1xx informativos, 2xx éxito (200, 201, 204), 3xx redirecciones (301, 302, 304), 4xx error del cliente (400, 401 no autenticado, 403 prohibido: sin autorización, 404, 429) y 5xx error del servidor (500, 502, 503 servicio no disponible, 504).
+- HTTP/2 (2015): binario (no textual), multiplexación de flujos en una sola conexión TCP, compresión de cabeceras HPACK y server push. HTTP/3 (2022): sobre QUIC (UDP), sin bloqueo de cabeza de línea y con TLS 1.3 integrado.
+- TLS 1.3 (RFC 8446, 2018) es la última versión: handshake en 1-RTT (y 0-RTT al reanudar), solo cifrados AEAD y secreto perfecto hacia adelante (ECDHE). El cliente inicia con ClientHello; el servidor responde con ServerHello. HelloRequest ya NO existe en TLS 1.3.
+- CCN-CERT: TLS mínimo 1.2 y recomendado 1.3; mantener el puerto 80 abierto solo para redirigir automáticamente a HTTPS y aplicar HSTS.
+- Un certificado X.509 contiene la clave PÚBLICA del sitio (nunca la privada), el sujeto, el emisor (la autoridad de certificación), el periodo de validez, el número de serie y la firma de la CA.
+
+### Normativa y referencias oficiales
+- RFC 9110: semántica de HTTP (métodos, códigos de estado, cabeceras) (https://www.rfc-editor.org/rfc/rfc9110)
+- RFC 9112, 9113 y 9114: HTTP/1.1, HTTP/2 y HTTP/3 (https://www.rfc-editor.org/rfc/rfc9114)
+- RFC 9000: QUIC, transporte multiplexado y seguro sobre UDP (https://www.rfc-editor.org/rfc/rfc9000)
+- RFC 8446: TLS 1.3 (https://www.rfc-editor.org/rfc/rfc8446)
+- RFC 8996: retirada de TLS 1.0 y TLS 1.1 (https://www.rfc-editor.org/rfc/rfc8996)
+- RFC 6797: HSTS (HTTP Strict Transport Security) (https://www.rfc-editor.org/rfc/rfc6797)
+- Guía CCN-STIC 807: criptología de empleo en el ENS (https://www.ccn-cert.cni.es/es/series-ccn-stic/800-guia-esquema-nacional-de-seguridad.html)
+- Real Decreto 311/2022, Esquema Nacional de Seguridad (https://www.boe.es/eli/es/rd/2022/05/03/311/con)
+
+### 1. Origen y evolución de Internet
+| Fecha | Hito |
+| --- | --- |
+| 1969 | ARPANET, red de la agencia ARPA del Departamento de Defensa de EE. UU., conecta 4 nodos con conmutación de paquetes |
+| 1971-1973 | Primer correo electrónico (Ray Tomlinson, uso de la @); Cerf y Kahn diseñan TCP/IP |
+| 1 de enero de 1983 | ARPANET adopta oficialmente TCP/IP; se separa MILNET para uso militar |
+| 1984 | Nace el DNS (Paul Mockapetris) |
+| 1986 | NSFNET, red troncal académica |
+| 1989-1991 | Tim Berners-Lee crea la World Wide Web en el CERN (HTML, HTTP, URL y el primer navegador y servidor) |
+| 1993 | Navegador Mosaic; la web se populariza. 1994: nace el W3C |
+| 1998 | Se crea ICANN; se publica IPv6 (hoy RFC 8200) |
+| 2000 en adelante | Banda ancha (ADSL, cable, fibra), web 2.0, móviles, nube, Internet de las cosas |
+| 2011 | IANA agota el último bloque de direcciones IPv4 libre |
+| 2015-2022 | HTTP/2 (2015), TLS 1.3 (2018), QUIC y HTTP/3 (2021-2022) |
+
+- Estado actual: más de 5.500 millones de usuarios, mayoría de tráfico desde móviles y de vídeo, cifrado HTTPS generalizado, despliegue progresivo de IPv6, concentración en grandes plataformas y CDN, y retos de neutralidad de la red, privacidad y ciberseguridad.
+- En España, la red académica es RedIRIS y la red de las Administraciones públicas es la Red SARA, conectada con la red europea TESTA-ng; el registro de dominios .es lo gestiona Red.es.
+
+### 2. Gobernanza y organismos de Internet
+| Organismo | Función |
+| --- | --- |
+| IETF (Internet Engineering Task Force) | Organismo abierto que crea los estándares técnicos de Internet, publicados como RFC (Request for Comments) |
+| IESG e IAB | Dirección del proceso de estándares del IETF / supervisión de la arquitectura de Internet |
+| ISOC (Internet Society) | Asociación que da cobertura organizativa al IETF y promueve Internet |
+| IRTF | Investigación a largo plazo |
+| ICANN | Coordina el sistema de nombres de dominio (DNS raíz, dominios de primer nivel) y las direcciones IP |
+| IANA | Funciones técnicas: asigna bloques de direcciones a los RIR, números de puerto y de protocolo, y gestiona la zona raíz |
+| RIR (registros regionales) | Reparten direcciones IP y números de sistema autónomo: RIPE NCC (Europa, Oriente Medio), ARIN, LACNIC, APNIC, AFRINIC |
+| W3C (World Wide Web Consortium) | Estándares de la web: HTML, CSS, XML, WCAG (accesibilidad) |
+| UIT, IEEE, ISO | Normalización de telecomunicaciones, redes locales y estándares generales |
+
+### 3. Arquitectura de Internet
+- Internet es una red de redes que usa la pila TCP/IP: capa de acceso a la red (Ethernet, wifi, 4G/5G), capa de Internet (IP, ICMP), capa de transporte (TCP, orientado a conexión y fiable; UDP, sin conexión; QUIC, sobre UDP) y capa de aplicación (HTTP, DNS, SMTP…). Principio extremo a extremo: la inteligencia está en los extremos y la red solo encamina.
+- Sistemas autónomos (AS): redes bajo una misma administración con un número ASN. Entre ellos se encamina con BGP (Border Gateway Protocol, el protocolo de enrutamiento exterior de Internet); dentro de cada uno, con OSPF o IS-IS.
+- Jerarquía de proveedores: operadores de nivel 1 (tier 1, red troncal mundial), de nivel 2 y de acceso (ISP). Se conectan mediante tránsito (pagado) o intercambio de tráfico (peering), a menudo en puntos neutros (IXP; en España, ESpanix y DE-CIX Madrid).
+- Direccionamiento: IPv4 (32 bits, agotado; se alarga con NAT y direcciones privadas RFC 1918: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) e IPv6 (128 bits, notación hexadecimal, autoconfiguración SLAAC, sin difusiones). Detalles en el tema IV.7.
+- Modelo cliente-servidor frente a P2P (entre iguales). Hoy predominan la nube, las CDN (redes de distribución de contenidos que sirven copias desde servidores cercanos al usuario) y la computación en el borde (edge).
+
+### 4. Principales servicios de Internet
+| Servicio | Protocolos y puertos | Notas |
+| --- | --- | --- |
+| Resolución de nombres | DNS (53 UDP; TCP para respuestas grandes y transferencias de zona). DoH (DNS sobre HTTPS, 443) y DoT (DNS sobre TLS, 853) | Traduce nombres legibles por personas en direcciones IP que procesan las máquinas. Jerarquía: raíz, dominios de primer nivel (TLD: .es, .com), segundo nivel y subdominios. DNSSEC firma las respuestas |
+| Web | HTTP (80), HTTPS (443) | Servidores Apache, Nginx, IIS; navegadores |
+| Correo electrónico | SMTP (25, 587 envío con autenticación, 465 SMTPS), POP3 (110/995), IMAP (143/993) | Detalle en el tema IV.3 |
+| Transferencia de ficheros | FTP (21 control, 20 datos en modo activo), FTPS (FTP sobre TLS: 990 implícito o 21 con AUTH TLS explícito), SFTP (sobre SSH, 22), SCP | FTP transfiere en ASCII (texto plano, adapta los saltos de línea) o binario (imágenes, ejecutables, comprimidos). Modo activo (el servidor abre la conexión de datos) y pasivo (la abre el cliente; mejor con cortafuegos) |
+| Acceso remoto | SSH (22), Telnet (23, sin cifrar: no usar), RDP (3389) | — |
+| Proxy y caché | Squid (proxy-caché que soporta HTTP, HTTP/2 y HTTPS), Varnish (acelerador inverso) | Proxy directo (de los clientes hacia Internet: filtrado y caché) y proxy inverso (delante de los servidores: balanceo, TLS, WAF) |
+| Otros | NTP (123), LDAP (389), mensajería instantánea, videoconferencia (WebRTC), streaming | — |
+
+- Registros DNS: A (IPv4), AAAA (IPv6), CNAME (alias), MX (servidor de correo), NS (servidores de nombres de la zona), PTR (resolución inversa), SOA (inicio de autoridad: información básica de la zona, servidor primario, correo del responsable, número de serie y temporizadores), TXT (texto; SPF, DKIM, DMARC), SRV (servicios), CAA (qué CA puede emitir certificados para el dominio).
+- Comandos: nslookup y dig para consultar DNS; ipconfig /flushdns (Windows) para vaciar la caché DNS; ipconfig /displaydns para verla; en Linux con systemd, resolvectl flush-caches.
+- SFTP frente a FTPS: SFTP es un protocolo distinto que funciona sobre SSH por un único puerto (22); FTPS es el FTP de siempre protegido con TLS y usa varios puertos. AMBOS admiten autenticación con usuario y contraseña y con claves o certificados: es falso que SFTP use solo certificados y FTPS solo contraseña.
+
+### 5. El protocolo HTTP
+HTTP (Hypertext Transfer Protocol) es el protocolo de aplicación de la web: cliente-servidor, basado en petición y respuesta y SIN ESTADO (cada petición es independiente; el estado se mantiene con cookies, sesiones o tokens). Una petición tiene línea de petición (método, URI, versión), cabeceras y cuerpo opcional; la respuesta, línea de estado (versión, código y frase), cabeceras y cuerpo.
+
+| Versión | Año y RFC | Novedades |
+| --- | --- | --- |
+| HTTP/0.9 | 1991 | Solo GET y HTML; sin cabeceras |
+| HTTP/1.0 | 1996, RFC 1945 | Cabeceras, códigos de estado, tipos MIME; una conexión por petición |
+| HTTP/1.1 | 1997; hoy RFC 9112 | Conexiones persistentes (keep-alive), cabecera Host obligatoria (alojamiento virtual), pipelining, transferencia por trozos (chunked), caché más rica |
+| HTTP/2 | 2015; hoy RFC 9113 | Protocolo BINARIO (tramas), multiplexación de varios flujos en una sola conexión TCP, compresión de cabeceras HPACK, priorización y server push. En la práctica siempre sobre TLS |
+| HTTP/3 | 2022, RFC 9114 | Sobre QUIC (UDP, RFC 9000) con TLS 1.3 integrado: elimina el bloqueo de cabeza de línea de TCP, conexión más rápida y migración de conexión al cambiar de red; compresión QPACK |
+
+- Una URL tiene esquema, autoridad (usuario, servidor y puerto), ruta, consulta (?clave=valor) y fragmento (#): https://www.ejemplo.es:443/ruta/recurso?id=5#seccion.
+
+### 6. Métodos y códigos de estado HTTP
+| Método | Uso | ¿Seguro? | ¿Idempotente? |
+| --- | --- | --- | --- |
+| GET | Obtener un recurso | Sí | Sí |
+| HEAD | Como GET pero solo cabeceras | Sí | Sí |
+| OPTIONS | Consultar los métodos admitidos (preflight de CORS) | Sí | Sí |
+| TRACE | Eco de la petición para diagnóstico (debe deshabilitarse) | Sí | Sí |
+| PUT | Crear o reemplazar por completo un recurso en una URI conocida | No | Sí |
+| DELETE | Eliminar un recurso | No | Sí |
+| POST | Enviar datos para que el servidor los procese o cree un recurso | No | No |
+| PATCH | Modificar parcialmente un recurso | No | No (en general) |
+| CONNECT | Abrir un túnel (HTTPS a través de un proxy) | No | No |
+
+- 1xx informativos: 100 Continue, 101 Switching Protocols (paso a WebSocket).
+- 2xx éxito: 200 OK, 201 Created, 202 Accepted, 204 No Content, 206 Partial Content.
+- 3xx redirección (el cliente debe realizar una acción adicional para completar la petición): 301 Moved Permanently, 302 Found, 303 See Other, 304 Not Modified (usar la caché), 307 y 308 (temporal y permanente conservando el método).
+- 4xx error del cliente: 400 Bad Request, 401 Unauthorized (falta autenticación o es incorrecta), 403 Forbidden (autenticado o no, NO tiene autorización para el recurso), 404 Not Found, 405 Method Not Allowed, 408 Request Timeout, 409 Conflict, 413 Content Too Large, 415 Unsupported Media Type, 429 Too Many Requests.
+- 5xx error del servidor: 500 Internal Server Error, 501 Not Implemented, 502 Bad Gateway, 503 Service Unavailable (servicio no disponible, por sobrecarga o mantenimiento), 504 Gateway Timeout.
+
+### 7. Cabeceras, cookies y seguridad de la aplicación web
+| Cabecera | Para qué sirve |
+| --- | --- |
+| Host | Nombre del servidor (obligatoria en HTTP/1.1) |
+| Content-Type / Accept | Tipo MIME del cuerpo / tipos que acepta el cliente |
+| Cache-Control, ETag, Last-Modified | Control de la caché y validación condicional |
+| Authorization / WWW-Authenticate | Credenciales (Basic, Bearer con token) / desafío de autenticación |
+| Set-Cookie / Cookie | El servidor crea una cookie / el navegador la reenvía |
+| Strict-Transport-Security (HSTS) | Obliga al navegador a usar solo HTTPS con el dominio durante un tiempo (max-age) |
+| Content-Security-Policy (CSP) | Limita los orígenes de scripts y recursos: mitiga XSS |
+| X-Frame-Options / frame-ancestors | Impide que la página se incruste en marcos ajenos: mitiga el clickjacking |
+| X-Content-Type-Options: nosniff | Evita que el navegador adivine el tipo de contenido |
+| Access-Control-Allow-Origin | CORS: qué orígenes pueden consumir el recurso desde otro dominio |
+
+- Atributos de las cookies: HttpOnly (los scripts del cliente no pueden leer la cookie: mitiga el robo de sesión por XSS), Secure (solo se envía por HTTPS), SameSite (Strict, Lax o None: mitiga CSRF), Expires o Max-Age, Domain y Path.
+- WAF (Web Application Firewall, cortafuegos de aplicación web): filtra y monitoriza el tráfico HTTP hacia los servidores web y bloquea ataques de la capa de aplicación (inyección SQL, XSS); por ejemplo ModSecurity. Ver OWASP Top 10 en los temas III.8 y IV.5.
+- Autenticación en la web: sesiones con cookies, tokens JWT, OAuth 2.0 y OpenID Connect; en la Administración, Cl@ve y certificados electrónicos.
+
+### 8. SSL y TLS
+TLS (Transport Layer Security) proporciona confidencialidad (cifrado simétrico), integridad (MAC o cifrado autenticado AEAD) y autenticación (certificados X.509 y criptografía asimétrica) a las comunicaciones sobre TCP. HTTPS es HTTP sobre TLS (puerto 443). SSL fue su predecesor, de Netscape.
+
+| Versión | Año | Estado |
+| --- | --- | --- |
+| SSL 2.0 y SSL 3.0 | 1995 y 1996 | Obsoletas e inseguras (SSL 3.0 vulnerable a POODLE; prohibido por la RFC 7568) |
+| TLS 1.0 y TLS 1.1 | 1999 y 2006 | Retiradas por la RFC 8996 (2021); no deben usarse |
+| TLS 1.2 | 2008, RFC 5246 | Mínimo aceptable; solo con suites robustas (ECDHE y AES-GCM) |
+| TLS 1.3 | 2018, RFC 8446 | Última versión estable y la recomendada |
+
+- Novedades de TLS 1.3: handshake en un solo viaje de ida y vuelta (1-RTT), con lo que se reduce la latencia; reanudación en 0-RTT (con riesgo de repetición); elimina algoritmos débiles (RSA para intercambio de claves, SHA-1, RC4, 3DES, modo CBC, compresión, renegociación); solo suites AEAD (AES-GCM, ChaCha20-Poly1305); secreto perfecto hacia adelante obligatorio (Diffie-Hellman efímero, ECDHE); cifra casi todo el handshake, incluido el certificado del servidor.
+- Handshake de TLS 1.3: lo inicia SIEMPRE el cliente con ClientHello (versiones, suites, key_share con su parte de la clave); si el servidor acepta los parámetros responde con ServerHello (y su key_share), seguido de mensajes ya cifrados: EncryptedExtensions, CertificateRequest (opcional), Certificate, CertificateVerify y Finished; el cliente termina con su Finished. Después pueden enviarse NewSessionTicket y KeyUpdate. Si el servidor necesita otro grupo de claves, responde con HelloRetryRequest.
+- Mensajes que NO existen en TLS 1.3: HelloRequest, ServerHelloDone, ServerKeyExchange, ClientKeyExchange y ChangeCipherSpec (este solo por compatibilidad).
+- TLS 1.2: el handshake necesita 2-RTT; el intercambio de claves puede ser RSA (sin secreto hacia adelante) o (EC)DHE.
+- SNI (Server Name Indication): el cliente indica el nombre del sitio en el ClientHello para que un mismo servidor aloje varios certificados. ECH (Encrypted Client Hello) lo cifra.
+- Otras capas seguras: DTLS (TLS sobre UDP), STARTTLS (eleva a TLS una conexión en claro en SMTP, IMAP, LDAP), mTLS (autenticación mutua con certificado de cliente).
+
+### 9. Certificados y despliegue seguro de HTTPS
+- Certificado X.509 v3: número de serie, algoritmo de firma, emisor (CA), periodo de validez, sujeto (con el nombre de dominio en el campo SAN), clave PÚBLICA del sujeto, extensiones (uso de clave, restricciones) y firma de la CA. NUNCA contiene la clave privada, que se queda en el servidor.
+- Para establecer la conexión, el navegador necesita la clave pública del certificado del sitio y valida la cadena de confianza hasta una CA raíz de su almacén. En TLS 1.3 la clave pública sirve para verificar la firma del servidor (CertificateVerify); la clave de sesión se acuerda con Diffie-Hellman efímero.
+- Tipos de validación: DV (solo dominio), OV (organización) y EV (validación extendida). En la Administración española se usan certificados cualificados de sede electrónica (eIDAS). Let's Encrypt emite certificados DV gratuitos automatizados con ACME.
+- Revocación: CRL (listas de revocación) y OCSP (consulta en línea; OCSP stapling).
+- Recomendaciones del CCN-CERT y del ENS: TLS 1.2 como mínimo y TLS 1.3 recomendado; suites con secreto hacia adelante y AEAD; claves RSA de 3072 bits o ECDSA P-256 o superior; certificados de CA reconocida; HSTS; mantener el puerto TCP 80 abierto solo para redirigir automáticamente a HTTPS; deshabilitar SSL, TLS 1.0 y 1.1 y los métodos HTTP innecesarios. Comprobar la configuración con herramientas como SSL Labs, testssl.sh o nmap --script ssl-enum-ciphers.
+
+### 10. Cómo lo pregunta el tribunal
+- Primera parte: códigos HTTP (403, 503, 3xx, 4xx), métodos seguros e idempotentes (PUT), HTTP/2 binario, ventajas de TLS 1.3 (1-RTT), mensajes del handshake (HelloRequest no existe en 1.3), quién inicia el handshake (el cliente), puerto de HTTPS, qué no contiene un certificado (la clave privada), atributo HttpOnly, registro SOA, IETF.
+- Supuesto de sistemas: recomendaciones del CCN sobre TLS y el puerto 80, SFTP frente a FTPS, proxy-caché Squid, WAF para filtrar el HTTP hacia los servidores web, ipconfig /flushdns.
+
+### Trampas típicas del tribunal INAP
+- PUT es idempotente pero NO seguro; POST no es ni seguro ni idempotente.
+- 401 = no autenticado; 403 = no tiene autorización (prohibido).
+- 503 = servicio no disponible; 500 = error interno; 502 = puerta de enlace incorrecta.
+- 3xx son redirecciones; los errores del cliente son 4xx.
+- HTTP/2 es BINARIO; HTTP/1.1 es textual.
+- HTTP/3 va sobre QUIC (UDP), no sobre TCP.
+- HelloRequest no existe en TLS 1.3.
+- El handshake TLS lo inicia el CLIENTE con ClientHello.
+- Un certificado nunca contiene la clave privada.
+- El CCN recomienda TLS 1.3 y acepta como mínimo TLS 1.2.
+- El CCN recomienda mantener el puerto 80 SOLO para redirigir a HTTPS, no cerrarlo sin más.
+- SFTP no es FTP sobre TLS: es un protocolo sobre SSH (puerto 22). FTPS sí es FTP con TLS.
+- HttpOnly impide leer la cookie desde JavaScript; Secure obliga a enviarla solo por HTTPS.
+- El registro SOA describe la zona; el MX indica el servidor de correo.
+- El IETF crea los estándares de Internet; ICANN coordina nombres y direcciones.
+
+### Flashcards de memorización rápida
+- **P:** Métodos HTTP seguros **R:** GET, HEAD, OPTIONS y TRACE.
+- **P:** Métodos idempotentes no seguros **R:** PUT y DELETE.
+- **P:** Código HTTP sin autorización **R:** 403 Forbidden (401 es falta de autenticación).
+- **P:** Código HTTP de servicio no disponible **R:** 503.
+- **P:** Clase 3xx **R:** Redirecciones: el cliente debe realizar una acción adicional.
+- **P:** HTTP/2 **R:** Binario, multiplexación en una conexión, HPACK y server push.
+- **P:** HTTP/3 **R:** Sobre QUIC (UDP) con TLS 1.3 integrado.
+- **P:** Principal ventaja de TLS 1.3 **R:** Handshake en 1-RTT (menor latencia) y solo algoritmos robustos con secreto hacia adelante.
+- **P:** Primer mensaje del handshake TLS **R:** ClientHello, enviado por el cliente; el servidor responde con ServerHello.
+- **P:** Recomendación CCN para TLS **R:** Mínimo 1.2; recomendada 1.3.
+- **P:** Atributo HttpOnly **R:** Impide que los scripts del cliente accedan a la cookie (mitiga XSS).
+- **P:** Registro DNS SOA **R:** Inicio de autoridad: datos básicos de la zona (primario, responsable, serie, temporizadores).
+- **P:** Vaciar la caché DNS en Windows **R:** ipconfig /flushdns.
+- **P:** SFTP frente a FTPS **R:** SFTP: sobre SSH, puerto 22. FTPS: FTP sobre TLS. Ambos admiten contraseña y claves o certificados.
+- **P:** Proxy-caché de software libre para HTTP y HTTPS **R:** Squid.
+
+### Preguntas oficiales reales INAP 2019-2025 (21 preguntas)
+1. **[2025]** Según la categorización habitual de métodos HTTP, ¿cuál de los siguientes métodos es idempotente pero NO seguro?
+   - **Respuesta correcta:** PUT
+   - **Clave:** PUT es idempotente (repetirlo deja el mismo estado) pero no seguro, porque modifica el recurso. GET es seguro e idempotente y POST no es ninguna de las dos cosas.
+2. **[2025]** ¿Cuál es una de las principales ventajas técnicas de TLS 1.3 respecto a TLS 1.2?
+   - **Respuesta correcta:** Permite completar el handshake en un solo viaje de ida y vuelta (1-RTT), reduciendo la latencia.
+   - **Clave:** TLS 1.3 completa el handshake en una sola ida y vuelta (1-RTT), o en 0-RTT al reanudar, y elimina algoritmos inseguros. Sigue usando certificados.
+3. **[2025]** En una interacción cliente-servidor mediante HTTP, ¿qué clase de códigos de estado indican que se ha producido un error por parte del cliente?
+   - **Respuesta correcta:** Códigos 4xx
+   - **Clave:** 4xx son errores del cliente (400, 401, 403, 404…). 5xx son errores del servidor, 2xx éxito y 3xx redirecciones.
+4. **[2025]** En el desarrollo de una aplicación web segura con HTTPS, ¿cuál es el propósito técnico del atributo "HttpOnly" en una cabecera "Set-Cookie"?
+   - **Respuesta correcta:** Impide que los scripts del lado del cliente accedan a la cookie, mitigando ataques XSS.
+   - **Clave:** HttpOnly impide que JavaScript lea la cookie (document.cookie), lo que limita el robo de sesión mediante XSS. Secure obliga a enviarla solo por HTTPS.
+5. **[2024]** ¿Qué código de respuesta HTTP se devuelve si el usuario que hace la petición NO tiene autorización para obtener la información?
+   - **Respuesta correcta:** 403
+   - **Clave:** 403 Forbidden: el servidor entiende la petición pero el usuario no tiene permiso. 401 indica que falta autenticarse, 405 que el método no está permitido y 407 que el proxy exige autenticación.
+6. **[2024]** Indique la respuesta correcta sobre el IETF (Internet Engineering Task Force):
+   - **Respuesta correcta:** Es un organismo creador de estándares en Internet.
+   - **Clave:** El IETF desarrolla los estándares técnicos de Internet (las RFC). La opción b) describe la IANA, la c) la ICANN y la d) el IGF.
+7. **[2024]** Sobre tipos de transferencia de archivos en el servicio FTP (File Transfer Protocol), es CORRECTO decir que:
+   - **Respuesta correcta:** El tipo ASCII es adecuado para transferir archivos de texto plano.
+   - **Clave:** En FTP, el tipo ASCII es para texto plano (convierte los finales de línea) y el binario (imagen) para cualquier otro fichero: imágenes, audio, ejecutables, comprimidos… No existe un tipo «multimedia».
+8. **[2023]** ¿Qué parte de un certificado de sitio web necesita un navegador para establecer una conexión segura HTTPS?
+   - **Respuesta correcta:** La clave pública del certificado del sitio web, para que el navegador descifre los mensajes enviados por ese sitio web.
+   - **Clave:** El navegador solo necesita la clave pública que va en el certificado del servidor. La clave privada nunca sale del servidor. En TLS la clave pública sirve para verificar la identidad del servidor y para el intercambio de claves; los datos se cifran después con claves de sesión simétricas.
+9. **[2019]** ¿Cuál es la última versión estable del protocolo TLS?
+   - **Respuesta correcta:** TLS 1.3
+   - **Clave:** TLS 1.3 (RFC 8446, de 2018) es la versión más reciente. TLS 1.4 no existe y SSL 3.0 está obsoleto.
+10. **[2019]** En el protocolo HTTP, el código de error que indica que el servicio no está disponible es el:
+   - **Respuesta correcta:** 503
+   - **Clave:** 503 Service Unavailable: el servidor no está disponible temporalmente (sobrecarga o mantenimiento). 500 es error interno, 501 método no implementado y 502, puerta de enlace incorrecta.
+11. **[2019]** ¿Cuál de los siguientes registros DNS proporciona información sobre las características básicas del dominio y de la zona en la que se encuentra?
+   - **Respuesta correcta:** SOA
+   - **Clave:** El registro SOA (Start of Authority) contiene los datos básicos de la zona: servidor primario, correo del responsable, número de serie y temporizadores (refresh, retry, expire, TTL mínimo).
+12. **[2018]** ¿Cuál de las siguientes afirmaciones sobre HTTP/2 es correcta?
+   - **Respuesta correcta:** Es un protocolo binario, a diferencia de HTTP 1.1
+   - **Clave:** HTTP/2 (RFC 7540, hoy RFC 9113) es binario. h2 es HTTP/2 sobre TLS y h2c, en texto plano.
+13. **[2018]** De acuerdo al RFC 8446, ¿cuál de las siguientes opciones NO representa uno de los tipos de mensajes mediante los que TLS v 1.3 negocia los parámetros de seguridad de la conexión?
+   - **Respuesta correcta:** HelloRequest
+   - **Clave:** HelloRequest existía en TLS 1.2 y se eliminó en TLS 1.3.
+14. **[2025]** Dentro de la arquitectura de servicios de Internet, ¿cuál es la función técnica destacada del servicio DNS?
+   - **Respuesta correcta:** Traducir nombres de dominio legibles para humanos en direcciones IP numéricas que las máquinas pueden procesar.
+   - **Clave:** El DNS traduce nombres de dominio a direcciones IP (registros A y AAAA) y viceversa (PTR). La traducción de IP a MAC la hace ARP.
+15. **[2025]** En una interacción cliente-servidor mediante HTTP, ¿qué clase de códigos de estado indican que se ha producido un error por parte del cliente?
+   - **Respuesta correcta:** Códigos 4xx
+   - **Clave:** 4xx son errores del cliente (400, 401, 403, 404…). 5xx son errores del servidor, 2xx éxito y 3xx redirecciones.
+16. **[2024]** Indique la respuesta correcta sobre el significado del conjunto de códigos de respuesta 3xx del protocolo HTTP:
+   - **Respuesta correcta:** Redirecciones: el cliente tiene que tomar una acción adicional para completar la petición.
+   - **Clave:** Los códigos 3xx son redirecciones: el cliente debe hacer algo más, como seguir la cabecera Location (301, 302, 304…). 2xx indica éxito, 4xx errores del cliente y 5xx errores del servidor.
+17. **[2022]** ¿Qué información NO contiene un certificado SSL/TLS?
+   - **Respuesta correcta:** La clave privada.
+   - **Clave:** El certificado contiene la clave pública, el sujeto o dominio, el emisor (la CA), el periodo de validez, el número de serie y la firma de la CA. La clave privada nunca forma parte del certificado.
+18. **[2022]** ¿Qué parte de un certificado de sitio web necesita un navegador para establecer una conexión segura HTTPS?
+   - **Respuesta correcta:** La clave pública del certificado del sitio web, para que el navegador descifre los mensajes enviados por ese sitio web.
+   - **Clave:** El navegador solo necesita la clave pública que va en el certificado del servidor. La clave privada nunca sale del servidor. En TLS la clave pública sirve para verificar la identidad del servidor y para el intercambio de claves; los datos se cifran después con claves de sesión simétricas.
+19. **[2019]** ¿Cuál de los siguientes registros DNS proporciona información sobre las características básicas del dominio y de la zona en la que se encuentra?
+   - **Respuesta correcta:** SOA
+   - **Clave:** El registro SOA (Start of Authority) contiene los datos básicos de la zona: servidor primario, correo del responsable, número de serie y temporizadores (refresh, retry, expire, TTL mínimo).
+20. **[2018]** ¿Qué puerto utiliza por defecto HTTPS?
+   - **Respuesta correcta:** 443
+   - **Clave:** HTTPS usa por defecto el puerto TCP 443. El 80 es HTTP, el 25 SMTP y el 143, IMAP.
+21. **[2018]** En un protocolo de conexión TLS v1.3, ¿quién inicia la conexión en el proceso Handshake?
+   - **Respuesta correcta:** El cliente.
+   - **Clave:** En TLS 1.3 el cliente inicia el handshake con ClientHello, en el que ya incluye su parte del intercambio de claves; el servidor responde con ServerHello.

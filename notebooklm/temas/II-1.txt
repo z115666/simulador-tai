@@ -1,0 +1,187 @@
+# TAI 2027 · Tema II.1
+Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
+
+## Tema II.1: Informática básica y arquitectura de equipos
+
+Qué es un sistema de información y cómo se representa la información dentro del ordenador (numeración, enteros, coma flotante y caracteres), cómo se comunica y detectan errores, y cómo está construido un equipo: CPU, memoria, buses, E/S y componentes de la placa base.
+
+### Ideas clave para el examen
+- El contador de programa (PC) apunta a la siguiente instrucción; el registro de instrucción (IR) guarda la que se ejecuta.
+- Complemento a 2 con n bits: de −2ⁿ⁻¹ a 2ⁿ⁻¹−1 (8 bits: −128 a 127), con un solo cero.
+- IEEE 754 simple: 1 bit de signo, 8 de exponente (sesgo 127) y 23 de mantisa; doble: 1, 11 y 52.
+- Von Neumann: memoria y bus únicos; Harvard: separados para datos e instrucciones.
+- Caché L1: dentro del núcleo, la más rápida y pequeña; SRAM no necesita refresco, DRAM sí.
+- Flynn: SISD, SIMD, MISD y MIMD. RISC (ARM, RISC-V) frente a CISC (x86).
+
+### Normativa y referencias oficiales
+- IEEE 754-2019 (coma flotante) (https://standards.ieee.org/ieee/754/6210/)
+- Unicode Standard (https://www.unicode.org/standard/standard.html)
+- Prefijos binarios IEC 80000-13 (KiB, MiB…)
+
+### 1. Informática y sistema de información
+Informática: tratamiento automático de la información mediante ordenadores. Un dato es un hecho sin interpretar; la información es el dato procesado con significado para quien lo recibe.
+
+Elementos constitutivos de un sistema de información (SI): hardware, software, datos, procedimientos (normas de uso), personas (usuarios y técnicos) y comunicaciones/redes. Un sistema informático es la parte tecnológica (hardware + software + datos) del SI.
+
+- Comunicación de la información: emisor → codificador → canal (con ruido) → decodificador → receptor; el mensaje se transmite con un código común.
+- Detección de errores: bit de paridad (detecta errores de un número impar de bits), suma de comprobación (checksum) y CRC (polinómico, muy usado en Ethernet y almacenamiento).
+- Corrección de errores: código Hamming (corrige 1 bit y detecta 2 en su versión extendida SECDED), códigos Reed-Solomon (CD, DVD, QR) y memoria ECC en servidores.
+
+### 2. Sistemas de numeración y unidades
+Sistema posicional en base b: cada dígito vale d·b^posición. Para pasar de binario a octal se agrupan 3 bits; a hexadecimal, 4 bits (un nibble). Hexadecimal usa 0-9 y A-F (A=10 … F=15).
+
+| Decimal | Binario | Octal | Hexadecimal |
+| --- | --- | --- | --- |
+| 10 | 1010 | 12 | A |
+| 15 | 1111 | 17 | F |
+| 16 | 1 0000 | 20 | 10 |
+| 255 | 1111 1111 | 377 | FF |
+| 256 | 1 0000 0000 | 400 | 100 |
+
+### 3. Representación de enteros, reales y caracteres
+| Método | Cómo funciona | Rango con n bits / clave de examen |
+| --- | --- | --- |
+| Signo-magnitud | Bit más significativo = signo; resto = valor absoluto | −(2ⁿ⁻¹−1) … +(2ⁿ⁻¹−1). Dos ceros (+0 y −0) |
+| Complemento a 1 | Negativo = invertir todos los bits | Mismo rango; también dos ceros |
+| Complemento a 2 | Negativo = C1 + 1. Es el que usan las CPU | −2ⁿ⁻¹ … 2ⁿ⁻¹−1. Un único cero. Con 8 bits: −128 … 127 |
+| Exceso a 2ⁿ⁻¹ | Se suma un sesgo fijo | Se usa en el exponente de IEEE 754 |
+| BCD | Cada dígito decimal en 4 bits | Calculadoras, banca; desperdicia combinaciones 1010-1111 |
+| IEEE 754 simple (32 b) | 1 bit signo · 8 exponente (sesgo 127) · 23 mantisa | ≈ 7 dígitos decimales significativos |
+| IEEE 754 doble (64 b) | 1 signo · 11 exponente (sesgo 1023) · 52 mantisa | ≈ 15-16 dígitos; define también ±∞ y NaN |
+
+- ASCII: 7 bits, 128 caracteres (0-31 de control; «A»=65, «a»=97, «0»=48). ASCII extendido / ISO-8859-1 (Latin-1) e ISO-8859-15 (añade €): 8 bits.
+- Unicode asigna un punto de código a cada carácter (U+0000 a U+10FFFF). Codificaciones: UTF-8 (1 a 4 bytes, compatible con ASCII, la estándar en web), UTF-16 (2 o 4 bytes, con pares sustitutos) y UTF-32 (4 bytes fijos).
+- Unidades: bit, nibble (4 bits), byte u octeto (8 bits). Prefijos SI decimales (1 kB = 1000 B, 1 MB = 10⁶ B) frente a prefijos binarios IEC (1 KiB = 1024 B, 1 MiB = 2²⁰ B, 1 GiB = 2³⁰ B).
+
+### 4. Arquitectura del ordenador: CPU
+Arquitectura Von Neumann: programa almacenado en una memoria única compartida por datos e instrucciones a través del mismo bus (de ahí el «cuello de botella de Von Neumann»). Arquitectura Harvard: memorias y buses separados para instrucciones y datos, lo que permite acceder a ambos a la vez (microcontroladores, DSP y cachés L1 divididas).
+
+| Elemento de la CPU | Función |
+| --- | --- |
+| Unidad de Control (UC) | Busca, decodifica y ordena la ejecución de las instrucciones; genera las señales de control. Incluye el reloj y el decodificador |
+| Contador de programa (PC) | Dirección de la SIGUIENTE instrucción a ejecutar |
+| Registro de instrucción (IR / RI) | Guarda la instrucción que se está ejecutando para que la UC la decodifique |
+| RDM (MAR) y RIM (MDR) | Registro de dirección de memoria y registro de datos/intercambio de memoria |
+| ALU (Unidad Aritmético-Lógica) | Operaciones aritméticas y lógicas. Usa el acumulador y el registro de estado (flags: cero, signo, acarreo, desbordamiento). Forma parte de la CPU |
+| Registros de propósito general | Memoria más rápida del sistema, dentro del propio procesador |
+
+- Ciclo de instrucción: búsqueda (fetch) → decodificación → ejecución (→ escritura del resultado). La segmentación (pipeline) solapa fases de varias instrucciones; una CPU superescalar lanza varias por ciclo.
+- RISC: pocas instrucciones simples de longitud fija, muchos registros, arquitectura load/store, ideal para pipeline y bajo consumo (ARM, RISC-V, MIPS). CISC: muchas instrucciones complejas de longitud variable, modos de direccionamiento variados y microcódigo (x86, x86-64).
+- Multinúcleo: varios núcleos en un mismo chip. SMT / Hyper-Threading: un núcleo físico ejecuta dos hilos lógicos.
+- Taxonomía de Flynn (instrucciones × datos): SISD (monoprocesador clásico), SIMD (una instrucción sobre muchos datos: GPU, extensiones AVX/NEON), MISD (raro, sistemas tolerantes a fallos) y MIMD (multiprocesadores y clústeres).
+
+### 5. Memoria, buses y entrada/salida
+| Nivel de la jerarquía | Tecnología | Características |
+| --- | --- | --- |
+| Registros | Biestables dentro de la CPU | Lo más rápido y pequeño |
+| Caché L1 | SRAM, dentro de cada núcleo | La más rápida y pequeña de las cachés; suele dividirse en instrucciones y datos (Harvard modificada) |
+| Caché L2 | SRAM, normalmente por núcleo | Mayor capacidad, algo más lenta |
+| Caché L3 | SRAM, compartida entre núcleos | La más grande y lenta de las cachés |
+| Memoria principal | DRAM (DDR4, DDR5, LPDDR5) | Volátil; los condensadores necesitan refresco periódico |
+| Almacenamiento | SSD, HDD, cinta | No volátil, gran capacidad, mayor latencia |
+
+- La caché funciona por el principio de localidad: temporal (lo usado volverá a usarse) y espacial (se usarán posiciones vecinas). Políticas de escritura: write-through (escribe en caché y memoria) y write-back (solo en caché hasta que se expulsa el bloque).
+- SRAM (biestables) es volátil pero NO necesita refresco; DRAM es volátil y SÍ necesita refresco. ROM, PROM (programable una vez), EPROM (se borra con luz ultravioleta), EEPROM (borrado eléctrico byte a byte) y Flash (borrado eléctrico por bloques; NOR para firmware y NAND para SSD/USB) son no volátiles.
+- Bus del sistema: conjunto de líneas que interconecta CPU, memoria y E/S. Bus de datos (bidireccional), bus de direcciones (unidireccional; n líneas direccionan 2ⁿ posiciones) y bus de control (lectura/escritura, interrupciones, reloj).
+- PCI Express (PCIe): bus serie punto a punto por carriles (x1, x4, x8, x16). Aprox. por carril y sentido: 3.0 ≈ 1 GB/s, 4.0 ≈ 2 GB/s, 5.0 ≈ 4 GB/s, 6.0 ≈ 8 GB/s (cada generación duplica).
+- Técnicas de E/S: programada o por sondeo (polling; la CPU espera), por interrupciones (el periférico avisa) y DMA (el controlador DMA transfiere bloques entre memoria y periférico sin ocupar a la CPU).
+
+### 6. Componentes internos del equipo microinformático
+- Placa base: socket del procesador, zócalos de memoria (DIMM; SO-DIMM en portátiles), chipset (controla la comunicación con E/S), ranuras PCIe y M.2, conectores SATA, USB y audio. Factores de forma: ATX, micro-ATX y mini-ITX.
+- Firmware: BIOS (heredado, tablas de particiones MBR) frente a UEFI (discos GPT de más de 2 TiB, arranque seguro Secure Boot, interfaz gráfica). El chip TPM 2.0 guarda claves (BitLocker, arranque medido) y es requisito de Windows 11.
+- Fuente de alimentación (eficiencia certificada 80 PLUS), refrigeración (disipador, ventiladores, refrigeración líquida), tarjeta gráfica o GPU (dedicada o integrada en la CPU), tarjeta de red (NIC) y controladores de almacenamiento.
+- Procesadores actuales: x86-64 de Intel y AMD; ARM en móviles, tabletas, Apple Silicon (M1 a M5) y servidores (Graviton, Ampere); RISC-V como juego de instrucciones abierto.
+
+### Trampas típicas del tribunal INAP
+- El PC (contador de programa) apunta a la SIGUIENTE instrucción; la instrucción en curso está en el registro de instrucción (IR).
+- La ALU es parte de la CPU (no de la memoria ni de la unidad de control).
+- Caché L1: dentro del núcleo, la más rápida y la de MENOR capacidad. La L3 es la mayor y suele ser compartida.
+- Complemento a 2 tiene un solo cero y un rango asimétrico: con 8 bits va de −128 a +127.
+- Harvard separa memorias y buses de datos e instrucciones; Von Neumann los comparte.
+- n líneas en el bus de direcciones permiten direccionar 2ⁿ posiciones (32 bits → 4 GiB).
+- 1 KiB = 1024 bytes (IEC); 1 kB = 1000 bytes (SI). El tribunal pregunta la diferencia.
+
+### Flashcards de memorización rápida
+- **P:** ¿Qué contiene el contador de programa (PC)? **R:** La dirección de memoria de la siguiente instrucción que se va a ejecutar.
+- **P:** Función del registro de instrucción (IR) **R:** Almacena la instrucción en ejecución para que la unidad de control la decodifique.
+- **P:** Rango de un entero de 8 bits en complemento a 2 **R:** −128 a +127 (−2⁷ a 2⁷−1), con un único cero.
+- **P:** Formato IEEE 754 de simple precisión **R:** 32 bits: 1 de signo, 8 de exponente (sesgo 127) y 23 de mantisa.
+- **P:** FF en hexadecimal equivale en decimal a… **R:** 255 (15·16 + 15). En binario 1111 1111.
+- **P:** Diferencia Von Neumann / Harvard **R:** Von Neumann: una memoria y un bus para datos e instrucciones. Harvard: memorias y buses separados, acceso simultáneo.
+- **P:** ¿Qué memoria es volátil y no necesita refresco? **R:** La SRAM (se usa en cachés). La DRAM sí necesita refresco.
+- **P:** Taxonomía de Flynn: ¿qué es SIMD? **R:** Una única instrucción aplicada a múltiples datos a la vez (GPU, AVX, NEON).
+- **P:** ¿Qué técnica de E/S libera a la CPU en transferencias de bloques? **R:** DMA (acceso directo a memoria).
+- **P:** UTF-8: tamaño de cada carácter **R:** Variable, de 1 a 4 bytes; los caracteres ASCII ocupan 1 byte.
+- **P:** RISC frente a CISC **R:** RISC: instrucciones simples de longitud fija, muchos registros, load/store (ARM, RISC-V). CISC: instrucciones complejas de longitud variable (x86).
+- **P:** ¿Qué aporta UEFI frente a BIOS? **R:** Discos GPT mayores de 2 TiB, Secure Boot, arranque más rápido e interfaz gráfica.
+
+### Preguntas oficiales reales INAP 2019-2025 (23 preguntas)
+1. **[2025]** ¿Qué nivel de caché está integrado físicamente dentro del núcleo del procesador, es el más rápido y tiene la menor capacidad de almacenamiento?
+   - **Respuesta correcta:** Caché L1.
+   - **Clave:** La caché L1 está dentro de cada núcleo: es la más rápida y la de menor capacidad. L2 suele ser por núcleo y L3, compartida.
+2. **[2025]** En relación con los componentes de un ordenador, ¿cuál es la función principal del bus del sistema?
+   - **Respuesta correcta:** Transferir datos, direcciones y señales de control entre la CPU, la memoria y los periféricos.
+   - **Clave:** El bus del sistema transporta datos, direcciones y señales de control entre la CPU, la memoria y la E/S. Ejecutar instrucciones es tarea de la CPU.
+3. **[2025]** ¿Cuál es la función del registro de instrucción dentro de la unidad de control?
+   - **Respuesta correcta:** Almacenar la instrucción que está siendo ejecutada.
+   - **Clave:** El registro de instrucción (IR) guarda la instrucción que se está ejecutando. La dirección de la siguiente instrucción la contiene el contador de programa (PC).
+4. **[2024]** ¿Qué es la taxonomía de Flynn?
+   - **Respuesta correcta:** Una clasificación para las computadoras con arquitectura paralela atendiendo al flujo de datos e instrucciones en un sistema.
+   - **Clave:** La taxonomía de Flynn clasifica las arquitecturas según los flujos de instrucciones y datos: SISD, SIMD, MISD y MIMD.
+5. **[2024]** Indique, de las siguientes palabras, cuál indica además un número hexadecimal válido:
+   - **Respuesta correcta:** ACCEDA
+   - **Clave:** Los dígitos hexadecimales son 0-9 y A-F. ACCEDA solo usa A, C, D y E; las demás palabras contienen O, S o G.
+6. **[2023]** La ALU es una parte de:
+   - **Respuesta correcta:** La CPU.
+   - **Clave:** La ALU (unidad aritmético-lógica) es una parte de la CPU, junto con la unidad de control y los registros.
+7. **[2023]** Señale la respuesta correcta sobre el modelo CISC:
+   - **Respuesta correcta:** La microprogramación es una característica esencial.
+   - **Clave:** En CISC la microprogramación es esencial: las instrucciones complejas se ejecutan mediante microcódigo. Las opciones b), c) y d) describen RISC (por ejemplo, ARM en los móviles).
+8. **[2019]** ¿Qué es la arquitectura ARM?
+   - **Respuesta correcta:** Una arquitectura avanzada para microprocesadores RISC.
+   - **Clave:** ARM (Advanced RISC Machines) es una arquitectura de procesadores RISC de bajo consumo, dominante en móviles y tabletas y presente también en ordenadores como los Mac con Apple Silicon.
+9. **[2019]** La arquitectura de ordenadores Harvard:
+   - **Respuesta correcta:** Tiene dos espacios de memoria separados, uno para datos y otro para instrucciones.
+   - **Clave:** La arquitectura Harvard separa la memoria y los buses de instrucciones y de datos. Von Neumann usa una memoria única para ambos.
+10. **[2018]** En relación con las funciones lógicas básicas. Suponiendo que a=0 y b=1, ¿cuál de las siguientes sentencias es INCORRECTA?
+   - **Respuesta correcta:** a NOR b = 1
+   - **Clave:** Con a=0 y b=1: XOR=1, XNOR=0, NOR=0 y NAND=1. Es incorrecta la que afirma que a NOR b = 1.
+11. **[2018]** Indique cuál de las siguientes unidades de medida de almacenamiento tiene mayor capacidad:
+   - **Respuesta correcta:** Yottabyte.
+   - **Clave:** Orden creciente: petabyte, exabyte, zettabyte y yottabyte (10²⁴ bytes).
+12. **[2018]** De entre los siguientes, ¿cuál NO es un componentes de la placa base de un ordenador?
+   - **Respuesta correcta:** Chip EAC.
+   - **Clave:** Zócalo, chipset y reloj son componentes de la placa base; «Chip EAC» no existe como componente.
+13. **[2018]** En cuanto al proceso de digitalización de la información, señale la información correcta:
+   - **Respuesta correcta:** En cuanto a la profundidad de color, si tenemos un 1 bit para describir el color de cada pixel podremos elegir 2 colores.
+   - **Clave:** Con 1 bit por píxel se representan 2¹ = 2 colores. HSB es tono, saturación y brillo; CMYK, cian, magenta, amarillo y negro; la resolución es la cantidad de píxeles, no su profundidad de color.
+14. **[2018]** En una transmisión se envían secuencialmente dos tramas (A:0111011 ; B:0011100). Para incorporar un mecanismo de detección de errores se va a añadir un bit de paridad impar a cada una. ¿Cuáles serían los bits de paridad impar en cada caso?
+   - **Respuesta correcta:** A:0 ; B:0
+   - **Clave:** Paridad impar: el total de unos debe ser impar. A tiene cinco unos (bit 0) y B tiene tres (bit 0).
+15. **[2025]** En relación con los componentes de un ordenador, ¿cuál es la función principal del bus del sistema?
+   - **Respuesta correcta:** Transferir datos, direcciones y señales de control entre la CPU, la memoria y los periféricos.
+   - **Clave:** El bus del sistema transporta datos, direcciones y señales de control entre la CPU, la memoria y la E/S. Ejecutar instrucciones es tarea de la CPU.
+16. **[2024]** ¿Qué es la taxonomía de Flynn?
+   - **Respuesta correcta:** Una clasificación para las computadoras con arquitectura paralela atendiendo al flujo de datos e instrucciones en un sistema.
+   - **Clave:** La taxonomía de Flynn clasifica las arquitecturas según los flujos de instrucciones y datos: SISD, SIMD, MISD y MIMD.
+17. **[2024]** Según el estándar IEEE 754-2008, un número en coma flotante de doble precisión es:
+   - **Respuesta correcta:** Una aproximación de 64 bits de un número real.
+   - **Clave:** En IEEE 754 la doble precisión (binary64) usa 64 bits: 1 de signo, 11 de exponente y 52 de mantisa. La simple precisión usa 32 bits.
+18. **[2024]** ¿Cuál de las siguientes respuestas se corresponden con el número 450 estando este representado en base decimal?
+   - **Respuesta correcta:** 111000010 en binario.
+   - **Clave:** 450 = 256 + 128 + 64 + 2 = 111000010₂. En octal es 702 y en hexadecimal, 1C2; 1F4 sería 500.
+19. **[2022]** La unidad de medida de la potencia de un microprocesador, FLOPS, indica:
+   - **Respuesta correcta:** El número de operaciones de coma flotante por segundo que puede realizar.
+   - **Clave:** FLOPS son las operaciones de coma flotante por segundo; los supercomputadores se miden en petaFLOPS o exaFLOPS. Las instrucciones por segundo se miden en MIPS y la frecuencia de reloj, en Hz.
+20. **[2022]** ¿Cómo se denomina a la agrupación de 4 bits?
+   - **Respuesta correcta:** Nibble
+   - **Clave:** Un nibble (o cuarteto) son 4 bits, medio byte, y equivale a un dígito hexadecimal.
+21. **[2019]** La arquitectura de ordenadores Harvard:
+   - **Respuesta correcta:** Tiene dos espacios de memoria separados, uno para datos y otro para instrucciones.
+   - **Clave:** La arquitectura Harvard separa la memoria y los buses de instrucciones y de datos. Von Neumann usa una memoria única para ambos.
+22. **[2018]** Indique qué ordenación es correcta respecto a la velocidad de acceso a los datos en distintos tipos de memoria de más rápida a menos rápida:
+   - **Respuesta correcta:** Registros de la CPU, Memoria Caché, Memoria Principal (RAM), Discos magnéticos.
+   - **Clave:** Orden de más rápida a más lenta: registros de la CPU, caché (L1, L2, L3), RAM, SSD y discos magnéticos. Cuanto más rápida es la memoria, más cara y de menor capacidad.
+23. **[2018]** En una transmisión se envían secuencialmente dos tramas (A:0111011 ; B:0011100). Para incorporar un mecanismo de detección de errores se va a añadir un bit de paridad impar a cada una. ¿Cuáles serían los bits de paridad impar en cada caso?
+   - **Respuesta correcta:** A:0 ; B:0
+   - **Clave:** Paridad impar: el total de unos debe ser impar. A tiene cinco unos (bit 0) y B tiene tres (bit 0).

@@ -2926,11 +2926,19 @@ window.TAI_TEMARIO.III = [
   "tit": "Arquitectura cliente/servidor y multicapa; arquitecturas de servicios web y protocolos asociados",
   "normas": [
    {
-    "nombre": "W3C · SOAP 1.2 y WSDL 2.0",
+    "nombre": "W3C · SOAP 1.2",
     "url": "https://www.w3.org/TR/soap12/"
    },
    {
-    "nombre": "R. Fielding (2000): Architectural Styles… (REST)",
+    "nombre": "W3C · WSDL 2.0",
+    "url": "https://www.w3.org/TR/wsdl20/"
+   },
+   {
+    "nombre": "OASIS · WS-Security, WS-SecureConversation, SAML 2.0 y UDDI",
+    "url": "https://www.oasis-open.org/standards/"
+   },
+   {
+    "nombre": "R. Fielding (2000): tesis doctoral que define REST",
     "url": "https://ics.uci.edu/~fielding/pubs/dissertation/top.htm"
    },
    {
@@ -2938,17 +2946,29 @@ window.TAI_TEMARIO.III = [
     "url": "https://spec.openapis.org/oas/latest.html"
    },
    {
-    "nombre": "OASIS · WS-Security, SAML",
-    "url": "https://www.oasis-open.org/standards/"
+    "nombre": "RFC 9110: semántica de HTTP",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110"
+   },
+   {
+    "nombre": "RFC 6749 (OAuth 2.0) y RFC 7519 (JWT)",
+    "url": "https://www.rfc-editor.org/rfc/rfc6749"
+   },
+   {
+    "nombre": "PAe · Plataforma de Intermediación de Datos y protocolo SCSP",
+    "url": "https://administracionelectronica.gob.es/ctt/svd"
    }
   ],
-  "resumen": "Modelo cliente/servidor (componentes, tipos de cliente, reparto de la lógica), arquitecturas de dos, tres y n capas y sus componentes (servidores web, de aplicaciones y de bases de datos, middleware), sistemas distribuidos, SOA y microservicios; servicios web SOAP (WSDL, UDDI, pila WS-*), REST (principios, métodos, códigos, OpenAPI), GraphQL, gRPC, mensajería y protocolos de seguridad e identidad (WS-Security, SAML, OAuth 2.0, OpenID Connect, JWT).",
+  "resumen": "Tema muy presente en los supuestos de desarrollo porque los sistemas de la Administración se integran con servicios web (Cl@ve, Notific@, GEISER, la Plataforma de Intermediación). Cubre el modelo cliente/servidor y el reparto de funciones, las arquitecturas de dos, tres y n capas, el middleware, la escalabilidad y el balanceo, SOA y microservicios, los servicios web SOAP (WSDL, UDDI, WSIL y WS-*), REST y el diseño de API, los códigos HTTP, la comparación entre estilos, las herramientas para documentar y probar, y la seguridad (WS-Security, SAML, OAuth 2.0, OpenID Connect, JWT y CORS).",
   "clave": [
-   "Tres capas: presentación, lógica de negocio y datos.",
-   "SOAP: mensajes XML (sobre, cabecera y cuerpo); WSDL describe el servicio; UDDI es el registro.",
-   "REST: recursos con URI, interfaz uniforme con los verbos HTTP, sin estado, cacheable y en capas.",
-   "Idempotentes: GET, PUT, DELETE, HEAD, OPTIONS. Seguros (no modifican): GET, HEAD, OPTIONS. POST no es idempotente.",
-   "WS-SecureConversation (OASIS) establece contextos de seguridad compartidos; SAML intercambia aserciones de autenticación; OAuth 2.0 autoriza; OpenID Connect autentica sobre OAuth."
+   "Tres capas: presentación, lógica de negocio y datos; cada capa solo habla con la contigua. Los datos pasan de una a otra en DTO. Inconveniente: MÁS comunicaciones entre capas, no menos.",
+   "SOA tiene cuatro componentes: servicio, proveedor, consumidor y registro de servicios.",
+   "SOAP 1.2 es la última versión. Mensaje siempre XML: Envelope (obligatorio), Header (opcional), Body (obligatorio) y Fault (opcional, dentro de Body). «Title» no existe.",
+   "WSDL describe el servicio; UDDI lo publica y localiza en un registro; WSIL es la alternativa descentralizada. Operaciones WSDL: one-way, request-response, solicit-response y notification.",
+   "REST es un estilo arquitectónico (Fielding, 2000), sin estado, con interfaz uniforme. Admite JSON, XML y otros formatos. No usa UDDI ni sirve para documentar servicios: se documenta con OpenAPI (YAML o JSON).",
+   "Seguros: GET, HEAD, OPTIONS, TRACE. Idempotentes: los anteriores más PUT y DELETE. POST y PATCH, no.",
+   "Códigos: 200 correcto; 201 recurso creado (con Location); 204 sin contenido; 400 petición incorrecta; 401 sin autenticar; 403 sin permiso; 404 no encontrado; 409 conflicto; 429 demasiadas peticiones; 500 error interno; 503 no disponible.",
+   "WS-Security firma, cifra e incorpora credenciales al mensaje SOAP (BinarySecurityToken lleva certificados X.509 o tickets Kerberos). WS-SecureConversation establece contextos de seguridad y deriva claves.",
+   "Java: JAX-RS (Jakarta RESTful Web Services) para REST y JAX-WS para SOAP; wsimport -p paquete fichero.wsdl genera las clases cliente. Spring Boot: @RestController y @GetMapping."
   ],
   "secciones": [
    {
@@ -2984,7 +3004,10 @@ window.TAI_TEMARIO.III = [
     },
     "lista": [
      "Ventajas: centralización del control y de los datos, escalabilidad, mantenimiento más sencillo, seguridad. Inconvenientes: el servidor puede ser cuello de botella o punto único de fallo, y la red introduce latencia.",
-     "Modelo alternativo: entre iguales (peer-to-peer, P2P), donde cada nodo es cliente y servidor."
+     "Modelo alternativo: entre iguales (peer-to-peer, P2P), donde cada nodo es cliente y servidor.",
+     "Reparto de funciones entre cliente y servidor (de menos a más carga en el cliente): presentación distribuida, presentación remota, lógica distribuida, gestión de datos remota y base de datos distribuida.",
+     "Cliente y servidor son PAPELES, no máquinas: un servidor de aplicaciones es cliente de la base de datos.",
+     "La validación en el cliente mejora la experiencia, pero no es un control de seguridad: se repite en el servidor."
     ]
    },
    {
@@ -3012,21 +3035,102 @@ window.TAI_TEMARIO.III = [
     "lista": [
      "Capa (tier) física frente a nivel (layer) lógico: varias capas lógicas pueden residir en la misma máquina.",
      "Componentes típicos: balanceador de carga, servidor web (Apache httpd, Nginx, IIS: contenido estático y proxy inverso), servidor de aplicaciones (Tomcat, WildFly, Kestrel), servidor de bases de datos, caché (Redis) y colas de mensajes.",
-     "Escalabilidad vertical (más recursos a la máquina) y horizontal (más máquinas detrás de un balanceador). Alta disponibilidad mediante redundancia y sesiones sin estado o compartidas."
+     "Escalabilidad vertical (más recursos a la máquina) y horizontal (más máquinas detrás de un balanceador). Alta disponibilidad mediante redundancia y sesiones sin estado o compartidas.",
+     "Ventajas de la arquitectura multinivel: modularidad, mantenimiento, reutilización, escalabilidad independiente por capa y seguridad (la base de datos no se expone). Inconvenientes: más saltos de red, más latencia y más complejidad. El examen da como INCORRECTO «menor coste de comunicaciones».",
+     "DTO (Data Transfer Object): objeto sin lógica que transporta datos entre capas. DAO: encapsula el acceso a datos. MVC organiza la capa de presentación; no es lo mismo que tres capas."
     ]
    },
    {
-    "h": "3. Sistemas distribuidos, SOA y microservicios",
+    "h": "3. Middleware, escalabilidad y alta disponibilidad",
+    "tabla": {
+     "cols": [
+      "Tipo de middleware",
+      "Ejemplos"
+     ],
+     "rows": [
+      [
+       "Acceso a datos",
+       "ODBC, JDBC, ADO.NET"
+      ],
+      [
+       "Llamada a procedimiento remoto",
+       "RPC, Java RMI (solo Java), CORBA (OMG: IDL y ORB, multilenguaje), DCOM (Microsoft), gRPC"
+      ],
+      [
+       "Orientado a mensajes (MOM)",
+       "JMS, AMQP (RabbitMQ), Apache Kafka, MQTT"
+      ],
+      [
+       "Monitor de transacciones",
+       "CICS, Tuxedo"
+      ],
+      [
+       "Servidor de aplicaciones",
+       "Tomcat (contenedor web), WildFly, WebLogic, IIS"
+      ],
+      [
+       "Bus de servicios (ESB)",
+       "Enrutado, transformación y orquestación entre sistemas"
+      ]
+     ]
+    },
+    "lista": [
+     "RPC: el stub del cliente empaqueta los parámetros (marshalling), los envía y el esqueleto del servidor los desempaqueta.",
+     "Mensajería: cola punto a punto (un único consumidor por mensaje) frente a publicación-suscripción (cada suscriptor recibe una copia). Desacopla en el tiempo y absorbe picos de carga.",
+     "Escalado vertical: más recursos en la misma máquina (tiene techo y no elimina el punto único de fallo). Escalado horizontal: más máquinas tras un balanceador; en los sistemas distribuidos la capacidad crece añadiendo máquinas (preguntado).",
+     "Balanceo: turno rotatorio (round robin), ponderado, menos conexiones o por IP de origen, con comprobaciones de salud. Problema de la sesión: sesiones pegajosas (sticky), sesión compartida (Redis) o servidor sin estado con token.",
+     "Proxy inverso (Nginx, Apache, HAProxy): delante de los servidores; termina TLS, almacena en caché y balancea. Proxy directo (Squid): delante de los clientes.",
+     "Alta disponibilidad: redundancia, conmutación por error (failover) y ausencia de puntos únicos de fallo. Un 99,9 % anual equivale a unas 8 horas y 46 minutos de parada."
+    ]
+   },
+   {
+    "h": "4. Sistemas distribuidos, SOA y microservicios",
     "lista": [
      "Sistema distribuido: conjunto de computadores independientes que se comunican por red y se coordinan para aparecer ante el usuario como un sistema único. Características: transparencia (de acceso, ubicación, replicación, fallos…), concurrencia, ausencia de reloj global, fallos independientes y escalabilidad. Teorema CAP (tema II.5).",
      "SOA (arquitectura orientada a servicios): la funcionalidad se expone como servicios reutilizables, débilmente acoplados y con contratos estándar; suele usar un bus de servicios empresarial (ESB) para orquestar, transformar y enrutar mensajes.",
      "Microservicios: aplicación compuesta por servicios pequeños, desplegables de forma independiente, cada uno con su propia base de datos, comunicados por API ligeras (REST, gRPC) o mensajería. Patrones: API Gateway, descubrimiento de servicios, circuit breaker, configuración centralizada, sagas para transacciones distribuidas. Se despliegan en contenedores (tema IV.3).",
      "Comunicación síncrona (petición-respuesta: REST, gRPC) frente a asíncrona (mensajería y eventos: colas JMS, RabbitMQ con AMQP, Apache Kafka, MQTT para IoT). Orquestación (un coordinador central) frente a coreografía (cada servicio reacciona a eventos).",
-     "RPC (llamada a procedimiento remoto) y sus evoluciones: Java RMI, CORBA (ORB e IDL, del OMG), DCOM, XML-RPC, JSON-RPC y gRPC."
-    ]
+     "RPC (llamada a procedimiento remoto) y sus evoluciones: Java RMI, CORBA (ORB e IDL, del OMG), DCOM, XML-RPC, JSON-RPC y gRPC.",
+     "Principios de SOA: contrato normalizado, bajo acoplamiento, abstracción, reutilización, autonomía, ausencia de estado, capacidad de ser descubierto y de componerse. Componentes: servicio, proveedor, consumidor y registro (preguntado con la PID).",
+     "Jakarta EE en microservicios: Jakarta RESTful Web Services para REST y MicroProfile para configuración, salud, métricas y tolerancia a fallos."
+    ],
+    "tabla": {
+     "cols": [
+      "Aspecto",
+      "SOA",
+      "Microservicios"
+     ],
+     "rows": [
+      [
+       "Tamaño",
+       "Servicios empresariales amplios",
+       "Servicios pequeños, uno por capacidad de negocio"
+      ],
+      [
+       "Comunicación",
+       "ESB, a menudo SOAP",
+       "API ligeras (REST, gRPC) y eventos"
+      ],
+      [
+       "Datos",
+       "Suelen compartirse",
+       "Base de datos propia por servicio"
+      ],
+      [
+       "Despliegue",
+       "Conjunto",
+       "Independiente, en contenedores"
+      ],
+      [
+       "Lógica de integración",
+       "En el bus",
+       "En los propios servicios («extremos inteligentes, tuberías simples»)"
+      ]
+     ]
+    }
    },
    {
-    "h": "4. Servicios web SOAP",
+    "h": "5. Servicios web SOAP",
     "p": "Un servicio web es un componente software que ofrece funcionalidad a través de la red mediante protocolos estándar e interoperables, con independencia de la plataforma y del lenguaje.",
     "tabla": {
      "cols": [
@@ -3057,13 +3161,19 @@ window.TAI_TEMARIO.III = [
      ]
     },
     "lista": [
+     "Mensaje SOAP: Envelope (raíz, obligatorio), Header (opcional), Body (obligatorio) y Fault (opcional, dentro de Body, para errores). SOAP 1.2 es la última versión; no existen 2.0 ni 2.1.",
+     "WSDL 1.1 frente a 2.0: portType pasa a llamarse interface; port, endpoint; definitions, description; y desaparece message. WSDL 2.0 describe el servicio a partir de un modelo abstracto de lo que ofrece y lo separa de los detalles concretos (binding y service).",
+     "Operaciones en WSDL 1.1: one-way (el servicio recibe y no responde), request-response (recibe y responde), solicit-response (envía y espera respuesta) y notification (envía y no espera respuesta).",
+     "UDDI: páginas blancas (contacto), amarillas (categoría) y verdes (información técnica). WSIL: documento de inspección en el propio sitio del proveedor; es un método alternativo de descubrimiento.",
      "Estilos: documento/literal (el recomendado por WS-I) y RPC/encoded. Enfoques de desarrollo: contract-first (primero el WSDL) o code-first.",
      "Pila WS-*: WS-Security (OASIS: firma y cifrado XML de los mensajes y tokens de seguridad: usuario/contraseña, X.509, SAML), WS-Trust (emisión de tokens por un STS), WS-SecureConversation (establecer y compartir contextos de seguridad y derivar claves de sesión), WS-Policy, WS-Addressing, WS-ReliableMessaging, WS-AtomicTransaction y WS-I Basic Profile (interoperabilidad).",
-     "Ejemplos en la Administración: la Plataforma de Intermediación de Datos y los servicios SCSP, SIR, Notific@ y @firma exponen servicios web SOAP firmados con WS-Security (y cada vez más REST)."
+     "Ejemplos en la Administración: la Plataforma de Intermediación de Datos y los servicios SCSP, SIR, Notific@ y @firma exponen servicios web SOAP firmados con WS-Security (y cada vez más REST).",
+     "Java: wsimport genera las clases cliente a partir de un WSDL (-p indica el paquete, -d el directorio de salida, -keep conserva los fuentes): wsimport -p notificaciones notifica.wsdl. wsgen hace lo contrario: genera los artefactos del servicio a partir de la clase. xjc genera clases desde un XSD.",
+     "En la Administración: Cl@ve, GEISER, Notific@ y la Plataforma de Intermediación (protocolo SCSP, Sustitución de Certificados en Soporte Papel, versión 3) exponen servicios SOAP; las peticiones se firman con WS-Security."
     ]
    },
    {
-    "h": "5. REST y API web",
+    "h": "6. REST y API web",
     "p": "REST (Representational State Transfer) es un estilo arquitectónico definido por Roy Fielding en su tesis doctoral (2000). Una API REST expone recursos identificados por URI que se manipulan mediante representaciones (JSON, XML) con los métodos de HTTP.",
     "lista": [
      "Restricciones: cliente-servidor; sin estado (stateless: cada petición contiene toda la información necesaria); cacheable; interfaz uniforme (identificación de recursos, manipulación mediante representaciones, mensajes autodescriptivos e hipermedia como motor del estado, HATEOAS); sistema en capas; y código bajo demanda (opcional).",
@@ -3120,7 +3230,91 @@ window.TAI_TEMARIO.III = [
     }
    },
    {
-    "h": "6. SOAP frente a REST",
+    "h": "7. Códigos de estado y buen diseño de una API REST",
+    "tabla": {
+     "cols": [
+      "Operación",
+      "Petición",
+      "Respuesta correcta"
+     ],
+     "rows": [
+      [
+       "Listar",
+       "GET /alumnos",
+       "200 OK con la colección"
+      ],
+      [
+       "Consultar uno",
+       "GET /alumnos/25",
+       "200 OK, o 404 Not Found"
+      ],
+      [
+       "Crear",
+       "POST /alumnos",
+       "201 Created, con la cabecera Location del nuevo recurso (no 200, 202 ni 204)"
+      ],
+      [
+       "Reemplazar",
+       "PUT /alumnos/25",
+       "200 OK o 204 No Content"
+      ],
+      [
+       "Modificar en parte",
+       "PATCH /alumnos/25",
+       "200 OK o 204 No Content"
+      ],
+      [
+       "Borrar",
+       "DELETE /alumnos/25",
+       "204 No Content"
+      ],
+      [
+       "Trabajo aceptado, aún sin terminar",
+       "POST /informes",
+       "202 Accepted"
+      ],
+      [
+       "Datos con formato incorrecto",
+       "Cualquiera",
+       "400 Bad Request"
+      ],
+      [
+       "Sin credenciales o no válidas",
+       "Cualquiera",
+       "401 Unauthorized"
+      ],
+      [
+       "Autenticado pero sin permiso",
+       "Cualquiera",
+       "403 Forbidden"
+      ],
+      [
+       "Conflicto (duplicado, versión)",
+       "POST o PUT",
+       "409 Conflict"
+      ],
+      [
+       "Tipo de contenido no admitido",
+       "POST o PUT",
+       "415 Unsupported Media Type"
+      ],
+      [
+       "Límite de peticiones superado",
+       "Cualquiera",
+       "429 Too Many Requests, con Retry-After"
+      ]
+     ]
+    },
+    "lista": [
+     "Ejemplo en Spring Boot (preguntado): @RestController en la clase y @GetMapping(\"/alumnos\") en el método que devuelve List<Alumno>. @RestController equivale a @Controller más @ResponseBody. En JAX-RS: @Path(\"/alumnos\"), @GET, @Produces(\"application/json\").",
+     "Documentación: OpenAPI (antes Swagger), en YAML o JSON; también RAML y API Blueprint. En SOAP, WSDL. REST no es un formato de documentación (preguntado).",
+     "Pruebas: Postman (para enviar JSON se elige Body → raw → JSON), curl, Insomnia; para SOAP, SoapUI.",
+     "Versionado: en la ruta (/v1/), en una cabecera o en un parámetro. Versionado semántico: MAYOR (cambios incompatibles), MENOR (funciones nuevas compatibles) y PARCHE (correcciones).",
+     "Formatos: se negocian con Accept (lo que el cliente admite) y Content-Type (lo que se envía). REST puede usar XML: la afirmación contraria es falsa (preguntado)."
+    ]
+   },
+   {
+    "h": "8. SOAP frente a REST",
     "tabla": {
      "cols": [
       "Aspecto",
@@ -3167,13 +3361,95 @@ window.TAI_TEMARIO.III = [
     }
    },
    {
-    "h": "7. Seguridad e identidad en servicios",
+    "h": "9. Seguridad e identidad en servicios",
     "lista": [
      "SAML 2.0 (OASIS): estándar XML para intercambiar aserciones de autenticación y autorización entre un proveedor de identidad (IdP) y un proveedor de servicios (SP); base del inicio de sesión único (SSO) federado. Cl@ve usa SAML para las pasarelas de identificación.",
      "OAuth 2.0 (RFC 6749): marco de AUTORIZACIÓN delegada. Roles: propietario del recurso, cliente, servidor de autorización y servidor de recursos. Flujos: código de autorización (con PKCE para aplicaciones públicas), credenciales de cliente y dispositivo; tokens de acceso y de refresco.",
      "OpenID Connect: capa de AUTENTICACIÓN sobre OAuth 2.0; emite un ID token en formato JWT.",
      "JWT (JSON Web Token, RFC 7519): cabecera, carga útil (claims) y firma, codificados en Base64URL y separados por puntos. Firmado (JWS), no necesariamente cifrado (JWE).",
-     "Buenas prácticas: TLS siempre, autenticación mutua con certificados en integraciones entre organismos, limitación de peticiones (rate limiting) frente a la denegación de servicio, pasarela de API, validación de esquemas y registro de auditoría."
+     "Buenas prácticas: TLS siempre, autenticación mutua con certificados en integraciones entre organismos, limitación de peticiones (rate limiting) frente a la denegación de servicio, pasarela de API, validación de esquemas y registro de auditoría.",
+     "CORS (Cross-Origin Resource Sharing): el SERVIDOR autoriza con cabeceras (Access-Control-Allow-Origin) y el NAVEGADOR lo aplica. Origen = protocolo + dominio + puerto. Las peticiones no simples envían antes una consulta previa (preflight) con OPTIONS. No protege al servidor de peticiones hechas fuera del navegador."
+    ],
+    "tabla": {
+     "cols": [
+      "Mecanismo",
+      "Para qué sirve"
+     ],
+     "rows": [
+      [
+       "WS-Security (OASIS)",
+       "Integridad (firma XML), confidencialidad (cifrado XML) y credenciales en la cabecera SOAP: UsernameToken y BinarySecurityToken (certificados X.509 y tickets Kerberos). Seguridad de extremo a extremo"
+      ],
+      [
+       "WS-SecureConversation",
+       "Establecer y compartir contextos de seguridad y derivar claves"
+      ],
+      [
+       "TLS / HTTPS",
+       "Protege el canal punto a punto, no el mensaje una vez entregado"
+      ],
+      [
+       "SAML 2.0",
+       "Aserciones XML entre proveedor de identidad y de servicio; SSO (Cl@ve)"
+      ],
+      [
+       "OAuth 2.0",
+       "Autorización delegada"
+      ],
+      [
+       "OpenID Connect",
+       "Autenticación sobre OAuth 2.0"
+      ],
+      [
+       "JWT",
+       "Token firmado; se envía en Authorization: Bearer"
+      ]
+     ]
+    }
+   },
+   {
+    "h": "10. Otros estilos de comunicación",
+    "tabla": {
+     "cols": [
+      "Estilo",
+      "Transporte",
+      "Cuándo conviene"
+     ],
+     "rows": [
+      [
+       "GraphQL",
+       "HTTP, un único punto final",
+       "El cliente elige los campos; evita pedir datos de más o de menos"
+      ],
+      [
+       "gRPC",
+       "HTTP/2 con Protocol Buffers (binario)",
+       "Comunicación interna de alto rendimiento y streaming"
+      ],
+      [
+       "WebSocket",
+       "Conexión TCP persistente que nace de una petición HTTP (101 Switching Protocols)",
+       "Comunicación bidireccional en tiempo real: chat, tableros"
+      ],
+      [
+       "SSE (Server-Sent Events)",
+       "HTTP",
+       "Avisos en un solo sentido, del servidor al cliente"
+      ],
+      [
+       "Webhook",
+       "HTTP",
+       "El servidor llama a la dirección del cliente cuando ocurre un evento"
+      ]
+     ]
+    }
+   },
+   {
+    "h": "11. Cómo lo pregunta el tribunal",
+    "lista": [
+     "Primera parte: última versión de SOAP, partes del mensaje, finalidad de WSDL 2.0, operación one-way, WSIL, qué no es característico de REST (UDDI), WS-SecureConversation, API de Java para REST (JAX-RS) y ventaja falsa de la arquitectura multinivel.",
+     "Supuestos: integración con Cl@ve, Notific@, GEISER y PID (SOAP, XML, WS-Security, wsimport), componentes de SOA, controlador REST en Spring Boot, código 201 al crear, documentación OpenAPI en YAML o JSON, Postman con cuerpo raw y DTO entre capas.",
+     "Pista: si el enunciado habla de sobre, contrato o firma del mensaje, es SOAP; si habla de recursos, URI y verbos HTTP, es REST. HEVC es un códec de vídeo, no un estándar de servicios web (preguntado)."
     ]
    }
   ],
@@ -3186,7 +3462,76 @@ window.TAI_TEMARIO.III = [
    "Un JWT firmado no está cifrado: su contenido es legible.",
    "WS-SecureConversation establece contextos de seguridad compartidos; WS-Security firma y cifra mensajes.",
    "En tres capas, la presentación no accede directamente a los datos.",
-   "GraphQL usa un único punto final y el cliente define los campos de la respuesta."
+   "GraphQL usa un único punto final y el cliente define los campos de la respuesta.",
+   "SOAP 1.2 es la última versión; no hay SOAP 2.0 (WSDL sí tiene versión 2.0).",
+   "REST puede devolver XML, JSON u otros formatos; no está limitado a JSON.",
+   "Al crear un recurso se responde 201 Created, no 200 ni 204.",
+   "401 = no autenticado; 403 = sin permiso.",
+   "wsimport parte del WSDL y genera clases; wsgen parte de la clase y genera el WSDL.",
+   "CORS lo autoriza el servidor y lo aplica el navegador; no es una defensa del servidor.",
+   "WS-Security protege el mensaje de extremo a extremo; HTTPS solo el canal."
+  ],
+  "flashcards": [
+   {
+    "f": "Componentes de SOA",
+    "b": "Servicio, proveedor, consumidor y registro de servicios."
+   },
+   {
+    "f": "Partes de un mensaje SOAP",
+    "b": "Envelope, Header (opcional), Body y Fault (opcional, dentro de Body)."
+   },
+   {
+    "f": "Última versión de SOAP",
+    "b": "SOAP 1.2."
+   },
+   {
+    "f": "Operación WSDL one-way",
+    "b": "El servicio recibe un mensaje y no responde."
+   },
+   {
+    "f": "WSIL",
+    "b": "Método alternativo y descentralizado de descubrimiento de servicios web."
+   },
+   {
+    "f": "Autor y año de REST",
+    "b": "Roy Fielding, tesis doctoral de 2000."
+   },
+   {
+    "f": "Única restricción opcional de REST",
+    "b": "Código bajo demanda."
+   },
+   {
+    "f": "Código HTTP al crear un recurso",
+    "b": "201 Created."
+   },
+   {
+    "f": "Formatos de OpenAPI",
+    "b": "YAML y JSON."
+   },
+   {
+    "f": "API de Java para REST y para SOAP",
+    "b": "JAX-RS (Jakarta RESTful Web Services) y JAX-WS."
+   },
+   {
+    "f": "wsimport -p paquete fichero.wsdl",
+    "b": "Genera las clases cliente de un servicio SOAP en ese paquete."
+   },
+   {
+    "f": "BinarySecurityToken",
+    "b": "Elemento de WS-Security para certificados X.509 y tickets Kerberos."
+   },
+   {
+    "f": "WS-SecureConversation",
+    "b": "Establece y comparte contextos de seguridad y deriva claves."
+   },
+   {
+    "f": "DTO",
+    "b": "Objeto sin lógica que transporta datos entre capas."
+   },
+   {
+    "f": "Cuerpo JSON en Postman",
+    "b": "Body → raw."
+   }
   ]
  },
  {
@@ -3794,84 +4139,217 @@ window.TAI_TEMARIO.III = [
   "tit": "Accesibilidad, diseño universal y usabilidad; confidencialidad y disponibilidad en puestos de usuario; seguridad en el desarrollo",
   "normas": [
    {
-    "nombre": "RD 1112/2018, accesibilidad de sitios web y aplicaciones móviles del sector público",
+    "nombre": "RD 1112/2018, de 7 de septiembre, accesibilidad de sitios web y aplicaciones móviles del sector público",
     "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-12699"
+   },
+   {
+    "nombre": "Directiva (UE) 2016/2102, accesibilidad de los sitios web y aplicaciones móviles del sector público",
+    "url": "https://eur-lex.europa.eu/eli/dir/2016/2102/oj?locale=es"
    },
    {
     "nombre": "W3C · WCAG 2.2",
     "url": "https://www.w3.org/TR/WCAG22/"
    },
    {
+    "nombre": "W3C · WAI-ARIA 1.2",
+    "url": "https://www.w3.org/TR/wai-aria-1.2/"
+   },
+   {
     "nombre": "Portal de Accesibilidad (PAe) y Observatorio de Accesibilidad Web",
     "url": "https://administracionelectronica.gob.es/pae_Home/pae_Estrategias/pae_Accesibilidad.html"
    },
    {
-    "nombre": "OWASP Top 10",
-    "url": "https://owasp.org/www-project-top-ten/"
+    "nombre": "OWASP Top 10:2025",
+    "url": "https://owasp.org/Top10/2025/"
+   },
+   {
+    "nombre": "RD 311/2022, Esquema Nacional de Seguridad (medidas mp.eq, mp.si y mp.sw)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191"
    }
   ],
-  "resumen": "Marco normativo de la accesibilidad digital (Directiva 2016/2102, RD 1112/2018, norma UNE-EN 301 549, Ley 11/2023), pautas WCAG (principios, niveles, criterios), diseño universal y técnicas de accesibilidad; usabilidad (ISO 9241, heurísticas de Nielsen, diseño centrado en el usuario y pruebas); protección de la confidencialidad y la disponibilidad en el puesto de usuario; y seguridad en el ciclo de desarrollo (principios, modelado de amenazas, OWASP Top 10, SAST, DAST, IAST, SCA y pruebas de penetración).",
+  "resumen": "Tema muy preguntado, repartido entre la primera parte y los supuestos de desarrollo. Cubre el marco legal de la accesibilidad digital (Directiva 2016/2102, RD 1112/2018 artículo por artículo, norma UNE-EN 301 549 y Ley 11/2023), las pautas WCAG y la familia de estándares del W3C (ATAG, UAAG y WAI-ARIA), la accesibilidad en el código HTML y en los documentos, el diseño universal, la usabilidad (ISO 9241 y las diez heurísticas de Nielsen), la protección de la confidencialidad y la disponibilidad en el puesto de usuario, y la seguridad en el desarrollo: principios, modelado de amenazas, OWASP Top 10 de 2025, cabeceras de seguridad y análisis SAST, DAST, IAST y SCA.",
   "clave": [
-   "RD 1112/2018: sitios web y apps del sector público deben cumplir la UNE-EN 301 549 (equivalente a WCAG 2.1 nivel AA) y publicar una declaración de accesibilidad.",
-   "WCAG: principios perceptible, operable, comprensible y robusto (POUR); niveles A, AA y AAA.",
-   "Usabilidad (ISO 9241-11): grado en que un producto puede ser usado por usuarios específicos para lograr objetivos con eficacia, eficiencia y satisfacción en un contexto de uso.",
-   "SAST: código fuente, caja blanca, sin ejecutar. DAST: aplicación en ejecución, caja negra. IAST: instrumentación en ejecución. SCA: dependencias de terceros.",
-   "OWASP Top 10 (2021): el primer riesgo es la pérdida de control de acceso; la inyección es el tercero."
+   "RD 1112/2018: se aplica a todo el sector público y a la Administración de Justicia. Los sitios web y las apps deben ser perceptibles, operables, comprensibles y robustos (art. 5) y se presumen conformes si cumplen la norma armonizada EN 301 549 (art. 6), que para la web equivale a WCAG 2.1 nivel AA.",
+   "Plazos del RD 1112/2018: respuesta a solicitudes de información accesible y quejas, 20 días HÁBILES (art. 12); aclaraciones del interesado, 10 días hábiles; reclamación, 2 MESES (art. 13); declaración de accesibilidad, actualizada al menos UNA VEZ AL AÑO (art. 15); tres informes anuales antes del 1 de octubre (art. 19); informe a la Comisión cada 3 años (art. 18).",
+   "WCAG: 4 principios (perceptible, operable, comprensible y robusto), pautas, criterios de conformidad y niveles A, AA y AAA. Vigente: WCAG 2.2 (2023).",
+   "Familia W3C-WAI: WCAG = contenido; ATAG = herramientas de autor; UAAG = agentes de usuario (navegadores); WAI-ARIA = componentes dinámicos.",
+   "Usabilidad (ISO 9241-11): eficacia, eficiencia y satisfacción en un contexto de uso. Nielsen: 10 heurísticas; la sexta es «reconocer ANTES que recordar».",
+   "OWASP Top 10, edición vigente: 2025. A01 pérdida de control de acceso, A02 configuración de seguridad incorrecta, A03 fallos en la cadena de suministro del software, A04 fallos criptográficos, A05 inyección. En la de 2021 la inyección era A03.",
+   "SAST: código fuente, sin ejecutar (caja blanca; SonarQube). DAST: aplicación en ejecución (caja negra; OWASP ZAP). IAST: instrumentación en ejecución. SCA: dependencias de terceros.",
+   "XSS se previene validando la entrada y escapando la salida, con CSP y cookies HttpOnly; CSRF, con tokens antifalsificación y SameSite; inyección SQL, con consultas parametrizadas; rastreo MIME, con X-Content-Type-Options: nosniff; abuso de peticiones, con limitación de tasa y código HTTP 429."
   ],
   "secciones": [
    {
-    "h": "1. Marco normativo de la accesibilidad digital",
-    "lista": [
-     "Directiva (UE) 2016/2102, sobre la accesibilidad de los sitios web y aplicaciones para dispositivos móviles de los organismos del sector público, transpuesta por el Real Decreto 1112/2018, de 7 de septiembre.",
-     "Ámbito del RD 1112/2018: todo el sector público (AGE, CCAA, entidades locales, sector público institucional, universidades) y otras entidades financiadas mayoritariamente con fondos públicos. Exclusiones y excepciones: documentos ofimáticos publicados antes del 20-9-2018 (salvo necesarios para procesos administrativos activos), contenidos multimedia pregrabados anteriores al 23-9-2020, multimedia en directo, mapas en línea (si se da alternativa), contenidos de terceros no financiados ni controlados por el organismo, archivos que no se actualizan y extranets o intranets anteriores al 23-9-2019 hasta su revisión sustancial.",
-     "Requisitos: cumplir la norma armonizada UNE-EN 301 549 (requisitos de accesibilidad de productos y servicios TIC), que para la web incorpora los criterios de nivel A y AA de las WCAG 2.1. Carga desproporcionada: puede alegarse motivadamente.",
-     "Declaración de accesibilidad: obligatoria, en formato accesible, con la situación de cumplimiento, el contenido no accesible y sus alternativas, la fecha y un mecanismo de comunicación (consultas, quejas y solicitudes de información accesible). Se revisa y actualiza periódicamente (al menos una vez al año).",
-     "Comunicaciones y quejas de los usuarios: respuesta en el plazo de 20 días hábiles; si no es satisfactoria, procedimiento de reclamación.",
-     "Seguimiento: cada Administración designa una Unidad responsable de accesibilidad; el Observatorio de Accesibilidad Web (SGAD) realiza revisiones periódicas, y España informa a la Comisión Europea.",
-     "Otras normas: Ley General de derechos de las personas con discapacidad (RDL 1/2013) y Ley 11/2023 (transposición del Acta Europea de Accesibilidad, Directiva 2019/882, para productos y servicios del sector privado: aplicable desde el 28-6-2025)."
-    ]
-   },
-   {
-    "h": "2. Pautas WCAG",
-    "p": "Las Pautas de Accesibilidad para el Contenido Web (WCAG) son la recomendación de la Iniciativa de Accesibilidad Web (WAI) del W3C. Versiones: WCAG 1.0 (1999), 2.0 (2008, norma ISO/IEC 40500), 2.1 (2018, añade criterios para móviles y discapacidad cognitiva y baja visión) y 2.2 (2023, añade 9 criterios, como el tamaño mínimo de los objetivos táctiles y el foco no oculto). WCAG 3.0 está en desarrollo.",
+    "h": "1. Marco jurídico de la accesibilidad digital",
+    "p": [
+     "La Directiva (UE) 2016/2102 obliga a los Estados a garantizar la accesibilidad de los sitios web y las aplicaciones móviles de los organismos del sector público. España la transpuso con el Real Decreto 1112/2018, de 7 de septiembre (en vigor desde el 20-9-2018). La Directiva (UE) 2019/882, o Acta Europea de Accesibilidad, extiende obligaciones a productos y servicios del sector privado (comercio electrónico, banca, transporte, libros electrónicos) y se transpuso con la Ley 11/2023; se aplica desde el 28-6-2025.",
+     "La Convención de la ONU sobre los derechos de las personas con discapacidad (2006), el art. 49 de la Constitución y el RDL 1/2013 completan el marco (tema I.5)."
+    ],
     "tabla": {
      "cols": [
-      "Principio",
-      "Significado",
-      "Ejemplos de criterios"
+      "Artículo del RD 1112/2018",
+      "Contenido que se pregunta"
      ],
      "rows": [
       [
-       "Perceptible",
-       "La información y la interfaz deben presentarse de forma que los usuarios puedan percibirlas",
-       "Texto alternativo en imágenes (1.1.1), subtítulos y audiodescripción, contenido adaptable, contraste mínimo 4,5:1 para texto normal y 3:1 para texto grande (1.4.3, nivel AA), redimensionado al 200 %, ajuste del contenido sin desplazamiento horizontal"
+       "2 · Ámbito subjetivo",
+       "AGE, comunidades autónomas, entidades locales, sector público institucional, asociaciones constituidas por ellos y Administración de Justicia"
       ],
       [
-       "Operable",
-       "Los componentes y la navegación deben poder utilizarse",
-       "Todo accesible por teclado (2.1.1), sin trampas de teclado, tiempo suficiente, no provocar convulsiones (no más de 3 destellos por segundo), saltar bloques, títulos de página, orden del foco, propósito de los enlaces, foco visible"
+       "3.2 · Contenido accesible",
+       "Información textual y no textual, documentos y formularios descargables, multimedia pregrabado, interacción bidireccional, formularios digitales y procesos de identificación, autenticación, firma y pago (preguntado)"
       ],
       [
-       "Comprensible",
-       "La información y el manejo deben ser comprensibles",
-       "Idioma de la página (lang), comportamiento predecible, identificación de errores, etiquetas e instrucciones, sugerencias ante errores"
+       "3.4 · Contenidos excluidos",
+       "Ofimática publicada antes de la entrada en vigor, salvo la necesaria para tareas administrativas activas; multimedia pregrabado anterior; multimedia en directo; mapas (con alternativa si son de navegación); contenidos de terceros ajenos al control del organismo; ciertas reproducciones de patrimonio"
       ],
       [
-       "Robusto",
-       "El contenido debe poder interpretarse por diversos agentes de usuario, incluidas las tecnologías de apoyo",
-       "Nombre, función y valor de los componentes (ARIA), mensajes de estado"
+       "5 y 6 · Requisitos y presunción",
+       "Perceptibles, operables, comprensibles y robustos. Presunción de conformidad si se cumple la norma armonizada (EN 301 549)"
+      ],
+      [
+       "7 · Carga desproporcionada",
+       "Excepción motivada y limitada al contenido concreto; exige evaluación previa por escrito, revisada al menos una vez al año. NO la justifican la falta de prioridad, de tiempo o de conocimientos"
+      ],
+      [
+       "10-12 · Comunicación",
+       "Dos vías: comunicaciones sobre accesibilidad (correo o formulario, y además teléfono u oficina) y solicitudes de información accesible y quejas, con respuesta en 20 días hábiles. Sin respuesta en plazo: se entiende no aceptada"
+      ],
+      [
+       "13 · Reclamación",
+       "Ante la Unidad responsable de accesibilidad; respuesta en 2 meses; silencio desestimatorio"
+      ],
+      [
+       "15 · Declaración de accesibilidad",
+       "Enlace «Accesibilidad» desde todas las páginas; partes no accesibles y motivos, mecanismo de comunicación y enlace a la reclamación; actualización mínima anual"
+      ],
+      [
+       "16 · Unidad responsable",
+       "En la AGE, en el ámbito de cada Subsecretaría; en las comunidades autónomas, una para todo el ámbito autonómico"
+      ],
+      [
+       "17 · Revisiones",
+       "En el diseño, antes de la puesta en funcionamiento y periódicas; combinan revisión automática y revisión manual experta. Certificación voluntaria por entidad acreditada por ENAC"
+      ],
+      [
+       "18-20 · Seguimiento",
+       "Informe a la Comisión Europea cada 3 años (el primero, el 23-12-2021); tres informes anuales de cada Unidad antes del 1 de octubre; Red de Contactos de Accesibilidad Digital"
       ]
      ]
     },
     "lista": [
-     "Niveles de conformidad: A (mínimo), AA (el exigido por la normativa) y AAA (máximo). Cada pauta tiene criterios de conformidad verificables.",
-     "WAI-ARIA: atributos para dotar de semántica accesible a componentes dinámicos (role, aria-label, aria-expanded, aria-live). Primera regla de ARIA: usar HTML nativo siempre que sea posible.",
-     "Tecnologías de apoyo: lectores de pantalla (JAWS, NVDA, VoiceOver, TalkBack), magnificadores, líneas braille, control por voz y conmutadores.",
-     "Evaluación: herramientas automáticas (WAVE, axe, Lighthouse, TAW, Access Monitor del Observatorio) que solo detectan una parte de los problemas, más revisión manual y pruebas con usuarios."
+     "La STC 100/2019 declaró que parte de los arts. 12, 13, 16 y 17 no es legislación básica, por lo que las comunidades autónomas pueden regular su propio procedimiento.",
+     "Entrada en vigor (disposición final 5.ª): el real decreto está en vigor desde el 20-9-2018, pero el régimen de quejas y reclamaciones (arts. 10.2.b, 12 y 13) se aplicó al año para los sitios web nuevos y a los dos años para los ya publicados; todo lo relativo a aplicaciones móviles, desde el 23-6-2021.",
+     "Norma técnica: UNE-EN 301 549, «Requisitos de accesibilidad para productos y servicios TIC». El examen la ha preguntado como UNE-EN 301549:2019. Las versiones posteriores (V3.2.1, de 2021) siguen incorporando WCAG 2.1 nivel A y AA.",
+     "Accesibilidad en la contratación: las especificaciones técnicas de los contratos públicos deben tener en cuenta la accesibilidad universal y el diseño para todas las personas (art. 126 de la Ley 9/2017)."
     ]
    },
    {
-    "h": "3. Diseño universal",
+    "h": "2. Pautas WCAG 2.x",
+    "p": "Las Pautas de Accesibilidad para el Contenido Web (WCAG) las elabora la Iniciativa de Accesibilidad Web (WAI) del W3C. Se organizan en principios, pautas y criterios de conformidad comprobables. Versiones: 1.0 (1999), 2.0 (2008, norma ISO/IEC 40500), 2.1 (2018, 13 pautas y 78 criterios; añade móviles, baja visión y discapacidad cognitiva) y 2.2 (octubre de 2023, añade 9 criterios y elimina el 4.1.1 «Procesamiento»). Las 2.x son compatibles hacia atrás. WCAG 3.0 sigue siendo un borrador.",
+    "tabla": {
+     "cols": [
+      "Principio",
+      "Pautas",
+      "Criterios más preguntados"
+     ],
+     "rows": [
+      [
+       "1. Perceptible",
+       "1.1 Alternativas textuales · 1.2 Medios basados en el tiempo · 1.3 Adaptable · 1.4 Distinguible",
+       "Texto alternativo (1.1.1, A); subtítulos (1.2.2, A); contraste mínimo 4,5:1 y 3:1 en texto grande (1.4.3, AA); contraste mejorado 7:1 (1.4.6, AAA); texto ampliable al 200 % (1.4.4, AA); reajuste a 320 px sin desplazamiento en dos direcciones (1.4.10, AA)"
+      ],
+      [
+       "2. Operable",
+       "2.1 Accesible por teclado · 2.2 Tiempo suficiente · 2.3 Convulsiones y reacciones físicas · 2.4 Navegable · 2.5 Modalidades de entrada",
+       "Teclado (2.1.1, A); sin trampas de foco (2.1.2, A); no más de 3 destellos por segundo (2.3.1, A); saltar bloques (2.4.1, A); foco visible (2.4.7, AA); tamaño del objetivo de 24 × 24 px (2.5.8, AA, nuevo en 2.2)"
+      ],
+      [
+       "3. Comprensible",
+       "3.1 Legible · 3.2 Predecible · 3.3 Entrada de datos asistida",
+       "Idioma de la página (3.1.1, A); identificación de errores (3.3.1, A); etiquetas o instrucciones (3.3.2, A); autenticación accesible (3.3.8, AA, nuevo en 2.2)"
+      ],
+      [
+       "4. Robusto",
+       "4.1 Compatible",
+       "Nombre, función y valor (4.1.2, A); mensajes de estado (4.1.3, AA)"
+      ]
+     ]
+    },
+    "lista": [
+     "Trampa clásica: «Distinguible» (1.4) es del principio Perceptible y busca facilitar que se vea y oiga el contenido, separando el primer plano del fondo. «Convulsiones» (2.3) es de Operable. «Predecible» (3.2) es de Comprensible.",
+     "Conformidad: se declara para páginas completas y procesos completos. El nivel AA exige cumplir todos los criterios A y AA. El W3C no recomienda exigir AAA para sitios enteros.",
+     "ATAG (Authoring Tool Accessibility Guidelines): normas para que las herramientas de autor (gestores de contenidos, editores) sean accesibles y ayuden a generar contenido accesible. UAAG: para navegadores y reproductores.",
+     "Evaluación: herramientas automáticas (WAVE, axe, Lighthouse, TAW, QualWeb, y el Rastreador del Observatorio) que solo detectan una parte de los problemas; por eso el RD exige además revisión manual experta. Conviene añadir pruebas con usuarios de productos de apoyo.",
+     "Productos de apoyo: lectores de pantalla (JAWS, NVDA, VoiceOver, TalkBack, Orca), ampliadores, líneas braille, conmutadores, reconocimiento de voz."
+    ]
+   },
+   {
+    "h": "3. Accesibilidad en el código: HTML semántico y WAI-ARIA",
+    "p": "Los supuestos prácticos piden localizar errores de accesibilidad en fragmentos de HTML. La primera regla de ARIA es no usarla si existe un elemento HTML nativo que haga lo mismo.",
+    "tabla": {
+     "cols": [
+      "Elemento o atributo",
+      "Uso correcto"
+     ],
+     "rows": [
+      [
+       "<header>, <nav>, <main>, <section>, <article>, <footer>",
+       "Estructura semántica: permiten al lector de pantalla saltar entre regiones. Un solo <main> visible por página"
+      ],
+      [
+       "<h1> a <h6>",
+       "Jerarquía sin saltos: pasar de <h1> a <h3> sin <h2> es un problema de estructura (preguntado)"
+      ],
+      [
+       "alt en <img>",
+       "Describe la función o el contenido. Imagen decorativa: alt=\"\" (vacío, no ausente)"
+      ],
+      [
+       "<label for=\"id\">",
+       "Asocia la etiqueta con el campo. El atributo placeholder no la sustituye"
+      ],
+      [
+       "lang en <html>",
+       "Idioma de la página, para la pronunciación del lector"
+      ],
+      [
+       "<table> con <caption>, <th scope>",
+       "Tablas de datos con encabezados identificados; no usar tablas para maquetar"
+      ],
+      [
+       "role",
+       "Función del componente cuando no hay elemento nativo (role=\"dialog\", role=\"alert\")"
+      ],
+      [
+       "aria-expanded",
+       "Indica si un menú o panel está desplegado (true) o plegado (false) (preguntado)"
+      ],
+      [
+       "aria-live",
+       "Avisa de que una región se actualizará: polite (cuando termine de leer) o assertive (interrumpe) (preguntado)"
+      ],
+      [
+       "aria-label, aria-labelledby, aria-describedby",
+       "Nombre y descripción accesibles"
+      ],
+      [
+       "aria-hidden=\"true\"",
+       "Oculta el elemento a los productos de apoyo; nunca en elementos que reciben el foco"
+      ],
+      [
+       "tabindex",
+       "0: incluye en el orden natural; −1: enfocable solo por programa; valores positivos: evitar"
+      ]
+     ]
+    },
+    "lista": [
+     "Documentos: PDF/UA (ISO 14289) es el PDF accesible (etiquetado); PDF/A (ISO 19005), el de archivo a largo plazo; PDF/X, artes gráficas; PDF/E, ingeniería.",
+     "Formularios: el patrón de validación pattern=\"(?=.*\\d)(?=.*[a-z])(?=.*[A-Z]).{6,}\" exige al menos 6 caracteres con un número, una minúscula y una mayúscula en cualquier orden. La validación en el cliente mejora la usabilidad, pero la de seguridad se repite siempre en el servidor."
+    ]
+   },
+   {
+    "h": "4. Diseño universal",
     "lista": [
      "Diseño universal o diseño para todas las personas: diseñar entornos, productos y servicios para que puedan utilizarlos todas las personas, en la mayor extensión posible, sin necesidad de adaptación ni diseño especializado (RDL 1/2013). No excluye los productos de apoyo cuando se necesiten.",
      "Los 7 principios del diseño universal (Center for Universal Design, 1997): uso equitativo; flexibilidad en el uso; uso simple e intuitivo; información perceptible; tolerancia al error; mínimo esfuerzo físico; y tamaño y espacio adecuados para el acercamiento y el uso.",
@@ -3880,44 +4358,66 @@ window.TAI_TEMARIO.III = [
     ]
    },
    {
-    "h": "4. Usabilidad",
+    "h": "5. Usabilidad",
     "lista": [
      "Definición (ISO 9241-11): grado en que un producto puede ser usado por usuarios específicos para conseguir objetivos específicos con eficacia, eficiencia y satisfacción en un contexto de uso especificado. Jakob Nielsen la descompone en facilidad de aprendizaje, eficiencia, facilidad de recuerdo, pocos errores y satisfacción.",
      "Diseño centrado en las personas (ISO 9241-210): proceso iterativo que entiende el contexto de uso, especifica requisitos de usuario, produce soluciones de diseño y las evalúa con usuarios.",
      "Métodos de evaluación: evaluación heurística por expertos, recorrido cognitivo, pruebas con usuarios (con 5 usuarios se detectan la mayoría de problemas según Nielsen), test A/B, ordenación de tarjetas (card sorting) para la arquitectura de la información, seguimiento ocular (eye tracking), cuestionarios como SUS (System Usability Scale) y analítica web.",
-     "Arquitectura de la información, diseño de interacción, prototipado (baja y alta fidelidad, wireframes), guías de estilo y sistemas de diseño (en la AGE, la guía de comunicación digital y las plantillas del PAe)."
+     "Arquitectura de la información, diseño de interacción, prototipado (baja y alta fidelidad, wireframes), guías de estilo y sistemas de diseño (en la AGE, la guía de comunicación digital y las plantillas del PAe).",
+     "UI (User Interface) es la interfaz de usuario; UX (User eXperience), la experiencia completa de la persona con el producto. Material Design es el sistema de diseño de Google; Human Interface Guidelines, el de Apple; Fluent, el de Microsoft.",
+     "ISO 9241-210, cuatro actividades del diseño centrado en las personas: comprender y especificar el contexto de uso; especificar los requisitos de usuario; producir soluciones de diseño; y evaluar los diseños frente a los requisitos. Se repiten hasta cumplirlos."
     ],
     "tabla": {
      "cols": [
-      "Las 10 heurísticas de Nielsen",
-      ""
+      "Heurística de Nielsen",
+      "Qué significa"
      ],
      "rows": [
       [
        "1. Visibilidad del estado del sistema",
-       "6. Reconocer mejor que recordar"
+       "Informar siempre de lo que ocurre (barra de progreso)"
       ],
       [
        "2. Coincidencia entre el sistema y el mundo real",
-       "7. Flexibilidad y eficiencia de uso"
+       "Lenguaje y conceptos del usuario, no jerga interna"
       ],
       [
        "3. Control y libertad del usuario",
-       "8. Diseño estético y minimalista"
+       "Deshacer, rehacer y salir con facilidad"
       ],
       [
        "4. Consistencia y estándares",
-       "9. Ayudar a reconocer, diagnosticar y recuperarse de errores"
+       "Lo mismo se llama y se comporta igual"
       ],
       [
        "5. Prevención de errores",
-       "10. Ayuda y documentación"
+       "Mejor evitar el error que avisar de él"
+      ],
+      [
+       "6. Reconocer antes que recordar",
+       "Mostrar las opciones, no obligar a memorizarlas (NO al revés: preguntado)"
+      ],
+      [
+       "7. Flexibilidad y eficiencia de uso",
+       "Atajos para expertos"
+      ],
+      [
+       "8. Diseño estético y minimalista",
+       "Sin información irrelevante"
+      ],
+      [
+       "9. Ayudar a reconocer, diagnosticar y recuperarse de los errores",
+       "Mensajes claros, con la solución"
+      ],
+      [
+       "10. Ayuda y documentación",
+       "Fácil de encontrar y centrada en la tarea"
       ]
      ]
     }
    },
    {
-    "h": "5. Confidencialidad y disponibilidad en el puesto de usuario",
+    "h": "6. Confidencialidad y disponibilidad en el puesto de usuario",
     "tabla": {
      "cols": [
       "Objetivo",
@@ -3940,11 +4440,15 @@ window.TAI_TEMARIO.III = [
     },
     "lista": [
      "Medidas del ENS para el puesto de trabajo (grupo mp.eq): puesto de trabajo despejado, bloqueo del puesto de trabajo, protección de dispositivos portátiles y medios alternativos; y para soportes (mp.si): marcado, cifrado, custodia, transporte y borrado y destrucción.",
-     "Teletrabajo: acceso por VPN o escritorio virtual, equipos corporativos gestionados (MDM/UEM), redes domésticas seguras y separación de usos personales y profesionales (tema IV.9)."
+     "Teletrabajo: acceso por VPN o escritorio virtual, equipos corporativos gestionados (MDM/UEM), redes domésticas seguras y separación de usos personales y profesionales (tema IV.9).",
+     "Copias de seguridad del puesto: regla 3-2-1 (tres copias, en dos soportes distintos y una fuera de la sede), con al menos una copia desconectada o inmutable frente al ransomware y pruebas periódicas de restauración. RPO: cuánta información se puede perder; RTO: cuánto tiempo se puede tardar en recuperar el servicio (tema IV.2).",
+     "Ante un ransomware: aislar el equipo de la red sin apagarlo, avisar al responsable de seguridad, notificar al CCN-CERT (y a la AEPD en 72 horas si hay brecha de datos personales con riesgo), erradicar y restaurar desde copias limpias. No se recomienda pagar.",
+     "FACILITA RGPD: herramienta gratuita de la AEPD para tratamientos de datos personales de escaso riesgo (preguntado). Genera documentos orientativos; no es un antivirus ni una herramienta de accesibilidad.",
+     "Vulnerabilidad de día cero (zero-day): la que se desconoce o carece de parche cuando se explota (preguntado)."
     ]
    },
    {
-    "h": "6. Seguridad en el desarrollo de sistemas",
+    "h": "7. Seguridad en el desarrollo de sistemas",
     "lista": [
      "Ciclo de vida de desarrollo seguro (S-SDLC): integrar la seguridad en todas las fases: requisitos de seguridad (y privacidad desde el diseño), diseño con modelado de amenazas, codificación segura, pruebas de seguridad, despliegue seguro y mantenimiento con gestión de vulnerabilidades. Marcos: Microsoft SDL, OWASP SAMM, NIST SSDF (SP 800-218) y la serie de guías del CCN. DevSecOps: seguridad automatizada en la integración continua.",
      "Principios de diseño seguro: mínimo privilegio, defensa en profundidad, fallo seguro (fail secure), seguridad por defecto, minimizar la superficie de ataque, separación de funciones, mediación completa, economía del mecanismo, no confiar en la seguridad por oscuridad y validar siempre las entradas.",
@@ -3954,75 +4458,210 @@ window.TAI_TEMARIO.III = [
     ]
    },
    {
-    "h": "7. OWASP Top 10 y análisis de seguridad",
+    "h": "8. OWASP Top 10 y ataques web",
+    "p": "OWASP publica periódicamente los diez riesgos más críticos de las aplicaciones web. La edición vigente es la de 2025; la de 2021 sigue apareciendo en exámenes y manuales, así que conviene conocer el cambio de posiciones.",
     "tabla": {
      "cols": [
-      "OWASP Top 10 (2021)",
+      "OWASP Top 10:2025",
+      "En 2021",
       "Mitigación principal"
      ],
      "rows": [
       [
-       "A01 Pérdida de control de acceso",
-       "Denegar por defecto, controles en el servidor, comprobar la propiedad de los recursos"
+       "A01 Pérdida de control de acceso (Broken Access Control; incluye SSRF)",
+       "A01 (SSRF era A10)",
+       "Denegar por defecto, comprobar permisos en el servidor en cada petición"
       ],
       [
-       "A02 Fallos criptográficos",
-       "TLS, cifrado de datos sensibles en reposo, algoritmos robustos"
-      ],
-      [
-       "A03 Inyección (SQL, comandos, LDAP; incluye XSS)",
-       "Consultas parametrizadas, validación y codificación de salida"
-      ],
-      [
-       "A04 Diseño inseguro",
-       "Modelado de amenazas y patrones de diseño seguro"
-      ],
-      [
-       "A05 Configuración de seguridad incorrecta",
+       "A02 Configuración de seguridad incorrecta",
+       "A05",
        "Bastionado, eliminar valores por defecto y funciones innecesarias"
       ],
       [
-       "A06 Componentes vulnerables y desactualizados",
-       "Inventario de dependencias (SBOM), SCA y actualización"
+       "A03 Fallos en la cadena de suministro del software",
+       "A06 (componentes vulnerables y desactualizados), ampliada",
+       "Inventario de componentes (SBOM), SCA, firmas y control de las dependencias y del proceso de construcción"
       ],
       [
-       "A07 Fallos de identificación y autenticación",
-       "Doble factor, protección contra fuerza bruta, gestión segura de sesiones"
+       "A04 Fallos criptográficos",
+       "A02",
+       "TLS, cifrado en reposo, algoritmos robustos y gestión de claves"
       ],
       [
-       "A08 Fallos de integridad del software y de los datos",
-       "Firmas, cadenas de suministro y CI/CD seguras, deserialización segura"
+       "A05 Inyección (SQL, comandos, LDAP; incluye XSS)",
+       "A03",
+       "Consultas parametrizadas, validación y escapado de la salida"
       ],
       [
-       "A09 Fallos en el registro y la monitorización",
-       "Registrar eventos de seguridad y alertar"
+       "A06 Diseño inseguro",
+       "A04",
+       "Modelado de amenazas y patrones de diseño seguro"
       ],
       [
-       "A10 Falsificación de peticiones del lado del servidor (SSRF)",
-       "Listas blancas de destinos y segmentación"
+       "A07 Fallos de autenticación",
+       "A07",
+       "Doble factor, protección frente a fuerza bruta, gestión segura de sesiones"
+      ],
+      [
+       "A08 Fallos de integridad del software o de los datos",
+       "A08",
+       "Firmas digitales, deserialización segura"
+      ],
+      [
+       "A09 Fallos en el registro y las alertas de seguridad",
+       "A09",
+       "Registrar los eventos de seguridad y alertar"
+      ],
+      [
+       "A10 Gestión incorrecta de condiciones excepcionales",
+       "Nueva",
+       "Fallar de forma segura y no revelar información en los errores"
       ]
      ]
     },
     "lista": [
-     "Otros ataques frecuentes: XSS (Cross-Site Scripting: inyección de scripts en el navegador de la víctima; reflejado, almacenado y basado en DOM), CSRF (falsificación de petición en sitios cruzados: tokens antifalsificación y SameSite) y clickjacking (cabecera X-Frame-Options o frame-ancestors).",
-     "SAST (Static Application Security Testing): analiza el código fuente o binario SIN ejecutarlo (caja blanca), en fases tempranas (SonarQube, Fortify, Checkmarx, Semgrep).",
-     "DAST (Dynamic Application Security Testing): ataca la aplicación EN EJECUCIÓN desde fuera (caja negra) (OWASP ZAP, Burp Suite).",
-     "IAST: agentes dentro de la aplicación en ejecución que combinan ambos enfoques. RASP: protección en tiempo de ejecución. SCA (Software Composition Analysis): detecta vulnerabilidades y licencias en las dependencias de terceros (OWASP Dependency-Check, Dependabot).",
-     "Pruebas de penetración (pentesting), fuzzing (entradas aleatorias o malformadas) y revisión manual de código complementan los análisis automáticos."
+     "XSS (Cross-Site Scripting): inyecta scripts que se ejecutan en el navegador de la víctima. Tipos: reflejado, almacenado y basado en DOM. Prevención según OWASP: validar y escapar los datos antes de mostrarlos, CSP y cookies HttpOnly.",
+     "CSRF (Cross-Site Request Forgery): fuerza al usuario autenticado a ejecutar acciones no deseadas. Prevención: token antifalsificación, SameSite y volver a autenticar en operaciones sensibles.",
+     "Clickjacking: secuestra las pulsaciones dirigidas a un sitio aparentemente inocente y las envía a otro. Prevención: Content-Security-Policy con frame-ancestors o X-Frame-Options.",
+     "Inyección SQL: introduce código SQL en los datos de entrada. Prevención: sentencias preparadas (PreparedStatement), nunca concatenar cadenas.",
+     "SSRF: hace que el servidor pida recursos internos en nombre del atacante. Prevención: lista de destinos permitidos y segmentación.",
+     "Existe también el OWASP Top 10 para aplicaciones de grandes modelos de lenguaje, encabezado por la inyección de instrucciones (tema II.6), y el de seguridad de API."
+    ]
+   },
+   {
+    "h": "9. Cabeceras de seguridad y herramientas de análisis",
+    "tabla": {
+     "cols": [
+      "Cabecera o atributo",
+      "Protege frente a"
+     ],
+     "rows": [
+      [
+       "Content-Security-Policy",
+       "XSS y carga de recursos no autorizados; con frame-ancestors, clickjacking"
+      ],
+      [
+       "X-Content-Type-Options: nosniff",
+       "Rastreo MIME (el navegador no «adivina» el tipo de contenido) (preguntado)"
+      ],
+      [
+       "Strict-Transport-Security (HSTS)",
+       "Conexiones HTTP sin cifrar"
+      ],
+      [
+       "X-Frame-Options: DENY o SAMEORIGIN",
+       "Clickjacking en navegadores antiguos"
+      ],
+      [
+       "Referrer-Policy",
+       "Fuga de la dirección de origen"
+      ],
+      [
+       "Set-Cookie: HttpOnly; Secure; SameSite",
+       "Lectura de la cookie por scripts; envío sin cifrar; CSRF"
+      ],
+      [
+       "429 Too Many Requests (con Retry-After)",
+       "Código que devuelve la limitación de tasa cuando se supera el máximo de peticiones (preguntado)"
+      ]
+     ]
+    },
+    "lista": [
+     "SAST (análisis estático): examina el código sin ejecutarlo, en fases tempranas; encuentra la línea exacta, pero da falsos positivos. SonarQube es de análisis ESTÁTICO, no dinámico (preguntado); también Fortify, Checkmarx y Semgrep.",
+     "DAST (análisis dinámico): ataca la aplicación en ejecución desde fuera, sin ver el código (OWASP ZAP, Burp Suite).",
+     "IAST: agentes dentro de la aplicación en ejecución. RASP: protección en tiempo de ejecución. SCA: dependencias de terceros y licencias (OWASP Dependency-Check, Dependabot, Trivy).",
+     "Pruebas de penetración: caja negra, gris o blanca. Fuzzing: entradas malformadas o aleatorias.",
+     "S-SDLC significa Secure Software Development Life Cycle (ciclo de vida de desarrollo seguro): es un proceso, no un tipo de análisis (preguntado)."
+    ]
+   },
+   {
+    "h": "10. Cómo lo pregunta el tribunal",
+    "lista": [
+     "Primera parte: artículos y plazos del RD 1112/2018 (contenido accesible del art. 3, 20 días hábiles del art. 12), a qué principio pertenece cada pauta, qué es ATAG, número y enunciado de las heurísticas de Nielsen, norma UNE-EN 301 549, SonarQube, clickjacking y validación de entradas.",
+     "Supuesto de desarrollo: elegir etiquetas semánticas, aria-expanded y aria-live, detectar saltos de encabezado, cabecera nosniff, código 429, prevención de XSS y herramienta automática de accesibilidad (QualWeb).",
+     "Si el enunciado cita OWASP sin año, responde con los conceptos: el orden cambia entre 2021 y 2025, la mitigación no."
     ]
    }
   ],
   "trampas": [
-   "El RD 1112/2018 exige el nivel AA (no AAA).",
-   "La norma técnica de referencia es la UNE-EN 301 549.",
-   "Contraste mínimo AA: 4,5:1 para texto normal y 3:1 para texto grande.",
-   "Las quejas sobre accesibilidad se responden en 20 días hábiles.",
-   "WCAG = pautas del W3C (WAI); sus principios son POUR.",
-   "Usabilidad (ISO 9241-11): eficacia, eficiencia y satisfacción en un contexto de uso.",
-   "SAST no ejecuta la aplicación; DAST sí.",
-   "SCA analiza dependencias de terceros, no el código propio.",
-   "En OWASP 2021, XSS se agrupa dentro de A03 Inyección.",
-   "Las contraseñas se almacenan con funciones de derivación lentas y sal (bcrypt, Argon2), nunca con MD5 o SHA-1 a secas."
+   "El RD 1112/2018 exige el nivel AA, no AAA.",
+   "Solicitudes y quejas: 20 días HÁBILES. Reclamación: 2 MESES. No confundir los dos plazos.",
+   "La declaración de accesibilidad se actualiza como mínimo una vez al AÑO; el informe a la Comisión Europea es cada TRES años.",
+   "La falta de tiempo, de prioridad o de conocimientos NO justifica la carga desproporcionada.",
+   "«Distinguible» es una pauta del principio Perceptible; «Predecible», de Comprensible; «Convulsiones», de Operable.",
+   "WCAG es para contenidos; ATAG, para herramientas de autor; UAAG, para agentes de usuario.",
+   "Contraste mínimo AA: 4,5:1 en texto normal y 3:1 en texto grande; AAA: 7:1 y 4,5:1.",
+   "Una imagen decorativa lleva alt vacío (alt=\"\"); quitar el atributo es un error.",
+   "Saltar de <h1> a <h3> es un fallo de jerarquía de encabezados.",
+   "Nielsen: reconocer antes que recordar; el examen lo pone al revés.",
+   "Usabilidad (ISO 9241-11): eficacia, eficiencia y satisfacción; la accesibilidad no forma parte de esa definición.",
+   "SAST no ejecuta la aplicación; DAST sí. SonarQube es estático.",
+   "En OWASP 2025 la inyección es A05 (en 2021 era A03); el primer riesgo sigue siendo el control de acceso.",
+   "CSRF aprovecha la sesión del usuario; XSS ejecuta código en su navegador.",
+   "Las contraseñas se almacenan con funciones lentas y sal (Argon2, bcrypt, PBKDF2), nunca cifradas de forma reversible ni con MD5 o SHA-1.",
+   "PDF/A es para archivo; PDF/UA es el accesible."
+  ],
+  "flashcards": [
+   {
+    "f": "Principios de las WCAG",
+    "b": "Perceptible, operable, comprensible y robusto."
+   },
+   {
+    "f": "Plazo para responder a una queja de accesibilidad (RD 1112/2018)",
+    "b": "20 días hábiles (art. 12)."
+   },
+   {
+    "f": "Plazo para responder a una reclamación (RD 1112/2018)",
+    "b": "2 meses (art. 13); el silencio es desestimatorio."
+   },
+   {
+    "f": "Frecuencia mínima de actualización de la declaración de accesibilidad",
+    "b": "Una vez al año (art. 15)."
+   },
+   {
+    "f": "ATAG",
+    "b": "Pautas para que las herramientas de autor sean accesibles y generen contenido accesible."
+   },
+   {
+    "f": "Norma técnica de accesibilidad TIC",
+    "b": "UNE-EN 301 549."
+   },
+   {
+    "f": "Contraste mínimo nivel AA",
+    "b": "4,5:1 en texto normal y 3:1 en texto grande."
+   },
+   {
+    "f": "aria-live",
+    "b": "Indica que una región se actualizará (polite o assertive)."
+   },
+   {
+    "f": "aria-expanded",
+    "b": "Indica si un control tiene su contenido desplegado."
+   },
+   {
+    "f": "Tres componentes de la usabilidad (ISO 9241-11)",
+    "b": "Eficacia, eficiencia y satisfacción."
+   },
+   {
+    "f": "Los 5 primeros riesgos OWASP 2025",
+    "b": "Control de acceso, configuración incorrecta, cadena de suministro, fallos criptográficos e inyección."
+   },
+   {
+    "f": "Cabecera contra el rastreo MIME",
+    "b": "X-Content-Type-Options: nosniff."
+   },
+   {
+    "f": "Código HTTP de limitación de tasa",
+    "b": "429 Too Many Requests."
+   },
+   {
+    "f": "SAST y DAST",
+    "b": "SAST: estático, sin ejecutar, caja blanca. DAST: dinámico, en ejecución, caja negra."
+   },
+   {
+    "f": "FACILITA",
+    "b": "Herramienta de la AEPD para tratamientos de escaso riesgo."
+   }
   ]
  },
  {

@@ -605,3 +605,8 @@ body.has-sess .main, body.has-sess .exam { padding-bottom: 96px; }
 
 /* Código legible: sin ligaduras tipográficas (evita que -> o => se vean como flechas) (2026-12-21) */
 .article, .chuleta, #printArea .pt, #printArea .article { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+
+/* Sello de verificación (2026-12-22) */
+.verif { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid #b7791f; background: color-mix(in srgb, #b7791f 10%, transparent); border-radius: 4px; font-size: .9rem; }
+.verif.ok { border-left-color: #1f8a4c; background: color-mix(in srgb, #1f8a4c 10%, transparent); }
+@media print { #printArea .verif { margin: 4pt 0; padding: 3pt 6pt; font-size: 8.5pt; background: #faf6ee; } #printArea .verif.ok { background: #f2f6f3; } }

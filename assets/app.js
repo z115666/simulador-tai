@@ -444,6 +444,11 @@
     box.innerHTML = hits.length ? `<p class="small muted" style="margin:12px 0 6px">${hits.length >= 30 ? 'Más de 30' : hits.length} resultados</p><div class="card flat" style="padding:0;overflow:hidden">${hits.map((h) => `<a class="search-hit" href="#/temario/${h.k}${h.i != null ? '/sec-' + h.i : ''}"><span class="small"><b>${esc(temaName(h.k))}</b> · ${esc(h.h)}</span><br><span class="small muted">${mark(h.snip)}</span></a>`).join('')}</div>` : `<p class="small muted" style="margin-top:10px">Sin resultados para «${esc(qs)}».</p>`;
   }
 
+  const VERIF = window.TAI_VERIF || {};
+  function verifHTML(k) {
+    const v = VERIF[k];
+    return v ? `<p class="verif ok"><b>✓ Contrastado el ${esc(v.f)}.</b> ${esc(v.d)}</p>` : '<p class="verif"><b>Pendiente de verificar.</b> Contrasta plazos, artículos y cifras con la fuente oficial.</p>';
+  }
   function articleHTML(k, { print = false } = {}) {
     const x = TEMARIO[k]; const tp = TMAP[k];
     if (!x) return `<article class="article"><h1>${esc(temaName(k))}</h1><p class="muted">Contenido en preparación.</p></article>`;
@@ -454,6 +459,7 @@
       <div class="prose">
         <p class="lead">${esc(x.resumen || '')}</p>
         <div class="official"><b>Epígrafe oficial (resumen):</b> ${esc(tp.enun)} <span class="tiny muted">· Texto íntegro en el ${esc(PRG.boe)}.</span></div>
+        ${verifHTML(k)}
         ${x.clave && x.clave.length ? `<aside class="callout key" id="sec-clave"><h2>${ico('target')} Ideas clave para el examen</h2><ul>${x.clave.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></aside>` : ''}
         ${x.normas && x.normas.length ? `<p class="label" style="margin-top:16px">Normativa y referencias</p><div class="normas">${x.normas.map((n) => safeUrl(n.url) ? `<a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener noreferrer">${esc(n.nombre)} ${print ? '' : ico('ext', 'sm')}</a>` : `<span>${esc(n.nombre)}</span>`).join('')}</div>` : ''}
         ${(x.secciones || []).map((s, i) => `<section id="sec-${i}"><h2>${esc(s.h)}</h2>${paras(s.p)}
@@ -504,6 +510,7 @@
         <p class="pt-meta">Bloque ${tp.b} · ${esc(PRG.bloques[tp.b].nombre)} · ${nInap} preguntas oficiales INAP 2018-2025 · ${esc(pesoLabel(k).t)}</p>
       </header>
       <p class="pt-epi"><b>Epígrafe oficial:</b> ${esc(tp.enun)} <span class="pt-muted">(${esc(PRG.boe)})</span></p>
+      ${verifHTML(k)}
       ${!chuleta && x.resumen ? `<p class="pt-res">${esc(x.resumen)}</p>` : ''}
       ${!chuleta && secs.length ? `<nav class="pt-toc"><p class="pt-lbl">Índice del tema</p><ol>${secs.map((s, i) => { const [n, t] = head(s.h, i); return `<li><span>${esc(n)}.</span> ${esc(t)}</li>`; }).join('')}${x.trampas && x.trampas.length ? '<li><span>⚠</span> Trampas del tribunal</li>' : ''}${x.flashcards && x.flashcards.length ? '<li><span>✓</span> Autoevaluación</li>' : ''}</ol></nav>` : ''}
       ${x.clave && x.clave.length ? `<section class="pt-box pt-key"><h2>${chuleta ? 'Lo que tienes que saber el día del examen' : 'Ideas clave para el examen'}</h2><ol>${x.clave.map((t) => `<li>${lead(t)}</li>`).join('')}</ol></section>` : ''}
@@ -553,6 +560,22 @@
       <p class="pt-foot">TAI Campus · Tema ${tp.b}.${tp.t} · Preguntas oficiales INAP · Impreso el ${date}</p>
     </article>`;
   }
+  // Petición de audio sin claves: abre una incidencia rellena en GitHub con TU sesión. La tarea programada solo atiende las del propietario.
+  const REPO = 'z115666/simulador-tai';
+  function pedirAudio(sel, v) {
+    const ok = /^(?:(?:I|II|III|IV)|(?:I|II|III|IV)-(?:10|[1-9]))$/.test(sel); if (!ok) return;
+    const w = AUDIO_VARS[v] ? v : 'clase';
+    const u = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(`[audio] ${sel} ${w}`)}&body=${encodeURIComponent('Petición de audio desde TAI Campus. Pulsa «Create» para enviarla; no hace falta escribir nada.')}`;
+    window.open(u, '_blank', 'noopener,noreferrer');
+  }
+  function audioPedido(k) {
+    const tp = TMAP[k];
+    openSheet('Pedir el audio', `<p>Lo genero en tu cuaderno de NotebookLM y te aviso cuando esté.</p>
+      <label class="field"><span>Contenido</span><select id="pedSel"><option value="${k}">Solo el tema ${tp.b}.${tp.t}</option><option value="${tp.b}">Bloque ${tp.b} completo</option></select></label>
+      <label class="field"><span>Tipo de audio</span><select id="pedVar">${Object.entries(AUDIO_VARS).map(([v, o]) => `<option value="${v}">${o.t}</option>`).join('')}</select></label>
+      <div class="row" style="margin-top:14px"><button class="btn" type="button" data-pedir>${ico('ext', 'sm')} Enviar petición</button></div>
+      <p class="small muted" style="margin-top:12px">Se abre GitHub con la petición escrita: pulsa «Create» y ya está. No se guarda ninguna clave en esta web. Las peticiones se revisan una vez al día y tu ordenador tiene que estar encendido con la app de Claude abierta.</p>`);
+  }
   const temaFallos = (k) => Q.filter((q) => q.b + '-' + q.t === k && S.fallos[q.id] !== undefined);
   function nlmPanel(k) {
     const list = nlmList(); const nf = temaFallos(k).length;
@@ -565,7 +588,8 @@
         <button class="btn secondary sm" type="button" data-nlm="copy" data-k="${k}">Copiar el texto del tema</button>
       </div>
       <div class="nlm-acts">
-        <button class="btn sm" type="button" data-nlm="audio" data-k="${k}">${ico('play', 'sm')} Resumen en audio</button>
+        <button class="btn sm" type="button" data-pedaudio="${k}">${ico('play', 'sm')} Pedir audio</button>
+        <button class="btn sm" type="button" data-nlm="audio" data-k="${k}">${ico('play', 'sm')} Hacer el audio yo</button>
         <button class="btn sm" type="button" data-nlm="test" data-k="${k}">${ico('test', 'sm')} Test tipo INAP</button>
         <button class="btn sm" type="button" data-nlm="cards" data-k="${k}">${ico('cards', 'sm')} Tarjetas</button>
         <button class="btn sm" type="button" data-nlm="guia" data-k="${k}">${ico('list', 'sm')} Guía y mapa mental</button>
@@ -1734,6 +1758,8 @@ Cómo enseñas:
     const pm = t.closest('[data-printmenu]'); if (pm) { printMenu(pm.dataset.printmenu); return; }
     const rm = t.closest('[data-rmode]'); if (rm) { rMode = rm.dataset.rmode; const k = (location.hash.match(/temario\/([IV]+-\d+)/) || [])[1]; if (k) { if (location.hash.includes('/sec-')) history.replaceState(null, '', '#/temario/' + k); vReader(k); const b = $(`[data-rmode="${rMode}"]`); b && b.focus(); } return; }
     const rt2 = t.closest('[data-rturno]'); if (rt2) { rTurno = rt2.dataset.rturno; const k = (location.hash.match(/temario\/([IV]+-\d+)/) || [])[1]; if (k) $('#rBody').innerHTML = examQsHTML(k); return; }
+    const pa = t.closest('[data-pedaudio]'); if (pa) { audioPedido(pa.dataset.pedaudio); return; }
+    if (t.closest('[data-pedir]')) { pedirAudio($('#pedSel').value, $('#pedVar').value); return; }
     const nc = t.closest('[data-nlmcopy]'); if (nc) { const ta = $('#nlmPrompt'); copyText(ta.value).then((ok) => { const m = $('#nlmCopied'); if (ok) { m.textContent = '✓ Copiada. Ahora ábrela en NotebookLM.'; } else { ta.focus(); ta.select(); m.textContent = 'Selecciónala y cópiala a mano (mantén pulsado → Copiar).'; } }); return; }
     const ns2 = t.closest('[data-nlmsrc]'); if (ns2) { PL.nlmSrc = Object.assign({}, PL.nlmSrc, { [ns2.dataset.nlmsrc]: ns2.dataset.v === '1' }); savePlan(); toast(ns2.dataset.v === '1' ? 'Anotado: este tema ya está en tu cuaderno.' : 'Marca retirada.'); const pr = $('#nlmPrompt'); const title = ($('#sheet .sheet') || {}).getAttribute ? $('#sheet .sheet').getAttribute('aria-label') : ''; const kd = Object.keys(NLM_GUIDE).find((x) => title.endsWith(NLM_GUIDE[x].t)) || 'audio'; nlmGuide(kd, ns2.dataset.nlmsrc, pr ? pr.value : nlmPrompt(kd, ns2.dataset.nlmsrc)); return; }
     const ntt = t.closest('[data-nlmtts]'); if (ntt) { closeSheet(); ttsPlay(ntt.dataset.nlmtts, 'full'); return; }

@@ -1,0 +1,270 @@
+# TAI 2027 · Tema IV.6
+Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
+
+## Tema IV.6: Comunicaciones: medios de transmisión, modos de comunicación, equipos terminales y de interconexión, redes de conmutación y de difusión, comunicaciones móviles e inalámbricas
+
+Tema amplio de fundamentos de telecomunicaciones que el INAP pregunta con datos muy concretos: longitudes de onda de la fibra, canales de Bluetooth, estándares wifi y sus nombres comerciales, bandas del dividendo digital, puertos de SIP o qué tecnologías son LPWAN. Cubre la transmisión de señales (perturbaciones, capacidad de un canal, multiplexación), los medios guiados y no guiados, los modos de comunicación, los equipos terminales y de interconexión, la conmutación de circuitos y de paquetes y las redes de difusión, las comunicaciones móviles de 1G a 5G, las tecnologías inalámbricas (wifi, Bluetooth, IoT) y la voz sobre IP.
+
+### Ideas clave para el examen
+- Medios guiados: par trenzado, coaxial y fibra óptica. No guiados: radio, microondas, satélite e infrarrojos; necesitan antenas que emitan y capten la señal.
+- Perturbaciones: atenuación (pérdida de energía con la distancia), distorsión (por la distinta velocidad de las frecuencias), ruido (térmico, impulsivo, de intermodulación) y diafonía (interferencia entre pares). Capacidad máxima de un canal con ruido (Shannon): C = B·log₂(1 + S/N).
+- Fibra óptica: multimodo (núcleo 50 o 62,5 µm, ventanas de 850 y 1300 nm, distancias cortas) y monomodo (núcleo unos 9 µm, ventanas de 1310 y 1550 nm, largas distancias). La fibra óptica plástica (POF) tiene un núcleo MAYOR (alrededor de 1 mm), más barata, para distancias cortas.
+- Modos: símplex (un solo sentido), semidúplex o half-duplex (ambos sentidos, no a la vez) y dúplex o full-duplex (ambos a la vez). Transmisión serie o paralelo, síncrona o asíncrona.
+- Conmutación de circuitos: camino dedicado y exclusivo durante toda la comunicación (telefonía clásica). Conmutación de paquetes: datos troceados que comparten los enlaces, por datagramas (IP) o por circuitos virtuales (MPLS, antiguamente X.25, Frame Relay y ATM).
+- Wifi: 802.11n = Wi-Fi 4, 802.11ac = Wi-Fi 5, 802.11ax = Wi-Fi 6 (6E en 6 GHz) y 802.11be = Wi-Fi 7, que funciona en 2,4, 5 y 6 GHz. Seguridad: WEP (rota) < WPA < WPA2 (AES-CCMP) < WPA3 (SAE). WPA3-Enterprise exige 802.1X con un servidor RADIUS (EAP-TLS).
+- Bluetooth: banda ISM de 2,4 GHz (NO 5 GHz). Piconet = un maestro y hasta 7 esclavos activos; scatternet = grupo de piconets interconectadas. Bluetooth LE usa 40 canales de 2 MHz (3 de anuncio primario).
+- Móviles: 2G GSM, 3G UMTS, 4G LTE, 5G NR. El segundo dividendo digital liberó la banda de 700 MHz de la TDT para el 5G (en España, en 2020). Bandas 5G pioneras: 700 MHz, 3,5 GHz y 26 GHz.
+- VoIP: SIP (puerto 5060 en UDP y TCP; 5061 con TLS) y la familia H.323 de la UIT-T (H.225 señalización, H.245 control de la comunicación multimedia); la voz viaja en RTP. El NAT provoca cortes en las llamadas SIP con el exterior (se resuelve con STUN, TURN, ICE o un SBC).
+
+### Normativa y referencias oficiales
+- Ley 11/2022, de 28 de junio, General de Telecomunicaciones (https://www.boe.es/eli/es/l/2022/06/28/11/con)
+- IEEE 802.11-2024: redes inalámbricas de área local (wifi) (https://standards.ieee.org/ieee/802.11/10548/)
+- Bluetooth Core Specification (Bluetooth SIG) (https://www.bluetooth.com/specifications/specs/)
+- RFC 3261: SIP, protocolo de inicio de sesión (https://www.rfc-editor.org/rfc/rfc3261)
+- RFC 3550: RTP, protocolo de transporte en tiempo real (https://www.rfc-editor.org/rfc/rfc3550)
+- Recomendación UIT-T H.323 (y H.225 y H.245) (https://www.itu.int/rec/T-REC-H.323)
+- Wi-Fi Alliance: WPA3 y Wi-Fi Protected Setup (https://www.wi-fi.org/discover-wi-fi/security)
+- Guía CCN-STIC 816: seguridad en redes inalámbricas (https://www.ccn-cert.cni.es/es/series-ccn-stic/800-guia-esquema-nacional-de-seguridad.html)
+
+### 1. Conceptos básicos de transmisión
+Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o canal y un receptor (receptor y destino). La información se transmite mediante señales eléctricas, ópticas o electromagnéticas, analógicas (continuas) o digitales (discretas).
+
+| Concepto | Definición |
+| --- | --- |
+| Ancho de banda (Hz) | Rango de frecuencias que deja pasar un canal sin atenuarlas en exceso |
+| Velocidad de transmisión (bit/s) | Bits transmitidos por segundo. Velocidad de modulación (baudios): cambios de señal por segundo; con varios niveles, cada baudio lleva varios bits |
+| Teorema de Nyquist | Canal sin ruido: C = 2B·log₂M (M = número de niveles de la señal) |
+| Teorema de Shannon-Hartley | Canal con ruido: C = B·log₂(1 + S/N); la relación señal/ruido en dB = 10·log₁₀(S/N) |
+| Atenuación | Pérdida de energía de la señal a medida que se propaga; se compensa con amplificadores (analógicas) o repetidores (digitales) |
+| Distorsión | Deformación de la señal porque las distintas frecuencias viajan a distinta velocidad o se atenúan de forma diferente |
+| Ruido | Señales no deseadas: térmico (inevitable), impulsivo, de intermodulación |
+| Diafonía (crosstalk) | Acoplamiento de la señal de un par en otro cercano; el trenzado la reduce (NEXT y FEXT) |
+| Latencia y jitter | Retardo extremo a extremo y su variación; críticos para voz y vídeo |
+
+- Modulación: adaptar la señal al medio variando una portadora. Analógicas: AM (amplitud), FM (frecuencia), PM (fase). Digitales: ASK, FSK, PSK y QAM (amplitud y fase combinadas; 256-QAM o 1024-QAM en wifi moderno). OFDM reparte los datos en muchas subportadoras ortogonales (wifi, 4G, 5G, TDT); OFDMA asigna subportadoras a varios usuarios a la vez (Wi-Fi 6, 4G).
+- Codificación digital en banda base: NRZ, Manchester (Ethernet 10 Mbit/s), 4B/5B, 8B/10B, PAM-4 (Ethernet de alta velocidad).
+
+### 2. Multiplexación
+| Técnica | Cómo comparte el medio | Uso |
+| --- | --- | --- |
+| FDM (por división de frecuencia) | Cada canal ocupa una banda de frecuencias distinta | Radio y televisión analógicas, ADSL |
+| TDM (por división de tiempo) | Cada canal transmite en ranuras de tiempo; síncrona o estadística | Jerarquías PDH (E1 = 2 Mbit/s, 30 canales de voz) y SDH |
+| WDM (por longitud de onda) | Varias longitudes de onda (colores) por una misma fibra; CWDM (pocas, separadas) y DWDM (muchas, muy juntas) | Redes troncales de fibra |
+| CDMA (por división de código) | Cada señal se codifica con una secuencia de bits o chips propia; todas comparten la misma banda a la vez | 3G UMTS (W-CDMA), GPS |
+| OFDMA | Subportadoras ortogonales asignadas a distintos usuarios | 4G, 5G y Wi-Fi 6 |
+
+### 3. Medios de transmisión guiados
+| Medio | Características | Datos clave |
+| --- | --- | --- |
+| Par trenzado UTP / FTP / STP | Pares de cobre trenzados para reducir interferencias; con o sin apantallar | Categorías: Cat 5e (1 Gbit/s, 100 MHz), Cat 6 (250 MHz; 10 Gbit/s hasta 55 m), Cat 6A (10 Gbit/s a 100 m, 500 MHz), Cat 7 y 7A (600 y 1000 MHz), Cat 8 (25 y 40 Gbit/s, 2000 MHz, hasta 30 m). Conector RJ45. Norma ANSI/TIA-568 e ISO/IEC 11801 |
+| Coaxial | Conductor central, dieléctrico, malla y cubierta; más inmune al ruido | Televisión por cable (HFC, DOCSIS), antiguas redes 10BASE2 y 10BASE5 |
+| Fibra multimodo | Núcleo grande (50 o 62,5 µm); varios modos de propagación (dispersión modal); fuente LED o VCSEL | Ventanas de 850 y 1300 nm; distancias de cientos de metros a 2 km; categorías OM1 a OM5 |
+| Fibra monomodo | Núcleo muy fino (8-10 µm); un solo modo; láser | Ventanas de 1310 y 1550 nm; decenas a cientos de km; OS1 y OS2 |
+| Fibra óptica plástica (POF) | Núcleo de plástico mucho mayor que el de vidrio (alrededor de 1 mm), fácil de instalar | Corta distancia (decenas de metros): hogar, automoción |
+
+- Ventajas de la fibra: enorme ancho de banda, baja atenuación, inmunidad a interferencias electromagnéticas, no radia (más segura), ligera. Inconvenientes: conectorización y empalmes más delicados y caros.
+- Conectores de fibra: LC (el más habitual en centros de datos), SC, ST, MPO/MTP (multifibra para 40 y 100 Gbit/s). Transceptores enchufables: SFP (1 Gbit/s), SFP+ (10 Gbit/s), SFP28 (25 Gbit/s), QSFP+ (40 Gbit/s), QSFP28 (100 Gbit/s).
+- FTTH (fibra hasta el hogar) con redes GPON y XGS-PON: un único hilo de fibra se reparte mediante divisores ópticos pasivos entre varios usuarios.
+
+### 4. Medios no guiados
+- En los medios no guiados (inalámbricos) la señal se propaga por el aire o el vacío y hacen falta antenas para emitirla y captarla. Las antenas pueden ser omnidireccionales o direccionales.
+- Radio: ondas que atraviesan obstáculos, omnidireccionales; bandas ISM (industrial, científica y médica) de uso libre: 2,4 GHz y 5 GHz, además de 6 GHz para wifi.
+- Microondas terrestres: enlaces punto a punto con visión directa entre antenas parabólicas.
+- Satélite: geoestacionarios (GEO, a unos 35.786 km, latencia alta, alrededor de 250 ms por trayecto), de órbita media (MEO, como GPS y Galileo) y de órbita baja (LEO, como Starlink o OneWeb, menor latencia).
+- Infrarrojos y luz visible (Li-Fi): corto alcance, no atraviesan paredes.
+- Espectro radioeléctrico: bien de dominio público; en España lo gestiona el Ministerio para la Transformación Digital y de la Función Pública a través del Cuadro Nacional de Atribución de Frecuencias (CNAF), conforme a la Ley 11/2022, General de Telecomunicaciones.
+
+### 5. Modos de comunicación y equipos
+| Modo | Descripción | Ejemplo |
+| --- | --- | --- |
+| Símplex | Un solo sentido | Radiodifusión, TDT |
+| Semidúplex (half-duplex) | Ambos sentidos, pero no a la vez | Walkie-talkie, Ethernet con hub, wifi clásico |
+| Dúplex (full-duplex) | Ambos sentidos simultáneamente | Teléfono, Ethernet conmutada |
+| Serie / paralelo | Un bit tras otro / varios bits a la vez por varias líneas | USB y SATA son serie; los antiguos puertos de impresora, paralelo |
+| Asíncrona / síncrona | Sincroniza carácter a carácter con bits de inicio y parada / con una señal de reloj común y bloques | RS-232 asíncrona; enlaces SDH síncronos |
+
+- Equipos terminales: ETD (equipo terminal de datos, DTE: ordenador, terminal) y ETCD (equipo terminal del circuito de datos, DCE: módem, que modula y demodula, o el ONT de la fibra).
+- Equipos de interconexión por capa: repetidor y concentrador o hub (física), puente y conmutador o switch (enlace), router o encaminador (red) y pasarela o gateway (capas superiores: convierte protocolos). Se detallan en el tema IV.10.
+- Centralitas: PBX tradicional e IP-PBX (Asterisk, centralitas en la nube); pasarelas VoIP para conectar con la red telefónica.
+
+### 6. Redes de conmutación y de difusión
+| Tipo | Funcionamiento | Ventajas e inconvenientes |
+| --- | --- | --- |
+| Conmutación de circuitos | Se establece un camino físico o lógico dedicado y exclusivo entre los extremos durante toda la comunicación (establecimiento, transferencia y liberación) | Retardo constante y garantizado; desaprovecha el canal en los silencios. Telefonía clásica (RTC/RTB, RDSI) |
+| Conmutación de mensajes | El mensaje completo se almacena y reenvía en cada nodo | Uso eficiente pero gran retardo; histórica (télex) |
+| Conmutación de paquetes por datagramas | Cada paquete se encamina de forma independiente; pueden llegar desordenados | Flexible y robusta: Internet (IP) |
+| Conmutación de paquetes por circuito virtual | Se establece una ruta lógica y todos los paquetes la siguen, en orden | X.25, Frame Relay, ATM (celdas de 53 bytes) y MPLS |
+| Redes de difusión | Un medio compartido: lo que transmite un equipo lo reciben todos y cada uno decide si es para él | Redes locales compartidas, wifi, satélite, radio y televisión; necesitan métodos de acceso al medio (CSMA/CD, CSMA/CA) |
+
+- MPLS (Multiprotocol Label Switching): conmuta paquetes por etiquetas en lugar de por la dirección IP; permite ingeniería de tráfico, calidad de servicio y redes privadas virtuales de operador (VPN de capa 3).
+- VPLS (Virtual Private LAN Service): servicio sobre MPLS que une redes Ethernet geográficamente dispersas como si compartieran un mismo dominio de difusión (VPN de capa 2 multipunto).
+- SD-WAN: gestión centralizada por software de la red WAN que combina varios enlaces (MPLS, fibra, 4G/5G) eligiendo el camino según la aplicación.
+- Por su extensión: PAN (personal), LAN (local), MAN (metropolitana), WAN (extensa). Por su titularidad: públicas y privadas. La Red SARA interconecta las Administraciones públicas españolas.
+
+### 7. Comunicaciones móviles
+| Generación | Tecnologías | Características |
+| --- | --- | --- |
+| 1G | AMPS, TACS, NMT | Analógica, solo voz |
+| 2G | GSM (2,5G GPRS; 2,75G EDGE) | Digital, voz y SMS; TDMA; tarjeta SIM; conmutación de circuitos (GPRS añade paquetes) |
+| 3G | UMTS (W-CDMA), HSPA (3,5G) | Datos móviles de banda ancha; CDMA |
+| 4G | LTE y LTE-Advanced | Totalmente IP (voz con VoLTE), OFDMA; cientos de Mbit/s |
+| 5G | 5G NR (New Radio): no autónomo (NSA, apoyado en 4G) y autónomo (SA) | Tres escenarios: eMBB (banda ancha mejorada), URLLC (comunicaciones ultrafiables y de baja latencia, ~1 ms) y mMTC (comunicaciones masivas de máquinas, IoT). Network slicing y edge computing |
+| 6G | En estandarización (UIT IMT-2030) | Despliegue previsto hacia 2030 |
+
+- Estructura celular: el territorio se divide en celdas con su estación base (BTS en 2G, Nodo B en 3G, eNodeB en 4G, gNodeB en 5G); la reutilización de frecuencias y el traspaso (handover) entre celdas permiten la movilidad. La itinerancia (roaming) permite usar redes de otros operadores.
+- Dividendo digital: liberación de bandas de la televisión digital terrestre (TDT) para servicios móviles. El primero liberó la banda de 800 MHz (para 4G); el segundo, la de 700 MHz (694-790 MHz), para el 5G, completado en España en 2020.
+- Bandas 5G en España: 700 MHz (cobertura), 3,5 GHz (3,4-3,8 GHz, la principal en capacidad) y 26 GHz (ondas milimétricas, muy alta capacidad y poco alcance).
+- Organismos: UIT (Unión Internacional de Telecomunicaciones, organismo especializado de la ONU que regula las telecomunicaciones a nivel internacional), 3GPP (especifica GSM, UMTS, LTE y 5G), ETSI (normalización europea), IEEE (redes locales y personales), IETF (protocolos de Internet).
+
+### 8. Redes inalámbricas de área local (wifi)
+| Estándar IEEE | Nombre comercial | Bandas | Velocidad máxima teórica |
+| --- | --- | --- | --- |
+| 802.11b (1999) | Wi-Fi 1 | 2,4 GHz | 11 Mbit/s |
+| 802.11a (1999) | Wi-Fi 2 | 5 GHz | 54 Mbit/s |
+| 802.11g (2003) | Wi-Fi 3 | 2,4 GHz | 54 Mbit/s |
+| 802.11n (2009) | Wi-Fi 4 | 2,4 y 5 GHz | 600 Mbit/s (MIMO) |
+| 802.11ac (2013) | Wi-Fi 5 | 5 GHz | Unos 6,9 Gbit/s (MU-MIMO de bajada) |
+| 802.11ax (2021) | Wi-Fi 6 y Wi-Fi 6E (en 6 GHz) | 2,4, 5 y 6 GHz | Unos 9,6 Gbit/s; OFDMA y TWT (ahorro de energía) |
+| 802.11be (2024) | Wi-Fi 7 | 2,4, 5 y 6 GHz | Unos 46 Gbit/s; canales de 320 MHz, 4096-QAM y MLO (operación multienlace) |
+
+- Componentes: estaciones (clientes), puntos de acceso (AP), controlador inalámbrico (WLC) en arquitecturas centralizadas, y SSID (nombre de la red). Modos: infraestructura (con AP) y ad hoc (entre clientes). Acceso al medio: CSMA/CA, con RTS/CTS opcional.
+- Seguridad: WEP (RC4, roto, no usar), WPA (TKIP, transitorio), WPA2 (AES-CCMP; Personal con clave compartida PSK o Enterprise con 802.1X), WPA3 (2018): en modo Personal usa SAE (Simultaneous Authentication of Equals), que resiste los ataques de diccionario fuera de línea; en modo Enterprise usa 802.1X con un servidor RADIUS y EAP (EAP-TLS con certificados) y ofrece un modo de 192 bits.
+- WPS (Wi-Fi Protected Setup): conexión simplificada con PIN, botón (PBC), NFC o USB. El método PIN es vulnerable a fuerza bruta: debe desactivarse.
+- Amenazas: punto de acceso falso o gemelo malvado (evil twin), desautenticación, escucha, wardriving. Medidas: WPA3 o WPA2-Enterprise, segmentar invitados, WIPS (sistema de prevención de intrusiones inalámbricas), y la guía CCN-STIC 816.
+- Portal cautivo: página web que controla el acceso de los usuarios a una red, normalmente inalámbrica y de invitados.
+
+### 9. Redes inalámbricas personales e IoT
+| Tecnología | Datos clave |
+| --- | --- |
+| Bluetooth clásico (IEEE 802.15.1 en su origen) | Banda ISM de 2,4 GHz, 79 canales de 1 MHz con salto de frecuencia. Piconet: un maestro y hasta 7 esclavos activos; scatternet: varias piconets interconectadas |
+| Bluetooth Low Energy (BLE, desde 4.0) | Bajo consumo; 40 canales de 2 MHz (3 de anuncio primario: 37, 38 y 39). Bluetooth 5.0 añadió el anuncio extendido (extended advertising), que usa también los canales secundarios, y mayor alcance y velocidad |
+| Zigbee (IEEE 802.15.4) | Bajo consumo y baja velocidad; redes en malla para domótica |
+| Thread y Matter | Malla IPv6 sobre 802.15.4 / estándar de interoperabilidad del hogar conectado |
+| NFC | Campo cercano (unos centímetros) a 13,56 MHz; pagos y emparejamiento |
+| RFID | Identificación por radiofrecuencia con etiquetas pasivas o activas |
+| LPWAN (redes de área amplia de baja potencia) | Largo alcance y muy bajo consumo para IoT: LoRaWAN, Sigfox, NB-IoT y LTE-M. Bluetooth LE NO es LPWAN (es de corto alcance) |
+
+### 10. Voz sobre IP y comunicaciones unificadas
+| Protocolo | Función | Datos clave |
+| --- | --- | --- |
+| SIP (RFC 3261) | Señalización: establecer, modificar y terminar sesiones multimedia; textual, similar a HTTP | Puerto 5060 en UDP y TCP; 5061 con TLS (SIPS). Mensajes INVITE, ACK, BYE, REGISTER, CANCEL, OPTIONS |
+| H.323 (UIT-T) | Familia de protocolos para comunicación multimedia sobre redes de paquetes | H.225 (señalización y registro con el gatekeeper), H.245 (protocolo de control para la comunicación multimedia: negocia capacidades y canales) |
+| RTP y RTCP (RFC 3550) | Transporte de la voz y el vídeo en tiempo real (sobre UDP) y su control de calidad | — |
+| SRTP | RTP cifrado | — |
+| MGCP y H.248/Megaco | Control de pasarelas de medios | — |
+| SDP | Describe la sesión (códecs, puertos) dentro de SIP | — |
+| IAX2 | Protocolo de Asterisk entre centralitas | — |
+
+- Códecs de voz: G.711 (64 kbit/s, sin compresión), G.729 (8 kbit/s), G.722 (banda ancha) y Opus.
+- Problema del NAT: SIP transporta direcciones IP privadas dentro de sus mensajes y los flujos RTP usan puertos dinámicos, de modo que a través de NAT la llamada se corta, se congela o se oye en un solo sentido; con usuarios internos no ocurre. Soluciones: STUN, TURN, ICE, SIP ALG o un SBC (Session Border Controller).
+- Comunicaciones unificadas: integran voz, vídeo, mensajería, presencia y colaboración (Teams, Webex). WebRTC permite comunicaciones en tiempo real desde el navegador.
+- Protocolos que NO son de telefonía IP: NetCDF (formato de datos científicos), SNMP, FTP.
+
+### 11. Cómo lo pregunta el tribunal
+- Datos concretos: longitudes de onda de la fibra monomodo (1310 y 1550 nm), categoría de cable para una velocidad (Cat 6A para 10 Gbit/s a 100 m y 500 MHz; Cat 8 para 25 a 40 Gbit/s), nombre comercial de cada 802.11 (Wi-Fi 6 = 802.11ax; 802.11be funciona en 2,4, 5 y 6 GHz), canales de BLE, puerto de SIP, banda del segundo dividendo digital (700 MHz).
+- Definiciones: atenuación, conmutación de circuitos, scatternet, VPLS, CDMA, medios no guiados, UIT.
+- Supuesto: wifi para profesores con WPA3-Enterprise (RADIUS y EAP-TLS), cortes de VoIP con el exterior por NAT, elección de estándar wifi o de cableado.
+
+### Trampas típicas del tribunal INAP
+- Bluetooth trabaja en la banda ISM de 2,4 GHz, no en la de 5 GHz.
+- Bluetooth LE no es una tecnología LPWAN; LoRaWAN, Sigfox, NB-IoT y LTE-M sí.
+- La fibra plástica (POF) tiene un núcleo MAYOR que la de vidrio, no menor.
+- Fibra monomodo: 1310 y 1550 nm; multimodo: 850 y 1300 nm.
+- WEP es menos seguro que WPA2; WPA3 es el más seguro.
+- Wi-Fi 6 es 802.11ax; Wi-Fi 5 es 802.11ac; Wi-Fi 7 es 802.11be.
+- El segundo dividendo digital liberó la banda de 700 MHz (el primero, la de 800 MHz).
+- SIP usa el puerto 5060 tanto en UDP como en TCP (5061 con TLS).
+- H.245 es el protocolo de control de la comunicación multimedia; H.225, el de señalización.
+- La pérdida de energía con la distancia es la atenuación, no la distorsión.
+- La conmutación de circuitos reserva un camino exclusivo; la de paquetes comparte los enlaces.
+- Una scatternet es un grupo de piconets.
+- El organismo de la ONU para las telecomunicaciones es la UIT (ITU), no el IEEE ni el IETF.
+- WPA3-Enterprise necesita RADIUS (802.1X), no una clave compartida.
+
+### Flashcards de memorización rápida
+- **P:** Medios guiados y no guiados **R:** Guiados: par trenzado, coaxial y fibra. No guiados: radio, microondas, satélite e infrarrojos (necesitan antenas).
+- **P:** Atenuación **R:** Pérdida de energía de la señal a medida que se propaga.
+- **P:** Teorema de Shannon **R:** C = B·log₂(1 + S/N): capacidad máxima de un canal con ruido.
+- **P:** Ventanas de la fibra monomodo **R:** 1310 y 1550 nm.
+- **P:** Categoría para 10 Gbit/s a 100 m **R:** Cat 6A (500 MHz).
+- **P:** Conmutación de circuitos **R:** Camino dedicado y exclusivo entre los extremos durante toda la comunicación.
+- **P:** VPLS **R:** Une redes Ethernet dispersas sobre MPLS como un mismo dominio de difusión.
+- **P:** CDMA **R:** Cada señal usa una secuencia de chips propia y todas comparten la misma banda.
+- **P:** Wi-Fi 6 y Wi-Fi 7 **R:** 802.11ax y 802.11be (este último en 2,4, 5 y 6 GHz).
+- **P:** Métodos de WPS **R:** PIN, botón (PBC), NFC y USB.
+- **P:** Scatternet **R:** Grupo de piconets Bluetooth interconectadas.
+- **P:** Tecnologías LPWAN **R:** LoRaWAN, Sigfox, NB-IoT y LTE-M.
+- **P:** Banda del segundo dividendo digital **R:** 700 MHz (para el 5G).
+- **P:** Puerto de SIP **R:** 5060 en UDP y TCP (5061 con TLS).
+- **P:** Escenarios del 5G **R:** eMBB, URLLC y mMTC.
+
+### Preguntas oficiales reales INAP 2019-2025 (23 preguntas)
+1. **[2025]** En el contexto de las redes de comunicaciones, ¿cuál es una característica definitoria de la conmutación de circuitos frente a la conmutación de paquetes?
+   - **Respuesta correcta:** Se establece un camino físico o lógico dedicado y exclusivo entre los nodos durante la comunicación.
+   - **Clave:** La conmutación de circuitos reserva un camino dedicado durante toda la comunicación, como en la telefonía tradicional. Compartir el ancho de banda y que cada paquete siga una ruta distinta son propios de la conmutación de paquetes.
+2. **[2025]** ¿Cuántos canales Bluetooth Low Energy (LE) utiliza el mecanismo Extended Advertising introducido en Bluetooth Core 5.0?
+   - **Respuesta correcta:** 40 canales.
+   - **Clave:** Bluetooth LE usa 40 canales de 2 MHz: 3 primarios de anuncio y 37 de datos. Con Extended Advertising (Bluetooth 5.0), los 37 canales de datos también se usan como canales secundarios de anuncio, así que se emplean los 40.
+3. **[2025]** ¿Qué es la tecnología VPLS?
+   - **Respuesta correcta:** Es una tecnología que permite unir redes Ethernet geográficamente dispersas haciendo que compartan un mismo dominio de difusión.
+   - **Clave:** VPLS (Virtual Private LAN Service) une sedes Ethernet dispersas a través de una red MPLS como si compartieran el mismo dominio de difusión. La opción b) describe MPLS, la c) IPsec y la d) BGP.
+4. **[2025]** El estándar H.245 propuesto por ITU es descrito como:
+   - **Respuesta correcta:** Protocolo de control para comunicación multimedia.
+   - **Clave:** H.245 es el protocolo de control de la familia H.323: negocia capacidades y abre y cierra canales lógicos. H.323 es el marco de sistemas multimedia por paquetes y H.225.0, la señalización de llamada.
+5. **[2025]** El protocolo SIP (Session Initiation Protocol) utiliza por defecto el puerto:
+   - **Respuesta correcta:** 5060 tanto en TCP como en UDP.
+   - **Clave:** SIP usa por defecto el puerto 5060 en UDP y TCP (y el 5061 sobre TLS).
+6. **[2024]** La norma IEEE 802.11 se refiere a:
+   - **Respuesta correcta:** Redes inalámbricas.
+   - **Clave:** IEEE 802.11 son las redes de área local inalámbricas (Wi-Fi). 802.16 es WiMAX (redes metropolitanas inalámbricas).
+7. **[2024]** Señale cuál de las siguientes tecnologías NO es una tecnología LPWAN:
+   - **Respuesta correcta:** Bluetooth LE.
+   - **Clave:** Bluetooth LE es una tecnología de área personal de corto alcance. LoRaWAN, Sigfox y NB-IoT son LPWAN (bajo consumo y largo alcance).
+8. **[2023]** Cuál es la respuesta INCORRECTA acerca de la fibra óptica plástica (POF):
+   - **Respuesta correcta:** Ofrece un núcleo conductor menor que el de la fibra tradicional.
+   - **Clave:** La afirmación incorrecta es la c): la fibra óptica plástica tiene un núcleo mayor (alrededor de 1 mm) que la fibra de vidrio, y por eso es más fácil de conectar y más flexible.
+9. **[2023]** ¿Cuál de los siguientes organismos está especializado en telecomunicaciones de la Organización de las Naciones Unidas (ONU), encargado de regular las telecomunicaciones a nivel internacional entre las distintas administraciones y empresas operadoras?
+   - **Respuesta correcta:** ITU
+   - **Clave:** La UIT (ITU) es el organismo especializado de la ONU en telecomunicaciones: espectro, normas (ITU-T) y cooperación entre administraciones y operadores.
+10. **[2023]** Indique cuáles son los diferentes tipos de configuración contemplados para WPS:
+   - **Respuesta correcta:** PIN, PBC, NFC, USB
+   - **Clave:** WPS contempla los métodos PIN, PBC (pulsar un botón), NFC y USB, este último ya en desuso. El método PIN es vulnerable a fuerza bruta.
+11. **[2019]** Sobre redes inalámbricas, indique cuál de las siguientes afirmaciones es INCORRECTA:
+   - **Respuesta correcta:** La seguridad del protocolo WEP es superior a la del protocolo WPA2.
+   - **Clave:** La afirmación incorrecta es la b): WEP es mucho menos seguro que WPA2 y se rompe en minutos. Lo demás es cierto: la banda de 5 GHz tiene menos alcance y los 2,4 GHz comparten espectro con Bluetooth.
+12. **[2019]** El estándar comercializado con el nombre de Wi-Fi 6 se corresponde con el estándar de IEEE:
+   - **Respuesta correcta:** 802.11ax
+   - **Clave:** Wi-Fi 6 es el estándar IEEE 802.11ax. Wi-Fi 5 es 802.11ac y Wi-Fi 7, 802.11be.
+13. **[2019]** ¿Qué es una red Scatternet?
+   - **Respuesta correcta:** Es un grupo de Piconets.
+   - **Clave:** Una scatternet es la unión de varias piconets de Bluetooth: un dispositivo que participa en dos piconets hace de puente entre ellas.
+14. **[2018]** Señale la correcta en cuanto a los medios de transmisión:
+   - **Respuesta correcta:** En los medios de transmisión no guiados es necesario el uso de dispositivos que emitan o capten la señal.
+   - **Clave:** En los medios no guiados (radio, microondas, infrarrojos) hacen falta antenas o dispositivos que emitan y capten la señal; la señal no queda confinada.
+15. **[2018]** En relación con el segundo dividendo digital, ¿qué banda es la que necesitará ser liberada?
+   - **Respuesta correcta:** La banda de 700 MHz.
+   - **Clave:** El segundo dividendo digital liberó la banda de 700 MHz (694-790 MHz) de la TDT para su uso por la telefonía móvil 5G.
+16. **[2018]** ¿Cuál de los siguientes protocolos NO tiene relación directa con la telefonía IP?
+   - **Respuesta correcta:** NETCDF
+   - **Clave:** H.323, SIP y RTP son protocolos de VoIP; NetCDF es un formato de datos científicos.
+17. **[2025]** ¿Cómo se denomina a la degradación de la señal que consiste en la pérdida de energía de la misma a medida que se propaga por el medio de transmisión?
+   - **Respuesta correcta:** Atenuación.
+   - **Clave:** La atenuación es la pérdida de energía de la señal con la distancia; se compensa con repetidores o amplificadores. La diafonía es la interferencia entre pares cercanos.
+18. **[2025]** ¿Cuántos canales Bluetooth Low Energy (LE) utiliza el mecanismo Extended Advertising introducido en Bluetooth Core 5.0?
+   - **Respuesta correcta:** 40 canales.
+   - **Clave:** Bluetooth LE usa 40 canales de 2 MHz: 3 primarios de anuncio y 37 de datos. Con Extended Advertising (Bluetooth 5.0), los 37 canales de datos también se usan como canales secundarios de anuncio, así que se emplean los 40.
+19. **[2024]** La norma IEEE 802.11 se refiere a:
+   - **Respuesta correcta:** Redes inalámbricas.
+   - **Clave:** IEEE 802.11 son las redes de área local inalámbricas (Wi-Fi). 802.16 es WiMAX (redes metropolitanas inalámbricas).
+20. **[2019]** Sobre redes inalámbricas, indique cuál de las siguientes afirmaciones es INCORRECTA:
+   - **Respuesta correcta:** La seguridad del protocolo WEP es superior a la del protocolo WPA2.
+   - **Clave:** La afirmación incorrecta es la b): WEP es mucho menos seguro que WPA2 y se rompe en minutos. Lo demás es cierto: la banda de 5 GHz tiene menos alcance y los 2,4 GHz comparten espectro con Bluetooth.
+21. **[2019]** El estándar comercializado con el nombre de Wi-Fi 6 se corresponde con el estándar de IEEE:
+   - **Respuesta correcta:** 802.11ax
+   - **Clave:** Wi-Fi 6 es el estándar IEEE 802.11ax. Wi-Fi 5 es 802.11ac y Wi-Fi 7, 802.11be.
+22. **[2018]** Indique qué longitudes de onda son las apropiadas para utilizar con fibra monomodo:
+   - **Respuesta correcta:** 1310 y 1550 nm.
+   - **Clave:** La fibra monomodo trabaja en las segunda y tercera ventanas (1310 y 1550 nm). La multimodo usa sobre todo 850 y 1300 nm.
+23. **[2018]** Señale la respuesta INCORRECTA en relación con la tecnología Bluetooth:
+   - **Respuesta correcta:** Los sistemas Bluetooth operan en la banda ISM de los 5 GHz.
+   - **Clave:** La afirmación incorrecta es la d): Bluetooth opera en la banda ISM de 2,4 GHz, no en la de 5 GHz.

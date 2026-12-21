@@ -30,7 +30,7 @@
   "Brecha de seguridad: notificación a la autoridad en 72 horas.",
   "Derechos: acceso, rectificación, supresión, limitación, portabilidad, oposición y a no ser objeto de decisiones automatizadas; respuesta en 1 mes (prorrogable 2).",
   "Consentimiento de menores en España: desde los 14 años.",
-  "Multas: hasta 20 M€ o el 4 % del volumen de negocio mundial. Las AAPP no son multadas: se les apercibe.",
+  "Multas: hasta 20 M€ o el 4 % del volumen de negocio mundial. Las AAPP no son multadas: la autoridad dicta una resolución que declara la infracción (art. 77 LOPDGDD).",
   "Reglamento de IA: prohibiciones desde el 2-2-2025; modelos de uso general desde el 2-8-2025; aplicación general desde el 2-8-2026; alto riesgo aplazado por el Ómnibus de 2026 (anexo III, 2-12-2027; anexo I, 2-8-2028)."
  ],
  "secciones": [
@@ -151,10 +151,10 @@
   {
    "h": "5. Autoridades de control y régimen sancionador",
    "lista": [
-    "Agencia Española de Protección de Datos (AEPD): autoridad administrativa independiente, con personalidad jurídica propia; su Presidencia y su Adjunto se eligen por un mandato de 5 años. Existen autoridades autonómicas (Cataluña, País Vasco, Andalucía…). En la UE coordina el Comité Europeo de Protección de Datos (CEPD), con mecanismo de ventanilla única para tratamientos transfronterizos.",
+    "Agencia Española de Protección de Datos (AEPD): autoridad administrativa independiente, con personalidad jurídica propia; su Presidencia y su Adjunto tienen un mandato de 5 años, renovable por otro periodo igual, y los nombra el Consejo de Ministros por real decreto (art. 48). Existen autoridades autonómicas (Cataluña, País Vasco, Andalucía…). En la UE coordina el Comité Europeo de Protección de Datos (CEPD), con mecanismo de ventanilla única para tratamientos transfronterizos.",
     "Multas del RGPD (art. 83): hasta 10 millones de euros o el 2 % del volumen de negocio total anual mundial (obligaciones de responsable y encargado), y hasta 20 millones o el 4 % (principios, bases, derechos y transferencias), la cuantía mayor.",
     "Prescripción de infracciones según la LOPDGDD: muy graves, 3 años; graves, 2 años; leves, 1 año. De las sanciones: hasta 40.000 €, 1 año; de 40.001 a 300.000 €, 2 años; más de 300.000 €, 3 años.",
-    "Administraciones públicas (art. 77 LOPDGDD): no se les imponen multas; la autoridad dicta una resolución sancionadora con apercibimiento, medidas para corregir y, en su caso, propuesta de actuaciones disciplinarias, y se publica."
+    "Administraciones públicas (art. 77 LOPDGDD): no se les imponen multas administrativas; la autoridad dicta una resolución que DECLARA LA INFRACCIÓN y fija las medidas para que cese la conducta o se corrijan sus efectos. También propone actuaciones disciplinarias si hay indicios suficientes, comunica la resolución al Defensor del Pueblo y la publica en su web. El texto original de 2018 hablaba de «apercibimiento»; el vigente ya no."
    ]
   },
   {
@@ -178,7 +178,7 @@
      [
       "Inaceptable (art. 5)",
       "Manipulación subliminal o engañosa; explotación de vulnerabilidades por edad, discapacidad o situación socioeconómica; puntuación social; predicción de delitos basada solo en perfiles; extracción no selectiva de imágenes faciales de internet o CCTV; reconocimiento de emociones en el trabajo y la educación; categorización biométrica por datos sensibles; identificación biométrica remota «en tiempo real» en espacios públicos con fines policiales (salvo excepciones tasadas); y, desde el Ómnibus de 2026, los sistemas que generan contenido sexual o íntimo no consentido («nudificación») o material de abuso sexual infantil",
-      "PROHIBIDO desde el 2-2-2025"
+      "PROHIBIDO desde el 2-2-2025; las dos prohibiciones añadidas por el Ómnibus, desde el 2-12-2026"
      ],
      [
       "Alto riesgo (art. 6 y anexos I y III)",
@@ -213,7 +213,7 @@
   "La edad para consentir en España es 14 años (el RGPD permite entre 13 y 16).",
   "Las autoridades públicas no pueden usar el interés legítimo como base jurídica en el ejercicio de sus funciones.",
   "Portabilidad solo si el tratamiento se basa en consentimiento o contrato y se realiza por medios automatizados.",
-  "Las AAPP no reciben multas por infringir la protección de datos: apercibimiento.",
+  "Las AAPP no reciben multas por infringir la protección de datos: resolución que declara la infracción con medidas correctoras (el «apercibimiento» del art. 77 es la redacción antigua).",
   "El DPD es obligatorio en TODAS las autoridades y organismos públicos.",
   "Responsabilidad proactiva = cumplir y poder demostrarlo.",
   "Datos seudonimizados siguen siendo datos personales; los anonimizados no.",

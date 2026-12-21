@@ -1,0 +1,190 @@
+# TAI 2027 · Tema I.6
+Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
+
+## Tema I.6: La sociedad de la información. Identidad y firma electrónica: régimen jurídico (eIDAS, Ley 6/2020). El DNI electrónico y digital. La Agenda Digital (España Digital)
+
+Concepto y regulación de la sociedad de la información (LSSI), identificación electrónica y servicios de confianza (eIDAS y eIDAS 2, cartera europea de identidad digital), firma, sello y certificados electrónicos (Ley 6/2020), identificación y firma en el procedimiento administrativo, el DNI electrónico y las agendas digitales española y europea. Con 22 preguntas oficiales entre 2018 y 2025, está actualizado al RD 255/2025 del DNI (que deroga el RD 1553/2005 y suprime el DNI «permanente»), al DNI digital MiDNI (aceptación obligatoria desde el 2-4-2026), al calendario de la Cartera Europea de Identidad Digital y al RD 238/2026 de factura electrónica B2B.
+
+### Ideas clave para el examen
+- eIDAS: firma simple, avanzada y cualificada; solo la cualificada equivale a la manuscrita y tiene presunción de validez en toda la UE.
+- Niveles de seguridad de los medios de identificación electrónica: bajo, sustancial y alto.
+- Ley 6/2020: los certificados cualificados tienen una vigencia máxima de 5 años.
+- DNI (RD 255/2025): menores de 5 años, 2 años de validez; de 5 a 30, 5 años; de 30 a 70, 10 años; desde los 70, más de 10 años con fecha concreta (ya no «permanente»).
+- Agenda: España Digital 2026 y la Década Digital 2030 de la UE.
+- DNI digital: aplicación MiDNI con niveles EDAD, SIMPLE y COMPLETO; aceptación obligatoria desde el 2-4-2026.
+
+### Normativa y referencias oficiales
+- Reglamento (UE) 910/2014 (eIDAS) (https://eur-lex.europa.eu/eli/reg/2014/910/oj)
+- Reglamento (UE) 2024/1183 (eIDAS 2) (https://eur-lex.europa.eu/eli/reg/2024/1183/oj)
+- Ley 6/2020, reguladora de determinados aspectos de los servicios electrónicos de confianza (https://www.boe.es/buscar/act.php?id=BOE-A-2020-14046)
+- Ley 34/2002, de servicios de la sociedad de la información (LSSI) (https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758)
+- Real Decreto 255/2025, de 1 de abril, por el que se regula el DNI (físico y digital; deroga el RD 1553/2005) (https://www.boe.es/eli/es/rd/2025/04/01/255/con)
+- Real Decreto 238/2026, de 25 de marzo, de facturación electrónica obligatoria entre empresarios y profesionales (https://www.boe.es/boe/dias/2026/03/31/pdfs/BOE-A-2026-7295.pdf)
+- Ley 56/2007, de Medidas de Impulso de la Sociedad de la Información (https://www.boe.es/eli/es/l/2007/12/28/56/con)
+
+### 1. La sociedad de la información y la LSSI
+La sociedad de la información es aquella en la que la creación, distribución y manipulación de la información forman parte esencial de las actividades culturales, económicas y sociales, gracias a las TIC. Su marco normativo básico en España es la Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico (LSSI), que transpone la Directiva 2000/31/CE.
+
+- Servicio de la sociedad de la información: todo servicio prestado normalmente a título oneroso, a distancia, por vía electrónica y a petición individual del destinatario (comercio electrónico, contratación en línea, alojamiento, buscadores, envío de comunicaciones comerciales…).
+- Principio de libre prestación sin autorización previa. Obligaciones de información general de los prestadores (denominación, domicilio, NIF, datos de inscripción, precios) accesible de forma permanente, fácil, directa y gratuita.
+- Responsabilidad de los intermediarios: los operadores de redes, de copia temporal (caching), de alojamiento y de enlaces o buscadores no responden si no tienen conocimiento efectivo de la ilicitud o actúan con diligencia para retirar los contenidos.
+- Comunicaciones comerciales electrónicas: prohibido enviarlas por correo electrónico o medio equivalente sin solicitud o autorización expresa previa del destinatario, salvo relación contractual previa y productos similares (con opción de oposición sencilla y gratuita en cada envío).
+- Cookies (art. 22.2): exigen información clara y completa y el consentimiento del usuario, salvo las estrictamente necesarias para la transmisión o para prestar un servicio expresamente solicitado.
+- Contratos electrónicos: válidos cuando concurren consentimiento, objeto y causa; el soporte electrónico equivale al escrito. Normativa conexa: Reglamento de Servicios Digitales (DSA, UE 2022/2065).
+
+### 2. Identificación electrónica y servicios de confianza (eIDAS)
+El Reglamento (UE) 910/2014 (eIDAS), aplicable desde julio de 2016, establece un marco común para la identificación electrónica y los servicios de confianza en el mercado interior. El Reglamento (UE) 2024/1183 (eIDAS 2, en vigor desde mayo de 2024) lo modifica y crea la Cartera Europea de Identidad Digital (EUDI Wallet).
+
+| Elemento | Contenido |
+| --- | --- |
+| Identificación electrónica | Reconocimiento mutuo de los medios notificados por los Estados miembros. Niveles de seguridad: bajo, sustancial y alto. El nodo eIDAS español permite a los ciudadanos de la UE acceder a servicios españoles con su identidad nacional y a los españoles usar Cl@ve o el DNIe en otros países |
+| Servicios de confianza | Firma electrónica, sello electrónico, sello de tiempo, servicio de entrega electrónica certificada y autenticación de sitios web. eIDAS 2 añade archivo electrónico, libros mayores electrónicos (ledgers), gestión de dispositivos remotos de creación de firma y declaraciones electrónicas de atributos |
+| Prestadores cualificados | Supervisados por el organismo nacional (en España, el Ministerio competente en transformación digital) e incluidos en la lista de confianza (TSL). Distintivo de confianza «UE» para los servicios cualificados |
+| Cartera Europea de Identidad Digital | Aplicación que permite identificarse, almacenar y presentar atributos (permiso de conducir, títulos…) y firmar con firma cualificada. Los Estados deben ofrecer al menos una cartera gratuita a sus ciudadanos; su uso es voluntario |
+
+- eIDAS 2 (Reglamento 2024/1183, en vigor desde el 20-5-2024): cada Estado miembro debe ofrecer al menos una Cartera Europea de Identidad Digital, de uso voluntario y gratuito para las personas físicas, en los 24 meses siguientes a la adopción de los actos de ejecución (adoptados a finales de 2024), es decir, a finales de 2026. Las grandes plataformas y los servicios públicos que exijan autenticación fuerte deberán aceptarla. En España, MiDNI y la infraestructura de Cl@ve forman parte de esa evolución.
+- Anexo III de eIDAS (sello cualificado, preguntado en 2025): los certificados cualificados de sello deben contener, al menos, el nombre del creador del sello y, cuando proceda, su número de registro, además de la indicación de que es un certificado cualificado y la identificación del prestador.
+- Art. 8 de eIDAS: niveles de seguridad bajo, sustancial y alto (preguntado en 2025).
+
+### 3. Firma, sello y certificados electrónicos
+| Tipo de firma | Definición | Efectos |
+| --- | --- | --- |
+| Firma electrónica (simple) | Datos en formato electrónico anejos o asociados a otros datos que utiliza el firmante para firmar | No se le pueden negar efectos jurídicos solo por ser electrónica, pero no tiene presunción de validez |
+| Firma electrónica avanzada | Vinculada al firmante de manera única, permite identificarlo, creada con datos que el firmante puede utilizar bajo su control exclusivo y vinculada a los datos firmados de modo que detecta cualquier modificación | Mayor valor probatorio |
+| Firma electrónica cualificada | Avanzada, creada mediante un dispositivo cualificado de creación de firma (QSCD) y basada en un certificado cualificado | Efecto jurídico EQUIVALENTE al de la firma manuscrita; reconocida en todos los Estados miembros |
+
+- Sello electrónico: equivalente de la firma para personas jurídicas (garantiza origen e integridad). La Administración lo usa en la actuación administrativa automatizada.
+- Sello de tiempo: vincula unos datos a una fecha y hora concretas y prueba que existían en ese momento.
+- Certificado electrónico: documento firmado por un prestador que vincula unos datos de validación de firma a una persona y confirma su identidad. Tipos habituales: de persona física, de representante de persona jurídica, de sello de entidad, de empleado público y de sede electrónica (autenticación de sitio web).
+- Ley 6/2020, de 11 de noviembre: completa eIDAS. Los certificados cualificados tienen un periodo de vigencia no superior a 5 años. La identidad del solicitante se comprueba por presencia física o por métodos que aporten seguridad equivalente (como la videoidentificación autorizada). Se puede consignar un seudónimo, pero el prestador debe conocer la identidad real y comunicarla si lo piden autoridades judiciales u otras competentes. Regula la revocación, la suspensión y la responsabilidad de los prestadores.
+- Formatos de firma avanzada: CAdES (binario, CMS), XAdES (XML), PAdES (PDF) y JAdES (JSON); con sellos de tiempo y datos de validación para la firma longeva (niveles B, T, LT y LTA). La política de firma de la AGE fija los formatos admitidos.
+- Herramientas de la AGE: AutoFirma (cliente de firma), Cl@ve Firma (certificados centralizados en la nube), @firma (validación), VALIDe (validación en línea) y FIRe (integración de firma).
+
+### 4. Identificación y firma en el procedimiento administrativo (Ley 39/2015)
+- Identificación (art. 9): los interesados pueden identificarse con cualquier sistema que cuente con un registro previo como usuario que garantice su identidad, en particular: certificados cualificados de firma electrónica, certificados cualificados de sello electrónico y sistemas de clave concertada u otros que las AAPP consideren válidos (como Cl@ve).
+- Firma (art. 10): los interesados pueden firmar con cualquier medio que permita acreditar la autenticidad de su voluntad y consentimiento y la integridad e inalterabilidad del documento. Solo es obligatoria la firma para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir y renunciar a derechos (art. 11).
+- Con carácter general, para realizar cualquier actuación basta con que los interesados acrediten previamente su identidad.
+- Las AAPP deben asistir en el uso de medios electrónicos a quienes no estén obligados ni dispongan de ellos; un funcionario habilitado puede identificar o firmar en su nombre (art. 12), con constancia en el registro de funcionarios habilitados.
+
+### 5. El Documento Nacional de Identidad: físico, electrónico y digital (RD 255/2025)
+- Regulación vigente: Real Decreto 255/2025, de 1 de abril (BOE de 2-4-2025, en vigor ese mismo día). Deroga el RD 1553/2005 y adapta el DNI al Reglamento (UE) 2019/1157 sobre la seguridad de los documentos de identidad. Regula el DNI en versión física y, por primera vez, digital. Lo expide la Dirección General de la Policía y tiene por sí solo suficiente valor para acreditar la identidad y los datos personales del titular (LO 4/2015, de protección de la seguridad ciudadana).
+- Obligatoriedad: a partir de los 14 años para los españoles residentes en España y para quienes, residiendo en el extranjero, se trasladen a España al menos seis meses. Se puede obtener antes, desde la inscripción del menor en el Registro Civil.
+- Validez (RD 255/2025): 2 años si el titular tiene menos de 5 años; 5 años de los 5 a los 30; 10 años de los 30 a los 70; y desde los 70, más de 10 años, con una fecha de caducidad concreta. Ya no existe el DNI «permanente» de nueva expedición, aunque los expedidos antes del 2-4-2025 siguen siendo válidos según la norma con la que se expidieron. Excepcionalmente cabe una validez de 1 año (imposibilidad temporal de tomar las huellas o de aportar documentos).
+- Atención a las preguntas de exámenes antiguos: con el RD 1553/2005 el DNI era «permanente» desde los 70 años (así se preguntó en LI 2023 y PI 2022). Hoy la respuesta correcta es una validez superior a 10 años con fecha concreta.
+- Evolución: DNIe (2006, con chip criptográfico), DNI 3.0 (2015, con NFC), DNI 4.0 (2021, formato europeo con código QR y la mención «Documento Nacional de Identidad / Identity Card») y DNI digital en el móvil (2025).
+- Chip: datos de filiación, fotografía, imagen de la firma manuscrita, impresiones dactilares y los certificados electrónicos de autenticación y de firma (el antiguo art. 11 hablaba de certificados reconocidos de autenticación y de firma y del certificado de la autoridad emisora). Las claves privadas se generan en el chip y no salen de él. En la zona de seguridad, accesible en lectura por el ciudadano en los Puntos de Actualización, están la fotografía y la imagen de la firma (preguntado en 2025).
+- La firma realizada con el DNI tiene, respecto de los datos consignados en forma electrónica, el mismo valor que la firma manuscrita. El PIN se cambia o desbloquea en los Puntos de Actualización del DNIe de las comisarías. Los certificados pueden activarse, renovarse o revocarse; su revocación no afecta a la validez del documento como identificación física.
+- Algoritmos del DNIe 3.0 (preguntado en 2019): RSA, función hash SHA-256 y cifrado simétrico Triple DES y AES. Middleware para Android con NFC: DNIeDroid (preguntado en 2018).
+- DNI digital (aplicación MiDNI de la Policía Nacional): permite acreditar la identidad de forma presencial con códigos QR firmados y temporales que la Policía genera en el momento (hace falta conexión de datos). Ofrece tres niveles: DNI EDAD (foto, nombre y mayoría de edad), DNI SIMPLE (foto, nombre, apellidos, sexo y validez) y DNI COMPLETO (todos los datos). Para activarlo hay que hacer un registro previo con el DNIe que vincula el teléfono, descargar la app y activarla. Solo se puede asociar un DNI por número de móvil.
+- Desde el 2-4-2026 (al terminar el plazo de adaptación de 12 meses de la disposición transitoria tercera), las entidades públicas y privadas están obligadas a aceptar MiDNI. La Junta Electoral Central lo autorizó para identificarse ante la Mesa en las elecciones generales del 29-11-2026. No sirve como documento de viaje. Su uso telemático y para firma electrónica se prevé en una segunda fase.
+
+### 6. Agenda Digital: España y Unión Europea
+- España Digital 2026: actualización (2022) de la agenda España Digital 2025 (2020), alineada con el Plan de Recuperación, Transformación y Resiliencia. Se articula en ejes de transformación digital (infraestructuras y conectividad, ciberseguridad, competencias digitales, transformación de la Administración y de las empresas, economía del dato e inteligencia artificial y derechos digitales).
+- Planes asociados: Plan Nacional de Competencias Digitales, Plan de Digitalización de las Administraciones Públicas, Plan de Conectividad, Plan de Impulso de la Ciberseguridad y Estrategia Nacional de Inteligencia Artificial. La Agenda España Digital 2025 se articulaba en 10 ejes.
+- Carta de Derechos Digitales (2021): documento no normativo que recoge derechos de libertad, igualdad, participación, en el entorno laboral y empresarial, y garantías en entornos digitales.
+- Década Digital de la UE (programa «Camino hacia la Década Digital», objetivos 2030): competencias (80 % de adultos con competencias digitales básicas y 20 millones de especialistas TIC), infraestructuras (conectividad gigabit para todos, 5G en zonas pobladas, chips), digitalización de empresas (75 % usando nube, IA o big data) y de los servicios públicos (100 % de los servicios públicos clave en línea, acceso a la historia clínica electrónica y uso de identificación electrónica).
+- Ley 56/2007, de Medidas de Impulso de la Sociedad de la Información: obliga a determinadas empresas a ofrecer medios electrónicos de relación con sus clientes y regula la factura electrónica en la contratación pública.
+- Factura electrónica: es obligatoria para los proveedores de las AAPP (Ley 25/2013), a través del punto general de entrada FACe en la AGE. Entre empresas, la Ley 18/2022 («Crea y Crece») modificó la Ley 56/2007, y el RD 238/2026, de 25 de marzo (BOE de 31-3-2026), desarrolla el sistema español de factura electrónica B2B: formato estructurado, solución pública de la AEAT e información del estado de las facturas (aceptación y fecha de pago). La obligación se aplica 12 meses (empresas que facturan más de 8 millones de euros) o 24 meses (las demás) después de la orden ministerial que regule la solución pública.
+- No confundir con VERI*FACTU (RD 1007/2023, sistemas informáticos de facturación de la Ley Antifraude), cuya obligatoriedad se aplazó por el RDL 15/2025 al 1-1-2027 para las sociedades y al 1-7-2027 para el resto.
+- Preguntado en 2024 sobre la Ley 56/2007: los formatos estructurados de las facturas electrónicas deben permitir su visualización y emisión en distintos formatos y ser accesibles para las personas con discapacidad.
+
+### 7. Cómo lo pregunta el tribunal
+- Firma electrónica: tipos y efectos, formatos AdES (por ejemplo, el formato con certificados y la información de revocación completa, AdES-XL; o que PAdES NO es «propietario», sino el formato para PDF), niveles eIDAS y vigencia máxima de 5 años de los certificados cualificados (art. 4 Ley 6/2020, preguntado tres veces).
+- Seudónimos (Ley 6/2020): el prestador debe revelar la identidad real a solicitud de los órganos judiciales y otras autoridades competentes.
+- DNI: validez, certificados, algoritmos, zona de seguridad del chip y middleware.
+- Agenda Digital: número de ejes de España Digital 2025 (10), qué no es un eje y prioridades de España Digital 2026 (por ejemplo, la Estrategia de Tecnologías Cuánticas).
+
+### Trampas típicas del tribunal INAP
+- Solo la firma CUALIFICADA equivale a la manuscrita; la avanzada no basta.
+- Firma cualificada = avanzada + certificado cualificado + dispositivo cualificado de creación de firma.
+- Niveles de identificación eIDAS: bajo, sustancial y alto (no «medio»).
+- Vigencia máxima de un certificado cualificado: 5 años (Ley 6/2020).
+- El DNI es obligatorio desde los 14 años. Desde el RD 255/2025, a partir de los 70 su validez es superior a 10 años con fecha concreta, no «permanente».
+- El DNIe tiene DOS certificados: autenticación y firma.
+- Las cookies estrictamente necesarias no requieren consentimiento.
+- LSSI: Ley 34/2002; servicios de confianza: Ley 6/2020; eIDAS: Reglamento 910/2014 (modificado por el 2024/1183).
+- La Carta de Derechos Digitales no tiene carácter normativo.
+- La regulación vigente del DNI es el RD 255/2025; el RD 1553/2005 está derogado desde el 2-4-2025.
+- MiDNI sirve para identificarse presencialmente, pero no es documento de viaje.
+- Factura B2B: el RD 238/2026 ya está aprobado, pero la obligación empieza 12 o 24 meses después de la orden ministerial de la solución pública.
+- PAdES es el formato de firma avanzada para PDF (ETSI); no es «propietario».
+
+### Flashcards de memorización rápida
+- **P:** Norma vigente del DNI **R:** Real Decreto 255/2025, de 1 de abril (deroga el RD 1553/2005).
+- **P:** Validez del DNI desde los 70 años (RD 255/2025) **R:** Más de 10 años, con una fecha de caducidad concreta (ya no «permanente»).
+- **P:** Niveles del DNI digital (MiDNI) **R:** DNI EDAD, DNI SIMPLE y DNI COMPLETO.
+- **P:** Desde cuándo es obligatorio aceptar MiDNI **R:** Desde el 2 de abril de 2026.
+- **P:** Vigencia máxima de un certificado cualificado **R:** 5 años (art. 4 Ley 6/2020).
+- **P:** Niveles de seguridad de la identificación electrónica (art. 8 eIDAS) **R:** Bajo, sustancial y alto.
+- **P:** Reglamento de factura electrónica B2B **R:** RD 238/2026, de 25 de marzo (desarrolla la Ley 18/2022 «Crea y Crece»).
+
+### Preguntas oficiales reales INAP 2019-2025 (23 preguntas)
+1. **[2025]** ¿Qué información está almacenada en la zona de seguridad del DNI electrónico, accesible en lectura por el ciudadano en los Puntos de Actualización del DNIe?
+   - **Respuesta correcta:** La imagen de la fotografía.
+   - **Clave:** En la zona de seguridad del DNIe, legible por el ciudadano en los Puntos de Actualización, están los datos de filiación, la imagen de la fotografía y la imagen de la firma manuscrita. Los certificados están en la zona privada, protegida por el PIN.
+2. **[2025]** De conformidad con el Anexo III del Reglamento 910/2014 del Parlamento Europeo y del Consejo de 23 de julio de 2014 relativo a la identificación electrónica y los servicios de confianza para las transacciones electrónicas en el mercado interior y por la que se deroga la Directiva 1999/93/CE, los certificados cualificados de sello electrónico contendrán:
+   - **Respuesta correcta:** Al menos, el nombre del creador del sello y, cuando proceda, el número de registro, tal como se recojan en los registros oficiales.
+   - **Clave:** Anexo III del Reglamento eIDAS: el certificado cualificado de sello contiene, al menos, el nombre del creador del sello y, cuando proceda, su número de registro. Los nombres de dominio son propios de los certificados de sitio web (anexo IV) y el nombre de la persona física, de los de firma (anexo I).
+3. **[2025]** En relación con el uso de pseudónimos en los certificados cualificados, la Ley 6/2020, de 11 de noviembre, reguladora de determinados aspectos de los servicios electrónicos de confianza, establece que:
+   - **Respuesta correcta:** El prestador está obligado a revelar la identidad real a solicitud de los órganos judiciales y otras autoridades públicas en el ejercicio de sus funciones.
+   - **Clave:** La Ley 6/2020 permite pseudónimos en los certificados, pero el prestador debe revelar la identidad real cuando lo soliciten los órganos judiciales y otras autoridades públicas en el ejercicio de sus funciones.
+4. **[2025]** En relación con la Agenda España Digital 2026, indique la respuesta correcta:
+   - **Respuesta correcta:** Una de las prioridades de la Estrategia de Tecnologías Cuánticas de España es demostrar el impacto de la sensórica y metrología cuánticas.
+   - **Clave:** Según la plantilla oficial, una de las prioridades de la Estrategia de Tecnologías Cuánticas es demostrar el impacto de la sensórica y la metrología cuánticas. El proyecto ALIA (modelos de lenguaje en español y lenguas cooficiales) lo coordina el Barcelona Supercomputing Center, no la AESIA.
+5. **[2025]** De acuerdo con el artículo 8 del Reglamento (UE) 910/2014 (eIDAS), un sistema de identificación electrónica notificado, para los medios de identificación electrónica expedidos en virtud del mismo, deberá especificar los niveles de seguridad:
+   - **Respuesta correcta:** Bajo, sustancial y alto.
+   - **Clave:** Art. 8 del Reglamento eIDAS: los niveles de seguridad de los sistemas de identificación electrónica son bajo, sustancial y alto.
+6. **[2025]** ¿Cuál de las siguientes opciones NO se incluye entre los ejes estratégicos de la Agenda Digital "España Digital 2026"?
+   - **Respuesta correcta:** El eLearning y la Universidad Digital.
+   - **Clave:** Los ejes de España Digital 2026 incluyen, entre otros, conectividad, 5G, ciberseguridad, transformación digital del sector público y de las empresas, competencias digitales, economía del dato e IA y derechos digitales. El «eLearning y la Universidad Digital» no es uno de ellos.
+7. **[2024]** Indique la respuesta correcta sobre la vigencia que tienen los certificados electrónicos reconocidos incorporados al documento nacional de identidad, según la legislación vigente:
+   - **Respuesta correcta:** No podrá ser superior a cinco años.
+   - **Clave:** La vigencia de los certificados electrónicos reconocidos del DNI no puede ser superior a cinco años (RD 1553/2005, que regula el DNI electrónico).
+8. **[2024]** La Ley 56/2007, de 28 de diciembre, de Medidas de Impulso de la Sociedad de la Información, ¿qué establece sobre la factura electrónica en el artículo 1?
+   - **Respuesta correcta:** Los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas lenguas oficiales existentes, con la finalidad de garantizar los derechos de los usuarios.
+   - **Clave:** Art. 1 de la Ley 56/2007: los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas lenguas oficiales existentes, para garantizar los derechos de los usuarios. No menciona el inglés.
+9. **[2023]** Con carácter general el documento nacional de identidad tendrá un período de validez, a contar desde la fecha de la expedición o de cada una de sus renovaciones, de:
+   - **Respuesta correcta:** Dos años cuando el solicitante no haya cumplido los cinco años de edad.
+   - **Clave:** Con el RD 1553/2005, vigente en la fecha del examen, el DNI tenía una validez de 2 años si el titular era menor de 5 años, de 5 años entre los 5 y los 30, de 10 años entre los 30 y los 70 y era permanente a partir de los 70. Actualización: el RD 255/2025 mantiene los tres primeros tramos, pero desde los 70 años da una validez superior a 10 años con fecha concreta (ya no es «permanente»).
+10. **[2023]** De acuerdo con el artículo 4 de la Ley 6/2020, de 11 de noviembre, reguladora de determinados aspectos de los servicios electrónicos de confianza, el periodo de vigencia de los certificados cualificados:
+   - **Respuesta correcta:** No será superior a 5 años.
+   - **Clave:** Según el art. 4 de la Ley 6/2020, los certificados cualificados tienen una vigencia máxima de cinco años.
+11. **[2019]** En relación al DNIe v3.0, indique la respuesta correcta:
+   - **Respuesta correcta:** Actualmente, los certificados electrónicos de Autenticación y de Firma Electrónica que contiene tienen un plazo de validez de 24 meses.
+   - **Clave:** Según la plantilla oficial, la c): en 2019 los certificados de autenticación y de firma del DNIe tenían una validez de 24 meses. Solo se renuevan en los Puntos de Actualización del DNIe o en las oficinas de expedición, no por Internet, y el PIN tiene entre 8 y 16 caracteres.
+12. **[2019]** La nueva Agenda Digital "España Digital 2025" recoge un conjunto de medidas, reformas e inversiones. ¿En cuántos ejes se articulan estas medidas?
+   - **Respuesta correcta:** 10
+   - **Clave:** España Digital 2025 se organizaba en 10 ejes estratégicos: conectividad, 5G, competencias digitales, ciberseguridad, transformación digital de la Administración, etc.
+13. **[2019]** ¿Qué algoritmos criptográficos soporta el DNIe v3.0?
+   - **Respuesta correcta:** RSA, algoritmo de hash SHA-256 y cifrado simétrico Triple DES y AES.
+   - **Clave:** El DNIe 3.0 utiliza RSA para firma y autenticación, SHA-256 como función hash y Triple DES y AES para el cifrado simétrico.
+14. **[2018]** En relación a la firma electrónica, indique el formato de firma que añade los certificados y la información de revocación de los mismos, para su validación a largo plazo:
+   - **Respuesta correcta:** AdES-XL
+   - **Clave:** En los formatos AdES, la forma -XL añade los certificados y la información de revocación para la validación a largo plazo; -A añade sellos de tiempo de archivo periódicos.
+15. **[2018]** ¿Cómo se llama el middleware que permite gestionar la conexión NFC entre dispositivos móviles Android y el DNIe?
+   - **Respuesta correcta:** DNIeDroid.
+   - **Clave:** DNIeDroid es el middleware que permite usar el DNIe por NFC en dispositivos Android.
+16. **[2025]** ¿Qué información está almacenada en la zona de seguridad del DNI electrónico, accesible en lectura por el ciudadano en los Puntos de Actualización del DNIe?
+   - **Respuesta correcta:** La imagen de la fotografía.
+   - **Clave:** En la zona de seguridad del DNIe, legible por el ciudadano en los Puntos de Actualización, están los datos de filiación, la imagen de la fotografía y la imagen de la firma manuscrita. Los certificados están en la zona privada, protegida por el PIN.
+17. **[2025]** En relación con la Agenda España Digital 2026, indique la respuesta correcta:
+   - **Respuesta correcta:** Una de las prioridades de la Estrategia de Tecnologías Cuánticas de España es demostrar el impacto de la sensórica y metrología cuánticas.
+   - **Clave:** Según la plantilla oficial, una de las prioridades de la Estrategia de Tecnologías Cuánticas es demostrar el impacto de la sensórica y la metrología cuánticas. El proyecto ALIA (modelos de lenguaje en español y lenguas cooficiales) lo coordina el Barcelona Supercomputing Center, no la AESIA.
+18. **[2024]** Indique la respuesta correcta sobre la vigencia que tienen los certificados electrónicos reconocidos incorporados al documento nacional de identidad, según la legislación vigente:
+   - **Respuesta correcta:** No podrá ser superior a cinco años.
+   - **Clave:** La vigencia de los certificados electrónicos reconocidos del DNI no puede ser superior a cinco años (RD 1553/2005, que regula el DNI electrónico).
+19. **[2024]** La Ley 56/2007, de 28 de diciembre, de Medidas de Impulso de la Sociedad de la Información, ¿qué establece sobre la factura electrónica en el artículo 1?
+   - **Respuesta correcta:** Los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas lenguas oficiales existentes, con la finalidad de garantizar los derechos de los usuarios.
+   - **Clave:** Art. 1 de la Ley 56/2007: los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas lenguas oficiales existentes, para garantizar los derechos de los usuarios. No menciona el inglés.
+20. **[2022]** Con carácter general el documento nacional de identidad tendrá un período de validez, a contar desde la fecha de la expedición o de cada una de sus renovaciones, de:
+   - **Respuesta correcta:** Dos años cuando el solicitante no haya cumplido los cinco años de edad.
+   - **Clave:** Con el RD 1553/2005, vigente en la fecha del examen, el DNI tenía una validez de 2 años si el titular era menor de 5 años, de 5 años entre los 5 y los 30, de 10 años entre los 30 y los 70 y era permanente a partir de los 70. Actualización: el RD 255/2025 mantiene los tres primeros tramos, pero desde los 70 años da una validez superior a 10 años con fecha concreta (ya no es «permanente»).
+21. **[2022]** De acuerdo con el artículo 4 de la Ley 6/2020, de 11 de noviembre, reguladora de determinados aspectos de los servicios electrónicos de confianza, el periodo de vigencia de los certificados cualificados:
+   - **Respuesta correcta:** No será superior a 5 años.
+   - **Clave:** Según el art. 4 de la Ley 6/2020, los certificados cualificados tienen una vigencia máxima de cinco años.
+22. **[2019]** Según el artículo 11 del Real Decreto 1553/2005, por el que se regula la expedición del documento nacional de identidad y sus certificados de firma electrónica, ¿cuáles son todos los tipos de certificados definidos que se incluyen en el chip incorporado a la tarjeta del DNI electrónico?
+   - **Respuesta correcta:** Certificados reconocidos de Autenticación y de Firma, y certificado electrónico de la autoridad emisora.
+   - **Clave:** Según el art. 11 del RD 1553/2005, el chip del DNIe incluye los certificados reconocidos de autenticación y de firma del ciudadano y el certificado electrónico de la autoridad emisora.
+23. **[2019]** La nueva Agenda Digital "España Digital 2025" recoge un conjunto de medidas, reformas e inversiones. ¿En cuántos ejes se articulan estas medidas?
+   - **Respuesta correcta:** 10
+   - **Clave:** España Digital 2025 se organizaba en 10 ejes estratégicos: conectividad, 5G, competencias digitales, ciberseguridad, transformación digital de la Administración, etc.

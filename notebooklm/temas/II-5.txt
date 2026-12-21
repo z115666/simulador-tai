@@ -1,0 +1,138 @@
+# TAI 2027 · Tema II.5
+Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
+
+## Tema II.5: Sistemas de gestión de bases de datos relacionales, orientados a objetos y NoSQL
+
+Qué es un SGBD, sus objetivos, la arquitectura ANSI/SPARC de tres niveles y sus componentes; transacciones ACID y niveles de aislamiento; modelo relacional; bases de datos orientadas a objetos (manifiesto, OID, ODMG/OQL) y objeto-relacionales; y bases de datos NoSQL (CAP, BASE y sus cuatro familias).
+
+### Ideas clave para el examen
+- ACID: atomicidad, consistencia, aislamiento y durabilidad.
+- ANSI/SPARC: niveles externo, conceptual e interno (independencia lógica y física).
+- Grado = número de columnas; cardinalidad = número de filas.
+- OID: generado por el sistema, único, inmutable e independiente de los valores.
+- ODMG: ODL y OQL; colecciones set, bag, list, array y dictionary (struct no es colección).
+- NoSQL: clave-valor (Redis), documental (MongoDB), columnar (Cassandra) y grafos (Neo4j con Cypher). CAP y BASE.
+
+### Normativa y referencias oficiales
+- E. F. Codd (1970): A Relational Model of Data for Large Shared Data Banks (https://dl.acm.org/doi/10.1145/362384.362685)
+- ODMG 3.0 · Object Data Standard (https://www.odbms.org/odmg-standard/)
+- ISO/IEC 9075 (SQL) e ISO/IEC 39075:2024 (GQL)
+
+### 1. SGBD: objetivos, arquitectura y componentes
+Un sistema gestor de bases de datos (SGBD) es el software que permite definir, crear, mantener y consultar una base de datos controlando el acceso concurrente, la integridad, la seguridad y la recuperación ante fallos.
+
+- Objetivos: independencia de los datos (física: cambiar el almacenamiento sin afectar al esquema; lógica: cambiar el esquema conceptual sin afectar a las aplicaciones), integridad, seguridad, concurrencia, recuperación, redundancia controlada y acceso eficiente.
+- Arquitectura ANSI/SPARC de tres niveles: externo (vistas de cada usuario), conceptual (esquema lógico global) e interno (almacenamiento físico). Las correspondencias entre niveles dan la independencia de datos.
+- Lenguajes: DDL (definición: CREATE, ALTER, DROP), DML (manipulación: SELECT, INSERT, UPDATE, DELETE) y DCL (control: GRANT, REVOKE); TCL (COMMIT, ROLLBACK).
+- Componentes: diccionario de datos o catálogo (metadatos: tablas, columnas, usuarios, privilegios), procesador y optimizador de consultas (plan de ejecución), gestor de transacciones, gestor de concurrencia (bloqueos o MVCC), gestor de recuperación (registro o log, puntos de control, rehacer/deshacer), gestor de almacenamiento y búferes, y gestor de seguridad y autorización.
+- Evolución de modelos: jerárquico (IMS de IBM), en red (CODASYL), relacional (Codd, 1970), orientado a objetos, objeto-relacional, NoSQL y NewSQL.
+
+### 2. Transacciones: ACID y aislamiento
+| Propiedad ACID | Significado |
+| --- | --- |
+| Atomicidad | La transacción se ejecuta entera o no se ejecuta (todo o nada) |
+| Consistencia | Lleva la base de datos de un estado válido a otro válido, respetando las restricciones |
+| Aislamiento (Isolation) | Las transacciones concurrentes no interfieren entre sí |
+| Durabilidad | Una vez confirmada (COMMIT), el cambio persiste aunque falle el sistema |
+
+- Niveles de aislamiento de SQL (de menor a mayor): READ UNCOMMITTED (permite lecturas sucias), READ COMMITTED (evita lecturas sucias), REPEATABLE READ (evita además lecturas no repetibles) y SERIALIZABLE (evita también los fantasmas).
+- Anomalías: lectura sucia (leer datos no confirmados), lectura no repetible (el mismo dato cambia entre dos lecturas) y fantasma (aparecen o desaparecen filas que cumplen la condición).
+- Control de concurrencia: bloqueo en dos fases (2PL), bloqueos compartidos y exclusivos, marcas de tiempo y MVCC (multiversión: PostgreSQL, Oracle). Los interbloqueos se detectan con el grafo de espera.
+
+### 3. SGBD relacionales
+- Relación = tabla; tupla = fila; atributo = columna; dominio = conjunto de valores permitidos. Grado = número de atributos (columnas); cardinalidad = número de tuplas (filas). Una tabla de 4 columnas y 7 filas tiene grado 4 y cardinalidad 7.
+- Claves: superclave (identifica la tupla), clave candidata (superclave mínima), clave primaria (la candidata elegida; única y no nula), claves alternativas y clave ajena o foránea (atributos que referencian la clave primaria de otra tabla: pueden repetirse y, salvo restricción, ser nulos; garantizan la integridad referencial).
+- Restricciones de integridad: de entidad (la clave primaria no admite nulos), referencial (ON DELETE/UPDATE CASCADE, SET NULL, RESTRICT), de dominio y reglas de negocio (CHECK, disparadores).
+- Las 12 reglas de Codd (numeradas de 0 a 12): fundamento, información (todo en tablas), acceso garantizado, tratamiento sistemático de nulos, catálogo dinámico relacional, sublenguaje completo, actualización de vistas, inserción/actualización/borrado de alto nivel, independencia física, independencia lógica, independencia de integridad, independencia de distribución y no subversión.
+- Productos: Oracle Database, Microsoft SQL Server, PostgreSQL, MySQL, MariaDB, IBM Db2, SQLite (embebida). El diseño relacional y la normalización se estudian en el tema III.1 y SQL en el III.3.
+
+### 4. Bases de datos orientadas a objetos y objeto-relacionales
+Un SGBD orientado a objetos (SGBDOO) almacena objetos con su estado y comportamiento, eliminando el «desajuste de impedancia» entre el modelo de objetos de la aplicación y las tablas relacionales.
+
+- Manifiesto de las BDOO (Atkinson y otros, 1989). Características obligatorias: objetos complejos, identidad de objeto, encapsulamiento, tipos o clases, herencia (jerarquías), sobrescritura y sobrecarga con ligadura tardía, completitud computacional, extensibilidad, persistencia, gestión del almacenamiento secundario, concurrencia, recuperación y consultas ad hoc. Opcionales: herencia múltiple, comprobación e inferencia de tipos, distribución, transacciones de diseño y versiones.
+- OID (identificador de objeto): lo genera el sistema, es único, inmutable durante toda la vida del objeto, no se reutiliza, es independiente de los valores de sus atributos y normalmente no es visible para el usuario.
+- Constructores de tipos: atómicos, tupla o struct (constructor de TIPO ESTRUCTURADO, no de colección) y colecciones: set (conjunto sin duplicados), bag (multiconjunto con duplicados), list (ordenada), array y dictionary (pares clave-valor).
+- Estándar ODMG 3.0: modelo de objetos, ODL (lenguaje de definición de objetos), OQL (lenguaje de consulta de objetos declarativo, con sintaxis inspirada en SQL) y enlaces con C++, Java y Smalltalk.
+- Productos: ObjectDB, db4o, Versant, ObjectStore, GemStone/S, InterSystems IRIS/Caché (multimodelo).
+- Objeto-relacionales: extienden el modelo relacional con tipos definidos por el usuario, herencia de tablas, tipos estructurados y colecciones (SQL:1999 y posteriores): PostgreSQL, Oracle, Db2. En la práctica, los ORM (Hibernate/JPA, Entity Framework) hacen la correspondencia objeto-tabla.
+
+### 5. Bases de datos NoSQL
+NoSQL («not only SQL») agrupa SGBD no relacionales pensados para escalar horizontalmente (sharding y replicación), con esquema flexible y grandes volúmenes de datos distribuidos.
+
+| Familia | Modelo de datos | Ejemplos |
+| --- | --- | --- |
+| Clave-valor | Diccionario distribuido; el valor es opaco para el SGBD | Redis, Riak, Amazon DynamoDB, Voldemort, Memcached (caché) |
+| Documental | Documentos JSON/BSON/XML autodescriptivos y anidados | MongoDB (BSON), CouchDB (JSON por HTTP), Couchbase, Firestore |
+| Columnar / familias de columnas | Filas con columnas dinámicas agrupadas en familias | Apache Cassandra (CQL), HBase, Google Bigtable, ScyllaDB |
+| Grafos | Nodos, relaciones y propiedades | Neo4j (lenguaje Cypher), JanusGraph, Amazon Neptune, ArangoDB; lenguajes Gremlin y GQL (ISO/IEC 39075:2024) |
+
+- Teorema CAP (Brewer): un sistema distribuido no puede garantizar a la vez Consistencia, Disponibilidad (Availability) y Tolerancia a particiones; ante una partición hay que elegir entre C y A (sistemas CP como HBase o MongoDB; AP como Cassandra o CouchDB).
+- BASE frente a ACID: Basically Available, Soft state, Eventual consistency (consistencia eventual).
+- Otros tipos: series temporales (InfluxDB, TimescaleDB), búsqueda (Elasticsearch, OpenSearch), vectoriales para IA (Milvus, Qdrant, pgvector) y multimodelo (ArangoDB, Azure Cosmos DB).
+- NewSQL: escalabilidad horizontal manteniendo SQL y ACID (Google Spanner, CockroachDB, TiDB).
+
+### Trampas típicas del tribunal INAP
+- Grado = número de COLUMNAS (atributos); cardinalidad = número de FILAS (tuplas).
+- Una clave ajena PUEDE repetirse y, salvo NOT NULL, tomar valor nulo; la primaria no.
+- El OID es independiente de los valores de los atributos y no cambia aunque cambie el estado del objeto.
+- Tuple/struct es un constructor de tipo estructurado, NO de colección (las colecciones son set, bag, list, array y dictionary).
+- OQL es el lenguaje de consulta de ODMG; Cypher es el de Neo4j (grafos); CQL es el de Cassandra.
+- MongoDB es documental (BSON); Cassandra es de familias de columnas; Redis es clave-valor; Neo4j es de grafos.
+- ACID: la «I» es Aislamiento (Isolation) y la «C», Consistencia.
+- CAP: ante una partición de red no se pueden tener a la vez consistencia y disponibilidad.
+
+### Flashcards de memorización rápida
+- **P:** Significado de ACID **R:** Atomicidad, Consistencia, Aislamiento (Isolation) y Durabilidad.
+- **P:** Niveles de la arquitectura ANSI/SPARC **R:** Externo (vistas), conceptual (esquema global) e interno (físico).
+- **P:** Tabla de 4 columnas y 7 filas: grado y cardinalidad **R:** Grado 4 (columnas) y cardinalidad 7 (filas).
+- **P:** Nivel de aislamiento que evita lecturas fantasma **R:** SERIALIZABLE.
+- **P:** ¿Qué es el diccionario de datos? **R:** El catálogo de metadatos del SGBD: tablas, columnas, restricciones, usuarios y privilegios.
+- **P:** Características del OID **R:** Generado por el sistema, único, inmutable, no reutilizable e independiente de los valores de los atributos.
+- **P:** ¿Qué es OQL? **R:** Object Query Language: lenguaje declarativo de consulta de BDOO del estándar ODMG, inspirado en SQL.
+- **P:** Constructores de colección en BDOO **R:** set, bag, list, array y dictionary (tuple/struct NO es de colección).
+- **P:** Lenguaje de consulta de Neo4j **R:** Cypher.
+- **P:** Cuatro familias NoSQL **R:** Clave-valor, documental, de familias de columnas y de grafos.
+- **P:** Teorema CAP **R:** Consistencia, Disponibilidad y Tolerancia a particiones: un sistema distribuido solo puede garantizar dos a la vez.
+- **P:** Qué significa BASE en NoSQL **R:** Basically Available, Soft state, Eventual consistency.
+- **P:** Ejemplos de SGBD orientados a objetos **R:** ObjectDB, db4o, Versant, ObjectStore, GemStone; InterSystems IRIS/Caché es multimodelo.
+
+### Preguntas oficiales reales INAP 2019-2025 (13 preguntas)
+1. **[2025]** ¿Cuál de las siguientes bases de datos utiliza Cypher como lenguaje de consulta de información?
+   - **Respuesta correcta:** Neo4j.
+   - **Clave:** Cypher es el lenguaje de consulta de Neo4j, base de datos de grafos. MongoDB y CouchDB son documentales y Cassandra, de familias de columnas.
+2. **[2025]** En el contexto de las bases de datos orientadas a objetos, ¿cuál de los siguientes NO es considerado un constructor de tipo de colección?
+   - **Respuesta correcta:** Columna.
+   - **Clave:** Los constructores de colección del modelo de objetos (ODMG) son set, bag (bolsa), list, array y dictionary. «Columna» no lo es.
+3. **[2025]** En el contexto de las bases de datos orientadas a objetos, y en relación con el identificador de objeto único (OID), ¿cuál de las siguientes opciones es correcta?
+   - **Respuesta correcta:** Está generado por el sistema.
+   - **Clave:** El OID lo genera el sistema, es único e inmutable, no depende del valor de los atributos y normalmente no es visible para el usuario.
+4. **[2025]** Indique cuál de las siguientes opciones se corresponde con tipos de bases de datos NoSQL:
+   - **Respuesta correcta:** Documentales y clave-valor.
+   - **Clave:** Tipos de bases de datos NoSQL: clave-valor, documentales, de familias de columnas y de grafos. «Sistemáticas» y «metodológicas» no existen.
+5. **[2025]** Señale cuál de las siguientes es una base datos orientada a grafos:
+   - **Respuesta correcta:** JanusGraph.
+   - **Clave:** JanusGraph es una base de datos de grafos distribuida (usa Gremlin). DynamoDB es clave-valor y documental, CouchDB documental y HBase, de familias de columnas.
+6. **[2024]** ¿Cuál de los siguientes es un Sistema de Gestión de Bases de Datos Orientadas a Objetos (SGDBOO)?
+   - **Respuesta correcta:** Matisse.
+   - **Clave:** Matisse es un SGBD orientado a objetos (posrelacional). Las demás opciones son solo nombres de pintores.
+7. **[2024]** ¿Qué es el lenguaje OQL en el contexto de las bases de datos orientadas a objetos?
+   - **Respuesta correcta:** Un lenguaje de consulta de datos.
+   - **Clave:** OQL (Object Query Language) es el lenguaje de consulta del estándar ODMG para bases de datos orientadas a objetos; ODL es el de definición.
+8. **[2023]** Las bases de datos relacionales ofrecen propiedades ACID. Dicho acrónimo se refiere a:
+   - **Respuesta correcta:** Atomicidad, Consistencia, Aislamiento y Durabilidad.
+   - **Clave:** ACID son las siglas de Atomicidad, Consistencia, Aislamiento (Isolation) y Durabilidad, las propiedades de las transacciones.
+9. **[2023]** Entre las características obligatorias de un sistema gestor de bases de datos orientadas a objetos, NO se encuentra:
+   - **Respuesta correcta:** El conjunto de tipos de datos debe ser fijo, consiguiendo así mayor eficiencia en las búsquedas.
+   - **Clave:** El Manifiesto de las BDOO exige un sistema de tipos extensible, en el que el usuario pueda definir nuevos tipos. Un conjunto de tipos fijo no es una característica obligatoria.
+10. **[2019]** ¿Cuál de las siguientes opciones NO se corresponde con una de las 12 Reglas de Codd?
+   - **Respuesta correcta:** Dependencia de la distribución. Que la base de datos se almacene o gestione de forma distribuida en varios servidores afecta al uso de la misma y a la programación de las aplicaciones de usuario.
+   - **Clave:** La regla de Codd es la independencia de la distribución: que la base de datos esté distribuida no debe afectar a los usuarios ni a las aplicaciones. La opción c) dice lo contrario.
+11. **[2018]** ¿Cuál de las siguientes opciones NO es una Base de Datos NoSQL?
+   - **Respuesta correcta:** Aurora.
+   - **Clave:** Amazon Aurora es una base de datos relacional compatible con MySQL y PostgreSQL. Riak, DynamoDB y Redis son NoSQL.
+12. **[2018]** De entre las siguientes, señale cuál NO es una regla de CODD del modelo relacional de Bases de Datos:
+   - **Respuesta correcta:** Regla de la cardinalidad de las entidades.
+   - **Clave:** Entre las 12 reglas de Codd están el acceso garantizado, el tratamiento sistemático de nulos y la independencia de la distribución; la «cardinalidad de las entidades» no es una de ellas.
+13. **[2025]** En el contexto de las transacciones en bases de datos, la propiedad de aislamiento implica que:
+   - **Respuesta correcta:** Las transacciones concurrentes no deben interferir entre sí de forma que se comprometa la consistencia de los datos.
+   - **Clave:** El aislamiento (la I de ACID) impide que las transacciones concurrentes interfieran entre sí. La a) describe la atomicidad, la b) la durabilidad y la d) la consistencia.
