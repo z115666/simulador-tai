@@ -1,6 +1,7 @@
 # Registro de cambios
 
 ## 2026-12-21
+- **Impresión de las preguntas oficiales de cada tema en formato academia**: misma cabecera que los temas, numeración legible de dos cifras, opciones A)–D), solución destacada en recuadro y maqueta compacta (p. ej. III.1 pasa de 14 a 9 páginas). También en el «pack» tema + chuleta + preguntas. Copia anterior en versions/app-2026-12-21.*
 - **III.9 ampliado** (3.732 palabras): técnicas de diseño de pruebas, TDD/BDD, pirámide de pruebas, estimación (puntos de función, COCOMO, puntos de historia) y camino crítico.
 - **IV.3 ampliado** (3.715 palabras): códigos y diálogo SMTP, cabeceras, administración de Postfix, Dockerfile, objetos y comandos de Kubernetes, seguridad de contenedores.
 - Pack de NotebookLM regenerado (v=20261221).

@@ -534,6 +534,25 @@
         ${q.e ? `<p class="small muted">${esc(q.e)}</p>` : ''}</li>`).join('') || '<p class="empty">No hay preguntas oficiales de esta convocatoria en este tema.</p>'}</ol>
     </article>`;
   }
+  function printExamQsHTML(k) {
+    const tp = TMAP[k]; const qs = temaOficiales(k, 'all');
+    const pi = new Set(Q.filter((q) => q.dupOf).map((q) => q.dupOf));
+    const L = 'ABCDEFGH'; const date = new Date().toLocaleDateString('es-ES');
+    const nLI = qs.filter((q) => q.turno === 'LI').length, nPI = qs.length - nLI;
+    return `<article class="pt pq blq-${tp.b}">
+      <header class="pt-head">
+        <p class="pt-band"><span>Oposición TAI · C1 · AGE</span><span>Preguntas oficiales con solución · Bloque ${tp.b}</span></p>
+        <div class="pt-title"><span class="pt-code">${tp.b}.${tp.t}</span><h1>${esc(TEMARIO[k] && TEMARIO[k].tit || tp.tit)}</h1></div>
+        <p class="pt-meta">${qs.length} preguntas oficiales INAP 2018-2025 sin repetir · ${nLI} de ingreso libre · ${nPI} de promoción interna</p>
+      </header>
+      <p class="pt-epi"><b>Cómo usarlo:</b> tapa la solución de cada pregunta, contesta y comprueba. La opción correcta va marcada en verde con ✓ y la explicación debajo.</p>
+      ${qs.length ? `<ol class="pq-list">${qs.map((q, i) => `<li class="pq-q"><p class="pq-meta"><span class="pq-n">${i + 1}</span><span class="pq-tag">${esc(q.turno || '')}</span>${esc(q.src)}${q.sup ? ' · supuesto práctico' : ''}${pi.has(q.id) ? ' · también en PI' : ''}</p>
+        <p class="pq-text">${esc(q.q)}</p>
+        <ol class="pq-opts">${q.o.map((o, j) => `<li class="${j === q.c ? 'ok' : ''}"><b>${L[j]})</b> ${esc(o)}${j === q.c ? ' ✓' : ''}</li>`).join('')}</ol>
+        <p class="pq-sol"><b>Solución: ${L[q.c] || '—'}.</b> ${q.e ? esc(q.e) : ''}</p></li>`).join('')}</ol>` : '<p>No hay preguntas oficiales de este tema.</p>'}
+      <p class="pt-foot">TAI Campus · Tema ${tp.b}.${tp.t} · Preguntas oficiales INAP · Impreso el ${date}</p>
+    </article>`;
+  }
   const temaFallos = (k) => Q.filter((q) => q.b + '-' + q.t === k && S.fallos[q.id] !== undefined);
   function nlmPanel(k) {
     const list = nlmList(); const nf = temaFallos(k).length;
@@ -627,7 +646,7 @@
     const [kind, k1] = scope.includes(':') ? scope.split(':') : ['tema', scope];
     const keys = k1 === 'ALL' ? TEMAS.map((t) => t.key) : BLQS.includes(k1) ? TEMAS.filter((t) => t.b === k1).map((t) => t.key) : [k1];
     if (!keys.every((k) => TMAP[k])) return;
-    const one = (k) => kind === 'chuleta' ? printTemaHTML(k, { chuleta: true }) : kind === 'exam' ? examQsHTML(k, { print: true }) : kind === 'pack' ? printTemaHTML(k) + printTemaHTML(k, { chuleta: true }) + examQsHTML(k, { print: true }) : printTemaHTML(k);
+    const one = (k) => kind === 'chuleta' ? printTemaHTML(k, { chuleta: true }) : kind === 'exam' ? printExamQsHTML(k) : kind === 'pack' ? printTemaHTML(k) + printTemaHTML(k, { chuleta: true }) + printExamQsHTML(k) : printTemaHTML(k);
     const pa = $('#printArea');
     pa.innerHTML = `${keys.length > 1 ? `<article class="pt pt-cover"><p class="pt-band"><span>Oposición TAI · C1 · AGE</span><span>${esc(PRG.boe)}</span></p><h1>Temario TAI · ${k1 === 'ALL' ? 'completo' : 'Bloque ' + esc(k1)}</h1><p class="pt-meta">${esc(PRG.convocatoria)}</p><ol class="pt-cover-list">${keys.map((k) => `<li><b>${esc(TMAP[k].b + '.' + TMAP[k].t)}</b> ${esc(TMAP[k].tit)}</li>`).join('')}</ol><p class="pt-foot">Impreso el ${new Date().toLocaleDateString('es-ES')}.</p></article>` : ''}${keys.map(one).join('')}`;
     setTimeout(() => window.print(), 60);
