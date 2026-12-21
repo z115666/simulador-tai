@@ -602,3 +602,6 @@ body.has-sess .main, body.has-sess .exam { padding-bottom: 96px; }
   #printArea .pq-opts li.ok { color: #0a5a2c; font-weight: 700; }
   #printArea .pq-sol { margin: 2pt 0 0 10pt !important; padding: 3pt 6pt; background: #f2f6f3; border-left: 2.5pt solid #0a5a2c; font-size: 9pt; text-align: left !important; }
 }
+
+/* Código legible: sin ligaduras tipográficas (evita que -> o => se vean como flechas) (2026-12-21) */
+.article, .chuleta, #printArea .pt, #printArea .article { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }

@@ -1891,7 +1891,7 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 - **P:** Principio de proactividad (art. 2 RD 203/2021) **R:** Proporcionar servicios precumplimentados y anticiparse a las posibles necesidades del usuario.
 - **P:** Sistemas de firma de la actuación administrativa automatizada (art. 42 Ley 40/2015) **R:** Sello electrónico de Administración, órgano u organismo, o Código Seguro de Verificación (CSV).
 
-### Preguntas oficiales reales INAP 2019-2025 (15 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (16 preguntas)
 1. **[2025]** ¿Cuál de los siguientes NO es uno de los servicios de la Plataforma de Intermediación de Datos?
    - **Respuesta correcta:** Consulta de datos de patrimonio.
    - **Clave:** La Plataforma de Intermediación de Datos ofrece, entre otros, la consulta de identidad, de prestaciones por desempleo y de títulos no universitarios. Según la plantilla oficial, la «consulta de datos de patrimonio» no es uno de sus servicios.
@@ -1934,6 +1934,9 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 14. **[2018]** Con respecto a la solución horizontal Port@firmas AGE, señale la INCORRECTA:
    - **Respuesta correcta:** La versión para clientes o aplicaciones móviles estará disponible a principios de 2020.
    - **Clave:** Port@firmas es la solución de la AGE para firmar en flujos de trabajo e integrarse por servicios web. La afirmación sobre una versión móvil «a principios de 2020» es la incorrecta, según la plantilla oficial.
-15. **[2022]** Señale la respuesta correcta referente a los servicios comunes en materia de administración electrónica:
+15. **[2025]** De conformidad con el artículo 17 del Real Decreto 209/2003, de 21 de febrero, por el que se regulan los registros y las notificaciones telemáticas, así como la utilización de medios telemáticos para la sustitución de la aportación de certificados por los ciudadanos, ¿cuándo podrá realizarse la presentación de solicitudes, escritos y comunicaciones en los registros telemáticos?
+   - **Respuesta correcta:** Durante las 24 horas de todos los días del año.
+   - **Clave:** Según el art. 17 del RD 209/2003 (hoy derogado), los registros telemáticos admitían presentaciones las 24 horas de todos los días del año. La Ley 39/2015 mantiene la misma regla para el registro electrónico (art. 31).
+16. **[2022]** Señale la respuesta correcta referente a los servicios comunes en materia de administración electrónica:
    - **Respuesta correcta:** CIRCAB poderosa herramienta de trabajo en grupo para intercambio de información y trabajo colaborativo.
    - **Clave:** CIRCABC es una herramienta colaborativa de la Comisión Europea, ofrecida también como servicio común, para que grupos de trabajo compartan documentos e información.
