@@ -1,0 +1,623 @@
+{
+ "b": "II",
+ "t": 6,
+ "tit": "Inteligencia artificial e inteligencia de negocio (cuadros de mando, OLTP y OLAP)",
+ "normas": [
+  {
+   "nombre": "Reglamento (UE) 2024/1689 de Inteligencia Artificial (RIA)",
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj?locale=es"
+  },
+  {
+   "nombre": "Reglamento (UE) 2026/1744, Ómnibus digital sobre IA (modifica el RIA)",
+   "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj?locale=es"
+  },
+  {
+   "nombre": "Real Decreto 729/2023, Estatuto de la Agencia Española de Supervisión de la Inteligencia Artificial (AESIA)",
+   "url": "https://www.boe.es/eli/es/rd/2023/08/22/729"
+  },
+  {
+   "nombre": "Reglamento (UE) 2016/679 (RGPD), art. 22: decisiones individuales automatizadas",
+   "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=es"
+  },
+  {
+   "nombre": "Directrices éticas para una IA fiable (Comisión Europea, 2019)",
+   "url": "https://digital-strategy.ec.europa.eu/es/library/ethics-guidelines-trustworthy-ai"
+  },
+  {
+   "nombre": "ISO/IEC 42001:2023, sistema de gestión de la IA",
+   "url": "https://www.iso.org/standard/81230.html"
+  },
+  {
+   "nombre": "NIST AI Risk Management Framework (AI RMF 1.0)",
+   "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+  },
+  {
+   "nombre": "OWASP Top 10 para aplicaciones de LLM",
+   "url": "https://genai.owasp.org/llm-top-10/"
+  }
+ ],
+ "resumen": "Tema nuevo del programa de 2026 que mezcla dos mundos. Por un lado, la inteligencia artificial: conceptos y evolución, aprendizaje automático, redes neuronales, IA generativa y grandes modelos de lenguaje (LLM), evaluación de modelos, aplicaciones en la Administración, riesgos y uso responsable, y el marco normativo (Reglamento europeo de IA con el Ómnibus de 2026, AESIA, RGPD, ISO/IEC 42001). Por otro, la inteligencia de negocio: data warehouse (Inmon y Kimball), modelado dimensional, ETL, big data, OLTP frente a OLAP y cuadros de mando. El tribunal ya pregunta por Kimball (dimensión outrigger) y Machine Learning Services de SQL Server, y la IA aparece en los supuestos de 2025.",
+ "clave": [
+  "Aprendizaje supervisado = datos etiquetados (clasificación si la salida es una categoría; regresión si es un número). No supervisado = sin etiquetas (clustering, reducción de dimensionalidad, reglas de asociación). Por refuerzo = un agente aprende con recompensas.",
+  "Los LLM se basan en la arquitectura Transformer (mecanismo de atención, 2017) y predicen el siguiente token. RAG recupera documentos propios y los usa para responder: no reentrena el modelo. El ajuste fino (fine-tuning) sí modifica los pesos.",
+  "Métricas: exactitud = (VP+VN)/total; precisión = VP/(VP+FP); exhaustividad o sensibilidad (recall) = VP/(VP+FN); F1 = media armónica de precisión y recall. Sobreajuste = aprende de memoria y generaliza mal.",
+  "Reglamento de IA (UE) 2024/1689: en vigor desde el 1-8-2024; prohibiciones y alfabetización en IA desde el 2-2-2025; modelos de uso general desde el 2-8-2025. El Ómnibus (Reglamento (UE) 2026/1744, en vigor el 27-7-2026) aplaza el alto riesgo al 2-12-2027 (anexo III) y al 2-8-2028 (anexo I) y añade prohibiciones desde el 2-12-2026.",
+  "Niveles de riesgo del RIA: inaceptable (prohibido), alto (requisitos estrictos), limitado (transparencia) y mínimo. Multas de hasta 35 millones de euros o el 7 % del volumen de negocio mundial por prácticas prohibidas.",
+  "AESIA (A Coruña; Estatuto: RD 729/2023) es la autoridad española de supervisión de la IA. ISO/IEC 42001:2023 es la norma de sistema de gestión de la IA.",
+  "Inmon: top-down, DW corporativo normalizado (3FN); DW = orientado a temas, integrado, no volátil y variante en el tiempo. Kimball: bottom-up, data marts dimensionales (estrella) unidos por dimensiones conformadas.",
+  "Tabla de HECHOS (medidas) en el centro; DIMENSIONES alrededor. Estrella = dimensiones desnormalizadas; copo de nieve = normalizadas; outrigger = dimensión enlazada desde otra dimensión. SCD tipo 1 sobrescribe, tipo 2 añade fila con histórico, tipo 3 añade columna.",
+  "OLTP = transaccional, normalizado, muchas escrituras cortas. OLAP = analítico, desnormalizado, consultas de agregación. MOLAP (cubo multidimensional), ROLAP (sobre relacional), HOLAP (híbrido). Operaciones: drill-down, roll-up, slice, dice y pivot."
+ ],
+ "secciones": [
+  {
+   "h": "1. Concepto, evolución y enfoques de la inteligencia artificial",
+   "p": [
+    "La inteligencia artificial (IA) es la rama de la informática que desarrolla sistemas capaces de realizar tareas que asociamos con la inteligencia humana: percibir, razonar, aprender, comprender y generar lenguaje o tomar decisiones. El Reglamento europeo de IA define el sistema de IA como un sistema basado en máquinas que, con distintos niveles de autonomía, infiere de la información que recibe cómo generar resultados (predicciones, contenidos, recomendaciones o decisiones) que pueden influir en entornos físicos o virtuales.",
+    "Hitos que conviene conocer: Alan Turing propone en 1950 el test que lleva su nombre; el término «inteligencia artificial» nace en la conferencia de Dartmouth (1956); los sistemas expertos dominan los años 70 y 80; el aprendizaje profundo despega hacia 2012 gracias a los datos masivos y a las GPU; en 2017 se publica la arquitectura Transformer, base de los grandes modelos de lenguaje que popularizan la IA generativa desde 2022."
+   ],
+   "tabla": {
+    "cols": [
+     "Concepto",
+     "Qué es",
+     "Ejemplo"
+    ],
+    "rows": [
+     [
+      "IA débil o estrecha",
+      "Especializada en una tarea concreta: es toda la IA real actual",
+      "Clasificar correos, traducir, reconocer caras"
+     ],
+     [
+      "IA general (AGI) o fuerte",
+      "Capacidad cognitiva general comparable a la humana; objetivo de investigación, no existe hoy",
+      "—"
+     ],
+     [
+      "IA simbólica",
+      "Conocimiento explícito con reglas y lógica",
+      "Sistema experto: base de conocimiento + motor de inferencia (encadenamiento hacia delante, guiado por datos, o hacia atrás, guiado por objetivos)"
+     ],
+     [
+      "IA conexionista o estadística",
+      "Aprende patrones a partir de datos",
+      "Redes neuronales, aprendizaje automático"
+     ],
+     [
+      "IA generativa",
+      "Crea contenido nuevo (texto, imagen, audio, código) a partir de lo aprendido",
+      "Asistentes conversacionales, generadores de imágenes"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "2. Aprendizaje automático (machine learning)",
+   "p": "El aprendizaje automático permite que un sistema mejore su rendimiento en una tarea a partir de la experiencia (datos) sin programar explícitamente cada regla. Es el núcleo de la IA moderna.",
+   "tabla": {
+    "cols": [
+     "Tipo",
+     "Datos",
+     "Problemas típicos",
+     "Algoritmos"
+    ],
+    "rows": [
+     [
+      "Supervisado",
+      "Etiquetados (cada ejemplo tiene la respuesta correcta)",
+      "Clasificación (spam / no spam) y regresión (predecir un importe)",
+      "Regresión lineal y logística, árboles de decisión, random forest, gradient boosting (XGBoost), SVM, k-NN, Naive Bayes, redes neuronales"
+     ],
+     [
+      "No supervisado",
+      "Sin etiquetas",
+      "Agrupamiento (clustering), reducción de dimensionalidad, detección de anomalías, reglas de asociación (cesta de la compra)",
+      "k-means, DBSCAN, clustering jerárquico, PCA, Apriori"
+     ],
+     [
+      "Por refuerzo",
+      "Interacción con un entorno: el agente recibe recompensas o penalizaciones",
+      "Juegos, robótica, control, optimización de decisiones secuenciales",
+      "Q-learning, gradiente de políticas"
+     ],
+     [
+      "Semisupervisado y autosupervisado",
+      "Pocos datos etiquetados o etiquetas generadas a partir de los propios datos",
+      "Preentrenamiento de los grandes modelos de lenguaje (predecir la palabra siguiente)",
+      "Modelos fundacionales"
+     ]
+    ]
+   },
+   "lista": [
+    "Clasificación frente a regresión: si la salida es una categoría es clasificación (aunque la categoría sea un número de clase); si es un valor continuo es regresión. La regresión LOGÍSTICA, pese a su nombre, es un algoritmo de clasificación.",
+    "Ingeniería de características: elegir y transformar las variables de entrada (normalización, codificación de categorías, tratamiento de valores ausentes) suele mejorar más un modelo que cambiar de algoritmo.",
+    "Aprendizaje por transferencia (transfer learning): reutilizar un modelo preentrenado y adaptarlo a una tarea nueva con pocos datos."
+   ]
+  },
+  {
+   "h": "3. Redes neuronales y aprendizaje profundo",
+   "p": "Una red neuronal artificial está formada por neuronas organizadas en capas (entrada, ocultas y salida). Cada neurona calcula una suma ponderada de sus entradas y aplica una función de activación (sigmoide, tanh, ReLU). El entrenamiento ajusta los pesos minimizando una función de pérdida mediante descenso del gradiente y retropropagación (backpropagation). El aprendizaje profundo (deep learning) usa redes con muchas capas ocultas.",
+   "tabla": {
+    "cols": [
+     "Arquitectura",
+     "Idea clave",
+     "Uso típico"
+    ],
+    "rows": [
+     [
+      "Perceptrón (Rosenblatt, 1958)",
+      "Una sola neurona; solo separa clases linealmente separables (no resuelve XOR)",
+      "Origen histórico de las redes"
+     ],
+     [
+      "Perceptrón multicapa (MLP)",
+      "Capas totalmente conectadas",
+      "Datos tabulares, clasificación general"
+     ],
+     [
+      "Red convolucional (CNN)",
+      "Filtros que detectan patrones locales; capas de convolución y agrupamiento (pooling)",
+      "Visión artificial: imágenes, OCR, diagnóstico por imagen"
+     ],
+     [
+      "Red recurrente (RNN, LSTM, GRU)",
+      "Memoria de pasos anteriores; LSTM evita el desvanecimiento del gradiente",
+      "Secuencias: series temporales, voz (hoy desplazadas por Transformer en texto)"
+     ],
+     [
+      "Transformer (2017)",
+      "Mecanismo de atención (self-attention) que relaciona todos los elementos de la secuencia en paralelo",
+      "Grandes modelos de lenguaje, traducción, también visión"
+     ],
+     [
+      "GAN",
+      "Dos redes compiten: generador y discriminador",
+      "Generación de imágenes sintéticas"
+     ],
+     [
+      "Modelos de difusión",
+      "Aprenden a eliminar ruido paso a paso",
+      "Generación de imágenes a partir de texto"
+     ],
+     [
+      "Autoencoder",
+      "Comprime la entrada y la reconstruye",
+      "Reducción de dimensionalidad, detección de anomalías"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "4. IA generativa y grandes modelos de lenguaje (LLM)",
+   "lista": [
+    "Un LLM es un modelo Transformer preentrenado con enormes cantidades de texto para predecir el siguiente token (fragmento de palabra). Después se ajusta para seguir instrucciones y se alinea con preferencias humanas (por ejemplo, con aprendizaje por refuerzo a partir de retroalimentación humana, RLHF).",
+    "Conceptos: prompt (instrucción de entrada), token, ventana de contexto (cuánto texto puede tener en cuenta a la vez), temperatura (más alta = respuestas más variadas; más baja = más deterministas), embeddings (vectores numéricos que representan el significado y permiten buscar por similitud en bases de datos vectoriales) y modelos multimodales (texto, imagen y audio).",
+    "Formas de adaptar un modelo: ingeniería de prompts (instrucciones claras, ejemplos o few-shot, pedir razonamiento paso a paso), RAG (Retrieval-Augmented Generation: busca documentos relevantes en una base propia y los añade al prompt para responder con fuentes y reducir alucinaciones; NO reentrena el modelo) y ajuste fino (fine-tuning: reentrena parte de los pesos con datos propios).",
+    "Agentes: sistemas basados en un LLM que planifican y usan herramientas (búsquedas, APIs, ejecución de código) para completar tareas de varios pasos.",
+    "Alucinación: respuesta falsa pero verosímil. Se mitiga con RAG, citas a las fuentes, temperatura baja y revisión humana.",
+    "Modelos abiertos frente a cerrados: los de pesos abiertos pueden ejecutarse en infraestructura propia (útil para datos sensibles); los cerrados se usan como servicio en la nube."
+   ]
+  },
+  {
+   "h": "5. Ciclo de vida de un modelo y evaluación",
+   "p": "Un proyecto de aprendizaje automático sigue un ciclo: definir el problema, obtener y preparar los datos, entrenar, evaluar, desplegar y monitorizar. MLOps aplica las prácticas DevOps a este ciclo (versionado de datos y modelos, despliegue automatizado y vigilancia de la degradación o «deriva» del modelo).",
+   "tabla": {
+    "cols": [
+     "Métrica",
+     "Fórmula o definición",
+     "Cuándo importa"
+    ],
+    "rows": [
+     [
+      "Exactitud (accuracy)",
+      "(VP + VN) / total",
+      "Clases equilibradas; engaña con clases desequilibradas"
+     ],
+     [
+      "Precisión (precision)",
+      "VP / (VP + FP): de lo que marco como positivo, cuánto acierto",
+      "Cuando un falso positivo es caro (bloquear un correo legítimo)"
+     ],
+     [
+      "Exhaustividad, sensibilidad (recall)",
+      "VP / (VP + FN): de los positivos reales, cuántos encuentro",
+      "Cuando un falso negativo es caro (no detectar un fraude o una enfermedad)"
+     ],
+     [
+      "Especificidad",
+      "VN / (VN + FP)",
+      "Capacidad de reconocer los negativos"
+     ],
+     [
+      "F1",
+      "2 · precisión · recall / (precisión + recall)",
+      "Equilibrio entre precisión y recall"
+     ],
+     [
+      "AUC-ROC",
+      "Área bajo la curva ROC (tasa de verdaderos frente a falsos positivos)",
+      "Comparar clasificadores con independencia del umbral"
+     ],
+     [
+      "MAE, RMSE",
+      "Error absoluto medio; raíz del error cuadrático medio",
+      "Problemas de regresión"
+     ]
+    ]
+   },
+   "lista": [
+    "Datos de entrenamiento, validación (ajustar hiperparámetros) y prueba (evaluación final, nunca vista en el entrenamiento). La validación cruzada (k-fold) divide los datos en k partes y rota la de prueba.",
+    "Sobreajuste (overfitting): el modelo memoriza el entrenamiento y falla con datos nuevos (error bajo en entrenamiento y alto en prueba). Subajuste (underfitting): demasiado simple, falla en ambos. Remedios del sobreajuste: más datos, regularización, simplificar el modelo, parada temprana (early stopping) y dropout en redes.",
+    "Sesgo y varianza: un modelo simple tiene mucho sesgo; uno muy complejo, mucha varianza."
+   ]
+  },
+  {
+   "h": "6. Tecnologías asociadas y áreas de aplicación",
+   "lista": [
+    "Procesamiento del lenguaje natural (PLN): traducción automática, resumen, clasificación de textos, análisis de sentimiento, extracción de entidades, asistentes conversacionales.",
+    "Visión artificial: reconocimiento y clasificación de imágenes, detección de objetos, OCR inteligente y lectura de documentos.",
+    "Voz: reconocimiento (voz a texto) y síntesis (texto a voz).",
+    "Otros: sistemas de recomendación, detección de anomalías y fraude, mantenimiento predictivo, robótica, optimización y planificación.",
+    "En la Administración: asistentes de atención a la ciudadanía, clasificación y extracción de datos de documentos y expedientes, detección de fraude en subvenciones y prestaciones, traducción a lenguas cooficiales, apoyo a la redacción, análisis de grandes volúmenes de datos, ciberseguridad (detección de anomalías en registros) y ayuda a la programación.",
+    "Herramientas: Python (scikit-learn, PyTorch, TensorFlow/Keras, pandas), notebooks Jupyter, R. Machine Learning Services de SQL Server ejecuta scripts de Python y R dentro de la propia base de datos, sin sacar los datos (preguntado en 2023). Plataformas en la nube de los grandes proveedores para entrenar y desplegar modelos."
+   ]
+  },
+  {
+   "h": "7. Uso responsable y riesgos de la IA",
+   "tabla": {
+    "cols": [
+     "Riesgo",
+     "Descripción",
+     "Medidas"
+    ],
+    "rows": [
+     [
+      "Sesgo y discriminación",
+      "El modelo reproduce sesgos de los datos de entrenamiento",
+      "Datos representativos, auditorías de equidad, supervisión humana"
+     ],
+     [
+      "Opacidad («caja negra»)",
+      "No se sabe por qué el modelo decide",
+      "IA explicable (XAI), documentación, transparencia algorítmica"
+     ],
+     [
+      "Alucinaciones",
+      "Respuestas falsas pero verosímiles",
+      "RAG con fuentes, revisión humana, no usar para decisiones sin verificación"
+     ],
+     [
+      "Privacidad",
+      "Uso indebido de datos personales o fuga de información introducida en el prompt",
+      "RGPD, minimización, no introducir datos personales o confidenciales en servicios no autorizados, modelos en infraestructura propia"
+     ],
+     [
+      "Seguridad",
+      "Inyección de instrucciones (prompt injection), envenenamiento de datos, ejemplos adversarios, robo del modelo, salida insegura",
+      "OWASP Top 10 para LLM, validar entradas y salidas, mínimo privilegio para los agentes"
+     ],
+     [
+      "Desinformación y deepfakes",
+      "Contenido sintético engañoso",
+      "Marcado y etiquetado del contenido generado (obligación del RIA)"
+     ],
+     [
+      "Otros",
+      "Propiedad intelectual, dependencia tecnológica, impacto laboral y consumo energético",
+      "Evaluación de impacto, gobernanza, formación"
+     ]
+    ]
+   },
+   "lista": [
+    "Directrices de la Comisión Europea para una IA fiable (2019): debe ser lícita, ética y robusta, con siete requisitos: acción y supervisión humanas; solidez técnica y seguridad; gestión de la privacidad y de los datos; transparencia; diversidad, no discriminación y equidad; bienestar social y ambiental; y rendición de cuentas.",
+    "RGPD, artículo 22: derecho a no ser objeto de una decisión basada únicamente en un tratamiento automatizado que produzca efectos jurídicos o afecte significativamente a la persona, salvo excepciones y con garantías (intervención humana, expresar su punto de vista e impugnar la decisión).",
+    "Buenas prácticas en la Administración: supervisión humana de las decisiones, evaluación de impacto (también de protección de datos), registro de los sistemas usados, transparencia algorítmica, formación del personal (alfabetización en IA) y cumplimiento del ENS."
+   ]
+  },
+  {
+   "h": "8. Marco normativo y de gobernanza de la IA (diciembre de 2026)",
+   "tabla": {
+    "cols": [
+     "Fecha",
+     "Hito del Reglamento de IA (UE) 2024/1689, con las modificaciones del Ómnibus"
+    ],
+    "rows": [
+     [
+      "1-8-2024",
+      "Entrada en vigor del Reglamento de IA"
+     ],
+     [
+      "2-2-2025",
+      "Prácticas prohibidas (riesgo inaceptable) y obligación de alfabetización en IA"
+     ],
+     [
+      "2-8-2025",
+      "Obligaciones de los modelos de IA de uso general (GPAI), gobernanza y sanciones"
+     ],
+     [
+      "27-7-2026",
+      "Entrada en vigor del Reglamento (UE) 2026/1744 (Ómnibus digital sobre IA), publicado en el DOUE el 24-7-2026"
+     ],
+     [
+      "2-12-2026",
+      "Nuevas prohibiciones añadidas por el Ómnibus (contenido sexual íntimo no consentido generado con IA y material de abuso sexual de menores) y plazo para que los sistemas generativos ya comercializados marquen su contenido"
+     ],
+     [
+      "2-12-2027",
+      "Obligaciones de los sistemas de alto riesgo del anexo III (empleo, educación, biometría, servicios esenciales, migración, justicia…)"
+     ],
+     [
+      "2-8-2028",
+      "Obligaciones de los sistemas de alto riesgo integrados en productos regulados (anexo I)"
+     ]
+    ]
+   },
+   "lista": [
+    "Enfoque basado en el riesgo: riesgo inaceptable (prácticas prohibidas, como la puntuación social, la manipulación subliminal o la explotación de vulnerabilidades), alto riesgo (gestión de riesgos, calidad de los datos, documentación técnica, registro de actividad, transparencia, supervisión humana, precisión y ciberseguridad, evaluación de la conformidad y, para ciertos responsables del despliegue, evaluación de impacto en los derechos fundamentales), riesgo limitado (transparencia: informar de que se interactúa con una IA y marcar el contenido sintético) y riesgo mínimo (sin obligaciones específicas).",
+    "Sanciones máximas: hasta 35 millones de euros o el 7 % del volumen de negocios mundial por prácticas prohibidas; hasta 15 millones o el 3 % por otros incumplimientos; hasta 7,5 millones o el 1 % por facilitar información incorrecta.",
+    "Agentes: proveedor (desarrolla el sistema y lo comercializa) y responsable del despliegue (lo usa bajo su autoridad, por ejemplo una Administración pública).",
+    "España: AESIA (Agencia Española de Supervisión de la Inteligencia Artificial, con sede en A Coruña; Estatuto aprobado por el RD 729/2023) es la autoridad de vigilancia del mercado; la Estrategia de Inteligencia Artificial 2024 orienta las políticas públicas. El proyecto de ley española de IA decayó con la disolución de las Cortes en 2026.",
+    "Normas y marcos: ISO/IEC 42001:2023 (sistema de gestión de la IA, certificable), ISO/IEC 23894 (gestión del riesgo de la IA) y NIST AI RMF 1.0 (2023: funciones gobernar, mapear, medir y gestionar).",
+    "El detalle jurídico de protección de datos se estudia en el tema I.7; comprueba siempre el calendario en el texto consolidado del Reglamento."
+   ]
+  },
+  {
+   "h": "9. Inteligencia de negocio y almacén de datos (data warehouse)",
+   "p": [
+    "La inteligencia de negocio (Business Intelligence, BI) es el conjunto de procesos, arquitecturas y herramientas que transforman los datos de la organización en información útil para tomar decisiones. Arquitectura típica: fuentes operacionales → proceso ETL o ELT → almacén de datos (data warehouse) y data marts → servidor OLAP → informes, cuadros de mando y análisis.",
+    "Bill Inmon define el data warehouse como una colección de datos orientada a temas, integrada, no volátil y variante en el tiempo, que sirve de apoyo a la toma de decisiones."
+   ],
+   "tabla": {
+    "cols": [
+     "Enfoque",
+     "Bill Inmon",
+     "Ralph Kimball"
+    ],
+    "rows": [
+     [
+      "Estrategia",
+      "Top-down: primero el DW corporativo",
+      "Bottom-up: data marts por procesos de negocio integrados mediante el «bus» de dimensiones conformadas"
+     ],
+     [
+      "Modelo del DW",
+      "Normalizado (3FN), CIF (Corporate Information Factory)",
+      "Modelado dimensional (esquemas en estrella)"
+     ],
+     [
+      "Definición de DW",
+      "Colección de datos orientada a temas, integrada, no volátil y variante en el tiempo",
+      "Copia de los datos transaccionales estructurada para consulta y análisis"
+     ]
+    ]
+   },
+   "lista": [
+    "Orientado a temas: se organiza por áreas de negocio (ciudadanos, expedientes), no por aplicaciones. Integrado: unifica formatos y códigos de varias fuentes. No volátil: los datos se cargan y consultan, no se modifican. Variante en el tiempo: guarda el histórico.",
+    "Data mart: subconjunto del DW para un departamento o proceso. Dependiente (se alimenta del DW, enfoque Inmon) o independiente.",
+    "ODS (Operational Data Store): almacén intermedio con datos operativos integrados y casi en tiempo real.",
+    "Metadatos: describen el origen, la transformación y el significado de cada dato (linaje)."
+   ]
+  },
+  {
+   "h": "10. Modelado dimensional (Kimball)",
+   "tabla": {
+    "cols": [
+     "Elemento",
+     "Qué es",
+     "Ejemplo"
+    ],
+    "rows": [
+     [
+      "Tabla de hechos",
+      "Centro del esquema: medidas numéricas de un proceso y claves ajenas a las dimensiones; define un grano (nivel de detalle)",
+      "Ventas: importe, unidades"
+     ],
+     [
+      "Dimensión",
+      "Contexto descriptivo para filtrar y agrupar",
+      "Tiempo, producto, territorio, cliente"
+     ],
+     [
+      "Esquema en estrella",
+      "Dimensiones desnormalizadas unidas directamente a los hechos",
+      "Consulta sencilla y rápida"
+     ],
+     [
+      "Copo de nieve",
+      "Dimensiones normalizadas en varias tablas",
+      "Menos redundancia, más JOIN"
+     ],
+     [
+      "Constelación o galaxia",
+      "Varias tablas de hechos que comparten dimensiones",
+      "Ventas y devoluciones con fecha y producto comunes"
+     ],
+     [
+      "Dimensión conformada",
+      "Compartida con el mismo significado por varios data marts (bus de Kimball)",
+      "Fecha, cliente"
+     ],
+     [
+      "Dimensión degenerada",
+      "Atributo de dimensión sin tabla propia, guardado en los hechos",
+      "Número de factura"
+     ],
+     [
+      "Dimensión basura (junk)",
+      "Agrupa indicadores y banderas sueltas de baja cardinalidad",
+      "Tipo de pago, urgente sí/no"
+     ],
+     [
+      "Dimensión de rol (role-playing)",
+      "Una misma dimensión usada con papeles distintos",
+      "Fecha de pedido y fecha de envío"
+     ],
+     [
+      "Dimensión outrigger",
+      "Dimensión secundaria referenciada desde OTRA dimensión, no desde la tabla de hechos (preguntado en 2025)",
+      "Cliente → fecha de alta del cliente"
+     ]
+    ]
+   },
+   "lista": [
+    "Tipos de medidas: aditivas (se suman por todas las dimensiones: importe), semiaditivas (no se suman en el tiempo: saldos, existencias) y no aditivas (porcentajes, ratios).",
+    "Tipos de tablas de hechos: transaccionales (un evento por fila), de instantánea periódica (situación al cierre de cada periodo) e instantánea acumulativa (seguimiento de un proceso con varias fechas, como un expediente) y sin hechos (factless: registra que algo ocurrió, como una asistencia).",
+    "Dimensiones lentamente cambiantes (SCD): tipo 0 (no cambia), tipo 1 (sobrescribe: pierde el histórico), tipo 2 (añade una fila nueva con fechas de vigencia y clave subrogada: conserva el histórico), tipo 3 (añade una columna con el valor anterior). Las claves subrogadas son identificadores propios del DW, independientes de las claves de origen."
+   ]
+  },
+  {
+   "h": "11. ETL, big data y nuevas arquitecturas de datos",
+   "lista": [
+    "ETL: extracción de las fuentes, transformación (limpieza, homogeneización, cálculo, deduplicación) en un área intermedia (staging) y carga en el DW. ELT: se carga primero en bruto y se transforma dentro del destino (habitual en la nube). Carga completa frente a incremental; captura de cambios (CDC).",
+    "Calidad de datos: exactitud, completitud, coherencia, actualidad y unicidad. Gobierno del dato: responsables, catálogo, linaje y políticas.",
+    "Big data, las «V»: volumen, velocidad, variedad (las tres originales), veracidad y valor. Procesamiento por lotes (batch) frente a flujo en tiempo real (streaming).",
+    "Ecosistema: Hadoop (HDFS como sistema de ficheros distribuido y MapReduce como modelo de procesamiento; YARN gestiona los recursos), Apache Spark (procesamiento en memoria, más rápido que MapReduce), Kafka (flujos de eventos), Hive (SQL sobre Hadoop) y bases NoSQL (tema II.5).",
+    "Data lake: almacena datos en bruto de cualquier formato con esquema en lectura (schema-on-read), frente al esquema en escritura (schema-on-write) del DW. Lakehouse: combina el data lake con las capacidades transaccionales y de rendimiento del DW. Data mesh: enfoque organizativo que reparte la propiedad de los datos por dominios.",
+    "Minería de datos: descubrir patrones en grandes volúmenes (clasificación, agrupamiento, asociación, detección de anomalías). Metodología CRISP-DM, seis fases: comprensión del negocio, comprensión de los datos, preparación de los datos, modelado, evaluación y despliegue."
+   ]
+  },
+  {
+   "h": "12. OLTP, OLAP y operaciones sobre cubos",
+   "tabla": {
+    "cols": [
+     "Característica",
+     "OLTP (transaccional)",
+     "OLAP (analítico)"
+    ],
+    "rows": [
+     [
+      "Finalidad",
+      "Operativa diaria (altas, pagos, registros)",
+      "Análisis histórico y toma de decisiones"
+     ],
+     [
+      "Operaciones",
+      "Muchas transacciones cortas de lectura y escritura",
+      "Pocas consultas complejas de agregación, casi solo lectura"
+     ],
+     [
+      "Datos",
+      "Actuales y detallados",
+      "Históricos, integrados y agregados"
+     ],
+     [
+      "Modelo",
+      "Relacional normalizado (3FN), ACID",
+      "Multidimensional desnormalizado (cubos, estrella)"
+     ],
+     [
+      "Usuarios",
+      "Muchos usuarios operativos",
+      "Analistas y directivos"
+     ]
+    ]
+   },
+   "lista": [
+    "Cubo OLAP: estructura multidimensional con medidas en las celdas y dimensiones como ejes, organizadas en jerarquías (año → trimestre → mes → día).",
+    "Operaciones: drill-down (bajar de nivel de detalle, de año a mes), roll-up o drill-up (subir agregando), slice (fijar UN valor de una dimensión: corte), dice (seleccionar un subcubo con condiciones sobre VARIAS dimensiones), pivot (rotar ejes) y drill-across (combinar hechos de varios cubos con dimensiones conformadas).",
+    "Implementaciones: MOLAP (cubo multidimensional precalculado: consultas muy rápidas, más almacenamiento), ROLAP (sobre tablas relacionales con SQL: escala mejor, más lento) y HOLAP (híbrido: agregados en MOLAP y detalle en ROLAP). DOLAP: OLAP de escritorio."
+   ]
+  },
+  {
+   "h": "13. Cuadros de mando, indicadores y herramientas",
+   "lista": [
+    "Cuadro de mando (dashboard): presentación visual y resumida de los indicadores clave para seguir el cumplimiento de objetivos. Operativo (día a día), táctico (departamental) o estratégico (dirección).",
+    "Cuadro de mando integral (Balanced Scorecard, Kaplan y Norton, 1992): traduce la estrategia en objetivos e indicadores desde cuatro perspectivas: financiera, clientes, procesos internos, y aprendizaje y crecimiento. En el sector público la perspectiva de clientes suele ser la de la ciudadanía.",
+    "KPI (indicador clave de rendimiento): debe ser específico, medible, alcanzable, relevante y acotado en el tiempo (SMART), con valor objetivo, umbrales (semáforo) y responsable. Indicadores de resultado (lagging) frente a indicadores de impulso o tendencia (leading).",
+    "Herramientas de BI: Microsoft Power BI, Tableau, Qlik, Looker Studio, Oracle Analytics, SAP BusinessObjects; y de código abierto, Apache Superset y Metabase. Informes estáticos, análisis ad hoc y autoservicio (self-service BI).",
+    "Visualización: elegir el gráfico según el mensaje (barras para comparar, líneas para tendencias, mapas para territorio), evitar adornos que distorsionen y garantizar la accesibilidad de los informes."
+   ]
+  },
+  {
+   "h": "14. Cómo lo pregunta el tribunal",
+   "lista": [
+    "Primera parte: preguntas cortas de definición: tipos de aprendizaje, métricas (precisión frente a recall), qué es RAG o un LLM, niveles de riesgo y fechas del Reglamento de IA, Kimball frente a Inmon, tipos de dimensiones (outrigger, conformada, degenerada), OLTP frente a OLAP y operaciones OLAP. Ya han caído la dimensión outrigger (2025) y Machine Learning Services de SQL Server (2023).",
+    "Supuestos: en los de 2025 aparece la IA aplicada a un sistema de la Administración (uso de modelos, protección de datos y supervisión humana). Razona siempre con el Reglamento de IA y el RGPD y desconfía de las opciones que permitan decisiones totalmente automatizadas sin garantías.",
+    "Trampas típicas: confundir clasificación y regresión, precisión y exactitud, slice y dice, estrella y copo de nieve, o pensar que RAG reentrena el modelo. En las fechas del RIA, recuerda que el Ómnibus de 2026 aplazó el alto riesgo."
+   ]
+  }
+ ],
+ "trampas": [
+  "Supervisado = datos ETIQUETADOS (clasificación y regresión); no supervisado = sin etiquetas (clustering).",
+  "RAG = Retrieval-Augmented Generation: recupera documentos y luego genera; no reentrena el modelo.",
+  "Precisión (precision) = VP/(VP+FP); exhaustividad (recall) = VP/(VP+FN). No las confundas con la exactitud (accuracy).",
+  "En el esquema en estrella, la tabla central es la de HECHOS.",
+  "Inmon = top-down y normalizado; Kimball = bottom-up y dimensional.",
+  "Una dimensión outrigger es una dimensión secundaria referenciada desde otra dimensión (no desde la tabla de hechos).",
+  "OLTP está normalizado y orientado a transacciones; OLAP está desnormalizado y orientado al análisis.",
+  "Slice fija UNA dimensión; dice selecciona un subcubo sobre varias.",
+  "Las prácticas prohibidas del Reglamento de IA se aplican desde el 2-2-2025.",
+  "La regresión LOGÍSTICA es un algoritmo de CLASIFICACIÓN, no de regresión.",
+  "El perceptrón simple no puede resolver XOR porque no es linealmente separable.",
+  "El ajuste fino (fine-tuning) modifica los pesos del modelo; RAG y la ingeniería de prompts no.",
+  "Sobreajuste = error bajo en entrenamiento y alto en prueba; se combate con más datos, regularización o simplificando el modelo, no añadiendo complejidad.",
+  "El alto riesgo del anexo III del Reglamento de IA se aplica desde el 2-12-2027 (no el 2-8-2026 del texto original): lo aplazó el Ómnibus (Reglamento (UE) 2026/1744).",
+  "AESIA tiene su sede en A Coruña; su Estatuto es el RD 729/2023.",
+  "El DW de Inmon es no volátil: los datos no se modifican, se añaden.",
+  "SCD tipo 2 conserva el histórico añadiendo filas; el tipo 1 lo pierde al sobrescribir.",
+  "Los saldos y las existencias son medidas SEMIADITIVAS: no se suman a lo largo del tiempo.",
+  "Las 3 V originales del big data son volumen, velocidad y variedad; veracidad y valor se añadieron después.",
+  "Las cuatro perspectivas del Balanced Scorecard son financiera, clientes, procesos internos y aprendizaje y crecimiento."
+ ],
+ "flashcards": [
+  {
+   "f": "Tipos de aprendizaje automático",
+   "b": "Supervisado (datos etiquetados: clasificación y regresión), no supervisado (sin etiquetas: clustering), por refuerzo (recompensas) y semi/autosupervisado."
+  },
+  {
+   "f": "Precisión frente a exhaustividad (recall)",
+   "b": "Precisión = VP/(VP+FP); recall = VP/(VP+FN)."
+  },
+  {
+   "f": "F1",
+   "b": "Media armónica de precisión y recall: 2·P·R/(P+R)."
+  },
+  {
+   "f": "Qué es RAG",
+   "b": "Generación aumentada por recuperación: busca documentos propios y los incluye en el prompt; no reentrena el modelo."
+  },
+  {
+   "f": "Arquitectura de los LLM",
+   "b": "Transformer (2017), basada en el mecanismo de atención; predicen el siguiente token."
+  },
+  {
+   "f": "Sobreajuste",
+   "b": "El modelo memoriza el entrenamiento y generaliza mal: error bajo en entrenamiento y alto en prueba."
+  },
+  {
+   "f": "Niveles de riesgo del Reglamento de IA",
+   "b": "Inaceptable (prohibido), alto, limitado (transparencia) y mínimo."
+  },
+  {
+   "f": "Calendario del alto riesgo tras el Ómnibus",
+   "b": "Anexo III: 2-12-2027. Anexo I (productos regulados): 2-8-2028."
+  },
+  {
+   "f": "Autoridad española de supervisión de la IA",
+   "b": "AESIA, con sede en A Coruña (Estatuto: RD 729/2023)."
+  },
+  {
+   "f": "Definición de DW según Inmon",
+   "b": "Orientado a temas, integrado, no volátil y variante en el tiempo."
+  },
+  {
+   "f": "Dimensión outrigger",
+   "b": "Dimensión secundaria referenciada desde otra dimensión, no desde la tabla de hechos."
+  },
+  {
+   "f": "SCD tipos 1, 2 y 3",
+   "b": "1 sobrescribe; 2 añade fila con vigencia (histórico); 3 añade columna con el valor anterior."
+  },
+  {
+   "f": "MOLAP, ROLAP y HOLAP",
+   "b": "Cubo multidimensional; sobre relacional; híbrido."
+  },
+  {
+   "f": "Slice frente a dice",
+   "b": "Slice fija un valor de una dimensión; dice selecciona un subcubo con condiciones en varias dimensiones."
+  },
+  {
+   "f": "Fases de CRISP-DM",
+   "b": "Comprensión del negocio, comprensión de los datos, preparación, modelado, evaluación y despliegue."
+  }
+ ]
+}
