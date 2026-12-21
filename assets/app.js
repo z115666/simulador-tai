@@ -480,6 +480,41 @@
       </div>
     </article>`;
   }
+  /* ---------- Impresión formato academia: maqueta propia, independiente del tema claro/oscuro.
+     Todo el texto pasa por esc(); las tablas se pueden partir entre páginas sin cortar filas. */
+  function printTemaHTML(k, { chuleta = false } = {}) {
+    const x = TEMARIO[k]; const tp = TMAP[k];
+    if (!x) return `<article class="pt"><h1>${esc(temaName(k))}</h1><p>Contenido en preparación.</p></article>`;
+    // «Concepto: explicación» -> concepto en negrita (solo si el prefijo es corto y no es una frase)
+    const lead = (t) => { const s = String(t); const m = /^([^:]{2,70}?):\s+([\s\S]+)$/.exec(s); return m && !/;\s|[.?!]\s+[A-ZÁÉÍÓÚÑ¿«][a-záéíóúñ]/.test(m[1]) ? `<b>${esc(m[1])}:</b> ${esc(m[2])}` : esc(s); };
+    const secs = x.secciones || [];
+    const head = (h, i) => { const m = /^(\d+)\.\s*([\s\S]*)$/.exec(String(h)); return m ? [m[1], m[2]] : [String(i + 1), String(h)]; };
+    const table = (tb) => `<table class="pt-tab"><thead><tr>${tb.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${tb.rows.map((r) => `<tr>${r.map((c, j) => j === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    const ul = (arr, cls = '') => `<ul class="pt-list ${cls}">${arr.map((li) => `<li>${lead(li)}</li>`).join('')}</ul>`;
+    const nInap = inapCount[k] || 0;
+    const date = new Date().toLocaleDateString('es-ES');
+    const kind = chuleta ? 'Esquema de repaso' : 'Tema completo';
+    const body = chuleta
+      ? secs.filter((s) => s.tabla).map((s) => { const [n, t] = head(s.h, 0); return `<section class="pt-sec"><h2><span class="pt-n">${esc(n)}</span>${esc(t)}</h2>${table(s.tabla)}</section>`; }).join('')
+      : secs.map((s, i) => { const [n, t] = head(s.h, i); return `<section class="pt-sec"><h2><span class="pt-n">${esc(n)}</span>${esc(t)}</h2>${[].concat(s.p || []).map((p) => `<p>${esc(p)}</p>`).join('')}${s.tabla ? table(s.tabla) : ''}${s.lista ? ul(s.lista) : ''}</section>`; }).join('');
+    return `<article class="pt blq-${tp.b}">
+      <header class="pt-head">
+        <p class="pt-band"><span>Oposición TAI · C1 · AGE</span><span>${esc(kind)} · Bloque ${tp.b}</span></p>
+        <div class="pt-title"><span class="pt-code">${tp.b}.${tp.t}</span><h1>${esc(x.tit || tp.tit)}</h1></div>
+        <p class="pt-meta">Bloque ${tp.b} · ${esc(PRG.bloques[tp.b].nombre)} · ${nInap} preguntas oficiales INAP 2018-2025 · ${esc(pesoLabel(k).t)}</p>
+      </header>
+      <p class="pt-epi"><b>Epígrafe oficial:</b> ${esc(tp.enun)} <span class="pt-muted">(${esc(PRG.boe)})</span></p>
+      ${!chuleta && x.resumen ? `<p class="pt-res">${esc(x.resumen)}</p>` : ''}
+      ${!chuleta && secs.length ? `<nav class="pt-toc"><p class="pt-lbl">Índice del tema</p><ol>${secs.map((s, i) => { const [n, t] = head(s.h, i); return `<li><span>${esc(n)}.</span> ${esc(t)}</li>`; }).join('')}${x.trampas && x.trampas.length ? '<li><span>⚠</span> Trampas del tribunal</li>' : ''}${x.flashcards && x.flashcards.length ? '<li><span>✓</span> Autoevaluación</li>' : ''}</ol></nav>` : ''}
+      ${x.clave && x.clave.length ? `<section class="pt-box pt-key"><h2>${chuleta ? 'Lo que tienes que saber el día del examen' : 'Ideas clave para el examen'}</h2><ol>${x.clave.map((t) => `<li>${lead(t)}</li>`).join('')}</ol></section>` : ''}
+      ${!chuleta && x.normas && x.normas.length ? `<section class="pt-norm"><p class="pt-lbl">Normativa y referencias</p><ul>${x.normas.map((n) => `<li>${esc(n.nombre)}${safeUrl(n.url) ? ` <span class="pt-url">${esc(safeUrl(n.url))}</span>` : ''}</li>`).join('')}</ul></section>` : ''}
+      ${body}
+      ${x.trampas && x.trampas.length ? `<section class="pt-box pt-trap"><h2>⚠ Trampas habituales del tribunal</h2><ol>${x.trampas.map((t) => `<li>${lead(t)}</li>`).join('')}</ol></section>` : ''}
+      ${x.flashcards && x.flashcards.length ? `<section class="pt-sec pt-auto"><h2><span class="pt-n">✓</span>Autoevaluación: tapa la columna derecha y respóndete</h2><table class="pt-tab pt-fc"><thead><tr><th scope="col">N.º</th><th scope="col">Pregunta</th><th scope="col">Respuesta</th></tr></thead><tbody>${x.flashcards.map((c, i) => `<tr><td>${i + 1}</td><th scope="row">${esc(c.f)}</th><td>${esc(c.b)}</td></tr>`).join('')}</tbody></table></section>` : ''}
+      ${!chuleta && S.notas[k] ? `<section class="pt-box pt-notes"><h2>Mis apuntes</h2><p>${esc(S.notas[k])}</p></section>` : ''}
+      <p class="pt-foot">TAI Campus · Tema ${tp.b}.${tp.t} · Impreso el ${date} · Contrasta la normativa con el texto consolidado del BOE.</p>
+    </article>`;
+  }
   function temaOficiales(k, turno = 'all') {
     // Incluye las repetidas de PI para poder filtrarlas por convocatoria
     return Q.filter((q) => q.origen === 'oficial' && q.b + '-' + q.t === k && (turno === 'all' ? uniq(q) : q.turno === turno));
@@ -592,9 +627,9 @@
     const [kind, k1] = scope.includes(':') ? scope.split(':') : ['tema', scope];
     const keys = k1 === 'ALL' ? TEMAS.map((t) => t.key) : BLQS.includes(k1) ? TEMAS.filter((t) => t.b === k1).map((t) => t.key) : [k1];
     if (!keys.every((k) => TMAP[k])) return;
-    const one = (k) => kind === 'chuleta' ? chuletaHTML(k, { print: true }) : kind === 'exam' ? examQsHTML(k, { print: true }) : kind === 'pack' ? articleHTML(k, { print: true }) + chuletaHTML(k, { print: true }) + examQsHTML(k, { print: true }) : articleHTML(k, { print: true });
+    const one = (k) => kind === 'chuleta' ? printTemaHTML(k, { chuleta: true }) : kind === 'exam' ? examQsHTML(k, { print: true }) : kind === 'pack' ? printTemaHTML(k) + printTemaHTML(k, { chuleta: true }) + examQsHTML(k, { print: true }) : printTemaHTML(k);
     const pa = $('#printArea');
-    pa.innerHTML = `${keys.length > 1 ? `<article class="article"><h1>Temario TAI (C1) · ${k1 === 'ALL' ? 'completo' : 'Bloque ' + esc(k1)}</h1><p>${esc(PRG.convocatoria)}</p><ol>${keys.map((k) => `<li>${esc(temaName(k))}</li>`).join('')}</ol><p class="small">Impreso el ${new Date().toLocaleDateString('es-ES')}.</p></article>` : ''}${keys.map(one).join('')}<p class="tiny print-foot">TAI Campus · ${esc(temaName(keys[0]))}${keys.length > 1 ? '…' : ''} · ${new Date().toLocaleDateString('es-ES')} · Contrasta la normativa con el BOE consolidado.</p>`;
+    pa.innerHTML = `${keys.length > 1 ? `<article class="pt pt-cover"><p class="pt-band"><span>Oposición TAI · C1 · AGE</span><span>${esc(PRG.boe)}</span></p><h1>Temario TAI · ${k1 === 'ALL' ? 'completo' : 'Bloque ' + esc(k1)}</h1><p class="pt-meta">${esc(PRG.convocatoria)}</p><ol class="pt-cover-list">${keys.map((k) => `<li><b>${esc(TMAP[k].b + '.' + TMAP[k].t)}</b> ${esc(TMAP[k].tit)}</li>`).join('')}</ol><p class="pt-foot">Impreso el ${new Date().toLocaleDateString('es-ES')}.</p></article>` : ''}${keys.map(one).join('')}`;
     setTimeout(() => window.print(), 60);
   }
   window.addEventListener('afterprint', () => { const pa = $('#printArea'); if (pa) pa.innerHTML = ''; });

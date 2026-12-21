@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-21
+- **Impresión de temas en formato academia:** maqueta nueva para «Tema completo», «Chuleta» (ahora «Esquema de repaso») e «Imprimir bloque/todo». Cabecera con código del tema y color del bloque, epígrafe oficial, índice numerado a dos columnas, ideas clave y trampas numeradas en cajas, conceptos en negrita al inicio de cada punto, tablas con cabecera que se repite en cada página y filas que no se cortan, normativa con su URL impresa, autoevaluación (pregunta | respuesta) y número de página. El tema I.1 pasa de 27 a 13 páginas.
+- **Arreglos de impresión:** con la app en modo oscuro salía texto casi invisible y fondos negros; ahora siempre se imprime en claro. La caja de ideas clave salía en una columna estrecha (choque con la plantilla de exámenes) y había grandes huecos en blanco y títulos sueltos al pie de página. Copia anterior en versions/app-2026-12-20/.
+
 ## 2026-12-16
 - **Temario ampliado (borradores de Antigravity revisados por Claude):** III.5 (Java/Jakarta EE y .NET), III.3 (SQL, procedimientos y disparadores), IV.2 (BBDD, almacenamiento, copias y virtualización), III.9 (repositorios, metodologías, pruebas y CI), IV.3 (correo, contenedores y cloud) y III.1 (modelado y normalización). Correcciones de revisión: regla de integridad de entidad (faltaba la negación), diseño lógico en ASI de Métrica v3 y sustitución de fuentes de Wikipedia por el artículo original de Codd e ISO/IEC 9075. Fuentes de NotebookLM regeneradas.
 

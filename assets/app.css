@@ -484,3 +484,107 @@ body.has-sess .main, body.has-sess .exam { padding-bottom: 96px; }
   #printArea .p-calc th, #printArea .p-calc td { border: .8pt solid #000; padding: 6pt; height: 9mm; }
 }
 @media print { #printArea .pexam h2, #printArea .pexam h3 { break-after: avoid; page-break-after: avoid; } }
+
+/* ---------- Impresión formato academia (2026-12-20)
+   1) La impresión siempre sale en claro aunque la app esté en modo oscuro.
+   2) Maqueta .pt para temas y esquemas: jerarquía clara, tablas que se parten sin cortar filas
+      (cabecera repetida en cada página), títulos que no se quedan solos al pie y sin huecos en blanco. */
+@media print {
+  :root, :root[data-theme], :root:not([data-theme="light"]) {
+    --bg: #fff; --surface: #fff; --surface-2: #f2f2f2; --surface-3: #e6e6e6;
+    --ink: #111; --ink-2: #333; --ink-3: #555; --line: #bbb; --line-2: #999;
+    --brand: #8f1d24; --brand-ink: #fff; --brand-soft: #f6e3e4; --brand-strong: #8f1d24;
+    --ok: #0a5a2c; --ok-soft: #e4f4ea; --ko: #9b1c13; --ko-soft: #fdecea;
+    --warn: #6b4500; --warn-soft: #fff4d6; --info: #174b87; --info-soft: #e8f1fc;
+    --b1: #8f1d24; --b2: #7a4b00; --b3: #1d5ea8; --b4: #17703f;
+    --shadow: none; --shadow-lg: none; color-scheme: light;
+  }
+  html, body { background: #fff !important; color: #111 !important; }
+  #printArea .callout.key { display: block; }
+  #printArea .callout, #printArea table { break-inside: auto; }
+  #printArea .table-wrap { overflow: visible; border: 0; }
+  #printArea thead { display: table-header-group; }
+  #printArea tr, #printArea li { break-inside: avoid; }
+  #printArea h1, #printArea h2, #printArea h3 { break-after: avoid; page-break-after: avoid; }
+  #printArea p, #printArea li { orphans: 3; widows: 3; }
+
+  @page { size: A4; margin: 14mm 13mm 15mm;
+    @bottom-right { content: "Pág. " counter(page); font: 8pt Arial, sans-serif; color: #555; }
+    @bottom-left { content: "TAI Campus · Oposición TAI C1"; font: 8pt Arial, sans-serif; color: #555; } }
+
+  #printArea .pt { --bc: #333; font: 10pt/1.42 "Segoe UI", Arial, Helvetica, sans-serif; color: #111; hyphens: auto; -webkit-hyphens: auto; }
+  #printArea .pt.blq-I { --bc: #8f1d24; } #printArea .pt.blq-II { --bc: #7a4b00; }
+  #printArea .pt.blq-III { --bc: #1d5ea8; } #printArea .pt.blq-IV { --bc: #17703f; }
+  #printArea .pt, #printArea .pt * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #printArea .pt + .pt, #printArea .pt + .article, #printArea .article + .pt { break-before: page; }
+  #printArea .pt p { margin: 0 0 5pt; text-align: justify; }
+  #printArea .pt b { font-weight: 700; }
+
+  /* Cabecera del tema */
+  #printArea .pt-head { border: 1.5pt solid var(--bc); border-radius: 4pt; margin: 0 0 8pt; overflow: hidden; break-inside: avoid; }
+  #printArea .pt-band { display: flex; justify-content: space-between; gap: 8pt; margin: 0 !important; padding: 3pt 9pt; background: var(--bc); color: #fff; font: 700 8pt Arial, sans-serif; text-transform: uppercase; letter-spacing: .06em; text-align: left !important; }
+  #printArea .pt-title { display: flex; align-items: center; gap: 10pt; padding: 7pt 9pt 3pt; }
+  #printArea .pt-code { flex: none; min-width: 34pt; padding: 4pt 6pt; border: 1.5pt solid var(--bc); border-radius: 4pt; color: var(--bc); font: 800 15pt Arial, sans-serif; text-align: center; }
+  #printArea .pt h1 { margin: 0; font: 800 15pt/1.2 Arial, sans-serif; color: #111; }
+  #printArea .pt-meta { margin: 0 !important; padding: 0 9pt 6pt; font: 8.5pt Arial, sans-serif; color: #444; text-align: left !important; }
+  #printArea .pt-epi { padding: 5pt 9pt; border: .8pt dashed #888; border-radius: 3pt; background: #f6f6f6; font-size: 9pt; }
+  #printArea .pt-muted { color: #666; }
+  #printArea .pt-res { font-size: 10.5pt; line-height: 1.45; padding-left: 8pt; border-left: 3pt solid var(--bc); }
+  #printArea .pt-lbl { margin: 0 0 3pt !important; font: 800 8.5pt Arial, sans-serif; text-transform: uppercase; letter-spacing: .05em; color: var(--bc); text-align: left !important; }
+
+  /* Índice a dos columnas */
+  #printArea .pt-toc { margin: 8pt 0; padding: 6pt 9pt; border: .8pt solid #bbb; border-radius: 3pt; break-inside: avoid; }
+  #printArea .pt-toc ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 14pt; font-size: 9pt; }
+  #printArea .pt-toc li { margin: 0 0 2pt; padding-left: 16pt; text-indent: -16pt; }
+  #printArea .pt-toc li span { display: inline-block; width: 16pt; text-indent: 0; font-weight: 800; color: var(--bc); }
+
+  /* Cajas: ideas clave, trampas, apuntes */
+  #printArea .pt-box { margin: 9pt 0; padding: 6pt 10pt 4pt; border: 1pt solid; border-left-width: 4pt; border-radius: 3pt; }
+  #printArea .pt-box h2 { margin: 0 0 4pt; font: 800 10.5pt Arial, sans-serif; text-transform: uppercase; letter-spacing: .03em; }
+  #printArea .pt-box ol { margin: 0; padding-left: 17pt; }
+  #printArea .pt-box li { margin: 0 0 3pt; padding-left: 2pt; }
+  #printArea .pt-box li::marker { font-weight: 800; }
+  #printArea .pt-key { border-color: #174b87; background: #eef4fc; }
+  #printArea .pt-key h2, #printArea .pt-key li::marker { color: #174b87; }
+  #printArea .pt-trap { border-color: #8a5a00; background: #fff7e3; }
+  #printArea .pt-trap h2, #printArea .pt-trap li::marker { color: #6b4500; }
+  #printArea .pt-notes { border-color: #666; background: #fafafa; }
+  #printArea .pt-notes p { white-space: pre-line; text-align: left; }
+
+  /* Normativa */
+  #printArea .pt-norm { margin: 8pt 0; }
+  #printArea .pt-norm ul { margin: 0; padding-left: 14pt; font-size: 8.5pt; }
+  #printArea .pt-norm li { margin: 0 0 1.5pt; }
+  #printArea .pt-url { color: #555; font-size: 7.5pt; overflow-wrap: anywhere; }
+
+  /* Apartados numerados */
+  #printArea .pt-sec { margin: 11pt 0 0; }
+  #printArea .pt-sec h2 { display: flex; align-items: baseline; gap: 6pt; margin: 0 0 5pt; padding: 0 0 2.5pt; border-bottom: 1.2pt solid var(--bc); font: 800 11.5pt/1.25 Arial, sans-serif; color: #111; }
+  #printArea .pt-n { flex: none; min-width: 15pt; padding: 1pt 4pt; border-radius: 2pt; background: var(--bc); color: #fff; font-size: 9.5pt; text-align: center; }
+  /* Evita títulos huérfanos: el título viaja con lo primero que hay debajo */
+  #printArea .pt-sec h2 + p, #printArea .pt-sec h2 + ul, #printArea .pt-sec h2 + table { break-before: avoid; }
+  #printArea .pt-list { margin: 3pt 0 6pt; padding-left: 13pt; list-style: none; }
+  #printArea .pt-list > li { position: relative; margin: 0 0 3pt; text-align: justify; }
+  #printArea .pt-list > li::before { content: "▸"; position: absolute; left: -11pt; color: var(--bc); font-weight: 800; }
+
+  /* Tablas esquemáticas */
+  #printArea .pt-tab { width: 100%; margin: 4pt 0 7pt; border-collapse: collapse; font-size: 8.8pt; line-height: 1.32; border: .9pt solid #777; }
+  #printArea .pt-tab th, #printArea .pt-tab td { padding: 3pt 5pt; border: .6pt solid #999; text-align: left; vertical-align: top; overflow-wrap: anywhere; hyphens: auto; }
+  #printArea .pt-tab thead th { background: var(--bc) !important; color: #fff !important; font: 700 8.5pt Arial, sans-serif; border-color: var(--bc); overflow-wrap: normal; hyphens: manual; }
+  #printArea .pt-tab tbody th { background: #f1f1f1 !important; color: #111 !important; font-weight: 700; width: 24%; }
+  #printArea .pt-tab tbody tr:nth-child(even) td { background: #fafafa; }
+  #printArea .pt-fc td:first-child { width: 6%; text-align: center; font-weight: 700; color: var(--bc); }
+  #printArea .pt-fc tbody th { width: 38%; }
+
+  #printArea .pt-foot { margin-top: 10pt !important; padding-top: 4pt; border-top: .6pt solid #bbb; font: 7.5pt Arial, sans-serif; color: #666; text-align: left !important; }
+
+  /* Portada de bloque o temario completo */
+  #printArea .pt-cover { border: 1.5pt solid #333; border-radius: 4pt; padding: 0 0 10pt; }
+  #printArea .pt-cover .pt-band { background: #333; }
+  #printArea .pt-cover h1 { padding: 14pt 12pt 4pt; font-size: 20pt; }
+  #printArea .pt-cover .pt-meta { padding: 0 12pt 8pt; }
+  #printArea .pt-cover-list { margin: 0 12pt; padding-left: 0; list-style: none; columns: 2; column-gap: 16pt; font-size: 9.5pt; }
+  #printArea .pt-cover-list li { margin: 0 0 3pt; break-inside: avoid; }
+  #printArea .pt-cover-list b { display: inline-block; min-width: 28pt; }
+  #printArea .pt-cover .pt-foot { margin: 10pt 12pt 0 !important; }
+}
