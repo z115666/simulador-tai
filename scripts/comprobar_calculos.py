@@ -44,6 +44,9 @@ for i in range(2):
 ok('Burbuja',ps==[[1,4,2,5],[1,2,4,5]]); ok('99,9 % = 8 h 46 min',round(.001*365*24*60)==526)
 f=lambda n:1 if n<3 else f(n-1)+f(n-2); ok('fib(6)=8',f(6)==8); ok('comprensión',[a*a for a in[3,2,1] if a>1]==[9,4]); ok('6^3=5',6^3==5); ok('Java*4',"Java"*4+"Linux"=="JavaJavaJavaJavaLinux")
 ok('RAID con 6 discos',[(6)*4,5*4,4*4,3*4]==[24,20,16,12])
+import ipaddress as ipa
+red=lambda s:str(ipa.ip_interface(s).network)
+ok('Redes /22',red('10.30.20.0/22')=='10.30.20.0/22' and red('10.30.22.0/22')=='10.30.20.0/22'); ok('IV.7 ejercicio 1',red('172.16.45.200/20')=='172.16.32.0/20')
 for n,c in r: 
     if not c: print('MAL',n)
 print(len(r),'cálculos;',sum(c for _,c in r),'correctos')

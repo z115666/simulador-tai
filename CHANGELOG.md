@@ -1,6 +1,7 @@
 # Registro de cambios
 
 ## 2026-12-22
+- **IV.7 leído entero y contrastado** con RFC y Cisco. Corregido el ejemplo de subred /22: 10.30.20.0/22 sí es una red válida. 15 preguntas nuevas de direccionamiento, TCP e IPv6 (total: 750).
 - **I.1, I.4 e I.5 leídos enteros contra el BOE.** Correcciones en I.4: principios del art. 78 TREBEP, composición de la Comisión del CTBG (art. 36), cupo de discapacidad (art. 59) y sanciones de buen gobierno (art. 30 de la Ley 19/2013); apartados renumerados.
 - **Correcciones**: copias de seguridad y nube según el ENS (IV.2, IV.3); calendario del Reglamento de IA y art. 4 tras el Ómnibus (II.6); ITIL Versión 5 (IV.4); usuarios de Internet (IV.8); guías CCN-STIC 641 y 644 (IV.10). Cuatro preguntas nuevas.
 - **Plan de revisión** hasta el 5-1-2027 en `docs/PLAN_REVISION.md`, con las herramientas `ver_tema.py`, `anadir_preguntas.py` y `qa_render.py`.

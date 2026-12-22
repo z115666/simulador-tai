@@ -151,9 +151,9 @@ window.TAI_VERIF = {
   "d": "10 datos contrastados con fuentes primarias (RFC, Bluetooth SIG y Ethernet Alliance)."
  },
  "IV-7": {
-  "n": "parcial",
+  "n": "ok",
   "f": "22-12-2026",
-  "d": "54 datos contrastados con fuentes primarias (RFC de IP, TCP y UDP)."
+  "d": "Tema leído entero; 75 datos contrastados con RFC, Cisco y APNIC, y ejercicios de subredes recalculados."
  },
  "IV-8": {
   "n": "parcial",

@@ -2118,6 +2118,132 @@
    "dato": "Puente: guard y estados de STP",
    "fuente": "man:bridge",
    "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "TCP: 11 estados",
+   "fuente": "rfc:9293",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "TIME-WAIT: 2 MSL",
+   "fuente": "rfc:9293",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "RST a un SYN en puerto cerrado",
+   "fuente": "rfc:9293",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "Fragmentos en unidades de 8 octetos",
+   "fuente": "rfc:791",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "TTL mínimo decremento",
+   "fuente": "rfc:791",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "PMTUD: DF y tipo 3 código 4",
+   "fuente": "rfc:1191",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "RIP: 15 saltos, 16 infinito y 30 s",
+   "fuente": "rfc:2453",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "RIPng: UDP 521",
+   "fuente": "rfc:2080",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "EIGRP: protocolo 88 y 224.0.0.10",
+   "fuente": "rfc:7868",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "Escalado de ventana: hasta 14, 1 GiB",
+   "fuente": "rfc:7323",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "Arranque lento y umbral ssthresh",
+   "fuente": "rfc:5681",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "3 ACK duplicados: retransmisión rápida",
+   "fuente": "rfc:5681",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "EF = 46 (101110)",
+   "fuente": "rfc:3246",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "AS de 32 bits",
+   "fuente": "rfc:6793",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "NAT-T: UDP 4500",
+   "fuente": "rfc:3948",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "ISN aleatorio",
+   "fuente": "rfc:6528",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "192.0.2.0/24, 198.51.100.0/24 y 203.0.113.0/24",
+   "fuente": "rfc:5737",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "198.18.0.0/15 pruebas",
+   "fuente": "rfc:2544",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "Encapsulación IPv6 en IPv4: protocolo 41",
+   "fuente": "rfc:4213",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "Distancias administrativas por defecto de Cisco",
+   "fuente": "https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/8651-21.html",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "IPv6: 50 % en Google el 28-3-2026 y 42 % según APNIC",
+   "fuente": "https://blog.apnic.net/2026/04/28/google-hits-50-ipv6",
+   "fecha": "2026-12-22"
   }
  ]
 }

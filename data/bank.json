@@ -11031,6 +11031,231 @@
    "c": 3,
    "e": "El Ómnibus aplazó el alto riesgo, no la transparencia. Los sistemas que ya estaban en el mercado tuvieron hasta el 2-12-2026 para marcar su contenido.",
    "src": "propia"
+  },
+  {
+   "id": "P736",
+   "b": "IV",
+   "t": 7,
+   "q": "¿Cuál de estas direcciones es una dirección de red válida con prefijo /22?",
+   "o": [
+    "10.30.20.0/22",
+    "10.30.21.0/22",
+    "10.30.18.0/22",
+    "10.30.22.0/22"
+   ],
+   "c": 0,
+   "e": "Con /22 el salto en el tercer octeto es 4: la red debe ser múltiplo de 4. 20 lo es; 18, 21 y 22, no.",
+   "src": "propia"
+  },
+  {
+   "id": "P737",
+   "b": "IV",
+   "t": 7,
+   "q": "¿Cuál es la dirección de difusión de la subred a la que pertenece 192.168.77.133/27?",
+   "o": [
+    "192.168.77.143",
+    "192.168.77.159",
+    "192.168.77.191",
+    "192.168.77.160"
+   ],
+   "c": 1,
+   "e": "Salto 256 − 224 = 32. La red es .128 y la siguiente, .160; la difusión es .159.",
+   "src": "propia"
+  },
+  {
+   "id": "P738",
+   "b": "IV",
+   "t": 7,
+   "q": "Una red necesita direcciones para 500 equipos. ¿Cuál es el prefijo más ajustado?",
+   "o": [
+    "/25",
+    "/23",
+    "/22",
+    "/24"
+   ],
+   "c": 1,
+   "e": "2^9 − 2 = 510 ≥ 500, así que hacen falta 9 bits de host: 32 − 9 = 23.",
+   "src": "propia"
+  },
+  {
+   "id": "P739",
+   "b": "IV",
+   "t": 7,
+   "q": "Un datagrama IPv4 de 4000 bytes, con cabecera de 20, atraviesa un enlace con MTU de 1500. ¿Qué valor lleva el campo de desplazamiento del tercer fragmento?",
+   "o": [
+    "2960",
+    "3000",
+    "370",
+    "185"
+   ],
+   "c": 2,
+   "e": "Cada fragmento lleva 1480 bytes de datos. El tercero empieza en el byte 2960, y el campo se mide en unidades de 8 bytes (RFC 791): 2960 / 8 = 370.",
+   "src": "propia"
+  },
+  {
+   "id": "P740",
+   "b": "IV",
+   "t": 7,
+   "q": "Un equipo envía un paquete a un servidor situado en otra red. ¿Qué MAC de destino lleva la trama que sale del equipo?",
+   "o": [
+    "La de difusión de la red local",
+    "La del último router del camino",
+    "La de su puerta de enlace",
+    "La del servidor de destino"
+   ],
+   "c": 2,
+   "e": "La trama solo llega hasta el siguiente salto, así que lleva la MAC de la puerta de enlace. La IP de destino sí es la del servidor.",
+   "src": "propia"
+  },
+  {
+   "id": "P741",
+   "b": "IV",
+   "t": 7,
+   "q": "Un router conoce la red 10.5.0.0/16 por OSPF, por RIP y por una ruta estática. Con los valores por defecto de Cisco, ¿cuál instala en la tabla?",
+   "o": [
+    "La estática, con distancia 1",
+    "Las tres, y reparte la carga",
+    "La de OSPF, con distancia 110",
+    "La de RIP, con distancia 120"
+   ],
+   "c": 0,
+   "e": "Con el mismo prefijo gana la menor distancia administrativa: estática 1, OSPF 110 y RIP 120.",
+   "src": "propia"
+  },
+  {
+   "id": "P742",
+   "b": "IV",
+   "t": 7,
+   "q": "¿Cuántas subredes /64 se pueden crear a partir de un prefijo IPv6 /48?",
+   "o": [
+    "65.536",
+    "4.096",
+    "65.534",
+    "256"
+   ],
+   "c": 0,
+   "e": "Quedan 64 − 48 = 16 bits para la subred: 2^16 = 65.536. En IPv6 no se restan dos.",
+   "src": "propia"
+  },
+  {
+   "id": "P743",
+   "b": "IV",
+   "t": 7,
+   "q": "Un equipo tiene la MAC 00:1A:2B:3C:4D:5E. ¿Cuál es su identificador de interfaz EUI-64 modificado?",
+   "o": [
+    "021a:2bff:fe3c:4d5e",
+    "001a:2bff:fe3c:4d5e",
+    "021a:2bfe:ff3c:4d5e",
+    "001a:2b3c:4d5e:fffe"
+   ],
+   "c": 0,
+   "e": "Se inserta FFFE en medio de la MAC y se invierte el séptimo bit del primer octeto: 00 pasa a 02 (RFC 4291).",
+   "src": "propia"
+  },
+  {
+   "id": "P744",
+   "b": "IV",
+   "t": 7,
+   "q": "En un servidor se observan cientos de conexiones en estado CLOSE-WAIT. ¿Cuál es la causa más probable?",
+   "o": [
+    "El servidor sufre un ataque SYN flood",
+    "El cliente no ha enviado todavía su FIN",
+    "La aplicación local no cierra sus sockets",
+    "El tiempo de espera 2·MSL es muy corto"
+   ],
+   "c": 2,
+   "e": "CLOSE-WAIT significa que el otro extremo ya envió su FIN y que el sistema espera a que la aplicación local cierre (RFC 9293).",
+   "src": "propia"
+  },
+  {
+   "id": "P745",
+   "b": "IV",
+   "t": 7,
+   "q": "¿Qué estado TCP se acumula en un servidor que sufre un ataque SYN flood?",
+   "o": [
+    "FIN-WAIT-2",
+    "SYN-SENT",
+    "TIME-WAIT",
+    "SYN-RECEIVED"
+   ],
+   "c": 3,
+   "e": "El servidor ha respondido con SYN+ACK y espera un ACK final que no llega: la conexión queda semiabierta.",
+   "src": "propia"
+  },
+  {
+   "id": "P746",
+   "b": "IV",
+   "t": 7,
+   "q": "¿Qué mensaje ICMPv6 envía un equipo para averiguar la MAC de un vecino?",
+   "o": [
+    "Router Solicitation, tipo 133",
+    "Neighbor Advertisement, tipo 136",
+    "Neighbor Solicitation, tipo 135",
+    "Echo Request, tipo 128"
+   ],
+   "c": 2,
+   "e": "En IPv6 no hay ARP: NDP usa la solicitud de vecino (135), y el vecino responde con un anuncio (136), según la RFC 4861.",
+   "src": "propia"
+  },
+  {
+   "id": "P747",
+   "b": "IV",
+   "t": 7,
+   "q": "Un equipo obtiene la dirección 169.254.18.7 al arrancar. ¿Qué ha ocurrido?",
+   "o": [
+    "El servidor DHCP le ha dado una dirección reservada",
+    "No ha recibido respuesta de ningún servidor DHCP",
+    "Su dirección está duplicada con la de otro equipo",
+    "El operador le ha asignado una dirección de CGNAT"
+   ],
+   "c": 1,
+   "e": "169.254.0.0/16 es el bloque de enlace local (APIPA): el equipo se la autoasigna cuando DHCP no responde.",
+   "src": "propia"
+  },
+  {
+   "id": "P748",
+   "b": "IV",
+   "t": 7,
+   "q": "Se reparte 10.20.0.0/22 en subredes /26. ¿Cuántas se obtienen?",
+   "o": [
+    "14",
+    "62",
+    "16",
+    "8"
+   ],
+   "c": 2,
+   "e": "26 − 22 = 4 bits de subred: 2^4 = 16 subredes de 62 equipos cada una.",
+   "src": "propia"
+  },
+  {
+   "id": "P749",
+   "b": "IV",
+   "t": 7,
+   "q": "¿Qué orden de Linux muestra los puertos TCP y UDP en escucha con el proceso que los usa?",
+   "o": [
+    "ss -tulpn",
+    "dig +trace",
+    "netstat -r",
+    "ip neigh show"
+   ],
+   "c": 0,
+   "e": "En ss, -t es TCP, -u es UDP, -l en escucha, -p proceso y -n numérico. ip neigh muestra los vecinos; netstat -r, las rutas.",
+   "src": "propia"
+  },
+  {
+   "id": "P750",
+   "b": "IV",
+   "t": 7,
+   "q": "¿Qué campo de la cabecera IPv4 no tiene equivalente en la cabecera fija de IPv6?",
+   "o": [
+    "El tiempo de vida",
+    "La suma de comprobación",
+    "La versión",
+    "El campo Protocolo"
+   ],
+   "c": 1,
+   "e": "IPv6 la elimina (RFC 8200). El TTL pasa a llamarse Hop Limit y Protocolo, Next Header.",
+   "src": "propia"
   }
  ],
  "supuestos": [

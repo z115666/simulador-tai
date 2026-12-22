@@ -18,7 +18,7 @@ Objetivo: los 34 temas leídos enteros y contrastados con fuentes primarias ante
 | 24-12 | II-6, III-4, IV-6 | pendiente |
 | 25-12 | IV-5, IV-10, IV-2 | pendiente |
 | 26-12 | IV-3, IV-4, IV-1 | pendiente |
-| 27-12 | IV-7, IV-8, IV-9 | pendiente |
+| 27-12 | IV-8, IV-9 | pendiente (IV-7, hecho el 22-12; IV-9 leído entero el 22-12 sin errores: falta contrastar las herramientas del CCN) |
 | 28-12 | II-1, II-2, II-3 | pendiente |
 | 29-12 | II-4, II-5, III-1 | pendiente |
 | 30-12 | III-2, III-3, III-5 | pendiente |
@@ -43,3 +43,4 @@ Si un día falla, el siguiente empieza por el primer tema pendiente. Los temas d
 ## Registro
 - 22-12-2026: 353 datos de los Bloques II, III y IV contrastados. Corregidos: calendario de IA y art. 4 (II-6), copias del ENS (IV-2), nube en el ENS (IV-3), ITIL (IV-4), usuarios de Internet (IV-8) y guías CCN-STIC 641 y 644 (IV-10).
 - 22-12-2026: I-1, I-4 e I-5 leídos enteros contra el BOE. I-1 e I-5, sin errores; I-4, cinco correcciones.
+- 22-12-2026: IV-7 cerrado. Corregido un ejemplo que daba 10.30.20.0/22 por red no válida (sí lo es). 15 preguntas nuevas.
