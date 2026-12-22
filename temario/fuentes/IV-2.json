@@ -324,7 +324,7 @@
    },
    "lista": [
     "Tipos de virtualización: virtualización completa (el SO invitado no se modifica; usa extensiones hardware Intel VT-x / AMD-V), paravirtualización (el kernel invitado se modifica con hiperllamadas para cooperar con el hipervisor) y virtualización a nivel de SO (contenedores, tema IV.3).",
-    "Funciones clave en clústeres empresariales: Migración en vivo (vMotion / Live Migration: mueve una VM encendida entre hosts sin corte, requiere almacenamiento compartido), Alta Disponibilidad (HA: reinicia automáticamente las VMs en otro host si cae un servidor físico) y Balanceo dinámico (DRS)."
+    "Funciones clave en clústeres empresariales: Migración en vivo (vMotion / Live Migration: mueve una VM encendida entre hosts sin corte; lo clásico es usar almacenamiento compartido, aunque vMotion e Hyper-V también pueden mover a la vez los discos), Alta Disponibilidad (HA: reinicia automáticamente las VMs en otro host si cae un servidor físico) y Balanceo dinámico (DRS)."
    ]
   },
   {
@@ -363,7 +363,7 @@
    ],
    "lista": [
     "Ecosistema de hipervisores (2024–2026): tras la adquisición de VMware por Broadcom y el cambio a licenciamiento por suscripción, numerosas administraciones públicas han evaluado o migrado cargas a KVM/Proxmox VE, OpenShift Virtualization (KubeVirt) o Hyper-V.",
-    "ENS (RD 311/2022, medida mp.info.6): exige copias de seguridad con pruebas periódicas de recuperación, cifrado en categorías media/alta y protección frente a ransomware mediante copias inmutables o desconectadas (guía CCN-STIC 804).",
+    "ENS (RD 311/2022, medida mp.info.6, dimensión de disponibilidad): en nivel BAJO, hacer copias y fijar frecuencia, requisitos de almacenamiento y control de acceso; en nivel MEDIO, además, probar regularmente la copia y la restauración (refuerzo R1); en nivel ALTO, además, guardar al menos una copia separada en otro lugar (refuerzo R2). La copia inmutable o desconectada es una buena práctica frente al ransomware, no el texto literal de la medida.",
     "Almacenamiento moderno: consolidación de NVMe-oF (NVMe over Fabrics sobre TCP o FC) frente al SCSI tradicional en cabinas all-flash."
    ]
   },

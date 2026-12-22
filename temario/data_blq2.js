@@ -2721,7 +2721,7 @@ window.TAI_TEMARIO.II = [
       ],
       [
        "2-2-2025",
-       "Prácticas prohibidas (riesgo inaceptable) y obligación de alfabetización en IA"
+       "Prácticas prohibidas (riesgo inaceptable) y alfabetización en IA (art. 4). Desde el Ómnibus, proveedores y responsables del despliegue deben adoptar medidas para apoyarla, sin que se exija un nivel concreto"
       ],
       [
        "2-8-2025",
@@ -2730,6 +2730,10 @@ window.TAI_TEMARIO.II = [
       [
        "27-7-2026",
        "Entrada en vigor del Reglamento (UE) 2026/1744 (Ómnibus digital sobre IA), publicado en el DOUE el 24-7-2026"
+      ],
+      [
+       "2-8-2026",
+       "Fecha general de aplicación, con las obligaciones de transparencia del art. 50. El alto riesgo queda aplazado"
       ],
       [
        "2-12-2026",

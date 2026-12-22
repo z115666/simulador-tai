@@ -41,7 +41,7 @@ Tema muy preguntado y con respuestas memorizables: códigos de estado HTTP, mét
 | 2011 | IANA agota el último bloque de direcciones IPv4 libre |
 | 2015-2022 | HTTP/2 (2015), TLS 1.3 (2018), QUIC y HTTP/3 (2021-2022) |
 
-- Estado actual: más de 5.500 millones de usuarios, mayoría de tráfico desde móviles y de vídeo, cifrado HTTPS generalizado, despliegue progresivo de IPv6, concentración en grandes plataformas y CDN, y retos de neutralidad de la red, privacidad y ciberseguridad.
+- Estado actual: unos 6.300 millones de usuarios, el 76 % de la población mundial (UIT, 2026), mayoría de tráfico desde móviles y de vídeo, cifrado HTTPS generalizado, despliegue progresivo de IPv6, concentración en grandes plataformas y CDN, y retos de neutralidad de la red, privacidad y ciberseguridad.
 - En España, la red académica es RedIRIS y la red de las Administraciones públicas es la Red SARA, conectada con la red europea TESTA-ng; el registro de dominios .es lo gestiona Red.es.
 
 ### 2. Gobernanza y organismos de Internet

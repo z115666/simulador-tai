@@ -10971,6 +10971,66 @@
    "c": 3,
    "e": "HSTS obliga a usar HTTPS y Access-Control-Allow-Origin pertenece a CORS.",
    "src": "propia"
+  },
+  {
+   "id": "P732",
+   "b": "IV",
+   "t": 2,
+   "q": "Según la medida mp.info.6 del ENS, ¿desde qué nivel de disponibilidad es obligatorio probar regularmente la restauración de las copias?",
+   "o": [
+    "Desde el nivel BAJO",
+    "Solo en el nivel ALTO",
+    "En ninguno: es una recomendación",
+    "Desde el nivel MEDIO"
+   ],
+   "c": 3,
+   "e": "Es el refuerzo R1, que se aplica en los niveles MEDIO y ALTO (anexo II del RD 311/2022).",
+   "src": "propia"
+  },
+  {
+   "id": "P733",
+   "b": "IV",
+   "t": 2,
+   "q": "¿Qué añade el nivel ALTO de disponibilidad en la medida de copias de seguridad del ENS?",
+   "o": [
+    "Guardar al menos una copia separada, en un lugar diferente",
+    "Hacer todas las copias en cinta magnética",
+    "Conservar las copias durante diez años",
+    "Cifrar las copias con un algoritmo simétrico"
+   ],
+   "c": 0,
+   "e": "Refuerzo R2 de mp.info.6 (RD 311/2022): un mismo incidente no debe afectar al original y a la copia.",
+   "src": "propia"
+  },
+  {
+   "id": "P734",
+   "b": "IV",
+   "t": 3,
+   "q": "Según la medida op.nub.1 del ENS, ¿desde qué categoría deben estar certificados los servicios en la nube de terceros?",
+   "o": [
+    "Desde la categoría MEDIA",
+    "Desde la categoría BÁSICA",
+    "Solo en la categoría ALTA",
+    "En ninguna, si hay contrato"
+   ],
+   "c": 0,
+   "e": "Refuerzo R1 de op.nub.1, aplicable a las categorías MEDIA y ALTA (anexo II del RD 311/2022).",
+   "src": "propia"
+  },
+  {
+   "id": "P735",
+   "b": "II",
+   "t": 6,
+   "q": "¿Desde qué fecha se aplican con carácter general las obligaciones de transparencia del artículo 50 del Reglamento de IA?",
+   "o": [
+    "Desde el 2 de febrero de 2025",
+    "Desde el 2 de agosto de 2028",
+    "Desde el 2 de diciembre de 2027",
+    "Desde el 2 de agosto de 2026"
+   ],
+   "c": 3,
+   "e": "El Ómnibus aplazó el alto riesgo, no la transparencia. Los sistemas que ya estaban en el mercado tuvieron hasta el 2-12-2026 para marcar su contenido.",
+   "src": "propia"
   }
  ],
  "supuestos": [

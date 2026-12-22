@@ -24,7 +24,7 @@
    "url": "https://www.iso.org/standard/66182.html"
   },
   {
-   "nombre": "Guía CCN-STIC 641: seguridad en equipos de comunicaciones (routers y switches)",
+   "nombre": "Guías CCN-STIC 641 (routers Cisco) y 644 (switches Cisco): seguridad en equipos de comunicaciones",
    "url": "https://www.ccn-cert.cni.es/es/series-ccn-stic.html"
   }
  ],
@@ -365,7 +365,7 @@
    "lista": [
     "Port security: limita el número de direcciones MAC permitidas en un puerto y define la acción ante una violación (protect, restrict o shutdown). Las MAC pueden ser estáticas (configuradas a mano), dinámicas (aprendidas y olvidadas al reiniciar) o «sticky»: aprendidas dinámicamente que se convierten en parte de la configuración en ejecución y pueden guardarse de forma permanente en la de arranque.",
     "Ataques de capa 2 y defensas: desbordamiento de la tabla MAC (port security), suplantación DHCP (DHCP snooping), envenenamiento ARP (inspección ARP dinámica, DAI), salto de VLAN o VLAN hopping (no usar la VLAN nativa para usuarios, desactivar DTP y la negociación automática de troncales), ataques a STP (BPDU Guard, Root Guard).",
-    "Buenas prácticas (guía CCN-STIC 641): apagar los puertos no usados y asignarlos a una VLAN sin uso, administración solo por SSH y desde una VLAN de gestión, 802.1X en los puertos de acceso, copias de la configuración, firmware actualizado y registro en un syslog central."
+    "Buenas prácticas (guías CCN-STIC 641, routers Cisco, y 644, switches Cisco; el CCN las mantiene publicadas como guías sin soporte): apagar los puertos no usados y asignarlos a una VLAN sin uso, administración solo por SSH y desde una VLAN de gestión, 802.1X en los puertos de acceso, copias de la configuración, firmware actualizado y registro en un syslog central."
    ]
   },
   {

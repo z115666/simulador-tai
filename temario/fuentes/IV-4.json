@@ -46,7 +46,7 @@
   "Cisco: switchport mode access + switchport access vlan 10 asigna un puerto de acceso a la VLAN 10; un puerto trunk lleva varias VLAN etiquetadas (tagged) con 802.1Q; ip helper-address reenvía el DHCP a otra subred (DHCP relay).",
   "MDM (gestión de dispositivos móviles): enrolar = dar de alta cada dispositivo en el MDM y asociarlo a su usuario. Soluciones: Microsoft Intune, Jamf (exclusivo de Apple), Ivanti (antes MobileIron), VMware/Omnissa Workspace ONE. BYOD = Bring Your Own Device.",
   "Monitorización: Nagios (comprobar la configuración con nagios -v nagios.cfg), Zabbix, PRTG, Prometheus y Grafana, Datadog (plataforma SaaS de monitorización y seguridad con APM); captura de tráfico con Wireshark y tcpdump; análisis de flujos con NetFlow, sFlow e IPFIX.",
-  "ITIL es una colección de buenas prácticas de gestión de servicios de TI (ITIL 4 desde 2019); se aplica a la gestión de incidencias y cambios de la red."
+  "ITIL es una colección de buenas prácticas de gestión de servicios de TI (ITIL 4, de 2019; ITIL Versión 5, de febrero de 2026); se aplica a la gestión de incidencias y cambios de la red."
  ],
  "secciones": [
   {
@@ -90,7 +90,7 @@
    },
    "lista": [
     "FCAPS procede del modelo de gestión OSI (ISO/IEC 7498-4) y de la recomendación UIT-T M.3400. La pregunta trampa típica incluye «gestión del almacenamiento», que NO es un área FCAPS.",
-    "ITIL (Information Technology Infrastructure Library) es una colección de buenas prácticas de gestión de servicios de TI; en la red se aplica a la gestión de incidencias, problemas, cambios, configuración (CMDB) y niveles de servicio (SLA). La versión vigente es ITIL 4.",
+    "ITIL (Information Technology Infrastructure Library) es una colección de buenas prácticas de gestión de servicios de TI; en la red se aplica a la gestión de incidencias, problemas, cambios, configuración (CMDB) y niveles de servicio (SLA). ITIL 4 es de 2019; en febrero de 2026 se publicó ITIL (Versión 5), que la amplía y convive con ella.",
     "Documentación imprescindible: mapa de topología física y lógica, plan de direccionamiento IP y VLAN, inventario de electrónica de red con versiones y números de serie, contraseñas en un gestor seguro y procedimientos de recuperación."
    ]
   },

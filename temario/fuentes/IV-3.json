@@ -323,7 +323,8 @@
    ],
    "lista": [
     "Modelo de responsabilidad compartida: la seguridad DE la nube corresponde al proveedor, pero la seguridad EN la nube (datos, identidades, cifrado, configuración de accesos y cumplimiento RGPD/ENS) sigue siendo responsabilidad de la Administración.",
-    "Requisitos clave: el proveedor debe contar con certificación de conformidad con el ENS de categoría al menos igual a la del sistema, residencia de datos en el Espacio Económico Europeo (RGPD), cifrado en tránsito y en reposo y estrategia de salida para evitar el bloqueo de proveedor (vendor lock-in)."
+    "Medida op.nub.1 del ENS: los servicios en la nube de terceros deben ser conformes con el ENS o cumplir una guía CCN-STIC con requisitos de pruebas de penetración, transparencia, cifrado y gestión de claves, y jurisdicción de los datos. En categoría MEDIA se exige además que estén certificados (R1) y en ALTA, configurarlos según la guía CCN-STIC específica (R2).",
+    "Buenas prácticas de contratación: comprobar que la certificación cubre la categoría del sistema, controlar las transferencias de datos fuera del Espacio Económico Europeo (RGPD) y prever una estrategia de salida para evitar la dependencia del proveedor (vendor lock-in)."
    ]
   },
   {

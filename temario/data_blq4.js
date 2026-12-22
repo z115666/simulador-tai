@@ -939,7 +939,7 @@ window.TAI_TEMARIO.IV = [
     },
     "lista": [
      "Tipos de virtualización: virtualización completa (el SO invitado no se modifica; usa extensiones hardware Intel VT-x / AMD-V), paravirtualización (el kernel invitado se modifica con hiperllamadas para cooperar con el hipervisor) y virtualización a nivel de SO (contenedores, tema IV.3).",
-     "Funciones clave en clústeres empresariales: Migración en vivo (vMotion / Live Migration: mueve una VM encendida entre hosts sin corte, requiere almacenamiento compartido), Alta Disponibilidad (HA: reinicia automáticamente las VMs en otro host si cae un servidor físico) y Balanceo dinámico (DRS)."
+     "Funciones clave en clústeres empresariales: Migración en vivo (vMotion / Live Migration: mueve una VM encendida entre hosts sin corte; lo clásico es usar almacenamiento compartido, aunque vMotion e Hyper-V también pueden mover a la vez los discos), Alta Disponibilidad (HA: reinicia automáticamente las VMs en otro host si cae un servidor físico) y Balanceo dinámico (DRS)."
     ]
    },
    {
@@ -978,7 +978,7 @@ window.TAI_TEMARIO.IV = [
     ],
     "lista": [
      "Ecosistema de hipervisores (2024–2026): tras la adquisición de VMware por Broadcom y el cambio a licenciamiento por suscripción, numerosas administraciones públicas han evaluado o migrado cargas a KVM/Proxmox VE, OpenShift Virtualization (KubeVirt) o Hyper-V.",
-     "ENS (RD 311/2022, medida mp.info.6): exige copias de seguridad con pruebas periódicas de recuperación, cifrado en categorías media/alta y protección frente a ransomware mediante copias inmutables o desconectadas (guía CCN-STIC 804).",
+     "ENS (RD 311/2022, medida mp.info.6, dimensión de disponibilidad): en nivel BAJO, hacer copias y fijar frecuencia, requisitos de almacenamiento y control de acceso; en nivel MEDIO, además, probar regularmente la copia y la restauración (refuerzo R1); en nivel ALTO, además, guardar al menos una copia separada en otro lugar (refuerzo R2). La copia inmutable o desconectada es una buena práctica frente al ransomware, no el texto literal de la medida.",
      "Almacenamiento moderno: consolidación de NVMe-oF (NVMe over Fabrics sobre TCP o FC) frente al SCSI tradicional en cabinas all-flash."
     ]
    },
@@ -1401,7 +1401,8 @@ window.TAI_TEMARIO.IV = [
     ],
     "lista": [
      "Modelo de responsabilidad compartida: la seguridad DE la nube corresponde al proveedor, pero la seguridad EN la nube (datos, identidades, cifrado, configuración de accesos y cumplimiento RGPD/ENS) sigue siendo responsabilidad de la Administración.",
-     "Requisitos clave: el proveedor debe contar con certificación de conformidad con el ENS de categoría al menos igual a la del sistema, residencia de datos en el Espacio Económico Europeo (RGPD), cifrado en tránsito y en reposo y estrategia de salida para evitar el bloqueo de proveedor (vendor lock-in)."
+     "Medida op.nub.1 del ENS: los servicios en la nube de terceros deben ser conformes con el ENS o cumplir una guía CCN-STIC con requisitos de pruebas de penetración, transparencia, cifrado y gestión de claves, y jurisdicción de los datos. En categoría MEDIA se exige además que estén certificados (R1) y en ALTA, configurarlos según la guía CCN-STIC específica (R2).",
+     "Buenas prácticas de contratación: comprobar que la certificación cubre la categoría del sistema, controlar las transferencias de datos fuera del Espacio Económico Europeo (RGPD) y prever una estrategia de salida para evitar la dependencia del proveedor (vendor lock-in)."
     ]
    },
    {
@@ -1641,7 +1642,7 @@ window.TAI_TEMARIO.IV = [
    "Cisco: switchport mode access + switchport access vlan 10 asigna un puerto de acceso a la VLAN 10; un puerto trunk lleva varias VLAN etiquetadas (tagged) con 802.1Q; ip helper-address reenvía el DHCP a otra subred (DHCP relay).",
    "MDM (gestión de dispositivos móviles): enrolar = dar de alta cada dispositivo en el MDM y asociarlo a su usuario. Soluciones: Microsoft Intune, Jamf (exclusivo de Apple), Ivanti (antes MobileIron), VMware/Omnissa Workspace ONE. BYOD = Bring Your Own Device.",
    "Monitorización: Nagios (comprobar la configuración con nagios -v nagios.cfg), Zabbix, PRTG, Prometheus y Grafana, Datadog (plataforma SaaS de monitorización y seguridad con APM); captura de tráfico con Wireshark y tcpdump; análisis de flujos con NetFlow, sFlow e IPFIX.",
-   "ITIL es una colección de buenas prácticas de gestión de servicios de TI (ITIL 4 desde 2019); se aplica a la gestión de incidencias y cambios de la red."
+   "ITIL es una colección de buenas prácticas de gestión de servicios de TI (ITIL 4, de 2019; ITIL Versión 5, de febrero de 2026); se aplica a la gestión de incidencias y cambios de la red."
   ],
   "secciones": [
    {
@@ -1685,7 +1686,7 @@ window.TAI_TEMARIO.IV = [
     },
     "lista": [
      "FCAPS procede del modelo de gestión OSI (ISO/IEC 7498-4) y de la recomendación UIT-T M.3400. La pregunta trampa típica incluye «gestión del almacenamiento», que NO es un área FCAPS.",
-     "ITIL (Information Technology Infrastructure Library) es una colección de buenas prácticas de gestión de servicios de TI; en la red se aplica a la gestión de incidencias, problemas, cambios, configuración (CMDB) y niveles de servicio (SLA). La versión vigente es ITIL 4.",
+     "ITIL (Information Technology Infrastructure Library) es una colección de buenas prácticas de gestión de servicios de TI; en la red se aplica a la gestión de incidencias, problemas, cambios, configuración (CMDB) y niveles de servicio (SLA). ITIL 4 es de 2019; en febrero de 2026 se publicó ITIL (Versión 5), que la amplía y convive con ella.",
      "Documentación imprescindible: mapa de topología física y lógica, plan de direccionamiento IP y VLAN, inventario de electrónica de red con versiones y números de serie, contraseñas en un gestor seguro y procedimientos de recuperación."
     ]
    },
@@ -4552,7 +4553,7 @@ window.TAI_TEMARIO.IV = [
      ]
     },
     "lista": [
-     "Estado actual: más de 5.500 millones de usuarios, mayoría de tráfico desde móviles y de vídeo, cifrado HTTPS generalizado, despliegue progresivo de IPv6, concentración en grandes plataformas y CDN, y retos de neutralidad de la red, privacidad y ciberseguridad.",
+     "Estado actual: unos 6.300 millones de usuarios, el 76 % de la población mundial (UIT, 2026), mayoría de tráfico desde móviles y de vídeo, cifrado HTTPS generalizado, despliegue progresivo de IPv6, concentración en grandes plataformas y CDN, y retos de neutralidad de la red, privacidad y ciberseguridad.",
      "En España, la red académica es RedIRIS y la red de las Administraciones públicas es la Red SARA, conectada con la red europea TESTA-ng; el registro de dominios .es lo gestiona Red.es."
     ]
    },
@@ -5603,7 +5604,7 @@ window.TAI_TEMARIO.IV = [
     "url": "https://www.iso.org/standard/66182.html"
    },
    {
-    "nombre": "Guía CCN-STIC 641: seguridad en equipos de comunicaciones (routers y switches)",
+    "nombre": "Guías CCN-STIC 641 (routers Cisco) y 644 (switches Cisco): seguridad en equipos de comunicaciones",
     "url": "https://www.ccn-cert.cni.es/es/series-ccn-stic.html"
    }
   ],
@@ -5944,7 +5945,7 @@ window.TAI_TEMARIO.IV = [
     "lista": [
      "Port security: limita el número de direcciones MAC permitidas en un puerto y define la acción ante una violación (protect, restrict o shutdown). Las MAC pueden ser estáticas (configuradas a mano), dinámicas (aprendidas y olvidadas al reiniciar) o «sticky»: aprendidas dinámicamente que se convierten en parte de la configuración en ejecución y pueden guardarse de forma permanente en la de arranque.",
      "Ataques de capa 2 y defensas: desbordamiento de la tabla MAC (port security), suplantación DHCP (DHCP snooping), envenenamiento ARP (inspección ARP dinámica, DAI), salto de VLAN o VLAN hopping (no usar la VLAN nativa para usuarios, desactivar DTP y la negociación automática de troncales), ataques a STP (BPDU Guard, Root Guard).",
-     "Buenas prácticas (guía CCN-STIC 641): apagar los puertos no usados y asignarlos a una VLAN sin uso, administración solo por SSH y desde una VLAN de gestión, 802.1X en los puertos de acceso, copias de la configuración, firmware actualizado y registro en un syslog central."
+     "Buenas prácticas (guías CCN-STIC 641, routers Cisco, y 644, switches Cisco; el CCN las mantiene publicadas como guías sin soporte): apagar los puertos no usados y asignarlos a una VLAN sin uso, administración solo por SSH y desde una VLAN de gestión, 802.1X en los puertos de acceso, copias de la configuración, firmware actualizado y registro en un syslog central."
     ]
    },
    {

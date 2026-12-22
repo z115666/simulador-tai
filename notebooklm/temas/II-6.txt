@@ -119,9 +119,10 @@ Un proyecto de aprendizaje automático sigue un ciclo: definir el problema, obte
 | Fecha | Hito del Reglamento de IA (UE) 2024/1689, con las modificaciones del Ómnibus |
 | --- | --- |
 | 1-8-2024 | Entrada en vigor del Reglamento de IA |
-| 2-2-2025 | Prácticas prohibidas (riesgo inaceptable) y obligación de alfabetización en IA |
+| 2-2-2025 | Prácticas prohibidas (riesgo inaceptable) y alfabetización en IA (art. 4). Desde el Ómnibus, proveedores y responsables del despliegue deben adoptar medidas para apoyarla, sin que se exija un nivel concreto |
 | 2-8-2025 | Obligaciones de los modelos de IA de uso general (GPAI), gobernanza y sanciones |
 | 27-7-2026 | Entrada en vigor del Reglamento (UE) 2026/1744 (Ómnibus digital sobre IA), publicado en el DOUE el 24-7-2026 |
+| 2-8-2026 | Fecha general de aplicación, con las obligaciones de transparencia del art. 50. El alto riesgo queda aplazado |
 | 2-12-2026 | Nuevas prohibiciones añadidas por el Ómnibus (contenido sexual íntimo no consentido generado con IA y material de abuso sexual de menores) y plazo para que los sistemas generativos ya comercializados marquen su contenido |
 | 2-12-2027 | Obligaciones de los sistemas de alto riesgo del anexo III (empleo, educación, biometría, servicios esenciales, migración, justicia…) |
 | 2-8-2028 | Obligaciones de los sistemas de alto riesgo integrados en productos regulados (anexo I) |

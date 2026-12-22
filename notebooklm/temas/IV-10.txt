@@ -22,7 +22,7 @@ Tema de redes de área local con mucho dato técnico memorizable: topologías y 
 - IEEE 802.1AX: agregación de enlaces (LACP, antes 802.3ad) (https://standards.ieee.org/ieee/802.1AX/6768/)
 - ANSI/TIA-568 (cableado estructurado de telecomunicaciones) (https://tiaonline.org/)
 - ISO/IEC 11801: cableado genérico para instalaciones de clientes (https://www.iso.org/standard/66182.html)
-- Guía CCN-STIC 641: seguridad en equipos de comunicaciones (routers y switches) (https://www.ccn-cert.cni.es/es/series-ccn-stic.html)
+- Guías CCN-STIC 641 (routers Cisco) y 644 (switches Cisco): seguridad en equipos de comunicaciones (https://www.ccn-cert.cni.es/es/series-ccn-stic.html)
 
 ### 1. Concepto y características de las redes locales
 Una red de área local (LAN) interconecta equipos en un área limitada (un edificio o un campus), es de titularidad privada, ofrece alta velocidad y baja tasa de errores, y tradicionalmente comparte un medio de transmisión, lo que exige un método de acceso al medio. Se diferencia de las redes PAN (personales), MAN (metropolitanas) y WAN (extensas). Una red SOHO (Small Office, Home Office) es la de una pequeña oficina u hogar, con un único equipo que suele hacer de router, switch, punto de acceso y cortafuegos.
@@ -128,7 +128,7 @@ Una red de área local (LAN) interconecta equipos en un área limitada (un edifi
 ### 9. Seguridad en los conmutadores
 - Port security: limita el número de direcciones MAC permitidas en un puerto y define la acción ante una violación (protect, restrict o shutdown). Las MAC pueden ser estáticas (configuradas a mano), dinámicas (aprendidas y olvidadas al reiniciar) o «sticky»: aprendidas dinámicamente que se convierten en parte de la configuración en ejecución y pueden guardarse de forma permanente en la de arranque.
 - Ataques de capa 2 y defensas: desbordamiento de la tabla MAC (port security), suplantación DHCP (DHCP snooping), envenenamiento ARP (inspección ARP dinámica, DAI), salto de VLAN o VLAN hopping (no usar la VLAN nativa para usuarios, desactivar DTP y la negociación automática de troncales), ataques a STP (BPDU Guard, Root Guard).
-- Buenas prácticas (guía CCN-STIC 641): apagar los puertos no usados y asignarlos a una VLAN sin uso, administración solo por SSH y desde una VLAN de gestión, 802.1X en los puertos de acceso, copias de la configuración, firmware actualizado y registro en un syslog central.
+- Buenas prácticas (guías CCN-STIC 641, routers Cisco, y 644, switches Cisco; el CCN las mantiene publicadas como guías sin soporte): apagar los puertos no usados y asignarlos a una VLAN sin uso, administración solo por SSH y desde una VLAN de gestión, 802.1X en los puertos de acceso, copias de la configuración, firmware actualizado y registro en un syslog central.
 
 ### 10. Diseño resuelto: VLAN y direccionamiento de una sede
 Se dispone de 10.20.30.0/24 para cuatro VLAN: usuarios (100 equipos), voz (50 teléfonos), servidores (20) y gestión (10). Se reparte de mayor a menor (VLSM).

@@ -1,6 +1,8 @@
 # Registro de cambios
 
 ## 2026-12-22
+- **Correcciones**: copias de seguridad y nube según el ENS (IV.2, IV.3); calendario del Reglamento de IA y art. 4 tras el Ómnibus (II.6); ITIL Versión 5 (IV.4); usuarios de Internet (IV.8); guías CCN-STIC 641 y 644 (IV.10). Cuatro preguntas nuevas.
+- **Plan de revisión** hasta el 5-1-2027 en `docs/PLAN_REVISION.md`, con las herramientas `ver_tema.py`, `anadir_preguntas.py` y `qa_render.py`.
 - **Bloques II, III y IV contrastados en parte con fuentes primarias**: 353 datos localizados en RFC, manuales de Linux, documentación de Microsoft, PostgreSQL, Git, Kubernetes, Docker, W3C, OWASP y Métrica v3. `scripts/verificar_tecnico.py` repite el contraste y `verificacion/tecnica.json` lista cada dato y su fuente. El sello de estos temas dice «Contrastado en parte».
 - **Correcciones**: medidas mp.eq del ENS vigente (III.8); servicios SOAP y JAXB fuera de Jakarta EE 11, fin de soporte de .NET 8 y .NET 9, y servidores embebidos de Spring Boot (III.5); notación de jerarquías y reglas de DFD de Métrica v3 (III.1); TRUNCATE según el SGBD (III.3); EN 301 549 V4.1.1 (III.8); macOS 27 y Android 17 (II.4).
 - **115 preguntas propias nuevas** de aplicación y cálculo en los Bloques III y IV (total: 731). `scripts/comprobar_calculos.py` recalcula los ejemplos numéricos del temario.
