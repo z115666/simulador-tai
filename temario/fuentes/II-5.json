@@ -1,0 +1,422 @@
+{
+ "b": "II",
+ "t": 5,
+ "tit": "Sistemas de gestión de bases de datos relacionales, orientados a objetos y NoSQL",
+ "normas": [
+  {
+   "nombre": "E. F. Codd (1970): A Relational Model of Data for Large Shared Data Banks",
+   "url": "https://dl.acm.org/doi/10.1145/362384.362685"
+  },
+  {
+   "nombre": "ODMG 3.0 · Object Data Standard",
+   "url": "https://www.odbms.org/odmg-standard/"
+  },
+  {
+   "nombre": "ISO/IEC 9075 (SQL) e ISO/IEC 39075:2024 (GQL)"
+  }
+ ],
+ "resumen": "Qué es un SGBD, sus objetivos, la arquitectura ANSI/SPARC de tres niveles y sus componentes; transacciones ACID y niveles de aislamiento; modelo relacional; bases de datos orientadas a objetos (manifiesto, OID, ODMG/OQL) y objeto-relacionales; y bases de datos NoSQL (CAP, BASE y sus cuatro familias).",
+ "clave": [
+  "ACID: atomicidad, consistencia, aislamiento y durabilidad.",
+  "ANSI/SPARC: niveles externo, conceptual e interno (independencia lógica y física).",
+  "Grado = número de columnas; cardinalidad = número de filas.",
+  "OID: generado por el sistema, único, inmutable e independiente de los valores.",
+  "ODMG: ODL y OQL; colecciones set, bag, list, array y dictionary (struct no es colección).",
+  "NoSQL: clave-valor (Redis), documental (MongoDB), columnar (Cassandra) y grafos (Neo4j con Cypher). CAP y BASE."
+ ],
+ "secciones": [
+  {
+   "h": "1. SGBD: objetivos, arquitectura y componentes",
+   "p": "Un sistema gestor de bases de datos (SGBD) es el software que permite definir, crear, mantener y consultar una base de datos controlando el acceso concurrente, la integridad, la seguridad y la recuperación ante fallos.",
+   "lista": [
+    "Objetivos: independencia de los datos (física: cambiar el almacenamiento sin afectar al esquema; lógica: cambiar el esquema conceptual sin afectar a las aplicaciones), integridad, seguridad, concurrencia, recuperación, redundancia controlada y acceso eficiente.",
+    "Arquitectura ANSI/SPARC de tres niveles: externo (vistas de cada usuario), conceptual (esquema lógico global) e interno (almacenamiento físico). Las correspondencias entre niveles dan la independencia de datos.",
+    "Lenguajes: DDL (definición: CREATE, ALTER, DROP), DML (manipulación: SELECT, INSERT, UPDATE, DELETE) y DCL (control: GRANT, REVOKE); TCL (COMMIT, ROLLBACK).",
+    "Componentes: diccionario de datos o catálogo (metadatos: tablas, columnas, usuarios, privilegios), procesador y optimizador de consultas (plan de ejecución), gestor de transacciones, gestor de concurrencia (bloqueos o MVCC), gestor de recuperación (registro o log, puntos de control, rehacer/deshacer), gestor de almacenamiento y búferes, y gestor de seguridad y autorización.",
+    "Evolución de modelos: jerárquico (IMS de IBM), en red (CODASYL), relacional (Codd, 1970), orientado a objetos, objeto-relacional, NoSQL y NewSQL."
+   ]
+  },
+  {
+   "h": "2. Transacciones: ACID y aislamiento",
+   "tabla": {
+    "cols": [
+     "Propiedad ACID",
+     "Significado"
+    ],
+    "rows": [
+     [
+      "Atomicidad",
+      "La transacción se ejecuta entera o no se ejecuta (todo o nada)"
+     ],
+     [
+      "Consistencia",
+      "Lleva la base de datos de un estado válido a otro válido, respetando las restricciones"
+     ],
+     [
+      "Aislamiento (Isolation)",
+      "Las transacciones concurrentes no interfieren entre sí"
+     ],
+     [
+      "Durabilidad",
+      "Una vez confirmada (COMMIT), el cambio persiste aunque falle el sistema"
+     ]
+    ]
+   },
+   "lista": [
+    "Niveles de aislamiento de SQL (de menor a mayor): READ UNCOMMITTED (permite lecturas sucias), READ COMMITTED (evita lecturas sucias), REPEATABLE READ (evita además lecturas no repetibles) y SERIALIZABLE (evita también los fantasmas).",
+    "Anomalías: lectura sucia (leer datos no confirmados), lectura no repetible (el mismo dato cambia entre dos lecturas) y fantasma (aparecen o desaparecen filas que cumplen la condición).",
+    "Control de concurrencia: bloqueo en dos fases (2PL), bloqueos compartidos y exclusivos, marcas de tiempo y MVCC (multiversión: PostgreSQL, Oracle). Los interbloqueos se detectan con el grafo de espera."
+   ]
+  },
+  {
+   "h": "3. SGBD relacionales",
+   "lista": [
+    "Relación = tabla; tupla = fila; atributo = columna; dominio = conjunto de valores permitidos. Grado = número de atributos (columnas); cardinalidad = número de tuplas (filas). Una tabla de 4 columnas y 7 filas tiene grado 4 y cardinalidad 7.",
+    "Claves: superclave (identifica la tupla), clave candidata (superclave mínima), clave primaria (la candidata elegida; única y no nula), claves alternativas y clave ajena o foránea (atributos que referencian la clave primaria de otra tabla: pueden repetirse y, salvo restricción, ser nulos; garantizan la integridad referencial).",
+    "Restricciones de integridad: de entidad (la clave primaria no admite nulos), referencial (ON DELETE/UPDATE CASCADE, SET NULL, RESTRICT), de dominio y reglas de negocio (CHECK, disparadores).",
+    "Las 12 reglas de Codd (numeradas de 0 a 12): fundamento, información (todo en tablas), acceso garantizado, tratamiento sistemático de nulos, catálogo dinámico relacional, sublenguaje completo, actualización de vistas, inserción/actualización/borrado de alto nivel, independencia física, independencia lógica, independencia de integridad, independencia de distribución y no subversión.",
+    "Productos: Oracle Database, Microsoft SQL Server, PostgreSQL, MySQL, MariaDB, IBM Db2, SQLite (embebida). El diseño relacional y la normalización se estudian en el tema III.1 y SQL en el III.3."
+   ]
+  },
+  {
+   "h": "4. Bases de datos orientadas a objetos y objeto-relacionales",
+   "p": "Un SGBD orientado a objetos (SGBDOO) almacena objetos con su estado y comportamiento, eliminando el «desajuste de impedancia» entre el modelo de objetos de la aplicación y las tablas relacionales.",
+   "lista": [
+    "Manifiesto de las BDOO (Atkinson y otros, 1989). Características obligatorias: objetos complejos, identidad de objeto, encapsulamiento, tipos o clases, herencia (jerarquías), sobrescritura y sobrecarga con ligadura tardía, completitud computacional, extensibilidad, persistencia, gestión del almacenamiento secundario, concurrencia, recuperación y consultas ad hoc. Opcionales: herencia múltiple, comprobación e inferencia de tipos, distribución, transacciones de diseño y versiones.",
+    "OID (identificador de objeto): lo genera el sistema, es único, inmutable durante toda la vida del objeto, no se reutiliza, es independiente de los valores de sus atributos y normalmente no es visible para el usuario.",
+    "Constructores de tipos: atómicos, tupla o struct (constructor de TIPO ESTRUCTURADO, no de colección) y colecciones: set (conjunto sin duplicados), bag (multiconjunto con duplicados), list (ordenada), array y dictionary (pares clave-valor).",
+    "Estándar ODMG 3.0: modelo de objetos, ODL (lenguaje de definición de objetos), OQL (lenguaje de consulta de objetos declarativo, con sintaxis inspirada en SQL) y enlaces con C++, Java y Smalltalk.",
+    "Productos: MATISSE (preguntado), ObjectDB, db4o, Versant, Objectivity/DB, O2, ObjectStore, GemStone/S e InterSystems IRIS/Caché (multimodelo).",
+    "Objeto-relacionales: extienden el modelo relacional con tipos definidos por el usuario, herencia de tablas, tipos estructurados y colecciones (SQL:1999 y posteriores): PostgreSQL, Oracle, Db2. En la práctica, los ORM (Hibernate/JPA, Entity Framework) hacen la correspondencia objeto-tabla."
+   ]
+  },
+  {
+   "h": "5. Bases de datos NoSQL",
+   "p": "NoSQL («not only SQL») agrupa SGBD no relacionales pensados para escalar horizontalmente (sharding y replicación), con esquema flexible y grandes volúmenes de datos distribuidos.",
+   "tabla": {
+    "cols": [
+     "Familia",
+     "Modelo de datos",
+     "Ejemplos"
+    ],
+    "rows": [
+     [
+      "Clave-valor",
+      "Diccionario distribuido; el valor es opaco para el SGBD",
+      "Redis, Riak, Amazon DynamoDB, Voldemort, Memcached (caché)"
+     ],
+     [
+      "Documental",
+      "Documentos JSON/BSON/XML autodescriptivos y anidados",
+      "MongoDB (BSON), CouchDB (JSON por HTTP), Couchbase, Firestore"
+     ],
+     [
+      "Columnar / familias de columnas",
+      "Filas con columnas dinámicas agrupadas en familias",
+      "Apache Cassandra (CQL), HBase, Google Bigtable, ScyllaDB"
+     ],
+     [
+      "Grafos",
+      "Nodos, relaciones y propiedades",
+      "Neo4j (lenguaje Cypher), JanusGraph, Amazon Neptune, ArangoDB; lenguajes Gremlin y GQL (ISO/IEC 39075:2024)"
+     ]
+    ]
+   },
+   "lista": [
+    "Teorema CAP (Brewer): un sistema distribuido no puede garantizar a la vez Consistencia, Disponibilidad (Availability) y Tolerancia a particiones; ante una partición hay que elegir entre C y A (sistemas CP como HBase o MongoDB; AP como Cassandra o CouchDB).",
+    "BASE frente a ACID: Basically Available, Soft state, Eventual consistency (consistencia eventual).",
+    "Otros tipos: series temporales (InfluxDB, TimescaleDB), búsqueda (Elasticsearch, OpenSearch), vectoriales para IA (Milvus, Qdrant, pgvector) y multimodelo (ArangoDB, Azure Cosmos DB).",
+    "NewSQL: escalabilidad horizontal manteniendo SQL y ACID (Google Spanner, CockroachDB, TiDB)."
+   ]
+  },
+  {
+   "h": "6. Niveles de aislamiento y control de concurrencia",
+   "tabla": {
+    "cols": [
+     "Nivel",
+     "Lectura sucia",
+     "Lectura no repetible",
+     "Fantasma"
+    ],
+    "rows": [
+     [
+      "READ UNCOMMITTED",
+      "Posible",
+      "Posible",
+      "Posible"
+     ],
+     [
+      "READ COMMITTED",
+      "No",
+      "Posible",
+      "Posible"
+     ],
+     [
+      "REPEATABLE READ",
+      "No",
+      "No",
+      "Posible"
+     ],
+     [
+      "SERIALIZABLE",
+      "No",
+      "No",
+      "No"
+     ]
+    ]
+   },
+   "lista": [
+    "Bloqueo compartido (S, lectura): compatible con otros compartidos. Exclusivo (X, escritura): incompatible con todos.",
+    "Bloqueo en dos fases (2PL): fase de crecimiento (solo adquiere) y de decrecimiento (solo libera). Garantiza la SERIALIZABILIDAD, pero no evita los interbloqueos. En la variante estricta, los bloqueos exclusivos se mantienen hasta el final.",
+    "Granularidad: fila, página, tabla o base de datos. A menor granularidad, más concurrencia y más coste de gestión.",
+    "Control pesimista: bloquea antes de operar. Optimista: trabaja sin bloquear y valida al confirmar; adecuado cuando hay pocos conflictos.",
+    "MVCC: cada escritura crea una versión; los lectores no bloquean a los escritores ni al revés.",
+    "Actualización perdida: dos transacciones leen el mismo valor y la segunda escritura pisa la primera.",
+    "Estados de una transacción: activa, parcialmente confirmada, confirmada, fallida y abortada. SAVEPOINT permite deshacer solo una parte.",
+    "Transacciones distribuidas: confirmación en dos fases (2PC), con preparación y confirmación. Si cae el coordinador, los participantes pueden quedar bloqueados."
+   ]
+  },
+  {
+   "h": "7. Recuperación ante fallos",
+   "lista": [
+    "Escritura anticipada en el registro (WAL): el cambio se anota en el log ANTES de escribirse en los ficheros de datos. Es la base de la durabilidad y la atomicidad.",
+    "REDO rehace las transacciones confirmadas que no llegaron al disco. UNDO deshace las que no estaban confirmadas.",
+    "Punto de control (checkpoint): vuelca los búferes a disco y acota la parte del log que hay que revisar tras un fallo.",
+    "Tipos de fallo: de transacción, de sistema (se pierde la memoria) y de soporte (se pierde el disco; exige copia de seguridad y log).",
+    "Las copias, el modelo de recuperación y la alta disponibilidad se estudian en el tema IV.2."
+   ]
+  },
+  {
+   "h": "8. Las reglas de Codd y el modelo relacional en detalle",
+   "tabla": {
+    "cols": [
+     "Regla",
+     "Contenido"
+    ],
+    "rows": [
+     [
+      "0 · Fundamento",
+      "El sistema gestiona la base de datos íntegramente con sus capacidades relacionales"
+     ],
+     [
+      "1 · Información",
+      "Toda la información se representa con valores en tablas"
+     ],
+     [
+      "2 · Acceso garantizado",
+      "Todo dato es accesible con tabla + clave primaria + columna"
+     ],
+     [
+      "3 · Valores nulos",
+      "Tratamiento sistemático de los nulos, distintos del cero o la cadena vacía"
+     ],
+     [
+      "4 · Catálogo dinámico",
+      "La descripción de la base se consulta con el mismo lenguaje relacional"
+     ],
+     [
+      "5 · Sublenguaje completo",
+      "Al menos un lenguaje cubre definición, manipulación, integridad, autorización y transacciones"
+     ],
+     [
+      "6 · Actualización de vistas",
+      "Las vistas teóricamente actualizables lo son también en el sistema"
+     ],
+     [
+      "7 · Alto nivel",
+      "Inserción, modificación y borrado por conjuntos"
+     ],
+     [
+      "8 · Independencia física",
+      "Los cambios de almacenamiento no afectan a las aplicaciones"
+     ],
+     [
+      "9 · Independencia lógica",
+      "Los cambios de esquema que conservan la información no afectan a las aplicaciones"
+     ],
+     [
+      "10 · Independencia de integridad",
+      "Las restricciones se definen en el catálogo, no en los programas"
+     ],
+     [
+      "11 · INDEPENDENCIA de distribución",
+      "La distribución de los datos no afecta al uso ni a la programación"
+     ],
+     [
+      "12 · No subversión",
+      "Un lenguaje de bajo nivel no puede saltarse las reglas de integridad"
+     ]
+    ]
+   },
+   "lista": [
+    "Distractores usados en examen: «DEPENDENCIA de la distribución» y «Regla de la cardinalidad de las entidades». Ninguna es una regla de Codd.",
+    "Propiedades de una relación: no hay tuplas repetidas, las tuplas y los atributos no tienen orden y los valores son atómicos.",
+    "Esquema o intensión: la estructura, estable. Instancia o extensión: los datos en un momento dado.",
+    "Índices: agrupado (clustered, los datos siguen el orden del índice; uno por tabla) y no agrupado. Tipos: árbol B+ (igualdad y rango), hash (solo igualdad), de mapa de bits (pocos valores distintos) y de texto completo.",
+    "Vista: consulta con nombre que no almacena datos. Vista MATERIALIZADA: sí guarda el resultado y hay que refrescarla.",
+    "Usuarios del SGBD: administrador (ABD o DBA), diseñadores, programadores y usuarios finales. El ABD define esquemas, permisos, copias y rendimiento."
+   ]
+  },
+  {
+   "h": "9. Orientación a objetos: lo que se pregunta",
+   "lista": [
+    "Manifiesto de Atkinson: 13 características obligatorias. El conjunto de tipos debe ser EXTENSIBLE; «debe ser fijo» es la opción falsa del examen.",
+    "OID lógico (independiente de la ubicación) u OID físico (basado en ella). Siempre lo genera el SISTEMA (preguntado).",
+    "Identidad frente a igualdad: dos objetos IDÉNTICOS tienen el mismo OID; dos objetos IGUALES tienen los mismos valores.",
+    "Colecciones de ODMG: set, bag, list, array y dictionary. «Columna» no es un constructor de colección (preguntado).",
+    "Persistencia: por clase, por creación, por marcado o por ALCANCE (un objeto es persistente si se llega a él desde una raíz persistente).",
+    "Ejemplo de OQL: SELECT e.nombre FROM e IN Empleados WHERE e.departamento.nombre = «TIC». Navega por referencias sin escribir una reunión (join).",
+    "Desajuste de impedancia: diferencias entre objetos y tablas en identidad, herencia, asociaciones y navegación. Los ORM lo reducen en bases relacionales."
+   ]
+  },
+  {
+   "h": "10. NoSQL en profundidad",
+   "tabla": {
+    "cols": [
+     "Familia",
+     "Cuándo elegirla",
+     "Consulta de ejemplo"
+    ],
+    "rows": [
+     [
+      "Clave-valor",
+      "Sesiones, caché, contadores",
+      "SET usuario:7 «Ana»; GET usuario:7 (Redis)"
+     ],
+     [
+      "Documental",
+      "Catálogos, contenidos, datos con estructura variable",
+      "db.libros.find({autor: «Cervantes»}) (MongoDB)"
+     ],
+     [
+      "Familias de columnas",
+      "Escritura masiva, telemetría, series por clave",
+      "SELECT * FROM lecturas WHERE sensor = 12 (CQL)"
+     ],
+     [
+      "Grafos",
+      "Relaciones: fraude, redes, recomendaciones",
+      "MATCH (p:Persona)-[:CONOCE]->(a) RETURN a (Cypher)"
+     ]
+    ]
+   },
+   "lista": [
+    "Escalado vertical: más recursos en un servidor. Horizontal: más servidores. NoSQL se diseña para el horizontal.",
+    "Fragmentación (sharding): por rango, por hash o por directorio. Una clave mal elegida crea nodos sobrecargados.",
+    "Replicación: con líder (maestro y réplicas), con varios líderes o sin líder (Cassandra, DynamoDB).",
+    "Quórum: con N réplicas, si R + W es MAYOR que N la lectura ve la última escritura confirmada. Con N = 3, R = 2 y W = 2 se cumple.",
+    "PACELC amplía CAP: si hay partición (P), se elige entre A y C; si no la hay (E), entre latencia (L) y consistencia (C).",
+    "Esquema en lectura (schema on read) frente a esquema en escritura (relacional). Se suele desnormalizar y modelar según las consultas.",
+    "MongoDB admite transacciones ACID multidocumento desde la versión 4.0: no todo NoSQL renuncia a ACID.",
+    "Amazon Aurora es RELACIONAL (compatible con MySQL y PostgreSQL): fue la respuesta correcta a «cuál NO es NoSQL». JanusGraph es de grafos (preguntado).",
+    "Columnar puede significar dos cosas: familias de columnas (Cassandra, HBase) o almacenamiento por columnas para análisis (ClickHouse, Redshift).",
+    "Seguridad: autenticación activada, TLS, no exponer el puerto a internet y cuidado con la inyección NoSQL mediante operadores."
+   ]
+  },
+  {
+   "h": "11. Cómo lo pregunta el tribunal",
+   "lista": [
+    "ACID: significado de cada letra y qué implica el aislamiento (que las transacciones concurrentes no interfieran).",
+    "Reglas de Codd: se da una lista y se pide la que NO es.",
+    "Orientación a objetos: OID, OQL, colecciones, manifiesto y productos (Matisse).",
+    "NoSQL: asociar producto y familia, y Cypher con Neo4j."
+   ]
+  }
+ ],
+ "trampas": [
+  "Grado = número de COLUMNAS (atributos); cardinalidad = número de FILAS (tuplas).",
+  "Una clave ajena PUEDE repetirse y, salvo NOT NULL, tomar valor nulo; la primaria no.",
+  "El OID es independiente de los valores de los atributos y no cambia aunque cambie el estado del objeto.",
+  "Tuple/struct es un constructor de tipo estructurado, NO de colección (las colecciones son set, bag, list, array y dictionary).",
+  "OQL es el lenguaje de consulta de ODMG; Cypher es el de Neo4j (grafos); CQL es el de Cassandra.",
+  "MongoDB es documental (BSON); Cassandra es de familias de columnas; Redis es clave-valor; Neo4j es de grafos.",
+  "ACID: la «I» es Aislamiento (Isolation) y la «C», Consistencia.",
+  "CAP: ante una partición de red no se pueden tener a la vez consistencia y disponibilidad.",
+  "La regla 11 de Codd es INDEPENDENCIA de distribución, no dependencia.",
+  "2PL garantiza serializabilidad, pero no evita interbloqueos.",
+  "Aurora es relacional, aunque sea un servicio en la nube.",
+  "La vista materializada almacena datos; la vista normal, no.",
+  "Objetos idénticos comparten OID; objetos iguales, solo valores.",
+  "REPEATABLE READ todavía admite fantasmas según el estándar SQL.",
+  "WAL: primero el log, después los datos.",
+  "R + W > N asegura lecturas consistentes en sistemas con quórum."
+ ],
+ "flashcards": [
+  {
+   "f": "Significado de ACID",
+   "b": "Atomicidad, Consistencia, Aislamiento (Isolation) y Durabilidad."
+  },
+  {
+   "f": "Niveles de la arquitectura ANSI/SPARC",
+   "b": "Externo (vistas), conceptual (esquema global) e interno (físico)."
+  },
+  {
+   "f": "Tabla de 4 columnas y 7 filas: grado y cardinalidad",
+   "b": "Grado 4 (columnas) y cardinalidad 7 (filas)."
+  },
+  {
+   "f": "Nivel de aislamiento que evita lecturas fantasma",
+   "b": "SERIALIZABLE."
+  },
+  {
+   "f": "¿Qué es el diccionario de datos?",
+   "b": "El catálogo de metadatos del SGBD: tablas, columnas, restricciones, usuarios y privilegios."
+  },
+  {
+   "f": "Características del OID",
+   "b": "Generado por el sistema, único, inmutable, no reutilizable e independiente de los valores de los atributos."
+  },
+  {
+   "f": "¿Qué es OQL?",
+   "b": "Object Query Language: lenguaje declarativo de consulta de BDOO del estándar ODMG, inspirado en SQL."
+  },
+  {
+   "f": "Constructores de colección en BDOO",
+   "b": "set, bag, list, array y dictionary (tuple/struct NO es de colección)."
+  },
+  {
+   "f": "Lenguaje de consulta de Neo4j",
+   "b": "Cypher."
+  },
+  {
+   "f": "Cuatro familias NoSQL",
+   "b": "Clave-valor, documental, de familias de columnas y de grafos."
+  },
+  {
+   "f": "Teorema CAP",
+   "b": "Consistencia, Disponibilidad y Tolerancia a particiones: un sistema distribuido solo puede garantizar dos a la vez."
+  },
+  {
+   "f": "Qué significa BASE en NoSQL",
+   "b": "Basically Available, Soft state, Eventual consistency."
+  },
+  {
+   "f": "Ejemplos de SGBD orientados a objetos",
+   "b": "ObjectDB, db4o, Versant, ObjectStore, GemStone; InterSystems IRIS/Caché es multimodelo."
+  },
+  {
+   "f": "Anomalía que solo evita SERIALIZABLE",
+   "b": "La lectura fantasma (según el estándar SQL)."
+  },
+  {
+   "f": "¿Qué es WAL?",
+   "b": "Escritura anticipada en el registro: el cambio se anota en el log antes de llegar a los datos."
+  },
+  {
+   "f": "Diferencia entre REDO y UNDO",
+   "b": "REDO rehace lo confirmado que no llegó a disco; UNDO deshace lo no confirmado."
+  },
+  {
+   "f": "Condición de quórum para lecturas consistentes",
+   "b": "R + W > N."
+  },
+  {
+   "f": "SGBD orientado a objetos preguntado en examen",
+   "b": "Matisse."
+  },
+  {
+   "f": "Regla 11 de Codd",
+   "b": "Independencia de distribución."
+  }
+ ]
+}

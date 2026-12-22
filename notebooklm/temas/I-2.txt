@@ -168,7 +168,7 @@ Es el intérprete supremo de la Constitución, independiente de los demás órga
 - Veto del Senado: mayoría absoluta; enmiendas: mayoría simple; plazo de 2 meses (20 días naturales si es urgente).
 - TC: 4 Congreso + 4 Senado + 2 Gobierno + 2 CGPJ; mandato 9 años; Presidente 3 años.
 - La impugnación del art. 161.2 suspende la norma autonómica; el TC decide sobre la suspensión en máximo 5 meses.
-- La cuestión de inconstitucionalidad la plantean los JUECES y no suspende el proceso constitucional sobre la norma.
+- La cuestión de inconstitucionalidad la plantean los JUECES. Suspende el proceso judicial en el que se plantea (art. 35.3 LOTC), pero NUNCA la vigencia de la norma cuestionada (art. 163 CE).
 - Defensor del Pueblo: 5 años; quejas en 1 año; no actúa en asuntos pendientes de resolución judicial.
 - El Senado es la Cámara de representación territorial, pero la confianza al Gobierno (investidura, censura y cuestión de confianza) es exclusiva del Congreso.
 - Los senadores autonómicos son 1 por comunidad + 1 por cada millón de habitantes, no 1 por provincia.

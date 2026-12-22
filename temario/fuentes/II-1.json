@@ -1,0 +1,539 @@
+{
+ "b": "II",
+ "t": 1,
+ "tit": "Informática básica y arquitectura de equipos",
+ "normas": [
+  {
+   "nombre": "IEEE 754-2019 (coma flotante)",
+   "url": "https://standards.ieee.org/ieee/754/6210/"
+  },
+  {
+   "nombre": "Unicode Standard",
+   "url": "https://www.unicode.org/standard/standard.html"
+  },
+  {
+   "nombre": "Prefijos binarios IEC 80000-13 (KiB, MiB…)"
+  }
+ ],
+ "resumen": "Qué es un sistema de información y cómo se representa la información dentro del ordenador (numeración, enteros, coma flotante y caracteres), cómo se comunica y detectan errores, y cómo está construido un equipo: CPU, memoria, buses, E/S y componentes de la placa base.",
+ "clave": [
+  "El contador de programa (PC) apunta a la siguiente instrucción; el registro de instrucción (IR) guarda la que se ejecuta.",
+  "Complemento a 2 con n bits: de −2ⁿ⁻¹ a 2ⁿ⁻¹−1 (8 bits: −128 a 127), con un solo cero.",
+  "IEEE 754 simple: 1 bit de signo, 8 de exponente (sesgo 127) y 23 de mantisa; doble: 1, 11 y 52.",
+  "Von Neumann: memoria y bus únicos; Harvard: separados para datos e instrucciones.",
+  "Caché L1: dentro del núcleo, la más rápida y pequeña; SRAM no necesita refresco, DRAM sí.",
+  "Flynn: SISD, SIMD, MISD y MIMD. RISC (ARM, RISC-V) frente a CISC (x86)."
+ ],
+ "secciones": [
+  {
+   "h": "1. Informática y sistema de información",
+   "lista": [
+    "Informática: tratamiento automático de la información mediante ordenadores. Un dato es un hecho sin interpretar; la información es el dato procesado con significado para quien lo recibe.",
+    "Elementos constitutivos de un sistema de información (SI): hardware, software, datos, procedimientos (normas de uso), personas (usuarios y técnicos) y comunicaciones/redes. Un sistema informático es la parte tecnológica (hardware + software + datos) del SI.",
+    "Comunicación de la información: emisor → codificador → canal (con ruido) → decodificador → receptor; el mensaje se transmite con un código común.",
+    "Detección de errores: bit de paridad (detecta errores de un número impar de bits), suma de comprobación (checksum) y CRC (polinómico, muy usado en Ethernet y almacenamiento).",
+    "Corrección de errores: código Hamming (corrige 1 bit y detecta 2 en su versión extendida SECDED), códigos Reed-Solomon (CD, DVD, QR) y memoria ECC en servidores."
+   ]
+  },
+  {
+   "h": "2. Sistemas de numeración y unidades",
+   "p": "Sistema posicional en base b: cada dígito vale d·b^posición. Para pasar de binario a octal se agrupan 3 bits; a hexadecimal, 4 bits (un nibble). Hexadecimal usa 0-9 y A-F (A=10 … F=15).",
+   "tabla": {
+    "cols": [
+     "Decimal",
+     "Binario",
+     "Octal",
+     "Hexadecimal"
+    ],
+    "rows": [
+     [
+      "10",
+      "1010",
+      "12",
+      "A"
+     ],
+     [
+      "15",
+      "1111",
+      "17",
+      "F"
+     ],
+     [
+      "16",
+      "1 0000",
+      "20",
+      "10"
+     ],
+     [
+      "255",
+      "1111 1111",
+      "377",
+      "FF"
+     ],
+     [
+      "256",
+      "1 0000 0000",
+      "400",
+      "100"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "3. Representación de enteros, reales y caracteres",
+   "tabla": {
+    "cols": [
+     "Método",
+     "Cómo funciona",
+     "Rango con n bits / clave de examen"
+    ],
+    "rows": [
+     [
+      "Signo-magnitud",
+      "Bit más significativo = signo; resto = valor absoluto",
+      "−(2ⁿ⁻¹−1) … +(2ⁿ⁻¹−1). Dos ceros (+0 y −0)"
+     ],
+     [
+      "Complemento a 1",
+      "Negativo = invertir todos los bits",
+      "Mismo rango; también dos ceros"
+     ],
+     [
+      "Complemento a 2",
+      "Negativo = C1 + 1. Es el que usan las CPU",
+      "−2ⁿ⁻¹ … 2ⁿ⁻¹−1. Un único cero. Con 8 bits: −128 … 127"
+     ],
+     [
+      "Exceso a 2ⁿ⁻¹",
+      "Se suma un sesgo fijo",
+      "Se usa en el exponente de IEEE 754"
+     ],
+     [
+      "BCD",
+      "Cada dígito decimal en 4 bits",
+      "Calculadoras, banca; desperdicia combinaciones 1010-1111"
+     ],
+     [
+      "IEEE 754 simple (32 b)",
+      "1 bit signo · 8 exponente (sesgo 127) · 23 mantisa",
+      "≈ 7 dígitos decimales significativos"
+     ],
+     [
+      "IEEE 754 doble (64 b)",
+      "1 signo · 11 exponente (sesgo 1023) · 52 mantisa",
+      "≈ 15-16 dígitos; define también ±∞ y NaN"
+     ]
+    ]
+   },
+   "lista": [
+    "ASCII: 7 bits, 128 caracteres (0-31 de control; «A»=65, «a»=97, «0»=48). ASCII extendido / ISO-8859-1 (Latin-1) e ISO-8859-15 (añade €): 8 bits.",
+    "Unicode asigna un punto de código a cada carácter (U+0000 a U+10FFFF). Codificaciones: UTF-8 (1 a 4 bytes, compatible con ASCII, la estándar en web), UTF-16 (2 o 4 bytes, con pares sustitutos) y UTF-32 (4 bytes fijos).",
+    "Unidades: bit, nibble (4 bits), byte u octeto (8 bits). Prefijos SI decimales (1 kB = 1000 B, 1 MB = 10⁶ B) frente a prefijos binarios IEC (1 KiB = 1024 B, 1 MiB = 2²⁰ B, 1 GiB = 2³⁰ B).",
+    "EBCDIC: código de 8 bits de los grandes ordenadores de IBM, incompatible con ASCII."
+   ]
+  },
+  {
+   "h": "4. Arquitectura del ordenador: CPU",
+   "p": "Arquitectura Von Neumann: programa almacenado en una memoria única compartida por datos e instrucciones a través del mismo bus (de ahí el «cuello de botella de Von Neumann»). Arquitectura Harvard: memorias y buses separados para instrucciones y datos, lo que permite acceder a ambos a la vez (microcontroladores, DSP y cachés L1 divididas).",
+   "tabla": {
+    "cols": [
+     "Elemento de la CPU",
+     "Función"
+    ],
+    "rows": [
+     [
+      "Unidad de Control (UC)",
+      "Busca, decodifica y ordena la ejecución de las instrucciones; genera las señales de control. Incluye el reloj y el decodificador"
+     ],
+     [
+      "Contador de programa (PC)",
+      "Dirección de la SIGUIENTE instrucción a ejecutar"
+     ],
+     [
+      "Registro de instrucción (IR / RI)",
+      "Guarda la instrucción que se está ejecutando para que la UC la decodifique"
+     ],
+     [
+      "RDM (MAR) y RIM (MDR)",
+      "Registro de dirección de memoria y registro de datos/intercambio de memoria"
+     ],
+     [
+      "ALU (Unidad Aritmético-Lógica)",
+      "Operaciones aritméticas y lógicas. Usa el acumulador y el registro de estado (flags: cero, signo, acarreo, desbordamiento). Forma parte de la CPU"
+     ],
+     [
+      "Registros de propósito general",
+      "Memoria más rápida del sistema, dentro del propio procesador"
+     ]
+    ]
+   },
+   "lista": [
+    "Ciclo de instrucción: búsqueda (fetch) → decodificación → ejecución (→ escritura del resultado). La segmentación (pipeline) solapa fases de varias instrucciones; una CPU superescalar lanza varias por ciclo.",
+    "RISC: pocas instrucciones simples de longitud fija, muchos registros, arquitectura load/store, ideal para pipeline y bajo consumo (ARM, RISC-V, MIPS). CISC: muchas instrucciones complejas de longitud variable, modos de direccionamiento variados y microcódigo (x86, x86-64).",
+    "Multinúcleo: varios núcleos en un mismo chip. SMT / Hyper-Threading: un núcleo físico ejecuta dos hilos lógicos.",
+    "Taxonomía de Flynn (instrucciones × datos): SISD (monoprocesador clásico), SIMD (una instrucción sobre muchos datos: GPU, extensiones AVX/NEON), MISD (raro, sistemas tolerantes a fallos) y MIMD (multiprocesadores y clústeres)."
+   ]
+  },
+  {
+   "h": "5. Memoria, buses y entrada/salida",
+   "tabla": {
+    "cols": [
+     "Nivel de la jerarquía",
+     "Tecnología",
+     "Características"
+    ],
+    "rows": [
+     [
+      "Registros",
+      "Biestables dentro de la CPU",
+      "Lo más rápido y pequeño"
+     ],
+     [
+      "Caché L1",
+      "SRAM, dentro de cada núcleo",
+      "La más rápida y pequeña de las cachés; suele dividirse en instrucciones y datos (Harvard modificada)"
+     ],
+     [
+      "Caché L2",
+      "SRAM, normalmente por núcleo",
+      "Mayor capacidad, algo más lenta"
+     ],
+     [
+      "Caché L3",
+      "SRAM, compartida entre núcleos",
+      "La más grande y lenta de las cachés"
+     ],
+     [
+      "Memoria principal",
+      "DRAM (DDR4, DDR5, LPDDR5)",
+      "Volátil; los condensadores necesitan refresco periódico"
+     ],
+     [
+      "Almacenamiento",
+      "SSD, HDD, cinta",
+      "No volátil, gran capacidad, mayor latencia"
+     ]
+    ]
+   },
+   "lista": [
+    "La caché funciona por el principio de localidad: temporal (lo usado volverá a usarse) y espacial (se usarán posiciones vecinas). Políticas de escritura: write-through (escribe en caché y memoria) y write-back (solo en caché hasta que se expulsa el bloque).",
+    "SRAM (biestables) es volátil pero NO necesita refresco; DRAM es volátil y SÍ necesita refresco. ROM, PROM (programable una vez), EPROM (se borra con luz ultravioleta), EEPROM (borrado eléctrico byte a byte) y Flash (borrado eléctrico por bloques; NOR para firmware y NAND para SSD/USB) son no volátiles.",
+    "Bus del sistema: conjunto de líneas que interconecta CPU, memoria y E/S. Bus de datos (bidireccional), bus de direcciones (unidireccional; n líneas direccionan 2ⁿ posiciones) y bus de control (lectura/escritura, interrupciones, reloj).",
+    "PCI Express (PCIe): bus serie punto a punto por carriles (x1, x4, x8, x16). Aprox. por carril y sentido: 3.0 ≈ 1 GB/s, 4.0 ≈ 2 GB/s, 5.0 ≈ 4 GB/s, 6.0 ≈ 8 GB/s (cada generación duplica).",
+    "Técnicas de E/S: programada o por sondeo (polling; la CPU espera), por interrupciones (el periférico avisa) y DMA (el controlador DMA transfiere bloques entre memoria y periférico sin ocupar a la CPU)."
+   ]
+  },
+  {
+   "h": "6. Componentes internos del equipo microinformático",
+   "lista": [
+    "Placa base: socket del procesador, zócalos de memoria (DIMM; SO-DIMM en portátiles), chipset (controla la comunicación con E/S), ranuras PCIe y M.2, conectores SATA, USB y audio. Factores de forma: ATX, micro-ATX y mini-ITX.",
+    "Firmware: BIOS (heredado, tablas de particiones MBR) frente a UEFI (discos GPT de más de 2 TiB, arranque seguro Secure Boot, interfaz gráfica). El chip TPM 2.0 guarda claves (BitLocker, arranque medido) y es requisito de Windows 11.",
+    "Fuente de alimentación (eficiencia certificada 80 PLUS), refrigeración (disipador, ventiladores, refrigeración líquida), tarjeta gráfica o GPU (dedicada o integrada en la CPU), tarjeta de red (NIC) y controladores de almacenamiento.",
+    "Procesadores actuales: x86-64 de Intel y AMD; ARM en móviles, tabletas, Apple Silicon (M1 a M5) y servidores (Graviton, Ampere); RISC-V como juego de instrucciones abierto.",
+    "Medidas de los factores de forma: ATX, 305 × 244 mm; micro-ATX, 244 × 244 mm; mini-ITX, 170 × 170 mm.",
+    "RAM-CMOS: pequeña memoria alimentada por una pila que guardaba la configuración de la BIOS y mantiene el reloj en hora."
+   ]
+  },
+  {
+   "h": "7. Aritmética binaria con ejemplos resueltos",
+   "lista": [
+    "De decimal a binario: divisiones sucesivas entre 2, o descomposición en potencias. 450 = 256 + 128 + 64 + 2 → 111000010 en binario = 702 en octal = 1C2 en hexadecimal (preguntado en examen).",
+    "De binario a hexadecimal: agrupa de 4 en 4 desde la derecha. 1 1100 0010 → 1C2. A octal, de 3 en 3: 111 000 010 → 702.",
+    "Fracciones: multiplica por 2 y toma la parte entera. 0,625 → 0,625 × 2 = 1,25 (1); 0,25 × 2 = 0,5 (0); 0,5 × 2 = 1,0 (1) → 0,101.",
+    "Complemento a 2 de −45 con 8 bits: 45 = 00101101; se invierte: 11010010; se suma 1: 11010011 (D3). Comprobación: 256 − 45 = 211 = D3.",
+    "Resta como suma: A − B = A + C2(B), descartando el acarreo final. Hay DESBORDAMIENTO (overflow) si se suman dos números del mismo signo y el resultado sale con el signo contrario.",
+    "Extensión de signo: para pasar de 8 a 16 bits en C2 se repite el bit de signo por la izquierda.",
+    "IEEE 754 simple de −6,5: 6,5 = 110,1 = 1,101 × 2². Signo 1; exponente 2 + 127 = 129 = 10000001; mantisa 101000…0. Resultado: C0D00000 en hexadecimal.",
+    "Valores especiales de IEEE 754: exponente todo ceros y mantisa 0 → cero; exponente todo ceros y mantisa distinta de 0 → subnormal; exponente todo unos y mantisa 0 → infinito; exponente todo unos y mantisa distinta de 0 → NaN.",
+    "Los reales en coma flotante son una APROXIMACIÓN: 0,1 no tiene representación exacta en binario. Otros tamaños: media precisión (16 bits: 1, 5 y 10) y cuádruple (128 bits: 1, 15 y 112).",
+    "Una palabra es número hexadecimal válido solo si usa 0-9 y A-F: «ACCEDA» lo es (preguntado en examen).",
+    "Código Gray: dos valores consecutivos se diferencian en UN solo bit (0 = 000, 1 = 001, 2 = 011, 3 = 010, 4 = 110). Se obtiene con n XOR (n desplazado un bit a la derecha). Se usa en codificadores de posición y mapas de Karnaugh."
+   ]
+  },
+  {
+   "h": "8. Lógica digital",
+   "tabla": {
+    "cols": [
+     "A",
+     "B",
+     "AND",
+     "OR",
+     "XOR",
+     "NAND",
+     "NOR",
+     "XNOR"
+    ],
+    "rows": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1"
+     ],
+     [
+      "0",
+      "1",
+      "0",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ]
+    ]
+   },
+   "lista": [
+    "XOR vale 1 cuando las entradas son DISTINTAS; XNOR, cuando son IGUALES. Preguntado dos veces: con a=0 y b=1, «a NOR b = 1» es falso; con a=1 y b=1, «a XNOR b = 1» es correcto.",
+    "Leyes de De Morgan: NOT (A AND B) = NOT A OR NOT B; NOT (A OR B) = NOT A AND NOT B.",
+    "NAND y NOR son puertas universales: con cualquiera de las dos se puede construir cualquier función lógica.",
+    "Circuitos combinacionales: la salida depende solo de las entradas (sumador, multiplexor, decodificador). Secuenciales: también del estado anterior (biestables, registros, contadores).",
+    "Máscaras de bits: AND para borrar o consultar bits, OR para activarlos y XOR para invertirlos."
+   ]
+  },
+  {
+   "h": "9. Detección y corrección de errores",
+   "tabla": {
+    "cols": [
+     "Técnica",
+     "Cómo funciona",
+     "Capacidad"
+    ],
+    "rows": [
+     [
+      "Paridad par o impar",
+      "Un bit que hace par o impar el número total de unos",
+      "Detecta un número IMPAR de bits erróneos; no corrige"
+     ],
+     [
+      "Paridad cruzada (LRC + VRC)",
+      "Paridad por filas y por columnas",
+      "Localiza y corrige 1 bit"
+     ],
+     [
+      "Checksum",
+      "Suma en complemento a 1 de los bloques",
+      "Detección; usado en IP, TCP y UDP"
+     ],
+     [
+      "CRC",
+      "Resto de una división por un polinomio generador de grado r: añade r bits",
+      "Detecta todas las ráfagas de longitud menor o igual que r. Ethernet usa CRC-32"
+     ],
+     [
+      "Hamming",
+      "r bits de control tales que 2 elevado a r sea mayor o igual que m + r + 1",
+      "Corrige 1 bit. Para 4 bits de datos, 3 de control; para 8, 4; para 64, 7"
+     ],
+     [
+      "SECDED",
+      "Hamming más un bit de paridad global",
+      "Corrige 1 y detecta 2. Memoria ECC: 64 + 8 bits"
+     ],
+     [
+      "Reed-Solomon",
+      "Trabaja con símbolos, no con bits",
+      "Corrige ráfagas: CD, DVD, QR"
+     ]
+    ]
+   },
+   "lista": [
+    "Ejemplo de examen: paridad IMPAR de 0111011 (cinco unos) → bit 0; de 0011100 (tres unos) → bit 0. En ambos casos el total ya era impar.",
+    "Distancia de Hamming: número de bits en que difieren dos palabras. Para DETECTAR d errores hace falta distancia mínima d + 1; para CORREGIR d errores, 2d + 1."
+   ]
+  },
+  {
+   "h": "10. Digitalización de la información",
+   "lista": [
+    "Pasos: muestreo, cuantificación y codificación. Teorema de Nyquist: la frecuencia de muestreo debe ser al menos el DOBLE de la frecuencia máxima de la señal.",
+    "Audio de CD: 44.100 Hz × 16 bits × 2 canales = 1.411.200 bit/s. Voz telefónica: 8.000 Hz × 8 bits = 64 kbit/s.",
+    "Imagen: tamaño = ancho × alto × profundidad de color. Full HD a 24 bits: 1920 × 1080 × 24 = 49.766.400 bits = 6.220.800 bytes ≈ 5,93 MiB sin comprimir.",
+    "Profundidad de color: con n bits se representan 2ⁿ colores. 1 bit, 2 colores (preguntado); 8 bits, 256; 24 bits, 16,7 millones.",
+    "Compresión sin pérdida: RLE, Huffman, LZ77 o LZW (ZIP, PNG). Con pérdida: elimina información poco perceptible (JPEG, MP3, H.264).",
+    "Múltiplos: kilo, mega, giga, tera, peta, exa, zetta, yotta (10²⁴), ronna (10²⁷) y quetta (10³⁰); los dos últimos, desde 2022."
+   ]
+  },
+  {
+   "h": "11. Rendimiento de la CPU y jerarquía de memoria",
+   "lista": [
+    "Tiempo de CPU = número de instrucciones × CPI × periodo de reloj. Ejemplo: 10⁹ instrucciones con CPI 2 a 4 GHz → 0,5 segundos.",
+    "Medidas: MIPS (millones de instrucciones por segundo), FLOPS (operaciones de COMA FLOTANTE por segundo, preguntado) e IPC (instrucciones por ciclo).",
+    "Ley de Amdahl: aceleración = 1 / ((1 − p) + p/n). Con un 90 % paralelizable y 10 procesadores se obtiene 5,26, no 10.",
+    "Riesgos de la segmentación: estructurales (dos etapas piden el mismo recurso), de datos (una instrucción necesita un resultado aún no escrito) y de control (saltos). Se mitigan con adelantamiento (forwarding), paradas, predicción de saltos y ejecución fuera de orden.",
+    "Correspondencia de la caché: directa (cada bloque tiene una sola línea posible), totalmente asociativa (cualquier línea) y asociativa por conjuntos de n vías (cualquier línea dentro de su conjunto).",
+    "Ejemplo: caché de 32 KiB, líneas de 64 bytes y 8 vías → 32.768 / (64 × 8) = 64 conjuntos: 6 bits de desplazamiento y 6 de índice.",
+    "Tiempo medio de acceso = tiempo de acierto + tasa de fallos × penalización. Con 1 ns, 5 % y 100 ns: 6 ns.",
+    "Tipos de fallo de caché: obligatorio (primer acceso), de capacidad y de conflicto. Coherencia entre núcleos: protocolo MESI (modificado, exclusivo, compartido, inválido).",
+    "Orden de velocidad, de mayor a menor: registros, caché, memoria principal, SSD, disco magnético, cinta (preguntado).",
+    "Orden de los bytes: big-endian guarda primero el byte más significativo (orden de red); little-endian, el menos significativo (x86). El valor 12345678h se guarda en little-endian como 78 56 34 12.",
+    "Ley de Moore: observación de Gordon Moore sobre el número de transistores por chip. En 1965 habló de duplicación anual y en 1975 la corrigió a cada dos años aproximadamente. No es una ley física."
+   ]
+  },
+  {
+   "h": "12. Instrucciones, direccionamiento, interrupciones y arranque",
+   "tabla": {
+    "cols": [
+     "Modo de direccionamiento",
+     "Dónde está el operando"
+    ],
+    "rows": [
+     [
+      "Inmediato",
+      "En la propia instrucción"
+     ],
+     [
+      "Directo o absoluto",
+      "En la dirección de memoria que indica la instrucción"
+     ],
+     [
+      "Indirecto",
+      "La instrucción apunta a una posición que contiene la dirección del operando"
+     ],
+     [
+      "Por registro",
+      "En un registro de la CPU"
+     ],
+     [
+      "Indirecto por registro",
+      "En la dirección de memoria que contiene un registro"
+     ],
+     [
+      "Relativo",
+      "En PC + desplazamiento (saltos)"
+     ],
+     [
+      "Indexado o basado",
+      "En registro base o índice + desplazamiento (vectores)"
+     ]
+    ]
+   },
+   "lista": [
+    "Unidad de control CABLEADA: rápida y rígida, típica de RISC. MICROPROGRAMADA: más flexible, con memoria de control, esencial en el modelo CISC (preguntado).",
+    "Interrupciones: hardware enmascarables, no enmascarables (NMI), software (llamadas al sistema) y excepciones (división por cero, fallo de página). La CPU guarda el contexto, consulta el vector de interrupciones y ejecuta la rutina de servicio.",
+    "E/S mapeada en memoria: los periféricos comparten el espacio de direcciones con la memoria. E/S aislada: espacio propio e instrucciones específicas (IN y OUT en x86).",
+    "Secuencia de arranque: encendido → firmware (UEFI o BIOS) → POST (autocomprobación) → selección del dispositivo → cargador de arranque → núcleo del sistema operativo.",
+    "Módulos de memoria: DIMM de DDR4 y de DDR5, 288 contactos con la muesca en distinta posición (no son compatibles). SO-DIMM: 260 en DDR4 y 262 en DDR5. ECC y RDIMM se usan en servidores.",
+    "Distractor de examen: el «Chip EAC» no es un componente de la placa base."
+   ]
+  },
+  {
+   "h": "13. Cómo lo pregunta el tribunal",
+   "lista": [
+    "Conceptos directos: caché L1, función del bus del sistema, registro de instrucción, ALU, Harvard, RISC (ARM) frente a CISC, y taxonomía de Flynn.",
+    "Cálculo rápido: conversión de base, paridad, puertas lógicas y profundidad de color. Practícalos sin calculadora.",
+    "Unidades: orden de los múltiplos (yotta como mayor), nibble y FLOPS.",
+    "Coma flotante: la doble precisión es una APROXIMACIÓN de 64 bits de un número real."
+   ]
+  }
+ ],
+ "trampas": [
+  "El PC (contador de programa) apunta a la SIGUIENTE instrucción; la instrucción en curso está en el registro de instrucción (IR).",
+  "La ALU es parte de la CPU (no de la memoria ni de la unidad de control).",
+  "Caché L1: dentro del núcleo, la más rápida y la de MENOR capacidad. La L3 es la mayor y suele ser compartida.",
+  "Complemento a 2 tiene un solo cero y un rango asimétrico: con 8 bits va de −128 a +127.",
+  "Harvard separa memorias y buses de datos e instrucciones; Von Neumann los comparte.",
+  "n líneas en el bus de direcciones permiten direccionar 2ⁿ posiciones (32 bits → 4 GiB).",
+  "1 KiB = 1024 bytes (IEC); 1 kB = 1000 bytes (SI). El tribunal pregunta la diferencia.",
+  "XNOR vale 1 cuando las entradas son iguales; XOR, cuando son distintas.",
+  "La paridad solo detecta un número impar de errores: dos bits cambiados pasan desapercibidos.",
+  "Hamming corrige 1 bit; para corregir 1 y detectar 2 hace falta el bit adicional (SECDED).",
+  "ARM es una arquitectura RISC; la microprogramación es propia de CISC.",
+  "DMA no elimina a la CPU: esta programa la transferencia y recibe una interrupción al final.",
+  "La memoria caché es SRAM; la memoria principal, DRAM.",
+  "UEFI usa GPT y permite discos de más de 2 TiB; la BIOS heredada usa MBR.",
+  "FLOPS mide operaciones de coma flotante por segundo; MIPS, instrucciones."
+ ],
+ "flashcards": [
+  {
+   "f": "¿Qué contiene el contador de programa (PC)?",
+   "b": "La dirección de memoria de la siguiente instrucción que se va a ejecutar."
+  },
+  {
+   "f": "Función del registro de instrucción (IR)",
+   "b": "Almacena la instrucción en ejecución para que la unidad de control la decodifique."
+  },
+  {
+   "f": "Rango de un entero de 8 bits en complemento a 2",
+   "b": "−128 a +127 (−2⁷ a 2⁷−1), con un único cero."
+  },
+  {
+   "f": "Formato IEEE 754 de simple precisión",
+   "b": "32 bits: 1 de signo, 8 de exponente (sesgo 127) y 23 de mantisa."
+  },
+  {
+   "f": "FF en hexadecimal equivale en decimal a…",
+   "b": "255 (15·16 + 15). En binario 1111 1111."
+  },
+  {
+   "f": "Diferencia Von Neumann / Harvard",
+   "b": "Von Neumann: una memoria y un bus para datos e instrucciones. Harvard: memorias y buses separados, acceso simultáneo."
+  },
+  {
+   "f": "¿Qué memoria es volátil y no necesita refresco?",
+   "b": "La SRAM (se usa en cachés). La DRAM sí necesita refresco."
+  },
+  {
+   "f": "Taxonomía de Flynn: ¿qué es SIMD?",
+   "b": "Una única instrucción aplicada a múltiples datos a la vez (GPU, AVX, NEON)."
+  },
+  {
+   "f": "¿Qué técnica de E/S libera a la CPU en transferencias de bloques?",
+   "b": "DMA (acceso directo a memoria)."
+  },
+  {
+   "f": "UTF-8: tamaño de cada carácter",
+   "b": "Variable, de 1 a 4 bytes; los caracteres ASCII ocupan 1 byte."
+  },
+  {
+   "f": "RISC frente a CISC",
+   "b": "RISC: instrucciones simples de longitud fija, muchos registros, load/store (ARM, RISC-V). CISC: instrucciones complejas de longitud variable (x86)."
+  },
+  {
+   "f": "¿Qué aporta UEFI frente a BIOS?",
+   "b": "Discos GPT mayores de 2 TiB, Secure Boot, arranque más rápido e interfaz gráfica."
+  },
+  {
+   "f": "450 en binario, octal y hexadecimal",
+   "b": "111000010, 702 y 1C2."
+  },
+  {
+   "f": "Regla de desbordamiento en complemento a 2",
+   "b": "Se suman dos números del mismo signo y el resultado tiene el signo contrario."
+  },
+  {
+   "f": "Condición de bits de control de Hamming",
+   "b": "2 elevado a r ≥ m + r + 1, con m bits de datos y r de control."
+  },
+  {
+   "f": "Teorema de Nyquist",
+   "b": "La frecuencia de muestreo debe ser al menos el doble de la frecuencia máxima de la señal."
+  },
+  {
+   "f": "Ley de Amdahl",
+   "b": "Aceleración = 1 / ((1 − p) + p/n), con p la fracción paralelizable y n los procesadores."
+  }
+ ]
+}

@@ -468,7 +468,7 @@ Es el intérprete supremo de la Constitución, independiente de los demás órga
 - Veto del Senado: mayoría absoluta; enmiendas: mayoría simple; plazo de 2 meses (20 días naturales si es urgente).
 - TC: 4 Congreso + 4 Senado + 2 Gobierno + 2 CGPJ; mandato 9 años; Presidente 3 años.
 - La impugnación del art. 161.2 suspende la norma autonómica; el TC decide sobre la suspensión en máximo 5 meses.
-- La cuestión de inconstitucionalidad la plantean los JUECES y no suspende el proceso constitucional sobre la norma.
+- La cuestión de inconstitucionalidad la plantean los JUECES. Suspende el proceso judicial en el que se plantea (art. 35.3 LOTC), pero NUNCA la vigencia de la norma cuestionada (art. 163 CE).
 - Defensor del Pueblo: 5 años; quejas en 1 año; no actúa en asuntos pendientes de resolución judicial.
 - El Senado es la Cámara de representación territorial, pero la confianza al Gobierno (investidura, censura y cuestión de confianza) es exclusiva del Congreso.
 - Los senadores autonómicos son 1 por comunidad + 1 por cada millón de habitantes, no 1 por provincia.
@@ -603,7 +603,7 @@ Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (T
 - Suplencia (art. 13): al Presidente lo suplen los Vicepresidentes por su orden y, en su defecto, los Ministros según el orden de precedencia de los departamentos. La suplencia de los Ministros la determina un real decreto del Presidente.
 - Funcionamiento del Consejo de Ministros (arts. 17 y 18): lo convoca y preside el Presidente; el Rey puede presidirlo cuando lo estime oportuno, a petición del Presidente (art. 62.g CE). Pueden asistir los Secretarios de Estado y el Secretario General de la Presidencia cuando se les convoque. De las sesiones se levanta acta con las circunstancias de tiempo y lugar, la relación de asistentes y los acuerdos adoptados. Las deliberaciones son secretas.
 
-### 2. Investidura, nombramiento y cese (arts. 99 a 102)
+### 3. Investidura, nombramiento y cese (arts. 99 a 102)
 - Tras cada renovación del Congreso, el Rey, previa consulta con los representantes designados por los grupos políticos con representación parlamentaria, y a través del Presidente del Congreso, propone un candidato a la Presidencia del Gobierno.
 - El candidato expone ante el Congreso su programa político y solicita su confianza. Se considera investido si obtiene la mayoría absoluta en la primera votación; si no, se somete a nueva votación 48 horas después y basta la mayoría simple.
 - Si no se otorga la confianza, se tramitan sucesivas propuestas. Si transcurridos 2 meses desde la primera votación ningún candidato ha obtenido la confianza, el Rey disuelve ambas Cámaras y convoca nuevas elecciones con el refrendo del Presidente del Congreso.
@@ -643,7 +643,7 @@ Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (T
 - La disolución anticipada la propone el Presidente bajo su exclusiva responsabilidad (art. 115) y el decreto la refrenda el propio Presidente del Gobierno. La disolución automática por investidura fallida (art. 99.5) la refrenda el Presidente del Congreso. Ejemplo de disolución del art. 115: el RD 806/2026, de 5 de octubre.
 - Responsabilidad política solidaria: el Gobierno responde como órgano colegiado ante el Congreso (art. 108). Los ministros pueden ser reprobados por las Cámaras, pero la reprobación no tiene efectos jurídicos de cese.
 
-### 5. La Administración pública: principios (art. 103 CE y Ley 40/2015)
+### 7. La Administración pública: principios (art. 103 CE y Ley 40/2015)
 - Art. 103.1 CE: la Administración Pública sirve con objetividad los intereses generales y actúa de acuerdo con los principios de eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho.
 - Art. 103.3 CE: la ley regula el estatuto de los funcionarios, el acceso a la función pública de acuerdo con los principios de mérito y capacidad, el sistema de incompatibilidades y las garantías para la imparcialidad.
 - Principios de actuación (art. 3 Ley 40/2015): servicio efectivo a los ciudadanos; simplicidad, claridad y proximidad; participación, objetividad y transparencia; racionalización y agilidad; buena fe, confianza legítima y lealtad institucional; responsabilidad por la gestión pública; planificación y dirección por objetivos; eficacia y eficiencia; cooperación, colaboración y coordinación. Las AAPP se relacionan entre sí por medios electrónicos.
@@ -653,12 +653,12 @@ Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (T
 | Tipo de órgano | Órganos | Nombramiento |
 | --- | --- | --- |
 | Superiores | Ministros y Secretarios de Estado | Ministros: el Rey a propuesta del Presidente. Secretarios de Estado: real decreto del Consejo de Ministros |
-| Directivos | Subsecretarios y Secretarios generales; Secretarios generales técnicos y Directores generales; Subdirectores generales | Subsecretarios, SGT y DG: real decreto del Consejo de Ministros, entre funcionarios de carrera del subgrupo A1 (los DG, salvo excepción motivada en el real decreto de estructura). Subdirectores generales: por el Ministro o el Secretario de Estado, entre funcionarios A1 |
+| Directivos | Subsecretarios y Secretarios generales; Secretarios generales técnicos y Directores generales; Subdirectores generales | Subsecretarios, SGT y DG: real decreto del Consejo de Ministros, entre funcionarios de carrera del subgrupo A1 (los DG, salvo excepción motivada en el real decreto de estructura). Subdirectores generales: por el Ministro, el Secretario de Estado o el Subsecretario del que dependan (art. 67.2), entre funcionarios A1 |
 | En el exterior | Embajadores y representantes permanentes ante organizaciones internacionales (órganos directivos) | Real decreto del Consejo de Ministros |
 | Periféricos | Delegados del Gobierno en las CCAA (rango de Subsecretario), Subdelegados del Gobierno en las provincias (nivel de Subdirector general) y Directores insulares | Delegado: real decreto del Consejo de Ministros a propuesta del Presidente del Gobierno. Subdelegado: el Delegado, por libre designación entre funcionarios de carrera A1 |
 
 - Los Ministerios se organizan en uno o varios sectores funcionales de actividad. En todo Ministerio existe una Subsecretaría (y, dentro de ella, una Secretaría General Técnica); pueden existir Secretarías de Estado y Secretarías Generales.
-- Los Delegados del Gobierno representan al Gobierno en la Comunidad Autónoma, dirigen la AGE en su territorio y la coordinan con la Administración autonómica. Dependen orgánicamente del Ministerio competente en materia de política territorial y funcionalmente de los ministerios según la materia.
+- Los Delegados del Gobierno representan al Gobierno en la Comunidad Autónoma, dirigen la AGE en su territorio y la coordinan con la Administración autonómica. Dependen orgánicamente del PRESIDENTE DEL GOBIERNO y funcionalmente del ministerio competente por razón de la materia (art. 72.3). No confundir con las Delegaciones del Gobierno como órganos, adscritas orgánicamente al ministerio que cita el art. 69.3 (Hacienda y Administraciones Públicas en el texto de la ley).
 - Servicios comunes de los Ministerios: los dirige el Subsecretario (personal, presupuesto, régimen interior, informática, asesoramiento jurídico).
 - Sector público institucional estatal: organismos públicos (organismos autónomos y entidades públicas empresariales), autoridades administrativas independientes, sociedades mercantiles estatales, consorcios, fundaciones del sector público, fondos sin personalidad jurídica y universidades públicas no transferidas.
 - La AGE actúa con personalidad jurídica única (art. 3.4 Ley 40/2015). La estructura de departamentos la fija el Presidente por real decreto. La de cada ministerio, hasta el nivel de subdirección general, se aprueba por real decreto del Consejo de Ministros a iniciativa del ministro y a propuesta del ministro competente en materia de organización administrativa y función pública.
@@ -666,7 +666,7 @@ Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (T
 - Administración General del Estado en el exterior: Misiones Diplomáticas Permanentes (Embajadas), Representaciones Permanentes ante organizaciones internacionales, Oficinas Consulares e instituciones y organismos en el exterior. El Embajador es el jefe de la Misión y de todos los órganos de la AGE en ese país.
 - Agencias estatales: la Ley 40/2015 no las previó, pero la Ley 11/2020 de Presupuestos para 2021 las reintrodujo como tipo de organismo público (arts. 108 bis y siguientes de la Ley 40/2015), con contrato plurianual de gestión. Ejemplos: AEMET, la Agencia Estatal de Investigación y la Agencia Española de Supervisión de la Inteligencia Artificial (AESIA).
 
-### 7. Órganos administrativos y competencia (Ley 40/2015)
+### 9. Órganos administrativos y competencia (Ley 40/2015)
 | Técnica | Qué es | Claves |
 | --- | --- | --- |
 | Delegación de competencias (art. 9) | Un órgano transfiere el ejercicio de una competencia a otro | Revocable; las resoluciones indican que se dictan por delegación y se consideran dictadas por el delegante. No delegables: relaciones con la Jefatura del Estado, Presidencia del Gobierno, Cortes, Gobiernos autonómicos; disposiciones de carácter general; resolución de recursos contra actos del propio órgano; materias excluidas por ley |
@@ -706,6 +706,7 @@ Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (T
 - La disolución del art. 115 la refrenda el Presidente del Gobierno; la del art. 99.5 (investidura fallida), el Presidente del Congreso.
 - Los Subdirectores generales y los Subdelegados del Gobierno no son altos cargos; los Directores generales y los Delegados del Gobierno, sí.
 - El Consejo de Estado es el supremo órgano consultivo del GOBIERNO, no de las Cortes, y sus dictámenes en general no son vinculantes.
+- Los Delegados del Gobierno dependen orgánicamente del Presidente del Gobierno, no de un ministro (art. 72.3 Ley 40/2015).
 
 ### Flashcards de memorización rápida
 - **P:** ¿Quién es el secretario del Consejo de Ministros? **R:** El Ministro de la Presidencia.
@@ -724,6 +725,7 @@ Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (T
 - **P:** Formas de las disposiciones del Gobierno (art. 24 Ley 50/1997) **R:** Reales decretos legislativos y reales decretos-leyes; reales decretos del Presidente; reales decretos acordados en Consejo de Ministros; acuerdos del Consejo y de las Comisiones Delegadas; órdenes ministeriales.
 - **P:** Mociones de censura debatidas y prosperadas **R:** Seis debatidas (1980, 1987, 2017, 2018, 2020 y 2023); solo prosperó la de 2018.
 - **P:** Agencias estatales **R:** Reintroducidas como organismo público por la Ley 11/2020 (arts. 108 bis y ss. Ley 40/2015). Ejemplos: AEMET, la Agencia Estatal de Investigación y la AESIA.
+- **P:** Dependencia de los Delegados del Gobierno (art. 72.3 Ley 40/2015) **R:** Orgánica: del Presidente del Gobierno. Funcional: del ministerio competente por razón de la materia.
 
 ### Preguntas oficiales reales INAP 2019-2025 (12 preguntas)
 1. **[2025]** Conforme al artículo 21 de la Ley 50/1997, de 27 de noviembre, del Gobierno, ¿cuál de las siguientes opciones es una función del Gobierno en funciones?
@@ -946,7 +948,7 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 - **P:** Planes de Gobierno Abierto vigente y anterior **R:** IV Plan 2020-2024; V Plan 2025-2029 (aprobado el 6-10-2025, 10 compromisos).
 - **P:** Dónde se inscriben las resoluciones de compatibilidad **R:** En los Registros de Personal correspondientes (art. 18 Ley 53/1984).
 
-### Preguntas oficiales reales INAP 2019-2025 (23 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** Dentro del marco de la Agenda 2030, señale cuál de los siguientes es el Objetivo de Desarrollo Sostenible número 1:
    - **Respuesta correcta:** Erradicación de la pobreza.
    - **Clave:** El ODS 1 es «Fin de la pobreza»; el 2 es «Hambre cero», el 12 «Producción y consumo responsables» y el 16 «Paz, justicia e instituciones sólidas».
@@ -995,25 +997,28 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 16. **[2025]** Según establece la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, señale cuál de los siguientes es miembro de la Comisión de Transparencia y Buen Gobierno:
    - **Respuesta correcta:** Un representante del Defensor del Pueblo.
    - **Clave:** Art. 36 de la Ley 19/2013: la Comisión de Transparencia y Buen Gobierno la forman su presidente, un diputado, un senador y un representante del Tribunal de Cuentas, del Defensor del Pueblo, de la AEPD, de la Secretaría de Estado de Administraciones Públicas y de la AIReF.
-17. **[2024]** Según el artículo 11 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, el Portal de la Transparencia contendrá información publicada de acuerdo con las prescripciones técnicas que se establezcan reglamentariamente, que deberán adecuarse a los siguientes principios:
+17. **[2024]** Indique cuál NO es uno de los 17 Objetivos de Desarrollo Sostenible:
+   - **Respuesta correcta:** Crecimiento de la producción y reducción del paro.
+   - **Clave:** «Crecimiento de la producción y reducción del paro» no es un ODS; el ODS 8 es «Trabajo decente y crecimiento económico». Fin de la pobreza (1), Ciudades y comunidades sostenibles (11) y Acción por el clima (13) sí lo son.
+18. **[2024]** Según el artículo 11 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, el Portal de la Transparencia contendrá información publicada de acuerdo con las prescripciones técnicas que se establezcan reglamentariamente, que deberán adecuarse a los siguientes principios:
    - **Respuesta correcta:** Accesibilidad, interoperabilidad y reutilización.
    - **Clave:** Según el art. 11 de la Ley 19/2013, el Portal de la Transparencia debe seguir los principios de accesibilidad, interoperabilidad y reutilización.
-18. **[2022]** Según establece el artículo 24 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, el plazo máximo para resolver y notificar la resolución de una reclamación ante el Consejo de Transparencia y Buen Gobierno será de:
+19. **[2022]** Según establece el artículo 24 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, el plazo máximo para resolver y notificar la resolución de una reclamación ante el Consejo de Transparencia y Buen Gobierno será de:
    - **Respuesta correcta:** Tres meses, transcurrido el cual, la reclamación se entenderá desestimada.
    - **Clave:** Según el art. 24.4 de la Ley 19/2013, el plazo máximo para resolver la reclamación ante el CTBG es de tres meses. Pasado ese plazo, se entiende desestimada (silencio negativo).
-19. **[2022]** Señale cuál de los siguientes NO es un compromiso del IV Plan de Gobierno Abierto de España:
+20. **[2022]** Señale cuál de los siguientes NO es un compromiso del IV Plan de Gobierno Abierto de España:
    - **Respuesta correcta:** Participación de los jóvenes en políticas públicas.
    - **Clave:** Según la plantilla oficial, «participación de los jóvenes en políticas públicas» no está entre los compromisos del IV Plan de Gobierno Abierto (2020-2024). Sí lo están, entre otros, la reforma del marco regulatorio, la huella normativa y la protección de denunciantes.
-20. **[2019]** De acuerdo con el artículo 36.2 de la Ley 19/2013, de transparencia, acceso a la información pública y buen gobierno, formará parte de la Comisión de Transparencia y Buen Gobierno:
+21. **[2019]** De acuerdo con el artículo 36.2 de la Ley 19/2013, de transparencia, acceso a la información pública y buen gobierno, formará parte de la Comisión de Transparencia y Buen Gobierno:
    - **Respuesta correcta:** Un representante de la Autoridad Independiente de Responsabilidad Fiscal.
    - **Clave:** Según el art. 36.2 de la Ley 19/2013, en la Comisión de Transparencia y Buen Gobierno hay un representante de la AIReF, junto con un diputado, un senador y representantes del Tribunal de Cuentas, el Defensor del Pueblo, la AEPD y la Secretaría de Estado de Función Pública.
-21. **[2019]** ¿Qué número de Objetivos de Desarrollo Sostenible (ODS) se incluyen en la Agenda 2030?
+22. **[2019]** ¿Qué número de Objetivos de Desarrollo Sostenible (ODS) se incluyen en la Agenda 2030?
    - **Respuesta correcta:** 17
    - **Clave:** La Agenda 2030 tiene 17 Objetivos de Desarrollo Sostenible y 169 metas.
-22. **[2018]** Según se establece en la Ley 19/2013, de Transparencia, Acceso a la Información Pública y Buen Gobierno, en su artículo 11 se establecen los principios a los que tendrá que adecuarse la información publicada en el Portal de Transparencia. Estos principios son:
+23. **[2018]** Según se establece en la Ley 19/2013, de Transparencia, Acceso a la Información Pública y Buen Gobierno, en su artículo 11 se establecen los principios a los que tendrá que adecuarse la información publicada en el Portal de Transparencia. Estos principios son:
    - **Respuesta correcta:** Accesibilidad, reutilización e interoperabilidad.
    - **Clave:** Según el art. 11 de la Ley 19/2013, el Portal de la Transparencia debe seguir los principios de accesibilidad, interoperabilidad y reutilización.
-23. **[2018]** ¿En qué año se aprobó la Agenda 2030 para el desarrollo sostenible?
+24. **[2018]** ¿En qué año se aprobó la Agenda 2030 para el desarrollo sostenible?
    - **Respuesta correcta:** 2015
    - **Clave:** La Agenda 2030 y sus 17 Objetivos de Desarrollo Sostenible se aprobaron en la Asamblea General de la ONU en septiembre de 2015.
 
@@ -1265,7 +1270,7 @@ El Reglamento (UE) 910/2014 (eIDAS), aplicable desde julio de 2016, establece un
 - Sello electrónico: equivalente de la firma para personas jurídicas (garantiza origen e integridad). La Administración lo usa en la actuación administrativa automatizada.
 - Sello de tiempo: vincula unos datos a una fecha y hora concretas y prueba que existían en ese momento.
 - Certificado electrónico: documento firmado por un prestador que vincula unos datos de validación de firma a una persona y confirma su identidad. Tipos habituales: de persona física, de representante de persona jurídica, de sello de entidad, de empleado público y de sede electrónica (autenticación de sitio web).
-- Ley 6/2020, de 11 de noviembre: completa eIDAS. Los certificados cualificados tienen un periodo de vigencia no superior a 5 años. La identidad del solicitante se comprueba por presencia física o por métodos que aporten seguridad equivalente (como la videoidentificación autorizada). Se puede consignar un seudónimo, pero el prestador debe conocer la identidad real y comunicarla si lo piden autoridades judiciales u otras competentes. Regula la revocación, la suspensión y la responsabilidad de los prestadores.
+- Ley 6/2020, de 11 de noviembre: completa eIDAS. Los certificados cualificados tienen un periodo de vigencia no superior a 5 años. La identidad del solicitante se comprueba por presencia física, por firma legitimada ante notario o por métodos que aporten seguridad equivalente (como la videoidentificación autorizada) (art. 7). Se puede consignar un seudónimo, pero el prestador debe conocer la identidad real y comunicarla si lo piden autoridades judiciales u otras competentes. Regula la revocación, la suspensión y la responsabilidad de los prestadores.
 - Formatos de firma avanzada: CAdES (binario, CMS), XAdES (XML), PAdES (PDF) y JAdES (JSON); con sellos de tiempo y datos de validación para la firma longeva (niveles B, T, LT y LTA). La política de firma de la AGE fija los formatos admitidos.
 - Herramientas de la AGE: AutoFirma (cliente de firma), Cl@ve Firma (certificados centralizados en la nube), @firma (validación), VALIDe (validación en línea) y FIRe (integración de firma).
 
@@ -1297,7 +1302,44 @@ El Reglamento (UE) 910/2014 (eIDAS), aplicable desde julio de 2016, establece un
 - No confundir con VERI*FACTU (RD 1007/2023, sistemas informáticos de facturación de la Ley Antifraude), cuya obligatoriedad se aplazó por el RDL 15/2025 al 1-1-2027 para las sociedades y al 1-7-2027 para el resto.
 - Preguntado en 2024 sobre la Ley 56/2007: los formatos estructurados de las facturas electrónicas deben permitir su visualización y emisión en distintos formatos y ser accesibles para las personas con discapacidad.
 
-### 7. Cómo lo pregunta el tribunal
+### 7. La LSSI en detalle: contratación electrónica, infracciones y sanciones
+| Cuestión | Regulación |
+| --- | --- |
+| Ámbito (art. 2) | Prestadores establecidos en España: residencia o domicilio social en España, si coincide con el lugar donde se centralizan la gestión y la dirección del negocio. También los servicios ofrecidos por prestadores de otro Estado a través de un establecimiento permanente en España |
+| Prestadores de la UE o del EEE (art. 3) | Se les aplica la ley española si el destinatario está en España y el servicio afecta a materias tasadas: propiedad intelectual o industrial, contratos con consumidores, licitud de las comunicaciones comerciales no solicitadas, entre otras |
+| Validez del contrato (art. 23) | Produce todos sus efectos cuando concurren el consentimiento y los demás requisitos. No hace falta un acuerdo previo de las partes sobre el uso de medios electrónicos. El soporte electrónico cumple la exigencia de forma escrita. No se aplica a los contratos de Derecho de familia y sucesiones |
+| Prueba (art. 24) | El soporte electrónico es admisible en juicio como prueba DOCUMENTAL |
+| Antes de contratar (art. 27) | Informar de los trámites para celebrar el contrato, de si el documento se archivará y será accesible, de los medios para corregir errores y de las lenguas disponibles |
+| Después de contratar (art. 28) | Confirmar la aceptación mediante acuse de recibo en las 24 HORAS siguientes o por un medio equivalente al usado para contratar, en cuanto termine el procedimiento |
+| Lugar de celebración (art. 29) | Si interviene un consumidor: su residencia habitual. Entre empresarios o profesionales, salvo pacto: donde esté establecido el prestador |
+
+- Sanciones (art. 39): infracciones muy graves, de 150.001 a 600.000 euros; graves, de 30.001 a 150.000 euros; leves, hasta 30.000 euros. La reiteración de dos o más muy graves en tres años puede llevar a prohibir la actuación en España durante un máximo de 2 años.
+- Prescripción (art. 45). Infracciones: muy graves, 3 años; graves, 2 años; leves, 6 MESES. Sanciones: muy graves, 3 años; graves, 2 años; leves, 1 año.
+- El envío masivo de comunicaciones comerciales sin cumplir el art. 21 es infracción grave. Las comunicaciones deben incluir una dirección electrónica válida para darse de baja.
+
+### 8. La Ley 6/2020 en detalle: prestadores, revocación y sanciones
+- Efectos (art. 3): los documentos electrónicos públicos, administrativos y privados tienen el valor y la eficacia que corresponda a su naturaleza. La prueba de los documentos privados depende de si el servicio de confianza empleado es cualificado o no (art. 326.3 y 326.4 de la Ley de Enjuiciamiento Civil).
+- Extinción de los certificados (arts. 4 y 5): por caducidad o por revocación. Son causas de revocación, entre otras, la solicitud del firmante, el compromiso de los datos de creación de firma, la resolución judicial o administrativa, el fallecimiento del firmante, la extinción de la persona jurídica y el fin de la representación.
+- Identidad en el certificado (art. 6): nombre, apellidos y DNI, NIE o NIF, o un seudónimo que conste como tal de manera inequívoca. En los de sello: denominación o razón social y NIF.
+- Seudónimo (art. 8): el prestador debe comprobar la identidad real, conservar la documentación y revelarla si la piden los órganos judiciales u otras autoridades públicas.
+- Obligaciones de los prestadores (art. 9): no almacenar ni copiar los datos de creación de firma, salvo que los gestionen en nombre del titular; ofrecer un servicio público de consulta de validez o revocación; y, si son cualificados, conservar la información 15 AÑOS desde la extinción del certificado o el fin del servicio.
+- Prestadores NO cualificados (art. 12): no necesitan verificación previa para empezar, pero deben comunicar su actividad al Ministerio en el plazo de 3 MESES desde que la inician. Los cualificados sí pasan una verificación previa (resolución en 6 meses, silencio desestimatorio) y aparecen en la lista de confianza (art. 16).
+- Sanciones (art. 19): muy graves, de 150.001 a 300.000 euros; graves, de 50.001 a 150.000; leves, hasta 50.000.
+
+### 9. Formatos de firma, niveles y antecedentes
+| Nivel | Qué añade | Para qué sirve |
+| --- | --- | --- |
+| B (básico) | La firma y los atributos firmados | Validez a corto plazo |
+| T (tiempo) | Un sello de tiempo de confianza | Prueba que la firma existía en una fecha |
+| LT (largo plazo) | Los certificados y la información de revocación (CRL u OCSP) | Se puede validar aunque el emisor desaparezca |
+| LTA (archivo) | Sellos de tiempo periódicos sobre el conjunto | Conserva la validez cuando los algoritmos envejecen |
+
+- Nomenclatura anterior, que sigue saliendo en exámenes: AdES-BES, AdES-EPES (con política de firma), AdES-T, AdES-C (referencias a certificados y revocaciones), AdES-X, AdES-XL (incorpora los certificados y la información de revocación COMPLETOS) y AdES-A (archivo).
+- Según dónde queda la firma: attached o implícita (firma y contenido en el mismo fichero) y detached o explícita (en ficheros separados). En XAdES, además: enveloped (la firma va dentro del documento) y enveloping (el documento va dentro de la firma).
+- Varios firmantes: cofirma (en paralelo, todos firman el mismo contenido) y contrafirma (en cascada, cada uno firma sobre la firma anterior).
+- STORK y STORK 2.0 fueron los proyectos europeos piloto de interoperabilidad de identidades electrónicas que prepararon el camino a los nodos eIDAS (preguntado en examen).
+
+### 10. Cómo lo pregunta el tribunal
 - Firma electrónica: tipos y efectos, formatos AdES (por ejemplo, el formato con certificados y la información de revocación completa, AdES-XL; o que PAdES NO es «propietario», sino el formato para PDF), niveles eIDAS y vigencia máxima de 5 años de los certificados cualificados (art. 4 Ley 6/2020, preguntado tres veces).
 - Seudónimos (Ley 6/2020): el prestador debe revelar la identidad real a solicitud de los órganos judiciales y otras autoridades competentes.
 - DNI: validez, certificados, algoritmos, zona de seguridad del chip y middleware.
@@ -1317,6 +1359,10 @@ El Reglamento (UE) 910/2014 (eIDAS), aplicable desde julio de 2016, establece un
 - MiDNI sirve para identificarse presencialmente, pero no es documento de viaje.
 - Factura B2B: el RD 238/2026 ya está aprobado, pero la obligación empieza 12 o 24 meses después de la orden ministerial de la solución pública.
 - PAdES es el formato de firma avanzada para PDF (ETSI); no es «propietario».
+- LSSI: las infracciones LEVES prescriben a los 6 meses, pero las sanciones leves, al año.
+- Acuse de recibo de la aceptación en la contratación electrónica: 24 horas (art. 28 LSSI).
+- Los prestadores no cualificados no necesitan autorización, pero comunican su actividad en 3 meses (art. 12 Ley 6/2020).
+- AdES-T añade un sello de tiempo; AdES-XL, los certificados y la información de revocación completos.
 
 ### Flashcards de memorización rápida
 - **P:** Norma vigente del DNI **R:** Real Decreto 255/2025, de 1 de abril (deroga el RD 1553/2005).
@@ -1326,6 +1372,14 @@ El Reglamento (UE) 910/2014 (eIDAS), aplicable desde julio de 2016, establece un
 - **P:** Vigencia máxima de un certificado cualificado **R:** 5 años (art. 4 Ley 6/2020).
 - **P:** Niveles de seguridad de la identificación electrónica (art. 8 eIDAS) **R:** Bajo, sustancial y alto.
 - **P:** Reglamento de factura electrónica B2B **R:** RD 238/2026, de 25 de marzo (desarrolla la Ley 18/2022 «Crea y Crece»).
+- **P:** Sanciones de la LSSI (art. 39) **R:** Muy graves: 150.001 a 600.000 €. Graves: 30.001 a 150.000 €. Leves: hasta 30.000 €.
+- **P:** Sanciones de la Ley 6/2020 (art. 19) **R:** Muy graves: 150.001 a 300.000 €. Graves: 50.001 a 150.000 €. Leves: hasta 50.000 €.
+- **P:** Lugar de celebración del contrato electrónico con un consumidor **R:** El de la residencia habitual del consumidor (art. 29 LSSI).
+- **P:** Conservación de la información por un prestador cualificado **R:** 15 años desde la extinción del certificado o el fin del servicio (art. 9 Ley 6/2020).
+- **P:** Diferencia entre AdES-T y AdES-XL **R:** T añade un sello de tiempo. XL incorpora además los certificados y la información de revocación completos, para validar a largo plazo.
+- **P:** Cofirma y contrafirma **R:** Cofirma: varios firman el mismo contenido, en paralelo. Contrafirma: se firma sobre la firma anterior, en cascada.
+- **P:** Los tres requisitos de la firma cualificada **R:** Firma avanzada + certificado cualificado + dispositivo cualificado de creación de firma.
+- **P:** ¿Qué fue STORK? **R:** El proyecto europeo piloto de interoperabilidad de identidades electrónicas, antecedente de los nodos eIDAS.
 
 ### Preguntas oficiales reales INAP 2019-2025 (23 preguntas)
 1. **[2025]** ¿Qué información está almacenada en la zona de seguridad del DNI electrónico, accesible en lectura por el ciudadano en los Puntos de Actualización del DNIe?
@@ -1493,6 +1547,51 @@ Es la primera norma integral sobre IA del mundo. Entró en vigor el 1-8-2024 y s
 - Ómnibus Digital sobre IA (Reglamento (UE) 2026/1744, propuesto por la Comisión el 19-11-2025, aprobado por el Consejo el 29-6-2026 y publicado en el DOUE en julio de 2026): además del aplazamiento del alto riesgo, prohíbe expresamente los sistemas de «nudificación» y de generación de material de abuso sexual infantil, aclara el periodo de gracia del art. 111.2 y facilita la coordinación con la legislación sectorial y con la evaluación de impacto del RGPD.
 - En España, el Proyecto de Ley Orgánica para el buen uso y la gobernanza de la IA (Consejo de Ministros de 26-5-2026, en el Congreso desde junio de 2026) designaba las autoridades de supervisión, fijaba sanciones de hasta 35 millones de euros, obligaba a etiquetar el contenido generado por IA y regulaba el buen uso de la IA en el sector público estatal. Con la disolución de las Cortes en octubre de 2026 caducan los asuntos pendientes (art. 207 del Reglamento del Congreso), así que no llegó a ser ley y tendría que volver a presentarse. Mientras tanto, el RIA se aplica directamente y la AESIA ejerce sus funciones.
 
+### 8. La LOPDGDD, artículo a artículo: lo que más se pregunta
+| Artículo | Contenido |
+| --- | --- |
+| 3 · Personas fallecidas | Familiares, personas vinculadas de hecho y herederos pueden pedir el acceso, la rectificación o la supresión, salvo prohibición expresa del fallecido o de una ley. La prohibición no afecta a los datos patrimoniales. Si el fallecido era MENOR, también sus representantes legales o el Ministerio Fiscal |
+| 7 · Menores | Consentimiento propio desde los 14 años. Por debajo, el del titular de la patria potestad o tutela |
+| 8 · Obligación legal e interés público | Deben derivar de una norma de la UE o de una norma con rango de ley |
+| 10 · Datos penales | Solo con amparo en una norma de la UE, en la LOPDGDD o en otra norma con rango de ley |
+| 11 · Información por capas | Información básica: identidad del responsable, finalidad y posibilidad de ejercer los derechos, más una dirección electrónica donde consultar el resto |
+| 12 · Ejercicio de derechos | Directamente o por representante legal o voluntario. No se puede denegar solo porque el afectado elija otro medio. La prueba de haber respondido corresponde al responsable |
+| 22 · Videovigilancia | Supresión en 1 mes como máximo. La vía pública solo se capta en lo imprescindible. Nunca el interior de un domicilio |
+| 32 · Bloqueo | Al rectificar o suprimir, los datos se bloquean: se reservan solo para jueces, Ministerio Fiscal o Administraciones competentes durante el plazo de prescripción de las responsabilidades; después se destruyen |
+| 34 · DPD | Las designaciones, nombramientos y ceses se comunican a la autoridad en 10 DÍAS, también si la designación es voluntaria. Los profesionales de la salud que ejercen a título individual no están obligados a tenerlo |
+| 36 · Posición del DPD | No puede ser removido ni sancionado por desempeñar sus funciones, salvo dolo o negligencia grave |
+| 37 · Reclamación previa ante el DPD | Voluntaria. El DPD comunica su decisión en 2 MESES como máximo |
+
+### 9. El procedimiento ante la AEPD y la clasificación de las infracciones
+| Trámite | Plazo |
+| --- | --- |
+| Admisión o inadmisión de la reclamación (art. 65) | 3 meses |
+| Respuesta del responsable si la AEPD le traslada la reclamación (art. 65.4) | 1 mes |
+| Procedimiento por falta de atención de un derecho (art. 64.1) | 6 meses desde que se notifica la admisión a trámite. Si no se resuelve, la reclamación puede considerarse ESTIMADA |
+| Actuaciones previas de investigación (art. 67) | 18 meses como máximo |
+| Procedimiento por infracción (art. 64.2) | 12 meses desde el acuerdo de inicio. Si no se resuelve, CADUCA |
+
+- Infracciones MUY GRAVES (art. 72, prescriben a los 3 años): vulnerar los principios del art. 5 RGPD, tratar datos sin base de licitud, incumplir los requisitos del consentimiento o usar los datos para una finalidad incompatible.
+- Infracciones GRAVES (art. 73, prescriben a los 2 años): tratar datos de un menor sin recabar el consentimiento debido, no acreditar esfuerzos razonables para verificarlo u obstaculizar reiteradamente los derechos.
+- Infracciones LEVES (art. 74, prescriben al año): incumplimientos de carácter meramente formal, como no facilitar toda la información exigida.
+- La inscripción de ficheros en la AEPD ya no existe desde el RGPD: la sustituye el registro de actividades de tratamiento, que lleva la propia organización (preguntado en examen).
+- Ámbito material del RGPD (art. 2): tratamiento total o parcialmente automatizado, y tratamiento no automatizado de datos contenidos o destinados a un FICHERO (preguntado en examen).
+
+### 10. Derechos digitales en el trabajo y testamento digital
+- Principio general (art. 79): los derechos y libertades de la Constitución y de los tratados son plenamente aplicables en internet, y los prestadores de servicios contribuyen a garantizarlos.
+- Dispositivos digitales (art. 87): el empleador puede acceder a los contenidos solo para controlar el cumplimiento de las obligaciones laborales o estatutarias y garantizar la integridad de los dispositivos. Debe fijar criterios de uso con participación de los representantes de los trabajadores.
+- Desconexión digital (art. 88): garantiza el descanso, los permisos, las vacaciones y la intimidad. El empleador aprueba una política interna, previa audiencia de los representantes, que incluye a los puestos directivos.
+- Videovigilancia laboral (art. 89): información previa, expresa, clara y concisa. Prohibida en vestuarios, aseos, comedores y lugares de descanso. La grabación de sonidos solo se admite ante riesgos relevantes para la seguridad y con proporcionalidad.
+- Geolocalización (art. 90): información previa, expresa, clara e inequívoca sobre la existencia y las características de los dispositivos.
+- Testamento digital (art. 96): acceso a los contenidos de personas fallecidas que gestionan los prestadores de servicios de la sociedad de la información. Pueden pedirlo familiares, herederos, el albacea o la persona designada, salvo prohibición del fallecido.
+- Distractor repetido en examen: el «derecho a la igualdad y a la no discriminación en el entorno digital» NO figura en el Título X de la LOPDGDD.
+
+### 11. Cómo lo pregunta el tribunal
+- RGPD: principios (sobre todo la minimización), portabilidad, medidas del art. 32 (confidencialidad, integridad, disponibilidad y resiliencia permanentes) y ámbito material.
+- LOPDGDD: 14 años para consentir, plazo de 10 días para comunicar el DPD, quién no está obligado a tener DPD, prescripción de sanciones por importe y datos de personas fallecidas.
+- Título X: qué derecho aparece y cuál no en la lista, el testamento digital y la desconexión digital.
+- Reglamento de IA: todavía hay pocas preguntas oficiales. Prepara la clasificación por riesgo, las prácticas prohibidas, el calendario tras el Ómnibus y las sanciones.
+
 ### Trampas típicas del tribunal INAP
 - La notificación de una brecha a la autoridad es en 72 HORAS; a los afectados, «sin dilación indebida» si hay alto riesgo.
 - La edad para consentir en España es 14 años (el RGPD permite entre 13 y 16).
@@ -1506,12 +1605,27 @@ Es la primera norma integral sobre IA del mundo. Entró en vigor el 1-8-2024 y s
 - La puntuación social y el reconocimiento de emociones en el trabajo están PROHIBIDOS.
 - El Ómnibus Digital de 2026 aplaza el alto riesgo, pero NO aplaza las prohibiciones, la alfabetización, los modelos de uso general ni la transparencia del art. 50.
 - El proyecto español de ley orgánica de IA (2026) caducó con la disolución de las Cortes: la norma aplicable es el Reglamento (UE) 2024/1689.
+- La falta de respuesta de la AEPD en 6 meses en una reclamación de derechos permite considerarla estimada; el procedimiento por infracción caduca a los 12 meses.
+- El DPD responde a una reclamación previa en 2 meses; el responsable atiende un derecho en 1 mes.
+- Bloquear no es borrar: los datos se conservan sin tratarlos durante el plazo de prescripción.
+- El art. 77 ya no usa «apercibimiento» para las Administraciones, pero el art. 64.3 sí permite a la AEPD dirigir un apercibimiento a otros responsables.
 
 ### Flashcards de memorización rápida
 - **P:** Calendario del Reglamento de IA tras el Ómnibus de 2026 **R:** Prohibiciones 2-2-2025; uso general 2-8-2025; aplicación general 2-8-2026; alto riesgo del anexo III 2-12-2027; anexo I 2-8-2028.
 - **P:** Reglamento que aplazó el alto riesgo del AI Act **R:** Reglamento (UE) 2026/1744, Ómnibus Digital sobre IA (en vigor desde el 27-7-2026).
 - **P:** Autoridad española de supervisión de la IA **R:** AESIA (Agencia Española de Supervisión de la Inteligencia Artificial), con sede en A Coruña.
 - **P:** Sanción máxima del RIA por prácticas prohibidas **R:** 35 millones de euros o el 7 % del volumen de negocio mundial.
+- **P:** Plazo para comunicar a la autoridad la designación o el cese del DPD **R:** 10 días, también si la designación es voluntaria (art. 34.3 LOPDGDD).
+- **P:** ¿Qué es el bloqueo de datos (art. 32 LOPDGDD)? **R:** Reservarlos, sin tratarlos, solo para jueces, Fiscalía o Administraciones competentes mientras puedan exigirse responsabilidades. Después se destruyen.
+- **P:** Plazo de supresión de las imágenes de videovigilancia **R:** 1 mes como máximo desde su captación, salvo que deban conservarse como prueba (art. 22 LOPDGDD).
+- **P:** Prescripción de las infracciones de la LOPDGDD **R:** Muy graves, 3 años; graves, 2 años; leves, 1 año.
+- **P:** Prescripción de las sanciones de la LOPDGDD **R:** Hasta 40.000 €, 1 año; de 40.001 a 300.000 €, 2 años; más de 300.000 €, 3 años.
+- **P:** Plazo de notificación de una brecha a la autoridad **R:** 72 horas desde que se tiene constancia, salvo que sea improbable que haya riesgo (art. 33 RGPD).
+- **P:** Condiciones de la portabilidad (art. 20 RGPD) **R:** Tratamiento basado en consentimiento o contrato y efectuado por medios automatizados.
+- **P:** Contenido de la información básica por capas **R:** Identidad del responsable, finalidad y posibilidad de ejercer los derechos (art. 11 LOPDGDD).
+- **P:** Lugares donde se prohíbe la videovigilancia laboral **R:** Vestuarios, aseos, comedores y otros lugares de descanso o esparcimiento (art. 89 LOPDGDD).
+- **P:** ¿Qué regula el testamento digital? **R:** El acceso a los contenidos de personas fallecidas gestionados por prestadores de la sociedad de la información (art. 96 LOPDGDD).
+- **P:** Duración máxima de las actuaciones previas de la AEPD **R:** 18 meses (art. 67 LOPDGDD).
 
 ### Preguntas oficiales reales INAP 2019-2025 (20 preguntas)
 1. **[2025]** De conformidad con el artículo 96 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿a qué hace referencia el derecho al testamento digital?
@@ -1608,7 +1722,7 @@ Derechos de las personas y obligación de relacionarse electrónicamente, repres
 - Registro Electrónico General (art. 16): cada Administración dispone de uno (y los organismos pueden tener el suyo, interoperable). Los documentos pueden presentarse en el registro electrónico de la Administración u organismo al que se dirijan o de cualquier otro sujeto del sector público, en las oficinas de Correos, en las representaciones diplomáticas u oficinas consulares, en las oficinas de asistencia en materia de registros o en cualquier otro lugar que establezcan las disposiciones vigentes.
 - Funcionamiento (art. 31): el registro electrónico permite presentar documentos todos los días del año durante las 24 horas. La presentación en día inhábil se entiende realizada en la primera hora del primer día hábil siguiente (salvo que una norma permita la recepción en día inhábil). Rige la fecha y hora oficial de la sede electrónica.
 - Documentos administrativos electrónicos (art. 26): contienen información de cualquier naturaleza, identificada, con referencia temporal, metadatos mínimos y firmas electrónicas. Copias auténticas (art. 27): las expiden los órganos con competencia, con la misma validez y eficacia que el original (CSV, sello o firma).
-- Documentos aportados por los interesados (art. 28): no están obligados a aportar documentos originales ni los ya elaborados por cualquier Administración; la Administración los consulta por sus redes corporativas o plataformas de intermediación, presumiéndose autorizada la consulta salvo oposición expresa del interesado (o ley especial que exija consentimiento expreso).
+- Documentos aportados por los interesados (art. 28): no están obligados a aportar documentos originales ni los ya elaborados por cualquier Administración; la Administración los consulta por sus redes corporativas o plataformas de intermediación salvo que el interesado se oponga. No cabe oponerse cuando el documento se exige en el ejercicio de potestades sancionadoras o de inspección.
 - Archivo electrónico único (art. 17): cada Administración conserva en formato electrónico los documentos de los procedimientos finalizados, con garantías de autenticidad, integridad, confidencialidad, disponibilidad y trazabilidad.
 - Expediente administrativo (art. 70): conjunto ordenado de documentos y actuaciones que sirven de antecedente y fundamento a la resolución. Se forma mediante la agregación ordenada de documentos, pruebas, dictámenes, informes, acuerdos, notificaciones y demás diligencias, con un índice numerado de todos los documentos (índice electrónico firmado). Se remite en formato electrónico.
 
@@ -1673,7 +1787,53 @@ El ENS, previsto en el art. 156 de la Ley 40/2015, establece la política de seg
 - ENS (RD 311/2022): sigue vigente sin cambios de rango. Lo completan las guías CCN-STIC de la serie 800 y los perfiles de cumplimiento específicos. La conformidad se acredita con una declaración (categoría BÁSICA) o una certificación (MEDIA y ALTA), y la información se reporta al CCN mediante la herramienta INES.
 - Interoperabilidad: el Reglamento (UE) 2024/903 sobre una Europa Interoperable (Interoperable Europe Act) exige evaluaciones de interoperabilidad de los sistemas transeuropeos y crea el Consejo de la Europa Interoperable. Complementa el ENI (RD 4/2010) y sus NTI.
 
-### 10. Cómo lo pregunta el tribunal
+### 10. Validez de los actos, revisión de oficio y recursos
+| Figura | Régimen | Plazo |
+| --- | --- | --- |
+| Nulidad de pleno derecho (art. 47) | Lesión de derechos susceptibles de amparo; órgano manifiestamente incompetente por MATERIA o TERRITORIO; contenido imposible; infracción penal; prescindir total y absolutamente del procedimiento; adquirir facultades sin los requisitos esenciales; otros casos fijados por ley | Se declara en cualquier momento |
+| Anulabilidad (art. 48) | Cualquier otra infracción del ordenamiento, incluida la desviación de poder. El defecto de forma solo anula si el acto carece de requisitos indispensables o causa indefensión | Se alega dentro del plazo de recurso |
+| Revisión de oficio de actos nulos (art. 106) | Previo dictamen FAVORABLE del Consejo de Estado u órgano autonómico equivalente | En cualquier momento |
+| Declaración de lesividad (art. 107) | Para impugnar ante los tribunales un acto favorable anulable. Exige audiencia. El procedimiento caduca a los 6 meses | 4 años desde que se dictó el acto |
+| Revocación (art. 109.1) | Actos de gravamen o desfavorables, si no supone una dispensa no permitida ni vulnera la igualdad | Mientras no prescriba |
+| Rectificación de errores (art. 109.2) | Errores materiales, de hecho o aritméticos | En cualquier momento |
+| Suspensión en los recursos (art. 117) | La regla general es que recurrir NO suspende. Puede acordarse por perjuicios de difícil reparación o por causa de nulidad | Suspendido si no se resuelve la petición en 1 mes |
+
+- Declaración responsable (art. 69.1): el interesado manifiesta, bajo su responsabilidad, que cumple los requisitos, que dispone de la documentación y que mantendrá el cumplimiento. Comunicación (art. 69.2): pone en conocimiento de la Administración sus datos identificativos u otros relevantes. Ambas permiten ejercer el derecho o iniciar la actividad desde el día de su presentación.
+- Medidas provisionales (art. 56): pueden adoptarse antes de iniciar el procedimiento por urgencia inaplazable, y deben confirmarse, modificarse o levantarse en el acuerdo de iniciación, dentro de los 15 días siguientes.
+- Uso obligatorio de firma (art. 11), cinco casos: solicitudes, declaraciones responsables o comunicaciones, recursos, desistimiento de acciones y renuncia a derechos. Para consultar datos, conocer el estado de la tramitación o acceder a notificaciones basta con identificarse (preguntado tres veces).
+
+### 11. El ENS en detalle: valoración, medidas y auditoría
+El anexo II del RD 311/2022 contiene 73 medidas: 4 del marco organizativo, 33 del marco operacional y 36 de protección. Cada una puede llevar refuerzos (R1, R2…) según el nivel o la categoría.
+
+| Grupo | Subgrupos y número de medidas |
+| --- | --- |
+| org · Marco organizativo (4) | Política de seguridad, normativa, procedimientos y proceso de autorización |
+| op · Marco operacional (33) | op.pl planificación (5), op.acc control de acceso (6), op.exp explotación (10), op.ext recursos externos (4), op.nub servicios en la nube (1), op.cont continuidad (4), op.mon monitorización (3) |
+| mp · Medidas de protección (36) | mp.if instalaciones (7), mp.per personal (4), mp.eq equipos (4), mp.com comunicaciones (4), mp.si soportes (5), mp.sw aplicaciones (2), mp.info información (6), mp.s servicios (4) |
+
+- Niveles (anexo I): BAJO, perjuicio limitado; MEDIO, perjuicio grave; ALTO, perjuicio muy grave. Una dimensión que no se ve afectada no se adscribe a ningún nivel. La categoría se reevalúa cada año o ante cambios significativos.
+- Medidas ubicadas donde menos se espera: la protección frente a código dañino es op.exp.6 (marco OPERACIONAL, no protección). La criptografía de soportes es mp.si.2. Los sellos de tiempo son mp.info.4 y afectan a la TRAZABILIDAD. El análisis de impacto es op.cont.1 y afecta a la DISPONIBILIDAD (todas preguntadas).
+- Responsables (art. 13): el de la información fija los requisitos de la información; el del servicio, los de los servicios; el de la SEGURIDAD decide cómo satisfacerlos y supervisa las medidas; el del SISTEMA desarrolla la forma concreta de implantarlas y supervisa la operación diaria. No debe haber dependencia jerárquica entre seguridad y sistema, salvo situaciones excepcionales con medidas compensatorias.
+- Auditoría (art. 31): ordinaria al menos cada 2 años, prorrogable 3 MESES por fuerza mayor. La extraordinaria, por cambios sustanciales, reinicia el cómputo. El informe se presenta al responsable del sistema y al de la seguridad. En categoría ALTA, el responsable del sistema puede suspender temporalmente el servicio si las deficiencias son graves.
+- Principios agrupados (arts. 6 a 11): la vigilancia continua y la reevaluación periódica comparten el art. 10. Las líneas de defensa son de naturaleza organizativa, física y lógica (art. 9).
+- Compromiso de la seguridad (glosario del anexo IV): incidente en el que, por una violación de las medidas técnicas u organizativas, una información o un servicio quedan expuestos, o potencialmente expuestos, a un acceso no autorizado (preguntado en examen).
+
+### 12. El ENI y sus normas técnicas en detalle
+- Cualidad integral (art. 5): la interoperabilidad se tiene en cuenta desde la concepción de los servicios y durante todo su ciclo de vida.
+- Inventarios (art. 9): cada Administración mantiene los de procedimientos y servicios, conectado con el SIA, y los de órganos y oficinas, conectado con DIR3.
+- Estándares (art. 11): abiertos y, de forma complementaria, de uso generalizado por los ciudadanos.
+- Red SARA (art. 13): uso preferente para comunicarse entre Administraciones, con conexión a las redes de la UE. Existe un plan de direccionamiento común (art. 14).
+- Hora oficial (art. 15): los sistemas se sincronizan con el Real Instituto y Observatorio de la Armada.
+- Reutilización (arts. 16 y 17): licencias que protegen frente a la apropiación por terceros, y directorio general de aplicaciones en el CTT. El art. 157.3 de la Ley 40/2015 obliga a consultarlo antes de adquirir, desarrollar o mantener una aplicación.
+- NTI de Documento electrónico: el documento se compone de contenido, metadatos mínimos obligatorios y, en su caso, firma. Metadatos: versión de la NTI, identificador, órgano, fecha de captura, origen, estado de elaboración, nombre de formato, tipo documental y tipo de firma.
+- NTI de Expediente electrónico: documentos electrónicos, índice electrónico, firma del índice y metadatos del expediente.
+- NTI de Digitalización: resolución mínima de 200 ppp, tanto en blanco y negro como en color o escala de grises. La imagen debe ser fiel al original.
+- NTI de Protocolos de intermediación de datos: los intercambios se pueden implementar mediante servicios web. Base: el protocolo SCSP.
+- El RD 203/2021 amplió la lista de normas de la disposición adicional primera: inventario y codificación de objetos administrativos, transferencia e ingreso, valoración y eliminación, preservación, tratamiento de bases de datos, plan de direccionamiento, reutilización de activos en modo producto y servicio, y registros de funcionarios habilitados y de apoderamientos.
+- Distractores usados en examen (NO son NTI): «Plan de Seguridad para gestión de ciberataques», «Protocolo de gestión de recursos de la Administración» y «Política de Reutilización de Formatos utilizados por Gestores Documentales». Tampoco BMP figura como formato de imagen en el catálogo de estándares.
+- La guía de auditoría de cumplimiento del ENI agrupa sus controles en marco organizativo, marco operacional y medidas técnicas (preguntado en examen).
+
+### 13. Cómo lo pregunta el tribunal
 - Ley 39/2015: plazos, silencio, notificaciones electrónicas (10 días naturales para acceder a la notificación antes de que se entienda rechazada, art. 43.2), obligados a relacionarse electrónicamente (art. 14) y firma obligatoria (art. 11).
 - ENS: categorías BÁSICA, MEDIA y ALTA; dimensiones de seguridad (confidencialidad, integridad, trazabilidad, autenticidad y disponibilidad); qué dimensión afecta cada medida (por ejemplo, op.cont.1 a la disponibilidad); marco organizativo, operacional y medidas de protección.
 - ENI: dimensiones organizativa, semántica y técnica; NTI; protocolo SCSP v3 de intermediación de datos.
@@ -1691,9 +1851,30 @@ El ENS, previsto en el art. 156 de la Ley 40/2015, establece la política de seg
 - Las dimensiones del ENS son cinco: C, I, T, A y D (la trazabilidad está incluida).
 - El ENS vigente es el RD 311/2022 (el RD 3/2010 está derogado); el ENI es el RD 4/2010.
 - NIS2 no estaba transpuesta en España a finales de 2026; la ley de transposición era solo un anteproyecto.
-- El ENS vigente es el RD 311/2022 (el RD 3/2010 está derogado).
+- Protección frente a código dañino = marco OPERACIONAL (op.exp.6), no medidas de protección.
+- Quien implanta y opera es el responsable del SISTEMA; quien decide y supervisa las medidas es el responsable de la SEGURIDAD.
+- Recurrir no suspende la ejecución del acto (art. 117), salvo que se acuerde o que pase 1 mes sin responder a la petición de suspensión.
+- Nulidad por incompetencia: solo por materia o territorio y si es manifiesta. La incompetencia jerárquica es causa de anulabilidad.
+- Lesividad: actos FAVORABLES anulables, 4 años y ante los tribunales. Revisión de oficio: actos NULOS y en cualquier momento.
 
-### Preguntas oficiales reales INAP 2019-2025 (30 preguntas)
+### Flashcards de memorización rápida
+- **P:** Dimensiones de seguridad del ENS **R:** Confidencialidad, Integridad, Trazabilidad, Autenticidad y Disponibilidad [C, I, T, A, D].
+- **P:** Los tres grupos de medidas del ENS y su número **R:** Marco organizativo (4), marco operacional (33) y medidas de protección (36): 73 en total.
+- **P:** ¿Quién implanta la seguridad y supervisa la operación diaria? **R:** El responsable del sistema (art. 13.2.d RD 311/2022).
+- **P:** Periodicidad de la auditoría ordinaria del ENS **R:** Al menos cada 2 años, prorrogable 3 meses por fuerza mayor (art. 31).
+- **P:** Dimensiones de la interoperabilidad (art. 6 ENI) **R:** Organizativa, semántica y técnica.
+- **P:** Resolución mínima de la NTI de Digitalización **R:** 200 ppp, en blanco y negro, color o escala de grises.
+- **P:** ¿Cuándo se entiende rechazada una notificación electrónica? **R:** A los 10 días naturales de su puesta a disposición sin acceder al contenido (art. 43.2 Ley 39/2015).
+- **P:** Casos en que la firma es obligatoria (art. 11 Ley 39/2015) **R:** Solicitudes, declaraciones responsables o comunicaciones, recursos, desistimiento de acciones y renuncia a derechos.
+- **P:** Plazo máximo para resolver **R:** El de la norma, con un máximo de 6 meses salvo ley o Derecho de la UE. Si la norma no lo fija, 3 meses (art. 21).
+- **P:** Plazo de la declaración de lesividad **R:** 4 años desde que se dictó el acto; el procedimiento caduca a los 6 meses (art. 107).
+- **P:** Plazo del recurso de alzada y para resolverlo **R:** 1 mes para interponerlo si el acto es expreso; 3 meses para resolverlo.
+- **P:** Plazo del recurso de reposición y para resolverlo **R:** 1 mes para interponerlo si el acto es expreso; 1 mes para resolverlo.
+- **P:** ¿Con qué organismo se sincroniza la hora oficial? **R:** Con el Real Instituto y Observatorio de la Armada (art. 15 ENI).
+- **P:** Obligados a relacionarse electrónicamente (art. 14.2) **R:** Personas jurídicas, entidades sin personalidad, profesionales de colegiación obligatoria (incluidos notarios y registradores), representantes de un obligado y empleados públicos en trámites por su condición.
+- **P:** Vigencia máxima de los poderes inscritos en el registro de apoderamientos **R:** 5 años (art. 6 Ley 39/2015).
+
+### Preguntas oficiales reales INAP 2019-2025 (28 preguntas)
 1. **[2025]** ¿Cuál de las siguientes opciones NO está considerada una norma técnica de interoperabilidad a desarrollar, de obligado cumplimiento por parte de las Administraciones Públicas, según el Real Decreto 4/2010, de 8 de enero, por el que se regula el Esquema Nacional de Interoperabilidad en el ámbito de la Administración Electrónica?
    - **Respuesta correcta:** Norma Técnica de Interoperabilidad de Plan de Seguridad para gestión de ciberataques.
    - **Clave:** La disposición adicional primera del ENI enumera las NTI (catálogo de estándares, documento y expediente electrónico, digitalización, política de firma, plan de direccionamiento, reutilización de activos, sistema de referencia de documentos y repositorios de confianza, entre otras). No existe una NTI de «Plan de Seguridad para gestión de ciberataques»; la seguridad la regula el ENS.
@@ -1754,34 +1935,28 @@ El ENS, previsto en el art. 156 de la Ley 40/2015, establece la política de seg
 20. **[2024]** El artículo 6 del Real Decreto 4/2010, de 8 de enero, por el que se regula el Esquema Nacional de Interoperabilidad en el ámbito de la Administración Electrónica hace referencia al carácter multidimensional de la interoperabilidad. ¿Cuáles son las dimensiones que recoge este artículo?
    - **Respuesta correcta:** Organizativa, semántica y técnica.
    - **Clave:** El art. 6 del ENI (RD 4/2010) recoge tres dimensiones de la interoperabilidad: organizativa, semántica y técnica. A menudo se añade la temporal, ligada a la conservación a largo plazo.
-21. **[2024]** Indique cuál NO es uno de los 17 Objetivos de Desarrollo Sostenible:
-   - **Respuesta correcta:** Crecimiento de la producción y reducción del paro.
-   - **Clave:** «Crecimiento de la producción y reducción del paro» no es un ODS; el ODS 8 es «Trabajo decente y crecimiento económico». Fin de la pobreza (1), Ciudades y comunidades sostenibles (11) y Acción por el clima (13) sí lo son.
-22. **[2024]** Señale la respuesta correcta respecto a las notificaciones según la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas:
+21. **[2024]** Señale la respuesta correcta respecto a las notificaciones según la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas:
    - **Respuesta correcta:** Cuando los interesados en un procedimiento sean desconocidos, se ignore el lugar de la notificación o bien, intentada ésta, no se hubiese podido practicar, la notificación se hará por medio de un anuncio publicado en el BOE.
    - **Clave:** Art. 44 de la Ley 39/2015: cuando los interesados son desconocidos, se ignora el lugar o la notificación no se ha podido practicar, se notifica mediante anuncio en el BOE. Las notificaciones se cursan en diez días, preferentemente por medios electrónicos, y en el domicilio puede recibirlas cualquier persona mayor de catorce años.
-23. **[2022]** ¿Qué es una red POLAN?
-   - **Respuesta correcta:** Es un tipo de red que utiliza fibra óptica pasiva para transportar señales de datos entre el equipamiento central y los dispositivos de usuario, eliminando la necesidad de equipos intermedios.
-   - **Clave:** POLAN (Passive Optical LAN) es una red de área local con fibra óptica pasiva (GPON): un OLT central llega a los ONT de los usuarios mediante divisores pasivos, sin switches intermedios.
-24. **[2019]** La guía de auditoría, que identifica los requisitos a cumplir en conformidad con el Esquema Nacional de Interoperabilidad (ENI), contiene un conjunto de controles apropiados para evaluar el cumplimiento de lo previsto en el ENI, agrupados en tres categorías:
+22. **[2019]** La guía de auditoría, que identifica los requisitos a cumplir en conformidad con el Esquema Nacional de Interoperabilidad (ENI), contiene un conjunto de controles apropiados para evaluar el cumplimiento de lo previsto en el ENI, agrupados en tres categorías:
    - **Respuesta correcta:** Marco organizativo, Marco operacional y Medidas técnicas.
    - **Clave:** La guía de auditoría del ENI agrupa los controles en marco organizativo, marco operacional y medidas técnicas.
-25. **[2019]** Según el artículo 11 de la Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, éstas NO requerirán a los interesados el uso obligatorio de firma para:
+23. **[2019]** Según el artículo 11 de la Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, éstas NO requerirán a los interesados el uso obligatorio de firma para:
    - **Respuesta correcta:** Acceso a notificaciones.
    - **Clave:** Según el art. 11.2 de la Ley 39/2015, la firma solo es obligatoria para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir de acciones y renunciar a derechos. Para acceder a las notificaciones basta con identificarse.
-26. **[2019]** Según el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de Trazabilidad?
+24. **[2019]** Según el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de Trazabilidad?
    - **Respuesta correcta:** Sellos de tiempo.
    - **Clave:** Los sellos de tiempo garantizan cuándo ocurrió una acción, así que contribuyen a la trazabilidad. Las copias de seguridad protegen la disponibilidad, el cifrado la confidencialidad y la firma la autenticidad y la integridad.
-27. **[2018]** Según el artículo 11 de la ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, ¿para cuál de los siguientes supuestos NO se requiere a los interesados el uso obligatorio de firma?
+25. **[2018]** Según el artículo 11 de la ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, ¿para cuál de los siguientes supuestos NO se requiere a los interesados el uso obligatorio de firma?
    - **Respuesta correcta:** Consultar datos fiscales.
    - **Clave:** Según el art. 11.2 de la Ley 39/2015, la firma solo es obligatoria para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir de acciones y renunciar a derechos. Para consultar datos basta con identificarse.
-28. **[2018]** ¿Qué nombre recibe el proyecto europeo que supuso el establecimiento de una plataforma europea de interoperabilidad de identidades electrónicas?
+26. **[2018]** ¿Qué nombre recibe el proyecto europeo que supuso el establecimiento de una plataforma europea de interoperabilidad de identidades electrónicas?
    - **Respuesta correcta:** STORK.
    - **Clave:** STORK fue el proyecto piloto europeo que creó una plataforma de interoperabilidad de identidades electrónicas entre Estados miembros, antecedente del nodo eIDAS. sTESTA es la red transeuropea entre administraciones, INSIDE el sistema de gestión de documentos y expedientes electrónicos de la AGE e INSPIRE, la directiva de información geográfica.
-29. **[2018]** La práctica de las notificaciones por medios electrónicos se realizará:
+27. **[2018]** La práctica de las notificaciones por medios electrónicos se realizará:
    - **Respuesta correcta:** Mediante comparecencia en la sede electrónica de la Administración, a través de la dirección electrónica habilitada única o mediante ambos sistemas.
    - **Clave:** Según el art. 43.1 de la Ley 39/2015, las notificaciones electrónicas se practican por comparecencia en la sede electrónica, por la dirección electrónica habilitada única o por ambos sistemas. El dispositivo o el correo que indica el interesado solo sirven para recibir avisos.
-30. **[2018]** Conforme a la Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, las personas físicas que no estén obligadas a relacionarse a través de medios electrónicos con las Administraciones Públicas:
+28. **[2018]** Conforme a la Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, las personas físicas que no estén obligadas a relacionarse a través de medios electrónicos con las Administraciones Públicas:
    - **Respuesta correcta:** Podrán elegir en todo momento si se comunican con las Administraciones Públicas para el ejercicio de sus derechos y obligaciones a través de medios electrónicos o no, y modificar el medio elegido en cualquier momento del procedimiento.
    - **Clave:** Art. 14.1 Ley 39/2015: las personas físicas no obligadas pueden elegir en todo momento si se comunican por medios electrónicos o no, y cambiar el medio en cualquier momento.
 
@@ -1876,6 +2051,62 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 - Factura electrónica: FACe sigue siendo el punto general de entrada para los proveedores de la AGE; el RD 238/2026 regula la factura B2B entre empresas (ver I.6).
 - Los servicios comunes (Cl@ve, @firma, Notific@, Carpeta Ciudadana, GEISER/ORVE, Inside, Archive, SIR, PID/SCSP…) los presta la Agencia Estatal de Administración Digital (AEAD) y se catalogan en el Portal de Administración Electrónica (PAe).
 
+### 9. La sede electrónica en detalle (arts. 9 a 12 RD 203/2021)
+| Contenido mínimo (art. 11.1) | Servicios mínimos (art. 11.2) |
+| --- | --- |
+| Identificación de la sede, del titular y de los órganos competentes | Acceso a los servicios y trámites, con los plazos máximos de duración |
+| Acto de creación o enlace a su publicación | Enlace para sugerencias y quejas |
+| Información para usarla: mapa, navegación, propiedad intelectual, protección de datos y accesibilidad | Comunicación y reclamación en materia de accesibilidad |
+| Sistemas de identificación y firma admitidos | Verificación de los certificados de la sede |
+| NORMATIVA REGULADORA DEL REGISTRO al que se accede (preguntado en examen) | Verificación de los sellos electrónicos |
+| Fecha y hora oficial y calendario de días inhábiles | Comprobación de la autenticidad e integridad de los documentos con CSV |
+| Incidencias técnicas y ampliaciones de plazo acordadas | Modelos normalizados y sistemas de presentación masiva, de uso voluntario |
+| Relación actualizada de servicios, procedimientos y trámites | Consulta del directorio de oficinas de asistencia en materia de registros |
+| Relación de actuaciones administrativas automatizadas, con su diseño, funcionamiento y rendición de cuentas | — |
+
+- Creación (art. 10): se publica en el boletín oficial que corresponda (en las entidades locales, el de la PROVINCIA) y en el directorio del Punto de Acceso General. Debe indicar al menos el ámbito, la dirección electrónica, el titular y los órganos encargados de la gestión.
+- En el ámbito estatal hacen falta, además, informes previos favorables de los ministerios competentes y una memoria justificativa y económica (arts. 10.3 y 10.4).
+- La sede asociada tiene consideración de sede electrónica a todos los efectos (art. 10.1).
+- Enlaces (art. 12.2): si una sede enlaza a otra, responde de ese contenido el titular de la sede ENLAZADA.
+- Principios de la sede (art. 38.3 Ley 40/2015): transparencia, publicidad, responsabilidad, calidad, seguridad, disponibilidad, accesibilidad, neutralidad e interoperabilidad.
+
+### 10. Carpeta Ciudadana, registros y notificaciones en el RD 203/2021
+- Carpeta Ciudadana (art. 8): además del interesado, pueden acceder sus representantes legales y quien tenga un poder GENERAL inscrito en el Registro Electrónico de Apoderamientos. Permite seguir los procedimientos, ver comunicaciones y notificaciones, saber qué datos propios tiene el sector público estatal y obtener certificaciones.
+- La DEHú está alojada en la sede del Punto de Acceso General de la AGE (arts. 7.4 y 44).
+- Registro Electrónico General de la AGE (art. 38): conjunto agregado de los asientos de las unidades, de las aplicaciones de los procedimientos y de los servicios electrónicos.
+- Oficinas de asistencia en materia de registros (art. 40): son ÓRGANOS administrativos. Digitalizan y anotan los escritos en papel, emiten recibos, expiden copias electrónicas auténticas, informan sobre identificación y firma, e identifican o firman por interesados no obligados.
+- Funcionario habilitado (art. 30): el interesado se identifica y presta su consentimiento EXPRESO, del que queda constancia por escrito. Solo vale para quienes no están obligados a relacionarse electrónicamente.
+- Registro de Funcionarios Habilitados (art. 31): incluye a los habilitados para identificación y firma y para expedir copias auténticas. Debe ser interoperable con los de las comunidades autónomas y las entidades locales (preguntado en examen).
+- Registro Electrónico de Apoderamientos (art. 33): poderes generales, poderes para actuar ante una Administración u organismo concreto y poderes para trámites determinados.
+- Documentos en papel que no se pueden devolver al presentarlos (art. 53): se conservan a disposición del interesado 6 MESES.
+- Subsanación (art. 14): quien esté obligado al medio electrónico y no lo use tiene 10 DÍAS para subsanar. Si es una solicitud, la fecha de presentación es la de la subsanación.
+- Código malicioso (art. 39.2): si se detecta en un documento ya registrado, se pide al interesado que lo subsane.
+- Aviso de notificación (art. 43): es informativo. Su falta no invalida la notificación.
+
+### 11. CSV, actuación automatizada, documento y expediente
+- CSV (art. 21): garantiza el origen y la integridad mediante el acceso a la sede, es ÚNICO para cada documento y se vincula al documento y, en su caso, al firmante. Si el documento se modifica, se genera uno nuevo con un CSV distinto. La verificación es directa y gratuita.
+- Actuación automatizada estatal (art. 13): se autoriza por resolución del titular del órgano competente, se publica en la sede e indica los recursos que proceden, el órgano y el plazo. También debe fijar medidas para proteger los derechos de los interesados.
+- Referencia temporal (art. 50): marca de tiempo (asigna fecha y, en su caso, hora) o sello electrónico cualificado de tiempo (interviene un prestador cualificado).
+- Expediente electrónico (art. 51): el foliado se hace mediante un ÍNDICE electrónico autenticado, firmado por el titular del órgano o sellado si se forma de manera automática. Un documento puede formar parte de varios expedientes.
+- Remisión de expedientes (art. 63): equivale a la remisión facilitar la dirección electrónica o el localizador que da acceso al expediente.
+- Transmisiones de datos (art. 61): las realizadas a través de plataformas de intermediación tienen consideración de certificados administrativos. La plataforma deja constancia de la fecha, la hora y el procedimiento al que se refiere la consulta (art. 62).
+
+### 12. Otros servicios comunes que han salido en examen
+| Servicio | Qué hay que saber |
+| --- | --- |
+| SCSP v3 | Sustitución de Certificados en Soporte Papel: protocolo y componentes para intercambiar datos entre Administraciones. «SCSP – SOAP» no es un producto de su portfolio |
+| Nodo eIDAS español | Intercambia mensajes conforme al estándar SAML 2.0 |
+| CIRCABC | Herramienta de trabajo en grupo para intercambiar información y colaborar (el examen la escribió «CIRCAB») |
+| eVisor | Genera copias auténticas en papel de documentos con firma electrónica y justificantes de firma |
+| Cl@ve | Además de identificar, da acceso a la firma con certificados centralizados (Resolución de 14 de diciembre de 2015) |
+| PID | Ofrece identidad, residencia, desempleo, títulos o estar al corriente de pago, entre otros. «Datos de patrimonio» fue el distractor |
+
+### 13. Cómo lo pregunta el tribunal
+- RD 203/2021: principio de proactividad (art. 2), canales de asistencia (art. 4: la «cita previa» NO es un canal), Carpeta Ciudadana (art. 8), contenido mínimo de la sede (art. 11) y funcionarios habilitados (art. 31).
+- Servicios comunes: se da la función y se pide el nombre, o al revés. Domina Red SARA, DIR3, NEDAES, PID, SCSP, CIRCABC, eVisor y Port@firmas.
+- Registro electrónico: admite documentos las 24 horas de todos los días del año.
+- Trampa habitual: mezclar portal, sede y Punto de Acceso General, o Notific@ con la DEHú.
+
 ### Trampas típicas del tribunal INAP
 - Sede y portal se regulan en la Ley 40/2015 (arts. 38 y 39), no en la Ley 39/2015.
 - Las sedes de la AGE se crean por orden del titular del Departamento o resolución del titular del organismo, publicada en el BOE.
@@ -1888,11 +2119,28 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 - Principio de proactividad del RD 203/2021: servicios precumplimentados y anticiparse a las necesidades.
 - La aceptación de MiDNI es obligatoria desde el 2-4-2026 solo para la identificación presencial; no sustituye todavía a Cl@ve o al certificado en los trámites en línea.
 - La SGAD está suprimida: sus funciones las ejerce la Agencia Estatal de Administración Digital (RD 1118/2024), aunque las normas anteriores sigan nombrando a la SGAD.
+- El contenido mínimo de la sede incluye la normativa del REGISTRO al que se accede (art. 11.1.e).
+- Si una sede enlaza a otra, responde del contenido el titular de la sede enlazada.
+- A la Carpeta Ciudadana acceden también los representantes legales y quien tenga poder general inscrito, no cualquier apoderado.
+- La «cita previa» no figura entre los canales de asistencia del art. 4 RD 203/2021.
+- Las sedes de las entidades locales se publican en el boletín oficial de la provincia.
 
 ### Flashcards de memorización rápida
 - **P:** ¿Dónde se accede a la Carpeta Ciudadana del sector público estatal? **R:** En la sede electrónica asociada del Punto de Acceso General de la AGE (administracion.gob.es).
 - **P:** Principio de proactividad (art. 2 RD 203/2021) **R:** Proporcionar servicios precumplimentados y anticiparse a las posibles necesidades del usuario.
 - **P:** Sistemas de firma de la actuación administrativa automatizada (art. 42 Ley 40/2015) **R:** Sello electrónico de Administración, órgano u organismo, o Código Seguro de Verificación (CSV).
+- **P:** Canales de asistencia (art. 4 RD 203/2021) **R:** Presencial, portales y sedes, redes sociales, teléfono, correo electrónico y cualquier otro que se establezca.
+- **P:** Principios del art. 2 RD 203/2021 **R:** Neutralidad tecnológica y adaptabilidad, accesibilidad, facilidad de uso, interoperabilidad, proporcionalidad, y personalización y proactividad.
+- **P:** ¿Dónde está alojada la DEHú? **R:** En la sede electrónica del Punto de Acceso General de la AGE.
+- **P:** Diferencia entre Notific@ y DEHú **R:** Notific@ gestiona y envía las notificaciones; la DEHú es el punto donde el interesado las consulta.
+- **P:** Diferencia entre DIR3 y SIA **R:** DIR3: unidades orgánicas y oficinas. SIA: procedimientos y servicios.
+- **P:** Diferencia entre PID y SIR **R:** PID: consulta y verificación de datos. SIR: intercambio de asientos registrales.
+- **P:** ¿Qué ocurre con el CSV si se modifica el documento? **R:** Se genera un documento nuevo con un CSV diferente (art. 21 RD 203/2021).
+- **P:** Plazo para subsanar el no uso de medios electrónicos **R:** 10 días; si es una solicitud, la fecha de presentación es la de la subsanación (art. 14 RD 203/2021).
+- **P:** Conservación de documentos en papel no devueltos **R:** 6 meses a disposición del interesado (art. 53 RD 203/2021).
+- **P:** ¿Cómo se folia un expediente electrónico? **R:** Con un índice electrónico autenticado, firmado o sellado (art. 51 RD 203/2021).
+- **P:** Estándar de mensajes del nodo eIDAS español **R:** SAML 2.0.
+- **P:** ¿Quién sustituyó a la SGAD? **R:** La Agencia Estatal de Administración Digital (RD 1118/2024), constituida el 21-2-2025.
 
 ### Preguntas oficiales reales INAP 2019-2025 (16 preguntas)
 1. **[2025]** ¿Cuál de los siguientes NO es uno de los servicios de la Plataforma de Intermediación de Datos?

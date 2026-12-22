@@ -407,7 +407,8 @@
    "lista": [
     "Primera parte: áreas FCAPS, protocolos de gestión (SNMP, CMIP), operaciones y versiones de SNMP (GetBulk, Trap, MIB, v3), qué es AD DS y su jerarquía, ITIL, MDM (Jamf solo para Apple, BYOD) y plataformas de monitorización (Datadog).",
     "Supuesto de sistemas: comandos concretos de Cisco IOS (switchport, ip helper-address), Windows Server (dsa.msc, repadmin /replsummary, GPO sobre una OU), Nagios, etiquetado de VLAN (tagged), enrolamiento en MDM y diagnóstico de problemas físicos (LED naranja de la tarjeta).",
-    "Método: lee qué capa falla (física, enlace, red, servicio) y elige la herramienta de esa capa."
+    "Método: lee qué capa falla (física, enlace, red, servicio) y elige la herramienta de esa capa.",
+    "Red POLAN (Passive Optical LAN): red local que usa fibra óptica PASIVA para llevar los datos desde el equipo central (OLT) hasta los terminales (ONT) mediante divisores ópticos, sin conmutadores electrónicos intermedios en cada planta (preguntado en 2022)."
    ]
   }
  ],

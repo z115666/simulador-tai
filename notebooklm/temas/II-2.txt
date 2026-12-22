@@ -74,7 +74,7 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 | HD (720p) | 1280 × 720 | 16:9 |
 | Full HD (1080p) | 1920 × 1080 | 16:9 |
 | WUXGA | 1920 × 1200 | 16:10 |
-| QHD / 2K (1440p) | 2560 × 1440 | 16:9 |
+| QHD o WQHD (1440p) | 2560 × 1440 | 16:9 |
 | 4K UHD | 3840 × 2160 | 16:9 (DCI 4K de cine: 4096 × 2160) |
 | 8K UHD | 7680 × 4320 | 16:9 |
 
@@ -91,6 +91,77 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 - Códecs de vídeo: H.264/AVC, H.265/HEVC, VP8, VP9 y AV1. De audio: G.711, G.722 (banda ancha) y Opus.
 - Seguridad: salas con contraseña o sala de espera, cifrado extremo a extremo cuando se trate información sensible, y cumplimiento del ENS en las soluciones corporativas.
 
+### 6. Interfaces en detalle y conectores antiguos
+| Interfaz | Claves de examen |
+| --- | --- |
+| USB: topología | Estrella en niveles con un único anfitrión; hasta 127 dispositivos por controlador |
+| USB: transferencias | De control, masivas (bulk: discos), por interrupción (teclado y ratón) e isócronas (audio y vídeo, sin reenvío) |
+| USB-C | CONECTOR reversible de 24 contactos. No implica una velocidad: «USB Type-C es lo mismo que USB 3.1» es falso (preguntado) |
+| FireWire (IEEE 1394) | Bus serie para videocámaras digitales y discos externos (preguntado). 400 Mbit/s (1394a) y 800 Mbit/s (1394b) |
+| eSATA | SATA para discos externos |
+| VGA | Vídeo ANALÓGICO, conector de 15 contactos |
+| DVI | Vídeo: DVI-A analógico, DVI-D digital y DVI-I ambos. No sirve para conectar un SSD (preguntado) |
+| PS/2, puerto serie RS-232 y paralelo | Conectores heredados de teclado y ratón, comunicaciones e impresoras |
+
+- Un puerto físico USB-C puede transportar USB, DisplayPort (modo alternativo), Thunderbolt y alimentación. Hay que mirar las especificaciones del puerto y también las del CABLE.
+- Ancho de banda de vídeo sin comprimir: ancho × alto × bits por píxel × fotogramas por segundo. 4K a 60 Hz y 24 bits: 3840 × 2160 × 24 × 60 ≈ 11,9 Gbit/s, sin contar intervalos ni codificación.
+
+### 7. Discos: geometría, tiempos y cálculos
+- Geometría: plato, cara, pista, cilindro (misma pista en todas las caras) y sector. Capacidad = cilindros × cabezas × sectores por pista × bytes por sector (direccionamiento CHS, hoy sustituido por LBA).
+- Tamaño de sector: 512 bytes (clásico) o 4 KiB (formato avanzado; 512e emula sectores de 512 y 4Kn es nativo).
+- Latencia rotacional media = media vuelta = 30 / rpm segundos. A 7.200 rpm, 4,17 ms; a 10.000 rpm, 3 ms; a 15.000 rpm, 2 ms.
+- IOPS aproximadas de un HDD = 1.000 / (búsqueda + latencia en ms). Con 8,5 ms de búsqueda a 7.200 rpm: 1.000 / 12,67 ≈ 79. Un SSD NVMe alcanza cientos de miles.
+- En un examen oficial la latencia rotacional se definió como el tiempo medio que tarda la aguja en situarse en el sector deseado. Elige esa opción si es la única que habla del SECTOR.
+- Grabación magnética: CMR (pistas separadas) y SMR (pistas solapadas: más capacidad y peor escritura aleatoria). Supervisión del estado: S.M.A.R.T.
+- SSD: se lee y escribe por PÁGINAS, pero se borra por BLOQUES. De ahí la amplificación de escritura, la recolección de basura, TRIM y la nivelación de desgaste. Durabilidad: TBW (terabytes escritos) y DWPD (escrituras completas por día).
+- APFS es el sistema de ficheros de Apple optimizado para SSD y sucesor de HFS+ (preguntado).
+
+### 8. RAID con cálculos
+| Nivel | Mínimo de discos | Fallos tolerados | Capacidad útil con 6 discos de 4 TB |
+| --- | --- | --- | --- |
+| RAID 0 | 2 | 0 | 24 TB |
+| RAID 5 | 3 | 1 | 20 TB |
+| RAID 6 | 4 | 2 | 16 TB |
+| RAID 10 | 4 | 1 por espejo | 12 TB |
+| RAID 50 | 6 | 1 por grupo RAID 5 | 16 TB (dos grupos de 3) |
+| RAID 60 | 8 | 2 por grupo RAID 6 | No es posible con 6 discos |
+
+- RAID 1 con 2 discos de 4 TB da 4 TB útiles. RAID 2, 3 y 4 están en desuso: el 3 y el 4 usan un disco de paridad DEDICADO; el 5 la distribuye.
+- Penalización de escritura aleatoria: RAID 0, 1; RAID 1 y 10, 2; RAID 5, 4; RAID 6, 6 operaciones por escritura.
+- Disco de reserva (hot spare): entra en servicio automáticamente y se reconstruye el conjunto. Con discos grandes, la reconstrucción de un RAID 5 es larga y arriesgada; por eso se prefiere RAID 6.
+- RAID 0+1 (espejo de bandas) tolera peor los fallos que RAID 1+0 (banda de espejos).
+- RAID protege la disponibilidad, no frente a borrados, cifrado por ransomware o incendios: hace falta copia de seguridad (tema IV.2).
+
+### 9. Impresión y digitalización: profundización
+- Proceso láser: carga del tambor, exposición con láser o LED, revelado con tóner, transferencia al papel, FUSIÓN por calor y presión, y limpieza.
+- Cola de impresión (spooling): los trabajos se guardan en disco y se envían a la impresora cuando está disponible.
+- Órdenes de CUPS: lp y lpr (imprimir), lpstat y lpq (ver la cola), cancel y lprm (borrar). Administración web en el puerto 631.
+- Tamaño de un A4 (210 × 297 mm) digitalizado a 200 ppp: 1.654 × 2.339 píxeles ≈ 3,87 millones. Sin comprimir: 0,48 MB en blanco y negro (1 bit), 3,87 MB en grises (8 bits) y 11,6 MB en color (24 bits). Duplicar la resolución multiplica el tamaño por 4.
+- JPEG original: compresión con pérdida y ajustable, sin transparencia ni animación (preguntado). JPEG 2000 admite también compresión sin pérdida.
+- OCR reconoce caracteres; ICR, escritura manual; OMR, marcas (hojas de respuestas de examen).
+- Copia auténtica de un documento en papel: digitalización conforme a la NTI, metadatos y firma o sello del órgano competente (art. 27 de la Ley 39/2015).
+
+### 10. Videoconferencia en detalle
+| Elemento de H.323 | Función |
+| --- | --- |
+| Terminal | Extremo de usuario; audio obligatorio, vídeo y datos opcionales |
+| Gateway | Pasarela hacia otras redes, como RDSI (H.320) o SIP |
+| Gatekeeper | Traducción de direcciones, admisión y control del ancho de banda. Es OPCIONAL |
+| MCU | Conferencias multipunto: controlador (MC, obligatorio) y procesador de medios (MP, opcional) |
+
+- Familia UIT-T: H.320 (RDSI), H.323 (redes de paquetes), H.225 (señalización y RAS), H.245 (control), H.235 (seguridad), H.239 (segundo flujo para presentaciones) y T.120 (datos). Puerto de señalización H.323: TCP 1720.
+- SIP: métodos INVITE, ACK, BYE, CANCEL, REGISTER y OPTIONS. Servidores proxy, de registro y de redirección. Puertos 5060 y 5061 (TLS). La sesión se describe con SDP. Respuestas parecidas a HTTP: 180 Ringing, 200 OK, 404 Not Found.
+- RTP transporta el medio; RTCP informa de la calidad (pérdidas, jitter); SRTP cifra.
+- MCU frente a SFU: la MCU decodifica, MEZCLA y envía un solo flujo (mucha CPU). La SFU REENVÍA los flujos sin mezclarlos (menos CPU en el servidor y más ancho de banda en el cliente).
+- Calidad: la recomendación UIT-T G.114 aconseja un retardo en un sentido de hasta 150 ms. También importan el jitter y la pérdida de paquetes. Se prioriza con QoS (DSCP).
+- Cancelación de eco, supresión de ruido y ubicación de cámara y micrófono influyen tanto como el códec.
+
+### 11. Cómo lo pregunta el tribunal
+- Velocidades máximas: HDMI 2.1 (48 Gbit/s), USB4 (40 Gbit/s) y Thunderbolt 3 (40 Gbit/s).
+- Pares nombre-significado: SAS (Serial Attached SCSI), SSD (Solid State Drive), M.2, Lightning, IPS, IPP.
+- Resoluciones: WQHD es 2560 × 1440; WUXGA, 1920 × 1200.
+- Preguntas de «cuál NO»: DVI no es interfaz de SSD; USB-C no equivale a una versión de USB.
+
 ### Trampas típicas del tribunal INAP
 - NVMe es un PROTOCOLO sobre PCIe, no un tipo de memoria ni un conector (el conector suele ser M.2 o U.2).
 - Latencia rotacional ≠ tiempo de búsqueda: la búsqueda mueve el cabezal; la latencia rotacional es la espera por el giro del plato.
@@ -100,6 +171,14 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 - IPP usa el puerto 631; el 9100 es impresión RAW/JetDirect; LPD usa el 515.
 - NTI de Digitalización: resolución mínima 200 ppp.
 - H.245 es el protocolo de CONTROL de H.323 (negocia capacidades y canales lógicos); la señalización de llamada es H.225.
+- FireWire sirve tanto para videocámaras como para discos externos.
+- El disco se escribe por páginas y se borra por bloques si es SSD; el HDD puede sobrescribir directamente.
+- RAID 3 y 4 usan un disco de paridad dedicado; RAID 5, paridad distribuida.
+- El gatekeeper de H.323 es opcional.
+- La MCU mezcla flujos; la SFU solo los reenvía.
+- DVI-D es digital; VGA es analógico.
+- ppp (puntos por pulgada) mide resolución; ppm, páginas por minuto.
+- Doblar la resolución de un escaneo cuadruplica los píxeles.
 
 ### Flashcards de memorización rápida
 - **P:** Velocidad de USB 2.0 y de USB4 **R:** USB 2.0: 480 Mbit/s. USB4: 40 Gbit/s (USB4 v2: 80 Gbit/s).
@@ -114,8 +193,14 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 - **P:** Función de H.245 **R:** Protocolo de control de H.323: negociación de capacidades y apertura y cierre de canales lógicos multimedia.
 - **P:** Panel LCD con mejor color y ángulos de visión **R:** IPS. TN es más rápido y barato; VA ofrece más contraste.
 - **P:** Límite de tamaño de fichero en FAT32 **R:** 4 GiB por fichero. exFAT lo supera y es nativo en Windows y macOS.
+- **P:** Latencia rotacional media **R:** 30 / rpm segundos: 4,17 ms a 7.200 rpm; 2 ms a 15.000 rpm.
+- **P:** Capacidad útil de RAID 5 y RAID 6 con n discos **R:** (n − 1) y (n − 2) discos.
+- **P:** Tipos de transferencia USB **R:** Control, masiva (bulk), interrupción e isócrona.
+- **P:** Elementos de H.323 **R:** Terminal, gateway, gatekeeper (opcional) y MCU.
+- **P:** Puertos de SIP y H.323 **R:** SIP: 5060 y 5061 (TLS). H.323: TCP 1720.
+- **P:** Fases de la impresión láser **R:** Carga, exposición, revelado, transferencia, fusión y limpieza.
 
-### Preguntas oficiales reales INAP 2019-2025 (27 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** ¿Cuál de las siguientes características describe correctamente una unidad de estado sólido (SSD)?
    - **Respuesta correcta:** Es un dispositivo para almacenar datos en memoria no volátil sin partes móviles.
    - **Clave:** Un SSD guarda los datos en memoria flash no volátil y no tiene partes móviles.
@@ -173,27 +258,18 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 19. **[2024]** Señale la respuesta correcta en relación con la digitalización de imágenes:
    - **Respuesta correcta:** La resolución del escáner se mide en puntos por pulgada (ppp) o píxeles por pulgada (ppi).
    - **Clave:** La resolución del escáner se mide en ppp (ppi o dpi). Más píxeles dan más resolución pero ficheros más grandes. La profundidad de bit es el número de bits por píxel (niveles de color o de gris). Para guardar imágenes sirven muchos formatos, como PNG o PDF.
-20. **[2022]** ¿Cuál de estos tipos de cable NO ofrece ningún tipo de apantallamiento?
-   - **Respuesta correcta:** UTP
-   - **Clave:** UTP (Unshielded Twisted Pair) no tiene ningún apantallamiento. FTP tiene una lámina general y STP apantalla cada par.
-21. **[2019]** ¿Cuál de los siguientes es un tipo de almacenamiento de datos volátil?
+20. **[2019]** ¿Cuál de los siguientes es un tipo de almacenamiento de datos volátil?
    - **Respuesta correcta:** Memoria de acceso aleatorio dinámico.
    - **Clave:** La DRAM (memoria dinámica de acceso aleatorio) es volátil: pierde los datos sin alimentación. Las memorias USB y flash y los discos ópticos no son volátiles.
-22. **[2019]** Indique la velocidad máxima de transferencia del USB 4.0:
+21. **[2019]** Indique la velocidad máxima de transferencia del USB 4.0:
    - **Respuesta correcta:** Hasta 40 Gbps.
    - **Clave:** USB4 alcanza hasta 40 Gbps; la versión USB4 v2 llega a 80 Gbps.
-23. **[2019]** En tecnologías de almacenamiento, el término SAS se corresponde con:
+22. **[2019]** En tecnologías de almacenamiento, el término SAS se corresponde con:
    - **Respuesta correcta:** Serial Attached SCSI.
    - **Clave:** SAS significa Serial Attached SCSI: SCSI serie, punto a punto, compatible con discos SATA.
-24. **[2019]** En el contexto de HTML5, si queremos ocultar una parte de la pantalla hasta que un usuario haya hecho "log in", utilizaremos:
-   - **Respuesta correcta:** El atributo hidden.
-   - **Clave:** El atributo global hidden de HTML5 oculta el elemento, que no se muestra hasta que se quita el atributo, por ejemplo desde JavaScript. Aun así, la información debe protegerse también en el servidor.
-25. **[2018]** La especificación USB 3.2:
+23. **[2018]** La especificación USB 3.2:
    - **Respuesta correcta:** Aumenta la velocidad de transferencia de datos sobre la versión anterior.
    - **Clave:** USB 3.2 (2017) aumenta la velocidad de transferencia: hasta 20 Gbps en el modo Gen 2x2, que usa los dos carriles del conector USB-C. Los 40 Gbps son de USB4/Thunderbolt 3.
-26. **[2018]** En relación con las funciones lógicas básicas. Suponiendo que a=1 y b=1, ¿cuál de las siguientes sentencias es correcta?
-   - **Respuesta correcta:** a XNOR b = 1
-   - **Clave:** XNOR vale 1 cuando las dos entradas son iguales, así que 1 XNOR 1 = 1. En cambio, 1 XOR 1 = 0, 1 NOR 1 = 0 y 1 NAND 1 = 0.
-27. **[2018]** Cuál de los siguientes sistemas de archivos, especialmente diseñado para optimizar dispositivos con memorias SSD, es el sucesor de HFS+
+24. **[2018]** Cuál de los siguientes sistemas de archivos, especialmente diseñado para optimizar dispositivos con memorias SSD, es el sucesor de HFS+
    - **Respuesta correcta:** APFS
    - **Clave:** APFS (Apple File System) sustituye a HFS+ desde macOS High Sierra e iOS 10.3 y está optimizado para SSD (copy-on-write, instantáneas, cifrado nativo).

@@ -92,6 +92,62 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 - Factura electrónica: FACe sigue siendo el punto general de entrada para los proveedores de la AGE; el RD 238/2026 regula la factura B2B entre empresas (ver I.6).
 - Los servicios comunes (Cl@ve, @firma, Notific@, Carpeta Ciudadana, GEISER/ORVE, Inside, Archive, SIR, PID/SCSP…) los presta la Agencia Estatal de Administración Digital (AEAD) y se catalogan en el Portal de Administración Electrónica (PAe).
 
+### 9. La sede electrónica en detalle (arts. 9 a 12 RD 203/2021)
+| Contenido mínimo (art. 11.1) | Servicios mínimos (art. 11.2) |
+| --- | --- |
+| Identificación de la sede, del titular y de los órganos competentes | Acceso a los servicios y trámites, con los plazos máximos de duración |
+| Acto de creación o enlace a su publicación | Enlace para sugerencias y quejas |
+| Información para usarla: mapa, navegación, propiedad intelectual, protección de datos y accesibilidad | Comunicación y reclamación en materia de accesibilidad |
+| Sistemas de identificación y firma admitidos | Verificación de los certificados de la sede |
+| NORMATIVA REGULADORA DEL REGISTRO al que se accede (preguntado en examen) | Verificación de los sellos electrónicos |
+| Fecha y hora oficial y calendario de días inhábiles | Comprobación de la autenticidad e integridad de los documentos con CSV |
+| Incidencias técnicas y ampliaciones de plazo acordadas | Modelos normalizados y sistemas de presentación masiva, de uso voluntario |
+| Relación actualizada de servicios, procedimientos y trámites | Consulta del directorio de oficinas de asistencia en materia de registros |
+| Relación de actuaciones administrativas automatizadas, con su diseño, funcionamiento y rendición de cuentas | — |
+
+- Creación (art. 10): se publica en el boletín oficial que corresponda (en las entidades locales, el de la PROVINCIA) y en el directorio del Punto de Acceso General. Debe indicar al menos el ámbito, la dirección electrónica, el titular y los órganos encargados de la gestión.
+- En el ámbito estatal hacen falta, además, informes previos favorables de los ministerios competentes y una memoria justificativa y económica (arts. 10.3 y 10.4).
+- La sede asociada tiene consideración de sede electrónica a todos los efectos (art. 10.1).
+- Enlaces (art. 12.2): si una sede enlaza a otra, responde de ese contenido el titular de la sede ENLAZADA.
+- Principios de la sede (art. 38.3 Ley 40/2015): transparencia, publicidad, responsabilidad, calidad, seguridad, disponibilidad, accesibilidad, neutralidad e interoperabilidad.
+
+### 10. Carpeta Ciudadana, registros y notificaciones en el RD 203/2021
+- Carpeta Ciudadana (art. 8): además del interesado, pueden acceder sus representantes legales y quien tenga un poder GENERAL inscrito en el Registro Electrónico de Apoderamientos. Permite seguir los procedimientos, ver comunicaciones y notificaciones, saber qué datos propios tiene el sector público estatal y obtener certificaciones.
+- La DEHú está alojada en la sede del Punto de Acceso General de la AGE (arts. 7.4 y 44).
+- Registro Electrónico General de la AGE (art. 38): conjunto agregado de los asientos de las unidades, de las aplicaciones de los procedimientos y de los servicios electrónicos.
+- Oficinas de asistencia en materia de registros (art. 40): son ÓRGANOS administrativos. Digitalizan y anotan los escritos en papel, emiten recibos, expiden copias electrónicas auténticas, informan sobre identificación y firma, e identifican o firman por interesados no obligados.
+- Funcionario habilitado (art. 30): el interesado se identifica y presta su consentimiento EXPRESO, del que queda constancia por escrito. Solo vale para quienes no están obligados a relacionarse electrónicamente.
+- Registro de Funcionarios Habilitados (art. 31): incluye a los habilitados para identificación y firma y para expedir copias auténticas. Debe ser interoperable con los de las comunidades autónomas y las entidades locales (preguntado en examen).
+- Registro Electrónico de Apoderamientos (art. 33): poderes generales, poderes para actuar ante una Administración u organismo concreto y poderes para trámites determinados.
+- Documentos en papel que no se pueden devolver al presentarlos (art. 53): se conservan a disposición del interesado 6 MESES.
+- Subsanación (art. 14): quien esté obligado al medio electrónico y no lo use tiene 10 DÍAS para subsanar. Si es una solicitud, la fecha de presentación es la de la subsanación.
+- Código malicioso (art. 39.2): si se detecta en un documento ya registrado, se pide al interesado que lo subsane.
+- Aviso de notificación (art. 43): es informativo. Su falta no invalida la notificación.
+
+### 11. CSV, actuación automatizada, documento y expediente
+- CSV (art. 21): garantiza el origen y la integridad mediante el acceso a la sede, es ÚNICO para cada documento y se vincula al documento y, en su caso, al firmante. Si el documento se modifica, se genera uno nuevo con un CSV distinto. La verificación es directa y gratuita.
+- Actuación automatizada estatal (art. 13): se autoriza por resolución del titular del órgano competente, se publica en la sede e indica los recursos que proceden, el órgano y el plazo. También debe fijar medidas para proteger los derechos de los interesados.
+- Referencia temporal (art. 50): marca de tiempo (asigna fecha y, en su caso, hora) o sello electrónico cualificado de tiempo (interviene un prestador cualificado).
+- Expediente electrónico (art. 51): el foliado se hace mediante un ÍNDICE electrónico autenticado, firmado por el titular del órgano o sellado si se forma de manera automática. Un documento puede formar parte de varios expedientes.
+- Remisión de expedientes (art. 63): equivale a la remisión facilitar la dirección electrónica o el localizador que da acceso al expediente.
+- Transmisiones de datos (art. 61): las realizadas a través de plataformas de intermediación tienen consideración de certificados administrativos. La plataforma deja constancia de la fecha, la hora y el procedimiento al que se refiere la consulta (art. 62).
+
+### 12. Otros servicios comunes que han salido en examen
+| Servicio | Qué hay que saber |
+| --- | --- |
+| SCSP v3 | Sustitución de Certificados en Soporte Papel: protocolo y componentes para intercambiar datos entre Administraciones. «SCSP – SOAP» no es un producto de su portfolio |
+| Nodo eIDAS español | Intercambia mensajes conforme al estándar SAML 2.0 |
+| CIRCABC | Herramienta de trabajo en grupo para intercambiar información y colaborar (el examen la escribió «CIRCAB») |
+| eVisor | Genera copias auténticas en papel de documentos con firma electrónica y justificantes de firma |
+| Cl@ve | Además de identificar, da acceso a la firma con certificados centralizados (Resolución de 14 de diciembre de 2015) |
+| PID | Ofrece identidad, residencia, desempleo, títulos o estar al corriente de pago, entre otros. «Datos de patrimonio» fue el distractor |
+
+### 13. Cómo lo pregunta el tribunal
+- RD 203/2021: principio de proactividad (art. 2), canales de asistencia (art. 4: la «cita previa» NO es un canal), Carpeta Ciudadana (art. 8), contenido mínimo de la sede (art. 11) y funcionarios habilitados (art. 31).
+- Servicios comunes: se da la función y se pide el nombre, o al revés. Domina Red SARA, DIR3, NEDAES, PID, SCSP, CIRCABC, eVisor y Port@firmas.
+- Registro electrónico: admite documentos las 24 horas de todos los días del año.
+- Trampa habitual: mezclar portal, sede y Punto de Acceso General, o Notific@ con la DEHú.
+
 ### Trampas típicas del tribunal INAP
 - Sede y portal se regulan en la Ley 40/2015 (arts. 38 y 39), no en la Ley 39/2015.
 - Las sedes de la AGE se crean por orden del titular del Departamento o resolución del titular del organismo, publicada en el BOE.
@@ -104,11 +160,28 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 - Principio de proactividad del RD 203/2021: servicios precumplimentados y anticiparse a las necesidades.
 - La aceptación de MiDNI es obligatoria desde el 2-4-2026 solo para la identificación presencial; no sustituye todavía a Cl@ve o al certificado en los trámites en línea.
 - La SGAD está suprimida: sus funciones las ejerce la Agencia Estatal de Administración Digital (RD 1118/2024), aunque las normas anteriores sigan nombrando a la SGAD.
+- El contenido mínimo de la sede incluye la normativa del REGISTRO al que se accede (art. 11.1.e).
+- Si una sede enlaza a otra, responde del contenido el titular de la sede enlazada.
+- A la Carpeta Ciudadana acceden también los representantes legales y quien tenga poder general inscrito, no cualquier apoderado.
+- La «cita previa» no figura entre los canales de asistencia del art. 4 RD 203/2021.
+- Las sedes de las entidades locales se publican en el boletín oficial de la provincia.
 
 ### Flashcards de memorización rápida
 - **P:** ¿Dónde se accede a la Carpeta Ciudadana del sector público estatal? **R:** En la sede electrónica asociada del Punto de Acceso General de la AGE (administracion.gob.es).
 - **P:** Principio de proactividad (art. 2 RD 203/2021) **R:** Proporcionar servicios precumplimentados y anticiparse a las posibles necesidades del usuario.
 - **P:** Sistemas de firma de la actuación administrativa automatizada (art. 42 Ley 40/2015) **R:** Sello electrónico de Administración, órgano u organismo, o Código Seguro de Verificación (CSV).
+- **P:** Canales de asistencia (art. 4 RD 203/2021) **R:** Presencial, portales y sedes, redes sociales, teléfono, correo electrónico y cualquier otro que se establezca.
+- **P:** Principios del art. 2 RD 203/2021 **R:** Neutralidad tecnológica y adaptabilidad, accesibilidad, facilidad de uso, interoperabilidad, proporcionalidad, y personalización y proactividad.
+- **P:** ¿Dónde está alojada la DEHú? **R:** En la sede electrónica del Punto de Acceso General de la AGE.
+- **P:** Diferencia entre Notific@ y DEHú **R:** Notific@ gestiona y envía las notificaciones; la DEHú es el punto donde el interesado las consulta.
+- **P:** Diferencia entre DIR3 y SIA **R:** DIR3: unidades orgánicas y oficinas. SIA: procedimientos y servicios.
+- **P:** Diferencia entre PID y SIR **R:** PID: consulta y verificación de datos. SIR: intercambio de asientos registrales.
+- **P:** ¿Qué ocurre con el CSV si se modifica el documento? **R:** Se genera un documento nuevo con un CSV diferente (art. 21 RD 203/2021).
+- **P:** Plazo para subsanar el no uso de medios electrónicos **R:** 10 días; si es una solicitud, la fecha de presentación es la de la subsanación (art. 14 RD 203/2021).
+- **P:** Conservación de documentos en papel no devueltos **R:** 6 meses a disposición del interesado (art. 53 RD 203/2021).
+- **P:** ¿Cómo se folia un expediente electrónico? **R:** Con un índice electrónico autenticado, firmado o sellado (art. 51 RD 203/2021).
+- **P:** Estándar de mensajes del nodo eIDAS español **R:** SAML 2.0.
+- **P:** ¿Quién sustituyó a la SGAD? **R:** La Agencia Estatal de Administración Digital (RD 1118/2024), constituida el 21-2-2025.
 
 ### Preguntas oficiales reales INAP 2019-2025 (16 preguntas)
 1. **[2025]** ¿Cuál de los siguientes NO es uno de los servicios de la Plataforma de Intermediación de Datos?

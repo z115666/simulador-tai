@@ -19,10 +19,8 @@ Qué es un sistema de información y cómo se representa la información dentro 
 - Prefijos binarios IEC 80000-13 (KiB, MiB…)
 
 ### 1. Informática y sistema de información
-Informática: tratamiento automático de la información mediante ordenadores. Un dato es un hecho sin interpretar; la información es el dato procesado con significado para quien lo recibe.
-
-Elementos constitutivos de un sistema de información (SI): hardware, software, datos, procedimientos (normas de uso), personas (usuarios y técnicos) y comunicaciones/redes. Un sistema informático es la parte tecnológica (hardware + software + datos) del SI.
-
+- Informática: tratamiento automático de la información mediante ordenadores. Un dato es un hecho sin interpretar; la información es el dato procesado con significado para quien lo recibe.
+- Elementos constitutivos de un sistema de información (SI): hardware, software, datos, procedimientos (normas de uso), personas (usuarios y técnicos) y comunicaciones/redes. Un sistema informático es la parte tecnológica (hardware + software + datos) del SI.
 - Comunicación de la información: emisor → codificador → canal (con ruido) → decodificador → receptor; el mensaje se transmite con un código común.
 - Detección de errores: bit de paridad (detecta errores de un número impar de bits), suma de comprobación (checksum) y CRC (polinómico, muy usado en Ethernet y almacenamiento).
 - Corrección de errores: código Hamming (corrige 1 bit y detecta 2 en su versión extendida SECDED), códigos Reed-Solomon (CD, DVD, QR) y memoria ECC en servidores.
@@ -52,6 +50,7 @@ Sistema posicional en base b: cada dígito vale d·b^posición. Para pasar de bi
 - ASCII: 7 bits, 128 caracteres (0-31 de control; «A»=65, «a»=97, «0»=48). ASCII extendido / ISO-8859-1 (Latin-1) e ISO-8859-15 (añade €): 8 bits.
 - Unicode asigna un punto de código a cada carácter (U+0000 a U+10FFFF). Codificaciones: UTF-8 (1 a 4 bytes, compatible con ASCII, la estándar en web), UTF-16 (2 o 4 bytes, con pares sustitutos) y UTF-32 (4 bytes fijos).
 - Unidades: bit, nibble (4 bits), byte u octeto (8 bits). Prefijos SI decimales (1 kB = 1000 B, 1 MB = 10⁶ B) frente a prefijos binarios IEC (1 KiB = 1024 B, 1 MiB = 2²⁰ B, 1 GiB = 2³⁰ B).
+- EBCDIC: código de 8 bits de los grandes ordenadores de IBM, incompatible con ASCII.
 
 ### 4. Arquitectura del ordenador: CPU
 Arquitectura Von Neumann: programa almacenado en una memoria única compartida por datos e instrucciones a través del mismo bus (de ahí el «cuello de botella de Von Neumann»). Arquitectura Harvard: memorias y buses separados para instrucciones y datos, lo que permite acceder a ambos a la vez (microcontroladores, DSP y cachés L1 divididas).
@@ -91,6 +90,94 @@ Arquitectura Von Neumann: programa almacenado en una memoria única compartida p
 - Firmware: BIOS (heredado, tablas de particiones MBR) frente a UEFI (discos GPT de más de 2 TiB, arranque seguro Secure Boot, interfaz gráfica). El chip TPM 2.0 guarda claves (BitLocker, arranque medido) y es requisito de Windows 11.
 - Fuente de alimentación (eficiencia certificada 80 PLUS), refrigeración (disipador, ventiladores, refrigeración líquida), tarjeta gráfica o GPU (dedicada o integrada en la CPU), tarjeta de red (NIC) y controladores de almacenamiento.
 - Procesadores actuales: x86-64 de Intel y AMD; ARM en móviles, tabletas, Apple Silicon (M1 a M5) y servidores (Graviton, Ampere); RISC-V como juego de instrucciones abierto.
+- Medidas de los factores de forma: ATX, 305 × 244 mm; micro-ATX, 244 × 244 mm; mini-ITX, 170 × 170 mm.
+- RAM-CMOS: pequeña memoria alimentada por una pila que guardaba la configuración de la BIOS y mantiene el reloj en hora.
+
+### 7. Aritmética binaria con ejemplos resueltos
+- De decimal a binario: divisiones sucesivas entre 2, o descomposición en potencias. 450 = 256 + 128 + 64 + 2 → 111000010 en binario = 702 en octal = 1C2 en hexadecimal (preguntado en examen).
+- De binario a hexadecimal: agrupa de 4 en 4 desde la derecha. 1 1100 0010 → 1C2. A octal, de 3 en 3: 111 000 010 → 702.
+- Fracciones: multiplica por 2 y toma la parte entera. 0,625 → 0,625 × 2 = 1,25 (1); 0,25 × 2 = 0,5 (0); 0,5 × 2 = 1,0 (1) → 0,101.
+- Complemento a 2 de −45 con 8 bits: 45 = 00101101; se invierte: 11010010; se suma 1: 11010011 (D3). Comprobación: 256 − 45 = 211 = D3.
+- Resta como suma: A − B = A + C2(B), descartando el acarreo final. Hay DESBORDAMIENTO (overflow) si se suman dos números del mismo signo y el resultado sale con el signo contrario.
+- Extensión de signo: para pasar de 8 a 16 bits en C2 se repite el bit de signo por la izquierda.
+- IEEE 754 simple de −6,5: 6,5 = 110,1 = 1,101 × 2². Signo 1; exponente 2 + 127 = 129 = 10000001; mantisa 101000…0. Resultado: C0D00000 en hexadecimal.
+- Valores especiales de IEEE 754: exponente todo ceros y mantisa 0 → cero; exponente todo ceros y mantisa distinta de 0 → subnormal; exponente todo unos y mantisa 0 → infinito; exponente todo unos y mantisa distinta de 0 → NaN.
+- Los reales en coma flotante son una APROXIMACIÓN: 0,1 no tiene representación exacta en binario. Otros tamaños: media precisión (16 bits: 1, 5 y 10) y cuádruple (128 bits: 1, 15 y 112).
+- Una palabra es número hexadecimal válido solo si usa 0-9 y A-F: «ACCEDA» lo es (preguntado en examen).
+- Código Gray: dos valores consecutivos se diferencian en UN solo bit (0 = 000, 1 = 001, 2 = 011, 3 = 010, 4 = 110). Se obtiene con n XOR (n desplazado un bit a la derecha). Se usa en codificadores de posición y mapas de Karnaugh.
+
+### 8. Lógica digital
+| A | B | AND | OR | XOR | NAND | NOR | XNOR |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 |
+| 0 | 1 | 0 | 1 | 1 | 1 | 0 | 0 |
+| 1 | 0 | 0 | 1 | 1 | 1 | 0 | 0 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
+
+- XOR vale 1 cuando las entradas son DISTINTAS; XNOR, cuando son IGUALES. Preguntado dos veces: con a=0 y b=1, «a NOR b = 1» es falso; con a=1 y b=1, «a XNOR b = 1» es correcto.
+- Leyes de De Morgan: NOT (A AND B) = NOT A OR NOT B; NOT (A OR B) = NOT A AND NOT B.
+- NAND y NOR son puertas universales: con cualquiera de las dos se puede construir cualquier función lógica.
+- Circuitos combinacionales: la salida depende solo de las entradas (sumador, multiplexor, decodificador). Secuenciales: también del estado anterior (biestables, registros, contadores).
+- Máscaras de bits: AND para borrar o consultar bits, OR para activarlos y XOR para invertirlos.
+
+### 9. Detección y corrección de errores
+| Técnica | Cómo funciona | Capacidad |
+| --- | --- | --- |
+| Paridad par o impar | Un bit que hace par o impar el número total de unos | Detecta un número IMPAR de bits erróneos; no corrige |
+| Paridad cruzada (LRC + VRC) | Paridad por filas y por columnas | Localiza y corrige 1 bit |
+| Checksum | Suma en complemento a 1 de los bloques | Detección; usado en IP, TCP y UDP |
+| CRC | Resto de una división por un polinomio generador de grado r: añade r bits | Detecta todas las ráfagas de longitud menor o igual que r. Ethernet usa CRC-32 |
+| Hamming | r bits de control tales que 2 elevado a r sea mayor o igual que m + r + 1 | Corrige 1 bit. Para 4 bits de datos, 3 de control; para 8, 4; para 64, 7 |
+| SECDED | Hamming más un bit de paridad global | Corrige 1 y detecta 2. Memoria ECC: 64 + 8 bits |
+| Reed-Solomon | Trabaja con símbolos, no con bits | Corrige ráfagas: CD, DVD, QR |
+
+- Ejemplo de examen: paridad IMPAR de 0111011 (cinco unos) → bit 0; de 0011100 (tres unos) → bit 0. En ambos casos el total ya era impar.
+- Distancia de Hamming: número de bits en que difieren dos palabras. Para DETECTAR d errores hace falta distancia mínima d + 1; para CORREGIR d errores, 2d + 1.
+
+### 10. Digitalización de la información
+- Pasos: muestreo, cuantificación y codificación. Teorema de Nyquist: la frecuencia de muestreo debe ser al menos el DOBLE de la frecuencia máxima de la señal.
+- Audio de CD: 44.100 Hz × 16 bits × 2 canales = 1.411.200 bit/s. Voz telefónica: 8.000 Hz × 8 bits = 64 kbit/s.
+- Imagen: tamaño = ancho × alto × profundidad de color. Full HD a 24 bits: 1920 × 1080 × 24 = 49.766.400 bits = 6.220.800 bytes ≈ 5,93 MiB sin comprimir.
+- Profundidad de color: con n bits se representan 2ⁿ colores. 1 bit, 2 colores (preguntado); 8 bits, 256; 24 bits, 16,7 millones.
+- Compresión sin pérdida: RLE, Huffman, LZ77 o LZW (ZIP, PNG). Con pérdida: elimina información poco perceptible (JPEG, MP3, H.264).
+- Múltiplos: kilo, mega, giga, tera, peta, exa, zetta, yotta (10²⁴), ronna (10²⁷) y quetta (10³⁰); los dos últimos, desde 2022.
+
+### 11. Rendimiento de la CPU y jerarquía de memoria
+- Tiempo de CPU = número de instrucciones × CPI × periodo de reloj. Ejemplo: 10⁹ instrucciones con CPI 2 a 4 GHz → 0,5 segundos.
+- Medidas: MIPS (millones de instrucciones por segundo), FLOPS (operaciones de COMA FLOTANTE por segundo, preguntado) e IPC (instrucciones por ciclo).
+- Ley de Amdahl: aceleración = 1 / ((1 − p) + p/n). Con un 90 % paralelizable y 10 procesadores se obtiene 5,26, no 10.
+- Riesgos de la segmentación: estructurales (dos etapas piden el mismo recurso), de datos (una instrucción necesita un resultado aún no escrito) y de control (saltos). Se mitigan con adelantamiento (forwarding), paradas, predicción de saltos y ejecución fuera de orden.
+- Correspondencia de la caché: directa (cada bloque tiene una sola línea posible), totalmente asociativa (cualquier línea) y asociativa por conjuntos de n vías (cualquier línea dentro de su conjunto).
+- Ejemplo: caché de 32 KiB, líneas de 64 bytes y 8 vías → 32.768 / (64 × 8) = 64 conjuntos: 6 bits de desplazamiento y 6 de índice.
+- Tiempo medio de acceso = tiempo de acierto + tasa de fallos × penalización. Con 1 ns, 5 % y 100 ns: 6 ns.
+- Tipos de fallo de caché: obligatorio (primer acceso), de capacidad y de conflicto. Coherencia entre núcleos: protocolo MESI (modificado, exclusivo, compartido, inválido).
+- Orden de velocidad, de mayor a menor: registros, caché, memoria principal, SSD, disco magnético, cinta (preguntado).
+- Orden de los bytes: big-endian guarda primero el byte más significativo (orden de red); little-endian, el menos significativo (x86). El valor 12345678h se guarda en little-endian como 78 56 34 12.
+- Ley de Moore: observación de Gordon Moore sobre el número de transistores por chip. En 1965 habló de duplicación anual y en 1975 la corrigió a cada dos años aproximadamente. No es una ley física.
+
+### 12. Instrucciones, direccionamiento, interrupciones y arranque
+| Modo de direccionamiento | Dónde está el operando |
+| --- | --- |
+| Inmediato | En la propia instrucción |
+| Directo o absoluto | En la dirección de memoria que indica la instrucción |
+| Indirecto | La instrucción apunta a una posición que contiene la dirección del operando |
+| Por registro | En un registro de la CPU |
+| Indirecto por registro | En la dirección de memoria que contiene un registro |
+| Relativo | En PC + desplazamiento (saltos) |
+| Indexado o basado | En registro base o índice + desplazamiento (vectores) |
+
+- Unidad de control CABLEADA: rápida y rígida, típica de RISC. MICROPROGRAMADA: más flexible, con memoria de control, esencial en el modelo CISC (preguntado).
+- Interrupciones: hardware enmascarables, no enmascarables (NMI), software (llamadas al sistema) y excepciones (división por cero, fallo de página). La CPU guarda el contexto, consulta el vector de interrupciones y ejecuta la rutina de servicio.
+- E/S mapeada en memoria: los periféricos comparten el espacio de direcciones con la memoria. E/S aislada: espacio propio e instrucciones específicas (IN y OUT en x86).
+- Secuencia de arranque: encendido → firmware (UEFI o BIOS) → POST (autocomprobación) → selección del dispositivo → cargador de arranque → núcleo del sistema operativo.
+- Módulos de memoria: DIMM de DDR4 y de DDR5, 288 contactos con la muesca en distinta posición (no son compatibles). SO-DIMM: 260 en DDR4 y 262 en DDR5. ECC y RDIMM se usan en servidores.
+- Distractor de examen: el «Chip EAC» no es un componente de la placa base.
+
+### 13. Cómo lo pregunta el tribunal
+- Conceptos directos: caché L1, función del bus del sistema, registro de instrucción, ALU, Harvard, RISC (ARM) frente a CISC, y taxonomía de Flynn.
+- Cálculo rápido: conversión de base, paridad, puertas lógicas y profundidad de color. Practícalos sin calculadora.
+- Unidades: orden de los múltiplos (yotta como mayor), nibble y FLOPS.
+- Coma flotante: la doble precisión es una APROXIMACIÓN de 64 bits de un número real.
 
 ### Trampas típicas del tribunal INAP
 - El PC (contador de programa) apunta a la SIGUIENTE instrucción; la instrucción en curso está en el registro de instrucción (IR).
@@ -100,6 +187,14 @@ Arquitectura Von Neumann: programa almacenado en una memoria única compartida p
 - Harvard separa memorias y buses de datos e instrucciones; Von Neumann los comparte.
 - n líneas en el bus de direcciones permiten direccionar 2ⁿ posiciones (32 bits → 4 GiB).
 - 1 KiB = 1024 bytes (IEC); 1 kB = 1000 bytes (SI). El tribunal pregunta la diferencia.
+- XNOR vale 1 cuando las entradas son iguales; XOR, cuando son distintas.
+- La paridad solo detecta un número impar de errores: dos bits cambiados pasan desapercibidos.
+- Hamming corrige 1 bit; para corregir 1 y detectar 2 hace falta el bit adicional (SECDED).
+- ARM es una arquitectura RISC; la microprogramación es propia de CISC.
+- DMA no elimina a la CPU: esta programa la transferencia y recibe una interrupción al final.
+- La memoria caché es SRAM; la memoria principal, DRAM.
+- UEFI usa GPT y permite discos de más de 2 TiB; la BIOS heredada usa MBR.
+- FLOPS mide operaciones de coma flotante por segundo; MIPS, instrucciones.
 
 ### Flashcards de memorización rápida
 - **P:** ¿Qué contiene el contador de programa (PC)? **R:** La dirección de memoria de la siguiente instrucción que se va a ejecutar.
@@ -114,8 +209,13 @@ Arquitectura Von Neumann: programa almacenado en una memoria única compartida p
 - **P:** UTF-8: tamaño de cada carácter **R:** Variable, de 1 a 4 bytes; los caracteres ASCII ocupan 1 byte.
 - **P:** RISC frente a CISC **R:** RISC: instrucciones simples de longitud fija, muchos registros, load/store (ARM, RISC-V). CISC: instrucciones complejas de longitud variable (x86).
 - **P:** ¿Qué aporta UEFI frente a BIOS? **R:** Discos GPT mayores de 2 TiB, Secure Boot, arranque más rápido e interfaz gráfica.
+- **P:** 450 en binario, octal y hexadecimal **R:** 111000010, 702 y 1C2.
+- **P:** Regla de desbordamiento en complemento a 2 **R:** Se suman dos números del mismo signo y el resultado tiene el signo contrario.
+- **P:** Condición de bits de control de Hamming **R:** 2 elevado a r ≥ m + r + 1, con m bits de datos y r de control.
+- **P:** Teorema de Nyquist **R:** La frecuencia de muestreo debe ser al menos el doble de la frecuencia máxima de la señal.
+- **P:** Ley de Amdahl **R:** Aceleración = 1 / ((1 − p) + p/n), con p la fracción paralelizable y n los procesadores.
 
-### Preguntas oficiales reales INAP 2019-2025 (23 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (25 preguntas)
 1. **[2025]** ¿Qué nivel de caché está integrado físicamente dentro del núcleo del procesador, es el más rápido y tiene la menor capacidad de almacenamiento?
    - **Respuesta correcta:** Caché L1.
    - **Clave:** La caché L1 está dentro de cada núcleo: es la más rápida y la de menor capacidad. L2 suele ser por núcleo y L3, compartida.
@@ -167,22 +267,28 @@ Arquitectura Von Neumann: programa almacenado en una memoria única compartida p
 17. **[2024]** Según el estándar IEEE 754-2008, un número en coma flotante de doble precisión es:
    - **Respuesta correcta:** Una aproximación de 64 bits de un número real.
    - **Clave:** En IEEE 754 la doble precisión (binary64) usa 64 bits: 1 de signo, 11 de exponente y 52 de mantisa. La simple precisión usa 32 bits.
-18. **[2024]** ¿Cuál de las siguientes respuestas se corresponden con el número 450 estando este representado en base decimal?
+18. **[2024]** En sistemas operativos, cuando hablamos de Registro de Instrucción, ¿a qué nos estamos refiriendo?
+   - **Respuesta correcta:** Al registro que contiene la última instrucción leída.
+   - **Clave:** El registro de instrucción (IR) contiene la instrucción que se acaba de leer de memoria y que se va a decodificar y ejecutar. El contador de programa (PC) contiene la dirección de la siguiente instrucción.
+19. **[2024]** ¿Cuál de las siguientes respuestas se corresponden con el número 450 estando este representado en base decimal?
    - **Respuesta correcta:** 111000010 en binario.
    - **Clave:** 450 = 256 + 128 + 64 + 2 = 111000010₂. En octal es 702 y en hexadecimal, 1C2; 1F4 sería 500.
-19. **[2022]** La unidad de medida de la potencia de un microprocesador, FLOPS, indica:
+20. **[2022]** La unidad de medida de la potencia de un microprocesador, FLOPS, indica:
    - **Respuesta correcta:** El número de operaciones de coma flotante por segundo que puede realizar.
    - **Clave:** FLOPS son las operaciones de coma flotante por segundo; los supercomputadores se miden en petaFLOPS o exaFLOPS. Las instrucciones por segundo se miden en MIPS y la frecuencia de reloj, en Hz.
-20. **[2022]** ¿Cómo se denomina a la agrupación de 4 bits?
+21. **[2022]** ¿Cómo se denomina a la agrupación de 4 bits?
    - **Respuesta correcta:** Nibble
    - **Clave:** Un nibble (o cuarteto) son 4 bits, medio byte, y equivale a un dígito hexadecimal.
-21. **[2019]** La arquitectura de ordenadores Harvard:
+22. **[2019]** La arquitectura de ordenadores Harvard:
    - **Respuesta correcta:** Tiene dos espacios de memoria separados, uno para datos y otro para instrucciones.
    - **Clave:** La arquitectura Harvard separa la memoria y los buses de instrucciones y de datos. Von Neumann usa una memoria única para ambos.
-22. **[2018]** Indique qué ordenación es correcta respecto a la velocidad de acceso a los datos en distintos tipos de memoria de más rápida a menos rápida:
+23. **[2018]** Indique qué ordenación es correcta respecto a la velocidad de acceso a los datos en distintos tipos de memoria de más rápida a menos rápida:
    - **Respuesta correcta:** Registros de la CPU, Memoria Caché, Memoria Principal (RAM), Discos magnéticos.
    - **Clave:** Orden de más rápida a más lenta: registros de la CPU, caché (L1, L2, L3), RAM, SSD y discos magnéticos. Cuanto más rápida es la memoria, más cara y de menor capacidad.
-23. **[2018]** En una transmisión se envían secuencialmente dos tramas (A:0111011 ; B:0011100). Para incorporar un mecanismo de detección de errores se va a añadir un bit de paridad impar a cada una. ¿Cuáles serían los bits de paridad impar en cada caso?
+24. **[2018]** En relación con las funciones lógicas básicas. Suponiendo que a=1 y b=1, ¿cuál de las siguientes sentencias es correcta?
+   - **Respuesta correcta:** a XNOR b = 1
+   - **Clave:** XNOR vale 1 cuando las dos entradas son iguales, así que 1 XNOR 1 = 1. En cambio, 1 XOR 1 = 0, 1 NOR 1 = 0 y 1 NAND 1 = 0.
+25. **[2018]** En una transmisión se envían secuencialmente dos tramas (A:0111011 ; B:0011100). Para incorporar un mecanismo de detección de errores se va a añadir un bit de paridad impar a cada una. ¿Cuáles serían los bits de paridad impar en cada caso?
    - **Respuesta correcta:** A:0 ; B:0
    - **Clave:** Paridad impar: el total de unos debe ser impar. A tiene cinco unos (bit 0) y B tiene tres (bit 0).
 
@@ -259,7 +365,7 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 | HD (720p) | 1280 × 720 | 16:9 |
 | Full HD (1080p) | 1920 × 1080 | 16:9 |
 | WUXGA | 1920 × 1200 | 16:10 |
-| QHD / 2K (1440p) | 2560 × 1440 | 16:9 |
+| QHD o WQHD (1440p) | 2560 × 1440 | 16:9 |
 | 4K UHD | 3840 × 2160 | 16:9 (DCI 4K de cine: 4096 × 2160) |
 | 8K UHD | 7680 × 4320 | 16:9 |
 
@@ -276,6 +382,77 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 - Códecs de vídeo: H.264/AVC, H.265/HEVC, VP8, VP9 y AV1. De audio: G.711, G.722 (banda ancha) y Opus.
 - Seguridad: salas con contraseña o sala de espera, cifrado extremo a extremo cuando se trate información sensible, y cumplimiento del ENS en las soluciones corporativas.
 
+### 6. Interfaces en detalle y conectores antiguos
+| Interfaz | Claves de examen |
+| --- | --- |
+| USB: topología | Estrella en niveles con un único anfitrión; hasta 127 dispositivos por controlador |
+| USB: transferencias | De control, masivas (bulk: discos), por interrupción (teclado y ratón) e isócronas (audio y vídeo, sin reenvío) |
+| USB-C | CONECTOR reversible de 24 contactos. No implica una velocidad: «USB Type-C es lo mismo que USB 3.1» es falso (preguntado) |
+| FireWire (IEEE 1394) | Bus serie para videocámaras digitales y discos externos (preguntado). 400 Mbit/s (1394a) y 800 Mbit/s (1394b) |
+| eSATA | SATA para discos externos |
+| VGA | Vídeo ANALÓGICO, conector de 15 contactos |
+| DVI | Vídeo: DVI-A analógico, DVI-D digital y DVI-I ambos. No sirve para conectar un SSD (preguntado) |
+| PS/2, puerto serie RS-232 y paralelo | Conectores heredados de teclado y ratón, comunicaciones e impresoras |
+
+- Un puerto físico USB-C puede transportar USB, DisplayPort (modo alternativo), Thunderbolt y alimentación. Hay que mirar las especificaciones del puerto y también las del CABLE.
+- Ancho de banda de vídeo sin comprimir: ancho × alto × bits por píxel × fotogramas por segundo. 4K a 60 Hz y 24 bits: 3840 × 2160 × 24 × 60 ≈ 11,9 Gbit/s, sin contar intervalos ni codificación.
+
+### 7. Discos: geometría, tiempos y cálculos
+- Geometría: plato, cara, pista, cilindro (misma pista en todas las caras) y sector. Capacidad = cilindros × cabezas × sectores por pista × bytes por sector (direccionamiento CHS, hoy sustituido por LBA).
+- Tamaño de sector: 512 bytes (clásico) o 4 KiB (formato avanzado; 512e emula sectores de 512 y 4Kn es nativo).
+- Latencia rotacional media = media vuelta = 30 / rpm segundos. A 7.200 rpm, 4,17 ms; a 10.000 rpm, 3 ms; a 15.000 rpm, 2 ms.
+- IOPS aproximadas de un HDD = 1.000 / (búsqueda + latencia en ms). Con 8,5 ms de búsqueda a 7.200 rpm: 1.000 / 12,67 ≈ 79. Un SSD NVMe alcanza cientos de miles.
+- En un examen oficial la latencia rotacional se definió como el tiempo medio que tarda la aguja en situarse en el sector deseado. Elige esa opción si es la única que habla del SECTOR.
+- Grabación magnética: CMR (pistas separadas) y SMR (pistas solapadas: más capacidad y peor escritura aleatoria). Supervisión del estado: S.M.A.R.T.
+- SSD: se lee y escribe por PÁGINAS, pero se borra por BLOQUES. De ahí la amplificación de escritura, la recolección de basura, TRIM y la nivelación de desgaste. Durabilidad: TBW (terabytes escritos) y DWPD (escrituras completas por día).
+- APFS es el sistema de ficheros de Apple optimizado para SSD y sucesor de HFS+ (preguntado).
+
+### 8. RAID con cálculos
+| Nivel | Mínimo de discos | Fallos tolerados | Capacidad útil con 6 discos de 4 TB |
+| --- | --- | --- | --- |
+| RAID 0 | 2 | 0 | 24 TB |
+| RAID 5 | 3 | 1 | 20 TB |
+| RAID 6 | 4 | 2 | 16 TB |
+| RAID 10 | 4 | 1 por espejo | 12 TB |
+| RAID 50 | 6 | 1 por grupo RAID 5 | 16 TB (dos grupos de 3) |
+| RAID 60 | 8 | 2 por grupo RAID 6 | No es posible con 6 discos |
+
+- RAID 1 con 2 discos de 4 TB da 4 TB útiles. RAID 2, 3 y 4 están en desuso: el 3 y el 4 usan un disco de paridad DEDICADO; el 5 la distribuye.
+- Penalización de escritura aleatoria: RAID 0, 1; RAID 1 y 10, 2; RAID 5, 4; RAID 6, 6 operaciones por escritura.
+- Disco de reserva (hot spare): entra en servicio automáticamente y se reconstruye el conjunto. Con discos grandes, la reconstrucción de un RAID 5 es larga y arriesgada; por eso se prefiere RAID 6.
+- RAID 0+1 (espejo de bandas) tolera peor los fallos que RAID 1+0 (banda de espejos).
+- RAID protege la disponibilidad, no frente a borrados, cifrado por ransomware o incendios: hace falta copia de seguridad (tema IV.2).
+
+### 9. Impresión y digitalización: profundización
+- Proceso láser: carga del tambor, exposición con láser o LED, revelado con tóner, transferencia al papel, FUSIÓN por calor y presión, y limpieza.
+- Cola de impresión (spooling): los trabajos se guardan en disco y se envían a la impresora cuando está disponible.
+- Órdenes de CUPS: lp y lpr (imprimir), lpstat y lpq (ver la cola), cancel y lprm (borrar). Administración web en el puerto 631.
+- Tamaño de un A4 (210 × 297 mm) digitalizado a 200 ppp: 1.654 × 2.339 píxeles ≈ 3,87 millones. Sin comprimir: 0,48 MB en blanco y negro (1 bit), 3,87 MB en grises (8 bits) y 11,6 MB en color (24 bits). Duplicar la resolución multiplica el tamaño por 4.
+- JPEG original: compresión con pérdida y ajustable, sin transparencia ni animación (preguntado). JPEG 2000 admite también compresión sin pérdida.
+- OCR reconoce caracteres; ICR, escritura manual; OMR, marcas (hojas de respuestas de examen).
+- Copia auténtica de un documento en papel: digitalización conforme a la NTI, metadatos y firma o sello del órgano competente (art. 27 de la Ley 39/2015).
+
+### 10. Videoconferencia en detalle
+| Elemento de H.323 | Función |
+| --- | --- |
+| Terminal | Extremo de usuario; audio obligatorio, vídeo y datos opcionales |
+| Gateway | Pasarela hacia otras redes, como RDSI (H.320) o SIP |
+| Gatekeeper | Traducción de direcciones, admisión y control del ancho de banda. Es OPCIONAL |
+| MCU | Conferencias multipunto: controlador (MC, obligatorio) y procesador de medios (MP, opcional) |
+
+- Familia UIT-T: H.320 (RDSI), H.323 (redes de paquetes), H.225 (señalización y RAS), H.245 (control), H.235 (seguridad), H.239 (segundo flujo para presentaciones) y T.120 (datos). Puerto de señalización H.323: TCP 1720.
+- SIP: métodos INVITE, ACK, BYE, CANCEL, REGISTER y OPTIONS. Servidores proxy, de registro y de redirección. Puertos 5060 y 5061 (TLS). La sesión se describe con SDP. Respuestas parecidas a HTTP: 180 Ringing, 200 OK, 404 Not Found.
+- RTP transporta el medio; RTCP informa de la calidad (pérdidas, jitter); SRTP cifra.
+- MCU frente a SFU: la MCU decodifica, MEZCLA y envía un solo flujo (mucha CPU). La SFU REENVÍA los flujos sin mezclarlos (menos CPU en el servidor y más ancho de banda en el cliente).
+- Calidad: la recomendación UIT-T G.114 aconseja un retardo en un sentido de hasta 150 ms. También importan el jitter y la pérdida de paquetes. Se prioriza con QoS (DSCP).
+- Cancelación de eco, supresión de ruido y ubicación de cámara y micrófono influyen tanto como el códec.
+
+### 11. Cómo lo pregunta el tribunal
+- Velocidades máximas: HDMI 2.1 (48 Gbit/s), USB4 (40 Gbit/s) y Thunderbolt 3 (40 Gbit/s).
+- Pares nombre-significado: SAS (Serial Attached SCSI), SSD (Solid State Drive), M.2, Lightning, IPS, IPP.
+- Resoluciones: WQHD es 2560 × 1440; WUXGA, 1920 × 1200.
+- Preguntas de «cuál NO»: DVI no es interfaz de SSD; USB-C no equivale a una versión de USB.
+
 ### Trampas típicas del tribunal INAP
 - NVMe es un PROTOCOLO sobre PCIe, no un tipo de memoria ni un conector (el conector suele ser M.2 o U.2).
 - Latencia rotacional ≠ tiempo de búsqueda: la búsqueda mueve el cabezal; la latencia rotacional es la espera por el giro del plato.
@@ -285,6 +462,14 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 - IPP usa el puerto 631; el 9100 es impresión RAW/JetDirect; LPD usa el 515.
 - NTI de Digitalización: resolución mínima 200 ppp.
 - H.245 es el protocolo de CONTROL de H.323 (negocia capacidades y canales lógicos); la señalización de llamada es H.225.
+- FireWire sirve tanto para videocámaras como para discos externos.
+- El disco se escribe por páginas y se borra por bloques si es SSD; el HDD puede sobrescribir directamente.
+- RAID 3 y 4 usan un disco de paridad dedicado; RAID 5, paridad distribuida.
+- El gatekeeper de H.323 es opcional.
+- La MCU mezcla flujos; la SFU solo los reenvía.
+- DVI-D es digital; VGA es analógico.
+- ppp (puntos por pulgada) mide resolución; ppm, páginas por minuto.
+- Doblar la resolución de un escaneo cuadruplica los píxeles.
 
 ### Flashcards de memorización rápida
 - **P:** Velocidad de USB 2.0 y de USB4 **R:** USB 2.0: 480 Mbit/s. USB4: 40 Gbit/s (USB4 v2: 80 Gbit/s).
@@ -299,8 +484,14 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 - **P:** Función de H.245 **R:** Protocolo de control de H.323: negociación de capacidades y apertura y cierre de canales lógicos multimedia.
 - **P:** Panel LCD con mejor color y ángulos de visión **R:** IPS. TN es más rápido y barato; VA ofrece más contraste.
 - **P:** Límite de tamaño de fichero en FAT32 **R:** 4 GiB por fichero. exFAT lo supera y es nativo en Windows y macOS.
+- **P:** Latencia rotacional media **R:** 30 / rpm segundos: 4,17 ms a 7.200 rpm; 2 ms a 15.000 rpm.
+- **P:** Capacidad útil de RAID 5 y RAID 6 con n discos **R:** (n − 1) y (n − 2) discos.
+- **P:** Tipos de transferencia USB **R:** Control, masiva (bulk), interrupción e isócrona.
+- **P:** Elementos de H.323 **R:** Terminal, gateway, gatekeeper (opcional) y MCU.
+- **P:** Puertos de SIP y H.323 **R:** SIP: 5060 y 5061 (TLS). H.323: TCP 1720.
+- **P:** Fases de la impresión láser **R:** Carga, exposición, revelado, transferencia, fusión y limpieza.
 
-### Preguntas oficiales reales INAP 2019-2025 (27 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** ¿Cuál de las siguientes características describe correctamente una unidad de estado sólido (SSD)?
    - **Respuesta correcta:** Es un dispositivo para almacenar datos en memoria no volátil sin partes móviles.
    - **Clave:** Un SSD guarda los datos en memoria flash no volátil y no tiene partes móviles.
@@ -358,28 +549,19 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 19. **[2024]** Señale la respuesta correcta en relación con la digitalización de imágenes:
    - **Respuesta correcta:** La resolución del escáner se mide en puntos por pulgada (ppp) o píxeles por pulgada (ppi).
    - **Clave:** La resolución del escáner se mide en ppp (ppi o dpi). Más píxeles dan más resolución pero ficheros más grandes. La profundidad de bit es el número de bits por píxel (niveles de color o de gris). Para guardar imágenes sirven muchos formatos, como PNG o PDF.
-20. **[2022]** ¿Cuál de estos tipos de cable NO ofrece ningún tipo de apantallamiento?
-   - **Respuesta correcta:** UTP
-   - **Clave:** UTP (Unshielded Twisted Pair) no tiene ningún apantallamiento. FTP tiene una lámina general y STP apantalla cada par.
-21. **[2019]** ¿Cuál de los siguientes es un tipo de almacenamiento de datos volátil?
+20. **[2019]** ¿Cuál de los siguientes es un tipo de almacenamiento de datos volátil?
    - **Respuesta correcta:** Memoria de acceso aleatorio dinámico.
    - **Clave:** La DRAM (memoria dinámica de acceso aleatorio) es volátil: pierde los datos sin alimentación. Las memorias USB y flash y los discos ópticos no son volátiles.
-22. **[2019]** Indique la velocidad máxima de transferencia del USB 4.0:
+21. **[2019]** Indique la velocidad máxima de transferencia del USB 4.0:
    - **Respuesta correcta:** Hasta 40 Gbps.
    - **Clave:** USB4 alcanza hasta 40 Gbps; la versión USB4 v2 llega a 80 Gbps.
-23. **[2019]** En tecnologías de almacenamiento, el término SAS se corresponde con:
+22. **[2019]** En tecnologías de almacenamiento, el término SAS se corresponde con:
    - **Respuesta correcta:** Serial Attached SCSI.
    - **Clave:** SAS significa Serial Attached SCSI: SCSI serie, punto a punto, compatible con discos SATA.
-24. **[2019]** En el contexto de HTML5, si queremos ocultar una parte de la pantalla hasta que un usuario haya hecho "log in", utilizaremos:
-   - **Respuesta correcta:** El atributo hidden.
-   - **Clave:** El atributo global hidden de HTML5 oculta el elemento, que no se muestra hasta que se quita el atributo, por ejemplo desde JavaScript. Aun así, la información debe protegerse también en el servidor.
-25. **[2018]** La especificación USB 3.2:
+23. **[2018]** La especificación USB 3.2:
    - **Respuesta correcta:** Aumenta la velocidad de transferencia de datos sobre la versión anterior.
    - **Clave:** USB 3.2 (2017) aumenta la velocidad de transferencia: hasta 20 Gbps en el modo Gen 2x2, que usa los dos carriles del conector USB-C. Los 40 Gbps son de USB4/Thunderbolt 3.
-26. **[2018]** En relación con las funciones lógicas básicas. Suponiendo que a=1 y b=1, ¿cuál de las siguientes sentencias es correcta?
-   - **Respuesta correcta:** a XNOR b = 1
-   - **Clave:** XNOR vale 1 cuando las dos entradas son iguales, así que 1 XNOR 1 = 1. En cambio, 1 XOR 1 = 0, 1 NOR 1 = 0 y 1 NAND 1 = 0.
-27. **[2018]** Cuál de los siguientes sistemas de archivos, especialmente diseñado para optimizar dispositivos con memorias SSD, es el sucesor de HFS+
+24. **[2018]** Cuál de los siguientes sistemas de archivos, especialmente diseñado para optimizar dispositivos con memorias SSD, es el sucesor de HFS+
    - **Respuesta correcta:** APFS
    - **Clave:** APFS (Apple File System) sustituye a HFS+ desde macOS High Sierra e iOS 10.3 y está optimizado para SSD (copy-on-write, instantáneas, cifrado nativo).
 
@@ -475,6 +657,67 @@ La notación O grande expresa cómo crece el coste con el tamaño n. Orden de me
 | Vídeo | Contenedores: MP4, MKV, WebM. Códecs: H.264/AVC, H.265/HEVC, VP9 y AV1 (códec de vídeo abierto y sin regalías de la Alliance for Open Media, 2018) |
 | Compresión y empaquetado | ZIP, 7z, gzip y bzip2 comprimen; tar solo empaqueta (tar.gz = empaqueta y comprime) |
 
+### 7. Árboles y expresiones: ejemplos resueltos
+- Inserta en un árbol binario de búsqueda vacío 50, 30, 70, 20, 40, 60, 80. Preorden: 50 30 20 40 70 60 80. Inorden: 20 30 40 50 60 70 80 (ordenado). Postorden: 20 40 30 60 80 70 50. Por niveles: 50 30 70 20 40 60 80.
+- Borrado en un ABB: una hoja se elimina; con un hijo, se sustituye por él; con dos hijos, se sustituye por su sucesor inorden (el menor del subárbol derecho) o su predecesor.
+- Notaciones de (3 + 4) × 5: infija la anterior; prefija o polaca, × + 3 4 5; POSTFIJA o polaca inversa, 3 4 + 5 ×. Son los recorridos inorden, preorden y postorden del árbol de la expresión. La postfija se evalúa con una PILA.
+- Árbol LLENO: todos los niveles completos. COMPLETO: todos llenos salvo quizá el último, que se rellena por la izquierda. Un árbol binario lleno de 15 nodos tiene 4 niveles, 8 hojas y grado 2 (preguntado).
+- En todo árbol, el número de aristas es el de nodos menos 1. En un árbol binario, las hojas son los nodos de grado 2 más 1.
+- Montículo en vector (índices desde 1): hijos de i en 2i y 2i + 1; padre en i / 2 (parte entera).
+- Rotaciones AVL: simple a la derecha (caso izquierda-izquierda), simple a la izquierda (derecha-derecha) y dobles (izquierda-derecha y derecha-izquierda).
+- Árbol B de orden m: cada nodo tiene como máximo m hijos y m − 1 claves; salvo la raíz, al menos m/2 hijos (redondeando hacia arriba).
+
+### 8. Grafos y tablas hash: ejemplos resueltos
+- Grado de un nodo: número de aristas que INCIDEN en él (preguntado). En grafos dirigidos se distinguen grado de entrada y de salida.
+- La suma de los grados es el doble del número de aristas. Un grafo completo no dirigido de n vértices tiene n(n − 1)/2 aristas: con 5 vértices, 10.
+- Camino euleriano: recorre todas las ARISTAS una vez. Camino hamiltoniano: pasa por todos los VÉRTICES una vez.
+- Dijkstra, paso a paso: distancia 0 al origen e infinito al resto; se elige el vértice no visitado con menor distancia; se relajan sus aristas; se repite. Con montículo, coste O((V + A) log V).
+- Prim hace crecer un único árbol desde un vértice. Kruskal ordena las aristas por peso y añade las que no forman ciclo.
+- Hash con función clave mod 7 y sondeo lineal: 10, 17 y 24 dan 3 en los tres casos, y se colocan en las posiciones 3, 4 y 5.
+- Factor de carga = elementos / posiciones. Con direccionamiento abierto no puede pasar de 1 y conviene redimensionar a partir de 0,7 aproximadamente. El peor caso de búsqueda es O(n).
+
+### 9. Complejidad y ordenación: cómo resolver las preguntas
+| Fragmento | Complejidad |
+| --- | --- |
+| Un bucle de 1 a n | O(n) |
+| Dos bucles anidados de 1 a n | O(n²) |
+| Un bucle que divide n entre 2 en cada vuelta | O(log n) |
+| Bucle de 1 a n con otro que divide entre 2 | O(n log n) |
+| Fibonacci recursivo sin memoria | Exponencial |
+| Torres de Hanói con n discos | 2ⁿ − 1 movimientos |
+
+- O grande es la cota superior; omega, la inferior; theta, la ajustada (ambas a la vez).
+- Búsqueda binaria en 1.000 elementos: como máximo 10 comparaciones, porque 2¹⁰ = 1.024.
+- Cómo reconocerlos por la descripción: BURBUJA compara pares ADYACENTES e intercambia; SELECCIÓN busca el mínimo y lo pone en su sitio; INSERCIÓN coloca cada elemento en la parte ya ordenada; QUICKSORT elige un PIVOTE; MERGESORT divide y mezcla; HEAPSORT usa un montículo; RADIX ordena por dígitos.
+- Traza de burbuja con 5, 1, 4, 2: primera pasada 1, 4, 2, 5; segunda, 1, 2, 4, 5. Tras cada pasada, el mayor pendiente queda al final.
+- Estable significa que los elementos con igual clave conservan su orden relativo.
+- Una ordenación por COMPARACIONES no puede bajar de n log n en el peor caso; por eso las lineales (counting, radix, bucket) no comparan.
+- Ordenación externa: cuando los datos no caben en memoria se ordenan tramos y se mezclan (mezcla natural, polifásica).
+
+### 10. Ficheros: cálculos y operaciones
+- Factor de bloqueo = parte entera de (tamaño de bloque / tamaño de registro). Con bloques de 4.096 bytes y registros de 300: 13 registros por bloque y 196 bytes desaprovechados.
+- Para 10.000 registros hacen falta 10.000 / 13 → 770 bloques. Búsqueda secuencial media: 385 accesos. Búsqueda binaria en un fichero ordenado: unos 10.
+- Índice DENSO: una entrada por registro. Índice DISPERSO: una entrada por bloque (exige el fichero ordenado). Índice primario: sobre el campo de ordenación. Secundario: sobre otro campo.
+- Ficheros maestros (datos permanentes), de movimientos o transacciones (cambios pendientes), históricos y de trabajo. La actualización por lotes mezcla el maestro antiguo y los movimientos ordenados para obtener el nuevo.
+- Operaciones: creación, apertura, lectura, escritura, cierre, consulta, actualización, reorganización y borrado (lógico, marcando el registro, o físico).
+- Registros de longitud fija (cálculo directo de la posición) o variable (con delimitadores o campo de longitud).
+
+### 11. Formatos: lo que diferencia una respuesta de otra
+- Familia PDF: PDF/A (archivo), PDF/X (preimpresión), PDF/E (ingeniería), PDF/UA (accesibilidad) y PDF/VT (impresión variable). «PDF/I» NO existe: es el distractor repetido en examen; lo que describe es PDF/X.
+- PDF/A: niveles de conformidad b (básico, aspecto visual), u (texto Unicode) y a (estructura accesible). PDF/A-3 permite adjuntar cualquier tipo de fichero.
+- ODF 1.0 es ISO/IEC 26300:2006 (preguntado). OOXML es ISO/IEC 29500.
+- JSON (RFC 8259): un OBJETO es una colección NO ORDENADA de pares nombre/valor; un ARRAY es una secuencia ORDENADA de valores (preguntado).
+- XML: sensible a mayúsculas, un único elemento raíz y etiquetas cerradas. BIEN FORMADO: cumple la sintaxis. VÁLIDO: además cumple un DTD o un XSD.
+- JPEG es un estándar internacional (ISO/IEC 10918) con compresión con pérdida ajustable. PNG (ISO/IEC 15948), sin pérdida y con canal alfa.
+- Base64 codifica 3 bytes en 4 caracteres: aumenta el tamaño un 33 % aproximadamente. No es cifrado.
+- Número mágico: los primeros bytes identifican el formato (PDF empieza por %PDF; ZIP, DOCX y ODT, por PK; PNG, por 89 50 4E 47).
+
+### 12. Cómo lo pregunta el tribunal
+- Recorridos de árboles, nodos máximos por niveles, propiedades de los árboles rojo-negro (la raíz es negra) y 2-3-4.
+- Identificar un algoritmo por su descripción: burbuja, quicksort, Dijkstra o voraz («siempre toma la decisión que parece mejor en el momento»).
+- TAD: pila y cola pueden implementarse con vectores o con estructuras dinámicas. En Java, el TAD se corresponde con la INTERFACE y la estructura que lo implementa, con la CLASS: el examen los intercambió para crear la opción incorrecta.
+- Formatos: reglas de CSV (CRLF y comillas dobles), tipos de JSON, PDF/A, ODF y AV1.
+
 ### Trampas típicas del tribunal INAP
 - Pila = LIFO; cola = FIFO. Una cola se puede implementar con un vector circular o con una lista: el TAD no impone la implementación.
 - Preorden = raíz primero (R-I-D); inorden = raíz en medio; postorden = raíz al final.
@@ -485,6 +728,13 @@ La notación O grande expresa cómo crece el coste con el tamaño n. Orden de me
 - La búsqueda binaria exige datos ordenados.
 - AV1 es un CÓDEC de vídeo (abierto), no un contenedor ni un formato de audio.
 - JSON no tiene tipo «fecha» ni admite comentarios; true, false y null van en minúsculas.
+- El árbol 2-3-4 tiene nodos de 2, 3 o 4 HIJOS, es decir, 1, 2 o 3 claves.
+- Los vectores SÍ son estructuras contiguas; las listas enlazadas, no.
+- PDF/I no existe; la preimpresión es PDF/X.
+- Un objeto JSON no está ordenado; un array, sí.
+- Base64 no cifra: solo codifica.
+- BFS usa una cola; DFS, una pila o recursión.
+- En un índice disperso el fichero tiene que estar ordenado.
 
 ### Flashcards de memorización rápida
 - **P:** Recorrido raíz → subárbol izquierdo → subárbol derecho **R:** Preorden.
@@ -500,6 +750,12 @@ La notación O grande expresa cómo crece el coste con el tamaño n. Orden de me
 - **P:** ¿Qué prohíbe PDF/A? **R:** Cifrado, JavaScript, audio/vídeo y dependencias externas; obliga a incrustar las fuentes.
 - **P:** ¿Qué es AV1? **R:** Un códec de vídeo abierto y sin regalías de la Alliance for Open Media (2018).
 - **P:** Esquema algorítmico de Prim, Kruskal y Dijkstra **R:** Voraz (greedy).
+- **P:** Notación postfija de (3 + 4) × 5 **R:** 3 4 + 5 ×; se evalúa con una pila.
+- **P:** Aristas de un grafo completo de n vértices **R:** n(n − 1)/2 si es no dirigido.
+- **P:** Condiciones de un árbol rojo-negro **R:** Raíz negra, hojas nulas negras, ningún rojo con hijos rojos y mismo número de negros en cada camino.
+- **P:** ¿Qué algoritmo usa un pivote? **R:** Quicksort: O(n log n) de media y O(n²) en el peor caso.
+- **P:** Factor de bloqueo **R:** Parte entera de tamaño de bloque / tamaño de registro.
+- **P:** Diferencia entre XML bien formado y válido **R:** Bien formado cumple la sintaxis; válido cumple además un DTD o XSD.
 
 ### Preguntas oficiales reales INAP 2019-2025 (30 preguntas)
 1. **[2025]** En el formato de ficheros CSV, descrito en RFC 4180, ¿qué regla es correcta?
@@ -674,6 +930,93 @@ El sistema operativo gestiona los recursos del equipo (CPU, memoria, E/S, ficher
 - Capas de personalización de Android: One UI (Samsung), HyperOS y antes MIUI (Xiaomi), OxygenOS (OnePlus), ColorOS (Oppo), EMUI (Huawei). Pixel UI es la de Google.
 - Gestión corporativa de móviles mediante MDM/UEM (Intune, Workspace ONE, Jamf, Apple Business/School Manager) y modelos BYOD, COPE y COBO (tema IV.4).
 
+### 8. Procesos en Unix/Linux
+| Identificador | Qué indica |
+| --- | --- |
+| PID | Identificador del proceso |
+| PPID | Identificador del proceso PADRE |
+| TID | Identificador del hilo. «TPID» como identificador de hilo es el distractor de examen |
+| TGID | Grupo de hilos: el PID que ve el usuario |
+| PGID y SID | Grupo de procesos y sesión |
+| UID, EUID y GID | Usuario real, usuario efectivo y grupo |
+
+- Creación: fork() duplica el proceso (devuelve 0 al hijo y el PID del hijo al padre) y exec() sustituye su programa. wait() recoge el estado de salida del hijo.
+- Proceso ZOMBIE: ha terminado, pero sigue en la tabla de procesos porque su padre no ha recogido su estado (preguntado). HUÉRFANO: su padre ha terminado y lo adopta init o systemd. DEMONIO (daemon): se ejecuta en segundo plano, sin terminal.
+- El proceso con PID 1 (init o systemd) es el primero que arranca y el antecesor de los demás. No es «el arranque de un usuario» (preguntado).
+- Señales: SIGTERM (15, pide terminar), SIGKILL (9, no se puede capturar), SIGHUP (1, a menudo recarga la configuración), SIGINT (2, Ctrl+C), SIGSTOP y SIGCONT (detener y reanudar).
+- Prioridad: nice va de −20 (más prioridad) a 19 (menos). Se cambia con nice y renice.
+- Comunicación entre procesos (IPC): tuberías, colas de mensajes, memoria compartida, semáforos, señales y sockets.
+- Estados en ps: R (en ejecución o listo), S (dormido interrumpible), D (dormido no interrumpible, E/S), T (detenido) y Z (zombie).
+
+### 9. Planificación: niveles y ejemplo resuelto
+Tres procesos llegan en el instante 0 en este orden: P1 (5 unidades), P2 (3) y P3 (1).
+
+| Algoritmo | Orden de ejecución | Esperas P1, P2, P3 | Espera media |
+| --- | --- | --- | --- |
+| FCFS | P1, P2, P3 | 0, 5, 8 | 4,33 |
+| SJF | P3, P2, P1 | 4, 1, 0 | 1,67 |
+| Round Robin (quantum 2) | P1, P2, P3, P1, P2, P1 | 4, 5, 4 | 4,33 |
+
+- Fórmulas: tiempo de retorno = fin − llegada; tiempo de espera = retorno − tiempo de CPU; tiempo de respuesta = primera ejecución − llegada.
+- Planificador a LARGO plazo: decide qué trabajos se admiten. A MEDIO plazo: suspende y reanuda procesos (intercambio con disco). A CORTO plazo (short-term scheduler): decide qué proceso entra en la CPU (preguntado). El dispatcher realiza el cambio de contexto.
+- Linux reparte la CPU de forma proporcional: CFS (tiempo virtual, árbol rojo-negro) y, desde el núcleo 6.6, EEVDF. Políticas de tiempo real: SCHED_FIFO, SCHED_RR y SCHED_DEADLINE. Windows usa 32 niveles de prioridad (0 a 31) con turno rotatorio en cada nivel.
+- El «algoritmo de agrupación» no es un algoritmo de planificación (distractor de examen).
+
+### 10. Memoria: ejemplos resueltos
+- Dirección de 32 bits con páginas de 4 KiB: 12 bits de desplazamiento y 20 de número de página (2²⁰ páginas). La dirección 00403A7C corresponde a la página 00403 y al desplazamiento A7C.
+- Fallo de página: la página no está en memoria; el sistema la trae del disco, actualiza la tabla de páginas y reintenta la instrucción.
+- Anomalía de Belady con FIFO y la secuencia 1 2 3 4 1 2 5 1 2 3 4 5: 9 fallos con 3 marcos y 10 con 4.
+- Asignación contigua: primer ajuste (rápido), mejor ajuste (deja huecos muy pequeños) y peor ajuste (deja huecos grandes). Fragmentación EXTERNA: huecos libres dispersos. INTERNA: espacio sobrante dentro del bloque asignado.
+- Tablas de páginas multinivel: reducen memoria (x86-64 usa 4 o 5 niveles). Bits habituales: presente, modificado (dirty), referenciado y permisos.
+- Copia en escritura (copy-on-write): tras un fork, padre e hijo comparten páginas hasta que uno de los dos escribe.
+- Algoritmo del banquero: concede un recurso solo si el estado resultante es SEGURO, es decir, si existe un orden en el que todos los procesos pueden terminar.
+
+### 11. Ficheros y permisos en Unix/Linux
+- Inodo: guarda los metadatos del fichero (tipo, permisos, propietario, tamaño, fechas y punteros a los bloques), pero NO su nombre, que está en el directorio.
+- Enlace duro: otro nombre para el mismo inodo; no cruza sistemas de ficheros ni apunta a directorios. Enlace simbólico: fichero que contiene una ruta; puede quedar roto. Se crean con ln y ln -s.
+- Permisos «rwxr-x-r--» se leen por ternas: propietario 7, grupo 5 y otros 4 (754). El grupo puede LEER Y EJECUTAR (preguntado). En un directorio, la x permite entrar en él y la w crear o borrar entradas.
+- umask resta permisos: con 022, los ficheros nuevos quedan en 644 y los directorios en 755.
+- chmod cambia PERMISOS (preguntado), chown el propietario y chgrp el grupo. Ejemplos: chmod u+x script.sh; chmod 640 informe.txt.
+- tail muestra las ÚLTIMAS líneas (preguntado) y con -f sigue el fichero en tiempo real; head, las primeras. wc cuenta, sort ordena, uniq elimina repetidas contiguas, cut extrae columnas, sed y awk transforman.
+- Redirecciones: > sobrescribe, >> añade, < toma la entrada, 2> redirige errores y | conecta la salida de una orden con la entrada de otra.
+- /boot contiene el núcleo y los archivos necesarios para arrancar (preguntado). /etc/passwd guarda los usuarios; /etc/shadow, los resúmenes de contraseñas; /etc/fstab, los montajes; /etc/hosts, nombres locales.
+
+### 12. Windows: lo que añade el examen
+- Arquitectura: modo usuario (subsistemas y servicios) y modo núcleo (ejecutivo, núcleo, controladores y HAL). El sistema reside en C:\Windows\System32.
+- Los ficheros .ini son de configuración de inicialización en texto (preguntado). Otras extensiones: .exe, .dll (biblioteca), .sys (controlador), .msi (instalador), .reg, .ps1 (PowerShell) y .bat.
+- Windows de 64 bits ejecuta programas de 32 bits con WOW64: C:\Program Files (x86) y SysWOW64 guardan lo de 32 bits. Un proceso no puede cargar bibliotecas de otra arquitectura. Las llamadas RPC entre 32 y 64 bits funcionan en el mismo equipo y también entre equipos distintos (preguntado).
+- Sesión y seguridad: SID (identificador de usuario o grupo), token de acceso, control de cuentas de usuario (UAC) y listas de control de acceso.
+- NTFS: permisos de control total, modificar, lectura y ejecución, lectura y escritura. La DENEGACIÓN explícita prevalece. En un acceso por red se aplica el más restrictivo entre los permisos NTFS y los del recurso compartido.
+- Órdenes de consola: dir, copy, robocopy, ipconfig, netstat, tasklist, taskkill, chkdsk, sfc /scannow, diskpart y gpupdate.
+- Arranque: UEFI → administrador de arranque (bootmgr) → winload → núcleo (ntoskrnl.exe) → servicios e inicio de sesión. La configuración se edita con bcdedit.
+
+### 13. Android, iOS y macOS: versiones y detalles preguntados
+| Versión de Android | Nombre |
+| --- | --- |
+| 8 | Oreo |
+| 9 | Pie (preguntado) |
+| 10 y 11 | Sin nombre comercial de postre |
+| 12 | Snow Cone (interno) |
+| 13 | Tiramisu (interno) |
+| 14 | Upside Down Cake (interno) |
+| 15 | Vanilla Ice Cream (interno) |
+| 16 | Baklava (interno) |
+
+- ART compila con una combinación de compilación anticipada (AOT), en tiempo de ejecución (JIT) y guiada por perfiles. Los ficheros .dex contienen el bytecode.
+- Android NDK: desarrollo en C y C++. SÍ permite reutilizar código y bibliotecas de otros desarrolladores (preguntado en negativo).
+- HAL de Wi-Fi en Android 14 y posteriores: tres interfaces, Vendor HAL, Supplicant HAL y HOSTAPD HAL (preguntado).
+- Componentes de una aplicación Android: actividades, servicios, receptores de difusión y proveedores de contenido; se declaran en AndroidManifest.xml.
+- PenPoint OS no es una capa de personalización de Android (distractor de examen).
+- iOS: el sandboxing limita cada aplicación a sus propios recursos y datos (preguntado). El Secure Enclave protege las claves y los datos biométricos.
+- Versiones de macOS: 11 Big Sur, 12 Monterey, 13 Ventura, 14 Sonoma, 15 Sequoia y 26 Tahoe. Atención a la fecha del examen: la «más reciente» cambia cada año.
+
+### 14. Cómo lo pregunta el tribunal
+- Definiciones: PCB, kernel, hilo, proceso zombie, quantum y planificador a corto plazo.
+- Órdenes y directorios de Linux: mv, chmod, tail, /etc y /boot.
+- Lectura de permisos: separa siempre en tres ternas y localiza a quién se refiere el enunciado (propietario, grupo u otros).
+- Móviles: núcleo Linux de Android, ficheros .dex, versiones, NDK y sandboxing de iOS.
+- Preguntas en negativo: «el kernel es el núcleo del procesador» es falso; un sistema operativo es software y no incluye el hardware.
+
 ### Trampas típicas del tribunal INAP
 - El PCB es la estructura de datos que contiene la información de cada proceso.
 - Round Robin es el planificador del quantum; es expulsivo.
@@ -683,6 +1026,14 @@ El sistema operativo gestiona los recursos del equipo (CPU, memoria, E/S, ficher
 - /etc guarda la CONFIGURACIÓN del sistema; los registros están en /var/log.
 - Android usa el kernel LINUX; iOS usa XNU. Los ejecutables Dalvik tienen extensión .dex.
 - exFAT es el formato nativo de Windows y macOS para unidades grandes; FAT32 limita los ficheros a 4 GiB.
+- El kernel es el núcleo del SISTEMA OPERATIVO, no del procesador.
+- Un proceso zombie ya ha terminado: no consume CPU, solo una entrada en la tabla de procesos.
+- El inodo no contiene el nombre del fichero.
+- SIGKILL (9) no se puede capturar ni ignorar; SIGTERM (15), sí.
+- El planificador a corto plazo elige el proceso que entra en la CPU; el de largo plazo, los que se admiten.
+- La paginación elimina la fragmentación externa, pero no la interna.
+- Un valor de nice más bajo da más prioridad.
+- El sticky bit en /tmp impide borrar ficheros ajenos.
 
 ### Flashcards de memorización rápida
 - **P:** ¿Qué es el PCB? **R:** Bloque de control de proceso: estructura con PID, estado, contador de programa, registros, memoria y E/S de un proceso.
@@ -698,8 +1049,14 @@ El sistema operativo gestiona los recursos del equipo (CPU, memoria, E/S, ficher
 - **P:** Tipo de núcleo de Windows NT **R:** Híbrido.
 - **P:** Requisitos de seguridad de hardware de Windows 11 **R:** UEFI con Secure Boot y TPM 2.0.
 - **P:** Versión de macOS de 2025 **R:** macOS 26 Tahoe (Apple numera por año).
+- **P:** Proceso zombie **R:** Ha terminado, pero sigue en la tabla de procesos hasta que su padre recoge su estado.
+- **P:** ¿Qué planificador decide el proceso que entra en la CPU? **R:** El de corto plazo (short-term scheduler).
+- **P:** ¿Qué hace umask 022? **R:** Ficheros nuevos con 644 y directorios con 755.
+- **P:** Desplazamiento con páginas de 4 KiB **R:** 12 bits, porque 2¹² = 4.096.
+- **P:** Diferencia entre enlace duro y simbólico **R:** El duro comparte inodo; el simbólico es un fichero con una ruta y puede quedar roto.
+- **P:** Capas de la arquitectura de Android **R:** Núcleo Linux, HAL, bibliotecas nativas y ART, framework y aplicaciones.
 
-### Preguntas oficiales reales INAP 2019-2025 (33 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (32 preguntas)
 1. **[2025]** ¿Cuál es el kernel sobre el que se basa Android?
    - **Respuesta correcta:** Kernel de Linux.
    - **Clave:** Android usa un kernel de Linux modificado. Mach (XNU) es la base de macOS e iOS.
@@ -769,34 +1126,31 @@ El sistema operativo gestiona los recursos del equipo (CPU, memoria, E/S, ficher
 23. **[2024]** Señale la respuesta INCORRECTA. Android NDK:
    - **Respuesta correcta:** No permite la reutilización de código, no pudiendo usar bibliotecas de otros desarrolladores.
    - **Clave:** El Android NDK permite escribir partes de la app en C/C++, invocadas mediante JNI, y reutilizar bibliotecas nativas existentes. Por eso es incorrecto que impida reutilizar código.
-24. **[2024]** En sistemas operativos, cuando hablamos de Registro de Instrucción, ¿a qué nos estamos refiriendo?
-   - **Respuesta correcta:** Al registro que contiene la última instrucción leída.
-   - **Clave:** El registro de instrucción (IR) contiene la instrucción que se acaba de leer de memoria y que se va a decodificar y ejecutar. El contador de programa (PC) contiene la dirección de la siguiente instrucción.
-25. **[2022]** Cuál de las siguientes afirmaciones NO es correcta:
+24. **[2022]** Cuál de las siguientes afirmaciones NO es correcta:
    - **Respuesta correcta:** En una lista simple enlazada el primer y el último nodo están unidos juntos.
    - **Clave:** La afirmación incorrecta es la d): unir el último nodo con el primero es propio de una lista circular, no de una lista simplemente enlazada, cuyo último nodo apunta a null.
-26. **[2022]** Entre las funciones de un Sistema Operativo NO se encuentra:
+25. **[2022]** Entre las funciones de un Sistema Operativo NO se encuentra:
    - **Respuesta correcta:** Constituir el conjunto de software y hardware necesario para el funcionamiento del ordenador.
    - **Clave:** El sistema operativo es software: gestiona el hardware, pero no lo incluye. Sí son funciones suyas planificar la CPU, controlar los permisos de los usuarios y atender las interrupciones.
-27. **[2022]** ¿Cuál de los siguientes NO es un algoritmo de planificación utilizado en sistemas Windows y Linux?
+26. **[2022]** ¿Cuál de los siguientes NO es un algoritmo de planificación utilizado en sistemas Windows y Linux?
    - **Respuesta correcta:** Algoritmo de agrupación
    - **Clave:** FCFS, SJF y Round Robin son algoritmos de planificación de procesos; los sistemas reales usan variantes, como la planificación por prioridades con quantum. El «algoritmo de agrupación» no es un algoritmo de planificación.
-28. **[2019]** ¿En Linux, qué tipo de proceso se corresponde con la característica de que, habiendo concluido, aún está presente en la tabla de procesos?
+27. **[2019]** ¿En Linux, qué tipo de proceso se corresponde con la característica de que, habiendo concluido, aún está presente en la tabla de procesos?
    - **Respuesta correcta:** Proceso zombie.
    - **Clave:** Un proceso zombi ya ha terminado, pero sigue en la tabla de procesos porque su padre no ha recogido su estado con wait(). Un huérfano es un proceso cuyo padre ha muerto y que adopta init.
-29. **[2019]** En un entorno UNIX, tenemos los permisos "rwxr-x-r–" sobre un determinado fichero. ¿Qué acción o acciones puede hacer un usuario del grupo del propietario del fichero?
+28. **[2019]** En un entorno UNIX, tenemos los permisos "rwxr-x-r–" sobre un determinado fichero. ¿Qué acción o acciones puede hacer un usuario del grupo del propietario del fichero?
    - **Respuesta correcta:** Sólo leer y ejecutar.
    - **Clave:** Los permisos rwx r-x r-- dan al propietario lectura, escritura y ejecución, al grupo lectura y ejecución (r-x) y a los demás, solo lectura.
-30. **[2018]** Señale cuál de los siguientes formatos de archivo de configuración de inicialización de Windows 10:
+29. **[2018]** Señale cuál de los siguientes formatos de archivo de configuración de inicialización de Windows 10:
    - **Respuesta correcta:** .ini
    - **Clave:** Los ficheros .ini son ficheros de configuración de inicialización en Windows, con secciones [sección] y pares clave=valor, como desktop.ini. Hoy la mayor parte de la configuración está en el Registro. Los .msi son paquetes de instalación.
-31. **[2018]** En Linux, el directorio /boot:
+30. **[2018]** En Linux, el directorio /boot:
    - **Respuesta correcta:** Es el directorio que incluye todos los ejecutables y archivos necesarios en el proceso de arranque del sistema.
    - **Clave:** /boot contiene lo necesario para arrancar el sistema: el núcleo (vmlinuz), el initramfs y la configuración del gestor de arranque (GRUB). La a) describe /etc, la c) /root y la d) /proc.
-32. **[2018]** La utilidad del comando 'tail' en UNIX es:
+31. **[2018]** La utilidad del comando 'tail' en UNIX es:
    - **Respuesta correcta:** Permite ver las últimas líneas de un fichero.
    - **Clave:** tail muestra las últimas líneas de un fichero (10 por defecto, o -n N); tail -f sigue el fichero en tiempo real, algo muy útil con los logs.
-33. **[2018]** La versión Pie de Android se corresponde con la versión:
+32. **[2018]** La versión Pie de Android se corresponde con la versión:
    - **Respuesta correcta:** 9.0
    - **Clave:** Android 9 se llamó Pie (2018). Android 8 fue Oreo y Android 7, Nougat.
 
@@ -852,7 +1206,7 @@ Un SGBD orientado a objetos (SGBDOO) almacena objetos con su estado y comportami
 - OID (identificador de objeto): lo genera el sistema, es único, inmutable durante toda la vida del objeto, no se reutiliza, es independiente de los valores de sus atributos y normalmente no es visible para el usuario.
 - Constructores de tipos: atómicos, tupla o struct (constructor de TIPO ESTRUCTURADO, no de colección) y colecciones: set (conjunto sin duplicados), bag (multiconjunto con duplicados), list (ordenada), array y dictionary (pares clave-valor).
 - Estándar ODMG 3.0: modelo de objetos, ODL (lenguaje de definición de objetos), OQL (lenguaje de consulta de objetos declarativo, con sintaxis inspirada en SQL) y enlaces con C++, Java y Smalltalk.
-- Productos: ObjectDB, db4o, Versant, ObjectStore, GemStone/S, InterSystems IRIS/Caché (multimodelo).
+- Productos: MATISSE (preguntado), ObjectDB, db4o, Versant, Objectivity/DB, O2, ObjectStore, GemStone/S e InterSystems IRIS/Caché (multimodelo).
 - Objeto-relacionales: extienden el modelo relacional con tipos definidos por el usuario, herencia de tablas, tipos estructurados y colecciones (SQL:1999 y posteriores): PostgreSQL, Oracle, Db2. En la práctica, los ORM (Hibernate/JPA, Entity Framework) hacen la correspondencia objeto-tabla.
 
 ### 5. Bases de datos NoSQL
@@ -870,6 +1224,88 @@ NoSQL («not only SQL») agrupa SGBD no relacionales pensados para escalar horiz
 - Otros tipos: series temporales (InfluxDB, TimescaleDB), búsqueda (Elasticsearch, OpenSearch), vectoriales para IA (Milvus, Qdrant, pgvector) y multimodelo (ArangoDB, Azure Cosmos DB).
 - NewSQL: escalabilidad horizontal manteniendo SQL y ACID (Google Spanner, CockroachDB, TiDB).
 
+### 6. Niveles de aislamiento y control de concurrencia
+| Nivel | Lectura sucia | Lectura no repetible | Fantasma |
+| --- | --- | --- | --- |
+| READ UNCOMMITTED | Posible | Posible | Posible |
+| READ COMMITTED | No | Posible | Posible |
+| REPEATABLE READ | No | No | Posible |
+| SERIALIZABLE | No | No | No |
+
+- Bloqueo compartido (S, lectura): compatible con otros compartidos. Exclusivo (X, escritura): incompatible con todos.
+- Bloqueo en dos fases (2PL): fase de crecimiento (solo adquiere) y de decrecimiento (solo libera). Garantiza la SERIALIZABILIDAD, pero no evita los interbloqueos. En la variante estricta, los bloqueos exclusivos se mantienen hasta el final.
+- Granularidad: fila, página, tabla o base de datos. A menor granularidad, más concurrencia y más coste de gestión.
+- Control pesimista: bloquea antes de operar. Optimista: trabaja sin bloquear y valida al confirmar; adecuado cuando hay pocos conflictos.
+- MVCC: cada escritura crea una versión; los lectores no bloquean a los escritores ni al revés.
+- Actualización perdida: dos transacciones leen el mismo valor y la segunda escritura pisa la primera.
+- Estados de una transacción: activa, parcialmente confirmada, confirmada, fallida y abortada. SAVEPOINT permite deshacer solo una parte.
+- Transacciones distribuidas: confirmación en dos fases (2PC), con preparación y confirmación. Si cae el coordinador, los participantes pueden quedar bloqueados.
+
+### 7. Recuperación ante fallos
+- Escritura anticipada en el registro (WAL): el cambio se anota en el log ANTES de escribirse en los ficheros de datos. Es la base de la durabilidad y la atomicidad.
+- REDO rehace las transacciones confirmadas que no llegaron al disco. UNDO deshace las que no estaban confirmadas.
+- Punto de control (checkpoint): vuelca los búferes a disco y acota la parte del log que hay que revisar tras un fallo.
+- Tipos de fallo: de transacción, de sistema (se pierde la memoria) y de soporte (se pierde el disco; exige copia de seguridad y log).
+- Las copias, el modelo de recuperación y la alta disponibilidad se estudian en el tema IV.2.
+
+### 8. Las reglas de Codd y el modelo relacional en detalle
+| Regla | Contenido |
+| --- | --- |
+| 0 · Fundamento | El sistema gestiona la base de datos íntegramente con sus capacidades relacionales |
+| 1 · Información | Toda la información se representa con valores en tablas |
+| 2 · Acceso garantizado | Todo dato es accesible con tabla + clave primaria + columna |
+| 3 · Valores nulos | Tratamiento sistemático de los nulos, distintos del cero o la cadena vacía |
+| 4 · Catálogo dinámico | La descripción de la base se consulta con el mismo lenguaje relacional |
+| 5 · Sublenguaje completo | Al menos un lenguaje cubre definición, manipulación, integridad, autorización y transacciones |
+| 6 · Actualización de vistas | Las vistas teóricamente actualizables lo son también en el sistema |
+| 7 · Alto nivel | Inserción, modificación y borrado por conjuntos |
+| 8 · Independencia física | Los cambios de almacenamiento no afectan a las aplicaciones |
+| 9 · Independencia lógica | Los cambios de esquema que conservan la información no afectan a las aplicaciones |
+| 10 · Independencia de integridad | Las restricciones se definen en el catálogo, no en los programas |
+| 11 · INDEPENDENCIA de distribución | La distribución de los datos no afecta al uso ni a la programación |
+| 12 · No subversión | Un lenguaje de bajo nivel no puede saltarse las reglas de integridad |
+
+- Distractores usados en examen: «DEPENDENCIA de la distribución» y «Regla de la cardinalidad de las entidades». Ninguna es una regla de Codd.
+- Propiedades de una relación: no hay tuplas repetidas, las tuplas y los atributos no tienen orden y los valores son atómicos.
+- Esquema o intensión: la estructura, estable. Instancia o extensión: los datos en un momento dado.
+- Índices: agrupado (clustered, los datos siguen el orden del índice; uno por tabla) y no agrupado. Tipos: árbol B+ (igualdad y rango), hash (solo igualdad), de mapa de bits (pocos valores distintos) y de texto completo.
+- Vista: consulta con nombre que no almacena datos. Vista MATERIALIZADA: sí guarda el resultado y hay que refrescarla.
+- Usuarios del SGBD: administrador (ABD o DBA), diseñadores, programadores y usuarios finales. El ABD define esquemas, permisos, copias y rendimiento.
+
+### 9. Orientación a objetos: lo que se pregunta
+- Manifiesto de Atkinson: 13 características obligatorias. El conjunto de tipos debe ser EXTENSIBLE; «debe ser fijo» es la opción falsa del examen.
+- OID lógico (independiente de la ubicación) u OID físico (basado en ella). Siempre lo genera el SISTEMA (preguntado).
+- Identidad frente a igualdad: dos objetos IDÉNTICOS tienen el mismo OID; dos objetos IGUALES tienen los mismos valores.
+- Colecciones de ODMG: set, bag, list, array y dictionary. «Columna» no es un constructor de colección (preguntado).
+- Persistencia: por clase, por creación, por marcado o por ALCANCE (un objeto es persistente si se llega a él desde una raíz persistente).
+- Ejemplo de OQL: SELECT e.nombre FROM e IN Empleados WHERE e.departamento.nombre = «TIC». Navega por referencias sin escribir una reunión (join).
+- Desajuste de impedancia: diferencias entre objetos y tablas en identidad, herencia, asociaciones y navegación. Los ORM lo reducen en bases relacionales.
+
+### 10. NoSQL en profundidad
+| Familia | Cuándo elegirla | Consulta de ejemplo |
+| --- | --- | --- |
+| Clave-valor | Sesiones, caché, contadores | SET usuario:7 «Ana»; GET usuario:7 (Redis) |
+| Documental | Catálogos, contenidos, datos con estructura variable | db.libros.find({autor: «Cervantes»}) (MongoDB) |
+| Familias de columnas | Escritura masiva, telemetría, series por clave | SELECT * FROM lecturas WHERE sensor = 12 (CQL) |
+| Grafos | Relaciones: fraude, redes, recomendaciones | MATCH (p:Persona)-[:CONOCE]->(a) RETURN a (Cypher) |
+
+- Escalado vertical: más recursos en un servidor. Horizontal: más servidores. NoSQL se diseña para el horizontal.
+- Fragmentación (sharding): por rango, por hash o por directorio. Una clave mal elegida crea nodos sobrecargados.
+- Replicación: con líder (maestro y réplicas), con varios líderes o sin líder (Cassandra, DynamoDB).
+- Quórum: con N réplicas, si R + W es MAYOR que N la lectura ve la última escritura confirmada. Con N = 3, R = 2 y W = 2 se cumple.
+- PACELC amplía CAP: si hay partición (P), se elige entre A y C; si no la hay (E), entre latencia (L) y consistencia (C).
+- Esquema en lectura (schema on read) frente a esquema en escritura (relacional). Se suele desnormalizar y modelar según las consultas.
+- MongoDB admite transacciones ACID multidocumento desde la versión 4.0: no todo NoSQL renuncia a ACID.
+- Amazon Aurora es RELACIONAL (compatible con MySQL y PostgreSQL): fue la respuesta correcta a «cuál NO es NoSQL». JanusGraph es de grafos (preguntado).
+- Columnar puede significar dos cosas: familias de columnas (Cassandra, HBase) o almacenamiento por columnas para análisis (ClickHouse, Redshift).
+- Seguridad: autenticación activada, TLS, no exponer el puerto a internet y cuidado con la inyección NoSQL mediante operadores.
+
+### 11. Cómo lo pregunta el tribunal
+- ACID: significado de cada letra y qué implica el aislamiento (que las transacciones concurrentes no interfieran).
+- Reglas de Codd: se da una lista y se pide la que NO es.
+- Orientación a objetos: OID, OQL, colecciones, manifiesto y productos (Matisse).
+- NoSQL: asociar producto y familia, y Cypher con Neo4j.
+
 ### Trampas típicas del tribunal INAP
 - Grado = número de COLUMNAS (atributos); cardinalidad = número de FILAS (tuplas).
 - Una clave ajena PUEDE repetirse y, salvo NOT NULL, tomar valor nulo; la primaria no.
@@ -879,6 +1315,14 @@ NoSQL («not only SQL») agrupa SGBD no relacionales pensados para escalar horiz
 - MongoDB es documental (BSON); Cassandra es de familias de columnas; Redis es clave-valor; Neo4j es de grafos.
 - ACID: la «I» es Aislamiento (Isolation) y la «C», Consistencia.
 - CAP: ante una partición de red no se pueden tener a la vez consistencia y disponibilidad.
+- La regla 11 de Codd es INDEPENDENCIA de distribución, no dependencia.
+- 2PL garantiza serializabilidad, pero no evita interbloqueos.
+- Aurora es relacional, aunque sea un servicio en la nube.
+- La vista materializada almacena datos; la vista normal, no.
+- Objetos idénticos comparten OID; objetos iguales, solo valores.
+- REPEATABLE READ todavía admite fantasmas según el estándar SQL.
+- WAL: primero el log, después los datos.
+- R + W > N asegura lecturas consistentes en sistemas con quórum.
 
 ### Flashcards de memorización rápida
 - **P:** Significado de ACID **R:** Atomicidad, Consistencia, Aislamiento (Isolation) y Durabilidad.
@@ -894,6 +1338,12 @@ NoSQL («not only SQL») agrupa SGBD no relacionales pensados para escalar horiz
 - **P:** Teorema CAP **R:** Consistencia, Disponibilidad y Tolerancia a particiones: un sistema distribuido solo puede garantizar dos a la vez.
 - **P:** Qué significa BASE en NoSQL **R:** Basically Available, Soft state, Eventual consistency.
 - **P:** Ejemplos de SGBD orientados a objetos **R:** ObjectDB, db4o, Versant, ObjectStore, GemStone; InterSystems IRIS/Caché es multimodelo.
+- **P:** Anomalía que solo evita SERIALIZABLE **R:** La lectura fantasma (según el estándar SQL).
+- **P:** ¿Qué es WAL? **R:** Escritura anticipada en el registro: el cambio se anota en el log antes de llegar a los datos.
+- **P:** Diferencia entre REDO y UNDO **R:** REDO rehace lo confirmado que no llegó a disco; UNDO deshace lo no confirmado.
+- **P:** Condición de quórum para lecturas consistentes **R:** R + W > N.
+- **P:** SGBD orientado a objetos preguntado en examen **R:** Matisse.
+- **P:** Regla 11 de Codd **R:** Independencia de distribución.
 
 ### Preguntas oficiales reales INAP 2019-2025 (13 preguntas)
 1. **[2025]** ¿Cuál de las siguientes bases de datos utiliza Cypher como lenguaje de consulta de información?

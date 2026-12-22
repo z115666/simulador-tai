@@ -96,6 +96,51 @@ Es la primera norma integral sobre IA del mundo. Entró en vigor el 1-8-2024 y s
 - Ómnibus Digital sobre IA (Reglamento (UE) 2026/1744, propuesto por la Comisión el 19-11-2025, aprobado por el Consejo el 29-6-2026 y publicado en el DOUE en julio de 2026): además del aplazamiento del alto riesgo, prohíbe expresamente los sistemas de «nudificación» y de generación de material de abuso sexual infantil, aclara el periodo de gracia del art. 111.2 y facilita la coordinación con la legislación sectorial y con la evaluación de impacto del RGPD.
 - En España, el Proyecto de Ley Orgánica para el buen uso y la gobernanza de la IA (Consejo de Ministros de 26-5-2026, en el Congreso desde junio de 2026) designaba las autoridades de supervisión, fijaba sanciones de hasta 35 millones de euros, obligaba a etiquetar el contenido generado por IA y regulaba el buen uso de la IA en el sector público estatal. Con la disolución de las Cortes en octubre de 2026 caducan los asuntos pendientes (art. 207 del Reglamento del Congreso), así que no llegó a ser ley y tendría que volver a presentarse. Mientras tanto, el RIA se aplica directamente y la AESIA ejerce sus funciones.
 
+### 8. La LOPDGDD, artículo a artículo: lo que más se pregunta
+| Artículo | Contenido |
+| --- | --- |
+| 3 · Personas fallecidas | Familiares, personas vinculadas de hecho y herederos pueden pedir el acceso, la rectificación o la supresión, salvo prohibición expresa del fallecido o de una ley. La prohibición no afecta a los datos patrimoniales. Si el fallecido era MENOR, también sus representantes legales o el Ministerio Fiscal |
+| 7 · Menores | Consentimiento propio desde los 14 años. Por debajo, el del titular de la patria potestad o tutela |
+| 8 · Obligación legal e interés público | Deben derivar de una norma de la UE o de una norma con rango de ley |
+| 10 · Datos penales | Solo con amparo en una norma de la UE, en la LOPDGDD o en otra norma con rango de ley |
+| 11 · Información por capas | Información básica: identidad del responsable, finalidad y posibilidad de ejercer los derechos, más una dirección electrónica donde consultar el resto |
+| 12 · Ejercicio de derechos | Directamente o por representante legal o voluntario. No se puede denegar solo porque el afectado elija otro medio. La prueba de haber respondido corresponde al responsable |
+| 22 · Videovigilancia | Supresión en 1 mes como máximo. La vía pública solo se capta en lo imprescindible. Nunca el interior de un domicilio |
+| 32 · Bloqueo | Al rectificar o suprimir, los datos se bloquean: se reservan solo para jueces, Ministerio Fiscal o Administraciones competentes durante el plazo de prescripción de las responsabilidades; después se destruyen |
+| 34 · DPD | Las designaciones, nombramientos y ceses se comunican a la autoridad en 10 DÍAS, también si la designación es voluntaria. Los profesionales de la salud que ejercen a título individual no están obligados a tenerlo |
+| 36 · Posición del DPD | No puede ser removido ni sancionado por desempeñar sus funciones, salvo dolo o negligencia grave |
+| 37 · Reclamación previa ante el DPD | Voluntaria. El DPD comunica su decisión en 2 MESES como máximo |
+
+### 9. El procedimiento ante la AEPD y la clasificación de las infracciones
+| Trámite | Plazo |
+| --- | --- |
+| Admisión o inadmisión de la reclamación (art. 65) | 3 meses |
+| Respuesta del responsable si la AEPD le traslada la reclamación (art. 65.4) | 1 mes |
+| Procedimiento por falta de atención de un derecho (art. 64.1) | 6 meses desde que se notifica la admisión a trámite. Si no se resuelve, la reclamación puede considerarse ESTIMADA |
+| Actuaciones previas de investigación (art. 67) | 18 meses como máximo |
+| Procedimiento por infracción (art. 64.2) | 12 meses desde el acuerdo de inicio. Si no se resuelve, CADUCA |
+
+- Infracciones MUY GRAVES (art. 72, prescriben a los 3 años): vulnerar los principios del art. 5 RGPD, tratar datos sin base de licitud, incumplir los requisitos del consentimiento o usar los datos para una finalidad incompatible.
+- Infracciones GRAVES (art. 73, prescriben a los 2 años): tratar datos de un menor sin recabar el consentimiento debido, no acreditar esfuerzos razonables para verificarlo u obstaculizar reiteradamente los derechos.
+- Infracciones LEVES (art. 74, prescriben al año): incumplimientos de carácter meramente formal, como no facilitar toda la información exigida.
+- La inscripción de ficheros en la AEPD ya no existe desde el RGPD: la sustituye el registro de actividades de tratamiento, que lleva la propia organización (preguntado en examen).
+- Ámbito material del RGPD (art. 2): tratamiento total o parcialmente automatizado, y tratamiento no automatizado de datos contenidos o destinados a un FICHERO (preguntado en examen).
+
+### 10. Derechos digitales en el trabajo y testamento digital
+- Principio general (art. 79): los derechos y libertades de la Constitución y de los tratados son plenamente aplicables en internet, y los prestadores de servicios contribuyen a garantizarlos.
+- Dispositivos digitales (art. 87): el empleador puede acceder a los contenidos solo para controlar el cumplimiento de las obligaciones laborales o estatutarias y garantizar la integridad de los dispositivos. Debe fijar criterios de uso con participación de los representantes de los trabajadores.
+- Desconexión digital (art. 88): garantiza el descanso, los permisos, las vacaciones y la intimidad. El empleador aprueba una política interna, previa audiencia de los representantes, que incluye a los puestos directivos.
+- Videovigilancia laboral (art. 89): información previa, expresa, clara y concisa. Prohibida en vestuarios, aseos, comedores y lugares de descanso. La grabación de sonidos solo se admite ante riesgos relevantes para la seguridad y con proporcionalidad.
+- Geolocalización (art. 90): información previa, expresa, clara e inequívoca sobre la existencia y las características de los dispositivos.
+- Testamento digital (art. 96): acceso a los contenidos de personas fallecidas que gestionan los prestadores de servicios de la sociedad de la información. Pueden pedirlo familiares, herederos, el albacea o la persona designada, salvo prohibición del fallecido.
+- Distractor repetido en examen: el «derecho a la igualdad y a la no discriminación en el entorno digital» NO figura en el Título X de la LOPDGDD.
+
+### 11. Cómo lo pregunta el tribunal
+- RGPD: principios (sobre todo la minimización), portabilidad, medidas del art. 32 (confidencialidad, integridad, disponibilidad y resiliencia permanentes) y ámbito material.
+- LOPDGDD: 14 años para consentir, plazo de 10 días para comunicar el DPD, quién no está obligado a tener DPD, prescripción de sanciones por importe y datos de personas fallecidas.
+- Título X: qué derecho aparece y cuál no en la lista, el testamento digital y la desconexión digital.
+- Reglamento de IA: todavía hay pocas preguntas oficiales. Prepara la clasificación por riesgo, las prácticas prohibidas, el calendario tras el Ómnibus y las sanciones.
+
 ### Trampas típicas del tribunal INAP
 - La notificación de una brecha a la autoridad es en 72 HORAS; a los afectados, «sin dilación indebida» si hay alto riesgo.
 - La edad para consentir en España es 14 años (el RGPD permite entre 13 y 16).
@@ -109,12 +154,27 @@ Es la primera norma integral sobre IA del mundo. Entró en vigor el 1-8-2024 y s
 - La puntuación social y el reconocimiento de emociones en el trabajo están PROHIBIDOS.
 - El Ómnibus Digital de 2026 aplaza el alto riesgo, pero NO aplaza las prohibiciones, la alfabetización, los modelos de uso general ni la transparencia del art. 50.
 - El proyecto español de ley orgánica de IA (2026) caducó con la disolución de las Cortes: la norma aplicable es el Reglamento (UE) 2024/1689.
+- La falta de respuesta de la AEPD en 6 meses en una reclamación de derechos permite considerarla estimada; el procedimiento por infracción caduca a los 12 meses.
+- El DPD responde a una reclamación previa en 2 meses; el responsable atiende un derecho en 1 mes.
+- Bloquear no es borrar: los datos se conservan sin tratarlos durante el plazo de prescripción.
+- El art. 77 ya no usa «apercibimiento» para las Administraciones, pero el art. 64.3 sí permite a la AEPD dirigir un apercibimiento a otros responsables.
 
 ### Flashcards de memorización rápida
 - **P:** Calendario del Reglamento de IA tras el Ómnibus de 2026 **R:** Prohibiciones 2-2-2025; uso general 2-8-2025; aplicación general 2-8-2026; alto riesgo del anexo III 2-12-2027; anexo I 2-8-2028.
 - **P:** Reglamento que aplazó el alto riesgo del AI Act **R:** Reglamento (UE) 2026/1744, Ómnibus Digital sobre IA (en vigor desde el 27-7-2026).
 - **P:** Autoridad española de supervisión de la IA **R:** AESIA (Agencia Española de Supervisión de la Inteligencia Artificial), con sede en A Coruña.
 - **P:** Sanción máxima del RIA por prácticas prohibidas **R:** 35 millones de euros o el 7 % del volumen de negocio mundial.
+- **P:** Plazo para comunicar a la autoridad la designación o el cese del DPD **R:** 10 días, también si la designación es voluntaria (art. 34.3 LOPDGDD).
+- **P:** ¿Qué es el bloqueo de datos (art. 32 LOPDGDD)? **R:** Reservarlos, sin tratarlos, solo para jueces, Fiscalía o Administraciones competentes mientras puedan exigirse responsabilidades. Después se destruyen.
+- **P:** Plazo de supresión de las imágenes de videovigilancia **R:** 1 mes como máximo desde su captación, salvo que deban conservarse como prueba (art. 22 LOPDGDD).
+- **P:** Prescripción de las infracciones de la LOPDGDD **R:** Muy graves, 3 años; graves, 2 años; leves, 1 año.
+- **P:** Prescripción de las sanciones de la LOPDGDD **R:** Hasta 40.000 €, 1 año; de 40.001 a 300.000 €, 2 años; más de 300.000 €, 3 años.
+- **P:** Plazo de notificación de una brecha a la autoridad **R:** 72 horas desde que se tiene constancia, salvo que sea improbable que haya riesgo (art. 33 RGPD).
+- **P:** Condiciones de la portabilidad (art. 20 RGPD) **R:** Tratamiento basado en consentimiento o contrato y efectuado por medios automatizados.
+- **P:** Contenido de la información básica por capas **R:** Identidad del responsable, finalidad y posibilidad de ejercer los derechos (art. 11 LOPDGDD).
+- **P:** Lugares donde se prohíbe la videovigilancia laboral **R:** Vestuarios, aseos, comedores y otros lugares de descanso o esparcimiento (art. 89 LOPDGDD).
+- **P:** ¿Qué regula el testamento digital? **R:** El acceso a los contenidos de personas fallecidas gestionados por prestadores de la sociedad de la información (art. 96 LOPDGDD).
+- **P:** Duración máxima de las actuaciones previas de la AEPD **R:** 18 meses (art. 67 LOPDGDD).
 
 ### Preguntas oficiales reales INAP 2019-2025 (20 preguntas)
 1. **[2025]** De conformidad con el artículo 96 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿a qué hace referencia el derecho al testamento digital?

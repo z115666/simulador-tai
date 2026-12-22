@@ -1,6 +1,10 @@
 # Registro de cambios
 
 ## 2026-12-22
+- **Bloque II (II.1 a II.5) ampliado a nivel de manual**: ejemplos resueltos, cálculos y cobertura de las preguntas oficiales INAP 2018-2025.
+- **I.6, I.7, I.8 e I.9 ampliados** (3.480-4.390 palabras), con datos legales contrastados con el BOE y 15 tarjetas por tema. I.2, I.3 e I.6 leídos enteros.
+- **Correcciones**: los Delegados del Gobierno dependen orgánicamente del Presidente del Gobierno (I.3, art. 72.3 Ley 40/2015); efecto de la cuestión de inconstitucionalidad (I.2); oposición del interesado a la consulta de documentos (I.8, art. 28.2 Ley 39/2015).
+- Seis preguntas oficiales cambiadas a su tema correcto; red POLAN añadida a IV.4.
 - **Verificación contra el BOE**: `scripts/boe_sync.py` descarga 41 normas consolidadas y `scripts/verificar_boe.py` contrasta los datos que citan artículos. Cada tema muestra si está contrastado o pendiente.
 - **Correcciones del Bloque I**: permisos por enfermedad de familiares (art. 48.a TREBEP: 5 y 4 días) y por duelo; permiso de nacimiento de 20 semanas (RDL 42/2026); prestación de cuidados en el entorno familiar (Ley 4/2026); régimen del art. 77 LOPDGDD; fecha de las nuevas prohibiciones de IA; claves concertadas (comunicación previa, Ley 11/2022); la SGAD se sustituye por la Agencia Estatal de Administración Digital.
 - **III.6 y III.8 ampliados a nivel de manual**; OWASP Top 10 actualizado a la edición de 2025.

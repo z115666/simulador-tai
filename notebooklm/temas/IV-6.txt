@@ -198,7 +198,7 @@ Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o ca
 - **P:** Puerto de SIP **R:** 5060 en UDP y TCP (5061 con TLS).
 - **P:** Escenarios del 5G **R:** eMBB, URLLC y mMTC.
 
-### Preguntas oficiales reales INAP 2019-2025 (23 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** En el contexto de las redes de comunicaciones, ¿cuál es una característica definitoria de la conmutación de circuitos frente a la conmutación de paquetes?
    - **Respuesta correcta:** Se establece un camino físico o lógico dedicado y exclusivo entre los nodos durante la comunicación.
    - **Clave:** La conmutación de circuitos reserva un camino dedicado durante toda la comunicación, como en la telefonía tradicional. Compartir el ancho de banda y que cada paquete siga una ruta distinta son propios de la conmutación de paquetes.
@@ -256,15 +256,18 @@ Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o ca
 19. **[2024]** La norma IEEE 802.11 se refiere a:
    - **Respuesta correcta:** Redes inalámbricas.
    - **Clave:** IEEE 802.11 son las redes de área local inalámbricas (Wi-Fi). 802.16 es WiMAX (redes metropolitanas inalámbricas).
-20. **[2019]** Sobre redes inalámbricas, indique cuál de las siguientes afirmaciones es INCORRECTA:
+20. **[2022]** ¿Cuál de estos tipos de cable NO ofrece ningún tipo de apantallamiento?
+   - **Respuesta correcta:** UTP
+   - **Clave:** UTP (Unshielded Twisted Pair) no tiene ningún apantallamiento. FTP tiene una lámina general y STP apantalla cada par.
+21. **[2019]** Sobre redes inalámbricas, indique cuál de las siguientes afirmaciones es INCORRECTA:
    - **Respuesta correcta:** La seguridad del protocolo WEP es superior a la del protocolo WPA2.
    - **Clave:** La afirmación incorrecta es la b): WEP es mucho menos seguro que WPA2 y se rompe en minutos. Lo demás es cierto: la banda de 5 GHz tiene menos alcance y los 2,4 GHz comparten espectro con Bluetooth.
-21. **[2019]** El estándar comercializado con el nombre de Wi-Fi 6 se corresponde con el estándar de IEEE:
+22. **[2019]** El estándar comercializado con el nombre de Wi-Fi 6 se corresponde con el estándar de IEEE:
    - **Respuesta correcta:** 802.11ax
    - **Clave:** Wi-Fi 6 es el estándar IEEE 802.11ax. Wi-Fi 5 es 802.11ac y Wi-Fi 7, 802.11be.
-22. **[2018]** Indique qué longitudes de onda son las apropiadas para utilizar con fibra monomodo:
+23. **[2018]** Indique qué longitudes de onda son las apropiadas para utilizar con fibra monomodo:
    - **Respuesta correcta:** 1310 y 1550 nm.
    - **Clave:** La fibra monomodo trabaja en las segunda y tercera ventanas (1310 y 1550 nm). La multimodo usa sobre todo 850 y 1300 nm.
-23. **[2018]** Señale la respuesta INCORRECTA en relación con la tecnología Bluetooth:
+24. **[2018]** Señale la respuesta INCORRECTA en relación con la tecnología Bluetooth:
    - **Respuesta correcta:** Los sistemas Bluetooth operan en la banda ISM de los 5 GHz.
    - **Clave:** La afirmación incorrecta es la d): Bluetooth opera en la banda ISM de 2,4 GHz, no en la de 5 GHz.

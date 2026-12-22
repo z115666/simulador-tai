@@ -117,7 +117,7 @@
     "Sello electrónico: equivalente de la firma para personas jurídicas (garantiza origen e integridad). La Administración lo usa en la actuación administrativa automatizada.",
     "Sello de tiempo: vincula unos datos a una fecha y hora concretas y prueba que existían en ese momento.",
     "Certificado electrónico: documento firmado por un prestador que vincula unos datos de validación de firma a una persona y confirma su identidad. Tipos habituales: de persona física, de representante de persona jurídica, de sello de entidad, de empleado público y de sede electrónica (autenticación de sitio web).",
-    "Ley 6/2020, de 11 de noviembre: completa eIDAS. Los certificados cualificados tienen un periodo de vigencia no superior a 5 años. La identidad del solicitante se comprueba por presencia física o por métodos que aporten seguridad equivalente (como la videoidentificación autorizada). Se puede consignar un seudónimo, pero el prestador debe conocer la identidad real y comunicarla si lo piden autoridades judiciales u otras competentes. Regula la revocación, la suspensión y la responsabilidad de los prestadores.",
+    "Ley 6/2020, de 11 de noviembre: completa eIDAS. Los certificados cualificados tienen un periodo de vigencia no superior a 5 años. La identidad del solicitante se comprueba por presencia física, por firma legitimada ante notario o por métodos que aporten seguridad equivalente (como la videoidentificación autorizada) (art. 7). Se puede consignar un seudónimo, pero el prestador debe conocer la identidad real y comunicarla si lo piden autoridades judiciales u otras competentes. Regula la revocación, la suspensión y la responsabilidad de los prestadores.",
     "Formatos de firma avanzada: CAdES (binario, CMS), XAdES (XML), PAdES (PDF) y JAdES (JSON); con sellos de tiempo y datos de validación para la firma longeva (niveles B, T, LT y LTA). La política de firma de la AGE fija los formatos admitidos.",
     "Herramientas de la AGE: AutoFirma (cliente de firma), Cl@ve Firma (certificados centralizados en la nube), @firma (validación), VALIDe (validación en línea) y FIRe (integración de firma)."
    ]
@@ -160,7 +160,101 @@
    ]
   },
   {
-   "h": "7. Cómo lo pregunta el tribunal",
+   "h": "7. La LSSI en detalle: contratación electrónica, infracciones y sanciones",
+   "tabla": {
+    "cols": [
+     "Cuestión",
+     "Regulación"
+    ],
+    "rows": [
+     [
+      "Ámbito (art. 2)",
+      "Prestadores establecidos en España: residencia o domicilio social en España, si coincide con el lugar donde se centralizan la gestión y la dirección del negocio. También los servicios ofrecidos por prestadores de otro Estado a través de un establecimiento permanente en España"
+     ],
+     [
+      "Prestadores de la UE o del EEE (art. 3)",
+      "Se les aplica la ley española si el destinatario está en España y el servicio afecta a materias tasadas: propiedad intelectual o industrial, contratos con consumidores, licitud de las comunicaciones comerciales no solicitadas, entre otras"
+     ],
+     [
+      "Validez del contrato (art. 23)",
+      "Produce todos sus efectos cuando concurren el consentimiento y los demás requisitos. No hace falta un acuerdo previo de las partes sobre el uso de medios electrónicos. El soporte electrónico cumple la exigencia de forma escrita. No se aplica a los contratos de Derecho de familia y sucesiones"
+     ],
+     [
+      "Prueba (art. 24)",
+      "El soporte electrónico es admisible en juicio como prueba DOCUMENTAL"
+     ],
+     [
+      "Antes de contratar (art. 27)",
+      "Informar de los trámites para celebrar el contrato, de si el documento se archivará y será accesible, de los medios para corregir errores y de las lenguas disponibles"
+     ],
+     [
+      "Después de contratar (art. 28)",
+      "Confirmar la aceptación mediante acuse de recibo en las 24 HORAS siguientes o por un medio equivalente al usado para contratar, en cuanto termine el procedimiento"
+     ],
+     [
+      "Lugar de celebración (art. 29)",
+      "Si interviene un consumidor: su residencia habitual. Entre empresarios o profesionales, salvo pacto: donde esté establecido el prestador"
+     ]
+    ]
+   },
+   "lista": [
+    "Sanciones (art. 39): infracciones muy graves, de 150.001 a 600.000 euros; graves, de 30.001 a 150.000 euros; leves, hasta 30.000 euros. La reiteración de dos o más muy graves en tres años puede llevar a prohibir la actuación en España durante un máximo de 2 años.",
+    "Prescripción (art. 45). Infracciones: muy graves, 3 años; graves, 2 años; leves, 6 MESES. Sanciones: muy graves, 3 años; graves, 2 años; leves, 1 año.",
+    "El envío masivo de comunicaciones comerciales sin cumplir el art. 21 es infracción grave. Las comunicaciones deben incluir una dirección electrónica válida para darse de baja."
+   ]
+  },
+  {
+   "h": "8. La Ley 6/2020 en detalle: prestadores, revocación y sanciones",
+   "lista": [
+    "Efectos (art. 3): los documentos electrónicos públicos, administrativos y privados tienen el valor y la eficacia que corresponda a su naturaleza. La prueba de los documentos privados depende de si el servicio de confianza empleado es cualificado o no (art. 326.3 y 326.4 de la Ley de Enjuiciamiento Civil).",
+    "Extinción de los certificados (arts. 4 y 5): por caducidad o por revocación. Son causas de revocación, entre otras, la solicitud del firmante, el compromiso de los datos de creación de firma, la resolución judicial o administrativa, el fallecimiento del firmante, la extinción de la persona jurídica y el fin de la representación.",
+    "Identidad en el certificado (art. 6): nombre, apellidos y DNI, NIE o NIF, o un seudónimo que conste como tal de manera inequívoca. En los de sello: denominación o razón social y NIF.",
+    "Seudónimo (art. 8): el prestador debe comprobar la identidad real, conservar la documentación y revelarla si la piden los órganos judiciales u otras autoridades públicas.",
+    "Obligaciones de los prestadores (art. 9): no almacenar ni copiar los datos de creación de firma, salvo que los gestionen en nombre del titular; ofrecer un servicio público de consulta de validez o revocación; y, si son cualificados, conservar la información 15 AÑOS desde la extinción del certificado o el fin del servicio.",
+    "Prestadores NO cualificados (art. 12): no necesitan verificación previa para empezar, pero deben comunicar su actividad al Ministerio en el plazo de 3 MESES desde que la inician. Los cualificados sí pasan una verificación previa (resolución en 6 meses, silencio desestimatorio) y aparecen en la lista de confianza (art. 16).",
+    "Sanciones (art. 19): muy graves, de 150.001 a 300.000 euros; graves, de 50.001 a 150.000; leves, hasta 50.000."
+   ]
+  },
+  {
+   "h": "9. Formatos de firma, niveles y antecedentes",
+   "tabla": {
+    "cols": [
+     "Nivel",
+     "Qué añade",
+     "Para qué sirve"
+    ],
+    "rows": [
+     [
+      "B (básico)",
+      "La firma y los atributos firmados",
+      "Validez a corto plazo"
+     ],
+     [
+      "T (tiempo)",
+      "Un sello de tiempo de confianza",
+      "Prueba que la firma existía en una fecha"
+     ],
+     [
+      "LT (largo plazo)",
+      "Los certificados y la información de revocación (CRL u OCSP)",
+      "Se puede validar aunque el emisor desaparezca"
+     ],
+     [
+      "LTA (archivo)",
+      "Sellos de tiempo periódicos sobre el conjunto",
+      "Conserva la validez cuando los algoritmos envejecen"
+     ]
+    ]
+   },
+   "lista": [
+    "Nomenclatura anterior, que sigue saliendo en exámenes: AdES-BES, AdES-EPES (con política de firma), AdES-T, AdES-C (referencias a certificados y revocaciones), AdES-X, AdES-XL (incorpora los certificados y la información de revocación COMPLETOS) y AdES-A (archivo).",
+    "Según dónde queda la firma: attached o implícita (firma y contenido en el mismo fichero) y detached o explícita (en ficheros separados). En XAdES, además: enveloped (la firma va dentro del documento) y enveloping (el documento va dentro de la firma).",
+    "Varios firmantes: cofirma (en paralelo, todos firman el mismo contenido) y contrafirma (en cascada, cada uno firma sobre la firma anterior).",
+    "STORK y STORK 2.0 fueron los proyectos europeos piloto de interoperabilidad de identidades electrónicas que prepararon el camino a los nodos eIDAS (preguntado en examen)."
+   ]
+  },
+  {
+   "h": "10. Cómo lo pregunta el tribunal",
    "lista": [
     "Firma electrónica: tipos y efectos, formatos AdES (por ejemplo, el formato con certificados y la información de revocación completa, AdES-XL; o que PAdES NO es «propietario», sino el formato para PDF), niveles eIDAS y vigencia máxima de 5 años de los certificados cualificados (art. 4 Ley 6/2020, preguntado tres veces).",
     "Seudónimos (Ley 6/2020): el prestador debe revelar la identidad real a solicitud de los órganos judiciales y otras autoridades competentes.",
@@ -182,7 +276,11 @@
   "La regulación vigente del DNI es el RD 255/2025; el RD 1553/2005 está derogado desde el 2-4-2025.",
   "MiDNI sirve para identificarse presencialmente, pero no es documento de viaje.",
   "Factura B2B: el RD 238/2026 ya está aprobado, pero la obligación empieza 12 o 24 meses después de la orden ministerial de la solución pública.",
-  "PAdES es el formato de firma avanzada para PDF (ETSI); no es «propietario»."
+  "PAdES es el formato de firma avanzada para PDF (ETSI); no es «propietario».",
+  "LSSI: las infracciones LEVES prescriben a los 6 meses, pero las sanciones leves, al año.",
+  "Acuse de recibo de la aceptación en la contratación electrónica: 24 horas (art. 28 LSSI).",
+  "Los prestadores no cualificados no necesitan autorización, pero comunican su actividad en 3 meses (art. 12 Ley 6/2020).",
+  "AdES-T añade un sello de tiempo; AdES-XL, los certificados y la información de revocación completos."
  ],
  "flashcards": [
   {
@@ -212,6 +310,38 @@
   {
    "f": "Reglamento de factura electrónica B2B",
    "b": "RD 238/2026, de 25 de marzo (desarrolla la Ley 18/2022 «Crea y Crece»)."
+  },
+  {
+   "f": "Sanciones de la LSSI (art. 39)",
+   "b": "Muy graves: 150.001 a 600.000 €. Graves: 30.001 a 150.000 €. Leves: hasta 30.000 €."
+  },
+  {
+   "f": "Sanciones de la Ley 6/2020 (art. 19)",
+   "b": "Muy graves: 150.001 a 300.000 €. Graves: 50.001 a 150.000 €. Leves: hasta 50.000 €."
+  },
+  {
+   "f": "Lugar de celebración del contrato electrónico con un consumidor",
+   "b": "El de la residencia habitual del consumidor (art. 29 LSSI)."
+  },
+  {
+   "f": "Conservación de la información por un prestador cualificado",
+   "b": "15 años desde la extinción del certificado o el fin del servicio (art. 9 Ley 6/2020)."
+  },
+  {
+   "f": "Diferencia entre AdES-T y AdES-XL",
+   "b": "T añade un sello de tiempo. XL incorpora además los certificados y la información de revocación completos, para validar a largo plazo."
+  },
+  {
+   "f": "Cofirma y contrafirma",
+   "b": "Cofirma: varios firman el mismo contenido, en paralelo. Contrafirma: se firma sobre la firma anterior, en cascada."
+  },
+  {
+   "f": "Los tres requisitos de la firma cualificada",
+   "b": "Firma avanzada + certificado cualificado + dispositivo cualificado de creación de firma."
+  },
+  {
+   "f": "¿Qué fue STORK?",
+   "b": "El proyecto europeo piloto de interoperabilidad de identidades electrónicas, antecedente de los nodos eIDAS."
   }
  ]
 }

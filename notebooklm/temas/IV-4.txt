@@ -158,6 +158,7 @@ El protocolo simple de gestión de red (SNMP) es el estándar de facto para supe
 - Primera parte: áreas FCAPS, protocolos de gestión (SNMP, CMIP), operaciones y versiones de SNMP (GetBulk, Trap, MIB, v3), qué es AD DS y su jerarquía, ITIL, MDM (Jamf solo para Apple, BYOD) y plataformas de monitorización (Datadog).
 - Supuesto de sistemas: comandos concretos de Cisco IOS (switchport, ip helper-address), Windows Server (dsa.msc, repadmin /replsummary, GPO sobre una OU), Nagios, etiquetado de VLAN (tagged), enrolamiento en MDM y diagnóstico de problemas físicos (LED naranja de la tarjeta).
 - Método: lee qué capa falla (física, enlace, red, servicio) y elige la herramienta de esa capa.
+- Red POLAN (Passive Optical LAN): red local que usa fibra óptica PASIVA para llevar los datos desde el equipo central (OLT) hasta los terminales (ONT) mediante divisores ópticos, sin conmutadores electrónicos intermedios en cada planta (preguntado en 2022).
 
 ### Trampas típicas del tribunal INAP
 - «Gestión del almacenamiento» NO es un área FCAPS (fallos, configuración, contabilidad, prestaciones y seguridad).
@@ -192,7 +193,7 @@ El protocolo simple de gestión de red (SNMP) es el estándar de facto para supe
 - **P:** Verificar la configuración de Nagios **R:** nagios -v /usr/local/nagios/etc/nagios.cfg.
 - **P:** Tres papeles de 802.1X **R:** Suplicante, autenticador (switch o AP) y servidor de autenticación (RADIUS).
 
-### Preguntas oficiales reales INAP 2019-2025 (14 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (15 preguntas)
 1. **[2025]** ¿Qué es Active Directory Domain Services (AD DS) en el ecosistema Windows Server?
    - **Respuesta correcta:** Un servicio que almacena información sobre los objetos de la red y facilita a los administradores y usuarios la búsqueda y uso.
    - **Clave:** Active Directory Domain Services almacena la información de los objetos de la red (usuarios, equipos, grupos…) y permite a administradores y usuarios encontrarla y usarla.
@@ -229,9 +230,12 @@ El protocolo simple de gestión de red (SNMP) es el estándar de facto para supe
 12. **[2022]** De los siguientes protocolos, ¿cuál se utiliza para administrar dispositivos de una red?
    - **Respuesta correcta:** CMIP
    - **Clave:** CMIP (Common Management Information Protocol) es el protocolo de gestión de red de OSI, equivalente a SNMP en TCP/IP.
-13. **[2019]** Indique cuál de los siguientes es un protocolo orientado a la gestión de los dispositivos de una red:
+13. **[2022]** ¿Qué es una red POLAN?
+   - **Respuesta correcta:** Es un tipo de red que utiliza fibra óptica pasiva para transportar señales de datos entre el equipamiento central y los dispositivos de usuario, eliminando la necesidad de equipos intermedios.
+   - **Clave:** POLAN (Passive Optical LAN) es una red de área local con fibra óptica pasiva (GPON): un OLT central llega a los ONT de los usuarios mediante divisores pasivos, sin switches intermedios.
+14. **[2019]** Indique cuál de los siguientes es un protocolo orientado a la gestión de los dispositivos de una red:
    - **Respuesta correcta:** SNMP
    - **Clave:** SNMP (Simple Network Management Protocol) se usa para gestionar y monitorizar dispositivos de red mediante agentes y MIB. IGMPv3 gestiona la pertenencia a grupos multicast.
-14. **[2019]** En el contexto de la gestión de dispositivos móviles, qué significan las siglas BYOD:
+15. **[2019]** En el contexto de la gestión de dispositivos móviles, qué significan las siglas BYOD:
    - **Respuesta correcta:** Bring Your Own Device.
    - **Clave:** BYOD significa Bring Your Own Device: el empleado usa su propio dispositivo para trabajar.

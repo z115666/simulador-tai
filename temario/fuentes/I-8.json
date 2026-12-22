@@ -58,7 +58,7 @@
     "Registro Electrónico General (art. 16): cada Administración dispone de uno (y los organismos pueden tener el suyo, interoperable). Los documentos pueden presentarse en el registro electrónico de la Administración u organismo al que se dirijan o de cualquier otro sujeto del sector público, en las oficinas de Correos, en las representaciones diplomáticas u oficinas consulares, en las oficinas de asistencia en materia de registros o en cualquier otro lugar que establezcan las disposiciones vigentes.",
     "Funcionamiento (art. 31): el registro electrónico permite presentar documentos todos los días del año durante las 24 horas. La presentación en día inhábil se entiende realizada en la primera hora del primer día hábil siguiente (salvo que una norma permita la recepción en día inhábil). Rige la fecha y hora oficial de la sede electrónica.",
     "Documentos administrativos electrónicos (art. 26): contienen información de cualquier naturaleza, identificada, con referencia temporal, metadatos mínimos y firmas electrónicas. Copias auténticas (art. 27): las expiden los órganos con competencia, con la misma validez y eficacia que el original (CSV, sello o firma).",
-    "Documentos aportados por los interesados (art. 28): no están obligados a aportar documentos originales ni los ya elaborados por cualquier Administración; la Administración los consulta por sus redes corporativas o plataformas de intermediación, presumiéndose autorizada la consulta salvo oposición expresa del interesado (o ley especial que exija consentimiento expreso).",
+    "Documentos aportados por los interesados (art. 28): no están obligados a aportar documentos originales ni los ya elaborados por cualquier Administración; la Administración los consulta por sus redes corporativas o plataformas de intermediación salvo que el interesado se oponga. No cabe oponerse cuando el documento se exige en el ejercicio de potestades sancionadoras o de inspección.",
     "Archivo electrónico único (art. 17): cada Administración conserva en formato electrónico los documentos de los procedimientos finalizados, con garantías de autenticidad, integridad, confidencialidad, disponibilidad y trazabilidad.",
     "Expediente administrativo (art. 70): conjunto ordenado de documentos y actuaciones que sirven de antecedente y fundamento a la resolución. Se forma mediante la agregación ordenada de documentos, pruebas, dictámenes, informes, acuerdos, notificaciones y demás diligencias, con un índice numerado de todos los documentos (índice electrónico firmado). Se remite en formato electrónico."
    ]
@@ -195,7 +195,109 @@
    ]
   },
   {
-   "h": "10. Cómo lo pregunta el tribunal",
+   "h": "10. Validez de los actos, revisión de oficio y recursos",
+   "tabla": {
+    "cols": [
+     "Figura",
+     "Régimen",
+     "Plazo"
+    ],
+    "rows": [
+     [
+      "Nulidad de pleno derecho (art. 47)",
+      "Lesión de derechos susceptibles de amparo; órgano manifiestamente incompetente por MATERIA o TERRITORIO; contenido imposible; infracción penal; prescindir total y absolutamente del procedimiento; adquirir facultades sin los requisitos esenciales; otros casos fijados por ley",
+      "Se declara en cualquier momento"
+     ],
+     [
+      "Anulabilidad (art. 48)",
+      "Cualquier otra infracción del ordenamiento, incluida la desviación de poder. El defecto de forma solo anula si el acto carece de requisitos indispensables o causa indefensión",
+      "Se alega dentro del plazo de recurso"
+     ],
+     [
+      "Revisión de oficio de actos nulos (art. 106)",
+      "Previo dictamen FAVORABLE del Consejo de Estado u órgano autonómico equivalente",
+      "En cualquier momento"
+     ],
+     [
+      "Declaración de lesividad (art. 107)",
+      "Para impugnar ante los tribunales un acto favorable anulable. Exige audiencia. El procedimiento caduca a los 6 meses",
+      "4 años desde que se dictó el acto"
+     ],
+     [
+      "Revocación (art. 109.1)",
+      "Actos de gravamen o desfavorables, si no supone una dispensa no permitida ni vulnera la igualdad",
+      "Mientras no prescriba"
+     ],
+     [
+      "Rectificación de errores (art. 109.2)",
+      "Errores materiales, de hecho o aritméticos",
+      "En cualquier momento"
+     ],
+     [
+      "Suspensión en los recursos (art. 117)",
+      "La regla general es que recurrir NO suspende. Puede acordarse por perjuicios de difícil reparación o por causa de nulidad",
+      "Suspendido si no se resuelve la petición en 1 mes"
+     ]
+    ]
+   },
+   "lista": [
+    "Declaración responsable (art. 69.1): el interesado manifiesta, bajo su responsabilidad, que cumple los requisitos, que dispone de la documentación y que mantendrá el cumplimiento. Comunicación (art. 69.2): pone en conocimiento de la Administración sus datos identificativos u otros relevantes. Ambas permiten ejercer el derecho o iniciar la actividad desde el día de su presentación.",
+    "Medidas provisionales (art. 56): pueden adoptarse antes de iniciar el procedimiento por urgencia inaplazable, y deben confirmarse, modificarse o levantarse en el acuerdo de iniciación, dentro de los 15 días siguientes.",
+    "Uso obligatorio de firma (art. 11), cinco casos: solicitudes, declaraciones responsables o comunicaciones, recursos, desistimiento de acciones y renuncia a derechos. Para consultar datos, conocer el estado de la tramitación o acceder a notificaciones basta con identificarse (preguntado tres veces)."
+   ]
+  },
+  {
+   "h": "11. El ENS en detalle: valoración, medidas y auditoría",
+   "p": "El anexo II del RD 311/2022 contiene 73 medidas: 4 del marco organizativo, 33 del marco operacional y 36 de protección. Cada una puede llevar refuerzos (R1, R2…) según el nivel o la categoría.",
+   "tabla": {
+    "cols": [
+     "Grupo",
+     "Subgrupos y número de medidas"
+    ],
+    "rows": [
+     [
+      "org · Marco organizativo (4)",
+      "Política de seguridad, normativa, procedimientos y proceso de autorización"
+     ],
+     [
+      "op · Marco operacional (33)",
+      "op.pl planificación (5), op.acc control de acceso (6), op.exp explotación (10), op.ext recursos externos (4), op.nub servicios en la nube (1), op.cont continuidad (4), op.mon monitorización (3)"
+     ],
+     [
+      "mp · Medidas de protección (36)",
+      "mp.if instalaciones (7), mp.per personal (4), mp.eq equipos (4), mp.com comunicaciones (4), mp.si soportes (5), mp.sw aplicaciones (2), mp.info información (6), mp.s servicios (4)"
+     ]
+    ]
+   },
+   "lista": [
+    "Niveles (anexo I): BAJO, perjuicio limitado; MEDIO, perjuicio grave; ALTO, perjuicio muy grave. Una dimensión que no se ve afectada no se adscribe a ningún nivel. La categoría se reevalúa cada año o ante cambios significativos.",
+    "Medidas ubicadas donde menos se espera: la protección frente a código dañino es op.exp.6 (marco OPERACIONAL, no protección). La criptografía de soportes es mp.si.2. Los sellos de tiempo son mp.info.4 y afectan a la TRAZABILIDAD. El análisis de impacto es op.cont.1 y afecta a la DISPONIBILIDAD (todas preguntadas).",
+    "Responsables (art. 13): el de la información fija los requisitos de la información; el del servicio, los de los servicios; el de la SEGURIDAD decide cómo satisfacerlos y supervisa las medidas; el del SISTEMA desarrolla la forma concreta de implantarlas y supervisa la operación diaria. No debe haber dependencia jerárquica entre seguridad y sistema, salvo situaciones excepcionales con medidas compensatorias.",
+    "Auditoría (art. 31): ordinaria al menos cada 2 años, prorrogable 3 MESES por fuerza mayor. La extraordinaria, por cambios sustanciales, reinicia el cómputo. El informe se presenta al responsable del sistema y al de la seguridad. En categoría ALTA, el responsable del sistema puede suspender temporalmente el servicio si las deficiencias son graves.",
+    "Principios agrupados (arts. 6 a 11): la vigilancia continua y la reevaluación periódica comparten el art. 10. Las líneas de defensa son de naturaleza organizativa, física y lógica (art. 9).",
+    "Compromiso de la seguridad (glosario del anexo IV): incidente en el que, por una violación de las medidas técnicas u organizativas, una información o un servicio quedan expuestos, o potencialmente expuestos, a un acceso no autorizado (preguntado en examen)."
+   ]
+  },
+  {
+   "h": "12. El ENI y sus normas técnicas en detalle",
+   "lista": [
+    "Cualidad integral (art. 5): la interoperabilidad se tiene en cuenta desde la concepción de los servicios y durante todo su ciclo de vida.",
+    "Inventarios (art. 9): cada Administración mantiene los de procedimientos y servicios, conectado con el SIA, y los de órganos y oficinas, conectado con DIR3.",
+    "Estándares (art. 11): abiertos y, de forma complementaria, de uso generalizado por los ciudadanos.",
+    "Red SARA (art. 13): uso preferente para comunicarse entre Administraciones, con conexión a las redes de la UE. Existe un plan de direccionamiento común (art. 14).",
+    "Hora oficial (art. 15): los sistemas se sincronizan con el Real Instituto y Observatorio de la Armada.",
+    "Reutilización (arts. 16 y 17): licencias que protegen frente a la apropiación por terceros, y directorio general de aplicaciones en el CTT. El art. 157.3 de la Ley 40/2015 obliga a consultarlo antes de adquirir, desarrollar o mantener una aplicación.",
+    "NTI de Documento electrónico: el documento se compone de contenido, metadatos mínimos obligatorios y, en su caso, firma. Metadatos: versión de la NTI, identificador, órgano, fecha de captura, origen, estado de elaboración, nombre de formato, tipo documental y tipo de firma.",
+    "NTI de Expediente electrónico: documentos electrónicos, índice electrónico, firma del índice y metadatos del expediente.",
+    "NTI de Digitalización: resolución mínima de 200 ppp, tanto en blanco y negro como en color o escala de grises. La imagen debe ser fiel al original.",
+    "NTI de Protocolos de intermediación de datos: los intercambios se pueden implementar mediante servicios web. Base: el protocolo SCSP.",
+    "El RD 203/2021 amplió la lista de normas de la disposición adicional primera: inventario y codificación de objetos administrativos, transferencia e ingreso, valoración y eliminación, preservación, tratamiento de bases de datos, plan de direccionamiento, reutilización de activos en modo producto y servicio, y registros de funcionarios habilitados y de apoderamientos.",
+    "Distractores usados en examen (NO son NTI): «Plan de Seguridad para gestión de ciberataques», «Protocolo de gestión de recursos de la Administración» y «Política de Reutilización de Formatos utilizados por Gestores Documentales». Tampoco BMP figura como formato de imagen en el catálogo de estándares.",
+    "La guía de auditoría de cumplimiento del ENI agrupa sus controles en marco organizativo, marco operacional y medidas técnicas (preguntado en examen)."
+   ]
+  },
+  {
+   "h": "13. Cómo lo pregunta el tribunal",
    "lista": [
     "Ley 39/2015: plazos, silencio, notificaciones electrónicas (10 días naturales para acceder a la notificación antes de que se entienda rechazada, art. 43.2), obligados a relacionarse electrónicamente (art. 14) y firma obligatoria (art. 11).",
     "ENS: categorías BÁSICA, MEDIA y ALTA; dimensiones de seguridad (confidencialidad, integridad, trazabilidad, autenticidad y disponibilidad); qué dimensión afecta cada medida (por ejemplo, op.cont.1 a la disponibilidad); marco organizativo, operacional y medidas de protección.",
@@ -216,6 +318,72 @@
   "Las dimensiones del ENS son cinco: C, I, T, A y D (la trazabilidad está incluida).",
   "El ENS vigente es el RD 311/2022 (el RD 3/2010 está derogado); el ENI es el RD 4/2010.",
   "NIS2 no estaba transpuesta en España a finales de 2026; la ley de transposición era solo un anteproyecto.",
-  "El ENS vigente es el RD 311/2022 (el RD 3/2010 está derogado)."
+  "Protección frente a código dañino = marco OPERACIONAL (op.exp.6), no medidas de protección.",
+  "Quien implanta y opera es el responsable del SISTEMA; quien decide y supervisa las medidas es el responsable de la SEGURIDAD.",
+  "Recurrir no suspende la ejecución del acto (art. 117), salvo que se acuerde o que pase 1 mes sin responder a la petición de suspensión.",
+  "Nulidad por incompetencia: solo por materia o territorio y si es manifiesta. La incompetencia jerárquica es causa de anulabilidad.",
+  "Lesividad: actos FAVORABLES anulables, 4 años y ante los tribunales. Revisión de oficio: actos NULOS y en cualquier momento."
+ ],
+ "flashcards": [
+  {
+   "f": "Dimensiones de seguridad del ENS",
+   "b": "Confidencialidad, Integridad, Trazabilidad, Autenticidad y Disponibilidad [C, I, T, A, D]."
+  },
+  {
+   "f": "Los tres grupos de medidas del ENS y su número",
+   "b": "Marco organizativo (4), marco operacional (33) y medidas de protección (36): 73 en total."
+  },
+  {
+   "f": "¿Quién implanta la seguridad y supervisa la operación diaria?",
+   "b": "El responsable del sistema (art. 13.2.d RD 311/2022)."
+  },
+  {
+   "f": "Periodicidad de la auditoría ordinaria del ENS",
+   "b": "Al menos cada 2 años, prorrogable 3 meses por fuerza mayor (art. 31)."
+  },
+  {
+   "f": "Dimensiones de la interoperabilidad (art. 6 ENI)",
+   "b": "Organizativa, semántica y técnica."
+  },
+  {
+   "f": "Resolución mínima de la NTI de Digitalización",
+   "b": "200 ppp, en blanco y negro, color o escala de grises."
+  },
+  {
+   "f": "¿Cuándo se entiende rechazada una notificación electrónica?",
+   "b": "A los 10 días naturales de su puesta a disposición sin acceder al contenido (art. 43.2 Ley 39/2015)."
+  },
+  {
+   "f": "Casos en que la firma es obligatoria (art. 11 Ley 39/2015)",
+   "b": "Solicitudes, declaraciones responsables o comunicaciones, recursos, desistimiento de acciones y renuncia a derechos."
+  },
+  {
+   "f": "Plazo máximo para resolver",
+   "b": "El de la norma, con un máximo de 6 meses salvo ley o Derecho de la UE. Si la norma no lo fija, 3 meses (art. 21)."
+  },
+  {
+   "f": "Plazo de la declaración de lesividad",
+   "b": "4 años desde que se dictó el acto; el procedimiento caduca a los 6 meses (art. 107)."
+  },
+  {
+   "f": "Plazo del recurso de alzada y para resolverlo",
+   "b": "1 mes para interponerlo si el acto es expreso; 3 meses para resolverlo."
+  },
+  {
+   "f": "Plazo del recurso de reposición y para resolverlo",
+   "b": "1 mes para interponerlo si el acto es expreso; 1 mes para resolverlo."
+  },
+  {
+   "f": "¿Con qué organismo se sincroniza la hora oficial?",
+   "b": "Con el Real Instituto y Observatorio de la Armada (art. 15 ENI)."
+  },
+  {
+   "f": "Obligados a relacionarse electrónicamente (art. 14.2)",
+   "b": "Personas jurídicas, entidades sin personalidad, profesionales de colegiación obligatoria (incluidos notarios y registradores), representantes de un obligado y empleados públicos en trámites por su condición."
+  },
+  {
+   "f": "Vigencia máxima de los poderes inscritos en el registro de apoderamientos",
+   "b": "5 años (art. 6 Ley 39/2015)."
+  }
  ]
 }

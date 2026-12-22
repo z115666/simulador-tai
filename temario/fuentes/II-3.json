@@ -1,0 +1,448 @@
+{
+ "b": "II",
+ "t": 3,
+ "tit": "Tipos abstractos, estructuras de datos, ficheros, algoritmos y formatos",
+ "normas": [
+  {
+   "nombre": "RFC 4180 · Formato CSV",
+   "url": "https://www.rfc-editor.org/rfc/rfc4180"
+  },
+  {
+   "nombre": "RFC 8259 · Formato JSON",
+   "url": "https://www.rfc-editor.org/rfc/rfc8259"
+  },
+  {
+   "nombre": "NTI de Catálogo de estándares (Resolución de 2012, act. 2023)",
+   "url": "https://administracionelectronica.gob.es/pae_Home/pae_Estrategias/pae_Interoperabilidad_Inicio/pae_Normas_tecnicas_de_interoperabilidad.html"
+  }
+ ],
+ "resumen": "Tipos abstractos de datos, estructuras lineales (pilas, colas, listas) y no lineales (árboles y grafos), tablas hash, análisis de complejidad, algoritmos de búsqueda y ordenación, esquemas algorítmicos, organización de ficheros y formatos de información.",
+ "clave": [
+  "Pila LIFO; cola FIFO. Un TAD no impone la implementación.",
+  "Recorridos: preorden R-I-D, inorden I-R-D (ordenado en un ABB), postorden I-D-R.",
+  "Árbol binario de h niveles: como máximo 2^h − 1 nodos.",
+  "Quicksort O(n²) en el peor caso; mergesort y heapsort O(n log n); counting/radix/bucket, lineales.",
+  "Dijkstra: caminos mínimos con pesos no negativos (voraz).",
+  "CSV (RFC 4180) y JSON (RFC 8259); PDF/A prohíbe cifrado y JavaScript; AV1 es un códec abierto."
+ ],
+ "secciones": [
+  {
+   "h": "1. Tipos abstractos de datos (TAD) y estructuras lineales",
+   "p": "Un TAD define un conjunto de valores y las operaciones que se pueden hacer con ellos, con independencia de cómo se implementen (encapsulamiento y ocultación de la representación). Ejemplo: el TAD Cola se puede implementar con un vector circular o con una lista enlazada.",
+   "tabla": {
+    "cols": [
+     "Estructura",
+     "Política / acceso",
+     "Operaciones y coste"
+    ],
+    "rows": [
+     [
+      "Vector (array)",
+      "Acceso directo por índice; tamaño fijo y elementos contiguos",
+      "Acceso O(1); insertar en medio O(n)"
+     ],
+     [
+      "Lista enlazada (simple, doble, circular)",
+      "Nodos con puntero al siguiente (y al anterior)",
+      "Insertar/borrar con referencia O(1); buscar O(n)"
+     ],
+     [
+      "Pila (stack)",
+      "LIFO: el último en entrar es el primero en salir",
+      "push, pop, top/cima: O(1). Llamadas recursivas, deshacer, evaluar expresiones"
+     ],
+     [
+      "Cola (queue)",
+      "FIFO: se inserta por el final y se extrae por el frente",
+      "encolar, desencolar: O(1). Colas de impresión, BFS"
+     ],
+     [
+      "Bicola (deque)",
+      "Inserción y extracción por ambos extremos",
+      "O(1) en los extremos"
+     ],
+     [
+      "Cola de prioridad",
+      "Sale primero el de mayor prioridad",
+      "Con montículo (heap): insertar y extraer O(log n)"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "2. Árboles",
+   "lista": [
+    "Conceptos: raíz, nodo hoja, grado (número de hijos), nivel (la raíz es el nivel 1, o 0 según el convenio que fije el enunciado) y altura.",
+    "Árbol binario: cada nodo tiene como máximo 2 hijos. Máximo de nodos en el nivel k: 2^(k−1). Con h niveles (raíz = nivel 1): como máximo 2^h − 1 nodos (4 niveles → 15 nodos).",
+    "Recorridos en profundidad: preorden (raíz → izquierdo → derecho), inorden (izquierdo → raíz → derecho; en un árbol binario de búsqueda devuelve los elementos ordenados) y postorden (izquierdo → derecho → raíz). En anchura: por niveles, usando una cola.",
+    "Árbol binario de búsqueda (ABB): a la izquierda los menores y a la derecha los mayores. Búsqueda O(log n) si está equilibrado y O(n) si degenera en lista.",
+    "AVL: equilibrado por altura; el factor de equilibrio de cada nodo es −1, 0 o +1 y se corrige con rotaciones simples o dobles.",
+    "Rojo-negro: cada nodo es rojo o negro; la raíz y las hojas nulas son negras; un nodo rojo no puede tener hijos rojos; todos los caminos de un nodo a sus hojas tienen el mismo número de nodos negros. Garantiza altura O(log n) (Java TreeMap, C++ std::map).",
+    "Árbol 2-3-4: nodos con 2, 3 o 4 hijos (1, 2 o 3 claves); todas las hojas están al mismo nivel; es equivalente a un rojo-negro.",
+    "Árbol B de orden m: nodos con varias claves, todas las hojas al mismo nivel; minimiza los accesos a disco. Árbol B+: los datos solo están en las hojas, enlazadas entre sí para recorridos por rango. Son la base de los índices de los SGBD.",
+    "Montículo (heap): árbol binario completo en el que cada padre es ≥ (max-heap) o ≤ (min-heap) que sus hijos. Trie: árbol de prefijos para cadenas (autocompletado)."
+   ]
+  },
+  {
+   "h": "3. Grafos y tablas hash",
+   "lista": [
+    "Grafo G = (V, A): vértices y aristas; dirigido o no dirigido; ponderado; conexo; un DAG es un grafo dirigido acíclico.",
+    "Representación: matriz de adyacencia (espacio O(V²), ideal para grafos densos) o listas de adyacencia (O(V + A), ideal para grafos dispersos).",
+    "Recorridos: en anchura BFS (usa cola; da el camino más corto en número de aristas) y en profundidad DFS (usa pila o recursión).",
+    "Caminos mínimos: Dijkstra (desde un vértice origen al resto, pesos NO negativos, voraz), Bellman-Ford (admite pesos negativos y detecta ciclos negativos) y Floyd-Warshall (entre todos los pares, programación dinámica).",
+    "Árbol de expansión mínima: Prim y Kruskal (ambos voraces). Ordenación topológica: solo en DAG.",
+    "Tabla hash: una función hash transforma la clave en una posición; acceso medio O(1). Colisiones: encadenamiento (listas por posición) o direccionamiento abierto (sondeo lineal, cuadrático o doble hash). El factor de carga mide su ocupación."
+   ]
+  },
+  {
+   "h": "4. Algoritmos: complejidad, búsqueda y ordenación",
+   "p": "La notación O grande expresa cómo crece el coste con el tamaño n. Orden de mejor a peor: O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ) < O(n!). Búsqueda secuencial O(n); búsqueda binaria O(log n), pero exige el vector ORDENADO.",
+   "tabla": {
+    "cols": [
+     "Algoritmo",
+     "Caso medio",
+     "Peor caso",
+     "Estable / memoria"
+    ],
+    "rows": [
+     [
+      "Burbuja",
+      "O(n²)",
+      "O(n²)",
+      "Estable; O(1) memoria"
+     ],
+     [
+      "Inserción",
+      "O(n²)",
+      "O(n²) (mejor caso O(n) si ya está ordenado)",
+      "Estable; in situ"
+     ],
+     [
+      "Selección",
+      "O(n²)",
+      "O(n²)",
+      "No estable; in situ"
+     ],
+     [
+      "Shell",
+      "≈ O(n^1,3)",
+      "Depende de la secuencia de saltos",
+      "No estable"
+     ],
+     [
+      "Mergesort (mezcla)",
+      "O(n log n)",
+      "O(n log n)",
+      "Estable; necesita O(n) de memoria extra"
+     ],
+     [
+      "Quicksort (rápido)",
+      "O(n log n)",
+      "O(n²) con mal pivote",
+      "No estable; in situ"
+     ],
+     [
+      "Heapsort (montículo)",
+      "O(n log n)",
+      "O(n log n)",
+      "No estable; in situ"
+     ],
+     [
+      "Counting, Radix, Bucket sort",
+      "O(n + k)",
+      "Tiempo LINEAL",
+      "No comparan elementos; requieren claves acotadas"
+     ]
+    ]
+   },
+   "lista": [
+    "Divide y vencerás: dividir el problema, resolver las partes y combinar (mergesort, quicksort, búsqueda binaria).",
+    "Voraz (greedy): elige en cada paso la mejor opción local sin volver atrás (Dijkstra, Prim, Kruskal, cambio de monedas). No siempre da el óptimo global.",
+    "Programación dinámica: guarda las soluciones de los subproblemas solapados (Floyd, mochila 0/1, Fibonacci con memoria).",
+    "Vuelta atrás (backtracking): explora el árbol de soluciones y retrocede al llegar a un callejón sin salida (N reinas, sudoku). Ramificación y poda: igual, pero acota y descarta ramas que no mejoran la mejor solución.",
+    "Recursividad: la función se llama a sí misma; necesita un caso base que detenga la recursión. Cada llamada ocupa la pila (riesgo de desbordamiento)."
+   ]
+  },
+  {
+   "h": "5. Organizaciones de ficheros",
+   "tabla": {
+    "cols": [
+     "Organización",
+     "Cómo se localiza un registro",
+     "Ventajas e inconvenientes"
+    ],
+    "rows": [
+     [
+      "Secuencial",
+      "Uno tras otro, en orden de grabación o de clave",
+      "Muy eficiente para procesos por lotes; búsqueda puntual lenta; altas en medio costosas"
+     ],
+     [
+      "Relativa / directa (hash)",
+      "La posición se calcula a partir de la clave",
+      "Acceso directo muy rápido; colisiones y huecos"
+     ],
+     [
+      "Indexada",
+      "Un índice clave → dirección",
+      "Acceso directo y por rango; mantener el índice tiene coste"
+     ],
+     [
+      "Secuencial indexada (ISAM)",
+      "Fichero secuencial ordenado + índice + zona de desbordamiento",
+      "Admite acceso secuencial y directo; precisa reorganizaciones periódicas"
+     ]
+    ]
+   },
+   "lista": [
+    "Registro lógico (el que ve el programa) frente a registro físico o bloque (el que se lee del disco); el factor de bloqueo es el número de registros lógicos por bloque.",
+    "Modos de acceso: secuencial (en orden) y directo o aleatorio (por posición o por clave)."
+   ]
+  },
+  {
+   "h": "6. Formatos de información y ficheros",
+   "tabla": {
+    "cols": [
+     "Formato",
+     "Claves para el examen"
+    ],
+    "rows": [
+     [
+      "CSV (RFC 4180)",
+      "Registros separados por saltos de línea CRLF y campos por comas; la cabecera es opcional; los campos con comas, comillas dobles o saltos de línea van entre comillas dobles, y una comilla dentro del campo se escapa duplicándola (\"\")"
+     ],
+     [
+      "JSON (RFC 8259)",
+      "Valores posibles: objeto, array, número, cadena, true, false y null. Los nombres van entre comillas dobles; no admite comentarios; entre sistemas abiertos debe codificarse en UTF-8"
+     ],
+     [
+      "XML / YAML",
+      "XML: etiquetas, validable con DTD o XSD. YAML: basado en sangrado, superconjunto de JSON (configuración, Kubernetes)"
+     ],
+     [
+      "PDF (ISO 32000) y PDF/A (ISO 19005)",
+      "PDF/A para archivo a largo plazo: fuentes incrustadas y PROHÍBE cifrado, JavaScript, audio/vídeo y contenido externo. PDF/UA: accesible. PAdES: PDF firmado"
+     ],
+     [
+      "ODF (ISO/IEC 26300) y OOXML (ISO/IEC 29500)",
+      "Formatos ofimáticos abiertos: .odt/.ods/.odp y .docx/.xlsx/.pptx"
+     ],
+     [
+      "Imagen",
+      "JPEG (compresión con pérdida, fotografía), PNG (sin pérdida, con transparencia), GIF (256 colores, animación), TIFF (digitalización y archivo), SVG (vectorial en XML), WebP y AVIF"
+     ],
+     [
+      "Audio",
+      "MP3 y AAC (con pérdida), FLAC (sin pérdida), WAV (sin comprimir), Opus (voz y música en tiempo real)"
+     ],
+     [
+      "Vídeo",
+      "Contenedores: MP4, MKV, WebM. Códecs: H.264/AVC, H.265/HEVC, VP9 y AV1 (códec de vídeo abierto y sin regalías de la Alliance for Open Media, 2018)"
+     ],
+     [
+      "Compresión y empaquetado",
+      "ZIP, 7z, gzip y bzip2 comprimen; tar solo empaqueta (tar.gz = empaqueta y comprime)"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "7. Árboles y expresiones: ejemplos resueltos",
+   "lista": [
+    "Inserta en un árbol binario de búsqueda vacío 50, 30, 70, 20, 40, 60, 80. Preorden: 50 30 20 40 70 60 80. Inorden: 20 30 40 50 60 70 80 (ordenado). Postorden: 20 40 30 60 80 70 50. Por niveles: 50 30 70 20 40 60 80.",
+    "Borrado en un ABB: una hoja se elimina; con un hijo, se sustituye por él; con dos hijos, se sustituye por su sucesor inorden (el menor del subárbol derecho) o su predecesor.",
+    "Notaciones de (3 + 4) × 5: infija la anterior; prefija o polaca, × + 3 4 5; POSTFIJA o polaca inversa, 3 4 + 5 ×. Son los recorridos inorden, preorden y postorden del árbol de la expresión. La postfija se evalúa con una PILA.",
+    "Árbol LLENO: todos los niveles completos. COMPLETO: todos llenos salvo quizá el último, que se rellena por la izquierda. Un árbol binario lleno de 15 nodos tiene 4 niveles, 8 hojas y grado 2 (preguntado).",
+    "En todo árbol, el número de aristas es el de nodos menos 1. En un árbol binario, las hojas son los nodos de grado 2 más 1.",
+    "Montículo en vector (índices desde 1): hijos de i en 2i y 2i + 1; padre en i / 2 (parte entera).",
+    "Rotaciones AVL: simple a la derecha (caso izquierda-izquierda), simple a la izquierda (derecha-derecha) y dobles (izquierda-derecha y derecha-izquierda).",
+    "Árbol B de orden m: cada nodo tiene como máximo m hijos y m − 1 claves; salvo la raíz, al menos m/2 hijos (redondeando hacia arriba)."
+   ]
+  },
+  {
+   "h": "8. Grafos y tablas hash: ejemplos resueltos",
+   "lista": [
+    "Grado de un nodo: número de aristas que INCIDEN en él (preguntado). En grafos dirigidos se distinguen grado de entrada y de salida.",
+    "La suma de los grados es el doble del número de aristas. Un grafo completo no dirigido de n vértices tiene n(n − 1)/2 aristas: con 5 vértices, 10.",
+    "Camino euleriano: recorre todas las ARISTAS una vez. Camino hamiltoniano: pasa por todos los VÉRTICES una vez.",
+    "Dijkstra, paso a paso: distancia 0 al origen e infinito al resto; se elige el vértice no visitado con menor distancia; se relajan sus aristas; se repite. Con montículo, coste O((V + A) log V).",
+    "Prim hace crecer un único árbol desde un vértice. Kruskal ordena las aristas por peso y añade las que no forman ciclo.",
+    "Hash con función clave mod 7 y sondeo lineal: 10, 17 y 24 dan 3 en los tres casos, y se colocan en las posiciones 3, 4 y 5.",
+    "Factor de carga = elementos / posiciones. Con direccionamiento abierto no puede pasar de 1 y conviene redimensionar a partir de 0,7 aproximadamente. El peor caso de búsqueda es O(n)."
+   ]
+  },
+  {
+   "h": "9. Complejidad y ordenación: cómo resolver las preguntas",
+   "tabla": {
+    "cols": [
+     "Fragmento",
+     "Complejidad"
+    ],
+    "rows": [
+     [
+      "Un bucle de 1 a n",
+      "O(n)"
+     ],
+     [
+      "Dos bucles anidados de 1 a n",
+      "O(n²)"
+     ],
+     [
+      "Un bucle que divide n entre 2 en cada vuelta",
+      "O(log n)"
+     ],
+     [
+      "Bucle de 1 a n con otro que divide entre 2",
+      "O(n log n)"
+     ],
+     [
+      "Fibonacci recursivo sin memoria",
+      "Exponencial"
+     ],
+     [
+      "Torres de Hanói con n discos",
+      "2ⁿ − 1 movimientos"
+     ]
+    ]
+   },
+   "lista": [
+    "O grande es la cota superior; omega, la inferior; theta, la ajustada (ambas a la vez).",
+    "Búsqueda binaria en 1.000 elementos: como máximo 10 comparaciones, porque 2¹⁰ = 1.024.",
+    "Cómo reconocerlos por la descripción: BURBUJA compara pares ADYACENTES e intercambia; SELECCIÓN busca el mínimo y lo pone en su sitio; INSERCIÓN coloca cada elemento en la parte ya ordenada; QUICKSORT elige un PIVOTE; MERGESORT divide y mezcla; HEAPSORT usa un montículo; RADIX ordena por dígitos.",
+    "Traza de burbuja con 5, 1, 4, 2: primera pasada 1, 4, 2, 5; segunda, 1, 2, 4, 5. Tras cada pasada, el mayor pendiente queda al final.",
+    "Estable significa que los elementos con igual clave conservan su orden relativo.",
+    "Una ordenación por COMPARACIONES no puede bajar de n log n en el peor caso; por eso las lineales (counting, radix, bucket) no comparan.",
+    "Ordenación externa: cuando los datos no caben en memoria se ordenan tramos y se mezclan (mezcla natural, polifásica)."
+   ]
+  },
+  {
+   "h": "10. Ficheros: cálculos y operaciones",
+   "lista": [
+    "Factor de bloqueo = parte entera de (tamaño de bloque / tamaño de registro). Con bloques de 4.096 bytes y registros de 300: 13 registros por bloque y 196 bytes desaprovechados.",
+    "Para 10.000 registros hacen falta 10.000 / 13 → 770 bloques. Búsqueda secuencial media: 385 accesos. Búsqueda binaria en un fichero ordenado: unos 10.",
+    "Índice DENSO: una entrada por registro. Índice DISPERSO: una entrada por bloque (exige el fichero ordenado). Índice primario: sobre el campo de ordenación. Secundario: sobre otro campo.",
+    "Ficheros maestros (datos permanentes), de movimientos o transacciones (cambios pendientes), históricos y de trabajo. La actualización por lotes mezcla el maestro antiguo y los movimientos ordenados para obtener el nuevo.",
+    "Operaciones: creación, apertura, lectura, escritura, cierre, consulta, actualización, reorganización y borrado (lógico, marcando el registro, o físico).",
+    "Registros de longitud fija (cálculo directo de la posición) o variable (con delimitadores o campo de longitud)."
+   ]
+  },
+  {
+   "h": "11. Formatos: lo que diferencia una respuesta de otra",
+   "lista": [
+    "Familia PDF: PDF/A (archivo), PDF/X (preimpresión), PDF/E (ingeniería), PDF/UA (accesibilidad) y PDF/VT (impresión variable). «PDF/I» NO existe: es el distractor repetido en examen; lo que describe es PDF/X.",
+    "PDF/A: niveles de conformidad b (básico, aspecto visual), u (texto Unicode) y a (estructura accesible). PDF/A-3 permite adjuntar cualquier tipo de fichero.",
+    "ODF 1.0 es ISO/IEC 26300:2006 (preguntado). OOXML es ISO/IEC 29500.",
+    "JSON (RFC 8259): un OBJETO es una colección NO ORDENADA de pares nombre/valor; un ARRAY es una secuencia ORDENADA de valores (preguntado).",
+    "XML: sensible a mayúsculas, un único elemento raíz y etiquetas cerradas. BIEN FORMADO: cumple la sintaxis. VÁLIDO: además cumple un DTD o un XSD.",
+    "JPEG es un estándar internacional (ISO/IEC 10918) con compresión con pérdida ajustable. PNG (ISO/IEC 15948), sin pérdida y con canal alfa.",
+    "Base64 codifica 3 bytes en 4 caracteres: aumenta el tamaño un 33 % aproximadamente. No es cifrado.",
+    "Número mágico: los primeros bytes identifican el formato (PDF empieza por %PDF; ZIP, DOCX y ODT, por PK; PNG, por 89 50 4E 47)."
+   ]
+  },
+  {
+   "h": "12. Cómo lo pregunta el tribunal",
+   "lista": [
+    "Recorridos de árboles, nodos máximos por niveles, propiedades de los árboles rojo-negro (la raíz es negra) y 2-3-4.",
+    "Identificar un algoritmo por su descripción: burbuja, quicksort, Dijkstra o voraz («siempre toma la decisión que parece mejor en el momento»).",
+    "TAD: pila y cola pueden implementarse con vectores o con estructuras dinámicas. En Java, el TAD se corresponde con la INTERFACE y la estructura que lo implementa, con la CLASS: el examen los intercambió para crear la opción incorrecta.",
+    "Formatos: reglas de CSV (CRLF y comillas dobles), tipos de JSON, PDF/A, ODF y AV1."
+   ]
+  }
+ ],
+ "trampas": [
+  "Pila = LIFO; cola = FIFO. Una cola se puede implementar con un vector circular o con una lista: el TAD no impone la implementación.",
+  "Preorden = raíz primero (R-I-D); inorden = raíz en medio; postorden = raíz al final.",
+  "Árbol binario de 4 niveles (raíz = nivel 1): como máximo 2⁴ − 1 = 15 nodos.",
+  "Quicksort es O(n²) en el peor caso; mergesort y heapsort garantizan O(n log n).",
+  "Los únicos que ordenan en tiempo LINEAL son los no comparativos: counting sort, radix sort y bucket sort.",
+  "Dijkstra no admite pesos negativos (para eso, Bellman-Ford).",
+  "La búsqueda binaria exige datos ordenados.",
+  "AV1 es un CÓDEC de vídeo (abierto), no un contenedor ni un formato de audio.",
+  "JSON no tiene tipo «fecha» ni admite comentarios; true, false y null van en minúsculas.",
+  "El árbol 2-3-4 tiene nodos de 2, 3 o 4 HIJOS, es decir, 1, 2 o 3 claves.",
+  "Los vectores SÍ son estructuras contiguas; las listas enlazadas, no.",
+  "PDF/I no existe; la preimpresión es PDF/X.",
+  "Un objeto JSON no está ordenado; un array, sí.",
+  "Base64 no cifra: solo codifica.",
+  "BFS usa una cola; DFS, una pila o recursión.",
+  "En un índice disperso el fichero tiene que estar ordenado."
+ ],
+ "flashcards": [
+  {
+   "f": "Recorrido raíz → subárbol izquierdo → subárbol derecho",
+   "b": "Preorden."
+  },
+  {
+   "f": "Máximo de nodos de un árbol binario de 4 niveles (raíz = nivel 1)",
+   "b": "2⁴ − 1 = 15 nodos."
+  },
+  {
+   "f": "¿Qué algoritmos ordenan en tiempo lineal?",
+   "b": "Los no basados en comparaciones: counting sort, radix sort y bucket sort (O(n + k))."
+  },
+  {
+   "f": "Complejidad de quicksort en el peor caso",
+   "b": "O(n²). En el caso medio, O(n log n)."
+  },
+  {
+   "f": "Algoritmo de camino mínimo desde un origen con pesos no negativos",
+   "b": "Dijkstra (voraz). Con pesos negativos: Bellman-Ford. Todos los pares: Floyd-Warshall."
+  },
+  {
+   "f": "Propiedad del árbol rojo-negro sobre los nodos rojos",
+   "b": "Un nodo rojo no puede tener hijos rojos; además, todos los caminos tienen el mismo número de nodos negros."
+  },
+  {
+   "f": "Árbol 2-3-4",
+   "b": "Nodos con 2, 3 o 4 hijos y todas las hojas al mismo nivel; equivale a un árbol rojo-negro."
+  },
+  {
+   "f": "TAD Cola: política",
+   "b": "FIFO: se inserta por el final y se extrae por el frente."
+  },
+  {
+   "f": "CSV (RFC 4180): ¿cómo se escribe una comilla dentro de un campo?",
+   "b": "El campo va entre comillas dobles y la comilla interior se duplica (\"\")."
+  },
+  {
+   "f": "Tipos de valor de JSON (RFC 8259)",
+   "b": "Objeto, array, número, cadena y los literales true, false y null."
+  },
+  {
+   "f": "¿Qué prohíbe PDF/A?",
+   "b": "Cifrado, JavaScript, audio/vídeo y dependencias externas; obliga a incrustar las fuentes."
+  },
+  {
+   "f": "¿Qué es AV1?",
+   "b": "Un códec de vídeo abierto y sin regalías de la Alliance for Open Media (2018)."
+  },
+  {
+   "f": "Esquema algorítmico de Prim, Kruskal y Dijkstra",
+   "b": "Voraz (greedy)."
+  },
+  {
+   "f": "Notación postfija de (3 + 4) × 5",
+   "b": "3 4 + 5 ×; se evalúa con una pila."
+  },
+  {
+   "f": "Aristas de un grafo completo de n vértices",
+   "b": "n(n − 1)/2 si es no dirigido."
+  },
+  {
+   "f": "Condiciones de un árbol rojo-negro",
+   "b": "Raíz negra, hojas nulas negras, ningún rojo con hijos rojos y mismo número de negros en cada camino."
+  },
+  {
+   "f": "¿Qué algoritmo usa un pivote?",
+   "b": "Quicksort: O(n log n) de media y O(n²) en el peor caso."
+  },
+  {
+   "f": "Factor de bloqueo",
+   "b": "Parte entera de tamaño de bloque / tamaño de registro."
+  },
+  {
+   "f": "Diferencia entre XML bien formado y válido",
+   "b": "Bien formado cumple la sintaxis; válido cumple además un DTD o XSD."
+  }
+ ]
+}

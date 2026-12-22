@@ -103,7 +103,7 @@
    ]
   },
   {
-   "h": "2. Investidura, nombramiento y cese (arts. 99 a 102)",
+   "h": "3. Investidura, nombramiento y cese (arts. 99 a 102)",
    "lista": [
     "Tras cada renovación del Congreso, el Rey, previa consulta con los representantes designados por los grupos políticos con representación parlamentaria, y a través del Presidente del Congreso, propone un candidato a la Presidencia del Gobierno.",
     "El candidato expone ante el Congreso su programa político y solicita su confianza. Se considera investido si obtiene la mayoría absoluta en la primera votación; si no, se somete a nueva votación 48 horas después y basta la mayoría simple.",
@@ -181,7 +181,7 @@
    ]
   },
   {
-   "h": "5. La Administración pública: principios (art. 103 CE y Ley 40/2015)",
+   "h": "7. La Administración pública: principios (art. 103 CE y Ley 40/2015)",
    "lista": [
     "Art. 103.1 CE: la Administración Pública sirve con objetividad los intereses generales y actúa de acuerdo con los principios de eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho.",
     "Art. 103.3 CE: la ley regula el estatuto de los funcionarios, el acceso a la función pública de acuerdo con los principios de mérito y capacidad, el sistema de incompatibilidades y las garantías para la imparcialidad.",
@@ -206,7 +206,7 @@
      [
       "Directivos",
       "Subsecretarios y Secretarios generales; Secretarios generales técnicos y Directores generales; Subdirectores generales",
-      "Subsecretarios, SGT y DG: real decreto del Consejo de Ministros, entre funcionarios de carrera del subgrupo A1 (los DG, salvo excepción motivada en el real decreto de estructura). Subdirectores generales: por el Ministro o el Secretario de Estado, entre funcionarios A1"
+      "Subsecretarios, SGT y DG: real decreto del Consejo de Ministros, entre funcionarios de carrera del subgrupo A1 (los DG, salvo excepción motivada en el real decreto de estructura). Subdirectores generales: por el Ministro, el Secretario de Estado o el Subsecretario del que dependan (art. 67.2), entre funcionarios A1"
      ],
      [
       "En el exterior",
@@ -222,7 +222,7 @@
    },
    "lista": [
     "Los Ministerios se organizan en uno o varios sectores funcionales de actividad. En todo Ministerio existe una Subsecretaría (y, dentro de ella, una Secretaría General Técnica); pueden existir Secretarías de Estado y Secretarías Generales.",
-    "Los Delegados del Gobierno representan al Gobierno en la Comunidad Autónoma, dirigen la AGE en su territorio y la coordinan con la Administración autonómica. Dependen orgánicamente del Ministerio competente en materia de política territorial y funcionalmente de los ministerios según la materia.",
+    "Los Delegados del Gobierno representan al Gobierno en la Comunidad Autónoma, dirigen la AGE en su territorio y la coordinan con la Administración autonómica. Dependen orgánicamente del PRESIDENTE DEL GOBIERNO y funcionalmente del ministerio competente por razón de la materia (art. 72.3). No confundir con las Delegaciones del Gobierno como órganos, adscritas orgánicamente al ministerio que cita el art. 69.3 (Hacienda y Administraciones Públicas en el texto de la ley).",
     "Servicios comunes de los Ministerios: los dirige el Subsecretario (personal, presupuesto, régimen interior, informática, asesoramiento jurídico).",
     "Sector público institucional estatal: organismos públicos (organismos autónomos y entidades públicas empresariales), autoridades administrativas independientes, sociedades mercantiles estatales, consorcios, fundaciones del sector público, fondos sin personalidad jurídica y universidades públicas no transferidas.",
     "La AGE actúa con personalidad jurídica única (art. 3.4 Ley 40/2015). La estructura de departamentos la fija el Presidente por real decreto. La de cada ministerio, hasta el nivel de subdirección general, se aprueba por real decreto del Consejo de Ministros a iniciativa del ministro y a propuesta del ministro competente en materia de organización administrativa y función pública.",
@@ -232,7 +232,7 @@
    ]
   },
   {
-   "h": "7. Órganos administrativos y competencia (Ley 40/2015)",
+   "h": "9. Órganos administrativos y competencia (Ley 40/2015)",
    "tabla": {
     "cols": [
      "Técnica",
@@ -306,7 +306,8 @@
   "Al Presidente lo suplen los Vicepresidentes por su orden y, en su defecto, los Ministros según el orden de precedencia, no el Ministro de la Presidencia por defecto.",
   "La disolución del art. 115 la refrenda el Presidente del Gobierno; la del art. 99.5 (investidura fallida), el Presidente del Congreso.",
   "Los Subdirectores generales y los Subdelegados del Gobierno no son altos cargos; los Directores generales y los Delegados del Gobierno, sí.",
-  "El Consejo de Estado es el supremo órgano consultivo del GOBIERNO, no de las Cortes, y sus dictámenes en general no son vinculantes."
+  "El Consejo de Estado es el supremo órgano consultivo del GOBIERNO, no de las Cortes, y sus dictámenes en general no son vinculantes.",
+  "Los Delegados del Gobierno dependen orgánicamente del Presidente del Gobierno, no de un ministro (art. 72.3 Ley 40/2015)."
  ],
  "flashcards": [
   {
@@ -372,6 +373,10 @@
   {
    "f": "Agencias estatales",
    "b": "Reintroducidas como organismo público por la Ley 11/2020 (arts. 108 bis y ss. Ley 40/2015). Ejemplos: AEMET, la Agencia Estatal de Investigación y la AESIA."
+  },
+  {
+   "f": "Dependencia de los Delegados del Gobierno (art. 72.3 Ley 40/2015)",
+   "b": "Orgánica: del Presidente del Gobierno. Funcional: del ministerio competente por razón de la materia."
   }
  ]
 }

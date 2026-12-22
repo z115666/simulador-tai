@@ -93,6 +93,67 @@ La notación O grande expresa cómo crece el coste con el tamaño n. Orden de me
 | Vídeo | Contenedores: MP4, MKV, WebM. Códecs: H.264/AVC, H.265/HEVC, VP9 y AV1 (códec de vídeo abierto y sin regalías de la Alliance for Open Media, 2018) |
 | Compresión y empaquetado | ZIP, 7z, gzip y bzip2 comprimen; tar solo empaqueta (tar.gz = empaqueta y comprime) |
 
+### 7. Árboles y expresiones: ejemplos resueltos
+- Inserta en un árbol binario de búsqueda vacío 50, 30, 70, 20, 40, 60, 80. Preorden: 50 30 20 40 70 60 80. Inorden: 20 30 40 50 60 70 80 (ordenado). Postorden: 20 40 30 60 80 70 50. Por niveles: 50 30 70 20 40 60 80.
+- Borrado en un ABB: una hoja se elimina; con un hijo, se sustituye por él; con dos hijos, se sustituye por su sucesor inorden (el menor del subárbol derecho) o su predecesor.
+- Notaciones de (3 + 4) × 5: infija la anterior; prefija o polaca, × + 3 4 5; POSTFIJA o polaca inversa, 3 4 + 5 ×. Son los recorridos inorden, preorden y postorden del árbol de la expresión. La postfija se evalúa con una PILA.
+- Árbol LLENO: todos los niveles completos. COMPLETO: todos llenos salvo quizá el último, que se rellena por la izquierda. Un árbol binario lleno de 15 nodos tiene 4 niveles, 8 hojas y grado 2 (preguntado).
+- En todo árbol, el número de aristas es el de nodos menos 1. En un árbol binario, las hojas son los nodos de grado 2 más 1.
+- Montículo en vector (índices desde 1): hijos de i en 2i y 2i + 1; padre en i / 2 (parte entera).
+- Rotaciones AVL: simple a la derecha (caso izquierda-izquierda), simple a la izquierda (derecha-derecha) y dobles (izquierda-derecha y derecha-izquierda).
+- Árbol B de orden m: cada nodo tiene como máximo m hijos y m − 1 claves; salvo la raíz, al menos m/2 hijos (redondeando hacia arriba).
+
+### 8. Grafos y tablas hash: ejemplos resueltos
+- Grado de un nodo: número de aristas que INCIDEN en él (preguntado). En grafos dirigidos se distinguen grado de entrada y de salida.
+- La suma de los grados es el doble del número de aristas. Un grafo completo no dirigido de n vértices tiene n(n − 1)/2 aristas: con 5 vértices, 10.
+- Camino euleriano: recorre todas las ARISTAS una vez. Camino hamiltoniano: pasa por todos los VÉRTICES una vez.
+- Dijkstra, paso a paso: distancia 0 al origen e infinito al resto; se elige el vértice no visitado con menor distancia; se relajan sus aristas; se repite. Con montículo, coste O((V + A) log V).
+- Prim hace crecer un único árbol desde un vértice. Kruskal ordena las aristas por peso y añade las que no forman ciclo.
+- Hash con función clave mod 7 y sondeo lineal: 10, 17 y 24 dan 3 en los tres casos, y se colocan en las posiciones 3, 4 y 5.
+- Factor de carga = elementos / posiciones. Con direccionamiento abierto no puede pasar de 1 y conviene redimensionar a partir de 0,7 aproximadamente. El peor caso de búsqueda es O(n).
+
+### 9. Complejidad y ordenación: cómo resolver las preguntas
+| Fragmento | Complejidad |
+| --- | --- |
+| Un bucle de 1 a n | O(n) |
+| Dos bucles anidados de 1 a n | O(n²) |
+| Un bucle que divide n entre 2 en cada vuelta | O(log n) |
+| Bucle de 1 a n con otro que divide entre 2 | O(n log n) |
+| Fibonacci recursivo sin memoria | Exponencial |
+| Torres de Hanói con n discos | 2ⁿ − 1 movimientos |
+
+- O grande es la cota superior; omega, la inferior; theta, la ajustada (ambas a la vez).
+- Búsqueda binaria en 1.000 elementos: como máximo 10 comparaciones, porque 2¹⁰ = 1.024.
+- Cómo reconocerlos por la descripción: BURBUJA compara pares ADYACENTES e intercambia; SELECCIÓN busca el mínimo y lo pone en su sitio; INSERCIÓN coloca cada elemento en la parte ya ordenada; QUICKSORT elige un PIVOTE; MERGESORT divide y mezcla; HEAPSORT usa un montículo; RADIX ordena por dígitos.
+- Traza de burbuja con 5, 1, 4, 2: primera pasada 1, 4, 2, 5; segunda, 1, 2, 4, 5. Tras cada pasada, el mayor pendiente queda al final.
+- Estable significa que los elementos con igual clave conservan su orden relativo.
+- Una ordenación por COMPARACIONES no puede bajar de n log n en el peor caso; por eso las lineales (counting, radix, bucket) no comparan.
+- Ordenación externa: cuando los datos no caben en memoria se ordenan tramos y se mezclan (mezcla natural, polifásica).
+
+### 10. Ficheros: cálculos y operaciones
+- Factor de bloqueo = parte entera de (tamaño de bloque / tamaño de registro). Con bloques de 4.096 bytes y registros de 300: 13 registros por bloque y 196 bytes desaprovechados.
+- Para 10.000 registros hacen falta 10.000 / 13 → 770 bloques. Búsqueda secuencial media: 385 accesos. Búsqueda binaria en un fichero ordenado: unos 10.
+- Índice DENSO: una entrada por registro. Índice DISPERSO: una entrada por bloque (exige el fichero ordenado). Índice primario: sobre el campo de ordenación. Secundario: sobre otro campo.
+- Ficheros maestros (datos permanentes), de movimientos o transacciones (cambios pendientes), históricos y de trabajo. La actualización por lotes mezcla el maestro antiguo y los movimientos ordenados para obtener el nuevo.
+- Operaciones: creación, apertura, lectura, escritura, cierre, consulta, actualización, reorganización y borrado (lógico, marcando el registro, o físico).
+- Registros de longitud fija (cálculo directo de la posición) o variable (con delimitadores o campo de longitud).
+
+### 11. Formatos: lo que diferencia una respuesta de otra
+- Familia PDF: PDF/A (archivo), PDF/X (preimpresión), PDF/E (ingeniería), PDF/UA (accesibilidad) y PDF/VT (impresión variable). «PDF/I» NO existe: es el distractor repetido en examen; lo que describe es PDF/X.
+- PDF/A: niveles de conformidad b (básico, aspecto visual), u (texto Unicode) y a (estructura accesible). PDF/A-3 permite adjuntar cualquier tipo de fichero.
+- ODF 1.0 es ISO/IEC 26300:2006 (preguntado). OOXML es ISO/IEC 29500.
+- JSON (RFC 8259): un OBJETO es una colección NO ORDENADA de pares nombre/valor; un ARRAY es una secuencia ORDENADA de valores (preguntado).
+- XML: sensible a mayúsculas, un único elemento raíz y etiquetas cerradas. BIEN FORMADO: cumple la sintaxis. VÁLIDO: además cumple un DTD o un XSD.
+- JPEG es un estándar internacional (ISO/IEC 10918) con compresión con pérdida ajustable. PNG (ISO/IEC 15948), sin pérdida y con canal alfa.
+- Base64 codifica 3 bytes en 4 caracteres: aumenta el tamaño un 33 % aproximadamente. No es cifrado.
+- Número mágico: los primeros bytes identifican el formato (PDF empieza por %PDF; ZIP, DOCX y ODT, por PK; PNG, por 89 50 4E 47).
+
+### 12. Cómo lo pregunta el tribunal
+- Recorridos de árboles, nodos máximos por niveles, propiedades de los árboles rojo-negro (la raíz es negra) y 2-3-4.
+- Identificar un algoritmo por su descripción: burbuja, quicksort, Dijkstra o voraz («siempre toma la decisión que parece mejor en el momento»).
+- TAD: pila y cola pueden implementarse con vectores o con estructuras dinámicas. En Java, el TAD se corresponde con la INTERFACE y la estructura que lo implementa, con la CLASS: el examen los intercambió para crear la opción incorrecta.
+- Formatos: reglas de CSV (CRLF y comillas dobles), tipos de JSON, PDF/A, ODF y AV1.
+
 ### Trampas típicas del tribunal INAP
 - Pila = LIFO; cola = FIFO. Una cola se puede implementar con un vector circular o con una lista: el TAD no impone la implementación.
 - Preorden = raíz primero (R-I-D); inorden = raíz en medio; postorden = raíz al final.
@@ -103,6 +164,13 @@ La notación O grande expresa cómo crece el coste con el tamaño n. Orden de me
 - La búsqueda binaria exige datos ordenados.
 - AV1 es un CÓDEC de vídeo (abierto), no un contenedor ni un formato de audio.
 - JSON no tiene tipo «fecha» ni admite comentarios; true, false y null van en minúsculas.
+- El árbol 2-3-4 tiene nodos de 2, 3 o 4 HIJOS, es decir, 1, 2 o 3 claves.
+- Los vectores SÍ son estructuras contiguas; las listas enlazadas, no.
+- PDF/I no existe; la preimpresión es PDF/X.
+- Un objeto JSON no está ordenado; un array, sí.
+- Base64 no cifra: solo codifica.
+- BFS usa una cola; DFS, una pila o recursión.
+- En un índice disperso el fichero tiene que estar ordenado.
 
 ### Flashcards de memorización rápida
 - **P:** Recorrido raíz → subárbol izquierdo → subárbol derecho **R:** Preorden.
@@ -118,6 +186,12 @@ La notación O grande expresa cómo crece el coste con el tamaño n. Orden de me
 - **P:** ¿Qué prohíbe PDF/A? **R:** Cifrado, JavaScript, audio/vídeo y dependencias externas; obliga a incrustar las fuentes.
 - **P:** ¿Qué es AV1? **R:** Un códec de vídeo abierto y sin regalías de la Alliance for Open Media (2018).
 - **P:** Esquema algorítmico de Prim, Kruskal y Dijkstra **R:** Voraz (greedy).
+- **P:** Notación postfija de (3 + 4) × 5 **R:** 3 4 + 5 ×; se evalúa con una pila.
+- **P:** Aristas de un grafo completo de n vértices **R:** n(n − 1)/2 si es no dirigido.
+- **P:** Condiciones de un árbol rojo-negro **R:** Raíz negra, hojas nulas negras, ningún rojo con hijos rojos y mismo número de negros en cada camino.
+- **P:** ¿Qué algoritmo usa un pivote? **R:** Quicksort: O(n log n) de media y O(n²) en el peor caso.
+- **P:** Factor de bloqueo **R:** Parte entera de tamaño de bloque / tamaño de registro.
+- **P:** Diferencia entre XML bien formado y válido **R:** Bien formado cumple la sintaxis; válido cumple además un DTD o XSD.
 
 ### Preguntas oficiales reales INAP 2019-2025 (30 preguntas)
 1. **[2025]** En el formato de ficheros CSV, descrito en RFC 4180, ¿qué regla es correcta?

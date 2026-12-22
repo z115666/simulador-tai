@@ -920,6 +920,7 @@ El protocolo simple de gestión de red (SNMP) es el estándar de facto para supe
 - Primera parte: áreas FCAPS, protocolos de gestión (SNMP, CMIP), operaciones y versiones de SNMP (GetBulk, Trap, MIB, v3), qué es AD DS y su jerarquía, ITIL, MDM (Jamf solo para Apple, BYOD) y plataformas de monitorización (Datadog).
 - Supuesto de sistemas: comandos concretos de Cisco IOS (switchport, ip helper-address), Windows Server (dsa.msc, repadmin /replsummary, GPO sobre una OU), Nagios, etiquetado de VLAN (tagged), enrolamiento en MDM y diagnóstico de problemas físicos (LED naranja de la tarjeta).
 - Método: lee qué capa falla (física, enlace, red, servicio) y elige la herramienta de esa capa.
+- Red POLAN (Passive Optical LAN): red local que usa fibra óptica PASIVA para llevar los datos desde el equipo central (OLT) hasta los terminales (ONT) mediante divisores ópticos, sin conmutadores electrónicos intermedios en cada planta (preguntado en 2022).
 
 ### Trampas típicas del tribunal INAP
 - «Gestión del almacenamiento» NO es un área FCAPS (fallos, configuración, contabilidad, prestaciones y seguridad).
@@ -954,7 +955,7 @@ El protocolo simple de gestión de red (SNMP) es el estándar de facto para supe
 - **P:** Verificar la configuración de Nagios **R:** nagios -v /usr/local/nagios/etc/nagios.cfg.
 - **P:** Tres papeles de 802.1X **R:** Suplicante, autenticador (switch o AP) y servidor de autenticación (RADIUS).
 
-### Preguntas oficiales reales INAP 2019-2025 (14 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (15 preguntas)
 1. **[2025]** ¿Qué es Active Directory Domain Services (AD DS) en el ecosistema Windows Server?
    - **Respuesta correcta:** Un servicio que almacena información sobre los objetos de la red y facilita a los administradores y usuarios la búsqueda y uso.
    - **Clave:** Active Directory Domain Services almacena la información de los objetos de la red (usuarios, equipos, grupos…) y permite a administradores y usuarios encontrarla y usarla.
@@ -991,10 +992,13 @@ El protocolo simple de gestión de red (SNMP) es el estándar de facto para supe
 12. **[2022]** De los siguientes protocolos, ¿cuál se utiliza para administrar dispositivos de una red?
    - **Respuesta correcta:** CMIP
    - **Clave:** CMIP (Common Management Information Protocol) es el protocolo de gestión de red de OSI, equivalente a SNMP en TCP/IP.
-13. **[2019]** Indique cuál de los siguientes es un protocolo orientado a la gestión de los dispositivos de una red:
+13. **[2022]** ¿Qué es una red POLAN?
+   - **Respuesta correcta:** Es un tipo de red que utiliza fibra óptica pasiva para transportar señales de datos entre el equipamiento central y los dispositivos de usuario, eliminando la necesidad de equipos intermedios.
+   - **Clave:** POLAN (Passive Optical LAN) es una red de área local con fibra óptica pasiva (GPON): un OLT central llega a los ONT de los usuarios mediante divisores pasivos, sin switches intermedios.
+14. **[2019]** Indique cuál de los siguientes es un protocolo orientado a la gestión de los dispositivos de una red:
    - **Respuesta correcta:** SNMP
    - **Clave:** SNMP (Simple Network Management Protocol) se usa para gestionar y monitorizar dispositivos de red mediante agentes y MIB. IGMPv3 gestiona la pertenencia a grupos multicast.
-14. **[2019]** En el contexto de la gestión de dispositivos móviles, qué significan las siglas BYOD:
+15. **[2019]** En el contexto de la gestión de dispositivos móviles, qué significan las siglas BYOD:
    - **Respuesta correcta:** Bring Your Own Device.
    - **Clave:** BYOD significa Bring Your Own Device: el empleado usa su propio dispositivo para trabajar.
 
@@ -1500,7 +1504,7 @@ Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o ca
 - **P:** Puerto de SIP **R:** 5060 en UDP y TCP (5061 con TLS).
 - **P:** Escenarios del 5G **R:** eMBB, URLLC y mMTC.
 
-### Preguntas oficiales reales INAP 2019-2025 (23 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** En el contexto de las redes de comunicaciones, ¿cuál es una característica definitoria de la conmutación de circuitos frente a la conmutación de paquetes?
    - **Respuesta correcta:** Se establece un camino físico o lógico dedicado y exclusivo entre los nodos durante la comunicación.
    - **Clave:** La conmutación de circuitos reserva un camino dedicado durante toda la comunicación, como en la telefonía tradicional. Compartir el ancho de banda y que cada paquete siga una ruta distinta son propios de la conmutación de paquetes.
@@ -1558,16 +1562,19 @@ Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o ca
 19. **[2024]** La norma IEEE 802.11 se refiere a:
    - **Respuesta correcta:** Redes inalámbricas.
    - **Clave:** IEEE 802.11 son las redes de área local inalámbricas (Wi-Fi). 802.16 es WiMAX (redes metropolitanas inalámbricas).
-20. **[2019]** Sobre redes inalámbricas, indique cuál de las siguientes afirmaciones es INCORRECTA:
+20. **[2022]** ¿Cuál de estos tipos de cable NO ofrece ningún tipo de apantallamiento?
+   - **Respuesta correcta:** UTP
+   - **Clave:** UTP (Unshielded Twisted Pair) no tiene ningún apantallamiento. FTP tiene una lámina general y STP apantalla cada par.
+21. **[2019]** Sobre redes inalámbricas, indique cuál de las siguientes afirmaciones es INCORRECTA:
    - **Respuesta correcta:** La seguridad del protocolo WEP es superior a la del protocolo WPA2.
    - **Clave:** La afirmación incorrecta es la b): WEP es mucho menos seguro que WPA2 y se rompe en minutos. Lo demás es cierto: la banda de 5 GHz tiene menos alcance y los 2,4 GHz comparten espectro con Bluetooth.
-21. **[2019]** El estándar comercializado con el nombre de Wi-Fi 6 se corresponde con el estándar de IEEE:
+22. **[2019]** El estándar comercializado con el nombre de Wi-Fi 6 se corresponde con el estándar de IEEE:
    - **Respuesta correcta:** 802.11ax
    - **Clave:** Wi-Fi 6 es el estándar IEEE 802.11ax. Wi-Fi 5 es 802.11ac y Wi-Fi 7, 802.11be.
-22. **[2018]** Indique qué longitudes de onda son las apropiadas para utilizar con fibra monomodo:
+23. **[2018]** Indique qué longitudes de onda son las apropiadas para utilizar con fibra monomodo:
    - **Respuesta correcta:** 1310 y 1550 nm.
    - **Clave:** La fibra monomodo trabaja en las segunda y tercera ventanas (1310 y 1550 nm). La multimodo usa sobre todo 850 y 1300 nm.
-23. **[2018]** Señale la respuesta INCORRECTA en relación con la tecnología Bluetooth:
+24. **[2018]** Señale la respuesta INCORRECTA en relación con la tecnología Bluetooth:
    - **Respuesta correcta:** Los sistemas Bluetooth operan en la banda ISM de los 5 GHz.
    - **Clave:** La afirmación incorrecta es la d): Bluetooth opera en la banda ISM de 2,4 GHz, no en la de 5 GHz.
 

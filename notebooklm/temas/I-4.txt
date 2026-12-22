@@ -184,7 +184,7 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 - **P:** Planes de Gobierno Abierto vigente y anterior **R:** IV Plan 2020-2024; V Plan 2025-2029 (aprobado el 6-10-2025, 10 compromisos).
 - **P:** Dónde se inscriben las resoluciones de compatibilidad **R:** En los Registros de Personal correspondientes (art. 18 Ley 53/1984).
 
-### Preguntas oficiales reales INAP 2019-2025 (23 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** Dentro del marco de la Agenda 2030, señale cuál de los siguientes es el Objetivo de Desarrollo Sostenible número 1:
    - **Respuesta correcta:** Erradicación de la pobreza.
    - **Clave:** El ODS 1 es «Fin de la pobreza»; el 2 es «Hambre cero», el 12 «Producción y consumo responsables» y el 16 «Paz, justicia e instituciones sólidas».
@@ -233,24 +233,27 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 16. **[2025]** Según establece la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, señale cuál de los siguientes es miembro de la Comisión de Transparencia y Buen Gobierno:
    - **Respuesta correcta:** Un representante del Defensor del Pueblo.
    - **Clave:** Art. 36 de la Ley 19/2013: la Comisión de Transparencia y Buen Gobierno la forman su presidente, un diputado, un senador y un representante del Tribunal de Cuentas, del Defensor del Pueblo, de la AEPD, de la Secretaría de Estado de Administraciones Públicas y de la AIReF.
-17. **[2024]** Según el artículo 11 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, el Portal de la Transparencia contendrá información publicada de acuerdo con las prescripciones técnicas que se establezcan reglamentariamente, que deberán adecuarse a los siguientes principios:
+17. **[2024]** Indique cuál NO es uno de los 17 Objetivos de Desarrollo Sostenible:
+   - **Respuesta correcta:** Crecimiento de la producción y reducción del paro.
+   - **Clave:** «Crecimiento de la producción y reducción del paro» no es un ODS; el ODS 8 es «Trabajo decente y crecimiento económico». Fin de la pobreza (1), Ciudades y comunidades sostenibles (11) y Acción por el clima (13) sí lo son.
+18. **[2024]** Según el artículo 11 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, el Portal de la Transparencia contendrá información publicada de acuerdo con las prescripciones técnicas que se establezcan reglamentariamente, que deberán adecuarse a los siguientes principios:
    - **Respuesta correcta:** Accesibilidad, interoperabilidad y reutilización.
    - **Clave:** Según el art. 11 de la Ley 19/2013, el Portal de la Transparencia debe seguir los principios de accesibilidad, interoperabilidad y reutilización.
-18. **[2022]** Según establece el artículo 24 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, el plazo máximo para resolver y notificar la resolución de una reclamación ante el Consejo de Transparencia y Buen Gobierno será de:
+19. **[2022]** Según establece el artículo 24 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, el plazo máximo para resolver y notificar la resolución de una reclamación ante el Consejo de Transparencia y Buen Gobierno será de:
    - **Respuesta correcta:** Tres meses, transcurrido el cual, la reclamación se entenderá desestimada.
    - **Clave:** Según el art. 24.4 de la Ley 19/2013, el plazo máximo para resolver la reclamación ante el CTBG es de tres meses. Pasado ese plazo, se entiende desestimada (silencio negativo).
-19. **[2022]** Señale cuál de los siguientes NO es un compromiso del IV Plan de Gobierno Abierto de España:
+20. **[2022]** Señale cuál de los siguientes NO es un compromiso del IV Plan de Gobierno Abierto de España:
    - **Respuesta correcta:** Participación de los jóvenes en políticas públicas.
    - **Clave:** Según la plantilla oficial, «participación de los jóvenes en políticas públicas» no está entre los compromisos del IV Plan de Gobierno Abierto (2020-2024). Sí lo están, entre otros, la reforma del marco regulatorio, la huella normativa y la protección de denunciantes.
-20. **[2019]** De acuerdo con el artículo 36.2 de la Ley 19/2013, de transparencia, acceso a la información pública y buen gobierno, formará parte de la Comisión de Transparencia y Buen Gobierno:
+21. **[2019]** De acuerdo con el artículo 36.2 de la Ley 19/2013, de transparencia, acceso a la información pública y buen gobierno, formará parte de la Comisión de Transparencia y Buen Gobierno:
    - **Respuesta correcta:** Un representante de la Autoridad Independiente de Responsabilidad Fiscal.
    - **Clave:** Según el art. 36.2 de la Ley 19/2013, en la Comisión de Transparencia y Buen Gobierno hay un representante de la AIReF, junto con un diputado, un senador y representantes del Tribunal de Cuentas, el Defensor del Pueblo, la AEPD y la Secretaría de Estado de Función Pública.
-21. **[2019]** ¿Qué número de Objetivos de Desarrollo Sostenible (ODS) se incluyen en la Agenda 2030?
+22. **[2019]** ¿Qué número de Objetivos de Desarrollo Sostenible (ODS) se incluyen en la Agenda 2030?
    - **Respuesta correcta:** 17
    - **Clave:** La Agenda 2030 tiene 17 Objetivos de Desarrollo Sostenible y 169 metas.
-22. **[2018]** Según se establece en la Ley 19/2013, de Transparencia, Acceso a la Información Pública y Buen Gobierno, en su artículo 11 se establecen los principios a los que tendrá que adecuarse la información publicada en el Portal de Transparencia. Estos principios son:
+23. **[2018]** Según se establece en la Ley 19/2013, de Transparencia, Acceso a la Información Pública y Buen Gobierno, en su artículo 11 se establecen los principios a los que tendrá que adecuarse la información publicada en el Portal de Transparencia. Estos principios son:
    - **Respuesta correcta:** Accesibilidad, reutilización e interoperabilidad.
    - **Clave:** Según el art. 11 de la Ley 19/2013, el Portal de la Transparencia debe seguir los principios de accesibilidad, interoperabilidad y reutilización.
-23. **[2018]** ¿En qué año se aprobó la Agenda 2030 para el desarrollo sostenible?
+24. **[2018]** ¿En qué año se aprobó la Agenda 2030 para el desarrollo sostenible?
    - **Respuesta correcta:** 2015
    - **Clave:** La Agenda 2030 y sus 17 Objetivos de Desarrollo Sostenible se aprobaron en la Asamblea General de la ONU en septiembre de 2015.

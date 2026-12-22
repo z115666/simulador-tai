@@ -2030,7 +2030,7 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 - **P:** Atributos de seguridad de las cookies **R:** Secure, HttpOnly y SameSite (Strict o Lax).
 - **P:** Sucesor de Xamarin **R:** .NET MAUI (Xamarin dejó de tener soporte en mayo de 2024).
 
-### Preguntas oficiales reales INAP 2019-2025 (29 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (30 preguntas)
 1. **[2025]** En JavaScript, siendo a = 10, b = 4 y c = 4, la expresión condicional (a + b) % 2 == 0 ? c + 4 : c - 2 da como resultado:
    - **Respuesta correcta:** 8
    - **Clave:** (10 + 4) % 2 vale 0, así que la condición es verdadera y el operador ternario devuelve c + 4 = 8.
@@ -2113,10 +2113,13 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 27. **[2019]** Señale la respuesta correcta en relación a las tecnologías y herramientas de desarrollo front-end:
    - **Respuesta correcta:** Sass, Less y Stylus, son preprocesadores de CSS.
    - **Clave:** Sass, Less y Stylus son preprocesadores de CSS. Postman sirve para probar APIs REST, Node.js está construido sobre el motor V8 de Chrome y Bootstrap es un framework de interfaz.
-28. **[2018]** Señale cuál de las siguientes es una plataforma para el desarrollo de apps multiplataforma de Microsoft:
+28. **[2019]** En el contexto de HTML5, si queremos ocultar una parte de la pantalla hasta que un usuario haya hecho "log in", utilizaremos:
+   - **Respuesta correcta:** El atributo hidden.
+   - **Clave:** El atributo global hidden de HTML5 oculta el elemento, que no se muestra hasta que se quita el atributo, por ejemplo desde JavaScript. Aun así, la información debe protegerse también en el servidor.
+29. **[2018]** Señale cuál de las siguientes es una plataforma para el desarrollo de apps multiplataforma de Microsoft:
    - **Respuesta correcta:** Xamarin
    - **Clave:** Xamarin era la plataforma de Microsoft para crear apps multiplataforma en C#; su sucesora es .NET MAUI (el soporte de Xamarin terminó en mayo de 2024). PhoneGap, Titanium e Ionic no son de Microsoft.
-29. **[2018]** Señale cuál de las siguientes etiquetas ha sido eliminada en HTML5:
+30. **[2018]** Señale cuál de las siguientes etiquetas ha sido eliminada en HTML5:
    - **Respuesta correcta:** <big>
    - **Clave:** HTML5 eliminó etiquetas de presentación como <big>, <center>, <font> y <strike>, porque el estilo se define con CSS. <article> es nueva en HTML5.
 

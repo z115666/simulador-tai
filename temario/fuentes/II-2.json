@@ -1,0 +1,509 @@
+{
+ "b": "II",
+ "t": 2,
+ "tit": "Periféricos, impresión, almacenamiento, visualización y videoconferencia",
+ "normas": [
+  {
+   "nombre": "USB-IF: especificaciones USB y USB4",
+   "url": "https://www.usb.org/documents"
+  },
+  {
+   "nombre": "NTI de Digitalización de Documentos (Resolución de 19-07-2011)",
+   "url": "https://administracionelectronica.gob.es/pae_Home/pae_Estrategias/pae_Interoperabilidad_Inicio/pae_Normas_tecnicas_de_interoperabilidad.html"
+  },
+  {
+   "nombre": "IETF RFC 8011 · Internet Printing Protocol/1.1",
+   "url": "https://www.rfc-editor.org/rfc/rfc8011"
+  }
+ ],
+ "resumen": "Interfaces y administración de periféricos, tecnologías de impresión y sus protocolos, dispositivos de almacenamiento (HDD, SSD, NVMe, RAID, cinta), pantallas y resoluciones, digitalización de documentos y videoconferencia.",
+ "clave": [
+  "USB 2.0: 480 Mbit/s · USB 3.2 Gen 1/2/2x2: 5/10/20 Gbit/s · USB4: 40 (v2: 80). HDMI 2.1: 48 Gbit/s. DisplayPort 2.1: 80 Gbit/s.",
+  "NVMe es un protocolo sobre PCIe, no un tipo de memoria.",
+  "Latencia rotacional: espera a que el sector pase bajo el cabezal (media vuelta: 4,17 ms a 7200 rpm).",
+  "RAID 5: mínimo 3 discos y 1 fallo; RAID 6: mínimo 4 y 2 fallos; RAID 10: mínimo 4.",
+  "IPP: impresión en red, puerto 631. NTI de Digitalización: mínimo 200 ppp.",
+  "H.323 (UIT): H.225 señalización y H.245 control; SIP (IETF) y WebRTC."
+ ],
+ "secciones": [
+  {
+   "h": "1. Periféricos: clasificación, conectividad y administración",
+   "p": "Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, escáner, micrófono, lector de tarjetas), de salida (monitor, impresora, altavoces), de entrada/salida (pantalla táctil, multifunción), de almacenamiento y de comunicación (tarjeta de red, módem).",
+   "tabla": {
+    "cols": [
+     "Interfaz",
+     "Velocidad máxima",
+     "Notas de examen"
+    ],
+    "rows": [
+     [
+      "USB 1.1 / 2.0",
+      "12 Mbit/s (Full Speed) / 480 Mbit/s (High Speed)",
+      "Conectores tipo A, B, mini y micro"
+     ],
+     [
+      "USB 3.2 Gen 1 / Gen 2 / Gen 2x2",
+      "5 / 10 / 20 Gbit/s",
+      "USB 3.0 y 3.1 Gen 1 se renombraron como USB 3.2 Gen 1"
+     ],
+     [
+      "USB4 (v1) / USB4 v2",
+      "40 Gbit/s / 80 Gbit/s (hasta 120 en modo asimétrico)",
+      "Solo con conector USB-C; basado en Thunderbolt 3"
+     ],
+     [
+      "USB Power Delivery",
+      "Hasta 100 W (PD 3.0) y 240 W (PD 3.1, EPR 48 V)",
+      "Carga de portátiles por USB-C"
+     ],
+     [
+      "Thunderbolt 3 / 4 / 5",
+      "40 / 40 / 80 Gbit/s (120 Gbit/s en modo Bandwidth Boost)",
+      "Intel; conector USB-C; transporta PCIe y DisplayPort"
+     ],
+     [
+      "HDMI 2.0 / 2.1 / 2.2",
+      "18 / 48 / 96 Gbit/s",
+      "HDMI 2.1 permite 4K a 120 Hz y 8K a 60 Hz"
+     ],
+     [
+      "DisplayPort 1.4 / 2.1",
+      "32,4 / 80 Gbit/s (UHBR20)",
+      "Estándar VESA; admite encadenamiento MST"
+     ],
+     [
+      "Lightning",
+      "Velocidad USB 2.0 en la mayoría de modelos",
+      "Conector propietario de Apple de 8 pines para carga y datos; sustituido por USB-C desde el iPhone 15 (2023)"
+     ],
+     [
+      "SATA III",
+      "6 Gbit/s (≈ 600 MB/s)",
+      "Bus serie para discos; SAS (serial attached SCSI) llega a 12-24 Gbit/s en servidores"
+     ]
+    ]
+   },
+   "lista": [
+    "Administración: el sistema operativo usa controladores (drivers) y Plug and Play para reconocer el dispositivo. Windows: Administrador de dispositivos (devmgmt.msc). Linux: lsusb, lspci, dmesg y udev. Inventario y políticas de bloqueo de USB por GPO o MDM.",
+    "Inalámbricos: Bluetooth (corto alcance, 2,4 GHz; perfiles HID, A2DP), NFC (pocos centímetros, pagos y DNIe 3.0/4.0) y Wi-Fi Direct."
+   ]
+  },
+  {
+   "h": "2. Elementos de impresión",
+   "tabla": {
+    "cols": [
+     "Tecnología",
+     "Funcionamiento",
+     "Uso típico"
+    ],
+    "rows": [
+     [
+      "Matricial (impacto)",
+      "Agujas golpean una cinta entintada",
+      "Formularios autocopiativos; ruidosa"
+     ],
+     [
+      "Inyección de tinta",
+      "Gotas de tinta por cabezal térmico o piezoeléctrico",
+      "Doméstico, fotografía, gran formato (plóter)"
+     ],
+     [
+      "Láser / LED",
+      "Tambor fotoconductor cargado electrostáticamente, tóner en polvo y fusor por calor",
+      "Oficina, alto volumen; lo normal en la Administración"
+     ],
+     [
+      "Térmica",
+      "Papel termosensible (directa) o cinta (transferencia)",
+      "Tiques, etiquetas, códigos de barras"
+     ],
+     [
+      "Sublimación",
+      "La tinta pasa de sólido a gas",
+      "Fotografía y tarjetas"
+     ],
+     [
+      "3D",
+      "Fabricación aditiva: FDM (filamento), SLA (resina con láser UV)",
+      "Prototipos"
+     ]
+    ]
+   },
+   "lista": [
+    "Métricas: resolución en ppp/dpi (puntos por pulgada), velocidad en ppm (páginas por minuto), ciclo de trabajo mensual y coste por página.",
+    "Color: impresión en CMYK (cian, magenta, amarillo y negro; síntesis sustractiva); las pantallas usan RGB (síntesis aditiva).",
+    "Lenguajes de descripción de página: PCL (HP), PostScript (Adobe) y PDF.",
+    "Protocolos de impresión en red: IPP (Internet Printing Protocol, sobre HTTP, puerto TCP 631; IPPS con TLS), LPD/LPR (puerto 515), impresión directa RAW/JetDirect (puerto 9100) y SMB en entornos Windows. CUPS (Linux y macOS) se basa en IPP; IPP Everywhere y AirPrint permiten imprimir sin controlador.",
+    "Gestión: servidores de impresión, colas, cuotas, impresión segura con PIN o tarjeta (follow-me) y monitorización por SNMP."
+   ]
+  },
+  {
+   "h": "3. Elementos de almacenamiento",
+   "tabla": {
+    "cols": [
+     "Dispositivo",
+     "Características clave"
+    ],
+    "rows": [
+     [
+      "HDD (disco duro magnético)",
+      "Platos que giran (5400, 7200, 10 000 o 15 000 rpm) y cabezales. Tiempo de acceso = tiempo de búsqueda (mover el cabezal a la pista) + latencia rotacional (esperar a que el sector pase bajo el cabezal; de media, media vuelta: ≈ 4,17 ms a 7200 rpm) + transferencia"
+     ],
+     [
+      "SSD (estado sólido)",
+      "Memoria flash NAND sin partes móviles: menor latencia, más resistente a golpes y menor consumo. Celdas SLC (1 bit), MLC (2), TLC (3) y QLC (4): más bits por celda = más capacidad pero menos durabilidad. Usa TRIM y nivelación de desgaste (wear leveling)"
+     ],
+     [
+      "NVMe",
+      "PROTOCOLO de acceso a SSD sobre PCIe con hasta 64K colas de 64K comandos (frente a 1 cola de 32 en AHCI/SATA). No es un tipo de memoria"
+     ],
+     [
+      "Formatos de SSD",
+      "2,5\" SATA, M.2 (SATA o NVMe; ranuras con llave B o M), U.2 en servidores, mSATA (antiguo)"
+     ],
+     [
+      "Ópticos",
+      "CD 700 MB · DVD 4,7 GB (una capa) / 8,5 GB (doble) · Blu-ray 25 GB por capa (láser azul-violeta de 405 nm)"
+     ],
+     [
+      "Cinta LTO",
+      "Copias de seguridad y archivo a largo plazo; LTO-9: 18 TB nativos (45 TB comprimidos); permite WORM y cifrado"
+     ],
+     [
+      "Memorias USB y tarjetas",
+      "Flash; SD, SDHC (hasta 32 GB), SDXC (hasta 2 TB), microSD"
+     ]
+    ]
+   },
+   "lista": [
+    "RAID 0 (striping): reparte datos sin redundancia, mínimo 2 discos, NO tolera fallos. RAID 1 (espejo): mínimo 2, tolera la caída de un disco, capacidad útil 50 %.",
+    "RAID 5: paridad distribuida, mínimo 3 discos, tolera el fallo de 1 disco, capacidad útil (n−1)·disco. RAID 6: doble paridad, mínimo 4, tolera 2 fallos, capacidad (n−2)·disco.",
+    "RAID 10 (1+0): espejos agrupados en banda, mínimo 4 discos, alto rendimiento y tolera 1 fallo por espejo. El RAID no sustituye a la copia de seguridad.",
+    "Sistemas de ficheros para soportes extraíbles: FAT32 (máximo 4 GiB por fichero), exFAT (sin ese límite, nativo en Windows y macOS) y NTFS."
+   ]
+  },
+  {
+   "h": "4. Visualización y digitalización",
+   "tabla": {
+    "cols": [
+     "Resolución",
+     "Píxeles",
+     "Relación de aspecto"
+    ],
+    "rows": [
+     [
+      "HD (720p)",
+      "1280 × 720",
+      "16:9"
+     ],
+     [
+      "Full HD (1080p)",
+      "1920 × 1080",
+      "16:9"
+     ],
+     [
+      "WUXGA",
+      "1920 × 1200",
+      "16:10"
+     ],
+     [
+      "QHD o WQHD (1440p)",
+      "2560 × 1440",
+      "16:9"
+     ],
+     [
+      "4K UHD",
+      "3840 × 2160",
+      "16:9 (DCI 4K de cine: 4096 × 2160)"
+     ],
+     [
+      "8K UHD",
+      "7680 × 4320",
+      "16:9"
+     ]
+    ]
+   },
+   "lista": [
+    "Paneles LCD: TN (rápido, peores ángulos y color), IPS (mejor color y ángulos de visión) y VA (mejor contraste). OLED: cada píxel emite su luz (negros puros, sin retroiluminación). Mini-LED: LCD con miles de zonas de retroiluminación. Tinta electrónica (e-ink): bajo consumo, lectores.",
+    "Parámetros: tamaño en pulgadas (diagonal), densidad (ppp), tasa de refresco (Hz), tiempo de respuesta (ms), brillo (nits), contraste, profundidad de color y HDR.",
+    "Escáneres: plano, con alimentador automático (ADF), de documentos dúplex, de rodillo y de libros. Sensores CCD (más calidad y profundidad de campo) y CIS (más compactos). Resolución óptica real frente a interpolada. El OCR convierte la imagen en texto.",
+    "NTI de Digitalización de Documentos: resolución mínima de 200 píxeles por pulgada, tanto en blanco y negro como en color o escala de grises; formatos según la NTI de Catálogo de estándares; la imagen se acompaña de metadatos mínimos obligatorios y, si procede, de firma electrónica (copia auténtica)."
+   ]
+  },
+  {
+   "h": "5. Videoconferencia",
+   "lista": [
+    "Componentes: cámara, micrófono y altavoces (o barra de videoconferencia), códec, red y, para varias salas, una MCU (Multipoint Control Unit) o un servidor en la nube que mezcla o reenvía los flujos (SFU).",
+    "H.323 (UIT-T): familia de protocolos de videoconferencia sobre redes IP. Incluye H.225 (señalización de llamada y RAS con el gatekeeper), H.245 (control: negociación de capacidades y apertura de canales lógicos) y transporte RTP/RTCP.",
+    "SIP (IETF, RFC 3261): protocolo de señalización de sesiones (inicio, modificación y fin), base de VoIP y de muchas plataformas. El medio viaja por RTP o SRTP (cifrado).",
+    "WebRTC: videoconferencia en el navegador sin plugins; cifra siempre con DTLS-SRTP y atraviesa NAT con ICE, STUN y TURN.",
+    "Códecs de vídeo: H.264/AVC, H.265/HEVC, VP8, VP9 y AV1. De audio: G.711, G.722 (banda ancha) y Opus.",
+    "Seguridad: salas con contraseña o sala de espera, cifrado extremo a extremo cuando se trate información sensible, y cumplimiento del ENS en las soluciones corporativas."
+   ]
+  },
+  {
+   "h": "6. Interfaces en detalle y conectores antiguos",
+   "tabla": {
+    "cols": [
+     "Interfaz",
+     "Claves de examen"
+    ],
+    "rows": [
+     [
+      "USB: topología",
+      "Estrella en niveles con un único anfitrión; hasta 127 dispositivos por controlador"
+     ],
+     [
+      "USB: transferencias",
+      "De control, masivas (bulk: discos), por interrupción (teclado y ratón) e isócronas (audio y vídeo, sin reenvío)"
+     ],
+     [
+      "USB-C",
+      "CONECTOR reversible de 24 contactos. No implica una velocidad: «USB Type-C es lo mismo que USB 3.1» es falso (preguntado)"
+     ],
+     [
+      "FireWire (IEEE 1394)",
+      "Bus serie para videocámaras digitales y discos externos (preguntado). 400 Mbit/s (1394a) y 800 Mbit/s (1394b)"
+     ],
+     [
+      "eSATA",
+      "SATA para discos externos"
+     ],
+     [
+      "VGA",
+      "Vídeo ANALÓGICO, conector de 15 contactos"
+     ],
+     [
+      "DVI",
+      "Vídeo: DVI-A analógico, DVI-D digital y DVI-I ambos. No sirve para conectar un SSD (preguntado)"
+     ],
+     [
+      "PS/2, puerto serie RS-232 y paralelo",
+      "Conectores heredados de teclado y ratón, comunicaciones e impresoras"
+     ]
+    ]
+   },
+   "lista": [
+    "Un puerto físico USB-C puede transportar USB, DisplayPort (modo alternativo), Thunderbolt y alimentación. Hay que mirar las especificaciones del puerto y también las del CABLE.",
+    "Ancho de banda de vídeo sin comprimir: ancho × alto × bits por píxel × fotogramas por segundo. 4K a 60 Hz y 24 bits: 3840 × 2160 × 24 × 60 ≈ 11,9 Gbit/s, sin contar intervalos ni codificación."
+   ]
+  },
+  {
+   "h": "7. Discos: geometría, tiempos y cálculos",
+   "lista": [
+    "Geometría: plato, cara, pista, cilindro (misma pista en todas las caras) y sector. Capacidad = cilindros × cabezas × sectores por pista × bytes por sector (direccionamiento CHS, hoy sustituido por LBA).",
+    "Tamaño de sector: 512 bytes (clásico) o 4 KiB (formato avanzado; 512e emula sectores de 512 y 4Kn es nativo).",
+    "Latencia rotacional media = media vuelta = 30 / rpm segundos. A 7.200 rpm, 4,17 ms; a 10.000 rpm, 3 ms; a 15.000 rpm, 2 ms.",
+    "IOPS aproximadas de un HDD = 1.000 / (búsqueda + latencia en ms). Con 8,5 ms de búsqueda a 7.200 rpm: 1.000 / 12,67 ≈ 79. Un SSD NVMe alcanza cientos de miles.",
+    "En un examen oficial la latencia rotacional se definió como el tiempo medio que tarda la aguja en situarse en el sector deseado. Elige esa opción si es la única que habla del SECTOR.",
+    "Grabación magnética: CMR (pistas separadas) y SMR (pistas solapadas: más capacidad y peor escritura aleatoria). Supervisión del estado: S.M.A.R.T.",
+    "SSD: se lee y escribe por PÁGINAS, pero se borra por BLOQUES. De ahí la amplificación de escritura, la recolección de basura, TRIM y la nivelación de desgaste. Durabilidad: TBW (terabytes escritos) y DWPD (escrituras completas por día).",
+    "APFS es el sistema de ficheros de Apple optimizado para SSD y sucesor de HFS+ (preguntado)."
+   ]
+  },
+  {
+   "h": "8. RAID con cálculos",
+   "tabla": {
+    "cols": [
+     "Nivel",
+     "Mínimo de discos",
+     "Fallos tolerados",
+     "Capacidad útil con 6 discos de 4 TB"
+    ],
+    "rows": [
+     [
+      "RAID 0",
+      "2",
+      "0",
+      "24 TB"
+     ],
+     [
+      "RAID 5",
+      "3",
+      "1",
+      "20 TB"
+     ],
+     [
+      "RAID 6",
+      "4",
+      "2",
+      "16 TB"
+     ],
+     [
+      "RAID 10",
+      "4",
+      "1 por espejo",
+      "12 TB"
+     ],
+     [
+      "RAID 50",
+      "6",
+      "1 por grupo RAID 5",
+      "16 TB (dos grupos de 3)"
+     ],
+     [
+      "RAID 60",
+      "8",
+      "2 por grupo RAID 6",
+      "No es posible con 6 discos"
+     ]
+    ]
+   },
+   "lista": [
+    "RAID 1 con 2 discos de 4 TB da 4 TB útiles. RAID 2, 3 y 4 están en desuso: el 3 y el 4 usan un disco de paridad DEDICADO; el 5 la distribuye.",
+    "Penalización de escritura aleatoria: RAID 0, 1; RAID 1 y 10, 2; RAID 5, 4; RAID 6, 6 operaciones por escritura.",
+    "Disco de reserva (hot spare): entra en servicio automáticamente y se reconstruye el conjunto. Con discos grandes, la reconstrucción de un RAID 5 es larga y arriesgada; por eso se prefiere RAID 6.",
+    "RAID 0+1 (espejo de bandas) tolera peor los fallos que RAID 1+0 (banda de espejos).",
+    "RAID protege la disponibilidad, no frente a borrados, cifrado por ransomware o incendios: hace falta copia de seguridad (tema IV.2)."
+   ]
+  },
+  {
+   "h": "9. Impresión y digitalización: profundización",
+   "lista": [
+    "Proceso láser: carga del tambor, exposición con láser o LED, revelado con tóner, transferencia al papel, FUSIÓN por calor y presión, y limpieza.",
+    "Cola de impresión (spooling): los trabajos se guardan en disco y se envían a la impresora cuando está disponible.",
+    "Órdenes de CUPS: lp y lpr (imprimir), lpstat y lpq (ver la cola), cancel y lprm (borrar). Administración web en el puerto 631.",
+    "Tamaño de un A4 (210 × 297 mm) digitalizado a 200 ppp: 1.654 × 2.339 píxeles ≈ 3,87 millones. Sin comprimir: 0,48 MB en blanco y negro (1 bit), 3,87 MB en grises (8 bits) y 11,6 MB en color (24 bits). Duplicar la resolución multiplica el tamaño por 4.",
+    "JPEG original: compresión con pérdida y ajustable, sin transparencia ni animación (preguntado). JPEG 2000 admite también compresión sin pérdida.",
+    "OCR reconoce caracteres; ICR, escritura manual; OMR, marcas (hojas de respuestas de examen).",
+    "Copia auténtica de un documento en papel: digitalización conforme a la NTI, metadatos y firma o sello del órgano competente (art. 27 de la Ley 39/2015)."
+   ]
+  },
+  {
+   "h": "10. Videoconferencia en detalle",
+   "tabla": {
+    "cols": [
+     "Elemento de H.323",
+     "Función"
+    ],
+    "rows": [
+     [
+      "Terminal",
+      "Extremo de usuario; audio obligatorio, vídeo y datos opcionales"
+     ],
+     [
+      "Gateway",
+      "Pasarela hacia otras redes, como RDSI (H.320) o SIP"
+     ],
+     [
+      "Gatekeeper",
+      "Traducción de direcciones, admisión y control del ancho de banda. Es OPCIONAL"
+     ],
+     [
+      "MCU",
+      "Conferencias multipunto: controlador (MC, obligatorio) y procesador de medios (MP, opcional)"
+     ]
+    ]
+   },
+   "lista": [
+    "Familia UIT-T: H.320 (RDSI), H.323 (redes de paquetes), H.225 (señalización y RAS), H.245 (control), H.235 (seguridad), H.239 (segundo flujo para presentaciones) y T.120 (datos). Puerto de señalización H.323: TCP 1720.",
+    "SIP: métodos INVITE, ACK, BYE, CANCEL, REGISTER y OPTIONS. Servidores proxy, de registro y de redirección. Puertos 5060 y 5061 (TLS). La sesión se describe con SDP. Respuestas parecidas a HTTP: 180 Ringing, 200 OK, 404 Not Found.",
+    "RTP transporta el medio; RTCP informa de la calidad (pérdidas, jitter); SRTP cifra.",
+    "MCU frente a SFU: la MCU decodifica, MEZCLA y envía un solo flujo (mucha CPU). La SFU REENVÍA los flujos sin mezclarlos (menos CPU en el servidor y más ancho de banda en el cliente).",
+    "Calidad: la recomendación UIT-T G.114 aconseja un retardo en un sentido de hasta 150 ms. También importan el jitter y la pérdida de paquetes. Se prioriza con QoS (DSCP).",
+    "Cancelación de eco, supresión de ruido y ubicación de cámara y micrófono influyen tanto como el códec."
+   ]
+  },
+  {
+   "h": "11. Cómo lo pregunta el tribunal",
+   "lista": [
+    "Velocidades máximas: HDMI 2.1 (48 Gbit/s), USB4 (40 Gbit/s) y Thunderbolt 3 (40 Gbit/s).",
+    "Pares nombre-significado: SAS (Serial Attached SCSI), SSD (Solid State Drive), M.2, Lightning, IPS, IPP.",
+    "Resoluciones: WQHD es 2560 × 1440; WUXGA, 1920 × 1200.",
+    "Preguntas de «cuál NO»: DVI no es interfaz de SSD; USB-C no equivale a una versión de USB."
+   ]
+  }
+ ],
+ "trampas": [
+  "NVMe es un PROTOCOLO sobre PCIe, no un tipo de memoria ni un conector (el conector suele ser M.2 o U.2).",
+  "Latencia rotacional ≠ tiempo de búsqueda: la búsqueda mueve el cabezal; la latencia rotacional es la espera por el giro del plato.",
+  "HDMI 2.1 = 48 Gbit/s; DisplayPort 2.1 = 80 Gbit/s; USB4 = 40 Gbit/s (USB4 v2: 80).",
+  "Lightning es de Apple; USB-C es un CONECTOR, no una velocidad (puede ir a USB 2.0 o a USB4).",
+  "RAID 5 tolera 1 fallo (mínimo 3 discos); RAID 6 tolera 2 (mínimo 4). RAID 0 no tolera ninguno.",
+  "IPP usa el puerto 631; el 9100 es impresión RAW/JetDirect; LPD usa el 515.",
+  "NTI de Digitalización: resolución mínima 200 ppp.",
+  "H.245 es el protocolo de CONTROL de H.323 (negocia capacidades y canales lógicos); la señalización de llamada es H.225.",
+  "FireWire sirve tanto para videocámaras como para discos externos.",
+  "El disco se escribe por páginas y se borra por bloques si es SSD; el HDD puede sobrescribir directamente.",
+  "RAID 3 y 4 usan un disco de paridad dedicado; RAID 5, paridad distribuida.",
+  "El gatekeeper de H.323 es opcional.",
+  "La MCU mezcla flujos; la SFU solo los reenvía.",
+  "DVI-D es digital; VGA es analógico.",
+  "ppp (puntos por pulgada) mide resolución; ppm, páginas por minuto.",
+  "Doblar la resolución de un escaneo cuadruplica los píxeles."
+ ],
+ "flashcards": [
+  {
+   "f": "Velocidad de USB 2.0 y de USB4",
+   "b": "USB 2.0: 480 Mbit/s. USB4: 40 Gbit/s (USB4 v2: 80 Gbit/s)."
+  },
+  {
+   "f": "Ancho de banda de HDMI 2.1",
+   "b": "48 Gbit/s (4K a 120 Hz y 8K a 60 Hz)."
+  },
+  {
+   "f": "¿Qué es el Internet Printing Protocol (IPP)?",
+   "b": "Protocolo estándar de impresión en red sobre HTTP (puerto TCP 631) para enviar y gestionar trabajos; base de CUPS y de la impresión sin controlador."
+  },
+  {
+   "f": "Latencia rotacional de un HDD",
+   "b": "Tiempo que tarda el sector buscado en pasar bajo el cabezal por el giro del plato; de media, media vuelta (≈ 4,17 ms a 7200 rpm)."
+  },
+  {
+   "f": "¿Qué es NVMe?",
+   "b": "Un protocolo de acceso a SSD sobre PCIe, con muchas colas paralelas y baja latencia."
+  },
+  {
+   "f": "RAID 5: discos mínimos y fallos tolerados",
+   "b": "Mínimo 3 discos; tolera el fallo de 1. Capacidad útil (n−1) discos."
+  },
+  {
+   "f": "Resolución 4K UHD",
+   "b": "3840 × 2160 píxeles (16:9)."
+  },
+  {
+   "f": "Resolución mínima de la NTI de Digitalización",
+   "b": "200 píxeles por pulgada (ppp), en B/N, color o escala de grises."
+  },
+  {
+   "f": "Conector de Apple para carga y datos (hasta el iPhone 14)",
+   "b": "Lightning (8 pines). Desde el iPhone 15 se usa USB-C."
+  },
+  {
+   "f": "Función de H.245",
+   "b": "Protocolo de control de H.323: negociación de capacidades y apertura y cierre de canales lógicos multimedia."
+  },
+  {
+   "f": "Panel LCD con mejor color y ángulos de visión",
+   "b": "IPS. TN es más rápido y barato; VA ofrece más contraste."
+  },
+  {
+   "f": "Límite de tamaño de fichero en FAT32",
+   "b": "4 GiB por fichero. exFAT lo supera y es nativo en Windows y macOS."
+  },
+  {
+   "f": "Latencia rotacional media",
+   "b": "30 / rpm segundos: 4,17 ms a 7.200 rpm; 2 ms a 15.000 rpm."
+  },
+  {
+   "f": "Capacidad útil de RAID 5 y RAID 6 con n discos",
+   "b": "(n − 1) y (n − 2) discos."
+  },
+  {
+   "f": "Tipos de transferencia USB",
+   "b": "Control, masiva (bulk), interrupción e isócrona."
+  },
+  {
+   "f": "Elementos de H.323",
+   "b": "Terminal, gateway, gatekeeper (opcional) y MCU."
+  },
+  {
+   "f": "Puertos de SIP y H.323",
+   "b": "SIP: 5060 y 5061 (TLS). H.323: TCP 1720."
+  },
+  {
+   "f": "Fases de la impresión láser",
+   "b": "Carga, exposición, revelado, transferencia, fusión y limpieza."
+  }
+ ]
+}
