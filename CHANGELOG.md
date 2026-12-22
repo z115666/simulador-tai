@@ -1,6 +1,7 @@
 # Registro de cambios
 
 ## 2026-12-22
+- **I.1, I.4 e I.5 leídos enteros contra el BOE.** Correcciones en I.4: principios del art. 78 TREBEP, composición de la Comisión del CTBG (art. 36), cupo de discapacidad (art. 59) y sanciones de buen gobierno (art. 30 de la Ley 19/2013); apartados renumerados.
 - **Correcciones**: copias de seguridad y nube según el ENS (IV.2, IV.3); calendario del Reglamento de IA y art. 4 tras el Ómnibus (II.6); ITIL Versión 5 (IV.4); usuarios de Internet (IV.8); guías CCN-STIC 641 y 644 (IV.10). Cuatro preguntas nuevas.
 - **Plan de revisión** hasta el 5-1-2027 en `docs/PLAN_REVISION.md`, con las herramientas `ver_tema.py`, `anadir_preguntas.py` y `qa_render.py`.
 - **Bloques II, III y IV contrastados en parte con fuentes primarias**: 353 datos localizados en RFC, manuales de Linux, documentación de Microsoft, PostgreSQL, Git, Kubernetes, Docker, W3C, OWASP y Métrica v3. `scripts/verificar_tecnico.py` repite el contraste y `verificacion/tecnica.json` lista cada dato y su fuente. El sello de estos temas dice «Contrastado en parte».

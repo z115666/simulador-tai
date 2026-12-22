@@ -1525,7 +1525,7 @@ window.TAI_TEMARIO.I = [
    "Acceso a la información: resolver en 1 mes (ampliable otro); silencio desestimatorio; reclamación potestativa ante el CTBG en 1 mes.",
    "Agenda 2030 (ONU, 2015): 17 ODS y 169 metas, agrupados en las «5 P».",
    "Novedad de noviembre de 2026: el RDL 42/2026 (vigente desde el 26-11-2026) crea el permiso por duelo (10 días hábiles por el cónyuge, la pareja de hecho o un familiar de primer grado de consanguinidad) y el de acompañamiento en la eutanasia (1 día), y amplía el de nacimiento a 20 semanas (34 en familias monoparentales). Como las Cortes están disueltas, debe convalidarlo la Diputación Permanente del Congreso.",
-   "CTBG (art. 36 Ley 19/2013): Presidente, un diputado, un senador y representantes del Tribunal de Cuentas, el Defensor del Pueblo, la AEPD, la Secretaría de Estado de Función Pública y la AIReF.",
+   "CTBG (art. 36 Ley 19/2013): Presidente, un diputado, un senador y representantes del Tribunal de Cuentas, el Defensor del Pueblo, la AEPD, la Secretaría de Estado de Administraciones Públicas (así la nombra la ley; hoy, de Función Pública) y la AIReF.",
    "Incompatibilidades (Ley 53/1984): las resoluciones de compatibilidad se inscriben en los Registros de Personal correspondientes (art. 18)."
   ],
   "secciones": [
@@ -1638,11 +1638,11 @@ window.TAI_TEMARIO.I = [
     ]
    },
    {
-    "h": "3. Acceso al empleo público y pérdida de la condición de funcionario",
+    "h": "4. Acceso al empleo público y pérdida de la condición de funcionario",
     "lista": [
      "Principios (art. 55): igualdad, mérito y capacidad, más publicidad de las convocatorias y sus bases, transparencia, imparcialidad y profesionalidad de los miembros de los órganos de selección, independencia y discrecionalidad técnica, adecuación entre el contenido de las pruebas y las funciones, y agilidad.",
      "Requisitos generales (art. 56): nacionalidad española (o la de la UE en los términos del art. 57), capacidad funcional para el desempeño de las tareas, tener 16 años cumplidos y no exceder la edad máxima de jubilación forzosa, no haber sido separado mediante expediente disciplinario ni estar inhabilitado, y tener la titulación exigida.",
-     "Acceso de personas con discapacidad (art. 59): reserva de un cupo no inferior al 7 % de las vacantes, del que al menos el 2 % se destina a personas con discapacidad intelectual, con adaptaciones de tiempos y medios.",
+     "Acceso de personas con discapacidad (art. 59): reserva de un cupo no inferior al 7 % de las vacantes, de forma que al menos el 2 % de las plazas ofertadas lo cubran personas con discapacidad intelectual y el resto, personas con otro tipo de discapacidad. Adaptaciones de tiempos y medios.",
      "Órganos de selección (art. 60): colegiados, con imparcialidad y profesionalidad, y tendencia a la paridad entre mujer y hombre. No pueden formar parte el personal de elección o designación política, los funcionarios interinos ni el personal eventual. La pertenencia es siempre a título individual.",
      "Sistemas selectivos (art. 61): para funcionarios de carrera, oposición y concurso-oposición; el concurso solo con carácter excepcional y en virtud de ley.",
      "Adquisición de la condición (art. 62): superación del proceso selectivo, nombramiento por el órgano competente publicado en el diario oficial, acatamiento de la Constitución (y del Estatuto de Autonomía, en su caso) y toma de posesión en el plazo establecido.",
@@ -1650,7 +1650,7 @@ window.TAI_TEMARIO.I = [
     ]
    },
    {
-    "h": "4. Grupos, carrera, provisión y retribuciones",
+    "h": "5. Grupos, carrera, provisión y retribuciones",
     "tabla": {
      "cols": [
       "Grupo (art. 76)",
@@ -1688,7 +1688,7 @@ window.TAI_TEMARIO.I = [
     ]
    },
    {
-    "h": "5. Situaciones administrativas y régimen disciplinario",
+    "h": "6. Situaciones administrativas y régimen disciplinario",
     "tabla": {
      "cols": [
       "Situación (art. 85)",
@@ -1736,7 +1736,7 @@ window.TAI_TEMARIO.I = [
     ]
    },
    {
-    "h": "6. La Ley 19/2013: transparencia y derecho de acceso",
+    "h": "8. La Ley 19/2013: transparencia y derecho de acceso",
     "lista": [
      "Publicidad activa (arts. 5-11): las AAPP publican de forma periódica y actualizada, en sus sedes o webs, información institucional, organizativa y de planificación; de relevancia jurídica; y económica, presupuestaria y estadística (contratos, convenios, subvenciones, presupuestos, cuentas, retribuciones de altos cargos, declaraciones de bienes, etc.). En la AGE se canaliza en el Portal de la Transparencia.",
      "Información pública (art. 13): contenidos o documentos en poder de los sujetos obligados elaborados o adquiridos en el ejercicio de sus funciones.",
@@ -1748,17 +1748,17 @@ window.TAI_TEMARIO.I = [
     ]
    },
    {
-    "h": "7. Buen gobierno y Consejo de Transparencia",
+    "h": "9. Buen gobierno y Consejo de Transparencia",
     "lista": [
      "Ámbito del buen gobierno (Título II): miembros del Gobierno, Secretarios de Estado y altos cargos de la AGE y del sector público estatal, y sus equivalentes autonómicos y locales.",
      "Principios generales (art. 26): transparencia en la gestión, dedicación al servicio público, imparcialidad, igualdad de trato, diligencia, conducta digna y responsabilidad; y de actuación: desempeño con dedicación plena, secreto, no aceptar regalos ni favores, no valerse de la posición para obtener ventajas, etc.",
-     "Infracciones: en materia de conflicto de intereses, de gestión económico-presupuestaria y disciplinarias. Sanciones: declaración del incumplimiento, destitución y prohibición de ocupar alto cargo de 5 a 10 años. El régimen de los altos cargos se completa con la Ley 3/2015 (Oficina de Conflictos de Intereses).",
+     "Infracciones: en materia de conflicto de intereses, de gestión económico-presupuestaria y disciplinarias. Sanciones (art. 30): leves, amonestación; graves, declaración del incumplimiento con publicación en el BOE y pérdida de la indemnización por cese; muy graves, además, destitución y prohibición de ocupar un alto cargo entre 5 y 10 años. El régimen de los altos cargos se completa con la Ley 3/2015 (Oficina de Conflictos de Intereses).",
      "Consejo de Transparencia y Buen Gobierno (Título III): autoridad administrativa independiente con personalidad jurídica propia. Su Presidente se nombra por real decreto para 5 años no renovables, a propuesta del Ministro competente, previa comparecencia ante la Comisión del Congreso, que debe refrendarlo por mayoría absoluta.",
      "En cada Ministerio existe una Unidad de Información de Transparencia (UIT) que tramita solicitudes y coordina la publicidad activa."
     ]
    },
    {
-    "h": "8. Gobierno abierto y Agenda 2030",
+    "h": "10. Gobierno abierto y Agenda 2030",
     "lista": [
      "Gobierno abierto: modelo de relación con la ciudadanía basado en la transparencia y la rendición de cuentas, la participación y la colaboración, apoyado en la integridad pública. España pertenece a la Alianza para el Gobierno Abierto (Open Government Partnership, OGP) desde su fundación en 2011. Los tres primeros planes fueron bienales; el IV Plan (2020-2024) terminó el 29 de octubre de 2024 y el V Plan de Gobierno Abierto (2025-2029) lo aprobó el Foro de Gobierno Abierto el 6 de octubre de 2025, con 10 compromisos y 218 iniciativas.",
      "Compromisos del IV Plan (preguntados en 2023): reforma del marco regulatorio (reforma de la Ley 19/2013 y huella normativa), ampliación y mejora de los datos abiertos, participación ciudadana, integridad y rendición de cuentas (incluida la protección de los denunciantes) y sensibilización y formación. La «participación de los jóvenes en políticas públicas» NO era uno de ellos.",
@@ -1766,11 +1766,11 @@ window.TAI_TEMARIO.I = [
      "Ejes del IV Plan de Gobierno Abierto: transparencia y rendición de cuentas, participación, integridad y sensibilización y formación.",
      "Agenda 2030 para el Desarrollo Sostenible: aprobada por la Asamblea General de Naciones Unidas el 25 de septiembre de 2015. Contiene 17 Objetivos de Desarrollo Sostenible (ODS) y 169 metas, universales e integrados, organizados en las «5 P»: personas, planeta, prosperidad, paz y alianzas (partnerships).",
      "Los 17 ODS: 1 fin de la pobreza; 2 hambre cero; 3 salud y bienestar; 4 educación de calidad; 5 igualdad de género; 6 agua limpia y saneamiento; 7 energía asequible y no contaminante; 8 trabajo decente y crecimiento económico; 9 industria, innovación e infraestructura; 10 reducción de las desigualdades; 11 ciudades y comunidades sostenibles; 12 producción y consumo responsables; 13 acción por el clima; 14 vida submarina; 15 vida de ecosistemas terrestres; 16 paz, justicia e instituciones sólidas; 17 alianzas para lograr los objetivos.",
-     "En España: Plan de Acción para la implementación de la Agenda 2030 (2018) y Estrategia de Desarrollo Sostenible 2030 (2021), con seguimiento por la el ministerio competente en la Agenda 2030 y el Consejo de Desarrollo Sostenible."
+     "En España: Plan de Acción para la implementación de la Agenda 2030 (2018) y Estrategia de Desarrollo Sostenible 2030 (2021), con seguimiento por el ministerio competente en la Agenda 2030 y el Consejo de Desarrollo Sostenible."
     ]
    },
    {
-    "h": "10. Novedades y reformas en curso",
+    "h": "11. Novedades y reformas en curso",
     "lista": [
      "RDL 42/2026 (BOE de 25-11-2026, vigente desde el 26-11-2026): duelo, eutanasia, cuidados paliativos y nacimiento (ver apartado 3). Pendiente de convalidación por la Diputación Permanente.",
      "RDL 9/2025: nacimiento y cuidado de 19 semanas (convalidado en septiembre de 2025).",
@@ -1780,9 +1780,9 @@ window.TAI_TEMARIO.I = [
     ]
    },
    {
-    "h": "11. Cómo lo pregunta el tribunal",
+    "h": "12. Cómo lo pregunta el tribunal",
     "lista": [
-     "TREBEP: clases de personal (art. 8), requisitos de acceso, órganos de selección, grupos y titulaciones, carrera (la carrera horizontal se basa, entre otros factores, en el «conocimiento», como se preguntó sobre el art. 78), situaciones, faltas y prescripción.",
+     "TREBEP: clases de personal (art. 8), requisitos de acceso, órganos de selección, grupos y titulaciones, provisión de puestos (art. 78: igualdad, mérito, capacidad y publicidad; el «conocimiento» NO es uno de sus principios, preguntado), carrera horizontal (art. 17: valora la trayectoria, la calidad de los trabajos, los conocimientos adquiridos y la evaluación del desempeño), situaciones, faltas y prescripción.",
      "Ley 19/2013: contenido de la solicitud (art. 17.2: identidad, información solicitada, dirección de contacto preferentemente electrónica y modalidad de acceso), a quién se dirige (al titular del órgano que posee la información), los plazos del art. 20 y del art. 24 (3 meses para el CTBG, silencio desestimatorio), la composición de la Comisión del CTBG (art. 36), quién controla la publicidad activa de la AGE (el CTBG) y los principios del Portal (art. 11: accesibilidad, interoperabilidad y reutilización).",
      "Agenda 2030: año (2015), número de ODS (17), cuál es el ODS 1 (fin de la pobreza) o cuál no existe (por ejemplo, «aguas residuales»).",
      "Gobierno abierto: compromisos de los planes (el IV se preguntó en LI y PI 2022-2023)."
@@ -1803,7 +1803,7 @@ window.TAI_TEMARIO.I = [
    "El permiso por duelo de 10 días hábiles (RDL 42/2026) es solo para el cónyuge, la pareja de hecho y los familiares de primer grado de consanguinidad; los demás siguen con 3 o 5 días.",
    "Nacimiento: el texto vigente del art. 49 dice 20 semanas (34 en monoparentales), por el RDL 42/2026; eran 19 (32) con el RDL 9/2025. No confundir con las 16 semanas anteriores a julio de 2025.",
    "La reclamación ante el CTBG es POTESTATIVA y el CTBG resuelve en 3 meses con silencio desestimatorio.",
-   "En el CTBG está la AIReF y la Secretaría de Estado de Función Pública (antes de Administraciones Públicas), no la «Subsecretaría».",
+   "En la Comisión del CTBG hay un representante de la AIReF y otro de la Secretaría de Estado de Administraciones Públicas, que es el nombre literal del art. 36 (hoy, de Función Pública); no de una «Subsecretaría».",
    "El Portal de la Transparencia sigue los principios de accesibilidad, interoperabilidad y reutilización (no «integridad» ni «disponibilidad»).",
    "La Agenda 2030 se aprobó en 2015 (Asamblea General de la ONU, 25 de septiembre), no en 2030.",
    "El V Plan de Gobierno Abierto abarca 2025-2029 (cuatro años), mientras que los tres primeros planes fueron bienales.",
@@ -1820,7 +1820,7 @@ window.TAI_TEMARIO.I = [
    },
    {
     "f": "Cupo de reserva para personas con discapacidad",
-    "b": "No inferior al 7 % de las vacantes, del que al menos el 2 % es para discapacidad intelectual (art. 59)."
+    "b": "No inferior al 7 % de las vacantes; al menos el 2 % de las plazas ofertadas, para discapacidad intelectual (art. 59)."
    },
    {
     "f": "Sistemas selectivos de funcionarios de carrera",
@@ -1856,7 +1856,7 @@ window.TAI_TEMARIO.I = [
    },
    {
     "f": "Composición de la Comisión de Transparencia y Buen Gobierno (art. 36)",
-    "b": "Presidente, un diputado, un senador y representantes del Tribunal de Cuentas, el Defensor del Pueblo, la AEPD, la Secretaría de Estado de Función Pública y la AIReF."
+    "b": "Presidente, un diputado, un senador y representantes del Tribunal de Cuentas, el Defensor del Pueblo, la AEPD, la Secretaría de Estado de Administraciones Públicas (así la nombra la ley; hoy, de Función Pública) y la AIReF."
    },
    {
     "f": "Agenda 2030",

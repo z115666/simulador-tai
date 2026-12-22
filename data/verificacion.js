@@ -3,7 +3,7 @@ window.TAI_VERIF = {
  "I-1": {
   "n": "ok",
   "f": "22-12-2026",
-  "d": "Los datos que citan un artículo se han contrastado con el texto consolidado del BOE."
+  "d": "Tema leído entero; los datos legales se han contrastado con el texto consolidado del BOE."
  },
  "I-2": {
   "n": "ok",
@@ -18,12 +18,12 @@ window.TAI_VERIF = {
  "I-4": {
   "n": "ok",
   "f": "22-12-2026",
-  "d": "Los datos que citan un artículo se han contrastado con el texto consolidado del BOE."
+  "d": "Tema leído entero; los datos legales se han contrastado con el texto consolidado del BOE."
  },
  "I-5": {
   "n": "ok",
   "f": "22-12-2026",
-  "d": "Los datos que citan un artículo se han contrastado con el texto consolidado del BOE."
+  "d": "Tema leído entero; los datos legales se han contrastado con el texto consolidado del BOE."
  },
  "I-6": {
   "n": "ok",

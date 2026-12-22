@@ -14,7 +14,7 @@ Objetivo: los 34 temas leídos enteros y contrastados con fuentes primarias ante
 ## Calendario
 | Día | Temas | Estado |
 |---|---|---|
-| 23-12 | I-1, I-4, I-5 | pendiente (I-1 e I-4: falta la lectura entera; RDL 42/2026) |
+| 22-12 | I-1, I-4, I-5 | leídos enteros y contrastados con el BOE; falta el resultado de la votación del RDL 42/2026 |
 | 24-12 | II-6, III-4, IV-6 | pendiente |
 | 25-12 | IV-5, IV-10, IV-2 | pendiente |
 | 26-12 | IV-3, IV-4, IV-1 | pendiente |
@@ -31,10 +31,15 @@ Objetivo: los 34 temas leídos enteros y contrastados con fuentes primarias ante
 Si un día falla, el siguiente empieza por el primer tema pendiente. Los temas del Bloque I ya están impresos: todo cambio se anota en «Correcciones del Bloque I impreso».
 
 ## Correcciones del Bloque I impreso (desde el 22-12-2026)
-- Ninguna.
+- I.4, «Cómo lo pregunta el tribunal»: decía que la carrera horizontal se basa en el «conocimiento» según el art. 78. Correcto: el art. 78 regula la provisión de puestos (igualdad, mérito, capacidad y publicidad) y el «conocimiento» NO es uno de sus principios.
+- I.4, CTBG (art. 36): decía «Secretaría de Estado de Función Pública». El texto literal es «Secretaría de Estado de Administraciones Públicas».
+- I.4, cupo de discapacidad (art. 59): el 2 % para discapacidad intelectual se calcula sobre las plazas ofertadas, no sobre el 7 %.
+- I.4, sanciones de buen gobierno (art. 30): se detallan leves, graves y muy graves.
+- I.4: apartados renumerados del 1 al 12.
 
 ## Sin fuente o pendiente de decidir
 - RDL 42/2026 (permisos de duelo y nacimiento, I-4): votación de convalidación el 22-12-2026; comprobar el resultado en congreso.es y en el BOE.
 
 ## Registro
 - 22-12-2026: 353 datos de los Bloques II, III y IV contrastados. Corregidos: calendario de IA y art. 4 (II-6), copias del ENS (IV-2), nube en el ENS (IV-3), ITIL (IV-4), usuarios de Internet (IV-8) y guías CCN-STIC 641 y 644 (IV-10).
+- 22-12-2026: I-1, I-4 e I-5 leídos enteros contra el BOE. I-1 e I-5, sin errores; I-4, cinco correcciones.
