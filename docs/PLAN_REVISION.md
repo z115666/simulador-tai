@@ -15,7 +15,7 @@ Objetivo: los 34 temas leídos enteros y contrastados con fuentes primarias ante
 | Día | Temas | Estado |
 |---|---|---|
 | 22-12 | I-1, I-4, I-5 | leídos enteros y contrastados con el BOE; falta el resultado de la votación del RDL 42/2026 |
-| 24-12 | II-6, III-4, IV-6 | pendiente |
+| 24-12 | II-6, III-4, IV-6 | II-6 e IV-6, pendientes; III-4 leído y ampliado el 22-12: solo falta contrastar los apartados de UML con la norma del OMG |
 | 25-12 | IV-5, IV-10, IV-2 | pendiente |
 | 26-12 | IV-3, IV-4, IV-1 | pendiente |
 | 27-12 | IV-8, IV-9 | pendiente (IV-7, hecho el 22-12; IV-9 leído entero el 22-12 sin errores: falta contrastar las herramientas del CCN) |
@@ -44,3 +44,4 @@ Si un día falla, el siguiente empieza por el primer tema pendiente. Los temas d
 - 22-12-2026: 353 datos de los Bloques II, III y IV contrastados. Corregidos: calendario de IA y art. 4 (II-6), copias del ENS (IV-2), nube en el ENS (IV-3), ITIL (IV-4), usuarios de Internet (IV-8) y guías CCN-STIC 641 y 644 (IV-10).
 - 22-12-2026: I-1, I-4 e I-5 leídos enteros contra el BOE. I-1 e I-5, sin errores; I-4, cinco correcciones.
 - 22-12-2026: IV-7 cerrado. Corregido un ejemplo que daba 10.30.20.0/22 por red no válida (sí lo es). 15 preguntas nuevas.
+- 22-12-2026: III-4 leído entero, sin errores. Dos apartados nuevos (patrones en código y ejercicios de Java y UML) con el código ejecutado; 14 preguntas nuevas.

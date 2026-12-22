@@ -98,7 +98,7 @@ window.TAI_VERIF = {
  "III-4": {
   "n": "parcial",
   "f": "22-12-2026",
-  "d": "Datos clave contrastados con fuentes primarias (compilación de ejemplos en Java)."
+  "d": "Tema leído entero; todos los ejemplos de Java compilados y ejecutados. Falta contrastar UML con la norma del OMG."
  },
  "III-5": {
   "n": "parcial",

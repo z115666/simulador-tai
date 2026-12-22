@@ -1082,7 +1082,56 @@ UML (Unified Modeling Language) es el lenguaje gráfico estándar para especific
 - Multiplicidad: 1 (exactamente uno), 0..1 (cero o uno), * o 0..* (cero o muchos), 1..* (uno o muchos), n..m (rango). En una relación en la que un trámite puede tener cero o muchas solicitudes de representación y cada solicitud pertenece a un único trámite, la multiplicidad es 0..* en un extremo y 1 en el otro.
 - Los tipos de asociación son: asociación simple, agregación, composición, generalización, realización y dependencia; la «dispersión» NO es un tipo de relación UML.
 
-### 10. Cómo lo pregunta el tribunal
+### 10. Reconocer un patrón en el código
+En los supuestos el tribunal enseña un fragmento de código o describe un problema y pide el patrón. Estas son las señales que lo delatan.
+
+| Señal en el código | Patrón |
+| --- | --- |
+| Constructor private, atributo static con la propia clase y método static que lo devuelve | Singleton |
+| Llamadas encadenadas que terminan en build(): new Informe.Builder().titulo("…").anexo("…").build() | Builder |
+| Método crear…() abstracto o sobrescrito que devuelve un tipo general | Factory Method |
+| Interfaz con varios métodos de creación: crearBoton(), crearMenu(), crearVentana() | Abstract Factory |
+| La clase implementa la interfaz que pide el cliente y dentro llama a otra clase con métodos distintos | Adapter |
+| La clase implementa una interfaz y además recibe un objeto de esa misma interfaz en el constructor para ampliar lo que hace | Decorator |
+| Igual que el anterior, pero comprueba permisos, guarda en caché o retrasa la creación | Proxy |
+| Lista de hijos del mismo tipo que la propia clase y un método que los recorre | Composite |
+| Métodos suscribir() y notificar(), con una lista de oyentes | Observer |
+| Atributo de tipo interfaz que se puede sustituir por otro algoritmo desde fuera | Strategy |
+| El propio objeto cambia ese atributo según avanza su ciclo de vida | State |
+| Clase abstracta con un método final que llama a pasos abstractos | Template Method |
+| Cada manejador guarda una referencia al siguiente | Chain of Responsibility |
+| Objetos con ejecutar() y deshacer() que se guardan en una pila | Command |
+
+- Singleton en Java: private static final Registro UNICO = new Registro(); private Registro() {} y static Registro get() { return UNICO; }. Registro.get() == Registro.get() devuelve true, porque siempre es el mismo objeto.
+- Strategy en Java: interface Tarifa { double aplicar(double base); }. Como solo tiene un método abstracto, cada algoritmo puede ser una lambda: Tarifa general = b -> b * 1.21. El cálculo cambia sin tocar la clase que lo usa (principio abierto/cerrado).
+- Decorator en Java: new Negrita(new Cursiva(new Plano())).dar() devuelve <b><i>hola</i></b>. Cada capa añade su parte y llama a la que envuelve: la más externa es la primera que se ejecuta.
+- La biblioteca de Java usa Decorator en las entradas y salidas: new BufferedReader(new InputStreamReader(entrada)). InputStreamReader hace a la vez de Adapter, porque convierte un flujo de bytes en uno de caracteres.
+- Strategy frente a State: el código es casi igual. En Strategy elige el algoritmo el cliente; en State cambia el propio objeto.
+- Strategy frente a Template Method: Strategy usa composición y se cambia en ejecución; Template Method usa herencia y queda fijado al compilar.
+
+### 11. Ejercicios resueltos de Java y UML
+| Código | Resultado | Por qué |
+| --- | --- | --- |
+| class P { int f() {…} } y class H extends P { private int f() {…} } | No compila | Al sobrescribir no se puede reducir la visibilidad |
+| final class P {} y class H extends P {} | No compila | De una clase final no se hereda |
+| abstract class P {} y new P() | No compila | Una clase abstracta no se instancia |
+| Subclase no abstracta que no implementa un método abstracto | No compila | Debe implementarlo o declararse abstract |
+| int f() y double f() en la misma clase | No compila | El tipo devuelto no distingue la sobrecarga |
+| class P { P(int a) {} } y class H extends P {} | No compila | El constructor de H llama a super() sin parámetros, y no existe |
+| A p = new A(); B q = (B) p; siendo B subclase de A | Compila y falla al ejecutar: ClassCastException | El objeto real es un A, no un B |
+| final List<String> l = new ArrayList<>(); l.add("x"); | Funciona | final fija la referencia, no el contenido |
+| new String("a") == new String("a") | false | == compara referencias; equals() compara el contenido y da true |
+
+- Enlace dinámico: A tiene String quien() { return "A"; } y String saluda() { return "Soy " + quien(); }. B hereda de A y redefine quien() para devolver "B". Con A a = new B(), a.saluda() devuelve «Soy B»: manda el tipo del OBJETO, también dentro de los métodos heredados.
+- Los atributos NO son polimórficos: si A y B declaran cada uno int x (1 y 2), con A a = new B() la expresión a.x vale 1 y ((B) a).x vale 2. En los atributos y en los métodos static manda el tipo de la REFERENCIA.
+- Orden de construcción: new B() ejecuta primero el constructor de A y después el de B. Con mensajes en ambos se ve «A B».
+- Sobrecarga y compilación: con m(Object o) y m(String s), si Object o = "hola", m(o) llama a la versión de Object y m("hola") a la de String. La versión la elige el compilador según el tipo declarado.
+- De UML a Java. Composición: la clase Expediente crea sus Documento dentro y no los entrega fuera. Agregación: Departamento recibe por parámetro una lista de Empleado que ya existía. Dependencia: el método enviar(Correo c) usa Correo, pero no lo guarda en ningún atributo.
+- Multiplicidad y atributos: 1 es una referencia obligatoria; 0..1, una referencia que puede ser null u Optional; * es una colección, como List<Documento>.
+- Navegabilidad: una flecha de Pedido hacia Cliente significa que Pedido conoce a Cliente; al revés, no.
+- Lectura de un caso. «Un expediente tiene uno o varios documentos, que se borran con él. Lo tramita un solo funcionario, que puede llevar muchos expedientes». Solución: composición de Expediente (1) a Documento (1..*) y asociación entre Funcionario (1) y Expediente (0..*).
+
+### 12. Cómo lo pregunta el tribunal
 - Primera parte: definiciones (instancia, sobrecarga frente a sobrescritura, polimorfismo), qué no es una propiedad de la OO (durabilidad), principios (DIP, GRASP), clasificación de patrones (¿Singleton es creacional?, ¿Iterator de comportamiento?), versión de UML y diagramas de cada categoría.
 - Supuestos de desarrollo: identificar el patrón en un fragmento de código (Builder, Adapter, Strategy), elegir el diagrama UML adecuado (secuencia para un flujo de mensajes, estados para el ciclo de vida, casos de uso con sus actores), poner multiplicidades, modificadores Java (public, final), clases de la API (LocalDateTime, Object) y pruebas con JUnit.
 - Truco: si la pregunta habla de «mensajes entre participantes en el tiempo» es secuencia; de «estados y eventos de un objeto», máquina de estados; de «flujo de acciones de un proceso», actividad.
@@ -1104,6 +1153,10 @@ UML (Unified Modeling Language) es el lenguaje gráfico estándar para especific
 - final class impide que otras clases hereden de ella.
 - La clase raíz de Java es Object (Throwable es la raíz de las excepciones).
 - «include» es obligatorio; «extend» es opcional y condicionado.
+- Los métodos sobrescritos dependen del tipo del OBJETO; los atributos y los métodos static, del tipo de la REFERENCIA.
+- Al sobrescribir se puede ampliar la visibilidad, nunca reducirla.
+- final en una referencia impide reasignarla, no modificar el objeto.
+- Strategy y State tienen casi el mismo código: en Strategy elige el cliente; en State, el propio objeto.
 
 ### Flashcards de memorización rápida
 - **P:** Instancia **R:** Ejemplar concreto e individualizado de una clase con su propio estado.
@@ -1121,6 +1174,9 @@ UML (Unified Modeling Language) es el lenguaje gráfico estándar para especific
 - **P:** Agregación frente a composición **R:** Agregación: rombo vacío, partes independientes. Composición: rombo relleno, partes ligadas al todo.
 - **P:** Cómo impedir heredar de una clase Java **R:** Declararla final: final class Ejercicio.
 - **P:** Código disperso (scattered) **R:** Comportamiento transversal duplicado por toda la aplicación; lo resuelve la programación orientada a aspectos.
+- **P:** A a = new B(). ¿Qué versión de un método sobrescrito se ejecuta? **R:** La de B: manda el tipo del objeto (enlace dinámico).
+- **P:** A a = new B(). Si las dos clases declaran el atributo x, ¿cuál da a.x? **R:** El de A: los atributos dependen del tipo de la referencia.
+- **P:** Clase que implementa una interfaz y recibe otro objeto de esa misma interfaz para ampliarlo **R:** Decorator.
 
 ### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** ¿Qué patrón de diseño de comportamiento se utiliza para notificar automáticamente a múltiples objetos sobre los cambios de estado de un sujeto, manteniendo un acoplamiento débil?

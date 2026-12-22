@@ -11256,6 +11256,216 @@
    "c": 1,
    "e": "IPv6 la elimina (RFC 8200). El TTL pasa a llamarse Hop Limit y Protocolo, Next Header.",
    "src": "propia"
+  },
+  {
+   "id": "P751",
+   "b": "III",
+   "t": 4,
+   "q": "Dado A a = new B(), con B subclase de A y el método quien() sobrescrito en B, ¿qué versión ejecuta a.quien()?",
+   "o": [
+    "La de B, porque manda el tipo del objeto",
+    "Las dos, primero la de A y después la de B",
+    "La de A, porque manda el tipo de la referencia",
+    "Ninguna, porque hace falta una conversión"
+   ],
+   "c": 0,
+   "e": "Los métodos sobrescritos se resuelven en ejecución según el tipo real del objeto (enlace dinámico).",
+   "src": "propia"
+  },
+  {
+   "id": "P752",
+   "b": "III",
+   "t": 4,
+   "q": "Las clases A y B (subclase de A) declaran cada una un atributo x, con valores 1 y 2. Con A a = new B(), ¿cuánto vale a.x?",
+   "o": [
+    "2",
+    "No compila",
+    "1",
+    "3"
+   ],
+   "c": 2,
+   "e": "Los atributos no son polimórficos: se eligen según el tipo de la referencia, que es A.",
+   "src": "propia"
+  },
+  {
+   "id": "P753",
+   "b": "III",
+   "t": 4,
+   "q": "Una subclase redefine como private un método que en la superclase es public. ¿Qué ocurre?",
+   "o": [
+    "Compila y se produce una sobrecarga",
+    "Falla al ejecutar con una excepción",
+    "Compila y el método queda oculto",
+    "No compila"
+   ],
+   "c": 3,
+   "e": "Al sobrescribir se puede mantener o ampliar la visibilidad, pero no reducirla.",
+   "src": "propia"
+  },
+  {
+   "id": "P754",
+   "b": "III",
+   "t": 4,
+   "q": "class P { P(int a) {} } y class H extends P {}. ¿Qué ocurre al compilar?",
+   "o": [
+    "Compila, porque Java añade a P un constructor vacío",
+    "Compila, porque H hereda el constructor de P",
+    "Error: P debería estar declarada como abstracta",
+    "Error: H llama a un constructor de P que no existe"
+   ],
+   "c": 3,
+   "e": "El constructor por defecto de H invoca super() sin parámetros. Como P ya declara un constructor, Java no le añade el vacío.",
+   "src": "propia"
+  },
+  {
+   "id": "P755",
+   "b": "III",
+   "t": 4,
+   "q": "final List<String> l = new ArrayList<>(); l.add(\"x\"); ¿Qué sucede?",
+   "o": [
+    "Lanza una excepción al añadir el elemento",
+    "No compila, porque la lista es final",
+    "Funciona, pero la lista queda vacía",
+    "Funciona y la lista contiene «x»"
+   ],
+   "c": 3,
+   "e": "final impide asignar otra lista a l, pero no modificar el contenido del objeto.",
+   "src": "propia"
+  },
+  {
+   "id": "P756",
+   "b": "III",
+   "t": 4,
+   "q": "¿Qué devuelve new String(\"a\") == new String(\"a\") en Java?",
+   "o": [
+    "true, porque las cadenas son inmutables",
+    "false, porque compara referencias",
+    "No compila, porque hay que usar equals()",
+    "true, porque compara el contenido"
+   ],
+   "c": 1,
+   "e": "== compara si es el mismo objeto. Para el contenido se usa equals(), que devolvería true.",
+   "src": "propia"
+  },
+  {
+   "id": "P757",
+   "b": "III",
+   "t": 4,
+   "q": "Una clase implementa la interfaz Texto y recibe otro Texto en su constructor para añadirle formato antes de devolverlo. ¿Qué patrón es?",
+   "o": [
+    "Strategy",
+    "Composite",
+    "Adapter",
+    "Decorator"
+   ],
+   "c": 3,
+   "e": "Misma interfaz, objeto envuelto y funcionalidad añadida: Decorator. Adapter cambiaría la interfaz.",
+   "src": "propia"
+  },
+  {
+   "id": "P758",
+   "b": "III",
+   "t": 4,
+   "q": "Una clase tiene el constructor privado, un atributo estático de su propio tipo y un método estático que lo devuelve. ¿Qué patrón es?",
+   "o": [
+    "Flyweight",
+    "Factory Method",
+    "Prototype",
+    "Singleton"
+   ],
+   "c": 3,
+   "e": "El constructor privado impide crear más objetos desde fuera y el método estático da el acceso global.",
+   "src": "propia"
+  },
+  {
+   "id": "P759",
+   "b": "III",
+   "t": 4,
+   "q": "Una clase abstracta define un método final que ejecuta en orden tres pasos abstractos. ¿Qué patrón es?",
+   "o": [
+    "Template Method",
+    "Strategy",
+    "Command",
+    "Builder"
+   ],
+   "c": 0,
+   "e": "El esqueleto del algoritmo queda fijo en la superclase, y las subclases rellenan los pasos.",
+   "src": "propia"
+  },
+  {
+   "id": "P760",
+   "b": "III",
+   "t": 4,
+   "q": "Un trámite pasa de borrador a presentado y a resuelto, y en cada fase responde de forma distinta a los mismos métodos. ¿Qué patrón encaja mejor?",
+   "o": [
+    "Visitor",
+    "State",
+    "Memento",
+    "Observer"
+   ],
+   "c": 1,
+   "e": "El propio objeto cambia de comportamiento cuando cambia su estado interno.",
+   "src": "propia"
+  },
+  {
+   "id": "P761",
+   "b": "III",
+   "t": 4,
+   "q": "Se quiere guardar cada operación del usuario como un objeto con ejecutar() y deshacer(). ¿Qué patrón se aplica?",
+   "o": [
+    "Mediator",
+    "Command",
+    "Iterator",
+    "Proxy"
+   ],
+   "c": 1,
+   "e": "Command encapsula una petición como objeto, lo que permite colas, registro y deshacer.",
+   "src": "propia"
+  },
+  {
+   "id": "P762",
+   "b": "III",
+   "t": 4,
+   "q": "El método enviar(Correo c) usa un objeto Correo y no lo guarda en ningún atributo. ¿Qué relación UML hay entre la clase y Correo?",
+   "o": [
+    "Generalización",
+    "Dependencia",
+    "Agregación",
+    "Composición"
+   ],
+   "c": 1,
+   "e": "Es un uso temporal: línea discontinua con flecha abierta.",
+   "src": "propia"
+  },
+  {
+   "id": "P763",
+   "b": "III",
+   "t": 4,
+   "q": "Un funcionario puede tramitar muchos expedientes o ninguno, y cada expediente lo tramita un solo funcionario. ¿Qué multiplicidad va junto a Expediente?",
+   "o": [
+    "1",
+    "0..1",
+    "1..*",
+    "0..*"
+   ],
+   "c": 3,
+   "e": "La multiplicidad junto a una clase dice cuántos objetos de ella se relacionan con uno de la otra: ninguno o muchos expedientes por funcionario.",
+   "src": "propia"
+  },
+  {
+   "id": "P764",
+   "b": "III",
+   "t": 4,
+   "q": "Con m(Object o) y m(String s) definidos, se ejecuta Object o = \"hola\"; m(o). ¿Qué versión se llama?",
+   "o": [
+    "Ninguna, porque es ambiguo",
+    "m(String), elegida al ejecutar",
+    "m(String), elegida al compilar",
+    "m(Object), elegida al compilar"
+   ],
+   "c": 3,
+   "e": "La sobrecarga se resuelve en compilación según el tipo declarado de la variable, que es Object.",
+   "src": "propia"
   }
  ],
  "supuestos": [
