@@ -6894,7 +6894,7 @@ RAID (Redundant Array of Independent Disks) combina varios discos físicos en un
 LVM2 (Logical Volume Manager) añade una capa de virtualización de almacenamiento local en Linux que permite redimensionar particiones en caliente, combinar discos distintos y crear snapshots.
 
 - Arquitectura de 3 capas LVM2: Physical Volume (PV, disco o partición inicializada con pvcreate) → Volume Group (VG, agrupación de PVs con vgcreate) → Logical Volume (LV, volumen presentable al SO con lvcreate sobre el que se crea el sistema de ficheros mkfs.xfs / mkfs.ext4).
-- Ampliación de un LV (preguntada en supuesto 2025 Modelo A): si vg_datos tiene 200 GiB libres y el LV ocupa 400 GiB, el procedimiento correcto es 1) extender el volumen lógico a 600 GiB (lvextend -L 600G /dev/vg_datos/lv_bd o lvextend -l +100%FREE ...) y 2) ampliar a continuación el sistema de ficheros (xfs_growfs /punto_montaje en XFS o resize2fs /dev/... en ext4). El modificador -r de lvextend ejecuta ambos pasos seguidos.
+- Ampliación de un LV (preguntada en supuesto 2025 Modelo A): si vg_datos tiene 200 GiB libres y lv_contenido ocupa 500 GiB, para llegar a 600 GiB el procedimiento correcto es 1) extender el volumen lógico (lvextend -L 600G /dev/vg_datos/lv_contenido, equivalente a -L +100G; en cambio, -l +100%FREE usaría los 200 GiB y lo dejaría en 700) y 2) ampliar a continuación el sistema de ficheros (xfs_growfs /punto_montaje en XFS o resize2fs /dev/... en ext4). El modificador -r de lvextend ejecuta ambos pasos seguidos.
 - Nota crítica de XFS vs. ext4: XFS se puede ampliar en caliente pero NO se puede reducir; ext4 permite reducirse desmontado.
 - Reparación de errores en particiones Linux (preguntada en supuesto 2024): fsck -y /dev/sda8 (siempre con la partición desmontada o montada en solo lectura; para XFS se usa xfs_repair).
 
@@ -8138,7 +8138,7 @@ Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o ca
 | Tecnología | Datos clave |
 | --- | --- |
 | Bluetooth clásico (IEEE 802.15.1 en su origen) | Banda ISM de 2,4 GHz, 79 canales de 1 MHz con salto de frecuencia. Piconet: un maestro y hasta 7 esclavos activos; scatternet: varias piconets interconectadas |
-| Bluetooth Low Energy (BLE, desde 4.0) | Bajo consumo; 40 canales de 2 MHz (3 de anuncio primario: 37, 38 y 39). Bluetooth 5.0 añadió el anuncio extendido (extended advertising), que usa también los canales secundarios, y mayor alcance y velocidad |
+| Bluetooth Low Energy (BLE, desde 4.0) | Bajo consumo; 40 canales de 2 MHz (3 de anuncio primario: 37, 38 y 39). Bluetooth 5.0 añadió el anuncio extendido (extended advertising), que aprovecha los 40 canales (3 primarios y 37 secundarios; preguntado), y mayor alcance y velocidad |
 | Zigbee (IEEE 802.15.4) | Bajo consumo y baja velocidad; redes en malla para domótica |
 | Thread y Matter | Malla IPv6 sobre 802.15.4 / estándar de interoperabilidad del hogar conectado |
 | NFC | Campo cercano (unos centímetros) a 13,56 MHz; pagos y emparejamiento |

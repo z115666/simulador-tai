@@ -1,6 +1,7 @@
 # Registro de cambios
 
 ## 2026-12-22
+- IV.2: corregidas las cifras del ejemplo de ampliación de LVM (500 a 600 GiB). IV.6: canales del anuncio extendido de Bluetooth LE.
 - **IV.1, IV.5, IV.9 e IV.10 ampliados** (3.775-4.490 palabras) a partir de las preguntas oficiales de cada tema: órdenes que ya han caído, averías paso a paso, política de cortafuegos con DMZ, VLSM y VLAN resueltas, riesgos y disponibilidad con cálculo.
 - **83 preguntas propias nuevas** de aplicación y cálculo (total: 616), con explicación.
 - **Bloque II (II.1 a II.5) ampliado a nivel de manual**: ejemplos resueltos, cálculos y cobertura de las preguntas oficiales INAP 2018-2025.

@@ -400,7 +400,7 @@
      ],
      [
       "Bluetooth Low Energy (BLE, desde 4.0)",
-      "Bajo consumo; 40 canales de 2 MHz (3 de anuncio primario: 37, 38 y 39). Bluetooth 5.0 añadió el anuncio extendido (extended advertising), que usa también los canales secundarios, y mayor alcance y velocidad"
+      "Bajo consumo; 40 canales de 2 MHz (3 de anuncio primario: 37, 38 y 39). Bluetooth 5.0 añadió el anuncio extendido (extended advertising), que aprovecha los 40 canales (3 primarios y 37 secundarios; preguntado), y mayor alcance y velocidad"
      ],
      [
       "Zigbee (IEEE 802.15.4)",

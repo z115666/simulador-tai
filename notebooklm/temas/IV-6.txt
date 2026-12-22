@@ -137,7 +137,7 @@ Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o ca
 | Tecnología | Datos clave |
 | --- | --- |
 | Bluetooth clásico (IEEE 802.15.1 en su origen) | Banda ISM de 2,4 GHz, 79 canales de 1 MHz con salto de frecuencia. Piconet: un maestro y hasta 7 esclavos activos; scatternet: varias piconets interconectadas |
-| Bluetooth Low Energy (BLE, desde 4.0) | Bajo consumo; 40 canales de 2 MHz (3 de anuncio primario: 37, 38 y 39). Bluetooth 5.0 añadió el anuncio extendido (extended advertising), que usa también los canales secundarios, y mayor alcance y velocidad |
+| Bluetooth Low Energy (BLE, desde 4.0) | Bajo consumo; 40 canales de 2 MHz (3 de anuncio primario: 37, 38 y 39). Bluetooth 5.0 añadió el anuncio extendido (extended advertising), que aprovecha los 40 canales (3 primarios y 37 secundarios; preguntado), y mayor alcance y velocidad |
 | Zigbee (IEEE 802.15.4) | Bajo consumo y baja velocidad; redes en malla para domótica |
 | Thread y Matter | Malla IPv6 sobre 802.15.4 / estándar de interoperabilidad del hogar conectado |
 | NFC | Campo cercano (unos centímetros) a 13,56 MHz; pagos y emparejamiento |
