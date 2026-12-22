@@ -11466,6 +11466,306 @@
    "c": 3,
    "e": "La sobrecarga se resuelve en compilación según el tipo declarado de la variable, que es Object.",
    "src": "propia"
+  },
+  {
+   "id": "P765",
+   "b": "IV",
+   "t": 6,
+   "q": "Un canal con ruido tiene una relación señal/ruido de 30 dB. ¿Qué valor de S/N se usa en la fórmula de Shannon?",
+   "o": [
+    "3.000",
+    "300",
+    "1.000",
+    "30"
+   ],
+   "c": 2,
+   "e": "S/N va en veces: 10^(30/10) = 1.000.",
+   "src": "propia"
+  },
+  {
+   "id": "P766",
+   "b": "IV",
+   "t": 6,
+   "q": "Según Nyquist, ¿qué velocidad máxima tiene un canal sin ruido de 4 kHz con 16 niveles de señal?",
+   "o": [
+    "128 kbit/s",
+    "64 kbit/s",
+    "32 kbit/s",
+    "16 kbit/s"
+   ],
+   "c": 2,
+   "e": "C = 2B · log₂M = 2 · 4.000 · 4 = 32.000 bit/s.",
+   "src": "propia"
+  },
+  {
+   "id": "P767",
+   "b": "IV",
+   "t": 6,
+   "q": "Un módem trabaja a 2.400 baudios con 16-QAM. ¿Cuál es su velocidad binaria?",
+   "o": [
+    "4.800 bit/s",
+    "2.400 bit/s",
+    "9.600 bit/s",
+    "38.400 bit/s"
+   ],
+   "c": 2,
+   "e": "16-QAM lleva log₂16 = 4 bits por símbolo: 2.400 · 4 = 9.600.",
+   "src": "propia"
+  },
+  {
+   "id": "P768",
+   "b": "IV",
+   "t": 6,
+   "q": "Un amplificador tiene una ganancia de 23 dB. ¿Por cuánto multiplica la potencia, aproximadamente?",
+   "o": [
+    "46",
+    "2.300",
+    "200",
+    "23"
+   ],
+   "c": 2,
+   "e": "23 dB = 10 + 10 + 3, es decir, 10 · 10 · 2 = 200 veces.",
+   "src": "propia"
+  },
+  {
+   "id": "P769",
+   "b": "IV",
+   "t": 6,
+   "q": "Un punto de acceso emite 20 dBm. ¿A qué potencia equivale?",
+   "o": [
+    "20 mW",
+    "1 W",
+    "100 mW",
+    "200 mW"
+   ],
+   "c": 2,
+   "e": "dBm se mide respecto a 1 mW: 10^(20/10) = 100 mW.",
+   "src": "propia"
+  },
+  {
+   "id": "P770",
+   "b": "IV",
+   "t": 6,
+   "q": "Un enlace emite 0 dBm, pierde 9,2 dB y el receptor necesita al menos −20 dBm. ¿Qué margen queda?",
+   "o": [
+    "20 dB",
+    "9,2 dB",
+    "29,2 dB",
+    "10,8 dB"
+   ],
+   "c": 3,
+   "e": "Llegan −9,2 dBm. El margen es −9,2 − (−20) = 10,8 dB.",
+   "src": "propia"
+  },
+  {
+   "id": "P771",
+   "b": "IV",
+   "t": 6,
+   "q": "Una señal tiene una frecuencia máxima de 4 kHz. ¿Cuál es la frecuencia de muestreo mínima para reconstruirla?",
+   "o": [
+    "4.000 muestras por segundo",
+    "16.000 muestras por segundo",
+    "64.000 muestras por segundo",
+    "8.000 muestras por segundo"
+   ],
+   "c": 3,
+   "e": "Hay que muestrear al menos al doble de la frecuencia máxima.",
+   "src": "propia"
+  },
+  {
+   "id": "P772",
+   "b": "IV",
+   "t": 6,
+   "q": "¿Cuántos bits transporta cada símbolo de una modulación 256-QAM?",
+   "o": [
+    "16",
+    "8",
+    "256",
+    "6"
+   ],
+   "c": 1,
+   "e": "log₂256 = 8.",
+   "src": "propia"
+  },
+  {
+   "id": "P773",
+   "b": "IV",
+   "t": 6,
+   "q": "Los usuarios internos hablan sin problemas por SIP, pero las llamadas al exterior se oyen en un solo sentido. ¿Cuál es la causa más probable?",
+   "o": [
+    "El NAT, porque SIP lleva direcciones privadas en sus mensajes",
+    "El códec G.711, porque no admite llamadas externas",
+    "El puerto 5061, porque solo funciona en la red local",
+    "El WPA3, porque cifra dos veces el tráfico de voz"
+   ],
+   "c": 0,
+   "e": "El otro extremo envía el RTP a una dirección privada. Se resuelve con STUN, TURN, ICE o un SBC.",
+   "src": "propia"
+  },
+  {
+   "id": "P774",
+   "b": "IV",
+   "t": 6,
+   "q": "Una centralita digitaliza la voz con 8.000 muestras por segundo de 8 bits. ¿Qué velocidad genera cada llamada, sin cabeceras?",
+   "o": [
+    "128 kbit/s",
+    "8 kbit/s",
+    "32 kbit/s",
+    "64 kbit/s"
+   ],
+   "c": 3,
+   "e": "8.000 · 8 = 64.000 bit/s, que es la velocidad del códec G.711.",
+   "src": "propia"
+  },
+  {
+   "id": "P775",
+   "b": "II",
+   "t": 6,
+   "q": "Un modelo da 40 verdaderos positivos, 20 falsos positivos, 10 falsos negativos y 930 verdaderos negativos. ¿Cuál es su precisión?",
+   "o": [
+    "66,7 %",
+    "80 %",
+    "97 %",
+    "72,7 %"
+   ],
+   "c": 0,
+   "e": "Precisión = VP / (VP + FP) = 40 / 60.",
+   "src": "propia"
+  },
+  {
+   "id": "P776",
+   "b": "II",
+   "t": 6,
+   "q": "Un modelo da 40 verdaderos positivos, 20 falsos positivos, 10 falsos negativos y 930 verdaderos negativos. ¿Cuál es su exhaustividad (recall)?",
+   "o": [
+    "97 %",
+    "80 %",
+    "66,7 %",
+    "97,9 %"
+   ],
+   "c": 1,
+   "e": "Exhaustividad = VP / (VP + FN) = 40 / 50.",
+   "src": "propia"
+  },
+  {
+   "id": "P777",
+   "b": "II",
+   "t": 6,
+   "q": "En un conjunto con un 5 % de fraudes, un modelo responde siempre «no hay fraude». ¿Qué resultado obtiene?",
+   "o": [
+    "Exactitud del 95 % y exhaustividad del 0 %",
+    "Exactitud del 5 % y exhaustividad del 95 %",
+    "Exactitud del 95 % y exhaustividad del 100 %",
+    "Exactitud del 50 % y exhaustividad del 50 %"
+   ],
+   "c": 0,
+   "e": "Acierta todos los casos normales, pero no detecta ningún fraude. Por eso la exactitud engaña con clases desequilibradas.",
+   "src": "propia"
+  },
+  {
+   "id": "P778",
+   "b": "II",
+   "t": 6,
+   "q": "Se baja el umbral con el que un clasificador marca un caso como positivo. ¿Qué efecto es el habitual?",
+   "o": [
+    "Sube la precisión y baja la exhaustividad",
+    "Sube la exhaustividad y baja la precisión",
+    "No cambia nada, porque el modelo es el mismo",
+    "Suben a la vez la precisión y la especificidad"
+   ],
+   "c": 1,
+   "e": "Al marcar más casos se escapan menos positivos, pero aparecen más falsos positivos.",
+   "src": "propia"
+  },
+  {
+   "id": "P779",
+   "b": "II",
+   "t": 6,
+   "q": "¿Qué diferencia hay entre k-NN y k-means?",
+   "o": [
+    "Los dos son supervisados, pero k-means es más rápido",
+    "k-NN es no supervisado y k-means, supervisado",
+    "k-NN es supervisado y k-means, no supervisado",
+    "k-NN sirve para agrupar y k-means, para clasificar"
+   ],
+   "c": 2,
+   "e": "k-NN clasifica según los vecinos etiquetados; k-means agrupa datos sin etiquetas en k grupos.",
+   "src": "propia"
+  },
+  {
+   "id": "P780",
+   "b": "II",
+   "t": 6,
+   "q": "Un analista tiene un cubo de ventas por año, provincia y producto y selecciona los años 2025 y 2026 en Madrid y Ávila. ¿Qué operación hace?",
+   "o": [
+    "Dice",
+    "Roll-up",
+    "Pivot",
+    "Slice"
+   ],
+   "c": 0,
+   "e": "Dice selecciona un subcubo con condiciones sobre varias dimensiones; slice fija un valor de una sola.",
+   "src": "propia"
+  },
+  {
+   "id": "P781",
+   "b": "II",
+   "t": 6,
+   "q": "Un cliente cambia de provincia y el almacén de datos debe conservar las ventas anteriores asociadas a la antigua. ¿Qué técnica se aplica?",
+   "o": [
+    "Dimensión degenerada en la tabla de hechos",
+    "Tabla de hechos de instantánea periódica",
+    "Dimensión lentamente cambiante de tipo 1",
+    "Dimensión lentamente cambiante de tipo 2"
+   ],
+   "c": 3,
+   "e": "El tipo 2 cierra la fila antigua y añade otra con una clave subrogada nueva. El tipo 1 sobrescribe y pierde el histórico.",
+   "src": "propia"
+  },
+  {
+   "id": "P782",
+   "b": "II",
+   "t": 6,
+   "q": "¿Qué extensión de GROUP BY calcula los subtotales de todas las combinaciones de las columnas indicadas?",
+   "o": [
+    "HAVING",
+    "PARTITION BY",
+    "CUBE",
+    "ROLLUP"
+   ],
+   "c": 2,
+   "e": "ROLLUP solo da los subtotales jerárquicos, de izquierda a derecha, y el total. CUBE los da todos.",
+   "src": "propia"
+  },
+  {
+   "id": "P783",
+   "b": "II",
+   "t": 6,
+   "q": "Según el Reglamento europeo de IA, un sistema que filtra candidaturas en un proceso de selección de personal es, por regla general, de riesgo:",
+   "o": [
+    "Inaceptable",
+    "Mínimo",
+    "Limitado",
+    "Alto"
+   ],
+   "c": 3,
+   "e": "El empleo figura en el anexo III, que recoge ámbitos de alto riesgo.",
+   "src": "propia"
+  },
+  {
+   "id": "P784",
+   "b": "II",
+   "t": 6,
+   "q": "Un modelo obtiene un 99 % de acierto en entrenamiento y un 62 % en prueba. ¿Qué medida es adecuada?",
+   "o": [
+    "Entrenar más épocas con los mismos datos",
+    "Añadir capas para aumentar la complejidad",
+    "Aplicar regularización o conseguir más datos",
+    "Evaluar el modelo con los datos de entrenamiento"
+   ],
+   "c": 2,
+   "e": "Es sobreajuste: el modelo memoriza. Se combate con más datos, regularización, parada temprana o un modelo más simple.",
+   "src": "propia"
   }
  ],
  "supuestos": [

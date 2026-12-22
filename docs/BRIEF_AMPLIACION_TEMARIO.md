@@ -37,7 +37,7 @@ Extensión orientativa: 3.500-7.500 palabras según el peso del tema.
 - Español de España, terminología de la AGE, sin relleno.
 
 ## Datos ya verificados a diciembre de 2026 (para no contradecirlos)
-Reforma del art. 69.3 CE (BOE 20-05-2026); Cortes disueltas por el RD 806/2026, elecciones el 29-11-2026, Cámaras constituidas el 23-12-2026, Gobierno en funciones; RDL 42/2026 (permisos, pendiente de convalidación); Ley 4/2026 (discapacidad/dependencia); RD 255/2025 (DNI); Reglamento (UE) 2026/1744 Ómnibus IA; NIS2 sin transponer; OWASP Top 10:2025; Ubuntu 26.04 LTS; Windows 10 sin soporte desde 14-10-2025. Notas de corte TAI LI 2026: 24 y 9,67.
+Reforma del art. 69.3 CE (BOE 20-05-2026); Cortes disueltas por el RD 806/2026, elecciones el 29-11-2026, Cámaras constituidas el 23-12-2026, Gobierno en funciones; RDL 42/2026 (permisos, convalidado el 22-12-2026); Ley 4/2026 (discapacidad/dependencia); RD 255/2025 (DNI); Reglamento (UE) 2026/1744 Ómnibus IA; NIS2 sin transponer; OWASP Top 10:2025; Ubuntu 26.04 LTS; Windows 10 sin soporte desde 14-10-2025. Notas de corte TAI LI 2026: 24 y 9,67.
 
 ## Preguntas propias (segunda fase)
 40-60 por tema en `data/bank.js`, tipo INAP (4 opciones, una correcta, explicación con la norma o fuente). Sin copiar preguntas de academias.

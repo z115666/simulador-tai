@@ -2926,7 +2926,56 @@ window.TAI_TEMARIO.II = [
     ]
    },
    {
-    "h": "14. Cómo lo pregunta el tribunal",
+    "h": "14. Ejercicios resueltos de métricas, agrupamiento y modelado",
+    "p": "Un modelo revisa 1.000 solicitudes para detectar fraude. Hay 50 fraudes reales: detecta 40 y se le escapan 10. Además, marca por error 20 solicitudes legítimas. Es decir: VP = 40, FN = 10, FP = 20 y VN = 930.",
+    "tabla": {
+     "cols": [
+      "Métrica",
+      "Cálculo",
+      "Resultado"
+     ],
+     "rows": [
+      [
+       "Exactitud",
+       "(40 + 930) / 1.000",
+       "97 %"
+      ],
+      [
+       "Precisión",
+       "40 / (40 + 20)",
+       "66,7 %"
+      ],
+      [
+       "Exhaustividad (recall)",
+       "40 / (40 + 10)",
+       "80 %"
+      ],
+      [
+       "Especificidad",
+       "930 / (930 + 20)",
+       "97,9 %"
+      ],
+      [
+       "F1",
+       "2 · 0,667 · 0,8 / (0,667 + 0,8)",
+       "72,7 %"
+      ]
+     ]
+    },
+    "lista": [
+     "Por qué engaña la exactitud: un modelo que dijera siempre «no hay fraude» acertaría 950 de 1.000 (95 %) y no detectaría ninguno; su exhaustividad sería 0.",
+     "Umbral de decisión: si se baja, el modelo marca más casos; sube la exhaustividad y suele bajar la precisión. Si se sube, al revés.",
+     "k-means con k = 2, datos 2, 4, 10 y 12, y centroides iniciales 2 y 4. Paso 1: grupos {2} y {4, 10, 12}; centroides 2 y 8,67. Paso 2: el 4 queda más cerca del 2, así que los grupos son {2, 4} y {10, 12}; centroides 3 y 11. Paso 3: nada cambia y termina.",
+     "k-NN no es k-means: k-NN es SUPERVISADO y clasifica por mayoría entre los k vecinos más próximos; k-means es NO supervisado y k es el número de grupos.",
+     "SCD tipo 2. Un funcionario pasa de Madrid a Ávila el 1-3-2027. La fila antigua se cierra (clave 101, Madrid, fin 28-2-2027, vigente = no) y se crea otra (clave 245, Ávila, inicio 1-3-2027, vigente = sí). Los hechos anteriores siguen apuntando a la 101.",
+     "Grano: «una fila por línea de factura» permite sumar por producto; «una fila por factura» ya no. El grano se decide antes que las dimensiones y los hechos.",
+     "OLAP sobre ventas por año, provincia y producto. Fijar año = 2026 es slice; año 2025-2026 y provincia Madrid o Ávila es dice; pasar de año a trimestre es drill-down; de provincia a comunidad autónoma, roll-up; intercambiar filas y columnas, pivot.",
+     "En SQL, GROUP BY ROLLUP (anio, mes) añade los subtotales por año y el total general; GROUP BY CUBE (anio, provincia) calcula además los subtotales de todas las combinaciones.",
+     "Caso de la Administración: un sistema puntúa solicitudes de empleo público. Entra en el empleo del anexo III, así que es de ALTO riesgo. Un asistente que solo informa de horarios es de riesgo limitado: debe avisar de que es una IA."
+    ]
+   },
+   {
+    "h": "15. Cómo lo pregunta el tribunal",
     "lista": [
      "Primera parte: preguntas cortas de definición: tipos de aprendizaje, métricas (precisión frente a recall), qué es RAG o un LLM, niveles de riesgo y fechas del Reglamento de IA, Kimball frente a Inmon, tipos de dimensiones (outrigger, conformada, degenerada), OLTP frente a OLAP y operaciones OLAP. Ya han caído la dimensión outrigger (2025) y Machine Learning Services de SQL Server (2023).",
      "Supuestos: en los de 2025 aparece la IA aplicada a un sistema de la Administración (uso de modelos, protección de datos y supervisión humana). Razona siempre con el Reglamento de IA y el RGPD y desconfía de las opciones que permitan decisiones totalmente automatizadas sin garantías.",
@@ -2954,7 +3003,10 @@ window.TAI_TEMARIO.II = [
    "SCD tipo 2 conserva el histórico añadiendo filas; el tipo 1 lo pierde al sobrescribir.",
    "Los saldos y las existencias son medidas SEMIADITIVAS: no se suman a lo largo del tiempo.",
    "Las 3 V originales del big data son volumen, velocidad y variedad; veracidad y valor se añadieron después.",
-   "Las cuatro perspectivas del Balanced Scorecard son financiera, clientes, procesos internos y aprendizaje y crecimiento."
+   "Las cuatro perspectivas del Balanced Scorecard son financiera, clientes, procesos internos y aprendizaje y crecimiento.",
+   "k-NN es supervisado (clasificación); k-means es no supervisado (agrupamiento).",
+   "Con clases muy desequilibradas, una exactitud alta puede esconder un modelo inútil.",
+   "Bajar el umbral de decisión sube la exhaustividad y suele bajar la precisión."
   ],
   "flashcards": [
    {
@@ -3016,6 +3068,14 @@ window.TAI_TEMARIO.II = [
    {
     "f": "Fases de CRISP-DM",
     "b": "Comprensión del negocio, comprensión de los datos, preparación, modelado, evaluación y despliegue."
+   },
+   {
+    "f": "VP = 40, FP = 20, FN = 10: precisión y exhaustividad",
+    "b": "40/60 = 66,7 % y 40/50 = 80 %."
+   },
+   {
+    "f": "k-NN frente a k-means",
+    "b": "k-NN: supervisado, vecinos más próximos. k-means: no supervisado, k grupos."
    }
   ]
  }

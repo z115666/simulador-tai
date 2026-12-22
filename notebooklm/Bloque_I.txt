@@ -775,7 +775,7 @@ Es el tema más preguntado del Bloque I: 23 preguntas oficiales entre 2018 y 202
 - Faltas: muy graves prescriben a los 3 años, graves a los 2 y leves a los 6 meses. Sanciones: 3 años, 2 años y 1 año.
 - Acceso a la información: resolver en 1 mes (ampliable otro); silencio desestimatorio; reclamación potestativa ante el CTBG en 1 mes.
 - Agenda 2030 (ONU, 2015): 17 ODS y 169 metas, agrupados en las «5 P».
-- Novedad de noviembre de 2026: el RDL 42/2026 (vigente desde el 26-11-2026) crea el permiso por duelo (10 días hábiles por el cónyuge, la pareja de hecho o un familiar de primer grado de consanguinidad) y el de acompañamiento en la eutanasia (1 día), y amplía el de nacimiento a 20 semanas (34 en familias monoparentales). Como las Cortes están disueltas, debe convalidarlo la Diputación Permanente del Congreso.
+- Novedad de noviembre de 2026: el RDL 42/2026 (vigente desde el 26-11-2026) crea el permiso por duelo (10 días hábiles por el cónyuge, la pareja de hecho o un familiar de primer grado de consanguinidad) y el de acompañamiento en la eutanasia (1 día), y amplía el de nacimiento a 20 semanas (34 en familias monoparentales). La Diputación Permanente del Congreso lo convalidó el 22-12-2026.
 - CTBG (art. 36 Ley 19/2013): Presidente, un diputado, un senador y representantes del Tribunal de Cuentas, el Defensor del Pueblo, la AEPD, la Secretaría de Estado de Administraciones Públicas (así la nombra la ley; hoy, de Función Pública) y la AIReF.
 - Incompatibilidades (Ley 53/1984): las resoluciones de compatibilidad se inscriben en los Registros de Personal correspondientes (art. 18).
 
@@ -825,7 +825,7 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 | Vacaciones (art. 50) | 22 días hábiles por año completo, o los que correspondan si es menos tiempo, más los días adicionales por antigüedad |
 | Teletrabajo (art. 47 bis, desde el RDL 29/2020) | Voluntario y reversible, salvo en supuestos excepcionales; debe garantizar la atención al público y no puede suponer incumplimiento de la jornada |
 
-- Los dos reales decretos-leyes son de urgencia: el RDL 9/2025 se convalidó en septiembre de 2025. El RDL 42/2026 se dictó con las Cortes ya disueltas y lo debe convalidar la Diputación Permanente del Congreso en el plazo de 30 días (arts. 78 y 86 CE; ver I.2). Comprueba la versión consolidada del BOE antes del examen, porque las convocatorias aplican la normativa vigente en la fecha que fijan sus bases.
+- Los dos reales decretos-leyes son de urgencia: el RDL 9/2025 se convalidó en septiembre de 2025. El RDL 42/2026 se dictó con las Cortes ya disueltas, por lo que lo convalidó la Diputación Permanente del Congreso, el 22-12-2026 (arts. 78 y 86 CE; ver I.2). Comprueba la versión consolidada del BOE antes del examen, porque las convocatorias aplican la normativa vigente en la fecha que fijan sus bases.
 
 ### 4. Acceso al empleo público y pérdida de la condición de funcionario
 - Principios (art. 55): igualdad, mérito y capacidad, más publicidad de las convocatorias y sus bases, transparencia, imparcialidad y profesionalidad de los miembros de los órganos de selección, independencia y discrecionalidad técnica, adecuación entre el contenido de las pruebas y las funciones, y agilidad.
@@ -899,7 +899,7 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 - En España: Plan de Acción para la implementación de la Agenda 2030 (2018) y Estrategia de Desarrollo Sostenible 2030 (2021), con seguimiento por el ministerio competente en la Agenda 2030 y el Consejo de Desarrollo Sostenible.
 
 ### 11. Novedades y reformas en curso
-- RDL 42/2026 (BOE de 25-11-2026, vigente desde el 26-11-2026): duelo, eutanasia, cuidados paliativos y nacimiento (ver apartado 3). Pendiente de convalidación por la Diputación Permanente.
+- RDL 42/2026 (BOE de 25-11-2026, vigente desde el 26-11-2026): duelo, eutanasia, cuidados paliativos y nacimiento (ver apartado 3). Convalidado por la Diputación Permanente el 22-12-2026.
 - RDL 9/2025: nacimiento y cuidado de 19 semanas (convalidado en septiembre de 2025).
 - Anteproyecto de Ley de Administración Abierta: el Consejo de Ministros lo aprobó el 7 de octubre de 2025 para sustituir y ampliar la Ley 19/2013 (más publicidad activa, agendas de los altos cargos, transparencia por defecto, reforma del CTBG). A diciembre de 2026 no es ley: la Ley 19/2013 sigue vigente. Además, la disolución de las Cortes hace caducar los proyectos que estuvieran en tramitación.
 - Acuerdo Marco por la mejora del empleo público y el servicio a la ciudadanía (Gobierno, UGT y CSIF, 27 de noviembre de 2025), publicado en el BOE en febrero de 2026: plan de mejora retributiva, planificación de efectivos y modernización.

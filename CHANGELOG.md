@@ -1,6 +1,8 @@
 # Registro de cambios
 
 ## 2026-12-22
+- **I.4**: el Real Decreto-ley 42/2026 (permisos de duelo y nacimiento) se ha convalidado hoy.
+- **IV.6 y II.6 ampliados** con ejercicios resueltos: Nyquist, Shannon, decibelios y presupuesto óptico; métricas de un clasificador, k-means, SCD y OLAP. 20 preguntas nuevas (total: 784).
 - **III.4 ampliado** (4.498 palabras): cómo reconocer cada patrón en el código y ejercicios resueltos de Java y UML, con los ejemplos compilados y ejecutados. 14 preguntas nuevas (total: 764).
 - **IV.7 leído entero y contrastado** con RFC y Cisco. Corregido el ejemplo de subred /22: 10.30.20.0/22 sí es una red válida. 15 preguntas nuevas de direccionamiento, TCP e IPv6 (total: 750).
 - **I.1, I.4 e I.5 leídos enteros contra el BOE.** Correcciones en I.4: principios del art. 78 TREBEP, composición de la Comisión del CTBG (art. 36), cupo de discapacidad (art. 59) y sanciones de buen gobierno (art. 30 de la Ley 19/2013); apartados renumerados.

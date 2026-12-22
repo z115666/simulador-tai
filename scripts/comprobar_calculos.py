@@ -47,6 +47,9 @@ ok('RAID con 6 discos',[(6)*4,5*4,4*4,3*4]==[24,20,16,12])
 import ipaddress as ipa
 red=lambda s:str(ipa.ip_interface(s).network)
 ok('Redes /22',red('10.30.20.0/22')=='10.30.20.0/22' and red('10.30.22.0/22')=='10.30.20.0/22'); ok('IV.7 ejercicio 1',red('172.16.45.200/20')=='172.16.32.0/20')
+from math import log2,log10
+ok('Nyquist y Shannon',2*4000*log2(16)==32000 and round(3100*log2(1001))==30898); ok('Presupuesto óptico',round(20*.35+4*.5+2*.1,1)==9.2 and round(-9.2+20,1)==10.8); ok('23 dB = 200',round(10**2.3)==200)
+ok('Métricas II.6',(970/1000,round(40/60,3),40/50,round(80/110,3),round(930/950,3))==(.97,.667,.8,.727,.979))
 for n,c in r: 
     if not c: print('MAL',n)
 print(len(r),'cálculos;',sum(c for _,c in r),'correctos')

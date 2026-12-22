@@ -1652,7 +1652,31 @@ Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o ca
 - Comunicaciones unificadas: integran voz, vídeo, mensajería, presencia y colaboración (Teams, Webex). WebRTC permite comunicaciones en tiempo real desde el navegador.
 - Protocolos que NO son de telefonía IP: NetCDF (formato de datos científicos), SNMP, FTP.
 
-### 11. Cómo lo pregunta el tribunal
+### 11. Cálculos resueltos de transmisión
+Son pocas fórmulas y se resuelven a mano si dominas las potencias de 2 y los decibelios. Conviene fijar primero las unidades: B en hercios, C en bit/s y S/N en veces, no en dB.
+
+| Problema | Cálculo | Resultado |
+| --- | --- | --- |
+| Nyquist: canal sin ruido de 4 kHz con 16 niveles | C = 2 · 4.000 · log₂16 = 8.000 · 4 | 32 kbit/s |
+| Shannon: línea telefónica de 3.100 Hz con S/N de 30 dB | 30 dB = 1.000 veces; C = 3.100 · log₂(1.001) ≈ 3.100 · 9,97 | Unos 30,9 kbit/s |
+| Baudios: 2.400 baudios con 16-QAM | log₂16 = 4 bits por símbolo; 2.400 · 4 | 9.600 bit/s |
+| Digitalizar una voz: 8.000 muestras/s de 8 bits | 8.000 · 8 | 64 kbit/s (G.711) |
+| E1: 32 canales de 64 kbit/s (30 de voz) | 32 · 64 | 2.048 kbit/s |
+| Presupuesto óptico: 20 km a 0,35 dB/km, 4 conectores de 0,5 dB y 2 empalmes de 0,1 dB | 7 + 2 + 0,2 | 9,2 dB de pérdida |
+| Latencia GEO: subida y bajada a 35.786 km | 2 · 35.786 / 300.000 | Unos 240 ms por sentido |
+| Longitud de onda de 2,4 GHz | λ = c / f = 300.000.000 / 2.400.000.000 | 12,5 cm |
+
+- Decibelios de potencia: dB = 10 · log₁₀(P1/P2). Memoriza: 3 dB es el doble, 10 dB es 10 veces, 20 dB es 100 veces y 30 dB es 1.000 veces; con signo negativo, la mitad, la décima parte…
+- Los decibelios se SUMAN: 23 dB = 10 + 10 + 3, que son 10 · 10 · 2 = 200 veces.
+- dBm es potencia absoluta respecto a 1 mW: 0 dBm = 1 mW, 20 dBm = 100 mW y 30 dBm = 1 W. Ejemplo: 20 dBm emitidos menos 80 dB de pérdidas dan −60 dBm en el receptor.
+- Presupuesto de potencia: si el transmisor emite 0 dBm, se pierden 9,2 dB y el receptor necesita −20 dBm como mínimo, llegan −9,2 dBm y el margen es de 10,8 dB.
+- Bits por símbolo: BPSK 1, QPSK 2, 16-QAM 4, 64-QAM 6, 256-QAM 8, 1024-QAM 10 y 4096-QAM 12. Pasar de 1024-QAM (Wi-Fi 6) a 4096-QAM (Wi-Fi 7) mejora un 20 % por símbolo, no lo multiplica por 4.
+- Teorema de muestreo: para reconstruir una señal hay que muestrear al menos al DOBLE de su frecuencia máxima. La voz telefónica llega a 4 kHz, de ahí las 8.000 muestras por segundo.
+- Nyquist limita por el número de niveles; Shannon, por el ruido. Si se dan los dos datos, manda el MENOR de los dos resultados.
+- Canales de 2,4 GHz: los de 20 MHz están separados 5 MHz, así que solo 1, 6 y 11 quedan sin solaparse. Con canales de 40 MHz no caben ni dos en la práctica: en 2,4 GHz usa siempre 20 MHz.
+- Caso: 60 llamadas simultáneas con G.711. Cada una ocupa unos 87 kbit/s por sentido en Ethernet contando cabeceras, no 64: 60 · 87 ≈ 5,2 Mbit/s. Con G.729, unos 31 kbit/s: 1,9 Mbit/s.
+
+### 12. Cómo lo pregunta el tribunal
 - Datos concretos: longitudes de onda de la fibra monomodo (1310 y 1550 nm), categoría de cable para una velocidad (Cat 6A para 10 Gbit/s a 100 m y 500 MHz; Cat 8 para 25 a 40 Gbit/s), nombre comercial de cada 802.11 (Wi-Fi 6 = 802.11ax; 802.11be funciona en 2,4, 5 y 6 GHz), canales de BLE, puerto de SIP, banda del segundo dividendo digital (700 MHz).
 - Definiciones: atenuación, conmutación de circuitos, scatternet, VPLS, CDMA, medios no guiados, UIT.
 - Supuesto: wifi para profesores con WPA3-Enterprise (RADIUS y EAP-TLS), cortes de VoIP con el exterior por NAT, elección de estándar wifi o de cableado.
@@ -1672,6 +1696,9 @@ Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o ca
 - Una scatternet es un grupo de piconets.
 - El organismo de la ONU para las telecomunicaciones es la UIT (ITU), no el IEEE ni el IETF.
 - WPA3-Enterprise necesita RADIUS (802.1X), no una clave compartida.
+- 3 dB es el doble de potencia y 10 dB, diez veces: los decibelios se suman, las veces se multiplican.
+- En la fórmula de Shannon, S/N va en veces, no en dB: 30 dB son 1.000.
+- Baudios no es bit/s: hay que multiplicar por los bits de cada símbolo.
 
 ### Flashcards de memorización rápida
 - **P:** Medios guiados y no guiados **R:** Guiados: par trenzado, coaxial y fibra. No guiados: radio, microondas, satélite e infrarrojos (necesitan antenas).
@@ -1689,6 +1716,9 @@ Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o ca
 - **P:** Banda del segundo dividendo digital **R:** 700 MHz (para el 5G).
 - **P:** Puerto de SIP **R:** 5060 en UDP y TCP (5061 con TLS).
 - **P:** Escenarios del 5G **R:** eMBB, URLLC y mMTC.
+- **P:** S/N de 30 dB, en veces **R:** 1.000 veces (10^(30/10)).
+- **P:** Bits por símbolo de 64-QAM y 256-QAM **R:** 6 y 8 (log₂ del número de estados).
+- **P:** Potencia de 0 dBm, 20 dBm y 30 dBm **R:** 1 mW, 100 mW y 1 W.
 
 ### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** En el contexto de las redes de comunicaciones, ¿cuál es una característica definitoria de la conmutación de circuitos frente a la conmutación de paquetes?

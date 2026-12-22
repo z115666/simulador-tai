@@ -78,7 +78,7 @@ window.TAI_VERIF = {
  "II-6": {
   "n": "parcial",
   "f": "22-12-2026",
-  "d": "Datos clave contrastados con fuentes primarias (calendario del Reglamento (UE) 2026/1744)."
+  "d": "Tema leído entero; calendario y alto riesgo contrastados con el Reglamento (UE) 2024/1689 y su modificación, y cálculos comprobados. Falta contrastar el resto de definiciones."
  },
  "III-1": {
   "n": "parcial",
@@ -148,7 +148,7 @@ window.TAI_VERIF = {
  "IV-6": {
   "n": "parcial",
   "f": "22-12-2026",
-  "d": "10 datos contrastados con fuentes primarias (RFC, Bluetooth SIG y Ethernet Alliance)."
+  "d": "Tema leído entero; 10 datos contrastados con RFC, Bluetooth SIG y Ethernet Alliance, y cálculos comprobados. Falta contrastar bandas, categorías de cable y wifi."
  },
  "IV-7": {
   "n": "ok",
