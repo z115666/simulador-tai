@@ -1,6 +1,9 @@
 # Registro de cambios
 
 ## 2026-12-22
+- **Bloques II, III y IV contrastados en parte con fuentes primarias**: 353 datos localizados en RFC, manuales de Linux, documentación de Microsoft, PostgreSQL, Git, Kubernetes, Docker, W3C, OWASP y Métrica v3. `scripts/verificar_tecnico.py` repite el contraste y `verificacion/tecnica.json` lista cada dato y su fuente. El sello de estos temas dice «Contrastado en parte».
+- **Correcciones**: medidas mp.eq del ENS vigente (III.8); servicios SOAP y JAXB fuera de Jakarta EE 11, fin de soporte de .NET 8 y .NET 9, y servidores embebidos de Spring Boot (III.5); notación de jerarquías y reglas de DFD de Métrica v3 (III.1); TRUNCATE según el SGBD (III.3); EN 301 549 V4.1.1 (III.8); macOS 27 y Android 17 (II.4).
+- **115 preguntas propias nuevas** de aplicación y cálculo en los Bloques III y IV (total: 731). `scripts/comprobar_calculos.py` recalcula los ejemplos numéricos del temario.
 - IV.2: corregidas las cifras del ejemplo de ampliación de LVM (500 a 600 GiB). IV.6: canales del anuncio extendido de Bluetooth LE.
 - **IV.1, IV.5, IV.9 e IV.10 ampliados** (3.775-4.490 palabras) a partir de las preguntas oficiales de cada tema: órdenes que ya han caído, averías paso a paso, política de cortafuegos con DMZ, VLSM y VLAN resueltas, riesgos y disponibilidad con cálculo.
 - **83 preguntas propias nuevas** de aplicación y cálculo (total: 616), con explicación.

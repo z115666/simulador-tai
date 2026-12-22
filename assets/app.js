@@ -447,6 +447,7 @@
   const VERIF = window.TAI_VERIF || {};
   function verifHTML(k) {
     const v = VERIF[k];
+    if (v && v.n === 'parcial') return `<p class="verif"><b>Contrastado en parte el ${esc(v.f)}.</b> ${esc(v.d)}</p>`;
     return v ? `<p class="verif ok"><b>✓ Contrastado el ${esc(v.f)}.</b> ${esc(v.d)}</p>` : '<p class="verif"><b>Pendiente de verificar.</b> Contrasta plazos, artículos y cifras con la fuente oficial.</p>';
   }
   function articleHTML(k, { print = false } = {}) {

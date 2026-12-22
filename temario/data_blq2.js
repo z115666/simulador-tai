@@ -1638,7 +1638,7 @@ window.TAI_TEMARIO.II = [
      "Jerarquía FHS: / (raíz), /bin y /sbin (binarios), /etc (ficheros de configuración del sistema), /home (usuarios), /root (administrador), /var (datos variables: /var/log para registros), /tmp (temporales), /usr (programas y bibliotecas), /boot (arranque), /dev (dispositivos), /proc y /sys (sistemas de ficheros virtuales del kernel), /opt (software adicional), /mnt y /media (montajes).",
      "Todo es un fichero: también los dispositivos. Permisos u/g/o con r=4, w=2, x=1 (754 = rwxr-xr--); especiales SUID (4), SGID (2) y sticky bit (1, en /tmp).",
      "Órdenes básicas: ls, cd, pwd, cp, mv (mover y también RENOMBRAR: mv PAGOS RECIBOS), rm, mkdir, cat, less, grep, find, ps, top, kill, chmod, chown, df, du. El arranque y los servicios los gestiona systemd (systemctl) en la mayoría de distribuciones.",
-     "macOS es un Unix certificado con núcleo XNU (Darwin). Versiones recientes: 13 Ventura, 14 Sonoma, 15 Sequoia y, desde 2025, macOS 26 Tahoe (Apple numera todos sus sistemas por el año)."
+     "macOS es un Unix certificado con núcleo XNU (Darwin). Versiones recientes: 13 Ventura, 14 Sonoma, 15 Sequoia, 26 Tahoe (2025) y 27 Golden Gate (14-9-2026). Desde 2025 Apple numera todos sus sistemas por el año."
     ]
    },
    {
@@ -1845,6 +1845,10 @@ window.TAI_TEMARIO.II = [
       [
        "16",
        "Baklava (interno)"
+      ],
+      [
+       "17",
+       "Publicada en junio de 2026"
       ]
      ]
     },
@@ -1855,7 +1859,7 @@ window.TAI_TEMARIO.II = [
      "Componentes de una aplicación Android: actividades, servicios, receptores de difusión y proveedores de contenido; se declaran en AndroidManifest.xml.",
      "PenPoint OS no es una capa de personalización de Android (distractor de examen).",
      "iOS: el sandboxing limita cada aplicación a sus propios recursos y datos (preguntado). El Secure Enclave protege las claves y los datos biométricos.",
-     "Versiones de macOS: 11 Big Sur, 12 Monterey, 13 Ventura, 14 Sonoma, 15 Sequoia y 26 Tahoe. Atención a la fecha del examen: la «más reciente» cambia cada año."
+     "Versiones de macOS: 11 Big Sur, 12 Monterey, 13 Ventura, 14 Sonoma, 15 Sequoia, 26 Tahoe y 27 Golden Gate (septiembre de 2026). Atención a la fecha del examen: la «más reciente» cambia cada año."
     ]
    },
    {
@@ -1938,7 +1942,7 @@ window.TAI_TEMARIO.II = [
    },
    {
     "f": "Versión de macOS de 2025",
-    "b": "macOS 26 Tahoe (Apple numera por año)."
+    "b": "macOS 27 Golden Gate, de septiembre de 2026 (la anterior, macOS 26 Tahoe). Apple numera por año."
    },
    {
     "f": "Proceso zombie",

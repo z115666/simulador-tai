@@ -9246,6 +9246,1731 @@
    "c": 1,
    "e": "Art. 12.2 del RD 203/2021, sin perjuicio de la debida diligencia del titular de la primera.",
    "src": "propia"
+  },
+  {
+   "id": "P617",
+   "b": "III",
+   "t": 1,
+   "q": "La tabla MATRICULA(idAlumno, idCurso, nota, nombreAlumno) tiene como clave primaria (idAlumno, idCurso). ¿Qué forma normal incumple y por qué?",
+   "o": [
+    "La 1FN: nota no es un valor atómico",
+    "La 4FN: hay una dependencia multivaluada",
+    "La 3FN: nota depende de nombreAlumno",
+    "La 2FN: nombreAlumno depende solo de idAlumno"
+   ],
+   "c": 3,
+   "e": "Es una dependencia parcial: el nombre depende de una parte de la clave compuesta.",
+   "src": "propia"
+  },
+  {
+   "id": "P618",
+   "b": "III",
+   "t": 1,
+   "q": "La tabla EMPLEADO(idEmp, nombre, idDepto, nombreDepto) tiene como clave idEmp. ¿Cuál es la forma normal más alta que cumple?",
+   "o": [
+    "1FN",
+    "3FN",
+    "BCNF",
+    "2FN"
+   ],
+   "c": 3,
+   "e": "La clave es simple, así que no hay dependencias parciales. Pero idEmp → idDepto → nombreDepto es transitiva e incumple la 3FN.",
+   "src": "propia"
+  },
+  {
+   "id": "P619",
+   "b": "III",
+   "t": 1,
+   "q": "Un modelo E/R tiene 4 entidades, 2 relaciones 1:N sin atributos y 1 relación N:M. ¿Cuántas tablas resultan al pasarlo al modelo relacional?",
+   "o": [
+    "4",
+    "5",
+    "7",
+    "6"
+   ],
+   "c": 1,
+   "e": "Una por entidad y otra por la relación N:M. Las relaciones 1:N solo propagan la clave.",
+   "src": "propia"
+  },
+  {
+   "id": "P620",
+   "b": "III",
+   "t": 1,
+   "q": "En la notación de Métrica v3, ¿qué indica la letra «d» en una jerarquía?",
+   "o": [
+    "Que los subtipos se solapan",
+    "Que el atributo es derivado",
+    "Que los subtipos son disjuntos",
+    "Que la jerarquía es total"
+   ],
+   "c": 2,
+   "e": "El solapamiento se indica con un círculo o la letra «O», y la totalidad, con doble línea.",
+   "src": "propia"
+  },
+  {
+   "id": "P621",
+   "b": "III",
+   "t": 1,
+   "q": "En un DFD de Métrica v3, ¿cuál de estos flujos de datos es correcto?",
+   "o": [
+    "De un almacén a otro almacén",
+    "De una entidad externa a un almacén",
+    "De un almacén a una entidad externa",
+    "De un proceso a un almacén"
+   ],
+   "c": 3,
+   "e": "Todo flujo con un almacén o una entidad externa debe pasar por un proceso.",
+   "src": "propia"
+  },
+  {
+   "id": "P622",
+   "b": "III",
+   "t": 1,
+   "q": "La relación R tiene 5 atributos y 20 tuplas; S tiene 3 atributos y 10 tuplas. ¿Qué grado y cardinalidad tiene el producto cartesiano R × S?",
+   "o": [
+    "Grado 15 y cardinalidad 200",
+    "Grado 15 y cardinalidad 30",
+    "Grado 8 y cardinalidad 30",
+    "Grado 8 y cardinalidad 200"
+   ],
+   "c": 3,
+   "e": "Los grados se suman (5 + 3) y las cardinalidades se multiplican (20 × 10).",
+   "src": "propia"
+  },
+  {
+   "id": "P623",
+   "b": "III",
+   "t": 1,
+   "q": "En PEDIDO, el campo idCliente es clave ajena de CLIENTE. ¿Qué situación viola la integridad referencial?",
+   "o": [
+    "Un pedido con idCliente nulo, si el campo admite nulos",
+    "Un cliente que no tiene ningún pedido",
+    "Un pedido con un idCliente que no existe en CLIENTE",
+    "Dos pedidos con el mismo idCliente"
+   ],
+   "c": 2,
+   "e": "Una clave ajena debe ser nula, si se permite, o coincidir con una clave existente.",
+   "src": "propia"
+  },
+  {
+   "id": "P624",
+   "b": "III",
+   "t": 1,
+   "q": "Una relación jerárquica en la que toda ocurrencia del supertipo pertenece al menos a un subtipo y puede pertenecer a varios es:",
+   "o": [
+    "Total y con solapamiento",
+    "Total y disjunta",
+    "Parcial y disjunta",
+    "Parcial y con solapamiento"
+   ],
+   "c": 0,
+   "e": "Total: ninguna ocurrencia queda fuera de los subtipos. Con solapamiento: puede estar en varios.",
+   "src": "propia"
+  },
+  {
+   "id": "P625",
+   "b": "III",
+   "t": 2,
+   "q": "¿Qué muestra este código Java?  int x = 5; int y = x++ + 2; System.out.println(x + \" \" + y);",
+   "o": [
+    "6 8",
+    "6 7",
+    "5 8",
+    "5 7"
+   ],
+   "c": 1,
+   "e": "El postincremento usa primero el valor 5 (5 + 2 = 7) y después x pasa a 6.",
+   "src": "propia"
+  },
+  {
+   "id": "P626",
+   "b": "III",
+   "t": 2,
+   "q": "En Python, ¿qué devuelve [10, 20, 30, 40, 50][1:4]?",
+   "o": [
+    "[10, 20, 30]",
+    "[10, 20, 30, 40]",
+    "[20, 30, 40, 50]",
+    "[20, 30, 40]"
+   ],
+   "c": 3,
+   "e": "El índice inicial se incluye y el final no: posiciones 1, 2 y 3.",
+   "src": "propia"
+  },
+  {
+   "id": "P627",
+   "b": "III",
+   "t": 2,
+   "q": "¿Cuántas veces se ejecuta el cuerpo de este bucle?  int i = 10; do { i++; } while (i < 5);",
+   "o": [
+    "Infinitas",
+    "0",
+    "5",
+    "1"
+   ],
+   "c": 3,
+   "e": "do…while comprueba la condición al final: el cuerpo se ejecuta al menos una vez.",
+   "src": "propia"
+  },
+  {
+   "id": "P628",
+   "b": "III",
+   "t": 2,
+   "q": "En Java, un método recibe un objeto Alumno, le cambia el nombre y después hace alumno = new Alumno(). ¿Qué ve quien lo llamó?",
+   "o": [
+    "El objeto original sin ningún cambio",
+    "El objeto nuevo creado en el método",
+    "Una variable con valor nulo",
+    "El nombre cambiado, en el mismo objeto original"
+   ],
+   "c": 3,
+   "e": "Java pasa por valor una copia de la referencia: se puede modificar el objeto, pero no reasignar la variable del llamador.",
+   "src": "propia"
+  },
+  {
+   "id": "P629",
+   "b": "III",
+   "t": 2,
+   "q": "Un módulo recibe un parámetro «modo» que decide qué parte de su lógica se ejecuta. ¿Qué tipo de acoplamiento se produce?",
+   "o": [
+    "De control",
+    "De contenido",
+    "Común",
+    "De datos"
+   ],
+   "c": 0,
+   "e": "El indicador que envía un módulo dirige la lógica interna del otro.",
+   "src": "propia"
+  },
+  {
+   "id": "P630",
+   "b": "III",
+   "t": 2,
+   "q": "En Python, ¿qué imprime este código?  a = [1, 2]; b = a; b.append(3); print(len(a))",
+   "o": [
+    "3",
+    "1",
+    "2",
+    "Da un error, porque a no se puede modificar"
+   ],
+   "c": 0,
+   "e": "b y a son dos nombres para la misma lista. Para copiarla se usa a.copy() o a[:].",
+   "src": "propia"
+  },
+  {
+   "id": "P631",
+   "b": "III",
+   "t": 2,
+   "q": "Un vector ordenado tiene 1.000.000 de elementos. ¿Cuántas comparaciones hace como máximo, aproximadamente, una búsqueda binaria?",
+   "o": [
+    "1.000",
+    "100",
+    "500.000",
+    "20"
+   ],
+   "c": 3,
+   "e": "2 elevado a 20 = 1.048.576, algo más de un millón.",
+   "src": "propia"
+  },
+  {
+   "id": "P632",
+   "b": "III",
+   "t": 2,
+   "q": "En Java, ¿qué valor imprime System.out.println(5 & 3)?",
+   "o": [
+    "6",
+    "8",
+    "7",
+    "1"
+   ],
+   "c": 3,
+   "e": "101 AND 011 = 001. El OR (|) daría 7 y el XOR (^), 6.",
+   "src": "propia"
+  },
+  {
+   "id": "P633",
+   "b": "III",
+   "t": 2,
+   "q": "En Java, ¿qué bloque se ejecuta tanto si se produce una excepción como si no?",
+   "o": [
+    "catch",
+    "else",
+    "throws",
+    "finally"
+   ],
+   "c": 3,
+   "e": "Se usa para liberar recursos. else existe en el try de Python, pero solo se ejecuta si no hay excepción.",
+   "src": "propia"
+  },
+  {
+   "id": "P634",
+   "b": "III",
+   "t": 3,
+   "q": "La tabla EMP tiene 4 filas y la columna salario vale 2000, NULL, 3000 y 3000. ¿Qué devuelve SELECT COUNT(*), COUNT(salario), COUNT(DISTINCT salario) FROM EMP?",
+   "o": [
+    "4, 3, 2",
+    "4, 3, 3",
+    "3, 3, 2",
+    "4, 4, 3"
+   ],
+   "c": 0,
+   "e": "COUNT(*) cuenta filas; COUNT(columna) ignora los nulos; DISTINCT cuenta valores distintos no nulos.",
+   "src": "propia"
+  },
+  {
+   "id": "P635",
+   "b": "III",
+   "t": 3,
+   "q": "Con esos mismos salarios (2000, NULL, 3000 y 3000), ¿cuántas filas devuelve SELECT * FROM EMP WHERE salario <> 3000?",
+   "o": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "c": 1,
+   "e": "Solo la de 2000. Comparar NULL da «desconocido», y esa fila no se devuelve.",
+   "src": "propia"
+  },
+  {
+   "id": "P636",
+   "b": "III",
+   "t": 3,
+   "q": "¿Qué consulta obtiene los departamentos que no tienen empleados?",
+   "o": [
+    "SELECT d.* FROM DEPTO d LEFT JOIN EMP e ON e.dep = d.id WHERE e.id IS NULL",
+    "SELECT d.* FROM DEPTO d LEFT JOIN EMP e ON e.dep = d.id WHERE e.id = NULL",
+    "SELECT d.* FROM DEPTO d INNER JOIN EMP e ON e.dep = d.id WHERE e.id IS NULL",
+    "SELECT d.* FROM DEPTO d RIGHT JOIN EMP e ON e.dep = d.id WHERE d.id IS NULL"
+   ],
+   "c": 0,
+   "e": "El LEFT JOIN conserva todos los departamentos y rellena con NULL los que no tienen pareja.",
+   "src": "propia"
+  },
+  {
+   "id": "P637",
+   "b": "III",
+   "t": 3,
+   "q": "¿Qué consulta muestra los departamentos con más de 10 empleados?",
+   "o": [
+    "SELECT dep, COUNT(*) FROM EMP GROUP BY dep HAVING COUNT(*) > 10",
+    "SELECT dep, COUNT(*) FROM EMP HAVING dep > 10 GROUP BY dep",
+    "SELECT dep, COUNT(*) FROM EMP GROUP BY dep ORDER BY COUNT(*) > 10",
+    "SELECT dep, COUNT(*) FROM EMP WHERE COUNT(*) > 10 GROUP BY dep"
+   ],
+   "c": 0,
+   "e": "WHERE filtra filas antes de agrupar y no admite funciones de agregación.",
+   "src": "propia"
+  },
+  {
+   "id": "P638",
+   "b": "III",
+   "t": 3,
+   "q": "Las puntuaciones ordenadas de mayor a menor son 90, 80, 80 y 70. ¿Qué valores asignan RANK() y DENSE_RANK() a la última?",
+   "o": [
+    "RANK 3 y DENSE_RANK 4",
+    "RANK 4 y DENSE_RANK 3",
+    "RANK 4 y DENSE_RANK 4",
+    "RANK 3 y DENSE_RANK 3"
+   ],
+   "c": 1,
+   "e": "RANK deja hueco tras el empate (1, 2, 2, 4) y DENSE_RANK no (1, 2, 2, 3).",
+   "src": "propia"
+  },
+  {
+   "id": "P639",
+   "b": "III",
+   "t": 3,
+   "q": "Una transacción lee dos veces la misma fila y obtiene valores distintos, porque otra la modificó y confirmó entre ambas lecturas. ¿Cuál es el nivel mínimo del estándar que lo evita?",
+   "o": [
+    "READ UNCOMMITTED",
+    "REPEATABLE READ",
+    "READ COMMITTED",
+    "SERIALIZABLE"
+   ],
+   "c": 1,
+   "e": "Es una lectura no repetible. SERIALIZABLE también la evita, pero no es el nivel mínimo.",
+   "src": "propia"
+  },
+  {
+   "id": "P640",
+   "b": "III",
+   "t": 3,
+   "q": "En SQL Server, ¿qué ocurre si se ejecuta ROLLBACK después de TRUNCATE TABLE dentro de una transacción?",
+   "o": [
+    "Se recuperan las filas solo si la tabla tiene índices",
+    "Se recuperan las filas",
+    "Da error, porque TRUNCATE no admite transacciones",
+    "No se recupera nada, porque TRUNCATE confirma siempre"
+   ],
+   "c": 1,
+   "e": "La documentación de Microsoft lo confirma. En Oracle y MySQL, en cambio, TRUNCATE hace un COMMIT implícito.",
+   "src": "propia"
+  },
+  {
+   "id": "P641",
+   "b": "III",
+   "t": 3,
+   "q": "La consulta A devuelve los valores 1, 2 y 2, y la consulta B, 2 y 3. ¿Cuántas filas devuelve A UNION ALL B?",
+   "o": [
+    "4",
+    "2",
+    "3",
+    "5"
+   ],
+   "c": 3,
+   "e": "UNION ALL conserva los duplicados: 3 + 2. Con UNION serían 3 filas: 1, 2 y 3.",
+   "src": "propia"
+  },
+  {
+   "id": "P642",
+   "b": "III",
+   "t": 3,
+   "q": "¿Qué orden permite a un rol ejecutar un procedimiento sin darle acceso a las tablas que utiliza?",
+   "o": [
+    "GRANT SELECT sobre las tablas",
+    "GRANT USAGE sobre el procedimiento",
+    "GRANT REFERENCES sobre las tablas",
+    "GRANT EXECUTE sobre el procedimiento"
+   ],
+   "c": 3,
+   "e": "Es una de las ventajas de seguridad de los procedimientos almacenados.",
+   "src": "propia"
+  },
+  {
+   "id": "P643",
+   "b": "III",
+   "t": 4,
+   "q": "La clase Pedido contiene líneas de pedido que no existen sin él. ¿Qué relación UML las une?",
+   "o": [
+    "Composición, con rombo relleno en LineaPedido",
+    "Composición, con rombo relleno en Pedido",
+    "Generalización, con triángulo vacío en Pedido",
+    "Agregación, con rombo vacío en Pedido"
+   ],
+   "c": 1,
+   "e": "El rombo va en el lado del todo. En la composición, las partes no sobreviven al todo.",
+   "src": "propia"
+  },
+  {
+   "id": "P644",
+   "b": "III",
+   "t": 4,
+   "q": "En un diagrama de clases, un atributo aparece como «# saldo: double». ¿Qué visibilidad tiene?",
+   "o": [
+    "Pública",
+    "De paquete",
+    "Protegida",
+    "Privada"
+   ],
+   "c": 2,
+   "e": "Signos: + pública, − privada, # protegida y ~ de paquete.",
+   "src": "propia"
+  },
+  {
+   "id": "P645",
+   "b": "III",
+   "t": 4,
+   "q": "Una clase Cuadrado hereda de Rectangulo y, al fijar el ancho, cambia también el alto. Un programa que trabaja con rectángulos deja de funcionar bien. ¿Qué principio se incumple?",
+   "o": [
+    "Responsabilidad única",
+    "Sustitución de Liskov",
+    "Segregación de interfaces",
+    "Inversión de dependencias"
+   ],
+   "c": 1,
+   "e": "Un objeto de la subclase debe poder sustituir a uno de la superclase sin alterar el comportamiento esperado.",
+   "src": "propia"
+  },
+  {
+   "id": "P646",
+   "b": "III",
+   "t": 4,
+   "q": "Una aplicación debe poder cambiar en ejecución el algoritmo de cálculo de un impuesto. ¿Qué patrón es el más adecuado?",
+   "o": [
+    "Strategy",
+    "Singleton",
+    "Facade",
+    "Prototype"
+   ],
+   "c": 0,
+   "e": "Encapsula algoritmos intercambiables detrás de una misma interfaz.",
+   "src": "propia"
+  },
+  {
+   "id": "P647",
+   "b": "III",
+   "t": 4,
+   "q": "¿Qué patrón ofrece una interfaz única y sencilla para un subsistema formado por muchas clases?",
+   "o": [
+    "Decorator",
+    "Facade",
+    "Proxy",
+    "Composite"
+   ],
+   "c": 1,
+   "e": "Es un patrón estructural. Proxy controla el acceso a UN objeto con su misma interfaz.",
+   "src": "propia"
+  },
+  {
+   "id": "P648",
+   "b": "III",
+   "t": 4,
+   "q": "En Java, una subclase redefine un método heredado con la misma firma. ¿Cuándo se decide qué versión se ejecuta?",
+   "o": [
+    "En ejecución, según el tipo de la variable",
+    "En compilación, según el tipo de la variable",
+    "En compilación, según el número de parámetros",
+    "En ejecución, según el tipo real del objeto"
+   ],
+   "c": 3,
+   "e": "Es la sobrescritura, con enlace dinámico. La sobrecarga se resuelve en compilación.",
+   "src": "propia"
+  },
+  {
+   "id": "P649",
+   "b": "III",
+   "t": 4,
+   "q": "En casos de uso, «Pagar con cupón» solo se ejecuta si el cliente dispone de uno. ¿Qué relación tiene con «Realizar compra»?",
+   "o": [
+    "«include», de «Pagar con cupón» a «Realizar compra»",
+    "«extend», de «Pagar con cupón» a «Realizar compra»",
+    "«extend», de «Realizar compra» a «Pagar con cupón»",
+    "«include», de «Realizar compra» a «Pagar con cupón»"
+   ],
+   "c": 1,
+   "e": "El comportamiento opcional apunta al caso base. «include» se usa cuando es obligatorio.",
+   "src": "propia"
+  },
+  {
+   "id": "P650",
+   "b": "III",
+   "t": 4,
+   "q": "¿Qué diagrama UML muestra los mensajes entre objetos ordenados en el tiempo?",
+   "o": [
+    "De despliegue",
+    "De componentes",
+    "De secuencia",
+    "De comunicación"
+   ],
+   "c": 2,
+   "e": "El de comunicación también muestra mensajes, pero destaca los enlaces y ordena con números.",
+   "src": "propia"
+  },
+  {
+   "id": "P651",
+   "b": "III",
+   "t": 4,
+   "q": "¿Qué ocurre al compilar una clase Java que hereda de otra declarada como final?",
+   "o": [
+    "Compila, pero no hereda los métodos",
+    "Compila, pero falla al crear el objeto",
+    "Compila si se usa la anotación @Override",
+    "Se produce un error de compilación"
+   ],
+   "c": 3,
+   "e": "final impide heredar de la clase. En C#, el equivalente es sealed.",
+   "src": "propia"
+  },
+  {
+   "id": "P652",
+   "b": "III",
+   "t": 5,
+   "q": "En Jakarta EE 11, ¿qué ha pasado con XML Web Services (JAX-WS) y XML Binding (JAXB)?",
+   "o": [
+    "Son obligatorias en el Core Profile",
+    "Siguen siendo opcionales en el Web Profile",
+    "Han salido de la plataforma, aunque existen como especificaciones separadas",
+    "Se han integrado en Jakarta RESTful Web Services"
+   ],
+   "c": 2,
+   "e": "La versión 11 eliminó las especificaciones opcionales. Muchos servidores las ofrecen aparte.",
+   "src": "propia"
+  },
+  {
+   "id": "P653",
+   "b": "III",
+   "t": 5,
+   "q": "En diciembre de 2026, ¿qué versiones de .NET tienen soporte?",
+   "o": [
+    ".NET 8 y .NET 10",
+    ".NET 8, .NET 9 y .NET 10",
+    "Solo .NET 11",
+    ".NET 10 y .NET 11"
+   ],
+   "c": 3,
+   "e": ".NET 8 y .NET 9 terminaron su soporte el 10-11-2026.",
+   "src": "propia"
+  },
+  {
+   "id": "P654",
+   "b": "III",
+   "t": 5,
+   "q": "Una clase Java usa JNDI para localizar «java:comp/env/jdbc/app». ¿Qué obtiene normalmente?",
+   "o": [
+    "Un fichero WAR con la configuración",
+    "Un DataSource gestionado por el servidor",
+    "El código fuente de la clase de acceso a datos",
+    "Una sesión HTTP del usuario conectado"
+   ],
+   "c": 1,
+   "e": "El DataSource entrega conexiones del pool sin escribir credenciales en el código.",
+   "src": "propia"
+  },
+  {
+   "id": "P655",
+   "b": "III",
+   "t": 5,
+   "q": "En JPA, ¿en qué estado queda una entidad después de llamar a persist() dentro de una transacción?",
+   "o": [
+    "Gestionada (managed)",
+    "Eliminada (removed)",
+    "Nueva (new)",
+    "Separada (detached)"
+   ],
+   "c": 0,
+   "e": "Los cambios posteriores se sincronizan con la base de datos sin volver a llamar a persist().",
+   "src": "propia"
+  },
+  {
+   "id": "P656",
+   "b": "III",
+   "t": 5,
+   "q": "En ADO.NET, ¿qué método se usa para ejecutar un UPDATE y saber cuántas filas afectó?",
+   "o": [
+    "ExecuteScalar",
+    "Fill",
+    "ExecuteReader",
+    "ExecuteNonQuery"
+   ],
+   "c": 3,
+   "e": "ExecuteScalar devuelve un único valor y ExecuteReader, un conjunto de filas.",
+   "src": "propia"
+  },
+  {
+   "id": "P657",
+   "b": "III",
+   "t": 5,
+   "q": "En ASP.NET Core, ¿en qué orden deben registrarse estos middleware?",
+   "o": [
+    "Primero UseAuthorization y después UseAuthentication",
+    "Solo se registra UseAuthorization, que incluye al otro",
+    "Primero UseAuthentication y después UseAuthorization",
+    "El orden es indiferente"
+   ],
+   "c": 2,
+   "e": "Hay que saber quién es el usuario antes de decidir qué puede hacer.",
+   "src": "propia"
+  },
+  {
+   "id": "P658",
+   "b": "III",
+   "t": 5,
+   "q": "En C#, ¿qué garantiza el bloque using (var c = new SqlConnection(cs)) { … }?",
+   "o": [
+    "Que la conexión se abre automáticamente",
+    "Que el recolector de basura se ejecuta de inmediato",
+    "Que se llama a Dispose() al salir, aunque haya una excepción",
+    "Que las consultas se ejecutan en una transacción"
+   ],
+   "c": 2,
+   "e": "Requiere que el tipo implemente IDisposable. La conexión hay que abrirla con Open().",
+   "src": "propia"
+  },
+  {
+   "id": "P659",
+   "b": "III",
+   "t": 5,
+   "q": "¿Qué empaquetado agrupa varios módulos WAR y JAR en una única unidad de despliegue?",
+   "o": [
+    "EAR",
+    "JAR",
+    "WAR",
+    "DLL"
+   ],
+   "c": 0,
+   "e": "Enterprise Archive. Tomcat no lo despliega, porque no es un servidor Jakarta EE completo.",
+   "src": "propia"
+  },
+  {
+   "id": "P660",
+   "b": "III",
+   "t": 5,
+   "q": "En Java, ¿qué colección no admite elementos duplicados?",
+   "o": [
+    "Vector",
+    "ArrayList",
+    "LinkedList",
+    "HashSet"
+   ],
+   "c": 3,
+   "e": "Las tres incorrectas implementan List, que sí admite duplicados.",
+   "src": "propia"
+  },
+  {
+   "id": "P661",
+   "b": "III",
+   "t": 6,
+   "q": "Un cliente repite por error la misma petición tres veces. ¿Con qué método puede quedar el servidor en un estado distinto al de haberla enviado una sola vez?",
+   "o": [
+    "GET",
+    "DELETE",
+    "PUT",
+    "POST"
+   ],
+   "c": 3,
+   "e": "POST no es idempotente: podría crear tres recursos.",
+   "src": "propia"
+  },
+  {
+   "id": "P662",
+   "b": "III",
+   "t": 6,
+   "q": "Una API recibe un token válido, pero el usuario no tiene permiso para borrar ese recurso. ¿Qué código debe devolver?",
+   "o": [
+    "405 Method Not Allowed",
+    "401 Unauthorized",
+    "404 Not Found",
+    "403 Forbidden"
+   ],
+   "c": 3,
+   "e": "401 indica que faltan credenciales o no son válidas. 405, que el recurso no admite ese método.",
+   "src": "propia"
+  },
+  {
+   "id": "P663",
+   "b": "III",
+   "t": 6,
+   "q": "Una API crea un alumno con POST /alumnos. ¿Qué respuesta es la más correcta?",
+   "o": [
+    "202 Accepted con la cabecera Retry-After",
+    "204 No Content con la cabecera ETag",
+    "201 Created con la cabecera Location",
+    "200 OK con la cabecera Allow"
+   ],
+   "c": 2,
+   "e": "Location indica la URI del recurso creado (RFC 9110).",
+   "src": "propia"
+  },
+  {
+   "id": "P664",
+   "b": "III",
+   "t": 6,
+   "q": "¿Qué contiene un token JWT firmado (JWS) en su parte central, y qué confidencialidad tiene?",
+   "o": [
+    "La firma digital del emisor, codificada en hexadecimal",
+    "La contraseña del usuario, resumida con SHA-256",
+    "Las declaraciones (claims), codificadas en Base64url y legibles por cualquiera",
+    "Las declaraciones, cifradas con la clave del servidor"
+   ],
+   "c": 2,
+   "e": "La firma protege la integridad, no la confidencialidad. No se deben incluir datos sensibles.",
+   "src": "propia"
+  },
+  {
+   "id": "P665",
+   "b": "III",
+   "t": 6,
+   "q": "Una web usa OAuth 2.0 y permite entrar «con la cuenta del organismo». ¿Qué añade OpenID Connect?",
+   "o": [
+    "Autenticación, con un ID Token que identifica al usuario",
+    "Cifrado de los mensajes, con WS-Security",
+    "Un registro de servicios, con UDDI",
+    "Autorización, con un token de acceso"
+   ],
+   "c": 0,
+   "e": "OAuth 2.0 es un marco de autorización; OpenID Connect es la capa de identidad que se construye encima.",
+   "src": "propia"
+  },
+  {
+   "id": "P666",
+   "b": "III",
+   "t": 6,
+   "q": "¿Qué patrón deja de llamar durante un tiempo a un servicio que falla de forma repetida?",
+   "o": [
+    "Saga",
+    "Circuit breaker",
+    "API Gateway",
+    "Sidecar"
+   ],
+   "c": 1,
+   "e": "Evita que el fallo se propague en cascada. Saga coordina transacciones distribuidas.",
+   "src": "propia"
+  },
+  {
+   "id": "P667",
+   "b": "III",
+   "t": 6,
+   "q": "En una arquitectura de mensajería, tres sistemas distintos deben recibir cada alta de expediente. ¿Qué modelo conviene?",
+   "o": [
+    "Llamada RPC síncrona",
+    "Publicación-suscripción",
+    "Base de datos compartida",
+    "Cola punto a punto"
+   ],
+   "c": 1,
+   "e": "Cada suscriptor recibe una copia. En una cola, cada mensaje lo consume un solo receptor.",
+   "src": "propia"
+  },
+  {
+   "id": "P668",
+   "b": "III",
+   "t": 6,
+   "q": "En un documento WSDL 1.1, ¿qué elemento agrupa las operaciones abstractas del servicio?",
+   "o": [
+    "binding",
+    "portType",
+    "types",
+    "service"
+   ],
+   "c": 1,
+   "e": "En WSDL 2.0 se llama interface. binding las asocia a un protocolo y service, a una dirección.",
+   "src": "propia"
+  },
+  {
+   "id": "P669",
+   "b": "III",
+   "t": 7,
+   "q": "¿Qué muestra console.log(typeof null, \"10\" == 10, \"10\" === 10) en JavaScript?",
+   "o": [
+    "undefined true true",
+    "object false true",
+    "null true false",
+    "object true false"
+   ],
+   "c": 3,
+   "e": "typeof null es \"object\" por un error histórico; == convierte tipos y === no.",
+   "src": "propia"
+  },
+  {
+   "id": "P670",
+   "b": "III",
+   "t": 7,
+   "q": "¿Qué devuelve [10, 9, 1].sort() en JavaScript?",
+   "o": [
+    "[10, 9, 1]",
+    "[1, 9, 10]",
+    "[1, 10, 9]",
+    "Un error, porque falta la función de comparación"
+   ],
+   "c": 2,
+   "e": "Sin función de comparación, sort ordena como texto. Para números: sort((a, b) => a - b).",
+   "src": "propia"
+  },
+  {
+   "id": "P671",
+   "b": "III",
+   "t": 7,
+   "q": "Tres reglas CSS dan color al mismo enlace: «#menu a», «.nav .item a» y «ul li a». ¿Cuál se aplica?",
+   "o": [
+    "ul li a",
+    "La que aparezca en último lugar",
+    "#menu a",
+    ".nav .item a"
+   ],
+   "c": 2,
+   "e": "Especificidades: (1,0,1), (0,2,1) y (0,0,3). El orden solo cuenta en caso de empate.",
+   "src": "propia"
+  },
+  {
+   "id": "P672",
+   "b": "III",
+   "t": 7,
+   "q": "Una caja tiene width: 200px, padding: 20px y border: 5px, con box-sizing: content-box. ¿Qué anchura ocupa, sin contar los márgenes?",
+   "o": [
+    "240 px",
+    "225 px",
+    "250 px",
+    "200 px"
+   ],
+   "c": 2,
+   "e": "200 + 2 × 20 + 2 × 5 = 250. Con border-box serían 200.",
+   "src": "propia"
+  },
+  {
+   "id": "P673",
+   "b": "III",
+   "t": 7,
+   "q": "¿Cuál de estos documentos es JSON válido?",
+   "o": [
+    "{'id': 1, 'activo': true}",
+    "{\"id\": 1, \"activo\": true,}",
+    "{\"id\": 1, \"activo\": true}",
+    "{id: 1, activo: true}"
+   ],
+   "c": 2,
+   "e": "Los nombres van entre comillas dobles y no se admite la coma final.",
+   "src": "propia"
+  },
+  {
+   "id": "P674",
+   "b": "III",
+   "t": 7,
+   "q": "¿Qué fragmento XML está bien formado?",
+   "o": [
+    "<a>1</a><b>2</b>",
+    "<a><b>1</b><c/></a>",
+    "<a><b>1</a></b>",
+    "<a id=1>texto</a>"
+   ],
+   "c": 1,
+   "e": "Los otros fallan por mal anidamiento, por tener dos raíces y por un atributo sin comillas.",
+   "src": "propia"
+  },
+  {
+   "id": "P675",
+   "b": "III",
+   "t": 7,
+   "q": "Un formulario debe enviar un campo que el usuario puede ver, pero no modificar. ¿Qué atributo es el adecuado?",
+   "o": [
+    "hidden",
+    "disabled",
+    "required",
+    "readonly"
+   ],
+   "c": 3,
+   "e": "disabled también impide editarlo, pero su valor no se envía.",
+   "src": "propia"
+  },
+  {
+   "id": "P676",
+   "b": "III",
+   "t": 7,
+   "q": "En una cookie de sesión, ¿qué atributo evita que se envíe por HTTP sin cifrar?",
+   "o": [
+    "Secure",
+    "Path",
+    "Max-Age",
+    "HttpOnly"
+   ],
+   "c": 0,
+   "e": "HttpOnly impide leerla desde JavaScript, que es otra protección.",
+   "src": "propia"
+  },
+  {
+   "id": "P677",
+   "b": "III",
+   "t": 7,
+   "q": "Una página debe verse en tres columnas en el escritorio y en una sola por debajo de 600 px. ¿Qué regla lo consigue si la rejilla ya tiene tres columnas?",
+   "o": [
+    "@media (max-width: 600px) { .rejilla { grid-template-rows: 1fr; } }",
+    "@media (min-width: 600px) { .rejilla { grid-template-columns: 1fr; } }",
+    "@import (max-width: 600px) { .rejilla { grid-template-columns: 1fr; } }",
+    "@media (max-width: 600px) { .rejilla { grid-template-columns: 1fr; } }"
+   ],
+   "c": 3,
+   "e": "max-width aplica la regla hasta esa anchura.",
+   "src": "propia"
+  },
+  {
+   "id": "P678",
+   "b": "III",
+   "t": 7,
+   "q": "En XML Schema, ¿qué declaración permite que un elemento aparezca de cero a cualquier número de veces?",
+   "o": [
+    "minOccurs=\"1\" maxOccurs=\"unbounded\"",
+    "minOccurs=\"0\" maxOccurs=\"1\"",
+    "minOccurs=\"0\" maxOccurs=\"*\"",
+    "minOccurs=\"0\" maxOccurs=\"unbounded\""
+   ],
+   "c": 3,
+   "e": "Si se omiten, ambos valen 1. En un DTD, el equivalente es el asterisco.",
+   "src": "propia"
+  },
+  {
+   "id": "P679",
+   "b": "III",
+   "t": 8,
+   "q": "Un botón gris claro sobre blanco tiene un contraste de 3,2:1, con texto de tamaño normal. ¿Cumple el nivel AA de las WCAG?",
+   "o": [
+    "Sí, porque los botones están exentos",
+    "Sí, porque supera 3:1",
+    "No, porque necesita al menos 4,5:1",
+    "No, porque necesita al menos 7:1"
+   ],
+   "c": 2,
+   "e": "3:1 basta solo para el texto grande. 7:1 es el nivel AAA.",
+   "src": "propia"
+  },
+  {
+   "id": "P680",
+   "b": "III",
+   "t": 8,
+   "q": "Una imagen es puramente decorativa. ¿Cómo debe escribirse en HTML?",
+   "o": [
+    "<img src=\"adorno.png\" alt=\"imagen\">",
+    "<img src=\"adorno.png\" alt=\"\">",
+    "<img src=\"adorno.png\" title=\"adorno\">",
+    "<img src=\"adorno.png\">"
+   ],
+   "c": 1,
+   "e": "El alt vacío hace que el lector de pantalla la ignore. Si falta, puede leer el nombre del fichero.",
+   "src": "propia"
+  },
+  {
+   "id": "P681",
+   "b": "III",
+   "t": 8,
+   "q": "La versión V4.1.1 de la EN 301 549 se publicó en septiembre de 2026. ¿Qué cambio principal incorpora para la web?",
+   "o": [
+    "Sustituye las WCAG por las pautas ATAG",
+    "Pasa de WCAG 2.1 a WCAG 2.2, niveles A y AA",
+    "Deja de aplicarse a los documentos no web",
+    "Pasa de exigir el nivel AA a exigir el AAA"
+   ],
+   "c": 1,
+   "e": "Hasta que se cite en el DOUE, la presunción de conformidad la da la V3.2.1.",
+   "src": "propia"
+  },
+  {
+   "id": "P682",
+   "b": "III",
+   "t": 8,
+   "q": "¿Cuál de estas medidas pertenece al grupo de protección de los equipos (mp.eq) del ENS vigente?",
+   "o": [
+    "Otros dispositivos conectados a la red",
+    "Copias de seguridad",
+    "Perímetro seguro",
+    "Borrado y destrucción"
+   ],
+   "c": 0,
+   "e": "mp.eq.4 del anexo II del RD 311/2022. Las demás son mp.com.1, mp.si.5 y mp.info.6.",
+   "src": "propia"
+  },
+  {
+   "id": "P683",
+   "b": "III",
+   "t": 8,
+   "q": "Una aplicación ejecuta: \"SELECT * FROM usuarios WHERE nombre = '\" + entrada + \"'\". ¿Cuál es la corrección principal?",
+   "o": [
+    "Limitar la longitud del campo a 20 caracteres",
+    "Ocultar los mensajes de error de la base de datos",
+    "Validar la entrada con JavaScript en el navegador",
+    "Usar una consulta parametrizada"
+   ],
+   "c": 3,
+   "e": "Las otras medidas ayudan, pero no eliminan la inyección SQL.",
+   "src": "propia"
+  },
+  {
+   "id": "P684",
+   "b": "III",
+   "t": 8,
+   "q": "En un organismo público, un ciudadano presenta una queja de accesibilidad y no recibe respuesta en plazo. ¿Ante quién puede reclamar?",
+   "o": [
+    "Ante el Centro Criptológico Nacional",
+    "Ante la Unidad responsable de accesibilidad",
+    "Ante la Comisión Europea",
+    "Ante la Agencia Española de Protección de Datos"
+   ],
+   "c": 1,
+   "e": "Art. 13 del RD 1112/2018.",
+   "src": "propia"
+  },
+  {
+   "id": "P685",
+   "b": "III",
+   "t": 8,
+   "q": "Un atacante modifica un pedido en tránsito para cambiar el importe. ¿Qué amenaza de STRIDE es?",
+   "o": [
+    "Spoofing (suplantación)",
+    "Tampering (manipulación)",
+    "Information disclosure (revelación de información)",
+    "Repudiation (repudio)"
+   ],
+   "c": 1,
+   "e": "Afecta a la integridad. La suplantación afecta a la autenticidad.",
+   "src": "propia"
+  },
+  {
+   "id": "P686",
+   "b": "III",
+   "t": 8,
+   "q": "¿Qué análisis prueba la aplicación en ejecución, sin necesitar el código fuente?",
+   "o": [
+    "Revisión de código",
+    "SCA",
+    "DAST",
+    "SAST"
+   ],
+   "c": 2,
+   "e": "SAST analiza el código y SCA, las dependencias.",
+   "src": "propia"
+  },
+  {
+   "id": "P687",
+   "b": "III",
+   "t": 8,
+   "q": "Un usuario cambia en la URL /factura?id=100 por id=101 y ve la factura de otra persona. ¿Qué categoría del OWASP Top 10:2025 describe el fallo?",
+   "o": [
+    "A05, inyección",
+    "A02, configuración de seguridad incorrecta",
+    "A01, pérdida de control de acceso",
+    "A04, fallos criptográficos"
+   ],
+   "c": 2,
+   "e": "El servidor debe comprobar en cada petición que el recurso pertenece al usuario.",
+   "src": "propia"
+  },
+  {
+   "id": "P688",
+   "b": "III",
+   "t": 9,
+   "q": "Se ha publicado en la rama compartida un commit con un error. ¿Qué orden lo deshace sin reescribir el historial?",
+   "o": [
+    "git reset --hard <hash>",
+    "git rebase -i <hash>",
+    "git revert <hash>",
+    "git stash drop"
+   ],
+   "c": 2,
+   "e": "revert crea un commit nuevo con los cambios contrarios.",
+   "src": "propia"
+  },
+  {
+   "id": "P689",
+   "b": "III",
+   "t": 9,
+   "q": "La rama principal necesita solo una corrección concreta que está en otra rama. ¿Qué orden la incorpora?",
+   "o": [
+    "git merge <rama>",
+    "git tag <hash>",
+    "git cherry-pick <hash>",
+    "git fetch <rama>"
+   ],
+   "c": 2,
+   "e": "Aplica los cambios de ese commit sin fusionar el resto de la rama.",
+   "src": "propia"
+  },
+  {
+   "id": "P690",
+   "b": "III",
+   "t": 9,
+   "q": "Un método tiene tres instrucciones if independientes y ningún bucle. ¿Cuál es su complejidad ciclomática?",
+   "o": [
+    "4",
+    "8",
+    "3",
+    "6"
+   ],
+   "c": 0,
+   "e": "Número de decisiones + 1. Las 8 combinaciones posibles no son lo que mide.",
+   "src": "propia"
+  },
+  {
+   "id": "P691",
+   "b": "III",
+   "t": 9,
+   "q": "Un campo admite edades de 18 a 65 años. ¿Qué valores propone el análisis de valores límite?",
+   "o": [
+    "0, 18, 65 y 120",
+    "19, 40 y 64",
+    "17, 18, 65 y 66",
+    "18, 40 y 65"
+   ],
+   "c": 2,
+   "e": "Se prueban los bordes y los valores inmediatamente exteriores.",
+   "src": "propia"
+  },
+  {
+   "id": "P692",
+   "b": "III",
+   "t": 9,
+   "q": "Una biblioteca está en la versión 2.4.1 y se publica un cambio incompatible con las versiones anteriores. ¿Cuál es la siguiente versión según SemVer?",
+   "o": [
+    "3.0.0",
+    "3.4.1",
+    "2.4.2",
+    "2.5.0"
+   ],
+   "c": 0,
+   "e": "Se incrementa MAYOR y se ponen a cero MENOR y PARCHE.",
+   "src": "propia"
+  },
+  {
+   "id": "P693",
+   "b": "III",
+   "t": 9,
+   "q": "En una red PERT, el camino A tarda 5 + 7 días; el B, 4 + 9; y el C, 6 + 3. ¿Cuál es la duración mínima del proyecto?",
+   "o": [
+    "13 días",
+    "9 días",
+    "34 días",
+    "12 días"
+   ],
+   "c": 0,
+   "e": "La fija el camino más largo, que es el camino crítico: 4 + 9.",
+   "src": "propia"
+  },
+  {
+   "id": "P694",
+   "b": "III",
+   "t": 9,
+   "q": "¿En qué evento de Scrum inspecciona el equipo su forma de trabajar para mejorarla?",
+   "o": [
+    "Daily Scrum",
+    "Sprint Planning",
+    "Sprint Review",
+    "Sprint Retrospective"
+   ],
+   "c": 3,
+   "e": "La Sprint Review inspecciona el resultado del Sprint con los interesados.",
+   "src": "propia"
+  },
+  {
+   "id": "P695",
+   "b": "III",
+   "t": 9,
+   "q": "El pipeline deja la versión lista en preproducción y una persona aprueba el paso a producción. ¿Qué práctica es?",
+   "o": [
+    "Despliegue continuo",
+    "Entrega continua",
+    "Pruebas de regresión",
+    "Integración continua"
+   ],
+   "c": 1,
+   "e": "En el despliegue continuo no hay aprobación manual.",
+   "src": "propia"
+  },
+  {
+   "id": "P696",
+   "b": "III",
+   "t": 9,
+   "q": "¿En qué proceso de Métrica v3 se realizan las pruebas de implantación y de aceptación?",
+   "o": [
+    "ASI",
+    "DSI",
+    "IAS",
+    "CSI"
+   ],
+   "c": 2,
+   "e": "Implantación y Aceptación del Sistema. Las unitarias, de integración y de sistema se hacen en CSI.",
+   "src": "propia"
+  },
+  {
+   "id": "P697",
+   "b": "IV",
+   "t": 2,
+   "q": "Se dispone de 6 discos de 4 TB en RAID 6. ¿Cuál es la capacidad útil?",
+   "o": [
+    "24 TB",
+    "16 TB",
+    "12 TB",
+    "20 TB"
+   ],
+   "c": 1,
+   "e": "(6 − 2) × 4 = 16. Dos discos equivalen a la doble paridad.",
+   "src": "propia"
+  },
+  {
+   "id": "P698",
+   "b": "IV",
+   "t": 2,
+   "q": "Se hace copia completa el domingo y diferencial cada noche de lunes a sábado. El sistema falla el jueves por la mañana. ¿Qué copias se restauran?",
+   "o": [
+    "Solo la diferencial del miércoles",
+    "La completa del domingo y la diferencial del miércoles",
+    "La completa del domingo y la diferencial del lunes",
+    "La completa del domingo y las de lunes, martes y miércoles"
+   ],
+   "c": 1,
+   "e": "La diferencial contiene todo lo cambiado desde la completa. Con incrementales harían falta las tres.",
+   "src": "propia"
+  },
+  {
+   "id": "P699",
+   "b": "IV",
+   "t": 2,
+   "q": "Las copias se hacen cada 6 horas y restaurar el servicio lleva 2 horas. ¿Qué pérdida máxima de datos cabe esperar?",
+   "o": [
+    "6 horas",
+    "8 horas",
+    "4 horas",
+    "2 horas"
+   ],
+   "c": 0,
+   "e": "La frecuencia de las copias condiciona el RPO; el tiempo de restauración, el RTO.",
+   "src": "propia"
+  },
+  {
+   "id": "P700",
+   "b": "IV",
+   "t": 2,
+   "q": "En una SAN, ¿qué limita qué servidores ven cada LUN en la cabina?",
+   "o": [
+    "Deduplicación",
+    "LUN masking",
+    "Thin provisioning",
+    "Trunking"
+   ],
+   "c": 1,
+   "e": "El zoning lo limita en los conmutadores Fibre Channel y el enmascaramiento, en la cabina.",
+   "src": "propia"
+  },
+  {
+   "id": "P701",
+   "b": "IV",
+   "t": 2,
+   "q": "¿Qué protocolo encapsula órdenes SCSI sobre TCP/IP, y qué puerto usa?",
+   "o": [
+    "iSCSI, TCP 3260",
+    "SMB, TCP 445",
+    "FCP, TCP 860",
+    "NFS, TCP 2049"
+   ],
+   "c": 0,
+   "e": "NFS y SMB trabajan con ficheros, no con bloques.",
+   "src": "propia"
+  },
+  {
+   "id": "P702",
+   "b": "IV",
+   "t": 2,
+   "q": "¿Por qué una instantánea de máquina virtual no sustituye a una copia de seguridad?",
+   "o": [
+    "Porque caduca automáticamente a las 24 horas",
+    "Porque solo puede hacerse con la máquina apagada",
+    "Porque no conserva el estado de la memoria en ningún caso",
+    "Porque depende del disco original y se pierde con él"
+   ],
+   "c": 3,
+   "e": "Además, mantenerla mucho tiempo ocupa espacio y degrada el rendimiento.",
+   "src": "propia"
+  },
+  {
+   "id": "P703",
+   "b": "IV",
+   "t": 3,
+   "q": "Un servidor SMTP responde con un código 450 al intentar entregar un mensaje. ¿Qué debe hacer el servidor emisor?",
+   "o": [
+    "Enviarlo de nuevo sin cifrar",
+    "Devolverlo al remitente como error definitivo",
+    "Ponerlo en cola y reintentarlo más tarde",
+    "Entregarlo por el puerto 993"
+   ],
+   "c": 2,
+   "e": "Los códigos 4xx son errores temporales; los 5xx, permanentes (RFC 5321).",
+   "src": "propia"
+  },
+  {
+   "id": "P704",
+   "b": "IV",
+   "t": 3,
+   "q": "Un dominio publica «v=spf1 mx -all». ¿Qué indica?",
+   "o": [
+    "Que cualquier servidor puede enviar si firma con DKIM",
+    "Que solo pueden enviar correo los servidores de su registro MX",
+    "Que el resto de servidores deben aceptarse con aviso",
+    "Que los servidores MX tienen prohibido enviar correo"
+   ],
+   "c": 1,
+   "e": "-all rechaza los demás. Con ~all serían sospechosos.",
+   "src": "propia"
+  },
+  {
+   "id": "P705",
+   "b": "IV",
+   "t": 3,
+   "q": "Un dominio publica dos registros MX: 10 correo1 y 20 correo2. ¿A cuál se entrega primero?",
+   "o": [
+    "A correo1, por tener el número menor",
+    "A correo2, por tener el número mayor",
+    "Al que responda antes a un ping",
+    "A los dos, repartiendo la carga por igual"
+   ],
+   "c": 0,
+   "e": "Cuanto menor es el valor de preferencia, mayor es la prioridad.",
+   "src": "propia"
+  },
+  {
+   "id": "P706",
+   "b": "IV",
+   "t": 3,
+   "q": "En un Dockerfile, ¿qué diferencia hay entre RUN y CMD?",
+   "o": [
+    "RUN se ejecuta al arrancar el contenedor; CMD, al construir la imagen",
+    "RUN se ejecuta al construir la imagen; CMD, al arrancar el contenedor",
+    "RUN abre un puerto; CMD define una variable",
+    "RUN copia ficheros; CMD instala paquetes"
+   ],
+   "c": 1,
+   "e": "CMD es la orden por defecto y se puede sustituir al lanzar el contenedor.",
+   "src": "propia"
+  },
+  {
+   "id": "P707",
+   "b": "IV",
+   "t": 3,
+   "q": "Se elimina un contenedor de base de datos que no tenía volumen. ¿Qué ocurre con sus datos?",
+   "o": [
+    "Pasan automáticamente a un volumen con nombre",
+    "Se guardan en el registro de imágenes",
+    "Se conservan en la imagen original",
+    "Se pierden con la capa de escritura del contenedor"
+   ],
+   "c": 3,
+   "e": "Para conservarlos hay que montar un volumen o un directorio del anfitrión.",
+   "src": "propia"
+  },
+  {
+   "id": "P708",
+   "b": "IV",
+   "t": 3,
+   "q": "En Kubernetes, ¿qué objeto ofrece una dirección estable para llegar a un conjunto de pods que cambian de IP?",
+   "o": [
+    "ConfigMap",
+    "Namespace",
+    "Deployment",
+    "Service"
+   ],
+   "c": 3,
+   "e": "Deployment mantiene el número de réplicas; Service da el punto de acceso y reparte el tráfico.",
+   "src": "propia"
+  },
+  {
+   "id": "P709",
+   "b": "IV",
+   "t": 3,
+   "q": "Un organismo contrata una aplicación de gestión de expedientes que usa desde el navegador. ¿De qué se ocupa principalmente en ese modelo?",
+   "o": [
+    "Del sistema operativo de los servidores",
+    "De los parches de la aplicación",
+    "De sus datos y de los permisos de sus usuarios",
+    "De la red física del centro de datos"
+   ],
+   "c": 2,
+   "e": "Es SaaS: el proveedor gestiona la infraestructura, la plataforma y la aplicación.",
+   "src": "propia"
+  },
+  {
+   "id": "P710",
+   "b": "IV",
+   "t": 4,
+   "q": "Un equipo muestra la dirección 169.254.10.7. ¿Cuál es la causa más probable?",
+   "o": [
+    "El servidor DNS está mal configurado",
+    "No ha recibido respuesta de un servidor DHCP",
+    "La puerta de enlace ha rechazado su MAC",
+    "Tiene una dirección pública duplicada"
+   ],
+   "c": 1,
+   "e": "Es una dirección de enlace local (APIPA, 169.254.0.0/16).",
+   "src": "propia"
+  },
+  {
+   "id": "P711",
+   "b": "IV",
+   "t": 4,
+   "q": "¿Cuál es el orden de los mensajes al obtener una dirección por DHCP?",
+   "o": [
+    "Discover, Request, Offer, Ack",
+    "Request, Offer, Discover, Ack",
+    "Discover, Offer, Request, Ack",
+    "Offer, Discover, Ack, Request"
+   ],
+   "c": 2,
+   "e": "Se recuerda como DORA. El servidor usa el puerto UDP 67 y el cliente, el 68.",
+   "src": "propia"
+  },
+  {
+   "id": "P712",
+   "b": "IV",
+   "t": 4,
+   "q": "Los clientes de una VLAN no reciben dirección del servidor DHCP, que está en otra VLAN. ¿Qué falta?",
+   "o": [
+    "Una ruta estática en cada cliente",
+    "Un agente de retransmisión DHCP en el router",
+    "Un puerto espejo en el switch",
+    "Un registro PTR en el servidor DNS"
+   ],
+   "c": 1,
+   "e": "Las difusiones no atraviesan el router. El agente (ip helper-address en Cisco) las reenvía al servidor.",
+   "src": "propia"
+  },
+  {
+   "id": "P713",
+   "b": "IV",
+   "t": 4,
+   "q": "¿En qué puertos escuchan el agente SNMP y el gestor que recibe las notificaciones?",
+   "o": [
+    "UDP 161 el agente y UDP 162 el gestor",
+    "UDP 514 el agente y UDP 161 el gestor",
+    "TCP 161 el agente y TCP 162 el gestor",
+    "UDP 162 el agente y UDP 161 el gestor"
+   ],
+   "c": 0,
+   "e": "El 514 es el de syslog sobre UDP.",
+   "src": "propia"
+  },
+  {
+   "id": "P714",
+   "b": "IV",
+   "t": 4,
+   "q": "Un mensaje syslog llega con el valor PRI 34. ¿Cuáles son su categoría (facility) y su severidad?",
+   "o": [
+    "Categoría 2 y severidad 4",
+    "Categoría 4 y severidad 2",
+    "Categoría 34 y severidad 0",
+    "Categoría 3 y severidad 4"
+   ],
+   "c": 1,
+   "e": "PRI = categoría × 8 + severidad: 4 × 8 + 2 = 34 (RFC 5424).",
+   "src": "propia"
+  },
+  {
+   "id": "P715",
+   "b": "IV",
+   "t": 6,
+   "q": "Un canal sin ruido tiene un ancho de banda de 4 kHz y usa 4 niveles de señal. ¿Cuál es su velocidad máxima según Nyquist?",
+   "o": [
+    "8 kbit/s",
+    "4 kbit/s",
+    "16 kbit/s",
+    "32 kbit/s"
+   ],
+   "c": 2,
+   "e": "C = 2 × B × log₂(M) = 2 × 4.000 × 2 = 16.000 bit/s.",
+   "src": "propia"
+  },
+  {
+   "id": "P716",
+   "b": "IV",
+   "t": 6,
+   "q": "Una señal pierde la mitad de su potencia al atravesar un cable. ¿Cuántos decibelios se atenúa, aproximadamente?",
+   "o": [
+    "10 dB",
+    "2 dB",
+    "6 dB",
+    "3 dB"
+   ],
+   "c": 3,
+   "e": "10 × log₁₀(2) ≈ 3,01 dB.",
+   "src": "propia"
+  },
+  {
+   "id": "P717",
+   "b": "IV",
+   "t": 6,
+   "q": "Una modulación 64-QAM transmite a 1.000 símbolos por segundo. ¿Cuál es la velocidad binaria?",
+   "o": [
+    "64.000 bit/s",
+    "6.000 bit/s",
+    "1.000 bit/s",
+    "8.000 bit/s"
+   ],
+   "c": 1,
+   "e": "64 = 2⁶: cada símbolo lleva 6 bits.",
+   "src": "propia"
+  },
+  {
+   "id": "P718",
+   "b": "IV",
+   "t": 6,
+   "q": "¿Qué medio conviene para unir dos edificios separados 5 km a 10 Gbit/s?",
+   "o": [
+    "Cable de cobre Cat 6A",
+    "Cable de cobre Cat 7",
+    "Fibra multimodo OM3",
+    "Fibra monomodo"
+   ],
+   "c": 3,
+   "e": "El par trenzado se limita a 100 m y la OM3, a unos 300 m a esa velocidad.",
+   "src": "propia"
+  },
+  {
+   "id": "P719",
+   "b": "IV",
+   "t": 6,
+   "q": "En la banda de 2,4 GHz, ¿qué canales de 20 MHz se usan habitualmente en Europa y América para no solaparse?",
+   "o": [
+    "1, 5 y 10",
+    "36, 40 y 44",
+    "1, 2 y 3",
+    "1, 6 y 11"
+   ],
+   "c": 3,
+   "e": "Los canales 36, 40 y 44 son de la banda de 5 GHz.",
+   "src": "propia"
+  },
+  {
+   "id": "P720",
+   "b": "IV",
+   "t": 7,
+   "q": "¿A qué red pertenece el equipo 172.16.45.200/20?",
+   "o": [
+    "172.16.32.0",
+    "172.16.40.0",
+    "172.16.0.0",
+    "172.16.45.0"
+   ],
+   "c": 0,
+   "e": "/20 deja un salto de 16 en el tercer octeto: 0, 16, 32, 48. El 45 está entre 32 y 47.",
+   "src": "propia"
+  },
+  {
+   "id": "P721",
+   "b": "IV",
+   "t": 7,
+   "q": "¿Qué ruta resume exactamente las redes 192.168.4.0/24, 192.168.5.0/24, 192.168.6.0/24 y 192.168.7.0/24?",
+   "o": [
+    "192.168.4.0/23",
+    "192.168.0.0/22",
+    "192.168.4.0/22",
+    "192.168.4.0/21"
+   ],
+   "c": 2,
+   "e": "Cuatro redes /24 consecutivas, empezando en un múltiplo de 4, forman un /22.",
+   "src": "propia"
+  },
+  {
+   "id": "P722",
+   "b": "IV",
+   "t": 7,
+   "q": "Un router tiene rutas a 10.0.0.0/8, a 10.1.0.0/16 y por defecto. ¿Cuál usa para llegar a 10.1.5.9?",
+   "o": [
+    "10.0.0.0/8",
+    "10.1.0.0/16",
+    "La que se añadió primero",
+    "La ruta por defecto"
+   ],
+   "c": 1,
+   "e": "Se elige la coincidencia de prefijo más largo.",
+   "src": "propia"
+  },
+  {
+   "id": "P723",
+   "b": "IV",
+   "t": 7,
+   "q": "¿Cuál es la forma abreviada correcta de 2001:0db8:0000:0000:0008:0000:0000:417a?",
+   "o": [
+    "2001:db8::8::417a",
+    "2001:db8::8:417a",
+    "2001:db8::8:0:0:417a",
+    "2001:db8:0:0:8::417a:0"
+   ],
+   "c": 2,
+   "e": "«::» solo puede aparecer una vez. Con dos grupos iguales de ceros se abrevia el primero (RFC 5952).",
+   "src": "propia"
+  },
+  {
+   "id": "P724",
+   "b": "IV",
+   "t": 7,
+   "q": "Una conexión TCP envía un segmento con número de secuencia 1000 y 500 bytes de datos. ¿Qué número de acuse espera recibir?",
+   "o": [
+    "1001",
+    "1500",
+    "500",
+    "1501"
+   ],
+   "c": 1,
+   "e": "El acuse indica el siguiente byte esperado: 1000 + 500.",
+   "src": "propia"
+  },
+  {
+   "id": "P725",
+   "b": "IV",
+   "t": 7,
+   "q": "¿Qué capa del modelo OSI se ocupa del diálogo y la sincronización entre aplicaciones?",
+   "o": [
+    "Transporte",
+    "Presentación",
+    "Sesión",
+    "Aplicación"
+   ],
+   "c": 2,
+   "e": "Es la capa 5.",
+   "src": "propia"
+  },
+  {
+   "id": "P726",
+   "b": "IV",
+   "t": 8,
+   "q": "Un servidor responde 304 a una petición GET. ¿Qué significa?",
+   "o": [
+    "Que el servidor no está disponible",
+    "Que la copia en caché del cliente sigue siendo válida",
+    "Que el recurso se ha movido de forma permanente",
+    "Que el cliente no está autorizado"
+   ],
+   "c": 1,
+   "e": "La petición era condicional (If-None-Match o If-Modified-Since) y la respuesta no lleva cuerpo.",
+   "src": "propia"
+  },
+  {
+   "id": "P727",
+   "b": "IV",
+   "t": 8,
+   "q": "En TLS 1.3, ¿cuántos viajes de ida y vuelta necesita un establecimiento completo antes de enviar datos de aplicación?",
+   "o": [
+    "Dos",
+    "Uno",
+    "Ninguno",
+    "Tres"
+   ],
+   "c": 1,
+   "e": "TLS 1.2 necesita dos. El modo 0-RTT de TLS 1.3 solo sirve al reanudar una sesión.",
+   "src": "propia"
+  },
+  {
+   "id": "P728",
+   "b": "IV",
+   "t": 8,
+   "q": "¿Qué registro DNS asocia un nombre con una dirección IPv6?",
+   "o": [
+    "A",
+    "AAAA",
+    "PTR",
+    "CNAME"
+   ],
+   "c": 1,
+   "e": "PTR hace la resolución inversa y CNAME define un alias.",
+   "src": "propia"
+  },
+  {
+   "id": "P729",
+   "b": "IV",
+   "t": 8,
+   "q": "En la URL https://sede.ejemplo.es:8443/tramites?id=7#paso2, ¿qué parte no se envía al servidor?",
+   "o": [
+    "La cabecera Host",
+    "#paso2",
+    "/tramites",
+    "?id=7"
+   ],
+   "c": 1,
+   "e": "El fragmento lo interpreta el navegador.",
+   "src": "propia"
+  },
+  {
+   "id": "P730",
+   "b": "IV",
+   "t": 8,
+   "q": "Un proxy inverso devuelve 502 Bad Gateway. ¿Qué indica?",
+   "o": [
+    "Que el servidor está en mantenimiento",
+    "Que el servidor de origen no ha respondido a tiempo",
+    "Que ha recibido una respuesta no válida del servidor de origen",
+    "Que la petición del cliente tiene un formato incorrecto"
+   ],
+   "c": 2,
+   "e": "La falta de respuesta a tiempo es el código 504.",
+   "src": "propia"
+  },
+  {
+   "id": "P731",
+   "b": "IV",
+   "t": 8,
+   "q": "¿Qué cabecera indica desde qué orígenes puede una página cargar scripts?",
+   "o": [
+    "X-Content-Type-Options",
+    "Access-Control-Allow-Origin",
+    "Strict-Transport-Security",
+    "Content-Security-Policy"
+   ],
+   "c": 3,
+   "e": "HSTS obliga a usar HTTPS y Access-Control-Allow-Origin pertenece a CORS.",
+   "src": "propia"
   }
  ],
  "supuestos": [

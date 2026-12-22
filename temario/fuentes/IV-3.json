@@ -420,7 +420,7 @@
   {
    "h": "12. Cómo lo pregunta el tribunal del INAP",
    "p": [
-    "Con 51 preguntas oficiales (2018–2025), es uno de los temas más rentables para Alberto porque combina preguntas muy directas en 1.ª parte con comandos exactos en el supuesto de Sistemas:"
+    "Con 51 preguntas oficiales (2018–2025), es uno de los temas más rentables porque combina preguntas muy directas en 1.ª parte con comandos exactos en el supuesto de Sistemas:"
    ],
    "lista": [
     "Correo electrónico: puertos IMAPS (993) y SMTP autenticado (587), siglas SMTP/IMAP, ventaja de IMAP sobre POP3 (sincronización de carpetas en servidor), comando POP3 STAT, registro MX (correo entrante), registro DKIM (firma automática de correos), descartar falsos protocolos (Outlook es cliente, SNTP es tiempo) y Exchange ActiveSync (usa WBXML, NO JSON).",

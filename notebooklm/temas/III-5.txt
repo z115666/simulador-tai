@@ -47,7 +47,7 @@ El hito técnico más importante para el opositor ocurrió en Jakarta EE 9 (2020
 | --- | --- | --- |
 | Core Profile (desde EE 10) | Subconjunto mínimo: CDI Lite, JAX-RS, JSON-P/B, Annotations | Microservicios ligeros y compilación nativa (AOT) |
 | Web Profile | Core + Servlet, Faces (JSF), Pages (JSP), Persistence (JPA), Transactions (JTA), Security | Aplicaciones web empresariales estándar sin mensajería ni conectores heredados |
-| Full Platform | Web Profile + Messaging (JMS), Batch, Mail, Connectors (JCA), SOAP (XML Web Services) | Sistemas corporativos complejos con integración asíncrona y mensajería |
+| Full Platform | Web Profile + Enterprise Beans completo, Messaging (JMS), Batch, Mail y Connectors (JCA). Los servicios SOAP (XML Web Services) y XML Binding eran opcionales y salieron de la plataforma en Jakarta EE 11 | Sistemas corporativos complejos con integración asíncrona y mensajería |
 
 ### 3. Arquitectura multicapa y especificaciones clave de Jakarta EE
 Una aplicación Jakarta EE se organiza en capas lógicas ejecutadas dentro de contenedores gestionados: el contenedor web (aloja Servlets, JSP y Faces), el contenedor de negocio/CDI (gestiona la inyección de dependencias, transacciones y EJB) y la capa de persistencia e integración (JPA, JMS, JCA). Los contenedores proporcionan de forma declarativa servicios transversales como pooling de conexiones, transacciones distribuidas (JTA) y control de seguridad.
@@ -92,7 +92,7 @@ En la Administración del Estado conviven servidores Jakarta EE tradicionales co
 | Apache Tomcat / Eclipse Jetty | Contenedor web (Servlets/JSP) | NO son servidores Jakarta EE completos (carecen de EJB/JMS de serie) |
 | WildFly (JBoss), Payara, GlassFish, Open Liberty, WebLogic | Servidores de aplicaciones Jakarta EE | Implementan Web Profile o Full Platform completos |
 | Eclipse MicroProfile | Especificación de microservicios | Complementa Jakarta EE con Config, Health, Metrics, Fault Tolerance, JWT Auth y OpenAPI (Quarkus, Helidon, Open Liberty) |
-| Spring Boot | Framework Java (VMware/Broadcom) | Aplicaciones autocontenidas con servidor embebido (Tomcat/Jetty/Undertow), autoconfiguración y arranque con mvn spring-boot:run |
+| Spring Boot | Framework Java (VMware/Broadcom) | Aplicaciones autocontenidas con servidor embebido (Tomcat por defecto, o Jetty), autoconfiguración y arranque con mvn spring-boot:run |
 | Maven / Gradle | Gestión de construcción y dependencias | Maven usa pom.xml (ciclo validate, compile, test, package, install); Gradle usa Groovy/Kotlin DSL |
 
 - Logging en Java: SLF4J actúa como fachada estándar sobre implementaciones como Logback o Apache Log4j 2 (la Apache Software Foundation mantiene proyectos como Tomcat, Maven, Log4j, Commons, Struts, Kafka o HTTPClient; ojo con distractores inventados en el test como «Mockete» o «Ruby Hibernation»).
@@ -101,7 +101,7 @@ En la Administración del Estado conviven servidores Jakarta EE tradicionales co
 ### 6. Plataforma .NET: evolución histórica, código abierto y lenguajes
 Microsoft lanzó originalmente .NET Framework (2002) exclusivamente para Windows (su última versión es la 4.8.1, en mantenimiento). Para dar soporte multiplataforma (Windows, Linux y macOS) y código abierto bajo licencia MIT, Microsoft creó .NET Core (2016) y, a partir de .NET 5 (2020), unificó toda la plataforma bajo el nombre único .NET.
 
-La política de ciclo de vida de Microsoft es muy predecible y preguntable: cada noviembre sale una versión mayor; las versiones PARES son LTS (Long-Term Support, 3 años de soporte: .NET 8 LTS, .NET 10 LTS) y las IMPARES son STS (Standard Term Support, 2 años de soporte: .NET 9 STS, .NET 11 STS). Los tres lenguajes oficiales soportados en .NET 10 y .NET 11 son C# (orientado a objetos y predominante), F# (multiparadigma con foco funcional) y Visual Basic.
+La política de ciclo de vida de Microsoft es muy predecible y preguntable: cada noviembre sale una versión mayor; las versiones PARES son LTS (Long-Term Support, 3 años de soporte: .NET 8 LTS, .NET 10 LTS) y las IMPARES son STS (Standard Term Support, 2 años de soporte: .NET 9 STS, .NET 11 STS). .NET 8 y .NET 9 terminaron su soporte el 10-11-2026: quedan con soporte .NET 10 y .NET 11, ambos hasta noviembre de 2028. Los tres lenguajes oficiales soportados en .NET 10 y .NET 11 son C# (orientado a objetos y predominante), F# (multiparadigma con foco funcional) y Visual Basic.
 
 - .NET es un proyecto de código abierto (open source) liderado por Microsoft y la .NET Foundation.
 - Entornos de desarrollo: Microsoft Visual Studio (IDE completo en Windows) y Visual Studio Code (editor ligero multiplataforma con C# Dev Kit).
@@ -176,7 +176,7 @@ Esta tabla sintetiza las equivalencias funcionales directas entre ambas platafor
 | Microservicios | Eclipse MicroProfile / Quarkus / Spring Boot | ASP.NET Core + .NET Aspire |
 | Versiones vigentes (dic. 2026) | Java 25 LTS (2025) · Jakarta EE 11 (jun. 2025) | .NET 10 LTS (nov. 2025) · .NET 11 STS (nov. 2026) |
 
-- Novedad 2025–2026 en Jakarta EE: Jakarta EE 11 (26/06/2025) incorpora Jakarta Data 1.0 (repositorios de datos estandarizados al estilo Spring Data) y adopta plenamente Java 17/21 con hilos virtuales (Project Loom).
+- Novedad 2025–2026 en Jakarta EE: Jakarta EE 11 (26/06/2025) incorpora Jakarta Data 1.0 (repositorios de datos estandarizados al estilo Spring Data) exige Java 17 como mínimo y admite Java 21 con hilos virtuales (Project Loom). Elimina las especificaciones opcionales: SOAP with Attachments, XML Binding (JAXB) y XML Web Services (JAX-WS), que siguen existiendo por separado.
 - Novedad 2025–2026 en .NET: .NET 10 LTS (11/11/2025, soporte hasta nov. 2028) y .NET 11 STS (10/11/2026) consolidan Native AOT, C# 14/15 y .NET Aspire para orquestación local de aplicaciones distribuidas.
 
 ### 12. Cómo lo pregunta el tribunal del INAP

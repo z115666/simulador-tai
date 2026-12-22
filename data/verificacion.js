@@ -48,6 +48,126 @@ window.TAI_VERIF = {
  "III-8": {
   "n": "ok",
   "f": "22-12-2026",
-  "d": "RD 1112/2018 contrastado con el BOE y lista OWASP 2025 con owasp.org."
+  "d": "RD 1112/2018 y medidas mp.eq del ENS contrastados con el BOE; criterios WCAG con el W3C y lista OWASP 2025 con owasp.org."
+ },
+ "II-1": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "4 datos contrastados con fuentes primarias (RFC de Unicode y Base64). Ejemplos de cálculo comprobados por ordenador."
+ },
+ "II-2": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "10 datos contrastados con fuentes primarias (RFC de impresión, SIP, RTP y WebRTC). Ejemplos de cálculo comprobados por ordenador."
+ },
+ "II-3": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "9 datos contrastados con fuentes primarias (RFC 4180 y 8259 y otras). Ejemplos de cálculo comprobados por ordenador."
+ },
+ "II-4": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "11 datos contrastados con fuentes primarias (manuales de Linux). Ejemplos de cálculo comprobados por ordenador."
+ },
+ "II-5": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "8 datos contrastados con fuentes primarias (documentación de PostgreSQL y Redis)."
+ },
+ "II-6": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "Datos clave contrastados con fuentes primarias (calendario del Reglamento (UE) 2026/1744)."
+ },
+ "III-1": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "3 datos contrastados con fuentes primarias (Métrica v3, Técnicas y Prácticas). Ejemplos de cálculo comprobados por ordenador."
+ },
+ "III-2": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "3 datos contrastados con fuentes primarias (documentación de Python y ejecución del código en Java y Python)."
+ },
+ "III-3": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "17 datos contrastados con fuentes primarias (documentación de PostgreSQL y SQL Server y ejecución de consultas). Ejemplos de cálculo comprobados por ordenador."
+ },
+ "III-4": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "Datos clave contrastados con fuentes primarias (compilación de ejemplos en Java)."
+ },
+ "III-5": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "7 datos contrastados con fuentes primarias (documentación de Microsoft, Jakarta y Spring)."
+ },
+ "III-6": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "13 datos contrastados con fuentes primarias (RFC de HTTP, OAuth y JWT)."
+ },
+ "III-7": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "6 datos contrastados con fuentes primarias (RFC de cookies, JSON y URI y ejecución en JavaScript)."
+ },
+ "III-9": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "10 datos contrastados con fuentes primarias (manual de Git)."
+ },
+ "IV-1": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "31 datos contrastados con fuentes primarias (manuales de Linux y documentación de Microsoft)."
+ },
+ "IV-2": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "13 datos contrastados con fuentes primarias (manuales de Linux y RFC de iSCSI)."
+ },
+ "IV-3": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "33 datos contrastados con fuentes primarias (RFC de correo y documentación de Docker y Kubernetes)."
+ },
+ "IV-4": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "26 datos contrastados con fuentes primarias (RFC de DHCP, SNMP y syslog)."
+ },
+ "IV-5": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "14 datos contrastados con fuentes primarias (RFC criptográficas y OWASP)."
+ },
+ "IV-6": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "10 datos contrastados con fuentes primarias (RFC, Bluetooth SIG y Ethernet Alliance)."
+ },
+ "IV-7": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "54 datos contrastados con fuentes primarias (RFC de IP, TCP y UDP)."
+ },
+ "IV-8": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "32 datos contrastados con fuentes primarias (RFC de HTTP, TLS y DNS)."
+ },
+ "IV-9": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "25 datos contrastados con fuentes primarias (RFC de IPsec y SSH y manual de iptables)."
+ },
+ "IV-10": {
+  "n": "parcial",
+  "f": "22-12-2026",
+  "d": "5 datos contrastados con fuentes primarias (RFC y manuales de red)."
  }
 };

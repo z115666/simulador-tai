@@ -3106,7 +3106,7 @@ El sistema operativo gestiona los recursos del equipo (CPU, memoria, E/S, ficher
 - Jerarquía FHS: / (raíz), /bin y /sbin (binarios), /etc (ficheros de configuración del sistema), /home (usuarios), /root (administrador), /var (datos variables: /var/log para registros), /tmp (temporales), /usr (programas y bibliotecas), /boot (arranque), /dev (dispositivos), /proc y /sys (sistemas de ficheros virtuales del kernel), /opt (software adicional), /mnt y /media (montajes).
 - Todo es un fichero: también los dispositivos. Permisos u/g/o con r=4, w=2, x=1 (754 = rwxr-xr--); especiales SUID (4), SGID (2) y sticky bit (1, en /tmp).
 - Órdenes básicas: ls, cd, pwd, cp, mv (mover y también RENOMBRAR: mv PAGOS RECIBOS), rm, mkdir, cat, less, grep, find, ps, top, kill, chmod, chown, df, du. El arranque y los servicios los gestiona systemd (systemctl) en la mayoría de distribuciones.
-- macOS es un Unix certificado con núcleo XNU (Darwin). Versiones recientes: 13 Ventura, 14 Sonoma, 15 Sequoia y, desde 2025, macOS 26 Tahoe (Apple numera todos sus sistemas por el año).
+- macOS es un Unix certificado con núcleo XNU (Darwin). Versiones recientes: 13 Ventura, 14 Sonoma, 15 Sequoia, 26 Tahoe (2025) y 27 Golden Gate (14-9-2026). Desde 2025 Apple numera todos sus sistemas por el año.
 
 ### 7. Sistemas operativos para dispositivos móviles
 | Aspecto | Android | iOS / iPadOS |
@@ -3192,6 +3192,7 @@ Tres procesos llegan en el instante 0 en este orden: P1 (5 unidades), P2 (3) y P
 | 14 | Upside Down Cake (interno) |
 | 15 | Vanilla Ice Cream (interno) |
 | 16 | Baklava (interno) |
+| 17 | Publicada en junio de 2026 |
 
 - ART compila con una combinación de compilación anticipada (AOT), en tiempo de ejecución (JIT) y guiada por perfiles. Los ficheros .dex contienen el bytecode.
 - Android NDK: desarrollo en C y C++. SÍ permite reutilizar código y bibliotecas de otros desarrolladores (preguntado en negativo).
@@ -3199,7 +3200,7 @@ Tres procesos llegan en el instante 0 en este orden: P1 (5 unidades), P2 (3) y P
 - Componentes de una aplicación Android: actividades, servicios, receptores de difusión y proveedores de contenido; se declaran en AndroidManifest.xml.
 - PenPoint OS no es una capa de personalización de Android (distractor de examen).
 - iOS: el sandboxing limita cada aplicación a sus propios recursos y datos (preguntado). El Secure Enclave protege las claves y los datos biométricos.
-- Versiones de macOS: 11 Big Sur, 12 Monterey, 13 Ventura, 14 Sonoma, 15 Sequoia y 26 Tahoe. Atención a la fecha del examen: la «más reciente» cambia cada año.
+- Versiones de macOS: 11 Big Sur, 12 Monterey, 13 Ventura, 14 Sonoma, 15 Sequoia, 26 Tahoe y 27 Golden Gate (septiembre de 2026). Atención a la fecha del examen: la «más reciente» cambia cada año.
 
 ### 14. Cómo lo pregunta el tribunal
 - Definiciones: PCB, kernel, hilo, proceso zombie, quantum y planificador a corto plazo.
@@ -3239,7 +3240,7 @@ Tres procesos llegan en el instante 0 en este orden: P1 (5 unidades), P2 (3) y P
 - **P:** ¿Para qué sirve el Android NDK? **R:** Para desarrollar partes de la app en código nativo C/C++.
 - **P:** Tipo de núcleo de Windows NT **R:** Híbrido.
 - **P:** Requisitos de seguridad de hardware de Windows 11 **R:** UEFI con Secure Boot y TPM 2.0.
-- **P:** Versión de macOS de 2025 **R:** macOS 26 Tahoe (Apple numera por año).
+- **P:** Versión de macOS de 2025 **R:** macOS 27 Golden Gate, de septiembre de 2026 (la anterior, macOS 26 Tahoe). Apple numera por año.
 - **P:** Proceso zombie **R:** Ha terminado, pero sigue en la tabla de procesos hasta que su padre recoge su estado.
 - **P:** ¿Qué planificador decide el proceso que entra en la CPU? **R:** El de corto plazo (short-term scheduler).
 - **P:** ¿Qué hace umask 022? **R:** Ficheros nuevos con 644 y directorios con 755.
@@ -3831,7 +3832,7 @@ Base teórica y práctica de todo el diseño de bases de datos en la oposición 
 - Fases de diseño de BD: Conceptual (independiente del SGBD, modelo E/R) → Lógico (modelo relacional normalizado) → Físico (dependiente del SGBD: tipos, índices, particionado, desnormalización).
 - En una relación/tabla del modelo relacional: GRADO = número de columnas/atributos; CARDINALIDAD = número de filas/tuplas; DOMINIO = conjunto de valores válidos que puede tomar un atributo.
 - En Métrica v3 (E/R Extendido): las relaciones se definen por nombre, cardinalidad y tipo de correspondencia (1:1, 1:N, N:M). Tipo de correspondencia = número máximo de ocurrencias de una entidad asociadas a una de otra.
-- Jerarquías en Métrica v3: arco con «O» = subtipos con solapamiento (overlapping, una ocurrencia puede pertenecer a varios subtipos); arco sin «O» (o con «X»/arco simple) = exclusividad (disjunta). Totalidad = línea doble o punto.
+- Jerarquías en Métrica v3: triángulo invertido entre el supertipo y los subtipos. La letra «d» indica subtipos disjuntos (exclusivos); un círculo o la letra «O», subtipos solapados (una ocurrencia puede pertenecer a varios); la «U», una categoría (unión de supertipos). Totalidad = doble línea.
 - Transformación E/R → Relacional: relación 1:N propaga la PK del lado 1 como FK al lado N; relación N:M crea SIEMPRE una tabla intermedia con las PK de ambas entidades.
 - Reglas de integridad relacional: Integridad de Entidad (ningún atributo de la clave primaria puede ser NULL) e Integridad Referencial (todo valor no nulo de una clave ajena debe existir como clave primaria en la tabla referenciada).
 - Formas normales: 1FN (atributos atómicos, sin grupos repetitivos) · 2FN (elimina dependencias PARCIALES de clave compuesta) · 3FN (elimina dependencias TRANSITIVAS entre no-claves) · BCNF (todo determinante es clave candidata) · 4FN (dependencias multivaluadas) · 5FN (dependencias de reunión/join).
@@ -3872,8 +3873,8 @@ El Modelo E/R Extendido añade relaciones jerárquicas «es-un» entre un supert
 
 | Propiedad de la jerarquía | Opciones | Notación Métrica v3 |
 | --- | --- | --- |
-| Solapamiento vs. Exclusividad | Exclusiva (disjunta: cada ocurrencia pertenece como máximo a un subtipo) vs. Con solapamiento (una ocurrencia puede pertenecer a varios subtipos simultáneamente) | En Métrica v3, el solapamiento (overlapping) se indica con la letra «O» en el arco (preguntado en PI 2018) |
-| Totalidad vs. Parcialidad | Total (toda ocurrencia del supertipo pertenece al menos a un subtipo) vs. Parcial (puede no pertenecer a ninguno) | Línea doble o marca de totalidad desde el supertipo al triángulo/arco |
+| Solapamiento vs. Exclusividad | Exclusiva (disjunta: cada ocurrencia pertenece como máximo a un subtipo) vs. Con solapamiento (una ocurrencia puede pertenecer a varios subtipos simultáneamente) | En Métrica v3: letra «d», subtipos disjuntos; círculo o letra «O», subtipos solapados (preguntado en PI 2018); letra «U», categoría |
+| Totalidad vs. Parcialidad | Total (toda ocurrencia del supertipo pertenece al menos a un subtipo) vs. Parcial (puede no pertenecer a ninguno) | Doble línea en la jerarquía total |
 
 - Transformación de jerarquías al modelo relacional (3 estrategias): 1) Una sola tabla para el supertipo que absorbe todos los atributos de los subtipos + columna discriminadora de tipo (nulos en columnas no aplicables; muy usada en supuestos TAI como AccionFormativa); 2) Una tabla por cada subtipo replicando los atributos del supertipo (solo si es total y exclusiva); 3) Una tabla para el supertipo y una tabla por cada subtipo enlazadas por la misma PK/FK (la más fiel y normalizada).
 
@@ -3882,10 +3883,10 @@ Aunque el análisis funcional también se relaciona con el diseño de sistemas, 
 
 | Elemento DFD | Qué representa | Reglas de consistencia (preguntadas en INAP) |
 | --- | --- | --- |
-| Entidad externa | Ente ajeno al sistema que proporciona o recibe información | NUNCA se descompone al explotar niveles del DFD ni se conecta directamente con otra entidad externa o almacén |
+| Entidad externa | Ente ajeno al sistema que proporciona o recibe información | NUNCA se descompone al explotar niveles del DFD ni se conecta directamente con un almacén. Las relaciones entre entidades externas quedan fuera del modelo. SÍ puede aparecer repetida para mejorar la claridad (se marca con una línea inclinada) |
 | Proceso | Funcionalidad que transforma flujos de entrada en flujos de salida | Todo proceso debe tener al menos una entrada y una salida; los procesos se descomponen en niveles sucesivos |
 | Almacén de datos | Depósito lógico de datos en reposo | SÍ puede aparecer repetido varias veces en el mismo diagrama para evitar cruces de líneas (decir que no puede repetirse es FALSO) |
-| Flujo de datos | Movimiento de datos entre elementos | Siempre debe conectar al menos un proceso (no almacén↔almacén ni entidad externa↔almacén) |
+| Flujo de datos | Movimiento de datos entre elementos | Siempre debe conectar al menos un proceso (no almacén↔almacén ni entidad externa↔almacén). Entre dos procesos solo es válido si la información es síncrona; con un almacén puede ser de consulta, de actualización o de diálogo |
 
 - Descomposición en niveles: el Nivel 0 o Diagrama de Contexto es el nivel más alto y delimita el ámbito del sistema (un único proceso central rodeado de las entidades externas); los niveles 1, 2... explotan procesos conservando el balanceo de flujos (mismos flujos de entrada/salida que el proceso padre).
 
@@ -4435,7 +4436,7 @@ Es uno de los temas con mayor peso práctico del Bloque III (64 preguntas oficia
 ### Ideas clave para el examen
 - Sublenguajes SQL: DDL (CREATE, ALTER, DROP, TRUNCATE), DML (SELECT, INSERT, UPDATE, DELETE, MERGE), DCL (GRANT, REVOKE y DENY en T-SQL) y TCL (COMMIT, ROLLBACK, SAVEPOINT).
 - Orden lógico de ejecución de una consulta: FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT/FETCH/TOP. WHERE filtra filas antes de agrupar; HAVING filtra grupos tras GROUP BY.
-- DROP elimina tabla y estructura; TRUNCATE (DDL) vacía todas las filas sin WHERE y sin revertir fácilmente; DELETE (DML) borra filas con WHERE, dispara triggers de fila y se puede deshacer con ROLLBACK.
+- DROP elimina tabla y estructura; TRUNCATE (DDL) vacía todas las filas sin WHERE (en Oracle y MySQL hace COMMIT implícito; en SQL Server y PostgreSQL sí se puede deshacer dentro de una transacción); DELETE (DML) borra filas con WHERE, dispara triggers de fila y se puede deshacer con ROLLBACK.
 - Niveles de aislamiento ANSI SQL: Read Uncommitted (ninguna protección), Read Committed (evita lectura sucia), Repeatable Read (evita sucia y no repetible) y Serializable (evita también lectura fantasma).
 - En SQL Server los triggers son de 3 tipos: DML, DDL y LOGON. Un error no capturado dentro de un trigger cancela y revierte automáticamente la sentencia/transacción que lo disparó.
 - En MySQL/MariaDB un evento puntual (ON SCHEDULE AT) se elimina automáticamente al ejecutarse por defecto (ON COMPLETION NOT PRESERVE); para conservarlo hay que indicar ON COMPLETION PRESERVE.
@@ -4464,7 +4465,7 @@ Distinguir a qué sublenguaje pertenece cada instrucción es una de las pregunta
 | DCL | Data Control Language | GRANT, REVOKE, DENY (T-SQL) | Gestiona privilegios y control de acceso. NO define estructuras de tablas |
 | TCL | Transaction Control Language | COMMIT, ROLLBACK, SAVEPOINT, SET TRANSACTION | Controla el cierre, reversión total o reversión parcial de transacciones |
 
-- Comparativa clave de borrado: DELETE FROM tabla WHERE ... (DML, borra filas selectivamente, registra en log fila a fila, dispara triggers DELETE, admite ROLLBACK); TRUNCATE TABLE tabla (DDL, vacía toda la tabla de golpe, reinicia identidades, no admite WHERE); DROP TABLE tabla (DDL, destruye los datos y la propia definición de la tabla junto con sus índices y restricciones).
+- Comparativa clave de borrado: DELETE FROM tabla WHERE ... (DML, borra filas selectivamente, registra en log fila a fila, dispara triggers DELETE, admite ROLLBACK); TRUNCATE TABLE tabla (DDL, vacía toda la tabla de golpe y no admite WHERE; reinicia la identidad en SQL Server, y en PostgreSQL solo con RESTART IDENTITY); DROP TABLE tabla (DDL, destruye los datos y la propia definición de la tabla junto con sus índices y restricciones).
 - Privilegios estándar en GRANT (ANSI SQL): SELECT, INSERT, UPDATE, DELETE, REFERENCES, USAGE, EXECUTE. Ojo con distractores inexistentes como «RESOURCES» (preguntado en PI 2018).
 
 ### 3. Estructura de SELECT, orden lógico, filtros y lógica trivaluada (NULL)
@@ -5064,7 +5065,7 @@ El hito técnico más importante para el opositor ocurrió en Jakarta EE 9 (2020
 | --- | --- | --- |
 | Core Profile (desde EE 10) | Subconjunto mínimo: CDI Lite, JAX-RS, JSON-P/B, Annotations | Microservicios ligeros y compilación nativa (AOT) |
 | Web Profile | Core + Servlet, Faces (JSF), Pages (JSP), Persistence (JPA), Transactions (JTA), Security | Aplicaciones web empresariales estándar sin mensajería ni conectores heredados |
-| Full Platform | Web Profile + Messaging (JMS), Batch, Mail, Connectors (JCA), SOAP (XML Web Services) | Sistemas corporativos complejos con integración asíncrona y mensajería |
+| Full Platform | Web Profile + Enterprise Beans completo, Messaging (JMS), Batch, Mail y Connectors (JCA). Los servicios SOAP (XML Web Services) y XML Binding eran opcionales y salieron de la plataforma en Jakarta EE 11 | Sistemas corporativos complejos con integración asíncrona y mensajería |
 
 ### 3. Arquitectura multicapa y especificaciones clave de Jakarta EE
 Una aplicación Jakarta EE se organiza en capas lógicas ejecutadas dentro de contenedores gestionados: el contenedor web (aloja Servlets, JSP y Faces), el contenedor de negocio/CDI (gestiona la inyección de dependencias, transacciones y EJB) y la capa de persistencia e integración (JPA, JMS, JCA). Los contenedores proporcionan de forma declarativa servicios transversales como pooling de conexiones, transacciones distribuidas (JTA) y control de seguridad.
@@ -5109,7 +5110,7 @@ En la Administración del Estado conviven servidores Jakarta EE tradicionales co
 | Apache Tomcat / Eclipse Jetty | Contenedor web (Servlets/JSP) | NO son servidores Jakarta EE completos (carecen de EJB/JMS de serie) |
 | WildFly (JBoss), Payara, GlassFish, Open Liberty, WebLogic | Servidores de aplicaciones Jakarta EE | Implementan Web Profile o Full Platform completos |
 | Eclipse MicroProfile | Especificación de microservicios | Complementa Jakarta EE con Config, Health, Metrics, Fault Tolerance, JWT Auth y OpenAPI (Quarkus, Helidon, Open Liberty) |
-| Spring Boot | Framework Java (VMware/Broadcom) | Aplicaciones autocontenidas con servidor embebido (Tomcat/Jetty/Undertow), autoconfiguración y arranque con mvn spring-boot:run |
+| Spring Boot | Framework Java (VMware/Broadcom) | Aplicaciones autocontenidas con servidor embebido (Tomcat por defecto, o Jetty), autoconfiguración y arranque con mvn spring-boot:run |
 | Maven / Gradle | Gestión de construcción y dependencias | Maven usa pom.xml (ciclo validate, compile, test, package, install); Gradle usa Groovy/Kotlin DSL |
 
 - Logging en Java: SLF4J actúa como fachada estándar sobre implementaciones como Logback o Apache Log4j 2 (la Apache Software Foundation mantiene proyectos como Tomcat, Maven, Log4j, Commons, Struts, Kafka o HTTPClient; ojo con distractores inventados en el test como «Mockete» o «Ruby Hibernation»).
@@ -5118,7 +5119,7 @@ En la Administración del Estado conviven servidores Jakarta EE tradicionales co
 ### 6. Plataforma .NET: evolución histórica, código abierto y lenguajes
 Microsoft lanzó originalmente .NET Framework (2002) exclusivamente para Windows (su última versión es la 4.8.1, en mantenimiento). Para dar soporte multiplataforma (Windows, Linux y macOS) y código abierto bajo licencia MIT, Microsoft creó .NET Core (2016) y, a partir de .NET 5 (2020), unificó toda la plataforma bajo el nombre único .NET.
 
-La política de ciclo de vida de Microsoft es muy predecible y preguntable: cada noviembre sale una versión mayor; las versiones PARES son LTS (Long-Term Support, 3 años de soporte: .NET 8 LTS, .NET 10 LTS) y las IMPARES son STS (Standard Term Support, 2 años de soporte: .NET 9 STS, .NET 11 STS). Los tres lenguajes oficiales soportados en .NET 10 y .NET 11 son C# (orientado a objetos y predominante), F# (multiparadigma con foco funcional) y Visual Basic.
+La política de ciclo de vida de Microsoft es muy predecible y preguntable: cada noviembre sale una versión mayor; las versiones PARES son LTS (Long-Term Support, 3 años de soporte: .NET 8 LTS, .NET 10 LTS) y las IMPARES son STS (Standard Term Support, 2 años de soporte: .NET 9 STS, .NET 11 STS). .NET 8 y .NET 9 terminaron su soporte el 10-11-2026: quedan con soporte .NET 10 y .NET 11, ambos hasta noviembre de 2028. Los tres lenguajes oficiales soportados en .NET 10 y .NET 11 son C# (orientado a objetos y predominante), F# (multiparadigma con foco funcional) y Visual Basic.
 
 - .NET es un proyecto de código abierto (open source) liderado por Microsoft y la .NET Foundation.
 - Entornos de desarrollo: Microsoft Visual Studio (IDE completo en Windows) y Visual Studio Code (editor ligero multiplataforma con C# Dev Kit).
@@ -5193,7 +5194,7 @@ Esta tabla sintetiza las equivalencias funcionales directas entre ambas platafor
 | Microservicios | Eclipse MicroProfile / Quarkus / Spring Boot | ASP.NET Core + .NET Aspire |
 | Versiones vigentes (dic. 2026) | Java 25 LTS (2025) · Jakarta EE 11 (jun. 2025) | .NET 10 LTS (nov. 2025) · .NET 11 STS (nov. 2026) |
 
-- Novedad 2025–2026 en Jakarta EE: Jakarta EE 11 (26/06/2025) incorpora Jakarta Data 1.0 (repositorios de datos estandarizados al estilo Spring Data) y adopta plenamente Java 17/21 con hilos virtuales (Project Loom).
+- Novedad 2025–2026 en Jakarta EE: Jakarta EE 11 (26/06/2025) incorpora Jakarta Data 1.0 (repositorios de datos estandarizados al estilo Spring Data) exige Java 17 como mínimo y admite Java 21 con hilos virtuales (Project Loom). Elimina las especificaciones opcionales: SOAP with Attachments, XML Binding (JAXB) y XML Web Services (JAX-WS), que siguen existiendo por separado.
 - Novedad 2025–2026 en .NET: .NET 10 LTS (11/11/2025, soporte hasta nov. 2028) y .NET 11 STS (10/11/2026) consolidan Native AOT, C# 14/15 y .NET Aspire para orquestación local de aplicaciones distribuidas.
 
 ### 12. Cómo lo pregunta el tribunal del INAP
@@ -5989,11 +5990,11 @@ La Convención de la ONU sobre los derechos de las personas con discapacidad (20
 
 - La STC 100/2019 declaró que parte de los arts. 12, 13, 16 y 17 no es legislación básica, por lo que las comunidades autónomas pueden regular su propio procedimiento.
 - Entrada en vigor (disposición final 5.ª): el real decreto está en vigor desde el 20-9-2018, pero el régimen de quejas y reclamaciones (arts. 10.2.b, 12 y 13) se aplicó al año para los sitios web nuevos y a los dos años para los ya publicados; todo lo relativo a aplicaciones móviles, desde el 23-6-2021.
-- Norma técnica: UNE-EN 301 549, «Requisitos de accesibilidad para productos y servicios TIC». El examen la ha preguntado como UNE-EN 301549:2019. Las versiones posteriores (V3.2.1, de 2021) siguen incorporando WCAG 2.1 nivel A y AA.
+- Norma técnica: UNE-EN 301 549, «Requisitos de accesibilidad para productos y servicios TIC». El examen la ha preguntado como UNE-EN 301549:2019. La V3.2.1 (2021) incorpora WCAG 2.1 nivel A y AA y es la que da presunción de conformidad en diciembre de 2026. La V4.1.1, publicada el 2-9-2026, pasa a WCAG 2.2 A y AA, pero hasta que se cite en el DOUE no da esa presunción.
 - Accesibilidad en la contratación: las especificaciones técnicas de los contratos públicos deben tener en cuenta la accesibilidad universal y el diseño para todas las personas (art. 126 de la Ley 9/2017).
 
 ### 2. Pautas WCAG 2.x
-Las Pautas de Accesibilidad para el Contenido Web (WCAG) las elabora la Iniciativa de Accesibilidad Web (WAI) del W3C. Se organizan en principios, pautas y criterios de conformidad comprobables. Versiones: 1.0 (1999), 2.0 (2008, norma ISO/IEC 40500), 2.1 (2018, 13 pautas y 78 criterios; añade móviles, baja visión y discapacidad cognitiva) y 2.2 (octubre de 2023, añade 9 criterios y elimina el 4.1.1 «Procesamiento»). Las 2.x son compatibles hacia atrás. WCAG 3.0 sigue siendo un borrador.
+Las Pautas de Accesibilidad para el Contenido Web (WCAG) las elabora la Iniciativa de Accesibilidad Web (WAI) del W3C. Se organizan en principios, pautas y criterios de conformidad comprobables. Versiones: 1.0 (1999), 2.0 (2008, norma ISO/IEC 40500:2012), 2.1 (2018, 13 pautas y 78 criterios; añade móviles, baja visión y discapacidad cognitiva) y 2.2 (octubre de 2023, añade 9 criterios y elimina el 4.1.1 «Procesamiento»; norma ISO/IEC 40500:2025). Las 2.x son compatibles hacia atrás. WCAG 3.0 sigue siendo un borrador.
 
 | Principio | Pautas | Criterios más preguntados |
 | --- | --- | --- |
@@ -6063,7 +6064,7 @@ Los supuestos prácticos piden localizar errores de accesibilidad en fragmentos 
 | Integridad | Antimalware y EDR, actualizaciones y parches, listas blancas de aplicaciones, configuraciones de seguridad bastionadas (guías CCN-STIC), control de cambios |
 | Disponibilidad | Copias de seguridad (carpetas redirigidas, sincronización con almacenamiento corporativo), redundancia, SAI, mantenimiento preventivo, inventario, imágenes de despliegue para restaurar rápidamente, soporte y gestión remota |
 
-- Medidas del ENS para el puesto de trabajo (grupo mp.eq): puesto de trabajo despejado, bloqueo del puesto de trabajo, protección de dispositivos portátiles y medios alternativos; y para soportes (mp.si): marcado, cifrado, custodia, transporte y borrado y destrucción.
+- Medidas del ENS para el puesto de trabajo (grupo mp.eq): puesto de trabajo despejado, bloqueo del puesto de trabajo, protección de dispositivos portátiles y otros dispositivos conectados a la red (mp.eq.1 a mp.eq.4; los «medios alternativos» eran del ENS de 2010, derogado); y para soportes (mp.si): marcado, cifrado, custodia, transporte y borrado y destrucción.
 - Teletrabajo: acceso por VPN o escritorio virtual, equipos corporativos gestionados (MDM/UEM), redes domésticas seguras y separación de usos personales y profesionales (tema IV.9).
 - Copias de seguridad del puesto: regla 3-2-1 (tres copias, en dos soportes distintos y una fuera de la sede), con al menos una copia desconectada o inmutable frente al ransomware y pruebas periódicas de restauración. RPO: cuánta información se puede perder; RTO: cuánto tiempo se puede tardar en recuperar el servicio (tema IV.2).
 - Ante un ransomware: aislar el equipo de la red sin apagarlo, avisar al responsable de seguridad, notificar al CCN-CERT (y a la AEPD en 72 horas si hay brecha de datos personales con riesgo), erradicar y restaurar desde copias limpias. No se recomienda pagar.
@@ -7247,7 +7248,7 @@ Tendencias consolidadas a diciembre de 2026 relevantes para el opositor:
 - Registros de imágenes: Docker Hub, registros privados (Harbor) y los de los proveedores de nube.
 
 ### 12. Cómo lo pregunta el tribunal del INAP
-Con 51 preguntas oficiales (2018–2025), es uno de los temas más rentables para Alberto porque combina preguntas muy directas en 1.ª parte con comandos exactos en el supuesto de Sistemas:
+Con 51 preguntas oficiales (2018–2025), es uno de los temas más rentables porque combina preguntas muy directas en 1.ª parte con comandos exactos en el supuesto de Sistemas:
 
 - Correo electrónico: puertos IMAPS (993) y SMTP autenticado (587), siglas SMTP/IMAP, ventaja de IMAP sobre POP3 (sincronización de carpetas en servidor), comando POP3 STAT, registro MX (correo entrante), registro DKIM (firma automática de correos), descartar falsos protocolos (Outlook es cliente, SNTP es tiempo) y Exchange ActiveSync (usa WBXML, NO JSON).
 - Docker en el supuesto de Sistemas: docker pull, docker run, docker ps -a, docker kill (parada inmediata forzosa) y docker rm.

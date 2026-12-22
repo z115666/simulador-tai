@@ -25,7 +25,7 @@ window.TAI_TEMARIO.III = [
    "Fases de diseño de BD: Conceptual (independiente del SGBD, modelo E/R) → Lógico (modelo relacional normalizado) → Físico (dependiente del SGBD: tipos, índices, particionado, desnormalización).",
    "En una relación/tabla del modelo relacional: GRADO = número de columnas/atributos; CARDINALIDAD = número de filas/tuplas; DOMINIO = conjunto de valores válidos que puede tomar un atributo.",
    "En Métrica v3 (E/R Extendido): las relaciones se definen por nombre, cardinalidad y tipo de correspondencia (1:1, 1:N, N:M). Tipo de correspondencia = número máximo de ocurrencias de una entidad asociadas a una de otra.",
-   "Jerarquías en Métrica v3: arco con «O» = subtipos con solapamiento (overlapping, una ocurrencia puede pertenecer a varios subtipos); arco sin «O» (o con «X»/arco simple) = exclusividad (disjunta). Totalidad = línea doble o punto.",
+   "Jerarquías en Métrica v3: triángulo invertido entre el supertipo y los subtipos. La letra «d» indica subtipos disjuntos (exclusivos); un círculo o la letra «O», subtipos solapados (una ocurrencia puede pertenecer a varios); la «U», una categoría (unión de supertipos). Totalidad = doble línea.",
    "Transformación E/R → Relacional: relación 1:N propaga la PK del lado 1 como FK al lado N; relación N:M crea SIEMPRE una tabla intermedia con las PK de ambas entidades.",
    "Reglas de integridad relacional: Integridad de Entidad (ningún atributo de la clave primaria puede ser NULL) e Integridad Referencial (todo valor no nulo de una clave ajena debe existir como clave primaria en la tabla referenciada).",
    "Formas normales: 1FN (atributos atómicos, sin grupos repetitivos) · 2FN (elimina dependencias PARCIALES de clave compuesta) · 3FN (elimina dependencias TRANSITIVAS entre no-claves) · BCNF (todo determinante es clave candidata) · 4FN (dependencias multivaluadas) · 5FN (dependencias de reunión/join).",
@@ -131,12 +131,12 @@ window.TAI_TEMARIO.III = [
       [
        "Solapamiento vs. Exclusividad",
        "Exclusiva (disjunta: cada ocurrencia pertenece como máximo a un subtipo) vs. Con solapamiento (una ocurrencia puede pertenecer a varios subtipos simultáneamente)",
-       "En Métrica v3, el solapamiento (overlapping) se indica con la letra «O» en el arco (preguntado en PI 2018)"
+       "En Métrica v3: letra «d», subtipos disjuntos; círculo o letra «O», subtipos solapados (preguntado en PI 2018); letra «U», categoría"
       ],
       [
        "Totalidad vs. Parcialidad",
        "Total (toda ocurrencia del supertipo pertenece al menos a un subtipo) vs. Parcial (puede no pertenecer a ninguno)",
-       "Línea doble o marca de totalidad desde el supertipo al triángulo/arco"
+       "Doble línea en la jerarquía total"
       ]
      ]
     },
@@ -159,7 +159,7 @@ window.TAI_TEMARIO.III = [
       [
        "Entidad externa",
        "Ente ajeno al sistema que proporciona o recibe información",
-       "NUNCA se descompone al explotar niveles del DFD ni se conecta directamente con otra entidad externa o almacén"
+       "NUNCA se descompone al explotar niveles del DFD ni se conecta directamente con un almacén. Las relaciones entre entidades externas quedan fuera del modelo. SÍ puede aparecer repetida para mejorar la claridad (se marca con una línea inclinada)"
       ],
       [
        "Proceso",
@@ -174,7 +174,7 @@ window.TAI_TEMARIO.III = [
       [
        "Flujo de datos",
        "Movimiento de datos entre elementos",
-       "Siempre debe conectar al menos un proceso (no almacén↔almacén ni entidad externa↔almacén)"
+       "Siempre debe conectar al menos un proceso (no almacén↔almacén ni entidad externa↔almacén). Entre dos procesos solo es válido si la información es síncrona; con un almacén puede ser de consulta, de actualización o de diálogo"
       ]
      ]
     },
@@ -1151,7 +1151,7 @@ window.TAI_TEMARIO.III = [
   "clave": [
    "Sublenguajes SQL: DDL (CREATE, ALTER, DROP, TRUNCATE), DML (SELECT, INSERT, UPDATE, DELETE, MERGE), DCL (GRANT, REVOKE y DENY en T-SQL) y TCL (COMMIT, ROLLBACK, SAVEPOINT).",
    "Orden lógico de ejecución de una consulta: FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT/FETCH/TOP. WHERE filtra filas antes de agrupar; HAVING filtra grupos tras GROUP BY.",
-   "DROP elimina tabla y estructura; TRUNCATE (DDL) vacía todas las filas sin WHERE y sin revertir fácilmente; DELETE (DML) borra filas con WHERE, dispara triggers de fila y se puede deshacer con ROLLBACK.",
+   "DROP elimina tabla y estructura; TRUNCATE (DDL) vacía todas las filas sin WHERE (en Oracle y MySQL hace COMMIT implícito; en SQL Server y PostgreSQL sí se puede deshacer dentro de una transacción); DELETE (DML) borra filas con WHERE, dispara triggers de fila y se puede deshacer con ROLLBACK.",
    "Niveles de aislamiento ANSI SQL: Read Uncommitted (ninguna protección), Read Committed (evita lectura sucia), Repeatable Read (evita sucia y no repetible) y Serializable (evita también lectura fantasma).",
    "En SQL Server los triggers son de 3 tipos: DML, DDL y LOGON. Un error no capturado dentro de un trigger cancela y revierte automáticamente la sentencia/transacción que lo disparó.",
    "En MySQL/MariaDB un evento puntual (ON SCHEDULE AT) se elimina automáticamente al ejecutarse por defecto (ON COMPLETION NOT PRESERVE); para conservarlo hay que indicar ON COMPLETION PRESERVE.",
@@ -1206,7 +1206,7 @@ window.TAI_TEMARIO.III = [
      ]
     },
     "lista": [
-     "Comparativa clave de borrado: DELETE FROM tabla WHERE ... (DML, borra filas selectivamente, registra en log fila a fila, dispara triggers DELETE, admite ROLLBACK); TRUNCATE TABLE tabla (DDL, vacía toda la tabla de golpe, reinicia identidades, no admite WHERE); DROP TABLE tabla (DDL, destruye los datos y la propia definición de la tabla junto con sus índices y restricciones).",
+     "Comparativa clave de borrado: DELETE FROM tabla WHERE ... (DML, borra filas selectivamente, registra en log fila a fila, dispara triggers DELETE, admite ROLLBACK); TRUNCATE TABLE tabla (DDL, vacía toda la tabla de golpe y no admite WHERE; reinicia la identidad en SQL Server, y en PostgreSQL solo con RESTART IDENTITY); DROP TABLE tabla (DDL, destruye los datos y la propia definición de la tabla junto con sus índices y restricciones).",
      "Privilegios estándar en GRANT (ANSI SQL): SELECT, INSERT, UPDATE, DELETE, REFERENCES, USAGE, EXECUTE. Ojo con distractores inexistentes como «RESOURCES» (preguntado en PI 2018)."
     ]
    },
@@ -2444,7 +2444,7 @@ window.TAI_TEMARIO.III = [
       ],
       [
        "Full Platform",
-       "Web Profile + Messaging (JMS), Batch, Mail, Connectors (JCA), SOAP (XML Web Services)",
+       "Web Profile + Enterprise Beans completo, Messaging (JMS), Batch, Mail y Connectors (JCA). Los servicios SOAP (XML Web Services) y XML Binding eran opcionales y salieron de la plataforma en Jakarta EE 11",
        "Sistemas corporativos complejos con integración asíncrona y mensajería"
       ]
      ]
@@ -2586,7 +2586,7 @@ window.TAI_TEMARIO.III = [
       [
        "Spring Boot",
        "Framework Java (VMware/Broadcom)",
-       "Aplicaciones autocontenidas con servidor embebido (Tomcat/Jetty/Undertow), autoconfiguración y arranque con mvn spring-boot:run"
+       "Aplicaciones autocontenidas con servidor embebido (Tomcat por defecto, o Jetty), autoconfiguración y arranque con mvn spring-boot:run"
       ],
       [
        "Maven / Gradle",
@@ -2604,7 +2604,7 @@ window.TAI_TEMARIO.III = [
     "h": "6. Plataforma .NET: evolución histórica, código abierto y lenguajes",
     "p": [
      "Microsoft lanzó originalmente .NET Framework (2002) exclusivamente para Windows (su última versión es la 4.8.1, en mantenimiento). Para dar soporte multiplataforma (Windows, Linux y macOS) y código abierto bajo licencia MIT, Microsoft creó .NET Core (2016) y, a partir de .NET 5 (2020), unificó toda la plataforma bajo el nombre único .NET.",
-     "La política de ciclo de vida de Microsoft es muy predecible y preguntable: cada noviembre sale una versión mayor; las versiones PARES son LTS (Long-Term Support, 3 años de soporte: .NET 8 LTS, .NET 10 LTS) y las IMPARES son STS (Standard Term Support, 2 años de soporte: .NET 9 STS, .NET 11 STS). Los tres lenguajes oficiales soportados en .NET 10 y .NET 11 son C# (orientado a objetos y predominante), F# (multiparadigma con foco funcional) y Visual Basic."
+     "La política de ciclo de vida de Microsoft es muy predecible y preguntable: cada noviembre sale una versión mayor; las versiones PARES son LTS (Long-Term Support, 3 años de soporte: .NET 8 LTS, .NET 10 LTS) y las IMPARES son STS (Standard Term Support, 2 años de soporte: .NET 9 STS, .NET 11 STS). .NET 8 y .NET 9 terminaron su soporte el 10-11-2026: quedan con soporte .NET 10 y .NET 11, ambos hasta noviembre de 2028. Los tres lenguajes oficiales soportados en .NET 10 y .NET 11 son C# (orientado a objetos y predominante), F# (multiparadigma con foco funcional) y Visual Basic."
     ],
     "lista": [
      ".NET es un proyecto de código abierto (open source) liderado por Microsoft y la .NET Foundation.",
@@ -2821,7 +2821,7 @@ window.TAI_TEMARIO.III = [
      ]
     },
     "lista": [
-     "Novedad 2025–2026 en Jakarta EE: Jakarta EE 11 (26/06/2025) incorpora Jakarta Data 1.0 (repositorios de datos estandarizados al estilo Spring Data) y adopta plenamente Java 17/21 con hilos virtuales (Project Loom).",
+     "Novedad 2025–2026 en Jakarta EE: Jakarta EE 11 (26/06/2025) incorpora Jakarta Data 1.0 (repositorios de datos estandarizados al estilo Spring Data) exige Java 17 como mínimo y admite Java 21 con hilos virtuales (Project Loom). Elimina las especificaciones opcionales: SOAP with Attachments, XML Binding (JAXB) y XML Web Services (JAX-WS), que siguen existiendo por separado.",
      "Novedad 2025–2026 en .NET: .NET 10 LTS (11/11/2025, soporte hasta nov. 2028) y .NET 11 STS (10/11/2026) consolidan Native AOT, C# 14/15 y .NET Aspire para orquestación local de aplicaciones distribuidas."
     ]
    },
@@ -4240,13 +4240,13 @@ window.TAI_TEMARIO.III = [
     "lista": [
      "La STC 100/2019 declaró que parte de los arts. 12, 13, 16 y 17 no es legislación básica, por lo que las comunidades autónomas pueden regular su propio procedimiento.",
      "Entrada en vigor (disposición final 5.ª): el real decreto está en vigor desde el 20-9-2018, pero el régimen de quejas y reclamaciones (arts. 10.2.b, 12 y 13) se aplicó al año para los sitios web nuevos y a los dos años para los ya publicados; todo lo relativo a aplicaciones móviles, desde el 23-6-2021.",
-     "Norma técnica: UNE-EN 301 549, «Requisitos de accesibilidad para productos y servicios TIC». El examen la ha preguntado como UNE-EN 301549:2019. Las versiones posteriores (V3.2.1, de 2021) siguen incorporando WCAG 2.1 nivel A y AA.",
+     "Norma técnica: UNE-EN 301 549, «Requisitos de accesibilidad para productos y servicios TIC». El examen la ha preguntado como UNE-EN 301549:2019. La V3.2.1 (2021) incorpora WCAG 2.1 nivel A y AA y es la que da presunción de conformidad en diciembre de 2026. La V4.1.1, publicada el 2-9-2026, pasa a WCAG 2.2 A y AA, pero hasta que se cite en el DOUE no da esa presunción.",
      "Accesibilidad en la contratación: las especificaciones técnicas de los contratos públicos deben tener en cuenta la accesibilidad universal y el diseño para todas las personas (art. 126 de la Ley 9/2017)."
     ]
    },
    {
     "h": "2. Pautas WCAG 2.x",
-    "p": "Las Pautas de Accesibilidad para el Contenido Web (WCAG) las elabora la Iniciativa de Accesibilidad Web (WAI) del W3C. Se organizan en principios, pautas y criterios de conformidad comprobables. Versiones: 1.0 (1999), 2.0 (2008, norma ISO/IEC 40500), 2.1 (2018, 13 pautas y 78 criterios; añade móviles, baja visión y discapacidad cognitiva) y 2.2 (octubre de 2023, añade 9 criterios y elimina el 4.1.1 «Procesamiento»). Las 2.x son compatibles hacia atrás. WCAG 3.0 sigue siendo un borrador.",
+    "p": "Las Pautas de Accesibilidad para el Contenido Web (WCAG) las elabora la Iniciativa de Accesibilidad Web (WAI) del W3C. Se organizan en principios, pautas y criterios de conformidad comprobables. Versiones: 1.0 (1999), 2.0 (2008, norma ISO/IEC 40500:2012), 2.1 (2018, 13 pautas y 78 criterios; añade móviles, baja visión y discapacidad cognitiva) y 2.2 (octubre de 2023, añade 9 criterios y elimina el 4.1.1 «Procesamiento»; norma ISO/IEC 40500:2025). Las 2.x son compatibles hacia atrás. WCAG 3.0 sigue siendo un borrador.",
     "tabla": {
      "cols": [
       "Principio",
@@ -4439,7 +4439,7 @@ window.TAI_TEMARIO.III = [
      ]
     },
     "lista": [
-     "Medidas del ENS para el puesto de trabajo (grupo mp.eq): puesto de trabajo despejado, bloqueo del puesto de trabajo, protección de dispositivos portátiles y medios alternativos; y para soportes (mp.si): marcado, cifrado, custodia, transporte y borrado y destrucción.",
+     "Medidas del ENS para el puesto de trabajo (grupo mp.eq): puesto de trabajo despejado, bloqueo del puesto de trabajo, protección de dispositivos portátiles y otros dispositivos conectados a la red (mp.eq.1 a mp.eq.4; los «medios alternativos» eran del ENS de 2010, derogado); y para soportes (mp.si): marcado, cifrado, custodia, transporte y borrado y destrucción.",
      "Teletrabajo: acceso por VPN o escritorio virtual, equipos corporativos gestionados (MDM/UEM), redes domésticas seguras y separación de usos personales y profesionales (tema IV.9).",
      "Copias de seguridad del puesto: regla 3-2-1 (tres copias, en dos soportes distintos y una fuera de la sede), con al menos una copia desconectada o inmutable frente al ransomware y pruebas periódicas de restauración. RPO: cuánta información se puede perder; RTO: cuánto tiempo se puede tardar en recuperar el servicio (tema IV.2).",
      "Ante un ransomware: aislar el equipo de la red sin apagarlo, avisar al responsable de seguridad, notificar al CCN-CERT (y a la AEPD en 72 horas si hay brecha de datos personales con riesgo), erradicar y restaurar desde copias limpias. No se recomienda pagar.",

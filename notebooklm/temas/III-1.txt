@@ -9,7 +9,7 @@ Base teórica y práctica de todo el diseño de bases de datos en la oposición 
 - Fases de diseño de BD: Conceptual (independiente del SGBD, modelo E/R) → Lógico (modelo relacional normalizado) → Físico (dependiente del SGBD: tipos, índices, particionado, desnormalización).
 - En una relación/tabla del modelo relacional: GRADO = número de columnas/atributos; CARDINALIDAD = número de filas/tuplas; DOMINIO = conjunto de valores válidos que puede tomar un atributo.
 - En Métrica v3 (E/R Extendido): las relaciones se definen por nombre, cardinalidad y tipo de correspondencia (1:1, 1:N, N:M). Tipo de correspondencia = número máximo de ocurrencias de una entidad asociadas a una de otra.
-- Jerarquías en Métrica v3: arco con «O» = subtipos con solapamiento (overlapping, una ocurrencia puede pertenecer a varios subtipos); arco sin «O» (o con «X»/arco simple) = exclusividad (disjunta). Totalidad = línea doble o punto.
+- Jerarquías en Métrica v3: triángulo invertido entre el supertipo y los subtipos. La letra «d» indica subtipos disjuntos (exclusivos); un círculo o la letra «O», subtipos solapados (una ocurrencia puede pertenecer a varios); la «U», una categoría (unión de supertipos). Totalidad = doble línea.
 - Transformación E/R → Relacional: relación 1:N propaga la PK del lado 1 como FK al lado N; relación N:M crea SIEMPRE una tabla intermedia con las PK de ambas entidades.
 - Reglas de integridad relacional: Integridad de Entidad (ningún atributo de la clave primaria puede ser NULL) e Integridad Referencial (todo valor no nulo de una clave ajena debe existir como clave primaria en la tabla referenciada).
 - Formas normales: 1FN (atributos atómicos, sin grupos repetitivos) · 2FN (elimina dependencias PARCIALES de clave compuesta) · 3FN (elimina dependencias TRANSITIVAS entre no-claves) · BCNF (todo determinante es clave candidata) · 4FN (dependencias multivaluadas) · 5FN (dependencias de reunión/join).
@@ -50,8 +50,8 @@ El Modelo E/R Extendido añade relaciones jerárquicas «es-un» entre un supert
 
 | Propiedad de la jerarquía | Opciones | Notación Métrica v3 |
 | --- | --- | --- |
-| Solapamiento vs. Exclusividad | Exclusiva (disjunta: cada ocurrencia pertenece como máximo a un subtipo) vs. Con solapamiento (una ocurrencia puede pertenecer a varios subtipos simultáneamente) | En Métrica v3, el solapamiento (overlapping) se indica con la letra «O» en el arco (preguntado en PI 2018) |
-| Totalidad vs. Parcialidad | Total (toda ocurrencia del supertipo pertenece al menos a un subtipo) vs. Parcial (puede no pertenecer a ninguno) | Línea doble o marca de totalidad desde el supertipo al triángulo/arco |
+| Solapamiento vs. Exclusividad | Exclusiva (disjunta: cada ocurrencia pertenece como máximo a un subtipo) vs. Con solapamiento (una ocurrencia puede pertenecer a varios subtipos simultáneamente) | En Métrica v3: letra «d», subtipos disjuntos; círculo o letra «O», subtipos solapados (preguntado en PI 2018); letra «U», categoría |
+| Totalidad vs. Parcialidad | Total (toda ocurrencia del supertipo pertenece al menos a un subtipo) vs. Parcial (puede no pertenecer a ninguno) | Doble línea en la jerarquía total |
 
 - Transformación de jerarquías al modelo relacional (3 estrategias): 1) Una sola tabla para el supertipo que absorbe todos los atributos de los subtipos + columna discriminadora de tipo (nulos en columnas no aplicables; muy usada en supuestos TAI como AccionFormativa); 2) Una tabla por cada subtipo replicando los atributos del supertipo (solo si es total y exclusiva); 3) Una tabla para el supertipo y una tabla por cada subtipo enlazadas por la misma PK/FK (la más fiel y normalizada).
 
@@ -60,10 +60,10 @@ Aunque el análisis funcional también se relaciona con el diseño de sistemas, 
 
 | Elemento DFD | Qué representa | Reglas de consistencia (preguntadas en INAP) |
 | --- | --- | --- |
-| Entidad externa | Ente ajeno al sistema que proporciona o recibe información | NUNCA se descompone al explotar niveles del DFD ni se conecta directamente con otra entidad externa o almacén |
+| Entidad externa | Ente ajeno al sistema que proporciona o recibe información | NUNCA se descompone al explotar niveles del DFD ni se conecta directamente con un almacén. Las relaciones entre entidades externas quedan fuera del modelo. SÍ puede aparecer repetida para mejorar la claridad (se marca con una línea inclinada) |
 | Proceso | Funcionalidad que transforma flujos de entrada en flujos de salida | Todo proceso debe tener al menos una entrada y una salida; los procesos se descomponen en niveles sucesivos |
 | Almacén de datos | Depósito lógico de datos en reposo | SÍ puede aparecer repetido varias veces en el mismo diagrama para evitar cruces de líneas (decir que no puede repetirse es FALSO) |
-| Flujo de datos | Movimiento de datos entre elementos | Siempre debe conectar al menos un proceso (no almacén↔almacén ni entidad externa↔almacén) |
+| Flujo de datos | Movimiento de datos entre elementos | Siempre debe conectar al menos un proceso (no almacén↔almacén ni entidad externa↔almacén). Entre dos procesos solo es válido si la información es síncrona; con un almacén puede ser de consulta, de actualización o de diálogo |
 
 - Descomposición en niveles: el Nivel 0 o Diagrama de Contexto es el nivel más alto y delimita el ámbito del sistema (un único proceso central rodeado de las entidades externas); los niveles 1, 2... explotan procesos conservando el balanceo de flujos (mismos flujos de entrada/salida que el proceso padre).
 

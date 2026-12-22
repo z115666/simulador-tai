@@ -1,0 +1,2123 @@
+{
+ "nota": "Datos técnicos cuyo texto se ha localizado en la fuente primaria con scripts/verificar_tecnico.py o leyéndola. Una coincidencia prueba ese dato, no el tema entero.",
+ "datos": [
+  {
+   "tema": "II-1",
+   "dato": "UTF-8: de 1 a 4 octetos y compatible con ASCII",
+   "fuente": "rfc:3629",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-1",
+   "dato": "UTF-16: 2 o 4 octetos con pares sustitutos",
+   "fuente": "rfc:2781",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-1",
+   "dato": "Base64: 3 octetos en 4 caracteres",
+   "fuente": "rfc:4648",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-1",
+   "dato": "Orden de red big-endian",
+   "fuente": "rfc:791",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-2",
+   "dato": "IPP: puerto 631",
+   "fuente": "rfc:8010",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-2",
+   "dato": "LPD: puerto 515",
+   "fuente": "rfc:1179",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-2",
+   "dato": "IPP/1.1: RFC 8011",
+   "fuente": "rfc:8011",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-2",
+   "dato": "SIP: puertos y métodos",
+   "fuente": "rfc:3261",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-2",
+   "dato": "RTP y RTCP",
+   "fuente": "rfc:3550",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-2",
+   "dato": "H.323: TCP 1720 en el registro de puertos",
+   "fuente": "rfc:4123",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-2",
+   "dato": "WebRTC: DTLS-SRTP obligatorio",
+   "fuente": "rfc:8827",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-2",
+   "dato": "ICE: RFC 8445",
+   "fuente": "rfc:8445",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-2",
+   "dato": "Opus: RFC 6716",
+   "fuente": "rfc:6716",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-2",
+   "dato": "SFU y mezcladores: topologías RTP",
+   "fuente": "rfc:7667",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-3",
+   "dato": "CSV: líneas con CRLF",
+   "fuente": "rfc:4180",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-3",
+   "dato": "CSV: campos con comas, comillas o saltos, entre comillas dobles",
+   "fuente": "rfc:4180",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-3",
+   "dato": "CSV: la comilla interior se duplica",
+   "fuente": "rfc:4180",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-3",
+   "dato": "CSV: cabecera opcional",
+   "fuente": "rfc:4180",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-3",
+   "dato": "JSON: tipos de valor",
+   "fuente": "rfc:8259",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-3",
+   "dato": "JSON: objeto no ordenado y array ordenado",
+   "fuente": "rfc:8259",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-3",
+   "dato": "JSON: UTF-8 entre sistemas",
+   "fuente": "rfc:8259",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-3",
+   "dato": "gzip: RFC 1952",
+   "fuente": "rfc:1952",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-3",
+   "dato": "PNG: compresión sin pérdida",
+   "fuente": "rfc:2083",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-4",
+   "dato": "nice: de -20 a 19",
+   "fuente": "man:nice",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-4",
+   "dato": "Señales: 9 SIGKILL y 15 SIGTERM",
+   "fuente": "man7:signal",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-4",
+   "dato": "El inodo no contiene el nombre",
+   "fuente": "man7:inode",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-4",
+   "dato": "Enlace duro y simbólico",
+   "fuente": "man:ln",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-4",
+   "dato": "Estados de ps: D, R, S, T y Z",
+   "fuente": "man:ps",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-4",
+   "dato": "Jerarquía: /etc configuración y /boot arranque",
+   "fuente": "man7:hier",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-4",
+   "dato": "chmod cambia permisos",
+   "fuente": "man:chmod",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-4",
+   "dato": "exFAT: ren cambia nombres en Windows",
+   "fuente": "ws:ren",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-4",
+   "dato": "systemd es el PID 1",
+   "fuente": "man:systemd",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-4",
+   "dato": "Planificador: SCHED_FIFO, SCHED_RR y SCHED_DEADLINE",
+   "fuente": "man7:sched",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-4",
+   "dato": "macOS 27: septiembre de 2026",
+   "fuente": "https://www.apple.com/newsroom",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-5",
+   "dato": "2PC: PREPARE TRANSACTION",
+   "fuente": "md:pg2/doc/src/sgml/ref/prepare_transaction.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-5",
+   "dato": "MVCC: leer no bloquea a escribir",
+   "fuente": "md:pg2/doc/src/sgml/mvcc.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-5",
+   "dato": "WAL: el log antes que los datos",
+   "fuente": "md:pg2/doc/src/sgml/wal.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-5",
+   "dato": "Interbloqueos detectados por el SGBD",
+   "fuente": "md:pg2/doc/src/sgml/mvcc.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-5",
+   "dato": "Redis: SET y GET",
+   "fuente": "md:redis/commands/set.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-5",
+   "dato": "Aislamiento: solo Serializable evita fantasmas según el estándar",
+   "fuente": "md:pg2/doc/src/sgml/mvcc.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-5",
+   "dato": "Índice hash: solo igualdad",
+   "fuente": "md:pg2/doc/src/sgml/indices.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "II-5",
+   "dato": "Índice B-tree: igualdad y rango",
+   "fuente": "md:pg2/doc/src/sgml/indices.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-1",
+   "dato": "Jerarquías de Métrica v3: d disjuntos, círculo u O solapados, U categoría, doble línea total",
+   "fuente": "https://administracionelectronica.gob.es (Métrica v3, Técnicas y Prácticas)",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-1",
+   "dato": "DFD: conexiones permitidas y repetición de almacenes y entidades externas",
+   "fuente": "https://administracionelectronica.gob.es (Métrica v3, Técnicas y Prácticas)",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-1",
+   "dato": "Transformación a tablas, normalización y desnormalización",
+   "fuente": "https://administracionelectronica.gob.es (Métrica v3, Técnicas y Prácticas)",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-2",
+   "dato": "Python: sangría para agrupar",
+   "fuente": "md:py/Doc/reference/lexical_analysis.rst",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-2",
+   "dato": "Python: comprensión de listas",
+   "fuente": "md:py/Doc/tutorial/datastructures.rst",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-2",
+   "dato": "C#: string es inmutable",
+   "fuente": "md:net/docs/csharp/language-reference/builtin-types/reference-types.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-3",
+   "dato": "READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ y SERIALIZABLE y sus anomalías",
+   "fuente": "md:pg2/doc/src/sgml/mvcc.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-3",
+   "dato": "PostgreSQL: READ COMMITTED por defecto",
+   "fuente": "md:pg2/doc/src/sgml/mvcc.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-3",
+   "dato": "SQL Server: READ COMMITTED por defecto",
+   "fuente": "md:sql/docs/t-sql/statements/set-transaction-isolation-level-transact-sql.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-3",
+   "dato": "COUNT(*) cuenta filas; COUNT(expr), solo no nulos",
+   "fuente": "md:pg2/doc/src/sgml/func/func-aggregate.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-3",
+   "dato": "COALESCE devuelve el primer argumento no nulo",
+   "fuente": "md:pg2/doc/src/sgml/func/func-conditional.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-3",
+   "dato": "BETWEEN incluye los extremos",
+   "fuente": "md:pg2/doc/src/sgml/func/func-comparison.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-3",
+   "dato": "UNION elimina duplicados; UNION ALL, no",
+   "fuente": "md:pg2/doc/src/sgml/queries.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-3",
+   "dato": "PRIMARY KEY equivale a UNIQUE y NOT NULL",
+   "fuente": "md:pg2/doc/src/sgml/ddl.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-3",
+   "dato": "SAVEPOINT y ROLLBACK TO",
+   "fuente": "md:pg2/doc/src/sgml/ref/rollback_to.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-3",
+   "dato": "SQL Server: disparadores DML, DDL y LOGON",
+   "fuente": "md:sql/docs/t-sql/statements/create-trigger-transact-sql.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-3",
+   "dato": "SQL Server: una tabla solo tiene un índice agrupado",
+   "fuente": "md:sql/docs/t-sql/statements/create-index-transact-sql.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-3",
+   "dato": "Funciones de ventana: RANK deja huecos y DENSE_RANK no",
+   "fuente": "md:pg2/doc/src/sgml/func/func-window.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-3",
+   "dato": "CTE recursivas con WITH RECURSIVE",
+   "fuente": "md:pg2/doc/src/sgml/queries.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-3",
+   "dato": "TRUNCATE en SQL Server se puede deshacer",
+   "fuente": "md:sql/docs/t-sql/statements/truncate-table-transact-sql.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-3",
+   "dato": "TRUNCATE en PostgreSQL: transaccional",
+   "fuente": "md:pg2/doc/src/sgml/ref/truncate.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-3",
+   "dato": "TRUNCATE en PostgreSQL conserva las secuencias por defecto",
+   "fuente": "md:pg2/doc/src/sgml/ref/truncate.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-3",
+   "dato": "NULLIF",
+   "fuente": "md:pg2/doc/src/sgml/func/func-conditional.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-5",
+   "dato": ".NET: recolector con generaciones 0, 1 y 2",
+   "fuente": "md:net/docs/standard/garbage-collection/fundamentals.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-5",
+   "dato": "JPA: estados new, managed, detached y removed",
+   "fuente": "md:jpa/spec/src/main/asciidoc/ch03-entity-operations.adoc",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-5",
+   "dato": "Servlet: init, service y destroy",
+   "fuente": "md:jserv/spec/src/main/asciidoc/servlet-spec-body.adoc",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-5",
+   "dato": "Servlet: HttpSession y JSESSIONID",
+   "fuente": "md:jserv/spec/src/main/asciidoc/servlet-spec-body.adoc",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-5",
+   "dato": ".NET 11 STS hasta noviembre de 2028",
+   "fuente": "md:net/docs/core/releases-and-support.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-5",
+   "dato": "Spring Boot: Tomcat por defecto",
+   "fuente": "md:sb/documentation/spring-boot-docs/src/docs/antora/modules/reference/pages/web/servlet.adoc",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-5",
+   "dato": "Soporte de .NET 8, 9, 10 y 11",
+   "fuente": "https://dotnet.microsoft.com/support/policy",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-6",
+   "dato": "PUT idempotente y POST no",
+   "fuente": "rfc:9110",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-6",
+   "dato": "201 Created con Location",
+   "fuente": "rfc:9110",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-6",
+   "dato": "202, 204, 409 y 415",
+   "fuente": "rfc:9110",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-6",
+   "dato": "429 Too Many Requests",
+   "fuente": "rfc:6585",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-6",
+   "dato": "PATCH: ni seguro ni idempotente",
+   "fuente": "rfc:5789",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-6",
+   "dato": "OAuth 2.0: cuatro roles",
+   "fuente": "rfc:6749",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-6",
+   "dato": "PKCE: RFC 7636",
+   "fuente": "rfc:7636",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-6",
+   "dato": "JWT: RFC 7519",
+   "fuente": "rfc:7519",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-6",
+   "dato": "Token en Authorization: Bearer",
+   "fuente": "rfc:6750",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-6",
+   "dato": "WebSocket: 101 Switching Protocols",
+   "fuente": "rfc:6455",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-6",
+   "dato": "OpenAPI en JSON o YAML",
+   "fuente": "md:oas/versions/3.1.0.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-6",
+   "dato": "Jakarta REST (JAX-RS): API para servicios REST",
+   "fuente": "md:jrest/jaxrs-spec/src/main/asciidoc/chapters/introduction/_introduction.adoc",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-6",
+   "dato": "JWS: contenido en Base64url",
+   "fuente": "rfc:7515",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-7",
+   "dato": "JSON: nombres y cadenas entre comillas dobles",
+   "fuente": "rfc:8259",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-7",
+   "dato": "Cookies: Secure y HttpOnly",
+   "fuente": "rfc:6265",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-7",
+   "dato": "Médias XML: text/xml y application/xml",
+   "fuente": "rfc:7303",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-7",
+   "dato": "HTTP: PATCH",
+   "fuente": "rfc:5789",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-7",
+   "dato": "multipart/form-data para ficheros",
+   "fuente": "rfc:7578",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-7",
+   "dato": "URI: esquema, autoridad, ruta, consulta y fragmento",
+   "fuente": "rfc:3986",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-8",
+   "dato": "WCAG: contraste AA de 4,5:1 y 3:1 en texto grande",
+   "fuente": "md:wcag/guidelines/sc/20/contrast-minimum.html",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-8",
+   "dato": "WCAG: contraste AAA de 7:1",
+   "fuente": "md:wcag/guidelines/sc/20/contrast-enhanced.html",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-8",
+   "dato": "WCAG: principios perceptible, operable, comprensible y robusto",
+   "fuente": "md:wcag/guidelines/index.html",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-8",
+   "dato": "WCAG 2.2: tamaño mínimo del objetivo 24 × 24 px CSS",
+   "fuente": "md:wcag/guidelines/sc/22/target-size-minimum.html",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-8",
+   "dato": "WCAG: 4.1.1 retirado en la versión 2.2",
+   "fuente": "md:wcag/guidelines/index.html",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-8",
+   "dato": "OWASP 2025: A01 control de acceso",
+   "fuente": "md:owasp/2025/docs/en/A01_2025-Broken_Access_Control.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-8",
+   "dato": "OWASP 2025: A05 inyección",
+   "fuente": "md:owasp/2025/docs/en/A05_2025-Injection.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-8",
+   "dato": "ENS: medidas mp.eq.1 a mp.eq.4",
+   "fuente": "BOE-A-2022-7191, anexo II",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-8",
+   "dato": "WCAG 2.2 es ISO/IEC 40500:2025",
+   "fuente": "https://www.w3.org/WAI/",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-9",
+   "dato": "git pull = fetch más integración",
+   "fuente": "md:git/Documentation/git-pull.adoc",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-9",
+   "dato": "git cherry-pick aplica commits existentes",
+   "fuente": "md:git/Documentation/git-cherry-pick.adoc",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-9",
+   "dato": "git tag crea, lista o borra etiquetas",
+   "fuente": "md:git/Documentation/git-tag.adoc",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-9",
+   "dato": "Repositorio bare: sin árbol de trabajo",
+   "fuente": "md:git/Documentation/glossary-content.adoc",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-9",
+   "dato": "git clone copia un repositorio",
+   "fuente": "md:git/Documentation/git-clone.adoc",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-9",
+   "dato": "git reset: soft, mixed y hard",
+   "fuente": "md:git/Documentation/git-reset.adoc",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-9",
+   "dato": "git revert crea un commit que deshace",
+   "fuente": "md:git/Documentation/git-revert.adoc",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-9",
+   "dato": "git rebase reaplica commits sobre otra base",
+   "fuente": "md:git/Documentation/git-rebase.adoc",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-9",
+   "dato": "git stash guarda cambios",
+   "fuente": "md:git/Documentation/git-stash.adoc",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "III-9",
+   "dato": "git blame muestra quién cambió cada línea",
+   "fuente": "md:git/Documentation/git-blame.adoc",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "chmod: bits 4, 2 y 1; SUID, SGID y sticky",
+   "fuente": "man:chmod",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "mkdir -p crea los directorios padre",
+   "fuente": "man:mkdir",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "usermod -G sin -a quita los grupos no indicados",
+   "fuente": "man:usermod",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "useradd -p espera la contraseña cifrada",
+   "fuente": "man:useradd",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "useradd: -d directorio y -g grupo principal",
+   "fuente": "man:useradd",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "tail -f muestra lo que se añade",
+   "fuente": "man:tail",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "tar: -t lista el contenido",
+   "fuente": "man:tar",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "tar: -z usa gzip",
+   "fuente": "man:tar",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "ss: -l en escucha, -t TCP, -n numérico, -p proceso",
+   "fuente": "man:ss",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "kill: SIGTERM por defecto; -9 no se captura",
+   "fuente": "man:signal",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "systemctl enable no arranca la unidad; --now, sí",
+   "fuente": "man:systemctl",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "systemctl mask impide el inicio manual",
+   "fuente": "man:systemctl",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "journalctl: -u unidad y -n líneas",
+   "fuente": "man:journalctl",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "hostname -f muestra el FQDN",
+   "fuente": "man:hostname",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "getfacl muestra nombre, propietario, grupo y ACL",
+   "fuente": "man:getfacl",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "lvextend -r amplía también el sistema de ficheros",
+   "fuente": "man:lvextend",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "setenforce cambia entre enforcing y permissive",
+   "fuente": "man:setenforce",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "restorecon restaura los contextos",
+   "fuente": "man:restorecon",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "auditctl -w y -p",
+   "fuente": "man:auditctl",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "usermod -aG añade",
+   "fuente": "man:usermod",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "sfc /scannow",
+   "fuente": "ws:sfc",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "chkdsk /f corrige errores y /r localiza sectores",
+   "fuente": "ws:chkdsk",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "net user: con * pide la contraseña",
+   "fuente": "ws:net-user",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "tasklist: equipo local o remoto",
+   "fuente": "ws:tasklist",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "ipconfig /flushdns",
+   "fuente": "ws:ipconfig",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "robocopy /e copia subdirectorios, también vacíos",
+   "fuente": "ws:robocopy",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "gpresult: RSoP",
+   "fuente": "ws:gpresult",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "dcdiag analiza el estado de los controladores de dominio",
+   "fuente": "ws:dcdiag",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "arp -a muestra y -d borra",
+   "fuente": "ws:arp",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "crontab: rangos de los campos; el 0 y el 7 son domingo",
+   "fuente": "man5:crontab",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "crontab: con día del mes y de la semana, basta con uno",
+   "fuente": "man5:crontab",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-2",
+   "dato": "XFS solo puede crecer con xfs_growfs",
+   "fuente": "man:xfs_growfs",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-2",
+   "dato": "ext4: resize2fs amplía o reduce",
+   "fuente": "man:resize2fs",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-2",
+   "dato": "RAID 4: un disco de paridad; RAID 5: paridad distribuida",
+   "fuente": "man:md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-2",
+   "dato": "RAID 6: dos paridades",
+   "fuente": "man:md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-2",
+   "dato": "psql: \\l lista las bases de datos",
+   "fuente": "md:pg/doc/src/sgml/ref/psql-ref.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-2",
+   "dato": "pg_dump: copia lógica",
+   "fuente": "md:pg/doc/src/sgml/ref/pg_dump.sgml",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-2",
+   "dato": "iSCSI: TCP 3260",
+   "fuente": "rfc:7143",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-2",
+   "dato": "NFSv4: TCP 2049",
+   "fuente": "rfc:7530",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-2",
+   "dato": "RAID 10 y RAID 0, 1, 4, 5 y 6 en Linux",
+   "fuente": "man:md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-2",
+   "dato": "LVM: pvcreate, vgcreate y lvcreate",
+   "fuente": "man:pvcreate",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-2",
+   "dato": "LVM: grupo de volúmenes",
+   "fuente": "man:vgcreate",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-2",
+   "dato": "fsck -y responde sí",
+   "fuente": "man:fsck.ext4",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-2",
+   "dato": "iSCSI: puerto 3260",
+   "fuente": "rfc:7143",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "SMTP: RFC 5321; EHLO, MAIL, RCPT, DATA y QUIT",
+   "fuente": "rfc:5321",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "SMTP: envío por el puerto 587",
+   "fuente": "rfc:6409",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "SMTPS 465, IMAPS 993 y POP3S 995 con TLS implícito",
+   "fuente": "rfc:8314",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "SMTP 354: empezar el mensaje",
+   "fuente": "rfc:5321",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "SMTP 550: buzón no disponible",
+   "fuente": "rfc:5321",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "SMTP: 4xx transitorio y 5xx permanente",
+   "fuente": "rfc:5321",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "POP3: STAT devuelve número de mensajes y tamaño",
+   "fuente": "rfc:1939",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "POP3: puerto 110",
+   "fuente": "rfc:1939",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "IMAP: puerto 143",
+   "fuente": "rfc:9051",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "MX: el menor valor de preferencia se prefiere",
+   "fuente": "rfc:1035",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "SPF se publica como TXT",
+   "fuente": "rfc:7208",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "DKIM: firma con clave pública en DNS",
+   "fuente": "rfc:6376",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "DMARC: none, quarantine y reject",
+   "fuente": "rfc:7489",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "MTA-STS: RFC 8461",
+   "fuente": "rfc:8461",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "DANE para SMTP: TLSA",
+   "fuente": "rfc:7672",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "Docker run crea y ejecuta un contenedor nuevo",
+   "fuente": "md:dcli/docs/reference/commandline/container_run.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "Docker ps muestra solo los que se ejecutan; -a, todos",
+   "fuente": "md:dcli/docs/reference/commandline/container_ls.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "Docker kill envía SIGKILL por defecto",
+   "fuente": "md:dcli/docs/reference/commandline/container_kill.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "Docker stop: SIGTERM y después SIGKILL",
+   "fuente": "md:dcli/docs/reference/commandline/container_stop.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "Docker search busca imágenes en Docker Hub",
+   "fuente": "md:dcli/docs/reference/commandline/search.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "Docker info: información del sistema",
+   "fuente": "md:dcli/docs/reference/commandline/system_info.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "Docker pull descarga una imagen",
+   "fuente": "md:dcli/docs/reference/commandline/image_pull.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "kube-scheduler elige nodo para los Pods nuevos",
+   "fuente": "md:k8s/content/en/docs/concepts/architecture/_index.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "Service: TCP por defecto, y también UDP y SCTP",
+   "fuente": "md:k8s/content/en/docs/reference/networking/service-protocols.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "Service: el protocolo por defecto es TCP",
+   "fuente": "md:k8s/content/en/docs/concepts/services-networking/service.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "Kubernetes no es una PaaS tradicional",
+   "fuente": "md:k8s/content/en/docs/concepts/overview/_index.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "metadata identifica el objeto",
+   "fuente": "md:k8s/content/en/docs/concepts/overview/working-with-objects/_index.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "Secrets sin cifrar por defecto en etcd",
+   "fuente": "md:k8s/content/en/docs/concepts/configuration/secret.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "DaemonSet: una copia de un Pod en cada nodo",
+   "fuente": "md:k8s/content/en/docs/concepts/workloads/controllers/daemonset.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "Pod: unidad mínima desplegable",
+   "fuente": "md:k8s/content/en/docs/concepts/workloads/pods/_index.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "SMTP: 4yz temporal y 5yz permanente",
+   "fuente": "rfc:5321",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "MX: menor número, más preferente",
+   "fuente": "rfc:5321",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "SPF: -all es fail y ~all softfail",
+   "fuente": "rfc:7208",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "SNMPv3: USM en RFC 3414",
+   "fuente": "rfc:3414",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "SNMP: puertos 161 y 162",
+   "fuente": "rfc:3417",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "SNMP: GetBulk para grandes volúmenes",
+   "fuente": "rfc:3416",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "SNMP: Inform tiene confirmación; Trap, no",
+   "fuente": "rfc:3416",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "SNMPv3: VACM",
+   "fuente": "rfc:3415",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "RMON: RFC 2819",
+   "fuente": "rfc:2819",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "NETCONF: RFC 6241",
+   "fuente": "rfc:6241",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "NETCONF sobre SSH",
+   "fuente": "rfc:6242",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "RESTCONF: RFC 8040, sobre HTTP",
+   "fuente": "rfc:8040",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "IPFIX: RFC 7011",
+   "fuente": "rfc:7011",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "Syslog: UDP 514 y TLS 6514",
+   "fuente": "rfc:5425",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "LDAP: 389",
+   "fuente": "rfc:4511",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "Kerberos: 88",
+   "fuente": "rfc:4120",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "RADIUS: UDP 1812",
+   "fuente": "rfc:2865",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "RADIUS accounting: 1813",
+   "fuente": "rfc:2866",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "RADIUS cifra solo la contraseña de usuario",
+   "fuente": "rfc:2865",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "TACACS+: TCP 49",
+   "fuente": "rfc:8907",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "gpresult muestra el RSoP",
+   "fuente": "ws:gpresult",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "gpupdate /force",
+   "fuente": "ws:gpupdate",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "EAP-TLS: RFC 5216",
+   "fuente": "rfc:5216",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "802.1X con RADIUS",
+   "fuente": "rfc:3580",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "MIB-II: 1.3.6.1.2.1",
+   "fuente": "rfc:1213",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "DHCP: servidor en UDP 67 y cliente en 68",
+   "fuente": "rfc:2131",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "SNMP: agente 161 y notificaciones 162",
+   "fuente": "rfc:3417",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "syslog: PRI = categoría × 8 + severidad",
+   "fuente": "rfc:5424",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "Enlace local IPv4: 169.254/16",
+   "fuente": "rfc:3927",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-5",
+   "dato": "OCSP: RFC 6960",
+   "fuente": "rfc:6960",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-5",
+   "dato": "PKCS#1 / RSA",
+   "fuente": "rfc:8017",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-5",
+   "dato": "EdDSA: RFC 8032",
+   "fuente": "rfc:8032",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-5",
+   "dato": "ChaCha20-Poly1305: RFC 8439",
+   "fuente": "rfc:8439",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-5",
+   "dato": "HMAC: RFC 2104",
+   "fuente": "rfc:2104",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-5",
+   "dato": "Argon2: RFC 9106",
+   "fuente": "rfc:9106",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-5",
+   "dato": "MD5 no debe usarse para firma",
+   "fuente": "rfc:6151",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-5",
+   "dato": "SYN cookies contra SYN flood",
+   "fuente": "rfc:4987",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-5",
+   "dato": "OAuth 2.0: marco de autorización",
+   "fuente": "rfc:6749",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-5",
+   "dato": "Kerberos: tiques y puerto 88",
+   "fuente": "rfc:4120",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-5",
+   "dato": "Filtrado de ruta inversa",
+   "fuente": "rfc:3704",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-5",
+   "dato": "OWASP 2025: A03 cadena de suministro",
+   "fuente": "md:owasp/2025/docs/en/A03_2025-Software_Supply_Chain_Failures.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-5",
+   "dato": "OWASP 2025: A10 condiciones excepcionales",
+   "fuente": "md:owasp/2025/docs/en/A10_2025-Mishandling_of_Exceptional_Conditions.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-5",
+   "dato": "OWASP 2025: SSRF pasa a A01",
+   "fuente": "md:owasp/2025/docs/en/0x00_2025-Introduction.md",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-6",
+   "dato": "SIP: RFC 3261, 5060 y 5061 con TLS",
+   "fuente": "rfc:3261",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-6",
+   "dato": "SIP: métodos INVITE, ACK, CANCEL, BYE, REGISTER y OPTIONS",
+   "fuente": "rfc:3261",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-6",
+   "dato": "RTP: RFC 3550",
+   "fuente": "rfc:3550",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-6",
+   "dato": "SRTP: RFC 3711",
+   "fuente": "rfc:3711",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-6",
+   "dato": "SDP: RFC 8866",
+   "fuente": "rfc:8866",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-6",
+   "dato": "MPLS: conmutación por etiquetas",
+   "fuente": "rfc:3031",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-6",
+   "dato": "VPLS: une redes como una sola LAN",
+   "fuente": "rfc:4762",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-6",
+   "dato": "STUN: RFC 8489",
+   "fuente": "rfc:8489",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-6",
+   "dato": "TURN: RFC 8656",
+   "fuente": "rfc:8656",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-6",
+   "dato": "LPWAN: LoRaWAN, NB-IoT, Sigfox y Wi-SUN",
+   "fuente": "rfc:8376",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "TCP/IP tiene 4 capas: aplicación, transporte, internet y enlace",
+   "fuente": "rfc:1122",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "Privadas RFC 1918",
+   "fuente": "rfc:1918",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "CGNAT 100.64.0.0/10",
+   "fuente": "rfc:6598",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "Loopback 127/8 y APIPA 169.254/16",
+   "fuente": "rfc:6890",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "TEST-NET 192.0.2.0/24, 198.51.100.0/24 y 203.0.113.0/24",
+   "fuente": "rfc:5737",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "Red de pruebas 198.18.0.0/15",
+   "fuente": "rfc:6890",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "/31 en enlaces punto a punto",
+   "fuente": "rfc:3021",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "CIDR: RFC 4632",
+   "fuente": "rfc:4632",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "IPv4: IHL mínimo 5 palabras",
+   "fuente": "rfc:791",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "IPv4: longitud total máxima 65.535",
+   "fuente": "rfc:791",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "IPv4: desplazamiento en unidades de 8 octetos",
+   "fuente": "rfc:791",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "IPv4: suma de comprobación solo de cabecera y recalculada",
+   "fuente": "rfc:791",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "ICMP tipo 11, tiempo excedido",
+   "fuente": "rfc:792",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "ICMP tipo 3 código 4: fragmentación necesaria con DF",
+   "fuente": "rfc:792",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "ICMP 8 petición y 0 respuesta de eco",
+   "fuente": "rfc:792",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "ARP: RFC 826",
+   "fuente": "rfc:826",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "UDP: cabecera de 4 campos y mínimo 8 octetos",
+   "fuente": "rfc:768",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "TCP: norma vigente RFC 9293",
+   "fuente": "rfc:9293",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "TCP: ventana, 16 bits",
+   "fuente": "rfc:9293",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "TCP: secuencia, 32 bits",
+   "fuente": "rfc:9293",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "TCP: TIME-WAIT dura 2 MSL",
+   "fuente": "rfc:9293",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "TCP: retransmisión rápida con 3 ACK duplicados",
+   "fuente": "rfc:5681",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "TCP: escalado de ventana hasta 1 GiB",
+   "fuente": "rfc:7323",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "SCTP: cabecera común de 12 bytes y establecimiento con cookie",
+   "fuente": "rfc:9260",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "QUIC sobre UDP con TLS 1.3",
+   "fuente": "rfc:9000",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "HTTP/3: RFC 9114 sobre QUIC",
+   "fuente": "rfc:9114",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "IPv6: cabecera con Traffic Class de 8 bits y Flow Label de 20",
+   "fuente": "rfc:8200",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "IPv6: MTU mínima de 1280",
+   "fuente": "rfc:8200",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "IPv6: solo fragmenta el origen",
+   "fuente": "rfc:8200",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "IPv6: orden de cabeceras de extensión",
+   "fuente": "rfc:8200",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "Enlace local fe80::/10 y multicast ff00::/8",
+   "fuente": "rfc:4291",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "ULA fc00::/7",
+   "fuente": "rfc:4193",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "Documentación 2001:db8::/32",
+   "fuente": "rfc:3849",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "NDP: tipos 133 a 137",
+   "fuente": "rfc:4861",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "SLAAC: RFC 4862",
+   "fuente": "rfc:4862",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "Representación IPv6: minúsculas y un solo «::»",
+   "fuente": "rfc:5952",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "RIP: 16 es infinito y UDP 520",
+   "fuente": "rfc:2453",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "RIPv2: máximo 15 saltos",
+   "fuente": "rfc:2453",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "OSPF: protocolo IP 89",
+   "fuente": "rfc:2328",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "OSPF: 224.0.0.5 y 224.0.0.6",
+   "fuente": "rfc:2328",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "BGP: TCP 179",
+   "fuente": "rfc:4271",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "EIGRP: RFC 7868",
+   "fuente": "rfc:7868",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "NAT: RFC 3022",
+   "fuente": "rfc:3022",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "IPsec recomendado (SHOULD) en IPv6 desde RFC 6434",
+   "fuente": "rfc:6434",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "DHCP: puertos 67 y 68",
+   "fuente": "rfc:2131",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "DHCPv6: 546 cliente y 547 servidor",
+   "fuente": "rfc:8415",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "NAT64: 64:ff9b::/96",
+   "fuente": "rfc:6052",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "Teredo: 2001::/32 y UDP 3544",
+   "fuente": "rfc:4380",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "6to4: 2002::/16",
+   "fuente": "rfc:3056",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "RDNSS: RFC 8106",
+   "fuente": "rfc:8106",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "Nodo solicitado ff02::1:ff00:0/104",
+   "fuente": "rfc:4291",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "Puertos de sistema 0-1023, de usuario 1024-49151 y dinámicos 49152-65535",
+   "fuente": "rfc:6335",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "IPv6: :: solo una vez y se abrevia el primer grupo si empatan",
+   "fuente": "rfc:5952",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-7",
+   "dato": "Ruta con el prefijo más largo",
+   "fuente": "rfc:1812",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "HTTP: métodos seguros GET, HEAD, OPTIONS y TRACE",
+   "fuente": "rfc:9110",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "HTTP: PUT y DELETE son idempotentes",
+   "fuente": "rfc:9110",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "HTTP 403 prohibido",
+   "fuente": "rfc:9110",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "HTTP 401: faltan credenciales válidas",
+   "fuente": "rfc:9110",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "HTTP 503 servicio no disponible",
+   "fuente": "rfc:9110",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "HTTP 405 método no admitido",
+   "fuente": "rfc:9110",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "HTTP 3xx: hace falta otra acción del cliente",
+   "fuente": "rfc:9110",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "HTTP/2 binario y multiplexado (RFC 9113)",
+   "fuente": "rfc:9113",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "HPACK (RFC 7541)",
+   "fuente": "rfc:7541",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "TLS 1.3: RFC 8446",
+   "fuente": "rfc:8446",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "TLS 1.3: 1-RTT y modo 0-RTT",
+   "fuente": "rfc:8446",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "TLS 1.3: sin renegociación ni HelloRequest",
+   "fuente": "rfc:8446",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "TLS 1.3: solo cifrados AEAD",
+   "fuente": "rfc:8446",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "TLS 1.0 y 1.1 retirados",
+   "fuente": "rfc:8996",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "HSTS: RFC 6797",
+   "fuente": "rfc:6797",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "Cookie HttpOnly: inaccesible para API que no sean HTTP",
+   "fuente": "rfc:6265",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "DNS: SOA marca el inicio de autoridad",
+   "fuente": "rfc:1035",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "DNS: puerto 53 en UDP y TCP",
+   "fuente": "rfc:1035",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "DoT: puerto 853",
+   "fuente": "rfc:7858",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "DoH: RFC 8484",
+   "fuente": "rfc:8484",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "CAA: RFC 8659",
+   "fuente": "rfc:8659",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "FTP: tipos ASCII e imagen",
+   "fuente": "rfc:959",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "FTP: control en 21 y datos en 20",
+   "fuente": "rfc:1700",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "FTPS explícito con AUTH TLS",
+   "fuente": "rfc:4217",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "X.509: serie, emisor, validez, sujeto y clave pública",
+   "fuente": "rfc:5280",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "QPACK en HTTP/3",
+   "fuente": "rfc:9204",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "HTTP/1.1: cabecera Host obligatoria",
+   "fuente": "rfc:9112",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "IETF: documentos técnicos para mejorar Internet",
+   "fuente": "rfc:3935",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "304 sin cuerpo y petición condicional",
+   "fuente": "rfc:9110",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "502: respuesta no válida del origen",
+   "fuente": "rfc:9110",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "504: sin respuesta a tiempo",
+   "fuente": "rfc:9110",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-8",
+   "dato": "AAAA: dirección IPv6",
+   "fuente": "rfc:3596",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "PPTP: RFC 2637, control por TCP 1723 y datos por GRE",
+   "fuente": "rfc:2637",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "PPTP usa GRE",
+   "fuente": "rfc:2637",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "L2TP: RFC 2661, UDP 1701",
+   "fuente": "rfc:2661",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "L2TPv3: RFC 3931",
+   "fuente": "rfc:3931",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "AH: protocolo 51, sin cifrado",
+   "fuente": "rfc:4302",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "ESP: protocolo 50",
+   "fuente": "rfc:4303",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "AH y ESP: qué ofrece cada uno",
+   "fuente": "rfc:4301",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "IKEv2: UDP 500 y 4500",
+   "fuente": "rfc:7296",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "IPsec: modos transporte y túnel",
+   "fuente": "rfc:4301",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "ESP en UDP para NAT",
+   "fuente": "rfc:3948",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "SSH: puerto 22",
+   "fuente": "rfc:4253",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "RADIUS: RFC 2865",
+   "fuente": "rfc:2865",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "iptables: filter es la tabla por defecto, con INPUT, FORWARD y OUTPUT",
+   "fuente": "man:iptables",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "iptables: tablas nat, mangle, raw y security",
+   "fuente": "man:iptables",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "iptables: DROP frente a REJECT",
+   "fuente": "man:iptables-extensions",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "firewall-cmd --permanent exige --reload",
+   "fuente": "man:firewall-cmd",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "firewall-cmd --runtime-to-permanent",
+   "fuente": "man:firewall-cmd",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "firewalld: zonas",
+   "fuente": "man:firewalld.zones",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "ssh: -L, -R, -D y -J",
+   "fuente": "man:ssh",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "authorized_keys guarda las claves públicas admitidas",
+   "fuente": "man:sshd",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "sshd -t comprueba la configuración",
+   "fuente": "man:sshd",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "nft sustituye a iptables, ip6tables, arptables y ebtables",
+   "fuente": "man:nft",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "netsh advfirewall show currentprofile",
+   "fuente": "ws:netsh-advfirewall",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "netsh advfirewall set allprofiles state on",
+   "fuente": "ws:netsh-advfirewall",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-9",
+   "dato": "nc -v y -z",
+   "fuente": "man:nc_openbsd",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-10",
+   "dato": "Token Ring y otras 802 sobre IP",
+   "fuente": "rfc:1042",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-10",
+   "dato": "VLAN: 802.1Q y PCP",
+   "fuente": "rfc:7042",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-10",
+   "dato": "DHCP: agente de retransmisión",
+   "fuente": "rfc:2131",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-10",
+   "dato": "LACP y puente en Linux: STP 802.1D",
+   "fuente": "man:bridge",
+   "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-10",
+   "dato": "Puente: guard y estados de STP",
+   "fuente": "man:bridge",
+   "fecha": "2026-12-22"
+  }
+ ]
+}

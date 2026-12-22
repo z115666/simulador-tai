@@ -28,7 +28,7 @@
  "clave": [
   "Sublenguajes SQL: DDL (CREATE, ALTER, DROP, TRUNCATE), DML (SELECT, INSERT, UPDATE, DELETE, MERGE), DCL (GRANT, REVOKE y DENY en T-SQL) y TCL (COMMIT, ROLLBACK, SAVEPOINT).",
   "Orden lógico de ejecución de una consulta: FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT/FETCH/TOP. WHERE filtra filas antes de agrupar; HAVING filtra grupos tras GROUP BY.",
-  "DROP elimina tabla y estructura; TRUNCATE (DDL) vacía todas las filas sin WHERE y sin revertir fácilmente; DELETE (DML) borra filas con WHERE, dispara triggers de fila y se puede deshacer con ROLLBACK.",
+  "DROP elimina tabla y estructura; TRUNCATE (DDL) vacía todas las filas sin WHERE (en Oracle y MySQL hace COMMIT implícito; en SQL Server y PostgreSQL sí se puede deshacer dentro de una transacción); DELETE (DML) borra filas con WHERE, dispara triggers de fila y se puede deshacer con ROLLBACK.",
   "Niveles de aislamiento ANSI SQL: Read Uncommitted (ninguna protección), Read Committed (evita lectura sucia), Repeatable Read (evita sucia y no repetible) y Serializable (evita también lectura fantasma).",
   "En SQL Server los triggers son de 3 tipos: DML, DDL y LOGON. Un error no capturado dentro de un trigger cancela y revierte automáticamente la sentencia/transacción que lo disparó.",
   "En MySQL/MariaDB un evento puntual (ON SCHEDULE AT) se elimina automáticamente al ejecutarse por defecto (ON COMPLETION NOT PRESERVE); para conservarlo hay que indicar ON COMPLETION PRESERVE.",
@@ -83,7 +83,7 @@
     ]
    },
    "lista": [
-    "Comparativa clave de borrado: DELETE FROM tabla WHERE ... (DML, borra filas selectivamente, registra en log fila a fila, dispara triggers DELETE, admite ROLLBACK); TRUNCATE TABLE tabla (DDL, vacía toda la tabla de golpe, reinicia identidades, no admite WHERE); DROP TABLE tabla (DDL, destruye los datos y la propia definición de la tabla junto con sus índices y restricciones).",
+    "Comparativa clave de borrado: DELETE FROM tabla WHERE ... (DML, borra filas selectivamente, registra en log fila a fila, dispara triggers DELETE, admite ROLLBACK); TRUNCATE TABLE tabla (DDL, vacía toda la tabla de golpe y no admite WHERE; reinicia la identidad en SQL Server, y en PostgreSQL solo con RESTART IDENTITY); DROP TABLE tabla (DDL, destruye los datos y la propia definición de la tabla junto con sus índices y restricciones).",
     "Privilegios estándar en GRANT (ANSI SQL): SELECT, INSERT, UPDATE, DELETE, REFERENCES, USAGE, EXECUTE. Ojo con distractores inexistentes como «RESOURCES» (preguntado en PI 2018)."
    ]
   },

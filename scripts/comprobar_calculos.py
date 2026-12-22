@@ -1,0 +1,49 @@
+# Comprobación por cálculo de los ejemplos resueltos del temario (Bloques II y III)
+import struct,math,heapq
+r=[]
+def ok(n,c): r.append((n,bool(c)))
+ok('450 = 111000010 = 702 = 1C2',(bin(450)[2:],oct(450)[2:],'%X'%450)==('111000010','702','1C2'))
+ok('C2 de -45 = D3','%X'%(-45&255)=='D3'); ok('-6,5 = C0D00000',struct.pack('>f',-6.5).hex()=='c0d00000')
+ok('Gray 0..4',[x^(x>>1) for x in range(5)]==[0,1,3,2,6]); ok('Hamming m=4,8,64',[next(k for k in range(1,20) if 2**k>=m+k+1) for m in(4,8,64)]==[3,4,7])
+ok('CD 1.411.200',44100*16*2==1411200); ok('Full HD',1920*1080*3==6220800 and round(6220800/2**20,2)==5.93)
+ok('CPU 0,5 s',1e9*2/4e9==.5); ok('Amdahl 5,26',round(1/(.1+.9/10),2)==5.26); ok('Caché 64 conjuntos',32768//(64*8)==64); ok('AMAT 6',1+.05*100==6)
+ok('Latencias',[round(30000/x,2) for x in(7200,10000,15000)]==[4.17,3,2]); ok('IOPS 79',round(1000/(8.5+30000/7200))==79)
+ok('4K60 11,9',round(3840*2160*24*60/1e9,1)==11.9); w,h=round(210/25.4*200),round(297/25.4*200); ok('A4 200 ppp',(w,h)==(1654,2339) and round(w*h/8e6,2)==.48 and round(w*h*3/1e6,1)==11.6)
+class N:
+    def __init__(s,k): s.k=k;s.l=s.r=None
+def ins(n,k):
+    if n is None: return N(k)
+    if k<n.k:n.l=ins(n.l,k)
+    else:n.r=ins(n.r,k)
+    return n
+t=None
+for k in(50,30,70,20,40,60,80): t=ins(t,k)
+pre=lambda n:[] if not n else [n.k]+pre(n.l)+pre(n.r); ino=lambda n:[] if not n else ino(n.l)+[n.k]+ino(n.r); pos=lambda n:[] if not n else pos(n.l)+pos(n.r)+[n.k]
+ok('Recorridos ABB',pre(t)==[50,30,20,40,70,60,80] and ino(t)==sorted(ino(t)) and pos(t)==[20,40,30,60,80,70,50])
+def fifo(ref,m):
+    q=[];f=0
+    for x in ref:
+        if x not in q:
+            f+=1; q.append(x); q=q[-m:]
+    return f
+s=[1,2,3,4,1,2,5,1,2,3,4,5]; ok('Belady 9 y 10',(fifo(s,3),fifo(s,4))==(9,10))
+def rr(b,q):
+    rem=b[:];t=0;Q=list(range(len(b)));fin=[0]*len(b)
+    while Q:
+        i=Q.pop(0);d=min(q,rem[i]);t+=d;rem[i]-=d
+        if rem[i]:Q.append(i)
+        else:fin[i]=t
+    return [fin[i]-b[i] for i in range(len(b))]
+ok('Round Robin 4,5,4',rr([5,3,1],2)==[4,5,4]); ok('Página 00403 + A7C',(0x403A7C>>12,0x403A7C&0xfff)==(0x403,0xA7C))
+ok('Bloqueo 13, 196, 770',(4096//300,4096-13*300,math.ceil(10000/13))==(13,196,770)); ok('Hash mod 7',{x%7 for x in(10,17,24)}=={3})
+l=[5,1,4,2];ps=[]
+for i in range(2):
+    for j in range(3-i):
+        if l[j]>l[j+1]: l[j],l[j+1]=l[j+1],l[j]
+    ps.append(l[:])
+ok('Burbuja',ps==[[1,4,2,5],[1,2,4,5]]); ok('99,9 % = 8 h 46 min',round(.001*365*24*60)==526)
+f=lambda n:1 if n<3 else f(n-1)+f(n-2); ok('fib(6)=8',f(6)==8); ok('comprensión',[a*a for a in[3,2,1] if a>1]==[9,4]); ok('6^3=5',6^3==5); ok('Java*4',"Java"*4+"Linux"=="JavaJavaJavaJavaLinux")
+ok('RAID con 6 discos',[(6)*4,5*4,4*4,3*4]==[24,20,16,12])
+for n,c in r: 
+    if not c: print('MAL',n)
+print(len(r),'cálculos;',sum(c for _,c in r),'correctos')

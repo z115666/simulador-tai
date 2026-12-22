@@ -1,0 +1,2078 @@
+[
+[
+"IV-7",
+"TCP/IP tiene 4 capas: aplicación, transporte, internet y enlace",
+"rfc:1122",
+"Application Layer.{0,900}Transport Layer.{0,900}Internet Layer.{0,1500}Link Layer"
+],
+[
+"IV-7",
+"Privadas RFC 1918",
+"rfc:1918",
+"10\\.0\\.0\\.0 - 10\\.255\\.255\\.255 \\(10/8 prefix\\) 172\\.16\\.0\\.0 - 172\\.31\\.255\\.255 \\(172\\.16/12 prefix\\) 192\\.168\\.0\\.0"
+],
+[
+"IV-7",
+"CGNAT 100.64.0.0/10",
+"rfc:6598",
+"100\\.64\\.0\\.0/10"
+],
+[
+"IV-7",
+"Loopback 127/8 y APIPA 169.254/16",
+"rfc:6890",
+"127\\.0\\.0\\.0/8.*169\\.254\\.0\\.0/16"
+],
+[
+"IV-7",
+"TEST-NET 192.0.2.0/24, 198.51.100.0/24 y 203.0.113.0/24",
+"rfc:5737",
+"192\\.0\\.2\\.0/24.*198\\.51\\.100\\.0/24.*203\\.0\\.113\\.0/24"
+],
+[
+"IV-7",
+"Red de pruebas 198.18.0.0/15",
+"rfc:6890",
+"198\\.18\\.0\\.0/15"
+],
+[
+"IV-7",
+"/31 en enlaces punto a punto",
+"rfc:3021",
+"31-Bit Prefixes on IPv4 Point-to-Point"
+],
+[
+"IV-7",
+"CIDR: RFC 4632",
+"rfc:4632",
+"Classless Inter-domain Routing"
+],
+[
+"IV-7",
+"IPv4: IHL mínimo 5 palabras",
+"rfc:791",
+"minimum value for a correct header is 5"
+],
+[
+"IV-7",
+"IPv4: longitud total máxima 65.535",
+"rfc:791",
+"65,535 octets"
+],
+[
+"IV-7",
+"IPv4: desplazamiento en unidades de 8 octetos",
+"rfc:791",
+"units of 8 octets"
+],
+[
+"IV-7",
+"IPv4: suma de comprobación solo de cabecera y recalculada",
+"rfc:791",
+"checksum on the header only.{0,200}recomputed"
+],
+[
+"IV-7",
+"ICMP tipo 11, tiempo excedido",
+"rfc:792",
+"Time Exceeded Message.*11"
+],
+[
+"IV-7",
+"ICMP tipo 3 código 4: fragmentación necesaria con DF",
+"rfc:792",
+"4 = fragmentation needed and DF set"
+],
+[
+"IV-7",
+"ICMP 8 petición y 0 respuesta de eco",
+"rfc:792",
+"8 for echo message; 0 for echo reply"
+],
+[
+"IV-7",
+"ARP: RFC 826",
+"rfc:826",
+"Address Resolution Protocol"
+],
+[
+"IV-7",
+"UDP: cabecera de 4 campos y mínimo 8 octetos",
+"rfc:768",
+"minimum value of the length is eight"
+],
+[
+"IV-7",
+"TCP: norma vigente RFC 9293",
+"rfc:9293",
+"obsoletes RFC 793"
+],
+[
+"IV-7",
+"TCP: ventana, 16 bits",
+"rfc:9293",
+"Window: 16 bits"
+],
+[
+"IV-7",
+"TCP: secuencia, 32 bits",
+"rfc:9293",
+"Sequence Number: 32 bits"
+],
+[
+"IV-7",
+"TCP: TIME-WAIT dura 2 MSL",
+"rfc:9293",
+"2 ?(x|\\*)? ?MSL|2MSL"
+],
+[
+"IV-7",
+"TCP: retransmisión rápida con 3 ACK duplicados",
+"rfc:5681",
+"3 duplicate ACKs"
+],
+[
+"IV-7",
+"TCP: escalado de ventana hasta 1 GiB",
+"rfc:7323",
+"1 GiB|2\\^?30|1 gigabyte"
+],
+[
+"IV-7",
+"SCTP: cabecera común de 12 bytes y establecimiento con cookie",
+"rfc:9260",
+"COOKIE ECHO"
+],
+[
+"IV-7",
+"QUIC sobre UDP con TLS 1.3",
+"rfc:9000",
+"UDP datagrams"
+],
+[
+"IV-7",
+"HTTP/3: RFC 9114 sobre QUIC",
+"rfc:9114",
+"HTTP/3.{0,200}QUIC"
+],
+[
+"IV-7",
+"IPv6: cabecera con Traffic Class de 8 bits y Flow Label de 20",
+"rfc:8200",
+"Traffic Class 8-bit.*Flow Label 20-bit"
+],
+[
+"IV-7",
+"IPv6: MTU mínima de 1280",
+"rfc:8200",
+"1280 octets or greater"
+],
+[
+"IV-7",
+"IPv6: solo fragmenta el origen",
+"rfc:8200",
+"fragmentation in IPv6 is performed only by source nodes"
+],
+[
+"IV-7",
+"IPv6: orden de cabeceras de extensión",
+"rfc:8200",
+"Hop-by-Hop Options header Destination Options header.{0,20} Routing header Fragment header Authentication header.{0,20} Encapsulating Security Payload header"
+],
+[
+"IV-7",
+"Enlace local fe80::/10 y multicast ff00::/8",
+"rfc:4291",
+"FF00::/8.*FE80::/10"
+],
+[
+"IV-7",
+"ULA fc00::/7",
+"rfc:4193",
+"FC00::/7"
+],
+[
+"IV-7",
+"Documentación 2001:db8::/32",
+"rfc:3849",
+"2001:DB8::/32"
+],
+[
+"IV-7",
+"NDP: tipos 133 a 137",
+"rfc:4861",
+"133.*134.*135.*136.*137"
+],
+[
+"IV-7",
+"SLAAC: RFC 4862",
+"rfc:4862",
+"Stateless Address Autoconfiguration"
+],
+[
+"IV-7",
+"Representación IPv6: minúsculas y un solo «::»",
+"rfc:5952",
+"MUST be represented in lowercase"
+],
+[
+"IV-7",
+"RIP: 16 es infinito y UDP 520",
+"rfc:2453",
+"520.*"
+],
+[
+"IV-7",
+"RIPv2: máximo 15 saltos",
+"rfc:2453",
+"maximum of 15 hops|longest path.{0,60}15 hops"
+],
+[
+"IV-7",
+"OSPF: protocolo IP 89",
+"rfc:2328",
+"IP protocol (number )?89|protocol number 89"
+],
+[
+"IV-7",
+"OSPF: 224.0.0.5 y 224.0.0.6",
+"rfc:2328",
+"224\\.0\\.0\\.5.*224\\.0\\.0\\.6"
+],
+[
+"IV-7",
+"BGP: TCP 179",
+"rfc:4271",
+"TCP port 179"
+],
+[
+"IV-7",
+"EIGRP: RFC 7868",
+"rfc:7868",
+"Enhanced Interior Gateway Routing Protocol"
+],
+[
+"IV-7",
+"NAT: RFC 3022",
+"rfc:3022",
+"Traditional IP Network Address Translator"
+],
+[
+"IV-7",
+"IPsec recomendado (SHOULD) en IPv6 desde RFC 6434",
+"rfc:6434",
+"SHOULD be supported by all IPv6 nodes"
+],
+[
+"IV-7",
+"DHCP: puertos 67 y 68",
+"rfc:2131",
+"DHCP server' port \\(67\\)|port \\(67\\).*\\(68\\)"
+],
+[
+"IV-7",
+"DHCPv6: 546 cliente y 547 servidor",
+"rfc:8415",
+"port 546.*port 547"
+],
+[
+"IV-7",
+"NAT64: 64:ff9b::/96",
+"rfc:6052",
+"64:ff9b::/96"
+],
+[
+"IV-7",
+"Teredo: 2001::/32 y UDP 3544",
+"rfc:4380",
+"3544"
+],
+[
+"IV-7",
+"6to4: 2002::/16",
+"rfc:3056",
+"2002::/16"
+],
+[
+"IV-7",
+"RDNSS: RFC 8106",
+"rfc:8106",
+"IPv6 Router Advertisement Options for DNS"
+],
+[
+"IV-7",
+"Puertos de sistema 0-1023, de usuario 1024-49151 y dinámicos 49152-65535",
+"rfc:6335",
+"0-1023.{0,900}1024-49151.{0,900}49152-65535|49152-65535"
+],
+[
+"IV-7",
+"Nodo solicitado ff02::1:ff00:0/104",
+"rfc:4291",
+"FF02:0:0:0:0:1:FFXX:XXXX"
+],
+[
+"IV-8",
+"HTTP: métodos seguros GET, HEAD, OPTIONS y TRACE",
+"rfc:9110",
+"GET, HEAD, OPTIONS, and TRACE methods are defined to be safe"
+],
+[
+"IV-8",
+"HTTP: PUT y DELETE son idempotentes",
+"rfc:9110",
+"PUT, DELETE, and safe request methods are idempotent"
+],
+[
+"IV-8",
+"HTTP 403 prohibido",
+"rfc:9110",
+"403 \\(Forbidden\\) status code indicates that the server understood the request but refuses"
+],
+[
+"IV-8",
+"HTTP 401: faltan credenciales válidas",
+"rfc:9110",
+"401 \\(Unauthorized\\) status code.{0,120}lacks valid authentication credentials"
+],
+[
+"IV-8",
+"HTTP 503 servicio no disponible",
+"rfc:9110",
+"503 \\(Service Unavailable\\)"
+],
+[
+"IV-8",
+"HTTP 405 método no admitido",
+"rfc:9110",
+"405 \\(Method Not Allowed\\)"
+],
+[
+"IV-8",
+"HTTP 3xx: hace falta otra acción del cliente",
+"rfc:9110",
+"3xx \\(Redirection\\).{0,80}further action needs to be taken"
+],
+[
+"IV-8",
+"HTTP/1.1: cabecera Host obligatoria",
+"rfc:9112",
+"client MUST send a Host header field"
+],
+[
+"IV-8",
+"HTTP/2 binario y multiplexado (RFC 9113)",
+"rfc:9113",
+"binary.{0,400}|multiplex"
+],
+[
+"IV-8",
+"HPACK (RFC 7541)",
+"rfc:7541",
+"HPACK"
+],
+[
+"IV-8",
+"TLS 1.3: RFC 8446",
+"rfc:8446",
+"Version 1\\.3"
+],
+[
+"IV-8",
+"TLS 1.3: 1-RTT y modo 0-RTT",
+"rfc:8446",
+"zero round-trip time \\(0-RTT\\) mode"
+],
+[
+"IV-8",
+"TLS 1.3: sin renegociación ni HelloRequest",
+"rfc:8446",
+"hello_request_RESERVED"
+],
+[
+"IV-8",
+"TLS 1.3: solo cifrados AEAD",
+"rfc:8446",
+"all are Authenticated Encryption with Associated Data \\(AEAD\\)|Those that remain are all Authenticated Encryption"
+],
+[
+"IV-8",
+"TLS 1.0 y 1.1 retirados",
+"rfc:8996",
+"TLS 1\\.0.{0,60}TLS 1\\.1|Deprecating TLS"
+],
+[
+"IV-8",
+"HSTS: RFC 6797",
+"rfc:6797",
+"Strict-Transport-Security"
+],
+[
+"IV-8",
+"Cookie HttpOnly: inaccesible para API que no sean HTTP",
+"rfc:6265",
+"HttpOnly attribute limits the scope of the cookie to HTTP requests"
+],
+[
+"IV-8",
+"DNS: SOA marca el inicio de autoridad",
+"rfc:1035",
+"SOA 6 marks the start of a zone of authority"
+],
+[
+"IV-8",
+"DNS: puerto 53 en UDP y TCP",
+"rfc:1035",
+"port 53"
+],
+[
+"IV-8",
+"DoT: puerto 853",
+"rfc:7858",
+"port 853"
+],
+[
+"IV-8",
+"DoH: RFC 8484",
+"rfc:8484",
+"DNS Queries over HTTPS"
+],
+[
+"IV-8",
+"CAA: RFC 8659",
+"rfc:8659",
+"Certification Authority Authorization"
+],
+[
+"IV-8",
+"FTP: tipos ASCII e imagen",
+"rfc:959",
+"ASCII TYPE.*IMAGE TYPE"
+],
+[
+"IV-8",
+"FTP: control en 21 y datos en 20",
+"rfc:1700",
+"ftp-data 20/tcp.*ftp 21/tcp"
+],
+[
+"IV-8",
+"FTPS explícito con AUTH TLS",
+"rfc:4217",
+"AUTH TLS"
+],
+[
+"IV-8",
+"X.509: serie, emisor, validez, sujeto y clave pública",
+"rfc:5280",
+"serialNumber.{0,120}issuer.{0,120}validity.{0,60}subject.{0,60}subjectPublicKeyInfo"
+],
+[
+"IV-8",
+"QPACK en HTTP/3",
+"rfc:9204",
+"QPACK"
+],
+[
+"IV-3",
+"SMTP: RFC 5321; EHLO, MAIL, RCPT, DATA y QUIT",
+"rfc:5321",
+"EHLO.*MAIL.*RCPT.*DATA.*QUIT"
+],
+[
+"IV-3",
+"SMTP: envío por el puerto 587",
+"rfc:6409",
+"587"
+],
+[
+"IV-3",
+"SMTPS 465, IMAPS 993 y POP3S 995 con TLS implícito",
+"rfc:8314",
+"993.*995|465.*993"
+],
+[
+"IV-3",
+"SMTP 354: empezar el mensaje",
+"rfc:5321",
+"354 Start mail input"
+],
+[
+"IV-3",
+"SMTP 550: buzón no disponible",
+"rfc:5321",
+"550 Requested action not taken: mailbox unavailable"
+],
+[
+"IV-3",
+"SMTP: 4xx transitorio y 5xx permanente",
+"rfc:5321",
+"Transient Negative Completion reply.*Permanent Negative Completion reply"
+],
+[
+"IV-3",
+"POP3: STAT devuelve número de mensajes y tamaño",
+"rfc:1939",
+"STAT.*\\+OK 2 320"
+],
+[
+"IV-3",
+"POP3: puerto 110",
+"rfc:1939",
+"TCP port 110"
+],
+[
+"IV-3",
+"IMAP: puerto 143",
+"rfc:9051",
+"port 143"
+],
+[
+"IV-3",
+"MX: el menor valor de preferencia se prefiere",
+"rfc:1035",
+"Lower values are preferred"
+],
+[
+"IV-3",
+"SPF se publica como TXT",
+"rfc:7208",
+"DNS TXT \\(type 16\\) Resource Record|type 16"
+],
+[
+"IV-3",
+"DKIM: firma con clave pública en DNS",
+"rfc:6376",
+"DomainKeys Identified Mail"
+],
+[
+"IV-3",
+"DMARC: none, quarantine y reject",
+"rfc:7489",
+"none:.*quarantine:.*reject:"
+],
+[
+"IV-3",
+"MTA-STS: RFC 8461",
+"rfc:8461",
+"MTA Strict Transport Security"
+],
+[
+"IV-3",
+"DANE para SMTP: TLSA",
+"rfc:7672",
+"TLSA"
+],
+[
+"IV-3",
+"Docker run crea y ejecuta un contenedor nuevo",
+"md:dcli/docs/reference/commandline/container_run.md",
+"Create and run a new container from an image"
+],
+[
+"IV-3",
+"Docker ps muestra solo los que se ejecutan; -a, todos",
+"md:dcli/docs/reference/commandline/container_ls.md",
+"Show all containers \\(default shows just running\\)"
+],
+[
+"IV-3",
+"Docker kill envía SIGKILL por defecto",
+"md:dcli/docs/reference/commandline/container_kill.md",
+"main process inside the container is sent SIGKILL signal \\(default\\)|SIGKILL"
+],
+[
+"IV-3",
+"Docker stop: SIGTERM y después SIGKILL",
+"md:dcli/docs/reference/commandline/container_stop.md",
+"receive SIGTERM, and after a grace period, SIGKILL"
+],
+[
+"IV-3",
+"Docker search busca imágenes en Docker Hub",
+"md:dcli/docs/reference/commandline/search.md",
+"Search Docker Hub for images"
+],
+[
+"IV-3",
+"Docker info: información del sistema",
+"md:dcli/docs/reference/commandline/system_info.md",
+"system.?wide information"
+],
+[
+"IV-3",
+"Docker pull descarga una imagen",
+"md:dcli/docs/reference/commandline/image_pull.md",
+"Download an image from a registry"
+],
+[
+"IV-3",
+"kube-scheduler elige nodo para los Pods nuevos",
+"md:k8s/content/en/docs/concepts/architecture/_index.md",
+"kube-scheduler"
+],
+[
+"IV-3",
+"Service: TCP por defecto, y también UDP y SCTP",
+"md:k8s/content/en/docs/reference/networking/service-protocols.md",
+"SCTP.*TCP.*UDP|SCTP"
+],
+[
+"IV-3",
+"Service: el protocolo por defecto es TCP",
+"md:k8s/content/en/docs/concepts/services-networking/service.md",
+"default protocol for Services is.{0,60}TCP"
+],
+[
+"IV-3",
+"Kubernetes no es una PaaS tradicional",
+"md:k8s/content/en/docs/concepts/overview/_index.md",
+"Kubernetes is not a traditional, all-inclusive PaaS"
+],
+[
+"IV-3",
+"metadata identifica el objeto",
+"md:k8s/content/en/docs/concepts/overview/working-with-objects/_index.md",
+"metadata - Data that helps uniquely identify the object"
+],
+[
+"IV-3",
+"Secrets sin cifrar por defecto en etcd",
+"md:k8s/content/en/docs/concepts/configuration/secret.md",
+"stored unencrypted in the API server"
+],
+[
+"IV-3",
+"DaemonSet: una copia de un Pod en cada nodo",
+"md:k8s/content/en/docs/concepts/workloads/controllers/daemonset.md",
+"ensures that all \\(or some\\) Nodes run a copy of a Pod"
+],
+[
+"IV-3",
+"Pod: unidad mínima desplegable",
+"md:k8s/content/en/docs/concepts/workloads/pods/_index.md",
+"smallest deployable units of computing"
+],
+[
+"IV-4",
+"SNMPv3: USM en RFC 3414",
+"rfc:3414",
+"User-based Security Model"
+],
+[
+"IV-4",
+"SNMP: puertos 161 y 162",
+"rfc:3417",
+"UDP port 161.*UDP port 162"
+],
+[
+"IV-4",
+"SNMP: GetBulk para grandes volúmenes",
+"rfc:3416",
+"GetBulkRequest-PDU is.{0,120}large amount of data|potentially large amount of data"
+],
+[
+"IV-4",
+"SNMP: Inform tiene confirmación; Trap, no",
+"rfc:3416",
+"InformRequest-PDU"
+],
+[
+"IV-4",
+"SNMPv3: VACM",
+"rfc:3415",
+"View-based Access Control Model"
+],
+[
+"IV-4",
+"RMON: RFC 2819",
+"rfc:2819",
+"Remote Network Monitoring"
+],
+[
+"IV-4",
+"NETCONF: RFC 6241",
+"rfc:6241",
+"Network Configuration Protocol"
+],
+[
+"IV-4",
+"NETCONF sobre SSH",
+"rfc:6242",
+"SSH"
+],
+[
+"IV-4",
+"RESTCONF: RFC 8040, sobre HTTP",
+"rfc:8040",
+"HTTP-based protocol"
+],
+[
+"IV-4",
+"IPFIX: RFC 7011",
+"rfc:7011",
+"IP Flow Information Export"
+],
+[
+"IV-4",
+"Syslog: UDP 514 y TLS 6514",
+"rfc:5425",
+"6514"
+],
+[
+"IV-4",
+"LDAP: 389",
+"rfc:4511",
+"port.{0,20}389"
+],
+[
+"IV-4",
+"Kerberos: 88",
+"rfc:4120",
+"port 88"
+],
+[
+"IV-4",
+"RADIUS: UDP 1812",
+"rfc:2865",
+"1812"
+],
+[
+"IV-4",
+"RADIUS accounting: 1813",
+"rfc:2866",
+"1813"
+],
+[
+"IV-4",
+"RADIUS cifra solo la contraseña de usuario",
+"rfc:2865",
+"user passwords are sent encrypted between the client and RADIUS server"
+],
+[
+"IV-4",
+"TACACS+: TCP 49",
+"rfc:8907",
+"port 49"
+],
+[
+"IV-4",
+"gpresult muestra el RSoP",
+"ws:gpresult",
+"Resultant Set of Policy \\(RSoP\\)"
+],
+[
+"IV-4",
+"gpupdate /force",
+"ws:gpupdate",
+"/force.{0,60}Reapplies all policy settings"
+],
+[
+"IV-4",
+"EAP-TLS: RFC 5216",
+"rfc:5216",
+"EAP-TLS"
+],
+[
+"IV-4",
+"802.1X con RADIUS",
+"rfc:3580",
+"IEEE 802\\.1X"
+],
+[
+"IV-4",
+"MIB-II: 1.3.6.1.2.1",
+"rfc:1213",
+"mib-2"
+],
+[
+"IV-8",
+"IETF: documentos técnicos para mejorar Internet",
+"rfc:3935",
+"high quality, relevant technical"
+],
+[
+"IV-1",
+"chmod: bits 4, 2 y 1; SUID, SGID y sticky",
+"man:chmod",
+"read \\(4\\), write \\(2\\), and execute \\(1\\)"
+],
+[
+"IV-1",
+"mkdir -p crea los directorios padre",
+"man:mkdir",
+"-p, --parents.{0,60}make parent directories as needed"
+],
+[
+"IV-1",
+"usermod -G sin -a quita los grupos no indicados",
+"man:usermod",
+"currently a member of a group which is not listed, the user will be removed from the group"
+],
+[
+"IV-1",
+"useradd -p espera la contraseña cifrada",
+"man:useradd",
+"encrypted password"
+],
+[
+"IV-1",
+"useradd: -d directorio y -g grupo principal",
+"man:useradd",
+"-d, --home-dir.*-g, --gid"
+],
+[
+"IV-1",
+"tail -f muestra lo que se añade",
+"man:tail",
+"output appended data as the file grows"
+],
+[
+"IV-1",
+"tar: -t lista el contenido",
+"man:tar",
+"-t, --list.{0,40}List the contents of an archive"
+],
+[
+"IV-1",
+"tar: -z usa gzip",
+"man:tar",
+"-z, --gzip"
+],
+[
+"IV-1",
+"ss: -l en escucha, -t TCP, -n numérico, -p proceso",
+"man:ss",
+"-n, --numeric.*-l, --listening.*-p, --processes.*-t, --tcp"
+],
+[
+"IV-1",
+"kill: SIGTERM por defecto; -9 no se captura",
+"man:signal",
+"SIGKILL.{0,3000}cannot be caught|cannot be caught, blocked, or ignored"
+],
+[
+"IV-1",
+"systemctl enable no arranca la unidad; --now, sí",
+"man:systemctl",
+"does not have the effect of also starting any of the units being enabled"
+],
+[
+"IV-1",
+"systemctl mask impide el inicio manual",
+"man:systemctl",
+"prohibits all kinds of activation of the unit, including enablement and manual activation"
+],
+[
+"IV-1",
+"journalctl: -u unidad y -n líneas",
+"man:journalctl",
+"-u, --unit=.*-n, --lines=|-n, --lines=.*-u, --unit="
+],
+[
+"IV-1",
+"hostname -f muestra el FQDN",
+"man:hostname",
+"-f, --fqdn, --long"
+],
+[
+"IV-1",
+"getfacl muestra nombre, propietario, grupo y ACL",
+"man:getfacl",
+"displays the file name, owner, the group, and the Access Control List"
+],
+[
+"IV-1",
+"lvextend -r amplía también el sistema de ficheros",
+"man:lvextend",
+"-r\\|--resizefs"
+],
+[
+"IV-1",
+"setenforce cambia entre enforcing y permissive",
+"man:setenforce",
+"Enforcing.*Permissive"
+],
+[
+"IV-1",
+"restorecon restaura los contextos",
+"man:restorecon",
+"restore file\\(s\\) default SELinux security contexts"
+],
+[
+"IV-1",
+"auditctl -w y -p",
+"man:auditctl",
+"-p \\[r\\|w\\|x\\|a\\]|-p"
+],
+[
+"IV-1",
+"usermod -aG añade",
+"man:usermod",
+"-a, --append Add the user to the supplementary group"
+],
+[
+"IV-1",
+"sfc /scannow",
+"ws:sfc",
+"/scannow.{0,80}Scans the integrity of all protected system files and repairs"
+],
+[
+"IV-1",
+"chkdsk /f corrige errores y /r localiza sectores",
+"ws:chkdsk",
+"/f.{0,40}Fixes errors on the disk.*/r.{0,40}Locates bad sectors"
+],
+[
+"IV-1",
+"net user: con * pide la contraseña",
+"ws:net-user",
+"asterisk.{0,120}password|\\* produces a prompt|prompt for the password"
+],
+[
+"IV-1",
+"tasklist: equipo local o remoto",
+"ws:tasklist",
+"currently running processes on the local computer or on a remote computer"
+],
+[
+"IV-1",
+"ipconfig /flushdns",
+"ws:ipconfig",
+"/flushdns.{0,60}Flushes and resets the contents of the DNS client resolver cache"
+],
+[
+"IV-1",
+"robocopy /e copia subdirectorios, también vacíos",
+"ws:robocopy",
+"/e.{0,60}Copies subdirectories\\. This option automatically includes empty directories"
+],
+[
+"IV-1",
+"gpresult: RSoP",
+"ws:gpresult",
+"Resultant Set of Policy"
+],
+[
+"IV-1",
+"dcdiag analiza el estado de los controladores de dominio",
+"ws:dcdiag",
+"analyzes the state of (one or more )?domain controllers|domain controllers"
+],
+[
+"IV-1",
+"arp -a muestra y -d borra",
+"ws:arp",
+"/a.*/d|-a.*-d"
+],
+[
+"IV-2",
+"XFS solo puede crecer con xfs_growfs",
+"man:xfs_growfs",
+"expands an existing XFS filesystem|expand an XFS filesystem"
+],
+[
+"IV-2",
+"ext4: resize2fs amplía o reduce",
+"man:resize2fs",
+"enlarge or shrink"
+],
+[
+"IV-2",
+"RAID 4: un disco de paridad; RAID 5: paridad distribuida",
+"man:md",
+"RAID4.{0,900}parity"
+],
+[
+"IV-2",
+"RAID 6: dos paridades",
+"man:md",
+"RAID6 is similar to RAID5, but can handle the loss of any two devices"
+],
+[
+"IV-2",
+"psql: \\l lista las bases de datos",
+"md:pg/doc/src/sgml/ref/psql-ref.sgml",
+"\\\\list|\\\\l\\["
+],
+[
+"IV-2",
+"pg_dump: copia lógica",
+"md:pg/doc/src/sgml/ref/pg_dump.sgml",
+"utility for (exporting|backing up) a"
+],
+[
+"IV-2",
+"iSCSI: TCP 3260",
+"rfc:7143",
+"3260"
+],
+[
+"IV-2",
+"NFSv4: TCP 2049",
+"rfc:7530",
+"2049"
+],
+[
+"IV-5",
+"OCSP: RFC 6960",
+"rfc:6960",
+"Online Certificate Status Protocol"
+],
+[
+"IV-5",
+"PKCS#1 / RSA",
+"rfc:8017",
+"RSA"
+],
+[
+"IV-5",
+"EdDSA: RFC 8032",
+"rfc:8032",
+"EdDSA"
+],
+[
+"IV-5",
+"ChaCha20-Poly1305: RFC 8439",
+"rfc:8439",
+"ChaCha20"
+],
+[
+"IV-5",
+"HMAC: RFC 2104",
+"rfc:2104",
+"HMAC"
+],
+[
+"IV-5",
+"Argon2: RFC 9106",
+"rfc:9106",
+"Argon2"
+],
+[
+"IV-5",
+"MD5 no debe usarse para firma",
+"rfc:6151",
+"MD5 is no longer acceptable where collision resistance is required"
+],
+[
+"IV-5",
+"SYN cookies contra SYN flood",
+"rfc:4987",
+"SYN Cookies"
+],
+[
+"IV-5",
+"OAuth 2.0: marco de autorización",
+"rfc:6749",
+"OAuth 2.0 authorization framework"
+],
+[
+"IV-5",
+"Kerberos: tiques y puerto 88",
+"rfc:4120",
+"ticket"
+],
+[
+"IV-5",
+"Filtrado de ruta inversa",
+"rfc:3704",
+"Reverse Path"
+],
+[
+"IV-5",
+"OWASP 2025: A03 cadena de suministro",
+"md:owasp/2025/docs/en/A03_2025-Software_Supply_Chain_Failures.md",
+"Software Supply Chain Failures"
+],
+[
+"IV-5",
+"OWASP 2025: A10 condiciones excepcionales",
+"md:owasp/2025/docs/en/A10_2025-Mishandling_of_Exceptional_Conditions.md",
+"Mishandling of Exceptional Conditions"
+],
+[
+"IV-5",
+"OWASP 2025: SSRF pasa a A01",
+"md:owasp/2025/docs/en/0x00_2025-Introduction.md",
+"(SSRF|Server-Side Request Forgery).{0,200}(rolled|consolidated|merged)"
+],
+[
+"IV-9",
+"PPTP: RFC 2637, control por TCP 1723 y datos por GRE",
+"rfc:2637",
+"1723"
+],
+[
+"IV-9",
+"PPTP usa GRE",
+"rfc:2637",
+"Generic Routing Encapsulation|enhanced GRE"
+],
+[
+"IV-9",
+"L2TP: RFC 2661, UDP 1701",
+"rfc:2661",
+"1701"
+],
+[
+"IV-9",
+"L2TPv3: RFC 3931",
+"rfc:3931",
+"Version 3"
+],
+[
+"IV-9",
+"AH: protocolo 51, sin cifrado",
+"rfc:4302",
+"51"
+],
+[
+"IV-9",
+"ESP: protocolo 50",
+"rfc:4303",
+"value 50|50"
+],
+[
+"IV-9",
+"AH y ESP: qué ofrece cada uno",
+"rfc:4301",
+"AH.{0,300}integrity and data origin authentication"
+],
+[
+"IV-9",
+"IKEv2: UDP 500 y 4500",
+"rfc:7296",
+"UDP ports 500 and 4500|ports 500 and/or 4500|port 500.*port 4500"
+],
+[
+"IV-9",
+"IPsec: modos transporte y túnel",
+"rfc:4301",
+"transport mode.*tunnel mode"
+],
+[
+"IV-9",
+"ESP en UDP para NAT",
+"rfc:3948",
+"UDP Encapsulation of IPsec ESP Packets"
+],
+[
+"IV-9",
+"SSH: puerto 22",
+"rfc:4253",
+"port 22"
+],
+[
+"IV-9",
+"RADIUS: RFC 2865",
+"rfc:2865",
+"Remote Authentication Dial In User Service"
+],
+[
+"IV-9",
+"iptables: filter es la tabla por defecto, con INPUT, FORWARD y OUTPUT",
+"man:iptables",
+"filter:? This is the default table.{0,200}INPUT.{0,120}FORWARD.{0,120}OUTPUT"
+],
+[
+"IV-9",
+"iptables: tablas nat, mangle, raw y security",
+"man:iptables",
+"nat.*mangle.*raw.*security"
+],
+[
+"IV-9",
+"iptables: DROP frente a REJECT",
+"man:iptables-extensions",
+"REJECT.{0,200}send back an error packet"
+],
+[
+"IV-9",
+"firewall-cmd --permanent exige --reload",
+"man:firewall-cmd",
+"permanent.{0,400}(reload|restart)"
+],
+[
+"IV-9",
+"firewall-cmd --runtime-to-permanent",
+"man:firewall-cmd",
+"--runtime-to-permanent Save active runtime configuration"
+],
+[
+"IV-9",
+"firewalld: zonas",
+"man:firewalld.zones",
+"drop.*block.*public.*dmz.*trusted"
+],
+[
+"IV-9",
+"ssh: -L, -R, -D y -J",
+"man:ssh",
+"-D.*-J.*-L.*-R"
+],
+[
+"IV-9",
+"authorized_keys guarda las claves públicas admitidas",
+"man:sshd",
+"authorized_keys.{0,120}public keys"
+],
+[
+"IV-9",
+"sshd -t comprueba la configuración",
+"man:sshd",
+"-t Test mode"
+],
+[
+"IV-9",
+"nft sustituye a iptables, ip6tables, arptables y ebtables",
+"man:nft",
+"nft.{0,200}packet filtering|nftables"
+],
+[
+"IV-9",
+"netsh advfirewall show currentprofile",
+"ws:netsh-advfirewall",
+"currentprofile"
+],
+[
+"IV-9",
+"netsh advfirewall set allprofiles state on",
+"ws:netsh-advfirewall",
+"allprofiles"
+],
+[
+"IV-9",
+"nc -v y -z",
+"man:nc_openbsd",
+"-v.*-z|verbose"
+],
+[
+"IV-10",
+"Token Ring y otras 802 sobre IP",
+"rfc:1042",
+"802.5"
+],
+[
+"IV-10",
+"VLAN: 802.1Q y PCP",
+"rfc:7042",
+"802.1Q"
+],
+[
+"IV-10",
+"DHCP: agente de retransmisión",
+"rfc:2131",
+"relay agent"
+],
+[
+"IV-10",
+"LACP y puente en Linux: STP 802.1D",
+"man:bridge",
+"STP|spanning"
+],
+[
+"IV-10",
+"Puente: guard y estados de STP",
+"man:bridge",
+"guard on.{0,200}|blocking|forwarding"
+],
+[
+"IV-6",
+"SIP: RFC 3261, 5060 y 5061 con TLS",
+"rfc:3261",
+"5060.*5061|5061"
+],
+[
+"IV-6",
+"SIP: métodos INVITE, ACK, CANCEL, BYE, REGISTER y OPTIONS",
+"rfc:3261",
+"REGISTER.*INVITE, ACK, (and )?CANCEL.*BYE.*OPTIONS|REGISTER for registering contact information, INVITE, ACK, and CANCEL for setting up sessions, BYE for terminating sessions, and OPTIONS"
+],
+[
+"IV-6",
+"RTP: RFC 3550",
+"rfc:3550",
+"RTP"
+],
+[
+"IV-6",
+"SRTP: RFC 3711",
+"rfc:3711",
+"Secure Real-time Transport Protocol"
+],
+[
+"IV-6",
+"SDP: RFC 8866",
+"rfc:8866",
+"Session Description Protocol"
+],
+[
+"IV-6",
+"MPLS: conmutación por etiquetas",
+"rfc:3031",
+"label"
+],
+[
+"IV-6",
+"VPLS: une redes como una sola LAN",
+"rfc:4762",
+"Virtual Private LAN Service|emulated LAN|VPLS"
+],
+[
+"IV-6",
+"STUN: RFC 8489",
+"rfc:8489",
+"NAT"
+],
+[
+"IV-6",
+"TURN: RFC 8656",
+"rfc:8656",
+"relay"
+],
+[
+"IV-6",
+"LPWAN: LoRaWAN, NB-IoT, Sigfox y Wi-SUN",
+"rfc:8376",
+"LoRaWAN.*NB-IoT.*Sigfox|LoRaWAN"
+],
+[
+"IV-1",
+"crontab: rangos de los campos; el 0 y el 7 son domingo",
+"man5:crontab",
+"minute 0-59 hour 0-23.{0,80}day of week 0-7 \\(0 or 7 is Sun"
+],
+[
+"IV-1",
+"crontab: con día del mes y de la semana, basta con uno",
+"man5:crontab",
+"run when either field matches the current time"
+],
+[
+"IV-2",
+"RAID 10 y RAID 0, 1, 4, 5 y 6 en Linux",
+"man:md",
+"RAID0.*RAID1.*RAID4.*RAID5.*RAID6.*RAID10"
+],
+[
+"IV-2",
+"LVM: pvcreate, vgcreate y lvcreate",
+"man:pvcreate",
+"physical volume"
+],
+[
+"IV-2",
+"LVM: grupo de volúmenes",
+"man:vgcreate",
+"volume group"
+],
+[
+"IV-2",
+"fsck -y responde sí",
+"man:fsck.ext4",
+"yes"
+],
+[
+"III-3",
+"READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ y SERIALIZABLE y sus anomalías",
+"md:pg2/doc/src/sgml/mvcc.sgml",
+"dirty read.*nonrepeatable read.*phantom read"
+],
+[
+"III-3",
+"PostgreSQL: READ COMMITTED por defecto",
+"md:pg2/doc/src/sgml/mvcc.sgml",
+"Read Committed.{0,60}is the default isolation level"
+],
+[
+"III-3",
+"SQL Server: READ COMMITTED por defecto",
+"md:sql/docs/t-sql/statements/set-transaction-isolation-level-transact-sql.md",
+"default"
+],
+[
+"III-3",
+"COUNT(*) cuenta filas; COUNT(expr), solo no nulos",
+"md:pg2/doc/src/sgml/func/func-aggregate.sgml",
+"number of input rows( in which the input value is not null)?"
+],
+[
+"III-3",
+"COALESCE devuelve el primer argumento no nulo",
+"md:pg2/doc/src/sgml/func/func-conditional.sgml",
+"returns the first of its arguments that is not null"
+],
+[
+"III-3",
+"BETWEEN incluye los extremos",
+"md:pg2/doc/src/sgml/func/func-comparison.sgml",
+"inclusive of the range endpoints|includ(es|ing) the range endpoints"
+],
+[
+"III-3",
+"UNION elimina duplicados; UNION ALL, no",
+"md:pg2/doc/src/sgml/queries.sgml",
+"eliminates duplicate rows.{0,120}UNION ALL"
+],
+[
+"III-3",
+"PRIMARY KEY equivale a UNIQUE y NOT NULL",
+"md:pg2/doc/src/sgml/ddl.sgml",
+"be both unique and not null"
+],
+[
+"III-3",
+"SAVEPOINT y ROLLBACK TO",
+"md:pg2/doc/src/sgml/ref/rollback_to.sgml",
+"ROLLBACK TO SAVEPOINT"
+],
+[
+"III-3",
+"SQL Server: disparadores DML, DDL y LOGON",
+"md:sql/docs/t-sql/statements/create-trigger-transact-sql.md",
+"DML, DDL, or (LOGON|logon) trigger|LOGON trigger"
+],
+[
+"III-3",
+"SQL Server: una tabla solo tiene un índice agrupado",
+"md:sql/docs/t-sql/statements/create-index-transact-sql.md",
+"one clustered index"
+],
+[
+"III-3",
+"Funciones de ventana: RANK deja huecos y DENSE_RANK no",
+"md:pg2/doc/src/sgml/func/func-window.sgml",
+"with gaps.*without gaps"
+],
+[
+"III-3",
+"CTE recursivas con WITH RECURSIVE",
+"md:pg2/doc/src/sgml/queries.sgml",
+"WITH RECURSIVE"
+],
+[
+"III-9",
+"git pull = fetch más integración",
+"md:git/Documentation/git-pull.adoc",
+"git fetch"
+],
+[
+"III-9",
+"git cherry-pick aplica commits existentes",
+"md:git/Documentation/git-cherry-pick.adoc",
+"Apply the changes introduced by some existing commits"
+],
+[
+"III-9",
+"git tag crea, lista o borra etiquetas",
+"md:git/Documentation/git-tag.adoc",
+"Create, list, delete or verify tags"
+],
+[
+"III-9",
+"Repositorio bare: sin árbol de trabajo",
+"md:git/Documentation/glossary-content.adoc",
+"bare repository.{0,300}does not have a locally checked-out copy"
+],
+[
+"III-9",
+"git clone copia un repositorio",
+"md:git/Documentation/git-clone.adoc",
+"Clone a repository into a new directory"
+],
+[
+"III-9",
+"git reset: soft, mixed y hard",
+"md:git/Documentation/git-reset.adoc",
+"--soft.*--mixed.*--hard|--mixed.*--soft.*--hard"
+],
+[
+"III-9",
+"git revert crea un commit que deshace",
+"md:git/Documentation/git-revert.adoc",
+"revert the changes"
+],
+[
+"III-9",
+"git rebase reaplica commits sobre otra base",
+"md:git/Documentation/git-rebase.adoc",
+"Reapply commits on top of another base tip"
+],
+[
+"III-9",
+"git stash guarda cambios",
+"md:git/Documentation/git-stash.adoc",
+"Stash the changes in a dirty working directory away"
+],
+[
+"III-9",
+"git blame muestra quién cambió cada línea",
+"md:git/Documentation/git-blame.adoc",
+"what revision and author last modified each line"
+],
+[
+"III-8",
+"WCAG: contraste AA de 4,5:1 y 3:1 en texto grande",
+"md:wcag/guidelines/sc/20/contrast-minimum.html",
+"4\\.5:1.*3:1"
+],
+[
+"III-8",
+"WCAG: contraste AAA de 7:1",
+"md:wcag/guidelines/sc/20/contrast-enhanced.html",
+"7:1"
+],
+[
+"III-8",
+"WCAG: principios perceptible, operable, comprensible y robusto",
+"md:wcag/guidelines/index.html",
+"Perceivable.*Operable.*Understandable.*Robust"
+],
+[
+"III-8",
+"WCAG 2.2: tamaño mínimo del objetivo 24 × 24 px CSS",
+"md:wcag/guidelines/sc/22/target-size-minimum.html",
+"24 by 24"
+],
+[
+"III-8",
+"WCAG: 4.1.1 retirado en la versión 2.2",
+"md:wcag/guidelines/index.html",
+"4\\.1\\.1 Parsing|obsolete and removed|Parsing \\(Obsolete"
+],
+[
+"III-8",
+"OWASP 2025: A01 control de acceso",
+"md:owasp/2025/docs/en/A01_2025-Broken_Access_Control.md",
+"Broken Access Control"
+],
+[
+"III-8",
+"OWASP 2025: A05 inyección",
+"md:owasp/2025/docs/en/A05_2025-Injection.md",
+"Injection"
+],
+[
+"III-6",
+"PUT idempotente y POST no",
+"rfc:9110",
+"PUT, DELETE, and safe request methods are idempotent"
+],
+[
+"III-6",
+"201 Created con Location",
+"rfc:9110",
+"201 \\(Created\\).{0,300}Location header field"
+],
+[
+"III-6",
+"202, 204, 409 y 415",
+"rfc:9110",
+"202 \\(Accepted\\).*204 \\(No Content\\).*409 \\(Conflict\\).*415 \\(Unsupported Media Type\\)"
+],
+[
+"III-6",
+"429 Too Many Requests",
+"rfc:6585",
+"429 Too Many Requests|429 status code"
+],
+[
+"III-6",
+"PATCH: ni seguro ni idempotente",
+"rfc:5789",
+"PATCH is neither safe nor idempotent"
+],
+[
+"III-6",
+"OAuth 2.0: cuatro roles",
+"rfc:6749",
+"OAuth defines four roles: resource owner.*resource server.*client.*authorization server"
+],
+[
+"III-6",
+"PKCE: RFC 7636",
+"rfc:7636",
+"Proof Key for Code Exchange"
+],
+[
+"III-6",
+"JWT: RFC 7519",
+"rfc:7519",
+"JSON Web Token"
+],
+[
+"III-6",
+"Token en Authorization: Bearer",
+"rfc:6750",
+"Authorization: Bearer"
+],
+[
+"III-6",
+"WebSocket: 101 Switching Protocols",
+"rfc:6455",
+"101 Switching Protocols"
+],
+[
+"III-6",
+"OpenAPI en JSON o YAML",
+"md:oas/versions/3.1.0.md",
+"JSON or YAML"
+],
+[
+"III-6",
+"Jakarta REST (JAX-RS): API para servicios REST",
+"md:jrest/jaxrs-spec/src/main/asciidoc/chapters/introduction/_introduction.adoc",
+"RESTful|REST"
+],
+[
+"III-2",
+"Python: sangría para agrupar",
+"md:py/Doc/reference/lexical_analysis.rst",
+"indentation level.{0,120}grouping of statements"
+],
+[
+"III-2",
+"Python: comprensión de listas",
+"md:py/Doc/tutorial/datastructures.rst",
+"List Comprehensions"
+],
+[
+"III-2",
+"C#: string es inmutable",
+"md:net/docs/csharp/language-reference/builtin-types/reference-types.md",
+"immutable"
+],
+[
+"III-5",
+".NET: recolector con generaciones 0, 1 y 2",
+"md:net/docs/standard/garbage-collection/fundamentals.md",
+"Generation 0.*Generation 1.*Generation 2"
+],
+[
+"III-5",
+"JPA: estados new, managed, detached y removed",
+"md:jpa/spec/src/main/asciidoc/ch03-entity-operations.adoc",
+"new.*managed.*detached.*removed"
+],
+[
+"III-5",
+"Servlet: init, service y destroy",
+"md:jserv/spec/src/main/asciidoc/servlet-spec-body.adoc",
+"init.*service.*destroy"
+],
+[
+"III-5",
+"Servlet: HttpSession y JSESSIONID",
+"md:jserv/spec/src/main/asciidoc/servlet-spec-body.adoc",
+"JSESSIONID"
+],
+[
+"III-7",
+"JSON: nombres y cadenas entre comillas dobles",
+"rfc:8259",
+"begins and ends with quotation marks"
+],
+[
+"III-7",
+"Cookies: Secure y HttpOnly",
+"rfc:6265",
+"Secure attribute limits the scope of the cookie to .secure. channels"
+],
+[
+"III-7",
+"Médias XML: text/xml y application/xml",
+"rfc:7303",
+"application/xml"
+],
+[
+"III-7",
+"HTTP: PATCH",
+"rfc:5789",
+"PATCH"
+],
+[
+"III-7",
+"multipart/form-data para ficheros",
+"rfc:7578",
+"multipart/form-data"
+],
+[
+"III-7",
+"URI: esquema, autoridad, ruta, consulta y fragmento",
+"rfc:3986",
+"scheme, authority, path, query, and fragment"
+],
+[
+"II-1",
+"UTF-8: de 1 a 4 octetos y compatible con ASCII",
+"rfc:3629",
+"sequences of 1 to 4 octets"
+],
+[
+"II-1",
+"UTF-16: 2 o 4 octetos con pares sustitutos",
+"rfc:2781",
+"surrogate"
+],
+[
+"II-1",
+"Base64: 3 octetos en 4 caracteres",
+"rfc:4648",
+"24-bit groups of input bits as output strings of 4 encoded characters"
+],
+[
+"II-1",
+"Orden de red big-endian",
+"rfc:791",
+"most significant|order of transmission"
+],
+[
+"II-2",
+"IPP: puerto 631",
+"rfc:8010",
+"631"
+],
+[
+"II-2",
+"LPD: puerto 515",
+"rfc:1179",
+"515"
+],
+[
+"II-2",
+"IPP/1.1: RFC 8011",
+"rfc:8011",
+"Internet Printing Protocol/1.1"
+],
+[
+"II-2",
+"SIP: puertos y métodos",
+"rfc:3261",
+"5061"
+],
+[
+"II-2",
+"RTP y RTCP",
+"rfc:3550",
+"RTCP"
+],
+[
+"II-2",
+"H.323: TCP 1720 en el registro de puertos",
+"rfc:4123",
+"1720|H.323"
+],
+[
+"II-2",
+"WebRTC: DTLS-SRTP obligatorio",
+"rfc:8827",
+"DTLS-SRTP"
+],
+[
+"II-2",
+"ICE: RFC 8445",
+"rfc:8445",
+"Interactive Connectivity Establishment"
+],
+[
+"II-2",
+"Opus: RFC 6716",
+"rfc:6716",
+"Opus"
+],
+[
+"II-2",
+"SFU y mezcladores: topologías RTP",
+"rfc:7667",
+"Selective Forwarding"
+],
+[
+"II-3",
+"CSV: líneas con CRLF",
+"rfc:4180",
+"delimited by a line break \\(CRLF\\)"
+],
+[
+"II-3",
+"CSV: campos con comas, comillas o saltos, entre comillas dobles",
+"rfc:4180",
+"containing line breaks \\(CRLF\\), double quotes, and commas should be enclosed in double-quotes"
+],
+[
+"II-3",
+"CSV: la comilla interior se duplica",
+"rfc:4180",
+"escaped by preceding it with another double quote"
+],
+[
+"II-3",
+"CSV: cabecera opcional",
+"rfc:4180",
+"optional header line"
+],
+[
+"II-3",
+"JSON: tipos de valor",
+"rfc:8259",
+"object, array, number, or string, or one of the following three literal names: false null true"
+],
+[
+"II-3",
+"JSON: objeto no ordenado y array ordenado",
+"rfc:8259",
+"An object is an unordered collection.*An array is an ordered sequence"
+],
+[
+"II-3",
+"JSON: UTF-8 entre sistemas",
+"rfc:8259",
+"MUST be encoded using UTF-8"
+],
+[
+"II-3",
+"gzip: RFC 1952",
+"rfc:1952",
+"GZIP"
+],
+[
+"II-3",
+"PNG: compresión sin pérdida",
+"rfc:2083",
+"lossless"
+],
+[
+"II-4",
+"nice: de -20 a 19",
+"man:nice",
+"-20 .{0,80}19"
+],
+[
+"II-4",
+"Señales: 9 SIGKILL y 15 SIGTERM",
+"man7:signal",
+"SIGKILL.{0,40}9.*SIGTERM.{0,40}15"
+],
+[
+"II-4",
+"El inodo no contiene el nombre",
+"man7:inode",
+"inode"
+],
+[
+"II-4",
+"Enlace duro y simbólico",
+"man:ln",
+"hard links by default, symbolic links with --symbolic"
+],
+[
+"II-4",
+"Estados de ps: D, R, S, T y Z",
+"man:ps",
+"D uninterruptible sleep.*R running or runnable.*S interruptible sleep.*Z defunct"
+],
+[
+"II-4",
+"Jerarquía: /etc configuración y /boot arranque",
+"man7:hier",
+"/boot.*/etc"
+],
+[
+"II-4",
+"chmod cambia permisos",
+"man:chmod",
+"change file mode bits"
+],
+[
+"II-4",
+"exFAT: ren cambia nombres en Windows",
+"ws:ren",
+"Renames files or directories"
+],
+[
+"II-4",
+"systemd es el PID 1",
+"man:systemd",
+"PID 1|first process on boot"
+],
+[
+"II-4",
+"Planificador: SCHED_FIFO, SCHED_RR y SCHED_DEADLINE",
+"man7:sched",
+"SCHED_DEADLINE.*SCHED_FIFO|SCHED_FIFO.*SCHED_DEADLINE"
+],
+[
+"II-5",
+"2PC: PREPARE TRANSACTION",
+"md:pg2/doc/src/sgml/ref/prepare_transaction.sgml",
+"two-phase commit"
+],
+[
+"II-5",
+"MVCC: leer no bloquea a escribir",
+"md:pg2/doc/src/sgml/mvcc.sgml",
+"reading never blocks writing and writing never blocks reading"
+],
+[
+"II-5",
+"WAL: el log antes que los datos",
+"md:pg2/doc/src/sgml/wal.sgml",
+"only after those changes have been logged"
+],
+[
+"II-5",
+"Interbloqueos detectados por el SGBD",
+"md:pg2/doc/src/sgml/mvcc.sgml",
+"automatically detects deadlock"
+],
+[
+"II-5",
+"Redis: SET y GET",
+"md:redis/commands/set.md",
+"Set key to hold the string value"
+],
+[
+"II-5",
+"Aislamiento: solo Serializable evita fantasmas según el estándar",
+"md:pg2/doc/src/sgml/mvcc.sgml",
+"phantom"
+],
+[
+"II-5",
+"Índice hash: solo igualdad",
+"md:pg2/doc/src/sgml/indices.sgml",
+"Hash indexes.{0,200}(simple )?equality"
+],
+[
+"II-5",
+"Índice B-tree: igualdad y rango",
+"md:pg2/doc/src/sgml/indices.sgml",
+"B-trees can handle equality and range queries"
+],
+[
+"IV-4",
+"DHCP: servidor en UDP 67 y cliente en 68",
+"rfc:2131",
+"port \\(67\\).{0,200}\\(68\\)"
+],
+[
+"IV-4",
+"SNMP: agente 161 y notificaciones 162",
+"rfc:3417",
+"161.*162"
+],
+[
+"IV-4",
+"syslog: PRI = categoría × 8 + severidad",
+"rfc:5424",
+"multiplying the Facility number by 8 and then adding the numerical value of the Severity"
+],
+[
+"IV-4",
+"Enlace local IPv4: 169.254/16",
+"rfc:3927",
+"169.254/16"
+],
+[
+"IV-3",
+"SMTP: 4yz temporal y 5yz permanente",
+"rfc:5321",
+"4yz Transient Negative.*5yz Permanent Negative"
+],
+[
+"IV-3",
+"MX: menor número, más preferente",
+"rfc:5321",
+"lower numbers are more preferred"
+],
+[
+"IV-3",
+"SPF: -all es fail y ~all softfail",
+"rfc:7208",
+"softfail"
+],
+[
+"IV-7",
+"IPv6: :: solo una vez y se abrevia el primer grupo si empatan",
+"rfc:5952",
+"the first sequence of zero bits MUST be shortened"
+],
+[
+"IV-7",
+"Ruta con el prefijo más largo",
+"rfc:1812",
+"longest"
+],
+[
+"IV-8",
+"304 sin cuerpo y petición condicional",
+"rfc:9110",
+"304 response is terminated by the end of the header section|304 \\(Not Modified\\) status code indicates that a conditional GET"
+],
+[
+"IV-8",
+"502: respuesta no válida del origen",
+"rfc:9110",
+"received an invalid response from an inbound server"
+],
+[
+"IV-8",
+"504: sin respuesta a tiempo",
+"rfc:9110",
+"did not receive a timely response"
+],
+[
+"IV-8",
+"AAAA: dirección IPv6",
+"rfc:3596",
+"AAAA"
+],
+[
+"IV-2",
+"iSCSI: puerto 3260",
+"rfc:7143",
+"3260"
+],
+[
+"III-3",
+"TRUNCATE en SQL Server se puede deshacer",
+"md:sql/docs/t-sql/statements/truncate-table-transact-sql.md",
+"can be rolled back within a transaction"
+],
+[
+"III-3",
+"TRUNCATE en PostgreSQL: transaccional",
+"md:pg2/doc/src/sgml/ref/truncate.sgml",
+"transaction-safe"
+],
+[
+"III-3",
+"TRUNCATE en PostgreSQL conserva las secuencias por defecto",
+"md:pg2/doc/src/sgml/ref/truncate.sgml",
+"Do not change the values of sequences. This is the default"
+],
+[
+"III-3",
+"NULLIF",
+"md:pg2/doc/src/sgml/func/func-conditional.sgml",
+"NULLIF.{0,80}returns a null value if"
+],
+[
+"III-5",
+".NET 11 STS hasta noviembre de 2028",
+"md:net/docs/core/releases-and-support.md",
+"NET 11 is an STS release.{0,120}November 2028"
+],
+[
+"III-5",
+"Spring Boot: Tomcat por defecto",
+"md:sb/documentation/spring-boot-docs/src/docs/antora/modules/reference/pages/web/servlet.adoc",
+"Tomcat"
+],
+[
+"III-6",
+"JWS: contenido en Base64url",
+"rfc:7515",
+"BASE64URL"
+]
+]

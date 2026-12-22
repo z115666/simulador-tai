@@ -67,7 +67,7 @@ El sistema operativo gestiona los recursos del equipo (CPU, memoria, E/S, ficher
 - Jerarquía FHS: / (raíz), /bin y /sbin (binarios), /etc (ficheros de configuración del sistema), /home (usuarios), /root (administrador), /var (datos variables: /var/log para registros), /tmp (temporales), /usr (programas y bibliotecas), /boot (arranque), /dev (dispositivos), /proc y /sys (sistemas de ficheros virtuales del kernel), /opt (software adicional), /mnt y /media (montajes).
 - Todo es un fichero: también los dispositivos. Permisos u/g/o con r=4, w=2, x=1 (754 = rwxr-xr--); especiales SUID (4), SGID (2) y sticky bit (1, en /tmp).
 - Órdenes básicas: ls, cd, pwd, cp, mv (mover y también RENOMBRAR: mv PAGOS RECIBOS), rm, mkdir, cat, less, grep, find, ps, top, kill, chmod, chown, df, du. El arranque y los servicios los gestiona systemd (systemctl) en la mayoría de distribuciones.
-- macOS es un Unix certificado con núcleo XNU (Darwin). Versiones recientes: 13 Ventura, 14 Sonoma, 15 Sequoia y, desde 2025, macOS 26 Tahoe (Apple numera todos sus sistemas por el año).
+- macOS es un Unix certificado con núcleo XNU (Darwin). Versiones recientes: 13 Ventura, 14 Sonoma, 15 Sequoia, 26 Tahoe (2025) y 27 Golden Gate (14-9-2026). Desde 2025 Apple numera todos sus sistemas por el año.
 
 ### 7. Sistemas operativos para dispositivos móviles
 | Aspecto | Android | iOS / iPadOS |
@@ -153,6 +153,7 @@ Tres procesos llegan en el instante 0 en este orden: P1 (5 unidades), P2 (3) y P
 | 14 | Upside Down Cake (interno) |
 | 15 | Vanilla Ice Cream (interno) |
 | 16 | Baklava (interno) |
+| 17 | Publicada en junio de 2026 |
 
 - ART compila con una combinación de compilación anticipada (AOT), en tiempo de ejecución (JIT) y guiada por perfiles. Los ficheros .dex contienen el bytecode.
 - Android NDK: desarrollo en C y C++. SÍ permite reutilizar código y bibliotecas de otros desarrolladores (preguntado en negativo).
@@ -160,7 +161,7 @@ Tres procesos llegan en el instante 0 en este orden: P1 (5 unidades), P2 (3) y P
 - Componentes de una aplicación Android: actividades, servicios, receptores de difusión y proveedores de contenido; se declaran en AndroidManifest.xml.
 - PenPoint OS no es una capa de personalización de Android (distractor de examen).
 - iOS: el sandboxing limita cada aplicación a sus propios recursos y datos (preguntado). El Secure Enclave protege las claves y los datos biométricos.
-- Versiones de macOS: 11 Big Sur, 12 Monterey, 13 Ventura, 14 Sonoma, 15 Sequoia y 26 Tahoe. Atención a la fecha del examen: la «más reciente» cambia cada año.
+- Versiones de macOS: 11 Big Sur, 12 Monterey, 13 Ventura, 14 Sonoma, 15 Sequoia, 26 Tahoe y 27 Golden Gate (septiembre de 2026). Atención a la fecha del examen: la «más reciente» cambia cada año.
 
 ### 14. Cómo lo pregunta el tribunal
 - Definiciones: PCB, kernel, hilo, proceso zombie, quantum y planificador a corto plazo.
@@ -200,7 +201,7 @@ Tres procesos llegan en el instante 0 en este orden: P1 (5 unidades), P2 (3) y P
 - **P:** ¿Para qué sirve el Android NDK? **R:** Para desarrollar partes de la app en código nativo C/C++.
 - **P:** Tipo de núcleo de Windows NT **R:** Híbrido.
 - **P:** Requisitos de seguridad de hardware de Windows 11 **R:** UEFI con Secure Boot y TPM 2.0.
-- **P:** Versión de macOS de 2025 **R:** macOS 26 Tahoe (Apple numera por año).
+- **P:** Versión de macOS de 2025 **R:** macOS 27 Golden Gate, de septiembre de 2026 (la anterior, macOS 26 Tahoe). Apple numera por año.
 - **P:** Proceso zombie **R:** Ha terminado, pero sigue en la tabla de procesos hasta que su padre recoge su estado.
 - **P:** ¿Qué planificador decide el proceso que entra en la CPU? **R:** El de corto plazo (short-term scheduler).
 - **P:** ¿Qué hace umask 022? **R:** Ficheros nuevos con 644 y directorios con 755.
