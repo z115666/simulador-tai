@@ -133,7 +133,83 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - Estrategia Nacional de Ciberseguridad 2025 (Orden PJC/522/2025). Equipos de respuesta: CCN-CERT (sector público y entidades de interés estratégico), INCIBE-CERT (ciudadanos y empresas) y ESPDEF-CERT (Defensa). Teléfono 017 de INCIBE para consultas de ciberseguridad.
 - Protección de datos: brechas de datos personales a la AEPD en 72 horas (RGPD, tema I.7). Notificación de incidentes del ENS al CCN-CERT a través de LUCIA.
 
-### 12. Cómo lo pregunta el tribunal
+### 12. Control de acceso y autenticación en detalle
+- Factores: algo que SÉ (contraseña, PIN), algo que TENGO (móvil, tarjeta, llave FIDO2) y algo que SOY (huella, iris). MFA exige factores de TIPOS DISTINTOS: iris + huella NO es MFA, porque los dos son biométricos (preguntado).
+- Biometría: FAR es la tasa de falsas aceptaciones; FRR, la de falsos rechazos; EER, el punto en que se igualan. Cuanto menor es el EER, mejor es el sistema.
+- Contraseñas: el CCN-CERT recomienda frases sin sentido evidente (preguntado). Se guardan con funciones lentas y con sal: Argon2, bcrypt, scrypt o PBKDF2. La SAL evita las tablas arcoíris y que dos contraseñas iguales den el mismo resumen.
+- Modelos: DAC (el propietario decide), MAC (etiquetas y niveles), RBAC (roles) y ABAC (atributos y contexto). Bell-LaPadula protege la CONFIDENCIALIDAD (no leer hacia arriba, no escribir hacia abajo); Biba, la INTEGRIDAD (al revés).
+- Tailgating o piggybacking: entrar detrás de alguien autorizado (preguntado). Se evita con esclusas, tornos y concienciación.
+- Inicio de sesión único: Kerberos (tiques, TCP y UDP 88), SAML 2.0 (XML), OAuth 2.0 (autorización) y OpenID Connect (autenticación sobre OAuth).
+
+### 13. Análisis de riesgos con cálculo
+- Fases de MAGERIT: activos (con sus dependencias y su valor), amenazas (degradación y frecuencia), salvaguardas, impacto residual y riesgo residual. Libros: Método, Catálogo de elementos y Guía de técnicas.
+- Análisis CUANTITATIVO: SLE (pérdida por incidente) = valor del activo × factor de exposición. ALE (pérdida anual esperada) = SLE × ARO (frecuencia anual).
+- Ejemplo: activo de 100.000 €, exposición del 40 % y un incidente cada 5 años → SLE = 40.000 €; ARO = 0,2; ALE = 8.000 € al año. Una salvaguarda de 3.000 € al año que reduzca el ARO a 0,05 deja el ALE en 2.000 €: ahorra 6.000 €, 3.000 € netos.
+- Tratamiento: mitigar, transferir o compartir, evitar y aceptar. El riesgo residual lo acepta la DIRECCIÓN.
+- Distractores usados en examen como metodología de riesgos: PRICE3 y PRINCE2.
+
+### 14. Criptografía: lo que se pregunta y lo que se confunde
+| Algoritmo | Tipo | Nota de examen |
+| --- | --- | --- |
+| AES | Simétrico, de bloque (128 bits) | Claves de 128, 192 o 256 |
+| GOST (28147-89) | Simétrico | Fue la respuesta a «cuál NO es asimétrico» |
+| ChaCha20, RC4 | Simétricos, de flujo | RC4 está roto |
+| RSA | Asimétrico | Factorización de números grandes |
+| ElGamal | Asimétrico | Logaritmo discreto |
+| ECDSA, EdDSA | Asimétricos, de FIRMA | Curvas elípticas |
+| Diffie-Hellman, ECDH | Acuerdo de claves | No cifra ni firma por sí mismo; sin autenticación es vulnerable a hombre en el medio |
+| SHA-2, SHA-3 | Resumen | No se descifran |
+
+- Claves necesarias para que n usuarios se comuniquen por parejas: con cifrado simétrico, n(n − 1)/2; con asimétrico, 2n claves (n pares). Con 10 usuarios: 45 frente a 20.
+- El CCN solo admite mecanismos de intercambio de claves con una fortaleza mínima de 112 bits (preguntado).
+- Cifrado de bloque: ECB repite patrones y es inseguro; CBC encadena; CTR y GCM funcionan como flujo; GCM añade autenticación.
+- Secreto perfecto hacia delante (PFS): claves de sesión efímeras (DHE, ECDHE), de modo que robar la clave privada no descifra sesiones antiguas.
+- CAdES es apropiado para firmar ficheros GRANDES, sobre todo si la firma contiene el documento original (preguntado). PAdES NO significa «Propietario Avanzado» ni es de Microsoft: es el formato para PDF.
+- Validación en línea de certificados: OCSP (preguntado). La lista de revocación es la CRL.
+- Cifrado de disco: BitLocker en Windows (hace falta la clave de recuperación para restaurar en otro equipo, preguntado), FileVault en macOS (preguntado) y LUKS en Linux.
+
+### 15. Herramientas del CCN y otras que se confunden
+| Herramienta | Para qué sirve |
+| --- | --- |
+| LUCIA | Gestión de ciberincidentes (ticketing) |
+| PILAR | Análisis y gestión de riesgos |
+| INES | Informe del estado de la seguridad |
+| CLARA | Cumplimiento técnico del ENS en equipos |
+| CLAUDIA | Detección de amenazas complejas en el PUESTO de usuario |
+| CARMEN | Detección de APT en la RED |
+| EMMA | Visibilidad y control de la red |
+| MARIA | Análisis ESTÁTICO de código dañino con varios motores antivirus |
+| MARTA | Análisis automatizado de ficheros en entorno aislado |
+| ADA | Plataforma de análisis avanzado de malware |
+| REYES | Intercambio de ciberinteligencia |
+| ELENA | Simulador de técnicas de cibervigilancia |
+| SAT INET | Sonda de alerta temprana. El túnel cifrado se inicia DESDE LA SONDA hacia el sistema central |
+
+- HIDS (en el equipo): OSSEC, Wazuh, Tripwire. NIDS (en la red): Snort, Suricata, Zeek.
+- Tipos de IPS: de red (NIPS), inalámbrico (WIPS), de host (HIPS) y de análisis del COMPORTAMIENTO de la red (NBA), adecuado para detectar tráfico inusual como un DoS (preguntado).
+- Bases de datos de vulnerabilidades: NVD, CVE. CVSS 3.x: ninguna (0), baja (0,1-3,9), media (4,0-6,9), alta (7,0-8,9) y crítica (9,0-10).
+
+### 16. Ataques con nombre propio y cómo reconocerlos
+- Defacement o desfiguración: cambiar la apariencia de una web (preguntado).
+- KRACK (2017): fuerza la reinstalación de una clave en WPA2 y la REUTILIZACIÓN del nonce con la MISMA clave. «Distinta clave» es la opción falsa del examen.
+- Smurf: ICMP a la dirección de difusión con origen falsificado. Fraggle: lo mismo con UDP. SYN flood: conexiones TCP a medio abrir; se mitiga con SYN cookies.
+- Ryuk, WannaCry (propagación por SMB, 2017), LockBit: ransomware. Regla de copias 3-2-1-1-0: tres copias, dos soportes, una fuera, una inmutable o desconectada y cero errores al restaurar.
+- Inyección: datos no confiables enviados a un intérprete como parte de una orden o consulta (definición de OWASP, preguntada).
+- APT: ataque selectivo de ciberespionaje o cibersabotaje bajo la dirección de un país u organización adversaria (preguntado).
+- AMENAZA es la causa potencial de un incidente; VULNERABILIDAD, la debilidad que se aprovecha (preguntado).
+- Dimensiones en un caso práctico: base de datos corrupta y usuarios sin acceso → INTEGRIDAD y DISPONIBILIDAD (preguntado). Fuga de datos → confidencialidad. No saber quién lo hizo → trazabilidad.
+- Hash publicado junto a una descarga: garantiza la INTEGRIDAD del fichero (preguntado). Si el atacante controla la web, puede cambiar también el hash: por eso es mejor una firma.
+
+### 17. CPD: cálculos y arquitecturas
+- Disponibilidad = MTBF / (MTBF + MTTR). Con 990 horas entre fallos y 10 de reparación: 99 %.
+- En serie, las disponibilidades se multiplican: 0,99 × 0,99 = 98,01 %. En paralelo (redundancia): 1 − (0,01 × 0,01) = 99,99 %.
+- Un año tiene 8.760 horas: 99,9 % equivale a 8,76 horas de parada; 99,99 %, a unos 52,6 minutos.
+- PUE: energía total del CPD dividida entre la que consumen los equipos TI. Con 1.500 kW y 1.000 kW: 1,5. Su inversa es el DCiE: 66,7 %.
+- Dimensionar un SAI: potencia aparente (VA) = potencia activa (W) / factor de potencia. 9 kW con factor 0,9 → 10 kVA, más un margen de crecimiento.
+- Infraestructura CONVERGENTE: definida por HARDWARE, con cómputo, red, almacenamiento y gestión en un paquete preconfigurado (preguntado). HIPERCONVERGENTE (HCI): definida por SOFTWARE sobre nodos x86.
+- RTO: tiempo máximo para recuperar el servicio. RPO: pérdida máxima de datos admisible, medida en tiempo. Centro de respaldo: frío, templado o caliente.
+
+### 18. Cómo lo pregunta el tribunal
 - Primera parte (74 preguntas oficiales entre 2018 y 2025): dimensiones y amenazas (phishing, vishing, smishing, tailgating, APT, ransomware, DDoS y Fraggle), herramientas del CCN, criptografía simétrica y asimétrica, firma y formatos AdES, hash, TIA-942 y TIER, RAID y copias de seguridad, honeypot, IDS e IPS.
 - Supuesto del Bloque IV: decidir qué dimensión afecta un incidente (por ejemplo, disponibilidad e integridad), elegir una medida del ENS, comprobar la integridad de una descarga con un hash, configurar TLS 1.2 como mínimo, aplicar 2FA, y usar comandos de copia y cifrado.
 
@@ -151,11 +227,29 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - OWASP Top 10:2025: la primera es la pérdida de control de acceso; las nuevas son la cadena de suministro (A03) y las condiciones excepcionales (A10); SSRF ya no es una categoría propia.
 - ML-KEM (FIPS 203) es para el encapsulado de claves; ML-DSA (FIPS 204) y SLH-DSA (FIPS 205), para la firma.
 - NIS2 no estaba transpuesta en España a finales de 2026.
+- Dos factores del mismo tipo (iris y huella) no son MFA.
+- Bell-LaPadula protege la confidencialidad; Biba, la integridad.
+- OAuth 2.0 autoriza; OpenID Connect autentica.
+- CLAUDIA vigila el puesto; CARMEN, la red.
+- MARIA hace análisis estático con varios antivirus; MARTA ejecuta en entorno aislado.
+- GOST es simétrico; ElGamal, asimétrico.
 
 ### Flashcards de memorización rápida
 - **P:** OWASP Top 10:2025 (A01 a A10) **R:** Control de acceso, configuración incorrecta, cadena de suministro, fallos criptográficos, inyección, diseño inseguro, autenticación, integridad, registro y alerta, y condiciones excepcionales.
 - **P:** Estándares poscuánticos del NIST (2024) **R:** FIPS 203 ML-KEM (claves), FIPS 204 ML-DSA y FIPS 205 SLH-DSA (firmas).
 - **P:** Reglamento de Ciberresiliencia (CRA) **R:** Reglamento (UE) 2024/2847: notificaciones desde el 11-9-2026 y requisitos completos desde el 11-12-2027.
+- **P:** ALE (pérdida anual esperada) **R:** SLE × ARO, con SLE = valor del activo × factor de exposición.
+- **P:** Claves simétricas para n usuarios por parejas **R:** n(n − 1)/2; con 10 usuarios, 45.
+- **P:** Disponibilidad a partir de MTBF y MTTR **R:** MTBF / (MTBF + MTTR).
+- **P:** PUE **R:** Energía total del CPD / energía de los equipos TI; el ideal se acerca a 1.
+- **P:** ¿Por qué iris + huella no es MFA? **R:** Porque los dos son del mismo tipo: algo que soy.
+- **P:** MARIA, MARTA y ADA **R:** MARIA: análisis estático multiantivirus. MARTA: análisis automatizado en entorno aislado. ADA: plataforma de análisis avanzado.
+- **P:** RTO y RPO **R:** RTO: tiempo máximo de recuperación. RPO: pérdida máxima de datos admisible.
+- **P:** Tailgating **R:** Entrar en una zona restringida detrás de una persona autorizada.
+- **P:** KRACK **R:** Reinstala una clave en WPA2 y fuerza la reutilización del nonce con la misma clave.
+- **P:** Bell-LaPadula **R:** No leer hacia arriba ni escribir hacia abajo: protege la confidencialidad.
+- **P:** Convergente e hiperconvergente **R:** Convergente: definida por hardware. Hiperconvergente: definida por software.
+- **P:** IPS de tipo NBA **R:** Analiza el comportamiento de la red para detectar tráfico inusual.
 
 ### Preguntas oficiales reales INAP 2019-2025 (49 preguntas)
 1. **[2025]** De acuerdo con el CCN-CERT, ¿cuál de los siguientes NO se considera un mecanismo de Autenticación Multi-Factor (MFA)?

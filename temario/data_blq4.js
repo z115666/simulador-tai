@@ -280,7 +280,225 @@ window.TAI_TEMARIO.IV = [
     ]
    },
    {
-    "h": "12. Cómo lo pregunta el tribunal",
+    "h": "12. Órdenes de Linux que ya han caído en examen",
+    "tabla": {
+     "cols": [
+      "Lo que te piden",
+      "Orden"
+     ],
+     "rows": [
+      [
+       "Seguir un registro en tiempo real",
+       "tail -f fichero"
+      ],
+      [
+       "Ver el contenido de un .tar sin extraerlo",
+       "tar tvf fichero.tar"
+      ],
+      [
+       "Copia comprimida de un directorio",
+       "tar -czf copia.tar.gz /srv/app/config/"
+      ],
+      [
+       "Puertos TCP en escucha (local)",
+       "ss -ltn"
+      ],
+      [
+       "Puertos abiertos de un servidor, vistos desde la red",
+       "nmap servidor"
+      ],
+      [
+       "Versión de la distribución",
+       "lsb_release -a en Debian; cat /etc/redhat-release en RHEL; cat /etc/os-release en ambas"
+      ],
+      [
+       "Versión del núcleo",
+       "uname -r"
+      ],
+      [
+       "PID de systemd",
+       "pidof systemd"
+      ],
+      [
+       "Nombre del equipo y nombre completo",
+       "hostname; hostname -f"
+      ],
+      [
+       "Dirección IP sin ifconfig",
+       "ip address (ifconfig está en el paquete net-tools)"
+      ],
+      [
+       "Buscar un paquete y ver su versión en Debian",
+       "apt-cache search salt; apt-cache show nginx | grep Version"
+      ],
+      [
+       "Propietario, grupo y ACL de un fichero",
+       "getfacl fichero"
+      ],
+      [
+       "Añadir un usuario a un grupo sin sacarlo de los demás",
+       "usermod -a -G docker udocker"
+      ],
+      [
+       "Crear un usuario con directorio y grupo principal",
+       "useradd -d /traslado/respaldo -g migracion usuario"
+      ],
+      [
+       "Ver y añadir rutas",
+       "ip route list; ip route add 10.254.252.0/24 via 10.253.1.254"
+      ],
+      [
+       "Analizar un bloqueo de SELinux",
+       "sealert (con los registros de auditd)"
+      ]
+     ]
+    },
+    "lista": [
+     "Sin la -a, usermod -G SUSTITUYE los grupos secundarios del usuario: es un error clásico.",
+     "La opción -p de useradd espera la contraseña ya CIFRADA. El examen de 2018 dio por buena la orden con la contraseña en claro; en la práctica, usa passwd.",
+     "hostname sin opciones da el nombre corto; con -f, el FQDN.",
+     "Auditoría en RHEL: auditd registra accesos y cambios según reglas. Contra la suplantación de IP: net.ipv4.conf.all.rp_filter=1 en sysctl, que activa el filtrado de ruta inversa."
+    ]
+   },
+   {
+    "h": "13. cron, systemd y SELinux con ejemplos",
+    "lista": [
+     "Campos de crontab: minuto (0-59), hora (0-23), día del mes (1-31), mes (1-12) y día de la semana (0-7; el 0 y el 7 son domingo).",
+     "0 5 8 11 * → a las 05:00 del día 8 de NOVIEMBRE (preguntado). */15 * * * * → cada 15 minutos. 30 22 * * 1-5 → a las 22:30 de lunes a viernes. 0 3 1 * * → a las 03:00 del día 1 de cada mes.",
+     "Si se rellenan a la vez día del mes y día de la semana, cron ejecuta la tarea cuando se cumple CUALQUIERA de los dos.",
+     "Órdenes: crontab -e edita, -l lista y -r borra toda la tabla. Tareas del sistema en /etc/crontab y /etc/cron.d, que añaden un campo con el usuario.",
+     "Unidades de systemd: .service (servicios), .socket, .timer (tareas), .mount y .target. Las propias se guardan en /etc/systemd/system; tras cambiarlas, systemctl daemon-reload.",
+     "systemctl mask impide arrancar un servicio incluso a mano; unmask lo revierte. systemctl --failed lista las unidades con error. systemd-analyze blame muestra qué retrasa el arranque.",
+     "SELinux: modos enforcing (bloquea), permissive (solo registra) y disabled. getenforce lo muestra; setenforce 0 pasa a permissive hasta el reinicio. ls -Z enseña los contextos; restorecon -Rv /var/www/html los restaura; semanage fcontext los define de forma permanente; setsebool -P cambia un booleano.",
+     "Caso típico: nginx da «permission denied», pero los permisos rwx son correctos → SELinux en enforcing → sealert o ausearch para ver la causa → restorecon. Desactivar SELinux NO es la solución."
+    ]
+   },
+   {
+    "h": "14. Órdenes de Windows que ya han caído en examen",
+    "tabla": {
+     "cols": [
+      "Lo que te piden",
+      "Orden"
+     ],
+     "rows": [
+      [
+       "Cambiar la contraseña de un usuario local",
+       "net user pepe *"
+      ],
+      [
+       "Datos de un usuario local",
+       "net user Infocentro"
+      ],
+      [
+       "Miembros del grupo de administradores",
+       "net localgroup administradores"
+      ],
+      [
+       "Directivas de cuentas y contraseñas locales",
+       "net accounts"
+      ],
+      [
+       "Servicios en ejecución",
+       "net start; en PowerShell, Get-Service | Where-Object {$_.Status -eq \"Running\"}"
+      ],
+      [
+       "Procesos",
+       "tasklist; en PowerShell, Get-Process"
+      ],
+      [
+       "Conjunto resultante de directivas (RSoP)",
+       "gpresult"
+      ],
+      [
+       "Crear un alias en PowerShell",
+       "Set-Alias"
+      ],
+      [
+       "Copiar todo un directorio",
+       "Copy-Item -Path \"C:\\DirectorioA\\*\" -Destination \"C:\\DirectorioB\" -Recurse"
+      ],
+      [
+       "Cambiar la extensión de varios ficheros",
+       "ren *.gz *.rar"
+      ],
+      [
+       "Instalar el rol de AD DS",
+       "Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools"
+      ],
+      [
+       "Crear un sitio de Active Directory",
+       "New-ADReplicationSite PLANI"
+      ],
+      [
+       "Vaciar la caché DNS del cliente",
+       "ipconfig /flushdns"
+      ],
+      [
+       "Reiniciar IIS",
+       "iisreset"
+      ]
+     ]
+    },
+    "lista": [
+     "Instalar el rol NO convierte el servidor en controlador de dominio: después hay que promoverlo con Install-ADDSDomainController o Install-ADDSForest.",
+     "PowerShell 7 (antes PowerShell Core) es de código abierto y funciona en Windows, Linux y macOS. Windows PowerShell 5.1 viene con Windows.",
+     "WSUS distribuye las actualizaciones de Microsoft dentro de la organización."
+    ]
+   },
+   {
+    "h": "15. Gestión de configuración, tickets y servicios web",
+    "lista": [
+     "Salt: el nodo de control es el MASTER y los gestionados, MINIONS. salt '*' disk.usage muestra el uso de disco de todos; salt-cp '*' fichero.txt /tmp copia un fichero; salt '*' test.ping comprueba que responden.",
+     "Ansible no necesita agente: usa SSH (o WinRM en Windows), inventario y playbooks YAML. IDEMPOTENCIA: ejecutar varias veces da el mismo resultado que hacerlo una.",
+     "Puppet usa agente y manifiestos declarativos; Chef, agente y recetas en Ruby; Terraform crea infraestructura y guarda su estado.",
+     "Herramientas de gestión de servicios (ITSM): Remedy/Helix, ServiceNow, Jira Service Management, GLPI y osTicket. Las dos últimas son de código abierto (osTicket, preguntado).",
+     "ITIL: incidencia (interrupción de un servicio; se busca restaurarlo), problema (causa de una o varias incidencias), error conocido (causa identificada con solución provisional), cambio y petición de servicio. CMDB: base de datos de elementos de configuración.",
+     "Prioridad = impacto × urgencia. SLA: acuerdo con el cliente; OLA: acuerdo interno; UC: contrato con un proveedor.",
+     "Apache: SSLSessionCacheTimeout fija los segundos que se conserva una sesión TLS en la caché (preguntado); Timeout y KeepAliveTimeout regulan las conexiones. apachectl configtest valida la configuración antes de recargar.",
+     "Tomcat: servidor de servlets y JSP. Configuración en server.xml y web.xml; aplicaciones en webapps; puerto 8080 por defecto."
+    ]
+   },
+   {
+    "h": "16. Resolución de averías paso a paso",
+    "tabla": {
+     "cols": [
+      "Síntoma",
+      "Comprobaciones, por orden"
+     ],
+     "rows": [
+      [
+       "Un servicio no arranca",
+       "systemctl status → journalctl -u → validar la configuración → puerto ocupado (ss -ltnp) → permisos y SELinux"
+      ],
+      [
+       "Disco lleno",
+       "df -h → du -sh /* → registros sin rotar → inodos agotados (df -i) → ficheros borrados pero abiertos (lsof +L1) → ampliar con LVM"
+      ],
+      [
+       "Equipo lento",
+       "uptime (carga media) → top (CPU) → free -h (memoria) → vmstat e iostat (E/S)"
+      ],
+      [
+       "No hay conexión",
+       "ip addr → ip route → ping a la puerta de enlace → ping a una IP externa → resolución DNS → puerto (nc -v) → cortafuegos"
+      ],
+      [
+       "Windows no inicia sesión en el dominio",
+       "DNS del cliente → hora sincronizada (Kerberos admite 5 minutos de diferencia) → conectividad con el DC → relación de confianza (Test-ComputerSecureChannel)"
+      ],
+      [
+       "Una GPO no se aplica",
+       "gpresult /r → vínculo y herencia → filtrado de seguridad → gpupdate /force → replicación entre DC"
+      ]
+     ]
+    },
+    "lista": [
+     "La carga media (load average) se compara con el número de núcleos: 4,00 en un equipo de 4 núcleos significa ocupación completa.",
+     "Metodología: identificar el síntoma, qué ha cambiado, formular una hipótesis, probar UN cambio cada vez, verificar y documentar."
+    ]
+   },
+   {
+    "h": "17. Cómo lo pregunta el tribunal",
     "lista": [
      "Primera parte (75 preguntas oficiales entre 2018 y 2025): órdenes de Linux (chmod, mkdir -p, kill, hostname -f, apt update, tar, fsck), de Windows (sfc, DISM, chkdsk, ipconfig, net localgroup, robocopy), Active Directory (FSMO, GPO, PSO) y tipos de mantenimiento.",
      "Supuesto del Bloque IV: casi siempre hay preguntas de diagnóstico: «el servicio no arranca» (systemctl status y journalctl), «no hay conexión» (ip route, ss, firewall-cmd), «disco lleno» (df -h, du -sh, lvextend -r), «replicación de AD» (repadmin, dcdiag), «copia de seguridad» (tar o robocopy) y versión del sistema (cat /etc/os-release, uname -r).",
@@ -304,7 +522,13 @@ window.TAI_TEMARIO.IV = [
    "chmod 644: el propietario lee y escribe; grupo y otros solo leen.",
    "El sticky bit (t) en /tmp impide borrar ficheros ajenos; SUID (s) ejecuta con los permisos del propietario.",
    "$? devuelve el código de salida del último comando; 0 significa éxito.",
-   "Windows 10 está fuera de soporte desde el 14-10-2025."
+   "Windows 10 está fuera de soporte desde el 14-10-2025.",
+   "usermod -G sin -a elimina al usuario de sus otros grupos secundarios.",
+   "crontab: el orden es minuto, hora, día del mes, mes y día de la semana.",
+   "setenforce 0 no es permanente: el cambio definitivo está en /etc/selinux/config.",
+   "Instalar AD-Domain-Services no promueve el servidor a controlador de dominio.",
+   "nmap mira puertos desde la red; ss, los del propio equipo.",
+   "Kerberos falla si la hora difiere más de 5 minutos entre cliente y controlador."
   ],
   "flashcards": [
    {
@@ -366,6 +590,26 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "Versión de la distribución y del núcleo",
     "b": "cat /etc/os-release (o /etc/redhat-release) y uname -r."
+   },
+   {
+    "f": "Significado de 0 5 8 11 * en crontab",
+    "b": "A las 05:00 del 8 de noviembre."
+   },
+   {
+    "f": "Listar el contenido de fichero.tar",
+    "b": "tar tvf fichero.tar."
+   },
+   {
+    "f": "Cambiar la contraseña de un usuario local en Windows",
+    "b": "net user pepe * (la pide sin mostrarla)."
+   },
+   {
+    "f": "Herramienta para analizar bloqueos de SELinux",
+    "b": "sealert."
+   },
+   {
+    "f": "Nodos de Salt",
+    "b": "Master (control) y minions (gestionados)."
    }
   ]
  },
@@ -2172,7 +2416,183 @@ window.TAI_TEMARIO.IV = [
     ]
    },
    {
-    "h": "12. Cómo lo pregunta el tribunal",
+    "h": "12. Control de acceso y autenticación en detalle",
+    "lista": [
+     "Factores: algo que SÉ (contraseña, PIN), algo que TENGO (móvil, tarjeta, llave FIDO2) y algo que SOY (huella, iris). MFA exige factores de TIPOS DISTINTOS: iris + huella NO es MFA, porque los dos son biométricos (preguntado).",
+     "Biometría: FAR es la tasa de falsas aceptaciones; FRR, la de falsos rechazos; EER, el punto en que se igualan. Cuanto menor es el EER, mejor es el sistema.",
+     "Contraseñas: el CCN-CERT recomienda frases sin sentido evidente (preguntado). Se guardan con funciones lentas y con sal: Argon2, bcrypt, scrypt o PBKDF2. La SAL evita las tablas arcoíris y que dos contraseñas iguales den el mismo resumen.",
+     "Modelos: DAC (el propietario decide), MAC (etiquetas y niveles), RBAC (roles) y ABAC (atributos y contexto). Bell-LaPadula protege la CONFIDENCIALIDAD (no leer hacia arriba, no escribir hacia abajo); Biba, la INTEGRIDAD (al revés).",
+     "Tailgating o piggybacking: entrar detrás de alguien autorizado (preguntado). Se evita con esclusas, tornos y concienciación.",
+     "Inicio de sesión único: Kerberos (tiques, TCP y UDP 88), SAML 2.0 (XML), OAuth 2.0 (autorización) y OpenID Connect (autenticación sobre OAuth)."
+    ]
+   },
+   {
+    "h": "13. Análisis de riesgos con cálculo",
+    "lista": [
+     "Fases de MAGERIT: activos (con sus dependencias y su valor), amenazas (degradación y frecuencia), salvaguardas, impacto residual y riesgo residual. Libros: Método, Catálogo de elementos y Guía de técnicas.",
+     "Análisis CUANTITATIVO: SLE (pérdida por incidente) = valor del activo × factor de exposición. ALE (pérdida anual esperada) = SLE × ARO (frecuencia anual).",
+     "Ejemplo: activo de 100.000 €, exposición del 40 % y un incidente cada 5 años → SLE = 40.000 €; ARO = 0,2; ALE = 8.000 € al año. Una salvaguarda de 3.000 € al año que reduzca el ARO a 0,05 deja el ALE en 2.000 €: ahorra 6.000 €, 3.000 € netos.",
+     "Tratamiento: mitigar, transferir o compartir, evitar y aceptar. El riesgo residual lo acepta la DIRECCIÓN.",
+     "Distractores usados en examen como metodología de riesgos: PRICE3 y PRINCE2."
+    ]
+   },
+   {
+    "h": "14. Criptografía: lo que se pregunta y lo que se confunde",
+    "tabla": {
+     "cols": [
+      "Algoritmo",
+      "Tipo",
+      "Nota de examen"
+     ],
+     "rows": [
+      [
+       "AES",
+       "Simétrico, de bloque (128 bits)",
+       "Claves de 128, 192 o 256"
+      ],
+      [
+       "GOST (28147-89)",
+       "Simétrico",
+       "Fue la respuesta a «cuál NO es asimétrico»"
+      ],
+      [
+       "ChaCha20, RC4",
+       "Simétricos, de flujo",
+       "RC4 está roto"
+      ],
+      [
+       "RSA",
+       "Asimétrico",
+       "Factorización de números grandes"
+      ],
+      [
+       "ElGamal",
+       "Asimétrico",
+       "Logaritmo discreto"
+      ],
+      [
+       "ECDSA, EdDSA",
+       "Asimétricos, de FIRMA",
+       "Curvas elípticas"
+      ],
+      [
+       "Diffie-Hellman, ECDH",
+       "Acuerdo de claves",
+       "No cifra ni firma por sí mismo; sin autenticación es vulnerable a hombre en el medio"
+      ],
+      [
+       "SHA-2, SHA-3",
+       "Resumen",
+       "No se descifran"
+      ]
+     ]
+    },
+    "lista": [
+     "Claves necesarias para que n usuarios se comuniquen por parejas: con cifrado simétrico, n(n − 1)/2; con asimétrico, 2n claves (n pares). Con 10 usuarios: 45 frente a 20.",
+     "El CCN solo admite mecanismos de intercambio de claves con una fortaleza mínima de 112 bits (preguntado).",
+     "Cifrado de bloque: ECB repite patrones y es inseguro; CBC encadena; CTR y GCM funcionan como flujo; GCM añade autenticación.",
+     "Secreto perfecto hacia delante (PFS): claves de sesión efímeras (DHE, ECDHE), de modo que robar la clave privada no descifra sesiones antiguas.",
+     "CAdES es apropiado para firmar ficheros GRANDES, sobre todo si la firma contiene el documento original (preguntado). PAdES NO significa «Propietario Avanzado» ni es de Microsoft: es el formato para PDF.",
+     "Validación en línea de certificados: OCSP (preguntado). La lista de revocación es la CRL.",
+     "Cifrado de disco: BitLocker en Windows (hace falta la clave de recuperación para restaurar en otro equipo, preguntado), FileVault en macOS (preguntado) y LUKS en Linux."
+    ]
+   },
+   {
+    "h": "15. Herramientas del CCN y otras que se confunden",
+    "tabla": {
+     "cols": [
+      "Herramienta",
+      "Para qué sirve"
+     ],
+     "rows": [
+      [
+       "LUCIA",
+       "Gestión de ciberincidentes (ticketing)"
+      ],
+      [
+       "PILAR",
+       "Análisis y gestión de riesgos"
+      ],
+      [
+       "INES",
+       "Informe del estado de la seguridad"
+      ],
+      [
+       "CLARA",
+       "Cumplimiento técnico del ENS en equipos"
+      ],
+      [
+       "CLAUDIA",
+       "Detección de amenazas complejas en el PUESTO de usuario"
+      ],
+      [
+       "CARMEN",
+       "Detección de APT en la RED"
+      ],
+      [
+       "EMMA",
+       "Visibilidad y control de la red"
+      ],
+      [
+       "MARIA",
+       "Análisis ESTÁTICO de código dañino con varios motores antivirus"
+      ],
+      [
+       "MARTA",
+       "Análisis automatizado de ficheros en entorno aislado"
+      ],
+      [
+       "ADA",
+       "Plataforma de análisis avanzado de malware"
+      ],
+      [
+       "REYES",
+       "Intercambio de ciberinteligencia"
+      ],
+      [
+       "ELENA",
+       "Simulador de técnicas de cibervigilancia"
+      ],
+      [
+       "SAT INET",
+       "Sonda de alerta temprana. El túnel cifrado se inicia DESDE LA SONDA hacia el sistema central"
+      ]
+     ]
+    },
+    "lista": [
+     "HIDS (en el equipo): OSSEC, Wazuh, Tripwire. NIDS (en la red): Snort, Suricata, Zeek.",
+     "Tipos de IPS: de red (NIPS), inalámbrico (WIPS), de host (HIPS) y de análisis del COMPORTAMIENTO de la red (NBA), adecuado para detectar tráfico inusual como un DoS (preguntado).",
+     "Bases de datos de vulnerabilidades: NVD, CVE. CVSS 3.x: ninguna (0), baja (0,1-3,9), media (4,0-6,9), alta (7,0-8,9) y crítica (9,0-10)."
+    ]
+   },
+   {
+    "h": "16. Ataques con nombre propio y cómo reconocerlos",
+    "lista": [
+     "Defacement o desfiguración: cambiar la apariencia de una web (preguntado).",
+     "KRACK (2017): fuerza la reinstalación de una clave en WPA2 y la REUTILIZACIÓN del nonce con la MISMA clave. «Distinta clave» es la opción falsa del examen.",
+     "Smurf: ICMP a la dirección de difusión con origen falsificado. Fraggle: lo mismo con UDP. SYN flood: conexiones TCP a medio abrir; se mitiga con SYN cookies.",
+     "Ryuk, WannaCry (propagación por SMB, 2017), LockBit: ransomware. Regla de copias 3-2-1-1-0: tres copias, dos soportes, una fuera, una inmutable o desconectada y cero errores al restaurar.",
+     "Inyección: datos no confiables enviados a un intérprete como parte de una orden o consulta (definición de OWASP, preguntada).",
+     "APT: ataque selectivo de ciberespionaje o cibersabotaje bajo la dirección de un país u organización adversaria (preguntado).",
+     "AMENAZA es la causa potencial de un incidente; VULNERABILIDAD, la debilidad que se aprovecha (preguntado).",
+     "Dimensiones en un caso práctico: base de datos corrupta y usuarios sin acceso → INTEGRIDAD y DISPONIBILIDAD (preguntado). Fuga de datos → confidencialidad. No saber quién lo hizo → trazabilidad.",
+     "Hash publicado junto a una descarga: garantiza la INTEGRIDAD del fichero (preguntado). Si el atacante controla la web, puede cambiar también el hash: por eso es mejor una firma."
+    ]
+   },
+   {
+    "h": "17. CPD: cálculos y arquitecturas",
+    "lista": [
+     "Disponibilidad = MTBF / (MTBF + MTTR). Con 990 horas entre fallos y 10 de reparación: 99 %.",
+     "En serie, las disponibilidades se multiplican: 0,99 × 0,99 = 98,01 %. En paralelo (redundancia): 1 − (0,01 × 0,01) = 99,99 %.",
+     "Un año tiene 8.760 horas: 99,9 % equivale a 8,76 horas de parada; 99,99 %, a unos 52,6 minutos.",
+     "PUE: energía total del CPD dividida entre la que consumen los equipos TI. Con 1.500 kW y 1.000 kW: 1,5. Su inversa es el DCiE: 66,7 %.",
+     "Dimensionar un SAI: potencia aparente (VA) = potencia activa (W) / factor de potencia. 9 kW con factor 0,9 → 10 kVA, más un margen de crecimiento.",
+     "Infraestructura CONVERGENTE: definida por HARDWARE, con cómputo, red, almacenamiento y gestión en un paquete preconfigurado (preguntado). HIPERCONVERGENTE (HCI): definida por SOFTWARE sobre nodos x86.",
+     "RTO: tiempo máximo para recuperar el servicio. RPO: pérdida máxima de datos admisible, medida en tiempo. Centro de respaldo: frío, templado o caliente."
+    ]
+   },
+   {
+    "h": "18. Cómo lo pregunta el tribunal",
     "lista": [
      "Primera parte (74 preguntas oficiales entre 2018 y 2025): dimensiones y amenazas (phishing, vishing, smishing, tailgating, APT, ransomware, DDoS y Fraggle), herramientas del CCN, criptografía simétrica y asimétrica, firma y formatos AdES, hash, TIA-942 y TIER, RAID y copias de seguridad, honeypot, IDS e IPS.",
      "Supuesto del Bloque IV: decidir qué dimensión afecta un incidente (por ejemplo, disponibilidad e integridad), elegir una medida del ENS, comprobar la integridad de una descarga con un hash, configurar TLS 1.2 como mínimo, aplicar 2FA, y usar comandos de copia y cifrado."
@@ -2192,7 +2612,13 @@ window.TAI_TEMARIO.IV = [
    "MAGERIT es una metodología de análisis de riesgos; PRINCE2 no lo es.",
    "OWASP Top 10:2025: la primera es la pérdida de control de acceso; las nuevas son la cadena de suministro (A03) y las condiciones excepcionales (A10); SSRF ya no es una categoría propia.",
    "ML-KEM (FIPS 203) es para el encapsulado de claves; ML-DSA (FIPS 204) y SLH-DSA (FIPS 205), para la firma.",
-   "NIS2 no estaba transpuesta en España a finales de 2026."
+   "NIS2 no estaba transpuesta en España a finales de 2026.",
+   "Dos factores del mismo tipo (iris y huella) no son MFA.",
+   "Bell-LaPadula protege la confidencialidad; Biba, la integridad.",
+   "OAuth 2.0 autoriza; OpenID Connect autentica.",
+   "CLAUDIA vigila el puesto; CARMEN, la red.",
+   "MARIA hace análisis estático con varios antivirus; MARTA ejecuta en entorno aislado.",
+   "GOST es simétrico; ElGamal, asimétrico."
   ],
   "flashcards": [
    {
@@ -2206,6 +2632,54 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "Reglamento de Ciberresiliencia (CRA)",
     "b": "Reglamento (UE) 2024/2847: notificaciones desde el 11-9-2026 y requisitos completos desde el 11-12-2027."
+   },
+   {
+    "f": "ALE (pérdida anual esperada)",
+    "b": "SLE × ARO, con SLE = valor del activo × factor de exposición."
+   },
+   {
+    "f": "Claves simétricas para n usuarios por parejas",
+    "b": "n(n − 1)/2; con 10 usuarios, 45."
+   },
+   {
+    "f": "Disponibilidad a partir de MTBF y MTTR",
+    "b": "MTBF / (MTBF + MTTR)."
+   },
+   {
+    "f": "PUE",
+    "b": "Energía total del CPD / energía de los equipos TI; el ideal se acerca a 1."
+   },
+   {
+    "f": "¿Por qué iris + huella no es MFA?",
+    "b": "Porque los dos son del mismo tipo: algo que soy."
+   },
+   {
+    "f": "MARIA, MARTA y ADA",
+    "b": "MARIA: análisis estático multiantivirus. MARTA: análisis automatizado en entorno aislado. ADA: plataforma de análisis avanzado."
+   },
+   {
+    "f": "RTO y RPO",
+    "b": "RTO: tiempo máximo de recuperación. RPO: pérdida máxima de datos admisible."
+   },
+   {
+    "f": "Tailgating",
+    "b": "Entrar en una zona restringida detrás de una persona autorizada."
+   },
+   {
+    "f": "KRACK",
+    "b": "Reinstala una clave en WPA2 y fuerza la reutilización del nonce con la misma clave."
+   },
+   {
+    "f": "Bell-LaPadula",
+    "b": "No leer hacia arriba ni escribir hacia abajo: protege la confidencialidad."
+   },
+   {
+    "f": "Convergente e hiperconvergente",
+    "b": "Convergente: definida por hardware. Hiperconvergente: definida por software."
+   },
+   {
+    "f": "IPS de tipo NBA",
+    "b": "Analiza el comportamiento de la red para detectar tráfico inusual."
    }
   ]
  },
@@ -4863,7 +5337,138 @@ window.TAI_TEMARIO.IV = [
     ]
    },
    {
-    "h": "10. Cómo lo pregunta el tribunal",
+    "h": "10. Diseño resuelto: política de cortafuegos con DMZ",
+    "p": "Escenario: red interna 10.10.0.0/16, DMZ 172.19.50.0/27 con un servidor web (.10) y un proxy inverso (.11), y base de datos interna 10.10.20.5.",
+    "tabla": {
+     "cols": [
+      "N.º",
+      "Origen",
+      "Destino",
+      "Servicio",
+      "Acción"
+     ],
+     "rows": [
+      [
+       "1",
+       "Internet",
+       "172.19.50.11",
+       "TCP 443",
+       "Permitir"
+      ],
+      [
+       "2",
+       "172.19.50.11",
+       "172.19.50.10",
+       "TCP 8443",
+       "Permitir"
+      ],
+      [
+       "3",
+       "172.19.50.10",
+       "10.10.20.5",
+       "TCP 3306",
+       "Permitir"
+      ],
+      [
+       "4",
+       "Red de administración",
+       "DMZ",
+       "TCP 22",
+       "Permitir y registrar"
+      ],
+      [
+       "5",
+       "DMZ",
+       "Red interna",
+       "Cualquiera",
+       "Denegar y registrar"
+      ],
+      [
+       "6",
+       "Cualquiera",
+       "Cualquiera",
+       "Cualquiera",
+       "Denegar (regla final)"
+      ]
+     ]
+    },
+    "lista": [
+     "Las reglas se evalúan POR ORDEN y se aplica la primera que coincide: las específicas van antes que las generales. Si la 5 estuviera antes que la 3, la web perdería la base de datos.",
+     "Una regla que nunca se cumple porque otra anterior ya la cubre se llama regla ENSOMBRECIDA.",
+     "DROP descarta sin avisar; REJECT descarta y responde con un error. Hacia internet se suele preferir DROP.",
+     "NAT de destino (publicar un servidor interno) y NAT de origen o enmascaramiento (salida de muchos equipos con una IP pública). NAT no sustituye al cortafuegos.",
+     "Revisión periódica: reglas sin uso, caducadas, con origen «cualquiera» o sin responsable. Cada cambio, con petición, aprobación y marcha atrás."
+    ]
+   },
+   {
+    "h": "11. iptables, nftables y firewalld en la práctica",
+    "lista": [
+     "iptables: tablas filter (por defecto), nat, mangle, raw y security; cadenas INPUT (hacia el equipo), OUTPUT (desde el equipo) y FORWARD (lo atraviesa); en nat, PREROUTING y POSTROUTING.",
+     "Permitir SSH desde una red: iptables -A INPUT -p tcp -s 10.10.5.0/24 --dport 22 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT.",
+     "Política por defecto: iptables -P INPUT DROP. Antes hay que permitir las conexiones establecidas y la propia sesión SSH, o se pierde el acceso.",
+     "Opciones: -A añade al final, -I inserta al principio, -D borra, -L lista, -n no resuelve nombres, -F vacía.",
+     "nftables sustituye a iptables: una sola herramienta (nft) para IPv4, IPv6, ARP y puentes.",
+     "firewalld trabaja con ZONAS (public, internal, dmz, trusted, drop, block) asociadas a interfaces u orígenes. firewall-cmd --runtime-to-permanent guarda lo que está en ejecución.",
+     "Windows: tres perfiles, dominio, privado y público. Una regla de BLOQUEO prevalece sobre una de permiso."
+    ]
+   },
+   {
+    "h": "12. SSH y VPN: configuración y diagnóstico",
+    "lista": [
+     "Claves SSH: ssh-keygen -t ed25519 genera el par; ssh-copy-id usuario@servidor instala la pública en ~/.ssh/authorized_keys. La privada debe tener permisos 600.",
+     "Túneles: ssh -L 8080:interno:80 pasarela (local: accedo a un servicio remoto), ssh -R (remoto: publico uno mío) y ssh -D 1080 (dinámico, proxy SOCKS). Salto: ssh -J bastion destino.",
+     "Servidor: /etc/ssh/sshd_config con PermitRootLogin no, PasswordAuthentication no, AllowUsers y MaxAuthTries. sshd -t comprueba la sintaxis antes de recargar.",
+     "IKEv2 establece primero la SA de IKE (canal protegido) y después las SA hijas para el tráfico. En IKEv1: fase 1 (modo principal o agresivo) y fase 2 (modo rápido).",
+     "Autenticación de los extremos en IPsec: clave precompartida (sencilla, no escala) o certificados (recomendado).",
+     "Una VPN entre dos sedes no funciona: conectividad UDP 500 y 4500 → propuestas de cifrado iguales → clave o certificado → redes locales y remotas definidas al revés en cada extremo → rutas → reglas del cortafuegos.",
+     "Túnel completo: todo el tráfico va por la VPN (más control). Túnel dividido (split tunneling): solo el corporativo (menos carga, más riesgo).",
+     "MTU: el encapsulado añade bytes. Si las páginas pequeñas cargan y las grandes no, sospecha de fragmentación y ajusta el MSS.",
+     "PPTP: control por TCP 1723 y datos por GRE (protocolo IP 47). L2TP: UDP 1701. SSTP: TCP 443."
+    ]
+   },
+   {
+    "h": "13. Vigilancia de la red: leer las señales",
+    "tabla": {
+     "cols": [
+      "Indicio",
+      "Posible causa"
+     ],
+     "rows": [
+      [
+       "Muchos SYN sin completar hacia un servidor",
+       "SYN flood"
+      ],
+      [
+       "Un origen que prueba muchos puertos",
+       "Escaneo"
+      ],
+      [
+       "Dos IP con la misma MAC en la tabla ARP",
+       "Envenenamiento ARP"
+      ],
+      [
+       "Consultas DNS largas y constantes a un mismo dominio",
+       "Exfiltración por túnel DNS"
+      ],
+      [
+       "Conexiones salientes a intervalos regulares",
+       "Baliza hacia un servidor de mando y control"
+      ],
+      [
+       "Muchos inicios de sesión fallidos en cuentas distintas desde una IP",
+       "Rociado de contraseñas (password spraying)"
+      ]
+     ]
+    },
+    "lista": [
+     "Falso positivo: alerta sin ataque. Falso NEGATIVO: ataque sin alerta, el más peligroso.",
+     "Un IDS recibe una copia del tráfico (puerto espejo o TAP): si falla, la red sigue. Un IPS va EN LÍNEA: si falla, puede cortar el tráfico (fail-close) o dejarlo pasar (fail-open).",
+     "NetFlow o IPFIX dan metadatos de los flujos (quién, con quién, cuánto); una captura con tcpdump o Wireshark da el contenido.",
+     "tcpdump -i eth0 host 10.0.4.22 and port 443 -w captura.pcap guarda el tráfico de ese equipo y puerto."
+    ]
+   },
+   {
+    "h": "14. Cómo lo pregunta el tribunal",
     "lista": [
      "Primera parte: definiciones (pharming, DMZ, portal cautivo, DPI, AAA, mínimo privilegio), protocolos VPN por capa (cuál no es de capa 2, cuál usa TLS), WireGuard, MACsec (802.1AE), guía CCN-STIC de VPN (836), RFC de PPTP (2637).",
      "Supuesto de sistemas: comandos de firewall-cmd y netsh advfirewall, comprobar un puerto con nc, ejecutar comandos remotos con ssh, puerto de SSH (22), doble factor en el teletrabajo, AES para la confidencialidad, qué hardware filtra por IP y puerto.",
@@ -4886,7 +5491,12 @@ window.TAI_TEMARIO.IV = [
    "El teletrabajador NO debe tener los mismos privilegios remotos que en local: mínimos.",
    "Contraseña + código por SMS es doble factor de autenticación.",
    "Con firewall-cmd --permanent la regla no se activa hasta hacer --reload.",
-   "Pharming manipula el DNS o el fichero hosts; phishing engaña con un mensaje."
+   "Pharming manipula el DNS o el fichero hosts; phishing engaña con un mensaje.",
+   "Las reglas del cortafuegos se aplican por orden: gana la primera coincidencia.",
+   "DROP no responde; REJECT sí.",
+   "Un IPS está en línea; un IDS recibe una copia.",
+   "La clave que se copia al servidor es la PÚBLICA; la privada no sale del cliente.",
+   "PPTP usa TCP 1723 y GRE; L2TP, UDP 1701; IKE, UDP 500 y 4500."
   ],
   "flashcards": [
    {
@@ -4948,6 +5558,22 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "Principio de mínimo privilegio (ENS)",
     "b": "Cada usuario recibe solo los permisos estrictamente necesarios para sus funciones."
+   },
+   {
+    "f": "Cadenas de la tabla filter de iptables",
+    "b": "INPUT, OUTPUT y FORWARD."
+   },
+   {
+    "f": "ssh -L, -R y -D",
+    "b": "Túnel local, remoto y dinámico (SOCKS)."
+   },
+   {
+    "f": "Falso negativo",
+    "b": "Ataque que el sistema no detecta."
+   },
+   {
+    "f": "Puertos de IKE",
+    "b": "UDP 500 y, con NAT, UDP 4500."
    }
   ]
  },
@@ -5322,7 +5948,94 @@ window.TAI_TEMARIO.IV = [
     ]
    },
    {
-    "h": "10. Cómo lo pregunta el tribunal",
+    "h": "10. Diseño resuelto: VLAN y direccionamiento de una sede",
+    "p": "Se dispone de 10.20.30.0/24 para cuatro VLAN: usuarios (100 equipos), voz (50 teléfonos), servidores (20) y gestión (10). Se reparte de mayor a menor (VLSM).",
+    "tabla": {
+     "cols": [
+      "VLAN",
+      "Necesita",
+      "Subred",
+      "Rango útil",
+      "Difusión"
+     ],
+     "rows": [
+      [
+       "10 Usuarios",
+       "100",
+       "10.20.30.0/25",
+       ".1 a .126",
+       ".127"
+      ],
+      [
+       "20 Voz",
+       "50",
+       "10.20.30.128/26",
+       ".129 a .190",
+       ".191"
+      ],
+      [
+       "30 Servidores",
+       "20",
+       "10.20.30.192/27",
+       ".193 a .222",
+       ".223"
+      ],
+      [
+       "99 Gestión",
+       "10",
+       "10.20.30.224/28",
+       ".225 a .238",
+       ".239"
+      ]
+     ]
+    },
+    "lista": [
+     "Quedan libres de la .240 a la .255 (una /28). Equipos útiles = 2 elevado a los bits de host, menos 2.",
+     "Ejemplos preguntados: 10.20.30.0/26 → red .0 y difusión .63. 10.1.248.0/21 → difusión 10.1.255.255.",
+     "Método del salto: 256 menos el valor de la máscara en el octeto que cambia. Con /26 (192), el salto es 64: 0, 64, 128 y 192.",
+     "Puertos de ACCESO: una VLAN, sin etiqueta. Puertos TRONCALES: varias VLAN etiquetadas con 802.1Q. Un teléfono IP usa la VLAN de voz etiquetada y pasa la de datos al PC.",
+     "Para comunicar VLAN hace falta capa 3: un switch de capa 3 con interfaces SVI o un router con subinterfaces (router-on-a-stick).",
+     "El DHCP no cruza routers: hace falta un agente de reenvío (DHCP relay, ip helper-address)."
+    ]
+   },
+   {
+    "h": "11. Configuración básica de un switch (estilo Cisco)",
+    "lista": [
+     "Crear una VLAN: vlan 10 → name USUARIOS.",
+     "Puerto de acceso: interface g0/1 → switchport mode access → switchport access vlan 10 → spanning-tree portfast → spanning-tree bpduguard enable.",
+     "Troncal: interface g0/24 → switchport mode trunk → switchport trunk allowed vlan 10,20,99 → switchport nonegotiate.",
+     "Port security: switchport port-security → maximum 2 → mac-address sticky → violation restrict.",
+     "Acciones ante una violación: PROTECT descarta sin avisar; RESTRICT descarta, registra y cuenta; SHUTDOWN (por defecto) desactiva el puerto (err-disabled).",
+     "Comprobación: show vlan brief, show interfaces trunk, show mac address-table, show spanning-tree, show port-security. Guardar: copy running-config startup-config."
+    ]
+   },
+   {
+    "h": "12. Cómo elige STP los caminos",
+    "lista": [
+     "1) Puente raíz: el de MENOR identificador (prioridad, 32768 por defecto y en múltiplos de 4096, y después la MAC). 2) Cada switch no raíz elige su puerto RAÍZ, el de menor coste hasta el puente raíz. 3) En cada segmento se elige un puerto DESIGNADO. 4) Los demás se bloquean.",
+     "Coste clásico por velocidad: 10 Mbit/s, 100; 100 Mbit/s, 19; 1 Gbit/s, 4; 10 Gbit/s, 2.",
+     "Ejemplo: tres switches en triángulo con enlaces de 1 Gbit/s y prioridades 4096, 32768 y 32768. El primero es la raíz; los otros usan su enlace directo (coste 4); en el enlace entre ellos, un extremo queda bloqueado.",
+     "En el puente raíz, todos los puertos activos son designados.",
+     "Fija a mano la prioridad del núcleo: si no, puede salir elegido raíz el switch más antiguo, por tener la MAC más baja.",
+     "Estados de RSTP: descarte, aprendizaje y reenvío (tres, frente a los cinco de STP).",
+     "Síntomas de un bucle: LED parpadeando a la vez, CPU del switch al máximo, tabla MAC inestable y red caída."
+    ]
+   },
+   {
+    "h": "13. Rendimiento y diagnóstico de la LAN",
+    "lista": [
+     "Dominios: un switch de 24 puertos con 2 VLAN tiene 24 dominios de COLISIÓN y 2 de DIFUSIÓN. Un hub de 8 puertos, 1 y 1.",
+     "Trama mínima de 64 bytes: permite detectar colisiones en semidúplex antes de terminar de transmitir. Tramas menores: runts. Mayores de lo permitido: giants.",
+     "Eficiencia con carga de 1.500 bytes: 1.500 / 1.538 = 97,5 %, contando cabecera, FCS, preámbulo y separación entre tramas (38 bytes).",
+     "Presupuesto PoE: 24 cámaras de 12 W necesitan 288 W, más un margen. Un switch de 370 W PoE+ basta; con 24 puntos de acceso de 25 W (600 W), no.",
+     "Errores de FCS o CRC: cable o conector defectuoso, interferencias o desajuste de dúplex. Colisiones tardías: cable demasiado largo o dúplex distinto en cada extremo.",
+     "Herramientas: comprobador y certificador de cableado, reflectómetro (TDR en cobre, OTDR en fibra), puerto espejo (SPAN) con Wireshark, y SNMP para las estadísticas.",
+     "Topología en anillo (preguntada): enlaces punto a punto entre equipos vecinos que operan en un solo sentido.",
+     "Subcapa LLC (preguntada): sincronización de trama, control de flujo y de errores con independencia del medio."
+    ]
+   },
+   {
+    "h": "14. Cómo lo pregunta el tribunal",
     "lista": [
      "Primera parte: definiciones de topologías (estrella, función de los terminadores en bus), qué especifica 802.3, CSMA/CD, el campo PCP de 802.1Q, número de estándar de RSTP (802.1w), BPDU, trama jumbo (9.000 bytes), 1000BASE-SX, QSFP+ (40 Gbit/s), PoE (último estándar 802.3bt, PoE++ en Tipos 3 y 4), SOHO, qué dispositivo usa tablas de encaminamiento (router), MAC sticky.",
      "Supuesto: elegir la categoría de cableado para una velocidad y distancia (Cat 6A para 10 Gbit/s a 100 m; Cat 8 para unos 30 Gbit/s), dimensionar PoE para cámaras o puntos de acceso, diseñar VLAN y troncales."
@@ -5343,7 +6056,13 @@ window.TAI_TEMARIO.IV = [
    "El dispositivo que usa tablas de encaminamiento es el router (el switch usa una tabla MAC).",
    "Una MAC sticky se aprende dinámicamente pero queda en la configuración.",
    "Las tramas jumbo llevan unos 9.000 bytes de carga útil; la MTU estándar es 1500.",
-   "SOHO significa Small Office, Home Office."
+   "SOHO significa Small Office, Home Office.",
+   "El puente raíz es el de MENOR identificador, no el de mayor prioridad numérica.",
+   "Para comunicar dos VLAN hace falta un equipo de capa 3.",
+   "Un switch separa dominios de colisión, y las VLAN, los de difusión.",
+   "Shutdown es la acción por defecto de port security.",
+   "PortFast se usa solo en puertos de equipos finales.",
+   "LACP es el estándar IEEE; PAgP es de Cisco."
   ],
   "flashcards": [
    {
@@ -5405,6 +6124,26 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "Agregación de enlaces",
     "b": "IEEE 802.3ad / 802.1AX con LACP."
+   },
+   {
+    "f": "Red y difusión de 10.20.30.0/26",
+    "b": "10.20.30.0 y 10.20.30.63."
+   },
+   {
+    "f": "Difusión de 10.1.248.0/21",
+    "b": "10.1.255.255."
+   },
+   {
+    "f": "Elección del puente raíz en STP",
+    "b": "Menor identificador: prioridad y, si empatan, menor MAC."
+   },
+   {
+    "f": "Acciones de port security",
+    "b": "Protect, restrict y shutdown (por defecto)."
+   },
+   {
+    "f": "¿Qué necesita el DHCP para llegar a otra VLAN?",
+    "b": "Un agente de reenvío (DHCP relay)."
    }
   ]
  }

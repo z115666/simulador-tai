@@ -124,7 +124,87 @@ Funciones del administrador de sistemas y software de base; administración de L
 
 - Un sistema sin soporte deja de recibir parches de seguridad: el ENS obliga a mantener los sistemas actualizados o, si no es posible, a aplicar medidas compensatorias y planificar su sustitución.
 
-### 12. Cómo lo pregunta el tribunal
+### 12. Órdenes de Linux que ya han caído en examen
+| Lo que te piden | Orden |
+| --- | --- |
+| Seguir un registro en tiempo real | tail -f fichero |
+| Ver el contenido de un .tar sin extraerlo | tar tvf fichero.tar |
+| Copia comprimida de un directorio | tar -czf copia.tar.gz /srv/app/config/ |
+| Puertos TCP en escucha (local) | ss -ltn |
+| Puertos abiertos de un servidor, vistos desde la red | nmap servidor |
+| Versión de la distribución | lsb_release -a en Debian; cat /etc/redhat-release en RHEL; cat /etc/os-release en ambas |
+| Versión del núcleo | uname -r |
+| PID de systemd | pidof systemd |
+| Nombre del equipo y nombre completo | hostname; hostname -f |
+| Dirección IP sin ifconfig | ip address (ifconfig está en el paquete net-tools) |
+| Buscar un paquete y ver su versión en Debian | apt-cache search salt; apt-cache show nginx / grep Version |
+| Propietario, grupo y ACL de un fichero | getfacl fichero |
+| Añadir un usuario a un grupo sin sacarlo de los demás | usermod -a -G docker udocker |
+| Crear un usuario con directorio y grupo principal | useradd -d /traslado/respaldo -g migracion usuario |
+| Ver y añadir rutas | ip route list; ip route add 10.254.252.0/24 via 10.253.1.254 |
+| Analizar un bloqueo de SELinux | sealert (con los registros de auditd) |
+
+- Sin la -a, usermod -G SUSTITUYE los grupos secundarios del usuario: es un error clásico.
+- La opción -p de useradd espera la contraseña ya CIFRADA. El examen de 2018 dio por buena la orden con la contraseña en claro; en la práctica, usa passwd.
+- hostname sin opciones da el nombre corto; con -f, el FQDN.
+- Auditoría en RHEL: auditd registra accesos y cambios según reglas. Contra la suplantación de IP: net.ipv4.conf.all.rp_filter=1 en sysctl, que activa el filtrado de ruta inversa.
+
+### 13. cron, systemd y SELinux con ejemplos
+- Campos de crontab: minuto (0-59), hora (0-23), día del mes (1-31), mes (1-12) y día de la semana (0-7; el 0 y el 7 son domingo).
+- 0 5 8 11 * → a las 05:00 del día 8 de NOVIEMBRE (preguntado). */15 * * * * → cada 15 minutos. 30 22 * * 1-5 → a las 22:30 de lunes a viernes. 0 3 1 * * → a las 03:00 del día 1 de cada mes.
+- Si se rellenan a la vez día del mes y día de la semana, cron ejecuta la tarea cuando se cumple CUALQUIERA de los dos.
+- Órdenes: crontab -e edita, -l lista y -r borra toda la tabla. Tareas del sistema en /etc/crontab y /etc/cron.d, que añaden un campo con el usuario.
+- Unidades de systemd: .service (servicios), .socket, .timer (tareas), .mount y .target. Las propias se guardan en /etc/systemd/system; tras cambiarlas, systemctl daemon-reload.
+- systemctl mask impide arrancar un servicio incluso a mano; unmask lo revierte. systemctl --failed lista las unidades con error. systemd-analyze blame muestra qué retrasa el arranque.
+- SELinux: modos enforcing (bloquea), permissive (solo registra) y disabled. getenforce lo muestra; setenforce 0 pasa a permissive hasta el reinicio. ls -Z enseña los contextos; restorecon -Rv /var/www/html los restaura; semanage fcontext los define de forma permanente; setsebool -P cambia un booleano.
+- Caso típico: nginx da «permission denied», pero los permisos rwx son correctos → SELinux en enforcing → sealert o ausearch para ver la causa → restorecon. Desactivar SELinux NO es la solución.
+
+### 14. Órdenes de Windows que ya han caído en examen
+| Lo que te piden | Orden |
+| --- | --- |
+| Cambiar la contraseña de un usuario local | net user pepe * |
+| Datos de un usuario local | net user Infocentro |
+| Miembros del grupo de administradores | net localgroup administradores |
+| Directivas de cuentas y contraseñas locales | net accounts |
+| Servicios en ejecución | net start; en PowerShell, Get-Service / Where-Object {$_.Status -eq "Running"} |
+| Procesos | tasklist; en PowerShell, Get-Process |
+| Conjunto resultante de directivas (RSoP) | gpresult |
+| Crear un alias en PowerShell | Set-Alias |
+| Copiar todo un directorio | Copy-Item -Path "C:\DirectorioA\*" -Destination "C:\DirectorioB" -Recurse |
+| Cambiar la extensión de varios ficheros | ren *.gz *.rar |
+| Instalar el rol de AD DS | Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools |
+| Crear un sitio de Active Directory | New-ADReplicationSite PLANI |
+| Vaciar la caché DNS del cliente | ipconfig /flushdns |
+| Reiniciar IIS | iisreset |
+
+- Instalar el rol NO convierte el servidor en controlador de dominio: después hay que promoverlo con Install-ADDSDomainController o Install-ADDSForest.
+- PowerShell 7 (antes PowerShell Core) es de código abierto y funciona en Windows, Linux y macOS. Windows PowerShell 5.1 viene con Windows.
+- WSUS distribuye las actualizaciones de Microsoft dentro de la organización.
+
+### 15. Gestión de configuración, tickets y servicios web
+- Salt: el nodo de control es el MASTER y los gestionados, MINIONS. salt '*' disk.usage muestra el uso de disco de todos; salt-cp '*' fichero.txt /tmp copia un fichero; salt '*' test.ping comprueba que responden.
+- Ansible no necesita agente: usa SSH (o WinRM en Windows), inventario y playbooks YAML. IDEMPOTENCIA: ejecutar varias veces da el mismo resultado que hacerlo una.
+- Puppet usa agente y manifiestos declarativos; Chef, agente y recetas en Ruby; Terraform crea infraestructura y guarda su estado.
+- Herramientas de gestión de servicios (ITSM): Remedy/Helix, ServiceNow, Jira Service Management, GLPI y osTicket. Las dos últimas son de código abierto (osTicket, preguntado).
+- ITIL: incidencia (interrupción de un servicio; se busca restaurarlo), problema (causa de una o varias incidencias), error conocido (causa identificada con solución provisional), cambio y petición de servicio. CMDB: base de datos de elementos de configuración.
+- Prioridad = impacto × urgencia. SLA: acuerdo con el cliente; OLA: acuerdo interno; UC: contrato con un proveedor.
+- Apache: SSLSessionCacheTimeout fija los segundos que se conserva una sesión TLS en la caché (preguntado); Timeout y KeepAliveTimeout regulan las conexiones. apachectl configtest valida la configuración antes de recargar.
+- Tomcat: servidor de servlets y JSP. Configuración en server.xml y web.xml; aplicaciones en webapps; puerto 8080 por defecto.
+
+### 16. Resolución de averías paso a paso
+| Síntoma | Comprobaciones, por orden |
+| --- | --- |
+| Un servicio no arranca | systemctl status → journalctl -u → validar la configuración → puerto ocupado (ss -ltnp) → permisos y SELinux |
+| Disco lleno | df -h → du -sh /* → registros sin rotar → inodos agotados (df -i) → ficheros borrados pero abiertos (lsof +L1) → ampliar con LVM |
+| Equipo lento | uptime (carga media) → top (CPU) → free -h (memoria) → vmstat e iostat (E/S) |
+| No hay conexión | ip addr → ip route → ping a la puerta de enlace → ping a una IP externa → resolución DNS → puerto (nc -v) → cortafuegos |
+| Windows no inicia sesión en el dominio | DNS del cliente → hora sincronizada (Kerberos admite 5 minutos de diferencia) → conectividad con el DC → relación de confianza (Test-ComputerSecureChannel) |
+| Una GPO no se aplica | gpresult /r → vínculo y herencia → filtrado de seguridad → gpupdate /force → replicación entre DC |
+
+- La carga media (load average) se compara con el número de núcleos: 4,00 en un equipo de 4 núcleos significa ocupación completa.
+- Metodología: identificar el síntoma, qué ha cambiado, formular una hipótesis, probar UN cambio cada vez, verificar y documentar.
+
+### 17. Cómo lo pregunta el tribunal
 - Primera parte (75 preguntas oficiales entre 2018 y 2025): órdenes de Linux (chmod, mkdir -p, kill, hostname -f, apt update, tar, fsck), de Windows (sfc, DISM, chkdsk, ipconfig, net localgroup, robocopy), Active Directory (FSMO, GPO, PSO) y tipos de mantenimiento.
 - Supuesto del Bloque IV: casi siempre hay preguntas de diagnóstico: «el servicio no arranca» (systemctl status y journalctl), «no hay conexión» (ip route, ss, firewall-cmd), «disco lleno» (df -h, du -sh, lvextend -r), «replicación de AD» (repadmin, dcdiag), «copia de seguridad» (tar o robocopy) y versión del sistema (cat /etc/os-release, uname -r).
 - Técnica: lee bien las opciones de cada orden (un solo guion, mayúsculas, el orden de origen y destino) porque las respuestas incorrectas suelen diferir en un detalle.
@@ -146,6 +226,12 @@ Funciones del administrador de sistemas y software de base; administración de L
 - El sticky bit (t) en /tmp impide borrar ficheros ajenos; SUID (s) ejecuta con los permisos del propietario.
 - $? devuelve el código de salida del último comando; 0 significa éxito.
 - Windows 10 está fuera de soporte desde el 14-10-2025.
+- usermod -G sin -a elimina al usuario de sus otros grupos secundarios.
+- crontab: el orden es minuto, hora, día del mes, mes y día de la semana.
+- setenforce 0 no es permanente: el cambio definitivo está en /etc/selinux/config.
+- Instalar AD-Domain-Services no promueve el servidor a controlador de dominio.
+- nmap mira puertos desde la red; ss, los del propio equipo.
+- Kerberos falla si la hora difiere más de 5 minutos entre cliente y controlador.
 
 ### Flashcards de memorización rápida
 - **P:** Arrancar un servicio ahora y dejarlo activo en cada arranque **R:** systemctl enable --now servicio.
@@ -163,6 +249,11 @@ Funciones del administrador de sistemas y software de base; administración de L
 - **P:** Copiar un árbol de directorios con robocopy **R:** robocopy origen destino /E (incluye subdirectorios vacíos).
 - **P:** Tipos de mantenimiento **R:** Correctivo, preventivo, predictivo y adaptativo/perfectivo (evolutivo).
 - **P:** Versión de la distribución y del núcleo **R:** cat /etc/os-release (o /etc/redhat-release) y uname -r.
+- **P:** Significado de 0 5 8 11 * en crontab **R:** A las 05:00 del 8 de noviembre.
+- **P:** Listar el contenido de fichero.tar **R:** tar tvf fichero.tar.
+- **P:** Cambiar la contraseña de un usuario local en Windows **R:** net user pepe * (la pide sin mostrarla).
+- **P:** Herramienta para analizar bloqueos de SELinux **R:** sealert.
+- **P:** Nodos de Salt **R:** Master (control) y minions (gestionados).
 
 ### Preguntas oficiales reales INAP 2019-2025 (21 preguntas)
 1. **[2025]** En Linux, para ver en tiempo real el contenido de un fichero de registro a medida que crece, se puede usar el comando:

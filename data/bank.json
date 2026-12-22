@@ -8001,6 +8001,1251 @@
    "c": 2,
    "e": "1000BASE-LX se usa para distancias mayores, también en monomodo.",
    "src": "propia"
+  },
+  {
+   "id": "P534",
+   "b": "IV",
+   "t": 1,
+   "q": "¿Cuándo se ejecuta una tarea de crontab definida como «30 22 * * 1-5»?",
+   "o": [
+    "A las 22:30 de los días 1 a 5 de cada mes",
+    "A las 22:30 de los meses de enero a mayo",
+    "A las 22:30 de lunes a viernes",
+    "Cada 30 minutos desde las 22:00, de lunes a viernes"
+   ],
+   "c": 2,
+   "e": "Orden de los campos: minuto, hora, día del mes, mes y día de la semana.",
+   "src": "propia"
+  },
+  {
+   "id": "P535",
+   "b": "IV",
+   "t": 1,
+   "q": "El usuario ana pertenece a los grupos secundarios web y copias. ¿Qué ocurre al ejecutar usermod -G docker ana?",
+   "o": [
+    "La orden falla porque falta el grupo principal",
+    "Queda solo en docker como grupo secundario",
+    "Cambia su grupo principal a docker",
+    "Se añade docker y conserva web y copias"
+   ],
+   "c": 1,
+   "e": "Sin -a, la opción -G sustituye la lista de grupos secundarios. Lo correcto para añadir es usermod -aG docker ana.",
+   "src": "propia"
+  },
+  {
+   "id": "P536",
+   "b": "IV",
+   "t": 1,
+   "q": "nginx devuelve «permission denied» al leer /var/www/html. Los permisos rwx y el propietario son correctos y getenforce devuelve Enforcing. ¿Cuál es la actuación más adecuada?",
+   "o": [
+    "Ejecutar chmod -R 777 /var/www/html",
+    "Desactivar SELinux de forma permanente",
+    "Revisar el bloqueo con sealert y restaurar el contexto con restorecon",
+    "Reinstalar el paquete nginx con dnf"
+   ],
+   "c": 2,
+   "e": "Con permisos correctos y SELinux en enforcing, lo probable es un contexto incorrecto.",
+   "src": "propia"
+  },
+  {
+   "id": "P537",
+   "b": "IV",
+   "t": 1,
+   "q": "df -h indica un 40 % de uso, pero no se pueden crear ficheros en esa partición. ¿Qué comprobaría?",
+   "o": [
+    "La carga media del equipo con uptime",
+    "El uso de inodos con df -i",
+    "Las particiones con fdisk -l",
+    "La tabla de rutas del equipo con ip route"
+   ],
+   "c": 1,
+   "e": "Puede haber espacio libre y no quedar inodos, por ejemplo con millones de ficheros pequeños.",
+   "src": "propia"
+  },
+  {
+   "id": "P538",
+   "b": "IV",
+   "t": 1,
+   "q": "¿Qué orden impide que un servicio de systemd se inicie incluso de forma manual?",
+   "o": [
+    "systemctl disable servicio",
+    "systemctl stop servicio",
+    "systemctl mask servicio",
+    "systemctl isolate servicio"
+   ],
+   "c": 2,
+   "e": "disable solo quita el arranque automático; mask enlaza la unidad a /dev/null.",
+   "src": "propia"
+  },
+  {
+   "id": "P539",
+   "b": "IV",
+   "t": 1,
+   "q": "Tras ejecutar Install-WindowsFeature -Name AD-Domain-Services en un servidor, ¿en qué situación queda?",
+   "o": [
+    "Queda unido como miembro al dominio más cercano",
+    "Es un controlador de dominio de solo lectura",
+    "Ya es controlador de dominio de un bosque nuevo",
+    "Tiene el rol instalado, pero falta promoverlo a controlador de dominio"
+   ],
+   "c": 3,
+   "e": "La promoción se hace con Install-ADDSForest o Install-ADDSDomainController.",
+   "src": "propia"
+  },
+  {
+   "id": "P540",
+   "b": "IV",
+   "t": 1,
+   "q": "Un equipo de un dominio de Active Directory no puede autenticarse por Kerberos. Su reloj va 12 minutos adelantado. ¿Qué debe hacerse?",
+   "o": [
+    "Ejecutar sfc /scannow en el controlador de dominio",
+    "Sincronizar la hora del equipo con el dominio",
+    "Abrir el puerto TCP 3389 en el cortafuegos",
+    "Volver a crear la cuenta del usuario"
+   ],
+   "c": 1,
+   "e": "Kerberos admite por defecto una diferencia máxima de 5 minutos.",
+   "src": "propia"
+  },
+  {
+   "id": "P541",
+   "b": "IV",
+   "t": 1,
+   "q": "En Salt, ¿qué orden copia fichero.txt al directorio /tmp de todos los minions?",
+   "o": [
+    "salt '*' disk.usage fichero.txt /tmp",
+    "salt-minion cp fichero.txt /tmp",
+    "salt-ssh --copy '*' fichero.txt",
+    "salt-cp '*' fichero.txt /tmp"
+   ],
+   "c": 3,
+   "e": "salt-cp copia ficheros desde el master a los minions.",
+   "src": "propia"
+  },
+  {
+   "id": "P542",
+   "b": "IV",
+   "t": 1,
+   "q": "Según ITIL, ¿qué diferencia a un problema de una incidencia?",
+   "o": [
+    "El problema es la causa de una o varias incidencias",
+    "El problema es una incidencia de prioridad crítica",
+    "El problema lo comunica siempre el usuario final",
+    "El problema se cierra al restaurar el servicio"
+   ],
+   "c": 0,
+   "e": "La gestión de incidencias restaura el servicio; la de problemas busca la causa raíz.",
+   "src": "propia"
+  },
+  {
+   "id": "P543",
+   "b": "IV",
+   "t": 1,
+   "q": "Un servidor de 4 núcleos muestra una carga media de 8,00 de forma sostenida. ¿Qué indica?",
+   "o": [
+    "Que la CPU trabaja al 8 % de su capacidad",
+    "Que hay procesos esperando: la carga duplica la capacidad",
+    "Que el equipo está a la mitad de su capacidad",
+    "Que hay 8 usuarios conectados al sistema"
+   ],
+   "c": 1,
+   "e": "La carga media se compara con el número de núcleos. En Linux incluye también procesos en espera de E/S.",
+   "src": "propia"
+  },
+  {
+   "id": "P544",
+   "b": "IV",
+   "t": 5,
+   "q": "¿Cuál de las siguientes combinaciones es autenticación multifactor?",
+   "o": [
+    "Huella dactilar e iris",
+    "PIN y contraseña",
+    "Contraseña y pregunta de seguridad",
+    "Tarjeta inteligente y PIN"
+   ],
+   "c": 3,
+   "e": "MFA exige factores de tipos distintos: algo que tengo y algo que sé.",
+   "src": "propia"
+  },
+  {
+   "id": "P545",
+   "b": "IV",
+   "t": 5,
+   "q": "Un activo vale 200.000 €, el factor de exposición a un incidente es del 25 % y se espera uno cada 10 años. ¿Cuál es la pérdida anual esperada (ALE)?",
+   "o": [
+    "50.000 €",
+    "20.000 €",
+    "2.000 €",
+    "5.000 €"
+   ],
+   "c": 3,
+   "e": "SLE = 200.000 × 0,25 = 50.000 €. ARO = 0,1. ALE = 50.000 × 0,1 = 5.000 €.",
+   "src": "propia"
+  },
+  {
+   "id": "P546",
+   "b": "IV",
+   "t": 5,
+   "q": "¿Cuántas claves simétricas necesitan 20 usuarios para comunicarse de forma privada por parejas?",
+   "o": [
+    "20",
+    "400",
+    "40",
+    "190"
+   ],
+   "c": 3,
+   "e": "n(n − 1)/2 = 20 × 19 / 2 = 190.",
+   "src": "propia"
+  },
+  {
+   "id": "P547",
+   "b": "IV",
+   "t": 5,
+   "q": "Ana quiere enviar a Luis un documento confidencial y firmado. ¿Qué claves emplea?",
+   "o": [
+    "Firma con la pública de Luis y cifra con su propia privada",
+    "Firma con su clave pública y cifra con la privada de Luis",
+    "Firma con la privada de Luis y cifra con su propia pública",
+    "Firma con su clave privada y cifra con la pública de Luis"
+   ],
+   "c": 3,
+   "e": "La firma usa la privada del firmante; la confidencialidad, la pública del destinatario.",
+   "src": "propia"
+  },
+  {
+   "id": "P548",
+   "b": "IV",
+   "t": 5,
+   "q": "Dos componentes en serie tienen una disponibilidad del 99 % cada uno. ¿Cuál es la del conjunto, aproximadamente?",
+   "o": [
+    "99 %",
+    "98,01 %",
+    "99,99 %",
+    "99,5 %"
+   ],
+   "c": 1,
+   "e": "En serie se multiplican: 0,99 × 0,99 = 0,9801.",
+   "src": "propia"
+  },
+  {
+   "id": "P549",
+   "b": "IV",
+   "t": 5,
+   "q": "¿Qué modelo de control de acceso protege la integridad prohibiendo leer hacia abajo y escribir hacia arriba?",
+   "o": [
+    "RBAC",
+    "Bell-LaPadula",
+    "Biba",
+    "DAC"
+   ],
+   "c": 2,
+   "e": "Bell-LaPadula protege la confidencialidad con las reglas contrarias.",
+   "src": "propia"
+  },
+  {
+   "id": "P550",
+   "b": "IV",
+   "t": 5,
+   "q": "¿Para qué se añade una sal a las contraseñas antes de calcular su resumen?",
+   "o": [
+    "Para poder recuperar la contraseña original si el usuario la olvida",
+    "Para reducir el tiempo de cálculo del resumen",
+    "Para cifrar el resumen con la clave pública del servidor",
+    "Para que dos contraseñas iguales den resúmenes distintos y no sirvan las tablas precalculadas"
+   ],
+   "c": 3,
+   "e": "La sal es un valor aleatorio por usuario, que no necesita ser secreto.",
+   "src": "propia"
+  },
+  {
+   "id": "P551",
+   "b": "IV",
+   "t": 5,
+   "q": "¿Qué herramienta del CCN está orientada a detectar amenazas complejas en el puesto de usuario?",
+   "o": [
+    "INES",
+    "PILAR",
+    "CLAUDIA",
+    "CARMEN"
+   ],
+   "c": 2,
+   "e": "CARMEN analiza el tráfico de red; PILAR, los riesgos; INES, el estado de la seguridad.",
+   "src": "propia"
+  },
+  {
+   "id": "P552",
+   "b": "IV",
+   "t": 5,
+   "q": "Un CPD consume 900 kW en total y sus equipos TI, 600 kW. ¿Cuál es su PUE?",
+   "o": [
+    "3",
+    "0,67",
+    "1,5",
+    "1,3"
+   ],
+   "c": 2,
+   "e": "PUE = energía total / energía TI = 900 / 600 = 1,5. El valor 0,67 es su inversa, el DCiE.",
+   "src": "propia"
+  },
+  {
+   "id": "P553",
+   "b": "IV",
+   "t": 5,
+   "q": "Una organización admite perder como máximo los datos de la última hora. ¿Qué parámetro está fijando?",
+   "o": [
+    "RTO de una hora",
+    "MTTR de una hora",
+    "RPO de una hora",
+    "SLE de una hora"
+   ],
+   "c": 2,
+   "e": "RPO mide la pérdida de datos admisible; RTO, el tiempo hasta recuperar el servicio.",
+   "src": "propia"
+  },
+  {
+   "id": "P554",
+   "b": "IV",
+   "t": 9,
+   "q": "Un cortafuegos tiene, por este orden: 1) denegar DMZ → interna; 2) permitir web de la DMZ → base de datos interna, TCP 3306. ¿Qué ocurre con la conexión de la web a la base de datos?",
+   "o": [
+    "Se permite, porque la regla 2 es más específica",
+    "Se deniega solo si el cortafuegos no guarda estado",
+    "Se permite, porque las reglas de permiso prevalecen",
+    "Se deniega, porque coincide antes con la regla 1"
+   ],
+   "c": 3,
+   "e": "Se aplica la primera regla que coincide. La específica debe ir antes que la general.",
+   "src": "propia"
+  },
+  {
+   "id": "P555",
+   "b": "IV",
+   "t": 9,
+   "q": "¿Qué diferencia hay entre las acciones DROP y REJECT?",
+   "o": [
+    "DROP actúa en la entrada; REJECT, en la salida",
+    "DROP registra el paquete; REJECT lo descarta sin registrarlo",
+    "DROP descarta sin avisar; REJECT descarta y devuelve un error",
+    "DROP es de iptables; REJECT existe solo en Windows"
+   ],
+   "c": 2,
+   "e": "Con DROP, el origen espera hasta agotar el tiempo.",
+   "src": "propia"
+  },
+  {
+   "id": "P556",
+   "b": "IV",
+   "t": 9,
+   "q": "Necesita que un servidor descarte por defecto todo el tráfico entrante con iptables, trabajando por SSH. ¿Qué debe hacer antes de ejecutar iptables -P INPUT DROP?",
+   "o": [
+    "Detener el servicio SSH de forma temporal",
+    "Permitir las conexiones establecidas y el acceso SSH",
+    "Vaciar la tabla nat con la opción -F",
+    "Eliminar la cadena FORWARD de la tabla filter"
+   ],
+   "c": 1,
+   "e": "Si no, la política por defecto corta la propia sesión de administración.",
+   "src": "propia"
+  },
+  {
+   "id": "P557",
+   "b": "IV",
+   "t": 9,
+   "q": "¿Qué orden abre un túnel para acceder desde localhost:8080 al puerto 80 del equipo «interno», pasando por «pasarela»?",
+   "o": [
+    "ssh -J 8080:interno:80 pasarela",
+    "ssh -D 8080 interno:80 pasarela",
+    "ssh -R 8080:interno:80 pasarela",
+    "ssh -L 8080:interno:80 pasarela"
+   ],
+   "c": 3,
+   "e": "-L es el reenvío local; -R, el remoto; -D, un proxy SOCKS; -J, un salto intermedio.",
+   "src": "propia"
+  },
+  {
+   "id": "P558",
+   "b": "IV",
+   "t": 9,
+   "q": "Una VPN IPsec debe atravesar un router con NAT. ¿Qué combinación es adecuada?",
+   "o": [
+    "AH en modo túnel sobre TCP 443",
+    "AH en modo transporte sobre UDP 500",
+    "ESP en modo túnel con NAT-T sobre UDP 4500",
+    "ESP sin encapsular, con el puerto TCP 50"
+   ],
+   "c": 2,
+   "e": "AH protege la cabecera IP, que NAT modifica. ESP es un protocolo IP (el 50), no un puerto.",
+   "src": "propia"
+  },
+  {
+   "id": "P559",
+   "b": "IV",
+   "t": 9,
+   "q": "¿Qué sistema se coloca en línea y puede bloquear el tráfico malicioso?",
+   "o": [
+    "SIEM",
+    "Honeypot",
+    "IDS",
+    "IPS"
+   ],
+   "c": 3,
+   "e": "El IDS analiza una copia del tráfico y alerta; el IPS está en el camino.",
+   "src": "propia"
+  },
+  {
+   "id": "P560",
+   "b": "IV",
+   "t": 9,
+   "q": "En una captura aparecen dos direcciones IP distintas asociadas a la misma MAC, y una es la de la puerta de enlace. ¿Qué ataque es el más probable?",
+   "o": [
+    "Amplificación DNS",
+    "Envenenamiento ARP",
+    "Desbordamiento de la tabla MAC",
+    "Inyección SQL"
+   ],
+   "c": 1,
+   "e": "El atacante asocia su MAC a la IP de la puerta de enlace para situarse en medio.",
+   "src": "propia"
+  },
+  {
+   "id": "P561",
+   "b": "IV",
+   "t": 9,
+   "q": "¿Qué es el split tunneling en una VPN de acceso remoto?",
+   "o": [
+    "Dividir la clave de sesión entre cliente y servidor",
+    "Usar dos túneles redundantes de forma simultánea",
+    "Repartir el tráfico cifrado entre dos operadores",
+    "Enviar por el túnel solo el tráfico corporativo"
+   ],
+   "c": 3,
+   "e": "Reduce la carga de la VPN, pero el resto del tráfico queda fuera del control corporativo.",
+   "src": "propia"
+  },
+  {
+   "id": "P562",
+   "b": "IV",
+   "t": 9,
+   "q": "En el Firewall de Windows coinciden una regla que permite y otra que bloquea el mismo tráfico. ¿Cuál se aplica?",
+   "o": [
+    "La que se creó primero",
+    "La de bloqueo",
+    "La de permiso",
+    "La que se creó en último lugar"
+   ],
+   "c": 1,
+   "e": "Las reglas de bloqueo explícitas prevalecen sobre las de permiso.",
+   "src": "propia"
+  },
+  {
+   "id": "P563",
+   "b": "IV",
+   "t": 9,
+   "q": "¿Qué fichero del servidor contiene las claves públicas autorizadas para entrar por SSH con un usuario?",
+   "o": [
+    "/etc/ssh/ssh_host_key",
+    "~/.ssh/id_ed25519",
+    "~/.ssh/authorized_keys",
+    "~/.ssh/known_hosts"
+   ],
+   "c": 2,
+   "e": "known_hosts guarda en el cliente las claves de los servidores conocidos.",
+   "src": "propia"
+  },
+  {
+   "id": "P564",
+   "b": "IV",
+   "t": 10,
+   "q": "¿Cuál es la subred más pequeña que admite 50 teléfonos IP en una VLAN?",
+   "o": [
+    "/26",
+    "/25",
+    "/28",
+    "/27"
+   ],
+   "c": 0,
+   "e": "/26 ofrece 62 direcciones útiles; /27, solo 30.",
+   "src": "propia"
+  },
+  {
+   "id": "P565",
+   "b": "IV",
+   "t": 10,
+   "q": "¿Cuál es la dirección de difusión de la red 10.20.30.192/27?",
+   "o": [
+    "10.20.30.224",
+    "10.20.30.255",
+    "10.20.30.207",
+    "10.20.30.223"
+   ],
+   "c": 3,
+   "e": "Con /27 el salto es de 32: la siguiente red empieza en .224.",
+   "src": "propia"
+  },
+  {
+   "id": "P566",
+   "b": "IV",
+   "t": 10,
+   "q": "Tres switches tienen estos identificadores: A, prioridad 32768 y MAC 00:AA…; B, prioridad 4096 y MAC 00:FF…; C, prioridad 32768 y MAC 00:11…. ¿Cuál será el puente raíz?",
+   "o": [
+    "B, por tener la menor prioridad",
+    "B, por tener la mayor MAC",
+    "C, por tener la menor MAC",
+    "A, por ser el primero en arrancar"
+   ],
+   "c": 0,
+   "e": "Primero se compara la prioridad; la MAC solo desempata.",
+   "src": "propia"
+  },
+  {
+   "id": "P567",
+   "b": "IV",
+   "t": 10,
+   "q": "Un switch de 24 puertos tiene configuradas 3 VLAN con equipos conectados. ¿Cuántos dominios de colisión y de difusión hay?",
+   "o": [
+    "24 de colisión y 1 de difusión",
+    "1 de colisión y 24 de difusión",
+    "24 de colisión y 3 de difusión",
+    "3 de colisión y 24 de difusión"
+   ],
+   "c": 2,
+   "e": "Cada puerto es un dominio de colisión y cada VLAN, uno de difusión.",
+   "src": "propia"
+  },
+  {
+   "id": "P568",
+   "b": "IV",
+   "t": 10,
+   "q": "Un puerto con port security en modo restrict recibe una MAC no autorizada. ¿Qué ocurre?",
+   "o": [
+    "Desactiva el puerto y lo pone en err-disabled",
+    "Descarta sus tramas y registra la violación, sin desactivar el puerto",
+    "Sustituye la MAC autorizada por la nueva",
+    "Descarta sus tramas sin dejar ningún registro"
+   ],
+   "c": 1,
+   "e": "shutdown desactiva el puerto; protect descarta sin registrar.",
+   "src": "propia"
+  },
+  {
+   "id": "P569",
+   "b": "IV",
+   "t": 10,
+   "q": "Los equipos de una VLAN nueva no reciben dirección del servidor DHCP, que está en otra VLAN. ¿Qué falta?",
+   "o": [
+    "Un agente de reenvío DHCP en la interfaz de capa 3",
+    "Configurar LACP entre los dos switches",
+    "Activar PortFast en el puerto troncal",
+    "Asignar la VLAN 4095 al servidor"
+   ],
+   "c": 0,
+   "e": "Las difusiones de DHCP no atraviesan los routers.",
+   "src": "propia"
+  },
+  {
+   "id": "P570",
+   "b": "IV",
+   "t": 10,
+   "q": "¿Qué potencia necesita un switch PoE para alimentar 20 cámaras de 12 W, con un 20 % de margen?",
+   "o": [
+    "200 W",
+    "240 W",
+    "288 W",
+    "308 W"
+   ],
+   "c": 2,
+   "e": "20 × 12 = 240 W; con un 20 % más, 288 W.",
+   "src": "propia"
+  },
+  {
+   "id": "P571",
+   "b": "IV",
+   "t": 10,
+   "q": "Un enlace muestra colisiones tardías y rendimiento muy bajo. Un extremo está en 100/full fijo y el otro en autonegociación. ¿Cuál es la causa probable?",
+   "o": [
+    "VLAN nativa distinta",
+    "Desajuste de dúplex",
+    "Agotamiento de la tabla MAC",
+    "Bucle de capa 2"
+   ],
+   "c": 1,
+   "e": "El extremo en automático no puede negociar el dúplex y pasa a semidúplex.",
+   "src": "propia"
+  },
+  {
+   "id": "P572",
+   "b": "IV",
+   "t": 10,
+   "q": "¿En qué tipo de puerto debe activarse BPDU Guard?",
+   "o": [
+    "En los enlaces agregados con LACP",
+    "En los puertos raíz de cada switch",
+    "En los troncales entre switches",
+    "En los puertos de acceso de equipos finales"
+   ],
+   "c": 3,
+   "e": "Un equipo final no debe enviar BPDU: si llegan, el puerto se desactiva.",
+   "src": "propia"
+  },
+  {
+   "id": "P573",
+   "b": "IV",
+   "t": 10,
+   "q": "¿Cuál es el estándar IEEE vigente para la agregación de enlaces?",
+   "o": [
+    "802.3bt",
+    "802.1X",
+    "802.1w",
+    "802.1AX"
+   ],
+   "c": 3,
+   "e": "Antes era 802.3ad. 802.1w es RSTP; 802.3bt, PoE++; 802.1X, control de acceso por puerto.",
+   "src": "propia"
+  },
+  {
+   "id": "P574",
+   "b": "II",
+   "t": 1,
+   "q": "¿Cuál es la representación de −45 en complemento a 2 con 8 bits?",
+   "o": [
+    "11010010",
+    "00101101",
+    "10101101",
+    "11010011"
+   ],
+   "c": 3,
+   "e": "45 = 00101101; invertido, 11010010; más 1, 11010011.",
+   "src": "propia"
+  },
+  {
+   "id": "P575",
+   "b": "II",
+   "t": 1,
+   "q": "¿Cuánto ocupa, sin comprimir, una imagen de 1920 × 1080 píxeles con 24 bits de color?",
+   "o": [
+    "6.220.800 bytes",
+    "8.294.400 bytes",
+    "49.766.400 bytes",
+    "2.073.600 bytes"
+   ],
+   "c": 0,
+   "e": "1920 × 1080 × 3 bytes. La cifra 49.766.400 está en bits.",
+   "src": "propia"
+  },
+  {
+   "id": "P576",
+   "b": "II",
+   "t": 1,
+   "q": "¿Cuántos bits de control necesita un código Hamming para 8 bits de datos?",
+   "o": [
+    "8",
+    "5",
+    "4",
+    "3"
+   ],
+   "c": 2,
+   "e": "2 elevado a r debe ser mayor o igual que 8 + r + 1: con r = 4, 16 ≥ 13.",
+   "src": "propia"
+  },
+  {
+   "id": "P577",
+   "b": "II",
+   "t": 1,
+   "q": "Una caché tarda 2 ns en un acierto, falla el 10 % de las veces y la penalización es de 80 ns. ¿Cuál es el tiempo medio de acceso?",
+   "o": [
+    "8 ns",
+    "10 ns",
+    "41 ns",
+    "82 ns"
+   ],
+   "c": 1,
+   "e": "2 + 0,10 × 80 = 10 ns.",
+   "src": "propia"
+  },
+  {
+   "id": "P578",
+   "b": "II",
+   "t": 1,
+   "q": "Con a = 1 y b = 0, ¿qué operación da como resultado 1?",
+   "o": [
+    "a XOR b",
+    "a XNOR b",
+    "a NOR b",
+    "a AND b"
+   ],
+   "c": 0,
+   "e": "XOR vale 1 cuando las entradas son distintas.",
+   "src": "propia"
+  },
+  {
+   "id": "P579",
+   "b": "II",
+   "t": 1,
+   "q": "¿Qué riesgo de la segmentación provoca una instrucción de salto?",
+   "o": [
+    "Estructural",
+    "De control",
+    "De datos",
+    "De capacidad"
+   ],
+   "c": 1,
+   "e": "No se conoce la siguiente instrucción hasta resolver el salto.",
+   "src": "propia"
+  },
+  {
+   "id": "P580",
+   "b": "II",
+   "t": 2,
+   "q": "¿Cuál es la capacidad útil de un RAID 6 con 8 discos de 4 TB?",
+   "o": [
+    "24 TB",
+    "28 TB",
+    "32 TB",
+    "16 TB"
+   ],
+   "c": 0,
+   "e": "(8 − 2) × 4 = 24 TB.",
+   "src": "propia"
+  },
+  {
+   "id": "P581",
+   "b": "II",
+   "t": 2,
+   "q": "¿Cuál es la latencia rotacional media de un disco de 15.000 rpm?",
+   "o": [
+    "4,17 ms",
+    "4 ms",
+    "3 ms",
+    "2 ms"
+   ],
+   "c": 3,
+   "e": "30 / 15.000 = 0,002 segundos.",
+   "src": "propia"
+  },
+  {
+   "id": "P582",
+   "b": "II",
+   "t": 2,
+   "q": "¿Qué tipo de transferencia USB usan habitualmente los dispositivos de audio en tiempo real?",
+   "o": [
+    "De control",
+    "Por interrupción",
+    "Isócrona",
+    "Masiva (bulk)"
+   ],
+   "c": 2,
+   "e": "Garantiza ancho de banda y no reenvía los datos perdidos.",
+   "src": "propia"
+  },
+  {
+   "id": "P583",
+   "b": "II",
+   "t": 2,
+   "q": "En una videoconferencia, ¿qué elemento reenvía los flujos sin mezclarlos ni recodificarlos?",
+   "o": [
+    "MCU",
+    "SFU",
+    "Gateway",
+    "Gatekeeper"
+   ],
+   "c": 1,
+   "e": "La MCU decodifica y mezcla; la SFU solo reenvía.",
+   "src": "propia"
+  },
+  {
+   "id": "P584",
+   "b": "II",
+   "t": 2,
+   "q": "¿Qué elemento de H.323 es opcional y traduce direcciones y controla la admisión?",
+   "o": [
+    "Terminal",
+    "Controlador multipunto",
+    "Códec",
+    "Gatekeeper"
+   ],
+   "c": 3,
+   "e": "Si existe, los terminales deben registrarse en él.",
+   "src": "propia"
+  },
+  {
+   "id": "P585",
+   "b": "II",
+   "t": 2,
+   "q": "Si se duplica la resolución de un escáner de 200 a 400 ppp, ¿qué ocurre con el tamaño de la imagen sin comprimir?",
+   "o": [
+    "No cambia",
+    "Se multiplica por 4",
+    "Se multiplica por 2",
+    "Se multiplica por 8"
+   ],
+   "c": 1,
+   "e": "Se duplican los píxeles en horizontal y en vertical.",
+   "src": "propia"
+  },
+  {
+   "id": "P586",
+   "b": "II",
+   "t": 3,
+   "q": "Se insertan en un árbol binario de búsqueda vacío 50, 30, 70, 20 y 40. ¿Cuál es su recorrido postorden?",
+   "o": [
+    "50, 30, 20, 40, 70",
+    "20, 30, 40, 50, 70",
+    "70, 40, 20, 30, 50",
+    "20, 40, 30, 70, 50"
+   ],
+   "c": 3,
+   "e": "Postorden: izquierdo, derecho y raíz.",
+   "src": "propia"
+  },
+  {
+   "id": "P587",
+   "b": "II",
+   "t": 3,
+   "q": "¿Cuál es la notación postfija de (a + b) × c?",
+   "o": [
+    "a b c + ×",
+    "a + b c ×",
+    "× + a b c",
+    "a b + c ×"
+   ],
+   "c": 3,
+   "e": "«× + a b c» es la prefija. «a b c + ×» equivale a a × (b + c).",
+   "src": "propia"
+  },
+  {
+   "id": "P588",
+   "b": "II",
+   "t": 3,
+   "q": "¿Cuántas comparaciones requiere como máximo una búsqueda binaria en 1.000 elementos ordenados?",
+   "o": [
+    "10",
+    "500",
+    "32",
+    "1.000"
+   ],
+   "c": 0,
+   "e": "2 elevado a 10 es 1.024, el primer valor mayor que 1.000.",
+   "src": "propia"
+  },
+  {
+   "id": "P589",
+   "b": "II",
+   "t": 3,
+   "q": "Con bloques de 4.096 bytes y registros de 500 bytes que no se parten, ¿cuál es el factor de bloqueo?",
+   "o": [
+    "9",
+    "4",
+    "512",
+    "8"
+   ],
+   "c": 3,
+   "e": "4.096 / 500 = 8,19; se toma la parte entera.",
+   "src": "propia"
+  },
+  {
+   "id": "P590",
+   "b": "II",
+   "t": 3,
+   "q": "¿Cuántas aristas tiene un grafo completo no dirigido de 6 vértices?",
+   "o": [
+    "15",
+    "36",
+    "30",
+    "12"
+   ],
+   "c": 0,
+   "e": "n(n − 1)/2 = 6 × 5 / 2 = 15.",
+   "src": "propia"
+  },
+  {
+   "id": "P591",
+   "b": "II",
+   "t": 3,
+   "q": "¿Cuál es la complejidad de un bucle que recorre n elementos y, en cada paso, ejecuta otro que divide n entre 2 hasta llegar a 1?",
+   "o": [
+    "O(n log n)",
+    "O(n²)",
+    "O(log n)",
+    "O(2ⁿ)"
+   ],
+   "c": 0,
+   "e": "El bucle interior es logarítmico y se repite n veces.",
+   "src": "propia"
+  },
+  {
+   "id": "P592",
+   "b": "II",
+   "t": 4,
+   "q": "Con páginas de 4 KiB y direcciones de 32 bits, ¿cuántos bits identifican la página?",
+   "o": [
+    "22",
+    "16",
+    "12",
+    "20"
+   ],
+   "c": 3,
+   "e": "El desplazamiento ocupa 12 bits; 32 − 12 = 20.",
+   "src": "propia"
+  },
+  {
+   "id": "P593",
+   "b": "II",
+   "t": 4,
+   "q": "Llegan a la vez P1 (6 unidades), P2 (2) y P3 (1), en ese orden. ¿Cuál es el tiempo medio de espera con SJF?",
+   "o": [
+    "4,67",
+    "2,67",
+    "3",
+    "1,33"
+   ],
+   "c": 3,
+   "e": "Orden P3, P2, P1. Esperas: 0, 1 y 3. Media: 4/3 = 1,33.",
+   "src": "propia"
+  },
+  {
+   "id": "P594",
+   "b": "II",
+   "t": 4,
+   "q": "¿Dónde se guarda el nombre de un fichero en un sistema de ficheros de tipo Unix?",
+   "o": [
+    "En la entrada del directorio que lo contiene",
+    "En el superbloque de la partición",
+    "En su inodo, junto a los permisos",
+    "En el primer bloque de datos del fichero"
+   ],
+   "c": 0,
+   "e": "El inodo guarda los metadatos, pero no el nombre.",
+   "src": "propia"
+  },
+  {
+   "id": "P595",
+   "b": "II",
+   "t": 4,
+   "q": "Con umask 027, ¿qué permisos recibe un directorio nuevo?",
+   "o": [
+    "750",
+    "755",
+    "640",
+    "770"
+   ],
+   "c": 0,
+   "e": "777 menos 027 = 750. Un fichero nuevo tendría 640.",
+   "src": "propia"
+  },
+  {
+   "id": "P596",
+   "b": "II",
+   "t": 4,
+   "q": "¿Qué ocurre con un proceso cuyo padre termina antes que él?",
+   "o": [
+    "Queda huérfano y lo adopta init o systemd",
+    "Se convierte en un hilo del proceso 0",
+    "El núcleo lo finaliza siempre con SIGKILL",
+    "Pasa a estado zombie hasta reiniciar"
+   ],
+   "c": 0,
+   "e": "Zombie es el que ha terminado y cuyo padre no ha recogido su estado.",
+   "src": "propia"
+  },
+  {
+   "id": "P597",
+   "b": "II",
+   "t": 4,
+   "q": "¿Qué permiso efectivo tiene un usuario que accede por red a un recurso con Control total en el recurso compartido y Lectura en NTFS?",
+   "o": [
+    "Lectura",
+    "Modificar",
+    "Control total",
+    "Ninguno"
+   ],
+   "c": 0,
+   "e": "Se aplica el más restrictivo de los dos.",
+   "src": "propia"
+  },
+  {
+   "id": "P598",
+   "b": "II",
+   "t": 5,
+   "q": "¿Qué nivel de aislamiento, según el estándar SQL, evita lecturas sucias y no repetibles pero admite fantasmas?",
+   "o": [
+    "READ COMMITTED",
+    "REPEATABLE READ",
+    "READ UNCOMMITTED",
+    "SERIALIZABLE"
+   ],
+   "c": 1,
+   "e": "Solo SERIALIZABLE evita las tres anomalías.",
+   "src": "propia"
+  },
+  {
+   "id": "P599",
+   "b": "II",
+   "t": 5,
+   "q": "Con N = 5 réplicas y W = 3, ¿cuál es el valor mínimo de R para que toda lectura vea la última escritura confirmada?",
+   "o": [
+    "3",
+    "5",
+    "2",
+    "1"
+   ],
+   "c": 0,
+   "e": "Debe cumplirse R + W > N: 3 + 3 = 6 > 5.",
+   "src": "propia"
+  },
+  {
+   "id": "P600",
+   "b": "II",
+   "t": 5,
+   "q": "Tras una caída, el log contiene una transacción confirmada cuyos cambios no llegaron a los ficheros de datos. ¿Qué operación aplica el gestor de recuperación?",
+   "o": [
+    "REDO",
+    "ROLLBACK",
+    "SAVEPOINT",
+    "UNDO"
+   ],
+   "c": 0,
+   "e": "REDO rehace lo confirmado; UNDO deshace lo no confirmado.",
+   "src": "propia"
+  },
+  {
+   "id": "P601",
+   "b": "II",
+   "t": 5,
+   "q": "¿Qué diferencia una vista materializada de una vista normal?",
+   "o": [
+    "Almacena el resultado de la consulta",
+    "Siempre se actualiza en tiempo real",
+    "No admite índices ni restricciones",
+    "Solo puede referirse a una tabla"
+   ],
+   "c": 0,
+   "e": "Por eso hay que refrescarla cuando cambian los datos de origen.",
+   "src": "propia"
+  },
+  {
+   "id": "P602",
+   "b": "II",
+   "t": 5,
+   "q": "¿Qué garantiza por sí solo el bloqueo en dos fases (2PL)?",
+   "o": [
+    "La durabilidad de los cambios",
+    "La tolerancia a particiones",
+    "La serializabilidad de las transacciones",
+    "La ausencia de interbloqueos"
+   ],
+   "c": 2,
+   "e": "2PL puede producir interbloqueos, que hay que detectar y resolver.",
+   "src": "propia"
+  },
+  {
+   "id": "P603",
+   "b": "II",
+   "t": 5,
+   "q": "Dos objetos de una base de datos orientada a objetos tienen los mismos valores y distinto OID. ¿Qué son?",
+   "o": [
+    "Iguales, pero no idénticos",
+    "Iguales e idénticos",
+    "Idénticos, pero no iguales",
+    "Versiones del mismo objeto"
+   ],
+   "c": 0,
+   "e": "La identidad depende del OID; la igualdad, de los valores.",
+   "src": "propia"
+  },
+  {
+   "id": "P604",
+   "b": "I",
+   "t": 3,
+   "q": "Según el art. 72.3 de la Ley 40/2015, ¿de quién dependen orgánicamente los Delegados del Gobierno?",
+   "o": [
+    "Del Presidente del Gobierno",
+    "Del Subsecretario del ministerio competente",
+    "Del Ministro del Interior",
+    "Del Ministro de la Presidencia"
+   ],
+   "c": 0,
+   "e": "Funcionalmente dependen del ministerio competente por razón de la materia.",
+   "src": "propia"
+  },
+  {
+   "id": "P605",
+   "b": "I",
+   "t": 6,
+   "q": "Según la LSSI, ¿en qué plazo debe enviarse el acuse de recibo de la aceptación de un contrato electrónico?",
+   "o": [
+    "24 horas",
+    "48 horas",
+    "10 días",
+    "72 horas"
+   ],
+   "c": 0,
+   "e": "Art. 28.1.a de la Ley 34/2002. Alternativa: confirmar por un medio equivalente al terminar el procedimiento.",
+   "src": "propia"
+  },
+  {
+   "id": "P606",
+   "b": "I",
+   "t": 6,
+   "q": "¿Durante cuánto tiempo debe conservar la información un prestador cualificado desde la extinción del certificado?",
+   "o": [
+    "10 años",
+    "15 años",
+    "3 años",
+    "5 años"
+   ],
+   "c": 1,
+   "e": "Art. 9.3.a de la Ley 6/2020.",
+   "src": "propia"
+  },
+  {
+   "id": "P607",
+   "b": "I",
+   "t": 6,
+   "q": "¿Dónde se presume celebrado un contrato electrónico en el que interviene un consumidor?",
+   "o": [
+    "En la residencia habitual del consumidor",
+    "En el domicilio social del prestador",
+    "En el lugar que fije el prestador",
+    "En el lugar donde esté el servidor"
+   ],
+   "c": 0,
+   "e": "Art. 29 de la Ley 34/2002.",
+   "src": "propia"
+  },
+  {
+   "id": "P608",
+   "b": "I",
+   "t": 7,
+   "q": "¿En qué plazo comunica el delegado de protección de datos su decisión ante una reclamación previa del afectado?",
+   "o": [
+    "2 meses",
+    "6 meses",
+    "1 mes",
+    "10 días"
+   ],
+   "c": 0,
+   "e": "Art. 37.1 de la LO 3/2018.",
+   "src": "propia"
+  },
+  {
+   "id": "P609",
+   "b": "I",
+   "t": 7,
+   "q": "La AEPD no resuelve en 6 meses una reclamación por falta de atención de un derecho. ¿Qué efecto tiene?",
+   "o": [
+    "El interesado debe considerarla desestimada",
+    "El procedimiento caduca y se archiva",
+    "El interesado puede considerarla estimada",
+    "El plazo se prorroga otros 6 meses"
+   ],
+   "c": 2,
+   "e": "Art. 64.1 de la LO 3/2018. El procedimiento por infracción sí caduca, a los 12 meses.",
+   "src": "propia"
+  },
+  {
+   "id": "P610",
+   "b": "I",
+   "t": 7,
+   "q": "¿Cuál es la duración máxima de las actuaciones previas de investigación de la AEPD?",
+   "o": [
+    "18 meses",
+    "24 meses",
+    "6 meses",
+    "12 meses"
+   ],
+   "c": 0,
+   "e": "Art. 67.2 de la LO 3/2018.",
+   "src": "propia"
+  },
+  {
+   "id": "P611",
+   "b": "I",
+   "t": 8,
+   "q": "Según el art. 107 de la Ley 39/2015, ¿en qué plazo puede declararse lesivo un acto favorable anulable?",
+   "o": [
+    "En cualquier momento",
+    "6 meses desde que se dictó",
+    "1 año desde que se notificó",
+    "4 años desde que se dictó"
+   ],
+   "c": 3,
+   "e": "Los 6 meses son el plazo de caducidad del procedimiento de lesividad.",
+   "src": "propia"
+  },
+  {
+   "id": "P612",
+   "b": "I",
+   "t": 8,
+   "q": "¿A qué marco del ENS pertenece la protección frente a código dañino?",
+   "o": [
+    "Al marco operacional",
+    "Al marco jurídico",
+    "A las medidas de protección",
+    "Al marco organizativo"
+   ],
+   "c": 0,
+   "e": "Es la medida op.exp.6 del anexo II del RD 311/2022.",
+   "src": "propia"
+  },
+  {
+   "id": "P613",
+   "b": "I",
+   "t": 8,
+   "q": "¿Cuánto puede prorrogarse por fuerza mayor el plazo de dos años de la auditoría ordinaria del ENS?",
+   "o": [
+    "1 año",
+    "1 mes",
+    "3 meses",
+    "6 meses"
+   ],
+   "c": 2,
+   "e": "Art. 31.1 del RD 311/2022.",
+   "src": "propia"
+  },
+  {
+   "id": "P614",
+   "b": "I",
+   "t": 9,
+   "q": "¿Quién puede acceder a la Carpeta Ciudadana, además del propio interesado?",
+   "o": [
+    "Los familiares hasta el segundo grado",
+    "Cualquier funcionario habilitado, sin consentimiento",
+    "Sus representantes legales y quien tenga poder general inscrito",
+    "Cualquier apoderado, aunque su poder sea para un solo trámite"
+   ],
+   "c": 2,
+   "e": "Art. 8.1 del RD 203/2021.",
+   "src": "propia"
+  },
+  {
+   "id": "P615",
+   "b": "I",
+   "t": 9,
+   "q": "¿Durante cuánto tiempo se conservan a disposición del interesado los documentos en papel que no se le pudieron devolver?",
+   "o": [
+    "6 meses",
+    "1 mes",
+    "10 días",
+    "1 año"
+   ],
+   "c": 0,
+   "e": "Art. 53.1 del RD 203/2021.",
+   "src": "propia"
+  },
+  {
+   "id": "P616",
+   "b": "I",
+   "t": 9,
+   "q": "Una sede electrónica enlaza a otra sede. ¿Quién responde de la información de esta última?",
+   "o": [
+    "El Punto de Acceso General",
+    "El titular de la sede enlazada",
+    "Los dos titulares, solidariamente",
+    "El titular de la sede que contiene el enlace"
+   ],
+   "c": 1,
+   "e": "Art. 12.2 del RD 203/2021, sin perjuicio de la debida diligencia del titular de la primera.",
+   "src": "propia"
   }
  ],
  "supuestos": [

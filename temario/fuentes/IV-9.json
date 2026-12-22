@@ -360,7 +360,138 @@
    ]
   },
   {
-   "h": "10. Cómo lo pregunta el tribunal",
+   "h": "10. Diseño resuelto: política de cortafuegos con DMZ",
+   "p": "Escenario: red interna 10.10.0.0/16, DMZ 172.19.50.0/27 con un servidor web (.10) y un proxy inverso (.11), y base de datos interna 10.10.20.5.",
+   "tabla": {
+    "cols": [
+     "N.º",
+     "Origen",
+     "Destino",
+     "Servicio",
+     "Acción"
+    ],
+    "rows": [
+     [
+      "1",
+      "Internet",
+      "172.19.50.11",
+      "TCP 443",
+      "Permitir"
+     ],
+     [
+      "2",
+      "172.19.50.11",
+      "172.19.50.10",
+      "TCP 8443",
+      "Permitir"
+     ],
+     [
+      "3",
+      "172.19.50.10",
+      "10.10.20.5",
+      "TCP 3306",
+      "Permitir"
+     ],
+     [
+      "4",
+      "Red de administración",
+      "DMZ",
+      "TCP 22",
+      "Permitir y registrar"
+     ],
+     [
+      "5",
+      "DMZ",
+      "Red interna",
+      "Cualquiera",
+      "Denegar y registrar"
+     ],
+     [
+      "6",
+      "Cualquiera",
+      "Cualquiera",
+      "Cualquiera",
+      "Denegar (regla final)"
+     ]
+    ]
+   },
+   "lista": [
+    "Las reglas se evalúan POR ORDEN y se aplica la primera que coincide: las específicas van antes que las generales. Si la 5 estuviera antes que la 3, la web perdería la base de datos.",
+    "Una regla que nunca se cumple porque otra anterior ya la cubre se llama regla ENSOMBRECIDA.",
+    "DROP descarta sin avisar; REJECT descarta y responde con un error. Hacia internet se suele preferir DROP.",
+    "NAT de destino (publicar un servidor interno) y NAT de origen o enmascaramiento (salida de muchos equipos con una IP pública). NAT no sustituye al cortafuegos.",
+    "Revisión periódica: reglas sin uso, caducadas, con origen «cualquiera» o sin responsable. Cada cambio, con petición, aprobación y marcha atrás."
+   ]
+  },
+  {
+   "h": "11. iptables, nftables y firewalld en la práctica",
+   "lista": [
+    "iptables: tablas filter (por defecto), nat, mangle, raw y security; cadenas INPUT (hacia el equipo), OUTPUT (desde el equipo) y FORWARD (lo atraviesa); en nat, PREROUTING y POSTROUTING.",
+    "Permitir SSH desde una red: iptables -A INPUT -p tcp -s 10.10.5.0/24 --dport 22 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT.",
+    "Política por defecto: iptables -P INPUT DROP. Antes hay que permitir las conexiones establecidas y la propia sesión SSH, o se pierde el acceso.",
+    "Opciones: -A añade al final, -I inserta al principio, -D borra, -L lista, -n no resuelve nombres, -F vacía.",
+    "nftables sustituye a iptables: una sola herramienta (nft) para IPv4, IPv6, ARP y puentes.",
+    "firewalld trabaja con ZONAS (public, internal, dmz, trusted, drop, block) asociadas a interfaces u orígenes. firewall-cmd --runtime-to-permanent guarda lo que está en ejecución.",
+    "Windows: tres perfiles, dominio, privado y público. Una regla de BLOQUEO prevalece sobre una de permiso."
+   ]
+  },
+  {
+   "h": "12. SSH y VPN: configuración y diagnóstico",
+   "lista": [
+    "Claves SSH: ssh-keygen -t ed25519 genera el par; ssh-copy-id usuario@servidor instala la pública en ~/.ssh/authorized_keys. La privada debe tener permisos 600.",
+    "Túneles: ssh -L 8080:interno:80 pasarela (local: accedo a un servicio remoto), ssh -R (remoto: publico uno mío) y ssh -D 1080 (dinámico, proxy SOCKS). Salto: ssh -J bastion destino.",
+    "Servidor: /etc/ssh/sshd_config con PermitRootLogin no, PasswordAuthentication no, AllowUsers y MaxAuthTries. sshd -t comprueba la sintaxis antes de recargar.",
+    "IKEv2 establece primero la SA de IKE (canal protegido) y después las SA hijas para el tráfico. En IKEv1: fase 1 (modo principal o agresivo) y fase 2 (modo rápido).",
+    "Autenticación de los extremos en IPsec: clave precompartida (sencilla, no escala) o certificados (recomendado).",
+    "Una VPN entre dos sedes no funciona: conectividad UDP 500 y 4500 → propuestas de cifrado iguales → clave o certificado → redes locales y remotas definidas al revés en cada extremo → rutas → reglas del cortafuegos.",
+    "Túnel completo: todo el tráfico va por la VPN (más control). Túnel dividido (split tunneling): solo el corporativo (menos carga, más riesgo).",
+    "MTU: el encapsulado añade bytes. Si las páginas pequeñas cargan y las grandes no, sospecha de fragmentación y ajusta el MSS.",
+    "PPTP: control por TCP 1723 y datos por GRE (protocolo IP 47). L2TP: UDP 1701. SSTP: TCP 443."
+   ]
+  },
+  {
+   "h": "13. Vigilancia de la red: leer las señales",
+   "tabla": {
+    "cols": [
+     "Indicio",
+     "Posible causa"
+    ],
+    "rows": [
+     [
+      "Muchos SYN sin completar hacia un servidor",
+      "SYN flood"
+     ],
+     [
+      "Un origen que prueba muchos puertos",
+      "Escaneo"
+     ],
+     [
+      "Dos IP con la misma MAC en la tabla ARP",
+      "Envenenamiento ARP"
+     ],
+     [
+      "Consultas DNS largas y constantes a un mismo dominio",
+      "Exfiltración por túnel DNS"
+     ],
+     [
+      "Conexiones salientes a intervalos regulares",
+      "Baliza hacia un servidor de mando y control"
+     ],
+     [
+      "Muchos inicios de sesión fallidos en cuentas distintas desde una IP",
+      "Rociado de contraseñas (password spraying)"
+     ]
+    ]
+   },
+   "lista": [
+    "Falso positivo: alerta sin ataque. Falso NEGATIVO: ataque sin alerta, el más peligroso.",
+    "Un IDS recibe una copia del tráfico (puerto espejo o TAP): si falla, la red sigue. Un IPS va EN LÍNEA: si falla, puede cortar el tráfico (fail-close) o dejarlo pasar (fail-open).",
+    "NetFlow o IPFIX dan metadatos de los flujos (quién, con quién, cuánto); una captura con tcpdump o Wireshark da el contenido.",
+    "tcpdump -i eth0 host 10.0.4.22 and port 443 -w captura.pcap guarda el tráfico de ese equipo y puerto."
+   ]
+  },
+  {
+   "h": "14. Cómo lo pregunta el tribunal",
    "lista": [
     "Primera parte: definiciones (pharming, DMZ, portal cautivo, DPI, AAA, mínimo privilegio), protocolos VPN por capa (cuál no es de capa 2, cuál usa TLS), WireGuard, MACsec (802.1AE), guía CCN-STIC de VPN (836), RFC de PPTP (2637).",
     "Supuesto de sistemas: comandos de firewall-cmd y netsh advfirewall, comprobar un puerto con nc, ejecutar comandos remotos con ssh, puerto de SSH (22), doble factor en el teletrabajo, AES para la confidencialidad, qué hardware filtra por IP y puerto.",
@@ -383,7 +514,12 @@
   "El teletrabajador NO debe tener los mismos privilegios remotos que en local: mínimos.",
   "Contraseña + código por SMS es doble factor de autenticación.",
   "Con firewall-cmd --permanent la regla no se activa hasta hacer --reload.",
-  "Pharming manipula el DNS o el fichero hosts; phishing engaña con un mensaje."
+  "Pharming manipula el DNS o el fichero hosts; phishing engaña con un mensaje.",
+  "Las reglas del cortafuegos se aplican por orden: gana la primera coincidencia.",
+  "DROP no responde; REJECT sí.",
+  "Un IPS está en línea; un IDS recibe una copia.",
+  "La clave que se copia al servidor es la PÚBLICA; la privada no sale del cliente.",
+  "PPTP usa TCP 1723 y GRE; L2TP, UDP 1701; IKE, UDP 500 y 4500."
  ],
  "flashcards": [
   {
@@ -445,6 +581,22 @@
   {
    "f": "Principio de mínimo privilegio (ENS)",
    "b": "Cada usuario recibe solo los permisos estrictamente necesarios para sus funciones."
+  },
+  {
+   "f": "Cadenas de la tabla filter de iptables",
+   "b": "INPUT, OUTPUT y FORWARD."
+  },
+  {
+   "f": "ssh -L, -R y -D",
+   "b": "Túnel local, remoto y dinámico (SOCKS)."
+  },
+  {
+   "f": "Falso negativo",
+   "b": "Ataque que el sistema no detecta."
+  },
+  {
+   "f": "Puertos de IKE",
+   "b": "UDP 500 y, con NAT, UDP 4500."
   }
  ]
 }

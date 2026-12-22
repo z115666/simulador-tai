@@ -1,6 +1,8 @@
 # Registro de cambios
 
 ## 2026-12-22
+- **IV.1, IV.5, IV.9 e IV.10 ampliados** (3.775-4.490 palabras) a partir de las preguntas oficiales de cada tema: órdenes que ya han caído, averías paso a paso, política de cortafuegos con DMZ, VLSM y VLAN resueltas, riesgos y disponibilidad con cálculo.
+- **83 preguntas propias nuevas** de aplicación y cálculo (total: 616), con explicación.
 - **Bloque II (II.1 a II.5) ampliado a nivel de manual**: ejemplos resueltos, cálculos y cobertura de las preguntas oficiales INAP 2018-2025.
 - **I.6, I.7, I.8 e I.9 ampliados** (3.480-4.390 palabras), con datos legales contrastados con el BOE y 15 tarjetas por tema. I.2, I.3 e I.6 leídos enteros.
 - **Correcciones**: los Delegados del Gobierno dependen orgánicamente del Presidente del Gobierno (I.3, art. 72.3 Ley 40/2015); efecto de la cuestión de inconstitucionalidad (I.2); oposición del interesado a la consulta de documentos (I.8, art. 28.2 Ley 39/2015).

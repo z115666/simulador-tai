@@ -369,7 +369,94 @@
    ]
   },
   {
-   "h": "10. Cómo lo pregunta el tribunal",
+   "h": "10. Diseño resuelto: VLAN y direccionamiento de una sede",
+   "p": "Se dispone de 10.20.30.0/24 para cuatro VLAN: usuarios (100 equipos), voz (50 teléfonos), servidores (20) y gestión (10). Se reparte de mayor a menor (VLSM).",
+   "tabla": {
+    "cols": [
+     "VLAN",
+     "Necesita",
+     "Subred",
+     "Rango útil",
+     "Difusión"
+    ],
+    "rows": [
+     [
+      "10 Usuarios",
+      "100",
+      "10.20.30.0/25",
+      ".1 a .126",
+      ".127"
+     ],
+     [
+      "20 Voz",
+      "50",
+      "10.20.30.128/26",
+      ".129 a .190",
+      ".191"
+     ],
+     [
+      "30 Servidores",
+      "20",
+      "10.20.30.192/27",
+      ".193 a .222",
+      ".223"
+     ],
+     [
+      "99 Gestión",
+      "10",
+      "10.20.30.224/28",
+      ".225 a .238",
+      ".239"
+     ]
+    ]
+   },
+   "lista": [
+    "Quedan libres de la .240 a la .255 (una /28). Equipos útiles = 2 elevado a los bits de host, menos 2.",
+    "Ejemplos preguntados: 10.20.30.0/26 → red .0 y difusión .63. 10.1.248.0/21 → difusión 10.1.255.255.",
+    "Método del salto: 256 menos el valor de la máscara en el octeto que cambia. Con /26 (192), el salto es 64: 0, 64, 128 y 192.",
+    "Puertos de ACCESO: una VLAN, sin etiqueta. Puertos TRONCALES: varias VLAN etiquetadas con 802.1Q. Un teléfono IP usa la VLAN de voz etiquetada y pasa la de datos al PC.",
+    "Para comunicar VLAN hace falta capa 3: un switch de capa 3 con interfaces SVI o un router con subinterfaces (router-on-a-stick).",
+    "El DHCP no cruza routers: hace falta un agente de reenvío (DHCP relay, ip helper-address)."
+   ]
+  },
+  {
+   "h": "11. Configuración básica de un switch (estilo Cisco)",
+   "lista": [
+    "Crear una VLAN: vlan 10 → name USUARIOS.",
+    "Puerto de acceso: interface g0/1 → switchport mode access → switchport access vlan 10 → spanning-tree portfast → spanning-tree bpduguard enable.",
+    "Troncal: interface g0/24 → switchport mode trunk → switchport trunk allowed vlan 10,20,99 → switchport nonegotiate.",
+    "Port security: switchport port-security → maximum 2 → mac-address sticky → violation restrict.",
+    "Acciones ante una violación: PROTECT descarta sin avisar; RESTRICT descarta, registra y cuenta; SHUTDOWN (por defecto) desactiva el puerto (err-disabled).",
+    "Comprobación: show vlan brief, show interfaces trunk, show mac address-table, show spanning-tree, show port-security. Guardar: copy running-config startup-config."
+   ]
+  },
+  {
+   "h": "12. Cómo elige STP los caminos",
+   "lista": [
+    "1) Puente raíz: el de MENOR identificador (prioridad, 32768 por defecto y en múltiplos de 4096, y después la MAC). 2) Cada switch no raíz elige su puerto RAÍZ, el de menor coste hasta el puente raíz. 3) En cada segmento se elige un puerto DESIGNADO. 4) Los demás se bloquean.",
+    "Coste clásico por velocidad: 10 Mbit/s, 100; 100 Mbit/s, 19; 1 Gbit/s, 4; 10 Gbit/s, 2.",
+    "Ejemplo: tres switches en triángulo con enlaces de 1 Gbit/s y prioridades 4096, 32768 y 32768. El primero es la raíz; los otros usan su enlace directo (coste 4); en el enlace entre ellos, un extremo queda bloqueado.",
+    "En el puente raíz, todos los puertos activos son designados.",
+    "Fija a mano la prioridad del núcleo: si no, puede salir elegido raíz el switch más antiguo, por tener la MAC más baja.",
+    "Estados de RSTP: descarte, aprendizaje y reenvío (tres, frente a los cinco de STP).",
+    "Síntomas de un bucle: LED parpadeando a la vez, CPU del switch al máximo, tabla MAC inestable y red caída."
+   ]
+  },
+  {
+   "h": "13. Rendimiento y diagnóstico de la LAN",
+   "lista": [
+    "Dominios: un switch de 24 puertos con 2 VLAN tiene 24 dominios de COLISIÓN y 2 de DIFUSIÓN. Un hub de 8 puertos, 1 y 1.",
+    "Trama mínima de 64 bytes: permite detectar colisiones en semidúplex antes de terminar de transmitir. Tramas menores: runts. Mayores de lo permitido: giants.",
+    "Eficiencia con carga de 1.500 bytes: 1.500 / 1.538 = 97,5 %, contando cabecera, FCS, preámbulo y separación entre tramas (38 bytes).",
+    "Presupuesto PoE: 24 cámaras de 12 W necesitan 288 W, más un margen. Un switch de 370 W PoE+ basta; con 24 puntos de acceso de 25 W (600 W), no.",
+    "Errores de FCS o CRC: cable o conector defectuoso, interferencias o desajuste de dúplex. Colisiones tardías: cable demasiado largo o dúplex distinto en cada extremo.",
+    "Herramientas: comprobador y certificador de cableado, reflectómetro (TDR en cobre, OTDR en fibra), puerto espejo (SPAN) con Wireshark, y SNMP para las estadísticas.",
+    "Topología en anillo (preguntada): enlaces punto a punto entre equipos vecinos que operan en un solo sentido.",
+    "Subcapa LLC (preguntada): sincronización de trama, control de flujo y de errores con independencia del medio."
+   ]
+  },
+  {
+   "h": "14. Cómo lo pregunta el tribunal",
    "lista": [
     "Primera parte: definiciones de topologías (estrella, función de los terminadores en bus), qué especifica 802.3, CSMA/CD, el campo PCP de 802.1Q, número de estándar de RSTP (802.1w), BPDU, trama jumbo (9.000 bytes), 1000BASE-SX, QSFP+ (40 Gbit/s), PoE (último estándar 802.3bt, PoE++ en Tipos 3 y 4), SOHO, qué dispositivo usa tablas de encaminamiento (router), MAC sticky.",
     "Supuesto: elegir la categoría de cableado para una velocidad y distancia (Cat 6A para 10 Gbit/s a 100 m; Cat 8 para unos 30 Gbit/s), dimensionar PoE para cámaras o puntos de acceso, diseñar VLAN y troncales."
@@ -390,7 +477,13 @@
   "El dispositivo que usa tablas de encaminamiento es el router (el switch usa una tabla MAC).",
   "Una MAC sticky se aprende dinámicamente pero queda en la configuración.",
   "Las tramas jumbo llevan unos 9.000 bytes de carga útil; la MTU estándar es 1500.",
-  "SOHO significa Small Office, Home Office."
+  "SOHO significa Small Office, Home Office.",
+  "El puente raíz es el de MENOR identificador, no el de mayor prioridad numérica.",
+  "Para comunicar dos VLAN hace falta un equipo de capa 3.",
+  "Un switch separa dominios de colisión, y las VLAN, los de difusión.",
+  "Shutdown es la acción por defecto de port security.",
+  "PortFast se usa solo en puertos de equipos finales.",
+  "LACP es el estándar IEEE; PAgP es de Cisco."
  ],
  "flashcards": [
   {
@@ -452,6 +545,26 @@
   {
    "f": "Agregación de enlaces",
    "b": "IEEE 802.3ad / 802.1AX con LACP."
+  },
+  {
+   "f": "Red y difusión de 10.20.30.0/26",
+   "b": "10.20.30.0 y 10.20.30.63."
+  },
+  {
+   "f": "Difusión de 10.1.248.0/21",
+   "b": "10.1.255.255."
+  },
+  {
+   "f": "Elección del puente raíz en STP",
+   "b": "Menor identificador: prioridad y, si empatan, menor MAC."
+  },
+  {
+   "f": "Acciones de port security",
+   "b": "Protect, restrict y shutdown (por defecto)."
+  },
+  {
+   "f": "¿Qué necesita el DHCP para llegar a otra VLAN?",
+   "b": "Un agente de reenvío (DHCP relay)."
   }
  ]
 }
