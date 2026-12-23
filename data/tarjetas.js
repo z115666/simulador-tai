@@ -247,7 +247,7 @@ window.TAI_TARJETAS = {
   'IV-8': [
     { f: 'Familias de códigos de estado HTTP', b: '1xx informativos · 2xx éxito · 3xx redirección · 4xx error del cliente · 5xx error del servidor.' },
     { f: 'HTTP/2 y HTTP/3', b: 'HTTP/2: binario con multiplexación sobre TCP. HTTP/3: sobre QUIC (UDP).' },
-    { f: 'Novedades de TLS 1.3', b: 'RFC 8446: handshake en 1-RTT, solo intercambios con secreto perfecto hacia adelante y elimina algoritmos obsoletos.' },
+    { f: 'Novedades de TLS 1.3', b: 'Handshake en 1-RTT, solo intercambios con secreto perfecto hacia adelante y elimina algoritmos obsoletos.' },
     { f: '¿Qué hace HSTS?', b: 'Obliga al navegador a usar siempre HTTPS con ese dominio.' },
     { f: 'Registro DNS con la información básica de la zona', b: 'SOA (Start of Authority).' },
     { f: 'Organismo que elabora los RFC', b: 'El IETF (Internet Engineering Task Force).' },

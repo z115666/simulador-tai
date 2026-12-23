@@ -47,7 +47,7 @@ Sistema posicional en base b: cada dígito vale d·b^posición. Para pasar de bi
 | IEEE 754 simple (32 b) | 1 bit signo · 8 exponente (sesgo 127) · 23 mantisa | ≈ 7 dígitos decimales significativos |
 | IEEE 754 doble (64 b) | 1 signo · 11 exponente (sesgo 1023) · 52 mantisa | ≈ 15-16 dígitos; define también ±∞ y NaN |
 
-- ASCII: 7 bits, 128 caracteres (0-31 de control; «A»=65, «a»=97, «0»=48). ASCII extendido / ISO-8859-1 (Latin-1) e ISO-8859-15 (añade €): 8 bits.
+- ASCII: 7 bits, 128 caracteres (0-31 y 127, de control; «A»=65, «a»=97, «0»=48). ASCII extendido / ISO-8859-1 (Latin-1) e ISO-8859-15 (añade €): 8 bits.
 - Unicode asigna un punto de código a cada carácter (U+0000 a U+10FFFF). Codificaciones: UTF-8 (1 a 4 bytes, compatible con ASCII, la estándar en web), UTF-16 (2 o 4 bytes, con pares sustitutos) y UTF-32 (4 bytes fijos).
 - Unidades: bit, nibble (4 bits), byte u octeto (8 bits). Prefijos SI decimales (1 kB = 1000 B, 1 MB = 10⁶ B) frente a prefijos binarios IEC (1 KiB = 1024 B, 1 MiB = 2²⁰ B, 1 GiB = 2³⁰ B).
 - EBCDIC: código de 8 bits de los grandes ordenadores de IBM, incompatible con ASCII.
@@ -82,14 +82,14 @@ Arquitectura Von Neumann: programa almacenado en una memoria única compartida p
 - La caché funciona por el principio de localidad: temporal (lo usado volverá a usarse) y espacial (se usarán posiciones vecinas). Políticas de escritura: write-through (escribe en caché y memoria) y write-back (solo en caché hasta que se expulsa el bloque).
 - SRAM (biestables) es volátil pero NO necesita refresco; DRAM es volátil y SÍ necesita refresco. ROM, PROM (programable una vez), EPROM (se borra con luz ultravioleta), EEPROM (borrado eléctrico byte a byte) y Flash (borrado eléctrico por bloques; NOR para firmware y NAND para SSD/USB) son no volátiles.
 - Bus del sistema: conjunto de líneas que interconecta CPU, memoria y E/S. Bus de datos (bidireccional), bus de direcciones (unidireccional; n líneas direccionan 2ⁿ posiciones) y bus de control (lectura/escritura, interrupciones, reloj).
-- PCI Express (PCIe): bus serie punto a punto por carriles (x1, x4, x8, x16). Aprox. por carril y sentido: 3.0 ≈ 1 GB/s, 4.0 ≈ 2 GB/s, 5.0 ≈ 4 GB/s, 6.0 ≈ 8 GB/s (cada generación duplica).
+- PCI Express (PCIe): bus serie punto a punto por carriles (x1, x4, x8, x16). Aprox. por carril y sentido: 3.0 ≈ 1 GB/s, 4.0 ≈ 2 GB/s, 5.0 ≈ 4 GB/s, 6.0 ≈ 8 GB/s, 7.0 ≈ 16 GB/s (cada generación duplica).
 - Técnicas de E/S: programada o por sondeo (polling; la CPU espera), por interrupciones (el periférico avisa) y DMA (el controlador DMA transfiere bloques entre memoria y periférico sin ocupar a la CPU).
 
 ### 6. Componentes internos del equipo microinformático
 - Placa base: socket del procesador, zócalos de memoria (DIMM; SO-DIMM en portátiles), chipset (controla la comunicación con E/S), ranuras PCIe y M.2, conectores SATA, USB y audio. Factores de forma: ATX, micro-ATX y mini-ITX.
 - Firmware: BIOS (heredado, tablas de particiones MBR) frente a UEFI (discos GPT de más de 2 TiB, arranque seguro Secure Boot, interfaz gráfica). El chip TPM 2.0 guarda claves (BitLocker, arranque medido) y es requisito de Windows 11.
 - Fuente de alimentación (eficiencia certificada 80 PLUS), refrigeración (disipador, ventiladores, refrigeración líquida), tarjeta gráfica o GPU (dedicada o integrada en la CPU), tarjeta de red (NIC) y controladores de almacenamiento.
-- Procesadores actuales: x86-64 de Intel y AMD; ARM en móviles, tabletas, Apple Silicon (M1 a M5) y servidores (Graviton, Ampere); RISC-V como juego de instrucciones abierto.
+- Procesadores actuales: x86-64 de Intel y AMD; ARM en móviles, tabletas, Apple Silicon (serie M) y servidores (Graviton, Ampere); RISC-V como juego de instrucciones abierto.
 - Medidas de los factores de forma: ATX, 305 × 244 mm; micro-ATX, 244 × 244 mm; mini-ITX, 170 × 170 mm.
 - RAM-CMOS: pequeña memoria alimentada por una pila que guardaba la configuración de la BIOS y mantiene el reloj en hora.
 
@@ -173,7 +173,20 @@ Arquitectura Von Neumann: programa almacenado en una memoria única compartida p
 - Módulos de memoria: DIMM de DDR4 y de DDR5, 288 contactos con la muesca en distinta posición (no son compatibles). SO-DIMM: 260 en DDR4 y 262 en DDR5. ECC y RDIMM se usan en servidores.
 - Distractor de examen: el «Chip EAC» no es un componente de la placa base.
 
-### 13. Cómo lo pregunta el tribunal
+### 13. Ejercicios resueltos paso a paso
+- Hamming (7,4) con paridad par para los datos 1011. Posiciones 1, 2 y 4: control; 3, 5, 6 y 7: datos (1, 0, 1, 1). P1 vigila 1, 3, 5, 7 → 0. P2 vigila 2, 3, 6, 7 → 1. P4 vigila 4, 5, 6, 7 → 0. Se envía 0110011.
+- Corregir con Hamming: llega 0110111. P1 falla (1), P2 cumple (0), P4 falla (1): se lee P4 P2 P1 = 101 = 5. Está mal el bit 5; al invertirlo se recupera 0110011.
+- CRC de los datos 1101 con el generador 1011 (grado 3): se añaden 3 ceros, 1101000, y se divide con XOR. Resto 001. Se envía 1101001. En recepción, resto 000 significa que no se detectan errores.
+- De IEEE 754 a decimal: 41C80000 = 0 10000011 1001000… Signo positivo; exponente 131 − 127 = 4; mantisa 1,1001. Valor: 1,1001 × 2⁴ = 11001 en binario = 25.
+- Desbordamiento con 8 bits en complemento a 2: 100 + 50 = 150, fuera del máximo 127. El resultado almacenado es 150 − 256 = −106: dos positivos dan un negativo.
+- Memoria direccionable: con 36 líneas de dirección y un byte por posición, 2³⁶ bytes = 64 GiB.
+- Ancho de banda: DDR5-5600 con canal de 64 bits: 5.600 millones de transferencias × 8 bytes = 44,8 GB/s por módulo; en doble canal, 89,6 GB/s.
+- Segmentación: n instrucciones en k etapas tardan k + n − 1 ciclos sin riesgos. 100 instrucciones en 5 etapas: 104 ciclos frente a 500 sin segmentar; aceleración 4,81, cerca del límite teórico de 5.
+- CPI medio: 60 % de instrucciones con 1 ciclo, 30 % con 2 y 10 % con 5 → 0,6 + 0,6 + 0,5 = 1,7. Mil millones de instrucciones a 3 GHz: 0,57 segundos.
+- Caché de dos niveles: L1 de 1 ns con 5 % de fallos; L2 de 5 ns con 20 % de fallos; memoria de 80 ns. Tiempo medio = 1 + 0,05 × (5 + 0,20 × 80) = 2,05 ns.
+- Fracciones exactas: 0,375 = 0,011 en binario (0,25 + 0,125). 0,1 es periódico en binario y por eso 0,1 + 0,2 no da exactamente 0,3 en coma flotante doble.
+
+### 14. Cómo lo pregunta el tribunal
 - Conceptos directos: caché L1, función del bus del sistema, registro de instrucción, ALU, Harvard, RISC (ARM) frente a CISC, y taxonomía de Flynn.
 - Cálculo rápido: conversión de base, paridad, puertas lógicas y profundidad de color. Practícalos sin calculadora.
 - Unidades: orden de los múltiplos (yotta como mayor), nibble y FLOPS.
@@ -195,6 +208,8 @@ Arquitectura Von Neumann: programa almacenado en una memoria única compartida p
 - La memoria caché es SRAM; la memoria principal, DRAM.
 - UEFI usa GPT y permite discos de más de 2 TiB; la BIOS heredada usa MBR.
 - FLOPS mide operaciones de coma flotante por segundo; MIPS, instrucciones.
+- En Hamming, las paridades que fallan forman en binario la posición del bit erróneo.
+- La segmentación mejora la productividad, no el tiempo de cada instrucción.
 
 ### Flashcards de memorización rápida
 - **P:** ¿Qué contiene el contador de programa (PC)? **R:** La dirección de memoria de la siguiente instrucción que se va a ejecutar.
@@ -214,6 +229,9 @@ Arquitectura Von Neumann: programa almacenado en una memoria única compartida p
 - **P:** Condición de bits de control de Hamming **R:** 2 elevado a r ≥ m + r + 1, con m bits de datos y r de control.
 - **P:** Teorema de Nyquist **R:** La frecuencia de muestreo debe ser al menos el doble de la frecuencia máxima de la señal.
 - **P:** Ley de Amdahl **R:** Aceleración = 1 / ((1 − p) + p/n), con p la fracción paralelizable y n los procesadores.
+- **P:** Bits de control en un código Hamming (7,4) **R:** Posiciones 1, 2 y 4 (potencias de 2).
+- **P:** Ciclos de n instrucciones en k etapas **R:** k + n − 1, sin riesgos.
+- **P:** Memoria direccionable con 36 líneas (1 byte por posición) **R:** 2³⁶ bytes = 64 GiB.
 
 ### Preguntas oficiales reales INAP 2019-2025 (25 preguntas)
 1. **[2025]** ¿Qué nivel de caché está integrado físicamente dentro del núcleo del procesador, es el más rápido y tiene la menor capacidad de almacenamiento?

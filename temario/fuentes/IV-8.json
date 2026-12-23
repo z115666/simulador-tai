@@ -44,7 +44,7 @@
   "Métodos HTTP: seguros (no modifican el estado) GET, HEAD, OPTIONS y TRACE; idempotentes además PUT y DELETE (repetirlos deja el mismo resultado); POST y PATCH no son ni seguros ni idempotentes. PUT es idempotente pero NO seguro.",
   "Códigos de estado: 1xx informativos, 2xx éxito (200, 201, 204), 3xx redirecciones (301, 302, 304), 4xx error del cliente (400, 401 no autenticado, 403 prohibido: sin autorización, 404, 429) y 5xx error del servidor (500, 502, 503 servicio no disponible, 504).",
   "HTTP/2 (2015): binario (no textual), multiplexación de flujos en una sola conexión TCP, compresión de cabeceras HPACK y server push. HTTP/3 (2022): sobre QUIC (UDP), sin bloqueo de cabeza de línea y con TLS 1.3 integrado.",
-  "TLS 1.3 (RFC 8446, 2018) es la última versión: handshake en 1-RTT (y 0-RTT al reanudar), solo cifrados AEAD y secreto perfecto hacia adelante (ECDHE). El cliente inicia con ClientHello; el servidor responde con ServerHello. HelloRequest ya NO existe en TLS 1.3.",
+  "TLS 1.3 (2018, RFC 8446; desde julio de 2026, RFC 9846) es la última versión: handshake en 1-RTT (y 0-RTT al reanudar), solo cifrados AEAD y secreto perfecto hacia adelante (ECDHE). El cliente inicia con ClientHello; el servidor responde con ServerHello. HelloRequest ya NO existe en TLS 1.3.",
   "CCN-CERT: TLS mínimo 1.2 y recomendado 1.3; mantener el puerto 80 abierto solo para redirigir automáticamente a HTTPS y aplicar HSTS.",
   "Un certificado X.509 contiene la clave PÚBLICA del sitio (nunca la privada), el sujeto, el emisor (la autoridad de certificación), el periodo de validez, el número de serie y la firma de la CA."
  ],
@@ -70,8 +70,8 @@
       "ARPANET adopta oficialmente TCP/IP; se separa MILNET para uso militar"
      ],
      [
-      "1984",
-      "Nace el DNS (Paul Mockapetris)"
+      "1983",
+      "Nace el DNS (Paul Mockapetris, RFC 882 y 883)"
      ],
      [
       "1986",
@@ -146,7 +146,7 @@
      ],
      [
       "W3C (World Wide Web Consortium)",
-      "Estándares de la web: HTML, CSS, XML, WCAG (accesibilidad)"
+      "Estándares de la web: CSS, XML, SVG, WCAG (accesibilidad) y HTML. Desde 2019 el texto vivo de HTML lo mantiene el WHATWG en colaboración con el W3C; en el examen se sigue asociando HTML al W3C"
      ],
      [
       "UIT, IEEE, ISO",
@@ -245,7 +245,7 @@
      [
       "HTTP/2",
       "2015; hoy RFC 9113",
-      "Protocolo BINARIO (tramas), multiplexación de varios flujos en una sola conexión TCP, compresión de cabeceras HPACK, priorización y server push. En la práctica siempre sobre TLS"
+      "Protocolo BINARIO (tramas), multiplexación de varios flujos en una sola conexión TCP, compresión de cabeceras HPACK, priorización y server push (la RFC 9113 declara obsoleto su sistema de prioridades y los navegadores han abandonado el push, pero siguen siendo novedades de HTTP/2 a efectos de examen). En la práctica siempre sobre TLS"
      ],
      [
       "HTTP/3",
@@ -415,7 +415,7 @@
      ],
      [
       "TLS 1.3",
-      "2018, RFC 8446",
+      "2018, RFC 8446; sustituida en julio de 2026 por la RFC 9846, que es la misma versión 1.3 revisada",
       "Última versión estable y la recomendada"
      ]
     ]
@@ -425,8 +425,9 @@
     "Handshake de TLS 1.3: lo inicia SIEMPRE el cliente con ClientHello (versiones, suites, key_share con su parte de la clave); si el servidor acepta los parámetros responde con ServerHello (y su key_share), seguido de mensajes ya cifrados: EncryptedExtensions, CertificateRequest (opcional), Certificate, CertificateVerify y Finished; el cliente termina con su Finished. Después pueden enviarse NewSessionTicket y KeyUpdate. Si el servidor necesita otro grupo de claves, responde con HelloRetryRequest.",
     "Mensajes que NO existen en TLS 1.3: HelloRequest, ServerHelloDone, ServerKeyExchange, ClientKeyExchange y ChangeCipherSpec (este solo por compatibilidad).",
     "TLS 1.2: el handshake necesita 2-RTT; el intercambio de claves puede ser RSA (sin secreto hacia adelante) o (EC)DHE.",
-    "SNI (Server Name Indication): el cliente indica el nombre del sitio en el ClientHello para que un mismo servidor aloje varios certificados. ECH (Encrypted Client Hello) lo cifra.",
-    "Otras capas seguras: DTLS (TLS sobre UDP), STARTTLS (eleva a TLS una conexión en claro en SMTP, IMAP, LDAP), mTLS (autenticación mutua con certificado de cliente)."
+    "SNI (Server Name Indication): el cliente indica el nombre del sitio en el ClientHello para que un mismo servidor aloje varios certificados. ECH (Encrypted Client Hello) lo cifra (RFC 9849, marzo de 2026).",
+    "Otras capas seguras: DTLS (TLS sobre UDP), STARTTLS (eleva a TLS una conexión en claro en SMTP, IMAP, LDAP), mTLS (autenticación mutua con certificado de cliente).",
+    "Qué cambia con la RFC 9846 (julio de 2026): sustituye a la RFC 8446 sin cambiar de versión y es compatible con ella; aclara textos y corrige erratas. El protocolo sigue siendo TLS 1.3. Las preguntas ya publicadas citan la RFC 8446: la respuesta es la misma."
    ]
   },
   {
@@ -435,12 +436,67 @@
     "Certificado X.509 v3: número de serie, algoritmo de firma, emisor (CA), periodo de validez, sujeto (con el nombre de dominio en el campo SAN), clave PÚBLICA del sujeto, extensiones (uso de clave, restricciones) y firma de la CA. NUNCA contiene la clave privada, que se queda en el servidor.",
     "Para establecer la conexión, el navegador necesita la clave pública del certificado del sitio y valida la cadena de confianza hasta una CA raíz de su almacén. En TLS 1.3 la clave pública sirve para verificar la firma del servidor (CertificateVerify); la clave de sesión se acuerda con Diffie-Hellman efímero.",
     "Tipos de validación: DV (solo dominio), OV (organización) y EV (validación extendida). En la Administración española se usan certificados cualificados de sede electrónica (eIDAS). Let's Encrypt emite certificados DV gratuitos automatizados con ACME.",
-    "Revocación: CRL (listas de revocación) y OCSP (consulta en línea; OCSP stapling).",
+    "Revocación: CRL (listas de revocación) y OCSP (consulta en línea; con OCSP stapling es el servidor quien adjunta la respuesta). OCSP pierde terreno por privacidad: Let’s Encrypt cerró su servicio el 6-8-2025 y publica solo CRL.",
+    "Duración máxima de los certificados TLS públicos (CA/Browser Forum, votación SC-081v3): 398 días hasta el 14-3-2026; 200 días desde el 15-3-2026; 100 desde el 15-3-2027, y 47 desde el 15-3-2029. Consecuencia práctica: hay que automatizar la renovación (ACME).",
     "Recomendaciones del CCN-CERT y del ENS: TLS 1.2 como mínimo y TLS 1.3 recomendado; suites con secreto hacia adelante y AEAD; claves RSA de 3072 bits o ECDSA P-256 o superior; certificados de CA reconocida; HSTS; mantener el puerto TCP 80 abierto solo para redirigir automáticamente a HTTPS; deshabilitar SSL, TLS 1.0 y 1.1 y los métodos HTTP innecesarios. Comprobar la configuración con herramientas como SSL Labs, testssl.sh o nmap --script ssl-enum-ciphers."
    ]
   },
   {
-   "h": "10. Cómo lo pregunta el tribunal",
+   "h": "10. Leer una conexión HTTPS: prácticas resueltas",
+   "p": "Salidas obtenidas con OpenSSL 3 y curl contra un servidor de pruebas.",
+   "tabla": {
+    "cols": [
+     "Paso",
+     "TLS 1.2 (2 viajes)",
+     "TLS 1.3 (1 viaje)"
+    ],
+    "rows": [
+     [
+      "1. Cliente",
+      "ClientHello",
+      "ClientHello, ya con su parte de la clave (key_share)"
+     ],
+     [
+      "2. Servidor",
+      "ServerHello, Certificate, ServerKeyExchange, ServerHelloDone",
+      "ServerHello y, ya cifrados, EncryptedExtensions, Certificate, CertificateVerify y Finished"
+     ],
+     [
+      "3. Cliente",
+      "ClientKeyExchange, ChangeCipherSpec, Finished",
+      "Finished (el ChangeCipherSpec que se ve es solo por compatibilidad)"
+     ],
+     [
+      "4. Servidor",
+      "NewSessionTicket, ChangeCipherSpec, Finished",
+      "—"
+     ]
+    ]
+   },
+   "lista": [
+    "Ver el protocolo y la suite: openssl s_client -connect servidor:443 -servername dominio → «New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384».",
+    "Comprobar que una versión antigua está desactivada: openssl s_client -connect servidor:443 -tls1_1 debe fallar y mostrar «Cipher is (NONE)». Un fallo aquí es el resultado BUENO.",
+    "Leer un certificado: openssl x509 -in cert.pem -noout -subject -issuer -dates -ext subjectAltName. Si sujeto y emisor coinciden, es autofirmado: el navegador no confiará en él.",
+    "¿Cuántos viajes de ida y vuelta (RTT) hasta recibir la página, en una conexión nueva y sin contar el DNS? TCP con TLS 1.2: 1 + 2 + 1 = 4. TCP con TLS 1.3: 1 + 1 + 1 = 3. HTTP/3: 1 + 1 = 2, porque QUIC une el transporte y el cifrado. Con un RTT de 40 ms: 160, 120 y 80 ms.",
+    "Al reanudar con 0-RTT en HTTP/3 basta 1 RTT (40 ms), pero esos datos se pueden repetir: solo para peticiones seguras, como GET."
+   ]
+  },
+  {
+   "h": "11. Casos resueltos de HTTP y DNS",
+   "lista": [
+    "Caché. El navegador guardó la página con ETag \"v7\" y pregunta con If-None-Match: \"v7\". Si no ha cambiado, el servidor responde 304 y CERO bytes de cuerpo; si ha cambiado, 200 con el contenido nuevo.",
+    "Página trasladada para siempre: 301 con la cabecera Location. curl solo sigue la redirección con -L.",
+    "Sin credenciales en una zona privada: 401 con WWW-Authenticate. Con credenciales correctas pero sin permiso: 403. Volver a identificarse no arregla un 403.",
+    "El balanceador devuelve 502: el servidor de detrás respondió mal o rechazó la conexión. 504: no respondió a tiempo. 503: el servicio está saturado o en mantenimiento y puede indicar Retry-After.",
+    "Un formulario enviado dos veces duplica el pedido: POST no es idempotente. Solución habitual: identificador único por operación y responder 303 hacia la página de resultado.",
+    "Cookie de sesión bien puesta: Set-Cookie: sesion=…; Secure; HttpOnly; SameSite=Lax; Path=/. Con SameSite=None es obligatorio Secure.",
+    "Cambio de servidor web con el registro A a TTL 86400: algunos usuarios seguirían en la IP antigua hasta 24 horas. Se baja el TTL (por ejemplo, a 300) al menos un día antes, se hace el cambio y se vuelve a subir.",
+    "La web funciona pero el correo no llega: revisar el MX, que debe apuntar a un NOMBRE con registro A o AAAA, nunca a una IP ni a un CNAME.",
+    "Forzar HTTPS: el puerto 80 responde 301 hacia https:// y el 443 envía Strict-Transport-Security: max-age=31536000. HSTS solo se acepta si llega por HTTPS."
+   ]
+  },
+  {
+   "h": "12. Cómo lo pregunta el tribunal",
    "lista": [
     "Primera parte: códigos HTTP (403, 503, 3xx, 4xx), métodos seguros e idempotentes (PUT), HTTP/2 binario, ventajas de TLS 1.3 (1-RTT), mensajes del handshake (HelloRequest no existe en 1.3), quién inicia el handshake (el cliente), puerto de HTTPS, qué no contiene un certificado (la clave privada), atributo HttpOnly, registro SOA, IETF.",
     "Supuesto de sistemas: recomendaciones del CCN sobre TLS y el puerto 80, SFTP frente a FTPS, proxy-caché Squid, WAF para filtrar el HTTP hacia los servidores web, ipconfig /flushdns."
@@ -462,7 +518,11 @@
   "SFTP no es FTP sobre TLS: es un protocolo sobre SSH (puerto 22). FTPS sí es FTP con TLS.",
   "HttpOnly impide leer la cookie desde JavaScript; Secure obliga a enviarla solo por HTTPS.",
   "El registro SOA describe la zona; el MX indica el servidor de correo.",
-  "El IETF crea los estándares de Internet; ICANN coordina nombres y direcciones."
+  "El IETF crea los estándares de Internet; ICANN coordina nombres y direcciones.",
+  "La RFC 9846 (2026) sustituye a la RFC 8446, pero la versión sigue siendo TLS 1.3: no existe TLS 1.4.",
+  "304 no lleva cuerpo: el navegador usa su copia guardada.",
+  "502 es respuesta incorrecta del servidor de detrás; 504, que no respondió a tiempo.",
+  "El MX apunta a un nombre, nunca a una dirección IP."
  ],
  "flashcards": [
   {
@@ -524,6 +584,22 @@
   {
    "f": "Proxy-caché de software libre para HTTP y HTTPS",
    "b": "Squid."
+  },
+  {
+   "f": "RFC vigente de TLS 1.3",
+   "b": "RFC 9846 (julio de 2026); sustituye a la RFC 8446 de 2018. La versión no cambia."
+  },
+  {
+   "f": "RTT hasta la primera respuesta: TLS 1.2, TLS 1.3 y HTTP/3",
+   "b": "4, 3 y 2 en una conexión nueva, sin contar el DNS."
+  },
+  {
+   "f": "Duración máxima de un certificado TLS público",
+   "b": "200 días desde el 15-3-2026; 100 desde el 15-3-2027; 47 desde el 15-3-2029."
+  },
+  {
+   "f": "502 frente a 504",
+   "b": "502: el servidor de detrás responde mal. 504: no responde a tiempo."
   }
  ]
 }

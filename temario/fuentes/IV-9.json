@@ -383,7 +383,7 @@
       "172.19.50.11",
       "172.19.50.10",
       "TCP 8443",
-      "Permitir"
+      "Permitir (en el cortafuegos del propio servidor web; ver nota)"
      ],
      [
       "3",
@@ -416,6 +416,8 @@
     ]
    },
    "lista": [
+    "Nota a la regla 2: el proxy y el servidor web están en la MISMA subred (/27), así que su tráfico va directo por el conmutador y no atraviesa el cortafuegos perimetral. Comprobado en laboratorio: con la política en denegar todo, el proxy llegaba igualmente a cualquier puerto de la web. Para que la regla sirva hay que aplicarla en el cortafuegos del propio servidor (nftables o firewalld) o poner cada uno en un segmento distinto.",
+    "Falta implícita: el cortafuegos es CON ESTADO, de modo que las respuestas de conexiones permitidas pasan solas (ct state established,related accept). En uno sin estado habría que escribir también las reglas de vuelta.",
     "Las reglas se evalúan POR ORDEN y se aplica la primera que coincide: las específicas van antes que las generales. Si la 5 estuviera antes que la 3, la web perdería la base de datos.",
     "Una regla que nunca se cumple porque otra anterior ya la cubre se llama regla ENSOMBRECIDA.",
     "DROP descarta sin avisar; REJECT descarta y responde con un error. Hacia internet se suele preferir DROP.",
@@ -491,7 +493,136 @@
    ]
   },
   {
-   "h": "14. Cómo lo pregunta el tribunal",
+   "h": "14. La política anterior, escrita y probada con nftables",
+   "p": "Montada en un laboratorio con un cortafuegos Linux y cinco equipos. Cadena de reenvío (forward) con política DROP.",
+   "tabla": {
+    "cols": [
+     "Prueba",
+     "Resultado",
+     "Por qué"
+    ],
+    "rows": [
+     [
+      "Internet → proxy, 443",
+      "Pasa",
+      "Regla 1"
+     ],
+     [
+      "Internet → web, 8443",
+      "No pasa",
+      "Solo se publica el proxy"
+     ],
+     [
+      "Internet → base de datos, 3306",
+      "No pasa",
+      "Política por defecto"
+     ],
+     [
+      "Web → base de datos, 3306",
+      "Pasa",
+      "Regla 3"
+     ],
+     [
+      "Web → base de datos, 22",
+      "No pasa",
+      "Regla 5"
+     ],
+     [
+      "Proxy → base de datos, 3306",
+      "No pasa",
+      "Regla 5: solo la web está autorizada"
+     ],
+     [
+      "Administración → web, 22",
+      "Pasa y queda registrado",
+      "Regla 4"
+     ],
+     [
+      "Base de datos → web, 22",
+      "No pasa",
+      "No es de la red de administración"
+     ]
+    ]
+   },
+   "lista": [
+    "Regla 3 en nftables: ip saddr 172.19.50.10 ip daddr 10.10.20.5 tcp dport 3306 accept.",
+    "Regla 5: ip saddr 172.19.50.0/27 ip daddr 10.10.0.0/16 log prefix \"dmz-int \" drop. Al ponerla ANTES que la 3, la web dejó de llegar a la base de datos: queda demostrado que el orden importa.",
+    "DROP frente a REJECT, medido con nc -vz -w3: con DROP el cliente esperó 3 segundos y dio «timed out»; con REJECT (tcp reset) recibió «Connection refused» al instante.",
+    "Lectura para el supuesto: «timed out» apunta a un cortafuegos que descarta o a una ruta perdida; «refused», a que se llega al equipo pero el puerto está cerrado o se rechaza.",
+    "sshd -t no muestra nada si la configuración es correcta; con una opción mal escrita indica el fichero, la línea y «Bad configuration option»."
+   ]
+  },
+  {
+   "h": "15. Lo que exige el ENS a la red y al puesto (RD 311/2022, anexo II)",
+   "tabla": {
+    "cols": [
+     "Medida",
+     "Básica o bajo",
+     "Media o medio",
+     "Alta o alto"
+    ],
+    "rows": [
+     [
+      "mp.com.1 Perímetro seguro",
+      "Aplica",
+      "Aplica",
+      "Aplica"
+     ],
+     [
+      "mp.com.2 Confidencialidad: VPN cifrada fuera del dominio propio",
+      "Aplica",
+      "+ R1 (algoritmos autorizados por el CCN)",
+      "+ R1 + R2 (hardware) + R3 (productos certificados)"
+     ],
+     [
+      "mp.com.3 Integridad y autenticidad",
+      "Aplica",
+      "+ R1 + R2",
+      "+ R1 + R2 + R3 + R4"
+     ],
+     [
+      "mp.com.4 Separación de flujos (segmentación)",
+      "No aplica",
+      "+ R1 (VLAN), R2 (VPN) o R3 (física)",
+      "+ R2 o R3, y además R4"
+     ],
+     [
+      "mp.eq.1 Puesto de trabajo despejado",
+      "Aplica",
+      "+ R1",
+      "+ R1"
+     ],
+     [
+      "mp.eq.2 Bloqueo del puesto",
+      "No aplica",
+      "Aplica",
+      "+ R1 (cierre de sesiones)"
+     ],
+     [
+      "mp.eq.3 Dispositivos portátiles",
+      "Aplica",
+      "Aplica",
+      "+ R1 (cifrado del disco) + R2 (entornos protegidos)"
+     ],
+     [
+      "mp.eq.4 Otros dispositivos conectados a la red",
+      "Aplica",
+      "+ R1",
+      "+ R1"
+     ]
+    ]
+   },
+   "lista": [
+    "mp.com.1: TODO el tráfico entre la red interna y el exterior atraviesa la protección perimetral, y todos los flujos deben estar autorizados previamente.",
+    "mp.com.3 considera ataques ACTIVOS la alteración de la información en tránsito, la inyección de información espuria y el secuestro de sesión. Escuchar es un ataque pasivo.",
+    "mp.com.4, segmentación lógica básica (R1): VLAN con, como mínimo, tres subredes: usuarios, servicios y administración. La wifi, en un segmento separado.",
+    "mp.eq.2: el puesto se bloquea tras un tiempo prudencial de inactividad y exige autenticarse de nuevo. La norma NO fija los minutos.",
+    "mp.eq.3: inventario de portátiles con responsable, procedimiento para comunicar pérdidas o robos y servicios remotos limitados al mínimo imprescindible.",
+    "mp.eq.4 incluye impresoras, proyectores, dispositivos IoT y los personales de los empleados (BYOD)."
+   ]
+  },
+  {
+   "h": "16. Cómo lo pregunta el tribunal",
    "lista": [
     "Primera parte: definiciones (pharming, DMZ, portal cautivo, DPI, AAA, mínimo privilegio), protocolos VPN por capa (cuál no es de capa 2, cuál usa TLS), WireGuard, MACsec (802.1AE), guía CCN-STIC de VPN (836), RFC de PPTP (2637).",
     "Supuesto de sistemas: comandos de firewall-cmd y netsh advfirewall, comprobar un puerto con nc, ejecutar comandos remotos con ssh, puerto de SSH (22), doble factor en el teletrabajo, AES para la confidencialidad, qué hardware filtra por IP y puerto.",
@@ -519,7 +650,11 @@
   "DROP no responde; REJECT sí.",
   "Un IPS está en línea; un IDS recibe una copia.",
   "La clave que se copia al servidor es la PÚBLICA; la privada no sale del cliente.",
-  "PPTP usa TCP 1723 y GRE; L2TP, UDP 1701; IKE, UDP 500 y 4500."
+  "PPTP usa TCP 1723 y GRE; L2TP, UDP 1701; IKE, UDP 500 y 4500.",
+  "Dos equipos de la misma subred se comunican sin pasar por el cortafuegos perimetral.",
+  "«Timed out» sugiere DROP o falta de ruta; «refused», puerto cerrado o REJECT.",
+  "ENS: la segmentación (mp.com.4) y el bloqueo del puesto (mp.eq.2) no se exigen en el nivel más bajo.",
+  "ENS: el cifrado del disco del portátil es el refuerzo R1 de mp.eq.3, exigido en categoría ALTA."
  ],
  "flashcards": [
   {
@@ -597,6 +732,22 @@
   {
    "f": "Puertos de IKE",
    "b": "UDP 500 y, con NAT, UDP 4500."
+  },
+  {
+   "f": "Subredes mínimas de la segmentación lógica básica (ENS, mp.com.4 R1)",
+   "b": "Usuarios, servicios y administración, con VLAN."
+  },
+  {
+   "f": "Ataques activos según mp.com.3",
+   "b": "Alterar la información en tránsito, inyectar información espuria y secuestrar la sesión."
+  },
+  {
+   "f": "¿Pasa por el cortafuegos el tráfico entre dos equipos de la misma subred?",
+   "b": "No: va directo por el conmutador. Hace falta cortafuegos de host o separar los segmentos."
+  },
+  {
+   "f": "nc responde «timed out» o «refused»",
+   "b": "Timed out: DROP o sin ruta. Refused: puerto cerrado o REJECT."
   }
  ]
 }

@@ -12651,6 +12651,276 @@
    "c": 2,
    "e": "Se corta el acceso conservando los datos y la trazabilidad. La eliminación viene después, pasado el plazo.",
    "src": "propia"
+  },
+  {
+   "id": "P844",
+   "b": "IV",
+   "t": 8,
+   "q": "¿Qué relación hay entre la RFC 9846 y la RFC 8446?",
+   "o": [
+    "La RFC 9846 define TLS 1.4 y mantiene vigente la RFC 8446",
+    "La RFC 9846 sustituye a la RFC 8446 y sigue definiendo TLS 1.3",
+    "La RFC 9846 define DTLS 1.3 y complementa a la RFC 8446",
+    "La RFC 9846 retira TLS 1.3 y recomienda volver a TLS 1.2"
+   ],
+   "c": 1,
+   "e": "La RFC 9846 (julio de 2026) es una revisión de TLS 1.3 que deja obsoleta la RFC 8446 sin cambiar el número de versión.",
+   "src": "propia"
+  },
+  {
+   "id": "P845",
+   "b": "IV",
+   "t": 8,
+   "q": "Un navegador pide una página con la cabecera If-None-Match y el recurso no ha cambiado. ¿Qué debe responder el servidor?",
+   "o": [
+    "304 Not Modified, sin cuerpo",
+    "204 No Content, con un ETag nuevo",
+    "200 OK, con el recurso completo",
+    "302 Found, hacia la copia en caché"
+   ],
+   "c": 0,
+   "e": "Si el ETag coincide, el servidor responde 304 sin cuerpo y el navegador usa su copia.",
+   "src": "propia"
+  },
+  {
+   "id": "P846",
+   "b": "IV",
+   "t": 8,
+   "q": "Conexión nueva a un servidor HTTPS sobre TCP con TLS 1.3 y un RTT de 40 ms. Sin contar el DNS ni el proceso del servidor, ¿cuándo empieza a llegar la respuesta HTTP?",
+   "o": [
+    "A los 80 ms",
+    "A los 160 ms",
+    "A los 120 ms",
+    "A los 40 ms"
+   ],
+   "c": 2,
+   "e": "1 RTT de TCP + 1 RTT de TLS 1.3 + 1 RTT de la petición = 3 × 40 = 120 ms. Con TLS 1.2 serían 160 ms y con HTTP/3, 80 ms.",
+   "src": "propia"
+  },
+  {
+   "id": "P847",
+   "b": "IV",
+   "t": 8,
+   "q": "Un proxy inverso devuelve 504 Gateway Timeout. ¿Qué indica?",
+   "o": [
+    "Que el cliente tardó demasiado en enviar su petición",
+    "Que el servidor de detrás no respondió a tiempo",
+    "Que el servidor de detrás devolvió una respuesta no válida",
+    "Que el cliente ha superado el límite de peticiones"
+   ],
+   "c": 1,
+   "e": "504 es falta de respuesta a tiempo del servidor de detrás; una respuesta no válida es 502, la lentitud del cliente 408 y el exceso de peticiones 429.",
+   "src": "propia"
+  },
+  {
+   "id": "P848",
+   "b": "IV",
+   "t": 8,
+   "q": "Se ejecuta openssl s_client -connect www.ejemplo.es:443 -tls1_1 y termina con «Cipher is (NONE)». ¿Cómo se interpreta?",
+   "o": [
+    "El certificado del servidor ha caducado o es autofirmado",
+    "No se ha negociado TLS 1.1, que es lo deseable",
+    "El servidor ofrece HTTPS sin cifrar las comunicaciones",
+    "El servidor solo admite TLS 1.1 y falta indicar la suite"
+   ],
+   "c": 1,
+   "e": "TLS 1.1 está retirado por la RFC 8996. Que no se pueda negociar es el resultado correcto.",
+   "src": "propia"
+  },
+  {
+   "id": "P849",
+   "b": "IV",
+   "t": 8,
+   "q": "¿A qué debe apuntar un registro MX?",
+   "o": [
+    "A la dirección IPv4 del servidor de correo",
+    "Al registro PTR del servidor de correo",
+    "A un alias definido con un registro CNAME",
+    "A un nombre de equipo con registro A o AAAA"
+   ],
+   "c": 3,
+   "e": "El MX contiene una prioridad y un nombre, que debe resolverse con A o AAAA; no puede ser una IP ni un alias.",
+   "src": "propia"
+  },
+  {
+   "id": "P850",
+   "b": "IV",
+   "t": 9,
+   "q": "Un proxy inverso (172.19.50.11/27) y un servidor web (172.19.50.10/27) están en la DMZ. El cortafuegos perimetral deniega todo por defecto. ¿Puede el proxy abrir el puerto 22 de la web?",
+   "o": [
+    "Sí, porque su tráfico no atraviesa el cortafuegos",
+    "Sí, pero solo si el cortafuegos es sin estado",
+    "No, porque la política por defecto lo deniega",
+    "No, salvo que exista una regla de NAT de destino"
+   ],
+   "c": 0,
+   "e": "Están en la misma subred y se comunican directamente por el conmutador. Hace falta un cortafuegos en el propio servidor o separar los segmentos.",
+   "src": "propia"
+  },
+  {
+   "id": "P851",
+   "b": "IV",
+   "t": 9,
+   "q": "Al probar un puerto con nc -vz se obtiene «Connection refused» de inmediato. ¿Cuál es la interpretación más probable?",
+   "o": [
+    "Se llega al equipo, pero el puerto está cerrado o se rechaza",
+    "El nombre del equipo no se ha podido resolver en el DNS",
+    "Un cortafuegos descarta los paquetes con una regla DROP",
+    "No existe ninguna ruta de red hasta el equipo de destino"
+   ],
+   "c": 0,
+   "e": "El rechazo inmediato es una respuesta (RST). Con DROP o sin ruta de vuelta, el cliente agota el tiempo de espera.",
+   "src": "propia"
+  },
+  {
+   "id": "P852",
+   "b": "IV",
+   "t": 9,
+   "q": "Según el anexo II del RD 311/2022, ¿qué subredes debe contemplar como mínimo la segmentación lógica básica (mp.com.4, refuerzo R1)?",
+   "o": [
+    "Usuarios, servicios y administración",
+    "Usuarios, invitados y servidores",
+    "Producción, pruebas y desarrollo",
+    "Internet, DMZ y red interna"
+   ],
+   "c": 0,
+   "e": "El refuerzo R1 de mp.com.4 exige VLAN y, como mínimo, subredes de usuarios, servicios y administración.",
+   "src": "propia"
+  },
+  {
+   "id": "P853",
+   "b": "IV",
+   "t": 9,
+   "q": "En el ENS, ¿en qué categoría se exige el refuerzo de cifrado del disco de los dispositivos portátiles (mp.eq.3, R1)?",
+   "o": [
+    "Desde la categoría BÁSICA",
+    "En ninguna: es solo recomendado",
+    "Desde la categoría MEDIA",
+    "Solo en la categoría ALTA"
+   ],
+   "c": 3,
+   "e": "mp.eq.3 aplica desde BÁSICA, pero los refuerzos R1 (cifrado del disco) y R2 (entornos protegidos) se añaden en ALTA.",
+   "src": "propia"
+  },
+  {
+   "id": "P854",
+   "b": "IV",
+   "t": 9,
+   "q": "¿Cuál de los siguientes NO figura entre los ataques activos que enumera la medida mp.com.3 del ENS?",
+   "o": [
+    "La alteración de la información en tránsito",
+    "La escucha del tráfico sin modificarlo",
+    "El secuestro de la sesión por un tercero",
+    "La inyección de información espuria"
+   ],
+   "c": 1,
+   "e": "mp.com.3 cita la alteración, la inyección y el secuestro de sesión. La escucha es un ataque pasivo.",
+   "src": "propia"
+  },
+  {
+   "id": "P855",
+   "b": "IV",
+   "t": 9,
+   "q": "Según el ENS, ¿qué dice la medida de bloqueo del puesto de trabajo (mp.eq.2)?",
+   "o": [
+    "Se bloquea a los 15 minutos exactos de inactividad",
+    "Se bloquea solo cuando el usuario cierra la sesión",
+    "Se bloquea a los 5 minutos exactos de inactividad",
+    "Se bloquea tras un tiempo prudencial de inactividad"
+   ],
+   "c": 3,
+   "e": "La norma habla de un «tiempo prudencial» y exige nueva autenticación; no fija una cifra. No aplica en nivel BAJO.",
+   "src": "propia"
+  },
+  {
+   "id": "P856",
+   "b": "II",
+   "t": 1,
+   "q": "Se recibe la palabra 0110111 codificada con Hamming (7,4) y paridad par. ¿Qué bit es erróneo, contando desde la izquierda y empezando en 1?",
+   "o": [
+    "El bit 4",
+    "El bit 6",
+    "El bit 3",
+    "El bit 5"
+   ],
+   "c": 3,
+   "e": "Fallan las paridades P1 y P4 y se cumple P2: P4 P2 P1 = 101 = 5. La palabra correcta es 0110011.",
+   "src": "propia"
+  },
+  {
+   "id": "P857",
+   "b": "II",
+   "t": 1,
+   "q": "¿Qué número decimal representa 41C80000 en IEEE 754 de simple precisión?",
+   "o": [
+    "12,5",
+    "25",
+    "50",
+    "−25"
+   ],
+   "c": 1,
+   "e": "Signo 0; exponente 10000011 = 131, 131 − 127 = 4; mantisa 1,1001. 1,1001 × 2⁴ = 11001 = 25.",
+   "src": "propia"
+  },
+  {
+   "id": "P858",
+   "b": "II",
+   "t": 1,
+   "q": "En un procesador segmentado de 5 etapas y sin riesgos, ¿cuántos ciclos necesitan 100 instrucciones?",
+   "o": [
+    "104",
+    "500",
+    "105",
+    "100"
+   ],
+   "c": 0,
+   "e": "k + n − 1 = 5 + 100 − 1 = 104 ciclos.",
+   "src": "propia"
+  },
+  {
+   "id": "P859",
+   "b": "II",
+   "t": 1,
+   "q": "En complemento a 2 con 8 bits se suman 100 y 50. ¿Qué valor queda almacenado?",
+   "o": [
+    "127",
+    "−106",
+    "−22",
+    "150"
+   ],
+   "c": 1,
+   "e": "150 supera el máximo 127: hay desbordamiento y queda 150 − 256 = −106.",
+   "src": "propia"
+  },
+  {
+   "id": "P860",
+   "b": "II",
+   "t": 1,
+   "q": "Los datos 1101 se protegen con un CRC de polinomio generador 1011. ¿Qué palabra se transmite?",
+   "o": [
+    "1101000",
+    "1101011",
+    "1101100",
+    "1101001"
+   ],
+   "c": 3,
+   "e": "Se divide 1101000 entre 1011 con XOR; el resto es 001 y se añade a los datos: 1101001.",
+   "src": "propia"
+  },
+  {
+   "id": "P861",
+   "b": "II",
+   "t": 1,
+   "q": "L1: 1 ns de acierto y 5 % de fallos. L2: 5 ns y 20 % de fallos sobre los accesos que le llegan. Memoria: 80 ns. ¿Cuál es el tiempo medio de acceso?",
+   "o": [
+    "6,00 ns",
+    "2,05 ns",
+    "5,25 ns",
+    "1,80 ns"
+   ],
+   "c": 1,
+   "e": "1 + 0,05 × (5 + 0,20 × 80) = 1 + 0,05 × 21 = 2,05 ns.",
+   "src": "propia"
   }
  ],
  "supuestos": [

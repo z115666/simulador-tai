@@ -18,8 +18,8 @@ Objetivo: los 34 temas leídos enteros y contrastados con fuentes primarias ante
 | 23-12 | II-6, III-4, IV-6 | leídos enteros, corregidos y contrastados en lo principal; sello «parcial». Lo que falta está en «Sin fuente» y se cierra en el repaso del 4 y 5-1: no hace falta volver a empezarlos |
 | 24-12 | IV-5, IV-10, IV-2 | hechos el 23-12: leídos enteros, corregidos y ampliados; sello «parcial» (lo que falta, en «Sin fuente») |
 | 25-12 | IV-3, IV-4, IV-1 | hechos el 23-12: leídos enteros, corregidos y ampliados; sello «parcial» (lo que falta, en el propio sello) |
-| 26-12 | IV-8, IV-9 | pendiente (IV-7, hecho el 22-12; IV-9 leído entero el 22-12 sin errores: falta contrastar las herramientas del CCN) |
-| 27-12 | II-1, II-2, II-3 | pendiente |
+| 26-12 | IV-8, IV-9 | hechos el 23-12: leídos enteros, corregidos y ampliados; sello «parcial» (lo que falta, en el propio sello) |
+| 27-12 | II-1, II-2, II-3 | II-1 hecho el 23-12 (sello «parcial»); II-2 y II-3, pendientes |
 | 28-12 | II-4, II-5, III-1 | pendiente |
 | 29-12 | III-2, III-3, III-5 | pendiente |
 | 30-12 | III-6, III-7, III-9 | pendiente |
@@ -60,3 +60,5 @@ Si un día falla, el siguiente empieza por el primer tema pendiente. Los temas d
 - 23-12-2026 (mediodía): IV-5, IV-10 e IV-2. Error corregido en IV-5: la Orden PJC/522/2025 no aprueba una Estrategia Nacional de Ciberseguridad, solo su procedimiento; rige la de 2019. TIA-942 en su revisión C. Cuatro apartados nuevos y 21 preguntas. 
 - 23-12-2026 (tarde): IV-3, IV-4 e IV-1. Corregidos: Windows 11 26H2, MDT retirado, umask, capas de Docker, SMTP AUTH, Ingress NGINX y Kandji (hoy Iru). Tres apartados nuevos y 18 preguntas. Siguiente: IV-8 e IV-9.
 - Los datos que caducan (versiones de Windows, SMTP AUTH, NIS2) conviene repasarlos el 4 y 5-1.
+- 23-12-2026 (noche): IV-8, IV-9 y II-1. Corregidos: RFC 9846 en lugar de 8446, año del DNS, duración de los certificados (IV-8) y la regla 2 del caso de la DMZ (IV-9). 18 preguntas. Siguiente: II-2 e II-3. Con el Bloque IV ya leído entero, queda contrastar lo anotado en cada sello.
+- El 15-3-2027 la duración máxima de los certificados pasa a 100 días: actualizar IV-8 entonces.

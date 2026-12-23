@@ -54,6 +54,18 @@ ok('Shannon 1 MHz y 20 dB',round(1e6*log2(101)/1e6,2)==6.66 and round(log2(21),2
 ok('F1 66,7 %',round(2*.75*.6/1.35,3)==.667); ok('ROLLUP 16 y CUBE 20',(3*4+3+1,3*4+3+4+1)==(16,20)); ok('Multas RIA',(round(max(35e6,.07*1e9)),round(min(35e6,.07*1e7)))==(70000000,700000))
 ok('RAID y copias IV.2',((5-2)*6,(8-2)*4,500+6*25,500+25*21,round(4e12*8/.8e9/3600))==(18,24,650,1025,11)); ok('Penalización RAID',(round(900/(.7+1.2)),round(900/(.7+.6)))==(474,692))
 ok('Red IV.4',(2.25e9*8/60/1e6,round(2**32*8/1e9),divmod(165,8),2**10-2-30)==(300,34,(20,5),992)); ok('umask IV.1',(0o666&~0o027,0o777&~0o027,0o666&~0o033)==(0o640,0o750,0o644))
+import struct
+def ham(d):
+    a,b,c,e=map(int,d); return [a^b^e,a^c^e,a,b^c^e,b,c,e]
+def sind(w): return sum(p for p in(1,2,4) if sum(w[i-1] for i in range(1,8) if i&p)%2)
+def crc(d,g):
+    x=[*map(int,d)]+[0]*(len(g)-1)
+    for i in range(len(d)):
+        if x[i]:
+            for j,k in enumerate(g): x[i+j]^=int(k)
+    return ''.join(map(str,x[len(d):]))
+ok('Hamming II.1',ham('1011')==[0,1,1,0,0,1,1] and sind([0,1,1,0,1,1,1])==5); ok('CRC II.1',crc('1101','1011')=='001'); ok('IEEE 41C80000 = 25',struct.unpack('>f',bytes.fromhex('41C80000'))[0]==25)
+ok('II.1 varios',(100+50-256,2**36//2**30,5600e6*8/1e9,5+99,round(500/104,2),round(1.7/3,2),round(1+.05*(5+.2*80),2),.1+.2==.3)==(-106,64,44.8,104,4.81,.57,2.05,False)); ok('RTT IV.8',[n*40 for n in(4,3,2,1)]==[160,120,80,40])
 for n,c in r: 
     if not c: print('MAL',n)
 print(len(r),'cálculos;',sum(c for _,c in r),'correctos')

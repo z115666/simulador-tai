@@ -1,6 +1,9 @@
 # Registro de cambios
 
 ## 2026-12-23
+- **IV.8 corregido**: TLS 1.3 se define ahora en la RFC 9846 (julio de 2026), que sustituye a la 8446; el DNS nace en 1983, no en 1984; nuevas duraciones máximas de los certificados; situación de OCSP y del push de HTTP/2. Prácticas de HTTPS y casos de HTTP y DNS.
+- **IV.9 corregido**: el caso de la DMZ daba por filtrado un tráfico entre equipos de la misma subred que no atraviesa el cortafuegos. Política probada con nftables y tabla de medidas del ENS para la red y el puesto.
+- **II.1 ampliado** con ejercicios resueltos de Hamming, CRC, IEEE 754, segmentación y caché. 18 preguntas nuevas (total: 861).
 - **Repaso espaciado corregido**: repetir una pregunta el mismo día ya no alarga su intervalo; los repasos de preguntas, tarjetas y chuletas vencen por día natural y no 24 h exactas después; si se acumulan más de 30, salen primero los fallos y lo más atrasado. Las tarjetas nuevas empiezan por los temas ya estudiados.
 - **Protección del progreso**: aviso semanal de copia, petición al navegador de no borrar los datos, dos pestañas abiertas ya no se sobrescriben, Escape no descarta un test a medias y «Forzar actualización» sin conexión no borra la app.
 - La racha rota se muestra a 0 también en Progreso; tablas desplazables con teclado; Ajustes sin desborde en móvil.

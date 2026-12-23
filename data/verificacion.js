@@ -52,8 +52,8 @@ window.TAI_VERIF = {
  },
  "II-1": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "4 datos contrastados con fuentes primarias (RFC de Unicode y Base64). Ejemplos de cálculo comprobados por ordenador."
+  "f": "23-12-2026",
+  "d": "Leído entero, sin errores de concepto. 4 datos contrastados con RFC y todos los cálculos comprobados por ordenador. Sin contrastar con su fuente: medidas de placas y módulos de memoria, velocidades de PCI Express y fechas históricas."
  },
  "II-2": {
   "n": "parcial",
@@ -157,13 +157,13 @@ window.TAI_VERIF = {
  },
  "IV-8": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "32 datos contrastados con fuentes primarias (RFC de HTTP, TLS y DNS)."
+  "f": "23-12-2026",
+  "d": "Leído entero. 40 datos contrastados con fuentes primarias (RFC de HTTP, TLS y DNS, CA/Browser Forum y Let’s Encrypt) y órdenes de OpenSSL y curl ejecutadas. Sin contrastar: tamaños de clave y suites que recomienda el CCN, y parte de las fechas históricas."
  },
  "IV-9": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "25 datos contrastados con fuentes primarias (RFC de IPsec y SSH y manual de iptables)."
+  "f": "23-12-2026",
+  "d": "Leído entero. Medidas del ENS contrastadas con el BOE, 25 datos con las RFC, y política de cortafuegos, nftables, iptables y SSH ejecutados en laboratorio. Sin contrastar: contenido de la guía CCN-STIC 836 y órdenes de Windows y firewalld, no ejecutadas."
  },
  "IV-10": {
   "n": "parcial",

@@ -4993,7 +4993,7 @@ window.TAI_TEMARIO.IV = [
    "Métodos HTTP: seguros (no modifican el estado) GET, HEAD, OPTIONS y TRACE; idempotentes además PUT y DELETE (repetirlos deja el mismo resultado); POST y PATCH no son ni seguros ni idempotentes. PUT es idempotente pero NO seguro.",
    "Códigos de estado: 1xx informativos, 2xx éxito (200, 201, 204), 3xx redirecciones (301, 302, 304), 4xx error del cliente (400, 401 no autenticado, 403 prohibido: sin autorización, 404, 429) y 5xx error del servidor (500, 502, 503 servicio no disponible, 504).",
    "HTTP/2 (2015): binario (no textual), multiplexación de flujos en una sola conexión TCP, compresión de cabeceras HPACK y server push. HTTP/3 (2022): sobre QUIC (UDP), sin bloqueo de cabeza de línea y con TLS 1.3 integrado.",
-   "TLS 1.3 (RFC 8446, 2018) es la última versión: handshake en 1-RTT (y 0-RTT al reanudar), solo cifrados AEAD y secreto perfecto hacia adelante (ECDHE). El cliente inicia con ClientHello; el servidor responde con ServerHello. HelloRequest ya NO existe en TLS 1.3.",
+   "TLS 1.3 (2018, RFC 8446; desde julio de 2026, RFC 9846) es la última versión: handshake en 1-RTT (y 0-RTT al reanudar), solo cifrados AEAD y secreto perfecto hacia adelante (ECDHE). El cliente inicia con ClientHello; el servidor responde con ServerHello. HelloRequest ya NO existe en TLS 1.3.",
    "CCN-CERT: TLS mínimo 1.2 y recomendado 1.3; mantener el puerto 80 abierto solo para redirigir automáticamente a HTTPS y aplicar HSTS.",
    "Un certificado X.509 contiene la clave PÚBLICA del sitio (nunca la privada), el sujeto, el emisor (la autoridad de certificación), el periodo de validez, el número de serie y la firma de la CA."
   ],
@@ -5019,8 +5019,8 @@ window.TAI_TEMARIO.IV = [
        "ARPANET adopta oficialmente TCP/IP; se separa MILNET para uso militar"
       ],
       [
-       "1984",
-       "Nace el DNS (Paul Mockapetris)"
+       "1983",
+       "Nace el DNS (Paul Mockapetris, RFC 882 y 883)"
       ],
       [
        "1986",
@@ -5095,7 +5095,7 @@ window.TAI_TEMARIO.IV = [
       ],
       [
        "W3C (World Wide Web Consortium)",
-       "Estándares de la web: HTML, CSS, XML, WCAG (accesibilidad)"
+       "Estándares de la web: CSS, XML, SVG, WCAG (accesibilidad) y HTML. Desde 2019 el texto vivo de HTML lo mantiene el WHATWG en colaboración con el W3C; en el examen se sigue asociando HTML al W3C"
       ],
       [
        "UIT, IEEE, ISO",
@@ -5194,7 +5194,7 @@ window.TAI_TEMARIO.IV = [
       [
        "HTTP/2",
        "2015; hoy RFC 9113",
-       "Protocolo BINARIO (tramas), multiplexación de varios flujos en una sola conexión TCP, compresión de cabeceras HPACK, priorización y server push. En la práctica siempre sobre TLS"
+       "Protocolo BINARIO (tramas), multiplexación de varios flujos en una sola conexión TCP, compresión de cabeceras HPACK, priorización y server push (la RFC 9113 declara obsoleto su sistema de prioridades y los navegadores han abandonado el push, pero siguen siendo novedades de HTTP/2 a efectos de examen). En la práctica siempre sobre TLS"
       ],
       [
        "HTTP/3",
@@ -5364,7 +5364,7 @@ window.TAI_TEMARIO.IV = [
       ],
       [
        "TLS 1.3",
-       "2018, RFC 8446",
+       "2018, RFC 8446; sustituida en julio de 2026 por la RFC 9846, que es la misma versión 1.3 revisada",
        "Última versión estable y la recomendada"
       ]
      ]
@@ -5374,8 +5374,9 @@ window.TAI_TEMARIO.IV = [
      "Handshake de TLS 1.3: lo inicia SIEMPRE el cliente con ClientHello (versiones, suites, key_share con su parte de la clave); si el servidor acepta los parámetros responde con ServerHello (y su key_share), seguido de mensajes ya cifrados: EncryptedExtensions, CertificateRequest (opcional), Certificate, CertificateVerify y Finished; el cliente termina con su Finished. Después pueden enviarse NewSessionTicket y KeyUpdate. Si el servidor necesita otro grupo de claves, responde con HelloRetryRequest.",
      "Mensajes que NO existen en TLS 1.3: HelloRequest, ServerHelloDone, ServerKeyExchange, ClientKeyExchange y ChangeCipherSpec (este solo por compatibilidad).",
      "TLS 1.2: el handshake necesita 2-RTT; el intercambio de claves puede ser RSA (sin secreto hacia adelante) o (EC)DHE.",
-     "SNI (Server Name Indication): el cliente indica el nombre del sitio en el ClientHello para que un mismo servidor aloje varios certificados. ECH (Encrypted Client Hello) lo cifra.",
-     "Otras capas seguras: DTLS (TLS sobre UDP), STARTTLS (eleva a TLS una conexión en claro en SMTP, IMAP, LDAP), mTLS (autenticación mutua con certificado de cliente)."
+     "SNI (Server Name Indication): el cliente indica el nombre del sitio en el ClientHello para que un mismo servidor aloje varios certificados. ECH (Encrypted Client Hello) lo cifra (RFC 9849, marzo de 2026).",
+     "Otras capas seguras: DTLS (TLS sobre UDP), STARTTLS (eleva a TLS una conexión en claro en SMTP, IMAP, LDAP), mTLS (autenticación mutua con certificado de cliente).",
+     "Qué cambia con la RFC 9846 (julio de 2026): sustituye a la RFC 8446 sin cambiar de versión y es compatible con ella; aclara textos y corrige erratas. El protocolo sigue siendo TLS 1.3. Las preguntas ya publicadas citan la RFC 8446: la respuesta es la misma."
     ]
    },
    {
@@ -5384,12 +5385,67 @@ window.TAI_TEMARIO.IV = [
      "Certificado X.509 v3: número de serie, algoritmo de firma, emisor (CA), periodo de validez, sujeto (con el nombre de dominio en el campo SAN), clave PÚBLICA del sujeto, extensiones (uso de clave, restricciones) y firma de la CA. NUNCA contiene la clave privada, que se queda en el servidor.",
      "Para establecer la conexión, el navegador necesita la clave pública del certificado del sitio y valida la cadena de confianza hasta una CA raíz de su almacén. En TLS 1.3 la clave pública sirve para verificar la firma del servidor (CertificateVerify); la clave de sesión se acuerda con Diffie-Hellman efímero.",
      "Tipos de validación: DV (solo dominio), OV (organización) y EV (validación extendida). En la Administración española se usan certificados cualificados de sede electrónica (eIDAS). Let's Encrypt emite certificados DV gratuitos automatizados con ACME.",
-     "Revocación: CRL (listas de revocación) y OCSP (consulta en línea; OCSP stapling).",
+     "Revocación: CRL (listas de revocación) y OCSP (consulta en línea; con OCSP stapling es el servidor quien adjunta la respuesta). OCSP pierde terreno por privacidad: Let’s Encrypt cerró su servicio el 6-8-2025 y publica solo CRL.",
+     "Duración máxima de los certificados TLS públicos (CA/Browser Forum, votación SC-081v3): 398 días hasta el 14-3-2026; 200 días desde el 15-3-2026; 100 desde el 15-3-2027, y 47 desde el 15-3-2029. Consecuencia práctica: hay que automatizar la renovación (ACME).",
      "Recomendaciones del CCN-CERT y del ENS: TLS 1.2 como mínimo y TLS 1.3 recomendado; suites con secreto hacia adelante y AEAD; claves RSA de 3072 bits o ECDSA P-256 o superior; certificados de CA reconocida; HSTS; mantener el puerto TCP 80 abierto solo para redirigir automáticamente a HTTPS; deshabilitar SSL, TLS 1.0 y 1.1 y los métodos HTTP innecesarios. Comprobar la configuración con herramientas como SSL Labs, testssl.sh o nmap --script ssl-enum-ciphers."
     ]
    },
    {
-    "h": "10. Cómo lo pregunta el tribunal",
+    "h": "10. Leer una conexión HTTPS: prácticas resueltas",
+    "p": "Salidas obtenidas con OpenSSL 3 y curl contra un servidor de pruebas.",
+    "tabla": {
+     "cols": [
+      "Paso",
+      "TLS 1.2 (2 viajes)",
+      "TLS 1.3 (1 viaje)"
+     ],
+     "rows": [
+      [
+       "1. Cliente",
+       "ClientHello",
+       "ClientHello, ya con su parte de la clave (key_share)"
+      ],
+      [
+       "2. Servidor",
+       "ServerHello, Certificate, ServerKeyExchange, ServerHelloDone",
+       "ServerHello y, ya cifrados, EncryptedExtensions, Certificate, CertificateVerify y Finished"
+      ],
+      [
+       "3. Cliente",
+       "ClientKeyExchange, ChangeCipherSpec, Finished",
+       "Finished (el ChangeCipherSpec que se ve es solo por compatibilidad)"
+      ],
+      [
+       "4. Servidor",
+       "NewSessionTicket, ChangeCipherSpec, Finished",
+       "—"
+      ]
+     ]
+    },
+    "lista": [
+     "Ver el protocolo y la suite: openssl s_client -connect servidor:443 -servername dominio → «New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384».",
+     "Comprobar que una versión antigua está desactivada: openssl s_client -connect servidor:443 -tls1_1 debe fallar y mostrar «Cipher is (NONE)». Un fallo aquí es el resultado BUENO.",
+     "Leer un certificado: openssl x509 -in cert.pem -noout -subject -issuer -dates -ext subjectAltName. Si sujeto y emisor coinciden, es autofirmado: el navegador no confiará en él.",
+     "¿Cuántos viajes de ida y vuelta (RTT) hasta recibir la página, en una conexión nueva y sin contar el DNS? TCP con TLS 1.2: 1 + 2 + 1 = 4. TCP con TLS 1.3: 1 + 1 + 1 = 3. HTTP/3: 1 + 1 = 2, porque QUIC une el transporte y el cifrado. Con un RTT de 40 ms: 160, 120 y 80 ms.",
+     "Al reanudar con 0-RTT en HTTP/3 basta 1 RTT (40 ms), pero esos datos se pueden repetir: solo para peticiones seguras, como GET."
+    ]
+   },
+   {
+    "h": "11. Casos resueltos de HTTP y DNS",
+    "lista": [
+     "Caché. El navegador guardó la página con ETag \"v7\" y pregunta con If-None-Match: \"v7\". Si no ha cambiado, el servidor responde 304 y CERO bytes de cuerpo; si ha cambiado, 200 con el contenido nuevo.",
+     "Página trasladada para siempre: 301 con la cabecera Location. curl solo sigue la redirección con -L.",
+     "Sin credenciales en una zona privada: 401 con WWW-Authenticate. Con credenciales correctas pero sin permiso: 403. Volver a identificarse no arregla un 403.",
+     "El balanceador devuelve 502: el servidor de detrás respondió mal o rechazó la conexión. 504: no respondió a tiempo. 503: el servicio está saturado o en mantenimiento y puede indicar Retry-After.",
+     "Un formulario enviado dos veces duplica el pedido: POST no es idempotente. Solución habitual: identificador único por operación y responder 303 hacia la página de resultado.",
+     "Cookie de sesión bien puesta: Set-Cookie: sesion=…; Secure; HttpOnly; SameSite=Lax; Path=/. Con SameSite=None es obligatorio Secure.",
+     "Cambio de servidor web con el registro A a TTL 86400: algunos usuarios seguirían en la IP antigua hasta 24 horas. Se baja el TTL (por ejemplo, a 300) al menos un día antes, se hace el cambio y se vuelve a subir.",
+     "La web funciona pero el correo no llega: revisar el MX, que debe apuntar a un NOMBRE con registro A o AAAA, nunca a una IP ni a un CNAME.",
+     "Forzar HTTPS: el puerto 80 responde 301 hacia https:// y el 443 envía Strict-Transport-Security: max-age=31536000. HSTS solo se acepta si llega por HTTPS."
+    ]
+   },
+   {
+    "h": "12. Cómo lo pregunta el tribunal",
     "lista": [
      "Primera parte: códigos HTTP (403, 503, 3xx, 4xx), métodos seguros e idempotentes (PUT), HTTP/2 binario, ventajas de TLS 1.3 (1-RTT), mensajes del handshake (HelloRequest no existe en 1.3), quién inicia el handshake (el cliente), puerto de HTTPS, qué no contiene un certificado (la clave privada), atributo HttpOnly, registro SOA, IETF.",
      "Supuesto de sistemas: recomendaciones del CCN sobre TLS y el puerto 80, SFTP frente a FTPS, proxy-caché Squid, WAF para filtrar el HTTP hacia los servidores web, ipconfig /flushdns."
@@ -5411,7 +5467,11 @@ window.TAI_TEMARIO.IV = [
    "SFTP no es FTP sobre TLS: es un protocolo sobre SSH (puerto 22). FTPS sí es FTP con TLS.",
    "HttpOnly impide leer la cookie desde JavaScript; Secure obliga a enviarla solo por HTTPS.",
    "El registro SOA describe la zona; el MX indica el servidor de correo.",
-   "El IETF crea los estándares de Internet; ICANN coordina nombres y direcciones."
+   "El IETF crea los estándares de Internet; ICANN coordina nombres y direcciones.",
+   "La RFC 9846 (2026) sustituye a la RFC 8446, pero la versión sigue siendo TLS 1.3: no existe TLS 1.4.",
+   "304 no lleva cuerpo: el navegador usa su copia guardada.",
+   "502 es respuesta incorrecta del servidor de detrás; 504, que no respondió a tiempo.",
+   "El MX apunta a un nombre, nunca a una dirección IP."
   ],
   "flashcards": [
    {
@@ -5473,6 +5533,22 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "Proxy-caché de software libre para HTTP y HTTPS",
     "b": "Squid."
+   },
+   {
+    "f": "RFC vigente de TLS 1.3",
+    "b": "RFC 9846 (julio de 2026); sustituye a la RFC 8446 de 2018. La versión no cambia."
+   },
+   {
+    "f": "RTT hasta la primera respuesta: TLS 1.2, TLS 1.3 y HTTP/3",
+    "b": "4, 3 y 2 en una conexión nueva, sin contar el DNS."
+   },
+   {
+    "f": "Duración máxima de un certificado TLS público",
+    "b": "200 días desde el 15-3-2026; 100 desde el 15-3-2027; 47 desde el 15-3-2029."
+   },
+   {
+    "f": "502 frente a 504",
+    "b": "502: el servidor de detrás responde mal. 504: no responde a tiempo."
    }
   ]
  },
@@ -5861,7 +5937,7 @@ window.TAI_TEMARIO.IV = [
        "172.19.50.11",
        "172.19.50.10",
        "TCP 8443",
-       "Permitir"
+       "Permitir (en el cortafuegos del propio servidor web; ver nota)"
       ],
       [
        "3",
@@ -5894,6 +5970,8 @@ window.TAI_TEMARIO.IV = [
      ]
     },
     "lista": [
+     "Nota a la regla 2: el proxy y el servidor web están en la MISMA subred (/27), así que su tráfico va directo por el conmutador y no atraviesa el cortafuegos perimetral. Comprobado en laboratorio: con la política en denegar todo, el proxy llegaba igualmente a cualquier puerto de la web. Para que la regla sirva hay que aplicarla en el cortafuegos del propio servidor (nftables o firewalld) o poner cada uno en un segmento distinto.",
+     "Falta implícita: el cortafuegos es CON ESTADO, de modo que las respuestas de conexiones permitidas pasan solas (ct state established,related accept). En uno sin estado habría que escribir también las reglas de vuelta.",
      "Las reglas se evalúan POR ORDEN y se aplica la primera que coincide: las específicas van antes que las generales. Si la 5 estuviera antes que la 3, la web perdería la base de datos.",
      "Una regla que nunca se cumple porque otra anterior ya la cubre se llama regla ENSOMBRECIDA.",
      "DROP descarta sin avisar; REJECT descarta y responde con un error. Hacia internet se suele preferir DROP.",
@@ -5969,7 +6047,136 @@ window.TAI_TEMARIO.IV = [
     ]
    },
    {
-    "h": "14. Cómo lo pregunta el tribunal",
+    "h": "14. La política anterior, escrita y probada con nftables",
+    "p": "Montada en un laboratorio con un cortafuegos Linux y cinco equipos. Cadena de reenvío (forward) con política DROP.",
+    "tabla": {
+     "cols": [
+      "Prueba",
+      "Resultado",
+      "Por qué"
+     ],
+     "rows": [
+      [
+       "Internet → proxy, 443",
+       "Pasa",
+       "Regla 1"
+      ],
+      [
+       "Internet → web, 8443",
+       "No pasa",
+       "Solo se publica el proxy"
+      ],
+      [
+       "Internet → base de datos, 3306",
+       "No pasa",
+       "Política por defecto"
+      ],
+      [
+       "Web → base de datos, 3306",
+       "Pasa",
+       "Regla 3"
+      ],
+      [
+       "Web → base de datos, 22",
+       "No pasa",
+       "Regla 5"
+      ],
+      [
+       "Proxy → base de datos, 3306",
+       "No pasa",
+       "Regla 5: solo la web está autorizada"
+      ],
+      [
+       "Administración → web, 22",
+       "Pasa y queda registrado",
+       "Regla 4"
+      ],
+      [
+       "Base de datos → web, 22",
+       "No pasa",
+       "No es de la red de administración"
+      ]
+     ]
+    },
+    "lista": [
+     "Regla 3 en nftables: ip saddr 172.19.50.10 ip daddr 10.10.20.5 tcp dport 3306 accept.",
+     "Regla 5: ip saddr 172.19.50.0/27 ip daddr 10.10.0.0/16 log prefix \"dmz-int \" drop. Al ponerla ANTES que la 3, la web dejó de llegar a la base de datos: queda demostrado que el orden importa.",
+     "DROP frente a REJECT, medido con nc -vz -w3: con DROP el cliente esperó 3 segundos y dio «timed out»; con REJECT (tcp reset) recibió «Connection refused» al instante.",
+     "Lectura para el supuesto: «timed out» apunta a un cortafuegos que descarta o a una ruta perdida; «refused», a que se llega al equipo pero el puerto está cerrado o se rechaza.",
+     "sshd -t no muestra nada si la configuración es correcta; con una opción mal escrita indica el fichero, la línea y «Bad configuration option»."
+    ]
+   },
+   {
+    "h": "15. Lo que exige el ENS a la red y al puesto (RD 311/2022, anexo II)",
+    "tabla": {
+     "cols": [
+      "Medida",
+      "Básica o bajo",
+      "Media o medio",
+      "Alta o alto"
+     ],
+     "rows": [
+      [
+       "mp.com.1 Perímetro seguro",
+       "Aplica",
+       "Aplica",
+       "Aplica"
+      ],
+      [
+       "mp.com.2 Confidencialidad: VPN cifrada fuera del dominio propio",
+       "Aplica",
+       "+ R1 (algoritmos autorizados por el CCN)",
+       "+ R1 + R2 (hardware) + R3 (productos certificados)"
+      ],
+      [
+       "mp.com.3 Integridad y autenticidad",
+       "Aplica",
+       "+ R1 + R2",
+       "+ R1 + R2 + R3 + R4"
+      ],
+      [
+       "mp.com.4 Separación de flujos (segmentación)",
+       "No aplica",
+       "+ R1 (VLAN), R2 (VPN) o R3 (física)",
+       "+ R2 o R3, y además R4"
+      ],
+      [
+       "mp.eq.1 Puesto de trabajo despejado",
+       "Aplica",
+       "+ R1",
+       "+ R1"
+      ],
+      [
+       "mp.eq.2 Bloqueo del puesto",
+       "No aplica",
+       "Aplica",
+       "+ R1 (cierre de sesiones)"
+      ],
+      [
+       "mp.eq.3 Dispositivos portátiles",
+       "Aplica",
+       "Aplica",
+       "+ R1 (cifrado del disco) + R2 (entornos protegidos)"
+      ],
+      [
+       "mp.eq.4 Otros dispositivos conectados a la red",
+       "Aplica",
+       "+ R1",
+       "+ R1"
+      ]
+     ]
+    },
+    "lista": [
+     "mp.com.1: TODO el tráfico entre la red interna y el exterior atraviesa la protección perimetral, y todos los flujos deben estar autorizados previamente.",
+     "mp.com.3 considera ataques ACTIVOS la alteración de la información en tránsito, la inyección de información espuria y el secuestro de sesión. Escuchar es un ataque pasivo.",
+     "mp.com.4, segmentación lógica básica (R1): VLAN con, como mínimo, tres subredes: usuarios, servicios y administración. La wifi, en un segmento separado.",
+     "mp.eq.2: el puesto se bloquea tras un tiempo prudencial de inactividad y exige autenticarse de nuevo. La norma NO fija los minutos.",
+     "mp.eq.3: inventario de portátiles con responsable, procedimiento para comunicar pérdidas o robos y servicios remotos limitados al mínimo imprescindible.",
+     "mp.eq.4 incluye impresoras, proyectores, dispositivos IoT y los personales de los empleados (BYOD)."
+    ]
+   },
+   {
+    "h": "16. Cómo lo pregunta el tribunal",
     "lista": [
      "Primera parte: definiciones (pharming, DMZ, portal cautivo, DPI, AAA, mínimo privilegio), protocolos VPN por capa (cuál no es de capa 2, cuál usa TLS), WireGuard, MACsec (802.1AE), guía CCN-STIC de VPN (836), RFC de PPTP (2637).",
      "Supuesto de sistemas: comandos de firewall-cmd y netsh advfirewall, comprobar un puerto con nc, ejecutar comandos remotos con ssh, puerto de SSH (22), doble factor en el teletrabajo, AES para la confidencialidad, qué hardware filtra por IP y puerto.",
@@ -5997,7 +6204,11 @@ window.TAI_TEMARIO.IV = [
    "DROP no responde; REJECT sí.",
    "Un IPS está en línea; un IDS recibe una copia.",
    "La clave que se copia al servidor es la PÚBLICA; la privada no sale del cliente.",
-   "PPTP usa TCP 1723 y GRE; L2TP, UDP 1701; IKE, UDP 500 y 4500."
+   "PPTP usa TCP 1723 y GRE; L2TP, UDP 1701; IKE, UDP 500 y 4500.",
+   "Dos equipos de la misma subred se comunican sin pasar por el cortafuegos perimetral.",
+   "«Timed out» sugiere DROP o falta de ruta; «refused», puerto cerrado o REJECT.",
+   "ENS: la segmentación (mp.com.4) y el bloqueo del puesto (mp.eq.2) no se exigen en el nivel más bajo.",
+   "ENS: el cifrado del disco del portátil es el refuerzo R1 de mp.eq.3, exigido en categoría ALTA."
   ],
   "flashcards": [
    {
@@ -6075,6 +6286,22 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "Puertos de IKE",
     "b": "UDP 500 y, con NAT, UDP 4500."
+   },
+   {
+    "f": "Subredes mínimas de la segmentación lógica básica (ENS, mp.com.4 R1)",
+    "b": "Usuarios, servicios y administración, con VLAN."
+   },
+   {
+    "f": "Ataques activos según mp.com.3",
+    "b": "Alterar la información en tránsito, inyectar información espuria y secuestrar la sesión."
+   },
+   {
+    "f": "¿Pasa por el cortafuegos el tráfico entre dos equipos de la misma subred?",
+    "b": "No: va directo por el conmutador. Hace falta cortafuegos de host o separar los segmentos."
+   },
+   {
+    "f": "nc responde «timed out» o «refused»",
+    "b": "Timed out: DROP o sin ruta. Refused: puerto cerrado o REJECT."
    }
   ]
  },
