@@ -6,6 +6,10 @@
 - **Correcciones en IV.6**: la banda wifi de 5 GHz no es ISM en su totalidad y la de 6 GHz no lo es; Cat 7 y 7A no usan RJ45; EAP-TLS no es el único método de WPA3-Enterprise; CNAF de 2026.
 - **Correcciones en II.6**: papel de la AESIA y situación del régimen sancionador español; quién hace la evaluación de impacto en derechos fundamentales; cifra mayor o menor en las multas; hitos de 2027 (sandbox) y 2030; lista completa de prohibiciones.
 - 20 preguntas nuevas (total: 804).
+- **IV.5 corregido**: la Estrategia Nacional de Ciberseguridad vigente es la de 2019; la Orden PJC/522/2025 solo publica el procedimiento para elaborar otra. TIA-942 está en su revisión C (2024). Nuevo apartado de OpenSSL y casos resueltos.
+- **IV.2 ampliado** (4.590 palabras): cálculos de RAID, copias y rendimiento, y órdenes de PostgreSQL y MySQL/MariaDB ejecutadas, incluida la recuperación a un instante.
+- **IV.10 ampliado**: averías resueltas de VLAN, troncales, STP y PoE.
+- 21 preguntas nuevas (total: 825).
 
 ## 2026-12-22
 - **I.4**: el Real Decreto-ley 42/2026 (permisos de duelo y nacimiento) se ha convalidado hoy.

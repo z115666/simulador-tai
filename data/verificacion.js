@@ -127,8 +127,8 @@ window.TAI_VERIF = {
  },
  "IV-2": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "13 datos contrastados con fuentes primarias (manuales de Linux y RFC de iSCSI)."
+  "f": "23-12-2026",
+  "d": "Tema leído entero; 20 datos contrastados con fuentes, cálculos comprobados y órdenes de PostgreSQL y MariaDB ejecutadas. Sin contrastar: Oracle, SQL Server y VDI."
  },
  "IV-3": {
   "n": "parcial",
@@ -142,8 +142,8 @@ window.TAI_VERIF = {
  },
  "IV-5": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "14 datos contrastados con fuentes primarias (RFC criptográficas y OWASP)."
+  "f": "23-12-2026",
+  "d": "Tema leído entero; 21 datos contrastados con BOE, TIA, RFC y OWASP, y órdenes de OpenSSL ejecutadas. Sin contrastar: varias herramientas del CCN y los porcentajes de los niveles de CPD."
  },
  "IV-6": {
   "n": "parcial",
@@ -167,7 +167,7 @@ window.TAI_VERIF = {
  },
  "IV-10": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "5 datos contrastados con fuentes primarias (RFC y manuales de red)."
+  "f": "23-12-2026",
+  "d": "Tema leído entero; PoE, STP y VLAN contrastados con Ethernet Alliance, Cisco y RFC. Sin contrastar en la norma IEEE: alcances de fibra y formato de trama."
  }
 };

@@ -28,7 +28,7 @@ El administrador de bases de datos (DBA) garantiza la disponibilidad, rendimient
 
 | SGBD | Puerto TCP | Conceptos y comandos preguntados en el INAP |
 | --- | --- | --- |
-| Oracle Database | 1521 | Tablespace = unidad lógica de almacenamiento (agrupa datafiles físicos). Memoria: SGA (compartida) y PGA (por proceso). Copias con RMAN (RMAN> list script names; lista scripts globales y locales). Exportación lógica: Data Pump (expdp/impdp) |
+| Oracle Database | 1521 | Tablespace = unidad lógica de almacenamiento (agrupa datafiles físicos). Memoria: SGA (compartida) y PGA (por proceso). Copias con RMAN (RMAN> list script names; lista scripts globales y locales). La versión se consulta con SELECT * FROM V$VERSION. Exportación lógica: Data Pump (expdp/impdp) |
 | Microsoft SQL Server | 1433 | Instantáneas de BD (Database Snapshots: vista estática de solo lectura en un punto temporal para informes/reversión rápida). Servicios: Motor BD, SQL Server Agent (jobs). Alta disponibilidad: Always On Availability Groups |
 | PostgreSQL | 5432 | Cliente interactivo psql: \list (o \l) lista bases de datos, \c bd conecta, \dt lista tablas, \du lista roles. WAL (Write-Ahead Logging) para recuperación PITR. VACUUM recupera espacio de tuplas muertas. Backups: pg_dump / pg_basebackup |
 | MySQL / MariaDB | 3306 | Motor transaccional por defecto InnoDB (ACID, bloqueos de fila). Usuarios y hosts permitidos: SELECT user, host FROM mysql.user;. Backups lógicos: mysqldump; replicación mediante binlog |
@@ -113,7 +113,7 @@ La virtualización de servidores permite ejecutar múltiples máquinas virtuales
 - Funciones clave en clústeres empresariales: Migración en vivo (vMotion / Live Migration: mueve una VM encendida entre hosts sin corte; lo clásico es usar almacenamiento compartido, aunque vMotion e Hyper-V también pueden mover a la vez los discos), Alta Disponibilidad (HA: reinicia automáticamente las VMs en otro host si cae un servidor físico) y Balanceo dinámico (DRS).
 
 ### 9. Virtualización de puestos de trabajo (VDI y DaaS)
-VDI (Virtual Desktop Infrastructure) aloja sistemas operativos de escritorio completos dentro de máquinas virtuales en servidores centralizados del CPD y entrega la pantalla al usuario por red mediante protocolos remotos (RDP, Citrix HDX/ICA, VMware Blast Extreme / PCoIP, SPICE). Cuando se contrata gestionado en la nube se denomina DaaS (Desktop as a Service, ej. Windows 365 / Azure Virtual Desktop).
+VDI (Virtual Desktop Infrastructure) aloja sistemas operativos de escritorio completos dentro de máquinas virtuales en servidores centralizados del CPD y entrega la pantalla al usuario por red mediante protocolos remotos (RDP, Citrix HDX/ICA, Blast Extreme de Omnissa Horizon, antes VMware Horizon, SPICE). Cuando se contrata gestionado en la nube se denomina DaaS (Desktop as a Service, ej. Windows 365 / Azure Virtual Desktop).
 
 | Modalidad VDI | Cómo funciona | Cuándo usarla |
 | --- | --- | --- |
@@ -130,7 +130,53 @@ El panorama de virtualización y copias de seguridad ha vivido cambios relevante
 - ENS (RD 311/2022, medida mp.info.6, dimensión de disponibilidad): en nivel BAJO, hacer copias y fijar frecuencia, requisitos de almacenamiento y control de acceso; en nivel MEDIO, además, probar regularmente la copia y la restauración (refuerzo R1); en nivel ALTO, además, guardar al menos una copia separada en otro lugar (refuerzo R2). La copia inmutable o desconectada es una buena práctica frente al ransomware, no el texto literal de la medida.
 - Almacenamiento moderno: consolidación de NVMe-oF (NVMe over Fabrics sobre TCP o FC) frente al SCSI tradicional en cabinas all-flash.
 
-### 11. Cómo lo pregunta el tribunal del INAP
+### 11. Cálculos resueltos de almacenamiento y copias
+| Problema | Cálculo | Resultado |
+| --- | --- | --- |
+| RAID 6 con 5 discos de 6 TB (preguntado) | (5 − 2) · 6 | 18 TB |
+| RAID 5 con 5 discos de 4 TB | (5 − 1) · 4 | 16 TB |
+| RAID 10 con 8 discos de 4 TB | 8 · 4 / 2 | 16 TB |
+| RAID 6 con 8 discos de 4 TB y uno más de reserva | (8 − 2) · 4; la reserva no suma | 24 TB |
+| RAID 5 con discos de 4, 4 y 6 TB | Cuenta el menor: (3 − 1) · 4 | 8 TB |
+| Completa de 500 GB el domingo e incremental de 25 GB de lunes a sábado | 500 + 6 · 25 | 650 GB por semana |
+| La misma con diferencial, si cada día cambian 25 GB distintos | 500 + 25 · (1+2+3+4+5+6) | 1.025 GB por semana |
+| Restaurar 4 TB por una red de 1 Gbit/s aprovechada al 80 % | 4 · 10¹² · 8 / (0,8 · 10⁹) s | Unas 11 horas |
+
+- Penalización de escritura: cada escritura lógica cuesta 2 operaciones de disco en RAID 1 y 10, 4 en RAID 5 y 6 en RAID 6. Por eso RAID 10 es la opción habitual para bases de datos con muchas escrituras.
+- Ejemplo: 6 discos de 150 operaciones por segundo suman 900. Con un 70 % de lecturas y un 30 % de escrituras, RAID 5 ofrece 900 / (0,7 + 0,3 · 4) ≈ 474, y RAID 10, 900 / (0,7 + 0,3 · 2) ≈ 692.
+- Con discos grandes, la reconstrucción de un RAID 5 dura muchas horas y otro fallo durante ese tiempo lo pierde todo: se prefiere RAID 6 o RAID 10.
+- RAID 10 con 4 discos: soporta 2 fallos solo si son de espejos DISTINTOS. Garantizado, uno.
+- ¿Qué hay que restaurar? Completa el domingo y fallo el jueves por la mañana. Con incrementales nocturnas: completa + lunes + martes + miércoles. Con diferenciales: completa + la del miércoles.
+- RPO y RTO: una copia cada noche a las 23:00 y un fallo a las 17:00 suponen perder 18 horas de datos; el peor caso es de 24. Si se exige un RPO de 15 minutos, hacen falta réplica o copia de los registros de transacciones, no más copias completas.
+- Regla 3-2-1 bien aplicada: datos en la cabina, copia en disco en el CPD y copia en cinta o en la nube, en otra sede. Dos copias en la misma cabina NO cumplen.
+- Deduplicación 10:1 sobre 50 TB lógicos: 5 TB físicos. Los datos ya comprimidos o cifrados apenas se deduplican.
+
+### 12. Órdenes de administración de los SGBD
+| Tarea | PostgreSQL | MySQL / MariaDB |
+| --- | --- | --- |
+| Listar bases de datos | \l | SHOW DATABASES; |
+| Cambiar de base de datos | \c expedientes | USE expedientes; |
+| Listar tablas | \dt | SHOW TABLES; |
+| Usuarios | \du | SELECT user, host FROM mysql.user; |
+| Crear usuario | CREATE ROLE lector LOGIN PASSWORD '…'; | CREATE USER 'app'@'10.0.0.%' IDENTIFIED BY '…'; |
+| Conceder lectura | GRANT SELECT ON exp TO lector; | GRANT SELECT ON web.* TO 'app'@'10.0.0.%'; |
+| Copia lógica | pg_dump -Fc -f exp.dump expedientes | mysqldump --single-transaction web > web.sql |
+| Restaurar | pg_restore -d copia exp.dump | mysql web < web.sql |
+| Copia física | pg_basebackup -D base -X stream | Detener el servicio y copiar, o usar MySQL Enterprise Backup o Percona XtraBackup |
+| Versión | SELECT version(); | SELECT VERSION(); |
+
+- En MySQL la cuenta es usuario MÁS host: 'app'@'10.0.0.%' y 'app'@'localhost' son dos cuentas distintas, con permisos propios.
+- --single-transaction da una copia coherente de las tablas InnoDB sin bloquearlas.
+- pg_dump copia UNA base de datos; pg_dumpall, todas y también los roles. El formato -Fc se restaura con pg_restore; un volcado SQL de texto, con psql.
+- Recuperación a un instante (PITR) en PostgreSQL: 1) archivar los WAL (archive_mode y archive_command); 2) hacer una copia física con pg_basebackup; 3) para recuperar, partir de esa copia, indicar restore_command y recovery_target_time y crear el fichero recovery.signal. Así se vuelve al momento anterior a un DELETE equivocado, algo imposible con un volcado nocturno.
+- SQL Server: BACKUP DATABASE … TO DISK, con la opción DIFFERENTIAL para la diferencial, y BACKUP LOG para el registro. El modelo de recuperación FULL permite volver a un instante; el SIMPLE, no.
+- Oracle: RMAN> BACKUP DATABASE PLUS ARCHIVELOG; exige el modo ARCHIVELOG para la copia en caliente. RMAN hace copias físicas; Data Pump (expdp e impdp), lógicas.
+- Comprobar que un servidor escucha en un puerto: ss -tlnp o lsof -i :5432 (preguntado con lsof).
+- Copia rápida de una carpeta de configuración (preguntada): tar -czvf configuraciones.tar.gz /backup/tomcat/. La c crea, la z comprime con gzip, la v muestra los ficheros y la f indica el archivo. Para extraer, x en lugar de c.
+- Copias de máquinas virtuales: Veeam Backup & Replication es la respuesta oficial para VMware. LVM no es un programa de virtualización de máquinas (preguntado).
+- Versiones con soporte en diciembre de 2026: PostgreSQL 15 a 19 (la 19 es de noviembre de 2026; la 14 terminó ese mismo mes) y MySQL 8.4 y 9.7 LTS (la 8.0 terminó en abril de 2026). SQL Server 2025 y Oracle AI Database 26ai son las últimas de cada fabricante.
+
+### 13. Cómo lo pregunta el tribunal del INAP
 Con 57 preguntas oficiales (2018–2025), el tema IV.2 es uno de los pilares fijos tanto de la 1.ª parte como del supuesto de Sistemas:
 
 - Virtualización (preguntadísimo en 2025): definición exacta de hipervisor Tipo 1 (directo sobre hardware sin SO anfitrión, ej. ESXi, PowerVM) vs. Tipo 2; VDI persistente vs. no persistente (trampa habitual: invertir cuál da imagen propia).
@@ -155,6 +201,9 @@ Con 57 preguntas oficiales (2018–2025), el tema IV.2 es uno de los pilares fij
 - El puerto TCP por defecto del Motor de base de datos de SQL Server es 1433 (Oracle 1521, MySQL 3306, PostgreSQL 5432).
 - En psql (PostgreSQL), el metacomando para listar las bases de datos es \list (o \l), NO SHOW DATABASES (que es de MySQL).
 - VTL (Virtual Tape Library) emula cintas magnéticas sobre disco para sustituir sistemas de cinta físicos manteniendo compatibilidad con el software de backup.
+- La capacidad de un RAID se calcula con el disco MÁS PEQUEÑO, y el disco de reserva no suma.
+- pg_dump hace una copia lógica; pg_basebackup, física. Para volver a un instante hace falta la física más los WAL.
+- En MySQL, la cuenta incluye el host desde el que se conecta el usuario.
 
 ### Flashcards de memorización rápida
 - **P:** Diferencia exacta entre NAS y SAN **R:** NAS ofrece almacenamiento compartido a nivel de FICHERO por red LAN (SMB/NFS); SAN ofrece almacenamiento a nivel de BLOQUE por red dedicada (Fibre Channel, iSCSI, NVMe-oF).
@@ -172,6 +221,9 @@ Con 57 preguntas oficiales (2018–2025), el tema IV.2 es uno de los pilares fij
 - **P:** ¿Qué es un tablespace en Oracle y qué hace RMAN> list script names;? **R:** Tablespace es la unidad lógica de almacenamiento en Oracle. list script names; lista los scripts globales y locales almacenados en RMAN.
 - **P:** ¿Cómo se listan las bases de datos en psql (PostgreSQL) y los usuarios/hosts en MySQL? **R:** PostgreSQL: \list (o \l). MySQL: SELECT user, host FROM mysql.user;.
 - **P:** ¿Qué es una VTL (Virtual Tape Library)? **R:** Sistema de almacenamiento en disco que emula librerías y cintas magnéticas para sustituir hardware de cinta físico manteniendo el flujo de backup.
+- **P:** Penalización de escritura de RAID 10, 5 y 6 **R:** 2, 4 y 6 operaciones por cada escritura.
+- **P:** RAID 6 con 5 discos de 6 TB **R:** (5 − 2) · 6 = 18 TB.
+- **P:** Volver al instante anterior a un DELETE en PostgreSQL **R:** Copia física + WAL archivados + recovery_target_time (PITR).
 
 ### Preguntas oficiales reales INAP 2019-2025 (30 preguntas)
 1. **[2025]** ¿Cuántos fallos de dispositivo puede tolerar un conjunto RAID 5 sin pérdida de datos?

@@ -347,7 +347,7 @@ El administrador de bases de datos (DBA) garantiza la disponibilidad, rendimient
 
 | SGBD | Puerto TCP | Conceptos y comandos preguntados en el INAP |
 | --- | --- | --- |
-| Oracle Database | 1521 | Tablespace = unidad lógica de almacenamiento (agrupa datafiles físicos). Memoria: SGA (compartida) y PGA (por proceso). Copias con RMAN (RMAN> list script names; lista scripts globales y locales). Exportación lógica: Data Pump (expdp/impdp) |
+| Oracle Database | 1521 | Tablespace = unidad lógica de almacenamiento (agrupa datafiles físicos). Memoria: SGA (compartida) y PGA (por proceso). Copias con RMAN (RMAN> list script names; lista scripts globales y locales). La versión se consulta con SELECT * FROM V$VERSION. Exportación lógica: Data Pump (expdp/impdp) |
 | Microsoft SQL Server | 1433 | Instantáneas de BD (Database Snapshots: vista estática de solo lectura en un punto temporal para informes/reversión rápida). Servicios: Motor BD, SQL Server Agent (jobs). Alta disponibilidad: Always On Availability Groups |
 | PostgreSQL | 5432 | Cliente interactivo psql: \list (o \l) lista bases de datos, \c bd conecta, \dt lista tablas, \du lista roles. WAL (Write-Ahead Logging) para recuperación PITR. VACUUM recupera espacio de tuplas muertas. Backups: pg_dump / pg_basebackup |
 | MySQL / MariaDB | 3306 | Motor transaccional por defecto InnoDB (ACID, bloqueos de fila). Usuarios y hosts permitidos: SELECT user, host FROM mysql.user;. Backups lógicos: mysqldump; replicación mediante binlog |
@@ -432,7 +432,7 @@ La virtualización de servidores permite ejecutar múltiples máquinas virtuales
 - Funciones clave en clústeres empresariales: Migración en vivo (vMotion / Live Migration: mueve una VM encendida entre hosts sin corte; lo clásico es usar almacenamiento compartido, aunque vMotion e Hyper-V también pueden mover a la vez los discos), Alta Disponibilidad (HA: reinicia automáticamente las VMs en otro host si cae un servidor físico) y Balanceo dinámico (DRS).
 
 ### 9. Virtualización de puestos de trabajo (VDI y DaaS)
-VDI (Virtual Desktop Infrastructure) aloja sistemas operativos de escritorio completos dentro de máquinas virtuales en servidores centralizados del CPD y entrega la pantalla al usuario por red mediante protocolos remotos (RDP, Citrix HDX/ICA, VMware Blast Extreme / PCoIP, SPICE). Cuando se contrata gestionado en la nube se denomina DaaS (Desktop as a Service, ej. Windows 365 / Azure Virtual Desktop).
+VDI (Virtual Desktop Infrastructure) aloja sistemas operativos de escritorio completos dentro de máquinas virtuales en servidores centralizados del CPD y entrega la pantalla al usuario por red mediante protocolos remotos (RDP, Citrix HDX/ICA, Blast Extreme de Omnissa Horizon, antes VMware Horizon, SPICE). Cuando se contrata gestionado en la nube se denomina DaaS (Desktop as a Service, ej. Windows 365 / Azure Virtual Desktop).
 
 | Modalidad VDI | Cómo funciona | Cuándo usarla |
 | --- | --- | --- |
@@ -449,7 +449,53 @@ El panorama de virtualización y copias de seguridad ha vivido cambios relevante
 - ENS (RD 311/2022, medida mp.info.6, dimensión de disponibilidad): en nivel BAJO, hacer copias y fijar frecuencia, requisitos de almacenamiento y control de acceso; en nivel MEDIO, además, probar regularmente la copia y la restauración (refuerzo R1); en nivel ALTO, además, guardar al menos una copia separada en otro lugar (refuerzo R2). La copia inmutable o desconectada es una buena práctica frente al ransomware, no el texto literal de la medida.
 - Almacenamiento moderno: consolidación de NVMe-oF (NVMe over Fabrics sobre TCP o FC) frente al SCSI tradicional en cabinas all-flash.
 
-### 11. Cómo lo pregunta el tribunal del INAP
+### 11. Cálculos resueltos de almacenamiento y copias
+| Problema | Cálculo | Resultado |
+| --- | --- | --- |
+| RAID 6 con 5 discos de 6 TB (preguntado) | (5 − 2) · 6 | 18 TB |
+| RAID 5 con 5 discos de 4 TB | (5 − 1) · 4 | 16 TB |
+| RAID 10 con 8 discos de 4 TB | 8 · 4 / 2 | 16 TB |
+| RAID 6 con 8 discos de 4 TB y uno más de reserva | (8 − 2) · 4; la reserva no suma | 24 TB |
+| RAID 5 con discos de 4, 4 y 6 TB | Cuenta el menor: (3 − 1) · 4 | 8 TB |
+| Completa de 500 GB el domingo e incremental de 25 GB de lunes a sábado | 500 + 6 · 25 | 650 GB por semana |
+| La misma con diferencial, si cada día cambian 25 GB distintos | 500 + 25 · (1+2+3+4+5+6) | 1.025 GB por semana |
+| Restaurar 4 TB por una red de 1 Gbit/s aprovechada al 80 % | 4 · 10¹² · 8 / (0,8 · 10⁹) s | Unas 11 horas |
+
+- Penalización de escritura: cada escritura lógica cuesta 2 operaciones de disco en RAID 1 y 10, 4 en RAID 5 y 6 en RAID 6. Por eso RAID 10 es la opción habitual para bases de datos con muchas escrituras.
+- Ejemplo: 6 discos de 150 operaciones por segundo suman 900. Con un 70 % de lecturas y un 30 % de escrituras, RAID 5 ofrece 900 / (0,7 + 0,3 · 4) ≈ 474, y RAID 10, 900 / (0,7 + 0,3 · 2) ≈ 692.
+- Con discos grandes, la reconstrucción de un RAID 5 dura muchas horas y otro fallo durante ese tiempo lo pierde todo: se prefiere RAID 6 o RAID 10.
+- RAID 10 con 4 discos: soporta 2 fallos solo si son de espejos DISTINTOS. Garantizado, uno.
+- ¿Qué hay que restaurar? Completa el domingo y fallo el jueves por la mañana. Con incrementales nocturnas: completa + lunes + martes + miércoles. Con diferenciales: completa + la del miércoles.
+- RPO y RTO: una copia cada noche a las 23:00 y un fallo a las 17:00 suponen perder 18 horas de datos; el peor caso es de 24. Si se exige un RPO de 15 minutos, hacen falta réplica o copia de los registros de transacciones, no más copias completas.
+- Regla 3-2-1 bien aplicada: datos en la cabina, copia en disco en el CPD y copia en cinta o en la nube, en otra sede. Dos copias en la misma cabina NO cumplen.
+- Deduplicación 10:1 sobre 50 TB lógicos: 5 TB físicos. Los datos ya comprimidos o cifrados apenas se deduplican.
+
+### 12. Órdenes de administración de los SGBD
+| Tarea | PostgreSQL | MySQL / MariaDB |
+| --- | --- | --- |
+| Listar bases de datos | \l | SHOW DATABASES; |
+| Cambiar de base de datos | \c expedientes | USE expedientes; |
+| Listar tablas | \dt | SHOW TABLES; |
+| Usuarios | \du | SELECT user, host FROM mysql.user; |
+| Crear usuario | CREATE ROLE lector LOGIN PASSWORD '…'; | CREATE USER 'app'@'10.0.0.%' IDENTIFIED BY '…'; |
+| Conceder lectura | GRANT SELECT ON exp TO lector; | GRANT SELECT ON web.* TO 'app'@'10.0.0.%'; |
+| Copia lógica | pg_dump -Fc -f exp.dump expedientes | mysqldump --single-transaction web > web.sql |
+| Restaurar | pg_restore -d copia exp.dump | mysql web < web.sql |
+| Copia física | pg_basebackup -D base -X stream | Detener el servicio y copiar, o usar MySQL Enterprise Backup o Percona XtraBackup |
+| Versión | SELECT version(); | SELECT VERSION(); |
+
+- En MySQL la cuenta es usuario MÁS host: 'app'@'10.0.0.%' y 'app'@'localhost' son dos cuentas distintas, con permisos propios.
+- --single-transaction da una copia coherente de las tablas InnoDB sin bloquearlas.
+- pg_dump copia UNA base de datos; pg_dumpall, todas y también los roles. El formato -Fc se restaura con pg_restore; un volcado SQL de texto, con psql.
+- Recuperación a un instante (PITR) en PostgreSQL: 1) archivar los WAL (archive_mode y archive_command); 2) hacer una copia física con pg_basebackup; 3) para recuperar, partir de esa copia, indicar restore_command y recovery_target_time y crear el fichero recovery.signal. Así se vuelve al momento anterior a un DELETE equivocado, algo imposible con un volcado nocturno.
+- SQL Server: BACKUP DATABASE … TO DISK, con la opción DIFFERENTIAL para la diferencial, y BACKUP LOG para el registro. El modelo de recuperación FULL permite volver a un instante; el SIMPLE, no.
+- Oracle: RMAN> BACKUP DATABASE PLUS ARCHIVELOG; exige el modo ARCHIVELOG para la copia en caliente. RMAN hace copias físicas; Data Pump (expdp e impdp), lógicas.
+- Comprobar que un servidor escucha en un puerto: ss -tlnp o lsof -i :5432 (preguntado con lsof).
+- Copia rápida de una carpeta de configuración (preguntada): tar -czvf configuraciones.tar.gz /backup/tomcat/. La c crea, la z comprime con gzip, la v muestra los ficheros y la f indica el archivo. Para extraer, x en lugar de c.
+- Copias de máquinas virtuales: Veeam Backup & Replication es la respuesta oficial para VMware. LVM no es un programa de virtualización de máquinas (preguntado).
+- Versiones con soporte en diciembre de 2026: PostgreSQL 15 a 19 (la 19 es de noviembre de 2026; la 14 terminó ese mismo mes) y MySQL 8.4 y 9.7 LTS (la 8.0 terminó en abril de 2026). SQL Server 2025 y Oracle AI Database 26ai son las últimas de cada fabricante.
+
+### 13. Cómo lo pregunta el tribunal del INAP
 Con 57 preguntas oficiales (2018–2025), el tema IV.2 es uno de los pilares fijos tanto de la 1.ª parte como del supuesto de Sistemas:
 
 - Virtualización (preguntadísimo en 2025): definición exacta de hipervisor Tipo 1 (directo sobre hardware sin SO anfitrión, ej. ESXi, PowerVM) vs. Tipo 2; VDI persistente vs. no persistente (trampa habitual: invertir cuál da imagen propia).
@@ -474,6 +520,9 @@ Con 57 preguntas oficiales (2018–2025), el tema IV.2 es uno de los pilares fij
 - El puerto TCP por defecto del Motor de base de datos de SQL Server es 1433 (Oracle 1521, MySQL 3306, PostgreSQL 5432).
 - En psql (PostgreSQL), el metacomando para listar las bases de datos es \list (o \l), NO SHOW DATABASES (que es de MySQL).
 - VTL (Virtual Tape Library) emula cintas magnéticas sobre disco para sustituir sistemas de cinta físicos manteniendo compatibilidad con el software de backup.
+- La capacidad de un RAID se calcula con el disco MÁS PEQUEÑO, y el disco de reserva no suma.
+- pg_dump hace una copia lógica; pg_basebackup, física. Para volver a un instante hace falta la física más los WAL.
+- En MySQL, la cuenta incluye el host desde el que se conecta el usuario.
 
 ### Flashcards de memorización rápida
 - **P:** Diferencia exacta entre NAS y SAN **R:** NAS ofrece almacenamiento compartido a nivel de FICHERO por red LAN (SMB/NFS); SAN ofrece almacenamiento a nivel de BLOQUE por red dedicada (Fibre Channel, iSCSI, NVMe-oF).
@@ -491,6 +540,9 @@ Con 57 preguntas oficiales (2018–2025), el tema IV.2 es uno de los pilares fij
 - **P:** ¿Qué es un tablespace en Oracle y qué hace RMAN> list script names;? **R:** Tablespace es la unidad lógica de almacenamiento en Oracle. list script names; lista los scripts globales y locales almacenados en RMAN.
 - **P:** ¿Cómo se listan las bases de datos en psql (PostgreSQL) y los usuarios/hosts en MySQL? **R:** PostgreSQL: \list (o \l). MySQL: SELECT user, host FROM mysql.user;.
 - **P:** ¿Qué es una VTL (Virtual Tape Library)? **R:** Sistema de almacenamiento en disco que emula librerías y cintas magnéticas para sustituir hardware de cinta físico manteniendo el flujo de backup.
+- **P:** Penalización de escritura de RAID 10, 5 y 6 **R:** 2, 4 y 6 operaciones por cada escritura.
+- **P:** RAID 6 con 5 discos de 6 TB **R:** (5 − 2) · 6 = 18 TB.
+- **P:** Volver al instante anterior a un DELETE en PostgreSQL **R:** Copia física + WAL archivados + recovery_target_time (PITR).
 
 ### Preguntas oficiales reales INAP 2019-2025 (30 preguntas)
 1. **[2025]** ¿Cuántos fallos de dispositivo puede tolerar un conjunto RAID 5 sin pérdida de datos?
@@ -1176,7 +1228,7 @@ Conceptos y dimensiones de la seguridad, análisis y gestión de riesgos (MAGERI
 | 3 · Mantenible en funcionamiento | N+1 y varias rutas de distribución (una activa): mantenimiento sin parada | 99,982 % (≈ 1,6 h) |
 | 4 · Tolerante a fallos | 2N o 2(N+1): rutas activas simultáneas; soporta cualquier fallo único | 99,995 % (≈ 0,4 h) |
 
-- Estándar ANSI/TIA-942 (revisión B): infraestructura de telecomunicaciones y diseño de centros de datos. Espacios: sala de entrada (ER), área de distribución principal (MDA), área de distribución horizontal (HDA), área de distribución de zona (ZDA) y área de distribución de equipos (EDA: donde se ubican los equipos finales, como servidores y almacenamiento, en racks).
+- Estándar ANSI/TIA-942 (la revisión vigente es la C, de mayo de 2024; las preguntas oficiales citan la B): infraestructura de telecomunicaciones y diseño de centros de datos. Espacios: sala de entrada (ER), área de distribución principal (MDA), área de distribución horizontal (HDA), área de distribución de zona (ZDA) y área de distribución de equipos (EDA: donde se ubican los equipos finales, como servidores y almacenamiento, en racks).
 - Plenum (TIA-942-B): compartimento al que se conectan uno o más conductos de aire y que forma parte del sistema de distribución del aire (por ejemplo, el espacio bajo el suelo técnico o sobre el falso techo). El cableado que lo atraviesa debe ser apto para plenum (baja emisión de humos).
 - Energía: acometidas redundantes, sistemas de alimentación ininterrumpida (SAI/UPS: online de doble conversión, interactivos y offline), grupos electrógenos, PDU y cuadros eléctricos, toma de tierra. Eficiencia: PUE = energía total del CPD / energía de los equipos TI (ideal cercano a 1).
 - Climatización: control de temperatura (18-27 °C recomendado por ASHRAE) y humedad; disposición de pasillos fríos y calientes con confinamiento; refrigeración de precisión (CRAC/CRAH), en fila o líquida.
@@ -1215,15 +1267,15 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - En el ciclo de vida seguro se combinan SAST (código), DAST (aplicación en ejecución), IAST, SCA (dependencias y SBOM) y pruebas de penetración (tema III.9).
 
 ### 10. Criptografía actual y poscuántica
-- Recomendaciones vigentes (CCN-STIC 807 y guías del NIST): AES-128/256 (modos GCM o CCM, autenticados), SHA-2 (SHA-256 o superior) y SHA-3, RSA de al menos 3072 bits para nuevos sistemas, curvas elípticas (P-256 o superior, Ed25519) y TLS 1.2 como mínimo, mejor TLS 1.3. MD5, SHA-1, DES, 3DES y RC4 se consideran inseguros.
+- Recomendaciones vigentes (CCN-STIC 807 y guías del NIST): AES-128/256 (modos GCM o CCM, autenticados), SHA-2 (SHA-256 o superior) y SHA-3, RSA de al menos 3072 bits para nuevos sistemas (los prestadores de servicios de confianza solo pueden seguir con RSA de 2048 hasta el 31-12-2026), curvas elípticas (P-256 o superior, Ed25519) y TLS 1.2 como mínimo, mejor TLS 1.3. MD5, SHA-1, DES, 3DES y RC4 se consideran inseguros.
 - Criptografía poscuántica: un ordenador cuántico suficientemente grande rompería RSA y las curvas elípticas (algoritmo de Shor). En agosto de 2024 el NIST publicó los primeros estándares: FIPS 203 (ML-KEM, encapsulado de claves, derivado de CRYSTALS-Kyber), FIPS 204 (ML-DSA, firma, de CRYSTALS-Dilithium) y FIPS 205 (SLH-DSA, firma basada en hash, de SPHINCS+). La transición se hace con esquemas híbridos (clásico + poscuántico) y con agilidad criptográfica; el riesgo «capturar ahora, descifrar después» afecta ya a la información con larga vida de confidencialidad.
 - Los algoritmos simétricos y los hash resisten mejor: basta con duplicar la longitud de clave (AES-256) frente al algoritmo de Grover.
 
 ### 11. Marco normativo de la ciberseguridad (diciembre de 2026)
 - Sector público: Esquema Nacional de Seguridad (RD 311/2022), con categorías BÁSICA, MEDIA y ALTA, 73 medidas en los marcos organizativo, operacional y de protección, declaración o certificación de conformidad e informe del estado de la seguridad con INES. Guías CCN-STIC de la serie 800 (tema I.8).
-- NIS2 (Directiva (UE) 2022/2555): España no la había transpuesto a finales de 2026. El anteproyecto de Ley de Coordinación y Gobernanza de la Ciberseguridad (enero de 2025) prevé un Centro Nacional de Ciberseguridad; mientras tanto rige el RD-ley 12/2018 (NIS1).
+- NIS2 (Directiva (UE) 2022/2555): España no la había transpuesto a finales de diciembre de 2026: el plazo venció el 17-10-2024 y la Comisión llevó el caso al Tribunal de Justicia de la UE en julio de 2026. El anteproyecto de Ley de Coordinación y Gobernanza de la Ciberseguridad (enero de 2025) prevé un Centro Nacional de Ciberseguridad; mientras tanto rige el RD-ley 12/2018 (NIS1).
 - Reglamento de Ciberresiliencia (Cyber Resilience Act, Reglamento (UE) 2024/2847): requisitos de seguridad para los productos con elementos digitales (marcado CE). Las obligaciones de notificar vulnerabilidades explotadas e incidentes graves se aplican desde el 11-9-2026 y el resto, desde el 11-12-2027.
-- Estrategia Nacional de Ciberseguridad 2025 (Orden PJC/522/2025). Equipos de respuesta: CCN-CERT (sector público y entidades de interés estratégico), INCIBE-CERT (ciudadanos y empresas) y ESPDEF-CERT (Defensa). Teléfono 017 de INCIBE para consultas de ciberseguridad.
+- Estrategia Nacional de Ciberseguridad: la vigente es la de 2019 (Orden PCI/487/2019). La Orden PJC/522/2025 NO aprueba una nueva: solo publica el procedimiento para elaborarla. Equipos de respuesta: CCN-CERT (sector público y entidades de interés estratégico), INCIBE-CERT (ciudadanos y empresas) y ESPDEF-CERT (Defensa). Teléfono 017 de INCIBE para consultas de ciberseguridad.
 - Protección de datos: brechas de datos personales a la AEPD en 72 horas (RGPD, tema I.7). Notificación de incidentes del ENS al CCN-CERT a través de LUCIA.
 
 ### 12. Control de acceso y autenticación en detalle
@@ -1302,7 +1354,24 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - Infraestructura CONVERGENTE: definida por HARDWARE, con cómputo, red, almacenamiento y gestión en un paquete preconfigurado (preguntado). HIPERCONVERGENTE (HCI): definida por SOFTWARE sobre nodos x86.
 - RTO: tiempo máximo para recuperar el servicio. RPO: pérdida máxima de datos admisible, medida en tiempo. Centro de respaldo: frío, templado o caliente.
 
-### 18. Cómo lo pregunta el tribunal
+### 18. Órdenes de OpenSSL y casos resueltos
+| Tarea | Orden | Qué ocurre |
+| --- | --- | --- |
+| Crear un par de claves RSA | openssl genrsa -out k.pem 3072 | Genera la clave privada |
+| Extraer la pública | openssl rsa -in k.pem -pubout -out p.pem | La pública sale de la privada; al revés es inviable |
+| Firmar un fichero | openssl dgst -sha256 -sign k.pem -out f.sig f | Firma con la PRIVADA |
+| Verificar la firma | openssl dgst -sha256 -verify p.pem -signature f.sig f | «Verified OK»; si el fichero cambia, falla |
+| Comprobar una descarga | sha256sum fichero.iso | Se compara con el valor publicado |
+| Cifrar con contraseña | openssl enc -aes-256-cbc -pbkdf2 -salt -in f -out f.enc | Cifrado simétrico; para descifrar se añade -d |
+
+- Caso 1. Un correo pide las credenciales y enlaza a una web falsa: phishing. Si va dirigido al gerente con datos suyos: spear phishing o whaling. Si la petición llega por teléfono: vishing.
+- Caso 2. Los usuarios escriben bien la dirección del banco y llegan a una web falsa: pharming. Se revisan el fichero hosts, el DNS configurado y el router.
+- Caso 3. Todos los ficheros de una carpeta compartida aparecen cifrados. Orden correcto: aislar el equipo de la red, conservar evidencias, notificar, erradicar, restaurar desde una copia no afectada y revisar la causa. No se apaga sin más, porque se pierde la memoria.
+- Caso 4. El incidente afecta a datos personales de ciudadanos: además del CCN-CERT, se notifica a la AEPD en 72 horas desde que se tiene constancia, y a los afectados si el riesgo es alto.
+- Caso 5. Se quiere confidencialidad y autoría: se firma con la privada del emisor y se cifra con la pública del receptor.
+- Caso 6. Un certificado sigue en fecha, pero la clave privada se ha filtrado: hay que REVOCARLO. El navegador lo sabe por la CRL o por OCSP, no por la fecha.
+
+### 19. Cómo lo pregunta el tribunal
 - Primera parte (74 preguntas oficiales entre 2018 y 2025): dimensiones y amenazas (phishing, vishing, smishing, tailgating, APT, ransomware, DDoS y Fraggle), herramientas del CCN, criptografía simétrica y asimétrica, firma y formatos AdES, hash, TIA-942 y TIER, RAID y copias de seguridad, honeypot, IDS e IPS.
 - Supuesto del Bloque IV: decidir qué dimensión afecta un incidente (por ejemplo, disponibilidad e integridad), elegir una medida del ENS, comprobar la integridad de una descarga con un hash, configurar TLS 1.2 como mínimo, aplicar 2FA, y usar comandos de copia y cifrado.
 
@@ -1326,6 +1395,7 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - CLAUDIA vigila el puesto; CARMEN, la red.
 - MARIA hace análisis estático con varios antivirus; MARTA ejecuta en entorno aislado.
 - GOST es simétrico; ElGamal, asimétrico.
+- La Estrategia Nacional de Ciberseguridad vigente es la de 2019; en 2025 solo se aprobó el procedimiento para elaborar la siguiente.
 
 ### Flashcards de memorización rápida
 - **P:** OWASP Top 10:2025 (A01 a A10) **R:** Control de acceso, configuración incorrecta, cadena de suministro, fallos criptográficos, inyección, diseño inseguro, autenticación, integridad, registro y alerta, y condiciones excepcionales.
@@ -2969,7 +3039,7 @@ Una red de área local (LAN) interconecta equipos en un área limitada (un edifi
 ### 8. VLAN, árbol de expansión y agregación de enlaces
 - VLAN (IEEE 802.1Q): divide un switch físico en varias redes lógicas, cada una con su dominio de difusión. Los enlaces troncales transportan varias VLAN insertando en la trama una etiqueta de 4 bytes: TPID (identificador del protocolo, 0x8100, 16 bits), PCP (Priority Code Point, 3 bits: 8 niveles de prioridad o clase de servicio, el antiguo 802.1p), DEI (1 bit, elegible para descarte) y VID (12 bits: VLAN 1 a 4094; la 0 y la 4095 están reservadas). La VLAN nativa viaja sin etiquetar.
 - STP (Spanning Tree Protocol, IEEE 802.1D): evita los bucles de capa 2 (que provocan tormentas de difusión) en redes con enlaces redundantes. Los switches intercambian BPDU (Bridge Protocol Data Units), eligen un puente raíz (el de menor identificador de puente: prioridad + MAC) y bloquean los enlaces que formarían bucles. Estados de puerto en STP: bloqueo, escucha, aprendizaje, reenvío y desactivado; la convergencia tarda de 30 a 50 segundos.
-- RSTP (Rapid Spanning Tree, IEEE 802.1w): converge en pocos segundos; puertos raíz, designados, alternativos y de respaldo. MSTP (IEEE 802.1s): varias instancias de árbol para grupos de VLAN. Hoy ambos están integrados en IEEE 802.1Q. Cisco tiene PVST+ y Rapid PVST+ (un árbol por VLAN).
+- RSTP (Rapid Spanning Tree, IEEE 802.1w): converge en pocos segundos; puertos raíz, designados, alternativos y de respaldo. MSTP (IEEE 802.1s): varias instancias de árbol para grupos de VLAN. Hoy ambos están integrados en IEEE 802.1Q, y la edición 802.1D-2004 está retirada; el examen los sigue citando por su número original. Cisco tiene PVST+ y Rapid PVST+ (un árbol por VLAN).
 - Protecciones: PortFast (el puerto de un equipo final pasa directo a reenvío), BPDU Guard (desactiva un puerto de acceso que reciba BPDU), Root Guard.
 - Agregación de enlaces (IEEE 802.3ad, hoy 802.1AX; protocolo LACP): une varios enlaces físicos en uno lógico para sumar ancho de banda y dar redundancia (EtherChannel en Cisco).
 
@@ -3022,7 +3092,25 @@ Se dispone de 10.20.30.0/24 para cuatro VLAN: usuarios (100 equipos), voz (50 te
 - Topología en anillo (preguntada): enlaces punto a punto entre equipos vecinos que operan en un solo sentido.
 - Subcapa LLC (preguntada): sincronización de trama, control de flujo y de errores con independencia del medio.
 
-### 14. Cómo lo pregunta el tribunal
+### 14. Averías resueltas en una red local
+| Síntoma | Causa probable | Comprobación y solución |
+| --- | --- | --- |
+| Un equipo nuevo tiene enlace, pero no llega a su puerta de enlace; los demás, sí | El puerto está en otra VLAN | show vlan brief; corregir switchport access vlan |
+| Dos plantas de la VLAN 20 no se ven entre sí; el resto de VLAN, sí | La VLAN 20 no está permitida en el troncal | show interfaces trunk; añadirla con switchport trunk allowed vlan add 20 |
+| Al cambiar un PC, el puerto se apaga | Port security con MAC sticky y violación shutdown | show port-security interface; borrar la MAC antigua y reactivar con shutdown y no shutdown |
+| El PC tarda unos 30 segundos en tener red al encenderlo | STP pasa por escucha y aprendizaje (15 s cada uno) | Activar PortFast en ese puerto de acceso |
+| Toda la red cae al conectar un cable entre dos rosetas | Bucle de capa 2 sin protección | Desconectarlo; activar STP y BPDU Guard |
+| Los equipos reciben direcciones de un rango desconocido | Un router doméstico hace de servidor DHCP | DHCP snooping: solo se confía en el puerto del servidor |
+| La cámara PoE se reinicia al encender la calefacción o los infrarrojos | Pide más potencia de la que da el puerto | Revisar la clase PoE y el presupuesto del switch |
+| El enlace de 10 Gbit/s negocia a 1 Gbit/s | Cable Cat 5e o latiguillo defectuoso | Certificar; usar Cat 6A hasta 100 m |
+
+- Orden de trabajo: capa 1 (LED, cable, potencia PoE), capa 2 (VLAN, troncal, STP, tabla MAC) y capa 3 (IP, máscara, puerta de enlace). Se empieza por abajo.
+- switchport trunk allowed vlan 20 SUSTITUYE la lista entera; para añadir una sin quitar las demás hay que escribir add. Es un error clásico que deja sin servicio al resto.
+- Un dispositivo de 70 W solo puede alimentarse con 802.3bt de Tipo 4, que entrega 71,3 W en el extremo (preguntado). Con uno de 40 W basta el Tipo 3, que da 51 W.
+- Clases de PoE: 0 a 3 son del Tipo 1; la 4, del Tipo 2 (30 W); la 5 y la 6, del Tipo 3 (45 y 60 W); la 7 y la 8, del Tipo 4 (75 y 90 W). Potencias en el switch.
+- Una MAC aprendida en dos puertos que cambia sin parar (MAC flapping) indica un bucle o una agregación mal configurada en un extremo.
+
+### 15. Cómo lo pregunta el tribunal
 - Primera parte: definiciones de topologías (estrella, función de los terminadores en bus), qué especifica 802.3, CSMA/CD, el campo PCP de 802.1Q, número de estándar de RSTP (802.1w), BPDU, trama jumbo (9.000 bytes), 1000BASE-SX, QSFP+ (40 Gbit/s), PoE (último estándar 802.3bt, PoE++ en Tipos 3 y 4), SOHO, qué dispositivo usa tablas de encaminamiento (router), MAC sticky.
 - Supuesto: elegir la categoría de cableado para una velocidad y distancia (Cat 6A para 10 Gbit/s a 100 m; Cat 8 para unos 30 Gbit/s), dimensionar PoE para cámaras o puntos de acceso, diseñar VLAN y troncales.
 
@@ -3047,6 +3135,8 @@ Se dispone de 10.20.30.0/24 para cuatro VLAN: usuarios (100 equipos), voz (50 te
 - Shutdown es la acción por defecto de port security.
 - PortFast se usa solo en puertos de equipos finales.
 - LACP es el estándar IEEE; PAgP es de Cisco.
+- «switchport trunk allowed vlan 20» sustituye la lista; para añadir se usa «add».
+- Un equipo de 70 W exige PoE 802.3bt de Tipo 4.
 
 ### Flashcards de memorización rápida
 - **P:** Topología en estrella **R:** Todos los nodos conectados directamente a un nodo central.

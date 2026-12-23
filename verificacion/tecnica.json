@@ -2244,6 +2244,102 @@
    "dato": "IPv6: 50 % en Google el 28-3-2026 y 42 % según APNIC",
    "fuente": "https://blog.apnic.net/2026/04/28/google-hits-50-ipv6",
    "fecha": "2026-12-22"
+  },
+  {
+   "tema": "IV-5",
+   "dato": "Estrategia Nacional de Ciberseguridad vigente: 2019",
+   "fuente": "BOE-A-2019-6347 (Orden PCI/487/2019)",
+   "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-5",
+   "dato": "Orden PJC/522/2025: solo el procedimiento de elaboración",
+   "fuente": "BOE-A-2025-10371",
+   "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-5",
+   "dato": "ANSI/TIA-942-C, mayo de 2024",
+   "fuente": "https://tiaonline.org/?p=35007",
+   "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-5",
+   "dato": "NIS2 sin transponer; remisión al TJUE en julio de 2026",
+   "fuente": "https://www.nis-2-directive.com/Transposition/Spain.html",
+   "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-5",
+   "dato": "Reglamento de Ciberresiliencia: 11-9-2026 y 11-12-2027",
+   "fuente": "https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act",
+   "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-5",
+   "dato": "RSA 2048 en prestadores de confianza hasta el 31-12-2026",
+   "fuente": "https://www.sede.fnmt.gob.es/noticias",
+   "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-5",
+   "dato": "Órdenes de OpenSSL: firma, verificación y cifrado",
+   "fuente": "ejecutadas con OpenSSL 3",
+   "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-10",
+   "dato": "Potencias y clases de PoE 802.3af, at y bt",
+   "fuente": "Ethernet Alliance, Overview of 802.3bt, y Cisco UPOE+",
+   "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-10",
+   "dato": "Costes de STP 100, 19, 4 y 2 y prioridad en múltiplos de 4096",
+   "fuente": "Cisco, guía de configuración de STP, y Juniper",
+   "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-10",
+   "dato": "802.1w y 802.1s integrados en otras normas IEEE; 802.1D-2004 retirada",
+   "fuente": "IEEE 802.1 (vía Wikipedia, que cita la retirada de 10-11-2020)",
+   "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-2",
+   "dato": "PostgreSQL 15 a 19 con soporte; 14 terminada",
+   "fuente": "postgresql.org, vía versiones publicadas en noviembre de 2026",
+   "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-2",
+   "dato": "MySQL 8.0 terminada; 8.4 y 9.7 LTS",
+   "fuente": "aviso de fin de vida de Oracle, vía acemq.com",
+   "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-2",
+   "dato": "SQL Server 2025 y Oracle AI Database 26ai",
+   "fuente": "techcommunity.microsoft.com y oracle.com",
+   "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-2",
+   "dato": "Omnissa Horizon y Blast Extreme",
+   "fuente": "https://docs.omnissa.com/HorizonOverviewDeployment/BlastExtreme",
+   "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-2",
+   "dato": "pg_dump, pg_restore, pg_basebackup y PITR",
+   "fuente": "ejecutados con PostgreSQL 16",
+   "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-2",
+   "dato": "Cuentas usuario y host, GRANT y volcado con --single-transaction",
+   "fuente": "ejecutados con MariaDB 10.11",
+   "fecha": "2026-12-23"
   }
  ]
 }

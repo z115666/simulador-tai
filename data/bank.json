@@ -12066,6 +12066,321 @@
    "c": 3,
    "e": "KRACK (2017) fuerza la reinstalación de una clave en WPA2. Lo preguntó el tribunal en 2019. Heartbleed y POODLE afectan a TLS/SSL, y Smurf usa ICMP.",
    "src": "propia"
+  },
+  {
+   "id": "P805",
+   "b": "IV",
+   "t": 2,
+   "q": "Un RAID 5 se crea con tres discos de 4, 4 y 6 TB. ¿Cuál es la capacidad útil?",
+   "o": [
+    "8 TB",
+    "12 TB",
+    "14 TB",
+    "10 TB"
+   ],
+   "c": 0,
+   "e": "Todos los discos aportan lo que el menor: (3 − 1) · 4 = 8 TB.",
+   "src": "propia"
+  },
+  {
+   "id": "P806",
+   "b": "IV",
+   "t": 2,
+   "q": "Se hace una copia completa el domingo e incremental cada noche. El sistema falla el jueves por la mañana. ¿Qué hay que restaurar?",
+   "o": [
+    "La completa y la incremental del lunes, que es la primera",
+    "La completa y las incrementales del lunes, martes y miércoles",
+    "La completa y solo la incremental del miércoles",
+    "Solo las incrementales del lunes, martes y miércoles"
+   ],
+   "c": 1,
+   "e": "Cada incremental guarda los cambios desde la copia anterior, así que hacen falta todas, en orden.",
+   "src": "propia"
+  },
+  {
+   "id": "P807",
+   "b": "IV",
+   "t": 2,
+   "q": "Una base de datos tiene muchas escrituras aleatorias. ¿Qué nivel RAID ofrece mejor rendimiento con tolerancia a fallos?",
+   "o": [
+    "RAID 10",
+    "RAID 6",
+    "RAID 5",
+    "RAID 0"
+   ],
+   "c": 0,
+   "e": "RAID 10 cuesta 2 operaciones por escritura, frente a 4 en RAID 5 y 6 en RAID 6. RAID 0 no tolera fallos.",
+   "src": "propia"
+  },
+  {
+   "id": "P808",
+   "b": "IV",
+   "t": 2,
+   "q": "Un usuario borra por error una tabla de PostgreSQL a las 11:42. ¿Qué permite recuperarla tal como estaba a las 11:41?",
+   "o": [
+    "Una réplica en tiempo real en otro servidor",
+    "Una copia física y los WAL archivados desde entonces",
+    "El RAID 10 donde se guardan los datos",
+    "El volcado lógico de la noche anterior"
+   ],
+   "c": 1,
+   "e": "Es la recuperación a un instante (PITR). El volcado solo vuelve a la noche, y la réplica y el RAID ya habrán copiado el borrado.",
+   "src": "propia"
+  },
+  {
+   "id": "P809",
+   "b": "IV",
+   "t": 2,
+   "q": "¿Cuánto se tarda, como mínimo, en restaurar 4 TB por una red de 1 Gbit/s aprovechada al 80 %?",
+   "o": [
+    "Unos 80 minutos",
+    "Unas 11 horas",
+    "Alrededor de 1 hora",
+    "Unas 5 horas"
+   ],
+   "c": 1,
+   "e": "4 · 10¹² bytes · 8 = 32 · 10¹² bits; entre 0,8 · 10⁹ bit/s son 40.000 s, unas 11 horas.",
+   "src": "propia"
+  },
+  {
+   "id": "P810",
+   "b": "IV",
+   "t": 2,
+   "q": "En MySQL existen las cuentas 'app'@'localhost' y 'app'@'10.0.0.%'. ¿Qué relación tienen?",
+   "o": [
+    "La segunda hereda los permisos de la primera",
+    "Son dos cuentas distintas, con permisos propios",
+    "La segunda sustituye a la primera al crearse",
+    "Son la misma cuenta con dos orígenes permitidos"
+   ],
+   "c": 1,
+   "e": "En MySQL la identidad la forman el usuario y el host desde el que se conecta.",
+   "src": "propia"
+  },
+  {
+   "id": "P811",
+   "b": "IV",
+   "t": 2,
+   "q": "¿Qué herramienta de PostgreSQL copia todas las bases de datos y también los roles?",
+   "o": [
+    "pg_dump",
+    "psql",
+    "pg_restore",
+    "pg_dumpall"
+   ],
+   "c": 3,
+   "e": "pg_dump copia una sola base de datos y no incluye los roles, que son globales.",
+   "src": "propia"
+  },
+  {
+   "id": "P812",
+   "b": "IV",
+   "t": 2,
+   "q": "Una organización guarda la copia de seguridad en otra carpeta de la misma cabina. ¿Qué parte de la regla 3-2-1 incumple?",
+   "o": [
+    "El segundo medio y la copia fuera de la sede",
+    "Solo el número de copias de los datos",
+    "Ninguna, porque los datos están duplicados",
+    "Solo la frecuencia con que se hacen"
+   ],
+   "c": 0,
+   "e": "Si falla la cabina se pierden los datos y la copia. Hacen falta tres copias, en dos medios y una fuera.",
+   "src": "propia"
+  },
+  {
+   "id": "P813",
+   "b": "IV",
+   "t": 2,
+   "q": "¿Qué modelo de recuperación de SQL Server permite restaurar a un instante concreto?",
+   "o": [
+    "SIMPLE",
+    "FULL",
+    "SNAPSHOT",
+    "DIFFERENTIAL"
+   ],
+   "c": 1,
+   "e": "Con FULL se conservan los registros de transacciones y se copian con BACKUP LOG. SIMPLE los trunca.",
+   "src": "propia"
+  },
+  {
+   "id": "P814",
+   "b": "IV",
+   "t": 10,
+   "q": "En un troncal que ya permite las VLAN 10 y 30 se ejecuta «switchport trunk allowed vlan 20». ¿Qué ocurre?",
+   "o": [
+    "La orden da error porque ya existe una lista",
+    "La VLAN 20 pasa a ser la VLAN nativa",
+    "Solo queda permitida la VLAN 20",
+    "Quedan permitidas las VLAN 10, 20 y 30"
+   ],
+   "c": 2,
+   "e": "La orden sustituye la lista. Para añadir hay que usar «allowed vlan add 20».",
+   "src": "propia"
+  },
+  {
+   "id": "P815",
+   "b": "IV",
+   "t": 10,
+   "q": "Un PC tarda unos 30 segundos en tener red cada vez que se enciende. ¿Qué se configura en su puerto?",
+   "o": [
+    "DHCP snooping",
+    "PortFast",
+    "Root Guard",
+    "LACP"
+   ],
+   "c": 1,
+   "e": "Sin PortFast, el puerto pasa por escucha y aprendizaje, 15 segundos cada uno, antes de reenviar.",
+   "src": "propia"
+  },
+  {
+   "id": "P816",
+   "b": "IV",
+   "t": 10,
+   "q": "Varios equipos reciben direcciones de un router doméstico conectado sin permiso. ¿Qué función del switch lo impide?",
+   "o": [
+    "BPDU Guard",
+    "DHCP snooping",
+    "Storm control",
+    "Port security"
+   ],
+   "c": 1,
+   "e": "DHCP snooping descarta las respuestas DHCP que llegan por puertos no confiables.",
+   "src": "propia"
+  },
+  {
+   "id": "P817",
+   "b": "IV",
+   "t": 10,
+   "q": "¿Qué estándar PoE necesita un dispositivo que consume 70 W?",
+   "o": [
+    "802.3bt de Tipo 3",
+    "802.3bt de Tipo 4",
+    "802.3at de Tipo 2",
+    "802.3af de Tipo 1"
+   ],
+   "c": 1,
+   "e": "El Tipo 4 garantiza 71,3 W en el dispositivo; el Tipo 3 solo 51 W.",
+   "src": "propia"
+  },
+  {
+   "id": "P818",
+   "b": "IV",
+   "t": 10,
+   "q": "Dos plantas no se comunican en la VLAN 20, pero sí en las demás. ¿Qué se revisa primero?",
+   "o": [
+    "La velocidad del enlace entre plantas",
+    "El puente raíz del árbol de expansión",
+    "La dirección MAC de los switches",
+    "Las VLAN permitidas en el troncal"
+   ],
+   "c": 3,
+   "e": "Si las otras VLAN pasan, el enlace funciona: falta la 20 en la lista del troncal.",
+   "src": "propia"
+  },
+  {
+   "id": "P819",
+   "b": "IV",
+   "t": 10,
+   "q": "El switch registra que una misma MAC cambia continuamente de puerto. ¿Qué indica?",
+   "o": [
+    "Una tabla ARP con entradas caducadas",
+    "Un equipo con dos direcciones IP",
+    "Un bucle o una agregación mal configurada",
+    "Un cable de categoría insuficiente"
+   ],
+   "c": 2,
+   "e": "La trama llega por caminos distintos y el switch reaprende la MAC una y otra vez (MAC flapping).",
+   "src": "propia"
+  },
+  {
+   "id": "P820",
+   "b": "IV",
+   "t": 5,
+   "q": "Los usuarios escriben bien la dirección de su banco y acaban en una web falsa. ¿Qué ataque es?",
+   "o": [
+    "Baiting",
+    "Smishing",
+    "Pharming",
+    "Whaling"
+   ],
+   "c": 2,
+   "e": "El pharming manipula la resolución de nombres (DNS o fichero hosts), sin engañar con un enlace.",
+   "src": "propia"
+  },
+  {
+   "id": "P821",
+   "b": "IV",
+   "t": 5,
+   "q": "La clave privada de un certificado vigente se ha filtrado. ¿Qué hay que hacer?",
+   "o": [
+    "Cambiar la contraseña del almacén de claves",
+    "Esperar a su caducidad y no renovarlo",
+    "Revocarlo, para que conste en la CRL y en OCSP",
+    "Volver a firmarlo con la misma clave pública"
+   ],
+   "c": 2,
+   "e": "La fecha sigue siendo válida: solo la revocación avisa de que ya no es de fiar.",
+   "src": "propia"
+  },
+  {
+   "id": "P822",
+   "b": "IV",
+   "t": 5,
+   "q": "¿Qué clave se usa en la orden openssl dgst -sha256 -sign?",
+   "o": [
+    "La de sesión, simétrica",
+    "La pública del firmante",
+    "La pública del destinatario",
+    "La privada del firmante"
+   ],
+   "c": 3,
+   "e": "Se firma con la privada y se verifica (-verify) con la pública.",
+   "src": "propia"
+  },
+  {
+   "id": "P823",
+   "b": "IV",
+   "t": 5,
+   "q": "Un equipo está cifrando ficheros de una carpeta compartida. ¿Cuál es la primera medida?",
+   "o": [
+    "Aislarlo de la red",
+    "Pagar el rescate solicitado",
+    "Formatearlo de inmediato",
+    "Restaurar la última copia"
+   ],
+   "c": 0,
+   "e": "Primero se contiene. Restaurar antes de erradicar puede volver a perder los datos, y formatear destruye las evidencias.",
+   "src": "propia"
+  },
+  {
+   "id": "P824",
+   "b": "IV",
+   "t": 5,
+   "q": "¿Cuál es la Estrategia Nacional de Ciberseguridad vigente en España a finales de 2026?",
+   "o": [
+    "La de 2025",
+    "La de 2013",
+    "La de 2022",
+    "La de 2019"
+   ],
+   "c": 3,
+   "e": "La publicó la Orden PCI/487/2019. La Orden PJC/522/2025 solo aprobó el procedimiento para elaborar la siguiente.",
+   "src": "propia"
+  },
+  {
+   "id": "P825",
+   "b": "IV",
+   "t": 5,
+   "q": "Un activo de 80.000 € tiene una exposición del 50 % y sufre dos incidentes al año. ¿Cuál es la pérdida anual esperada (ALE)?",
+   "o": [
+    "40.000 €",
+    "20.000 €",
+    "80.000 €",
+    "160.000 €"
+   ],
+   "c": 2,
+   "e": "SLE = 80.000 · 0,5 = 40.000 €; ALE = 40.000 · 2 = 80.000 €.",
+   "src": "propia"
   }
  ],
  "supuestos": [

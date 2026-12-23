@@ -355,7 +355,7 @@
    "lista": [
     "VLAN (IEEE 802.1Q): divide un switch físico en varias redes lógicas, cada una con su dominio de difusión. Los enlaces troncales transportan varias VLAN insertando en la trama una etiqueta de 4 bytes: TPID (identificador del protocolo, 0x8100, 16 bits), PCP (Priority Code Point, 3 bits: 8 niveles de prioridad o clase de servicio, el antiguo 802.1p), DEI (1 bit, elegible para descarte) y VID (12 bits: VLAN 1 a 4094; la 0 y la 4095 están reservadas). La VLAN nativa viaja sin etiquetar.",
     "STP (Spanning Tree Protocol, IEEE 802.1D): evita los bucles de capa 2 (que provocan tormentas de difusión) en redes con enlaces redundantes. Los switches intercambian BPDU (Bridge Protocol Data Units), eligen un puente raíz (el de menor identificador de puente: prioridad + MAC) y bloquean los enlaces que formarían bucles. Estados de puerto en STP: bloqueo, escucha, aprendizaje, reenvío y desactivado; la convergencia tarda de 30 a 50 segundos.",
-    "RSTP (Rapid Spanning Tree, IEEE 802.1w): converge en pocos segundos; puertos raíz, designados, alternativos y de respaldo. MSTP (IEEE 802.1s): varias instancias de árbol para grupos de VLAN. Hoy ambos están integrados en IEEE 802.1Q. Cisco tiene PVST+ y Rapid PVST+ (un árbol por VLAN).",
+    "RSTP (Rapid Spanning Tree, IEEE 802.1w): converge en pocos segundos; puertos raíz, designados, alternativos y de respaldo. MSTP (IEEE 802.1s): varias instancias de árbol para grupos de VLAN. Hoy ambos están integrados en IEEE 802.1Q, y la edición 802.1D-2004 está retirada; el examen los sigue citando por su número original. Cisco tiene PVST+ y Rapid PVST+ (un árbol por VLAN).",
     "Protecciones: PortFast (el puerto de un equipo final pasa directo a reenvío), BPDU Guard (desactiva un puerto de acceso que reciba BPDU), Root Guard.",
     "Agregación de enlaces (IEEE 802.3ad, hoy 802.1AX; protocolo LACP): une varios enlaces físicos en uno lógico para sumar ancho de banda y dar redundancia (EtherChannel en Cisco)."
    ]
@@ -456,7 +456,66 @@
    ]
   },
   {
-   "h": "14. Cómo lo pregunta el tribunal",
+   "h": "14. Averías resueltas en una red local",
+   "tabla": {
+    "cols": [
+     "Síntoma",
+     "Causa probable",
+     "Comprobación y solución"
+    ],
+    "rows": [
+     [
+      "Un equipo nuevo tiene enlace, pero no llega a su puerta de enlace; los demás, sí",
+      "El puerto está en otra VLAN",
+      "show vlan brief; corregir switchport access vlan"
+     ],
+     [
+      "Dos plantas de la VLAN 20 no se ven entre sí; el resto de VLAN, sí",
+      "La VLAN 20 no está permitida en el troncal",
+      "show interfaces trunk; añadirla con switchport trunk allowed vlan add 20"
+     ],
+     [
+      "Al cambiar un PC, el puerto se apaga",
+      "Port security con MAC sticky y violación shutdown",
+      "show port-security interface; borrar la MAC antigua y reactivar con shutdown y no shutdown"
+     ],
+     [
+      "El PC tarda unos 30 segundos en tener red al encenderlo",
+      "STP pasa por escucha y aprendizaje (15 s cada uno)",
+      "Activar PortFast en ese puerto de acceso"
+     ],
+     [
+      "Toda la red cae al conectar un cable entre dos rosetas",
+      "Bucle de capa 2 sin protección",
+      "Desconectarlo; activar STP y BPDU Guard"
+     ],
+     [
+      "Los equipos reciben direcciones de un rango desconocido",
+      "Un router doméstico hace de servidor DHCP",
+      "DHCP snooping: solo se confía en el puerto del servidor"
+     ],
+     [
+      "La cámara PoE se reinicia al encender la calefacción o los infrarrojos",
+      "Pide más potencia de la que da el puerto",
+      "Revisar la clase PoE y el presupuesto del switch"
+     ],
+     [
+      "El enlace de 10 Gbit/s negocia a 1 Gbit/s",
+      "Cable Cat 5e o latiguillo defectuoso",
+      "Certificar; usar Cat 6A hasta 100 m"
+     ]
+    ]
+   },
+   "lista": [
+    "Orden de trabajo: capa 1 (LED, cable, potencia PoE), capa 2 (VLAN, troncal, STP, tabla MAC) y capa 3 (IP, máscara, puerta de enlace). Se empieza por abajo.",
+    "switchport trunk allowed vlan 20 SUSTITUYE la lista entera; para añadir una sin quitar las demás hay que escribir add. Es un error clásico que deja sin servicio al resto.",
+    "Un dispositivo de 70 W solo puede alimentarse con 802.3bt de Tipo 4, que entrega 71,3 W en el extremo (preguntado). Con uno de 40 W basta el Tipo 3, que da 51 W.",
+    "Clases de PoE: 0 a 3 son del Tipo 1; la 4, del Tipo 2 (30 W); la 5 y la 6, del Tipo 3 (45 y 60 W); la 7 y la 8, del Tipo 4 (75 y 90 W). Potencias en el switch.",
+    "Una MAC aprendida en dos puertos que cambia sin parar (MAC flapping) indica un bucle o una agregación mal configurada en un extremo."
+   ]
+  },
+  {
+   "h": "15. Cómo lo pregunta el tribunal",
    "lista": [
     "Primera parte: definiciones de topologías (estrella, función de los terminadores en bus), qué especifica 802.3, CSMA/CD, el campo PCP de 802.1Q, número de estándar de RSTP (802.1w), BPDU, trama jumbo (9.000 bytes), 1000BASE-SX, QSFP+ (40 Gbit/s), PoE (último estándar 802.3bt, PoE++ en Tipos 3 y 4), SOHO, qué dispositivo usa tablas de encaminamiento (router), MAC sticky.",
     "Supuesto: elegir la categoría de cableado para una velocidad y distancia (Cat 6A para 10 Gbit/s a 100 m; Cat 8 para unos 30 Gbit/s), dimensionar PoE para cámaras o puntos de acceso, diseñar VLAN y troncales."
@@ -483,7 +542,9 @@
   "Un switch separa dominios de colisión, y las VLAN, los de difusión.",
   "Shutdown es la acción por defecto de port security.",
   "PortFast se usa solo en puertos de equipos finales.",
-  "LACP es el estándar IEEE; PAgP es de Cisco."
+  "LACP es el estándar IEEE; PAgP es de Cisco.",
+  "«switchport trunk allowed vlan 20» sustituye la lista; para añadir se usa «add».",
+  "Un equipo de 70 W exige PoE 802.3bt de Tipo 4."
  ],
  "flashcards": [
   {

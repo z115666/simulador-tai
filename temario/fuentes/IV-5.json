@@ -216,7 +216,7 @@
     ]
    },
    "lista": [
-    "Estándar ANSI/TIA-942 (revisión B): infraestructura de telecomunicaciones y diseño de centros de datos. Espacios: sala de entrada (ER), área de distribución principal (MDA), área de distribución horizontal (HDA), área de distribución de zona (ZDA) y área de distribución de equipos (EDA: donde se ubican los equipos finales, como servidores y almacenamiento, en racks).",
+    "Estándar ANSI/TIA-942 (la revisión vigente es la C, de mayo de 2024; las preguntas oficiales citan la B): infraestructura de telecomunicaciones y diseño de centros de datos. Espacios: sala de entrada (ER), área de distribución principal (MDA), área de distribución horizontal (HDA), área de distribución de zona (ZDA) y área de distribución de equipos (EDA: donde se ubican los equipos finales, como servidores y almacenamiento, en racks).",
     "Plenum (TIA-942-B): compartimento al que se conectan uno o más conductos de aire y que forma parte del sistema de distribución del aire (por ejemplo, el espacio bajo el suelo técnico o sobre el falso techo). El cableado que lo atraviesa debe ser apto para plenum (baja emisión de humos).",
     "Energía: acometidas redundantes, sistemas de alimentación ininterrumpida (SAI/UPS: online de doble conversión, interactivos y offline), grupos electrógenos, PDU y cuadros eléctricos, toma de tierra. Eficiencia: PUE = energía total del CPD / energía de los equipos TI (ideal cercano a 1).",
     "Climatización: control de temperatura (18-27 °C recomendado por ASHRAE) y humedad; disposición de pasillos fríos y calientes con confinamiento; refrigeración de precisión (CRAC/CRAH), en fila o líquida.",
@@ -312,7 +312,7 @@
   {
    "h": "10. Criptografía actual y poscuántica",
    "lista": [
-    "Recomendaciones vigentes (CCN-STIC 807 y guías del NIST): AES-128/256 (modos GCM o CCM, autenticados), SHA-2 (SHA-256 o superior) y SHA-3, RSA de al menos 3072 bits para nuevos sistemas, curvas elípticas (P-256 o superior, Ed25519) y TLS 1.2 como mínimo, mejor TLS 1.3. MD5, SHA-1, DES, 3DES y RC4 se consideran inseguros.",
+    "Recomendaciones vigentes (CCN-STIC 807 y guías del NIST): AES-128/256 (modos GCM o CCM, autenticados), SHA-2 (SHA-256 o superior) y SHA-3, RSA de al menos 3072 bits para nuevos sistemas (los prestadores de servicios de confianza solo pueden seguir con RSA de 2048 hasta el 31-12-2026), curvas elípticas (P-256 o superior, Ed25519) y TLS 1.2 como mínimo, mejor TLS 1.3. MD5, SHA-1, DES, 3DES y RC4 se consideran inseguros.",
     "Criptografía poscuántica: un ordenador cuántico suficientemente grande rompería RSA y las curvas elípticas (algoritmo de Shor). En agosto de 2024 el NIST publicó los primeros estándares: FIPS 203 (ML-KEM, encapsulado de claves, derivado de CRYSTALS-Kyber), FIPS 204 (ML-DSA, firma, de CRYSTALS-Dilithium) y FIPS 205 (SLH-DSA, firma basada en hash, de SPHINCS+). La transición se hace con esquemas híbridos (clásico + poscuántico) y con agilidad criptográfica; el riesgo «capturar ahora, descifrar después» afecta ya a la información con larga vida de confidencialidad.",
     "Los algoritmos simétricos y los hash resisten mejor: basta con duplicar la longitud de clave (AES-256) frente al algoritmo de Grover."
    ]
@@ -321,9 +321,9 @@
    "h": "11. Marco normativo de la ciberseguridad (diciembre de 2026)",
    "lista": [
     "Sector público: Esquema Nacional de Seguridad (RD 311/2022), con categorías BÁSICA, MEDIA y ALTA, 73 medidas en los marcos organizativo, operacional y de protección, declaración o certificación de conformidad e informe del estado de la seguridad con INES. Guías CCN-STIC de la serie 800 (tema I.8).",
-    "NIS2 (Directiva (UE) 2022/2555): España no la había transpuesto a finales de 2026. El anteproyecto de Ley de Coordinación y Gobernanza de la Ciberseguridad (enero de 2025) prevé un Centro Nacional de Ciberseguridad; mientras tanto rige el RD-ley 12/2018 (NIS1).",
+    "NIS2 (Directiva (UE) 2022/2555): España no la había transpuesto a finales de diciembre de 2026: el plazo venció el 17-10-2024 y la Comisión llevó el caso al Tribunal de Justicia de la UE en julio de 2026. El anteproyecto de Ley de Coordinación y Gobernanza de la Ciberseguridad (enero de 2025) prevé un Centro Nacional de Ciberseguridad; mientras tanto rige el RD-ley 12/2018 (NIS1).",
     "Reglamento de Ciberresiliencia (Cyber Resilience Act, Reglamento (UE) 2024/2847): requisitos de seguridad para los productos con elementos digitales (marcado CE). Las obligaciones de notificar vulnerabilidades explotadas e incidentes graves se aplican desde el 11-9-2026 y el resto, desde el 11-12-2027.",
-    "Estrategia Nacional de Ciberseguridad 2025 (Orden PJC/522/2025). Equipos de respuesta: CCN-CERT (sector público y entidades de interés estratégico), INCIBE-CERT (ciudadanos y empresas) y ESPDEF-CERT (Defensa). Teléfono 017 de INCIBE para consultas de ciberseguridad.",
+    "Estrategia Nacional de Ciberseguridad: la vigente es la de 2019 (Orden PCI/487/2019). La Orden PJC/522/2025 NO aprueba una nueva: solo publica el procedimiento para elaborarla. Equipos de respuesta: CCN-CERT (sector público y entidades de interés estratégico), INCIBE-CERT (ciudadanos y empresas) y ESPDEF-CERT (Defensa). Teléfono 017 de INCIBE para consultas de ciberseguridad.",
     "Protección de datos: brechas de datos personales a la AEPD en 72 horas (RGPD, tema I.7). Notificación de incidentes del ENS al CCN-CERT a través de LUCIA."
    ]
   },
@@ -504,7 +504,57 @@
    ]
   },
   {
-   "h": "18. Cómo lo pregunta el tribunal",
+   "h": "18. Órdenes de OpenSSL y casos resueltos",
+   "tabla": {
+    "cols": [
+     "Tarea",
+     "Orden",
+     "Qué ocurre"
+    ],
+    "rows": [
+     [
+      "Crear un par de claves RSA",
+      "openssl genrsa -out k.pem 3072",
+      "Genera la clave privada"
+     ],
+     [
+      "Extraer la pública",
+      "openssl rsa -in k.pem -pubout -out p.pem",
+      "La pública sale de la privada; al revés es inviable"
+     ],
+     [
+      "Firmar un fichero",
+      "openssl dgst -sha256 -sign k.pem -out f.sig f",
+      "Firma con la PRIVADA"
+     ],
+     [
+      "Verificar la firma",
+      "openssl dgst -sha256 -verify p.pem -signature f.sig f",
+      "«Verified OK»; si el fichero cambia, falla"
+     ],
+     [
+      "Comprobar una descarga",
+      "sha256sum fichero.iso",
+      "Se compara con el valor publicado"
+     ],
+     [
+      "Cifrar con contraseña",
+      "openssl enc -aes-256-cbc -pbkdf2 -salt -in f -out f.enc",
+      "Cifrado simétrico; para descifrar se añade -d"
+     ]
+    ]
+   },
+   "lista": [
+    "Caso 1. Un correo pide las credenciales y enlaza a una web falsa: phishing. Si va dirigido al gerente con datos suyos: spear phishing o whaling. Si la petición llega por teléfono: vishing.",
+    "Caso 2. Los usuarios escriben bien la dirección del banco y llegan a una web falsa: pharming. Se revisan el fichero hosts, el DNS configurado y el router.",
+    "Caso 3. Todos los ficheros de una carpeta compartida aparecen cifrados. Orden correcto: aislar el equipo de la red, conservar evidencias, notificar, erradicar, restaurar desde una copia no afectada y revisar la causa. No se apaga sin más, porque se pierde la memoria.",
+    "Caso 4. El incidente afecta a datos personales de ciudadanos: además del CCN-CERT, se notifica a la AEPD en 72 horas desde que se tiene constancia, y a los afectados si el riesgo es alto.",
+    "Caso 5. Se quiere confidencialidad y autoría: se firma con la privada del emisor y se cifra con la pública del receptor.",
+    "Caso 6. Un certificado sigue en fecha, pero la clave privada se ha filtrado: hay que REVOCARLO. El navegador lo sabe por la CRL o por OCSP, no por la fecha."
+   ]
+  },
+  {
+   "h": "19. Cómo lo pregunta el tribunal",
    "lista": [
     "Primera parte (74 preguntas oficiales entre 2018 y 2025): dimensiones y amenazas (phishing, vishing, smishing, tailgating, APT, ransomware, DDoS y Fraggle), herramientas del CCN, criptografía simétrica y asimétrica, firma y formatos AdES, hash, TIA-942 y TIER, RAID y copias de seguridad, honeypot, IDS e IPS.",
     "Supuesto del Bloque IV: decidir qué dimensión afecta un incidente (por ejemplo, disponibilidad e integridad), elegir una medida del ENS, comprobar la integridad de una descarga con un hash, configurar TLS 1.2 como mínimo, aplicar 2FA, y usar comandos de copia y cifrado."
@@ -530,7 +580,8 @@
   "OAuth 2.0 autoriza; OpenID Connect autentica.",
   "CLAUDIA vigila el puesto; CARMEN, la red.",
   "MARIA hace análisis estático con varios antivirus; MARTA ejecuta en entorno aislado.",
-  "GOST es simétrico; ElGamal, asimétrico."
+  "GOST es simétrico; ElGamal, asimétrico.",
+  "La Estrategia Nacional de Ciberseguridad vigente es la de 2019; en 2025 solo se aprobó el procedimiento para elaborar la siguiente."
  ],
  "flashcards": [
   {

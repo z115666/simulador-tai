@@ -16,7 +16,7 @@ Objetivo: los 34 temas leídos enteros y contrastados con fuentes primarias ante
 |---|---|---|
 | 22-12 | I-1, I-4, I-5 | leídos enteros y contrastados con el BOE; RDL 42/2026 convalidado el 22-12 |
 | 23-12 | II-6, III-4, IV-6 | leídos enteros, corregidos y contrastados en lo principal; sello «parcial». Lo que falta está en «Sin fuente» y se cierra en el repaso del 4 y 5-1: no hace falta volver a empezarlos |
-| 24-12 | IV-5, IV-10, IV-2 | pendiente |
+| 24-12 | IV-5, IV-10, IV-2 | hechos el 23-12: leídos enteros, corregidos y ampliados; sello «parcial» (lo que falta, en «Sin fuente») |
 | 25-12 | IV-3, IV-4, IV-1 | pendiente |
 | 26-12 | IV-8, IV-9 | pendiente (IV-7, hecho el 22-12; IV-9 leído entero el 22-12 sin errores: falta contrastar las herramientas del CCN) |
 | 27-12 | II-1, II-2, II-3 | pendiente |
@@ -45,6 +45,9 @@ Si un día falla, el siguiente empieza por el primer tema pendiente. Los temas d
 - II-6: sin contrastar las fechas históricas (Turing, Dartmouth, Rosenblatt, Transformer), CRISP-DM, el cuadro de mando integral y la definición de Inmon.
 - III-4: taxonomía de diagramas, «include» y «extend» y símbolos de visibilidad vistos en uml-diagrams.org, no en la norma UML 2.5.1 del OMG. Sin contrastar GRASP, SOLID y el catálogo GoF.
 - IV-6: potencias y notas UN del CNAF para 5 y 6 GHz (el texto del BOE llega sin esas notas); los nombres Wi-Fi 1, 2 y 3 parecen no oficiales; sin contrastar códecs, órbitas y ventanas de la fibra multimodo.
+- IV-5: descripciones de MARIA, ADA, ELENA, CLAUDIA y EMMA del CCN, y porcentajes de disponibilidad por nivel de CPD, vistos solo en fuentes secundarias.
+- IV-10: alcances de fibra y formato de trama, sin cotejar con IEEE 802.3.
+- IV-2: órdenes de Oracle y SQL Server, sin ejecutar.
 
 ## Registro
 - 22-12-2026: 353 datos de los Bloques II, III y IV contrastados. Corregidos: calendario de IA y art. 4 (II-6), copias del ENS (IV-2), nube en el ENS (IV-3), ITIL (IV-4), usuarios de Internet (IV-8) y guías CCN-STIC 641 y 644 (IV-10).
@@ -54,3 +57,4 @@ Si un día falla, el siguiente empieza por el primer tema pendiente. Los temas d
 - 22-12-2026 (tarde): RDL 42/2026 convalidado; actualizado I-4. II-6 e IV-6 leídos enteros, sin errores, con ejercicios resueltos y 20 preguntas nuevas.
 - 23-12-2026: II-6, III-4 e IV-6 contrastados en lo principal. Correcciones: «extend», composición y tipos de asociación (III-4); bandas ISM, Cat 7 y WPA3-Enterprise (IV-6); AESIA, evaluación de impacto y multas (II-6). 20 preguntas nuevas. Se superó el límite de 60 llamadas web (unas 66).
 - Consejo para las próximas sesiones: el lector web solo abre direcciones que salen de una búsqueda previa. Buscar primero y abrir después; pedir a cada lector un número máximo de descargas.
+- 23-12-2026 (mediodía): IV-5, IV-10 e IV-2. Error corregido en IV-5: la Orden PJC/522/2025 no aprueba una Estrategia Nacional de Ciberseguridad, solo su procedimiento; rige la de 2019. TIA-942 en su revisión C. Cuatro apartados nuevos y 21 preguntas. Siguiente: IV-3, IV-4 e IV-1.
