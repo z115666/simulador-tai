@@ -1,6 +1,7 @@
 # Registro de cambios
 
 ## 2026-12-23
+- **Elegir cuándo se corrige**: al empezar cualquier test se elige «Corregir al momento» o «Corregir al final», y se recuerda para cada tipo de test. Los simulacros, exámenes oficiales y supuestos hechos con corrección al momento cuentan como práctica y no entran en el historial de notas ni en la estimación de plaza. Prueba automática en `scripts/qa_correccion.py`; versión anterior en `versions/app-2026-12-23.*`.
 - **II.6, III.4 e IV.6 contrastados** con el Reglamento de IA consolidado, el OMG, Kimball Group, IEEE, Wi-Fi Alliance, BOE y CCN. Su sello sigue siendo «parcial» e indica qué falta.
 - **Correcciones en III.4**: en «extend» es el caso que extiende quien añade el comportamiento; matiz de la composición (la parte puede retirarse antes de borrar el todo); la generalización no es un tipo de asociación; pattern matching con instanceof es de Java 16 y con switch, de Java 21.
 - **Correcciones en IV.6**: la banda wifi de 5 GHz no es ISM en su totalidad y la de 6 GHz no lo es; Cat 7 y 7A no usan RJ45; EAP-TLS no es el único método de WPA3-Enterprise; CNAF de 2026.

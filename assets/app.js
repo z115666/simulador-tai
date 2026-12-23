@@ -1191,6 +1191,7 @@ Cómo enseñas:
         <p class="eyebrow">Ejercicio único · 120 minutos</p>
         <h1>Tests y simulacros</h1>
         <p>${esc(PRG.examen.notas)}</p>
+        <p class="small muted">Al empezar cualquier test eliges si se corrige al momento o al final.</p>
       </header>
       <div class="grid c2">
         <section class="card pad-lg" aria-labelledby="simTit">
@@ -1218,7 +1219,7 @@ Cómo enseñas:
             <option value="all">Todas (oficiales INAP + propias)</option><option value="of">Solo oficiales INAP 2018-2025</option><option value="own">Solo banco propio</option><option value="new">Solo las que nunca he respondido</option><option value="due">Solo fallos y repasos pendientes</option></select></label>
           <label class="field"><span>Convocatorias</span><select id="bTurno"><option value="all">Ingreso libre + promoción interna (sin repetidas)</option><option value="LI">Solo ingreso libre</option></select></label>
           <label class="field"><span>Número de preguntas</span><select id="bN">${[10, 20, 40, 60, 80].map((n) => `<option ${bld.n === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
-          <label class="field"><span>Modo</span><select id="bMode"><option value="study">Estudio: corrección y explicación al momento</option><option value="exam">Examen: cronómetro y penalización −1/3 al final</option></select></label>
+          <label class="field"><span>Corrección</span><select id="bMode"><option value="study">Al momento: solución y explicación al responder</option><option value="exam">Al final: con cronómetro, como en el examen</option></select></label>
           <label class="check"><input type="checkbox" id="bSups" ${bld.sups ? 'checked' : ''}> Incluir preguntas de supuestos prácticos</label>
         </div>
         <p class="small muted" style="margin:4px 0 0">Sin repetidas: ${DUPS} preguntas de promoción interna son idénticas a otras de ingreso libre; se cuentan una sola vez con la versión de ingreso libre. La elección de convocatorias se aplica también al simulacro y al test rápido.</p>
@@ -1253,9 +1254,9 @@ Cómo enseñas:
         <textarea id="impTxt" spellcheck="false" style="font-family:var(--mono);font-size:.85rem"></textarea>
         <div class="row" style="margin-top:8px"><button class="btn secondary" type="button" data-act="import">Importar</button>${S.extra.length ? `<span class="small muted">Importados: ${S.extra.map((x) => esc(x.titulo)).join(', ')}</span>` : ''}</div>
       </details>`;
-    $('#bOrigin').value = bld.origin; $('#bMode').value = bld.mode; $('#bTurno').value = S.cfg.turno === 'LI' ? 'LI' : 'all';
+    $('#bOrigin').value = bld.origin; bld.mode = corrPref('custom', bld.mode === 'study') ? 'study' : 'exam'; $('#bMode').value = bld.mode; $('#bTurno').value = S.cfg.turno === 'LI' ? 'LI' : 'all';
     $('#bTurno').addEventListener('change', () => { S.cfg.turno = $('#bTurno').value; save('cfg'); });
-    const upd = () => { bld.tema = $('#bTema').value; bld.origin = $('#bOrigin').value; bld.n = +$('#bN').value; bld.mode = $('#bMode').value; bld.sups = $('#bSups').checked; $('#bAvail').textContent = `${buildPool().length} preguntas disponibles con estos filtros`; };
+    const upd = () => { bld.tema = $('#bTema').value; bld.origin = $('#bOrigin').value; bld.n = +$('#bN').value; if ($('#bMode').value !== bld.mode) { bld.mode = $('#bMode').value; setCorrPref('custom', bld.mode === 'study'); } bld.sups = $('#bSups').checked; $('#bAvail').textContent = `${buildPool().length} preguntas disponibles con estos filtros`; };
     ['#bTema', '#bOrigin', '#bN', '#bMode', '#bSups', '#bTurno'].forEach((s) => $(s).addEventListener('change', upd)); upd();
   }
   function buildPool() {
@@ -1284,8 +1285,35 @@ Cómo enseñas:
   };
   const supQs = (s) => partSet(s.preguntas.map((p, i) => QMAP[p.id || `${s.id}-${i}`]).filter(Boolean), 2, s.n || 20);
   const supImgs = (s) => (s.img || []).length ? `<p class="small muted" style="margin:12px 0 0">Figuras del enunciado original:</p>${s.img.map((im) => `<figure class="sup-fig"><img src="${esc(im.src)}" alt="${esc(im.alt || '')}"><figcaption class="tiny muted">${esc(im.alt || '')}</figcaption></figure>`).join('')}` : '';
-  function launch({ tipo, tit, qs, secs = 0, inst = false, sups = [], pen = 1 / 3, k = null }) {
+  // Momento de la corrección: se elige al empezar y se recuerda para cada tipo de test (true = al momento, false = al final).
+  const ES_EXAMEN = ['sim', 'oficial', 'oficial1', 'sup'];
+  const corrPref = (tipo, def) => { const c = S.cfg.corr; const v = c && typeof c === 'object' && Object.prototype.hasOwnProperty.call(c, tipo) ? c[tipo] : null; return v === 'now' ? true : v === 'end' ? false : def; };
+  function setCorrPref(tipo, inst) { const c = S.cfg.corr; S.cfg.corr = { ...(c && typeof c === 'object' ? c : {}), [tipo]: inst ? 'now' : 'end' }; save('cfg'); }
+  function askCorr({ tipo, tit, n, secs, pen, def }) {
+    return new Promise((res) => {
+      const last = corrPref(tipo, def);
+      const old = $('#dlgCorr'); if (old) old.remove();
+      const d = document.createElement('dialog'); d.id = 'dlgCorr'; d.setAttribute('aria-labelledby', 'corrTit');
+      if (typeof d.showModal !== 'function') { res(last); return; }
+      const fin = [secs ? `Con cronómetro de ${Math.round(secs / 60)} minutos.` : 'Sin límite de tiempo.', 'Puedes cambiar respuestas, dejar en blanco y marcar dudosas.', pen ? `Cada fallo resta 1/${Math.round(1 / pen)}.` : 'Los fallos no restan.'].join(' ');
+      const now = 'Ves la solución y la explicación en cuanto respondes, y ya no puedes cambiarla. Sin límite de tiempo.' + (ES_EXAMEN.includes(tipo) ? ' Cuenta como práctica: la nota no entra en tu historial ni en tu estimación de plaza.' : '');
+      const op = (v, ic, t, x) => `<button class="corr-op" type="button" data-corr="${v}"><span class="corr-ic">${ico(ic)}</span><span><b>${t}</b>${(v === 'now') === last ? ` <span class="tag">${S.cfg.corr && S.cfg.corr[tipo] ? 'Tu última elección' : 'Recomendado'}</span>` : ''}<br><span class="small muted">${x}</span></span></button>`;
+      d.innerHTML = `<div class="dlg-body"><h2 id="corrTit" style="margin:0 0 4px;font-size:1.2rem">¿Cuándo quieres la corrección?</h2><p class="small muted" style="margin:0 0 14px">${esc(tit)} · ${plural(n, 'pregunta', 'preguntas')}</p><div class="stack">${op('now', 'test', 'Corregir al momento', now)}${op('end', 'clock', 'Corregir al final', fin)}</div></div><div class="dlg-actions"><button class="btn secondary" type="button" data-corr="">Cancelar</button></div>`;
+      document.body.appendChild(d);
+      const done = (v) => { d.close(); d.remove(); res(v); };
+      d.addEventListener('click', (e) => { const b = e.target.closest('[data-corr]'); if (!b) return; e.stopPropagation(); if (!b.dataset.corr) { done(null); return; } const inst = b.dataset.corr === 'now'; setCorrPref(tipo, inst); done(inst); });
+      d.addEventListener('cancel', (e) => { e.preventDefault(); done(null); });
+      d.showModal(); $(`[data-corr="${last ? 'now' : 'end'}"]`, d).focus();
+    });
+  }
+  async function launch({ tipo, tit, qs, secs = 0, inst = false, sups = [], pen = 1 / 3, k = null, ask = true }) {
     if (!qs.length) { alertDlg('No hay preguntas disponibles con esa selección.'); return; }
+    if (ask) {
+      const v = await askCorr({ tipo, tit, n: qs.length, secs, pen, def: inst });
+      if (v === null) { if (SESS && (tipo === 'tema' || tipo === 'repaso')) toast('Test sin empezar. La sesión sigue abierta.', { label: 'Hacer el test', fn: sessRun }); return; }
+      inst = v;
+    }
+    if (inst) secs = 0;
     EX = { tipo, k, tit, pen, qs, ans: Array(qs.length).fill(null), flag: Array(qs.length).fill(false), doubt: Array(qs.length).fill(false), struck: qs.map(() => [false, false, false, false]), i: 0, inst, end: secs ? Date.now() + secs * 1000 : 0, secs, started: Date.now(), sups, shown: Array(qs.length).fill(false) };
     openExam();
   }
@@ -1375,6 +1403,10 @@ Cómo enseñas:
       const b = EX.ans.filter((x) => x === null).length, f = EX.flag.filter(Boolean).length;
       if (!(await confirmDlg(`${b ? `Te quedan ${plural(b, 'pregunta', 'preguntas')} en blanco. ` : ''}${f ? `Tienes ${plural(f, 'marcada', 'marcadas')} para revisar. ` : ''}¿Entregar el examen?`, 'Entregar', 'Seguir'))) return;
     }
+    if (!auto && EX.inst && ES_EXAMEN.includes(EX.tipo)) {
+      const b = EX.ans.filter((x) => x === null).length;
+      if (b && !(await confirmDlg(`Te quedan ${plural(b, 'pregunta', 'preguntas')} sin responder. ¿Terminar y ver los resultados?`, 'Terminar', 'Seguir'))) return;
+    }
     clearInterval(tick);
     const ex = EX; EX = null; LS.del('session');
     if (!ex.inst) { ex.qs.forEach((q, k) => { if (ex.ans[k] !== null) record(q, ex.ans[k] === q.c); }); save('stats', 'fallos', 'srs'); }
@@ -1412,10 +1444,11 @@ Cómo enseñas:
       const big = hasP2 || ex.tipo === 'oficial1' ? `${p.n50.toFixed(2)} <small class="muted" style="font-size:1rem">/ 50</small>` : `${p.n10.toFixed(2)} <small class="muted" style="font-size:1rem">/ 10</small>`;
       if (ex.tipo === 'oficial1' || ex.tipo === 'sup') notaHist = { nota: p.n50 * 2, parcial: ex.tipo };
       head = `<div class="grid c3">
-        <div class="card kpi"><span>Nota${ex.inst || !ex.pen ? '' : ` (con −1/${Math.round(1 / ex.pen)})`}</span><b>${big}</b><span>${p.A} aciertos · ${p.E} fallos · ${p.B} en blanco</span></div>
+        <div class="card kpi"><span>Nota${!ex.pen ? '' : ` (con −1/${Math.round(1 / ex.pen)})`}</span><b>${big}</b><span>${p.A} aciertos · ${p.E} fallos · ${p.B} en blanco</span></div>
         <div class="card kpi"><span>Porcentaje de acierto</span><b>${p.n ? Math.round((p.A / p.n) * 100) : 0} %</b><span>Neto: ${p.net.toFixed(2)} de ${p.n}</span></div>
         <div class="card kpi"><span>Tiempo</span><b>${fmtDur(elapsed)}</b><span>${(elapsed / 1000 / Math.max(1, ex.qs.length)).toFixed(0)} s por pregunta</span></div></div>`;
     }
+    if (notaHist && ex.inst) head = `<div class="notice info" style="margin:12px 0 16px"><b>Hecho como práctica, con corrección al momento.</b> La nota es orientativa y no se guarda en tu historial ni en tu estimación de plaza. Tus aciertos y fallos sí cuentan para los repasos.</div>${head}`;
     if (notaHist && !ex.inst) { S.hist.push({ tipo: ex.tipo, tit: ex.tit, fecha: Date.now(), ...notaHist }); S.hist = S.hist.slice(-100); save('hist'); }
     const dIdx = ex.qs.map((_, k) => k).filter((k) => ex.doubt[k] && ex.ans[k] !== null);
     const dA = dIdx.filter((k) => ex.ans[k] === ex.qs[k].c).length, dE = dIdx.length - dA, dNet = dA - dE * (ex.pen ?? 1 / 3);
@@ -1493,7 +1526,7 @@ Cómo enseñas:
     if (!bld.blqs.length && !bld.tema) { alertDlg('Elige al menos un bloque.'); return; }
     const qs = shuffle(buildPool()).slice(0, bld.n).map((q) => ({ ...q, parte: undefined, scored: true }));
     const inst = bld.mode === 'study';
-    launch({ tipo: 'custom', tit: `Test a medida · ${bld.tema ? temaName(bld.tema) : 'Bloques ' + bld.blqs.join(', ')}`, qs, inst, secs: inst ? 0 : Math.round(qs.length * 72) });
+    launch({ tipo: 'custom', tit: `Test a medida · ${bld.tema ? temaName(bld.tema) : 'Bloques ' + bld.blqs.join(', ')}`, qs, inst, secs: inst ? 0 : Math.round(qs.length * 72), ask: false });
   }
 
   /* =========================================================== Vista: Tarjetas */
