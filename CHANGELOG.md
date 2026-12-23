@@ -10,6 +10,10 @@
 - **IV.2 ampliado** (4.590 palabras): cálculos de RAID, copias y rendimiento, y órdenes de PostgreSQL y MySQL/MariaDB ejecutadas, incluida la recuperación a un instante.
 - **IV.10 ampliado**: averías resueltas de VLAN, troncales, STP y PoE.
 - 21 preguntas nuevas (total: 825).
+- **IV.1**: Windows 11 26H2, retirada de MDT y explicación correcta de umask; ejercicios de permisos, texto y programación de tareas.
+- **IV.3**: capas de Docker, calendario de SMTP AUTH en Microsoft 365 y retirada de Ingress NGINX; casos resueltos de correo, Docker y Kubernetes.
+- **IV.4**: Kandji es ahora Iru; ejercicios de SNMP, syslog, GPO y 802.1X.
+- 18 preguntas nuevas (total: 843).
 
 ## 2026-12-22
 - **I.4**: el Real Decreto-ley 42/2026 (permisos de duelo y nacimiento) se ha convalidado hoy.

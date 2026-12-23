@@ -17,7 +17,7 @@ Objetivo: los 34 temas leídos enteros y contrastados con fuentes primarias ante
 | 22-12 | I-1, I-4, I-5 | leídos enteros y contrastados con el BOE; RDL 42/2026 convalidado el 22-12 |
 | 23-12 | II-6, III-4, IV-6 | leídos enteros, corregidos y contrastados en lo principal; sello «parcial». Lo que falta está en «Sin fuente» y se cierra en el repaso del 4 y 5-1: no hace falta volver a empezarlos |
 | 24-12 | IV-5, IV-10, IV-2 | hechos el 23-12: leídos enteros, corregidos y ampliados; sello «parcial» (lo que falta, en «Sin fuente») |
-| 25-12 | IV-3, IV-4, IV-1 | pendiente |
+| 25-12 | IV-3, IV-4, IV-1 | hechos el 23-12: leídos enteros, corregidos y ampliados; sello «parcial» (lo que falta, en el propio sello) |
 | 26-12 | IV-8, IV-9 | pendiente (IV-7, hecho el 22-12; IV-9 leído entero el 22-12 sin errores: falta contrastar las herramientas del CCN) |
 | 27-12 | II-1, II-2, II-3 | pendiente |
 | 28-12 | II-4, II-5, III-1 | pendiente |
@@ -57,4 +57,6 @@ Si un día falla, el siguiente empieza por el primer tema pendiente. Los temas d
 - 22-12-2026 (tarde): RDL 42/2026 convalidado; actualizado I-4. II-6 e IV-6 leídos enteros, sin errores, con ejercicios resueltos y 20 preguntas nuevas.
 - 23-12-2026: II-6, III-4 e IV-6 contrastados en lo principal. Correcciones: «extend», composición y tipos de asociación (III-4); bandas ISM, Cat 7 y WPA3-Enterprise (IV-6); AESIA, evaluación de impacto y multas (II-6). 20 preguntas nuevas. Se superó el límite de 60 llamadas web (unas 66).
 - Consejo para las próximas sesiones: el lector web solo abre direcciones que salen de una búsqueda previa. Buscar primero y abrir después; pedir a cada lector un número máximo de descargas.
-- 23-12-2026 (mediodía): IV-5, IV-10 e IV-2. Error corregido en IV-5: la Orden PJC/522/2025 no aprueba una Estrategia Nacional de Ciberseguridad, solo su procedimiento; rige la de 2019. TIA-942 en su revisión C. Cuatro apartados nuevos y 21 preguntas. Siguiente: IV-3, IV-4 e IV-1.
+- 23-12-2026 (mediodía): IV-5, IV-10 e IV-2. Error corregido en IV-5: la Orden PJC/522/2025 no aprueba una Estrategia Nacional de Ciberseguridad, solo su procedimiento; rige la de 2019. TIA-942 en su revisión C. Cuatro apartados nuevos y 21 preguntas. 
+- 23-12-2026 (tarde): IV-3, IV-4 e IV-1. Corregidos: Windows 11 26H2, MDT retirado, umask, capas de Docker, SMTP AUTH, Ingress NGINX y Kandji (hoy Iru). Tres apartados nuevos y 18 preguntas. Siguiente: IV-8 e IV-9.
+- Los datos que caducan (versiones de Windows, SMTP AUTH, NIS2) conviene repasarlos el 4 y 5-1.

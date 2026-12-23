@@ -12381,6 +12381,276 @@
    "c": 2,
    "e": "SLE = 80.000 · 0,5 = 40.000 €; ALE = 40.000 · 2 = 80.000 €.",
    "src": "propia"
+  },
+  {
+   "id": "P826",
+   "b": "IV",
+   "t": 1,
+   "q": "Con umask 027, ¿con qué permisos se crea un fichero nuevo?",
+   "o": [
+    "627",
+    "750",
+    "640",
+    "650"
+   ],
+   "c": 2,
+   "e": "Un fichero parte de 666. Se quitan la w al grupo y rwx a otros: 640. Un directorio nacería con 750.",
+   "src": "propia"
+  },
+  {
+   "id": "P827",
+   "b": "IV",
+   "t": 1,
+   "q": "Con umask 033, ¿con qué permisos se crea un fichero nuevo?",
+   "o": [
+    "666",
+    "644",
+    "744",
+    "633"
+   ],
+   "c": 1,
+   "e": "La máscara quita bits, no resta: el fichero parte de 666 y pierde la w de grupo y otros. La x no estaba.",
+   "src": "propia"
+  },
+  {
+   "id": "P828",
+   "b": "IV",
+   "t": 1,
+   "q": "¿Qué permisos hacen que los ficheros creados en un directorio hereden su grupo?",
+   "o": [
+    "1777",
+    "4755",
+    "0775",
+    "2775"
+   ],
+   "c": 3,
+   "e": "El 2 es el SGID. El 1 es el sticky bit y el 4, el SUID.",
+   "src": "propia"
+  },
+  {
+   "id": "P829",
+   "b": "IV",
+   "t": 1,
+   "q": "Se quiere guardar en salida.txt tanto la salida como los errores de una orden. ¿Qué se escribe?",
+   "o": [
+    "orden 2> salida.txt",
+    "orden > salida.txt 2>&1",
+    "orden 2>&1 > salida.txt",
+    "orden | salida.txt"
+   ],
+   "c": 1,
+   "e": "Primero se redirige la salida al fichero y después los errores al mismo sitio. En el orden inverso, los errores siguen en pantalla.",
+   "src": "propia"
+  },
+  {
+   "id": "P830",
+   "b": "IV",
+   "t": 1,
+   "q": "¿Por qué se usa sort antes de uniq?",
+   "o": [
+    "Porque sort elimina las líneas en blanco",
+    "Porque uniq necesita datos numéricos",
+    "Porque uniq no admite ficheros como entrada",
+    "Porque uniq solo agrupa líneas contiguas"
+   ],
+   "c": 3,
+   "e": "Si los repetidos no están juntos, uniq no los detecta.",
+   "src": "propia"
+  },
+  {
+   "id": "P831",
+   "b": "IV",
+   "t": 1,
+   "q": "Se borra un registro de 20 GB, pero df sigue mostrando el disco lleno. ¿Qué ocurre?",
+   "o": [
+    "El fichero se ha movido a la papelera",
+    "Los inodos de la partición se han agotado",
+    "El sistema de ficheros necesita un fsck",
+    "Un proceso mantiene abierto el fichero borrado"
+   ],
+   "c": 3,
+   "e": "El espacio se libera cuando se cierra. Se localiza con lsof +L1 y se reinicia o recarga el servicio.",
+   "src": "propia"
+  },
+  {
+   "id": "P832",
+   "b": "IV",
+   "t": 3,
+   "q": "Un Pod aparece en estado Pending. ¿Qué significa?",
+   "o": [
+    "El Service no tiene dirección IP asignada",
+    "La imagen no existe en el registro",
+    "El contenedor arranca y falla repetidamente",
+    "Ningún nodo puede alojarlo todavía"
+   ],
+   "c": 3,
+   "e": "El planificador no encuentra un nodo que cumpla sus requisitos. kubectl describe pod indica el motivo.",
+   "src": "propia"
+  },
+  {
+   "id": "P833",
+   "b": "IV",
+   "t": 3,
+   "q": "Un contenedor supera su límite de memoria en Kubernetes. ¿Qué sucede?",
+   "o": [
+    "Se mueve en caliente a otro nodo",
+    "Se frena hasta que libera memoria",
+    "Se termina con el motivo OOMKilled",
+    "Se amplía el límite automáticamente"
+   ],
+   "c": 2,
+   "e": "La memoria no se puede frenar: el núcleo mata el proceso. El exceso de CPU sí se frena.",
+   "src": "propia"
+  },
+  {
+   "id": "P834",
+   "b": "IV",
+   "t": 3,
+   "q": "¿Qué tipo de Service de Kubernetes se crea si no se indica ninguno?",
+   "o": [
+    "LoadBalancer",
+    "ExternalName",
+    "NodePort",
+    "ClusterIP"
+   ],
+   "c": 3,
+   "e": "ClusterIP ofrece una dirección interna, accesible solo desde el clúster.",
+   "src": "propia"
+  },
+  {
+   "id": "P835",
+   "b": "IV",
+   "t": 3,
+   "q": "Un correo reenviado por un tercero falla en SPF, pero sigue pasando DMARC. ¿Por qué?",
+   "o": [
+    "Porque DMARC solo comprueba el registro MX",
+    "Porque DKIM es válido y está alineado con el From",
+    "Porque el reenvío renueva el registro SPF",
+    "Porque DMARC ignora los correos reenviados"
+   ],
+   "c": 1,
+   "e": "A DMARC le basta con que uno de los dos, SPF o DKIM, pase y esté alineado.",
+   "src": "propia"
+  },
+  {
+   "id": "P836",
+   "b": "IV",
+   "t": 3,
+   "q": "Un dominio quiere que se rechace todo correo no autorizado por su SPF. ¿Cómo debe terminar el registro?",
+   "o": [
+    "+all",
+    "-all",
+    "~all",
+    "?all"
+   ],
+   "c": 1,
+   "e": "-all indica rechazo; ~all, sospechoso; ?all, neutro; +all lo permitiría todo.",
+   "src": "propia"
+  },
+  {
+   "id": "P837",
+   "b": "IV",
+   "t": 3,
+   "q": "Se ejecuta «docker run -d web» y la página no es accesible desde fuera. El Dockerfile incluye EXPOSE 80. ¿Qué falta?",
+   "o": [
+    "Montar un volumen con -v",
+    "Publicar el puerto con -p",
+    "Reconstruir la imagen con --no-cache",
+    "Añadir otra instrucción EXPOSE 443"
+   ],
+   "c": 1,
+   "e": "EXPOSE solo documenta el puerto. Hay que publicarlo, por ejemplo con -p 8080:80.",
+   "src": "propia"
+  },
+  {
+   "id": "P838",
+   "b": "IV",
+   "t": 4,
+   "q": "Una interfaz de 1 Gbit/s ha transmitido 2.250.000.000 bytes en 60 segundos. ¿Qué utilización tiene?",
+   "o": [
+    "30 %",
+    "37,5 %",
+    "3,75 %",
+    "60 %"
+   ],
+   "c": 0,
+   "e": "2,25 · 10⁹ · 8 / 60 = 300 Mbit/s, el 30 % de 1.000.",
+   "src": "propia"
+  },
+  {
+   "id": "P839",
+   "b": "IV",
+   "t": 4,
+   "q": "Una GPO del dominio fija un valor y otra, vinculada a la OU, fija uno distinto. ¿Cuál se aplica a los usuarios de la OU?",
+   "o": [
+    "El del dominio, porque tiene mayor jerarquía",
+    "El más restrictivo de los dos valores",
+    "Ninguno, porque hay un conflicto",
+    "El de la OU, salvo que la del dominio esté forzada"
+   ],
+   "c": 3,
+   "e": "El orden es local, sitio, dominio y OU: prevalece la última, salvo que otra superior esté forzada (enforced).",
+   "src": "propia"
+  },
+  {
+   "id": "P840",
+   "b": "IV",
+   "t": 4,
+   "q": "Un mensaje syslog tiene PRI 165. ¿Cuál es su severidad?",
+   "o": [
+    "0, emergencia",
+    "5, notificación",
+    "3, error",
+    "7, depuración"
+   ],
+   "c": 1,
+   "e": "165 = 20 · 8 + 5: categoría 20 (local4) y severidad 5.",
+   "src": "propia"
+  },
+  {
+   "id": "P841",
+   "b": "IV",
+   "t": 4,
+   "q": "¿Por qué conviene usar contadores SNMP de 64 bits en enlaces de 1 Gbit/s o más?",
+   "o": [
+    "Porque los de 32 bits exigen SNMPv1",
+    "Porque los de 32 bits se desbordan en segundos",
+    "Porque los de 64 bits ocupan menos tráfico",
+    "Porque los de 32 bits no viajan cifrados"
+   ],
+   "c": 1,
+   "e": "2³² bytes a 1 Gbit/s se alcanzan en unos 34 segundos, menos que el intervalo de sondeo habitual.",
+   "src": "propia"
+  },
+  {
+   "id": "P842",
+   "b": "IV",
+   "t": 4,
+   "q": "En 802.1X, ¿qué papel tiene el switch?",
+   "o": [
+    "Suplicante",
+    "Autenticador",
+    "Servidor de autenticación",
+    "Autoridad de certificación"
+   ],
+   "c": 1,
+   "e": "El equipo es el suplicante; el switch, el autenticador, y RADIUS, el servidor de autenticación.",
+   "src": "propia"
+  },
+  {
+   "id": "P843",
+   "b": "IV",
+   "t": 4,
+   "q": "Un empleado causa baja. ¿Cuál es la primera medida sobre su cuenta?",
+   "o": [
+    "Cambiarle el nombre",
+    "Eliminarla definitivamente",
+    "Deshabilitarla",
+    "Pasarla a otro empleado"
+   ],
+   "c": 2,
+   "e": "Se corta el acceso conservando los datos y la trazabilidad. La eliminación viene después, pasado el plazo.",
+   "src": "propia"
   }
  ],
  "supuestos": [

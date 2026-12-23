@@ -121,8 +121,8 @@ En la Administración General del Estado la contratación y uso de servicios clo
 ### 9. Novedades 2025–2026 en correo, contenedores y cloud
 Tendencias consolidadas a diciembre de 2026 relevantes para el opositor:
 
-- Correo corporativo: exigencia generalizada de SPF + DKIM + DMARC por los grandes proveedores (Google, Microsoft, Yahoo) y retirada progresiva de autenticación básica SMTP/IMAP en Microsoft 365 a favor de OAuth 2.0.
-- Contenedores y K8s: consolidación de containerd y CRI-O (Docker Engine ya no es el runtime interno directo de Kubernetes desde v1.24, aunque sigue siendo compatible con imágenes OCI) y adopción de Gateway API como sucesor moderno de Ingress.
+- Correo corporativo: exigencia generalizada de SPF + DKIM + DMARC por los grandes proveedores (Google, Microsoft, Yahoo) y retirada de la autenticación básica en Microsoft 365 a favor de OAuth 2.0: IMAP y POP ya no la admiten, y en SMTP AUTH se desactivará por defecto a finales de enero de 2027 (Microsoft lo ha aplazado varias veces).
+- Contenedores y K8s: consolidación de containerd y CRI-O (Docker Engine ya no es el runtime interno directo de Kubernetes desde v1.24, aunque sigue siendo compatible con imágenes OCI) y adopción de Gateway API como sucesor de Ingress. La API Ingress sigue disponible, pero congelada; el controlador Ingress NGINX de la comunidad se retiró en marzo de 2026.
 - Cloud soberano y FinOps: foco europeo en soberanía de datos (GAIA-X, EUCS) y control de costes en la nube (FinOps).
 
 ### 10. Administración práctica de un servidor de correo
@@ -149,12 +149,37 @@ Tendencias consolidadas a diciembre de 2026 relevantes para el opositor:
 | kubectl get pods / describe / logs / apply -f / scale | Listar, inspeccionar, ver registros, aplicar un manifiesto YAML y cambiar el número de réplicas |
 | Helm | Gestor de paquetes (charts) de Kubernetes |
 
-- Dockerfile: instrucciones FROM (imagen base), RUN (ejecuta al construir), COPY/ADD, ENV, EXPOSE (documenta el puerto), WORKDIR, USER, ENTRYPOINT y CMD (proceso al arrancar). Cada instrucción crea una capa; las imágenes son inmutables y se identifican por etiqueta y por resumen (digest).
+- Dockerfile: instrucciones FROM (imagen base), RUN (ejecuta al construir), COPY/ADD, ENV, EXPOSE (documenta el puerto), WORKDIR, USER, ENTRYPOINT y CMD (proceso al arrancar). Solo RUN, COPY y ADD crean capas con contenido; el resto añade metadatos. Las imágenes son inmutables y se identifican por etiqueta y por resumen (digest).
 - Buenas prácticas de seguridad (CCN-STIC y CIS Benchmarks): imágenes base mínimas y de origen fiable, escaneo de vulnerabilidades, firma de imágenes, no ejecutar como root (USER), sistema de ficheros de solo lectura, límites de CPU y memoria, no guardar secretos en la imagen, segmentación de red (NetworkPolicy) y control de acceso por roles (RBAC).
 - Volúmenes: los datos dentro del contenedor son efímeros; la persistencia se consigue con volúmenes (en Kubernetes, PersistentVolume y PersistentVolumeClaim).
 - Registros de imágenes: Docker Hub, registros privados (Harbor) y los de los proveedores de nube.
 
-### 12. Cómo lo pregunta el tribunal del INAP
+### 12. Casos resueltos de correo y contenedores
+| Síntoma o encargo | Análisis | Solución |
+| --- | --- | --- |
+| Los correos del dominio llegan a la carpeta de spam de otros | SPF, DKIM o DMARC ausentes o mal configurados; PTR incoherente | Publicar los registros y revisar Authentication-Results en un correo recibido |
+| Una aplicación nueva envía desde un proveedor externo y sus correos se rechazan | El proveedor no figura en el SPF | Añadirlo con include: y firmar con DKIM |
+| Todos reciben correo, pero nadie de fuera puede escribir al dominio nuevo | Falta el registro MX | Crear el MX hacia el servidor de entrada, que debe tener registro A, no CNAME |
+| La cola de Postfix crece sin parar | Destino caído, DNS que no resuelve o cuenta comprometida que envía spam | postqueue -p; revisar el remitente que más se repite; bloquear la cuenta |
+| docker run termina al instante | El proceso principal acaba: el contenedor vive lo que vive su PID 1 | docker ps -a y docker logs <id> |
+| La web del contenedor no responde desde fuera | El puerto no está publicado; EXPOSE no basta | docker run -d -p 8080:80 imagen |
+| Se pierden los datos al actualizar la imagen | Se guardaban en la capa de escritura del contenedor | docker run -v datos:/var/lib/mysql imagen |
+| Un Pod queda en Pending | Ningún nodo cumple sus requisitos | kubectl describe pod: recursos, afinidad o volumen sin enlazar |
+| Un Pod está en CrashLoopBackOff | El contenedor arranca y falla una y otra vez | kubectl logs <pod> --previous |
+| Un Pod está en ImagePullBackOff | Nombre o etiqueta mal escritos, o registro privado sin credenciales | Corregir la imagen o el imagePullSecret |
+
+- Registros de ejemplo. MX: ejemplo.es. MX 10 correo.ejemplo.es. SPF: v=spf1 mx include:proveedor.com -all. DMARC en _dmarc.ejemplo.es: v=DMARC1; p=reject; rua=mailto:dmarc@ejemplo.es.
+- En SPF, -all rechaza lo no autorizado, ~all lo marca como sospechoso y ?all es neutro. Solo puede haber UN registro SPF por nombre y admite como máximo 10 consultas DNS.
+- DMARC se cumple si pasa SPF o DKIM y, además, el dominio está ALINEADO con el de la cabecera From. Un reenvío suele romper SPF, pero no DKIM.
+- Despliegue prudente de DMARC: p=none para observar los informes, después quarantine y por último reject.
+- Otras órdenes de Docker ya preguntadas: docker info (estado del sistema Docker), docker search jenkins (busca en Docker Hub) y docker images (lista las imágenes LOCALES). Un examen dio docker images como respuesta para ver las de Docker Hub: en la práctica, lo correcto es docker search.
+- El saludo del servidor SMTP de Postfix se configura en /etc/postfix/main.cf y hay que recargar el servicio (preguntado). El parámetro del saludo de bienvenida es smtpd_banner; el nombre que Postfix da al conectarse a otros, smtp_helo_name.
+- Escalar y volver atrás en Kubernetes: kubectl scale deployment web --replicas=5; kubectl rollout status deployment web; kubectl rollout undo deployment web.
+- requests es lo que el planificador RESERVA para elegir nodo; limits, lo máximo que puede usar. Si supera el límite de memoria, el contenedor se mata (OOMKilled); si supera el de CPU, se frena.
+- Tipos de Service: ClusterIP (por defecto, solo interno), NodePort (un puerto en cada nodo, 30000 a 32767), LoadBalancer (balanceador externo) y ExternalName (alias DNS).
+- OpenStack es la plataforma libre para montar una nube IaaS propia (preguntada).
+
+### 13. Cómo lo pregunta el tribunal del INAP
 Con 51 preguntas oficiales (2018–2025), es uno de los temas más rentables porque combina preguntas muy directas en 1.ª parte con comandos exactos en el supuesto de Sistemas:
 
 - Correo electrónico: puertos IMAPS (993) y SMTP autenticado (587), siglas SMTP/IMAP, ventaja de IMAP sobre POP3 (sincronización de carpetas en servidor), comando POP3 STAT, registro MX (correo entrante), registro DKIM (firma automática de correos), descartar falsos protocolos (Outlook es cliente, SNTP es tiempo) y Exchange ActiveSync (usa WBXML, NO JSON).
@@ -183,6 +208,9 @@ Con 51 preguntas oficiales (2018–2025), es uno de los temas más rentables por
 - Los Secret de Kubernetes no están cifrados por defecto: solo codificados en base64.
 - EXPOSE no publica el puerto: solo lo documenta; se publica con docker run -p.
 - La cabecera Received se lee de abajo arriba para reconstruir el recorrido del mensaje.
+- El destino de un registro MX debe tener registro A o AAAA, no un CNAME.
+- docker images lista las imágenes locales; docker search busca en Docker Hub.
+- requests decide en qué nodo cabe el Pod; limits fija el máximo que puede consumir.
 
 ### Flashcards de memorización rápida
 - **P:** Puertos TCP de correo: SMTP (envío autenticado y MTA), IMAPS y POP3S **R:** SMTP: 25 (MTA↔MTA), 587 (Submission STARTTLS), 465 (SMTPS) · IMAPS: 993 · POP3S: 995.
@@ -200,6 +228,8 @@ Con 51 preguntas oficiales (2018–2025), es uno de los temas más rentables por
 - **P:** ¿Cuáles son las 5 características esenciales del Cloud Computing según NIST SP 800-145? **R:** Autoservicio bajo demanda, amplio acceso a la red, agrupación de recursos, elasticidad rápida y servicio medido.
 - **P:** ¿Qué guía CCN-STIC regula el uso de servicios en la nube conforme al ENS? **R:** CCN-STIC 823 (junto con la medida op.nub del RD 311/2022).
 - **P:** ¿Qué tres tecnologías de contenerización modernas se agrupan habitualmente junto a LXC? **R:** Docker, containerd y Podman.
+- **P:** Tipo de Service por defecto en Kubernetes **R:** ClusterIP: solo accesible desde dentro del clúster.
+- **P:** -all, ~all y ?all en SPF **R:** Rechazo, sospechoso y neutro.
 
 ### Preguntas oficiales reales INAP 2019-2025 (23 preguntas)
 1. **[2025]** ¿Qué comando de Docker permite crear e iniciar un nuevo contenedor, descargando la imagen si es necesario, y ejecutar en el contenedor un comando especificado?

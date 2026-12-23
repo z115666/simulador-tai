@@ -122,8 +122,8 @@ window.TAI_VERIF = {
  },
  "IV-1": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "31 datos contrastados con fuentes primarias (manuales de Linux y documentación de Microsoft)."
+  "f": "23-12-2026",
+  "d": "Tema leído entero; 34 datos contrastados con manuales de Linux y Microsoft, y órdenes de Linux ejecutadas. Sin ejecutar: órdenes de Windows, SELinux y Salt."
  },
  "IV-2": {
   "n": "parcial",
@@ -132,13 +132,13 @@ window.TAI_VERIF = {
  },
  "IV-3": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "33 datos contrastados con fuentes primarias (RFC de correo y documentación de Docker y Kubernetes)."
+  "f": "23-12-2026",
+  "d": "Tema leído entero; 36 datos contrastados con RFC, Docker, Kubernetes y Microsoft. Sin ejecutar: órdenes de Docker, kubectl y Postfix."
  },
  "IV-4": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "26 datos contrastados con fuentes primarias (RFC de DHCP, SNMP y syslog)."
+  "f": "23-12-2026",
+  "d": "Tema leído entero; 27 datos contrastados con RFC y fabricantes, y cálculos comprobados. Sin contrastar: herramientas comerciales de monitorización y órdenes de Cisco."
  },
  "IV-5": {
   "n": "parcial",

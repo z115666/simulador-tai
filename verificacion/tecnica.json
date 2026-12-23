@@ -2340,6 +2340,48 @@
    "dato": "Cuentas usuario y host, GRANT y volcado con --single-transaction",
    "fuente": "ejecutados con MariaDB 10.11",
    "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "Windows 11 26H2: disponible el 29-9-2026",
+   "fuente": "https://admin365.blog/2026/09/29/windows-11-26h2-is-here-ekb-support-dates-admin-guide/ y ficha de soporte de itechtics.com",
+   "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "MDT retirado y WDS limitado",
+   "fuente": "https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/mdt/mdt-retirement",
+   "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "umask, SUID, SGID, sticky, enlaces, usermod y redirecciones",
+   "fuente": "ejecutado en Ubuntu 24.04",
+   "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "SMTP AUTH básica en Exchange Online: aplazada a finales de enero de 2027",
+   "fuente": "https://itpro-tips.com/end-of-life-basic-authentication-smtp-exchange-online/",
+   "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "Ingress NGINX retirado en marzo de 2026; API Ingress congelada",
+   "fuente": "https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/",
+   "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-3",
+   "dato": "NodePort 30000-32767",
+   "fuente": "documentación de Kubernetes",
+   "fecha": "2026-12-23"
+  },
+  {
+   "tema": "IV-4",
+   "dato": "Kandji pasa a llamarse Iru y admite Windows y Android",
+   "fuente": "https://www.computerworld.com/article/4077093/kandji-becomes-iru-opens-mdm-windows-android.html",
+   "fecha": "2026-12-23"
   }
  ]
 }

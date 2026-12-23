@@ -77,7 +77,7 @@ window.TAI_TEMARIO.IV = [
     "lista": [
      "Arranque: firmware (BIOS/UEFI) → gestor de arranque (GRUB2) → núcleo e initramfs → systemd (PID 1), que alcanza un objetivo (target): multi-user.target (antes nivel de ejecución 3) o graphical.target (5); rescue.target y emergency.target para reparación.",
      "Servicios con systemd: systemctl start | stop | restart | reload | status nginx; systemctl enable nginx (arranque automático; --now además lo inicia); systemctl list-units --type=service. Registros: journalctl -u nginx -n 50 (últimas 50 líneas), journalctl -f (en tiempo real), journalctl -b (arranque actual).",
-     "Paquetes: Debian/Ubuntu: apt update (descarga la información de paquetes de todas las fuentes configuradas), apt upgrade, apt install, dpkg -i. RHEL/Fedora/Rocky: dnf (antes yum) install | update | remove, rpm -qa. Repositorios en /etc/apt/sources.list y /etc/yum.repos.d/.",
+     "Paquetes: Debian/Ubuntu: apt update (descarga la información de paquetes de todas las fuentes configuradas), apt upgrade, apt install, dpkg -i. RHEL/Fedora/Rocky: dnf (antes yum) install | update | remove, rpm -qa. Repositorios en /etc/apt/sources.list y /etc/apt/sources.list.d/ (Ubuntu 24.04 y posteriores usan ficheros .sources) y en /etc/yum.repos.d/.",
      "Discos y sistemas de ficheros: fdisk / parted / gdisk (particiones), mkfs.ext4 / mkfs.xfs (formatear), mount y /etc/fstab (montaje permanente), df -h (espacio por sistema de ficheros), du -sh (tamaño de directorios), fsck (comprobar y reparar un sistema de ficheros desmontado; xfs_repair en XFS), blkid.",
      "LVM (gestor de volúmenes lógicos): volúmenes físicos (pvcreate), grupos de volúmenes (vgcreate, vgextend) y volúmenes lógicos (lvcreate, lvextend -r -L +50G /dev/vg_datos/lv_contenido amplía el volumen y su sistema de ficheros). Permite ampliar en caliente e instantáneas.",
      "Red: ip addr, ip link, ip route (tabla de rutas; route -n y netstat -r en sistemas antiguos), ip route get 10.30.20.30 (ruta efectiva hacia un destino), ss -tulpn o netstat -tulpn (puertos en escucha), ping, traceroute / tracepath, dig y nslookup (DNS), nc -zv host puerto (comprobar conexión TCP), curl, nmcli (NetworkManager). Ficheros: /etc/hosts, /etc/resolv.conf, /etc/hostname. Rutas persistentes en la configuración de NetworkManager.",
@@ -183,7 +183,7 @@ window.TAI_TEMARIO.IV = [
     "lista": [
      "Reparación en Windows: sfc /scannow (examina la integridad de los archivos protegidos del sistema y repara los dañados), DISM /Online /Cleanup-Image /ScanHealth y /RestoreHealth (repara el almacén de componentes de la imagen), chkdsk C: /f /r (errores del sistema de ficheros y sectores defectuosos), Entorno de recuperación de Windows (WinRE), Restaurar sistema, bootrec /fixmbr /fixboot /rebuildbcd, modo seguro, Visor de eventos y diagnóstico de memoria (mdsched).",
      "Reparación en Linux: arrancar en modo rescate o emergencia, fsck en sistemas de ficheros desmontados (errores en una partición como sda8: umount y fsck /dev/sda8), reinstalar GRUB, revisar journalctl y dmesg, y restaurar desde copias o instantáneas.",
-     "Despliegue y reinstalación rápida de puestos: imágenes y despliegue automatizado (WDS/MDT, Windows Autopilot, Clonezilla, PXE), perfiles móviles y redirección de carpetas para no perder datos.",
+     "Despliegue y reinstalación rápida de puestos: imágenes y despliegue automatizado (Windows Autopilot, Configuration Manager, Clonezilla, arranque PXE; MDT está retirado desde enero de 2026 y WDS, limitado con Windows 11), perfiles móviles y redirección de carpetas para no perder datos.",
      "Gestión de incidencias y problemas (ITIL): registro, clasificación, priorización (impacto y urgencia), diagnóstico, resolución y cierre; la gestión de problemas busca la causa raíz de incidencias repetidas. Base de datos de errores conocidos."
     ]
    },
@@ -226,7 +226,7 @@ window.TAI_TEMARIO.IV = [
     "lista": [
      "Orden de los tríos: propietario (u), grupo (g) y otros (o). chmod 750 = rwxr-x---; chmod 644 = rw-r--r-- (habitual en ficheros); chmod 755 = rwxr-xr-x (habitual en directorios y scripts).",
      "En ls -l, el primer carácter indica el tipo: - fichero, d directorio, l enlace simbólico, b dispositivo de bloques, c de caracteres.",
-     "umask resta permisos a los de partida (666 en ficheros y 777 en directorios): con umask 022 los ficheros nacen 644 y los directorios 755.",
+     "umask QUITA permisos a los de partida (666 en ficheros y 777 en directorios): con umask 022 los ficheros nacen 644 y los directorios 755. No es una resta aritmética, sino bit a bit: con umask 033 un fichero nace 644, no 633, porque la x ya no estaba.",
      "Permisos especiales: SUID (4xxx, el programa se ejecuta con los permisos del propietario, como /usr/bin/passwd: aparece una «s» en la x del propietario), SGID (2xxx, en directorios los ficheros heredan el grupo) y sticky bit (1xxx, en /tmp solo el propietario puede borrar sus ficheros: aparece una «t»).",
      "Enlaces: duro (ln, mismo inodo, no cruza sistemas de ficheros ni apunta a directorios) y simbólico (ln -s, acceso directo que se rompe si se borra el original)."
     ]
@@ -251,7 +251,7 @@ window.TAI_TEMARIO.IV = [
      "rows": [
       [
        "Windows 11",
-       "Versiones anuales de características (24H2, 25H2); requiere TPM 2.0 y arranque seguro UEFI"
+       "La última versión anual es la 26H2 (29-9-2026). Las ediciones Home y Pro tienen 24 meses de soporte por versión, y Enterprise y Education, 36. Requiere TPM 2.0 y un equipo UEFI compatible con arranque seguro"
       ],
       [
        "Windows 10",
@@ -498,7 +498,78 @@ window.TAI_TEMARIO.IV = [
     ]
    },
    {
-    "h": "17. Cómo lo pregunta el tribunal",
+    "h": "17. Ejercicios resueltos de permisos, texto y programación",
+    "tabla": {
+     "cols": [
+      "Se pide",
+      "Solución",
+      "Resultado"
+     ],
+     "rows": [
+      [
+       "umask 027: ¿con qué permisos nacen un fichero y un directorio?",
+       "666 y 777 sin los bits de 027",
+       "640 (rw-r-----) y 750 (rwxr-x---)"
+      ],
+      [
+       "umask para que solo el propietario tenga acceso",
+       "077",
+       "600 y 700"
+      ],
+      [
+       "Directorio compartido en el que los ficheros hereden el grupo",
+       "chmod 2775 /srv/proyecto",
+       "drwxrwsr-x"
+      ],
+      [
+       "Directorio público en el que nadie borre lo ajeno",
+       "chmod 1777 /srv/publico",
+       "drwxrwxrwt"
+      ],
+      [
+       "Programa que se ejecuta con los permisos de su dueño",
+       "chmod 4755 programa",
+       "-rwsr-xr-x"
+      ],
+      [
+       "Quitar la escritura al grupo y a otros, sin tocar lo demás",
+       "chmod go-w fichero",
+       "De 666 pasa a 644"
+      ],
+      [
+       "Sumar la segunda columna de un fichero",
+       "awk '{s+=$2} END{print s}' n",
+       "El total"
+      ],
+      [
+       "La IP que más se repite en un registro",
+       "awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -1",
+       "Número de veces e IP"
+      ],
+      [
+       "Ejecutar una copia los domingos a las 23:30",
+       "30 23 * * 0 /usr/local/bin/copia.sh",
+       "Línea de crontab"
+      ],
+      [
+       "Borrar los registros de más de 30 días",
+       "find /var/log/app -name \"*.log\" -mtime +30 -delete",
+       "Conviene probar antes sin -delete"
+      ]
+     ]
+    },
+    "lista": [
+     "uniq solo agrupa líneas CONTIGUAS: por eso siempre va detrás de sort.",
+     "Un enlace duro sigue dando acceso al contenido aunque se borre el nombre original; uno simbólico queda roto. Se distinguen con ls -li: los duros comparten número de inodo.",
+     "Un disco sigue lleno después de borrar un registro enorme: el proceso lo mantiene abierto. Se localiza con lsof +L1 y se libera al reiniciar o recargar el servicio.",
+     "usermod -G gb ana deja a ana SOLO en gb como grupo secundario; usermod -aG gb ana lo añade a los que ya tenía. El cambio se aplica en la siguiente sesión.",
+     "Orden de las redirecciones: orden > salida.txt 2>&1 guarda la salida y los errores; orden 2>&1 > salida.txt deja los errores en pantalla, porque se redirigen antes de cambiar la salida.",
+     "cron ejecuta con un entorno mínimo: usa rutas absolutas y guarda la salida, por ejemplo >> /var/log/copia.log 2>&1.",
+     "Condición en Bash: if systemctl is-active --quiet nginx; then echo activo; else systemctl start nginx; fi. El if evalúa el código de salida: 0 es verdadero."
+    ]
+   },
+   {
+    "h": "18. Cómo lo pregunta el tribunal",
     "lista": [
      "Primera parte (75 preguntas oficiales entre 2018 y 2025): órdenes de Linux (chmod, mkdir -p, kill, hostname -f, apt update, tar, fsck), de Windows (sfc, DISM, chkdsk, ipconfig, net localgroup, robocopy), Active Directory (FSMO, GPO, PSO) y tipos de mantenimiento.",
      "Supuesto del Bloque IV: casi siempre hay preguntas de diagnóstico: «el servicio no arranca» (systemctl status y journalctl), «no hay conexión» (ip route, ss, firewall-cmd), «disco lleno» (df -h, du -sh, lvextend -r), «replicación de AD» (repadmin, dcdiag), «copia de seguridad» (tar o robocopy) y versión del sistema (cat /etc/os-release, uname -r).",
@@ -528,7 +599,10 @@ window.TAI_TEMARIO.IV = [
    "setenforce 0 no es permanente: el cambio definitivo está en /etc/selinux/config.",
    "Instalar AD-Domain-Services no promueve el servidor a controlador de dominio.",
    "nmap mira puertos desde la red; ss, los del propio equipo.",
-   "Kerberos falla si la hora difiere más de 5 minutos entre cliente y controlador."
+   "Kerberos falla si la hora difiere más de 5 minutos entre cliente y controlador.",
+   "umask no resta aritméticamente: con 033, un fichero nace 644.",
+   "uniq solo elimina repetidos contiguos: antes hay que ordenar con sort.",
+   "«> fichero 2>&1» guarda también los errores; al revés, no."
   ],
   "flashcards": [
    {
@@ -1562,8 +1636,8 @@ window.TAI_TEMARIO.IV = [
      "Tendencias consolidadas a diciembre de 2026 relevantes para el opositor:"
     ],
     "lista": [
-     "Correo corporativo: exigencia generalizada de SPF + DKIM + DMARC por los grandes proveedores (Google, Microsoft, Yahoo) y retirada progresiva de autenticación básica SMTP/IMAP en Microsoft 365 a favor de OAuth 2.0.",
-     "Contenedores y K8s: consolidación de containerd y CRI-O (Docker Engine ya no es el runtime interno directo de Kubernetes desde v1.24, aunque sigue siendo compatible con imágenes OCI) y adopción de Gateway API como sucesor moderno de Ingress.",
+     "Correo corporativo: exigencia generalizada de SPF + DKIM + DMARC por los grandes proveedores (Google, Microsoft, Yahoo) y retirada de la autenticación básica en Microsoft 365 a favor de OAuth 2.0: IMAP y POP ya no la admiten, y en SMTP AUTH se desactivará por defecto a finales de enero de 2027 (Microsoft lo ha aplazado varias veces).",
+     "Contenedores y K8s: consolidación de containerd y CRI-O (Docker Engine ya no es el runtime interno directo de Kubernetes desde v1.24, aunque sigue siendo compatible con imágenes OCI) y adopción de Gateway API como sucesor de Ingress. La API Ingress sigue disponible, pero congelada; el controlador Ingress NGINX de la comunidad se retiró en marzo de 2026.",
      "Cloud soberano y FinOps: foco europeo en soberanía de datos (GAIA-X, EUCS) y control de costes en la nube (FinOps)."
     ]
    },
@@ -1641,14 +1715,88 @@ window.TAI_TEMARIO.IV = [
      ]
     },
     "lista": [
-     "Dockerfile: instrucciones FROM (imagen base), RUN (ejecuta al construir), COPY/ADD, ENV, EXPOSE (documenta el puerto), WORKDIR, USER, ENTRYPOINT y CMD (proceso al arrancar). Cada instrucción crea una capa; las imágenes son inmutables y se identifican por etiqueta y por resumen (digest).",
+     "Dockerfile: instrucciones FROM (imagen base), RUN (ejecuta al construir), COPY/ADD, ENV, EXPOSE (documenta el puerto), WORKDIR, USER, ENTRYPOINT y CMD (proceso al arrancar). Solo RUN, COPY y ADD crean capas con contenido; el resto añade metadatos. Las imágenes son inmutables y se identifican por etiqueta y por resumen (digest).",
      "Buenas prácticas de seguridad (CCN-STIC y CIS Benchmarks): imágenes base mínimas y de origen fiable, escaneo de vulnerabilidades, firma de imágenes, no ejecutar como root (USER), sistema de ficheros de solo lectura, límites de CPU y memoria, no guardar secretos en la imagen, segmentación de red (NetworkPolicy) y control de acceso por roles (RBAC).",
      "Volúmenes: los datos dentro del contenedor son efímeros; la persistencia se consigue con volúmenes (en Kubernetes, PersistentVolume y PersistentVolumeClaim).",
      "Registros de imágenes: Docker Hub, registros privados (Harbor) y los de los proveedores de nube."
     ]
    },
    {
-    "h": "12. Cómo lo pregunta el tribunal del INAP",
+    "h": "12. Casos resueltos de correo y contenedores",
+    "tabla": {
+     "cols": [
+      "Síntoma o encargo",
+      "Análisis",
+      "Solución"
+     ],
+     "rows": [
+      [
+       "Los correos del dominio llegan a la carpeta de spam de otros",
+       "SPF, DKIM o DMARC ausentes o mal configurados; PTR incoherente",
+       "Publicar los registros y revisar Authentication-Results en un correo recibido"
+      ],
+      [
+       "Una aplicación nueva envía desde un proveedor externo y sus correos se rechazan",
+       "El proveedor no figura en el SPF",
+       "Añadirlo con include: y firmar con DKIM"
+      ],
+      [
+       "Todos reciben correo, pero nadie de fuera puede escribir al dominio nuevo",
+       "Falta el registro MX",
+       "Crear el MX hacia el servidor de entrada, que debe tener registro A, no CNAME"
+      ],
+      [
+       "La cola de Postfix crece sin parar",
+       "Destino caído, DNS que no resuelve o cuenta comprometida que envía spam",
+       "postqueue -p; revisar el remitente que más se repite; bloquear la cuenta"
+      ],
+      [
+       "docker run termina al instante",
+       "El proceso principal acaba: el contenedor vive lo que vive su PID 1",
+       "docker ps -a y docker logs <id>"
+      ],
+      [
+       "La web del contenedor no responde desde fuera",
+       "El puerto no está publicado; EXPOSE no basta",
+       "docker run -d -p 8080:80 imagen"
+      ],
+      [
+       "Se pierden los datos al actualizar la imagen",
+       "Se guardaban en la capa de escritura del contenedor",
+       "docker run -v datos:/var/lib/mysql imagen"
+      ],
+      [
+       "Un Pod queda en Pending",
+       "Ningún nodo cumple sus requisitos",
+       "kubectl describe pod: recursos, afinidad o volumen sin enlazar"
+      ],
+      [
+       "Un Pod está en CrashLoopBackOff",
+       "El contenedor arranca y falla una y otra vez",
+       "kubectl logs <pod> --previous"
+      ],
+      [
+       "Un Pod está en ImagePullBackOff",
+       "Nombre o etiqueta mal escritos, o registro privado sin credenciales",
+       "Corregir la imagen o el imagePullSecret"
+      ]
+     ]
+    },
+    "lista": [
+     "Registros de ejemplo. MX: ejemplo.es. MX 10 correo.ejemplo.es. SPF: v=spf1 mx include:proveedor.com -all. DMARC en _dmarc.ejemplo.es: v=DMARC1; p=reject; rua=mailto:dmarc@ejemplo.es.",
+     "En SPF, -all rechaza lo no autorizado, ~all lo marca como sospechoso y ?all es neutro. Solo puede haber UN registro SPF por nombre y admite como máximo 10 consultas DNS.",
+     "DMARC se cumple si pasa SPF o DKIM y, además, el dominio está ALINEADO con el de la cabecera From. Un reenvío suele romper SPF, pero no DKIM.",
+     "Despliegue prudente de DMARC: p=none para observar los informes, después quarantine y por último reject.",
+     "Otras órdenes de Docker ya preguntadas: docker info (estado del sistema Docker), docker search jenkins (busca en Docker Hub) y docker images (lista las imágenes LOCALES). Un examen dio docker images como respuesta para ver las de Docker Hub: en la práctica, lo correcto es docker search.",
+     "El saludo del servidor SMTP de Postfix se configura en /etc/postfix/main.cf y hay que recargar el servicio (preguntado). El parámetro del saludo de bienvenida es smtpd_banner; el nombre que Postfix da al conectarse a otros, smtp_helo_name.",
+     "Escalar y volver atrás en Kubernetes: kubectl scale deployment web --replicas=5; kubectl rollout status deployment web; kubectl rollout undo deployment web.",
+     "requests es lo que el planificador RESERVA para elegir nodo; limits, lo máximo que puede usar. Si supera el límite de memoria, el contenedor se mata (OOMKilled); si supera el de CPU, se frena.",
+     "Tipos de Service: ClusterIP (por defecto, solo interno), NodePort (un puerto en cada nodo, 30000 a 32767), LoadBalancer (balanceador externo) y ExternalName (alias DNS).",
+     "OpenStack es la plataforma libre para montar una nube IaaS propia (preguntada)."
+    ]
+   },
+   {
+    "h": "13. Cómo lo pregunta el tribunal del INAP",
     "p": [
      "Con 51 preguntas oficiales (2018–2025), es uno de los temas más rentables porque combina preguntas muy directas en 1.ª parte con comandos exactos en el supuesto de Sistemas:"
     ],
@@ -1680,7 +1828,10 @@ window.TAI_TEMARIO.IV = [
    "Un código SMTP 4xx es temporal (se reintenta); un 5xx es permanente (rebote).",
    "Los Secret de Kubernetes no están cifrados por defecto: solo codificados en base64.",
    "EXPOSE no publica el puerto: solo lo documenta; se publica con docker run -p.",
-   "La cabecera Received se lee de abajo arriba para reconstruir el recorrido del mensaje."
+   "La cabecera Received se lee de abajo arriba para reconstruir el recorrido del mensaje.",
+   "El destino de un registro MX debe tener registro A o AAAA, no un CNAME.",
+   "docker images lista las imágenes locales; docker search busca en Docker Hub.",
+   "requests decide en qué nodo cabe el Pod; limits fija el máximo que puede consumir."
   ],
   "flashcards": [
    {
@@ -1742,6 +1893,14 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "¿Qué tres tecnologías de contenerización modernas se agrupan habitualmente junto a LXC?",
     "b": "Docker, containerd y Podman."
+   },
+   {
+    "f": "Tipo de Service por defecto en Kubernetes",
+    "b": "ClusterIP: solo accesible desde dentro del clúster."
+   },
+   {
+    "f": "-all, ~all y ?all en SPF",
+    "b": "Rechazo, sospechoso y neutro."
    }
   ]
  },
@@ -2027,7 +2186,7 @@ window.TAI_TEMARIO.IV = [
     "lista": [
      "MDM (Mobile Device Management): gestión centralizada de dispositivos móviles: inventario, políticas (PIN, cifrado), distribución de aplicaciones y certificados, configuración de wifi y VPN, y bloqueo o borrado remoto en caso de pérdida. MAM (Mobile Application Management) gestiona solo las aplicaciones corporativas; UEM (Unified Endpoint Management) unifica móviles, portátiles y equipos de sobremesa.",
      "Enrolar (inscribir) un dispositivo: darlo de alta en el MDM y emparejarlo con su usuario para que reciba las políticas. En Apple se automatiza con Apple Business Manager o Apple School Manager (inscripción automática); en Android, con Android Enterprise (inscripción sin intervención o zero-touch).",
-     "Soluciones MDM y UEM: Microsoft Intune, Jamf Pro y Jamf Now (exclusivas para dispositivos Apple), Ivanti EPMM (antes MobileIron), Omnissa Workspace ONE (antes VMware AirWatch), Google Endpoint Management, SOTI MobiControl y Kandji (Apple).",
+     "Soluciones MDM y UEM: Microsoft Intune, Jamf Pro y Jamf Now (exclusivas para dispositivos Apple), Ivanti EPMM (antes MobileIron), Omnissa Workspace ONE (antes VMware AirWatch), Google Endpoint Management, SOTI MobiControl e Iru (antes Kandji, que era solo para Apple y desde octubre de 2025 admite también Windows y Android).",
      "En BYOD conviene separar los datos corporativos de los personales (contenedor o perfil de trabajo) para proteger la información sin invadir la privacidad del usuario, y contar con una política firmada de uso. Referencia: guía CCN-STIC 827."
     ]
    },
@@ -2150,7 +2309,60 @@ window.TAI_TEMARIO.IV = [
     ]
    },
    {
-    "h": "10. Cómo lo pregunta el tribunal",
+    "h": "10. Ejercicios resueltos de monitorización y administración",
+    "tabla": {
+     "cols": [
+      "Problema",
+      "Cálculo o razonamiento",
+      "Resultado"
+     ],
+     "rows": [
+      [
+       "Una interfaz de 1 Gbit/s ha sumado 2.250.000.000 bytes en 60 s",
+       "2,25 · 10⁹ · 8 / 60 = 300 Mbit/s; 300 / 1.000",
+       "30 % de utilización"
+      ],
+      [
+       "¿Cuánto tarda en desbordarse un contador de 32 bits a 1 Gbit/s?",
+       "2³² bytes · 8 / 10⁹",
+       "Unos 34 s: usa los contadores de 64 bits (ifHCInOctets)"
+      ],
+      [
+       "Mensaje syslog con PRI 165",
+       "165 = 20 · 8 + 5",
+       "Categoría local4 y severidad 5 (notice)"
+      ],
+      [
+       "Disponibilidad de un enlace con 4 h de corte en un mes de 30 días",
+       "(720 − 4) / 720",
+       "99,44 %"
+      ],
+      [
+       "Ámbito DHCP de 10.0.8.0/22 con 30 direcciones reservadas",
+       "1.022 − 30",
+       "992 para los clientes"
+      ],
+      [
+       "Voz: 40 llamadas G.711 en un enlace de 10 Mbit/s",
+       "40 · 87 kbit/s ≈ 3,5 Mbit/s",
+       "35 % del enlace: va en la cola prioritaria"
+      ]
+     ]
+    },
+    "lista": [
+     "Severidades de syslog, de más a menos grave: 0 emergencia, 1 alerta, 2 crítico, 3 error, 4 aviso, 5 notificación, 6 informativo y 7 depuración. PRI = categoría · 8 + severidad.",
+     "Consulta SNMP segura: snmpget -v3 -l authPriv -u gestor -a SHA -A clave1 -x AES -X clave2 10.0.0.1 1.3.6.1.2.1.1.3.0, que devuelve el tiempo encendido (sysUpTime).",
+     "snmpwalk recorre una rama con GetNext; snmpbulkwalk usa GetBulk y hace muchas menos peticiones.",
+     "Orden de aplicación de las GPO con un ejemplo: el dominio fija el bloqueo de pantalla en 15 minutos y la OU Profesores, en 5. A los profesores se les aplican 5, porque la OU se procesa la última. Si la GPO del dominio está FORZADA (enforced), prevalecen los 15.",
+     "802.1X paso a paso: el PC (suplicante) habla EAPOL con el switch (autenticador); este lo traslada en RADIUS al servidor; si acepta, puede devolver además la VLAN que corresponde al usuario.",
+     "Un usuario cambia de departamento: se quitan los grupos antiguos y se añaden los nuevos. No se copian los permisos de un compañero, porque así se acumulan privilegios.",
+     "Baja de un empleado, en este orden: deshabilitar la cuenta, cerrar sesiones y revocar tokens y certificados, retirar el dispositivo o borrarlo desde el MDM, traspasar sus datos y, pasado el plazo, eliminar la cuenta.",
+     "Captura selectiva: tcpdump -i eth0 -nn host 10.0.0.5 and port 443 -w captura.pcap. En Wireshark, el filtro de visualización equivalente es ip.addr == 10.0.0.5 && tcp.port == 443: no tienen la misma sintaxis.",
+     "MobileIron (hoy Ivanti) también ha sido respuesta oficial como solución de MDM."
+    ]
+   },
+   {
+    "h": "11. Cómo lo pregunta el tribunal",
     "lista": [
      "Primera parte: áreas FCAPS, protocolos de gestión (SNMP, CMIP), operaciones y versiones de SNMP (GetBulk, Trap, MIB, v3), qué es AD DS y su jerarquía, ITIL, MDM (Jamf solo para Apple, BYOD) y plataformas de monitorización (Datadog).",
      "Supuesto de sistemas: comandos concretos de Cisco IOS (switchport, ip helper-address), Windows Server (dsa.msc, repadmin /replsummary, GPO sobre una OU), Nagios, etiquetado de VLAN (tagged), enrolamiento en MDM y diagnóstico de problemas físicos (LED naranja de la tarjeta).",
@@ -2173,7 +2385,9 @@ window.TAI_TEMARIO.IV = [
    "Un puerto de acceso lleva tramas sin etiquetar; las etiquetadas (tagged) van por los troncales.",
    "ip helper-address hace de relay DHCP; no asigna direcciones por sí mismo.",
    "CMIP es el protocolo de gestión del modelo OSI, no un protocolo de enrutamiento.",
-   "Datadog es una plataforma de monitorización y seguridad en la nube con APM, no un antivirus."
+   "Datadog es una plataforma de monitorización y seguridad en la nube con APM, no un antivirus.",
+   "PRI de syslog = categoría · 8 + severidad, y la severidad 0 es la más grave.",
+   "Una GPO forzada en el dominio prevalece sobre la de la OU."
   ],
   "flashcards": [
    {
@@ -2235,6 +2449,10 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "Tres papeles de 802.1X",
     "b": "Suplicante, autenticador (switch o AP) y servidor de autenticación (RADIUS)."
+   },
+   {
+    "f": "Syslog PRI 165",
+    "b": "165 = 20 · 8 + 5: local4, notificación."
    }
   ]
  },
