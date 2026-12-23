@@ -77,8 +77,8 @@ window.TAI_VERIF = {
  },
  "II-6": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "Tema leído entero; calendario y alto riesgo contrastados con el Reglamento (UE) 2024/1689 y su modificación, y cálculos comprobados. Falta contrastar el resto de definiciones."
+  "f": "23-12-2026",
+  "d": "Tema leído entero. Contrastados: Reglamento de IA consolidado y su modificación de 2026, estatuto de la AESIA, técnicas de Kimball, NIST AI RMF, directrices europeas de IA fiable, GROUP BY de Microsoft y los cálculos. Falta contrastar fechas históricas, CRISP-DM y el cuadro de mando integral."
  },
  "III-1": {
   "n": "parcial",
@@ -97,8 +97,8 @@ window.TAI_VERIF = {
  },
  "III-4": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "Tema leído entero; todos los ejemplos de Java compilados y ejecutados. Falta contrastar UML con la norma del OMG."
+  "f": "23-12-2026",
+  "d": "Tema leído entero; todos los ejemplos de Java ejecutados. UML: versión y agregación contrastadas con textos del OMG; diagramas, casos de uso y visibilidad, con una referencia no oficial. Falta leer esa parte en la norma UML 2.5.1 y contrastar GRASP y el catálogo GoF."
  },
  "III-5": {
   "n": "parcial",
@@ -147,8 +147,8 @@ window.TAI_VERIF = {
  },
  "IV-6": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "Tema leído entero; 10 datos contrastados con RFC, Bluetooth SIG y Ethernet Alliance, y cálculos comprobados. Falta contrastar bandas, categorías de cable y wifi."
+  "f": "23-12-2026",
+  "d": "Tema leído entero. Contrastados con fuentes: RFC, Bluetooth SIG, Ethernet Alliance, IEEE (802.11be), WPA3, categorías de cable, guía CCN-STIC 816, CNAF y banda de 700 MHz; cálculos comprobados. Falta contrastar las bandas de 5 y 6 GHz en el CNAF, los nombres Wi-Fi 1 a 3, los códecs y las órbitas de satélite."
  },
  "IV-7": {
   "n": "ok",

@@ -15,17 +15,18 @@ Objetivo: los 34 temas leídos enteros y contrastados con fuentes primarias ante
 | Día | Temas | Estado |
 |---|---|---|
 | 22-12 | I-1, I-4, I-5 | leídos enteros y contrastados con el BOE; RDL 42/2026 convalidado el 22-12 |
-| 24-12 | II-6, III-4, IV-6 | II-6 e IV-6, leídos enteros y ampliados el 22-12 (falta contrastar los datos que indica su sello); III-4 leído y ampliado el 22-12: solo falta contrastar los apartados de UML con la norma del OMG |
-| 25-12 | IV-5, IV-10, IV-2 | pendiente |
-| 26-12 | IV-3, IV-4, IV-1 | pendiente |
-| 27-12 | IV-8, IV-9 | pendiente (IV-7, hecho el 22-12; IV-9 leído entero el 22-12 sin errores: falta contrastar las herramientas del CCN) |
-| 28-12 | II-1, II-2, II-3 | pendiente |
-| 29-12 | II-4, II-5, III-1 | pendiente |
-| 30-12 | III-2, III-3, III-5 | pendiente |
-| 31-12 | III-6, III-7, III-9 | pendiente |
-| 1-1 | III-8, I-6, I-7 | pendiente (segunda lectura; III-8 tuvo un error con el sello puesto) |
-| 2-1 | I-2, I-3, I-8 | pendiente (segunda lectura) |
-| 3-1 | I-9 y lo que quede | pendiente |
+| 23-12 | II-6, III-4, IV-6 | leídos enteros, corregidos y contrastados en lo principal; sello «parcial». Lo que falta está en «Sin fuente» y se cierra en el repaso del 4 y 5-1: no hace falta volver a empezarlos |
+| 24-12 | IV-5, IV-10, IV-2 | pendiente |
+| 25-12 | IV-3, IV-4, IV-1 | pendiente |
+| 26-12 | IV-8, IV-9 | pendiente (IV-7, hecho el 22-12; IV-9 leído entero el 22-12 sin errores: falta contrastar las herramientas del CCN) |
+| 27-12 | II-1, II-2, II-3 | pendiente |
+| 28-12 | II-4, II-5, III-1 | pendiente |
+| 29-12 | III-2, III-3, III-5 | pendiente |
+| 30-12 | III-6, III-7, III-9 | pendiente |
+| 31-12 | III-8, I-6, I-7 | pendiente (segunda lectura; III-8 tuvo un error con el sello puesto) |
+| 1-1 | I-2, I-3, I-8 | pendiente (segunda lectura) |
+| 2-1 | I-9 | pendiente (segunda lectura) |
+| 3-1 | Margen para retrasos | pendiente |
 | 4-1 y 5-1 | Repaso final: coherencia entre temas, «Sin fuente» e informe | pendiente |
 
 Si un día falla, el siguiente empieza por el primer tema pendiente. Los temas del Bloque I ya están impresos: todo cambio se anota en «Correcciones del Bloque I impreso».
@@ -40,6 +41,10 @@ Si un día falla, el siguiente empieza por el primer tema pendiente. Los temas d
 
 ## Sin fuente o pendiente de decidir
 - RDL 42/2026 (permisos de duelo y nacimiento, I-4): convalidado por la Diputación Permanente del Congreso el 22-12-2026 (Demócrata, 22-12-2026). Falta ver el acuerdo publicado en el BOE.
+- I-7 (impreso) dice que la AESIA «es la autoridad de vigilancia del mercado». Un artículo jurídico de 17-11-2026 (Economist & Jurist) dice que la designación nacional sigue pendiente. Decidir al revisar I-7, con una fuente oficial; II-6 ya usa una redacción neutra.
+- II-6: sin contrastar las fechas históricas (Turing, Dartmouth, Rosenblatt, Transformer), CRISP-DM, el cuadro de mando integral y la definición de Inmon.
+- III-4: taxonomía de diagramas, «include» y «extend» y símbolos de visibilidad vistos en uml-diagrams.org, no en la norma UML 2.5.1 del OMG. Sin contrastar GRASP, SOLID y el catálogo GoF.
+- IV-6: potencias y notas UN del CNAF para 5 y 6 GHz (el texto del BOE llega sin esas notas); los nombres Wi-Fi 1, 2 y 3 parecen no oficiales; sin contrastar códecs, órbitas y ventanas de la fibra multimodo.
 
 ## Registro
 - 22-12-2026: 353 datos de los Bloques II, III y IV contrastados. Corregidos: calendario de IA y art. 4 (II-6), copias del ENS (IV-2), nube en el ENS (IV-3), ITIL (IV-4), usuarios de Internet (IV-8) y guías CCN-STIC 641 y 644 (IV-10).
@@ -47,3 +52,5 @@ Si un día falla, el siguiente empieza por el primer tema pendiente. Los temas d
 - 22-12-2026: IV-7 cerrado. Corregido un ejemplo que daba 10.30.20.0/22 por red no válida (sí lo es). 15 preguntas nuevas.
 - 22-12-2026: III-4 leído entero, sin errores. Dos apartados nuevos (patrones en código y ejercicios de Java y UML) con el código ejecutado; 14 preguntas nuevas.
 - 22-12-2026 (tarde): RDL 42/2026 convalidado; actualizado I-4. II-6 e IV-6 leídos enteros, sin errores, con ejercicios resueltos y 20 preguntas nuevas.
+- 23-12-2026: II-6, III-4 e IV-6 contrastados en lo principal. Correcciones: «extend», composición y tipos de asociación (III-4); bandas ISM, Cat 7 y WPA3-Enterprise (IV-6); AESIA, evaluación de impacto y multas (II-6). 20 preguntas nuevas. Se superó el límite de 60 llamadas web (unas 66).
+- Consejo para las próximas sesiones: el lector web solo abre direcciones que salen de una búsqueda previa. Buscar primero y abrir después; pedir a cada lector un número máximo de descargas.

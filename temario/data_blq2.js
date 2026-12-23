@@ -2446,7 +2446,7 @@ window.TAI_TEMARIO.II = [
    {
     "h": "1. Concepto, evolución y enfoques de la inteligencia artificial",
     "p": [
-     "La inteligencia artificial (IA) es la rama de la informática que desarrolla sistemas capaces de realizar tareas que asociamos con la inteligencia humana: percibir, razonar, aprender, comprender y generar lenguaje o tomar decisiones. El Reglamento europeo de IA define el sistema de IA como un sistema basado en máquinas que, con distintos niveles de autonomía, infiere de la información que recibe cómo generar resultados (predicciones, contenidos, recomendaciones o decisiones) que pueden influir en entornos físicos o virtuales.",
+     "La inteligencia artificial (IA) es la rama de la informática que desarrolla sistemas capaces de realizar tareas que asociamos con la inteligencia humana: percibir, razonar, aprender, comprender y generar lenguaje o tomar decisiones. El Reglamento europeo de IA define el sistema de IA como un sistema basado en máquinas que, con distintos niveles de autonomía y, a veces, capacidad de adaptación tras su despliegue, infiere de la información que recibe cómo generar resultados (predicciones, contenidos, recomendaciones o decisiones) que pueden influir en entornos físicos o virtuales.",
      "Hitos que conviene conocer: Alan Turing propone en 1950 el test que lleva su nombre; el término «inteligencia artificial» nace en la conferencia de Dartmouth (1956); los sistemas expertos dominan los años 70 y 80; el aprendizaje profundo despega hacia 2012 gracias a los datos masivos y a las GPU; en 2017 se publica la arquitectura Transformer, base de los grandes modelos de lenguaje que popularizan la IA generativa desde 2022."
     ],
     "tabla": {
@@ -2554,7 +2554,7 @@ window.TAI_TEMARIO.II = [
       ],
       [
        "Red recurrente (RNN, LSTM, GRU)",
-       "Memoria de pasos anteriores; LSTM evita el desvanecimiento del gradiente",
+       "Memoria de pasos anteriores; LSTM reduce el desvanecimiento del gradiente",
        "Secuencias: series temporales, voz (hoy desplazadas por Transformer en texto)"
       ],
       [
@@ -2740,20 +2740,28 @@ window.TAI_TEMARIO.II = [
        "Nuevas prohibiciones añadidas por el Ómnibus (contenido sexual íntimo no consentido generado con IA y material de abuso sexual de menores) y plazo para que los sistemas generativos ya comercializados marquen su contenido"
       ],
       [
+       "2-8-2027",
+       "Cada Estado debe tener operativo al menos un espacio controlado de pruebas (sandbox, art. 57)"
+      ],
+      [
        "2-12-2027",
        "Obligaciones de los sistemas de alto riesgo del anexo III (empleo, educación, biometría, servicios esenciales, migración, justicia…)"
       ],
       [
        "2-8-2028",
        "Obligaciones de los sistemas de alto riesgo integrados en productos regulados (anexo I)"
+      ],
+      [
+       "2-8-2030",
+       "Límite para adaptar los sistemas de alto riesgo que ya usaban las autoridades públicas (art. 111)"
       ]
      ]
     },
     "lista": [
-     "Enfoque basado en el riesgo: riesgo inaceptable (prácticas prohibidas, como la puntuación social, la manipulación subliminal o la explotación de vulnerabilidades), alto riesgo (gestión de riesgos, calidad de los datos, documentación técnica, registro de actividad, transparencia, supervisión humana, precisión y ciberseguridad, evaluación de la conformidad y, para ciertos responsables del despliegue, evaluación de impacto en los derechos fundamentales), riesgo limitado (transparencia: informar de que se interactúa con una IA y marcar el contenido sintético) y riesgo mínimo (sin obligaciones específicas).",
-     "Sanciones máximas: hasta 35 millones de euros o el 7 % del volumen de negocios mundial por prácticas prohibidas; hasta 15 millones o el 3 % por otros incumplimientos; hasta 7,5 millones o el 1 % por facilitar información incorrecta.",
+     "Enfoque basado en el riesgo: riesgo inaceptable (prácticas prohibidas del art. 5: manipulación subliminal, explotación de vulnerabilidades, puntuación social, predecir delitos solo por el perfil de una persona, crear bases de reconocimiento facial con imágenes captadas masivamente de Internet o de cámaras, inferir emociones en el trabajo o en la escuela, categorizar por biometría para deducir raza o ideología e identificación biométrica remota en tiempo real con fines policiales, salvo excepciones), alto riesgo (gestión de riesgos, calidad de los datos, documentación técnica, registro de actividad, transparencia, supervisión humana, precisión y ciberseguridad, evaluación de la conformidad y, evaluación de impacto en los derechos fundamentales, que hacen los organismos públicos y las entidades privadas que prestan servicios públicos, art. 27), riesgo limitado (transparencia: informar de que se interactúa con una IA y marcar el contenido sintético) y riesgo mínimo (sin obligaciones específicas).",
+     "Sanciones máximas: hasta 35 millones de euros o el 7 % del volumen de negocios mundial por prácticas prohibidas; hasta 15 millones o el 3 % por otros incumplimientos; hasta 7,5 millones o el 1 % por facilitar información incorrecta. Se aplica la cifra MAYOR; a las pymes, la MENOR (art. 99). A los proveedores de modelos de uso general los multa la Comisión: hasta 15 millones o el 3 % (art. 101).",
      "Agentes: proveedor (desarrolla el sistema y lo comercializa) y responsable del despliegue (lo usa bajo su autoridad, por ejemplo una Administración pública).",
-     "España: AESIA (Agencia Española de Supervisión de la Inteligencia Artificial, con sede en A Coruña; Estatuto aprobado por el RD 729/2023) es la autoridad de vigilancia del mercado; la Estrategia de Inteligencia Artificial 2024 orienta las políticas públicas. El proyecto de ley española de IA decayó con la disolución de las Cortes en 2026.",
+     "España: AESIA (Agencia Española de Supervisión de la Inteligencia Artificial, con sede en A Coruña; Estatuto aprobado por el RD 729/2023) es la agencia estatal creada para supervisar la IA: inspecciona, instruye expedientes y asesora. España no ha aprobado todavía su propio régimen sancionador; la Estrategia de Inteligencia Artificial 2024 orienta las políticas públicas. El proyecto de ley orgánica de IA caducó con la disolución de las Cortes de octubre de 2026.",
      "Normas y marcos: ISO/IEC 42001:2023 (sistema de gestión de la IA, certificable), ISO/IEC 23894 (gestión del riesgo de la IA) y NIST AI RMF 1.0 (2023: funciones gobernar, mapear, medir y gestionar).",
      "El detalle jurídico de protección de datos se estudia en el tema I.7; comprueba siempre el calendario en el texto consolidado del Reglamento."
     ]
@@ -2851,7 +2859,7 @@ window.TAI_TEMARIO.II = [
       ],
       [
        "Dimensión outrigger",
-       "Dimensión secundaria referenciada desde OTRA dimensión, no desde la tabla de hechos (preguntado en 2025)",
+       "Dimensión secundaria referenciada desde OTRA dimensión, no desde la tabla de hechos (preguntado en 2025). Kimball aconseja usarla con moderación",
        "Cliente → fecha de alta del cliente"
       ]
      ]
@@ -2859,7 +2867,7 @@ window.TAI_TEMARIO.II = [
     "lista": [
      "Tipos de medidas: aditivas (se suman por todas las dimensiones: importe), semiaditivas (no se suman en el tiempo: saldos, existencias) y no aditivas (porcentajes, ratios).",
      "Tipos de tablas de hechos: transaccionales (un evento por fila), de instantánea periódica (situación al cierre de cada periodo) e instantánea acumulativa (seguimiento de un proceso con varias fechas, como un expediente) y sin hechos (factless: registra que algo ocurrió, como una asistencia).",
-     "Dimensiones lentamente cambiantes (SCD): tipo 0 (no cambia), tipo 1 (sobrescribe: pierde el histórico), tipo 2 (añade una fila nueva con fechas de vigencia y clave subrogada: conserva el histórico), tipo 3 (añade una columna con el valor anterior). Las claves subrogadas son identificadores propios del DW, independientes de las claves de origen."
+     "Dimensiones lentamente cambiantes (SCD): tipo 0 (no cambia), tipo 1 (sobrescribe: pierde el histórico), tipo 2 (añade una fila nueva con fechas de vigencia y clave subrogada: conserva el histórico), tipo 3 (añade una columna con el valor anterior). Los tipos 4 a 7 combinan los anteriores; el 4 usa una minidimensión para los atributos que cambian muy a menudo. Las claves subrogadas son identificadores propios del DW, independientes de las claves de origen."
     ]
    },
    {
@@ -3006,7 +3014,8 @@ window.TAI_TEMARIO.II = [
    "Las cuatro perspectivas del Balanced Scorecard son financiera, clientes, procesos internos y aprendizaje y crecimiento.",
    "k-NN es supervisado (clasificación); k-means es no supervisado (agrupamiento).",
    "Con clases muy desequilibradas, una exactitud alta puede esconder un modelo inútil.",
-   "Bajar el umbral de decisión sube la exhaustividad y suele bajar la precisión."
+   "Bajar el umbral de decisión sube la exhaustividad y suele bajar la precisión.",
+   "Las multas del Reglamento de IA toman la cifra MAYOR (importe fijo o porcentaje); para las pymes, la MENOR."
   ],
   "flashcards": [
    {

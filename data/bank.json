@@ -11766,6 +11766,306 @@
    "c": 2,
    "e": "Es sobreajuste: el modelo memoriza. Se combate con más datos, regularización, parada temprana o un modelo más simple.",
    "src": "propia"
+  },
+  {
+   "id": "P785",
+   "b": "II",
+   "t": 6,
+   "q": "Un sistema de IA generativa ya estaba comercializado antes del 2-8-2026. ¿Hasta cuándo tuvo su proveedor para marcar el contenido sintético según el Reglamento de IA?",
+   "o": [
+    "Hasta el 27 de julio de 2026",
+    "Hasta el 2 de diciembre de 2026",
+    "Hasta el 2 de agosto de 2027",
+    "Hasta el 2 de diciembre de 2027"
+   ],
+   "c": 1,
+   "e": "Art. 111.4 del Reglamento (UE) 2024/1689, añadido por el Reglamento (UE) 2026/1744: los sistemas introducidos en el mercado antes del 2-8-2026 debían cumplir el art. 50.2 a más tardar el 2-12-2026.",
+   "src": "propia"
+  },
+  {
+   "id": "P786",
+   "b": "II",
+   "t": 6,
+   "q": "Una gran empresa factura 1.000 millones de euros al año en todo el mundo y usa una práctica de IA prohibida. ¿Cuál es la multa máxima según el Reglamento de IA?",
+   "o": [
+    "70 millones de euros",
+    "30 millones de euros",
+    "15 millones de euros",
+    "35 millones de euros"
+   ],
+   "c": 0,
+   "e": "Art. 99.3 del Reglamento de IA: hasta 35 millones o el 7 % del volumen de negocios mundial, la cifra mayor. El 7 % de 1.000 millones son 70 millones.",
+   "src": "propia"
+  },
+  {
+   "id": "P787",
+   "b": "II",
+   "t": 6,
+   "q": "Una pyme factura 10 millones de euros al año e incumple la prohibición de una práctica de IA. ¿Cuál es la multa máxima según el Reglamento de IA?",
+   "o": [
+    "7 millones de euros",
+    "35 millones de euros",
+    "700.000 euros",
+    "300.000 euros"
+   ],
+   "c": 2,
+   "e": "Art. 99.6 del Reglamento de IA: a las pymes se les aplica la cifra menor entre el importe fijo (35 millones) y el porcentaje (7 % de 10 millones = 700.000 euros).",
+   "src": "propia"
+  },
+  {
+   "id": "P788",
+   "b": "II",
+   "t": 6,
+   "q": "Según el Reglamento de IA, ¿quién debe hacer la evaluación de impacto en los derechos fundamentales de un sistema de alto riesgo del anexo III usado por un ayuntamiento?",
+   "o": [
+    "El ayuntamiento, como responsable del despliegue",
+    "La Oficina Europea de Inteligencia Artificial",
+    "El proveedor que comercializa el sistema",
+    "El organismo notificado que certifica el sistema"
+   ],
+   "c": 0,
+   "e": "Art. 27.1 del Reglamento de IA: la hacen los responsables del despliegue que sean organismos de Derecho público o entidades privadas que presten servicios públicos.",
+   "src": "propia"
+  },
+  {
+   "id": "P789",
+   "b": "II",
+   "t": 6,
+   "q": "Una tabla de hechos guarda el saldo de cada cuenta al cierre de cada mes. ¿Por qué dimensión NO tiene sentido sumarlo?",
+   "o": [
+    "Por el tipo de cuenta",
+    "Por el tiempo",
+    "Por el cliente",
+    "Por la oficina"
+   ],
+   "c": 1,
+   "e": "El saldo es una medida semiaditiva: se suma por todas las dimensiones menos por el tiempo (Kimball Group, técnicas de modelado dimensional).",
+   "src": "propia"
+  },
+  {
+   "id": "P790",
+   "b": "II",
+   "t": 6,
+   "q": "Se ejecuta GROUP BY ROLLUP (anio, provincia) sobre datos completos de 3 años y 4 provincias. ¿Cuántas filas devuelve?",
+   "o": [
+    "15",
+    "16",
+    "20",
+    "12"
+   ],
+   "c": 1,
+   "e": "12 filas de detalle, 3 subtotales por año y 1 total general: 16. CUBE añadiría 4 subtotales por provincia y daría 20 (documentación de GROUP BY de Microsoft).",
+   "src": "propia"
+  },
+  {
+   "id": "P791",
+   "b": "II",
+   "t": 6,
+   "q": "Un clasificador obtiene 60 verdaderos positivos, 20 falsos positivos y 40 falsos negativos. ¿Cuál es su F1?",
+   "o": [
+    "66,7 %",
+    "75 %",
+    "67,5 %",
+    "60 %"
+   ],
+   "c": 0,
+   "e": "Precisión = 60/80 = 75 %; exhaustividad = 60/100 = 60 %. F1 = 2 · 0,75 · 0,6 / 1,35 = 0,667. El 67,5 % es la media aritmética, no la armónica.",
+   "src": "propia"
+  },
+  {
+   "id": "P792",
+   "b": "III",
+   "t": 4,
+   "q": "Un caso de uso «Imprimir justificante» extiende a «Presentar solicitud». ¿Cómo se dibuja la flecha «extend» en UML?",
+   "o": [
+    "Continua y con rombo relleno junto a «Presentar solicitud»",
+    "Discontinua, de «Presentar solicitud» a «Imprimir justificante»",
+    "Discontinua, de «Imprimir justificante» a «Presentar solicitud»",
+    "Continua, de «Imprimir justificante» a «Presentar solicitud»"
+   ],
+   "c": 2,
+   "e": "La relación «extend» sale del caso que extiende y apunta al caso base, con línea discontinua. En «include» la flecha va del caso base al incluido.",
+   "src": "propia"
+  },
+  {
+   "id": "P793",
+   "b": "III",
+   "t": 4,
+   "q": "En una composición UML, ¿a cuántos objetos compuestos puede pertenecer una misma parte al mismo tiempo?",
+   "o": [
+    "Exactamente a dos",
+    "Como máximo a uno",
+    "A tantos como indique su clase",
+    "Como mínimo a uno"
+   ],
+   "c": 1,
+   "e": "Especificación UML del OMG: en la agregación compuesta, una parte se incluye como máximo en un compuesto a la vez. En la agregación compartida puede estar en varios.",
+   "src": "propia"
+  },
+  {
+   "id": "P794",
+   "b": "III",
+   "t": 4,
+   "q": "Las interfaces X e Y tienen cada una un método default saluda(). ¿Qué ocurre con class Z implements X, Y {}?",
+   "o": [
+    "Compila y usa la versión de X, la primera",
+    "Compila y falla al llamar a saluda()",
+    "Compila y usa la versión de Y, la última",
+    "No compila hasta que Z redefine saluda()"
+   ],
+   "c": 3,
+   "e": "Comprobado con javac: Z hereda dos versiones sin relación y hay que redefinir el método. Dentro se puede llamar a X.super.saluda().",
+   "src": "propia"
+  },
+  {
+   "id": "P795",
+   "b": "III",
+   "t": 4,
+   "q": "Las clases A y B (subclase de A) tienen cada una static String n(), que devuelve «A» y «B». Con A a = new B(), ¿qué devuelve a.n()?",
+   "o": [
+    "Nada: se lanza ClassCastException",
+    "Nada: se produce un error de compilación",
+    "«B», porque decide el tipo del objeto",
+    "«A», porque decide el tipo de la referencia"
+   ],
+   "c": 3,
+   "e": "Comprobado al ejecutarlo: los métodos static no se sobrescriben, se ocultan, y se eligen por el tipo declarado de la referencia.",
+   "src": "propia"
+  },
+  {
+   "id": "P796",
+   "b": "III",
+   "t": 4,
+   "q": "Dado record P(int a) {}, ¿qué valen new P(1).equals(new P(1)) y new P(1) == new P(1)?",
+   "o": [
+    "false y false",
+    "true y false",
+    "false y true",
+    "true y true"
+   ],
+   "c": 1,
+   "e": "Comprobado al ejecutarlo: un record genera equals() a partir de sus componentes; == compara referencias y son dos objetos distintos.",
+   "src": "propia"
+  },
+  {
+   "id": "P797",
+   "b": "III",
+   "t": 4,
+   "q": "Un plazo termina el 31-1-2027 y se amplía con LocalDate.of(2027, 1, 31).plusMonths(1). ¿Qué fecha resulta?",
+   "o": [
+    "2027-03-01",
+    "2027-03-02",
+    "2027-03-03",
+    "2027-02-28"
+   ],
+   "c": 3,
+   "e": "Comprobado al ejecutarlo: plusMonths ajusta al último día válido del mes. Febrero de 2027 tiene 28 días.",
+   "src": "propia"
+  },
+  {
+   "id": "P798",
+   "b": "III",
+   "t": 4,
+   "q": "En Java, una clase del mismo paquete que A, pero que no hereda de ella, accede a un atributo protected de A. ¿Qué ocurre?",
+   "o": [
+    "Accede sin problema",
+    "Falla al ejecutar",
+    "No compila",
+    "Solo puede leerlo"
+   ],
+   "c": 0,
+   "e": "En Java, protected permite el acceso desde el mismo paquete y desde las subclases (comprobado al compilarlo). En UML, # solo alcanza a las subclases.",
+   "src": "propia"
+  },
+  {
+   "id": "P799",
+   "b": "IV",
+   "t": 6,
+   "q": "Un canal con ruido tiene 1 MHz de ancho de banda y una relación señal/ruido de 20 dB. ¿Cuál es su capacidad máxima aproximada?",
+   "o": [
+    "6,66 Mbit/s",
+    "20 Mbit/s",
+    "13,3 Mbit/s",
+    "4,39 Mbit/s"
+   ],
+   "c": 0,
+   "e": "Shannon: 20 dB = 100 veces; C = 1.000.000 · log₂(101) = 6,66 Mbit/s. Usar 20 en vez de 100 da 4,39, que es el error típico.",
+   "src": "propia"
+  },
+  {
+   "id": "P800",
+   "b": "IV",
+   "t": 6,
+   "q": "Un canal de 1 MHz admite 16 niveles de señal según Nyquist y, por el ruido, Shannon da 6,66 Mbit/s. ¿Qué velocidad máxima se puede alcanzar?",
+   "o": [
+    "4 Mbit/s",
+    "8 Mbit/s",
+    "14,66 Mbit/s",
+    "6,66 Mbit/s"
+   ],
+   "c": 3,
+   "e": "Nyquist: 2 · 1 MHz · log₂16 = 8 Mbit/s. Como Shannon limita a 6,66 Mbit/s, manda el menor de los dos.",
+   "src": "propia"
+  },
+  {
+   "id": "P801",
+   "b": "IV",
+   "t": 6,
+   "q": "Un punto de acceso emite 20 dBm, el trayecto pierde 95 dB y la antena receptora gana 6 dB. ¿Qué potencia llega al receptor?",
+   "o": [
+    "−69 dBm",
+    "−121 dBm",
+    "−81 dBm",
+    "−75 dBm"
+   ],
+   "c": 0,
+   "e": "Los decibelios se suman y restan: 20 − 95 + 6 = −69 dBm.",
+   "src": "propia"
+  },
+  {
+   "id": "P802",
+   "b": "IV",
+   "t": 6,
+   "q": "Un enlace óptico dispone de 28 dB. Hay que reservar 3 dB de margen y otros 3 dB para conectores. Con fibra de 0,25 dB/km, ¿qué distancia máxima alcanza?",
+   "o": [
+    "100 km",
+    "88 km",
+    "5,5 km",
+    "112 km"
+   ],
+   "c": 1,
+   "e": "Quedan 28 − 3 − 3 = 22 dB para la fibra; 22 / 0,25 = 88 km.",
+   "src": "propia"
+  },
+  {
+   "id": "P803",
+   "b": "IV",
+   "t": 6,
+   "q": "Hay que conectar servidores a 40 Gbit/s con par trenzado de cobre a 20 metros. ¿Qué categoría de cable se necesita?",
+   "o": [
+    "Cat 7A",
+    "Cat 7",
+    "Cat 6A",
+    "Cat 8"
+   ],
+   "c": 3,
+   "e": "25GBASE-T y 40GBASE-T solo funcionan sobre Cat 8 (2.000 MHz), hasta 30 m. Cat 7 y 7A se quedan en 10 Gbit/s.",
+   "src": "propia"
+  },
+  {
+   "id": "P804",
+   "b": "IV",
+   "t": 6,
+   "q": "¿Qué ataque a WPA2 impulsó, entre otros motivos, la aparición de WPA3?",
+   "o": [
+    "Smurf",
+    "Heartbleed",
+    "POODLE",
+    "KRACK"
+   ],
+   "c": 3,
+   "e": "KRACK (2017) fuerza la reinstalación de una clave en WPA2. Lo preguntó el tribunal en 2019. Heartbleed y POODLE afectan a TLS/SSL, y Smurf usa ICMP.",
+   "src": "propia"
   }
  ],
  "supuestos": [

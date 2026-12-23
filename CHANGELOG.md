@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 2026-12-23
+- **II.6, III.4 e IV.6 contrastados** con el Reglamento de IA consolidado, el OMG, Kimball Group, IEEE, Wi-Fi Alliance, BOE y CCN. Su sello sigue siendo «parcial» e indica qué falta.
+- **Correcciones en III.4**: en «extend» es el caso que extiende quien añade el comportamiento; matiz de la composición (la parte puede retirarse antes de borrar el todo); la generalización no es un tipo de asociación; pattern matching con instanceof es de Java 16 y con switch, de Java 21.
+- **Correcciones en IV.6**: la banda wifi de 5 GHz no es ISM en su totalidad y la de 6 GHz no lo es; Cat 7 y 7A no usan RJ45; EAP-TLS no es el único método de WPA3-Enterprise; CNAF de 2026.
+- **Correcciones en II.6**: papel de la AESIA y situación del régimen sancionador español; quién hace la evaluación de impacto en derechos fundamentales; cifra mayor o menor en las multas; hitos de 2027 (sandbox) y 2030; lista completa de prohibiciones.
+- 20 preguntas nuevas (total: 804).
+
 ## 2026-12-22
 - **I.4**: el Real Decreto-ley 42/2026 (permisos de duelo y nacimiento) se ha convalidado hoy.
 - **IV.6 y II.6 ampliados** con ejercicios resueltos: Nyquist, Shannon, decibelios y presupuesto óptico; métricas de un clasificador, k-means, SCD y OLAP. 20 preguntas nuevas (total: 784).

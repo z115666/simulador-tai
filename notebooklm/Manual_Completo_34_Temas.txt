@@ -3604,7 +3604,7 @@ Tema nuevo del programa de 2026 que mezcla dos mundos. Por un lado, la inteligen
 - OWASP Top 10 para aplicaciones de LLM (https://genai.owasp.org/llm-top-10/)
 
 ### 1. Concepto, evolución y enfoques de la inteligencia artificial
-La inteligencia artificial (IA) es la rama de la informática que desarrolla sistemas capaces de realizar tareas que asociamos con la inteligencia humana: percibir, razonar, aprender, comprender y generar lenguaje o tomar decisiones. El Reglamento europeo de IA define el sistema de IA como un sistema basado en máquinas que, con distintos niveles de autonomía, infiere de la información que recibe cómo generar resultados (predicciones, contenidos, recomendaciones o decisiones) que pueden influir en entornos físicos o virtuales.
+La inteligencia artificial (IA) es la rama de la informática que desarrolla sistemas capaces de realizar tareas que asociamos con la inteligencia humana: percibir, razonar, aprender, comprender y generar lenguaje o tomar decisiones. El Reglamento europeo de IA define el sistema de IA como un sistema basado en máquinas que, con distintos niveles de autonomía y, a veces, capacidad de adaptación tras su despliegue, infiere de la información que recibe cómo generar resultados (predicciones, contenidos, recomendaciones o decisiones) que pueden influir en entornos físicos o virtuales.
 
 Hitos que conviene conocer: Alan Turing propone en 1950 el test que lleva su nombre; el término «inteligencia artificial» nace en la conferencia de Dartmouth (1956); los sistemas expertos dominan los años 70 y 80; el aprendizaje profundo despega hacia 2012 gracias a los datos masivos y a las GPU; en 2017 se publica la arquitectura Transformer, base de los grandes modelos de lenguaje que popularizan la IA generativa desde 2022.
 
@@ -3638,7 +3638,7 @@ Una red neuronal artificial está formada por neuronas organizadas en capas (ent
 | Perceptrón (Rosenblatt, 1958) | Una sola neurona; solo separa clases linealmente separables (no resuelve XOR) | Origen histórico de las redes |
 | Perceptrón multicapa (MLP) | Capas totalmente conectadas | Datos tabulares, clasificación general |
 | Red convolucional (CNN) | Filtros que detectan patrones locales; capas de convolución y agrupamiento (pooling) | Visión artificial: imágenes, OCR, diagnóstico por imagen |
-| Red recurrente (RNN, LSTM, GRU) | Memoria de pasos anteriores; LSTM evita el desvanecimiento del gradiente | Secuencias: series temporales, voz (hoy desplazadas por Transformer en texto) |
+| Red recurrente (RNN, LSTM, GRU) | Memoria de pasos anteriores; LSTM reduce el desvanecimiento del gradiente | Secuencias: series temporales, voz (hoy desplazadas por Transformer en texto) |
 | Transformer (2017) | Mecanismo de atención (self-attention) que relaciona todos los elementos de la secuencia en paralelo | Grandes modelos de lenguaje, traducción, también visión |
 | GAN | Dos redes compiten: generador y discriminador | Generación de imágenes sintéticas |
 | Modelos de difusión | Aprenden a eliminar ruido paso a paso | Generación de imágenes a partir de texto |
@@ -3701,13 +3701,15 @@ Un proyecto de aprendizaje automático sigue un ciclo: definir el problema, obte
 | 27-7-2026 | Entrada en vigor del Reglamento (UE) 2026/1744 (Ómnibus digital sobre IA), publicado en el DOUE el 24-7-2026 |
 | 2-8-2026 | Fecha general de aplicación, con las obligaciones de transparencia del art. 50. El alto riesgo queda aplazado |
 | 2-12-2026 | Nuevas prohibiciones añadidas por el Ómnibus (contenido sexual íntimo no consentido generado con IA y material de abuso sexual de menores) y plazo para que los sistemas generativos ya comercializados marquen su contenido |
+| 2-8-2027 | Cada Estado debe tener operativo al menos un espacio controlado de pruebas (sandbox, art. 57) |
 | 2-12-2027 | Obligaciones de los sistemas de alto riesgo del anexo III (empleo, educación, biometría, servicios esenciales, migración, justicia…) |
 | 2-8-2028 | Obligaciones de los sistemas de alto riesgo integrados en productos regulados (anexo I) |
+| 2-8-2030 | Límite para adaptar los sistemas de alto riesgo que ya usaban las autoridades públicas (art. 111) |
 
-- Enfoque basado en el riesgo: riesgo inaceptable (prácticas prohibidas, como la puntuación social, la manipulación subliminal o la explotación de vulnerabilidades), alto riesgo (gestión de riesgos, calidad de los datos, documentación técnica, registro de actividad, transparencia, supervisión humana, precisión y ciberseguridad, evaluación de la conformidad y, para ciertos responsables del despliegue, evaluación de impacto en los derechos fundamentales), riesgo limitado (transparencia: informar de que se interactúa con una IA y marcar el contenido sintético) y riesgo mínimo (sin obligaciones específicas).
-- Sanciones máximas: hasta 35 millones de euros o el 7 % del volumen de negocios mundial por prácticas prohibidas; hasta 15 millones o el 3 % por otros incumplimientos; hasta 7,5 millones o el 1 % por facilitar información incorrecta.
+- Enfoque basado en el riesgo: riesgo inaceptable (prácticas prohibidas del art. 5: manipulación subliminal, explotación de vulnerabilidades, puntuación social, predecir delitos solo por el perfil de una persona, crear bases de reconocimiento facial con imágenes captadas masivamente de Internet o de cámaras, inferir emociones en el trabajo o en la escuela, categorizar por biometría para deducir raza o ideología e identificación biométrica remota en tiempo real con fines policiales, salvo excepciones), alto riesgo (gestión de riesgos, calidad de los datos, documentación técnica, registro de actividad, transparencia, supervisión humana, precisión y ciberseguridad, evaluación de la conformidad y, evaluación de impacto en los derechos fundamentales, que hacen los organismos públicos y las entidades privadas que prestan servicios públicos, art. 27), riesgo limitado (transparencia: informar de que se interactúa con una IA y marcar el contenido sintético) y riesgo mínimo (sin obligaciones específicas).
+- Sanciones máximas: hasta 35 millones de euros o el 7 % del volumen de negocios mundial por prácticas prohibidas; hasta 15 millones o el 3 % por otros incumplimientos; hasta 7,5 millones o el 1 % por facilitar información incorrecta. Se aplica la cifra MAYOR; a las pymes, la MENOR (art. 99). A los proveedores de modelos de uso general los multa la Comisión: hasta 15 millones o el 3 % (art. 101).
 - Agentes: proveedor (desarrolla el sistema y lo comercializa) y responsable del despliegue (lo usa bajo su autoridad, por ejemplo una Administración pública).
-- España: AESIA (Agencia Española de Supervisión de la Inteligencia Artificial, con sede en A Coruña; Estatuto aprobado por el RD 729/2023) es la autoridad de vigilancia del mercado; la Estrategia de Inteligencia Artificial 2024 orienta las políticas públicas. El proyecto de ley española de IA decayó con la disolución de las Cortes en 2026.
+- España: AESIA (Agencia Española de Supervisión de la Inteligencia Artificial, con sede en A Coruña; Estatuto aprobado por el RD 729/2023) es la agencia estatal creada para supervisar la IA: inspecciona, instruye expedientes y asesora. España no ha aprobado todavía su propio régimen sancionador; la Estrategia de Inteligencia Artificial 2024 orienta las políticas públicas. El proyecto de ley orgánica de IA caducó con la disolución de las Cortes de octubre de 2026.
 - Normas y marcos: ISO/IEC 42001:2023 (sistema de gestión de la IA, certificable), ISO/IEC 23894 (gestión del riesgo de la IA) y NIST AI RMF 1.0 (2023: funciones gobernar, mapear, medir y gestionar).
 - El detalle jurídico de protección de datos se estudia en el tema I.7; comprueba siempre el calendario en el texto consolidado del Reglamento.
 
@@ -3739,11 +3741,11 @@ Bill Inmon define el data warehouse como una colección de datos orientada a tem
 | Dimensión degenerada | Atributo de dimensión sin tabla propia, guardado en los hechos | Número de factura |
 | Dimensión basura (junk) | Agrupa indicadores y banderas sueltas de baja cardinalidad | Tipo de pago, urgente sí/no |
 | Dimensión de rol (role-playing) | Una misma dimensión usada con papeles distintos | Fecha de pedido y fecha de envío |
-| Dimensión outrigger | Dimensión secundaria referenciada desde OTRA dimensión, no desde la tabla de hechos (preguntado en 2025) | Cliente → fecha de alta del cliente |
+| Dimensión outrigger | Dimensión secundaria referenciada desde OTRA dimensión, no desde la tabla de hechos (preguntado en 2025). Kimball aconseja usarla con moderación | Cliente → fecha de alta del cliente |
 
 - Tipos de medidas: aditivas (se suman por todas las dimensiones: importe), semiaditivas (no se suman en el tiempo: saldos, existencias) y no aditivas (porcentajes, ratios).
 - Tipos de tablas de hechos: transaccionales (un evento por fila), de instantánea periódica (situación al cierre de cada periodo) e instantánea acumulativa (seguimiento de un proceso con varias fechas, como un expediente) y sin hechos (factless: registra que algo ocurrió, como una asistencia).
-- Dimensiones lentamente cambiantes (SCD): tipo 0 (no cambia), tipo 1 (sobrescribe: pierde el histórico), tipo 2 (añade una fila nueva con fechas de vigencia y clave subrogada: conserva el histórico), tipo 3 (añade una columna con el valor anterior). Las claves subrogadas son identificadores propios del DW, independientes de las claves de origen.
+- Dimensiones lentamente cambiantes (SCD): tipo 0 (no cambia), tipo 1 (sobrescribe: pierde el histórico), tipo 2 (añade una fila nueva con fechas de vigencia y clave subrogada: conserva el histórico), tipo 3 (añade una columna con el valor anterior). Los tipos 4 a 7 combinan los anteriores; el 4 usa una minidimensión para los atributos que cambian muy a menudo. Las claves subrogadas son identificadores propios del DW, independientes de las claves de origen.
 
 ### 11. ETL, big data y nuevas arquitecturas de datos
 - ETL: extracción de las fuentes, transformación (limpieza, homogeneización, cálculo, deduplicación) en un área intermedia (staging) y carga en el DW. ELT: se carga primero en bruto y se transforma dentro del destino (habitual en la nube). Carga completa frente a incremental; captura de cambios (CDC).
@@ -3823,6 +3825,7 @@ Un modelo revisa 1.000 solicitudes para detectar fraude. Hay 50 fraudes reales: 
 - k-NN es supervisado (clasificación); k-means es no supervisado (agrupamiento).
 - Con clases muy desequilibradas, una exactitud alta puede esconder un modelo inútil.
 - Bajar el umbral de decisión sube la exhaustividad y suele bajar la precisión.
+- Las multas del Reglamento de IA toman la cifra MAYOR (importe fijo o porcentaje); para las pymes, la MENOR.
 
 ### Flashcards de memorización rápida
 - **P:** Tipos de aprendizaje automático **R:** Supervisado (datos etiquetados: clasificación y regresión), no supervisado (sin etiquetas: clustering), por refuerzo (recompensas) y semi/autosupervisado.
@@ -4802,6 +4805,7 @@ Frente a la programación estructurada, que separa datos y procedimientos, la PO
 - Generalización y especialización: la subclase hereda propiedades, comportamiento y relaciones y puede añadir los suyos; la superclase reúne lo común.
 - Herencia simple (una superclase) frente a herencia múltiple (varias superclases: C++ y Python la permiten; Java y C# solo con interfaces). La herencia múltiple puede provocar el problema del diamante.
 - Composición frente a herencia: «favorece la composición sobre la herencia» (GoF) porque reduce el acoplamiento entre clases.
+- La reusabilidad también se considera característica del modelo: en 2018 el tribunal la puso junto a la modularidad y la abstracción, y la intrusa era la «durabilidad».
 
 ### 3. Sobrecarga, sobrescritura y otros mecanismos
 | Concepto | Sobrecarga (overloading) | Sobrescritura (overriding) |
@@ -4832,8 +4836,9 @@ Frente a la programación estructurada, que separa datos y procedimientos, la PO
 - Para acceder directamente a los atributos desde cualquier otro objeto sin pasar por métodos, deberían ser public (aunque la buena práctica de encapsulación es private + getters y setters).
 - Object es la clase raíz de toda la jerarquía en Java: aporta equals(), hashCode(), toString(), getClass() y clone(). Si se sobrescribe equals() hay que sobrescribir también hashCode().
 - Clases e interfaces: desde Java 8 las interfaces pueden tener métodos default y static; desde Java 9, privados. Una clase puede implementar varias interfaces.
-- Novedades útiles: record (Java 16, clases inmutables de datos), clases selladas sealed / permits (Java 17), pattern matching con instanceof y switch (Java 21).
-- Pruebas unitarias con JUnit (versiones 5 y 6): métodos anotados con @Test y aserciones como assertEquals(esperado, real); por ejemplo, assertEquals(3, service.calcularMatriculas(3)).
+- Novedades útiles: record (Java 16, clases inmutables de datos), clases selladas sealed / permits (Java 17), pattern matching con instanceof (Java 16) y con switch (Java 21).
+- Pruebas unitarias con JUnit (versiones 5 y 6): métodos anotados con @Test y aserciones como assertEquals(esperado, real); por ejemplo, assertEquals(3, service.calcularMatriculas(3)). Hay que crear antes el objeto con new: sobre una referencia null salta NullPointerException.
+- Fechas en Java (java.time): LocalDate es solo la fecha; LocalTime, solo la hora; LocalDateTime, fecha y hora sin zona (preguntado en 2024 para un plazo de presentación); OffsetTime, hora con desfase; ZonedDateTime, fecha y hora con zona horaria. Son inmutables: plusDays() devuelve otro objeto.
 
 ### 5. Ventajas e inconvenientes de la orientación a objetos
 | Ventajas | Inconvenientes |
@@ -4893,7 +4898,7 @@ Un patrón de diseño es una solución probada y reutilizable a un problema de d
 - Patrones arquitectónicos (no son GoF): MVC (Modelo-Vista-Controlador), capas, cliente-servidor, microservicios, DAO (Data Access Object: encapsula el acceso a datos) y DTO. Antipatrones: objeto dios (God object), código espagueti, martillo de oro.
 
 ### 8. UML: lenguaje y tipos de diagramas
-UML (Unified Modeling Language) es el lenguaje gráfico estándar para especificar, visualizar, construir y documentar sistemas software. Lo mantiene el OMG (Object Management Group); también es la norma ISO/IEC 19505. La versión vigente es UML 2.5.1 (2017); el tribunal la ha preguntado como «2.5». UML es un lenguaje, no una metodología, y modela tanto la estructura (estática) como el comportamiento (dinámica) en todas las fases del ciclo de vida.
+UML (Unified Modeling Language) es el lenguaje gráfico estándar para especificar, visualizar, construir y documentar sistemas software. Lo mantiene el OMG (Object Management Group); también es la norma ISO/IEC 19505. La versión vigente es UML 2.5.1 (diciembre de 2017), que sustituye a la 2.5 (2015); el tribunal la ha preguntado como «2.5». UML es un lenguaje, no una metodología, y modela tanto la estructura (estática) como el comportamiento (dinámica) en todas las fases del ciclo de vida.
 
 | Categoría | Diagrama | Para qué sirve |
 | --- | --- | --- |
@@ -4912,7 +4917,7 @@ UML (Unified Modeling Language) es el lenguaje gráfico estándar para especific
 | Interacción | Tiempos (timing) | Cambios de estado a lo largo de un eje temporal |
 | Interacción | Visión global de la interacción | Combina diagramas de actividad y de interacción |
 
-- Relaciones en el diagrama de casos de uso: asociación (actor–caso de uso), «include» (el caso base SIEMPRE incluye al otro), «extend» (el caso extendido añade comportamiento opcional bajo una condición) y generalización entre actores o entre casos de uso. Un actor es un rol externo (persona, sistema u organización), por ejemplo ciudadano, ayuntamiento o administrador del sistema.
+- Relaciones en el diagrama de casos de uso: asociación (actor–caso de uso), «include» (el caso base SIEMPRE incluye al otro), «extend» (el caso que EXTIENDE añade comportamiento opcional al caso base bajo una condición, en un punto de extensión) y generalización entre actores o entre casos de uso. Las dos primeras se dibujan con flecha discontinua: en «include» va del caso base al incluido; en «extend», del que extiende al base. Un actor es un rol externo (persona, sistema u organización), por ejemplo ciudadano, ayuntamiento o administrador del sistema.
 - En Métrica v3 el escenario concreto de un caso de uso se detalla con diagramas de interacción (secuencia o comunicación); el ciclo de vida de los objetos de una clase, con el diagrama de transición de estados.
 - Mecanismos de extensión de UML: estereotipos («entity», «boundary», «control»), valores etiquetados y restricciones (OCL, Object Constraint Language).
 
@@ -4921,16 +4926,16 @@ UML (Unified Modeling Language) es el lenguaje gráfico estándar para especific
 | --- | --- | --- |
 | Asociación | Línea continua, con nombre, roles y multiplicidad | Relación estructural entre clases |
 | Agregación | Línea con rombo VACÍO en el lado del todo | «Tiene un»: relación todo-parte débil; las partes pueden existir sin el todo |
-| Composición | Línea con rombo RELLENO en el lado del todo | Todo-parte fuerte: las partes nacen y mueren con el todo |
+| Composición | Línea con rombo RELLENO en el lado del todo | Todo-parte fuerte: cada parte pertenece como máximo a UN todo a la vez y, normalmente, se borra con él. UML permite retirar una parte antes de borrar el todo |
 | Generalización (herencia) | Línea con triángulo hueco apuntando a la superclase | «Es un» |
 | Realización | Línea discontinua con triángulo hueco | Una clase implementa una interfaz |
 | Dependencia | Línea discontinua con flecha abierta | Una clase usa a otra de forma temporal |
 | Clase asociación | Clase unida con línea discontinua a una asociación | Atributos propios de la relación |
 
 - Compartimentos de una clase: nombre, atributos y operaciones. Formato: visibilidad nombre : tipo = valor inicial. Elementos static subrayados; abstractos en cursiva o con {abstract}.
-- Visibilidad: + public, − private, # protected, ~ package.
+- Visibilidad: + public, − private, # protected, ~ package. En UML, # solo llega a las subclases; en Java, protected incluye además a las clases del mismo paquete.
 - Multiplicidad: 1 (exactamente uno), 0..1 (cero o uno), * o 0..* (cero o muchos), 1..* (uno o muchos), n..m (rango). En una relación en la que un trámite puede tener cero o muchas solicitudes de representación y cada solicitud pertenece a un único trámite, la multiplicidad es 0..* en un extremo y 1 en el otro.
-- Los tipos de asociación son: asociación simple, agregación, composición, generalización, realización y dependencia; la «dispersión» NO es un tipo de relación UML.
+- Relaciones UML: asociación (simple, agregación o composición), generalización, realización y dependencia. El tribunal preguntó en 2019 por los «tipos de asociación»: la agregación lo es; la «dispersión» NO existe en UML.
 
 ### 10. Reconocer un patrón en el código
 En los supuestos el tribunal enseña un fragmento de código o describe un problema y pide el patrón. Estas son las señales que lo delatan.
@@ -4979,6 +4984,8 @@ En los supuestos el tribunal enseña un fragmento de código o describe un probl
 - De UML a Java. Composición: la clase Expediente crea sus Documento dentro y no los entrega fuera. Agregación: Departamento recibe por parámetro una lista de Empleado que ya existía. Dependencia: el método enviar(Correo c) usa Correo, pero no lo guarda en ningún atributo.
 - Multiplicidad y atributos: 1 es una referencia obligatoria; 0..1, una referencia que puede ser null u Optional; * es una colección, como List<Documento>.
 - Navegabilidad: una flecha de Pedido hacia Cliente significa que Pedido conoce a Cliente; al revés, no.
+- Dos interfaces con el mismo método default: la clase que implementa ambas no compila hasta que lo redefine. Dentro puede elegir una con X.super.saluda().
+- Los record comparan por contenido: con record P(int a) {}, new P(1).equals(new P(1)) da true, aunque == da false.
 - Lectura de un caso. «Un expediente tiene uno o varios documentos, que se borran con él. Lo tramita un solo funcionario, que puede llevar muchos expedientes». Solución: composición de Expediente (1) a Documento (1..*) y asociación entre Funcionario (1) y Expediente (0..*).
 
 ### 12. Cómo lo pregunta el tribunal
@@ -5007,6 +5014,7 @@ En los supuestos el tribunal enseña un fragmento de código o describe un probl
 - Al sobrescribir se puede ampliar la visibilidad, nunca reducirla.
 - final en una referencia impide reasignarla, no modificar el objeto.
 - Strategy y State tienen casi el mismo código: en Strategy elige el cliente; en State, el propio objeto.
+- En «extend» la flecha sale del caso que extiende y llega al caso base; en «include» sale del base y llega al incluido.
 
 ### Flashcards de memorización rápida
 - **P:** Instancia **R:** Ejemplar concreto e individualizado de una clase con su propio estado.
@@ -8097,7 +8105,7 @@ Tema amplio de fundamentos de telecomunicaciones que el INAP pregunta con datos 
 - Fibra óptica: multimodo (núcleo 50 o 62,5 µm, ventanas de 850 y 1300 nm, distancias cortas) y monomodo (núcleo unos 9 µm, ventanas de 1310 y 1550 nm, largas distancias). La fibra óptica plástica (POF) tiene un núcleo MAYOR (alrededor de 1 mm), más barata, para distancias cortas.
 - Modos: símplex (un solo sentido), semidúplex o half-duplex (ambos sentidos, no a la vez) y dúplex o full-duplex (ambos a la vez). Transmisión serie o paralelo, síncrona o asíncrona.
 - Conmutación de circuitos: camino dedicado y exclusivo durante toda la comunicación (telefonía clásica). Conmutación de paquetes: datos troceados que comparten los enlaces, por datagramas (IP) o por circuitos virtuales (MPLS, antiguamente X.25, Frame Relay y ATM).
-- Wifi: 802.11n = Wi-Fi 4, 802.11ac = Wi-Fi 5, 802.11ax = Wi-Fi 6 (6E en 6 GHz) y 802.11be = Wi-Fi 7, que funciona en 2,4, 5 y 6 GHz. Seguridad: WEP (rota) < WPA < WPA2 (AES-CCMP) < WPA3 (SAE). WPA3-Enterprise exige 802.1X con un servidor RADIUS (EAP-TLS).
+- Wifi: 802.11n = Wi-Fi 4, 802.11ac = Wi-Fi 5, 802.11ax = Wi-Fi 6 (6E en 6 GHz) y 802.11be = Wi-Fi 7, que funciona en 2,4, 5 y 6 GHz. Seguridad: WEP (rota) < WPA < WPA2 (AES-CCMP) < WPA3 (SAE). WPA3-Enterprise exige 802.1X con un servidor RADIUS (por ejemplo, con EAP-TLS).
 - Bluetooth: banda ISM de 2,4 GHz (NO 5 GHz). Piconet = un maestro y hasta 7 esclavos activos; scatternet = grupo de piconets interconectadas. Bluetooth LE usa 40 canales de 2 MHz (3 de anuncio primario).
 - Móviles: 2G GSM, 3G UMTS, 4G LTE, 5G NR. El segundo dividendo digital liberó la banda de 700 MHz de la TDT para el 5G (en España, en 2020). Bandas 5G pioneras: 700 MHz, 3,5 GHz y 26 GHz.
 - VoIP: SIP (puerto 5060 en UDP y TCP; 5061 con TLS) y la familia H.323 de la UIT-T (H.225 señalización, H.245 control de la comunicación multimedia); la voz viaja en RTP. El NAT provoca cortes en las llamadas SIP con el exterior (se resuelve con STUN, TURN, ICE o un SBC).
@@ -8142,11 +8150,11 @@ Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o ca
 ### 3. Medios de transmisión guiados
 | Medio | Características | Datos clave |
 | --- | --- | --- |
-| Par trenzado UTP / FTP / STP | Pares de cobre trenzados para reducir interferencias; con o sin apantallar | Categorías: Cat 5e (1 Gbit/s, 100 MHz), Cat 6 (250 MHz; 10 Gbit/s hasta 55 m), Cat 6A (10 Gbit/s a 100 m, 500 MHz), Cat 7 y 7A (600 y 1000 MHz), Cat 8 (25 y 40 Gbit/s, 2000 MHz, hasta 30 m). Conector RJ45. Norma ANSI/TIA-568 e ISO/IEC 11801 |
+| Par trenzado UTP / FTP / STP | Pares de cobre trenzados para reducir interferencias; con o sin apantallar | Categorías: Cat 5e (1 Gbit/s, 100 MHz), Cat 6 (250 MHz; 10 Gbit/s hasta 55 m), Cat 6A (10 Gbit/s a 100 m, 500 MHz), Cat 7 y 7A (600 y 1000 MHz), Cat 8 (25 y 40 Gbit/s, 2000 MHz, hasta 30 m). Conector RJ45, salvo Cat 7 y 7A, que usan otros (como TERA) y que la TIA no reconoce: solo están en la norma ISO/IEC. Norma ANSI/TIA-568 e ISO/IEC 11801 |
 | Coaxial | Conductor central, dieléctrico, malla y cubierta; más inmune al ruido | Televisión por cable (HFC, DOCSIS), antiguas redes 10BASE2 y 10BASE5 |
 | Fibra multimodo | Núcleo grande (50 o 62,5 µm); varios modos de propagación (dispersión modal); fuente LED o VCSEL | Ventanas de 850 y 1300 nm; distancias de cientos de metros a 2 km; categorías OM1 a OM5 |
 | Fibra monomodo | Núcleo muy fino (8-10 µm); un solo modo; láser | Ventanas de 1310 y 1550 nm; decenas a cientos de km; OS1 y OS2 |
-| Fibra óptica plástica (POF) | Núcleo de plástico mucho mayor que el de vidrio (alrededor de 1 mm), fácil de instalar | Corta distancia (decenas de metros): hogar, automoción |
+| Fibra óptica plástica (POF) | Núcleo de plástico (polimetilmetacrilato, PMMA) mucho mayor que el de vidrio (alrededor de 1 mm), fácil de instalar | Corta distancia (decenas de metros): hogar, automoción |
 
 - Ventajas de la fibra: enorme ancho de banda, baja atenuación, inmunidad a interferencias electromagnéticas, no radia (más segura), ligera. Inconvenientes: conectorización y empalmes más delicados y caros.
 - Conectores de fibra: LC (el más habitual en centros de datos), SC, ST, MPO/MTP (multifibra para 40 y 100 Gbit/s). Transceptores enchufables: SFP (1 Gbit/s), SFP+ (10 Gbit/s), SFP28 (25 Gbit/s), QSFP+ (40 Gbit/s), QSFP28 (100 Gbit/s).
@@ -8154,11 +8162,11 @@ Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o ca
 
 ### 4. Medios no guiados
 - En los medios no guiados (inalámbricos) la señal se propaga por el aire o el vacío y hacen falta antenas para emitirla y captarla. Las antenas pueden ser omnidireccionales o direccionales.
-- Radio: ondas que atraviesan obstáculos, omnidireccionales; bandas ISM (industrial, científica y médica) de uso libre: 2,4 GHz y 5 GHz, además de 6 GHz para wifi.
+- Radio: ondas que atraviesan obstáculos, omnidireccionales; bandas ISM (industrial, científica y médica; ICM en español): 2,4 GHz y 5,8 GHz, entre otras. El wifi usa 2,4, 5 y 6 GHz sin licencia, pero solo la parte alta de los 5 GHz (5.725-5.875 MHz) es ISM, y la de 6 GHz no lo es. Los 5 GHz tienen menor alcance que los 2,4 GHz.
 - Microondas terrestres: enlaces punto a punto con visión directa entre antenas parabólicas.
 - Satélite: geoestacionarios (GEO, a unos 35.786 km, latencia alta, alrededor de 250 ms por trayecto), de órbita media (MEO, como GPS y Galileo) y de órbita baja (LEO, como Starlink o OneWeb, menor latencia).
 - Infrarrojos y luz visible (Li-Fi): corto alcance, no atraviesan paredes.
-- Espectro radioeléctrico: bien de dominio público; en España lo gestiona el Ministerio para la Transformación Digital y de la Función Pública a través del Cuadro Nacional de Atribución de Frecuencias (CNAF), conforme a la Ley 11/2022, General de Telecomunicaciones.
+- Espectro radioeléctrico: bien de dominio público; en España lo gestiona el Ministerio para la Transformación Digital y de la Función Pública a través del Cuadro Nacional de Atribución de Frecuencias (CNAF, aprobado por la Orden TDF/732/2026, de 10 de julio), conforme a la Ley 11/2022, General de Telecomunicaciones.
 
 ### 5. Modos de comunicación y equipos
 | Modo | Descripción | Ejemplo |
@@ -8214,15 +8222,15 @@ Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o ca
 | 802.11be (2024) | Wi-Fi 7 | 2,4, 5 y 6 GHz | Unos 46 Gbit/s; canales de 320 MHz, 4096-QAM y MLO (operación multienlace) |
 
 - Componentes: estaciones (clientes), puntos de acceso (AP), controlador inalámbrico (WLC) en arquitecturas centralizadas, y SSID (nombre de la red). Modos: infraestructura (con AP) y ad hoc (entre clientes). Acceso al medio: CSMA/CA, con RTS/CTS opcional.
-- Seguridad: WEP (RC4, roto, no usar), WPA (TKIP, transitorio), WPA2 (AES-CCMP; Personal con clave compartida PSK o Enterprise con 802.1X), WPA3 (2018): en modo Personal usa SAE (Simultaneous Authentication of Equals), que resiste los ataques de diccionario fuera de línea; en modo Enterprise usa 802.1X con un servidor RADIUS y EAP (EAP-TLS con certificados) y ofrece un modo de 192 bits.
+- Seguridad: WEP (RC4, roto, no usar), WPA (TKIP, transitorio), WPA2 (AES-CCMP; Personal con clave compartida PSK o Enterprise con 802.1X), WPA3 (2018): en modo Personal usa SAE (Simultaneous Authentication of Equals), que resiste los ataques de diccionario fuera de línea; en modo Enterprise usa 802.1X con un servidor RADIUS y EAP (EAP-TLS con certificados es el método más seguro, pero no el único) y ofrece un modo de 192 bits con GCMP-256. WPA3 obliga a proteger las tramas de gestión (PMF). Surgió, entre otros motivos, tras el ataque KRACK contra WPA2 (preguntado en 2019).
 - WPS (Wi-Fi Protected Setup): conexión simplificada con PIN, botón (PBC), NFC o USB. El método PIN es vulnerable a fuerza bruta: debe desactivarse.
-- Amenazas: punto de acceso falso o gemelo malvado (evil twin), desautenticación, escucha, wardriving. Medidas: WPA3 o WPA2-Enterprise, segmentar invitados, WIPS (sistema de prevención de intrusiones inalámbricas), y la guía CCN-STIC 816.
+- Amenazas: punto de acceso falso o gemelo malvado (evil twin), desautenticación, escucha, wardriving. Medidas: WPA3 o WPA2-Enterprise, segmentar invitados, WIPS (sistema de prevención de intrusiones inalámbricas), y la guía CCN-STIC 816 (Seguridad en redes inalámbricas en el ENS).
 - Portal cautivo: página web que controla el acceso de los usuarios a una red, normalmente inalámbrica y de invitados.
 
 ### 9. Redes inalámbricas personales e IoT
 | Tecnología | Datos clave |
 | --- | --- |
-| Bluetooth clásico (IEEE 802.15.1 en su origen) | Banda ISM de 2,4 GHz, 79 canales de 1 MHz con salto de frecuencia. Piconet: un maestro y hasta 7 esclavos activos; scatternet: varias piconets interconectadas |
+| Bluetooth clásico (IEEE 802.15.1 en su origen) | Banda ISM de 2,4 GHz, 79 canales de 1 MHz con salto de frecuencia. Es una tecnología WPAN; su pila incluye los protocolos LMP y L2CAP. Piconet: un maestro y hasta 7 esclavos activos; scatternet: varias piconets interconectadas |
 | Bluetooth Low Energy (BLE, desde 4.0) | Bajo consumo; 40 canales de 2 MHz (3 de anuncio primario: 37, 38 y 39). Bluetooth 5.0 añadió el anuncio extendido (extended advertising), que aprovecha los 40 canales (3 primarios y 37 secundarios; preguntado), y mayor alcance y velocidad |
 | Zigbee (IEEE 802.15.4) | Bajo consumo y baja velocidad; redes en malla para domótica |
 | Thread y Matter | Malla IPv6 sobre 802.15.4 / estándar de interoperabilidad del hogar conectado |
@@ -8271,7 +8279,7 @@ Son pocas fórmulas y se resuelven a mano si dominas las potencias de 2 y los de
 - Caso: 60 llamadas simultáneas con G.711. Cada una ocupa unos 87 kbit/s por sentido en Ethernet contando cabeceras, no 64: 60 · 87 ≈ 5,2 Mbit/s. Con G.729, unos 31 kbit/s: 1,9 Mbit/s.
 
 ### 12. Cómo lo pregunta el tribunal
-- Datos concretos: longitudes de onda de la fibra monomodo (1310 y 1550 nm), categoría de cable para una velocidad (Cat 6A para 10 Gbit/s a 100 m y 500 MHz; Cat 8 para 25 a 40 Gbit/s), nombre comercial de cada 802.11 (Wi-Fi 6 = 802.11ax; 802.11be funciona en 2,4, 5 y 6 GHz), canales de BLE, puerto de SIP, banda del segundo dividendo digital (700 MHz).
+- Datos concretos: longitudes de onda de la fibra monomodo (1310 y 1550 nm), categoría de cable para una velocidad (Cat 6A para 10 Gbit/s a 100 m y 500 MHz; Cat 8 para 25 a 40 Gbit/s), nombre comercial de cada 802.11 (Wi-Fi 6 = 802.11ax; 802.11be funciona en 2,4, 5 y 6 GHz; en 2023 el tribunal no contó 802.11ax, aunque su variante Wi-Fi 6E también llega a 6 GHz), canales de BLE, puerto de SIP, banda del segundo dividendo digital (700 MHz).
 - Definiciones: atenuación, conmutación de circuitos, scatternet, VPLS, CDMA, medios no guiados, UIT.
 - Supuesto: wifi para profesores con WPA3-Enterprise (RADIUS y EAP-TLS), cortes de VoIP con el exterior por NAT, elección de estándar wifi o de cableado.
 
@@ -8293,6 +8301,7 @@ Son pocas fórmulas y se resuelven a mano si dominas las potencias de 2 y los de
 - 3 dB es el doble de potencia y 10 dB, diez veces: los decibelios se suman, las veces se multiplican.
 - En la fórmula de Shannon, S/N va en veces, no en dB: 30 dB son 1.000.
 - Baudios no es bit/s: hay que multiplicar por los bits de cada símbolo.
+- Cat 7 y 7A no usan RJ45 ni dan 25 o 40 Gbit/s: para eso hace falta Cat 8 (hasta 30 m).
 
 ### Flashcards de memorización rápida
 - **P:** Medios guiados y no guiados **R:** Guiados: par trenzado, coaxial y fibra. No guiados: radio, microondas, satélite e infrarrojos (necesitan antenas).

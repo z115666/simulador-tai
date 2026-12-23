@@ -50,6 +50,8 @@ ok('Redes /22',red('10.30.20.0/22')=='10.30.20.0/22' and red('10.30.22.0/22')=='
 from math import log2,log10
 ok('Nyquist y Shannon',2*4000*log2(16)==32000 and round(3100*log2(1001))==30898); ok('Presupuesto óptico',round(20*.35+4*.5+2*.1,1)==9.2 and round(-9.2+20,1)==10.8); ok('23 dB = 200',round(10**2.3)==200)
 ok('Métricas II.6',(970/1000,round(40/60,3),40/50,round(80/110,3),round(930/950,3))==(.97,.667,.8,.727,.979))
+ok('Shannon 1 MHz y 20 dB',round(1e6*log2(101)/1e6,2)==6.66 and round(log2(21),2)==4.39 and 2*log2(16)==8); ok('Enlaces',20-95+6==-69 and (28-3-3)/.25==88)
+ok('F1 66,7 %',round(2*.75*.6/1.35,3)==.667); ok('ROLLUP 16 y CUBE 20',(3*4+3+1,3*4+3+4+1)==(16,20)); ok('Multas RIA',(round(max(35e6,.07*1e9)),round(min(35e6,.07*1e7)))==(70000000,700000))
 for n,c in r: 
     if not c: print('MAL',n)
 print(len(r),'cálculos;',sum(c for _,c in r),'correctos')

@@ -2729,7 +2729,7 @@ window.TAI_TEMARIO.IV = [
    "Fibra óptica: multimodo (núcleo 50 o 62,5 µm, ventanas de 850 y 1300 nm, distancias cortas) y monomodo (núcleo unos 9 µm, ventanas de 1310 y 1550 nm, largas distancias). La fibra óptica plástica (POF) tiene un núcleo MAYOR (alrededor de 1 mm), más barata, para distancias cortas.",
    "Modos: símplex (un solo sentido), semidúplex o half-duplex (ambos sentidos, no a la vez) y dúplex o full-duplex (ambos a la vez). Transmisión serie o paralelo, síncrona o asíncrona.",
    "Conmutación de circuitos: camino dedicado y exclusivo durante toda la comunicación (telefonía clásica). Conmutación de paquetes: datos troceados que comparten los enlaces, por datagramas (IP) o por circuitos virtuales (MPLS, antiguamente X.25, Frame Relay y ATM).",
-   "Wifi: 802.11n = Wi-Fi 4, 802.11ac = Wi-Fi 5, 802.11ax = Wi-Fi 6 (6E en 6 GHz) y 802.11be = Wi-Fi 7, que funciona en 2,4, 5 y 6 GHz. Seguridad: WEP (rota) < WPA < WPA2 (AES-CCMP) < WPA3 (SAE). WPA3-Enterprise exige 802.1X con un servidor RADIUS (EAP-TLS).",
+   "Wifi: 802.11n = Wi-Fi 4, 802.11ac = Wi-Fi 5, 802.11ax = Wi-Fi 6 (6E en 6 GHz) y 802.11be = Wi-Fi 7, que funciona en 2,4, 5 y 6 GHz. Seguridad: WEP (rota) < WPA < WPA2 (AES-CCMP) < WPA3 (SAE). WPA3-Enterprise exige 802.1X con un servidor RADIUS (por ejemplo, con EAP-TLS).",
    "Bluetooth: banda ISM de 2,4 GHz (NO 5 GHz). Piconet = un maestro y hasta 7 esclavos activos; scatternet = grupo de piconets interconectadas. Bluetooth LE usa 40 canales de 2 MHz (3 de anuncio primario).",
    "Móviles: 2G GSM, 3G UMTS, 4G LTE, 5G NR. El segundo dividendo digital liberó la banda de 700 MHz de la TDT para el 5G (en España, en 2020). Bandas 5G pioneras: 700 MHz, 3,5 GHz y 26 GHz.",
    "VoIP: SIP (puerto 5060 en UDP y TCP; 5061 con TLS) y la familia H.323 de la UIT-T (H.225 señalización, H.245 control de la comunicación multimedia); la voz viaja en RTP. El NAT provoca cortes en las llamadas SIP con el exterior (se resuelve con STUN, TURN, ICE o un SBC)."
@@ -2836,7 +2836,7 @@ window.TAI_TEMARIO.IV = [
       [
        "Par trenzado UTP / FTP / STP",
        "Pares de cobre trenzados para reducir interferencias; con o sin apantallar",
-       "Categorías: Cat 5e (1 Gbit/s, 100 MHz), Cat 6 (250 MHz; 10 Gbit/s hasta 55 m), Cat 6A (10 Gbit/s a 100 m, 500 MHz), Cat 7 y 7A (600 y 1000 MHz), Cat 8 (25 y 40 Gbit/s, 2000 MHz, hasta 30 m). Conector RJ45. Norma ANSI/TIA-568 e ISO/IEC 11801"
+       "Categorías: Cat 5e (1 Gbit/s, 100 MHz), Cat 6 (250 MHz; 10 Gbit/s hasta 55 m), Cat 6A (10 Gbit/s a 100 m, 500 MHz), Cat 7 y 7A (600 y 1000 MHz), Cat 8 (25 y 40 Gbit/s, 2000 MHz, hasta 30 m). Conector RJ45, salvo Cat 7 y 7A, que usan otros (como TERA) y que la TIA no reconoce: solo están en la norma ISO/IEC. Norma ANSI/TIA-568 e ISO/IEC 11801"
       ],
       [
        "Coaxial",
@@ -2855,7 +2855,7 @@ window.TAI_TEMARIO.IV = [
       ],
       [
        "Fibra óptica plástica (POF)",
-       "Núcleo de plástico mucho mayor que el de vidrio (alrededor de 1 mm), fácil de instalar",
+       "Núcleo de plástico (polimetilmetacrilato, PMMA) mucho mayor que el de vidrio (alrededor de 1 mm), fácil de instalar",
        "Corta distancia (decenas de metros): hogar, automoción"
       ]
      ]
@@ -2870,11 +2870,11 @@ window.TAI_TEMARIO.IV = [
     "h": "4. Medios no guiados",
     "lista": [
      "En los medios no guiados (inalámbricos) la señal se propaga por el aire o el vacío y hacen falta antenas para emitirla y captarla. Las antenas pueden ser omnidireccionales o direccionales.",
-     "Radio: ondas que atraviesan obstáculos, omnidireccionales; bandas ISM (industrial, científica y médica) de uso libre: 2,4 GHz y 5 GHz, además de 6 GHz para wifi.",
+     "Radio: ondas que atraviesan obstáculos, omnidireccionales; bandas ISM (industrial, científica y médica; ICM en español): 2,4 GHz y 5,8 GHz, entre otras. El wifi usa 2,4, 5 y 6 GHz sin licencia, pero solo la parte alta de los 5 GHz (5.725-5.875 MHz) es ISM, y la de 6 GHz no lo es. Los 5 GHz tienen menor alcance que los 2,4 GHz.",
      "Microondas terrestres: enlaces punto a punto con visión directa entre antenas parabólicas.",
      "Satélite: geoestacionarios (GEO, a unos 35.786 km, latencia alta, alrededor de 250 ms por trayecto), de órbita media (MEO, como GPS y Galileo) y de órbita baja (LEO, como Starlink o OneWeb, menor latencia).",
      "Infrarrojos y luz visible (Li-Fi): corto alcance, no atraviesan paredes.",
-     "Espectro radioeléctrico: bien de dominio público; en España lo gestiona el Ministerio para la Transformación Digital y de la Función Pública a través del Cuadro Nacional de Atribución de Frecuencias (CNAF), conforme a la Ley 11/2022, General de Telecomunicaciones."
+     "Espectro radioeléctrico: bien de dominio público; en España lo gestiona el Ministerio para la Transformación Digital y de la Función Pública a través del Cuadro Nacional de Atribución de Frecuencias (CNAF, aprobado por la Orden TDF/732/2026, de 10 de julio), conforme a la Ley 11/2022, General de Telecomunicaciones."
     ]
    },
    {
@@ -3066,9 +3066,9 @@ window.TAI_TEMARIO.IV = [
     },
     "lista": [
      "Componentes: estaciones (clientes), puntos de acceso (AP), controlador inalámbrico (WLC) en arquitecturas centralizadas, y SSID (nombre de la red). Modos: infraestructura (con AP) y ad hoc (entre clientes). Acceso al medio: CSMA/CA, con RTS/CTS opcional.",
-     "Seguridad: WEP (RC4, roto, no usar), WPA (TKIP, transitorio), WPA2 (AES-CCMP; Personal con clave compartida PSK o Enterprise con 802.1X), WPA3 (2018): en modo Personal usa SAE (Simultaneous Authentication of Equals), que resiste los ataques de diccionario fuera de línea; en modo Enterprise usa 802.1X con un servidor RADIUS y EAP (EAP-TLS con certificados) y ofrece un modo de 192 bits.",
+     "Seguridad: WEP (RC4, roto, no usar), WPA (TKIP, transitorio), WPA2 (AES-CCMP; Personal con clave compartida PSK o Enterprise con 802.1X), WPA3 (2018): en modo Personal usa SAE (Simultaneous Authentication of Equals), que resiste los ataques de diccionario fuera de línea; en modo Enterprise usa 802.1X con un servidor RADIUS y EAP (EAP-TLS con certificados es el método más seguro, pero no el único) y ofrece un modo de 192 bits con GCMP-256. WPA3 obliga a proteger las tramas de gestión (PMF). Surgió, entre otros motivos, tras el ataque KRACK contra WPA2 (preguntado en 2019).",
      "WPS (Wi-Fi Protected Setup): conexión simplificada con PIN, botón (PBC), NFC o USB. El método PIN es vulnerable a fuerza bruta: debe desactivarse.",
-     "Amenazas: punto de acceso falso o gemelo malvado (evil twin), desautenticación, escucha, wardriving. Medidas: WPA3 o WPA2-Enterprise, segmentar invitados, WIPS (sistema de prevención de intrusiones inalámbricas), y la guía CCN-STIC 816.",
+     "Amenazas: punto de acceso falso o gemelo malvado (evil twin), desautenticación, escucha, wardriving. Medidas: WPA3 o WPA2-Enterprise, segmentar invitados, WIPS (sistema de prevención de intrusiones inalámbricas), y la guía CCN-STIC 816 (Seguridad en redes inalámbricas en el ENS).",
      "Portal cautivo: página web que controla el acceso de los usuarios a una red, normalmente inalámbrica y de invitados."
     ]
    },
@@ -3082,7 +3082,7 @@ window.TAI_TEMARIO.IV = [
      "rows": [
       [
        "Bluetooth clásico (IEEE 802.15.1 en su origen)",
-       "Banda ISM de 2,4 GHz, 79 canales de 1 MHz con salto de frecuencia. Piconet: un maestro y hasta 7 esclavos activos; scatternet: varias piconets interconectadas"
+       "Banda ISM de 2,4 GHz, 79 canales de 1 MHz con salto de frecuencia. Es una tecnología WPAN; su pila incluye los protocolos LMP y L2CAP. Piconet: un maestro y hasta 7 esclavos activos; scatternet: varias piconets interconectadas"
       ],
       [
        "Bluetooth Low Energy (BLE, desde 4.0)",
@@ -3231,7 +3231,7 @@ window.TAI_TEMARIO.IV = [
    {
     "h": "12. Cómo lo pregunta el tribunal",
     "lista": [
-     "Datos concretos: longitudes de onda de la fibra monomodo (1310 y 1550 nm), categoría de cable para una velocidad (Cat 6A para 10 Gbit/s a 100 m y 500 MHz; Cat 8 para 25 a 40 Gbit/s), nombre comercial de cada 802.11 (Wi-Fi 6 = 802.11ax; 802.11be funciona en 2,4, 5 y 6 GHz), canales de BLE, puerto de SIP, banda del segundo dividendo digital (700 MHz).",
+     "Datos concretos: longitudes de onda de la fibra monomodo (1310 y 1550 nm), categoría de cable para una velocidad (Cat 6A para 10 Gbit/s a 100 m y 500 MHz; Cat 8 para 25 a 40 Gbit/s), nombre comercial de cada 802.11 (Wi-Fi 6 = 802.11ax; 802.11be funciona en 2,4, 5 y 6 GHz; en 2023 el tribunal no contó 802.11ax, aunque su variante Wi-Fi 6E también llega a 6 GHz), canales de BLE, puerto de SIP, banda del segundo dividendo digital (700 MHz).",
      "Definiciones: atenuación, conmutación de circuitos, scatternet, VPLS, CDMA, medios no guiados, UIT.",
      "Supuesto: wifi para profesores con WPA3-Enterprise (RADIUS y EAP-TLS), cortes de VoIP con el exterior por NAT, elección de estándar wifi o de cableado."
     ]
@@ -3254,7 +3254,8 @@ window.TAI_TEMARIO.IV = [
    "WPA3-Enterprise necesita RADIUS (802.1X), no una clave compartida.",
    "3 dB es el doble de potencia y 10 dB, diez veces: los decibelios se suman, las veces se multiplican.",
    "En la fórmula de Shannon, S/N va en veces, no en dB: 30 dB son 1.000.",
-   "Baudios no es bit/s: hay que multiplicar por los bits de cada símbolo."
+   "Baudios no es bit/s: hay que multiplicar por los bits de cada símbolo.",
+   "Cat 7 y 7A no usan RJ45 ni dan 25 o 40 Gbit/s: para eso hace falta Cat 8 (hasta 30 m)."
   ],
   "flashcards": [
    {

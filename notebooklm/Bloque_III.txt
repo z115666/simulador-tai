@@ -952,6 +952,7 @@ Frente a la programación estructurada, que separa datos y procedimientos, la PO
 - Generalización y especialización: la subclase hereda propiedades, comportamiento y relaciones y puede añadir los suyos; la superclase reúne lo común.
 - Herencia simple (una superclase) frente a herencia múltiple (varias superclases: C++ y Python la permiten; Java y C# solo con interfaces). La herencia múltiple puede provocar el problema del diamante.
 - Composición frente a herencia: «favorece la composición sobre la herencia» (GoF) porque reduce el acoplamiento entre clases.
+- La reusabilidad también se considera característica del modelo: en 2018 el tribunal la puso junto a la modularidad y la abstracción, y la intrusa era la «durabilidad».
 
 ### 3. Sobrecarga, sobrescritura y otros mecanismos
 | Concepto | Sobrecarga (overloading) | Sobrescritura (overriding) |
@@ -982,8 +983,9 @@ Frente a la programación estructurada, que separa datos y procedimientos, la PO
 - Para acceder directamente a los atributos desde cualquier otro objeto sin pasar por métodos, deberían ser public (aunque la buena práctica de encapsulación es private + getters y setters).
 - Object es la clase raíz de toda la jerarquía en Java: aporta equals(), hashCode(), toString(), getClass() y clone(). Si se sobrescribe equals() hay que sobrescribir también hashCode().
 - Clases e interfaces: desde Java 8 las interfaces pueden tener métodos default y static; desde Java 9, privados. Una clase puede implementar varias interfaces.
-- Novedades útiles: record (Java 16, clases inmutables de datos), clases selladas sealed / permits (Java 17), pattern matching con instanceof y switch (Java 21).
-- Pruebas unitarias con JUnit (versiones 5 y 6): métodos anotados con @Test y aserciones como assertEquals(esperado, real); por ejemplo, assertEquals(3, service.calcularMatriculas(3)).
+- Novedades útiles: record (Java 16, clases inmutables de datos), clases selladas sealed / permits (Java 17), pattern matching con instanceof (Java 16) y con switch (Java 21).
+- Pruebas unitarias con JUnit (versiones 5 y 6): métodos anotados con @Test y aserciones como assertEquals(esperado, real); por ejemplo, assertEquals(3, service.calcularMatriculas(3)). Hay que crear antes el objeto con new: sobre una referencia null salta NullPointerException.
+- Fechas en Java (java.time): LocalDate es solo la fecha; LocalTime, solo la hora; LocalDateTime, fecha y hora sin zona (preguntado en 2024 para un plazo de presentación); OffsetTime, hora con desfase; ZonedDateTime, fecha y hora con zona horaria. Son inmutables: plusDays() devuelve otro objeto.
 
 ### 5. Ventajas e inconvenientes de la orientación a objetos
 | Ventajas | Inconvenientes |
@@ -1043,7 +1045,7 @@ Un patrón de diseño es una solución probada y reutilizable a un problema de d
 - Patrones arquitectónicos (no son GoF): MVC (Modelo-Vista-Controlador), capas, cliente-servidor, microservicios, DAO (Data Access Object: encapsula el acceso a datos) y DTO. Antipatrones: objeto dios (God object), código espagueti, martillo de oro.
 
 ### 8. UML: lenguaje y tipos de diagramas
-UML (Unified Modeling Language) es el lenguaje gráfico estándar para especificar, visualizar, construir y documentar sistemas software. Lo mantiene el OMG (Object Management Group); también es la norma ISO/IEC 19505. La versión vigente es UML 2.5.1 (2017); el tribunal la ha preguntado como «2.5». UML es un lenguaje, no una metodología, y modela tanto la estructura (estática) como el comportamiento (dinámica) en todas las fases del ciclo de vida.
+UML (Unified Modeling Language) es el lenguaje gráfico estándar para especificar, visualizar, construir y documentar sistemas software. Lo mantiene el OMG (Object Management Group); también es la norma ISO/IEC 19505. La versión vigente es UML 2.5.1 (diciembre de 2017), que sustituye a la 2.5 (2015); el tribunal la ha preguntado como «2.5». UML es un lenguaje, no una metodología, y modela tanto la estructura (estática) como el comportamiento (dinámica) en todas las fases del ciclo de vida.
 
 | Categoría | Diagrama | Para qué sirve |
 | --- | --- | --- |
@@ -1062,7 +1064,7 @@ UML (Unified Modeling Language) es el lenguaje gráfico estándar para especific
 | Interacción | Tiempos (timing) | Cambios de estado a lo largo de un eje temporal |
 | Interacción | Visión global de la interacción | Combina diagramas de actividad y de interacción |
 
-- Relaciones en el diagrama de casos de uso: asociación (actor–caso de uso), «include» (el caso base SIEMPRE incluye al otro), «extend» (el caso extendido añade comportamiento opcional bajo una condición) y generalización entre actores o entre casos de uso. Un actor es un rol externo (persona, sistema u organización), por ejemplo ciudadano, ayuntamiento o administrador del sistema.
+- Relaciones en el diagrama de casos de uso: asociación (actor–caso de uso), «include» (el caso base SIEMPRE incluye al otro), «extend» (el caso que EXTIENDE añade comportamiento opcional al caso base bajo una condición, en un punto de extensión) y generalización entre actores o entre casos de uso. Las dos primeras se dibujan con flecha discontinua: en «include» va del caso base al incluido; en «extend», del que extiende al base. Un actor es un rol externo (persona, sistema u organización), por ejemplo ciudadano, ayuntamiento o administrador del sistema.
 - En Métrica v3 el escenario concreto de un caso de uso se detalla con diagramas de interacción (secuencia o comunicación); el ciclo de vida de los objetos de una clase, con el diagrama de transición de estados.
 - Mecanismos de extensión de UML: estereotipos («entity», «boundary», «control»), valores etiquetados y restricciones (OCL, Object Constraint Language).
 
@@ -1071,16 +1073,16 @@ UML (Unified Modeling Language) es el lenguaje gráfico estándar para especific
 | --- | --- | --- |
 | Asociación | Línea continua, con nombre, roles y multiplicidad | Relación estructural entre clases |
 | Agregación | Línea con rombo VACÍO en el lado del todo | «Tiene un»: relación todo-parte débil; las partes pueden existir sin el todo |
-| Composición | Línea con rombo RELLENO en el lado del todo | Todo-parte fuerte: las partes nacen y mueren con el todo |
+| Composición | Línea con rombo RELLENO en el lado del todo | Todo-parte fuerte: cada parte pertenece como máximo a UN todo a la vez y, normalmente, se borra con él. UML permite retirar una parte antes de borrar el todo |
 | Generalización (herencia) | Línea con triángulo hueco apuntando a la superclase | «Es un» |
 | Realización | Línea discontinua con triángulo hueco | Una clase implementa una interfaz |
 | Dependencia | Línea discontinua con flecha abierta | Una clase usa a otra de forma temporal |
 | Clase asociación | Clase unida con línea discontinua a una asociación | Atributos propios de la relación |
 
 - Compartimentos de una clase: nombre, atributos y operaciones. Formato: visibilidad nombre : tipo = valor inicial. Elementos static subrayados; abstractos en cursiva o con {abstract}.
-- Visibilidad: + public, − private, # protected, ~ package.
+- Visibilidad: + public, − private, # protected, ~ package. En UML, # solo llega a las subclases; en Java, protected incluye además a las clases del mismo paquete.
 - Multiplicidad: 1 (exactamente uno), 0..1 (cero o uno), * o 0..* (cero o muchos), 1..* (uno o muchos), n..m (rango). En una relación en la que un trámite puede tener cero o muchas solicitudes de representación y cada solicitud pertenece a un único trámite, la multiplicidad es 0..* en un extremo y 1 en el otro.
-- Los tipos de asociación son: asociación simple, agregación, composición, generalización, realización y dependencia; la «dispersión» NO es un tipo de relación UML.
+- Relaciones UML: asociación (simple, agregación o composición), generalización, realización y dependencia. El tribunal preguntó en 2019 por los «tipos de asociación»: la agregación lo es; la «dispersión» NO existe en UML.
 
 ### 10. Reconocer un patrón en el código
 En los supuestos el tribunal enseña un fragmento de código o describe un problema y pide el patrón. Estas son las señales que lo delatan.
@@ -1129,6 +1131,8 @@ En los supuestos el tribunal enseña un fragmento de código o describe un probl
 - De UML a Java. Composición: la clase Expediente crea sus Documento dentro y no los entrega fuera. Agregación: Departamento recibe por parámetro una lista de Empleado que ya existía. Dependencia: el método enviar(Correo c) usa Correo, pero no lo guarda en ningún atributo.
 - Multiplicidad y atributos: 1 es una referencia obligatoria; 0..1, una referencia que puede ser null u Optional; * es una colección, como List<Documento>.
 - Navegabilidad: una flecha de Pedido hacia Cliente significa que Pedido conoce a Cliente; al revés, no.
+- Dos interfaces con el mismo método default: la clase que implementa ambas no compila hasta que lo redefine. Dentro puede elegir una con X.super.saluda().
+- Los record comparan por contenido: con record P(int a) {}, new P(1).equals(new P(1)) da true, aunque == da false.
 - Lectura de un caso. «Un expediente tiene uno o varios documentos, que se borran con él. Lo tramita un solo funcionario, que puede llevar muchos expedientes». Solución: composición de Expediente (1) a Documento (1..*) y asociación entre Funcionario (1) y Expediente (0..*).
 
 ### 12. Cómo lo pregunta el tribunal
@@ -1157,6 +1161,7 @@ En los supuestos el tribunal enseña un fragmento de código o describe un probl
 - Al sobrescribir se puede ampliar la visibilidad, nunca reducirla.
 - final en una referencia impide reasignarla, no modificar el objeto.
 - Strategy y State tienen casi el mismo código: en Strategy elige el cliente; en State, el propio objeto.
+- En «extend» la flecha sale del caso que extiende y llega al caso base; en «include» sale del base y llega al incluido.
 
 ### Flashcards de memorización rápida
 - **P:** Instancia **R:** Ejemplar concreto e individualizado de una clase con su propio estado.
