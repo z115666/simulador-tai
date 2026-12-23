@@ -1,6 +1,10 @@
 # Registro de cambios
 
 ## 2026-12-23
+- **Repaso espaciado corregido**: repetir una pregunta el mismo día ya no alarga su intervalo; los repasos de preguntas, tarjetas y chuletas vencen por día natural y no 24 h exactas después; si se acumulan más de 30, salen primero los fallos y lo más atrasado. Las tarjetas nuevas empiezan por los temas ya estudiados.
+- **Protección del progreso**: aviso semanal de copia, petición al navegador de no borrar los datos, dos pestañas abiertas ya no se sobrescriben, Escape no descarta un test a medias y «Forzar actualización» sin conexión no borra la app.
+- La racha rota se muestra a 0 también en Progreso; tablas desplazables con teclado; Ajustes sin desborde en móvil.
+- Prueba automática en `scripts/qa_funcionamiento.py`; versión anterior en `versions/app-2026-12-23b.*`.
 - **Elegir cuándo se corrige**: al empezar cualquier test se elige «Corregir al momento» o «Corregir al final», y se recuerda para cada tipo de test. Los simulacros, exámenes oficiales y supuestos hechos con corrección al momento cuentan como práctica y no entran en el historial de notas ni en la estimación de plaza. Prueba automática en `scripts/qa_correccion.py`; versión anterior en `versions/app-2026-12-23.*`.
 - **II.6, III.4 e IV.6 contrastados** con el Reglamento de IA consolidado, el OMG, Kimball Group, IEEE, Wi-Fi Alliance, BOE y CCN. Su sello sigue siendo «parcial» e indica qué falta.
 - **Correcciones en III.4**: en «extend» es el caso que extiende quien añade el comportamiento; matiz de la composición (la parte puede retirarse antes de borrar el todo); la generalización no es un tipo de asociación; pattern matching con instanceof es de Java 16 y con switch, de Java 21.

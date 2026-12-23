@@ -13,6 +13,8 @@
   const pad = (n) => String(n).padStart(2, '0');
   const dayStr = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const DAY = 86400000, MIN = 60000;
+  // Los repasos vencen por día natural: lo que toca hoy está disponible desde primera hora, no 24 h exactas después.
+  const endToday = () => { const d = new Date(); d.setHours(23, 59, 59, 999); return d.getTime(); };
   const L = 'ABCD';
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const hash = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
@@ -130,6 +132,7 @@
   // Exámenes importados por el usuario
   (S.extra || []).forEach((x) => (x.preguntas || []).forEach((p, i) => addQ({ ...p, id: `${x.id}-${i}`, origen: 'importada', src: x.titulo })));
 
+  const rachaHoy = () => (S.streak.last === dayStr() || S.streak.last === dayStr(new Date(Date.now() - DAY)) ? S.streak.days || 0 : 0);
   function bumpStreak() {
     const t = dayStr();
     if (S.streak.last === t) return;
@@ -140,20 +143,32 @@
   function logAct(kind, n = 1) {
     const d = dayStr(); const a = S.act[d] || {}; a[kind] = (a[kind] || 0) + n; S.act[d] = a;
     const keys = Object.keys(S.act).sort(); if (keys.length > 400) keys.slice(0, keys.length - 400).forEach((k) => delete S.act[k]);
-    save('act'); bumpStreak();
+    save('act'); bumpStreak(); pedirPersistencia();
   }
+  // Pide al navegador que no borre el progreso cuando le falte espacio.
+  let persPedida = false;
+  function pedirPersistencia() { if (persPedida || !navigator.storage || !navigator.storage.persist) return; persPedida = true; navigator.storage.persist().catch(() => { /* opcional */ }); }
+  // Aviso de copia: con 3 días de actividad o más, si la última copia tiene más de 7 días. «Más tarde» lo calla 3 días.
+  const tocaCopia = () => Object.keys(S.act).length >= 3 && Date.now() - (S.cfg.copia || 0) > 7 * DAY && Date.now() > (S.cfg.copiaNo || 0);
+  const copiaHTML = () => (tocaCopia() ? `<div class="notice info row" id="copiaAviso" style="margin-bottom:16px"><span class="grow small"><b>Guarda una copia de tu progreso.</b> ${S.cfg.copia ? `La última es del ${fmtDate(S.cfg.copia)}.` : 'Solo está en este dispositivo.'}</span><button class="btn sm" type="button" data-act="export">${ico('down', 'sm')} Guardar copia</button><button class="btn ghost sm" type="button" data-act="copiano">Más tarde</button></div>` : '');
   function record(q, ok) {
     const k = q.b && q.t ? q.b + '-' + q.t : null;
     if (k) { const s = S.stats[k] || { n: 0, ok: 0, last: [] }; s.last = (s.last || []).concat(ok ? 1 : 0).slice(-30); s.n = s.last.length; s.ok = s.last.reduce((a, b) => a + b, 0); S.stats[k] = s; }
     if (!ok) { S.fallos[q.id] = 0; S.srs[q.id] = { iv: 1, due: Date.now() + DAY }; }
     else {
-      if (S.fallos[q.id] !== undefined) { S.fallos[q.id]++; if (S.fallos[q.id] >= 2) delete S.fallos[q.id]; }
-      const p = S.srs[q.id]; const iv = p ? (p.iv === 1 ? 3 : p.iv === 3 ? 7 : p.iv === 7 ? 15 : 30) : 7;
-      S.srs[q.id] = { iv, due: Date.now() + iv * DAY };
+      // Solo se avanza de intervalo si tocaba repasarla: repetirla el mismo día no demuestra que la recuerdes a largo plazo.
+      const p = S.srs[q.id]; const toca = !p || !p.due || p.due <= endToday();
+      if (S.fallos[q.id] !== undefined) { if (toca && S.fallos[q.id] >= 1) delete S.fallos[q.id]; else S.fallos[q.id] = 1; }
+      if (toca) { const iv = p ? (p.iv === 1 ? 3 : p.iv === 3 ? 7 : p.iv === 7 ? 15 : 30) : 7; S.srs[q.id] = { iv, due: Date.now() + iv * DAY }; }
     }
     logAct('q');
   }
-  const dueIds = () => { const now = Date.now(); const s = new Set(Object.keys(S.fallos)); for (const [id, v] of Object.entries(S.srs)) if (v && v.due && v.due <= now) s.add(id); return [...s].filter((id) => QMAP[id]); };
+  // Pendientes de hoy: primero los fallos aún sin corregir y después lo que vence, empezando por lo más atrasado.
+  const dueIds = () => {
+    const lim = endToday(); const s = new Set(Object.keys(S.fallos).filter((id) => !S.fallos[id] || !S.srs[id]));
+    Object.entries(S.srs).filter(([, v]) => v && v.due && v.due <= lim).sort((a, b) => a[1].due - b[1].due).forEach(([id]) => s.add(id));
+    return [...s].filter((id) => QMAP[id]);
+  };
   const mastery = (k) => { const s = S.stats[k]; if (!s || !s.n) return null; return Math.round((s.ok / s.n) * 100); };
   const mLevel = (pc) => (pc == null ? 0 : pc < 60 ? 1 : pc < 80 ? 2 : 3);
   const status = (k) => { const pc = mastery(k); if (pc != null && (S.stats[k].n >= 8) && pc >= 80) return { c: 'good', t: 'Dominado' }; if (pc != null) return { c: pc < 60 ? 'bad' : 'mid', t: pc + ' % en tests' }; if (S.check[k]) return { c: 'read', t: 'Estudiado' }; return { c: '', t: 'Sin empezar' }; };
@@ -168,7 +183,7 @@
     return out;
   }
   const allCards = (keys = TEMAS.map((t) => t.key)) => keys.flatMap((k) => cardsFor(k));
-  const fcDue = (c, now = Date.now()) => { const s = S.fc[c.id]; return s && s.due <= now; };
+  const fcDue = (c, now = Date.now()) => { const s = S.fc[c.id]; return s && s.due <= (s.iv >= 1 ? endToday() : now); };
   const fcNew = (c) => !S.fc[c.id];
   const newToday = () => (S.act[dayStr()] || {}).nc || 0;
   function fcSchedule(id, r) {
@@ -206,7 +221,7 @@
       $('#dlgText').textContent = text; $('#dlgOk').textContent = ok; $('#dlgCancel').textContent = cancel; $('#dlgCancel').hidden = !cancel;
       const done = (v) => { d.close(); res(v); };
       $('#dlgOk').onclick = () => done(true); $('#dlgCancel').onclick = () => done(false);
-      d.oncancel = (e) => { e.preventDefault(); done(false); };
+      d.oncancel = (e) => { e.preventDefault(); done(null); }; // null = cerrado con Escape, sin elegir
       if (typeof d.showModal === 'function') d.showModal(); else res(window.confirm(text));
     });
   }
@@ -308,10 +323,11 @@
         <p>Tu academia en el bolsillo: lee el tema, fíjalo con tarjetas y compruébalo con preguntas reales del INAP.</p>
       </header>
       ${nextStepHTML()}
+      ${copiaHTML()}
       ${S.hist.some((h) => h.d1 != null) ? `<section class="card" style="margin-bottom:16px" aria-labelledby="chTit"><h2 id="chTit">¿Tengo opciones de plaza?</h2>${chancesHTML()}</section>` : ''}
       <div class="hero">
         <section class="card pad-lg" aria-labelledby="hoyTit">
-          <div class="row between"><h2 id="hoyTit">Plan de hoy</h2><span class="tag">${ico('flame', 'sm')} Racha: ${plural(S.streak.last === dayStr() || S.streak.last === dayStr(new Date(Date.now() - DAY)) ? S.streak.days || 0 : 0, 'día', 'días')}</span></div>
+          <div class="row between"><h2 id="hoyTit">Plan de hoy</h2><span class="tag">${ico('flame', 'sm')} Racha: ${plural(rachaHoy(), 'día', 'días')}</span></div>
           <div class="today-list" style="margin-top:12px">
             ${cont ? `<a class="today-item" href="#/temario/${cont}"><span class="ic">${ico('book')}</span><span class="grow"><b>${S.cfg.last === cont ? 'Continuar leyendo' : 'Siguiente tema'}</b><span class="small muted">${esc(temaName(cont))}</span></span>${ico('right')}</a>` : `<div class="today-item"><span class="ic">${ico('check')}</span><span class="grow"><b>Has estudiado los ${TEMAS.length} temas</b><span class="small muted">Ahora toca repasar y hacer simulacros.</span></span></div>`}
             <a class="today-item" href="#/tarjetas/hoy"><span class="ic">${ico('cards')}</span><span class="grow"><b>Tarjetas: ${dc} pendientes${nc ? ` + ${nc} nuevas` : ''}</b><span class="small muted">Repetición espaciada (5-10 min)</span></span>${ico('right')}</a>
@@ -464,7 +480,7 @@
         ${x.clave && x.clave.length ? `<aside class="callout key" id="sec-clave"><h2>${ico('target')} Ideas clave para el examen</h2><ul>${x.clave.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></aside>` : ''}
         ${x.normas && x.normas.length ? `<p class="label" style="margin-top:16px">Normativa y referencias</p><div class="normas">${x.normas.map((n) => safeUrl(n.url) ? `<a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener noreferrer">${esc(n.nombre)} ${print ? '' : ico('ext', 'sm')}</a>` : `<span>${esc(n.nombre)}</span>`).join('')}</div>` : ''}
         ${(x.secciones || []).map((s, i) => `<section id="sec-${i}"><h2>${esc(s.h)}</h2>${paras(s.p)}
-          ${s.tabla ? `<div class="table-wrap"><table><thead><tr>${s.tabla.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.tabla.rows.map((r) => `<tr>${r.map((c, j) => j === 0 ? `<th scope="row" style="background:transparent;font-weight:700;color:var(--ink)">${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+          ${s.tabla ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table><thead><tr>${s.tabla.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.tabla.rows.map((r) => `<tr>${r.map((c, j) => j === 0 ? `<th scope="row" style="background:transparent;font-weight:700;color:var(--ink)">${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
           ${s.lista ? `<ul>${s.lista.map((li) => `<li>${esc(li)}</li>`).join('')}</ul>` : ''}</section>`).join('')}
         ${x.trampas && x.trampas.length ? `<aside class="callout trap" id="sec-trampas"><h2>${ico('alert')} Trampas habituales del tribunal</h2><ul>${x.trampas.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></aside>` : ''}
       </div>
@@ -481,7 +497,7 @@
       <h1>${esc(x.tit || tp.tit)}</h1>
       <div class="prose">
         ${x.clave && x.clave.length ? `<aside class="callout key"><h2>${ico('target')} Lo que tienes que saber el día del examen</h2><ul>${x.clave.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></aside>` : ''}
-        ${tabs.map((s) => `<h2>${esc(s.h.replace(/^\d+\.\s*/, ''))}</h2><div class="table-wrap"><table><thead><tr>${s.tabla.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.tabla.rows.map((r) => `<tr>${r.map((c, j) => j === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('')}
+        ${tabs.map((s) => `<h2>${esc(s.h.replace(/^\d+\.\s*/, ''))}</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table><thead><tr>${s.tabla.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.tabla.rows.map((r) => `<tr>${r.map((c, j) => j === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('')}
         ${x.trampas && x.trampas.length ? `<aside class="callout trap"><h2>${ico('alert')} Trampas del tribunal</h2><ul>${x.trampas.slice(0, 12).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></aside>` : ''}
         ${x.flashcards && x.flashcards.length ? `<h2>Preguntas rápidas</h2><dl class="qa">${x.flashcards.map((c) => `<dt>${esc(c.f)}</dt><dd>${esc(c.b)}</dd>`).join('')}</dl>` : ''}
       </div>
@@ -619,7 +635,7 @@
       </nav>
       <div class="segs" role="tablist" aria-label="Modo de estudio">${tab('full', 'Temario completo')}${tab('chuleta', 'Chuleta')}${tab('exam', `Preguntas de examen (${qof.length})`)}</div>
       <div class="row tts" id="ttsBox" data-k="${k}" style="margin:-6px 0 14px"></div>
-      ${rMode === 'chuleta' && PL.rev[k] ? `<div class="notice info" style="margin-bottom:14px"><b>Repaso espaciado:</b> ${PL.rev[k].due <= Date.now() ? 'toca repasar esta chuleta hoy.' : 'próximo repaso el ' + fmtDate(PL.rev[k].due) + '.'} <button class="btn sm" type="button" data-revdone="${k}" style="margin-left:8px">${ico('check', 'sm')} He repasado la chuleta</button></div>` : ''}
+      ${rMode === 'chuleta' && PL.rev[k] ? `<div class="notice info" style="margin-bottom:14px"><b>Repaso espaciado:</b> ${PL.rev[k].due <= endToday() ? 'toca repasar esta chuleta hoy.' : 'próximo repaso el ' + fmtDate(PL.rev[k].due) + '.'} <button class="btn sm" type="button" data-revdone="${k}" style="margin-left:8px">${ico('check', 'sm')} He repasado la chuleta</button></div>` : ''}
       <div class="reader">
         <div>
           <div id="rBody" role="tabpanel">${body}</div>
@@ -793,7 +809,7 @@ Estructura: 1) mapa del tema en tres frases y por qué cae en el examen; 2) reco
     const ac = (d, n) => { for (let A = 0; A <= n; A++) { const E = Math.round((n - A) * 0.5); if (A - E / 3 >= d - 1e-9) return `${A} aciertos y ${E} fallos`; } return `${n} aciertos`; };
     return `Para <b>${t}/100</b> (${String(half).replace('.', ',')}/50 en cada parte, con los cortes de 2026) necesitas unos <b>${d1.toFixed(1).replace('.', ',')} netos de 80</b> en el cuestionario (p. ej., ${ac(d1, 80)}) y <b>${d2.toFixed(1).replace('.', ',')} netos de 20</b> en el supuesto (p. ej., ${ac(d2, 20)}).`;
   }
-  const cortesHTML = () => `<div class="table-wrap"><table><thead><tr><th scope="col">Convocatoria (ingreso libre)</th><th scope="col" class="num">1.ª parte</th><th scope="col" class="num">2.ª parte</th><th scope="col">Observaciones</th></tr></thead><tbody>${CORTES.map((c) => `<tr><th scope="row">${esc(c.conv)}</th><td class="num">${c.p1 != null ? String(c.p1).replace('.', ',') + (c.n1 ? ` / ${c.n1}` : '') : '—'}</td><td class="num">${c.p2 != null ? String(c.p2).replace('.', ',') + (c.n2 ? ` / ${c.n2}` : '') : '—'}</td><td class="small">${c.total != null ? `Mínimo conjunto: ${c.total}. ` : ''}${esc(c.nota)}</td></tr>`).join('')}</tbody></table></div>
+  const cortesHTML = () => `<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table><thead><tr><th scope="col">Convocatoria (ingreso libre)</th><th scope="col" class="num">1.ª parte</th><th scope="col" class="num">2.ª parte</th><th scope="col">Observaciones</th></tr></thead><tbody>${CORTES.map((c) => `<tr><th scope="row">${esc(c.conv)}</th><td class="num">${c.p1 != null ? String(c.p1).replace('.', ',') + (c.n1 ? ` / ${c.n1}` : '') : '—'}</td><td class="num">${c.p2 != null ? String(c.p2).replace('.', ',') + (c.n2 ? ` / ${c.n2}` : '') : '—'}</td><td class="small">${c.total != null ? `Mínimo conjunto: ${c.total}. ` : ''}${esc(c.nota)}</td></tr>`).join('')}</tbody></table></div>
     <p class="tiny muted">Puntuación directa = aciertos − errores/3. En la última convocatoria, sacar justo la nota de corte en una parte equivale a 25 sobre 50 en esa parte. Promoción interna (OEP 2023-2024): 29,40 de puntuación directa mínima. Comprueba siempre la nota informativa oficial del INAP de tu convocatoria.</p>`;
 
   /* =========================================================== Plan de estudio, siguiente paso y sesión guiada */
@@ -841,7 +857,7 @@ Estructura: 1) mapa del tema en tres frases y por qué cae en el examen; 2) reco
     }
     return { order, items: out, perDay, days };
   }
-  const revDue = () => Object.entries(PL.rev).filter(([k, r]) => TMAP[k] && r && r.due <= Date.now()).map(([k]) => k);
+  const revDue = () => Object.entries(PL.rev).filter(([k, r]) => TMAP[k] && r && r.due <= endToday()).map(([k]) => k);
   function markStudied(k) {
     if (!S.check[k]) { S.check[k] = Date.now(); save('check'); }
     if (!PL.rev[k]) { PL.rev[k] = { n: 0, due: Date.now() + REV_IV[0] * DAY }; savePlan(); }
@@ -1053,7 +1069,7 @@ Cómo enseñas:
       ${cortesHTML()}
       <p>En la última convocatoria bastaban unos 24 puntos netos de 80 en el cuestionario (por ejemplo, 32 aciertos y 24 fallos) y 9,67 de 20 en el supuesto. Los simulacros de la app calculan tu nota con esa fórmula: apunta a superar el corte con margen.</p>
       <h2>Cuándo arriesgar</h2>
-      <div class="table-wrap"><table><thead><tr><th scope="col">Situación</th><th scope="col">Ingreso libre (−1/3)</th><th scope="col">Promoción interna (−1/4)</th></tr></thead><tbody>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table><thead><tr><th scope="col">Situación</th><th scope="col">Ingreso libre (−1/3)</th><th scope="col">Promoción interna (−1/4)</th></tr></thead><tbody>
         <tr><th scope="row">No descartas ninguna opción</th><td>Valor esperado 0: no compensa, déjala en blanco</td><td>+0,06 por pregunta: casi neutro</td></tr>
         <tr><th scope="row">Descartas una opción</th><td>+0,11 por pregunta: arriesga</td><td>+0,17 por pregunta: arriesga</td></tr>
         <tr><th scope="row">Descartas dos opciones</th><td>+0,33 por pregunta: arriesga siempre</td><td>+0,38 por pregunta: arriesga siempre</td></tr></tbody></table></div>
@@ -1470,7 +1486,7 @@ Cómo enseñas:
         ${head}
         ${flow}
         ${dIdx.length ? `<div class="notice ${dNet >= 0 ? 'ok' : 'warn'}" style="margin-top:16px"><b>Estrategia en dudosas:</b> arriesgaste en ${dIdx.length} (${dA} aciertos, ${dE} fallos): balance neto ${dNet >= 0 ? '+' : ''}${dNet.toFixed(2)} puntos. ${dNet >= 0 ? 'Tu criterio para arriesgar está sumando.' : 'Arriesga solo si descartas al menos dos opciones.'}</div>` : ''}
-        ${temaRows.length ? `<h2 style="margin-top:24px">Rendimiento por tema</h2><div class="table-wrap"><table><thead><tr><th>Tema</th><th class="num">Preg.</th><th class="num">Aciertos</th><th class="num">Fallos</th><th class="num">%</th><th></th></tr></thead><tbody>${temaRows.map(({ t, s }) => { const pc = Math.round((s.A / s.n) * 100); return `<tr><td>${blqPill(t.b)} ${t.b}.${t.t} ${esc(t.tit)}</td><td class="num">${s.n}</td><td class="num">${s.A}</td><td class="num">${s.E}</td><td class="num"><b style="color:${pc < 60 ? 'var(--ko)' : pc < 80 ? 'var(--warn)' : 'var(--ok)'}">${pc}</b></td><td><a href="#/temario/${t.key}" data-ex="close">Repasar</a></td></tr>`; }).join('')}</tbody></table></div>` : ''}
+        ${temaRows.length ? `<h2 style="margin-top:24px">Rendimiento por tema</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table><thead><tr><th>Tema</th><th class="num">Preg.</th><th class="num">Aciertos</th><th class="num">Fallos</th><th class="num">%</th><th></th></tr></thead><tbody>${temaRows.map(({ t, s }) => { const pc = Math.round((s.A / s.n) * 100); return `<tr><td>${blqPill(t.b)} ${t.b}.${t.t} ${esc(t.tit)}</td><td class="num">${s.n}</td><td class="num">${s.A}</td><td class="num">${s.E}</td><td class="num"><b style="color:${pc < 60 ? 'var(--ko)' : pc < 80 ? 'var(--warn)' : 'var(--ok)'}">${pc}</b></td><td><a href="#/temario/${t.key}" data-ex="close">Repasar</a></td></tr>`; }).join('')}</tbody></table></div>` : ''}
         <div class="row" style="margin:20px 0">
           <button class="btn" type="button" data-ex="close">Volver</button>
           ${failed.length ? `<button class="btn secondary" type="button" data-ex="retry">${ico('repeat', 'sm')} Repetir mis ${failed.length} fallos</button><button class="btn secondary" type="button" data-ex="nlm">${ico('ext', 'sm')} Explicar mis fallos con NotebookLM</button>` : ''}
@@ -1520,7 +1536,7 @@ Cómo enseñas:
   }
   function startSupuesto(id) { const s = SMAP[id] || SUPS[0]; if (!s) return; launch({ tipo: 'sup', tit: s.titulo, pen: s.pen || 1 / 3, qs: supQs(s), secs: (s.min || Math.round((s.n || 20) * 1.5)) * 60, sups: [s.id] }); }
   function startTema(k) { const qs = shuffle((byTema[k] || []).map((q) => ({ ...q, parte: undefined, scored: true }))); launch({ tipo: 'tema', k, tit: `Test · ${temaName(k)}`, qs, inst: true }); }
-  function startRepaso() { const ids = new Set(dueIds()); const qs = shuffle(Q.filter((q) => ids.has(q.id))).slice(0, 30).map((q) => ({ ...q, parte: undefined, scored: true })); launch({ tipo: 'repaso', tit: 'Repaso inteligente', qs, inst: true }); }
+  function startRepaso() { const qs = shuffle(dueIds().slice(0, 30).map((id) => QMAP[id])).map((q) => ({ ...q, parte: undefined, scored: true })); launch({ tipo: 'repaso', tit: 'Repaso inteligente', qs, inst: true }); }
   function startQuick() { const ids = new Set(dueIds()); const due = shuffle(Q.filter((q) => ids.has(q.id) && !q.sup)).slice(0, 8); const rest = shuffle(Q.filter((q) => !q.sup && uniq(q) && !(S.cfg.turno === 'LI' && q.turno === 'PI') && !ids.has(q.id) && q.origen === 'oficial')).slice(0, 20 - due.length); launch({ tipo: 'quick', tit: 'Test rápido', qs: shuffle(due.concat(rest)).map((q) => ({ ...q, parte: undefined, scored: true })), inst: true }); }
   function startBuild() {
     if (!bld.blqs.length && !bld.tema) { alertDlg('Elige al menos un bloque.'); return; }
@@ -1560,7 +1576,7 @@ Cómo enseñas:
     if (!pool.length && scope !== 'hoy') { history.replaceState(null, '', '#/tarjetas'); vCards(); return; }
     const due = shuffle(pool.filter((c) => fcDue(c, now)));
     const room = Math.max(0, S.cfg.newPerDay - newToday());
-    const nw = pool.filter(fcNew); const ordered = scope === 'hoy' ? nw.slice(0, room) : nw.slice(0, Math.max(room, 10));
+    const nw = pool.filter(fcNew).sort((x, y) => (S.check[y.key] ? 1 : 0) - (S.check[x.key] ? 1 : 0)); /* nuevas: primero las de temas ya estudiados */ const ordered = scope === 'hoy' ? nw.slice(0, room) : nw.slice(0, Math.max(room, 10));
     let queue = due.concat(ordered);
     if (!queue.length && scope !== 'hoy') queue = shuffle(pool).slice(0, 20); // repaso libre si está al día
     FS = { scope, queue, i: 0, flipped: false, done: 0, again: 0 };
@@ -1616,12 +1632,12 @@ Cómo enseñas:
     const blq = BLQS.map((b) => { const ks = TEMAS.filter((x) => x.b === b).map((x) => x.key); const n = ks.reduce((a, k) => a + ((S.stats[k] || {}).n || 0), 0), o = ks.reduce((a, k) => a + ((S.stats[k] || {}).ok || 0), 0); const rd = ks.filter((k) => S.check[k]).length; return { b, n, pc: n ? Math.round((o / n) * 100) : null, rd, t: ks.length }; });
     const cardsSeen = Object.keys(S.fc).length;
     view().innerHTML = `
-      <header class="page-head"><p class="eyebrow">Todo se guarda en este dispositivo</p><h1>Progreso</h1><p>Exporta una copia de seguridad para pasar tu progreso del ordenador al móvil (o al revés).</p></header>
+      <header class="page-head"><p class="eyebrow">Todo se guarda en este dispositivo</p><h1>Progreso</h1><p>Exporta una copia de seguridad para pasar tu progreso del ordenador al móvil (o al revés). ${S.cfg.copia ? `Última copia: ${fmtDate(S.cfg.copia)}.` : 'Aún no has guardado ninguna copia.'}</p></header>
       <div class="grid c4">
         <div class="card kpi"><b>${tot ? Math.round((ok / tot) * 100) + ' %' : '—'}</b><span>acierto global (últimas 30 por tema)</span></div>
         <div class="card kpi"><b>${sims.length}</b><span>simulacros y exámenes completos</span></div>
         <div class="card kpi"><b>${cardsSeen}</b><span>tarjetas en repaso</span></div>
-        <div class="card kpi"><b>${S.streak.days || 0}</b><span>días de racha</span></div>
+        <div class="card kpi"><b>${rachaHoy()}</b><span>días de racha</span></div>
       </div>
       <div class="section-title"><h2>Evolución en simulacros</h2></div>
       <div class="card">${simChart(sims)}</div>
@@ -1637,7 +1653,7 @@ Cómo enseñas:
       <div class="card">${cortesHTML()}${sims.some((h) => h.real != null) ? `<p class="small" style="margin-bottom:0">Tu mejor simulacro con la fórmula y los cortes reales: <b>${Math.max(...sims.filter((h) => h.real != null).map((h) => h.real)).toFixed(2).replace('.', ',')}/100</b>.</p>` : ''}</div>
       <div class="section-title"><h2>Actividad (últimas 17 semanas)</h2></div>
       <div class="card">${heatmap()}</div>
-      ${S.hist.length ? `<div class="section-title"><h2>Historial</h2></div><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Prueba</th><th class="num">Nota</th></tr></thead><tbody>${S.hist.slice().reverse().slice(0, 30).map((h) => `<tr><td class="nowrap">${fmtDate(h.fecha)}</td><td>${esc(h.tit || h.tipo)}</td><td class="num"><b>${(h.nota || 0).toFixed(2)}</b>${h.p1 != null ? ` <span class="small muted">(${h.p1.toFixed(1)} + ${h.p2.toFixed(1)})</span>` : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}
+      ${S.hist.length ? `<div class="section-title"><h2>Historial</h2></div><div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table><thead><tr><th>Fecha</th><th>Prueba</th><th class="num">Nota</th></tr></thead><tbody>${S.hist.slice().reverse().slice(0, 30).map((h) => `<tr><td class="nowrap">${fmtDate(h.fecha)}</td><td>${esc(h.tit || h.tipo)}</td><td class="num"><b>${(h.nota || 0).toFixed(2)}</b>${h.p1 != null ? ` <span class="small muted">(${h.p1.toFixed(1)} + ${h.p2.toFixed(1)})</span>` : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}
       <div class="section-title"><h2>Copia de seguridad y ajustes</h2></div>
       <div class="card row">
         <button class="btn secondary" type="button" data-act="export">${ico('down', 'sm')} Exportar progreso</button>
@@ -1720,8 +1736,10 @@ Cómo enseñas:
 
   /* =========================================================== Copias de seguridad */
   function exportProg() {
+    S.cfg.copia = Date.now(); delete S.cfg.copiaNo; save('cfg');
     const data = { app: 'tai-campus', version: 4, fecha: new Date().toISOString(), stats: S.stats, fallos: S.fallos, srs: S.srs, hist: S.hist, streak: S.streak, temario_check: S.check, notas: S.notas, fc: S.fc, fc_custom: S.fcCustom, act: S.act, extra: S.extra, cfg: S.cfg, plan: PL };
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' })); a.download = `progreso_tai_${dayStr()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    const av = $('#copiaAviso'); if (av) av.remove();
     toast('Copia exportada. Guárdala en la nube o pásala a tu otro dispositivo.');
   }
   function importProg(file) {
@@ -1833,6 +1851,7 @@ Cómo enseñas:
     else if (a === 'newcard') newCardDlg(ac.dataset.k);
     else if (a === 'delcard') { if (await confirmDlg('¿Eliminar esta tarjeta propia?', 'Eliminar')) { S.fcCustom = S.fcCustom.filter((c) => c.id !== ac.dataset.id); save('fcCustom'); FS.queue.splice(FS.i, 1); drawCard(); } }
     else if (a === 'export') exportProg();
+    else if (a === 'copiano') { S.cfg.copiaNo = Date.now() + 3 * DAY; save('cfg'); const av = $('#copiaAviso'); if (av) av.remove(); }
     else if (a === 'importprog') { const f = $('#progFile'); f.onchange = () => { if (f.files[0]) importProg(f.files[0]); f.value = ''; }; f.click(); }
     else if (a === 'reset') { if (await confirmDlg('Se borrarán estadísticas, fallos, repasos, historial y progreso de tarjetas. Tus apuntes, temas marcados y tarjetas propias se conservan. ¿Continuar?', 'Borrar')) { S.stats = {}; S.fallos = {}; S.srs = {}; S.hist = []; S.fc = {}; S.act = {}; S.streak = { days: 0, last: '' }; save('stats', 'fallos', 'srs', 'hist', 'fc', 'act', 'streak'); toast('Estadísticas borradas.'); vProgress(); } }
   });
@@ -1861,6 +1880,12 @@ Cómo enseñas:
       else if (FS.flipped && '1234'.includes(e.key)) { e.preventDefault(); rateCard(+e.key); }
     }
   });
+  // Si la app está abierta en dos pestañas, cada una recoge lo que guarda la otra en vez de sobrescribirlo.
+  window.addEventListener('storage', (e) => {
+    if (!e.key || !e.newValue) return;
+    const k = Object.keys(KEYS).find((x) => 'tai_' + KEYS[x] === e.key);
+    try { const v = JSON.parse(e.newValue); if (v === null || typeof v !== 'object') return; if (k) S[k] = v; else if (e.key === 'tai_plan') Object.assign(PL, v); } catch (err) { /* valor ajeno */ }
+  });
   window.addEventListener('hashchange', route);
   window.addEventListener('beforeunload', (e) => { if (EX) { persistNow(); if (!EX.inst) { e.preventDefault(); e.returnValue = ''; } } });
   window.addEventListener('pagehide', persistNow);
@@ -1869,6 +1894,8 @@ Cómo enseñas:
   /* =========================================================== PWA */
   async function forceUpdate() {
     if (EX) persistNow();
+    // Sin conexión no se toca la copia guardada: borrarla dejaría la app inaccesible.
+    try { const res = await fetch('./sw.js?c=' + Date.now(), { cache: 'no-store' }); if (!res.ok) throw 0; } catch (e) { alertDlg('No hay conexión con el servidor. Tu versión actual sigue funcionando; actualiza cuando tengas internet.'); return; }
     toast('Buscando la última versión…');
     try {
       if ('serviceWorker' in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map((r) => r.unregister())); }
@@ -1894,7 +1921,7 @@ Cómo enseñas:
   if (SESS) drawSessBar();
   const pending = LS.get('session', null);
   if (pending && pending.qs && pending.qs.length) {
-    confirmDlg(`Tienes un test sin terminar: «${pending.tit}» (${pending.ans.filter((x) => x !== null).length}/${pending.qs.length} respondidas). ¿Quieres continuarlo?`, 'Continuar', 'Descartar').then((y) => { if (y) restoreExam(pending); else LS.del('session'); });
+    confirmDlg(`Tienes un test sin terminar: «${pending.tit}» (${pending.ans.filter((x) => x !== null).length}/${pending.qs.length} respondidas). ¿Quieres continuarlo?`, 'Continuar', 'Descartar').then((y) => { if (y) restoreExam(pending); else if (y === false) LS.del('session'); });
   }
   window.TAI_APP = { version: '2026.12.14', Q, TEMAS, cardsFor, get EX() { return EX; }, get PL() { return PL; } }; // depuración y QA
 })();
