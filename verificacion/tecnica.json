@@ -2508,6 +2508,54 @@
    "dato": "Trazas de código",
    "fuente": "Java, Python, Node.js, PHP y C ejecutados",
    "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-2",
+   "dato": "C#: caída entre case, error CS0163",
+   "fuente": ".NET 10 ejecutado",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-3",
+   "dato": "Triggers DML de SQL Server: AFTER (FOR) e INSTEAD OF",
+   "fuente": "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-trigger-transact-sql",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-3",
+   "dato": "JOIN, NULL, agregación, ventana, recursión, SAVEPOINT y trigger",
+   "fuente": "PostgreSQL 16 ejecutado",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-3",
+   "dato": "Evento puntual eliminado al ejecutarse; || como OR",
+   "fuente": "MariaDB 10.11 ejecutado",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-5",
+   "dato": ".NET 11 STS (10-11-2026) y .NET 10 LTS, soporte hasta el 14-11-2028; .NET 8 y 9, hasta el 10-11-2026",
+   "fuente": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-5",
+   "dato": "MicroProfile 7.0 sustituye Metrics por Telemetry",
+   "fuente": "https://projects.eclipse.org/node/29527",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-5",
+   "dato": "javax.sql y javax.naming siguen en Java SE; JAXB fuera del JDK",
+   "fuente": "Java 21 ejecutado",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-5",
+   "dato": "Tipos anulables, ref y out, struct y class, LINQ, using, TryParse",
+   "fuente": ".NET 10 ejecutado",
+   "fecha": "2026-12-24"
   }
  ]
 }

@@ -84,7 +84,8 @@
    },
    "lista": [
     "Comparativa clave de borrado: DELETE FROM tabla WHERE ... (DML, borra filas selectivamente, registra en log fila a fila, dispara triggers DELETE, admite ROLLBACK); TRUNCATE TABLE tabla (DDL, vacía toda la tabla de golpe y no admite WHERE; reinicia la identidad en SQL Server, y en PostgreSQL solo con RESTART IDENTITY); DROP TABLE tabla (DDL, destruye los datos y la propia definición de la tabla junto con sus índices y restricciones).",
-    "Privilegios estándar en GRANT (ANSI SQL): SELECT, INSERT, UPDATE, DELETE, REFERENCES, USAGE, EXECUTE. Ojo con distractores inexistentes como «RESOURCES» (preguntado en PI 2018)."
+    "Privilegios estándar en GRANT (ANSI SQL): SELECT, INSERT, UPDATE, DELETE, REFERENCES, USAGE, EXECUTE. Ojo con distractores inexistentes como «RESOURCES» (preguntado en PI 2018).",
+    "En SQL Server, DENY prevalece sobre GRANT: si un usuario tiene el permiso por un rol y se le deniega directamente, no puede. REVOKE solo retira lo concedido o lo denegado."
    ]
   },
   {
@@ -194,7 +195,7 @@
   {
    "h": "5. Agregación, subconsultas, CTEs y funciones de ventana",
    "p": [
-    "Las funciones de agregación (COUNT, SUM, AVG, MIN, MAX) colapsan múltiples filas en un solo valor por grupo. Regla de oro ANSI SQL: toda columna que aparezca en el SELECT fuera de una función de agregación debe figurar en la cláusula GROUP BY."
+    "Las funciones de agregación (COUNT, SUM, AVG, MIN, MAX) colapsan múltiples filas en un solo valor por grupo. Regla de oro ANSI SQL: toda columna que aparezca en el SELECT fuera de una función de agregación debe figurar en la cláusula GROUP BY (o depender de una clave que esté en él, matiz que admite PostgreSQL)."
    ],
    "lista": [
     "Diferencia COUNT(*) vs COUNT(col) vs COUNT(DISTINCT col): COUNT(*) cuenta filas totales; COUNT(col) cuenta solo filas donde col NO es NULL; COUNT(DISTINCT col) cuenta valores distintos no nulos.",
@@ -348,7 +349,7 @@
      [
       "Momento de disparo",
       "BEFORE · AFTER · INSTEAD OF (sobre vistas)",
-      "BEFORE para validar o modificar datos antes de grabar; AFTER para auditoría y propagación; INSTEAD OF para hacer actualizable una vista compleja"
+      "BEFORE para validar o modificar datos antes de grabar; AFTER para auditoría y propagación; INSTEAD OF para hacer actualizable una vista compleja. SQL Server NO tiene BEFORE: solo AFTER (o su sinónimo FOR) e INSTEAD OF"
      ],
      [
       "Evento DML",
@@ -441,10 +442,143 @@
       "SELECT 1+1;"
      ]
     ]
-   }
+   },
+   "lista": [
+    "En MySQL y MariaDB, || es por defecto el operador lógico OR: 'a' || 'b' devuelve 0. Para concatenar, CONCAT(). Si un argumento es NULL, CONCAT devuelve NULL.",
+    "5/2 da 2 en PostgreSQL y SQL Server (división entera), y 2.5 en MySQL y Oracle."
+   ]
   },
   {
-   "h": "12. Cómo lo pregunta el tribunal del INAP",
+   "h": "12. Consultas resueltas paso a paso",
+   "p": "Datos: DEP(id, nom) con 1 TIC, 2 RRHH y 3 Legal. EMP(id, nom, sal, dep, jefe) con Ana (3000, dep 1, sin jefe), Luis (2000, dep 1, jefe Ana), Eva (2000, dep 2, jefe Ana), Juan (salario NULL, dep 2, jefe Eva) y Sara (1500, dep NULL, jefe Luis). Resultados obtenidos en PostgreSQL 16.",
+   "tabla": {
+    "cols": [
+     "Consulta",
+     "Filas o valor",
+     "Por qué"
+    ],
+    "rows": [
+     [
+      "EMP INNER JOIN DEP",
+      "4",
+      "Sara no tiene departamento"
+     ],
+     [
+      "EMP LEFT JOIN DEP",
+      "5",
+      "Aparece Sara con NULL"
+     ],
+     [
+      "EMP RIGHT JOIN DEP",
+      "5",
+      "Aparece Legal con NULL"
+     ],
+     [
+      "EMP FULL JOIN DEP",
+      "6",
+      "Las 4 parejas, más Sara y Legal"
+     ],
+     [
+      "EMP CROSS JOIN DEP",
+      "15",
+      "5 × 3"
+     ],
+     [
+      "COUNT(*) · COUNT(sal) · COUNT(DISTINCT sal)",
+      "5 · 4 · 3",
+      "El NULL de Juan no cuenta; 2000 se repite"
+     ],
+     [
+      "AVG(sal)",
+      "2125",
+      "8500 / 4: ignora el NULL"
+     ],
+     [
+      "AVG(COALESCE(sal, 0))",
+      "1700",
+      "8500 / 5"
+     ],
+     [
+      "dep de EMP UNION id de DEP · UNION ALL",
+      "4 · 8",
+      "UNION quita repetidos (y cuenta un solo NULL)"
+     ]
+    ]
+   },
+   "lista": [
+    "NOT IN con NULL, la trampa más peligrosa: SELECT … FROM DEP WHERE id NOT IN (SELECT dep FROM EMP) devuelve CERO filas, porque la subconsulta contiene un NULL. Con NOT EXISTS sí aparece Legal.",
+    "LEFT JOIN anulado: DEP LEFT JOIN EMP … WHERE EMP.sal > 1800 da 3 filas y pierde Legal, porque el WHERE elimina los NULL. Con la condición en el ON … AND EMP.sal > 1800 da 4 y Legal se conserva.",
+    "Departamentos con su número de empleados, incluidos los vacíos: LEFT JOIN y COUNT(e.id). Legal da 0. Con COUNT(*) daría 1, porque cuenta la fila de NULL.",
+    "HAVING: GROUP BY d.nom HAVING SUM(sal) > 2500 → solo TIC (5000). RRHH suma 2000.",
+    "Ventana ORDER BY sal DESC: Ana, Luis, Eva y Sara → ROW_NUMBER 1, 2, 3, 4; RANK 1, 2, 2, 4; DENSE_RANK 1, 2, 2, 3.",
+    "Jerarquía con WITH RECURSIVE desde quien no tiene jefe: Ana nivel 1; Luis y Eva, nivel 2; Juan y Sara, nivel 3.",
+    "SAVEPOINT: UPDATE de Ana, SAVEPOINT a, DELETE de Sara, ROLLBACK TO a, COMMIT → el UPDATE se conserva y Sara sigue en la tabla.",
+    "Trigger BEFORE UPDATE que lanza una excepción si el salario baja: el UPDATE falla y el salario queda como estaba."
+   ]
+  },
+  {
+   "h": "13. Funciones que se piden calcular",
+   "tabla": {
+    "cols": [
+     "Expresión",
+     "Resultado",
+     "Detalle"
+    ],
+    "rows": [
+     [
+      "LENGTH('Corporate')",
+      "9",
+      "LEN() en SQL Server"
+     ],
+     [
+      "SUBSTR('Corporate', 2, 3)",
+      "orp",
+      "Empieza en 1, no en 0; toma 3 caracteres"
+     ],
+     [
+      "INSTR('Corporate Floor', 'or', 3, 2)",
+      "14",
+      "Oracle: desde la posición 3, segunda aparición (preguntado)"
+     ],
+     [
+      "ROUND(15.75, 1) · TRUNC(15.79, 1)",
+      "15.8 · 15.7",
+      "TRUNC corta sin redondear"
+     ],
+     [
+      "MOD(17, 5)",
+      "2",
+      "Resto"
+     ],
+     [
+      "COALESCE(NULL, NULL, 'x')",
+      "x",
+      "Primer valor no nulo"
+     ],
+     [
+      "NULLIF(5, 5)",
+      "NULL",
+      "Útil para evitar dividir entre cero: a / NULLIF(b, 0)"
+     ],
+     [
+      "NULL = NULL",
+      "NULL",
+      "Desconocido, ni verdadero ni falso"
+     ],
+     [
+      "'ab' LIKE 'a_b' · 'ab' LIKE 'a%b'",
+      "falso · verdadero",
+      "_ exige un carácter; % admite ninguno"
+     ]
+    ]
+   },
+   "lista": [
+    "5 BETWEEN 5 AND 10 es verdadero: entre 1 y 20 hay 6 enteros que cumplen BETWEEN 5 AND 10.",
+    "Alias en el WHERE: SELECT nom AS n FROM emp WHERE n = 'Ana' da error, porque el WHERE se evalúa antes que el SELECT."
+   ]
+  },
+  {
+   "h": "14. Cómo lo pregunta el tribunal del INAP",
    "p": [
     "Con 64 preguntas oficiales (2018–2025), el tema III.3 es el rey práctico del Bloque III. Casi todas sus preguntas se concentran en seis bloques muy reconocibles:"
    ],
@@ -474,7 +608,11 @@
   "UNION elimina filas duplicadas (ordenando o haciendo hash); UNION ALL las conserva y es más rápido.",
   "En ANSI SQL el comando GRANT asigna privilegios como SELECT, INSERT, UPDATE, DELETE o REFERENCES, NO «RESOURCES».",
   "BETWEEN a AND b es inclusivo (equivale a >= a AND <= b), no excluye los extremos.",
-  "Los cuatro tipos de procedimientos almacenados en SQL Server son: definidos por el usuario, temporales, de sistema y extendidos."
+  "Los cuatro tipos de procedimientos almacenados en SQL Server son: definidos por el usuario, temporales, de sistema y extendidos.",
+  "NOT IN con una subconsulta que contiene un NULL no devuelve ninguna fila: usa NOT EXISTS.",
+  "Una condición sobre la tabla derecha en el WHERE convierte un LEFT JOIN en INNER JOIN.",
+  "SQL Server no tiene triggers BEFORE: solo AFTER (o FOR) e INSTEAD OF.",
+  "AVG(columna) divide entre los valores NO nulos."
  ],
  "flashcards": [
   {
@@ -536,6 +674,22 @@
   {
    "f": "¿Cuál es la edición vigente del estándar internacional SQL (ISO/IEC 9075) y su gran novedad?",
    "b": "SQL:2023 (ISO/IEC 9075:2023, junio 2023): añade SQL/PGQ (consultas sobre grafos de propiedades) y mejoras nativas de JSON."
+  },
+  {
+   "f": "¿Por qué NOT IN puede no devolver filas?",
+   "b": "Porque la subconsulta contiene un NULL. Solución: NOT EXISTS."
+  },
+  {
+   "f": "Momentos de disparo de un trigger DML en SQL Server",
+   "b": "AFTER (o FOR) e INSTEAD OF. No existe BEFORE."
+  },
+  {
+   "f": "Contar empleados por departamento incluyendo los vacíos",
+   "b": "LEFT JOIN y COUNT(e.id), no COUNT(*)."
+  },
+  {
+   "f": "DENY frente a GRANT en SQL Server",
+   "b": "DENY prevalece."
   }
  ]
 }

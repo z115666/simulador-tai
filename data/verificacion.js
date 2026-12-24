@@ -88,12 +88,12 @@ window.TAI_VERIF = {
  "III-2": {
   "n": "parcial",
   "f": "24-12-2026",
-  "d": "Leído entero, sin errores de concepto. Trazas ejecutadas en Java, Python, JavaScript, PHP y C; switch de Java contrastado con Oracle. Sin contrastar con su fuente: clasificación por generaciones, orden de cohesión y acoplamiento, C# y F#, no ejecutados."
+  "d": "Leído entero, sin errores de concepto. Trazas ejecutadas en Java, Python, JavaScript, PHP, C y C#; switch de Java contrastado con Oracle. Sin contrastar con su fuente: clasificación por generaciones, orden de cohesión y acoplamiento, y F#, no ejecutado."
  },
  "III-3": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "17 datos contrastados con fuentes primarias (documentación de PostgreSQL y SQL Server y ejecución de consultas). Ejemplos de cálculo comprobados por ordenador."
+  "f": "24-12-2026",
+  "d": "Leído entero. Consultas ejecutadas en PostgreSQL 16 y eventos y concatenación en MariaDB; triggers de SQL Server contrastados con Microsoft. Sin ejecutar: Oracle y SQL Server. Sin contrastar: hitos históricos del estándar SQL."
  },
  "III-4": {
   "n": "parcial",
@@ -102,8 +102,8 @@ window.TAI_VERIF = {
  },
  "III-5": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "7 datos contrastados con fuentes primarias (documentación de Microsoft, Jakarta y Spring)."
+  "f": "24-12-2026",
+  "d": "Leído entero. Código ejecutado en Java 21 y .NET 10; soporte de .NET contrastado con Microsoft y versiones de Jakarta EE y MicroProfile con Eclipse. Sin ejecutar: servidores Jakarta EE, Entity Framework y Spring Boot. Sin contrastar: definiciones de ECMA-335 y tipos de driver JDBC."
  },
  "III-6": {
   "n": "parcial",

@@ -713,6 +713,7 @@ Distinguir a qué sublenguaje pertenece cada instrucción es una de las pregunta
 
 - Comparativa clave de borrado: DELETE FROM tabla WHERE ... (DML, borra filas selectivamente, registra en log fila a fila, dispara triggers DELETE, admite ROLLBACK); TRUNCATE TABLE tabla (DDL, vacía toda la tabla de golpe y no admite WHERE; reinicia la identidad en SQL Server, y en PostgreSQL solo con RESTART IDENTITY); DROP TABLE tabla (DDL, destruye los datos y la propia definición de la tabla junto con sus índices y restricciones).
 - Privilegios estándar en GRANT (ANSI SQL): SELECT, INSERT, UPDATE, DELETE, REFERENCES, USAGE, EXECUTE. Ojo con distractores inexistentes como «RESOURCES» (preguntado en PI 2018).
+- En SQL Server, DENY prevalece sobre GRANT: si un usuario tiene el permiso por un rol y se le deniega directamente, no puede. REVOKE solo retira lo concedido o lo denegado.
 
 ### 3. Estructura de SELECT, orden lógico, filtros y lógica trivaluada (NULL)
 Aunque la consulta se escribe empezando por SELECT, el motor SQL la evalúa en un orden lógico estricto que explica por qué no puedes usar un alias del SELECT dentro del WHERE pero sí dentro del ORDER BY.
@@ -747,7 +748,7 @@ En el modelo relacional normalizado los datos están repartidos en varias tablas
 - Operadores de conjuntos (exigen igual número de columnas y tipos compatibles): UNION (une y ELIMINA duplicados, más costoso), UNION ALL (une y CONSERVA todos los duplicados, más rápido), INTERSECT (filas presentes en ambas consultas) y EXCEPT (en Oracle se llama MINUS: filas de la primera que no están en la segunda).
 
 ### 5. Agregación, subconsultas, CTEs y funciones de ventana
-Las funciones de agregación (COUNT, SUM, AVG, MIN, MAX) colapsan múltiples filas en un solo valor por grupo. Regla de oro ANSI SQL: toda columna que aparezca en el SELECT fuera de una función de agregación debe figurar en la cláusula GROUP BY.
+Las funciones de agregación (COUNT, SUM, AVG, MIN, MAX) colapsan múltiples filas en un solo valor por grupo. Regla de oro ANSI SQL: toda columna que aparezca en el SELECT fuera de una función de agregación debe figurar en la cláusula GROUP BY (o depender de una clave que esté en él, matiz que admite PostgreSQL).
 
 - Diferencia COUNT(*) vs COUNT(col) vs COUNT(DISTINCT col): COUNT(*) cuenta filas totales; COUNT(col) cuenta solo filas donde col NO es NULL; COUNT(DISTINCT col) cuenta valores distintos no nulos.
 - Subconsultas: pueden ir en SELECT (escalares), FROM (tablas derivadas) o WHERE/HAVING (con IN, ANY/SOME, ALL, EXISTS). Una subconsulta correlacionada referencia columnas de la consulta externa y se evalúa por fila (EXISTS suele ser más eficiente que IN cuando hay nulos o grandes volúmenes).
@@ -804,7 +805,7 @@ Un disparador o trigger es un procedimiento especial asociado a una tabla, vista
 
 | Dimensión del trigger | Opciones | Uso habitual |
 | --- | --- | --- |
-| Momento de disparo | BEFORE · AFTER · INSTEAD OF (sobre vistas) | BEFORE para validar o modificar datos antes de grabar; AFTER para auditoría y propagación; INSTEAD OF para hacer actualizable una vista compleja |
+| Momento de disparo | BEFORE · AFTER · INSTEAD OF (sobre vistas) | BEFORE para validar o modificar datos antes de grabar; AFTER para auditoría y propagación; INSTEAD OF para hacer actualizable una vista compleja. SQL Server NO tiene BEFORE: solo AFTER (o su sinónimo FOR) e INSTEAD OF |
 | Evento DML | INSERT · UPDATE [OF col] · DELETE | CREATE TRIGGER Validar_cambio BEFORE UPDATE ON Departamento FOR EACH ROW ... |
 | Granularidad | FOR EACH ROW (por fila) · FOR EACH STATEMENT (por sentencia) | FOR EACH ROW da acceso a los valores OLD y NEW de cada tupla |
 | Tipos en SQL Server | DML · DDL · LOGON | DML (datos en tabla/vista), DDL (CREATE/ALTER/DROP en BD o servidor), LOGON (al iniciar sesión) |
@@ -832,7 +833,50 @@ En los supuestos de Desarrollo del INAP aparecen sentencias concretas de los cua
 | Crear usuario | CREATE USER u WITH PASSWORD '...' | CREATE LOGIN / CREATE USER | CREATE USER u IDENTIFIED BY pwd | CREATE USER 'u'@'h' IDENTIFIED BY '...' |
 | Tabla sin FROM | SELECT 1+1; | SELECT 1+1; | SELECT 1+1 FROM DUAL; (hasta 21c; opcional en 23ai) | SELECT 1+1; |
 
-### 12. Cómo lo pregunta el tribunal del INAP
+- En MySQL y MariaDB, || es por defecto el operador lógico OR: 'a' || 'b' devuelve 0. Para concatenar, CONCAT(). Si un argumento es NULL, CONCAT devuelve NULL.
+- 5/2 da 2 en PostgreSQL y SQL Server (división entera), y 2.5 en MySQL y Oracle.
+
+### 12. Consultas resueltas paso a paso
+Datos: DEP(id, nom) con 1 TIC, 2 RRHH y 3 Legal. EMP(id, nom, sal, dep, jefe) con Ana (3000, dep 1, sin jefe), Luis (2000, dep 1, jefe Ana), Eva (2000, dep 2, jefe Ana), Juan (salario NULL, dep 2, jefe Eva) y Sara (1500, dep NULL, jefe Luis). Resultados obtenidos en PostgreSQL 16.
+
+| Consulta | Filas o valor | Por qué |
+| --- | --- | --- |
+| EMP INNER JOIN DEP | 4 | Sara no tiene departamento |
+| EMP LEFT JOIN DEP | 5 | Aparece Sara con NULL |
+| EMP RIGHT JOIN DEP | 5 | Aparece Legal con NULL |
+| EMP FULL JOIN DEP | 6 | Las 4 parejas, más Sara y Legal |
+| EMP CROSS JOIN DEP | 15 | 5 × 3 |
+| COUNT(*) · COUNT(sal) · COUNT(DISTINCT sal) | 5 · 4 · 3 | El NULL de Juan no cuenta; 2000 se repite |
+| AVG(sal) | 2125 | 8500 / 4: ignora el NULL |
+| AVG(COALESCE(sal, 0)) | 1700 | 8500 / 5 |
+| dep de EMP UNION id de DEP · UNION ALL | 4 · 8 | UNION quita repetidos (y cuenta un solo NULL) |
+
+- NOT IN con NULL, la trampa más peligrosa: SELECT … FROM DEP WHERE id NOT IN (SELECT dep FROM EMP) devuelve CERO filas, porque la subconsulta contiene un NULL. Con NOT EXISTS sí aparece Legal.
+- LEFT JOIN anulado: DEP LEFT JOIN EMP … WHERE EMP.sal > 1800 da 3 filas y pierde Legal, porque el WHERE elimina los NULL. Con la condición en el ON … AND EMP.sal > 1800 da 4 y Legal se conserva.
+- Departamentos con su número de empleados, incluidos los vacíos: LEFT JOIN y COUNT(e.id). Legal da 0. Con COUNT(*) daría 1, porque cuenta la fila de NULL.
+- HAVING: GROUP BY d.nom HAVING SUM(sal) > 2500 → solo TIC (5000). RRHH suma 2000.
+- Ventana ORDER BY sal DESC: Ana, Luis, Eva y Sara → ROW_NUMBER 1, 2, 3, 4; RANK 1, 2, 2, 4; DENSE_RANK 1, 2, 2, 3.
+- Jerarquía con WITH RECURSIVE desde quien no tiene jefe: Ana nivel 1; Luis y Eva, nivel 2; Juan y Sara, nivel 3.
+- SAVEPOINT: UPDATE de Ana, SAVEPOINT a, DELETE de Sara, ROLLBACK TO a, COMMIT → el UPDATE se conserva y Sara sigue en la tabla.
+- Trigger BEFORE UPDATE que lanza una excepción si el salario baja: el UPDATE falla y el salario queda como estaba.
+
+### 13. Funciones que se piden calcular
+| Expresión | Resultado | Detalle |
+| --- | --- | --- |
+| LENGTH('Corporate') | 9 | LEN() en SQL Server |
+| SUBSTR('Corporate', 2, 3) | orp | Empieza en 1, no en 0; toma 3 caracteres |
+| INSTR('Corporate Floor', 'or', 3, 2) | 14 | Oracle: desde la posición 3, segunda aparición (preguntado) |
+| ROUND(15.75, 1) · TRUNC(15.79, 1) | 15.8 · 15.7 | TRUNC corta sin redondear |
+| MOD(17, 5) | 2 | Resto |
+| COALESCE(NULL, NULL, 'x') | x | Primer valor no nulo |
+| NULLIF(5, 5) | NULL | Útil para evitar dividir entre cero: a / NULLIF(b, 0) |
+| NULL = NULL | NULL | Desconocido, ni verdadero ni falso |
+| 'ab' LIKE 'a_b' · 'ab' LIKE 'a%b' | falso · verdadero | _ exige un carácter; % admite ninguno |
+
+- 5 BETWEEN 5 AND 10 es verdadero: entre 1 y 20 hay 6 enteros que cumplen BETWEEN 5 AND 10.
+- Alias en el WHERE: SELECT nom AS n FROM emp WHERE n = 'Ana' da error, porque el WHERE se evalúa antes que el SELECT.
+
+### 14. Cómo lo pregunta el tribunal del INAP
 Con 64 preguntas oficiales (2018–2025), el tema III.3 es el rey práctico del Bloque III. Casi todas sus preguntas se concentran en seis bloques muy reconocibles:
 
 - Clasificación DDL/DML/DCL/TCL: SELECT es DML; DENY y GRANT son DCL; DROP y TRUNCATE son DDL; ROLLBACK y SAVEPOINT son TCL; DELETE borra datos pero NO la estructura ni otros objetos de la BD.
@@ -859,6 +903,10 @@ Con 64 preguntas oficiales (2018–2025), el tema III.3 es el rey práctico del 
 - En ANSI SQL el comando GRANT asigna privilegios como SELECT, INSERT, UPDATE, DELETE o REFERENCES, NO «RESOURCES».
 - BETWEEN a AND b es inclusivo (equivale a >= a AND <= b), no excluye los extremos.
 - Los cuatro tipos de procedimientos almacenados en SQL Server son: definidos por el usuario, temporales, de sistema y extendidos.
+- NOT IN con una subconsulta que contiene un NULL no devuelve ninguna fila: usa NOT EXISTS.
+- Una condición sobre la tabla derecha en el WHERE convierte un LEFT JOIN en INNER JOIN.
+- SQL Server no tiene triggers BEFORE: solo AFTER (o FOR) e INSTEAD OF.
+- AVG(columna) divide entre los valores NO nulos.
 
 ### Flashcards de memorización rápida
 - **P:** ¿A qué sublenguaje SQL pertenecen SELECT, TRUNCATE, DENY y SAVEPOINT? **R:** SELECT = DML · TRUNCATE = DDL · DENY = DCL (T-SQL) · SAVEPOINT = TCL.
@@ -876,6 +924,10 @@ Con 64 preguntas oficiales (2018–2025), el tema III.3 es el rey práctico del 
 - **P:** ¿Para qué sirve SAVEPOINT dentro de una transacción? **R:** Marca un punto de salvaguarda intermedio para poder hacer ROLLBACK TO SAVEPOINT sin deshacer toda la transacción.
 - **P:** ¿Qué comando de SQL Server revisa o reajusta el contador IDENTITY de una tabla? **R:** DBCC CHECKIDENT('NombreTabla' [, RESEED, nuevo_valor]);
 - **P:** ¿Cuál es la edición vigente del estándar internacional SQL (ISO/IEC 9075) y su gran novedad? **R:** SQL:2023 (ISO/IEC 9075:2023, junio 2023): añade SQL/PGQ (consultas sobre grafos de propiedades) y mejoras nativas de JSON.
+- **P:** ¿Por qué NOT IN puede no devolver filas? **R:** Porque la subconsulta contiene un NULL. Solución: NOT EXISTS.
+- **P:** Momentos de disparo de un trigger DML en SQL Server **R:** AFTER (o FOR) e INSTEAD OF. No existe BEFORE.
+- **P:** Contar empleados por departamento incluyendo los vacíos **R:** LEFT JOIN y COUNT(e.id), no COUNT(*).
+- **P:** DENY frente a GRANT en SQL Server **R:** DENY prevalece.
 
 ### Preguntas oficiales reales INAP 2019-2025 (28 preguntas)
 1. **[2025]** ¿A qué tipo de comandos SQL pertenece la instrucción DENY en Transact-SQL?
@@ -1333,7 +1385,7 @@ Tema troncal del Bloque III con altísima presencia en el test y en el supuesto 
 ### Ideas clave para el examen
 - Versiones vigentes (diciembre 2026): Java 25 LTS (sept. 2025, tras Java 21 LTS y 17 LTS), Jakarta EE 11 (Platform GA junio 2025), .NET 10 LTS (nov. 2025, soporte hasta nov. 2028) y .NET 11 STS (nov. 2026). En .NET las versiones pares son LTS (3 años) y las impares STS (2 años).
 - En la JVM y en el CLR, el compilador JIT (Just-In-Time) traduce el bytecode (.class) o el código intermedio (CIL/MSIL) a código máquina nativo en tiempo de ejecución.
-- Jakarta EE es la evolución de Java EE bajo la Eclipse Foundation. Desde Jakarta EE 9 el espacio de nombres cambió de javax.* a jakarta.* (cuidado con preguntas INAP anteriores a 2022 que aún citan javax.ejb o javax.sql).
+- Jakarta EE es la evolución de Java EE bajo la Eclipse Foundation. Desde Jakarta EE 9 el espacio de nombres cambió de javax.* a jakarta.* (las preguntas INAP anteriores a 2022 aún citan javax.ejb). OJO: los paquetes de Java SE NO cambiaron: javax.sql, javax.naming y javax.xml.stream siguen siendo javax.
 - Equivalencias clave de examen: JVM ↔ CLR · Bytecode ↔ CIL/MSIL · JAR/WAR/EAR ↔ Ensamblado (.dll/.exe) · Maven/Gradle ↔ NuGet (dotnet add package) · Jakarta Persistence (JPA) ↔ Entity Framework Core · JDBC ↔ ADO.NET.
 - Drivers JDBC: Tipo 1 (puente JDBC-ODBC, obsoleto), Tipo 2 (API nativa del cliente de BD), Tipo 3 (protocolo de red + middleware) y Tipo 4 (100 % puro Java, protocolo nativo directo del SGBD).
 - Los ensamblados en .NET son la unidad mínima de despliegue, versionado y seguridad, y solo se cargan en memoria cuando son necesarios.
@@ -1416,7 +1468,7 @@ En la Administración del Estado conviven servidores Jakarta EE tradicionales co
 | --- | --- | --- |
 | Apache Tomcat / Eclipse Jetty | Contenedor web (Servlets/JSP) | NO son servidores Jakarta EE completos (carecen de EJB/JMS de serie) |
 | WildFly (JBoss), Payara, GlassFish, Open Liberty, WebLogic | Servidores de aplicaciones Jakarta EE | Implementan Web Profile o Full Platform completos |
-| Eclipse MicroProfile | Especificación de microservicios | Complementa Jakarta EE con Config, Health, Metrics, Fault Tolerance, JWT Auth y OpenAPI (Quarkus, Helidon, Open Liberty) |
+| Eclipse MicroProfile | Especificación de microservicios | Complementa Jakarta EE con Config, Health, Fault Tolerance, JWT Auth, OpenAPI, Rest Client y Telemetry, que desde la versión 7.0 sustituye a Metrics (Quarkus, Helidon, Open Liberty) |
 | Spring Boot | Framework Java (VMware/Broadcom) | Aplicaciones autocontenidas con servidor embebido (Tomcat por defecto, o Jetty), autoconfiguración y arranque con mvn spring-boot:run |
 | Maven / Gradle | Gestión de construcción y dependencias | Maven usa pom.xml (ciclo validate, compile, test, package, install); Gradle usa Groovy/Kotlin DSL |
 
@@ -1503,8 +1555,42 @@ Esta tabla sintetiza las equivalencias funcionales directas entre ambas platafor
 
 - Novedad 2025–2026 en Jakarta EE: Jakarta EE 11 (26/06/2025) incorpora Jakarta Data 1.0 (repositorios de datos estandarizados al estilo Spring Data) exige Java 17 como mínimo y admite Java 21 con hilos virtuales (Project Loom). Elimina las especificaciones opcionales: SOAP with Attachments, XML Binding (JAXB) y XML Web Services (JAX-WS), que siguen existiendo por separado.
 - Novedad 2025–2026 en .NET: .NET 10 LTS (11/11/2025, soporte hasta nov. 2028) y .NET 11 STS (10/11/2026) consolidan Native AOT, C# 14/15 y .NET Aspire para orquestación local de aplicaciones distribuidas.
+- Jakarta EE 12 está en preparación, con Java 21 como mínimo. Mientras no se publique la plataforma completa, la versión vigente es la 11.
 
-### 12. Cómo lo pregunta el tribunal del INAP
+### 12. Código resuelto en Java
+Ejecutado con Java 21.
+
+- Colecciones con los elementos 3, 1, 3: ArrayList guarda [3, 1, 3]; TreeSet, [1, 3] (ordenado y sin duplicados); HashSet, 2 elementos sin orden garantizado.
+- HashMap: m.put("a", 1); m.put("a", 2) → {a=2}. La clave no se duplica: se sustituye el valor.
+- try-with-resources con dos recursos: se abren 1 y 2, se usan y se cierran en orden INVERSO, 2 y 1. Deben implementar AutoCloseable.
+- Streams: Stream.of(5, 2, 8, 1).filter(x -> x > 1).map(x -> x * 2).sorted() → [4, 10, 16].
+- List.of(1).add(2) compila, pero lanza UnsupportedOperationException: List.of crea listas inmutables.
+- Class.forName("javax.sql.DataSource") y javax.naming funcionan en Java 21: son de Java SE. javax.xml.bind (JAXB) ya no está en el JDK desde Java 11: se añade como dependencia jakarta.xml.bind.
+- Entidad JPA mínima: @Entity public class Libro { @Id @GeneratedValue private Long id; @ManyToOne private Autor autor; }. Necesita @Entity, un @Id y un constructor sin argumentos (público o protegido).
+- JPQL usa nombres de clases y atributos: SELECT l FROM Libro l WHERE l.autor.nombre = :n. SQL usaría la tabla y la columna.
+- Interfaces: class C implements A, B es válido; class C extends A, B no compila si A y B son clases. Una interfaz puede tener métodos default con código desde Java 8.
+
+### 13. Código resuelto en C# y .NET
+Ejecutado con .NET 10.
+
+| Código | Resultado | Por qué |
+| --- | --- | --- |
+| int? t = null; t.HasValue y t ?? -1 | False y -1 | ?? da el valor alternativo cuando hay null |
+| int.TryParse("12a", out var n) | False, n = 0 | TryParse no lanza excepción |
+| int.Parse("12a") | FormatException | Parse sí la lanza |
+| ref int a (a++) y out int b (b = 7), con x = 1 | x = 2, y = 7 | ref exige variable inicializada; out obliga a asignarla dentro |
+| struct: b = a; b.X = 9 → a.X | 1 | El struct es tipo VALOR: se copia |
+| class: d = c; d.X = 9 → c.X | 9 | La clase es tipo REFERENCIA: ambos apuntan al mismo objeto |
+| {5, 2, 8}.Where(v => v > 2).Select(v => v * 2).OrderBy(v => v) | 10, 16 | LINQ: filtra, transforma y ordena |
+| string s = "tai", otra con el mismo texto: s == u | True | En C#, == compara el CONTENIDO de los string; en Java, la referencia |
+
+- using (var r = new R()) { … }: al salir del bloque se llama a Dispose(), aunque haya una excepción.
+- Un case con código y sin break no compila: error CS0163.
+- Ciclo con la CLI: dotnet new webapi → dotnet add package → dotnet build → dotnet test → dotnet publish. Equivale en Maven a: archetype:generate → dependencia en pom.xml → compile → test → package.
+- ADO.NET: ExecuteReader para SELECT con filas, ExecuteScalar para un único valor (COUNT) y ExecuteNonQuery para INSERT, UPDATE y DELETE: devuelve el número de filas afectadas.
+- Ciclo de soporte: un proyecto que empieza en diciembre de 2026 y no quiere migrar cada año elige .NET 10, que es LTS. .NET 11 (STS) termina en la misma fecha, el 14-11-2028.
+
+### 14. Cómo lo pregunta el tribunal del INAP
 En las convocatorias 2018–2025 el tema III.5 ha sumado 67 preguntas oficiales (tanto en 1.ª parte como en los supuestos de Desarrollo). El patrón del tribunal es muy claro y repetitivo:
 
 - Definiciones de arquitectura interna: qué hace el JIT (compila código intermedio a código máquina en tiempo de ejecución), qué hace el CLR (excepciones, memoria, hilos), cómo cargan los ensamblados (bajo demanda, solo si se necesitan) y qué es .NET (plataforma abierta y multiplataforma de Microsoft).
@@ -1521,7 +1607,7 @@ En las convocatorias 2018–2025 el tema III.5 ha sumado 67 preguntas oficiales 
 - No confundir el compilador javac (compila .java a bytecode antes de ejecutar) con el compilador JIT (traduce bytecode/CIL a código máquina EN TIEMPO DE EJECUCIÓN).
 - JDBC Tipo 3 usa protocolo de red + servidor middleware intermedio; JDBC Tipo 4 es 100 % puro Java y habla directo con el SGBD sin middleware.
 - En ADO.NET los objetos básicos son Connection, Command, DataReader y DataAdapter/DataSet; NO existe ningún objeto «Operation».
-- Desde Jakarta EE 9 el paquete de especificaciones es jakarta.* (jakarta.persistence, jakarta.ejb, jakarta.servlet), aunque en preguntas antiguas (2018–2023) siga apareciendo javax.*.
+- Desde Jakarta EE 9 el paquete de especificaciones es jakarta.* (jakarta.persistence, jakarta.ejb, jakarta.servlet), aunque en preguntas antiguas (2018–2023) siga apareciendo javax.*. Los paquetes de Java SE (javax.sql, javax.naming) no cambian.
 - En ASP.NET Core, app.UseAuthentication() debe ir SIEMPRE antes de app.UseAuthorization() en el pipeline.
 - Razor NO es un lenguaje de programación independiente ni un servidor web: es la sintaxis de plantillas que combina HTML y C# en ASP.NET Core.
 - .NET MAUI sirve tanto para aplicaciones móviles (Android/iOS) como de escritorio nativas (Windows/macOS), no solo para móvil.
@@ -1530,6 +1616,10 @@ En las convocatorias 2018–2025 el tema III.5 ha sumado 67 preguntas oficiales 
 - StAX es streaming XML tipo pull; SAX es tipo push; DOM carga todo el documento en memoria; JAXB mapea XML a clases Java.
 - En C#, un tipo de valor como int no acepta null por defecto; para hacerlo anulable se escribe int? (Nullable<int>).
 - NuGet es el gestor de paquetes de .NET (no de Java); el comando CLI moderno es dotnet add package <nombre>.
+- javax.sql y javax.naming NO pasaron a jakarta: son de Java SE, no de Jakarta EE.
+- En C#, == entre string compara el contenido; en Java compara referencias.
+- struct es tipo valor y class tipo referencia: al asignar, el primero se copia.
+- ExecuteNonQuery devuelve filas afectadas; ExecuteScalar, un único valor.
 
 ### Flashcards de memorización rápida
 - **P:** ¿Qué hace el compilador JIT en la JVM y en el CLR? **R:** Compila el código intermedio (bytecode o CIL) a código máquina nativo en tiempo de ejecución.
@@ -1544,9 +1634,14 @@ En las convocatorias 2018–2025 el tema III.5 ha sumado 67 preguntas oficiales 
 - **P:** ¿Qué diferencia hay entre WAR, JAR y EAR en Java? **R:** JAR empaqueta bibliotecas/clases o apps autocontenidas; WAR empaqueta una aplicación web; EAR agrupa varios WAR y módulos empresariales.
 - **P:** ¿Qué comando de Maven arranca una aplicación Spring Boot y qué comando .NET añade un paquete NuGet? **R:** Spring Boot: mvn spring-boot:run · .NET NuGet: dotnet add package <NombrePaquete>.
 - **P:** ¿Qué paquetes Java se usan para obtener una conexión a BD por JNDI/DataSource? **R:** javax.naming (JNDI) y javax.sql (DataSource).
-- **P:** ¿Qué especificación complementa a Jakarta EE para microservicios? **R:** Eclipse MicroProfile (Config, Health, Metrics, Fault Tolerance, JWT, OpenAPI).
+- **P:** ¿Qué especificación complementa a Jakarta EE para microservicios? **R:** Eclipse MicroProfile (Config, Health, Fault Tolerance, JWT, OpenAPI, Telemetry; hasta la 6.1, también Metrics).
 - **P:** Diferencia entre JAXB y StAX en Java **R:** JAXB mapea elementos XML a clases/objetos Java; StAX procesa documentos XML en flujo (streaming) tipo pull.
 - **P:** ¿Cómo se garantiza en C# que un objeto SqlConnection libere sus recursos (Dispose) automáticamente? **R:** Envolviéndolo en un bloque using (SqlConnection conn = new SqlConnection(cs)) { ... } (implementa IDisposable).
+- **P:** ¿Qué paquetes javax no cambiaron con Jakarta EE 9? **R:** Los de Java SE: javax.sql, javax.naming, javax.xml.stream…
+- **P:** Orden de cierre en try-with-resources **R:** El inverso al de apertura.
+- **P:** ExecuteReader, ExecuteScalar y ExecuteNonQuery **R:** Filas; un único valor; número de filas afectadas.
+- **P:** Parse y TryParse en C# **R:** Parse lanza FormatException; TryParse devuelve false.
+- **P:** ¿Qué sustituye a Metrics en MicroProfile 7? **R:** Telemetry (OpenTelemetry).
 
 ### Preguntas oficiales reales INAP 2019-2025 (28 preguntas)
 1. **[2025]** ¿Cuál es el componente encargado de compilar el código intermedio a código máquina en tiempo de ejecución en la arquitectura Java EE/Jakarta EE?
