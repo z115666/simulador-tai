@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 2026-12-24
+- **II.2 corregido**: LTO-10 (30 y 40 TB nativos, sin compatibilidad con generaciones anteriores), tarjetas SDUC, colas de NVMe y NVMe-oF. Añadidos la profundidad de bit, la composición de un documento digitalizado según la NTI y ejercicios resueltos.
+- **II.3 corregido**: bucket sort solo es lineal de media (O(n²) en el peor caso); PDF/A-4 no tiene niveles a, b y u; tipo MIME de CSV; AV2; grafo conexo frente a completo. Ejercicios de Dijkstra, Kruskal, montículos, hash y recorridos.
+- **II.4 corregido**: la tarjeta de macOS preguntaba por la versión de 2025 y respondía con la de 2026; umask no es una resta; macOS ya no figura en la lista principal de sistemas UNIX certificados; ESU de Windows 10 hasta el 12-10-2027 en equipos particulares (también en IV.1); SJF y SRTF. Ejercicios de planificación, memoria, banquero e inodos.
+- 19 preguntas nuevas (total: 880).
+
 ## 2026-12-23
 - **IV.8 corregido**: TLS 1.3 se define ahora en la RFC 9846 (julio de 2026), que sustituye a la 8446; el DNS nace en 1983, no en 1984; nuevas duraciones máximas de los certificados; situación de OCSP y del push de HTTP/2. Prácticas de HTTPS y casos de HTTP y DNS.
 - **IV.9 corregido**: el caso de la DMZ daba por filtrado un tráfico entre equipos de la misma subred que no atraviesa el cortafuegos. Política probada con nftables y tabla de medidas del ENS para la red y el puesto.

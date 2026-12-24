@@ -87,12 +87,12 @@
      [
       "SJF",
       "Primero el trabajo más corto; no expulsivo",
-      "Tiempo medio de espera mínimo; inanición de los largos"
+      "Tiempo medio de espera mínimo si todos los trabajos están disponibles a la vez; inanición de los largos"
      ],
      [
       "SRTF",
       "Versión expulsiva de SJF (menor tiempo restante)",
-      "Requiere estimar duraciones"
+      "Con llegadas escalonadas da la espera media mínima; requiere estimar duraciones"
      ],
      [
       "Round Robin (turno rotatorio)",
@@ -124,7 +124,7 @@
   {
    "h": "5. Sistemas Windows",
    "lista": [
-    "Familia NT de núcleo híbrido. Cliente: Windows 10 (fin de soporte el 14-10-2025, salvo ESU) y Windows 11 (requiere UEFI con Secure Boot y TPM 2.0). Servidor: Windows Server 2019, 2022 y 2025.",
+    "Familia NT de núcleo híbrido. Cliente: Windows 10 (fin de soporte el 14-10-2025; las actualizaciones de seguridad extendidas, ESU, llegan en equipos particulares hasta el 12-10-2027, tras la prórroga de junio de 2026) y Windows 11 (requiere TPM 2.0, UEFI compatible con arranque seguro, 4 GB de RAM y 64 GB de disco). Servidor: Windows Server 2019, 2022 y 2025.",
     "Ediciones de Windows 11: Home, Pro, Enterprise, Education. Pro/Enterprise añaden unión a dominio, BitLocker completo, Hyper-V y directivas de grupo.",
     "Registro de Windows: base de datos jerárquica de configuración (HKEY_LOCAL_MACHINE, HKEY_CURRENT_USER, HKEY_CLASSES_ROOT, HKEY_USERS, HKEY_CURRENT_CONFIG).",
     "Servicios (services.msc), Administrador de tareas, Visor de eventos, consola MMC, PowerShell (cmdlets verbo-sustantivo: Get-Service, Get-Process) y Windows Terminal. La administración avanzada (Active Directory, GPO, sfc, DISM) se estudia en el tema IV.1."
@@ -138,7 +138,7 @@
     "Jerarquía FHS: / (raíz), /bin y /sbin (binarios), /etc (ficheros de configuración del sistema), /home (usuarios), /root (administrador), /var (datos variables: /var/log para registros), /tmp (temporales), /usr (programas y bibliotecas), /boot (arranque), /dev (dispositivos), /proc y /sys (sistemas de ficheros virtuales del kernel), /opt (software adicional), /mnt y /media (montajes).",
     "Todo es un fichero: también los dispositivos. Permisos u/g/o con r=4, w=2, x=1 (754 = rwxr-xr--); especiales SUID (4), SGID (2) y sticky bit (1, en /tmp).",
     "Órdenes básicas: ls, cd, pwd, cp, mv (mover y también RENOMBRAR: mv PAGOS RECIBOS), rm, mkdir, cat, less, grep, find, ps, top, kill, chmod, chown, df, du. El arranque y los servicios los gestiona systemd (systemctl) en la mayoría de distribuciones.",
-    "macOS es un Unix certificado con núcleo XNU (Darwin). Versiones recientes: 13 Ventura, 14 Sonoma, 15 Sequoia, 26 Tahoe (2025) y 27 Golden Gate (14-9-2026). Desde 2025 Apple numera todos sus sistemas por el año."
+    "macOS es un sistema de tipo Unix con núcleo XNU (Darwin). Ha tenido la certificación UNIX 03 de The Open Group; la última registrada es la de macOS 26 Tahoe (29-8-2025). En octubre de 2026 dejó de figurar en la lista principal de productos certificados. Versiones recientes: 13 Ventura, 14 Sonoma, 15 Sequoia, 26 Tahoe (2025) y 27 Golden Gate (14-9-2026). Desde 2025 Apple numera todos sus sistemas por el año."
    ]
   },
   {
@@ -183,7 +183,7 @@
     ]
    },
    "lista": [
-    "Capas de personalización de Android: One UI (Samsung), HyperOS y antes MIUI (Xiaomi), OxygenOS (OnePlus), ColorOS (Oppo), EMUI (Huawei). Pixel UI es la de Google.",
+    "Capas de personalización de Android: One UI (Samsung), HyperOS y antes MIUI (Xiaomi), OxygenOS (OnePlus), ColorOS (Oppo), OriginOS (Vivo), EMUI (Huawei). Pixel UI es la de Google.",
     "Gestión corporativa de móviles mediante MDM/UEM (Intune, Workspace ONE, Jamf, Apple Business/School Manager) y modelos BYOD, COPE y COBO (tema IV.4)."
    ]
   },
@@ -274,7 +274,7 @@
    "lista": [
     "Dirección de 32 bits con páginas de 4 KiB: 12 bits de desplazamiento y 20 de número de página (2²⁰ páginas). La dirección 00403A7C corresponde a la página 00403 y al desplazamiento A7C.",
     "Fallo de página: la página no está en memoria; el sistema la trae del disco, actualiza la tabla de páginas y reintenta la instrucción.",
-    "Anomalía de Belady con FIFO y la secuencia 1 2 3 4 1 2 5 1 2 3 4 5: 9 fallos con 3 marcos y 10 con 4.",
+    "Anomalía de Belady con FIFO y la secuencia 1 2 3 4 1 2 5 1 2 3 4 5: 9 fallos con 3 marcos y 10 con 4. Con LRU, 10 y 8; con el óptimo, 7 y 6: en estos, más marcos nunca dan más fallos.",
     "Asignación contigua: primer ajuste (rápido), mejor ajuste (deja huecos muy pequeños) y peor ajuste (deja huecos grandes). Fragmentación EXTERNA: huecos libres dispersos. INTERNA: espacio sobrante dentro del bloque asignado.",
     "Tablas de páginas multinivel: reducen memoria (x86-64 usa 4 o 5 niveles). Bits habituales: presente, modificado (dirty), referenciado y permisos.",
     "Copia en escritura (copy-on-write): tras un fork, padre e hijo comparten páginas hasta que uno de los dos escribe.",
@@ -287,7 +287,7 @@
     "Inodo: guarda los metadatos del fichero (tipo, permisos, propietario, tamaño, fechas y punteros a los bloques), pero NO su nombre, que está en el directorio.",
     "Enlace duro: otro nombre para el mismo inodo; no cruza sistemas de ficheros ni apunta a directorios. Enlace simbólico: fichero que contiene una ruta; puede quedar roto. Se crean con ln y ln -s.",
     "Permisos «rwxr-x-r--» se leen por ternas: propietario 7, grupo 5 y otros 4 (754). El grupo puede LEER Y EJECUTAR (preguntado). En un directorio, la x permite entrar en él y la w crear o borrar entradas.",
-    "umask resta permisos: con 022, los ficheros nuevos quedan en 644 y los directorios en 755.",
+    "umask QUITA permisos a los de partida (666 en ficheros y 777 en directorios): con 022, los ficheros nuevos quedan en 644 y los directorios en 755. No es una resta aritmética, sino bit a bit: con 033, un fichero queda en 644.",
     "chmod cambia PERMISOS (preguntado), chown el propietario y chgrp el grupo. Ejemplos: chmod u+x script.sh; chmod 640 informe.txt.",
     "tail muestra las ÚLTIMAS líneas (preguntado) y con -f sigue el fichero en tiempo real; head, las primeras. wc cuenta, sort ordena, uniq elimina repetidas contiguas, cut extrae columnas, sed y awk transforman.",
     "Redirecciones: > sobrescribe, >> añade, < toma la entrada, 2> redirige errores y | conecta la salida de una orden con la entrada de otra.",
@@ -348,7 +348,7 @@
      ],
      [
       "17",
-      "Publicada en junio de 2026"
+      "Sin nombre de postre en la documentación oficial. Publicada el 16-6-2026 (nivel de API 37)"
      ]
     ]
    },
@@ -356,14 +356,62 @@
     "ART compila con una combinación de compilación anticipada (AOT), en tiempo de ejecución (JIT) y guiada por perfiles. Los ficheros .dex contienen el bytecode.",
     "Android NDK: desarrollo en C y C++. SÍ permite reutilizar código y bibliotecas de otros desarrolladores (preguntado en negativo).",
     "HAL de Wi-Fi en Android 14 y posteriores: tres interfaces, Vendor HAL, Supplicant HAL y HOSTAPD HAL (preguntado).",
-    "Componentes de una aplicación Android: actividades, servicios, receptores de difusión y proveedores de contenido; se declaran en AndroidManifest.xml.",
+    "Componentes de una aplicación Android: actividades, servicios, receptores de difusión y proveedores de contenido; se declaran en AndroidManifest.xml (los receptores también se pueden registrar por código).",
     "PenPoint OS no es una capa de personalización de Android (distractor de examen).",
     "iOS: el sandboxing limita cada aplicación a sus propios recursos y datos (preguntado). El Secure Enclave protege las claves y los datos biométricos.",
     "Versiones de macOS: 11 Big Sur, 12 Monterey, 13 Ventura, 14 Sonoma, 15 Sequoia, 26 Tahoe y 27 Golden Gate (septiembre de 2026). Atención a la fecha del examen: la «más reciente» cambia cada año."
    ]
   },
   {
-   "h": "14. Cómo lo pregunta el tribunal",
+   "h": "14. Más ejercicios resueltos",
+   "tabla": {
+    "cols": [
+     "Ejercicio",
+     "Resolución"
+    ],
+    "rows": [
+     [
+      "SRTF con llegada y duración: A (0, 8), B (1, 4), C (2, 2), D (3, 5)",
+      "A 0-1, B 1-2, C 2-4, B 4-7, D 7-12, A 12-19. Esperas: A 11, B 2, C 0, D 4. Media: 4,25"
+     ],
+     [
+      "Los mismos procesos con SJF no expulsivo",
+      "A 0-8, C 8-10, B 10-14, D 14-19. Esperas: A 0, B 9, C 6, D 11. Media: 6,5"
+     ],
+     [
+      "Tabla de páginas de un nivel con direcciones de 32 bits, páginas de 4 KiB y entradas de 4 bytes",
+      "2²⁰ entradas × 4 bytes = 4 MiB por proceso. Por eso se usan varios niveles"
+     ],
+     [
+      "Tiempo efectivo con TLB de 1 ns, memoria de 100 ns y 98 % de aciertos",
+      "0,98 × (1 + 100) + 0,02 × (1 + 100 + 100) = 103 ns, con una tabla de un solo nivel"
+     ],
+     [
+      "Banquero con 11 recursos. Asignado y máximo: P1 4 de 8, P2 1 de 3, P3 3 de 7. ¿Es seguro?",
+      "Libres: 3. P2 necesita 2: termina y quedan 4. P1 necesita 4: termina y quedan 8. P3 necesita 4. Orden P2, P1, P3: SEGURO"
+     ],
+     [
+      "En el caso anterior, P1 pide 2 más. ¿Se conceden?",
+      "Quedaría 1 libre y harían falta 2, 2 y 4: ningún proceso puede terminar. INSEGURO: se deniega y P1 espera"
+     ],
+     [
+      "5 procesos que necesitan 3 unidades cada uno del mismo recurso. ¿Cuántas unidades evitan siempre el interbloqueo?",
+      "5 × (3 − 1) + 1 = 11: aunque cada uno retenga 2, sobra 1 y alguno puede terminar"
+     ],
+     [
+      "Inodo con 12 punteros directos y 1 indirecto simple; bloques de 4 KiB y punteros de 4 bytes. ¿Tamaño máximo?",
+      "(12 + 1.024) × 4 KiB = 4.144 KiB, algo más de 4 MiB"
+     ]
+    ]
+   },
+   "lista": [
+    "Enlaces, comprobado en Linux: tras «ln o dur» y «ln -s o sim», «o» y «dur» comparten inodo con 2 enlaces. Al borrar «o», «cat dur» sigue mostrando el contenido y «cat sim» falla porque el enlace simbólico queda roto.",
+    "uniq solo elimina repetidas CONTIGUAS: con las líneas a, a, b, a deja tres. Para quitar todas, sort | uniq o sort -u.",
+    "tail sin opciones muestra las 10 últimas líneas; tail -n 3, las 3 últimas."
+   ]
+  },
+  {
+   "h": "15. Cómo lo pregunta el tribunal",
    "lista": [
     "Definiciones: PCB, kernel, hilo, proceso zombie, quantum y planificador a corto plazo.",
     "Órdenes y directorios de Linux: mv, chmod, tail, /etc y /boot.",
@@ -389,7 +437,9 @@
   "El planificador a corto plazo elige el proceso que entra en la CPU; el de largo plazo, los que se admiten.",
   "La paginación elimina la fragmentación externa, pero no la interna.",
   "Un valor de nice más bajo da más prioridad.",
-  "El sticky bit en /tmp impide borrar ficheros ajenos."
+  "El sticky bit en /tmp impide borrar ficheros ajenos.",
+  "umask no es una resta aritmética: con 033, un fichero nace con 644.",
+  "Borrar el fichero original no rompe un enlace duro; sí rompe uno simbólico."
  ],
  "flashcards": [
   {
@@ -438,10 +488,10 @@
   },
   {
    "f": "Requisitos de seguridad de hardware de Windows 11",
-   "b": "UEFI con Secure Boot y TPM 2.0."
+   "b": "TPM 2.0 y UEFI compatible con arranque seguro (Secure Boot)."
   },
   {
-   "f": "Versión de macOS de 2025",
+   "f": "Versión más reciente de macOS (diciembre de 2026)",
    "b": "macOS 27 Golden Gate, de septiembre de 2026 (la anterior, macOS 26 Tahoe). Apple numera por año."
   },
   {
@@ -467,6 +517,14 @@
   {
    "f": "Capas de la arquitectura de Android",
    "b": "Núcleo Linux, HAL, bibliotecas nativas y ART, framework y aplicaciones."
+  },
+  {
+   "f": "Recursos mínimos para que n procesos que piden k unidades no se interbloqueen",
+   "b": "n × (k − 1) + 1."
+  },
+  {
+   "f": "SRTF",
+   "b": "Versión expulsiva de SJF: ejecuta siempre el proceso con menor tiempo restante."
   }
  ]
 }

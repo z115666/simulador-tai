@@ -57,18 +57,18 @@ window.TAI_VERIF = {
  },
  "II-2": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "10 datos contrastados con fuentes primarias (RFC de impresión, SIP, RTP y WebRTC). Ejemplos de cálculo comprobados por ordenador."
+  "f": "24-12-2026",
+  "d": "Leído entero, corregido y ampliado con ejercicios; cálculos comprobados por ordenador. Contrastados: NTI de Digitalización (BOE), LTO-10, HDMI 2.2, USB4 a 80 Gbit/s, DisplayPort 2.1, Thunderbolt 4 y 5, tarjetas SD, NVMe, audio y vídeo en H.323 y RFC de impresión, SIP, RTP y WebRTC. Sin contrastar con su fuente: HDMI 2.0, DisplayPort 1.4, USB Power Delivery, FireWire, soportes ópticos, LTO-9, tecnologías de impresión y de panel, y G.114."
  },
  "II-3": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "9 datos contrastados con fuentes primarias (RFC 4180 y 8259 y otras). Ejemplos de cálculo comprobados por ordenador."
+  "f": "24-12-2026",
+  "d": "Leído entero, corregido y ampliado con ejercicios; algoritmos y cálculos ejecutados. Contrastados: CSV y JSON (RFC), familia PDF/A (Biblioteca del Congreso de EE. UU.), AV2 (AOMedia) y situación de ODF 1.3 (ISO). Sin contrastar con su fuente: PDF/X, PDF/E y PDF/VT, normas ISO de JPEG, PNG y OOXML, y propiedades de los árboles 2-3-4 y B."
  },
  "II-4": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "11 datos contrastados con fuentes primarias (manuales de Linux). Ejemplos de cálculo comprobados por ordenador."
+  "f": "24-12-2026",
+  "d": "Leído entero, corregido y ampliado con ejercicios; cálculos ejecutados y órdenes probadas en Linux. Contrastados: manuales de Linux, EEVDF (kernel.org), Windows 11, sistemas de ficheros e interoperabilidad de 32 y 64 bits (Microsoft), HAL de Wi-Fi y versiones de Android (Google) y registro UNIX de macOS 26. La prórroga de ESU y la salida de macOS de la lista UNIX se han visto en prensa. Sin contrastar con su fuente: nombres internos de Android 12 a 16, ReFS y APFS, y fechas históricas de Unix."
  },
  "II-5": {
   "n": "parcial",

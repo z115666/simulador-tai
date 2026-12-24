@@ -21,7 +21,7 @@
   "Pila LIFO; cola FIFO. Un TAD no impone la implementación.",
   "Recorridos: preorden R-I-D, inorden I-R-D (ordenado en un ABB), postorden I-D-R.",
   "Árbol binario de h niveles: como máximo 2^h − 1 nodos.",
-  "Quicksort O(n²) en el peor caso; mergesort y heapsort O(n log n); counting/radix/bucket, lineales.",
+  "Quicksort O(n²) en el peor caso; mergesort y heapsort O(n log n); counting y radix, lineales (bucket, solo de media).",
   "Dijkstra: caminos mínimos con pesos no negativos (voraz).",
   "CSV (RFC 4180) y JSON (RFC 8259); PDF/A prohíbe cifrado y JavaScript; AV1 es un códec abierto."
  ],
@@ -78,8 +78,8 @@
     "Árbol binario de búsqueda (ABB): a la izquierda los menores y a la derecha los mayores. Búsqueda O(log n) si está equilibrado y O(n) si degenera en lista.",
     "AVL: equilibrado por altura; el factor de equilibrio de cada nodo es −1, 0 o +1 y se corrige con rotaciones simples o dobles.",
     "Rojo-negro: cada nodo es rojo o negro; la raíz y las hojas nulas son negras; un nodo rojo no puede tener hijos rojos; todos los caminos de un nodo a sus hojas tienen el mismo número de nodos negros. Garantiza altura O(log n) (Java TreeMap, C++ std::map).",
-    "Árbol 2-3-4: nodos con 2, 3 o 4 hijos (1, 2 o 3 claves); todas las hojas están al mismo nivel; es equivalente a un rojo-negro.",
-    "Árbol B de orden m: nodos con varias claves, todas las hojas al mismo nivel; minimiza los accesos a disco. Árbol B+: los datos solo están en las hojas, enlazadas entre sí para recorridos por rango. Son la base de los índices de los SGBD.",
+    "Árbol 2-3-4: nodos con 2, 3 o 4 hijos (1, 2 o 3 claves); todas las hojas están al mismo nivel; es equivalente a un rojo-negro. No es binario. Al insertar de forma descendente, los nodos llenos (3 claves) se dividen de la raíz hacia las hojas.",
+    "Árbol B de orden m: nodos con varias claves y todas las hojas al mismo nivel; minimiza los accesos a disco. Árbol B+: los datos solo están en las hojas, enlazadas entre sí para recorridos por rango. Son la base de los índices de los SGBD.",
     "Montículo (heap): árbol binario completo en el que cada padre es ≥ (max-heap) o ≤ (min-heap) que sus hijos. Trie: árbol de prefijos para cadenas (autocompletado)."
    ]
   },
@@ -91,7 +91,8 @@
     "Recorridos: en anchura BFS (usa cola; da el camino más corto en número de aristas) y en profundidad DFS (usa pila o recursión).",
     "Caminos mínimos: Dijkstra (desde un vértice origen al resto, pesos NO negativos, voraz), Bellman-Ford (admite pesos negativos y detecta ciclos negativos) y Floyd-Warshall (entre todos los pares, programación dinámica).",
     "Árbol de expansión mínima: Prim y Kruskal (ambos voraces). Ordenación topológica: solo en DAG.",
-    "Tabla hash: una función hash transforma la clave en una posición; acceso medio O(1). Colisiones: encadenamiento (listas por posición) o direccionamiento abierto (sondeo lineal, cuadrático o doble hash). El factor de carga mide su ocupación."
+    "Tabla hash: una función hash transforma la clave en una posición; acceso medio O(1). Colisiones: encadenamiento (listas por posición) o direccionamiento abierto (sondeo lineal, cuadrático o doble hash). El factor de carga mide su ocupación.",
+    "No los confundas (preguntado). CONEXO: hay un CAMINO entre cada par de vértices. COMPLETO: hay una ARISTA entre cada par. SIMPLE: sin bucles ni aristas múltiples. DIRIGIDO: cada arista es un par ORDENADO."
    ]
   },
   {
@@ -148,10 +149,10 @@
       "No estable; in situ"
      ],
      [
-      "Counting, Radix, Bucket sort",
+      "Counting y Radix sort",
       "O(n + k)",
-      "Tiempo LINEAL",
-      "No comparan elementos; requieren claves acotadas"
+      "O(n + k): tiempo LINEAL",
+      "No comparan elementos; requieren claves acotadas. Radix hace una pasada por cada dígito"
      ]
     ]
    },
@@ -160,7 +161,8 @@
     "Voraz (greedy): elige en cada paso la mejor opción local sin volver atrás (Dijkstra, Prim, Kruskal, cambio de monedas). No siempre da el óptimo global.",
     "Programación dinámica: guarda las soluciones de los subproblemas solapados (Floyd, mochila 0/1, Fibonacci con memoria).",
     "Vuelta atrás (backtracking): explora el árbol de soluciones y retrocede al llegar a un callejón sin salida (N reinas, sudoku). Ramificación y poda: igual, pero acota y descarta ramas que no mejoran la mejor solución.",
-    "Recursividad: la función se llama a sí misma; necesita un caso base que detenga la recursión. Cada llamada ocupa la pila (riesgo de desbordamiento)."
+    "Recursividad: la función se llama a sí misma; necesita un caso base que detenga la recursión. Cada llamada ocupa la pila (riesgo de desbordamiento).",
+    "Bucket sort reparte los elementos en cubos y ordena cada cubo: O(n + k) de media si se reparten bien y O(n²) en el peor caso, si todos caen en el mismo."
    ]
   },
   {
@@ -221,7 +223,7 @@
      ],
      [
       "PDF (ISO 32000) y PDF/A (ISO 19005)",
-      "PDF/A para archivo a largo plazo: fuentes incrustadas y PROHÍBE cifrado, JavaScript, audio/vídeo y contenido externo. PDF/UA: accesible. PAdES: PDF firmado"
+      "PDF/A para archivo a largo plazo: fuentes incrustadas y PROHÍBE cifrado, JavaScript, audio/vídeo y contenido externo (partes 1 a 3; matices de PDF/A-4 en el apartado 11). PDF/UA: accesible. PAdES: PDF firmado"
      ],
      [
       "ODF (ISO/IEC 26300) y OOXML (ISO/IEC 29500)",
@@ -237,7 +239,7 @@
      ],
      [
       "Vídeo",
-      "Contenedores: MP4, MKV, WebM. Códecs: H.264/AVC, H.265/HEVC, VP9 y AV1 (códec de vídeo abierto y sin regalías de la Alliance for Open Media, 2018)"
+      "Contenedores: MP4, MKV, WebM. Códecs: H.264/AVC, H.265/HEVC, VP9 y AV1 (códec de vídeo abierto y sin regalías de la Alliance for Open Media, 2018; su sucesor, AV2, se publicó en junio de 2026)"
      ],
      [
       "Compresión y empaquetado",
@@ -256,7 +258,7 @@
     "En todo árbol, el número de aristas es el de nodos menos 1. En un árbol binario, las hojas son los nodos de grado 2 más 1.",
     "Montículo en vector (índices desde 1): hijos de i en 2i y 2i + 1; padre en i / 2 (parte entera).",
     "Rotaciones AVL: simple a la derecha (caso izquierda-izquierda), simple a la izquierda (derecha-derecha) y dobles (izquierda-derecha y derecha-izquierda).",
-    "Árbol B de orden m: cada nodo tiene como máximo m hijos y m − 1 claves; salvo la raíz, al menos m/2 hijos (redondeando hacia arriba)."
+    "Árbol B de orden m: cada nodo tiene como máximo m hijos y m − 1 claves; salvo la raíz y las hojas, al menos m/2 hijos (redondeando hacia arriba)."
    ]
   },
   {
@@ -311,7 +313,7 @@
     "Cómo reconocerlos por la descripción: BURBUJA compara pares ADYACENTES e intercambia; SELECCIÓN busca el mínimo y lo pone en su sitio; INSERCIÓN coloca cada elemento en la parte ya ordenada; QUICKSORT elige un PIVOTE; MERGESORT divide y mezcla; HEAPSORT usa un montículo; RADIX ordena por dígitos.",
     "Traza de burbuja con 5, 1, 4, 2: primera pasada 1, 4, 2, 5; segunda, 1, 2, 4, 5. Tras cada pasada, el mayor pendiente queda al final.",
     "Estable significa que los elementos con igual clave conservan su orden relativo.",
-    "Una ordenación por COMPARACIONES no puede bajar de n log n en el peor caso; por eso las lineales (counting, radix, bucket) no comparan.",
+    "Una ordenación por COMPARACIONES no puede bajar de n log n en el peor caso; por eso las lineales (counting, radix y, de media, bucket) reparten por el valor de la clave.",
     "Ordenación externa: cuando los datos no caben en memoria se ordenan tramos y se mezclan (mezcla natural, polifásica)."
    ]
   },
@@ -330,17 +332,69 @@
    "h": "11. Formatos: lo que diferencia una respuesta de otra",
    "lista": [
     "Familia PDF: PDF/A (archivo), PDF/X (preimpresión), PDF/E (ingeniería), PDF/UA (accesibilidad) y PDF/VT (impresión variable). «PDF/I» NO existe: es el distractor repetido en examen; lo que describe es PDF/X.",
-    "PDF/A: niveles de conformidad b (básico, aspecto visual), u (texto Unicode) y a (estructura accesible). PDF/A-3 permite adjuntar cualquier tipo de fichero.",
-    "ODF 1.0 es ISO/IEC 26300:2006 (preguntado). OOXML es ISO/IEC 29500.",
+    "PDF/A: niveles de conformidad b (básico, aspecto visual), u (texto Unicode) y a (estructura accesible). PDF/A-3 permite adjuntar cualquier tipo de fichero. PDF/A-4 (ISO 19005-4:2020, basada en PDF 2.0) suprime los niveles a, b y u y crea los perfiles 4f (adjuntos de cualquier tipo) y 4e (ingeniería, con 3D); admite conservar JavaScript, pero sin que se ejecute solo.",
+    "ODF 1.0 es ISO/IEC 26300:2006 (preguntado); ODF 1.2, ISO/IEC 26300:2015. La edición ISO de ODF 1.3 estaba en publicación en diciembre de 2026. OOXML es ISO/IEC 29500.",
     "JSON (RFC 8259): un OBJETO es una colección NO ORDENADA de pares nombre/valor; un ARRAY es una secuencia ORDENADA de valores (preguntado).",
     "XML: sensible a mayúsculas, un único elemento raíz y etiquetas cerradas. BIEN FORMADO: cumple la sintaxis. VÁLIDO: además cumple un DTD o un XSD.",
     "JPEG es un estándar internacional (ISO/IEC 10918) con compresión con pérdida ajustable. PNG (ISO/IEC 15948), sin pérdida y con canal alfa.",
     "Base64 codifica 3 bytes en 4 caracteres: aumenta el tamaño un 33 % aproximadamente. No es cifrado.",
-    "Número mágico: los primeros bytes identifican el formato (PDF empieza por %PDF; ZIP, DOCX y ODT, por PK; PNG, por 89 50 4E 47)."
+    "Número mágico: los primeros bytes identifican el formato (PDF empieza por %PDF; ZIP, DOCX y ODT, por PK; PNG, por 89 50 4E 47).",
+    "CSV: el tipo MIME registrado es text/csv, no «application/csv» (preguntado). La RFC 4180 (2005) es informativa, no un estándar de internet, y la actualiza la RFC 7111."
    ]
   },
   {
-   "h": "12. Cómo lo pregunta el tribunal",
+   "h": "12. Más ejercicios resueltos",
+   "tabla": {
+    "cols": [
+     "Ejercicio",
+     "Resolución"
+    ],
+    "rows": [
+     [
+      "Dijkstra desde A. Aristas: AB 4, AC 2, BC 1, BD 5, CD 8, CE 10, DE 2",
+      "Se fijan por este orden: A 0, C 2, B 3 (por C), D 8 (por B) y E 10 (por D). Camino mínimo a E: A-C-B-D-E"
+     ],
+     [
+      "Kruskal en el mismo grafo",
+      "Se eligen BC 1, AC 2 y DE 2; AB 4 se descarta porque cierra un ciclo; se añade BD 5. Peso total: 10, con 4 aristas para 5 vértices"
+     ],
+     [
+      "Insertar 3, 1, 6, 5, 2, 4 en un montículo de máximos",
+      "Queda en el vector 6, 5, 4, 1, 2, 3. Al extraer el máximo sube el último a la raíz y se hunde: 5, 3, 4, 1, 2"
+     ],
+     [
+      "Tabla hash de 11 posiciones, clave mod 11 y sondeo lineal: 22, 33, 14, 25, 36, 3",
+      "22 en 0; 33 en 1; 14 en 3; 25 en 4; 36 en 5; 3 en 6, tras 3 colisiones. Las posiciones ocupadas se agrupan (agrupamiento primario)"
+     ],
+     [
+      "Búsqueda binaria de 34 en 3, 8, 12, 17, 21, 29, 34, 40, 55, 61",
+      "Se compara con 21, 40, 29 y 34: 4 comparaciones, tomando el elemento central inferior"
+     ],
+     [
+      "Preorden A B D E C F e inorden D B E A F C. ¿Postorden?",
+      "La raíz es A; a su izquierda, D B E, y a su derecha, F C. Postorden: D E B F C A"
+     ],
+     [
+      "Evaluar 5 1 2 + 4 × + 3 −",
+      "1 + 2 = 3; 3 × 4 = 12; 5 + 12 = 17; 17 − 3 = 14"
+     ],
+     [
+      "Insertar 10, 20 y 30 en un AVL vacío",
+      "El nodo 10 queda desequilibrado por la derecha (caso derecha-derecha): rotación simple a la izquierda y 20 pasa a ser la raíz"
+     ],
+     [
+      "Byte inicial del registro número 250 (el primero es el 1) con registros fijos de 80 bytes",
+      "(250 − 1) × 80 = 19.920"
+     ],
+     [
+      "Tamaño en Base64 de un fichero de 1.000 bytes",
+      "4 × ⌈1.000 / 3⌉ = 4 × 334 = 1.336 caracteres, sin contar saltos de línea"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "13. Cómo lo pregunta el tribunal",
    "lista": [
     "Recorridos de árboles, nodos máximos por niveles, propiedades de los árboles rojo-negro (la raíz es negra) y 2-3-4.",
     "Identificar un algoritmo por su descripción: burbuja, quicksort, Dijkstra o voraz («siempre toma la decisión que parece mejor en el momento»).",
@@ -354,7 +408,7 @@
   "Preorden = raíz primero (R-I-D); inorden = raíz en medio; postorden = raíz al final.",
   "Árbol binario de 4 niveles (raíz = nivel 1): como máximo 2⁴ − 1 = 15 nodos.",
   "Quicksort es O(n²) en el peor caso; mergesort y heapsort garantizan O(n log n).",
-  "Los únicos que ordenan en tiempo LINEAL son los no comparativos: counting sort, radix sort y bucket sort.",
+  "Solo los algoritmos no comparativos pueden ordenar en tiempo LINEAL: counting sort y radix sort; bucket sort, solo de media (O(n²) si todo cae en el mismo cubo).",
   "Dijkstra no admite pesos negativos (para eso, Bellman-Ford).",
   "La búsqueda binaria exige datos ordenados.",
   "AV1 es un CÓDEC de vídeo (abierto), no un contenedor ni un formato de audio.",
@@ -365,7 +419,10 @@
   "Un objeto JSON no está ordenado; un array, sí.",
   "Base64 no cifra: solo codifica.",
   "BFS usa una cola; DFS, una pila o recursión.",
-  "En un índice disperso el fichero tiene que estar ordenado."
+  "En un índice disperso el fichero tiene que estar ordenado.",
+  "Grafo conexo ≠ completo: conexo exige un camino entre cada par de vértices; completo, una arista.",
+  "El tipo MIME de CSV es text/csv.",
+  "PDF/A-4 no tiene niveles a, b y u."
  ],
  "flashcards": [
   {
@@ -378,7 +435,7 @@
   },
   {
    "f": "¿Qué algoritmos ordenan en tiempo lineal?",
-   "b": "Los no basados en comparaciones: counting sort, radix sort y bucket sort (O(n + k))."
+   "b": "Los no basados en comparaciones: counting sort y radix sort (O(n + k) por pasada). Bucket sort lo es de media, pero llega a O(n²) si todo cae en un cubo."
   },
   {
    "f": "Complejidad de quicksort en el peor caso",
@@ -443,6 +500,14 @@
   {
    "f": "Diferencia entre XML bien formado y válido",
    "b": "Bien formado cumple la sintaxis; válido cumple además un DTD o XSD."
+  },
+  {
+   "f": "Grafo conexo y grafo completo",
+   "b": "Conexo: hay camino entre cada par de vértices. Completo: hay arista entre cada par."
+  },
+  {
+   "f": "Tipo MIME de CSV",
+   "b": "text/csv (RFC 4180)."
   }
  ]
 }

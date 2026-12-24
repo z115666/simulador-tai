@@ -19,8 +19,8 @@ Objetivo: los 34 temas leídos enteros y contrastados con fuentes primarias ante
 | 24-12 | IV-5, IV-10, IV-2 | hechos el 23-12: leídos enteros, corregidos y ampliados; sello «parcial» (lo que falta, en «Sin fuente») |
 | 25-12 | IV-3, IV-4, IV-1 | hechos el 23-12: leídos enteros, corregidos y ampliados; sello «parcial» (lo que falta, en el propio sello) |
 | 26-12 | IV-8, IV-9 | hechos el 23-12: leídos enteros, corregidos y ampliados; sello «parcial» (lo que falta, en el propio sello) |
-| 27-12 | II-1, II-2, II-3 | II-1 hecho el 23-12 (sello «parcial»); II-2 y II-3, pendientes |
-| 28-12 | II-4, II-5, III-1 | pendiente |
+| 27-12 | II-1, II-2, II-3 | hechos: II-1 el 23-12; II-2 y II-3 el 24-12. Leídos enteros, corregidos y ampliados; sello «parcial» (lo que falta, en el propio sello) |
+| 28-12 | II-4, II-5, III-1 | II-4 hecho el 24-12 (sello «parcial»); II-5 y III-1, pendientes |
 | 29-12 | III-2, III-3, III-5 | pendiente |
 | 30-12 | III-6, III-7, III-9 | pendiente |
 | 31-12 | III-8, I-6, I-7 | pendiente (segunda lectura; III-8 tuvo un error con el sello puesto) |
@@ -48,6 +48,11 @@ Si un día falla, el siguiente empieza por el primer tema pendiente. Los temas d
 - IV-5: descripciones de MARIA, ADA, ELENA, CLAUDIA y EMMA del CCN, y porcentajes de disponibilidad por nivel de CPD, vistos solo en fuentes secundarias.
 - IV-10: alcances de fibra y formato de trama, sin cotejar con IEEE 802.3.
 - IV-2: órdenes de Oracle y SQL Server, sin ejecutar.
+- II-4: The Open Group conserva la ficha de macOS 26 Tahoe (UNIX 03, 29-8-2025), pero la prensa (OSnews, 20-10-2026) dice que macOS ya no está en la lista. Ni Apple ni The Open Group lo han explicado. Volver a mirarlo en el repaso final.
+- II-4 e IV-1: prórroga de ESU de Windows 10 vista en BleepingComputer (25-6-2026), que cita a Microsoft; falta ver la página de Microsoft.
+- II-3: comprobar en iso.org si ODF 1.3 (ISO/IEC 26300, edición 2) ya consta como publicada.
+- IV-4: comprobar si Apple Business Manager ha cambiado de nombre en 2026.
+- II-2: HDMI 2.0, DisplayPort 1.4, USB PD, FireWire, soportes ópticos, LTO-9 y G.114, sin cotejar con su fuente. II-3: normas ISO de imagen y de PDF/X, PDF/E y PDF/VT, y árboles 2-3-4 y B.
 
 ## Registro
 - 22-12-2026: 353 datos de los Bloques II, III y IV contrastados. Corregidos: calendario de IA y art. 4 (II-6), copias del ENS (IV-2), nube en el ENS (IV-3), ITIL (IV-4), usuarios de Internet (IV-8) y guías CCN-STIC 641 y 644 (IV-10).
@@ -62,3 +67,4 @@ Si un día falla, el siguiente empieza por el primer tema pendiente. Los temas d
 - Los datos que caducan (versiones de Windows, SMTP AUTH, NIS2) conviene repasarlos el 4 y 5-1.
 - 23-12-2026 (noche): IV-8, IV-9 y II-1. Corregidos: RFC 9846 en lugar de 8446, año del DNS, duración de los certificados (IV-8) y la regla 2 del caso de la DMZ (IV-9). 18 preguntas. Siguiente: II-2 e II-3. Con el Bloque IV ya leído entero, queda contrastar lo anotado en cada sello.
 - El 15-3-2027 la duración máxima de los certificados pasa a 100 días: actualizar IV-8 entonces.
+- 24-12-2026: II-2, II-3 y II-4. Corregidos: LTO-10, NVMe y SDUC (II-2); peor caso de bucket sort y PDF/A-4 (II-3); tarjeta de macOS, umask, certificación UNIX de macOS y ESU de Windows 10 (II-4, también en IV-1). 19 preguntas nuevas y tres apartados de ejercicios. Unas 59 llamadas web. Sin cambios en el Bloque I. Siguiente: II-5, III-1 y III-2.

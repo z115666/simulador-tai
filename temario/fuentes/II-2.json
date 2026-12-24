@@ -48,7 +48,7 @@
      ],
      [
       "USB4 (v1) / USB4 v2",
-      "40 Gbit/s / 80 Gbit/s (hasta 120 en modo asimétrico)",
+      "40 Gbit/s / 80 Gbit/s (o 120 en un sentido y 40 en el otro, en modo asimétrico)",
       "Solo con conector USB-C; basado en Thunderbolt 3"
      ],
      [
@@ -79,7 +79,7 @@
      [
       "SATA III",
       "6 Gbit/s (≈ 600 MB/s)",
-      "Bus serie para discos; SAS (serial attached SCSI) llega a 12-24 Gbit/s en servidores"
+      "Bus serie para discos; SAS (Serial Attached SCSI) llega a 12 Gbit/s (SAS-3) y 24 Gbit/s nominales (24G SAS) en servidores. ATA o IDE era el bus PARALELO anterior"
      ]
     ]
    },
@@ -155,7 +155,7 @@
      ],
      [
       "NVMe",
-      "PROTOCOLO de acceso a SSD sobre PCIe con hasta 64K colas de 64K comandos (frente a 1 cola de 32 en AHCI/SATA). No es un tipo de memoria"
+      "PROTOCOLO de acceso a SSD, normalmente sobre PCIe, con hasta 65.535 colas de E/S de unos 64K comandos cada una (frente a 1 cola de 32 en AHCI/SATA). No es un tipo de memoria. NVMe over Fabrics (NVMe-oF) lo extiende a la red (TCP, RDMA o Fibre Channel)"
      ],
      [
       "Formatos de SSD",
@@ -167,11 +167,11 @@
      ],
      [
       "Cinta LTO",
-      "Copias de seguridad y archivo a largo plazo; LTO-9: 18 TB nativos (45 TB comprimidos); permite WORM y cifrado"
+      "Copias de seguridad y archivo a largo plazo; LTO-9: 18 TB nativos (45 TB comprimidos); LTO-10: cartuchos de 30 y de 40 TB nativos (75 y 100 TB comprimidos, relación 2,5:1) a 400 MB/s, sin compatibilidad con generaciones anteriores. Permite WORM y cifrado"
      ],
      [
       "Memorias USB y tarjetas",
-      "Flash; SD, SDHC (hasta 32 GB), SDXC (hasta 2 TB), microSD"
+      "Flash; SD, SDHC (hasta 32 GB), SDXC (hasta 2 TB) y SDUC (hasta 128 TB); microSD es el formato físico pequeño"
      ]
     ]
    },
@@ -227,7 +227,9 @@
     "Paneles LCD: TN (rápido, peores ángulos y color), IPS (mejor color y ángulos de visión) y VA (mejor contraste). OLED: cada píxel emite su luz (negros puros, sin retroiluminación). Mini-LED: LCD con miles de zonas de retroiluminación. Tinta electrónica (e-ink): bajo consumo, lectores.",
     "Parámetros: tamaño en pulgadas (diagonal), densidad (ppp), tasa de refresco (Hz), tiempo de respuesta (ms), brillo (nits), contraste, profundidad de color y HDR.",
     "Escáneres: plano, con alimentador automático (ADF), de documentos dúplex, de rodillo y de libros. Sensores CCD (más calidad y profundidad de campo) y CIS (más compactos). Resolución óptica real frente a interpolada. El OCR convierte la imagen en texto.",
-    "NTI de Digitalización de Documentos: resolución mínima de 200 píxeles por pulgada, tanto en blanco y negro como en color o escala de grises; formatos según la NTI de Catálogo de estándares; la imagen se acompaña de metadatos mínimos obligatorios y, si procede, de firma electrónica (copia auténtica)."
+    "NTI de Digitalización de Documentos: resolución mínima de 200 píxeles por pulgada, tanto en blanco y negro como en color o escala de grises; formatos según la NTI de Catálogo de estándares; la imagen se acompaña de metadatos mínimos obligatorios y, si procede, de firma electrónica (copia auténtica).",
+    "Profundidad de bit (o de color): número de bits por píxel. Con 1 bit, blanco y negro; con 8 bits, 256 tonos de gris o 256 colores; con 24 bits, unos 16,7 millones de colores. A más resolución o más profundidad, MÁS tamaño de fichero (preguntado). PDF, TIFF, PNG y JPEG pueden guardar una imagen digitalizada.",
+    "NTI de Digitalización (BOE de 30-7-2011, sin modificaciones): un documento digitalizado se compone de imagen electrónica, metadatos mínimos obligatorios y, si procede, firma de la imagen. La imagen ha de ser fiel al original y se admite optimizarla para que sea legible (umbralización, reorientación, eliminación de bordes negros)."
    ]
   },
   {
@@ -405,7 +407,54 @@
    ]
   },
   {
-   "h": "11. Cómo lo pregunta el tribunal",
+   "h": "11. Ejercicios resueltos",
+   "tabla": {
+    "cols": [
+     "Enunciado",
+     "Resolución"
+    ],
+    "rows": [
+     [
+      "Disco de 10.000 rpm, búsqueda media de 4,5 ms y 200 MB/s. ¿Tiempo medio para leer 64 kB?",
+      "4,5 + 3 (media vuelta) + 0,32 (64.000 / 200.000.000 s) = 7,82 ms. Casi todo es mecánico: por eso el SSD gana en accesos pequeños"
+     ],
+     [
+      "Disco con 1.024 cilindros, 16 cabezas, 63 sectores por pista y 512 bytes por sector",
+      "1.024 × 16 × 63 × 512 = 528.482.304 bytes = 504 MiB (unos 528 MB)"
+     ],
+     [
+      "Densidad de una pantalla de 27\" con resolución 2560 × 1440",
+      "Diagonal en píxeles: √(2560² + 1440²) ≈ 2.937; 2.937 / 27 ≈ 109 ppp. Con 4K UHD y el mismo tamaño, 163 ppp"
+     ],
+     [
+      "500 páginas A4 en grises (8 bits) a 300 ppp, sin comprimir",
+      "2.480 × 3.508 = 8,7 millones de píxeles = 8,7 MB por página; en total, 4,35 GB"
+     ],
+     [
+      "Tiempo mínimo teórico para copiar 12 GB por USB 2.0",
+      "12 × 8 = 96 Gbit; 96.000 / 480 = 200 s. En la práctica, bastante más por la sobrecarga del protocolo"
+     ],
+     [
+      "SSD de 1 TB con 600 TBW y garantía de 5 años: ¿DWPD?",
+      "600 / (1 × 365 × 5) ≈ 0,33 escrituras completas al día"
+     ],
+     [
+      "Grabación de una videoconferencia de 90 minutos a 4 Mbit/s",
+      "4 × 5.400 s = 21.600 Mbit; entre 8, 2.700 MB = 2,7 GB"
+     ],
+     [
+      "Ancho de banda IP de una llamada G.711 con un paquete cada 20 ms",
+      "64 kbit/s × 20 ms = 160 bytes de voz + 40 de cabeceras (IP 20, UDP 8, RTP 12) = 200 bytes; × 50 paquetes/s × 8 = 80 kbit/s por sentido"
+     ]
+    ]
+   },
+   "lista": [
+    "Unidades: las velocidades de interfaz van en bits por segundo y los tamaños en bytes. Divide entre 8 antes de comparar. 1 GB = 10⁹ bytes; 1 GiB = 2³⁰.",
+    "¿Cabe 4K a 120 Hz con 10 bits por canal en HDMI 2.0? 3840 × 2160 × 30 × 120 ≈ 29,9 Gbit/s sin contar intervalos: supera los 18 Gbit/s de HDMI 2.0 y cabe en HDMI 2.1."
+   ]
+  },
+  {
+   "h": "12. Cómo lo pregunta el tribunal",
    "lista": [
     "Velocidades máximas: HDMI 2.1 (48 Gbit/s), USB4 (40 Gbit/s) y Thunderbolt 3 (40 Gbit/s).",
     "Pares nombre-significado: SAS (Serial Attached SCSI), SSD (Solid State Drive), M.2, Lightning, IPS, IPP.",
@@ -430,7 +479,10 @@
   "La MCU mezcla flujos; la SFU solo los reenvía.",
   "DVI-D es digital; VGA es analógico.",
   "ppp (puntos por pulgada) mide resolución; ppm, páginas por minuto.",
-  "Doblar la resolución de un escaneo cuadruplica los píxeles."
+  "Doblar la resolución de un escaneo cuadruplica los píxeles.",
+  "LTO-10 no lee ni escribe cartuchos de generaciones anteriores.",
+  "Más profundidad de bit o más resolución dan un fichero más GRANDE, no más pequeño.",
+  "SATA y SAS son buses SERIE; ATA (IDE) y el SCSI clásico, PARALELOS."
  ],
  "flashcards": [
   {
@@ -504,6 +556,14 @@
   {
    "f": "Fases de la impresión láser",
    "b": "Carga, exposición, revelado, transferencia, fusión y limpieza."
+  },
+  {
+   "f": "Capacidad nativa de LTO-9 y LTO-10",
+   "b": "LTO-9: 18 TB. LTO-10: 30 y 40 TB, según el cartucho."
+  },
+  {
+   "f": "¿Qué es la profundidad de bit?",
+   "b": "Los bits por píxel: 1 (blanco y negro), 8 (256 tonos) o 24 (16,7 millones de colores)."
   }
  ]
 }

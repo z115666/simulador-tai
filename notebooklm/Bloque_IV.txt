@@ -116,7 +116,7 @@ Funciones del administrador de sistemas y software de base; administración de L
 | Sistema | Situación |
 | --- | --- |
 | Windows 11 | La última versión anual es la 26H2 (29-9-2026). Las ediciones Home y Pro tienen 24 meses de soporte por versión, y Enterprise y Education, 36. Requiere TPM 2.0 y un equipo UEFI compatible con arranque seguro |
-| Windows 10 | Sin soporte desde el 14-10-2025; solo actualizaciones de seguridad extendidas (ESU) de pago o en programas concretos |
+| Windows 10 | Sin soporte desde el 14-10-2025; solo actualizaciones de seguridad extendidas (ESU) de pago o en programas concretos; en equipos particulares, hasta el 12-10-2027 (prórroga de junio de 2026) |
 | Windows Server 2025 | Versión de servicio a largo plazo (LTSC) vigente, publicada en noviembre de 2024; Windows Server 2016 sale de soporte extendido en enero de 2027 |
 | Red Hat Enterprise Linux | RHEL 10 (2025) y RHEL 9; ciclo de 10 años por versión principal. Derivados compatibles: Rocky Linux, AlmaLinux y Oracle Linux |
 | Ubuntu | 26.04 LTS «Resolute Raccoon» (23-4-2026), con 5 años de soporte estándar (hasta 2031) ampliables con Ubuntu Pro (ESM) |

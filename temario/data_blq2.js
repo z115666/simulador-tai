@@ -621,7 +621,7 @@ window.TAI_TEMARIO.II = [
       ],
       [
        "USB4 (v1) / USB4 v2",
-       "40 Gbit/s / 80 Gbit/s (hasta 120 en modo asimétrico)",
+       "40 Gbit/s / 80 Gbit/s (o 120 en un sentido y 40 en el otro, en modo asimétrico)",
        "Solo con conector USB-C; basado en Thunderbolt 3"
       ],
       [
@@ -652,7 +652,7 @@ window.TAI_TEMARIO.II = [
       [
        "SATA III",
        "6 Gbit/s (≈ 600 MB/s)",
-       "Bus serie para discos; SAS (serial attached SCSI) llega a 12-24 Gbit/s en servidores"
+       "Bus serie para discos; SAS (Serial Attached SCSI) llega a 12 Gbit/s (SAS-3) y 24 Gbit/s nominales (24G SAS) en servidores. ATA o IDE era el bus PARALELO anterior"
       ]
      ]
     },
@@ -728,7 +728,7 @@ window.TAI_TEMARIO.II = [
       ],
       [
        "NVMe",
-       "PROTOCOLO de acceso a SSD sobre PCIe con hasta 64K colas de 64K comandos (frente a 1 cola de 32 en AHCI/SATA). No es un tipo de memoria"
+       "PROTOCOLO de acceso a SSD, normalmente sobre PCIe, con hasta 65.535 colas de E/S de unos 64K comandos cada una (frente a 1 cola de 32 en AHCI/SATA). No es un tipo de memoria. NVMe over Fabrics (NVMe-oF) lo extiende a la red (TCP, RDMA o Fibre Channel)"
       ],
       [
        "Formatos de SSD",
@@ -740,11 +740,11 @@ window.TAI_TEMARIO.II = [
       ],
       [
        "Cinta LTO",
-       "Copias de seguridad y archivo a largo plazo; LTO-9: 18 TB nativos (45 TB comprimidos); permite WORM y cifrado"
+       "Copias de seguridad y archivo a largo plazo; LTO-9: 18 TB nativos (45 TB comprimidos); LTO-10: cartuchos de 30 y de 40 TB nativos (75 y 100 TB comprimidos, relación 2,5:1) a 400 MB/s, sin compatibilidad con generaciones anteriores. Permite WORM y cifrado"
       ],
       [
        "Memorias USB y tarjetas",
-       "Flash; SD, SDHC (hasta 32 GB), SDXC (hasta 2 TB), microSD"
+       "Flash; SD, SDHC (hasta 32 GB), SDXC (hasta 2 TB) y SDUC (hasta 128 TB); microSD es el formato físico pequeño"
       ]
      ]
     },
@@ -800,7 +800,9 @@ window.TAI_TEMARIO.II = [
      "Paneles LCD: TN (rápido, peores ángulos y color), IPS (mejor color y ángulos de visión) y VA (mejor contraste). OLED: cada píxel emite su luz (negros puros, sin retroiluminación). Mini-LED: LCD con miles de zonas de retroiluminación. Tinta electrónica (e-ink): bajo consumo, lectores.",
      "Parámetros: tamaño en pulgadas (diagonal), densidad (ppp), tasa de refresco (Hz), tiempo de respuesta (ms), brillo (nits), contraste, profundidad de color y HDR.",
      "Escáneres: plano, con alimentador automático (ADF), de documentos dúplex, de rodillo y de libros. Sensores CCD (más calidad y profundidad de campo) y CIS (más compactos). Resolución óptica real frente a interpolada. El OCR convierte la imagen en texto.",
-     "NTI de Digitalización de Documentos: resolución mínima de 200 píxeles por pulgada, tanto en blanco y negro como en color o escala de grises; formatos según la NTI de Catálogo de estándares; la imagen se acompaña de metadatos mínimos obligatorios y, si procede, de firma electrónica (copia auténtica)."
+     "NTI de Digitalización de Documentos: resolución mínima de 200 píxeles por pulgada, tanto en blanco y negro como en color o escala de grises; formatos según la NTI de Catálogo de estándares; la imagen se acompaña de metadatos mínimos obligatorios y, si procede, de firma electrónica (copia auténtica).",
+     "Profundidad de bit (o de color): número de bits por píxel. Con 1 bit, blanco y negro; con 8 bits, 256 tonos de gris o 256 colores; con 24 bits, unos 16,7 millones de colores. A más resolución o más profundidad, MÁS tamaño de fichero (preguntado). PDF, TIFF, PNG y JPEG pueden guardar una imagen digitalizada.",
+     "NTI de Digitalización (BOE de 30-7-2011, sin modificaciones): un documento digitalizado se compone de imagen electrónica, metadatos mínimos obligatorios y, si procede, firma de la imagen. La imagen ha de ser fiel al original y se admite optimizarla para que sea legible (umbralización, reorientación, eliminación de bordes negros)."
     ]
    },
    {
@@ -978,7 +980,54 @@ window.TAI_TEMARIO.II = [
     ]
    },
    {
-    "h": "11. Cómo lo pregunta el tribunal",
+    "h": "11. Ejercicios resueltos",
+    "tabla": {
+     "cols": [
+      "Enunciado",
+      "Resolución"
+     ],
+     "rows": [
+      [
+       "Disco de 10.000 rpm, búsqueda media de 4,5 ms y 200 MB/s. ¿Tiempo medio para leer 64 kB?",
+       "4,5 + 3 (media vuelta) + 0,32 (64.000 / 200.000.000 s) = 7,82 ms. Casi todo es mecánico: por eso el SSD gana en accesos pequeños"
+      ],
+      [
+       "Disco con 1.024 cilindros, 16 cabezas, 63 sectores por pista y 512 bytes por sector",
+       "1.024 × 16 × 63 × 512 = 528.482.304 bytes = 504 MiB (unos 528 MB)"
+      ],
+      [
+       "Densidad de una pantalla de 27\" con resolución 2560 × 1440",
+       "Diagonal en píxeles: √(2560² + 1440²) ≈ 2.937; 2.937 / 27 ≈ 109 ppp. Con 4K UHD y el mismo tamaño, 163 ppp"
+      ],
+      [
+       "500 páginas A4 en grises (8 bits) a 300 ppp, sin comprimir",
+       "2.480 × 3.508 = 8,7 millones de píxeles = 8,7 MB por página; en total, 4,35 GB"
+      ],
+      [
+       "Tiempo mínimo teórico para copiar 12 GB por USB 2.0",
+       "12 × 8 = 96 Gbit; 96.000 / 480 = 200 s. En la práctica, bastante más por la sobrecarga del protocolo"
+      ],
+      [
+       "SSD de 1 TB con 600 TBW y garantía de 5 años: ¿DWPD?",
+       "600 / (1 × 365 × 5) ≈ 0,33 escrituras completas al día"
+      ],
+      [
+       "Grabación de una videoconferencia de 90 minutos a 4 Mbit/s",
+       "4 × 5.400 s = 21.600 Mbit; entre 8, 2.700 MB = 2,7 GB"
+      ],
+      [
+       "Ancho de banda IP de una llamada G.711 con un paquete cada 20 ms",
+       "64 kbit/s × 20 ms = 160 bytes de voz + 40 de cabeceras (IP 20, UDP 8, RTP 12) = 200 bytes; × 50 paquetes/s × 8 = 80 kbit/s por sentido"
+      ]
+     ]
+    },
+    "lista": [
+     "Unidades: las velocidades de interfaz van en bits por segundo y los tamaños en bytes. Divide entre 8 antes de comparar. 1 GB = 10⁹ bytes; 1 GiB = 2³⁰.",
+     "¿Cabe 4K a 120 Hz con 10 bits por canal en HDMI 2.0? 3840 × 2160 × 30 × 120 ≈ 29,9 Gbit/s sin contar intervalos: supera los 18 Gbit/s de HDMI 2.0 y cabe en HDMI 2.1."
+    ]
+   },
+   {
+    "h": "12. Cómo lo pregunta el tribunal",
     "lista": [
      "Velocidades máximas: HDMI 2.1 (48 Gbit/s), USB4 (40 Gbit/s) y Thunderbolt 3 (40 Gbit/s).",
      "Pares nombre-significado: SAS (Serial Attached SCSI), SSD (Solid State Drive), M.2, Lightning, IPS, IPP.",
@@ -1003,7 +1052,10 @@ window.TAI_TEMARIO.II = [
    "La MCU mezcla flujos; la SFU solo los reenvía.",
    "DVI-D es digital; VGA es analógico.",
    "ppp (puntos por pulgada) mide resolución; ppm, páginas por minuto.",
-   "Doblar la resolución de un escaneo cuadruplica los píxeles."
+   "Doblar la resolución de un escaneo cuadruplica los píxeles.",
+   "LTO-10 no lee ni escribe cartuchos de generaciones anteriores.",
+   "Más profundidad de bit o más resolución dan un fichero más GRANDE, no más pequeño.",
+   "SATA y SAS son buses SERIE; ATA (IDE) y el SCSI clásico, PARALELOS."
   ],
   "flashcards": [
    {
@@ -1077,6 +1129,14 @@ window.TAI_TEMARIO.II = [
    {
     "f": "Fases de la impresión láser",
     "b": "Carga, exposición, revelado, transferencia, fusión y limpieza."
+   },
+   {
+    "f": "Capacidad nativa de LTO-9 y LTO-10",
+    "b": "LTO-9: 18 TB. LTO-10: 30 y 40 TB, según el cartucho."
+   },
+   {
+    "f": "¿Qué es la profundidad de bit?",
+    "b": "Los bits por píxel: 1 (blanco y negro), 8 (256 tonos) o 24 (16,7 millones de colores)."
    }
   ]
  },
@@ -1103,7 +1163,7 @@ window.TAI_TEMARIO.II = [
    "Pila LIFO; cola FIFO. Un TAD no impone la implementación.",
    "Recorridos: preorden R-I-D, inorden I-R-D (ordenado en un ABB), postorden I-D-R.",
    "Árbol binario de h niveles: como máximo 2^h − 1 nodos.",
-   "Quicksort O(n²) en el peor caso; mergesort y heapsort O(n log n); counting/radix/bucket, lineales.",
+   "Quicksort O(n²) en el peor caso; mergesort y heapsort O(n log n); counting y radix, lineales (bucket, solo de media).",
    "Dijkstra: caminos mínimos con pesos no negativos (voraz).",
    "CSV (RFC 4180) y JSON (RFC 8259); PDF/A prohíbe cifrado y JavaScript; AV1 es un códec abierto."
   ],
@@ -1160,8 +1220,8 @@ window.TAI_TEMARIO.II = [
      "Árbol binario de búsqueda (ABB): a la izquierda los menores y a la derecha los mayores. Búsqueda O(log n) si está equilibrado y O(n) si degenera en lista.",
      "AVL: equilibrado por altura; el factor de equilibrio de cada nodo es −1, 0 o +1 y se corrige con rotaciones simples o dobles.",
      "Rojo-negro: cada nodo es rojo o negro; la raíz y las hojas nulas son negras; un nodo rojo no puede tener hijos rojos; todos los caminos de un nodo a sus hojas tienen el mismo número de nodos negros. Garantiza altura O(log n) (Java TreeMap, C++ std::map).",
-     "Árbol 2-3-4: nodos con 2, 3 o 4 hijos (1, 2 o 3 claves); todas las hojas están al mismo nivel; es equivalente a un rojo-negro.",
-     "Árbol B de orden m: nodos con varias claves, todas las hojas al mismo nivel; minimiza los accesos a disco. Árbol B+: los datos solo están en las hojas, enlazadas entre sí para recorridos por rango. Son la base de los índices de los SGBD.",
+     "Árbol 2-3-4: nodos con 2, 3 o 4 hijos (1, 2 o 3 claves); todas las hojas están al mismo nivel; es equivalente a un rojo-negro. No es binario. Al insertar de forma descendente, los nodos llenos (3 claves) se dividen de la raíz hacia las hojas.",
+     "Árbol B de orden m: nodos con varias claves y todas las hojas al mismo nivel; minimiza los accesos a disco. Árbol B+: los datos solo están en las hojas, enlazadas entre sí para recorridos por rango. Son la base de los índices de los SGBD.",
      "Montículo (heap): árbol binario completo en el que cada padre es ≥ (max-heap) o ≤ (min-heap) que sus hijos. Trie: árbol de prefijos para cadenas (autocompletado)."
     ]
    },
@@ -1173,7 +1233,8 @@ window.TAI_TEMARIO.II = [
      "Recorridos: en anchura BFS (usa cola; da el camino más corto en número de aristas) y en profundidad DFS (usa pila o recursión).",
      "Caminos mínimos: Dijkstra (desde un vértice origen al resto, pesos NO negativos, voraz), Bellman-Ford (admite pesos negativos y detecta ciclos negativos) y Floyd-Warshall (entre todos los pares, programación dinámica).",
      "Árbol de expansión mínima: Prim y Kruskal (ambos voraces). Ordenación topológica: solo en DAG.",
-     "Tabla hash: una función hash transforma la clave en una posición; acceso medio O(1). Colisiones: encadenamiento (listas por posición) o direccionamiento abierto (sondeo lineal, cuadrático o doble hash). El factor de carga mide su ocupación."
+     "Tabla hash: una función hash transforma la clave en una posición; acceso medio O(1). Colisiones: encadenamiento (listas por posición) o direccionamiento abierto (sondeo lineal, cuadrático o doble hash). El factor de carga mide su ocupación.",
+     "No los confundas (preguntado). CONEXO: hay un CAMINO entre cada par de vértices. COMPLETO: hay una ARISTA entre cada par. SIMPLE: sin bucles ni aristas múltiples. DIRIGIDO: cada arista es un par ORDENADO."
     ]
    },
    {
@@ -1230,10 +1291,10 @@ window.TAI_TEMARIO.II = [
        "No estable; in situ"
       ],
       [
-       "Counting, Radix, Bucket sort",
+       "Counting y Radix sort",
        "O(n + k)",
-       "Tiempo LINEAL",
-       "No comparan elementos; requieren claves acotadas"
+       "O(n + k): tiempo LINEAL",
+       "No comparan elementos; requieren claves acotadas. Radix hace una pasada por cada dígito"
       ]
      ]
     },
@@ -1242,7 +1303,8 @@ window.TAI_TEMARIO.II = [
      "Voraz (greedy): elige en cada paso la mejor opción local sin volver atrás (Dijkstra, Prim, Kruskal, cambio de monedas). No siempre da el óptimo global.",
      "Programación dinámica: guarda las soluciones de los subproblemas solapados (Floyd, mochila 0/1, Fibonacci con memoria).",
      "Vuelta atrás (backtracking): explora el árbol de soluciones y retrocede al llegar a un callejón sin salida (N reinas, sudoku). Ramificación y poda: igual, pero acota y descarta ramas que no mejoran la mejor solución.",
-     "Recursividad: la función se llama a sí misma; necesita un caso base que detenga la recursión. Cada llamada ocupa la pila (riesgo de desbordamiento)."
+     "Recursividad: la función se llama a sí misma; necesita un caso base que detenga la recursión. Cada llamada ocupa la pila (riesgo de desbordamiento).",
+     "Bucket sort reparte los elementos en cubos y ordena cada cubo: O(n + k) de media si se reparten bien y O(n²) en el peor caso, si todos caen en el mismo."
     ]
    },
    {
@@ -1303,7 +1365,7 @@ window.TAI_TEMARIO.II = [
       ],
       [
        "PDF (ISO 32000) y PDF/A (ISO 19005)",
-       "PDF/A para archivo a largo plazo: fuentes incrustadas y PROHÍBE cifrado, JavaScript, audio/vídeo y contenido externo. PDF/UA: accesible. PAdES: PDF firmado"
+       "PDF/A para archivo a largo plazo: fuentes incrustadas y PROHÍBE cifrado, JavaScript, audio/vídeo y contenido externo (partes 1 a 3; matices de PDF/A-4 en el apartado 11). PDF/UA: accesible. PAdES: PDF firmado"
       ],
       [
        "ODF (ISO/IEC 26300) y OOXML (ISO/IEC 29500)",
@@ -1319,7 +1381,7 @@ window.TAI_TEMARIO.II = [
       ],
       [
        "Vídeo",
-       "Contenedores: MP4, MKV, WebM. Códecs: H.264/AVC, H.265/HEVC, VP9 y AV1 (códec de vídeo abierto y sin regalías de la Alliance for Open Media, 2018)"
+       "Contenedores: MP4, MKV, WebM. Códecs: H.264/AVC, H.265/HEVC, VP9 y AV1 (códec de vídeo abierto y sin regalías de la Alliance for Open Media, 2018; su sucesor, AV2, se publicó en junio de 2026)"
       ],
       [
        "Compresión y empaquetado",
@@ -1338,7 +1400,7 @@ window.TAI_TEMARIO.II = [
      "En todo árbol, el número de aristas es el de nodos menos 1. En un árbol binario, las hojas son los nodos de grado 2 más 1.",
      "Montículo en vector (índices desde 1): hijos de i en 2i y 2i + 1; padre en i / 2 (parte entera).",
      "Rotaciones AVL: simple a la derecha (caso izquierda-izquierda), simple a la izquierda (derecha-derecha) y dobles (izquierda-derecha y derecha-izquierda).",
-     "Árbol B de orden m: cada nodo tiene como máximo m hijos y m − 1 claves; salvo la raíz, al menos m/2 hijos (redondeando hacia arriba)."
+     "Árbol B de orden m: cada nodo tiene como máximo m hijos y m − 1 claves; salvo la raíz y las hojas, al menos m/2 hijos (redondeando hacia arriba)."
     ]
    },
    {
@@ -1393,7 +1455,7 @@ window.TAI_TEMARIO.II = [
      "Cómo reconocerlos por la descripción: BURBUJA compara pares ADYACENTES e intercambia; SELECCIÓN busca el mínimo y lo pone en su sitio; INSERCIÓN coloca cada elemento en la parte ya ordenada; QUICKSORT elige un PIVOTE; MERGESORT divide y mezcla; HEAPSORT usa un montículo; RADIX ordena por dígitos.",
      "Traza de burbuja con 5, 1, 4, 2: primera pasada 1, 4, 2, 5; segunda, 1, 2, 4, 5. Tras cada pasada, el mayor pendiente queda al final.",
      "Estable significa que los elementos con igual clave conservan su orden relativo.",
-     "Una ordenación por COMPARACIONES no puede bajar de n log n en el peor caso; por eso las lineales (counting, radix, bucket) no comparan.",
+     "Una ordenación por COMPARACIONES no puede bajar de n log n en el peor caso; por eso las lineales (counting, radix y, de media, bucket) reparten por el valor de la clave.",
      "Ordenación externa: cuando los datos no caben en memoria se ordenan tramos y se mezclan (mezcla natural, polifásica)."
     ]
    },
@@ -1412,17 +1474,69 @@ window.TAI_TEMARIO.II = [
     "h": "11. Formatos: lo que diferencia una respuesta de otra",
     "lista": [
      "Familia PDF: PDF/A (archivo), PDF/X (preimpresión), PDF/E (ingeniería), PDF/UA (accesibilidad) y PDF/VT (impresión variable). «PDF/I» NO existe: es el distractor repetido en examen; lo que describe es PDF/X.",
-     "PDF/A: niveles de conformidad b (básico, aspecto visual), u (texto Unicode) y a (estructura accesible). PDF/A-3 permite adjuntar cualquier tipo de fichero.",
-     "ODF 1.0 es ISO/IEC 26300:2006 (preguntado). OOXML es ISO/IEC 29500.",
+     "PDF/A: niveles de conformidad b (básico, aspecto visual), u (texto Unicode) y a (estructura accesible). PDF/A-3 permite adjuntar cualquier tipo de fichero. PDF/A-4 (ISO 19005-4:2020, basada en PDF 2.0) suprime los niveles a, b y u y crea los perfiles 4f (adjuntos de cualquier tipo) y 4e (ingeniería, con 3D); admite conservar JavaScript, pero sin que se ejecute solo.",
+     "ODF 1.0 es ISO/IEC 26300:2006 (preguntado); ODF 1.2, ISO/IEC 26300:2015. La edición ISO de ODF 1.3 estaba en publicación en diciembre de 2026. OOXML es ISO/IEC 29500.",
      "JSON (RFC 8259): un OBJETO es una colección NO ORDENADA de pares nombre/valor; un ARRAY es una secuencia ORDENADA de valores (preguntado).",
      "XML: sensible a mayúsculas, un único elemento raíz y etiquetas cerradas. BIEN FORMADO: cumple la sintaxis. VÁLIDO: además cumple un DTD o un XSD.",
      "JPEG es un estándar internacional (ISO/IEC 10918) con compresión con pérdida ajustable. PNG (ISO/IEC 15948), sin pérdida y con canal alfa.",
      "Base64 codifica 3 bytes en 4 caracteres: aumenta el tamaño un 33 % aproximadamente. No es cifrado.",
-     "Número mágico: los primeros bytes identifican el formato (PDF empieza por %PDF; ZIP, DOCX y ODT, por PK; PNG, por 89 50 4E 47)."
+     "Número mágico: los primeros bytes identifican el formato (PDF empieza por %PDF; ZIP, DOCX y ODT, por PK; PNG, por 89 50 4E 47).",
+     "CSV: el tipo MIME registrado es text/csv, no «application/csv» (preguntado). La RFC 4180 (2005) es informativa, no un estándar de internet, y la actualiza la RFC 7111."
     ]
    },
    {
-    "h": "12. Cómo lo pregunta el tribunal",
+    "h": "12. Más ejercicios resueltos",
+    "tabla": {
+     "cols": [
+      "Ejercicio",
+      "Resolución"
+     ],
+     "rows": [
+      [
+       "Dijkstra desde A. Aristas: AB 4, AC 2, BC 1, BD 5, CD 8, CE 10, DE 2",
+       "Se fijan por este orden: A 0, C 2, B 3 (por C), D 8 (por B) y E 10 (por D). Camino mínimo a E: A-C-B-D-E"
+      ],
+      [
+       "Kruskal en el mismo grafo",
+       "Se eligen BC 1, AC 2 y DE 2; AB 4 se descarta porque cierra un ciclo; se añade BD 5. Peso total: 10, con 4 aristas para 5 vértices"
+      ],
+      [
+       "Insertar 3, 1, 6, 5, 2, 4 en un montículo de máximos",
+       "Queda en el vector 6, 5, 4, 1, 2, 3. Al extraer el máximo sube el último a la raíz y se hunde: 5, 3, 4, 1, 2"
+      ],
+      [
+       "Tabla hash de 11 posiciones, clave mod 11 y sondeo lineal: 22, 33, 14, 25, 36, 3",
+       "22 en 0; 33 en 1; 14 en 3; 25 en 4; 36 en 5; 3 en 6, tras 3 colisiones. Las posiciones ocupadas se agrupan (agrupamiento primario)"
+      ],
+      [
+       "Búsqueda binaria de 34 en 3, 8, 12, 17, 21, 29, 34, 40, 55, 61",
+       "Se compara con 21, 40, 29 y 34: 4 comparaciones, tomando el elemento central inferior"
+      ],
+      [
+       "Preorden A B D E C F e inorden D B E A F C. ¿Postorden?",
+       "La raíz es A; a su izquierda, D B E, y a su derecha, F C. Postorden: D E B F C A"
+      ],
+      [
+       "Evaluar 5 1 2 + 4 × + 3 −",
+       "1 + 2 = 3; 3 × 4 = 12; 5 + 12 = 17; 17 − 3 = 14"
+      ],
+      [
+       "Insertar 10, 20 y 30 en un AVL vacío",
+       "El nodo 10 queda desequilibrado por la derecha (caso derecha-derecha): rotación simple a la izquierda y 20 pasa a ser la raíz"
+      ],
+      [
+       "Byte inicial del registro número 250 (el primero es el 1) con registros fijos de 80 bytes",
+       "(250 − 1) × 80 = 19.920"
+      ],
+      [
+       "Tamaño en Base64 de un fichero de 1.000 bytes",
+       "4 × ⌈1.000 / 3⌉ = 4 × 334 = 1.336 caracteres, sin contar saltos de línea"
+      ]
+     ]
+    }
+   },
+   {
+    "h": "13. Cómo lo pregunta el tribunal",
     "lista": [
      "Recorridos de árboles, nodos máximos por niveles, propiedades de los árboles rojo-negro (la raíz es negra) y 2-3-4.",
      "Identificar un algoritmo por su descripción: burbuja, quicksort, Dijkstra o voraz («siempre toma la decisión que parece mejor en el momento»).",
@@ -1436,7 +1550,7 @@ window.TAI_TEMARIO.II = [
    "Preorden = raíz primero (R-I-D); inorden = raíz en medio; postorden = raíz al final.",
    "Árbol binario de 4 niveles (raíz = nivel 1): como máximo 2⁴ − 1 = 15 nodos.",
    "Quicksort es O(n²) en el peor caso; mergesort y heapsort garantizan O(n log n).",
-   "Los únicos que ordenan en tiempo LINEAL son los no comparativos: counting sort, radix sort y bucket sort.",
+   "Solo los algoritmos no comparativos pueden ordenar en tiempo LINEAL: counting sort y radix sort; bucket sort, solo de media (O(n²) si todo cae en el mismo cubo).",
    "Dijkstra no admite pesos negativos (para eso, Bellman-Ford).",
    "La búsqueda binaria exige datos ordenados.",
    "AV1 es un CÓDEC de vídeo (abierto), no un contenedor ni un formato de audio.",
@@ -1447,7 +1561,10 @@ window.TAI_TEMARIO.II = [
    "Un objeto JSON no está ordenado; un array, sí.",
    "Base64 no cifra: solo codifica.",
    "BFS usa una cola; DFS, una pila o recursión.",
-   "En un índice disperso el fichero tiene que estar ordenado."
+   "En un índice disperso el fichero tiene que estar ordenado.",
+   "Grafo conexo ≠ completo: conexo exige un camino entre cada par de vértices; completo, una arista.",
+   "El tipo MIME de CSV es text/csv.",
+   "PDF/A-4 no tiene niveles a, b y u."
   ],
   "flashcards": [
    {
@@ -1460,7 +1577,7 @@ window.TAI_TEMARIO.II = [
    },
    {
     "f": "¿Qué algoritmos ordenan en tiempo lineal?",
-    "b": "Los no basados en comparaciones: counting sort, radix sort y bucket sort (O(n + k))."
+    "b": "Los no basados en comparaciones: counting sort y radix sort (O(n + k) por pasada). Bucket sort lo es de media, pero llega a O(n²) si todo cae en un cubo."
    },
    {
     "f": "Complejidad de quicksort en el peor caso",
@@ -1525,6 +1642,14 @@ window.TAI_TEMARIO.II = [
    {
     "f": "Diferencia entre XML bien formado y válido",
     "b": "Bien formado cumple la sintaxis; válido cumple además un DTD o XSD."
+   },
+   {
+    "f": "Grafo conexo y grafo completo",
+    "b": "Conexo: hay camino entre cada par de vértices. Completo: hay arista entre cada par."
+   },
+   {
+    "f": "Tipo MIME de CSV",
+    "b": "text/csv (RFC 4180)."
    }
   ]
  },
@@ -1617,12 +1742,12 @@ window.TAI_TEMARIO.II = [
       [
        "SJF",
        "Primero el trabajo más corto; no expulsivo",
-       "Tiempo medio de espera mínimo; inanición de los largos"
+       "Tiempo medio de espera mínimo si todos los trabajos están disponibles a la vez; inanición de los largos"
       ],
       [
        "SRTF",
        "Versión expulsiva de SJF (menor tiempo restante)",
-       "Requiere estimar duraciones"
+       "Con llegadas escalonadas da la espera media mínima; requiere estimar duraciones"
       ],
       [
        "Round Robin (turno rotatorio)",
@@ -1654,7 +1779,7 @@ window.TAI_TEMARIO.II = [
    {
     "h": "5. Sistemas Windows",
     "lista": [
-     "Familia NT de núcleo híbrido. Cliente: Windows 10 (fin de soporte el 14-10-2025, salvo ESU) y Windows 11 (requiere UEFI con Secure Boot y TPM 2.0). Servidor: Windows Server 2019, 2022 y 2025.",
+     "Familia NT de núcleo híbrido. Cliente: Windows 10 (fin de soporte el 14-10-2025; las actualizaciones de seguridad extendidas, ESU, llegan en equipos particulares hasta el 12-10-2027, tras la prórroga de junio de 2026) y Windows 11 (requiere TPM 2.0, UEFI compatible con arranque seguro, 4 GB de RAM y 64 GB de disco). Servidor: Windows Server 2019, 2022 y 2025.",
      "Ediciones de Windows 11: Home, Pro, Enterprise, Education. Pro/Enterprise añaden unión a dominio, BitLocker completo, Hyper-V y directivas de grupo.",
      "Registro de Windows: base de datos jerárquica de configuración (HKEY_LOCAL_MACHINE, HKEY_CURRENT_USER, HKEY_CLASSES_ROOT, HKEY_USERS, HKEY_CURRENT_CONFIG).",
      "Servicios (services.msc), Administrador de tareas, Visor de eventos, consola MMC, PowerShell (cmdlets verbo-sustantivo: Get-Service, Get-Process) y Windows Terminal. La administración avanzada (Active Directory, GPO, sfc, DISM) se estudia en el tema IV.1."
@@ -1668,7 +1793,7 @@ window.TAI_TEMARIO.II = [
      "Jerarquía FHS: / (raíz), /bin y /sbin (binarios), /etc (ficheros de configuración del sistema), /home (usuarios), /root (administrador), /var (datos variables: /var/log para registros), /tmp (temporales), /usr (programas y bibliotecas), /boot (arranque), /dev (dispositivos), /proc y /sys (sistemas de ficheros virtuales del kernel), /opt (software adicional), /mnt y /media (montajes).",
      "Todo es un fichero: también los dispositivos. Permisos u/g/o con r=4, w=2, x=1 (754 = rwxr-xr--); especiales SUID (4), SGID (2) y sticky bit (1, en /tmp).",
      "Órdenes básicas: ls, cd, pwd, cp, mv (mover y también RENOMBRAR: mv PAGOS RECIBOS), rm, mkdir, cat, less, grep, find, ps, top, kill, chmod, chown, df, du. El arranque y los servicios los gestiona systemd (systemctl) en la mayoría de distribuciones.",
-     "macOS es un Unix certificado con núcleo XNU (Darwin). Versiones recientes: 13 Ventura, 14 Sonoma, 15 Sequoia, 26 Tahoe (2025) y 27 Golden Gate (14-9-2026). Desde 2025 Apple numera todos sus sistemas por el año."
+     "macOS es un sistema de tipo Unix con núcleo XNU (Darwin). Ha tenido la certificación UNIX 03 de The Open Group; la última registrada es la de macOS 26 Tahoe (29-8-2025). En octubre de 2026 dejó de figurar en la lista principal de productos certificados. Versiones recientes: 13 Ventura, 14 Sonoma, 15 Sequoia, 26 Tahoe (2025) y 27 Golden Gate (14-9-2026). Desde 2025 Apple numera todos sus sistemas por el año."
     ]
    },
    {
@@ -1713,7 +1838,7 @@ window.TAI_TEMARIO.II = [
      ]
     },
     "lista": [
-     "Capas de personalización de Android: One UI (Samsung), HyperOS y antes MIUI (Xiaomi), OxygenOS (OnePlus), ColorOS (Oppo), EMUI (Huawei). Pixel UI es la de Google.",
+     "Capas de personalización de Android: One UI (Samsung), HyperOS y antes MIUI (Xiaomi), OxygenOS (OnePlus), ColorOS (Oppo), OriginOS (Vivo), EMUI (Huawei). Pixel UI es la de Google.",
      "Gestión corporativa de móviles mediante MDM/UEM (Intune, Workspace ONE, Jamf, Apple Business/School Manager) y modelos BYOD, COPE y COBO (tema IV.4)."
     ]
    },
@@ -1804,7 +1929,7 @@ window.TAI_TEMARIO.II = [
     "lista": [
      "Dirección de 32 bits con páginas de 4 KiB: 12 bits de desplazamiento y 20 de número de página (2²⁰ páginas). La dirección 00403A7C corresponde a la página 00403 y al desplazamiento A7C.",
      "Fallo de página: la página no está en memoria; el sistema la trae del disco, actualiza la tabla de páginas y reintenta la instrucción.",
-     "Anomalía de Belady con FIFO y la secuencia 1 2 3 4 1 2 5 1 2 3 4 5: 9 fallos con 3 marcos y 10 con 4.",
+     "Anomalía de Belady con FIFO y la secuencia 1 2 3 4 1 2 5 1 2 3 4 5: 9 fallos con 3 marcos y 10 con 4. Con LRU, 10 y 8; con el óptimo, 7 y 6: en estos, más marcos nunca dan más fallos.",
      "Asignación contigua: primer ajuste (rápido), mejor ajuste (deja huecos muy pequeños) y peor ajuste (deja huecos grandes). Fragmentación EXTERNA: huecos libres dispersos. INTERNA: espacio sobrante dentro del bloque asignado.",
      "Tablas de páginas multinivel: reducen memoria (x86-64 usa 4 o 5 niveles). Bits habituales: presente, modificado (dirty), referenciado y permisos.",
      "Copia en escritura (copy-on-write): tras un fork, padre e hijo comparten páginas hasta que uno de los dos escribe.",
@@ -1817,7 +1942,7 @@ window.TAI_TEMARIO.II = [
      "Inodo: guarda los metadatos del fichero (tipo, permisos, propietario, tamaño, fechas y punteros a los bloques), pero NO su nombre, que está en el directorio.",
      "Enlace duro: otro nombre para el mismo inodo; no cruza sistemas de ficheros ni apunta a directorios. Enlace simbólico: fichero que contiene una ruta; puede quedar roto. Se crean con ln y ln -s.",
      "Permisos «rwxr-x-r--» se leen por ternas: propietario 7, grupo 5 y otros 4 (754). El grupo puede LEER Y EJECUTAR (preguntado). En un directorio, la x permite entrar en él y la w crear o borrar entradas.",
-     "umask resta permisos: con 022, los ficheros nuevos quedan en 644 y los directorios en 755.",
+     "umask QUITA permisos a los de partida (666 en ficheros y 777 en directorios): con 022, los ficheros nuevos quedan en 644 y los directorios en 755. No es una resta aritmética, sino bit a bit: con 033, un fichero queda en 644.",
      "chmod cambia PERMISOS (preguntado), chown el propietario y chgrp el grupo. Ejemplos: chmod u+x script.sh; chmod 640 informe.txt.",
      "tail muestra las ÚLTIMAS líneas (preguntado) y con -f sigue el fichero en tiempo real; head, las primeras. wc cuenta, sort ordena, uniq elimina repetidas contiguas, cut extrae columnas, sed y awk transforman.",
      "Redirecciones: > sobrescribe, >> añade, < toma la entrada, 2> redirige errores y | conecta la salida de una orden con la entrada de otra.",
@@ -1878,7 +2003,7 @@ window.TAI_TEMARIO.II = [
       ],
       [
        "17",
-       "Publicada en junio de 2026"
+       "Sin nombre de postre en la documentación oficial. Publicada el 16-6-2026 (nivel de API 37)"
       ]
      ]
     },
@@ -1886,14 +2011,62 @@ window.TAI_TEMARIO.II = [
      "ART compila con una combinación de compilación anticipada (AOT), en tiempo de ejecución (JIT) y guiada por perfiles. Los ficheros .dex contienen el bytecode.",
      "Android NDK: desarrollo en C y C++. SÍ permite reutilizar código y bibliotecas de otros desarrolladores (preguntado en negativo).",
      "HAL de Wi-Fi en Android 14 y posteriores: tres interfaces, Vendor HAL, Supplicant HAL y HOSTAPD HAL (preguntado).",
-     "Componentes de una aplicación Android: actividades, servicios, receptores de difusión y proveedores de contenido; se declaran en AndroidManifest.xml.",
+     "Componentes de una aplicación Android: actividades, servicios, receptores de difusión y proveedores de contenido; se declaran en AndroidManifest.xml (los receptores también se pueden registrar por código).",
      "PenPoint OS no es una capa de personalización de Android (distractor de examen).",
      "iOS: el sandboxing limita cada aplicación a sus propios recursos y datos (preguntado). El Secure Enclave protege las claves y los datos biométricos.",
      "Versiones de macOS: 11 Big Sur, 12 Monterey, 13 Ventura, 14 Sonoma, 15 Sequoia, 26 Tahoe y 27 Golden Gate (septiembre de 2026). Atención a la fecha del examen: la «más reciente» cambia cada año."
     ]
    },
    {
-    "h": "14. Cómo lo pregunta el tribunal",
+    "h": "14. Más ejercicios resueltos",
+    "tabla": {
+     "cols": [
+      "Ejercicio",
+      "Resolución"
+     ],
+     "rows": [
+      [
+       "SRTF con llegada y duración: A (0, 8), B (1, 4), C (2, 2), D (3, 5)",
+       "A 0-1, B 1-2, C 2-4, B 4-7, D 7-12, A 12-19. Esperas: A 11, B 2, C 0, D 4. Media: 4,25"
+      ],
+      [
+       "Los mismos procesos con SJF no expulsivo",
+       "A 0-8, C 8-10, B 10-14, D 14-19. Esperas: A 0, B 9, C 6, D 11. Media: 6,5"
+      ],
+      [
+       "Tabla de páginas de un nivel con direcciones de 32 bits, páginas de 4 KiB y entradas de 4 bytes",
+       "2²⁰ entradas × 4 bytes = 4 MiB por proceso. Por eso se usan varios niveles"
+      ],
+      [
+       "Tiempo efectivo con TLB de 1 ns, memoria de 100 ns y 98 % de aciertos",
+       "0,98 × (1 + 100) + 0,02 × (1 + 100 + 100) = 103 ns, con una tabla de un solo nivel"
+      ],
+      [
+       "Banquero con 11 recursos. Asignado y máximo: P1 4 de 8, P2 1 de 3, P3 3 de 7. ¿Es seguro?",
+       "Libres: 3. P2 necesita 2: termina y quedan 4. P1 necesita 4: termina y quedan 8. P3 necesita 4. Orden P2, P1, P3: SEGURO"
+      ],
+      [
+       "En el caso anterior, P1 pide 2 más. ¿Se conceden?",
+       "Quedaría 1 libre y harían falta 2, 2 y 4: ningún proceso puede terminar. INSEGURO: se deniega y P1 espera"
+      ],
+      [
+       "5 procesos que necesitan 3 unidades cada uno del mismo recurso. ¿Cuántas unidades evitan siempre el interbloqueo?",
+       "5 × (3 − 1) + 1 = 11: aunque cada uno retenga 2, sobra 1 y alguno puede terminar"
+      ],
+      [
+       "Inodo con 12 punteros directos y 1 indirecto simple; bloques de 4 KiB y punteros de 4 bytes. ¿Tamaño máximo?",
+       "(12 + 1.024) × 4 KiB = 4.144 KiB, algo más de 4 MiB"
+      ]
+     ]
+    },
+    "lista": [
+     "Enlaces, comprobado en Linux: tras «ln o dur» y «ln -s o sim», «o» y «dur» comparten inodo con 2 enlaces. Al borrar «o», «cat dur» sigue mostrando el contenido y «cat sim» falla porque el enlace simbólico queda roto.",
+     "uniq solo elimina repetidas CONTIGUAS: con las líneas a, a, b, a deja tres. Para quitar todas, sort | uniq o sort -u.",
+     "tail sin opciones muestra las 10 últimas líneas; tail -n 3, las 3 últimas."
+    ]
+   },
+   {
+    "h": "15. Cómo lo pregunta el tribunal",
     "lista": [
      "Definiciones: PCB, kernel, hilo, proceso zombie, quantum y planificador a corto plazo.",
      "Órdenes y directorios de Linux: mv, chmod, tail, /etc y /boot.",
@@ -1919,7 +2092,9 @@ window.TAI_TEMARIO.II = [
    "El planificador a corto plazo elige el proceso que entra en la CPU; el de largo plazo, los que se admiten.",
    "La paginación elimina la fragmentación externa, pero no la interna.",
    "Un valor de nice más bajo da más prioridad.",
-   "El sticky bit en /tmp impide borrar ficheros ajenos."
+   "El sticky bit en /tmp impide borrar ficheros ajenos.",
+   "umask no es una resta aritmética: con 033, un fichero nace con 644.",
+   "Borrar el fichero original no rompe un enlace duro; sí rompe uno simbólico."
   ],
   "flashcards": [
    {
@@ -1968,10 +2143,10 @@ window.TAI_TEMARIO.II = [
    },
    {
     "f": "Requisitos de seguridad de hardware de Windows 11",
-    "b": "UEFI con Secure Boot y TPM 2.0."
+    "b": "TPM 2.0 y UEFI compatible con arranque seguro (Secure Boot)."
    },
    {
-    "f": "Versión de macOS de 2025",
+    "f": "Versión más reciente de macOS (diciembre de 2026)",
     "b": "macOS 27 Golden Gate, de septiembre de 2026 (la anterior, macOS 26 Tahoe). Apple numera por año."
    },
    {
@@ -1997,6 +2172,14 @@ window.TAI_TEMARIO.II = [
    {
     "f": "Capas de la arquitectura de Android",
     "b": "Núcleo Linux, HAL, bibliotecas nativas y ART, framework y aplicaciones."
+   },
+   {
+    "f": "Recursos mínimos para que n procesos que piden k unidades no se interbloqueen",
+    "b": "n × (k − 1) + 1."
+   },
+   {
+    "f": "SRTF",
+    "b": "Versión expulsiva de SJF: ejecuta siempre el proceso con menor tiempo restante."
    }
   ]
  },

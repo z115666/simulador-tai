@@ -66,6 +66,15 @@ def crc(d,g):
     return ''.join(map(str,x[len(d):]))
 ok('Hamming II.1',ham('1011')==[0,1,1,0,0,1,1] and sind([0,1,1,0,1,1,1])==5); ok('CRC II.1',crc('1101','1011')=='001'); ok('IEEE 41C80000 = 25',struct.unpack('>f',bytes.fromhex('41C80000'))[0]==25)
 ok('II.1 varios',(100+50-256,2**36//2**30,5600e6*8/1e9,5+99,round(500/104,2),round(1.7/3,2),round(1+.05*(5+.2*80),2),.1+.2==.3)==(-106,64,44.8,104,4.81,.57,2.05,False)); ok('RTT IV.8',[n*40 for n in(4,3,2,1)]==[160,120,80,40])
+ok('II.2 ejercicios',(round(4.5+3+64000/200e6*1000,2),1024*16*63*512,round(math.hypot(2560,1440)/27),round(2480*3508*500/1e9,2),12e9*8/480e6,round(600/1825,2),4e6*5400/8e9,200*8*50,round(3840*2160*30*120/1e9,1))==(7.82,528482304,109,4.35,200,.33,2.7,80000,29.9))
+ok('II.3 ejercicios',(4*math.ceil(1000/3),249*80,[x%11 for x in(22,33,14,25,36,3)])==(1336,19920,[0,0,3,3,3,3]))
+def srtf(J):
+    r={k:b for k,(a,b) in J.items()};t=0;f={}
+    while any(r.values()):
+        k=min((k for k in J if J[k][0]<=t and r[k]),key=lambda k:(r[k],J[k][0]));r[k]-=1;t+=1
+        if not r[k]: f[k]=t
+    return {k:f[k]-sum(J[k]) for k in J}
+ok('II.4 ejercicios',(srtf({'A':(0,8),'B':(1,4),'C':(2,2),'D':(3,5)}),round(.98*101+.02*201,2),5*2+1,(12+1024)*4)==({'A':11,'B':2,'C':0,'D':4},103,11,4144))
 for n,c in r: 
     if not c: print('MAL',n)
 print(len(r),'cálculos;',sum(c for _,c in r),'correctos')

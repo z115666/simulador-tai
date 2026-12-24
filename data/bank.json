@@ -12921,6 +12921,291 @@
    "c": 1,
    "e": "1 + 0,05 × (5 + 0,20 × 80) = 1 + 0,05 × 21 = 2,05 ns.",
    "src": "propia"
+  },
+  {
+   "id": "P862",
+   "b": "II",
+   "t": 2,
+   "q": "Un disco gira a 10.000 rpm, tiene una búsqueda media de 4,5 ms y transfiere 200 MB/s. ¿Cuánto tarda de media en leer 64 kB?",
+   "o": [
+    "7,82 ms",
+    "10,82 ms",
+    "13,50 ms",
+    "4,82 ms"
+   ],
+   "c": 0,
+   "e": "Búsqueda 4,5 ms + media vuelta 3 ms (30/10.000 s) + transferencia 0,32 ms (64.000/200.000.000 s) = 7,82 ms.",
+   "src": "propia"
+  },
+  {
+   "id": "P863",
+   "b": "II",
+   "t": 2,
+   "q": "¿Cuál es el tiempo mínimo teórico para copiar 12 GB por un puerto USB 2.0?",
+   "o": [
+    "25 segundos",
+    "1.600 segundos",
+    "100 segundos",
+    "200 segundos"
+   ],
+   "c": 3,
+   "e": "12 GB × 8 = 96 Gbit; a 480 Mbit/s son 200 s. En la práctica tarda más por la sobrecarga del protocolo.",
+   "src": "propia"
+  },
+  {
+   "id": "P864",
+   "b": "II",
+   "t": 2,
+   "q": "Una página de 2.480 × 3.508 píxeles se digitaliza en escala de grises de 8 bits. ¿Cuánto ocupa aproximadamente sin comprimir?",
+   "o": [
+    "69,6 MB",
+    "1,1 MB",
+    "8,7 MB",
+    "26,1 MB"
+   ],
+   "c": 2,
+   "e": "2.480 × 3.508 = 8,7 millones de píxeles, a 1 byte por píxel. Con 1 bit serían 1,1 MB y con 24 bits, 26,1 MB.",
+   "src": "propia"
+  },
+  {
+   "id": "P865",
+   "b": "II",
+   "t": 2,
+   "q": "Un SSD de 1 TB se vende con 600 TBW y 5 años de garantía. ¿A cuántas escrituras completas diarias (DWPD) equivale, aproximadamente?",
+   "o": [
+    "1,64",
+    "0,33",
+    "3,00",
+    "0,60"
+   ],
+   "c": 1,
+   "e": "DWPD = TBW / (capacidad en TB × días de garantía) = 600 / (1 × 1.825) ≈ 0,33.",
+   "src": "propia"
+  },
+  {
+   "id": "P866",
+   "b": "II",
+   "t": 2,
+   "q": "Una organización quiere sustituir su biblioteca LTO-9 por LTO-10. ¿Qué debe tener en cuenta?",
+   "o": [
+    "Las unidades LTO-10 leen LTO-9, pero no lo escriben",
+    "Las unidades LTO-10 no leen los cartuchos LTO-9",
+    "Los cartuchos LTO-10 ofrecen 18 TB de capacidad nativa",
+    "La generación LTO-10 no admite cintas de tipo WORM"
+   ],
+   "c": 1,
+   "e": "LTO-10 (30 y 40 TB nativos) no es compatible con generaciones anteriores, y sí admite WORM y cifrado. Fuente: lto.org.",
+   "src": "propia"
+  },
+  {
+   "id": "P867",
+   "b": "II",
+   "t": 2,
+   "q": "¿Qué ancho de banda IP por sentido consume una llamada G.711 (64 kbit/s) con un paquete cada 20 ms sobre RTP, UDP e IPv4?",
+   "o": [
+    "80 kbit/s",
+    "72 kbit/s",
+    "64 kbit/s",
+    "96 kbit/s"
+   ],
+   "c": 0,
+   "e": "160 bytes de voz + 40 de cabeceras (IPv4 20, UDP 8, RTP 12) = 200 bytes por paquete; 50 paquetes por segundo × 200 × 8 = 80 kbit/s, sin contar el nivel de enlace.",
+   "src": "propia"
+  },
+  {
+   "id": "P868",
+   "b": "II",
+   "t": 3,
+   "q": "Un grafo tiene las aristas AB 4, AC 2, BC 1, BD 5, CD 8, CE 10 y DE 2. ¿Cuál es la distancia mínima de A a E?",
+   "o": [
+    "12",
+    "13",
+    "11",
+    "10"
+   ],
+   "c": 3,
+   "e": "Dijkstra: C 2, B 3 (por C), D 8 (por B) y E 10 (por D). El camino A-C-B-D-E mejora a A-C-E, que cuesta 12.",
+   "src": "propia"
+  },
+  {
+   "id": "P869",
+   "b": "II",
+   "t": 3,
+   "q": "Se insertan 3, 1, 6, 5, 2 y 4, uno a uno, en un montículo de máximos vacío. ¿Cómo queda el vector?",
+   "o": [
+    "6, 4, 5, 1, 2, 3",
+    "6, 5, 4, 1, 2, 3",
+    "6, 5, 4, 3, 2, 1",
+    "6, 5, 3, 1, 2, 4"
+   ],
+   "c": 1,
+   "e": "Cada elemento se añade al final y sube mientras sea mayor que su padre. El último, 4, sube sobre 3. Un montículo no es un vector ordenado.",
+   "src": "propia"
+  },
+  {
+   "id": "P870",
+   "b": "II",
+   "t": 3,
+   "q": "Un árbol binario tiene preorden A B D E C F e inorden D B E A F C. ¿Cuál es su postorden?",
+   "o": [
+    "D E B F C A",
+    "D B E F C A",
+    "D E B C F A",
+    "E D B F C A"
+   ],
+   "c": 0,
+   "e": "La raíz es A. A la izquierda queda D B E, con raíz B; a la derecha, F C, con raíz C y F como hijo izquierdo. Postorden: D E B, F C, A.",
+   "src": "propia"
+  },
+  {
+   "id": "P871",
+   "b": "II",
+   "t": 3,
+   "q": "Una tabla hash de 11 posiciones usa clave mod 11 y sondeo lineal. Tras insertar 22, 33, 14, 25 y 36, ¿en qué posición se coloca el 3?",
+   "o": [
+    "2",
+    "3",
+    "6",
+    "7"
+   ],
+   "c": 2,
+   "e": "22 en 0, 33 en 1, 14 en 3, 25 en 4 y 36 en 5. El 3 corresponde a la posición 3; están ocupadas 3, 4 y 5, y va a la 6.",
+   "src": "propia"
+  },
+  {
+   "id": "P872",
+   "b": "II",
+   "t": 3,
+   "q": "¿Cuál es el resultado de evaluar la expresión postfija 5 1 2 + 4 × + 3 − ?",
+   "o": [
+    "17",
+    "14",
+    "21",
+    "12"
+   ],
+   "c": 1,
+   "e": "1 + 2 = 3; 3 × 4 = 12; 5 + 12 = 17; 17 − 3 = 14. Se evalúa con una pila.",
+   "src": "propia"
+  },
+  {
+   "id": "P873",
+   "b": "II",
+   "t": 3,
+   "q": "Un fichero tiene registros fijos de 80 bytes. ¿En qué desplazamiento, contado desde 0, empieza el registro número 250 si el primero es el 1?",
+   "o": [
+    "19.921",
+    "20.000",
+    "19.920",
+    "20.080"
+   ],
+   "c": 2,
+   "e": "(250 − 1) × 80 = 19.920. Con registros de longitud fija, la posición se calcula sin leer los anteriores.",
+   "src": "propia"
+  },
+  {
+   "id": "P874",
+   "b": "II",
+   "t": 3,
+   "q": "Un grafo no dirigido tiene un camino entre cada par de vértices, pero no una arista entre cada par. El grafo es:",
+   "o": [
+    "Completo, pero no conexo",
+    "Conexo, pero no completo",
+    "Dirigido, pero no conexo",
+    "Conexo y completo a la vez"
+   ],
+   "c": 1,
+   "e": "Conexo exige un camino entre cada par de vértices; completo, una arista entre cada par.",
+   "src": "propia"
+  },
+  {
+   "id": "P875",
+   "b": "II",
+   "t": 4,
+   "q": "Procesos con llegada y duración: A (0, 8), B (1, 4), C (2, 2) y D (3, 5). ¿Cuál es la espera media con SRTF?",
+   "o": [
+    "6,50",
+    "4,25",
+    "3,50",
+    "9,00"
+   ],
+   "c": 1,
+   "e": "Orden: A 0-1, B 1-2, C 2-4, B 4-7, D 7-12, A 12-19. Esperas 11, 2, 0 y 4: 17 / 4 = 4,25. Con SJF no expulsivo serían 6,5.",
+   "src": "propia"
+  },
+  {
+   "id": "P876",
+   "b": "II",
+   "t": 4,
+   "q": "Con una TLB de 1 ns, memoria de 100 ns, tabla de páginas de un nivel y un 98 % de aciertos, ¿cuál es el tiempo efectivo de acceso?",
+   "o": [
+    "201 ns",
+    "105 ns",
+    "103 ns",
+    "101 ns"
+   ],
+   "c": 2,
+   "e": "0,98 × (1 + 100) + 0,02 × (1 + 100 + 100) = 98,98 + 4,02 = 103 ns.",
+   "src": "propia"
+  },
+  {
+   "id": "P877",
+   "b": "II",
+   "t": 4,
+   "q": "Cinco procesos necesitan como máximo 3 unidades cada uno del mismo recurso y las piden de una en una. ¿Cuál es el número mínimo de unidades que garantiza que no habrá interbloqueo?",
+   "o": [
+    "11",
+    "15",
+    "10",
+    "13"
+   ],
+   "c": 0,
+   "e": "n × (k − 1) + 1 = 5 × 2 + 1 = 11. Con 10, cada proceso podría retener 2 y todos quedarían esperando.",
+   "src": "propia"
+  },
+  {
+   "id": "P878",
+   "b": "II",
+   "t": 4,
+   "q": "Un inodo tiene 12 punteros directos y 1 indirecto simple, con bloques de 4 KiB y punteros de 4 bytes. ¿Qué tamaño máximo de fichero permite?",
+   "o": [
+    "8.240 KiB",
+    "4.144 KiB",
+    "1.036 KiB",
+    "4.096 KiB"
+   ],
+   "c": 1,
+   "e": "El bloque indirecto contiene 4.096 / 4 = 1.024 punteros. (12 + 1.024) × 4 KiB = 4.144 KiB.",
+   "src": "propia"
+  },
+  {
+   "id": "P879",
+   "b": "II",
+   "t": 4,
+   "q": "Se ejecuta «ln o dur» y «ln -s o sim», y después se borra «o». ¿Qué ocurre?",
+   "o": [
+    "«dur» conserva el contenido y «sim» queda roto",
+    "«sim» conserva el contenido y «dur» queda roto",
+    "Los dos enlaces quedan rotos y se pierden los datos",
+    "Los dos enlaces conservan el contenido del fichero"
+   ],
+   "c": 0,
+   "e": "El enlace duro comparte inodo y los datos existen mientras quede un enlace. El simbólico guarda una ruta que ya no existe. Comprobado en Linux.",
+   "src": "propia"
+  },
+  {
+   "id": "P880",
+   "b": "II",
+   "t": 4,
+   "q": "Un sistema tiene 11 unidades de un recurso. Asignado y máximo: P1 4 de 8, P2 1 de 3 y P3 3 de 7. Según el algoritmo del banquero, el estado es:",
+   "o": [
+    "Seguro, con el orden P2, P1, P3",
+    "Inseguro, porque solo quedan 3 libres",
+    "Seguro, con el orden P3, P2, P1",
+    "Seguro, con el orden P1, P2, P3"
+   ],
+   "c": 0,
+   "e": "Hay 3 libres. P1 y P3 necesitan 4 y P2, 2: solo puede empezar P2. Al terminar quedan 4 libres; sigue P1 (quedan 8) y después P3.",
+   "src": "propia"
   }
  ],
  "supuestos": [

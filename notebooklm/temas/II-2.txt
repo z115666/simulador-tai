@@ -25,13 +25,13 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 | --- | --- | --- |
 | USB 1.1 / 2.0 | 12 Mbit/s (Full Speed) / 480 Mbit/s (High Speed) | Conectores tipo A, B, mini y micro |
 | USB 3.2 Gen 1 / Gen 2 / Gen 2x2 | 5 / 10 / 20 Gbit/s | USB 3.0 y 3.1 Gen 1 se renombraron como USB 3.2 Gen 1 |
-| USB4 (v1) / USB4 v2 | 40 Gbit/s / 80 Gbit/s (hasta 120 en modo asimétrico) | Solo con conector USB-C; basado en Thunderbolt 3 |
+| USB4 (v1) / USB4 v2 | 40 Gbit/s / 80 Gbit/s (o 120 en un sentido y 40 en el otro, en modo asimétrico) | Solo con conector USB-C; basado en Thunderbolt 3 |
 | USB Power Delivery | Hasta 100 W (PD 3.0) y 240 W (PD 3.1, EPR 48 V) | Carga de portátiles por USB-C |
 | Thunderbolt 3 / 4 / 5 | 40 / 40 / 80 Gbit/s (120 Gbit/s en modo Bandwidth Boost) | Intel; conector USB-C; transporta PCIe y DisplayPort |
 | HDMI 2.0 / 2.1 / 2.2 | 18 / 48 / 96 Gbit/s | HDMI 2.1 permite 4K a 120 Hz y 8K a 60 Hz |
 | DisplayPort 1.4 / 2.1 | 32,4 / 80 Gbit/s (UHBR20) | Estándar VESA; admite encadenamiento MST |
 | Lightning | Velocidad USB 2.0 en la mayoría de modelos | Conector propietario de Apple de 8 pines para carga y datos; sustituido por USB-C desde el iPhone 15 (2023) |
-| SATA III | 6 Gbit/s (≈ 600 MB/s) | Bus serie para discos; SAS (serial attached SCSI) llega a 12-24 Gbit/s en servidores |
+| SATA III | 6 Gbit/s (≈ 600 MB/s) | Bus serie para discos; SAS (Serial Attached SCSI) llega a 12 Gbit/s (SAS-3) y 24 Gbit/s nominales (24G SAS) en servidores. ATA o IDE era el bus PARALELO anterior |
 
 - Administración: el sistema operativo usa controladores (drivers) y Plug and Play para reconocer el dispositivo. Windows: Administrador de dispositivos (devmgmt.msc). Linux: lsusb, lspci, dmesg y udev. Inventario y políticas de bloqueo de USB por GPO o MDM.
 - Inalámbricos: Bluetooth (corto alcance, 2,4 GHz; perfiles HID, A2DP), NFC (pocos centímetros, pagos y DNIe 3.0/4.0) y Wi-Fi Direct.
@@ -57,11 +57,11 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 | --- | --- |
 | HDD (disco duro magnético) | Platos que giran (5400, 7200, 10 000 o 15 000 rpm) y cabezales. Tiempo de acceso = tiempo de búsqueda (mover el cabezal a la pista) + latencia rotacional (esperar a que el sector pase bajo el cabezal; de media, media vuelta: ≈ 4,17 ms a 7200 rpm) + transferencia |
 | SSD (estado sólido) | Memoria flash NAND sin partes móviles: menor latencia, más resistente a golpes y menor consumo. Celdas SLC (1 bit), MLC (2), TLC (3) y QLC (4): más bits por celda = más capacidad pero menos durabilidad. Usa TRIM y nivelación de desgaste (wear leveling) |
-| NVMe | PROTOCOLO de acceso a SSD sobre PCIe con hasta 64K colas de 64K comandos (frente a 1 cola de 32 en AHCI/SATA). No es un tipo de memoria |
+| NVMe | PROTOCOLO de acceso a SSD, normalmente sobre PCIe, con hasta 65.535 colas de E/S de unos 64K comandos cada una (frente a 1 cola de 32 en AHCI/SATA). No es un tipo de memoria. NVMe over Fabrics (NVMe-oF) lo extiende a la red (TCP, RDMA o Fibre Channel) |
 | Formatos de SSD | 2,5" SATA, M.2 (SATA o NVMe; ranuras con llave B o M), U.2 en servidores, mSATA (antiguo) |
 | Ópticos | CD 700 MB · DVD 4,7 GB (una capa) / 8,5 GB (doble) · Blu-ray 25 GB por capa (láser azul-violeta de 405 nm) |
-| Cinta LTO | Copias de seguridad y archivo a largo plazo; LTO-9: 18 TB nativos (45 TB comprimidos); permite WORM y cifrado |
-| Memorias USB y tarjetas | Flash; SD, SDHC (hasta 32 GB), SDXC (hasta 2 TB), microSD |
+| Cinta LTO | Copias de seguridad y archivo a largo plazo; LTO-9: 18 TB nativos (45 TB comprimidos); LTO-10: cartuchos de 30 y de 40 TB nativos (75 y 100 TB comprimidos, relación 2,5:1) a 400 MB/s, sin compatibilidad con generaciones anteriores. Permite WORM y cifrado |
+| Memorias USB y tarjetas | Flash; SD, SDHC (hasta 32 GB), SDXC (hasta 2 TB) y SDUC (hasta 128 TB); microSD es el formato físico pequeño |
 
 - RAID 0 (striping): reparte datos sin redundancia, mínimo 2 discos, NO tolera fallos. RAID 1 (espejo): mínimo 2, tolera la caída de un disco, capacidad útil 50 %.
 - RAID 5: paridad distribuida, mínimo 3 discos, tolera el fallo de 1 disco, capacidad útil (n−1)·disco. RAID 6: doble paridad, mínimo 4, tolera 2 fallos, capacidad (n−2)·disco.
@@ -82,6 +82,8 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 - Parámetros: tamaño en pulgadas (diagonal), densidad (ppp), tasa de refresco (Hz), tiempo de respuesta (ms), brillo (nits), contraste, profundidad de color y HDR.
 - Escáneres: plano, con alimentador automático (ADF), de documentos dúplex, de rodillo y de libros. Sensores CCD (más calidad y profundidad de campo) y CIS (más compactos). Resolución óptica real frente a interpolada. El OCR convierte la imagen en texto.
 - NTI de Digitalización de Documentos: resolución mínima de 200 píxeles por pulgada, tanto en blanco y negro como en color o escala de grises; formatos según la NTI de Catálogo de estándares; la imagen se acompaña de metadatos mínimos obligatorios y, si procede, de firma electrónica (copia auténtica).
+- Profundidad de bit (o de color): número de bits por píxel. Con 1 bit, blanco y negro; con 8 bits, 256 tonos de gris o 256 colores; con 24 bits, unos 16,7 millones de colores. A más resolución o más profundidad, MÁS tamaño de fichero (preguntado). PDF, TIFF, PNG y JPEG pueden guardar una imagen digitalizada.
+- NTI de Digitalización (BOE de 30-7-2011, sin modificaciones): un documento digitalizado se compone de imagen electrónica, metadatos mínimos obligatorios y, si procede, firma de la imagen. La imagen ha de ser fiel al original y se admite optimizarla para que sea legible (umbralización, reorientación, eliminación de bordes negros).
 
 ### 5. Videoconferencia
 - Componentes: cámara, micrófono y altavoces (o barra de videoconferencia), códec, red y, para varias salas, una MCU (Multipoint Control Unit) o un servidor en la nube que mezcla o reenvía los flujos (SFU).
@@ -156,7 +158,22 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 - Calidad: la recomendación UIT-T G.114 aconseja un retardo en un sentido de hasta 150 ms. También importan el jitter y la pérdida de paquetes. Se prioriza con QoS (DSCP).
 - Cancelación de eco, supresión de ruido y ubicación de cámara y micrófono influyen tanto como el códec.
 
-### 11. Cómo lo pregunta el tribunal
+### 11. Ejercicios resueltos
+| Enunciado | Resolución |
+| --- | --- |
+| Disco de 10.000 rpm, búsqueda media de 4,5 ms y 200 MB/s. ¿Tiempo medio para leer 64 kB? | 4,5 + 3 (media vuelta) + 0,32 (64.000 / 200.000.000 s) = 7,82 ms. Casi todo es mecánico: por eso el SSD gana en accesos pequeños |
+| Disco con 1.024 cilindros, 16 cabezas, 63 sectores por pista y 512 bytes por sector | 1.024 × 16 × 63 × 512 = 528.482.304 bytes = 504 MiB (unos 528 MB) |
+| Densidad de una pantalla de 27" con resolución 2560 × 1440 | Diagonal en píxeles: √(2560² + 1440²) ≈ 2.937; 2.937 / 27 ≈ 109 ppp. Con 4K UHD y el mismo tamaño, 163 ppp |
+| 500 páginas A4 en grises (8 bits) a 300 ppp, sin comprimir | 2.480 × 3.508 = 8,7 millones de píxeles = 8,7 MB por página; en total, 4,35 GB |
+| Tiempo mínimo teórico para copiar 12 GB por USB 2.0 | 12 × 8 = 96 Gbit; 96.000 / 480 = 200 s. En la práctica, bastante más por la sobrecarga del protocolo |
+| SSD de 1 TB con 600 TBW y garantía de 5 años: ¿DWPD? | 600 / (1 × 365 × 5) ≈ 0,33 escrituras completas al día |
+| Grabación de una videoconferencia de 90 minutos a 4 Mbit/s | 4 × 5.400 s = 21.600 Mbit; entre 8, 2.700 MB = 2,7 GB |
+| Ancho de banda IP de una llamada G.711 con un paquete cada 20 ms | 64 kbit/s × 20 ms = 160 bytes de voz + 40 de cabeceras (IP 20, UDP 8, RTP 12) = 200 bytes; × 50 paquetes/s × 8 = 80 kbit/s por sentido |
+
+- Unidades: las velocidades de interfaz van en bits por segundo y los tamaños en bytes. Divide entre 8 antes de comparar. 1 GB = 10⁹ bytes; 1 GiB = 2³⁰.
+- ¿Cabe 4K a 120 Hz con 10 bits por canal en HDMI 2.0? 3840 × 2160 × 30 × 120 ≈ 29,9 Gbit/s sin contar intervalos: supera los 18 Gbit/s de HDMI 2.0 y cabe en HDMI 2.1.
+
+### 12. Cómo lo pregunta el tribunal
 - Velocidades máximas: HDMI 2.1 (48 Gbit/s), USB4 (40 Gbit/s) y Thunderbolt 3 (40 Gbit/s).
 - Pares nombre-significado: SAS (Serial Attached SCSI), SSD (Solid State Drive), M.2, Lightning, IPS, IPP.
 - Resoluciones: WQHD es 2560 × 1440; WUXGA, 1920 × 1200.
@@ -179,6 +196,9 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 - DVI-D es digital; VGA es analógico.
 - ppp (puntos por pulgada) mide resolución; ppm, páginas por minuto.
 - Doblar la resolución de un escaneo cuadruplica los píxeles.
+- LTO-10 no lee ni escribe cartuchos de generaciones anteriores.
+- Más profundidad de bit o más resolución dan un fichero más GRANDE, no más pequeño.
+- SATA y SAS son buses SERIE; ATA (IDE) y el SCSI clásico, PARALELOS.
 
 ### Flashcards de memorización rápida
 - **P:** Velocidad de USB 2.0 y de USB4 **R:** USB 2.0: 480 Mbit/s. USB4: 40 Gbit/s (USB4 v2: 80 Gbit/s).
@@ -199,6 +219,8 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 - **P:** Elementos de H.323 **R:** Terminal, gateway, gatekeeper (opcional) y MCU.
 - **P:** Puertos de SIP y H.323 **R:** SIP: 5060 y 5061 (TLS). H.323: TCP 1720.
 - **P:** Fases de la impresión láser **R:** Carga, exposición, revelado, transferencia, fusión y limpieza.
+- **P:** Capacidad nativa de LTO-9 y LTO-10 **R:** LTO-9: 18 TB. LTO-10: 30 y 40 TB, según el cartucho.
+- **P:** ¿Qué es la profundidad de bit? **R:** Los bits por píxel: 1 (blanco y negro), 8 (256 tonos) o 24 (16,7 millones de colores).
 
 ### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** ¿Cuál de las siguientes características describe correctamente una unidad de estado sólido (SSD)?
