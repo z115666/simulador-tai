@@ -617,3 +617,34 @@ body.has-sess .main, body.has-sess .exam { padding-bottom: 96px; }
 @media print { #printArea .verif { margin: 4pt 0; padding: 3pt 6pt; font-size: 8.5pt; background: #faf6ee; } #printArea .verif.ok { background: #f2f6f3; } }
 @media screen and (max-width: 420px) { .btn { white-space: normal; } .card p { overflow-wrap: anywhere; } }
 .table-wrap:focus-visible { outline: 3px solid var(--info); outline-offset: 2px; }
+
+/* ---------- Métodos de estudio: huecos, recuerdo libre y mapa mental */
+.met-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); margin-top: 8px; }
+.met { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); color: inherit; text-decoration: none; }
+.met:hover { border-color: var(--line-2); } .met b { display: block; } .met-ic { color: var(--brand-strong); flex: none; } :root[data-theme="dark"] .met-ic { color: var(--brand); }
+.met-lista { padding-left: 34px; } .met-lista li { margin: 8px 0; overflow-wrap: anywhere; }
+.hueco-txt { font-size: 1.15rem; line-height: 1.7; margin-bottom: 18px; overflow-wrap: anywhere; }
+.hueco { display: inline-block; min-width: 72px; padding: 0 10px; margin: 0 2px; text-align: center; font-weight: 800; border-radius: 6px; border-bottom: 3px solid var(--info); background: var(--info-soft); }
+.hueco.ok { border-color: var(--ok); background: var(--ok-soft); } .hueco.ko { border-color: var(--ko); background: var(--ko-soft); }
+#hIn { font-size: 1.1rem; }
+.rec-txt { min-height: 220px; } .fc-stage.rec-ancho { max-width: 1100px; }
+.rec-dos { display: grid; gap: 16px; align-items: start; } @media (min-width: 900px) { .rec-dos { grid-template-columns: 2fr 3fr; } }
+.rec-mio { white-space: pre-line; overflow-wrap: anywhere; }
+.rec-puntos { list-style: none; margin: 0; padding: 0; } .rec-puntos label { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); cursor: pointer; } .rec-puntos input { flex: none; width: 20px; height: 20px; margin-top: 2px; } .rec-puntos span { overflow-wrap: anywhere; min-width: 0; }
+.mm { --mc: var(--b1); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; box-shadow: var(--shadow); }
+.mm ul { list-style: none; margin: 0; padding: 0; }
+.mm-c0 { --mc: var(--b1); } .mm-c1 { --mc: var(--b2); } .mm-c2 { --mc: var(--b3); } .mm-c3 { --mc: var(--b4); } .mm-c4 { --mc: var(--info); } .mm-c5 { --mc: var(--warn); }
+.mm li { position: relative; margin: 8px 0; }
+.mm-n { display: inline-flex; align-items: center; gap: 10px; text-align: left; min-height: 40px; max-width: 100%; padding: 7px 12px; font: inherit; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-left: 4px solid var(--mc); border-radius: 8px; overflow-wrap: anywhere; }
+.mm-n > span { min-width: 0; } button.mm-n { cursor: pointer; } button.mm-n:hover { border-color: var(--mc); }
+button.mm-n::after { content: "+"; font-weight: 800; color: var(--ink-3); margin-left: auto; } button.mm-n[aria-expanded="true"]::after { content: "−"; }
+.mm-n:focus-visible { outline: 3px solid var(--info); outline-offset: 2px; }
+.mm-l1 > .mm-n { font-weight: 750; }
+.mm li > ul, .mm button + .mm-x { margin: 4px 0 4px 14px; padding-left: 16px; border-left: 2px solid var(--mc); }
+.mm li li::before { content: ""; position: absolute; left: -16px; top: 20px; width: 14px; border-top: 2px solid var(--mc); }
+.mm-x { margin: 0; padding: 6px 0; color: var(--ink-2); max-width: 75ch; overflow-wrap: anywhere; } .mm-x b { color: var(--ink); }
+@media (min-width: 1000px) { .mm-l1 { display: grid; grid-template-columns: 280px minmax(0, 1fr); align-items: start; } .mm-l1 > ul { margin-top: 0; } }
+@media print {
+  .pm-ramas { columns: 2; column-gap: 8mm; } .pm-r { display: inline-block; width: 100%; box-sizing: border-box; break-inside: avoid; margin: 0 0 4mm; padding-left: 3mm; border-left: 1mm solid var(--bc); }
+  .pm-r h2 { font-size: 10.5pt; margin: 0 0 1mm; } .pm-r ul { margin: 0; padding-left: 4mm; } .pm-r li { font-size: 9pt; line-height: 1.35; margin: .4mm 0; }
+}

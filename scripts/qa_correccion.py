@@ -52,7 +52,7 @@ with sync_playwright() as p:
             g.click('.exam-top [data-ex=quit]'); g.click('#dlgOk'); g.wait_for_timeout(200)
             # sesión guiada
             g.evaluate("a=>{const x=document.createElement('button');x.dataset.act='sess';document.querySelector('main').appendChild(x);x.click()}",0); g.wait_for_timeout(400)
-            g.click('[data-sess=next]'); g.wait_for_timeout(300)
+            [(g.locator('#sessBar [data-sess=next]').click(), g.wait_for_timeout(300)) for _ in range(3)]
             ver('sesión guiada pregunta',g.locator('#dlgCorr[open]').count()==1 and g.evaluate("document.activeElement.dataset.corr")=='now')
             g.keyboard.press('Escape'); g.wait_for_timeout(100); g.click('#toast button'); g.wait_for_timeout(300)
             ver('sesión: se puede retomar',g.locator('#dlgCorr[open]').count()==1); g.click('[data-corr=end]'); g.wait_for_timeout(200)

@@ -43,6 +43,7 @@
     repeat: '<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>',
     note: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>', ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
+    mapa: '<rect x="2" y="9" width="7" height="6" rx="1.5"/><rect x="15" y="3" width="7" height="5" rx="1.5"/><rect x="15" y="16" width="7" height="5" rx="1.5"/><path d="M9 12h3M12 5.5v13M12 5.5h3M12 18.5h3"/>', hueco: '<path d="M4 7h16M4 12h4M16 12h4M4 17h16"/><rect x="9.5" y="9.8" width="5" height="4.4" rx="1"/>',
     plus: '<path d="M12 5v14M5 12h14"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
   };
   const ico = (n, cls = '') => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
@@ -93,11 +94,13 @@
   const q1 = sortedCounts[Math.floor(sortedCounts.length / 3)], q2 = sortedCounts[Math.floor((2 * sortedCounts.length) / 3)];
   const pesoLabel = (k) => { const n = inapCount[k] || 0; return n > q2 ? { t: 'Frecuencia alta', c: 'brand' } : n > q1 ? { t: 'Frecuencia media', c: 'warn' } : { t: 'Frecuencia baja', c: '' }; };
 
+  const EST = window.TAI_ESTUDIO || null; // métodos de estudio: huecos, recuerdo libre y mapa
+
   /* =========================================================== Estado */
   const S = {
     stats: LS.get('stats', {}), fallos: LS.get('fallos', {}), srs: LS.get('srs', {}), hist: LS.get('hist', []),
     streak: LS.get('streak', { days: 0, last: '' }), check: LS.get('temario_check', {}), notas: LS.get('notas', {}),
-    fc: LS.get('fc', {}), fcCustom: LS.get('fc_custom', []), act: LS.get('act', {}), extra: LS.get('extra', []),
+    fc: LS.get('fc', {}), fcCustom: LS.get('fc_custom', []), act: LS.get('act', {}), extra: LS.get('extra', []), rec: LS.get('recuerdo', {}),
     cfg: Object.assign({ examDate: '', goal: 30, newPerDay: 20, fs: 0, inapCards: true, last: '', turno: 'all', nlm: null }, LS.get('cfg', {}))
   };
   // Cuadernos de NotebookLM (editables en Ajustes). Solo se aceptan direcciones https de notebooklm.google.com.
@@ -107,7 +110,7 @@
   ];
   const nlmOk = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && (x.hostname === 'notebooklm.google.com' || x.hostname === 'notebook.google.com'); } catch (e) { return false; } };
   const nlmList = () => (Array.isArray(S.cfg.nlm) ? S.cfg.nlm.filter((x) => x && nlmOk(x.u)) : NLM_DEFAULT);
-  const KEYS = { stats: 'stats', fallos: 'fallos', srs: 'srs', hist: 'hist', streak: 'streak', check: 'temario_check', notas: 'notas', fc: 'fc', fcCustom: 'fc_custom', act: 'act', extra: 'extra', cfg: 'cfg' };
+  const KEYS = { stats: 'stats', fallos: 'fallos', srs: 'srs', hist: 'hist', streak: 'streak', check: 'temario_check', notas: 'notas', fc: 'fc', fcCustom: 'fc_custom', act: 'act', extra: 'extra', rec: 'recuerdo', cfg: 'cfg' };
   const save = (...ks) => ks.forEach((k) => LS.set(KEYS[k], S[k]));
 
   // Migración v1 (Bloque II de 4 temas) → v2 (programa oficial de 34 temas)
@@ -174,11 +177,15 @@
   const status = (k) => { const pc = mastery(k); if (pc != null && (S.stats[k].n >= 8) && pc >= 80) return { c: 'good', t: 'Dominado' }; if (pc != null) return { c: pc < 60 ? 'bad' : 'mid', t: pc + ' % en tests' }; if (S.check[k]) return { c: 'read', t: 'Estudiado' }; return { c: '', t: 'Sin empezar' }; };
 
   /* =========================================================== Tarjetas (flashcards) */
+  // Huecos del tema (se calculan una vez). Solo pasan a las tarjetas los que se han fallado alguna vez.
+  const HUECOS = {};
+  const huecosDe = (k) => HUECOS[k] || (HUECOS[k] = EST ? EST.huecos(k, TEMARIO[k]) : []);
   function cardsFor(key, withInap = S.cfg.inapCards) {
     const out = [];
     const tm = TEMARIO[key];
     (tm && tm.flashcards || []).forEach((c) => out.push({ id: `T:${key}:${hash(c.f)}`, key, f: c.f, b: c.b, src: 'Temario' }));
     S.fcCustom.filter((c) => c.key === key).forEach((c) => out.push({ id: `C:${c.id}`, key, f: c.f, b: c.b, src: 'Mis tarjetas', custom: c.id }));
+    if (EST) huecosDe(key).forEach((h) => { if (S.fc[h.id]) out.push({ id: h.id, key, f: `${h.antes}_____${h.despues}`, b: h.r, src: 'Hueco fallado' }); });
     if (withInap) (byTema[key] || []).filter((q) => q.origen === 'oficial' && !q.sup).forEach((q) => out.push({ id: `Q:${q.id}`, key, q, src: q.src }));
     return out;
   }
@@ -273,6 +280,7 @@
     let title = 'Inicio';
     if (sec === 'temario' && parts[1] && TMAP[parts[1]]) { setCurrent('temario'); vReader(parts[1]); title = temaName(parts[1]); }
     else if (sec === 'temario') { setCurrent('temario'); vTemario(); title = 'Temario'; }
+    else if (EST && ['huecos', 'recuerdo', 'mapa'].includes(sec) && TMAP[parts[1]]) { setCurrent('temario'); ({ huecos: vHuecos, recuerdo: vRecuerdo, mapa: vMapa })[sec](parts[1], parts[2]); title = `${MET[sec].t} · ${temaName(parts[1])}`; }
     else if (sec === 'tests') { setCurrent('tests'); vTests(); title = 'Tests y simulacros'; }
     else if (sec === 'tarjetas') { setCurrent('tarjetas'); vCards(parts[1]); title = 'Tarjetas'; }
     else if (sec === 'progreso') { setCurrent('progreso'); vProgress(); title = 'Progreso'; }
@@ -283,7 +291,7 @@
     document.title = `${title} · TAI Campus`;
     const nt = $('#needT'); if (nt) { const up = () => { $('#needOut').innerHTML = needText(+nt.value); }; nt.addEventListener('input', () => { S.cfg.target = +nt.value; up(); }); nt.addEventListener('change', () => save('cfg')); up(); }
     if (!h.includes('#sec-')) window.scrollTo(0, 0);
-    const h1 = view().querySelector('h1'); if (h1) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
+    const h1 = view().querySelector('h1'); if (h1) { h1.tabIndex = -1; if (!view().contains(document.activeElement)) h1.focus({ preventScroll: true }); }
   }
 
   /* =========================================================== Vista: Inicio */
@@ -639,6 +647,7 @@
       <div class="reader">
         <div>
           <div id="rBody" role="tabpanel">${body}</div>
+          ${metodosHTML(k)}
           <section class="card" style="margin-top:16px" aria-labelledby="practTit">
             <h2 id="practTit">${S.check[k] ? 'Practica este tema' : '¿Has terminado de leer? Comprueba lo que sabes'}</h2>
             ${S.check[k] ? '' : `<p class="small" style="margin:0 0 8px">Haz el test del tema: con un <b>70 % o más</b> se marca como estudiado, entra en el repaso espaciado (7, 21 y 45 días) y pasas al siguiente del plan.</p>`}
@@ -678,6 +687,7 @@
       <div class="stack">
         <button class="btn" type="button" data-print="${k}">${ico('book', 'sm')} Tema completo</button>
         <button class="btn secondary" type="button" data-print="chuleta:${k}">${ico('target', 'sm')} Chuleta (resumen para repasar)</button>
+        ${EST ? `<button class="btn secondary" type="button" data-print="mapa:${k}">${ico('mapa', 'sm')} Mapa mental</button>` : ''}
         <button class="btn secondary" type="button" data-print="exam:${k}">${ico('test', 'sm')} Preguntas oficiales con solución</button>
         <button class="btn secondary" type="button" data-print="pack:${k}">${ico('print', 'sm')} Todo: tema + chuleta + preguntas</button>
       </div>`);
@@ -687,13 +697,174 @@
     const [kind, k1] = scope.includes(':') ? scope.split(':') : ['tema', scope];
     const keys = k1 === 'ALL' ? TEMAS.map((t) => t.key) : BLQS.includes(k1) ? TEMAS.filter((t) => t.b === k1).map((t) => t.key) : [k1];
     if (!keys.every((k) => TMAP[k])) return;
-    const one = (k) => kind === 'chuleta' ? printTemaHTML(k, { chuleta: true }) : kind === 'exam' ? printExamQsHTML(k) : kind === 'pack' ? printTemaHTML(k) + printTemaHTML(k, { chuleta: true }) + printExamQsHTML(k) : printTemaHTML(k);
+    const one = (k) => kind === 'chuleta' ? printTemaHTML(k, { chuleta: true }) : kind === 'exam' ? printExamQsHTML(k) : kind === 'mapa' ? printMapaHTML(k) : kind === 'pack' ? printTemaHTML(k) + printTemaHTML(k, { chuleta: true }) + printExamQsHTML(k) : printTemaHTML(k);
     const pa = $('#printArea');
     pa.innerHTML = `${keys.length > 1 ? `<article class="pt pt-cover"><p class="pt-band"><span>Oposición TAI · C1 · AGE</span><span>${esc(PRG.boe)}</span></p><h1>Temario TAI · ${k1 === 'ALL' ? 'completo' : 'Bloque ' + esc(k1)}</h1><p class="pt-meta">${esc(PRG.convocatoria)}</p><ol class="pt-cover-list">${keys.map((k) => `<li><b>${esc(TMAP[k].b + '.' + TMAP[k].t)}</b> ${esc(TMAP[k].tit)}</li>`).join('')}</ol><p class="pt-foot">Impreso el ${new Date().toLocaleDateString('es-ES')}.</p></article>` : ''}${keys.map(one).join('')}`;
     setTimeout(() => window.print(), 60);
   }
   window.addEventListener('afterprint', () => { const pa = $('#printArea'); if (pa) pa.innerHTML = ''; });
 
+
+
+  /* =========================================================== Métodos de estudio: huecos, recuerdo libre y mapa mental */
+  const MET = {
+    huecos: { t: 'Completar huecos', ic: 'hueco', s: 'Escribe el plazo, el artículo, el puerto o el término que falta.' },
+    recuerdo: { t: 'Recuerdo libre', ic: 'note', s: 'Escribe lo que recuerdas de un apartado y compáralo.' },
+    mapa: { t: 'Mapa mental', ic: 'mapa', s: 'El tema de un vistazo: despliega solo lo que necesites.' }
+  };
+  function metodosHTML(k) {
+    if (!EST || !TEMARIO[k]) return '';
+    const nh = huecosDe(k).length;
+    return `<section class="card" style="margin-top:16px" aria-labelledby="metTit"><h2 id="metTit">Fija el tema</h2>
+      <div class="met-grid">${Object.entries(MET).filter(([m]) => m !== 'huecos' || nh).map(([m, o]) => `<a class="met" href="#/${m}/${k}"><span class="met-ic">${ico(o.ic)}</span><span><b>${o.t}${m === 'huecos' ? ` (${nh})` : ''}</b><span class="small muted">${o.s}</span></span></a>`).join('')}</div></section>`;
+  }
+  const metHead = (k, m, extra = '') => `<div class="row between" style="margin-bottom:12px"><a class="btn ghost sm" href="#/temario/${k}">${ico('left', 'sm')} Volver al tema</a>${extra}</div><p class="eyebrow">${MET[m].t} · ${esc(temaName(k))}</p>`;
+  const verTema = (k, sec) => (sec != null ? `<a class="btn ghost sm" href="#/temario/${k}/sec-${sec}">${ico('book', 'sm')} Ver en el tema</a>` : '');
+
+  /* ---------- Completar huecos */
+  let HS = null;
+  const PESO = { plazo: 5, mayoria: 5, puerto: 5, cifra: 4, termino: 3, articulo: 3, norma: 2 };
+  function vHuecos(k, solo) {
+    const all = huecosDe(k);
+    if (!all.length) { view().innerHTML = `<div class="fc-stage">${metHead(k, 'huecos')}<h1>Este tema no tiene huecos</h1><p>Prueba el recuerdo libre o las tarjetas.</p></div>`; return; }
+    let cola = HS && HS.k === k && solo === 'fallos' ? HS.mal.slice() : null;
+    if (!cola || !cola.length) {
+      if (solo) history.replaceState(null, '', '#/huecos/' + k);
+      // primero lo fallado que ya toca; después, al azar dando más peso a plazos, mayorías, puertos y cifras
+      const due = shuffle(all.filter((h) => S.fc[h.id] && S.fc[h.id].due <= endToday()));
+      const resto = all.filter((h) => !S.fc[h.id]).map((h) => ({ h, o: Math.pow(Math.random(), 1 / PESO[h.tipo]) })).sort((a, b) => b.o - a.o).map((x) => x.h);
+      cola = due.concat(resto).slice(0, 10);
+      if (!cola.length) cola = shuffle(all).slice(0, 10);
+    }
+    HS = { k, cola, i: 0, ok: 0, mal: [], fase: 'pide', resp: '', pista: false };
+    drawHueco();
+  }
+  function drawHueco() {
+    const { k, cola, i } = HS; const h = cola[i];
+    if (!h) {
+      const n = cola.length;
+      view().innerHTML = `<div class="fc-stage">${metHead(k, 'huecos')}<h1 tabindex="-1">${HS.ok} de ${n} huecos bien</h1>
+        <p>${HS.mal.length ? `Los ${HS.mal.length === 1 ? 'que has fallado vuelve' : 'fallados vuelven'} mañana en tus tarjetas, con la repetición espaciada.` : 'Pleno. Vuelve otro día: salen huecos distintos.'}</p>
+        ${HS.mal.length ? `<ul class="card met-lista">${HS.mal.map((x) => `<li>${esc(x.antes)}<b>${esc(x.r)}</b>${esc(x.despues)}</li>`).join('')}</ul>` : ''}
+        <div class="row" style="margin-top:14px">${SESS ? '<button class="btn" type="button" data-sess="next">Siguiente paso</button>' : `<button class="btn" type="button" data-met="h-otros">Otros 10 huecos</button>`}${HS.mal.length ? '<button class="btn secondary" type="button" data-met="h-fallos">Repetir los fallados</button>' : ''}<a class="btn ghost" href="#/temario/${k}">Volver al tema</a></div></div>`;
+      $('h1', view()).focus(); return;
+    }
+    const r = HS.fase === 'ver'; const bien = HS.bien;
+    const pista = HS.pista && !r ? `<p class="small" style="margin:8px 0 0">Pista: empieza por «${esc(h.r[0])}» y tiene ${plural(h.r.length, 'carácter', 'caracteres')}.</p>` : '';
+    view().innerHTML = `<div class="fc-stage">${metHead(k, 'huecos', `<span class="small muted num">${i + 1} / ${cola.length}</span>`)}
+      <div class="progress brand" style="margin-bottom:16px"><i style="width:${(i / cola.length) * 100}%"></i></div>
+      <h1 class="sr-only">Hueco ${i + 1} de ${cola.length}</h1>
+      <div class="card pad-lg">
+        <p class="hueco-txt" id="hTxt">${esc(h.antes)}<span class="hueco ${r ? (bien ? 'ok' : 'ko') : ''}">${r ? esc(h.r) : '<span aria-label="hueco">?</span>'}</span>${esc(h.despues)}</p>
+        <form id="hForm" autocomplete="off"><label class="field"><span>Escribe ${/^(mayoría|cifra)$/.test(h.etiqueta) ? 'la' : 'el'} ${esc(h.etiqueta)}</span>
+          <input id="hIn" type="text" maxlength="80" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="${r ? 'next' : 'done'}" aria-describedby="hTxt" value="${esc(HS.resp)}" ${r ? 'readonly' : ''}></label>
+          ${pista}
+          ${r ? `<div class="feedback ${bien ? 'ok' : 'ko'}" role="status"><b>${bien ? (HS.errata ? '¡Bien! Revisa cómo se escribe.' : '¡Bien!') : 'No.'} Es «${esc(h.r)}»</b>${bien ? '' : 'Volverá mañana en tus tarjetas.'}</div>` : ''}
+          <div class="row" style="margin-top:14px">${r ? `<button class="btn" type="submit" id="hSig">${i === cola.length - 1 ? 'Ver resultado' : 'Siguiente'} ${ico('right', 'sm')}</button>${bien ? '' : '<button class="btn secondary" type="button" data-met="h-valia">Mi respuesta valía</button>'}${verTema(k, h.sec)}` : `<button class="btn" type="submit">Comprobar</button><button class="btn secondary" type="button" data-met="h-nose">No lo sé</button>${HS.pista ? '' : '<button class="btn ghost" type="button" data-met="h-pista">Pista</button>'}`}</div>
+        </form></div></div>`;
+    $('#hForm').addEventListener('submit', (e) => { e.preventDefault(); if (HS.fase === 'ver') huecoSig(); else if ($('#hIn').value.trim()) huecoVer($('#hIn').value); });
+    if (r) $('#hSig').focus(); else { const el = $('#hIn'); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+  }
+  function huecoVer(resp) {
+    const g = EST.corrige(resp, HS.cola[HS.i]); HS.resp = resp; HS.bien = g.ok; HS.errata = !!g.errata; HS.fase = 'ver'; HS.antes = S.fc[HS.cola[HS.i].id] ? { ...S.fc[HS.cola[HS.i].id] } : null;
+    anotaHueco(g.ok); logAct('h'); drawHueco();
+  }
+  // Los fallos entran en las tarjetas con repetición espaciada; un acierto solo avanza las que ya estaban y tocaban hoy.
+  function anotaHueco(ok) {
+    const id = HS.cola[HS.i].id; const p = S.fc[id];
+    if (!ok) { S.fc[id] = { ef: Math.max(1.3, (p ? p.ef : 2.5) - 0.2), iv: 1, reps: 0, lapses: (p ? p.lapses || 0 : 0) + 1, due: Date.now() + DAY }; HS.mal.push(HS.cola[HS.i]); }
+    else { HS.ok++; if (p && p.due <= endToday()) { const iv = p.reps ? Math.round(p.iv * p.ef) : 3; S.fc[id] = { ...p, iv, reps: (p.reps || 0) + 1, due: Date.now() + iv * DAY }; } }
+    save('fc');
+  }
+  function huecoSig() { HS.i++; HS.fase = 'pide'; HS.resp = ''; HS.pista = false; drawHueco(); }
+
+  /* ---------- Recuerdo libre */
+  let RL = null;
+  const recId = (k, s) => `${k}|${EST.hash(s.h.replace(/^\d+\.\s*/, ''))}`;
+  const recSecs = (k) => ((TEMARIO[k] || {}).secciones || []).map((s, i) => ({ s, i, id: recId(k, s), t: s.h.replace(/^\d+\.\s*/, '') })).filter((x) => !/^cómo lo pregunta/i.test(x.t) && EST.puntos(x.s).length);
+  function vRecuerdo(k, sec) {
+    const L2 = recSecs(k);
+    const el = sec != null ? L2.find((x) => String(x.i) === String(sec)) : null;
+    if (el) { const b = LS.get('rec_borrador', null); RL = { k, ...el, puntos: EST.puntos(el.s), fase: 'escribe', txt: b && b.id === el.id ? String(b.txt) : '' }; drawRec(); return; }
+    // sin apartado: se propone el que nunca se ha hecho o el que peor se recordó
+    const orden = L2.slice().sort((a, b) => ((S.rec[a.id] || {}).pc ?? -1) - ((S.rec[b.id] || {}).pc ?? -1) || a.i - b.i);
+    const sug = orden[0]; RL = null;
+    view().innerHTML = `<div class="fc-stage">${metHead(k, 'recuerdo')}<h1>¿Qué apartado recuerdas?</h1>
+      <p>Escribe todo lo que recuerdes sin mirar y compáralo después. Cuesta más que releer, y por eso se queda.</p>
+      ${sug ? `<a class="btn" href="#/recuerdo/${k}/${sug.i}">${ico('play', 'sm')} Empezar por «${esc(sug.t.length > 48 ? sug.t.slice(0, 46) + '…' : sug.t)}»</a>` : ''}
+      <div class="list" style="margin-top:16px">${L2.map((x) => { const r = S.rec[x.id]; return `<a class="list-item" href="#/recuerdo/${k}/${x.i}"><span class="dot ${r ? (r.pc >= 80 ? 'good' : r.pc >= 50 ? 'mid' : 'bad') : ''}" aria-hidden="true"></span><span class="grow"><span class="title">${esc(x.t)}</span><br><span class="small muted">${r ? `Recordaste el ${r.pc} % · ${fmtDate(r.f)}` : 'Sin hacer'}</span></span></a>`; }).join('')}</div></div>`;
+  }
+  function drawRec() {
+    const { k } = RL;
+    if (RL.fase === 'escribe') {
+      view().innerHTML = `<div class="fc-stage">${metHead(k, 'recuerdo')}<h1>${esc(RL.t)}</h1>
+        <label class="field"><span>Escribe lo que recuerdes, sin mirar el tema</span><textarea id="recTxt" class="rec-txt" maxlength="6000" placeholder="Ideas sueltas, cifras, artículos, siglas… El orden da igual.">${esc(RL.txt)}</textarea></label>
+        <div class="row" style="margin-top:14px"><button class="btn" type="button" data-met="r-ver">Comparar con el tema</button><a class="btn ghost" href="#/recuerdo/${k}">Elegir otro apartado</a></div></div>`;
+      const ta = $('#recTxt'); ta.focus(); ta.addEventListener('input', () => { RL.txt = ta.value; LS.set('rec_borrador', { id: RL.id, txt: ta.value }); });
+      return;
+    }
+    const n = RL.puntos.length;
+    view().innerHTML = `<div class="fc-stage rec-ancho">${metHead(k, 'recuerdo')}<h1 tabindex="-1">${esc(RL.t)}</h1>
+      <div class="rec-dos"><section class="card" aria-labelledby="recA"><h2 id="recA">Lo que has escrito</h2><p class="rec-mio">${RL.txt.trim() ? esc(RL.txt) : '<span class="muted">Nada esta vez.</span>'}</p></section>
+      <section class="card" aria-labelledby="recB"><h2 id="recB">Lo que dice el tema</h2><p class="small muted">Deja marcado lo que sí has recordado. La app te sugiere, tú decides.</p>
+        <ul class="rec-puntos">${RL.puntos.map((p, i) => `<li><label><input type="checkbox" data-recp="${i}" ${RL.sel[i] ? 'checked' : ''}><span>${esc(p)}</span></label></li>`).join('')}</ul></section></div>
+      <div class="card row between" style="margin-top:16px"><p style="margin:0" aria-live="polite" id="recPc"></p><div class="row"><button class="btn" type="button" data-met="r-guardar">Guardar resultado</button>${verTema(k, RL.i)}</div></div></div>`;
+    const upd = () => { const m = RL.sel.filter(Boolean).length; $('#recPc').innerHTML = `Has recordado <b>${m} de ${n}</b> (${Math.round((m / n) * 100)} %)`; };
+    $$('[data-recp]').forEach((c) => c.addEventListener('change', () => { RL.sel[+c.dataset.recp] = c.checked; upd(); })); upd(); $('h1', view()).focus();
+  }
+
+  /* ---------- Mapa mental */
+  let MAPA = null;
+  function vMapa(k) {
+    const ramas = EST.mapa(TEMARIO[k]) || []; MAPA = k; let id = 0;
+    const nodo = (n, nivel) => {
+      const hijos = n.h && n.h.length; const abre = hijos || n.x; const cid = `mm-${id++}`;
+      const caja = abre ? `<button type="button" class="mm-n" aria-expanded="false" aria-controls="${cid}" data-met="m-nodo"><span>${esc(n.t)}</span></button>` : `<span class="mm-n">${esc(n.t)}</span>`;
+      const dentro = hijos ? `<ul id="${cid}" hidden>${n.h.map((c) => (c.x && nivel >= 2 ? `<li><p class="mm-x"><b>${esc(c.t)}:</b> ${esc(c.x)}</p></li>` : nodo(c, nivel + 1))).join('')}</ul>` : n.x ? `<p class="mm-x" id="${cid}" hidden>${esc(n.x)}</p>` : '';
+      return `<li class="mm-l${nivel}">${caja}${dentro}</li>`;
+    };
+    view().innerHTML = `${metHead(k, 'mapa')}<h1>${esc(TEMARIO[k].tit || TMAP[k].tit)}</h1>
+      <div class="row" style="margin:12px 0"><button class="btn secondary sm" type="button" data-met="m-ramas">Desplegar los apartados</button><button class="btn secondary sm" type="button" data-met="m-cerrar">Plegar todo</button><button class="btn secondary sm" type="button" data-print="mapa:${k}">${ico('print', 'sm')} Imprimir</button><span class="small muted">Pulsa una rama para abrirla.</span></div>
+      <nav class="mm blq-${TMAP[k].b}" id="mm" aria-label="Mapa mental del tema"><ul>${ramas.map((r, i) => nodo(r, 1).replace('<li class="mm-l1"', `<li class="mm-l1 mm-c${i % 6}"`)).join('')}</ul></nav>`;
+  }
+  const mmAbre = (b, v) => { if (!b || !b.hasAttribute('aria-expanded')) return; b.setAttribute('aria-expanded', v); const c = document.getElementById(b.getAttribute('aria-controls')); if (c) c.hidden = !v; };
+  // Flechas: arriba y abajo recorren lo visible; derecha abre; izquierda cierra o sube a la rama.
+  function mapaTecla(e) {
+    const b = e.target.closest && e.target.closest('#mm button.mm-n'); if (!b || e.ctrlKey || e.metaKey || e.altKey) return false;
+    const vis = $$('#mm button.mm-n').filter((x) => x.offsetParent !== null); const i = vis.indexOf(b); const ab = b.getAttribute('aria-expanded') === 'true'; let f = null;
+    if (e.key === 'ArrowDown') f = vis[i + 1]; else if (e.key === 'ArrowUp') f = vis[i - 1]; else if (e.key === 'Home') f = vis[0]; else if (e.key === 'End') f = vis[vis.length - 1];
+    else if (e.key === 'ArrowRight') { if (ab) f = $('button.mm-n', b.nextElementSibling); else mmAbre(b, true); }
+    else if (e.key === 'ArrowLeft') { if (ab) mmAbre(b, false); else { const ul = b.parentElement.parentElement; f = ul && ul.previousElementSibling && ul.previousElementSibling.matches('button.mm-n') ? ul.previousElementSibling : null; } }
+    else return false;
+    e.preventDefault(); if (f) f.focus(); return true;
+  }
+  function printMapaHTML(k) {
+    const x = TEMARIO[k]; const tp = TMAP[k]; if (!EST || !x) return '';
+    // En papel: concepto y dato breve. Fuera las frases cortadas y los ejercicios, que ocupan y no ayudan a memorizar.
+    const corto = (n) => { const d = n.h.length ? n.h.map((c) => c.x).join(' · ') : n.x; return d && d.length <= 60 ? ` <span class="pm-d">${esc(d)}</span>` : ''; };
+    const ramas = EST.mapa(x).filter((r) => !/ejercicio|resuelt|^cómo lo pregunta/i.test(r.t)).map((r) => { const h = r.h.filter((n) => !n.t.endsWith('…')); return { ...r, h: h.length ? h : r.h }; });
+    return `<article class="pt pm blq-${tp.b}"><header class="pt-head"><p class="pt-band"><span>Oposición TAI · C1 · AGE</span><span>Mapa mental · Bloque ${tp.b}</span></p>
+      <div class="pt-title"><span class="pt-code">${tp.b}.${tp.t}</span><h1>${esc(x.tit || tp.tit)}</h1></div></header>
+      <div class="pm-ramas">${ramas.map((r) => `<section class="pm-r"><h2>${esc(r.t)}</h2><ul>${r.h.map((n) => `<li><b>${esc(n.t)}</b>${corto(n)}</li>`).join('')}</ul></section>`).join('')}</div>
+      <p class="pt-foot">TAI Campus · Tema ${tp.b}.${tp.t} · Mapa mental · Impreso el ${new Date().toLocaleDateString('es-ES')}</p></article>`;
+  }
+  function metAccion(b) {
+    const a = b.dataset.met;
+    if (a === 'h-nose' && HS) huecoVer('');
+    else if (a === 'h-pista' && HS) { HS.resp = $('#hIn').value; HS.pista = true; drawHueco(); }
+    else if (a === 'h-valia' && HS) { const id = HS.cola[HS.i].id; if (HS.antes) S.fc[id] = HS.antes; else delete S.fc[id]; HS.mal.pop(); HS.bien = true; HS.errata = false; anotaHueco(true); drawHueco(); }
+    else if (a === 'h-otros' && HS) vHuecos(HS.k);
+    else if (a === 'h-fallos' && HS) vHuecos(HS.k, 'fallos');
+    else if (a === 'r-ver' && RL) { RL.txt = $('#recTxt').value; RL.sel = RL.puntos.map((p) => EST.mencionado(RL.txt, p)); RL.fase = 'compara'; drawRec(); window.scrollTo(0, 0); }
+    else if (a === 'r-guardar' && RL) {
+      const pc = Math.round((RL.sel.filter(Boolean).length / RL.puntos.length) * 100); const p = S.rec[RL.id];
+      S.rec[RL.id] = { pc, f: Date.now(), n: (p ? p.n || 0 : 0) + 1 }; save('rec'); LS.del('rec_borrador'); logAct('r');
+      toast(pc >= 80 ? `${pc} % recordado. Apartado dominado.` : `${pc} % recordado. Vuelve a este apartado en unos días.`); nav('#/recuerdo/' + RL.k);
+    }
+    else if (a === 'm-nodo') mmAbre(b, b.getAttribute('aria-expanded') !== 'true');
+    else if (a === 'm-ramas') $$('#mm > ul > li > button').forEach((x) => mmAbre(x, true));
+    else if (a === 'm-cerrar') $$('#mm button.mm-n').forEach((x) => mmAbre(x, false));
+  }
 
   /* =========================================================== NotebookLM
      No tiene API pública para cuentas personales ni permite incrustarse: la app prepara la fuente y la orden,
@@ -897,13 +1068,14 @@ Estructura: 1) mapa del tema en tres frases y por qué cae en el examen; 2) reco
   }
 
   /* ---------- Sesión guiada de 45 minutos: lectura 20, test 10, tarjetas 10, repaso 5 */
-  const SESS_STEPS = [{ id: 'leer', t: 'Lectura del tema', m: 20 }, { id: 'test', t: 'Test del tema', m: 10 }, { id: 'cards', t: 'Tarjetas del día', m: 10 }, { id: 'rep', t: 'Repaso de fallos', m: 5 }];
-  let SESS = LS.get('sesion', null); if (SESS && Date.now() - SESS.start > 3 * 3600 * 1000) { SESS = null; LS.del('sesion'); }
+  const SESS_STEPS = [{ id: 'leer', t: 'Lectura del tema', m: 15 }, ...(EST ? [{ id: 'recuerdo', t: 'Recuerdo libre', m: 5 }, { id: 'huecos', t: 'Completar huecos', m: 5 }] : []), { id: 'test', t: 'Test del tema', m: 10 }, { id: 'cards', t: 'Tarjetas del día', m: 5 }, { id: 'rep', t: 'Repaso de fallos', m: 5 }];
+  let SESS = LS.get('sesion', null); if (SESS && (Date.now() - SESS.start > 3 * 3600 * 1000 || SESS.n !== SESS_STEPS.length || !TMAP[SESS.k])) { SESS = null; LS.del('sesion'); }
   let sessTick = null;
-  function sessStart() { const k = planOrder()[0] || S.cfg.last || TEMAS[0].key; SESS = { k, i: 0, start: Date.now(), stepStart: Date.now() }; LS.set('sesion', SESS); sessRun(); }
+  function sessStart() { const k = planOrder()[0] || S.cfg.last || TEMAS[0].key; SESS = { k, i: 0, n: SESS_STEPS.length, start: Date.now(), stepStart: Date.now() }; LS.set('sesion', SESS); sessRun(); }
   function sessRun() {
     if (!SESS) return; const st = SESS_STEPS[SESS.i]; drawSessBar();
     if (st.id === 'leer') { rMode = 'full'; nav('#/temario/' + SESS.k); }
+    else if (st.id === 'recuerdo' || st.id === 'huecos') nav(`#/${st.id}/${SESS.k}`);
     else if (st.id === 'test') { const qs = shuffle(byTema[SESS.k] || []).slice(0, 10).map((q) => ({ ...q, parte: undefined, scored: true })); if (qs.length) launch({ tipo: 'tema', k: SESS.k, tit: `Sesión · test de ${TMAP[SESS.k].b}.${TMAP[SESS.k].t}`, qs, inst: true }); else sessNext(); }
     else if (st.id === 'cards') nav('#/tarjetas/hoy');
     else if (st.id === 'rep') { if (dueIds().length) startRepaso(); else sessNext(); }
@@ -914,7 +1086,7 @@ Estructura: 1) mapa del tema en tres frases y por qué cae en el examen; 2) reco
     let b = $('#sessBar'); if (!SESS) { if (b) b.remove(); return; }
     if (!b) { b = document.createElement('div'); b.id = 'sessBar'; b.className = 'sess-bar'; document.body.classList.add('has-sess'); b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Sesión guiada'); document.body.appendChild(b); }
     const st = SESS_STEPS[SESS.i];
-    b.innerHTML = `<span class="small"><b>Sesión ${SESS.i + 1}/4 · ${esc(st.t)}</b> <span id="sessLeft"></span></span><span class="sp"></span><button class="btn sm" type="button" data-sess="next">${SESS.i === 3 ? 'Terminar' : 'Siguiente paso'}</button><button class="iconbtn" type="button" data-sess="stop" aria-label="Terminar la sesión">${ico('x', 'sm')}</button>`;
+    b.innerHTML = `<span class="small"><b>Sesión ${SESS.i + 1}/${SESS_STEPS.length} · ${esc(st.t)}</b> <span id="sessLeft"></span></span><span class="sp"></span><button class="btn sm" type="button" data-sess="next">${SESS.i === SESS_STEPS.length - 1 ? 'Terminar' : 'Siguiente paso'}</button><button class="iconbtn" type="button" data-sess="stop" aria-label="Terminar la sesión">${ico('x', 'sm')}</button>`;
     clearInterval(sessTick);
     const upd = () => { if (!SESS) return; const left = SESS.stepStart + st.m * MIN - Date.now(); const el = $('#sessLeft'); if (el) el.textContent = left > 0 ? `· quedan ${fmtDur(left)}` : '· tiempo cumplido'; if (left <= 0 && !SESS.warned) { SESS.warned = SESS.i; toast(`Tiempo de «${st.t}» cumplido.`, { label: 'Siguiente', fn: sessNext }); } };
     upd(); sessTick = setInterval(upd, 1000);
@@ -1678,8 +1850,8 @@ Cómo enseñas:
     const days = 17 * 7; const end = new Date(); const start = new Date(end.getTime() - (days - 1) * DAY);
     const offset = (start.getDay() + 6) % 7; const cells = [];
     for (let i = 0; i < offset; i++) cells.push('<i style="visibility:hidden"></i>');
-    for (let i = 0; i < days; i++) { const d = new Date(start.getTime() + i * DAY); const a = S.act[dayStr(d)] || {}; const n = (a.q || 0) + (a.c || 0); const lv = n === 0 ? '' : n < 10 ? 'h1' : n < 30 ? 'h2' : n < 60 ? 'h3' : 'h4'; cells.push(`<i class="${lv}" title="${d.toLocaleDateString('es-ES')}: ${n} actividades"></i>`); }
-    return `<div class="heat" role="img" aria-label="Mapa de actividad diaria">${cells.join('')}</div><p class="tiny muted" style="margin:8px 0 0">Cada casilla es un día (preguntas + tarjetas). Más verde = más práctica.</p>`;
+    for (let i = 0; i < days; i++) { const d = new Date(start.getTime() + i * DAY); const a = S.act[dayStr(d)] || {}; const n = (a.q || 0) + (a.c || 0) + (a.h || 0) + (a.r || 0); const lv = n === 0 ? '' : n < 10 ? 'h1' : n < 30 ? 'h2' : n < 60 ? 'h3' : 'h4'; cells.push(`<i class="${lv}" title="${d.toLocaleDateString('es-ES')}: ${n} actividades"></i>`); }
+    return `<div class="heat" role="img" aria-label="Mapa de actividad diaria">${cells.join('')}</div><p class="tiny muted" style="margin:8px 0 0">Cada casilla es un día (preguntas, tarjetas, huecos y recuerdos). Más verde = más práctica.</p>`;
   }
   function vSettings() {
     const list = nlmList();
@@ -1737,7 +1909,7 @@ Cómo enseñas:
   /* =========================================================== Copias de seguridad */
   function exportProg() {
     S.cfg.copia = Date.now(); delete S.cfg.copiaNo; save('cfg');
-    const data = { app: 'tai-campus', version: 4, fecha: new Date().toISOString(), stats: S.stats, fallos: S.fallos, srs: S.srs, hist: S.hist, streak: S.streak, temario_check: S.check, notas: S.notas, fc: S.fc, fc_custom: S.fcCustom, act: S.act, extra: S.extra, cfg: S.cfg, plan: PL };
+    const data = { app: 'tai-campus', version: 4, fecha: new Date().toISOString(), stats: S.stats, fallos: S.fallos, srs: S.srs, hist: S.hist, streak: S.streak, temario_check: S.check, notas: S.notas, fc: S.fc, fc_custom: S.fcCustom, act: S.act, extra: S.extra, recuerdo: S.rec, cfg: S.cfg, plan: PL };
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' })); a.download = `progreso_tai_${dayStr()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     const av = $('#copiaAviso'); if (av) av.remove();
     toast('Copia exportada. Guárdala en la nube o pásala a tu otro dispositivo.');
@@ -1751,7 +1923,7 @@ Cómo enseñas:
         const obj = (v) => v && typeof v === 'object' && !Array.isArray(v);
         if (obj(d.stats)) S.stats = d.stats; if (obj(d.fallos)) S.fallos = d.fallos; if (obj(d.srs)) S.srs = d.srs; if (Array.isArray(d.hist)) S.hist = d.hist;
         if (obj(d.streak)) S.streak = d.streak; if (obj(d.temario_check)) S.check = d.temario_check; if (obj(d.notas)) S.notas = d.notas;
-        if (obj(d.fc)) S.fc = d.fc; if (Array.isArray(d.fc_custom)) S.fcCustom = d.fc_custom; if (obj(d.act)) S.act = d.act; if (Array.isArray(d.extra)) S.extra = d.extra; if (obj(d.cfg)) S.cfg = Object.assign(S.cfg, d.cfg); if (obj(d.plan)) LS.set('plan', d.plan);
+        if (obj(d.fc)) S.fc = d.fc; if (Array.isArray(d.fc_custom)) S.fcCustom = d.fc_custom; if (obj(d.act)) S.act = d.act; if (Array.isArray(d.extra)) S.extra = d.extra; if (obj(d.recuerdo)) S.rec = d.recuerdo; if (obj(d.cfg)) S.cfg = Object.assign(S.cfg, d.cfg); if (obj(d.plan)) LS.set('plan', d.plan);
         if (!d.version || d.version < 3) LS.set('schema', 1); // copia antigua: se migra el Bloque II
         else if (d.version < 4) LS.set('schema', 2); // copia anterior a la reconversión de exámenes
         save(...Object.keys(KEYS)); toast('Progreso restaurado.'); setTimeout(() => location.reload(), 600);
@@ -1808,6 +1980,7 @@ Cómo enseñas:
     const mg = t.closest('[data-medgo]'); if (mg) { medGo(); return; }
     const aai = t.closest('[data-askai]'); if (aai) { askAI(aai.dataset.askai); return; }
     const pm = t.closest('[data-printmenu]'); if (pm) { printMenu(pm.dataset.printmenu); return; }
+    const me = t.closest('[data-met]'); if (me) { metAccion(me); return; }
     const rm = t.closest('[data-rmode]'); if (rm) { rMode = rm.dataset.rmode; const k = (location.hash.match(/temario\/([IV]+-\d+)/) || [])[1]; if (k) { if (location.hash.includes('/sec-')) history.replaceState(null, '', '#/temario/' + k); vReader(k); const b = $(`[data-rmode="${rMode}"]`); b && b.focus(); } return; }
     const rt2 = t.closest('[data-rturno]'); if (rt2) { rTurno = rt2.dataset.rturno; const k = (location.hash.match(/temario\/([IV]+-\d+)/) || [])[1]; if (k) $('#rBody').innerHTML = examQsHTML(k); return; }
     const pa = t.closest('[data-pedaudio]'); if (pa) { audioPedido(pa.dataset.pedaudio); return; }
@@ -1853,7 +2026,7 @@ Cómo enseñas:
     else if (a === 'export') exportProg();
     else if (a === 'copiano') { S.cfg.copiaNo = Date.now() + 3 * DAY; save('cfg'); const av = $('#copiaAviso'); if (av) av.remove(); }
     else if (a === 'importprog') { const f = $('#progFile'); f.onchange = () => { if (f.files[0]) importProg(f.files[0]); f.value = ''; }; f.click(); }
-    else if (a === 'reset') { if (await confirmDlg('Se borrarán estadísticas, fallos, repasos, historial y progreso de tarjetas. Tus apuntes, temas marcados y tarjetas propias se conservan. ¿Continuar?', 'Borrar')) { S.stats = {}; S.fallos = {}; S.srs = {}; S.hist = []; S.fc = {}; S.act = {}; S.streak = { days: 0, last: '' }; save('stats', 'fallos', 'srs', 'hist', 'fc', 'act', 'streak'); toast('Estadísticas borradas.'); vProgress(); } }
+    else if (a === 'reset') { if (await confirmDlg('Se borrarán estadísticas, fallos, repasos, historial, recuerdos y progreso de tarjetas. Tus apuntes, temas marcados y tarjetas propias se conservan. ¿Continuar?', 'Borrar')) { S.stats = {}; S.fallos = {}; S.srs = {}; S.hist = []; S.fc = {}; S.rec = {}; S.act = {}; S.streak = { days: 0, last: '' }; save('stats', 'fallos', 'srs', 'hist', 'fc', 'rec', 'act', 'streak'); toast('Estadísticas borradas.'); vProgress(); } }
   });
   document.addEventListener('change', (e) => {
     const tr = e.target.closest('[data-ttsrate]'); if (tr) { S.cfg.ttsRate = +tr.value; save('cfg'); if (TTS) { TTS.rate = +tr.value; speechSynthesis.cancel(); if (!TTS.paused) setTimeout(ttsSpeak, 50); } return; }
@@ -1864,6 +2037,7 @@ Cómo enseñas:
   });
   let noteTmr; document.addEventListener('input', (e) => { const n = e.target.closest('[data-note]'); if (n) { clearTimeout(noteTmr); noteTmr = setTimeout(() => { const v = n.value; if (v.trim()) S.notas[n.dataset.note] = v; else delete S.notas[n.dataset.note]; save('notas'); }, 400); } });
   document.addEventListener('keydown', (e) => {
+    if (mapaTecla(e)) return;
     if (e.target.matches('input, textarea, select') || e.ctrlKey || e.metaKey || e.altKey) return;
     if ($('#dlg').open) return;
     if (e.key === 'Escape' && $('#sheet')) { closeSheet(); return; }
@@ -1923,5 +2097,5 @@ Cómo enseñas:
   if (pending && pending.qs && pending.qs.length) {
     confirmDlg(`Tienes un test sin terminar: «${pending.tit}» (${pending.ans.filter((x) => x !== null).length}/${pending.qs.length} respondidas). ¿Quieres continuarlo?`, 'Continuar', 'Descartar').then((y) => { if (y) restoreExam(pending); else if (y === false) LS.del('session'); });
   }
-  window.TAI_APP = { version: '2026.12.14', Q, TEMAS, cardsFor, get EX() { return EX; }, get PL() { return PL; } }; // depuración y QA
+  window.TAI_APP = { version: '2026.12.14', Q, TEMAS, cardsFor, get EX() { return EX; }, get HS() { return HS; }, get RL() { return RL; }, get PL() { return PL; } }; // depuración y QA
 })();

@@ -1,6 +1,11 @@
 # Registro de cambios
 
 ## 2026-12-24
+- **Completar huecos**: plazos, artículos, normas, mayorías, puertos, cifras y términos de cada tema, para escribirlos. Corrección tolerante (tildes, mayúsculas, cifra o letra, sigla o nombre) y botón «Mi respuesta valía». Los fallos pasan a las tarjetas con repetición espaciada.
+- **Recuerdo libre**: se escribe lo que se recuerda de un apartado y se compara punto por punto con el tema. Guarda el porcentaje y propone el apartado que peor se recuerda.
+- **Mapa mental** de cada tema, desplegable, manejable con teclado e imprimible.
+- Los tres están en cada tema («Fija el tema») y los dos primeros, también en la sesión guiada, que sigue siendo de 45 minutos.
+- Motor en `assets/estudio.js`; pruebas en `scripts/qa_estudio.py` y `scripts/pruebas/corrige_huecos.js`; versión anterior en `versions/app-2026-12-24.*`.
 - **II.2 corregido**: LTO-10 (30 y 40 TB nativos, sin compatibilidad con generaciones anteriores), tarjetas SDUC, colas de NVMe y NVMe-oF. Añadidos la profundidad de bit, la composición de un documento digitalizado según la NTI y ejercicios resueltos.
 - **II.3 corregido**: bucket sort solo es lineal de media (O(n²) en el peor caso); PDF/A-4 no tiene niveles a, b y u; tipo MIME de CSV; AV2; grafo conexo frente a completo. Ejercicios de Dijkstra, Kruskal, montículos, hash y recorridos.
 - **II.4 corregido**: la tarjeta de macOS preguntaba por la versión de 2025 y respondía con la de 2026; umask no es una resta; macOS ya no figura en la lista principal de sistemas UNIX certificados; ESU de Windows 10 hasta el 12-10-2027 en equipos particulares (también en IV.1); SJF y SRTF. Ejercicios de planificación, memoria, banquero e inodos.
