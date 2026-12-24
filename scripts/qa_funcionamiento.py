@@ -46,7 +46,7 @@ with sync_playwright() as p:
     f='/tmp/copia_tai.json'; d.value.save_as(f); j=json.load(open(f)); ver('la copia lleva el progreso',len(j['srs'])==60 and j['cfg'].get('copia')); g.reload(); g.wait_for_timeout(500); ver('tras copiar no avisa',g.locator('#copiaAviso').count()==0)
     g.evaluate("localStorage.setItem('tai_srs','{}')"); g.goto(U+'#/progreso'); g.reload(); g.wait_for_timeout(500)
     with g.expect_file_chooser() as fc: g.locator('main [data-act=importprog]').first.click()
-    fc.value.set_files(f); g.wait_for_timeout(300); g.click('#dlgOk'); g.wait_for_timeout(300); g.clock.run_for(1000); g.wait_for_timeout(900)
+    fc.value.set_files(f); g.wait_for_timeout(300); g.click('[data-eli=sustituir]'); g.wait_for_timeout(300); g.clock.run_for(1000); g.wait_for_timeout(900)
     ver('la copia se restaura entera',len(ls(g,'srs'))==60)
     # dos pestañas
     h=c.new_page(); h.goto(U+'#/tests'); h.wait_for_timeout(500)

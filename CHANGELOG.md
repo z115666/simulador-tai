@@ -1,6 +1,11 @@
 # Registro de cambios
 
 ## 2026-12-24
+- **Unir el progreso de dos dispositivos**: al traer una copia se elige «Combinar los dos» o «Sustituir». Combinar conserva las respuestas, repasos, tarjetas, notas y actividad de ambos; en cada pregunta manda la respuesta más reciente y traer dos veces la misma copia no duplica. Se puede deshacer durante 7 días.
+- **Seguridad**: toda copia importada se valida campo a campo (tipos, límites e identificadores); antes, una copia manipulada podía colar código donde se espera un número.
+- **Informe semanal** (Progreso): constancia, temas que bajan y suben, por qué fallas y la semana que viene; imprimible. Desde esta versión se guarda la hora de cada respuesta.
+- **Avisar de un error** en cada pregunta corregida: abre una incidencia de GitHub ya escrita, que envía el usuario. Sin claves.
+- Motor en `assets/progreso.js`; pruebas en `scripts/qa_progreso.py` y `scripts/pruebas/combina_progreso.js`; versión anterior en `versions/app-2026-12-24b.*`.
 - **Completar huecos**: plazos, artículos, normas, mayorías, puertos, cifras y términos de cada tema, para escribirlos. Corrección tolerante (tildes, mayúsculas, cifra o letra, sigla o nombre) y botón «Mi respuesta valía». Los fallos pasan a las tarjetas con repetición espaciada.
 - **Recuerdo libre**: se escribe lo que se recuerda de un apartado y se compara punto por punto con el tema. Guarda el porcentaje y propone el apartado que peor se recuerda.
 - **Mapa mental** de cada tema, desplegable, manejable con teclado e imprimible.

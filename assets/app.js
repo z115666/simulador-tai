@@ -94,6 +94,7 @@
   const q1 = sortedCounts[Math.floor(sortedCounts.length / 3)], q2 = sortedCounts[Math.floor((2 * sortedCounts.length) / 3)];
   const pesoLabel = (k) => { const n = inapCount[k] || 0; return n > q2 ? { t: 'Frecuencia alta', c: 'brand' } : n > q1 ? { t: 'Frecuencia media', c: 'warn' } : { t: 'Frecuencia baja', c: '' }; };
 
+  const PRO = window.TAI_PROGRESO || null; // copias: validar y combinar
   const EST = window.TAI_ESTUDIO || null; // métodos de estudio: huecos, recuerdo libre y mapa
 
   /* =========================================================== Estado */
@@ -143,8 +144,11 @@
     S.streak = { days: S.streak.last === y ? (S.streak.days || 0) + 1 : 1, last: t };
     save('streak');
   }
+  // Identificador aleatorio de este dispositivo: solo sirve para sumar sin duplicar al combinar copias. No viaja a ningún servidor.
+  const DISP = (() => { let d = LS.get('disp', ''); if (!/^d[a-z0-9]{4,20}$/.test(d)) { d = 'd' + Array.from(crypto.getRandomValues(new Uint8Array(10)), (x) => (x % 36).toString(36)).join(''); LS.set('disp', d); } return d; })();
   function logAct(kind, n = 1) {
     const d = dayStr(); const a = S.act[d] || {}; a[kind] = (a[kind] || 0) + n; S.act[d] = a;
+    const mio = ((a._ = a._ || {})[DISP] = a._[DISP] || {}); mio[kind] = (mio[kind] || 0) + n;
     const keys = Object.keys(S.act).sort(); if (keys.length > 400) keys.slice(0, keys.length - 400).forEach((k) => delete S.act[k]);
     save('act'); bumpStreak(); pedirPersistencia();
   }
@@ -156,7 +160,7 @@
   const copiaHTML = () => (tocaCopia() ? `<div class="notice info row" id="copiaAviso" style="margin-bottom:16px"><span class="grow small"><b>Guarda una copia de tu progreso.</b> ${S.cfg.copia ? `La última es del ${fmtDate(S.cfg.copia)}.` : 'Solo está en este dispositivo.'}</span><button class="btn sm" type="button" data-act="export">${ico('down', 'sm')} Guardar copia</button><button class="btn ghost sm" type="button" data-act="copiano">Más tarde</button></div>` : '');
   function record(q, ok) {
     const k = q.b && q.t ? q.b + '-' + q.t : null;
-    if (k) { const s = S.stats[k] || { n: 0, ok: 0, last: [] }; s.last = (s.last || []).concat(ok ? 1 : 0).slice(-30); s.n = s.last.length; s.ok = s.last.reduce((a, b) => a + b, 0); S.stats[k] = s; }
+    if (k) { const s = S.stats[k] || { n: 0, ok: 0, last: [] }; const ts = (s.last || []).map((_, i, l) => (s.ts || [])[i - l.length + (s.ts || []).length] || 0); s.ts = ts.concat(Math.max(Date.now(), (ts[ts.length - 1] || 0) + 1)).slice(-30); s.last = (s.last || []).concat(ok ? 1 : 0).slice(-30); s.n = s.last.length; s.ok = s.last.reduce((a, b) => a + b, 0); S.stats[k] = s; }
     if (!ok) { S.fallos[q.id] = 0; S.srs[q.id] = { iv: 1, due: Date.now() + DAY }; }
     else {
       // Solo se avanza de intervalo si tocaba repasarla: repetirla el mismo día no demuestra que la recuerdes a largo plazo.
@@ -281,6 +285,7 @@
     if (sec === 'temario' && parts[1] && TMAP[parts[1]]) { setCurrent('temario'); vReader(parts[1]); title = temaName(parts[1]); }
     else if (sec === 'temario') { setCurrent('temario'); vTemario(); title = 'Temario'; }
     else if (EST && ['huecos', 'recuerdo', 'mapa'].includes(sec) && TMAP[parts[1]]) { setCurrent('temario'); ({ huecos: vHuecos, recuerdo: vRecuerdo, mapa: vMapa })[sec](parts[1], parts[2]); title = `${MET[sec].t} · ${temaName(parts[1])}`; }
+    else if (sec === 'semana') { setCurrent('progreso'); vSemana(); title = 'Informe semanal'; }
     else if (sec === 'tests') { setCurrent('tests'); vTests(); title = 'Tests y simulacros'; }
     else if (sec === 'tarjetas') { setCurrent('tarjetas'); vCards(parts[1]); title = 'Tarjetas'; }
     else if (sec === 'progreso') { setCurrent('progreso'); vProgress(); title = 'Progreso'; }
@@ -592,6 +597,23 @@
     const w = AUDIO_VARS[v] ? v : 'clase';
     const u = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(`[audio] ${sel} ${w}`)}&body=${encodeURIComponent('Petición de audio desde TAI Campus. Pulsa «Create» para enviarla; no hace falta escribir nada.')}`;
     window.open(u, '_blank', 'noopener,noreferrer');
+  }
+  /* ---------- Avisar de un error en una pregunta: incidencia rellenada en GitHub; la envía el usuario con su sesión. */
+  const ERR = { respuesta: 'La respuesta marcada no es correcta', enunciado: 'El enunciado o las opciones están mal', explicacion: 'La explicación está mal o no se entiende', caducada: 'Ha quedado desactualizada', tema: 'No es de este tema' };
+  const errBtn = (q) => (q && QMAP[q.id] && q.origen !== 'importada' ? `<button class="btn ghost sm" type="button" data-errq="${esc(q.id)}">${ico('flag', 'sm')} Avisar de un error</button>` : '');
+  function avisaError(id) {
+    const q = QMAP[id]; if (!q) return;
+    openSheet('Avisar de un error', `<p class="small">${esc(q.q.length > 220 ? q.q.slice(0, 218) + '…' : q.q)}</p>
+      <label class="field"><span>¿Qué falla?</span><select id="errT">${Object.entries(ERR).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
+      <label class="field" style="margin-top:12px"><span>Detalle (opcional)</span><textarea id="errX" maxlength="500" style="min-height:90px" placeholder="Por ejemplo: según el art. 30, el plazo es de 10 días"></textarea></label>
+      <div class="notice warn small" style="margin-top:12px"><b>Es público.</b> El aviso se publica en GitHub con tu usuario. No escribas datos personales.</div>
+      <div class="row" style="margin-top:14px"><button class="btn" type="button" data-errgo="${esc(id)}">${ico('ext', 'sm')} Abrir el aviso en GitHub</button></div>
+      <p class="small muted" style="margin-top:12px">Se abre ya escrito: pulsa «Create» para enviarlo. La pregunta se revisa en la siguiente sesión de temas.</p>`);
+  }
+  function enviaError(id) {
+    const q = QMAP[id]; const t = $('#errT').value; if (!q || !ERR[t]) return; const x = $('#errX').value.trim().slice(0, 500);
+    const cuerpo = `**Pregunta:** \`${id}\`\n**Tema:** ${q.b && q.t ? `${q.b}.${q.t}` : 'sin clasificar'}\n**Motivo:** ${ERR[t]}\n${x ? `**Detalle:** ${x}\n` : ''}\n> ${q.q.replace(/\s+/g, ' ').slice(0, 400)}\n\nRespuesta marcada: ${L[q.c]}) ${q.o[q.c].slice(0, 200)}`;
+    window.open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent(`[pregunta] ${id} · ${t}`)}&body=${encodeURIComponent(cuerpo)}`, '_blank', 'noopener,noreferrer'); closeSheet();
   }
   function audioPedido(k) {
     const tp = TMAP[k];
@@ -1568,7 +1590,7 @@ Cómo enseñas:
       <div class="opts" role="group" aria-labelledby="qText">
         ${q.o.map((o, k) => { const st = EX.struck[EX.i][k]; let cls = 'opt'; if (shown && k === q.c) cls += ' correct'; else if (shown && k === a) cls += ' wrong'; if (st && !shown) cls += ' struck'; return `<div class="opt-row"><button class="${cls}" type="button" data-opt="${k}" aria-pressed="${!shown && a === k}" ${shown ? 'disabled' : ''}><span class="letter">${L[k]}</span><span class="txt">${esc(o)}</span></button>${!shown ? `<button class="strike" type="button" data-strike="${k}" aria-pressed="${st}" aria-label="Tachar opción ${L[k]}" title="Tachar para descartar">${ico('x', 'sm')}</button>` : ''}</div>`; }).join('')}
       </div>
-      ${shown ? `<div class="feedback ${a === q.c ? 'ok' : 'ko'}" role="status"><b>${a === q.c ? '¡Correcta!' : `Incorrecta. La respuesta es la ${L[q.c]}.`}</b>${esc(q.e || '')}${a !== q.c ? tagChips(q.id) + `<button class="btn ghost sm" type="button" data-askai="${esc(q.id)}">${ico('ext', 'sm')} Explícamela con IA</button>` : ''}${q.b && q.t ? `<div style="margin-top:8px"><button class="btn ghost sm" type="button" data-ex="tema" data-k="${q.b}-${q.t}">${ico('book', 'sm')} Repasar el tema ${q.b}.${q.t} sin salir</button></div>` : ''}</div>` : ''}`;
+      ${shown ? `<div class="feedback ${a === q.c ? 'ok' : 'ko'}" role="status"><b>${a === q.c ? '¡Correcta!' : `Incorrecta. La respuesta es la ${L[q.c]}.`}</b>${esc(q.e || '')}${a !== q.c ? tagChips(q.id) + `<button class="btn ghost sm" type="button" data-askai="${esc(q.id)}">${ico('ext', 'sm')} Explícamela con IA</button>` : ''}${q.b && q.t ? `<div style="margin-top:8px"><button class="btn ghost sm" type="button" data-ex="tema" data-k="${q.b}-${q.t}">${ico('book', 'sm')} Repasar el tema ${q.b}.${q.t} sin salir</button>${errBtn(q)}</div>` : errBtn(q)}</div>` : ''}`;
     $('#exAct').innerHTML = `
       <button class="btn secondary" type="button" data-ex="prev" ${EX.i === 0 ? 'disabled' : ''}>${ico('left', 'sm')} Anterior</button>
       <button class="btn secondary" type="button" data-ex="flag" aria-pressed="${EX.flag[EX.i]}">${ico('flag', 'sm')} ${EX.flag[EX.i] ? 'Desmarcar' : 'Marcar'}</button>
@@ -1672,7 +1694,7 @@ Cómo enseñas:
     el.scrollTo({ top: 0 });
     const drawRev = (f) => {
       const items = ex.qs.map((q, k) => ({ q, k, a: ex.ans[k] })).filter(({ q, k, a }) => f === 'ko' ? a !== null && a !== q.c : f === 'blank' ? a === null : f === 'doubt' ? ex.doubt[k] : f === 'flag' ? ex.flag[k] : true);
-      $('#revList').innerHTML = items.length ? items.map(({ q, k, a }) => `<article class="qcard"><div class="qmeta"><b>#${k + 1}</b>${q.b ? blqPill(q.b) : ''}${q.b && q.t ? `<span>Tema ${q.b}.${q.t}</span>` : ''}<span>${a === null ? 'En blanco' : a === q.c ? '<span class="tag ok">Acierto</span>' : '<span class="tag ko">Fallo</span>'}</span>${q.scored === false ? '<span class="tag">Reserva sin puntuar</span>' : ''}</div><h3 class="qtext" style="font-size:1rem">${esc(q.q)}</h3><div class="opts">${q.o.map((o, j) => `<div class="opt ${j === q.c ? 'correct' : a === j ? 'wrong' : ''}" style="cursor:default"><span class="letter">${L[j]}</span><span>${esc(o)}</span></div>`).join('')}</div>${q.e ? `<div class="feedback ok" style="background:var(--surface-2);border-color:var(--line-2)">${esc(q.e)}</div>` : ''}${a !== null && a !== q.c ? tagChips(q.id) + `<button class="btn ghost sm" type="button" data-askai="${esc(q.id)}">${ico('ext', 'sm')} Explícamela con IA</button>` : ''}</article>`).join('') : '<p class="empty">No hay preguntas en este filtro.</p>';
+      $('#revList').innerHTML = items.length ? items.map(({ q, k, a }) => `<article class="qcard"><div class="qmeta"><b>#${k + 1}</b>${q.b ? blqPill(q.b) : ''}${q.b && q.t ? `<span>Tema ${q.b}.${q.t}</span>` : ''}<span>${a === null ? 'En blanco' : a === q.c ? '<span class="tag ok">Acierto</span>' : '<span class="tag ko">Fallo</span>'}</span>${q.scored === false ? '<span class="tag">Reserva sin puntuar</span>' : ''}</div><h3 class="qtext" style="font-size:1rem">${esc(q.q)}</h3><div class="opts">${q.o.map((o, j) => `<div class="opt ${j === q.c ? 'correct' : a === j ? 'wrong' : ''}" style="cursor:default"><span class="letter">${L[j]}</span><span>${esc(o)}</span></div>`).join('')}</div>${q.e ? `<div class="feedback ok" style="background:var(--surface-2);border-color:var(--line-2)">${esc(q.e)}</div>` : ''}${a !== null && a !== q.c ? tagChips(q.id) + `<button class="btn ghost sm" type="button" data-askai="${esc(q.id)}">${ico('ext', 'sm')} Explícamela con IA</button>` : ''}${errBtn(q)}</article>`).join('') : '<p class="empty">No hay preguntas en este filtro.</p>';
     };
     drawRev('all');
     el.onclick = (e) => {
@@ -1780,6 +1802,7 @@ Cómo enseñas:
         ${FS.flipped ? `<div class="rate" role="group" aria-label="Puntúa tu recuerdo">
           ${[[1, 'Otra vez'], [2, 'Difícil'], [3, 'Bien'], [4, 'Fácil']].map(([r, l]) => `<button type="button" class="r${r}" data-rate="${r}"><span>${l}</span><small>${previewIv(c.id, r)}</small></button>`).join('')}
         </div><p class="tiny muted" style="text-align:center;margin-top:8px">Atajos: 1 · 2 · 3 · 4</p>` : ''}
+        ${FS.flipped && c.q ? `<p style="text-align:center;margin-top:12px">${errBtn(c.q)}</p>` : ''}
         ${c.custom ? `<p style="text-align:center;margin-top:12px"><button class="btn ghost sm" type="button" data-act="delcard" data-id="${esc(c.custom)}">Eliminar esta tarjeta propia</button></p>` : ''}
       </div>`;
     $('#fcCard').focus();
@@ -1804,13 +1827,14 @@ Cómo enseñas:
     const blq = BLQS.map((b) => { const ks = TEMAS.filter((x) => x.b === b).map((x) => x.key); const n = ks.reduce((a, k) => a + ((S.stats[k] || {}).n || 0), 0), o = ks.reduce((a, k) => a + ((S.stats[k] || {}).ok || 0), 0); const rd = ks.filter((k) => S.check[k]).length; return { b, n, pc: n ? Math.round((o / n) * 100) : null, rd, t: ks.length }; });
     const cardsSeen = Object.keys(S.fc).length;
     view().innerHTML = `
-      <header class="page-head"><p class="eyebrow">Todo se guarda en este dispositivo</p><h1>Progreso</h1><p>Exporta una copia de seguridad para pasar tu progreso del ordenador al móvil (o al revés). ${S.cfg.copia ? `Última copia: ${fmtDate(S.cfg.copia)}.` : 'Aún no has guardado ninguna copia.'}</p></header>
+      <header class="page-head"><p class="eyebrow">Todo se guarda en este dispositivo</p><h1>Progreso</h1><p>Para juntar el ordenador y el móvil, exporta en uno y trae la copia en el otro: se combinan. ${S.cfg.copia ? `Última copia: ${fmtDate(S.cfg.copia)}.` : 'Aún no has guardado ninguna copia.'}</p></header>
       <div class="grid c4">
         <div class="card kpi"><b>${tot ? Math.round((ok / tot) * 100) + ' %' : '—'}</b><span>acierto global (últimas 30 por tema)</span></div>
         <div class="card kpi"><b>${sims.length}</b><span>simulacros y exámenes completos</span></div>
         <div class="card kpi"><b>${cardsSeen}</b><span>tarjetas en repaso</span></div>
         <div class="card kpi"><b>${rachaHoy()}</b><span>días de racha</span></div>
       </div>
+      <a class="card card-link" href="#/semana" style="margin-top:16px"><p class="eyebrow">Informe semanal</p><h3>Qué ha cambiado y qué toca ahora</h3><p class="small muted" style="margin:0">Constancia, temas que bajan, por qué fallas y la semana que viene.</p></a>
       <div class="section-title"><h2>Evolución en simulacros</h2></div>
       <div class="card">${simChart(sims)}</div>
       <div class="section-title"><h2>Por bloque</h2></div>
@@ -1829,11 +1853,48 @@ Cómo enseñas:
       <div class="section-title"><h2>Copia de seguridad y ajustes</h2></div>
       <div class="card row">
         <button class="btn secondary" type="button" data-act="export">${ico('down', 'sm')} Exportar progreso</button>
-        <button class="btn secondary" type="button" data-act="importprog">${ico('up', 'sm')} Restaurar copia</button>
+        <button class="btn secondary" type="button" data-act="importprog">${ico('up', 'sm')} Traer una copia</button>${hayDeshacer() ? `<button class="btn ghost" type="button" data-act="deshacer">Deshacer la última</button>` : ''}
         <a class="btn secondary" href="#/ajustes">${ico('cal', 'sm')} Ajustes y fecha del examen</a>
         <button class="btn ghost" type="button" data-act="reset" style="margin-left:auto">Borrar estadísticas</button>
         <input type="file" id="progFile" accept="application/json,.json" hidden>
       </div>`;
+  }
+  /* ---------- Informe semanal: últimos 7 días frente a los 7 anteriores */
+  function semana() {
+    const hoy0 = new Date(); hoy0.setHours(0, 0, 0, 0); const dia = (n) => { const d = new Date(hoy0); d.setDate(d.getDate() + n); return d; };
+    const ini = dia(-6).getTime(); const suma = (a, b) => { const r = { dias: 0, obj: 0, q: 0, c: 0, h: 0, r: 0 }; for (let i = a; i <= b; i++) { const x = S.act[dayStr(dia(i))]; if (!x) continue; if (x.q || x.c || x.h || x.r) r.dias++; if ((x.q || 0) >= S.cfg.goal) r.obj++; for (const k of ['q', 'c', 'h', 'r']) r[k] += x[k] || 0; } return r; };
+    // acierto de la semana frente al anterior, dentro de las últimas 30 respuestas de cada tema
+    const temas = TEMAS.map((x) => { const s = S.stats[x.key]; if (!s || !s.last) return null; const l = s.last.map((v, i) => [(s.ts || [])[i] || 0, v]); const n = l.filter((y) => y[0] >= ini), a = l.filter((y) => y[0] < ini); const pc = (z) => (z.length ? Math.round((z.reduce((q, y) => q + y[1], 0) / z.length) * 100) : null); return { k: x.key, n: n.length, na: a.length, pc: pc(n), pa: pc(a) }; }).filter(Boolean);
+    const comp = temas.filter((t) => t.n >= 5 && t.na >= 5).map((t) => ({ ...t, d: t.pc - t.pa }));
+    const mot = {}; let nm = 0; Object.entries(PL.tags).forEach(([id, v]) => { if (TAGS[v] && ((PL.tagT || {})[id] || 0) >= ini) { mot[v] = (mot[v] || 0) + 1; nm++; } });
+    const fin = dia(7).getTime(); const prox = Object.values(S.srs).filter((v) => v && v.due && v.due < fin).length;
+    const calRev = Object.entries(PL.rev).filter(([k, v]) => TMAP[k] && v.due < fin).map(([k]) => k);
+    return { ini, fin: Date.now(), act: suma(-6, 0), prev: suma(-13, -7), baja: comp.filter((t) => t.d <= -10).sort((a, b) => a.d - b.d).slice(0, 6), sube: comp.filter((t) => t.d >= 10).sort((a, b) => b.d - a.d).slice(0, 4), flojos: temas.filter((t) => t.n >= 5 && t.pc < 60 && !comp.some((c) => c.k === t.k && c.d <= -10)).sort((a, b) => a.pc - b.pc).slice(0, 4), mot, nm, nuevos: TEMAS.filter((x) => typeof S.check[x.key] === 'number' && S.check[x.key] >= ini).map((x) => x.key), sims: S.hist.filter((h) => h.fecha >= ini && (h.tipo === 'sim' || h.tipo === 'oficial')), prox, calRev, plan: [...new Set(planCalendar().items.filter((it) => it.fase === 1 && it.date.getTime() < fin).flatMap((it) => it.temas))], simToca: Date.now() - lastSim() > 7 * DAY };
+  }
+  function semanaHTML(W, print) {
+    const f = (d) => new Date(d).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' }); const enl = (k) => (print ? esc(temaName(k)) : `<a href="#/temario/${k}">${esc(temaName(k))}</a>`);
+    const h = (t) => (print ? `<h2>${t}</h2>` : `<div class="section-title"><h2>${t}</h2></div>`), caja = (x) => (print ? x : `<div class="card">${x}</div>`);
+    const dif = (a, b) => (b ? ` <span class="small muted">(${a >= b ? '+' : '−'}${Math.abs(a - b)} que la anterior)</span>` : '');
+    const top = Object.entries(W.mot).sort((a, b) => b[1] - a[1])[0];
+    const nada = !W.act.dias;
+    return `${h('Constancia')}${caja(`<p><b>${plural(W.act.dias, 'día', 'días')} de 7</b> con estudio${dif(W.act.dias, W.prev.dias)}; en ${W.act.obj} llegaste al objetivo de ${S.cfg.goal} preguntas.</p>
+        <ul><li>${W.act.q} preguntas respondidas${dif(W.act.q, W.prev.q)}</li><li>${W.act.c} tarjetas, ${W.act.h} huecos y ${plural(W.act.r, 'recuerdo libre', 'recuerdos libres')}</li>${W.nuevos.length ? `<li>Temas estudiados: ${W.nuevos.map(enl).join('; ')}</li>` : ''}${W.sims.map((s) => `<li>${esc(s.tit || 'Simulacro')}: <b>${s.nota.toFixed(1).replace('.', ',')}/100</b></li>`).join('')}</ul>${nada ? '<p>Una semana sin estudiar se recupera: empieza hoy con 10 minutos de tarjetas.</p>' : ''}`)}
+      ${h('Temas que bajan')}${caja(W.baja.length ? `<ul>${W.baja.map((t) => `<li>${enl(t.k)}: del ${t.pa} % al <b>${t.pc} %</b></li>`).join('')}</ul>` : `<p>${temasMedibles() ? 'Ningún tema baja 10 puntos o más.' : 'Aún no hay datos para comparar. Hacen falta 5 respuestas de esta semana y 5 anteriores en un mismo tema.'}</p>`)}
+      ${W.flojos.length ? `${h('Por debajo del 60 % esta semana')}${caja(`<ul>${W.flojos.map((t) => `<li>${enl(t.k)}: <b>${t.pc} %</b> en ${t.n} respuestas</li>`).join('')}</ul>`)}` : ''}
+      ${W.sube.length ? `${h('Temas que suben')}${caja(`<ul>${W.sube.map((t) => `<li>${enl(t.k)}: del ${t.pa} % al <b>${t.pc} %</b></li>`).join('')}</ul>`)}` : ''}
+      ${h('Por qué fallas')}${caja(W.nm ? `<ul>${Object.entries(W.mot).sort((a, b) => b[1] - a[1]).map(([v, n]) => `<li>${TAGS[v]}: <b>${n}</b> (${Math.round((n / W.nm) * 100)} %)</li>`).join('')}</ul><p>${esc(TAG_TIP[top[0]])}</p>` : '<p>Esta semana no has indicado el motivo de ningún fallo. Hazlo al corregir: es lo que mejor te dice qué cambiar.</p>')}
+      ${h('La semana que viene')}${caja(`<ul>${W.plan.length ? `<li>Temas nuevos: ${W.plan.map(enl).join('; ')}</li>` : ''}${W.calRev.length ? `<li>Chuletas que repasar: ${W.calRev.map((k) => (print ? TMAP[k].b + '.' + TMAP[k].t : `<a href="#/temario/${k}">${TMAP[k].b}.${TMAP[k].t}</a>`)).join(', ')}</li>` : ''}<li>${plural(W.prox, 'pregunta vuelve', 'preguntas vuelven')} a tu repaso</li>${W.simToca ? '<li>Toca un simulacro completo</li>' : ''}</ul>`)}`;
+    function temasMedibles() { return TEMAS.some((x) => { const s = S.stats[x.key]; const t = (s && s.ts) || []; return t.filter((y) => y >= W.ini).length >= 5 && t.filter((y) => y < W.ini).length >= 5; }); }
+  }
+  function vSemana() {
+    const W = semana(); const f = (d) => new Date(d).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
+    view().innerHTML = `<div class="row between" style="margin-bottom:12px"><a class="btn ghost sm" href="#/progreso">${ico('left', 'sm')} Progreso</a><button class="btn secondary sm" type="button" data-act="printsem">${ico('print', 'sm')} Imprimir</button></div>
+      <header class="page-head"><p class="eyebrow">Del ${f(W.ini)} al ${f(W.fin)}</p><h1>Informe semanal</h1></header>${semanaHTML(W, false)}`;
+  }
+  function printSemana() {
+    const W = semana(); const f = (d) => new Date(d).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+    $('#printArea').innerHTML = `<article class="pt"><header class="pt-head"><p class="pt-band"><span>Oposición TAI · C1 · AGE</span><span>Informe semanal</span></p><div class="pt-title"><h1>Del ${f(W.ini)} al ${f(W.fin)}</h1></div></header>${semanaHTML(W, true)}<p class="pt-foot">TAI Campus · Impreso el ${new Date().toLocaleDateString('es-ES')}</p></article>`;
+    setTimeout(() => window.print(), 60);
   }
   function simChart(sims) {
     if (!sims.length) return '<p class="empty">Completa tu primer simulacro o examen oficial para ver tu evolución.</p>';
@@ -1907,29 +1968,49 @@ Cómo enseñas:
   }
 
   /* =========================================================== Copias de seguridad */
+  const copiaDatos = () => ({ app: 'tai-campus', version: 5, fecha: new Date().toISOString(), stats: S.stats, fallos: S.fallos, srs: S.srs, hist: S.hist, streak: S.streak, temario_check: S.check, notas: S.notas, fc: S.fc, fc_custom: S.fcCustom, act: S.act, extra: S.extra, recuerdo: S.rec, cfg: S.cfg, plan: PL });
   function exportProg() {
     S.cfg.copia = Date.now(); delete S.cfg.copiaNo; save('cfg');
-    const data = { app: 'tai-campus', version: 4, fecha: new Date().toISOString(), stats: S.stats, fallos: S.fallos, srs: S.srs, hist: S.hist, streak: S.streak, temario_check: S.check, notas: S.notas, fc: S.fc, fc_custom: S.fcCustom, act: S.act, extra: S.extra, recuerdo: S.rec, cfg: S.cfg, plan: PL };
+    const data = copiaDatos();
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' })); a.download = `progreso_tai_${dayStr()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     const av = $('#copiaAviso'); if (av) av.remove();
     toast('Copia exportada. Guárdala en la nube o pásala a tu otro dispositivo.');
   }
-  function importProg(file) {
-    const r = new FileReader();
-    r.onload = async () => {
-      try {
-        const d = JSON.parse(r.result); if (!d || typeof d !== 'object' || Array.isArray(d)) throw new Error('formato');
-        if (!(await confirmDlg('Restaurar sustituirá el progreso de este dispositivo por el de la copia. ¿Continuar?', 'Restaurar'))) return;
-        const obj = (v) => v && typeof v === 'object' && !Array.isArray(v);
-        if (obj(d.stats)) S.stats = d.stats; if (obj(d.fallos)) S.fallos = d.fallos; if (obj(d.srs)) S.srs = d.srs; if (Array.isArray(d.hist)) S.hist = d.hist;
-        if (obj(d.streak)) S.streak = d.streak; if (obj(d.temario_check)) S.check = d.temario_check; if (obj(d.notas)) S.notas = d.notas;
-        if (obj(d.fc)) S.fc = d.fc; if (Array.isArray(d.fc_custom)) S.fcCustom = d.fc_custom; if (obj(d.act)) S.act = d.act; if (Array.isArray(d.extra)) S.extra = d.extra; if (obj(d.recuerdo)) S.rec = d.recuerdo; if (obj(d.cfg)) S.cfg = Object.assign(S.cfg, d.cfg); if (obj(d.plan)) LS.set('plan', d.plan);
-        if (!d.version || d.version < 3) LS.set('schema', 1); // copia antigua: se migra el Bloque II
-        else if (d.version < 4) LS.set('schema', 2); // copia anterior a la reconversión de exámenes
-        save(...Object.keys(KEYS)); toast('Progreso restaurado.'); setTimeout(() => location.reload(), 600);
-      } catch (e) { alertDlg('El archivo no es una copia de progreso válida.'); }
-    };
-    r.readAsText(file);
+  /* ---------- Traer una copia: combinar (sin perder ni duplicar) o sustituir. Siempre se puede deshacer. */
+  const CTX = () => ({ temas: new Set(Object.keys(TMAP)), tags: new Set(Object.keys(TAGS)) });
+  function aplicaDatos(d, schema) {
+    S.stats = d.stats; S.fallos = d.fallos; S.srs = d.srs; S.hist = d.hist; S.streak = d.streak; S.check = d.check; S.notas = d.notas; S.fc = d.fc; S.fcCustom = d.fcCustom; S.act = d.act; S.extra = d.extra; S.rec = d.rec; S.cfg = Object.assign({}, S.cfg, d.cfg);
+    LS.set('schema', schema); Object.keys(PL).forEach((k) => delete PL[k]); Object.assign(PL, { diag: null, rev: {}, perDay: 1, hour: '19:00', tags: {} }, d.plan); savePlan(); save(...Object.keys(KEYS));
+  }
+  // Ventana con opciones grandes; devuelve el valor elegido o null.
+  function elige(tit, sub, ops) {
+    return new Promise((res) => {
+      const old = $('#dlgElige'); if (old) old.remove();
+      const d = document.createElement('dialog'); d.id = 'dlgElige'; d.setAttribute('aria-labelledby', 'eliTit');
+      d.innerHTML = `<div class="dlg-body"><h2 id="eliTit" style="margin:0 0 4px;font-size:1.2rem">${esc(tit)}</h2><p class="small muted" style="margin:0 0 14px">${esc(sub)}</p><div class="stack">${ops.map((o) => `<button class="corr-op" type="button" data-eli="${o.v}"><span class="corr-ic">${ico(o.ic)}</span><span><b>${esc(o.t)}</b>${o.rec ? ' <span class="tag">Recomendado</span>' : ''}<br><span class="small muted">${esc(o.x)}</span></span></button>`).join('')}</div></div><div class="dlg-actions"><button class="btn secondary" type="button" data-eli="">Cancelar</button></div>`;
+      document.body.appendChild(d); const done = (v) => { d.close(); d.remove(); res(v || null); };
+      d.addEventListener('click', (e) => { const b = e.target.closest('[data-eli]'); if (b) { e.stopPropagation(); done(b.dataset.eli); } });
+      d.addEventListener('cancel', (e) => { e.preventDefault(); done(null); }); d.showModal(); $('[data-eli]', d).focus();
+    });
+  }
+  async function importProg(file) {
+    let d; try { if (file.size > 12e6) throw 0; d = JSON.parse(await file.text()); if (!d || typeof d !== 'object' || Array.isArray(d) || (d.app && d.app !== 'tai-campus') || !(d.stats || d.srs || d.temario_check)) throw 0; } catch (e) { alertDlg('El archivo no es una copia de progreso válida.'); return; }
+    if (!PRO) { alertDlg('Actualiza la app para poder traer copias.'); return; }
+    const copia = PRO.limpia(d, CTX()), aqui = PRO.limpia(copiaDatos(), CTX()); const v = Number(d.version) || 1;
+    const f = Date.parse(d.fecha); const txt = (x) => { const m = PRO.resumen(x); return `${plural(m.temas, 'tema estudiado', 'temas estudiados')}, ${m.preguntas} preguntas, ${m.tarjetas} tarjetas y ${plural(m.simulacros, 'examen', 'exámenes')}`; };
+    const ops = [{ v: 'sustituir', ic: 'repeat', t: 'Sustituir', x: `Este dispositivo se queda solo con la copia. Lo de aquí se reemplaza: ${txt(aqui)}.` }];
+    // las copias anteriores a la versión 4 numeran las preguntas de otra forma: hay que migrarlas antes de poder combinar
+    if (v >= 4) ops.unshift({ v: 'combinar', ic: 'plus', rec: true, t: 'Combinar los dos', x: 'Junta lo de la copia con lo de aquí sin perder ni repetir nada. En cada pregunta manda la respuesta más reciente.' });
+    const m = await elige('¿Qué hago con la copia?', `Copia${f ? ` del ${fmtDate(f)}` : ''}: ${txt(copia)}.`, ops); if (!m) return;
+    try { localStorage.setItem('tai_antes_importar', JSON.stringify({ fecha: Date.now(), schema: LS.get('schema', 4), d: aqui })); } catch (e) { if (!(await confirmDlg('No hay espacio para guardar la opción de deshacer. ¿Continuar de todas formas?', 'Continuar'))) return; }
+    aplicaDatos(m === 'combinar' ? PRO.fusiona(aqui, copia) : copia, m === 'combinar' ? LS.get('schema', 3) : v < 3 ? 1 : v < 4 ? 2 : Math.max(3, LS.get('schema', 3)));
+    toast(m === 'combinar' ? 'Progreso combinado.' : 'Progreso sustituido.'); setTimeout(() => location.reload(), 700);
+  }
+  const hayDeshacer = () => { const x = LS.get('antes_importar', null); return x && x.d && Date.now() - x.fecha < 7 * DAY ? x : null; };
+  async function deshacerImport() {
+    const x = hayDeshacer(); if (!x) return;
+    if (!(await confirmDlg(`Volverás al progreso que tenías aquí antes de traer la copia (${fmtDate(x.fecha)}). Se perderá lo que hayas hecho después. ¿Continuar?`, 'Deshacer'))) return;
+    aplicaDatos(x.d, x.schema); LS.del('antes_importar'); toast('Copia deshecha.'); setTimeout(() => location.reload(), 700);
   }
   function importExam() {
     try {
@@ -1946,7 +2027,7 @@ Cómo enseñas:
   document.addEventListener('click', async (e) => {
     const t = e.target;
     const tt = t.closest('[data-theme-toggle]'); if (tt) { toggleTheme(); return; }
-    const tg = t.closest('[data-tagq]'); if (tg) { const id = tg.dataset.tagq; PL.tags[id] = PL.tags[id] === tg.dataset.tag ? undefined : tg.dataset.tag; if (!PL.tags[id]) delete PL.tags[id]; savePlan(); $$(`[data-tagq="${CSS.escape(id)}"]`).forEach((c) => c.setAttribute('aria-pressed', PL.tags[id] === c.dataset.tag)); return; }
+    const tg = t.closest('[data-tagq]'); if (tg) { const id = tg.dataset.tagq; PL.tags[id] = PL.tags[id] === tg.dataset.tag ? undefined : tg.dataset.tag; PL.tagT = PL.tagT || {}; if (PL.tags[id]) PL.tagT[id] = Date.now(); else { delete PL.tags[id]; delete PL.tagT[id]; } savePlan(); $$(`[data-tagq="${CSS.escape(id)}"]`).forEach((c) => c.setAttribute('aria-pressed', PL.tags[id] === c.dataset.tag)); return; }
     const ss = t.closest('[data-sess]'); if (ss) { if (ss.dataset.sess === 'next') sessNext(); else if (await confirmDlg('¿Terminar la sesión guiada?', 'Terminar', 'Seguir')) sessEnd(false); return; }
     // Examen
     if (EX && t.closest('#exam')) {
@@ -1983,6 +2064,8 @@ Cómo enseñas:
     const me = t.closest('[data-met]'); if (me) { metAccion(me); return; }
     const rm = t.closest('[data-rmode]'); if (rm) { rMode = rm.dataset.rmode; const k = (location.hash.match(/temario\/([IV]+-\d+)/) || [])[1]; if (k) { if (location.hash.includes('/sec-')) history.replaceState(null, '', '#/temario/' + k); vReader(k); const b = $(`[data-rmode="${rMode}"]`); b && b.focus(); } return; }
     const rt2 = t.closest('[data-rturno]'); if (rt2) { rTurno = rt2.dataset.rturno; const k = (location.hash.match(/temario\/([IV]+-\d+)/) || [])[1]; if (k) $('#rBody').innerHTML = examQsHTML(k); return; }
+    const eq = t.closest('[data-errq]'); if (eq) { avisaError(eq.dataset.errq); return; }
+    const eg = t.closest('[data-errgo]'); if (eg) { enviaError(eg.dataset.errgo); return; }
     const pa = t.closest('[data-pedaudio]'); if (pa) { audioPedido(pa.dataset.pedaudio); return; }
     if (t.closest('[data-pedir]')) { pedirAudio($('#pedSel').value, $('#pedVar').value); return; }
     const nc = t.closest('[data-nlmcopy]'); if (nc) { const ta = $('#nlmPrompt'); copyText(ta.value).then((ok) => { const m = $('#nlmCopied'); if (ok) { m.textContent = '✓ Copiada. Ahora ábrela en NotebookLM.'; } else { ta.focus(); ta.select(); m.textContent = 'Selecciónala y cópiala a mano (mantén pulsado → Copiar).'; } }); return; }
@@ -2024,6 +2107,8 @@ Cómo enseñas:
     else if (a === 'newcard') newCardDlg(ac.dataset.k);
     else if (a === 'delcard') { if (await confirmDlg('¿Eliminar esta tarjeta propia?', 'Eliminar')) { S.fcCustom = S.fcCustom.filter((c) => c.id !== ac.dataset.id); save('fcCustom'); FS.queue.splice(FS.i, 1); drawCard(); } }
     else if (a === 'export') exportProg();
+    else if (a === 'printsem') printSemana();
+    else if (a === 'deshacer') deshacerImport();
     else if (a === 'copiano') { S.cfg.copiaNo = Date.now() + 3 * DAY; save('cfg'); const av = $('#copiaAviso'); if (av) av.remove(); }
     else if (a === 'importprog') { const f = $('#progFile'); f.onchange = () => { if (f.files[0]) importProg(f.files[0]); f.value = ''; }; f.click(); }
     else if (a === 'reset') { if (await confirmDlg('Se borrarán estadísticas, fallos, repasos, historial, recuerdos y progreso de tarjetas. Tus apuntes, temas marcados y tarjetas propias se conservan. ¿Continuar?', 'Borrar')) { S.stats = {}; S.fallos = {}; S.srs = {}; S.hist = []; S.fc = {}; S.rec = {}; S.act = {}; S.streak = { days: 0, last: '' }; save('stats', 'fallos', 'srs', 'hist', 'fc', 'rec', 'act', 'streak'); toast('Estadísticas borradas.'); vProgress(); } }
@@ -2097,5 +2182,5 @@ Cómo enseñas:
   if (pending && pending.qs && pending.qs.length) {
     confirmDlg(`Tienes un test sin terminar: «${pending.tit}» (${pending.ans.filter((x) => x !== null).length}/${pending.qs.length} respondidas). ¿Quieres continuarlo?`, 'Continuar', 'Descartar').then((y) => { if (y) restoreExam(pending); else if (y === false) LS.del('session'); });
   }
-  window.TAI_APP = { version: '2026.12.14', Q, TEMAS, cardsFor, get EX() { return EX; }, get HS() { return HS; }, get RL() { return RL; }, get PL() { return PL; } }; // depuración y QA
+  window.TAI_APP = { version: '2026.12.14', Q, TEMAS, cardsFor, get EX() { return EX; }, get HS() { return HS; }, get RL() { return RL; }, get hoy() { return dayStr(); }, get PL() { return PL; } }; // depuración y QA
 })();

@@ -29,7 +29,7 @@ App web de estudio para el **Cuerpo de Técnicos Auxiliares de Informática de l
 ## Desarrollo y calidad
 - Sin dependencias ni compilación: HTML, CSS y JS estándar. Política CSP estricta (`script-src 'self'`), sin fuentes ni recursos de terceros.
 - `python3 scripts/qa_validate.py` valida programa, temario, preguntas, coherencia de ficheros generados, service worker y patrones inseguros.
-- Antes de publicar cambios en `assets/`: `node scripts/pruebas/corrige_huecos.js`, `python3 scripts/qa_correccion.py`, `python3 scripts/qa_funcionamiento.py` y `python3 scripts/qa_estudio.py` (con un servidor local en 127.0.0.1:8765).
+- Antes de publicar cambios en `assets/`: `node scripts/pruebas/corrige_huecos.js`, `node scripts/pruebas/combina_progreso.js`, `python3 scripts/qa_correccion.py`, `python3 scripts/qa_funcionamiento.py` , `python3 scripts/qa_estudio.py` y `python3 scripts/qa_progreso.py` (con un servidor local en 127.0.0.1:8765).
 - `python3 scripts/reclasificar_34_temas.py` reclasifica las preguntas al programa vigente (las correcciones manuales están en `scripts/reclasificacion_overrides.json`).
 - Al publicar cambios, sube la constante `VERSION` de `sw.js` para que los dispositivos reciban la actualización.
 - Versión anterior conservada en la rama `backup/v1.0-pre-campus`.
