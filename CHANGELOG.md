@@ -1,6 +1,8 @@
 # Registro de cambios
 
 ## 2026-12-24
+- **III.6 corregido**: wsimport ya no viene en el JDK desde Java 11, y OAuth 2.0 actualizado con la RFC 9700. Casos resueltos de códigos HTTP, CORS, JWT, SOAP y WSDL.
+- **III.7 corregido**: el tamaño táctil mínimo de WCAG 2.2 es de 24 × 24 px en el nivel AA (44 × 44 es AAA). JavaScript, CSS, formularios y XML resueltos y ejecutados. 14 preguntas nuevas (total: 928).
 - **III.5 corregido**: javax.sql y javax.naming no pasaron a jakarta, porque son de Java SE; MicroProfile sustituye Metrics por Telemetry desde la versión 7.0. Código resuelto en Java y C#, ejecutado.
 - **III.3 corregido**: SQL Server no tiene triggers BEFORE; DENY prevalece sobre GRANT. Consultas y funciones resueltas con resultados reales. 14 preguntas nuevas (total: 914).
 - **III.1 corregido**: en una relación 1:1 la clave ajena va en la entidad de participación obligatoria, no en la opcional. Añadidas la agregación y la asociación, que el INAP ha preguntado y faltaban; operadores primitivos y derivados del álgebra; ejercicios de claves y formas normales.

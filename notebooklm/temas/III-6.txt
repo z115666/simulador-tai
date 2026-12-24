@@ -108,7 +108,7 @@ Un servicio web es un componente software que ofrece funcionalidad a través de 
 - Estilos: documento/literal (el recomendado por WS-I) y RPC/encoded. Enfoques de desarrollo: contract-first (primero el WSDL) o code-first.
 - Pila WS-*: WS-Security (OASIS: firma y cifrado XML de los mensajes y tokens de seguridad: usuario/contraseña, X.509, SAML), WS-Trust (emisión de tokens por un STS), WS-SecureConversation (establecer y compartir contextos de seguridad y derivar claves de sesión), WS-Policy, WS-Addressing, WS-ReliableMessaging, WS-AtomicTransaction y WS-I Basic Profile (interoperabilidad).
 - Ejemplos en la Administración: la Plataforma de Intermediación de Datos y los servicios SCSP, SIR, Notific@ y @firma exponen servicios web SOAP firmados con WS-Security (y cada vez más REST).
-- Java: wsimport genera las clases cliente a partir de un WSDL (-p indica el paquete, -d el directorio de salida, -keep conserva los fuentes): wsimport -p notificaciones notifica.wsdl. wsgen hace lo contrario: genera los artefactos del servicio a partir de la clase. xjc genera clases desde un XSD.
+- Java: wsimport genera las clases cliente a partir de un WSDL (-p indica el paquete, -d el directorio de salida, -keep conserva los fuentes): wsimport -p notificaciones notifica.wsdl. wsgen hace lo contrario: genera los artefactos del servicio a partir de la clase. xjc genera clases desde un XSD. Desde Java 11 estas herramientas ya NO vienen en el JDK: se añaden con la implementación de JAX-WS (Metro) y de JAXB.
 - En la Administración: Cl@ve, GEISER, Notific@ y la Plataforma de Intermediación (protocolo SCSP, Sustitución de Certificados en Soporte Papel, versión 3) exponen servicios SOAP; las peticiones se firman con WS-Security.
 
 ### 6. REST y API web
@@ -175,7 +175,7 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 | JWT | Token firmado; se envía en Authorization: Bearer |
 
 - SAML 2.0 (OASIS): estándar XML para intercambiar aserciones de autenticación y autorización entre un proveedor de identidad (IdP) y un proveedor de servicios (SP); base del inicio de sesión único (SSO) federado. Cl@ve usa SAML para las pasarelas de identificación.
-- OAuth 2.0 (RFC 6749): marco de AUTORIZACIÓN delegada. Roles: propietario del recurso, cliente, servidor de autorización y servidor de recursos. Flujos: código de autorización (con PKCE para aplicaciones públicas), credenciales de cliente y dispositivo; tokens de acceso y de refresco.
+- OAuth 2.0 (RFC 6749): marco de AUTORIZACIÓN delegada. Roles: propietario del recurso, cliente, servidor de autorización y servidor de recursos. Flujos: código de autorización (con PKCE para aplicaciones públicas), credenciales de cliente y dispositivo; tokens de acceso y de refresco. La RFC 9700 (2025) PROHÍBE el flujo de contraseña del propietario, desaconseja el implícito y exige PKCE a los clientes públicos.
 - OpenID Connect: capa de AUTENTICACIÓN sobre OAuth 2.0; emite un ID token en formato JWT.
 - JWT (JSON Web Token, RFC 7519): cabecera, carga útil (claims) y firma, codificados en Base64URL y separados por puntos. Firmado (JWS), no necesariamente cifrado (JWE).
 - Buenas prácticas: TLS siempre, autenticación mutua con certificados en integraciones entre organismos, limitación de peticiones (rate limiting) frente a la denegación de servicio, pasarela de API, validación de esquemas y registro de auditoría.
@@ -190,7 +190,30 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 | SSE (Server-Sent Events) | HTTP | Avisos en un solo sentido, del servidor al cliente |
 | Webhook | HTTP | El servidor llama a la dirección del cliente cuando ocurre un evento |
 
-### 11. Cómo lo pregunta el tribunal
+### 11. Casos resueltos de servicios y API
+Los códigos siguen la RFC 9110; CORS y JWT se han comprobado ejecutándolos.
+
+| Situación | Respuesta | Por qué |
+| --- | --- | --- |
+| Se envía dos veces DELETE /alumnos/25 | 204 y después 404 | Sigue siendo idempotente: importa el estado final del servidor, no que el código se repita |
+| Se envía dos veces el mismo POST /alumnos | 201 y 201: dos alumnos | POST no es idempotente |
+| PUT a una URI que no existía | 201 Created | PUT puede crear en una URI conocida; si solo reemplaza, 200 o 204 |
+| Falta el token | 401, con WWW-Authenticate | No está autenticado |
+| Token válido de un alumno que intenta borrar a otro | 403 | Autenticado, sin permiso |
+| PATCH a un recurso que solo admite GET | 405, con Allow | Método no permitido en ese recurso |
+| Dos altas con el mismo DNI | 409 | Conflicto con el estado actual |
+| El servidor llama a otro y este no responde a tiempo | 504 | Pasarela sin respuesta a tiempo. 502 sería respuesta no válida |
+
+- SOAP mínimo: <env:Envelope xmlns:env="http://www.w3.org/2003/05/soap-envelope"><env:Header/><env:Body><Consulta/></env:Body></env:Envelope>. Si hay Header, va ANTES de Body. Ese espacio de nombres es el de SOAP 1.2, cuyo tipo de contenido es application/soap+xml; SOAP 1.1 usa text/xml y la cabecera HTTP SOAPAction.
+- WSDL 1.1, de lo abstracto a lo concreto: types → message → portType (operaciones) → binding (protocolo y formato) → service y port (dirección).
+- CORS, petición simple: con un GET a otro origen que no autoriza, la petición SÍ llega al servidor, pero el navegador impide leer la respuesta y fetch falla con TypeError.
+- CORS, petición previa: un PUT con Content-Type: application/json genera dos peticiones, OPTIONS y después PUT.
+- Origen: https://sede.es y https://api.sede.es son distintos (dominio). https://sede.es y https://sede.es:8443, también (puerto). https://sede.es/a y https://sede.es/b son el mismo: la ruta no cuenta.
+- JWT: cabecera {"alg":"HS256","typ":"JWT"} → eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9. Cualquiera puede descodificarla: Base64URL no cifra. Lo que se detecta es la modificación, porque la firma deja de cuadrar.
+- Disponibilidad anual: 99 % son 87,6 horas de parada; 99,9 %, 8,76 horas; 99,99 %, unos 52,6 minutos.
+- Elegir estilo: firma del mensaje con valor probatorio entre organismos → SOAP con WS-Security; API pública para móviles → REST; llamadas internas de muy baja latencia → gRPC; avisos del servidor al navegador → SSE; chat → WebSocket.
+
+### 12. Cómo lo pregunta el tribunal
 - Primera parte: última versión de SOAP, partes del mensaje, finalidad de WSDL 2.0, operación one-way, WSIL, qué no es característico de REST (UDDI), WS-SecureConversation, API de Java para REST (JAX-RS) y ventaja falsa de la arquitectura multinivel.
 - Supuestos: integración con Cl@ve, Notific@, GEISER y PID (SOAP, XML, WS-Security, wsimport), componentes de SOA, controlador REST en Spring Boot, código 201 al crear, documentación OpenAPI en YAML o JSON, Postman con cuerpo raw y DTO entre capas.
 - Pista: si el enunciado habla de sobre, contrato o firma del mensaje, es SOAP; si habla de recursos, URI y verbos HTTP, es REST. HEVC es un códec de vídeo, no un estándar de servicios web (preguntado).
@@ -212,6 +235,10 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 - wsimport parte del WSDL y genera clases; wsgen parte de la clase y genera el WSDL.
 - CORS lo autoriza el servidor y lo aplica el navegador; no es una defensa del servidor.
 - WS-Security protege el mensaje de extremo a extremo; HTTPS solo el canal.
+- Repetir un DELETE puede dar 404 y el método sigue siendo idempotente: se compara el efecto, no el código.
+- CORS no impide que la petición simple llegue al servidor: impide que el JavaScript lea la respuesta.
+- wsimport no está en el JDK desde Java 11.
+- OAuth 2.0: el flujo de contraseña del propietario está prohibido por la RFC 9700.
 
 ### Flashcards de memorización rápida
 - **P:** Componentes de SOA **R:** Servicio, proveedor, consumidor y registro de servicios.
@@ -229,6 +256,11 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 - **P:** WS-SecureConversation **R:** Establece y comparte contextos de seguridad y deriva claves.
 - **P:** DTO **R:** Objeto sin lógica que transporta datos entre capas.
 - **P:** Cuerpo JSON en Postman **R:** Body → raw.
+- **P:** ¿Qué flujos de OAuth 2.0 descarta la RFC 9700? **R:** Prohíbe el de contraseña del propietario y desaconseja el implícito. Se usa código de autorización con PKCE.
+- **P:** 502 frente a 504 **R:** 502: respuesta no válida del servidor de detrás. 504: no respondió a tiempo.
+- **P:** Tipo de contenido de SOAP 1.1 y 1.2 **R:** text/xml (con SOAPAction) y application/soap+xml.
+- **P:** ¿Qué define el origen en la web? **R:** Esquema, host y puerto. La ruta no cuenta.
+- **P:** Orden de WSDL 1.1 **R:** types, message, portType, binding, service (con port).
 
 ### Preguntas oficiales reales INAP 2019-2025 (18 preguntas)
 1. **[2025]** ¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?

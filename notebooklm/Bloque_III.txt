@@ -1836,7 +1836,7 @@ Un servicio web es un componente software que ofrece funcionalidad a través de 
 - Estilos: documento/literal (el recomendado por WS-I) y RPC/encoded. Enfoques de desarrollo: contract-first (primero el WSDL) o code-first.
 - Pila WS-*: WS-Security (OASIS: firma y cifrado XML de los mensajes y tokens de seguridad: usuario/contraseña, X.509, SAML), WS-Trust (emisión de tokens por un STS), WS-SecureConversation (establecer y compartir contextos de seguridad y derivar claves de sesión), WS-Policy, WS-Addressing, WS-ReliableMessaging, WS-AtomicTransaction y WS-I Basic Profile (interoperabilidad).
 - Ejemplos en la Administración: la Plataforma de Intermediación de Datos y los servicios SCSP, SIR, Notific@ y @firma exponen servicios web SOAP firmados con WS-Security (y cada vez más REST).
-- Java: wsimport genera las clases cliente a partir de un WSDL (-p indica el paquete, -d el directorio de salida, -keep conserva los fuentes): wsimport -p notificaciones notifica.wsdl. wsgen hace lo contrario: genera los artefactos del servicio a partir de la clase. xjc genera clases desde un XSD.
+- Java: wsimport genera las clases cliente a partir de un WSDL (-p indica el paquete, -d el directorio de salida, -keep conserva los fuentes): wsimport -p notificaciones notifica.wsdl. wsgen hace lo contrario: genera los artefactos del servicio a partir de la clase. xjc genera clases desde un XSD. Desde Java 11 estas herramientas ya NO vienen en el JDK: se añaden con la implementación de JAX-WS (Metro) y de JAXB.
 - En la Administración: Cl@ve, GEISER, Notific@ y la Plataforma de Intermediación (protocolo SCSP, Sustitución de Certificados en Soporte Papel, versión 3) exponen servicios SOAP; las peticiones se firman con WS-Security.
 
 ### 6. REST y API web
@@ -1903,7 +1903,7 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 | JWT | Token firmado; se envía en Authorization: Bearer |
 
 - SAML 2.0 (OASIS): estándar XML para intercambiar aserciones de autenticación y autorización entre un proveedor de identidad (IdP) y un proveedor de servicios (SP); base del inicio de sesión único (SSO) federado. Cl@ve usa SAML para las pasarelas de identificación.
-- OAuth 2.0 (RFC 6749): marco de AUTORIZACIÓN delegada. Roles: propietario del recurso, cliente, servidor de autorización y servidor de recursos. Flujos: código de autorización (con PKCE para aplicaciones públicas), credenciales de cliente y dispositivo; tokens de acceso y de refresco.
+- OAuth 2.0 (RFC 6749): marco de AUTORIZACIÓN delegada. Roles: propietario del recurso, cliente, servidor de autorización y servidor de recursos. Flujos: código de autorización (con PKCE para aplicaciones públicas), credenciales de cliente y dispositivo; tokens de acceso y de refresco. La RFC 9700 (2025) PROHÍBE el flujo de contraseña del propietario, desaconseja el implícito y exige PKCE a los clientes públicos.
 - OpenID Connect: capa de AUTENTICACIÓN sobre OAuth 2.0; emite un ID token en formato JWT.
 - JWT (JSON Web Token, RFC 7519): cabecera, carga útil (claims) y firma, codificados en Base64URL y separados por puntos. Firmado (JWS), no necesariamente cifrado (JWE).
 - Buenas prácticas: TLS siempre, autenticación mutua con certificados en integraciones entre organismos, limitación de peticiones (rate limiting) frente a la denegación de servicio, pasarela de API, validación de esquemas y registro de auditoría.
@@ -1918,7 +1918,30 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 | SSE (Server-Sent Events) | HTTP | Avisos en un solo sentido, del servidor al cliente |
 | Webhook | HTTP | El servidor llama a la dirección del cliente cuando ocurre un evento |
 
-### 11. Cómo lo pregunta el tribunal
+### 11. Casos resueltos de servicios y API
+Los códigos siguen la RFC 9110; CORS y JWT se han comprobado ejecutándolos.
+
+| Situación | Respuesta | Por qué |
+| --- | --- | --- |
+| Se envía dos veces DELETE /alumnos/25 | 204 y después 404 | Sigue siendo idempotente: importa el estado final del servidor, no que el código se repita |
+| Se envía dos veces el mismo POST /alumnos | 201 y 201: dos alumnos | POST no es idempotente |
+| PUT a una URI que no existía | 201 Created | PUT puede crear en una URI conocida; si solo reemplaza, 200 o 204 |
+| Falta el token | 401, con WWW-Authenticate | No está autenticado |
+| Token válido de un alumno que intenta borrar a otro | 403 | Autenticado, sin permiso |
+| PATCH a un recurso que solo admite GET | 405, con Allow | Método no permitido en ese recurso |
+| Dos altas con el mismo DNI | 409 | Conflicto con el estado actual |
+| El servidor llama a otro y este no responde a tiempo | 504 | Pasarela sin respuesta a tiempo. 502 sería respuesta no válida |
+
+- SOAP mínimo: <env:Envelope xmlns:env="http://www.w3.org/2003/05/soap-envelope"><env:Header/><env:Body><Consulta/></env:Body></env:Envelope>. Si hay Header, va ANTES de Body. Ese espacio de nombres es el de SOAP 1.2, cuyo tipo de contenido es application/soap+xml; SOAP 1.1 usa text/xml y la cabecera HTTP SOAPAction.
+- WSDL 1.1, de lo abstracto a lo concreto: types → message → portType (operaciones) → binding (protocolo y formato) → service y port (dirección).
+- CORS, petición simple: con un GET a otro origen que no autoriza, la petición SÍ llega al servidor, pero el navegador impide leer la respuesta y fetch falla con TypeError.
+- CORS, petición previa: un PUT con Content-Type: application/json genera dos peticiones, OPTIONS y después PUT.
+- Origen: https://sede.es y https://api.sede.es son distintos (dominio). https://sede.es y https://sede.es:8443, también (puerto). https://sede.es/a y https://sede.es/b son el mismo: la ruta no cuenta.
+- JWT: cabecera {"alg":"HS256","typ":"JWT"} → eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9. Cualquiera puede descodificarla: Base64URL no cifra. Lo que se detecta es la modificación, porque la firma deja de cuadrar.
+- Disponibilidad anual: 99 % son 87,6 horas de parada; 99,9 %, 8,76 horas; 99,99 %, unos 52,6 minutos.
+- Elegir estilo: firma del mensaje con valor probatorio entre organismos → SOAP con WS-Security; API pública para móviles → REST; llamadas internas de muy baja latencia → gRPC; avisos del servidor al navegador → SSE; chat → WebSocket.
+
+### 12. Cómo lo pregunta el tribunal
 - Primera parte: última versión de SOAP, partes del mensaje, finalidad de WSDL 2.0, operación one-way, WSIL, qué no es característico de REST (UDDI), WS-SecureConversation, API de Java para REST (JAX-RS) y ventaja falsa de la arquitectura multinivel.
 - Supuestos: integración con Cl@ve, Notific@, GEISER y PID (SOAP, XML, WS-Security, wsimport), componentes de SOA, controlador REST en Spring Boot, código 201 al crear, documentación OpenAPI en YAML o JSON, Postman con cuerpo raw y DTO entre capas.
 - Pista: si el enunciado habla de sobre, contrato o firma del mensaje, es SOAP; si habla de recursos, URI y verbos HTTP, es REST. HEVC es un códec de vídeo, no un estándar de servicios web (preguntado).
@@ -1940,6 +1963,10 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 - wsimport parte del WSDL y genera clases; wsgen parte de la clase y genera el WSDL.
 - CORS lo autoriza el servidor y lo aplica el navegador; no es una defensa del servidor.
 - WS-Security protege el mensaje de extremo a extremo; HTTPS solo el canal.
+- Repetir un DELETE puede dar 404 y el método sigue siendo idempotente: se compara el efecto, no el código.
+- CORS no impide que la petición simple llegue al servidor: impide que el JavaScript lea la respuesta.
+- wsimport no está en el JDK desde Java 11.
+- OAuth 2.0: el flujo de contraseña del propietario está prohibido por la RFC 9700.
 
 ### Flashcards de memorización rápida
 - **P:** Componentes de SOA **R:** Servicio, proveedor, consumidor y registro de servicios.
@@ -1957,6 +1984,11 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 - **P:** WS-SecureConversation **R:** Establece y comparte contextos de seguridad y deriva claves.
 - **P:** DTO **R:** Objeto sin lógica que transporta datos entre capas.
 - **P:** Cuerpo JSON en Postman **R:** Body → raw.
+- **P:** ¿Qué flujos de OAuth 2.0 descarta la RFC 9700? **R:** Prohíbe el de contraseña del propietario y desaconseja el implícito. Se usa código de autorización con PKCE.
+- **P:** 502 frente a 504 **R:** 502: respuesta no válida del servidor de detrás. 504: no respondió a tiempo.
+- **P:** Tipo de contenido de SOAP 1.1 y 1.2 **R:** text/xml (con SOAPAction) y application/soap+xml.
+- **P:** ¿Qué define el origen en la web? **R:** Esquema, host y puerto. La ruta no cuenta.
+- **P:** Orden de WSDL 1.1 **R:** types, message, portType, binding, service (con port).
 
 ### Preguntas oficiales reales INAP 2019-2025 (18 preguntas)
 1. **[2025]** ¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?
@@ -2199,21 +2231,67 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 | Clickjacking | La página se carga en un marco invisible para engañar al usuario | frame-ancestors en la CSP o X-Frame-Options |
 | Fijación y robo de sesión | Reutilizar o capturar el identificador de sesión | HTTPS, HttpOnly, Secure y regenerar el identificador |
 
-- Referencias: OWASP Top 10 (los riesgos más críticos de las aplicaciones web), OWASP ASVS (requisitos de verificación) y las guías del CCN-CERT. Las pruebas SAST analizan el código y las DAST, la aplicación en ejecución (temas III.9 y IV.5).
+- Referencias: OWASP Top 10 (los riesgos más críticos de las aplicaciones web; en la edición de 2025, la primera es la pérdida de control de acceso y la inyección, donde está XSS, es la quinta), OWASP ASVS (requisitos de verificación) y las guías del CCN-CERT. Las pruebas SAST analizan el código y las DAST, la aplicación en ejecución (temas III.9 y IV.5).
 
 ### 14. Aplicaciones multiplataforma y multidispositivo
 | Enfoque | Tecnologías | Ventajas e inconvenientes |
 | --- | --- | --- |
 | Nativas | iOS: Swift con SwiftUI o UIKit (Xcode). Android: Kotlin con Jetpack Compose (Android Studio) | Máximo rendimiento y acceso al dispositivo; un desarrollo por plataforma |
-| Multiplataforma con interfaz nativa o propia | React Native (JavaScript), Flutter (Dart, Google), .NET MAUI (C#, sucesor de Xamarin desde 2024) y Kotlin Multiplatform | Un código para varias plataformas con rendimiento casi nativo |
+| Multiplataforma con interfaz nativa o propia | React Native (JavaScript), Flutter (Dart, Google), .NET MAUI (C#, sucesor de Xamarin, que se retiró en mayo de 2024) y Kotlin Multiplatform | Un código para varias plataformas con rendimiento casi nativo |
 | Híbridas | Apache Cordova (antes PhoneGap), Ionic y Capacitor: una web dentro de una WebView | Reutilizan la web; menos rendimiento |
 | PWA (aplicación web progresiva) | HTTPS + manifiesto web (nombre, iconos, display standalone) + service worker (caché y sin conexión) | Instalables desde el navegador, sin tienda y con una sola base de código; acceso al hardware más limitado |
 
-- Multidispositivo: diseño adaptable, puntos de corte, imágenes adaptables (srcset), objetivos táctiles de al menos 44 px y entrada por teclado, ratón, táctil y voz.
+- Multidispositivo: diseño adaptable, puntos de corte, imágenes adaptables (srcset), objetivos táctiles de al menos 24 × 24 px (WCAG 2.2, nivel AA; 44 × 44 px en el nivel AAA) y entrada por teclado, ratón, táctil y voz.
 - Las notificaciones push nativas usan los servicios de cada plataforma: APNs (Apple) y FCM (Google). Una WebView muestra contenido web dentro de una app nativa.
 - Escritorio: Electron y Tauri (aplicaciones con tecnologías web) y .NET MAUI o WinUI.
 
-### 15. Cómo lo pregunta el tribunal
+### 15. JavaScript resuelto línea a línea
+Resultados obtenidos con Node.js 22.
+
+| Expresión | Resultado | Por qué |
+| --- | --- | --- |
+| "5" + 3 · "5" - 3 | "53" · 2 | + concatena si hay un texto; - siempre convierte a número |
+| 1 + 2 + "3" · "3" + 1 + 2 | "33" · "312" | Se evalúa de izquierda a derecha |
+| 0.1 + 0.2 === 0.3 | false | Coma flotante IEEE 754 |
+| null == undefined · null === undefined | true · false | Tipos distintos |
+| [10, 9, 1].sort() | [1, 10, 9] | Ordena como TEXTO. Para números: sort((a, b) => a - b) |
+| a = [1,2,3,4]; a.slice(1, 3) | [2, 3]; a no cambia | El final no se incluye |
+| a.splice(1, 2) | [2, 3]; a queda [1, 4] | Desde la posición 1 quita 2 |
+| [1,2,3].map(x => x*2).filter(x => x > 2).reduce((s,x) => s+x, 0) | 10 | [2,4,6] → [4,6] → 10 |
+| 0 // 5 · 0 ?? 5 | 5 · 0 | // descarta los falsy; ?? solo null y undefined |
+| parseInt("12px") · Number("12px") | 12 · NaN | parseInt lee hasta donde puede |
+| isNaN("hola") · Number.isNaN("hola") | true · false | La primera convierte antes de comprobar |
+
+- Bucle con funciones que devuelven i: con var, las tres devuelven 3 (comparten la variable); con let, 0, 1 y 2.
+- const c = {n: 1}; c.n = 2 funciona; c = 3 lanza TypeError.
+- Usar una variable let antes de declararla: ReferenceError. Con var: undefined.
+- Orden asíncrono: console.log(1); setTimeout(() => console.log(4), 0); Promise.resolve().then(() => console.log(3)); console.log(2) → 1, 2, 3, 4. Las promesas (microtareas) van antes que los temporizadores.
+- JSON válido: {"a":1}, "hola" y [1,2]. No válido: {'a':1} (comillas simples), {"a":1} (coma final) y {a:1} (clave sin comillas).
+- JSON.stringify({a: undefined, b: null}) → {"b":null}: las propiedades undefined y las funciones se omiten.
+
+### 16. CSS, formularios y XML resueltos
+CSS y formularios comprobados en Chromium; XML, con libxml2.
+
+| Caso | Resultado | Por qué |
+| --- | --- | --- |
+| #m a frente a .x.y.z a.k | Gana #m a | (1,0,1) contra (0,4,1): un id gana a cualquier número de clases |
+| Regla con !important frente a style="…" | Gana !important | Salvo que el estilo en línea también lleve !important |
+| width 200, padding 10, border 5 (content-box) | Ocupa 230 px | 200 + 2 × 10 + 2 × 5. El margen se suma aparte |
+| Lo mismo con border-box | Ocupa 200 px | Quedan 170 para el contenido |
+| Párrafos con márgenes verticales de 30 y 20 | Separación de 30 px | Los márgenes colapsan: se toma el mayor, no la suma |
+| 2em y 2rem con 20 px en el elemento y 16 px en html | 40 px y 32 px | em usa su elemento; rem, la raíz |
+| Formulario con un campo readonly y otro disabled | Solo se envía el readonly | disabled no se envía ni se valida |
+| <h1>Hola <b>x</b></h1>: firstChild.nodeValue y textContent | "Hola " y "Hola x" | firstChild es solo el primer nodo de texto |
+| document.cookie con una cookie HttpOnly | Vacío | JavaScript no la ve |
+
+- Especificidad moderna: :is(), :not() y :has() cuentan como su argumento MÁS específico; :where() cuenta siempre 0.
+- XML mal formado: <Nota></nota>, <a><b><c></b></c></a>, <a/><b/> (dos raíces), <a b=1/> (sin comillas), <a>x & y</a> (falta &amp;), <1a/> (un nombre no empieza por número) y <!-- a -- b -->. En cambio, <a><![CDATA[x < y & z]]></a> es correcto.
+- DTD libro (titulo, autor+, isbn?): titulo y dos autores es válido; titulo e isbn, no (falta autor). Un atributo de tipo ID no puede valer "1": debe ser un nombre XML, como "L1".
+- XSD con a (texto) y b (entero): en xs:sequence, b antes que a no es válido; en xs:all, sí. Con minOccurs="0" en b se puede omitir. Por defecto, minOccurs y maxOccurs valen 1.
+- XPath con tres libros de precios 10, 25 y 30: count(//libro[precio>20]) → 2; /libreria/libro[2]/titulo → el segundo (empieza en 1); //libro[last()]/@id → el último; count(/libro) → 0, porque libro no es la raíz.
+- XSLT: <xsl:for-each select="libreria/libro[precio>20]"><xsl:sort select="precio" order="descending" data-type="number"/> recorre 30 y 25. Sin data-type="number" ordena como texto.
+
+### 17. Cómo lo pregunta el tribunal
 - Primera parte: motor de cada navegador (Gecko es de Firefox), qué es jQuery o React, isNaN, === en PHP y JavaScript, requisitos de XHTML, eventos (onmouseover), unidades CSS absolutas y relativas, etiquetas nuevas y eliminadas de HTML5 (la plantilla de PI 2019 sobre <caption> fue discutible), etiquetas de tabla (<th>), atributos de formularios (required, maxlength), JSON frente a XML, PWA y frameworks multiplataforma (Xamarin, .NET MAUI).
 - Supuesto del Bloque III: código HTML, CSS o JavaScript para completar (selector correcto, especificidad, getElementById(...).firstChild.nodeValue, JSON.parse), XML bien formado, XSD (xs:sequence), JSON válido, cookies seguras (HttpOnly, SameSite) y su relación con XSS y CSRF, $_SESSION, Bootstrap, Django, Jest, <video> con varios <source>, inyección SQL.
 - Consejo: en las preguntas de código, sigue la ejecución línea a línea en un papel y comprueba mayúsculas, comillas y puntos y comas: el tribunal suele poner opciones con un error mínimo de sintaxis.
@@ -2237,6 +2315,11 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 - PUT y DELETE son idempotentes; POST no lo es.
 - 401 = falta autenticarse; 403 = autenticado pero sin permiso; 405 = método no permitido.
 - Xamarin está retirado desde mayo de 2024: su sucesor es .NET MAUI.
+- sort() sin función ordena como texto: [10, 9, 1] queda [1, 10, 9].
+- slice no modifica el array; splice sí.
+- Los márgenes verticales colapsan: 30 y 20 separan 30, no 50.
+- Las promesas se resuelven antes que un setTimeout de 0.
+- Las posiciones de XPath empiezan en 1.
 
 ### Flashcards de memorización rápida
 - **P:** Motores de renderizado de los navegadores **R:** Blink (Chrome, Edge, Opera), Gecko (Firefox) y WebKit (Safari).
@@ -2254,6 +2337,11 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 - **P:** Superglobal de PHP para la sesión **R:** $_SESSION, tras session_start().
 - **P:** Atributos de seguridad de las cookies **R:** Secure, HttpOnly y SameSite (Strict o Lax).
 - **P:** Sucesor de Xamarin **R:** .NET MAUI (Xamarin dejó de tener soporte en mayo de 2024).
+- **P:** "5" + 3 y "5" - 3 en JavaScript **R:** "53" y 2.
+- **P:** Ancho total en content-box: width 200, padding 10, border 5 **R:** 230 px. Con border-box, 200 px.
+- **P:** Tamaño mínimo de un objetivo táctil en WCAG 2.2 **R:** 24 × 24 px (AA) y 44 × 44 px (AAA).
+- **P:** Diferencia entre || y ?? **R:** || descarta todos los falsy; ??, solo null y undefined.
+- **P:** Especificidad de :where() y de :is() **R:** :where() vale 0; :is(), la de su argumento más específico.
 
 ### Preguntas oficiales reales INAP 2019-2025 (30 preguntas)
 1. **[2025]** En JavaScript, siendo a = 10, b = 4 y c = 4, la expresión condicional (a + b) % 2 == 0 ? c + 4 : c - 2 da como resultado:

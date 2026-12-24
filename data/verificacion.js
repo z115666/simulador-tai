@@ -107,13 +107,13 @@ window.TAI_VERIF = {
  },
  "III-6": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "13 datos contrastados con fuentes primarias (RFC de HTTP, OAuth y JWT)."
+  "f": "24-12-2026",
+  "d": "Leído entero. CORS y JWT ejecutados; OAuth contrastado con la RFC 9700; ausencia de wsimport comprobada en Java 21. Sin contrastar con su fuente: descripción de WS-SecureConversation, WSIL y versiones de SCSP; ejemplos SOAP y Spring Boot no ejecutados."
  },
  "III-7": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "6 datos contrastados con fuentes primarias (RFC de cookies, JSON y URI y ejecución en JavaScript)."
+  "f": "24-12-2026",
+  "d": "Leído entero. JavaScript ejecutado en Node.js 22, CSS, formularios y cookies en Chromium, y XML, DTD, XSD, XPath y XSLT con libxml2; tamaño táctil contrastado con WCAG 2.2 y OWASP Top 10 con OWASP. Sin ejecutar: Angular, React, Vue y los frameworks móviles. Sin contrastar: fechas históricas."
  },
  "III-9": {
   "n": "parcial",

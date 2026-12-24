@@ -2556,6 +2556,48 @@
    "dato": "Tipos anulables, ref y out, struct y class, LINQ, using, TryParse",
    "fuente": ".NET 10 ejecutado",
    "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-6",
+   "dato": "OAuth 2.0: contraseña prohibida, implícito desaconsejado, PKCE obligatorio en clientes públicos",
+   "fuente": "https://www.rfc-editor.org/rfc/rfc9700.html",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-6",
+   "dato": "CORS: petición simple y petición previa",
+   "fuente": "Chromium ejecutado",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-7",
+   "dato": "Objetivo táctil: 24 × 24 px (AA) y 44 × 44 px (AAA)",
+   "fuente": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-7",
+   "dato": "OWASP Top 10:2025: A01 control de acceso, A05 inyección",
+   "fuente": "https://owasp.org/Top10/2025/0x00_2025-Introduction/",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-7",
+   "dato": "Tipos, orden asíncrono, sort, slice, splice y JSON",
+   "fuente": "Node.js 22 ejecutado",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-7",
+   "dato": "Especificidad, modelo de caja, márgenes, em y rem, HttpOnly",
+   "fuente": "Chromium ejecutado",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-7",
+   "dato": "XML bien formado, DTD, XSD, XPath y XSLT",
+   "fuente": "libxml2 ejecutado",
+   "fecha": "2026-12-24"
   }
  ]
 }

@@ -94,6 +94,8 @@ ok('Quórum II.5',[x+y>5 for x,y in((3,3),(2,3),(2,4),(1,5))]==[True,False,True,
 ok('Trazas III.2',(-7//2,sum(k for k in range(8) if k%2),2**5-1,2**4-1,200-256,sum(map(int,'2026')))==(-4,16,31,15,-56,10))
 sal=[3000,2000,2000,None,1500]; v=[x for x in sal if x]; t='Corporate Floor'
 ok('SQL III.3',(sum(v)/len(v),sum(v)/5,len(set(v)),[1+sum(y>x for y in v) for x in sorted(v,reverse=True)],t.find('or',t.find('or',2)+1)+1)==(2125,1700,3,[1,2,2,4],14))
+import base64
+ok('III.6 y III.7',(round(8760*.001,2),round(8760*.01,1),round(525600*.0001,1),200+20+10,base64.urlsafe_b64encode(b'{"alg":"HS256","typ":"JWT"}').decode())==(8.76,87.6,52.6,230,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9'))
 for n,c in r: 
     if not c: print('MAL',n)
 print(len(r),'cálculos;',sum(c for _,c in r),'correctos')
