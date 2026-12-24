@@ -2460,6 +2460,54 @@
    "dato": "sshd -t",
    "fuente": "OpenSSH ejecutado",
    "fecha": "2026-12-23"
+  },
+  {
+   "tema": "II-5",
+   "dato": "READ UNCOMMITTED equivale a READ COMMITTED y REPEATABLE READ no admite fantasmas en PostgreSQL",
+   "fuente": "https://www.postgresql.org/docs/16/transaction-iso.html",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "II-5",
+   "dato": "Aislamiento por defecto e interbloqueo",
+   "fuente": "PostgreSQL 16 y MariaDB 10.11 ejecutados",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-1",
+   "dato": "Generalización, especialización, categoría, agregación y asociación",
+   "fuente": "https://administracionelectronica.gob.es/pae_Home/va/dam/jcr:da7d91fa-d6bd-467c-be32-a72e27c603b3/METRICA_V3_Tecnicas.pdf",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-1",
+   "dato": "Notación de jerarquías y relación exclusiva",
+   "fuente": "https://administracionelectronica.gob.es/pae_Home/va/dam/jcr:da7d91fa-d6bd-467c-be32-a72e27c603b3/METRICA_V3_Tecnicas.pdf",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-1",
+   "dato": "1FN, 2FN y 3FN",
+   "fuente": "https://administracionelectronica.gob.es/pae_Home/va/dam/jcr:da7d91fa-d6bd-467c-be32-a72e27c603b3/METRICA_V3_Tecnicas.pdf",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-1",
+   "dato": "Paso a tablas de 1:N, 1:1 y jerarquías",
+   "fuente": "https://administracionelectronica.gob.es/pae_Home/va/dam/jcr:da7d91fa-d6bd-467c-be32-a72e27c603b3/METRICA_V3_Tecnicas.pdf",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-2",
+   "dato": "case con flecha no cae al siguiente (Java 14)",
+   "fuente": "https://openjdk.org/jeps/361",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-2",
+   "dato": "Trazas de código",
+   "fuente": "Java, Python, Node.js, PHP y C ejecutados",
+   "fecha": "2026-12-24"
   }
  ]
 }

@@ -13206,6 +13206,306 @@
    "c": 0,
    "e": "Hay 3 libres. P1 y P3 necesitan 4 y P2, 2: solo puede empezar P2. Al terminar quedan 4 libres; sigue P1 (quedan 8) y después P3.",
    "src": "propia"
+  },
+  {
+   "id": "P881",
+   "b": "II",
+   "t": 5,
+   "q": "Según el estándar SQL, ¿qué anomalía sigue siendo posible en el nivel REPEATABLE READ?",
+   "o": [
+    "La lectura no repetible",
+    "La lectura fantasma",
+    "La lectura sucia",
+    "La escritura sucia"
+   ],
+   "c": 1,
+   "e": "El estándar solo elimina los fantasmas en SERIALIZABLE, aunque productos como PostgreSQL ya los evitan en REPEATABLE READ.",
+   "src": "propia"
+  },
+  {
+   "id": "P882",
+   "b": "II",
+   "t": 5,
+   "q": "Se pide READ UNCOMMITTED en PostgreSQL. ¿Qué ocurre?",
+   "o": [
+    "Se permiten las lecturas sucias",
+    "Se comporta como READ COMMITTED",
+    "Se comporta como REPEATABLE READ",
+    "Se rechaza con un error de sintaxis"
+   ],
+   "c": 1,
+   "e": "PostgreSQL admite los cuatro nombres, pero nunca muestra datos sin confirmar por su arquitectura MVCC.",
+   "src": "propia"
+  },
+  {
+   "id": "P883",
+   "b": "II",
+   "t": 5,
+   "q": "En un sistema distribuido con N = 5 réplicas, ¿qué configuración NO garantiza leer la última escritura confirmada?",
+   "o": [
+    "R = 2 y W = 3",
+    "R = 2 y W = 4",
+    "R = 3 y W = 3",
+    "R = 1 y W = 5"
+   ],
+   "c": 0,
+   "e": "Hace falta R + W > N. 2 + 3 = 5 no es mayor que 5.",
+   "src": "propia"
+  },
+  {
+   "id": "P884",
+   "b": "II",
+   "t": 5,
+   "q": "Tras una caída, el log muestra que T1 estaba confirmada y T2 no. ¿Qué hace el gestor de recuperación?",
+   "o": [
+    "Rehace las dos transacciones",
+    "Deshace T1 y rehace T2",
+    "Deshace las dos transacciones",
+    "Rehace T1 y deshace T2"
+   ],
+   "c": 3,
+   "e": "REDO para las confirmadas cuyos cambios quizá no llegaron al disco; UNDO para las que no se confirmaron.",
+   "src": "propia"
+  },
+  {
+   "id": "P885",
+   "b": "II",
+   "t": 5,
+   "q": "Dos transacciones leen un saldo de 100 euros. Una escribe 150 y la otra, después, 120. ¿Cómo se llama el problema?",
+   "o": [
+    "Lectura fantasma",
+    "Lectura no repetible",
+    "Actualización perdida",
+    "Interbloqueo"
+   ],
+   "c": 2,
+   "e": "La segunda escritura pisa la primera porque ambas partieron del mismo valor leído.",
+   "src": "propia"
+  },
+  {
+   "id": "P886",
+   "b": "II",
+   "t": 5,
+   "q": "Se crea un índice nuevo y ninguna aplicación necesita cambios. ¿Qué propiedad se está aprovechando?",
+   "o": [
+    "La independencia lógica de los datos",
+    "La independencia física de los datos",
+    "La integridad referencial de los datos",
+    "La redundancia controlada de los datos"
+   ],
+   "c": 1,
+   "e": "Cambia el nivel interno sin afectar al conceptual ni a las aplicaciones.",
+   "src": "propia"
+  },
+  {
+   "id": "P887",
+   "b": "III",
+   "t": 1,
+   "q": "En Métrica v3, ¿qué mecanismo del modelo E/R extendido construye un nuevo tipo de entidad como composición de otros y de su relación?",
+   "o": [
+    "Agregación",
+    "Generalización",
+    "Asociación",
+    "Categoría"
+   ],
+   "c": 0,
+   "e": "La agregación permite tratar el conjunto como una entidad en un nivel de abstracción mayor. La asociación une entidades de dominios independientes.",
+   "src": "propia"
+  },
+  {
+   "id": "P888",
+   "b": "III",
+   "t": 1,
+   "q": "En una relación 1:1, Departamento participa obligatoriamente (todo departamento tiene un jefe) y Empleado, de forma opcional. ¿Dónde conviene poner la clave ajena?",
+   "o": [
+    "En una tabla intermedia con ambas claves",
+    "En Empleado, admitiendo valores nulos",
+    "En Empleado, con UNIQUE y NOT NULL",
+    "En Departamento, con UNIQUE y NOT NULL"
+   ],
+   "c": 3,
+   "e": "Así todas las filas tienen valor y se evitan los nulos. En Empleado casi todas las filas quedarían a NULL.",
+   "src": "propia"
+  },
+  {
+   "id": "P889",
+   "b": "III",
+   "t": 1,
+   "q": "R(A, B, C, D, E) tiene las dependencias AB → C, C → D y D → E. ¿Cuál es su clave candidata?",
+   "o": [
+    "ABC",
+    "AB",
+    "C",
+    "A"
+   ],
+   "c": 1,
+   "e": "El cierre de AB contiene todos los atributos y ni A ni B por separado lo consiguen. ABC es superclave, pero no mínima.",
+   "src": "propia"
+  },
+  {
+   "id": "P890",
+   "b": "III",
+   "t": 1,
+   "q": "Tutoría(alumno, materia, profesor) cumple que profesor → materia y (alumno, materia) → profesor. ¿Cuál es la forma normal más alta que alcanza?",
+   "o": [
+    "BCNF",
+    "2FN",
+    "1FN",
+    "3FN"
+   ],
+   "c": 3,
+   "e": "Materia es atributo primo, porque forma parte de una clave candidata, y por eso cumple 3FN; profesor es determinante sin ser clave, así que no cumple BCNF.",
+   "src": "propia"
+  },
+  {
+   "id": "P891",
+   "b": "III",
+   "t": 1,
+   "q": "¿Cómo representa Métrica v3 una relación exclusiva?",
+   "o": [
+    "Con una doble línea hasta el supertipo",
+    "Con la letra «d» dentro de un triángulo",
+    "Con un rombo de doble trazo",
+    "Con un arco sobre las líneas de las relaciones"
+   ],
+   "c": 3,
+   "e": "El arco indica que participar en una relación excluye participar en la otra. La doble línea es jerarquía total y la «d», subtipos disjuntos.",
+   "src": "propia"
+  },
+  {
+   "id": "P892",
+   "b": "III",
+   "t": 1,
+   "q": "¿Cuál de estos operadores del álgebra relacional es DERIVADO, es decir, se puede expresar con los demás?",
+   "o": [
+    "Intersección",
+    "Diferencia",
+    "Proyección",
+    "Producto cartesiano"
+   ],
+   "c": 0,
+   "e": "R ∩ S = R − (R − S). Selección, proyección, producto, unión y diferencia son primitivos.",
+   "src": "propia"
+  },
+  {
+   "id": "P893",
+   "b": "III",
+   "t": 1,
+   "q": "Un diagrama E/R tiene 4 entidades fuertes, 1 débil, 3 relaciones 1:N, 2 relaciones N:M y 1 atributo multivaluado. ¿Cuántas tablas resultan?",
+   "o": [
+    "8",
+    "11",
+    "10",
+    "7"
+   ],
+   "c": 0,
+   "e": "4 + 1 + 0 (las 1:N propagan clave) + 2 + 1 = 8.",
+   "src": "propia"
+  },
+  {
+   "id": "P894",
+   "b": "III",
+   "t": 2,
+   "q": "¿Qué imprime en Java System.out.println(1 + 2 + \"3\" + 4 + 5)?",
+   "o": [
+    "339",
+    "15",
+    "3345",
+    "12345"
+   ],
+   "c": 2,
+   "e": "De izquierda a derecha: 1 + 2 = 3; al llegar a la cadena empieza a concatenar: \"33\", \"334\", \"3345\".",
+   "src": "propia"
+  },
+  {
+   "id": "P895",
+   "b": "III",
+   "t": 2,
+   "q": "¿Qué valor tiene -7 // 2 en Python?",
+   "o": [
+    "-4",
+    "-3",
+    "-3.5",
+    "4"
+   ],
+   "c": 0,
+   "e": "// redondea hacia abajo. En Java y C, -7 / 2 trunca hacia cero y da -3.",
+   "src": "propia"
+  },
+  {
+   "id": "P896",
+   "b": "III",
+   "t": 2,
+   "q": "En C#, un case de un switch contiene instrucciones y no termina en break ni en otro salto. ¿Qué sucede?",
+   "o": [
+    "Continúa en el siguiente case",
+    "No compila",
+    "Salta a la sección default",
+    "Lanza una excepción al ejecutar"
+   ],
+   "c": 1,
+   "e": "C# no permite la caída implícita de un case con código al siguiente. C, C++ y Java, con dos puntos, sí.",
+   "src": "propia"
+  },
+  {
+   "id": "P897",
+   "b": "III",
+   "t": 2,
+   "q": "En Java, con String p = \"tai\" y String t = new String(\"tai\"), ¿qué devuelven p == t y p.equals(t)?",
+   "o": [
+    "true y true",
+    "false y true",
+    "true y false",
+    "false y false"
+   ],
+   "c": 1,
+   "e": "== compara referencias y new crea otro objeto; equals compara el contenido.",
+   "src": "propia"
+  },
+  {
+   "id": "P898",
+   "b": "III",
+   "t": 2,
+   "q": "s=0; for (k=0; k<10; k++) { if (k%2==0) continue; if (k>7) break; s+=k; } ¿Cuánto vale s al final?",
+   "o": [
+    "16",
+    "9",
+    "20",
+    "25"
+   ],
+   "c": 0,
+   "e": "Solo suma impares hasta 7: 1 + 3 + 5 + 7 = 16. Con k = 9 se ejecuta break.",
+   "src": "propia"
+  },
+  {
+   "id": "P899",
+   "b": "III",
+   "t": 2,
+   "q": "¿Cuántos movimientos exige como mínimo resolver las Torres de Hanói con 5 discos?",
+   "o": [
+    "31",
+    "16",
+    "32",
+    "25"
+   ],
+   "c": 0,
+   "e": "2ⁿ − 1 = 2⁵ − 1 = 31.",
+   "src": "propia"
+  },
+  {
+   "id": "P900",
+   "b": "III",
+   "t": 2,
+   "q": "En Python: a = [1, 2, 3]; b = a; b.append(4). ¿Qué contiene a?",
+   "o": [
+    "[1, 2, 3]",
+    "[4, 1, 2, 3]",
+    "[[1, 2, 3], 4]",
+    "[1, 2, 3, 4]"
+   ],
+   "c": 3,
+   "e": "b = a no copia la lista: los dos nombres apuntan al mismo objeto.",
+   "src": "propia"
   }
  ],
  "supuestos": [

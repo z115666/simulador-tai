@@ -141,7 +141,13 @@ window.TAI_TEMARIO.III = [
      ]
     },
     "lista": [
-     "Transformación de jerarquías al modelo relacional (3 estrategias): 1) Una sola tabla para el supertipo que absorbe todos los atributos de los subtipos + columna discriminadora de tipo (nulos en columnas no aplicables; muy usada en supuestos TAI como AccionFormativa); 2) Una tabla por cada subtipo replicando los atributos del supertipo (solo si es total y exclusiva); 3) Una tabla para el supertipo y una tabla por cada subtipo enlazadas por la misma PK/FK (la más fiel y normalizada)."
+     "Transformación de jerarquías al modelo relacional (3 estrategias): 1) Una sola tabla para el supertipo que absorbe todos los atributos de los subtipos + columna discriminadora de tipo (nulos en columnas no aplicables; muy usada en supuestos TAI como AccionFormativa); 2) Una tabla por cada subtipo replicando los atributos del supertipo (solo si es total y exclusiva); 3) Una tabla para el supertipo y una tabla por cada subtipo enlazadas por la misma PK/FK (la más fiel y normalizada).",
+     "Generalización: de varios subtipos se abstrae un supertipo (profesor y estudiante → persona). Especialización: el camino inverso, un supertipo se descompone en subtipos que heredan sus atributos y relaciones y añaden los suyos.",
+     "Categoría: un único subtipo con varios supertipos, por unión (persona y compañía → propietario). Letra «U».",
+     "AGREGACIÓN (preguntado): construye un nuevo tipo de entidad como composición de otros y de su relación, para manejarlo en un nivel de abstracción mayor. Ejemplo de Métrica v3: empresa, entrevista y solicitante se agrupan para relacionarlos con la oferta de empleo. Lo contrario es la desagregación.",
+     "ASOCIACIÓN (preguntado): relaciona dos tipos de entidad que normalmente son de dominios INDEPENDIENTES, pero que coyunturalmente se asocian.",
+     "Relación exclusiva: si una entidad participa en una relación, no puede participar en la otra. Se dibuja con un ARCO sobre las líneas.",
+     "Dependencia en EXISTENCIA: la débil no puede existir sin la fuerte. En IDENTIFICACIÓN: además, necesita el identificador de la fuerte para identificarse."
     ]
    },
    {
@@ -262,7 +268,7 @@ window.TAI_TEMARIO.III = [
       ],
       [
        "Relación 1:1",
-       "Se propaga la PK de una a la otra como FK con restricción UNIQUE (preferentemente al lado con participación opcional para evitar nulos), o se fusionan en una sola tabla si ambas son obligatorias"
+       "Se propaga la PK de una a la otra como FK con restricción UNIQUE (en la tabla de la entidad cuya participación es OBLIGATORIA: así todas sus filas tienen valor y no hay nulos), o se fusionan en una sola tabla si ambas son obligatorias"
       ],
       [
        "Relación ternaria (o de grado ≥ 3)",
@@ -341,17 +347,34 @@ window.TAI_TEMARIO.III = [
    },
    {
     "h": "9. Álgebra relacional y operaciones básicas (referencia rápida)",
-    "p": [
-     "El álgebra relacional es el lenguaje formal procedimental sobre el que se fundamenta SQL. Sus operadores fundamentales aparecen ocasionalmente en definiciones teóricas:"
-    ],
+    "p": "El álgebra relacional es el lenguaje formal PROCEDIMENTAL (indica cómo obtener el resultado) en el que se apoya SQL. El cálculo relacional, en cambio, es declarativo.",
     "lista": [
      "Selección (σ): filtra FILAS que cumplen un predicado (equivale a WHERE).",
      "Proyección (π): elige un subconjunto de COLUMNAS (equivale a SELECT columnas).",
-     "Producto cartesiano (×), Unión (∪), Diferencia (−), Intersección (∩) y Reunión / Join (⋈): combinan dos relaciones."
+     "Reunión o join (⋈): combina dos relaciones por una condición; equivale a producto cartesiano más selección. Intersección (∩) también es derivada: R ∩ S = R − (R − S).",
+     "Operadores PRIMITIVOS: selección, proyección, producto cartesiano, unión y diferencia (más el renombrado). Derivados: intersección, reunión y división.",
+     "Unión, diferencia e intersección exigen relaciones COMPATIBLES: mismo grado y dominios correspondientes.",
+     "La proyección elimina duplicados, porque una relación es un conjunto. En SQL hay que pedirlo con DISTINCT.",
+     "División (÷): responde a «los que tienen TODOS». Alumnos matriculados en todas las asignaturas = Matrícula ÷ Asignatura."
     ]
    },
    {
-    "h": "10. Cómo lo pregunta el tribunal del INAP",
+    "h": "10. Ejercicios resueltos de claves, normalización y paso a tablas",
+    "lista": [
+     "Cierre y clave. R(A, B, C, D, E) con AB → C, C → D y D → E. Cierre de AB: AB → ABC → ABCD → ABCDE. Como AB alcanza todo, y ni A ni B solos lo hacen, la clave candidata es AB.",
+     "¿En qué forma está? No hay dependencias parciales (nada depende solo de A o solo de B): cumple 2FN. C → D es transitiva: NO cumple 3FN. Descomposición: R1(A, B, C), R2(C, D) y R3(D, E).",
+     "Matrícula(alumno, asignatura, nota, nombreAlumno) con clave (alumno, asignatura): nombreAlumno depende solo de alumno, es una dependencia PARCIAL. Está en 1FN, no en 2FN. Se separa Alumno(alumno, nombreAlumno).",
+     "3FN sin ser BCNF: Tutoría(alumno, materia, profesor), donde cada profesor da una sola materia (profesor → materia) y cada alumno tiene un profesor por materia. Claves candidatas: (alumno, materia) y (alumno, profesor). Materia es atributo primo, así que cumple 3FN; pero profesor determina y no es clave: no cumple BCNF.",
+     "4FN: Empleado(id, idioma, título), con idiomas y títulos independientes. 3 idiomas y 2 títulos obligan a guardar 6 filas. Separando en (id, idioma) y (id, título) bastan 5.",
+     "Relación 1:1: 1.000 empleados y 2 departamentos; cada departamento tiene un jefe y casi ningún empleado lo es. Con la clave en Empleado habría 998 nulos; en Departamento, ninguno: jefe NOT NULL UNIQUE REFERENCES empleado. Comprobado en PostgreSQL.",
+     "Contar tablas: 4 entidades fuertes, 1 débil, 3 relaciones 1:N, 2 relaciones N:M y 1 atributo multivaluado → 4 + 1 + 0 + 2 + 1 = 8 tablas.",
+     "Relación reflexiva: Empleado «supervisa a» Empleado, 1:N → una clave ajena en la misma tabla (idSupervisor), que admite nulos para quien no tiene jefe. Si fuera N:M, tabla intermedia con dos claves ajenas a Empleado.",
+     "Álgebra: R de grado 3 y 5 tuplas, S de grado 2 y 4 tuplas. R × S tiene grado 5 y 20 tuplas. Si R y S fueran compatibles, R ∪ S tendría como mucho 9.",
+     "Anomalías de una tabla sin normalizar: de INSERCIÓN (no puedo dar de alta un producto sin un pedido), de BORRADO (al borrar el último pedido pierdo el producto) y de MODIFICACIÓN (cambiar un nombre obliga a tocar muchas filas)."
+    ]
+   },
+   {
+    "h": "11. Cómo lo pregunta el tribunal del INAP",
     "p": [
      "Este tema es fijo en la 1.ª parte y abre casi todos los supuestos del Bloque III (interpretando un diagrama E/R real adjunto como figura):"
     ],
@@ -380,7 +403,11 @@ window.TAI_TEMARIO.III = [
    "La propiedad de reconstrucción sin pérdida mediante descomposiciones en múltiples proyecciones corresponde a la DEPENDENCIA DE REUNIÓN (5FN).",
    "Al transformar una relación 1:N (ej. Municipio 1:N Calle) al modelo relacional, la clave ajena va en el lado N (calle lleva idMunicipio como FK), NO en el lado 1.",
    "Una relación N:M SIEMPRE genera una tabla intermedia nueva con las claves de ambas entidades.",
-   "El motivo para desnormalizar (introducir elementos redundantes) en el diseño físico es MEJORAR EL RENDIMIENTO de las consultas, nunca aumentar la normalización."
+   "El motivo para desnormalizar (introducir elementos redundantes) en el diseño físico es MEJORAR EL RENDIMIENTO de las consultas, nunca aumentar la normalización.",
+   "En una relación 1:1, la clave ajena va en la entidad con participación OBLIGATORIA, para no tener nulos.",
+   "Agregación compone una entidad a partir de otras y su relación; asociación une entidades de dominios independientes de forma coyuntural.",
+   "Generalización: de subtipos a supertipo. Especialización: de supertipo a subtipos. El examen las invierte.",
+   "La proyección elimina duplicados; SELECT sin DISTINCT, no."
   ],
   "flashcards": [
    {
@@ -442,6 +469,30 @@ window.TAI_TEMARIO.III = [
    {
     "f": "¿Cuáles son las tres formas de transformar una jerarquía E/R al modelo relacional?",
     "b": "1) Tabla única con columna discriminadora; 2) Tabla por subtipo repitiendo atributos del padre; 3) Tabla para el supertipo + tabla por cada subtipo con misma PK/FK."
+   },
+   {
+    "f": "Agregación en el E/R extendido",
+    "b": "Nuevo tipo de entidad compuesto por otros y su relación, para manejarlo en un nivel de abstracción mayor."
+   },
+   {
+    "f": "Asociación en el E/R extendido de Métrica v3",
+    "b": "Une dos entidades de dominios normalmente independientes que coyunturalmente se asocian."
+   },
+   {
+    "f": "¿Dónde va la clave ajena en una relación 1:1 con un lado opcional?",
+    "b": "En la entidad de participación obligatoria, con UNIQUE y NOT NULL."
+   },
+   {
+    "f": "Operadores primitivos del álgebra relacional",
+    "b": "Selección, proyección, producto cartesiano, unión y diferencia."
+   },
+   {
+    "f": "Relación en 3FN pero no en BCNF",
+    "b": "Un determinante que no es clave candidata determina un atributo primo."
+   },
+   {
+    "f": "Notación de la relación exclusiva en Métrica v3",
+    "b": "Un arco sobre las líneas de las relaciones."
    }
   ]
  },
@@ -667,7 +718,7 @@ window.TAI_TEMARIO.III = [
      ]
     },
     "lista": [
-     "Índices: en C, Java, C#, Python y JavaScript el primer elemento es el 0; en un array de n elementos el último es el n−1 y acceder fuera da error (ArrayIndexOutOfBoundsException en Java, IndexError en Python).",
+     "Índices: en C, Java, C#, Python y JavaScript el primer elemento es el 0; en un array de n elementos el último es el n−1 y acceder fuera da error en Java (ArrayIndexOutOfBoundsException) y Python (IndexError), devuelve undefined en JavaScript y es comportamiento indefinido en C: no avisa.",
      "Slice (rebanada): subestructura de un array o lista. En Python lista[1:3] devuelve los elementos de índice 1 y 2 (el extremo final no se incluye); lista[::-1] la invierte.",
      "En Java la longitud de un array es el atributo length (v.length) y la de un String el método length(); en Python, len().",
      "Algoritmos clásicos sobre vectores: búsqueda secuencial (O(n)) y búsqueda binaria o dicotómica (O(log n), exige el vector ordenado); ordenación por burbuja, selección e inserción (O(n²)) y quicksort y mergesort (O(n log n) de media)."
@@ -750,7 +801,7 @@ window.TAI_TEMARIO.III = [
       [
        "Selectiva múltiple",
        "switch (x) { case 1: …; break; default: … }",
-       "Sin break, la ejecución «cae» al siguiente case. Python 3.10+ tiene match/case"
+       "Sin break, la ejecución «cae» al siguiente case (C, C++, JavaScript y Java). Con la forma case X -> de Java 14+ no cae. En C# omitir el break es error de compilación. Python 3.10+ tiene match/case"
       ],
       [
        "Repetitiva con condición inicial",
@@ -1032,7 +1083,95 @@ window.TAI_TEMARIO.III = [
     }
    },
    {
-    "h": "11. Cómo lo pregunta el tribunal",
+    "h": "11. Trazas resueltas: qué imprime este código",
+    "p": "Todos los resultados se han obtenido ejecutando el código (Java, Python, Node.js, PHP y C).",
+    "tabla": {
+     "cols": [
+      "Lenguaje",
+      "Expresión",
+      "Resultado",
+      "Por qué"
+     ],
+     "rows": [
+      [
+       "Java",
+       "-7 / 2 y -7 % 2",
+       "-3 y -1",
+       "La división entera trunca hacia cero"
+      ],
+      [
+       "Python",
+       "-7 // 2 y -7 % 2",
+       "-4 y 1",
+       "// redondea hacia abajo"
+      ],
+      [
+       "Java",
+       "1 + 2 + \"3\" + 4 + 5",
+       "3345",
+       "Suma hasta encontrar la cadena; después concatena"
+      ],
+      [
+       "Java",
+       "(byte) 200",
+       "-56",
+       "byte llega a 127: 200 − 256"
+      ],
+      [
+       "Java",
+       "(int) -3.9",
+       "-3",
+       "El casting trunca"
+      ],
+      [
+       "Java",
+       "'a' + 1",
+       "98",
+       "char se promociona a int"
+      ],
+      [
+       "Java",
+       "Integer.MAX_VALUE + 1",
+       "-2147483648",
+       "Desborda sin avisar"
+      ],
+      [
+       "JavaScript",
+       "\"5\" + 3 y \"5\" - 3",
+       "\"53\" y 2",
+       "+ concatena; − convierte a número"
+      ],
+      [
+       "PHP 8",
+       "0 == \"a\"",
+       "false",
+       "En PHP 7 era true"
+      ],
+      [
+       "PHP",
+       "7 / 2 e intdiv(7, 2)",
+       "3.5 y 3",
+       "/ no trunca en PHP"
+      ]
+     ]
+    },
+    "lista": [
+     "Bucle con saltos: s=0; for (k=0; k<10; k++) { if (k%2==0) continue; if (k>7) break; s+=k; } → suma 1 + 3 + 5 + 7 = 16.",
+     "switch sin break, con d = 2: case 1 imprime 1; case 2 imprime 2; case 3 imprime 3 y tiene break → imprime 23.",
+     "Java, cadenas: con p = \"tai\", r = \"tai\" y t = new String(\"tai\"), p == r es true (misma constante), p == t es false y p.equals(t) es true.",
+     "Java, paso de un array: void m(int[] a) { a[0] = 9; a = new int[]{1}; }. Tras llamar a m(x), x[0] vale 9: se modificó el objeto, pero reasignar el parámetro no afecta al original.",
+     "try { return 1; } finally { imprime «finally» } → primero imprime finally y después devuelve 1.",
+     "Postincremento y preincremento, i = 5: y = i++ + ++i → 5 + 7 = 12, e i termina en 7 (en Java; en C es comportamiento indefinido).",
+     "Recursión: r(n) = n si n < 10; si no, n%10 + r(n/10). r(2026) = 6 + 2 + 0 + 2 = 10: suma las cifras.",
+     "Torres de Hanói con n discos: 2ⁿ − 1 movimientos. Con 4, 15.",
+     "Python, alias: a = [1, 2, 3]; b = a; b.append(4) → a también vale [1, 2, 3, 4]. Para copiar: b = a.copy() o a[:].",
+     "Python, parámetro mutable por defecto: def m(l, n=[]): n.append(l); return n. m(1) da [1], pero m(2) da [1, 2]: la lista se crea una sola vez.",
+     "Punteros en C: void s(int *a, int *b) { int t = *a; *a = *b; *b = t; }. s(&x, &y) intercambia x e y. Sin punteros no cambiaría nada.",
+     "char c[] = \"Hola\" en C ocupa 5 bytes: cuatro letras y el terminador \\0."
+    ]
+   },
+   {
+    "h": "12. Cómo lo pregunta el tribunal",
     "lista": [
      "Primera parte: definiciones (compilador, intérprete, transpilador), tipos primitivos de Java, operadores (^, ===, ==), estructuras de control (do…while), paso de parámetros, cohesión y acoplamiento, y qué lenguaje no es orientado a objetos.",
      "Supuestos prácticos: fragmentos de código para trazar a mano (bucles, recursión, listas por comprensión en Python, acceso a diccionarios), detectar errores de compilación (equals sobre int), elegir la clase adecuada (StringBuilder, LocalDateTime, Throwable) o el framework o librería (Django, Keras, TensorFlow).",
@@ -1056,7 +1195,11 @@ window.TAI_TEMARIO.III = [
    "En Python el bloque se marca con la sangría, no con llaves ni con end.",
    "Un algoritmo voraz no garantiza siempre la solución óptima.",
    "La clase raíz de las excepciones Java es Throwable, no Exception.",
-   "En Python, lista[1:3] no incluye el elemento de índice 3."
+   "En Python, lista[1:3] no incluye el elemento de índice 3.",
+   "-7 entre 2 da -3 en Java y C, pero -7 // 2 da -4 en Python.",
+   "En Java, dos cadenas con el mismo texto pueden no ser ==: se comparan con equals().",
+   "case con flecha (->) no necesita break; con dos puntos, sí.",
+   "En C, salirse de un array no lanza ningún error."
   ],
   "flashcards": [
    {
@@ -1118,6 +1261,22 @@ window.TAI_TEMARIO.III = [
    {
     "f": "[a*a for a in [3, 2, 1] if a > 1]",
     "b": "[9, 4]."
+   },
+   {
+    "f": "1 + 2 + \"3\" en Java",
+    "b": "\"33\": suma primero y concatena después."
+   },
+   {
+    "f": "-7 / 2 en Java y -7 // 2 en Python",
+    "b": "-3 y -4."
+   },
+   {
+    "f": "Movimientos de las Torres de Hanói con n discos",
+    "b": "2ⁿ − 1."
+   },
+   {
+    "f": "¿Qué ocurre al omitir break en un switch de C#?",
+    "b": "Error de compilación."
    }
   ]
  },

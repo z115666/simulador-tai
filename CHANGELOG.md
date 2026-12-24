@@ -1,6 +1,8 @@
 # Registro de cambios
 
 ## 2026-12-24
+- **III.1 corregido**: en una relación 1:1 la clave ajena va en la entidad de participación obligatoria, no en la opcional. Añadidas la agregación y la asociación, que el INAP ha preguntado y faltaban; operadores primitivos y derivados del álgebra; ejercicios de claves y formas normales.
+- **II.5 y III.2 ampliados**: niveles de aislamiento comprobados en PostgreSQL y MariaDB; trazas de código ejecutadas en cinco lenguajes; `switch` en C# y salida de un array en C y JavaScript. 20 preguntas nuevas (total: 900).
 - **Unir el progreso de dos dispositivos**: al traer una copia se elige «Combinar los dos» o «Sustituir». Combinar conserva las respuestas, repasos, tarjetas, notas y actividad de ambos; en cada pregunta manda la respuesta más reciente y traer dos veces la misma copia no duplica. Se puede deshacer durante 7 días.
 - **Seguridad**: toda copia importada se valida campo a campo (tipos, límites e identificadores); antes, una copia manipulada podía colar código donde se espera un número.
 - **Informe semanal** (Progreso): constancia, temas que bajan y suben, por qué fallas y la semana que viene; imprimible. Desde esta versión se guarda la hora de cada respuesta.

@@ -1383,7 +1383,30 @@ NoSQL («not only SQL») agrupa SGBD no relacionales pensados para escalar horiz
 - Columnar puede significar dos cosas: familias de columnas (Cassandra, HBase) o almacenamiento por columnas para análisis (ClickHouse, Redshift).
 - Seguridad: autenticación activada, TLS, no exponer el puerto a internet y cuidado con la inyección NoSQL mediante operadores.
 
-### 11. Cómo lo pregunta el tribunal
+### 11. El estándar frente a los productos: aislamiento comprobado
+Dos sesiones a la vez sobre la misma tabla, en PostgreSQL 16 y MariaDB 10.11. La tabla del apartado 6 es la del estándar SQL, que es la que se pregunta; los productos pueden ser más estrictos.
+
+| Nivel pedido | PostgreSQL | MariaDB (InnoDB) |
+| --- | --- | --- |
+| READ UNCOMMITTED | No deja lecturas sucias: se comporta como READ COMMITTED | Lecturas sucias, no repetibles y fantasmas |
+| READ COMMITTED | No repetibles y fantasmas | No repetibles y fantasmas |
+| REPEATABLE READ | Ninguna de las tres, tampoco fantasmas | Sin fantasmas en lecturas normales, gracias a MVCC |
+| Nivel por defecto | READ COMMITTED | REPEATABLE READ |
+
+- Si la pregunta dice «según el estándar SQL», REPEATABLE READ admite fantasmas. Si nombra PostgreSQL, no.
+- Interbloqueo provocado: la sesión A modifica la fila 1 y la B la fila 2; después A pide la 2 y B la 1. PostgreSQL lo detecta, cancela una con «deadlock detected» y la otra continúa.
+- Cómo evitar interbloqueos: acceder siempre a los recursos en el mismo orden, transacciones cortas y reintentar la que se cancela.
+
+### 12. Ejercicios resueltos
+- Grado y cardinalidad: a una tabla de grado 5 y cardinalidad 200 se le añade una columna y se le borran 30 filas → grado 6 y cardinalidad 170.
+- Quórum con N = 5: para que la lectura vea siempre la última escritura hace falta R + W > 5. R = 3 y W = 3 cumple; R = 2 y W = 3 no (suma 5, que no es mayor). Con R = 1 y W = 5 también cumple, pero basta con que caiga una réplica para no poder escribir.
+- Recuperación: el log contiene T1 inicio, T1 cambia A, T1 COMMIT, T2 inicio, T2 cambia B y se produce el fallo. T1 se REHACE (REDO), porque estaba confirmada; T2 se DESHACE (UNDO), porque no lo estaba.
+- Actualización perdida: saldo 100. T1 y T2 leen 100; T1 escribe 150 y T2 escribe 120. El final es 120 en vez de 170. Se evita con SELECT … FOR UPDATE, con control optimista por versión o haciendo la suma en el propio UPDATE.
+- Independencia de datos: crear un índice no obliga a tocar las aplicaciones (independencia FÍSICA); añadir una columna que una vista no usa tampoco (independencia LÓGICA).
+- Elegir familia: carrito de sesión, clave-valor; historia clínica con campos variables, documental; millones de lecturas de sensores, familias de columnas; detectar tramas de fraude, grafos; contabilidad con transacciones, relacional.
+- Fragmentación por fecha: todas las escrituras de hoy van al mismo nodo y lo saturan. Con hash del identificador se reparten, a costa de que las consultas por rango pregunten a todos los nodos.
+
+### 13. Cómo lo pregunta el tribunal
 - ACID: significado de cada letra y qué implica el aislamiento (que las transacciones concurrentes no interfieran).
 - Reglas de Codd: se da una lista y se pide la que NO es.
 - Orientación a objetos: OID, OQL, colecciones, manifiesto y productos (Matisse).
@@ -1406,6 +1429,8 @@ NoSQL («not only SQL») agrupa SGBD no relacionales pensados para escalar horiz
 - REPEATABLE READ todavía admite fantasmas según el estándar SQL.
 - WAL: primero el log, después los datos.
 - R + W > N asegura lecturas consistentes en sistemas con quórum.
+- PostgreSQL acepta READ UNCOMMITTED, pero se comporta como READ COMMITTED: nunca muestra datos sin confirmar.
+- R + W debe ser MAYOR que N: si es igual, no se garantiza leer lo último.
 
 ### Flashcards de memorización rápida
 - **P:** Significado de ACID **R:** Atomicidad, Consistencia, Aislamiento (Isolation) y Durabilidad.
@@ -1427,6 +1452,9 @@ NoSQL («not only SQL») agrupa SGBD no relacionales pensados para escalar horiz
 - **P:** Condición de quórum para lecturas consistentes **R:** R + W > N.
 - **P:** SGBD orientado a objetos preguntado en examen **R:** Matisse.
 - **P:** Regla 11 de Codd **R:** Independencia de distribución.
+- **P:** Nivel de aislamiento por defecto en PostgreSQL y en MySQL/MariaDB (InnoDB) **R:** PostgreSQL: READ COMMITTED. MySQL y MariaDB: REPEATABLE READ.
+- **P:** Tras un fallo, ¿qué se hace con una transacción confirmada y con otra sin confirmar? **R:** La confirmada se rehace (REDO); la otra se deshace (UNDO).
+- **P:** Cómo prevenir interbloqueos **R:** Mismo orden de acceso, transacciones cortas y reintento.
 
 ### Preguntas oficiales reales INAP 2019-2025 (13 preguntas)
 1. **[2025]** ¿Cuál de las siguientes bases de datos utiliza Cypher como lenguaje de consulta de información?

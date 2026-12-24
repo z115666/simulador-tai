@@ -72,8 +72,8 @@ window.TAI_VERIF = {
  },
  "II-5": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "8 datos contrastados con fuentes primarias (documentación de PostgreSQL y Redis)."
+  "f": "24-12-2026",
+  "d": "Leído entero, sin errores de concepto. Aislamiento, interbloqueo y valores por defecto ejecutados en PostgreSQL 16 y MariaDB 10.11, y 8 datos contrastados con su documentación. Sin contrastar con su fuente: manifiesto de Atkinson, ODMG 3.0, reglas de Codd y algunos productos."
  },
  "II-6": {
   "n": "parcial",
@@ -82,13 +82,13 @@ window.TAI_VERIF = {
  },
  "III-1": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "3 datos contrastados con fuentes primarias (Métrica v3, Técnicas y Prácticas). Ejemplos de cálculo comprobados por ordenador."
+  "f": "24-12-2026",
+  "d": "Leído entero. Modelo E/R extendido, jerarquías, normalización y paso a tablas contrastados con Métrica v3 (Técnicas y Prácticas, pp. 61-77); claves y formas normales comprobadas por ordenador y relación 1:1 en PostgreSQL. Sin contrastar: reglas de Codd y las reglas de los DFD."
  },
  "III-2": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "3 datos contrastados con fuentes primarias (documentación de Python y ejecución del código en Java y Python)."
+  "f": "24-12-2026",
+  "d": "Leído entero, sin errores de concepto. Trazas ejecutadas en Java, Python, JavaScript, PHP y C; switch de Java contrastado con Oracle. Sin contrastar con su fuente: clasificación por generaciones, orden de cohesión y acoplamiento, C# y F#, no ejecutados."
  },
  "III-3": {
   "n": "parcial",

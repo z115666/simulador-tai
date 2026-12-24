@@ -75,6 +75,23 @@ def srtf(J):
         if not r[k]: f[k]=t
     return {k:f[k]-sum(J[k]) for k in J}
 ok('II.4 ejercicios',(srtf({'A':(0,8),'B':(1,4),'C':(2,2),'D':(3,5)}),round(.98*101+.02*201,2),5*2+1,(12+1024)*4)==({'A':11,'B':2,'C':0,'D':4},103,11,4144))
+from itertools import combinations
+def cierre(x,F):
+    x=set(x); n=0
+    while n!=len(x):
+        n=len(x)
+        for i,d in F:
+            if set(i)<=x: x|=set(d)
+    return x
+def claves(R,F):
+    k=[]
+    for n in range(1,len(R)+1):
+        for c in combinations(R,n):
+            if cierre(c,F)==set(R) and not any(set(z)<=set(c) for z in k): k.append(''.join(c))
+    return k
+ok('Claves III.1',claves('ABCDE',[('AB','C'),('C','D'),('D','E')])==['AB'] and claves('AMP',[('P','M'),('AM','P')])==['AM','AP'])
+ok('Quórum II.5',[x+y>5 for x,y in((3,3),(2,3),(2,4),(1,5))]==[True,False,True,True]); ok('Tablas III.1',4+1+2+1==8 and (3*2,3+2)==(6,5))
+ok('Trazas III.2',(-7//2,sum(k for k in range(8) if k%2),2**5-1,2**4-1,200-256,sum(map(int,'2026')))==(-4,16,31,15,-56,10))
 for n,c in r: 
     if not c: print('MAL',n)
 print(len(r),'cálculos;',sum(c for _,c in r),'correctos')

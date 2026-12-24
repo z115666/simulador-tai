@@ -20,8 +20,8 @@ Objetivo: los 34 temas leídos enteros y contrastados con fuentes primarias ante
 | 25-12 | IV-3, IV-4, IV-1 | hechos el 23-12: leídos enteros, corregidos y ampliados; sello «parcial» (lo que falta, en el propio sello) |
 | 26-12 | IV-8, IV-9 | hechos el 23-12: leídos enteros, corregidos y ampliados; sello «parcial» (lo que falta, en el propio sello) |
 | 27-12 | II-1, II-2, II-3 | hechos: II-1 el 23-12; II-2 y II-3 el 24-12. Leídos enteros, corregidos y ampliados; sello «parcial» (lo que falta, en el propio sello) |
-| 28-12 | II-4, II-5, III-1 | II-4 hecho el 24-12 (sello «parcial»); II-5 y III-1, pendientes |
-| 29-12 | III-2, III-3, III-5 | pendiente |
+| 28-12 | II-4, II-5, III-1 | II-4 hecho el 24-12 (sello «parcial»); II-5 y III-1, hechos el 24-12 (sello «parcial») |
+| 29-12 | III-2, III-3, III-5 | III-2 hecho el 24-12 (sello «parcial»); III-3 y III-5, pendientes |
 | 30-12 | III-6, III-7, III-9 | pendiente |
 | 31-12 | III-8, I-6, I-7 | pendiente (segunda lectura; III-8 tuvo un error con el sello puesto) |
 | 1-1 | I-2, I-3, I-8 | pendiente (segunda lectura) |
@@ -68,3 +68,4 @@ Si un día falla, el siguiente empieza por el primer tema pendiente. Los temas d
 - 23-12-2026 (noche): IV-8, IV-9 y II-1. Corregidos: RFC 9846 en lugar de 8446, año del DNS, duración de los certificados (IV-8) y la regla 2 del caso de la DMZ (IV-9). 18 preguntas. Siguiente: II-2 e II-3. Con el Bloque IV ya leído entero, queda contrastar lo anotado en cada sello.
 - El 15-3-2027 la duración máxima de los certificados pasa a 100 días: actualizar IV-8 entonces.
 - 24-12-2026: II-2, II-3 y II-4. Corregidos: LTO-10, NVMe y SDUC (II-2); peor caso de bucket sort y PDF/A-4 (II-3); tarjeta de macOS, umask, certificación UNIX de macOS y ESU de Windows 10 (II-4, también en IV-1). 19 preguntas nuevas y tres apartados de ejercicios. Unas 59 llamadas web. Sin cambios en el Bloque I. Siguiente: II-5, III-1 y III-2.
+- 24-12-2026 (tarde): II-5, III-1 y III-2. Corregida la clave ajena de las relaciones 1:1 (III-1) y añadidas agregación y asociación. 20 preguntas. Siguiente: III-3 y III-5.

@@ -3574,7 +3574,30 @@ NoSQL («not only SQL») agrupa SGBD no relacionales pensados para escalar horiz
 - Columnar puede significar dos cosas: familias de columnas (Cassandra, HBase) o almacenamiento por columnas para análisis (ClickHouse, Redshift).
 - Seguridad: autenticación activada, TLS, no exponer el puerto a internet y cuidado con la inyección NoSQL mediante operadores.
 
-### 11. Cómo lo pregunta el tribunal
+### 11. El estándar frente a los productos: aislamiento comprobado
+Dos sesiones a la vez sobre la misma tabla, en PostgreSQL 16 y MariaDB 10.11. La tabla del apartado 6 es la del estándar SQL, que es la que se pregunta; los productos pueden ser más estrictos.
+
+| Nivel pedido | PostgreSQL | MariaDB (InnoDB) |
+| --- | --- | --- |
+| READ UNCOMMITTED | No deja lecturas sucias: se comporta como READ COMMITTED | Lecturas sucias, no repetibles y fantasmas |
+| READ COMMITTED | No repetibles y fantasmas | No repetibles y fantasmas |
+| REPEATABLE READ | Ninguna de las tres, tampoco fantasmas | Sin fantasmas en lecturas normales, gracias a MVCC |
+| Nivel por defecto | READ COMMITTED | REPEATABLE READ |
+
+- Si la pregunta dice «según el estándar SQL», REPEATABLE READ admite fantasmas. Si nombra PostgreSQL, no.
+- Interbloqueo provocado: la sesión A modifica la fila 1 y la B la fila 2; después A pide la 2 y B la 1. PostgreSQL lo detecta, cancela una con «deadlock detected» y la otra continúa.
+- Cómo evitar interbloqueos: acceder siempre a los recursos en el mismo orden, transacciones cortas y reintentar la que se cancela.
+
+### 12. Ejercicios resueltos
+- Grado y cardinalidad: a una tabla de grado 5 y cardinalidad 200 se le añade una columna y se le borran 30 filas → grado 6 y cardinalidad 170.
+- Quórum con N = 5: para que la lectura vea siempre la última escritura hace falta R + W > 5. R = 3 y W = 3 cumple; R = 2 y W = 3 no (suma 5, que no es mayor). Con R = 1 y W = 5 también cumple, pero basta con que caiga una réplica para no poder escribir.
+- Recuperación: el log contiene T1 inicio, T1 cambia A, T1 COMMIT, T2 inicio, T2 cambia B y se produce el fallo. T1 se REHACE (REDO), porque estaba confirmada; T2 se DESHACE (UNDO), porque no lo estaba.
+- Actualización perdida: saldo 100. T1 y T2 leen 100; T1 escribe 150 y T2 escribe 120. El final es 120 en vez de 170. Se evita con SELECT … FOR UPDATE, con control optimista por versión o haciendo la suma en el propio UPDATE.
+- Independencia de datos: crear un índice no obliga a tocar las aplicaciones (independencia FÍSICA); añadir una columna que una vista no usa tampoco (independencia LÓGICA).
+- Elegir familia: carrito de sesión, clave-valor; historia clínica con campos variables, documental; millones de lecturas de sensores, familias de columnas; detectar tramas de fraude, grafos; contabilidad con transacciones, relacional.
+- Fragmentación por fecha: todas las escrituras de hoy van al mismo nodo y lo saturan. Con hash del identificador se reparten, a costa de que las consultas por rango pregunten a todos los nodos.
+
+### 13. Cómo lo pregunta el tribunal
 - ACID: significado de cada letra y qué implica el aislamiento (que las transacciones concurrentes no interfieran).
 - Reglas de Codd: se da una lista y se pide la que NO es.
 - Orientación a objetos: OID, OQL, colecciones, manifiesto y productos (Matisse).
@@ -3597,6 +3620,8 @@ NoSQL («not only SQL») agrupa SGBD no relacionales pensados para escalar horiz
 - REPEATABLE READ todavía admite fantasmas según el estándar SQL.
 - WAL: primero el log, después los datos.
 - R + W > N asegura lecturas consistentes en sistemas con quórum.
+- PostgreSQL acepta READ UNCOMMITTED, pero se comporta como READ COMMITTED: nunca muestra datos sin confirmar.
+- R + W debe ser MAYOR que N: si es igual, no se garantiza leer lo último.
 
 ### Flashcards de memorización rápida
 - **P:** Significado de ACID **R:** Atomicidad, Consistencia, Aislamiento (Isolation) y Durabilidad.
@@ -3618,6 +3643,9 @@ NoSQL («not only SQL») agrupa SGBD no relacionales pensados para escalar horiz
 - **P:** Condición de quórum para lecturas consistentes **R:** R + W > N.
 - **P:** SGBD orientado a objetos preguntado en examen **R:** Matisse.
 - **P:** Regla 11 de Codd **R:** Independencia de distribución.
+- **P:** Nivel de aislamiento por defecto en PostgreSQL y en MySQL/MariaDB (InnoDB) **R:** PostgreSQL: READ COMMITTED. MySQL y MariaDB: REPEATABLE READ.
+- **P:** Tras un fallo, ¿qué se hace con una transacción confirmada y con otra sin confirmar? **R:** La confirmada se rehace (REDO); la otra se deshace (UNDO).
+- **P:** Cómo prevenir interbloqueos **R:** Mismo orden de acceso, transacciones cortas y reintento.
 
 ### Preguntas oficiales reales INAP 2019-2025 (13 preguntas)
 1. **[2025]** ¿Cuál de las siguientes bases de datos utiliza Cypher como lenguaje de consulta de información?
@@ -3989,6 +4017,12 @@ El Modelo E/R Extendido añade relaciones jerárquicas «es-un» entre un supert
 | Totalidad vs. Parcialidad | Total (toda ocurrencia del supertipo pertenece al menos a un subtipo) vs. Parcial (puede no pertenecer a ninguno) | Doble línea en la jerarquía total |
 
 - Transformación de jerarquías al modelo relacional (3 estrategias): 1) Una sola tabla para el supertipo que absorbe todos los atributos de los subtipos + columna discriminadora de tipo (nulos en columnas no aplicables; muy usada en supuestos TAI como AccionFormativa); 2) Una tabla por cada subtipo replicando los atributos del supertipo (solo si es total y exclusiva); 3) Una tabla para el supertipo y una tabla por cada subtipo enlazadas por la misma PK/FK (la más fiel y normalizada).
+- Generalización: de varios subtipos se abstrae un supertipo (profesor y estudiante → persona). Especialización: el camino inverso, un supertipo se descompone en subtipos que heredan sus atributos y relaciones y añaden los suyos.
+- Categoría: un único subtipo con varios supertipos, por unión (persona y compañía → propietario). Letra «U».
+- AGREGACIÓN (preguntado): construye un nuevo tipo de entidad como composición de otros y de su relación, para manejarlo en un nivel de abstracción mayor. Ejemplo de Métrica v3: empresa, entrevista y solicitante se agrupan para relacionarlos con la oferta de empleo. Lo contrario es la desagregación.
+- ASOCIACIÓN (preguntado): relaciona dos tipos de entidad que normalmente son de dominios INDEPENDIENTES, pero que coyunturalmente se asocian.
+- Relación exclusiva: si una entidad participa en una relación, no puede participar en la otra. Se dibuja con un ARCO sobre las líneas.
+- Dependencia en EXISTENCIA: la débil no puede existir sin la fuerte. En IDENTIFICACIÓN: además, necesita el identificador de la fuerte para identificarse.
 
 ### 4. Diagramas de Flujo de Datos (DFD) en Métrica v3
 Aunque el análisis funcional también se relaciona con el diseño de sistemas, el tribunal del INAP incluye habitualmente preguntas sobre DFD de Métrica v3 dentro del modelado de sistemas y datos.
@@ -4028,7 +4062,7 @@ Reglas deterministas que aplicas directamente en los supuestos prácticos de Des
 | Entidad débil | Tabla propia cuya PK incluye la FK de la entidad fuerte más su discriminador parcial |
 | Relación 1:N (ej. Municipio 1 — N Calle) | NO crea tabla nueva: la PK del lado 1 (idMunicipio) se propaga como FK al lado N → calle(idCalle PK, idMunicipio FK, nombre) |
 | Relación N:M (ej. Alumno N — M Curso) | Crea SIEMPRE una tabla intermedia cuya PK es la combinación de ambas PK (más atributos propios de la relación) |
-| Relación 1:1 | Se propaga la PK de una a la otra como FK con restricción UNIQUE (preferentemente al lado con participación opcional para evitar nulos), o se fusionan en una sola tabla si ambas son obligatorias |
+| Relación 1:1 | Se propaga la PK de una a la otra como FK con restricción UNIQUE (en la tabla de la entidad cuya participación es OBLIGATORIA: así todas sus filas tienen valor y no hay nulos), o se fusionan en una sola tabla si ambas son obligatorias |
 | Relación ternaria (o de grado ≥ 3) | Crea siempre una nueva tabla con las PK de las entidades participantes |
 | Atributo multivaluado | Se separa en una nueva tabla (PK entidad + valor del atributo) |
 
@@ -4055,13 +4089,29 @@ Un esquema en 3FN o BCNF garantiza integridad y ausencia de redundancia, pero en
 - Particionamiento horizontal (por rangos de fechas, listas o hash) y vertical (separar columnas BLOB/TEXT pesadas en otra tabla) para reducir el volumen escaneado.
 
 ### 9. Álgebra relacional y operaciones básicas (referencia rápida)
-El álgebra relacional es el lenguaje formal procedimental sobre el que se fundamenta SQL. Sus operadores fundamentales aparecen ocasionalmente en definiciones teóricas:
+El álgebra relacional es el lenguaje formal PROCEDIMENTAL (indica cómo obtener el resultado) en el que se apoya SQL. El cálculo relacional, en cambio, es declarativo.
 
 - Selección (σ): filtra FILAS que cumplen un predicado (equivale a WHERE).
 - Proyección (π): elige un subconjunto de COLUMNAS (equivale a SELECT columnas).
-- Producto cartesiano (×), Unión (∪), Diferencia (−), Intersección (∩) y Reunión / Join (⋈): combinan dos relaciones.
+- Reunión o join (⋈): combina dos relaciones por una condición; equivale a producto cartesiano más selección. Intersección (∩) también es derivada: R ∩ S = R − (R − S).
+- Operadores PRIMITIVOS: selección, proyección, producto cartesiano, unión y diferencia (más el renombrado). Derivados: intersección, reunión y división.
+- Unión, diferencia e intersección exigen relaciones COMPATIBLES: mismo grado y dominios correspondientes.
+- La proyección elimina duplicados, porque una relación es un conjunto. En SQL hay que pedirlo con DISTINCT.
+- División (÷): responde a «los que tienen TODOS». Alumnos matriculados en todas las asignaturas = Matrícula ÷ Asignatura.
 
-### 10. Cómo lo pregunta el tribunal del INAP
+### 10. Ejercicios resueltos de claves, normalización y paso a tablas
+- Cierre y clave. R(A, B, C, D, E) con AB → C, C → D y D → E. Cierre de AB: AB → ABC → ABCD → ABCDE. Como AB alcanza todo, y ni A ni B solos lo hacen, la clave candidata es AB.
+- ¿En qué forma está? No hay dependencias parciales (nada depende solo de A o solo de B): cumple 2FN. C → D es transitiva: NO cumple 3FN. Descomposición: R1(A, B, C), R2(C, D) y R3(D, E).
+- Matrícula(alumno, asignatura, nota, nombreAlumno) con clave (alumno, asignatura): nombreAlumno depende solo de alumno, es una dependencia PARCIAL. Está en 1FN, no en 2FN. Se separa Alumno(alumno, nombreAlumno).
+- 3FN sin ser BCNF: Tutoría(alumno, materia, profesor), donde cada profesor da una sola materia (profesor → materia) y cada alumno tiene un profesor por materia. Claves candidatas: (alumno, materia) y (alumno, profesor). Materia es atributo primo, así que cumple 3FN; pero profesor determina y no es clave: no cumple BCNF.
+- 4FN: Empleado(id, idioma, título), con idiomas y títulos independientes. 3 idiomas y 2 títulos obligan a guardar 6 filas. Separando en (id, idioma) y (id, título) bastan 5.
+- Relación 1:1: 1.000 empleados y 2 departamentos; cada departamento tiene un jefe y casi ningún empleado lo es. Con la clave en Empleado habría 998 nulos; en Departamento, ninguno: jefe NOT NULL UNIQUE REFERENCES empleado. Comprobado en PostgreSQL.
+- Contar tablas: 4 entidades fuertes, 1 débil, 3 relaciones 1:N, 2 relaciones N:M y 1 atributo multivaluado → 4 + 1 + 0 + 2 + 1 = 8 tablas.
+- Relación reflexiva: Empleado «supervisa a» Empleado, 1:N → una clave ajena en la misma tabla (idSupervisor), que admite nulos para quien no tiene jefe. Si fuera N:M, tabla intermedia con dos claves ajenas a Empleado.
+- Álgebra: R de grado 3 y 5 tuplas, S de grado 2 y 4 tuplas. R × S tiene grado 5 y 20 tuplas. Si R y S fueran compatibles, R ∪ S tendría como mucho 9.
+- Anomalías de una tabla sin normalizar: de INSERCIÓN (no puedo dar de alta un producto sin un pedido), de BORRADO (al borrar el último pedido pierdo el producto) y de MODIFICACIÓN (cambiar un nombre obliga a tocar muchas filas).
+
+### 11. Cómo lo pregunta el tribunal del INAP
 Este tema es fijo en la 1.ª parte y abre casi todos los supuestos del Bloque III (interpretando un diagrama E/R real adjunto como figura):
 
 - Conceptos exactos del modelo relacional: grado (columnas) vs. cardinalidad (filas), dominio (conjunto de valores de un atributo), integridad de entidad (PK sin nulos) vs. integridad referencial (FK existente o nula), CRUD y las 12 Reglas de Codd (cuidado con «alto nivel» vs. «bajo nivel»).
@@ -4087,6 +4137,10 @@ Este tema es fijo en la 1.ª parte y abre casi todos los supuestos del Bloque II
 - Al transformar una relación 1:N (ej. Municipio 1:N Calle) al modelo relacional, la clave ajena va en el lado N (calle lleva idMunicipio como FK), NO en el lado 1.
 - Una relación N:M SIEMPRE genera una tabla intermedia nueva con las claves de ambas entidades.
 - El motivo para desnormalizar (introducir elementos redundantes) en el diseño físico es MEJORAR EL RENDIMIENTO de las consultas, nunca aumentar la normalización.
+- En una relación 1:1, la clave ajena va en la entidad con participación OBLIGATORIA, para no tener nulos.
+- Agregación compone una entidad a partir de otras y su relación; asociación une entidades de dominios independientes de forma coyuntural.
+- Generalización: de subtipos a supertipo. Especialización: de supertipo a subtipos. El examen las invierte.
+- La proyección elimina duplicados; SELECT sin DISTINCT, no.
 
 ### Flashcards de memorización rápida
 - **P:** En una tabla con 4 columnas y 7 filas, ¿cuál es su grado, su cardinalidad y qué es el dominio? **R:** Grado = 4 (columnas/atributos) · Cardinalidad = 7 (filas/tuplas) · Dominio = conjunto de valores válidos que puede tomar un atributo.
@@ -4104,6 +4158,12 @@ Este tema es fijo en la 1.ª parte y abre casi todos los supuestos del Bloque II
 - **P:** Diferencia entre Superclave, Clave Candidata, Clave Primaria y Clave Alternativa **R:** Superclave identifica unívocamente; Candidata es superclave mínima; Primaria es la candidata elegida; Alternativas son las candidatas restantes.
 - **P:** Niveles de la arquitectura ANSI/SPARC **R:** Nivel externo (vistas de usuario), nivel conceptual (esquema lógico global) y nivel interno/físico (almacenamiento en disco).
 - **P:** ¿Cuáles son las tres formas de transformar una jerarquía E/R al modelo relacional? **R:** 1) Tabla única con columna discriminadora; 2) Tabla por subtipo repitiendo atributos del padre; 3) Tabla para el supertipo + tabla por cada subtipo con misma PK/FK.
+- **P:** Agregación en el E/R extendido **R:** Nuevo tipo de entidad compuesto por otros y su relación, para manejarlo en un nivel de abstracción mayor.
+- **P:** Asociación en el E/R extendido de Métrica v3 **R:** Une dos entidades de dominios normalmente independientes que coyunturalmente se asocian.
+- **P:** ¿Dónde va la clave ajena en una relación 1:1 con un lado opcional? **R:** En la entidad de participación obligatoria, con UNIQUE y NOT NULL.
+- **P:** Operadores primitivos del álgebra relacional **R:** Selección, proyección, producto cartesiano, unión y diferencia.
+- **P:** Relación en 3FN pero no en BCNF **R:** Un determinante que no es clave candidata determina un atributo primo.
+- **P:** Notación de la relación exclusiva en Métrica v3 **R:** Un arco sobre las líneas de las relaciones.
 
 ### Preguntas oficiales reales INAP 2019-2025 (37 preguntas)
 1. **[2025]** En una entidad de base de datos con 4 columnas y 7 filas:
@@ -4295,7 +4355,7 @@ Un tipo de dato define el conjunto de valores que puede tomar una variable y las
 | Árbol / grafo | Estructuras no lineales jerárquicas / en red | Árbol binario de búsqueda, índices B-tree |
 | Tabla hash (diccionario) | Acceso por clave en tiempo medio constante | HashMap en Java, dict en Python |
 
-- Índices: en C, Java, C#, Python y JavaScript el primer elemento es el 0; en un array de n elementos el último es el n−1 y acceder fuera da error (ArrayIndexOutOfBoundsException en Java, IndexError en Python).
+- Índices: en C, Java, C#, Python y JavaScript el primer elemento es el 0; en un array de n elementos el último es el n−1 y acceder fuera da error en Java (ArrayIndexOutOfBoundsException) y Python (IndexError), devuelve undefined en JavaScript y es comportamiento indefinido en C: no avisa.
 - Slice (rebanada): subestructura de un array o lista. En Python lista[1:3] devuelve los elementos de índice 1 y 2 (el extremo final no se incluye); lista[::-1] la invierte.
 - En Java la longitud de un array es el atributo length (v.length) y la de un String el método length(); en Python, len().
 - Algoritmos clásicos sobre vectores: búsqueda secuencial (O(n)) y búsqueda binaria o dicotómica (O(log n), exige el vector ordenado); ordenación por burbuja, selección e inserción (O(n²)) y quicksort y mergesort (O(n log n) de media).
@@ -4324,7 +4384,7 @@ El teorema de la estructura (Böhm y Jacopini, 1966) demuestra que cualquier alg
 | --- | --- | --- |
 | Secuencial | Instrucciones una tras otra | Orden de ejecución lineal |
 | Selectiva simple y doble | if (c) {…} else {…} | En Python: if c: con bloque sangrado; elif para encadenar |
-| Selectiva múltiple | switch (x) { case 1: …; break; default: … } | Sin break, la ejecución «cae» al siguiente case. Python 3.10+ tiene match/case |
+| Selectiva múltiple | switch (x) { case 1: …; break; default: … } | Sin break, la ejecución «cae» al siguiente case (C, C++, JavaScript y Java). Con la forma case X -> de Java 14+ no cae. En C# omitir el break es error de compilación. Python 3.10+ tiene match/case |
 | Repetitiva con condición inicial | while (c) {…} | Puede ejecutarse 0 veces |
 | Repetitiva con condición final | do {…} while (c); | Se ejecuta al menos 1 vez. En Pascal, repeat…until (hasta que se cumpla) |
 | Repetitiva con contador | for (i=1; i<=n; i++) {…} | Al salir, i vale n+1. Python: for i in range(1, n+1) |
@@ -4418,7 +4478,36 @@ Un subprograma es recursivo cuando se llama a sí mismo, directa o indirectament
 | COBOL | Orientado a gestión, aún presente en sistemas heredados (mainframe) de la Administración y la banca |
 | Go y Rust | Go: de Google, compilado, con concurrencia ligera (goroutines). Rust: seguridad de memoria sin recolector de basura |
 
-### 11. Cómo lo pregunta el tribunal
+### 11. Trazas resueltas: qué imprime este código
+Todos los resultados se han obtenido ejecutando el código (Java, Python, Node.js, PHP y C).
+
+| Lenguaje | Expresión | Resultado | Por qué |
+| --- | --- | --- | --- |
+| Java | -7 / 2 y -7 % 2 | -3 y -1 | La división entera trunca hacia cero |
+| Python | -7 // 2 y -7 % 2 | -4 y 1 | // redondea hacia abajo |
+| Java | 1 + 2 + "3" + 4 + 5 | 3345 | Suma hasta encontrar la cadena; después concatena |
+| Java | (byte) 200 | -56 | byte llega a 127: 200 − 256 |
+| Java | (int) -3.9 | -3 | El casting trunca |
+| Java | 'a' + 1 | 98 | char se promociona a int |
+| Java | Integer.MAX_VALUE + 1 | -2147483648 | Desborda sin avisar |
+| JavaScript | "5" + 3 y "5" - 3 | "53" y 2 | + concatena; − convierte a número |
+| PHP 8 | 0 == "a" | false | En PHP 7 era true |
+| PHP | 7 / 2 e intdiv(7, 2) | 3.5 y 3 | / no trunca en PHP |
+
+- Bucle con saltos: s=0; for (k=0; k<10; k++) { if (k%2==0) continue; if (k>7) break; s+=k; } → suma 1 + 3 + 5 + 7 = 16.
+- switch sin break, con d = 2: case 1 imprime 1; case 2 imprime 2; case 3 imprime 3 y tiene break → imprime 23.
+- Java, cadenas: con p = "tai", r = "tai" y t = new String("tai"), p == r es true (misma constante), p == t es false y p.equals(t) es true.
+- Java, paso de un array: void m(int[] a) { a[0] = 9; a = new int[]{1}; }. Tras llamar a m(x), x[0] vale 9: se modificó el objeto, pero reasignar el parámetro no afecta al original.
+- try { return 1; } finally { imprime «finally» } → primero imprime finally y después devuelve 1.
+- Postincremento y preincremento, i = 5: y = i++ + ++i → 5 + 7 = 12, e i termina en 7 (en Java; en C es comportamiento indefinido).
+- Recursión: r(n) = n si n < 10; si no, n%10 + r(n/10). r(2026) = 6 + 2 + 0 + 2 = 10: suma las cifras.
+- Torres de Hanói con n discos: 2ⁿ − 1 movimientos. Con 4, 15.
+- Python, alias: a = [1, 2, 3]; b = a; b.append(4) → a también vale [1, 2, 3, 4]. Para copiar: b = a.copy() o a[:].
+- Python, parámetro mutable por defecto: def m(l, n=[]): n.append(l); return n. m(1) da [1], pero m(2) da [1, 2]: la lista se crea una sola vez.
+- Punteros en C: void s(int *a, int *b) { int t = *a; *a = *b; *b = t; }. s(&x, &y) intercambia x e y. Sin punteros no cambiaría nada.
+- char c[] = "Hola" en C ocupa 5 bytes: cuatro letras y el terminador \0.
+
+### 12. Cómo lo pregunta el tribunal
 - Primera parte: definiciones (compilador, intérprete, transpilador), tipos primitivos de Java, operadores (^, ===, ==), estructuras de control (do…while), paso de parámetros, cohesión y acoplamiento, y qué lenguaje no es orientado a objetos.
 - Supuestos prácticos: fragmentos de código para trazar a mano (bucles, recursión, listas por comprensión en Python, acceso a diccionarios), detectar errores de compilación (equals sobre int), elegir la clase adecuada (StringBuilder, LocalDateTime, Throwable) o el framework o librería (Django, Keras, TensorFlow).
 - Método: haz la traza en una tabla con el valor de cada variable en cada vuelta; comprueba el valor final del contador al salir del bucle; fíjate si el enunciado pide la opción INCORRECTA.
@@ -4440,6 +4529,10 @@ Un subprograma es recursivo cuando se llama a sí mismo, directa o indirectament
 - Un algoritmo voraz no garantiza siempre la solución óptima.
 - La clase raíz de las excepciones Java es Throwable, no Exception.
 - En Python, lista[1:3] no incluye el elemento de índice 3.
+- -7 entre 2 da -3 en Java y C, pero -7 // 2 da -4 en Python.
+- En Java, dos cadenas con el mismo texto pueden no ser ==: se comparan con equals().
+- case con flecha (->) no necesita break; con dos puntos, sí.
+- En C, salirse de un array no lanza ningún error.
 
 ### Flashcards de memorización rápida
 - **P:** Compilador, intérprete y transpilador **R:** Compilador: traduce todo antes de ejecutar. Intérprete: traduce y ejecuta línea a línea. Transpilador: de un lenguaje de alto nivel a otro.
@@ -4457,6 +4550,10 @@ Un subprograma es recursivo cuando se llama a sí mismo, directa o indirectament
 - **P:** === en PHP **R:** Verdadero si ambos valores son iguales y del mismo tipo.
 - **P:** Algoritmo voraz (greedy) **R:** Toma en cada paso la decisión que parece mejor en ese momento, sin volver atrás.
 - **P:** [a*a for a in [3, 2, 1] if a > 1] **R:** [9, 4].
+- **P:** 1 + 2 + "3" en Java **R:** "33": suma primero y concatena después.
+- **P:** -7 / 2 en Java y -7 // 2 en Python **R:** -3 y -4.
+- **P:** Movimientos de las Torres de Hanói con n discos **R:** 2ⁿ − 1.
+- **P:** ¿Qué ocurre al omitir break en un switch de C#? **R:** Error de compilación.
 
 ### Preguntas oficiales reales INAP 2019-2025 (26 preguntas)
 1. **[2025]** En diseño modular de software, ¿qué tipo de acoplamiento se produce cuando varios módulos comparten una estructura global de datos?
