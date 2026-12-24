@@ -45,8 +45,8 @@ El tribunal del INAP pregunta con frecuencia qué hace cada comando de Git en si
 | git pull | Equivale a git fetch + git merge (o rebase) | Actualiza directamente tu rama actual |
 | git merge / git rebase | merge une ramas preservando historial (commit de fusión); rebase reescribe commits sobre otra base (historial lineal) | Nunca hacer rebase de ramas públicas ya compartidas |
 | git cherry-pick <hash> | Aplica un único commit concreto de otra rama sobre la rama actual | Muy preguntado para llevar un parche puntual sin fusionar toda la rama |
-| git tag | Lista, crea o elimina etiquetas inmutables (habitualmente versiones v1.0.0) | git tag lista todas las etiquetas existentes |
-| git stash | Guarda temporalmente cambios sin commitear para limpiar el árbol de trabajo | git stash pop los recupera |
+| git tag | Lista, crea o elimina etiquetas que marcan un commit (habitualmente versiones v1.0.0). No avanzan con los commits nuevos, a diferencia de una rama | git tag lista todas las etiquetas existentes |
+| git stash | Guarda temporalmente cambios sin commitear para limpiar el árbol de trabajo. No incluye los ficheros sin seguimiento, salvo con -u | git stash pop los recupera |
 | git revert vs. git reset | revert crea un nuevo commit inverso (seguro en remoto); reset mueve el puntero hacia atrás | revert no reescribe historial compartido |
 
 - Flujos de ramas: Git Flow (main, develop, feature/*, release/*, hotfix/* — útil para versiones planificadas), GitHub Flow (main siempre desplegable + ramas cortas + Pull Request) y Trunk-Based Development (integración continua diaria sobre main con feature flags).
@@ -162,7 +162,38 @@ Para mantener software a largo plazo en equipos de la AGE se combinan estándare
 - Kanban: tablero visual, límites de trabajo en curso (WIP), sistema de arrastre (pull); métricas de tiempo de entrega (lead time) y de ciclo (cycle time).
 - Gestión de proyectos clásica: diagramas de Gantt, PERT y método del camino crítico (CPM: la secuencia de tareas sin holgura que fija la duración mínima del proyecto). Métrica v3 incluye estas técnicas en la interfaz de Gestión de Proyectos.
 
-### 12. Cómo lo pregunta el tribunal del INAP
+### 12. Git resuelto en situaciones reales
+Secuencias ejecutadas con Git. Hay un fichero "y" añadido en el último commit.
+
+| Orden | Qué pasa | Cuándo se usa |
+| --- | --- | --- |
+| git reset --soft HEAD~1 | Quita el commit; los cambios quedan PREPARADOS (A y) | Rehacer el último commit |
+| git reset --mixed HEAD~1 (por defecto) | Quita el commit; los cambios quedan en disco sin preparar (?? y) | Volver a elegir qué se añade |
+| git reset --hard HEAD~1 | Quita el commit y BORRA los cambios del disco | Descartar del todo |
+| git revert HEAD | Crea un commit nuevo que deshace el anterior; el historial se conserva | Rama compartida ya subida |
+| git restore --staged f | Saca f del área de preparación sin perder el cambio | Se añadió por error |
+| git fetch | El fichero local NO cambia; git status dice behind 1 | Ver qué hay antes de mezclar |
+| git merge de ramas divergentes | Commit de fusión con DOS padres | Conservar las dos historias |
+| git merge --ff-only | Solo mueve el puntero: sin commit de fusión | La rama destino no ha avanzado |
+| git rebase main | Reaplica los commits sobre main: cambian sus hash y no hay fusión | Historial lineal en una rama propia |
+| git cherry-pick rama | Trae solo el último commit de esa rama | Un parche concreto |
+
+- .gitignore con *.log: los .log nuevos no aparecen en git status. git add -f los fuerza, y un fichero que YA se seguía se sigue siguiendo hasta git rm --cached.
+- git tag v1 cuando v1 existe da error. Para compartir etiquetas: git push origin v1 o git push --tags; un push normal no las sube.
+- Un repositorio bare contiene directamente HEAD, config, objects, refs y hooks: no hay ficheros de trabajo ni carpeta .git.
+- Parche urgente en producción con Git Flow: rama hotfix desde main, se fusiona en main (con etiqueta) y TAMBIÉN en develop.
+
+### 13. Ejercicios de pruebas y de planificación
+- Valores límite: un campo admite edades de 18 a 65. Clases: menor de 18 (no válida), 18 a 65 (válida) y mayor de 65 (no válida). Valores: 17, 18, 65 y 66 (con tres valores por límite, también 19 y 64).
+- Cobertura: if (a > 0) { x = 1; } → con a = 5 se cubre el 100 % de las SENTENCIAS, pero solo el 50 % de las DECISIONES: falta a = 0. Cobertura de decisiones implica cobertura de sentencias, no al revés.
+- Complejidad ciclomática: un método con un if, un while y un for tiene 3 decisiones → V(G) = 4. Con un grafo de 9 aristas y 7 nodos: 9 − 7 + 2 = 4.
+- Camino crítico: A (3 días), B (5, tras A), C (2, tras A), D (4, tras B y C), E (6, tras C), F (2, tras D y E). Caminos: A-B-D-F = 14, A-C-D-F = 11 y A-C-E-F = 13. El crítico es A-B-D-F: 14 días. C y E tienen 1 día de holgura.
+- PERT: optimista 4, más probable 7 y pesimista 16 → (4 + 4 × 7 + 16) / 6 = 8 días. Desviación típica: (16 − 4) / 6 = 2.
+- Velocidad: quedan 120 puntos y el equipo completa 24 por sprint de dos semanas → 5 sprints, 10 semanas.
+- SemVer: desde 2.4.1, corregir un error → 2.4.2; añadir una función compatible → 2.5.0; eliminar un método público → 3.0.0.
+- Workflow mínimo: on: [push] · jobs: test: runs-on: ubuntu-latest · steps: - uses: actions/checkout@v4 - run: mvn test. Sin checkout, la máquina no tiene el código.
+
+### 14. Cómo lo pregunta el tribunal del INAP
 Este tema aparece con fuerza tanto en la 1.ª parte como en los supuestos prácticos de Desarrollo (donde el equipo configura Git, pruebas unitarias y pipelines):
 
 - Git práctico: estado Staged, qué hace git commit, git clone, git fetch (descarga sin mezclar), git tag (listar etiquetas), git cherry-pick (traer un commit concreto), estructura interna (Objects, References, Index, Reflogs) y repositorio bare.
@@ -192,6 +223,10 @@ Este tema aparece con fuerza tanto en la 1.ª parte como en los supuestos práct
 - Complejidad ciclomática = decisiones + 1: es el número mínimo de casos para cubrir los caminos independientes.
 - Verificación compara con la especificación; validación, con las necesidades del usuario.
 - El camino crítico es el de holgura cero y determina la duración mínima del proyecto.
+- git reset por defecto es --mixed: conserva los cambios en disco. El que los borra es --hard.
+- git stash no guarda los ficheros sin seguimiento, salvo con -u.
+- El 100 % de sentencias no garantiza el 100 % de decisiones; al revés, sí.
+- git push no sube las etiquetas por defecto.
 
 ### Flashcards de memorización rápida
 - **P:** ¿Qué significa el estado «Staged» en Git y qué comando lo pasa al repositorio local? **R:** Staged (Index) indica que los cambios están marcados para incluirse en la próxima instantánea; git commit guarda esa instantánea en el repositorio local.
@@ -209,6 +244,11 @@ Este tema aparece con fuerza tanto en la 1.ª parte como en los supuestos práct
 - **P:** ¿Qué anotaciones usan JUnit (Java) y NUnit (.NET) para pruebas unitarias, y qué extensión usa Angular? **R:** JUnit: @Test · NUnit: [TestFixture] y [Test] · Angular: *.spec.ts.
 - **P:** ¿Qué comando Git lista todas las etiquetas de un proyecto y qué es una Pull Request? **R:** git tag lista las etiquetas. Una Pull Request es una propuesta en una plataforma colaborativa para revisar y fusionar cambios de una rama en otra.
 - **P:** ¿Qué significa el principio de simplicidad del Manifiesto Ágil? **R:** «La simplicidad, o el arte de maximizar la cantidad de trabajo NO realizado, es esencial».
+- **P:** reset --soft, --mixed y --hard **R:** soft: cambios preparados. mixed (por defecto): en disco, sin preparar. hard: se pierden.
+- **P:** Estimación PERT **R:** (optimista + 4 × probable + pesimista) / 6.
+- **P:** Valores límite de un campo de 18 a 65 **R:** 17, 18, 65 y 66.
+- **P:** ¿Qué ramas recibe un hotfix en Git Flow? **R:** main y develop.
+- **P:** Complejidad ciclomática **R:** Aristas − nodos + 2, o decisiones + 1.
 
 ### Preguntas oficiales reales INAP 2019-2025 (25 preguntas)
 1. **[2025]** ¿Cuál de los siguientes NO es un producto orientado a las pruebas de software?

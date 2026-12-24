@@ -46,9 +46,9 @@ window.TAI_VERIF = {
   "d": "Tema leído entero; los datos legales se han contrastado con el texto consolidado del BOE."
  },
  "III-8": {
-  "n": "ok",
-  "f": "22-12-2026",
-  "d": "RD 1112/2018 y medidas mp.eq del ENS contrastados con el BOE; criterios WCAG con el W3C y lista OWASP 2025 con owasp.org."
+  "n": "parcial",
+  "f": "24-12-2026",
+  "d": "Segunda lectura completa. RD 1112/2018 contrastado con el texto consolidado del BOE (arts. 3, 6, 7, 10, 12, 13, 15 a 19 y disposición final 5.ª). Contrastes calculados y fragmentos de código analizados con axe-core. Sin contrastar en esta lectura: heurísticas de Nielsen, principios del diseño universal e ISO 9241."
  },
  "II-1": {
   "n": "parcial",
@@ -117,8 +117,8 @@ window.TAI_VERIF = {
  },
  "III-9": {
   "n": "parcial",
-  "f": "22-12-2026",
-  "d": "10 datos contrastados con fuentes primarias (manual de Git)."
+  "f": "24-12-2026",
+  "d": "Leído entero. Órdenes de Git ejecutadas; ejercicios de camino crítico, PERT, contraste y complejidad calculados. Sin contrastar con su fuente: Guía de Scrum 2020, Manifiesto Ágil y participantes de Métrica v3; herramientas de CI no ejecutadas."
  },
  "IV-1": {
   "n": "parcial",

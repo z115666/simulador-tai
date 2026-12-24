@@ -22,8 +22,8 @@ Objetivo: los 34 temas leídos enteros y contrastados con fuentes primarias ante
 | 27-12 | II-1, II-2, II-3 | hechos: II-1 el 23-12; II-2 y II-3 el 24-12. Leídos enteros, corregidos y ampliados; sello «parcial» (lo que falta, en el propio sello) |
 | 28-12 | II-4, II-5, III-1 | II-4 hecho el 24-12 (sello «parcial»); II-5 y III-1, hechos el 24-12 (sello «parcial») |
 | 29-12 | III-2, III-3, III-5 | hechos el 24-12 (sello «parcial») |
-| 30-12 | III-6, III-7, III-9 | III-6 y III-7 hechos el 24-12 (sello «parcial»); III-9, pendiente |
-| 31-12 | III-8, I-6, I-7 | pendiente (segunda lectura; III-8 tuvo un error con el sello puesto) |
+| 30-12 | III-6, III-7, III-9 | hechos el 24-12 (sello «parcial») |
+| 31-12 | III-8, I-6, I-7 | III-8 hecho el 24-12; I-6 e I-7, pendientes (segunda lectura) |
 | 1-1 | I-2, I-3, I-8 | pendiente (segunda lectura) |
 | 2-1 | I-9 | pendiente (segunda lectura) |
 | 3-1 | Margen para retrasos | pendiente |
@@ -72,3 +72,5 @@ Si un día falla, el siguiente empieza por el primer tema pendiente. Los temas d
 - 24-12-2026 (tarde, segunda tanda): III-3 y III-5. Corregidos los triggers de SQL Server (III-3) y los paquetes javax de Java SE y MicroProfile (III-5). 14 preguntas. Siguiente: III-6, III-7 y III-8.
 - Vigilar la salida de Jakarta EE 12 (III-5).
 - 24-12-2026 (tarde, tercera tanda): III-6 y III-7. Corregidos wsimport y OAuth (III-6) y el tamaño táctil (III-7). 14 preguntas. Siguiente: III-9 y III-8; después, segunda lectura del Bloque I.
+- 24-12-2026 (tarde, cuarta tanda): III-8 y III-9. Bloque III completo. 14 preguntas. Siguiente: segunda lectura del Bloque I (I-2, I-3, I-6 a I-9).
+- Comprobar en enero si EN 301 549 V4.1.1 ya está citada en el DOUE (III-8): las previsiones hablan del 16-12-2026 o del 22-1-2027.

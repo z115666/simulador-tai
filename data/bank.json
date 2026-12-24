@@ -13926,6 +13926,216 @@
    "c": 3,
    "e": "Es el criterio 2.5.8. Los 44 por 44 corresponden al criterio 2.5.5, de nivel AAA.",
    "src": "propia"
+  },
+  {
+   "id": "P929",
+   "b": "III",
+   "t": 8,
+   "q": "Un ciudadano presenta una queja de accesibilidad y pasan veinte días hábiles sin respuesta. Según el RD 1112/2018, ¿qué puede hacer?",
+   "o": [
+    "Iniciar una reclamación ante la Unidad responsable de accesibilidad",
+    "Presentar la misma queja ante la Comisión Europea",
+    "Considerar que su queja ha sido aceptada por silencio",
+    "Esperar dos meses más antes de poder reclamar"
+   ],
+   "c": 0,
+   "e": "Sin respuesta, la queja se entiende no considerada (art. 12.6) y se abre la reclamación del art. 13, con un plazo de respuesta de dos meses.",
+   "src": "propia"
+  },
+  {
+   "id": "P930",
+   "b": "III",
+   "t": 8,
+   "q": "¿Cuál de estos contenidos está excluido del RD 1112/2018?",
+   "o": [
+    "La grabación de un acto publicada en 2025",
+    "Un formulario descargable de una ayuda vigente",
+    "El proceso de firma y pago de una tasa",
+    "La emisión en directo de un acto"
+   ],
+   "c": 3,
+   "e": "El art. 3.4.c excluye el multimedia en directo. El pregrabado solo está excluido si se publicó antes de la entrada en vigor.",
+   "src": "propia"
+  },
+  {
+   "id": "P931",
+   "b": "III",
+   "t": 8,
+   "q": "Un texto normal gris tiene un contraste de 4,48:1 sobre fondo blanco. ¿Cumple el nivel AA de WCAG?",
+   "o": [
+    "No, porque se exige al menos 4,5:1",
+    "Sí, porque se exige al menos 3:1",
+    "Sí, porque se redondea a 4,5:1",
+    "No, porque se exige al menos 7:1"
+   ],
+   "c": 0,
+   "e": "No se redondea. 3:1 es para texto grande y 7:1 es el nivel AAA.",
+   "src": "propia"
+  },
+  {
+   "id": "P932",
+   "b": "III",
+   "t": 8,
+   "q": "¿Qué problema de accesibilidad NO puede determinar por sí sola una herramienta automática?",
+   "o": [
+    "Que falte el idioma en la etiqueta html",
+    "Que el texto alternativo describa bien la imagen",
+    "Que falte el atributo alt en una imagen",
+    "Que un botón no tenga nombre accesible"
+   ],
+   "c": 1,
+   "e": "La herramienta comprueba que el alt existe, no que sea útil. Por eso el art. 17.3 exige también revisión manual experta.",
+   "src": "propia"
+  },
+  {
+   "id": "P933",
+   "b": "III",
+   "t": 8,
+   "q": "¿Cuántos criterios de conformidad tiene WCAG 2.2?",
+   "o": [
+    "78",
+    "86",
+    "61",
+    "87"
+   ],
+   "c": 1,
+   "e": "WCAG 2.1 tiene 78; la 2.2 añade 9 y elimina el 4.1.1.",
+   "src": "propia"
+  },
+  {
+   "id": "P934",
+   "b": "III",
+   "t": 8,
+   "q": "En la tramitación de una queja, el interesado no presenta en diez días hábiles las aclaraciones pedidas. ¿Qué ocurre según el RD 1112/2018?",
+   "o": [
+    "Se continúa con la tramitación",
+    "Se le tiene por desistido",
+    "Se archiva la queja sin más trámite",
+    "Se amplía el plazo a veinte días hábiles"
+   ],
+   "c": 0,
+   "e": "Lo dice el art. 12.4. Es distinto de la subsanación de la Ley 39/2015, que sí lleva al desistimiento.",
+   "src": "propia"
+  },
+  {
+   "id": "P935",
+   "b": "III",
+   "t": 9,
+   "q": "¿Qué hace git reset HEAD~1 sin más opciones?",
+   "o": [
+    "Crea un commit nuevo que deshace el anterior",
+    "Quita el último commit y deja los cambios en disco sin preparar",
+    "Quita el último commit y borra los cambios del disco",
+    "Quita el último commit y deja los cambios preparados"
+   ],
+   "c": 1,
+   "e": "El modo por defecto es --mixed. --soft los deja preparados, --hard los borra y revert crea un commit inverso.",
+   "src": "propia"
+  },
+  {
+   "id": "P936",
+   "b": "III",
+   "t": 9,
+   "q": "Hay que deshacer un commit que ya está en una rama compartida. ¿Qué orden conviene?",
+   "o": [
+    "git reset --hard",
+    "git rebase",
+    "git revert",
+    "git stash"
+   ],
+   "c": 2,
+   "e": "revert añade un commit inverso y no reescribe el historial que otros ya tienen.",
+   "src": "propia"
+  },
+  {
+   "id": "P937",
+   "b": "III",
+   "t": 9,
+   "q": "Un campo admite valores enteros de 18 a 65. ¿Qué conjunto corresponde al análisis de valores límite?",
+   "o": [
+    "17, 18, 65 y 66",
+    "18, 30, 50 y 65",
+    "16, 17, 66 y 67",
+    "0, 18, 65 y 100"
+   ],
+   "c": 0,
+   "e": "Se prueba en los bordes: el mínimo, el máximo y el valor inmediatamente exterior a cada uno.",
+   "src": "propia"
+  },
+  {
+   "id": "P938",
+   "b": "III",
+   "t": 9,
+   "q": "Tareas: A (3 días), B (5, tras A), C (2, tras A), D (4, tras B y C), E (6, tras C) y F (2, tras D y E). ¿Cuánto dura el proyecto como mínimo?",
+   "o": [
+    "14 días",
+    "13 días",
+    "22 días",
+    "11 días"
+   ],
+   "c": 0,
+   "e": "Camino crítico A-B-D-F: 3 + 5 + 4 + 2 = 14. A-C-E-F suma 13; 22 es la suma de todas las tareas.",
+   "src": "propia"
+  },
+  {
+   "id": "P939",
+   "b": "III",
+   "t": 9,
+   "q": "Una tarea se estima en 4 días (optimista), 7 (más probable) y 16 (pesimista). ¿Cuál es la duración esperada según PERT?",
+   "o": [
+    "8 días",
+    "7 días",
+    "10 días",
+    "9 días"
+   ],
+   "c": 0,
+   "e": "(4 + 4 × 7 + 16) / 6 = 48 / 6 = 8. La media simple daría 9.",
+   "src": "propia"
+  },
+  {
+   "id": "P940",
+   "b": "III",
+   "t": 9,
+   "q": "Para el código if (a > 0) { x = 1; } solo se ejecuta la prueba a = 5. ¿Qué cobertura se logra?",
+   "o": [
+    "50 % de sentencias y 50 % de decisiones",
+    "50 % de sentencias y 100 % de decisiones",
+    "100 % de sentencias y 50 % de decisiones",
+    "100 % de sentencias y 100 % de decisiones"
+   ],
+   "c": 2,
+   "e": "Se ejecuta todo el código, pero la decisión solo ha tomado el valor verdadero.",
+   "src": "propia"
+  },
+  {
+   "id": "P941",
+   "b": "III",
+   "t": 9,
+   "q": "En Git Flow, ¿en qué ramas se fusiona una rama hotfix al terminar?",
+   "o": [
+    "En release y en feature",
+    "En main y en develop",
+    "Solo en main",
+    "Solo en develop"
+   ],
+   "c": 1,
+   "e": "Nace de main para corregir producción y debe llegar también a develop, para que el error no reaparezca.",
+   "src": "propia"
+  },
+  {
+   "id": "P942",
+   "b": "III",
+   "t": 9,
+   "q": "Una biblioteca está en la versión 2.4.1 y se elimina un método público. Según el versionado semántico, ¿cuál es la siguiente versión?",
+   "o": [
+    "2.4.2",
+    "2.5.0",
+    "3.4.1",
+    "3.0.0"
+   ],
+   "c": 3,
+   "e": "Es un cambio incompatible: sube MAYOR, y MENOR y PARCHE vuelven a cero.",
+   "src": "propia"
   }
  ],
  "supuestos": [

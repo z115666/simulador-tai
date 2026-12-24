@@ -96,6 +96,10 @@ sal=[3000,2000,2000,None,1500]; v=[x for x in sal if x]; t='Corporate Floor'
 ok('SQL III.3',(sum(v)/len(v),sum(v)/5,len(set(v)),[1+sum(y>x for y in v) for x in sorted(v,reverse=True)],t.find('or',t.find('or',2)+1)+1)==(2125,1700,3,[1,2,2,4],14))
 import base64
 ok('III.6 y III.7',(round(8760*.001,2),round(8760*.01,1),round(525600*.0001,1),200+20+10,base64.urlsafe_b64encode(b'{"alg":"HS256","typ":"JWT"}').decode())==(8.76,87.6,52.6,230,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9'))
+def _L(h):
+    v=[int(h[i:i+2],16)/255 for i in(0,2,4)]; v=[x/12.92 if x<=.04045 else((x+.055)/1.055)**2.4 for x in v]; return .2126*v[0]+.7152*v[1]+.0722*v[2]
+ok('Contraste III.8',[round(1.05/(_L(h)+.05),2) for h in('000000','767676','777777','ff0000')]==[21.0,4.54,4.48,4.0] and 78+9-1==86)
+ok('Proyecto III.9',(max(3+5+4+2,3+2+4+2,3+2+6+2),(4+28+16)/6,(16-4)/6,9-7+2,120/24)==(14,8,2,4,5))
 for n,c in r: 
     if not c: print('MAL',n)
 print(len(r),'cálculos;',sum(c for _,c in r),'correctos')

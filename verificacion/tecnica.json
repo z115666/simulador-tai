@@ -2598,6 +2598,30 @@
    "dato": "XML bien formado, DTD, XSD, XPath y XSLT",
    "fuente": "libxml2 ejecutado",
    "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-8",
+   "dato": "RD 1112/2018: arts. 3, 6, 7, 10, 12, 13, 15 a 19 y d. f. 5.ª",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-12699",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-8",
+   "dato": "Contraste #777 (4,48), #767676 (4,54), rojo (4) y negro (21) sobre blanco",
+   "fuente": "Cálculo con la fórmula de WCAG",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-8",
+   "dato": "Fragmentos HTML con errores de accesibilidad",
+   "fuente": "axe-core en Chromium, ejecutado",
+   "fecha": "2026-12-24"
+  },
+  {
+   "tema": "III-9",
+   "dato": "reset, revert, fetch, merge, rebase, cherry-pick, stash y etiquetas",
+   "fuente": "Git ejecutado",
+   "fecha": "2026-12-24"
   }
  ]
 }

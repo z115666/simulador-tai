@@ -115,12 +115,12 @@
      ],
      [
       "git tag",
-      "Lista, crea o elimina etiquetas inmutables (habitualmente versiones v1.0.0)",
+      "Lista, crea o elimina etiquetas que marcan un commit (habitualmente versiones v1.0.0). No avanzan con los commits nuevos, a diferencia de una rama",
       "git tag lista todas las etiquetas existentes"
      ],
      [
       "git stash",
-      "Guarda temporalmente cambios sin commitear para limpiar el árbol de trabajo",
+      "Guarda temporalmente cambios sin commitear para limpiar el árbol de trabajo. No incluye los ficheros sin seguimiento, salvo con -u",
       "git stash pop los recupera"
      ],
      [
@@ -437,7 +437,89 @@
    ]
   },
   {
-   "h": "12. Cómo lo pregunta el tribunal del INAP",
+   "h": "12. Git resuelto en situaciones reales",
+   "p": "Secuencias ejecutadas con Git. Hay un fichero \"y\" añadido en el último commit.",
+   "tabla": {
+    "cols": [
+     "Orden",
+     "Qué pasa",
+     "Cuándo se usa"
+    ],
+    "rows": [
+     [
+      "git reset --soft HEAD~1",
+      "Quita el commit; los cambios quedan PREPARADOS (A y)",
+      "Rehacer el último commit"
+     ],
+     [
+      "git reset --mixed HEAD~1 (por defecto)",
+      "Quita el commit; los cambios quedan en disco sin preparar (?? y)",
+      "Volver a elegir qué se añade"
+     ],
+     [
+      "git reset --hard HEAD~1",
+      "Quita el commit y BORRA los cambios del disco",
+      "Descartar del todo"
+     ],
+     [
+      "git revert HEAD",
+      "Crea un commit nuevo que deshace el anterior; el historial se conserva",
+      "Rama compartida ya subida"
+     ],
+     [
+      "git restore --staged f",
+      "Saca f del área de preparación sin perder el cambio",
+      "Se añadió por error"
+     ],
+     [
+      "git fetch",
+      "El fichero local NO cambia; git status dice behind 1",
+      "Ver qué hay antes de mezclar"
+     ],
+     [
+      "git merge de ramas divergentes",
+      "Commit de fusión con DOS padres",
+      "Conservar las dos historias"
+     ],
+     [
+      "git merge --ff-only",
+      "Solo mueve el puntero: sin commit de fusión",
+      "La rama destino no ha avanzado"
+     ],
+     [
+      "git rebase main",
+      "Reaplica los commits sobre main: cambian sus hash y no hay fusión",
+      "Historial lineal en una rama propia"
+     ],
+     [
+      "git cherry-pick rama",
+      "Trae solo el último commit de esa rama",
+      "Un parche concreto"
+     ]
+    ]
+   },
+   "lista": [
+    ".gitignore con *.log: los .log nuevos no aparecen en git status. git add -f los fuerza, y un fichero que YA se seguía se sigue siguiendo hasta git rm --cached.",
+    "git tag v1 cuando v1 existe da error. Para compartir etiquetas: git push origin v1 o git push --tags; un push normal no las sube.",
+    "Un repositorio bare contiene directamente HEAD, config, objects, refs y hooks: no hay ficheros de trabajo ni carpeta .git.",
+    "Parche urgente en producción con Git Flow: rama hotfix desde main, se fusiona en main (con etiqueta) y TAMBIÉN en develop."
+   ]
+  },
+  {
+   "h": "13. Ejercicios de pruebas y de planificación",
+   "lista": [
+    "Valores límite: un campo admite edades de 18 a 65. Clases: menor de 18 (no válida), 18 a 65 (válida) y mayor de 65 (no válida). Valores: 17, 18, 65 y 66 (con tres valores por límite, también 19 y 64).",
+    "Cobertura: if (a > 0) { x = 1; } → con a = 5 se cubre el 100 % de las SENTENCIAS, pero solo el 50 % de las DECISIONES: falta a = 0. Cobertura de decisiones implica cobertura de sentencias, no al revés.",
+    "Complejidad ciclomática: un método con un if, un while y un for tiene 3 decisiones → V(G) = 4. Con un grafo de 9 aristas y 7 nodos: 9 − 7 + 2 = 4.",
+    "Camino crítico: A (3 días), B (5, tras A), C (2, tras A), D (4, tras B y C), E (6, tras C), F (2, tras D y E). Caminos: A-B-D-F = 14, A-C-D-F = 11 y A-C-E-F = 13. El crítico es A-B-D-F: 14 días. C y E tienen 1 día de holgura.",
+    "PERT: optimista 4, más probable 7 y pesimista 16 → (4 + 4 × 7 + 16) / 6 = 8 días. Desviación típica: (16 − 4) / 6 = 2.",
+    "Velocidad: quedan 120 puntos y el equipo completa 24 por sprint de dos semanas → 5 sprints, 10 semanas.",
+    "SemVer: desde 2.4.1, corregir un error → 2.4.2; añadir una función compatible → 2.5.0; eliminar un método público → 3.0.0.",
+    "Workflow mínimo: on: [push] · jobs: test: runs-on: ubuntu-latest · steps: - uses: actions/checkout@v4 - run: mvn test. Sin checkout, la máquina no tiene el código."
+   ]
+  },
+  {
+   "h": "14. Cómo lo pregunta el tribunal del INAP",
    "p": [
     "Este tema aparece con fuerza tanto en la 1.ª parte como en los supuestos prácticos de Desarrollo (donde el equipo configura Git, pruebas unitarias y pipelines):"
    ],
@@ -470,7 +552,11 @@
   "TDD empieza escribiendo la PRUEBA (que falla), no el código.",
   "Complejidad ciclomática = decisiones + 1: es el número mínimo de casos para cubrir los caminos independientes.",
   "Verificación compara con la especificación; validación, con las necesidades del usuario.",
-  "El camino crítico es el de holgura cero y determina la duración mínima del proyecto."
+  "El camino crítico es el de holgura cero y determina la duración mínima del proyecto.",
+  "git reset por defecto es --mixed: conserva los cambios en disco. El que los borra es --hard.",
+  "git stash no guarda los ficheros sin seguimiento, salvo con -u.",
+  "El 100 % de sentencias no garantiza el 100 % de decisiones; al revés, sí.",
+  "git push no sube las etiquetas por defecto."
  ],
  "flashcards": [
   {
@@ -532,6 +618,26 @@
   {
    "f": "¿Qué significa el principio de simplicidad del Manifiesto Ágil?",
    "b": "«La simplicidad, o el arte de maximizar la cantidad de trabajo NO realizado, es esencial»."
+  },
+  {
+   "f": "reset --soft, --mixed y --hard",
+   "b": "soft: cambios preparados. mixed (por defecto): en disco, sin preparar. hard: se pierden."
+  },
+  {
+   "f": "Estimación PERT",
+   "b": "(optimista + 4 × probable + pesimista) / 6."
+  },
+  {
+   "f": "Valores límite de un campo de 18 a 65",
+   "b": "17, 18, 65 y 66."
+  },
+  {
+   "f": "¿Qué ramas recibe un hotfix en Git Flow?",
+   "b": "main y develop."
+  },
+  {
+   "f": "Complejidad ciclomática",
+   "b": "Aristas − nodos + 2, o decisiones + 1."
   }
  ]
 }

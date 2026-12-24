@@ -1,6 +1,9 @@
 # Registro de cambios
 
 ## 2026-12-24
+- **III.8, segunda lectura**: RD 1112/2018 contrastado con el BOE; añadidas dos exclusiones que faltaban (intranets anteriores al 23-9-2019 y contenidos de archivo). Auditoría resuelta de código y casos de plazos.
+- **III.9 corregido**: git stash no guarda los ficheros sin seguimiento y una etiqueta no es inmutable. Git, pruebas, PERT y camino crítico resueltos. 14 preguntas nuevas (total: 942).
+- **Bloque III**: los nueve temas, leídos enteros y con ejercicios.
 - **III.6 corregido**: wsimport ya no viene en el JDK desde Java 11, y OAuth 2.0 actualizado con la RFC 9700. Casos resueltos de códigos HTTP, CORS, JWT, SOAP y WSDL.
 - **III.7 corregido**: el tamaño táctil mínimo de WCAG 2.2 es de 24 × 24 px en el nivel AA (44 × 44 es AAA). JavaScript, CSS, formularios y XML resueltos y ejecutados. 14 preguntas nuevas (total: 928).
 - **III.5 corregido**: javax.sql y javax.naming no pasaron a jakarta, porque son de Java SE; MicroProfile sustituye Metrics por Telemetry desde la versión 7.0. Código resuelto en Java y C#, ejecutado.

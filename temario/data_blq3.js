@@ -5032,7 +5032,7 @@ window.TAI_TEMARIO.III = [
       ],
       [
        "3.4 · Contenidos excluidos",
-       "Ofimática publicada antes de la entrada en vigor, salvo la necesaria para tareas administrativas activas; multimedia pregrabado anterior; multimedia en directo; mapas (con alternativa si son de navegación); contenidos de terceros ajenos al control del organismo; ciertas reproducciones de patrimonio"
+       "Ofimática publicada antes de la entrada en vigor, salvo la necesaria para tareas administrativas activas; multimedia pregrabado anterior; multimedia en directo; mapas (con alternativa si son de navegación); contenidos de terceros ajenos al control del organismo; ciertas reproducciones de patrimonio; intranets y extranets publicadas antes del 23-9-2019, hasta su revisión sustancial; y contenidos de archivo sin actualizar"
       ],
       [
        "5 y 6 · Requisitos y presunción",
@@ -5071,13 +5071,13 @@ window.TAI_TEMARIO.III = [
     "lista": [
      "La STC 100/2019 declaró que parte de los arts. 12, 13, 16 y 17 no es legislación básica, por lo que las comunidades autónomas pueden regular su propio procedimiento.",
      "Entrada en vigor (disposición final 5.ª): el real decreto está en vigor desde el 20-9-2018, pero el régimen de quejas y reclamaciones (arts. 10.2.b, 12 y 13) se aplicó al año para los sitios web nuevos y a los dos años para los ya publicados; todo lo relativo a aplicaciones móviles, desde el 23-6-2021.",
-     "Norma técnica: UNE-EN 301 549, «Requisitos de accesibilidad para productos y servicios TIC». El examen la ha preguntado como UNE-EN 301549:2019. La V3.2.1 (2021) incorpora WCAG 2.1 nivel A y AA y es la que da presunción de conformidad en diciembre de 2026. La V4.1.1, publicada el 2-9-2026, pasa a WCAG 2.2 A y AA, pero hasta que se cite en el DOUE no da esa presunción.",
+     "Norma técnica: UNE-EN 301 549, «Requisitos de accesibilidad para productos y servicios TIC». El examen la ha preguntado como UNE-EN 301549:2019. La V3.2.1 (2021) incorpora WCAG 2.1 nivel A y AA y es la citada en el Diario Oficial de la UE para la Directiva 2016/2102 y, por tanto, la que da presunción de conformidad. La V4.1.1, publicada el 2-9-2026, pasa a WCAG 2.2 A y AA, pero no da esa presunción hasta que se cite en el DOUE, algo previsto entre diciembre de 2026 y enero de 2027: conviene comprobarlo antes del examen.",
      "Accesibilidad en la contratación: las especificaciones técnicas de los contratos públicos deben tener en cuenta la accesibilidad universal y el diseño para todas las personas (art. 126 de la Ley 9/2017)."
     ]
    },
    {
     "h": "2. Pautas WCAG 2.x",
-    "p": "Las Pautas de Accesibilidad para el Contenido Web (WCAG) las elabora la Iniciativa de Accesibilidad Web (WAI) del W3C. Se organizan en principios, pautas y criterios de conformidad comprobables. Versiones: 1.0 (1999), 2.0 (2008, norma ISO/IEC 40500:2012), 2.1 (2018, 13 pautas y 78 criterios; añade móviles, baja visión y discapacidad cognitiva) y 2.2 (octubre de 2023, añade 9 criterios y elimina el 4.1.1 «Procesamiento»; norma ISO/IEC 40500:2025). Las 2.x son compatibles hacia atrás. WCAG 3.0 sigue siendo un borrador.",
+    "p": "Las Pautas de Accesibilidad para el Contenido Web (WCAG) las elabora la Iniciativa de Accesibilidad Web (WAI) del W3C. Se organizan en principios, pautas y criterios de conformidad comprobables. Versiones: 1.0 (1999), 2.0 (2008, norma ISO/IEC 40500:2012), 2.1 (2018, 13 pautas y 78 criterios; añade móviles, baja visión y discapacidad cognitiva) y 2.2 (octubre de 2023, añade 9 criterios y elimina el 4.1.1 «Procesamiento», por lo que queda en 86; norma ISO/IEC 40500:2025). Las 2.x son compatibles hacia atrás. WCAG 3.0 sigue siendo un borrador.",
     "tabla": {
      "cols": [
       "Principio",
@@ -5406,7 +5406,99 @@ window.TAI_TEMARIO.III = [
     ]
    },
    {
-    "h": "10. Cómo lo pregunta el tribunal",
+    "h": "10. Auditoría resuelta de fragmentos de código",
+    "p": "Cada fragmento se ha analizado con axe-core en Chromium. La columna «¿Lo detecta?» indica si la herramienta avisa.",
+    "tabla": {
+     "cols": [
+      "Fragmento",
+      "Problema y corrección",
+      "Criterio",
+      "¿Lo detecta?"
+     ],
+     "rows": [
+      [
+       "<img src=\"x.png\">",
+       "Falta alt. Si es decorativa, alt=\"\"",
+       "1.1.1 (A)",
+       "Sí"
+      ],
+      [
+       "<html> sin lang",
+       "Añadir lang=\"es\"",
+       "3.1.1 (A)",
+       "Sí"
+      ],
+      [
+       "<button><svg/></button>",
+       "Botón sin nombre: aria-label=\"Cerrar\" o texto",
+       "4.1.2 (A)",
+       "Sí"
+      ],
+      [
+       "<a href=\"/x\"></a>",
+       "Enlace sin texto",
+       "2.4.4 y 4.1.2 (A)",
+       "Sí"
+      ],
+      [
+       "<select> sin <label>",
+       "Asociar una etiqueta",
+       "4.1.2 (A)",
+       "Sí"
+      ],
+      [
+       "Texto normal #777 sobre blanco",
+       "Contraste 4,48:1, no llega a 4,5:1. #767676 da 4,54:1 y cumple",
+       "1.4.3 (AA)",
+       "Sí"
+      ],
+      [
+       "aria-hidden=\"true\" con un botón dentro",
+       "El foco llega a algo que el lector no anuncia",
+       "4.1.2 (A)",
+       "Sí"
+      ],
+      [
+       "<h1> seguido de <h3>",
+       "Salto de jerarquía",
+       "Buena práctica",
+       "Sí"
+      ],
+      [
+       "<input placeholder=\"Nombre\"> sin <label>",
+       "El texto desaparece al escribir: añadir <label>",
+       "3.3.2 (A)",
+       "NO"
+      ],
+      [
+       "alt=\"imagen1.png\"",
+       "Existe, pero no describe nada",
+       "1.1.1 (A)",
+       "NO"
+      ]
+     ]
+    },
+    "lista": [
+     "Por eso el RD 1112/2018 exige revisión automática Y manual experta (art. 17.3): la herramienta ve que falta un alt, no que sea inútil.",
+     "Contraste: (L1 + 0,05) / (L2 + 0,05), con L1 la luminancia más clara. Negro sobre blanco da el máximo, 21:1. Rojo puro #FF0000 sobre blanco da 4:1: no vale para texto normal, sí para texto grande.",
+     "Texto grande: desde 18 puntos, o 14 puntos en negrita (unos 24 px y 18,66 px).",
+     "Patrón (?=.*\\d)(?=.*[a-z])(?=.*[A-Z]).{6,}: Abc123 cumple; abc123 no (falta mayúscula); Ab1 no (menos de 6)."
+    ]
+   },
+   {
+    "h": "11. Casos resueltos del RD 1112/2018",
+    "lista": [
+     "Un ciudadano presenta una queja y pasan 20 días hábiles sin respuesta: se entiende no considerada (art. 12.6) y puede RECLAMAR ante la Unidad responsable de accesibilidad, que tiene 2 meses (art. 13).",
+     "La queja la contestó la propia Unidad responsable: la reclamación se dirige a su superior jerárquico (art. 13.2).",
+     "Se pide al interesado una aclaración: tiene 10 días hábiles y el plazo se puede suspender. Si no contesta, la tramitación CONTINÚA; no se archiva (art. 12.4).",
+     "Un ayuntamiento alega que no tuvo tiempo: no es carga desproporcionada (art. 7.3). Sí se valoran su tamaño, sus recursos y la relación entre costes y beneficios (art. 7.4).",
+     "Un PDF de 2015 con el formulario de una ayuda todavía abierta: SÍ debe ser accesible, porque es necesario para una tarea administrativa activa (art. 3.4.a).",
+     "El streaming de un pleno: el directo está excluido. La grabación publicada después NO: es multimedia pregrabado y necesita subtítulos.",
+     "Primer informe a la Comisión el 23-12-2021 y después cada tres años: el segundo tocaba el 23-12-2024 y el siguiente, el 23-12-2027."
+    ]
+   },
+   {
+    "h": "12. Cómo lo pregunta el tribunal",
     "lista": [
      "Primera parte: artículos y plazos del RD 1112/2018 (contenido accesible del art. 3, 20 días hábiles del art. 12), a qué principio pertenece cada pauta, qué es ATAG, número y enunciado de las heurísticas de Nielsen, norma UNE-EN 301 549, SonarQube, clickjacking y validación de entradas.",
      "Supuesto de desarrollo: elegir etiquetas semánticas, aria-expanded y aria-live, detectar saltos de encabezado, cabecera nosniff, código 429, prevención de XSS y herramienta automática de accesibilidad (QualWeb).",
@@ -5430,7 +5522,11 @@ window.TAI_TEMARIO.III = [
    "En OWASP 2025 la inyección es A05 (en 2021 era A03); el primer riesgo sigue siendo el control de acceso.",
    "CSRF aprovecha la sesión del usuario; XSS ejecuta código en su navegador.",
    "Las contraseñas se almacenan con funciones lentas y sal (Argon2, bcrypt, PBKDF2), nunca cifradas de forma reversible ni con MD5 o SHA-1.",
-   "PDF/A es para archivo; PDF/UA es el accesible."
+   "PDF/A es para archivo; PDF/UA es el accesible.",
+   "Una herramienta automática no detecta un alt inútil ni un campo que solo tiene placeholder.",
+   "Si el interesado no aclara su queja en 10 días hábiles, la tramitación continúa.",
+   "WCAG 2.2 tiene 86 criterios: 78 + 9 − 1.",
+   "El vídeo en directo está excluido; su grabación publicada, no."
   ],
   "flashcards": [
    {
@@ -5492,6 +5588,22 @@ window.TAI_TEMARIO.III = [
    {
     "f": "FACILITA",
     "b": "Herramienta de la AEPD para tratamientos de escaso riesgo."
+   },
+   {
+    "f": "¿A quién se reclama si la queja la resolvió la propia Unidad de accesibilidad?",
+    "b": "A su superior jerárquico (art. 13.2 del RD 1112/2018)."
+   },
+   {
+    "f": "Texto grande en WCAG",
+    "b": "18 puntos, o 14 puntos en negrita. Contraste mínimo de 3:1 en AA."
+   },
+   {
+    "f": "Número de criterios de WCAG 2.1 y 2.2",
+    "b": "78 y 86."
+   },
+   {
+    "f": "Relación de contraste de negro sobre blanco",
+    "b": "21:1, la máxima."
    }
   ]
  },
@@ -5612,12 +5724,12 @@ window.TAI_TEMARIO.III = [
       ],
       [
        "git tag",
-       "Lista, crea o elimina etiquetas inmutables (habitualmente versiones v1.0.0)",
+       "Lista, crea o elimina etiquetas que marcan un commit (habitualmente versiones v1.0.0). No avanzan con los commits nuevos, a diferencia de una rama",
        "git tag lista todas las etiquetas existentes"
       ],
       [
        "git stash",
-       "Guarda temporalmente cambios sin commitear para limpiar el árbol de trabajo",
+       "Guarda temporalmente cambios sin commitear para limpiar el árbol de trabajo. No incluye los ficheros sin seguimiento, salvo con -u",
        "git stash pop los recupera"
       ],
       [
@@ -5934,7 +6046,89 @@ window.TAI_TEMARIO.III = [
     ]
    },
    {
-    "h": "12. Cómo lo pregunta el tribunal del INAP",
+    "h": "12. Git resuelto en situaciones reales",
+    "p": "Secuencias ejecutadas con Git. Hay un fichero \"y\" añadido en el último commit.",
+    "tabla": {
+     "cols": [
+      "Orden",
+      "Qué pasa",
+      "Cuándo se usa"
+     ],
+     "rows": [
+      [
+       "git reset --soft HEAD~1",
+       "Quita el commit; los cambios quedan PREPARADOS (A y)",
+       "Rehacer el último commit"
+      ],
+      [
+       "git reset --mixed HEAD~1 (por defecto)",
+       "Quita el commit; los cambios quedan en disco sin preparar (?? y)",
+       "Volver a elegir qué se añade"
+      ],
+      [
+       "git reset --hard HEAD~1",
+       "Quita el commit y BORRA los cambios del disco",
+       "Descartar del todo"
+      ],
+      [
+       "git revert HEAD",
+       "Crea un commit nuevo que deshace el anterior; el historial se conserva",
+       "Rama compartida ya subida"
+      ],
+      [
+       "git restore --staged f",
+       "Saca f del área de preparación sin perder el cambio",
+       "Se añadió por error"
+      ],
+      [
+       "git fetch",
+       "El fichero local NO cambia; git status dice behind 1",
+       "Ver qué hay antes de mezclar"
+      ],
+      [
+       "git merge de ramas divergentes",
+       "Commit de fusión con DOS padres",
+       "Conservar las dos historias"
+      ],
+      [
+       "git merge --ff-only",
+       "Solo mueve el puntero: sin commit de fusión",
+       "La rama destino no ha avanzado"
+      ],
+      [
+       "git rebase main",
+       "Reaplica los commits sobre main: cambian sus hash y no hay fusión",
+       "Historial lineal en una rama propia"
+      ],
+      [
+       "git cherry-pick rama",
+       "Trae solo el último commit de esa rama",
+       "Un parche concreto"
+      ]
+     ]
+    },
+    "lista": [
+     ".gitignore con *.log: los .log nuevos no aparecen en git status. git add -f los fuerza, y un fichero que YA se seguía se sigue siguiendo hasta git rm --cached.",
+     "git tag v1 cuando v1 existe da error. Para compartir etiquetas: git push origin v1 o git push --tags; un push normal no las sube.",
+     "Un repositorio bare contiene directamente HEAD, config, objects, refs y hooks: no hay ficheros de trabajo ni carpeta .git.",
+     "Parche urgente en producción con Git Flow: rama hotfix desde main, se fusiona en main (con etiqueta) y TAMBIÉN en develop."
+    ]
+   },
+   {
+    "h": "13. Ejercicios de pruebas y de planificación",
+    "lista": [
+     "Valores límite: un campo admite edades de 18 a 65. Clases: menor de 18 (no válida), 18 a 65 (válida) y mayor de 65 (no válida). Valores: 17, 18, 65 y 66 (con tres valores por límite, también 19 y 64).",
+     "Cobertura: if (a > 0) { x = 1; } → con a = 5 se cubre el 100 % de las SENTENCIAS, pero solo el 50 % de las DECISIONES: falta a = 0. Cobertura de decisiones implica cobertura de sentencias, no al revés.",
+     "Complejidad ciclomática: un método con un if, un while y un for tiene 3 decisiones → V(G) = 4. Con un grafo de 9 aristas y 7 nodos: 9 − 7 + 2 = 4.",
+     "Camino crítico: A (3 días), B (5, tras A), C (2, tras A), D (4, tras B y C), E (6, tras C), F (2, tras D y E). Caminos: A-B-D-F = 14, A-C-D-F = 11 y A-C-E-F = 13. El crítico es A-B-D-F: 14 días. C y E tienen 1 día de holgura.",
+     "PERT: optimista 4, más probable 7 y pesimista 16 → (4 + 4 × 7 + 16) / 6 = 8 días. Desviación típica: (16 − 4) / 6 = 2.",
+     "Velocidad: quedan 120 puntos y el equipo completa 24 por sprint de dos semanas → 5 sprints, 10 semanas.",
+     "SemVer: desde 2.4.1, corregir un error → 2.4.2; añadir una función compatible → 2.5.0; eliminar un método público → 3.0.0.",
+     "Workflow mínimo: on: [push] · jobs: test: runs-on: ubuntu-latest · steps: - uses: actions/checkout@v4 - run: mvn test. Sin checkout, la máquina no tiene el código."
+    ]
+   },
+   {
+    "h": "14. Cómo lo pregunta el tribunal del INAP",
     "p": [
      "Este tema aparece con fuerza tanto en la 1.ª parte como en los supuestos prácticos de Desarrollo (donde el equipo configura Git, pruebas unitarias y pipelines):"
     ],
@@ -5967,7 +6161,11 @@ window.TAI_TEMARIO.III = [
    "TDD empieza escribiendo la PRUEBA (que falla), no el código.",
    "Complejidad ciclomática = decisiones + 1: es el número mínimo de casos para cubrir los caminos independientes.",
    "Verificación compara con la especificación; validación, con las necesidades del usuario.",
-   "El camino crítico es el de holgura cero y determina la duración mínima del proyecto."
+   "El camino crítico es el de holgura cero y determina la duración mínima del proyecto.",
+   "git reset por defecto es --mixed: conserva los cambios en disco. El que los borra es --hard.",
+   "git stash no guarda los ficheros sin seguimiento, salvo con -u.",
+   "El 100 % de sentencias no garantiza el 100 % de decisiones; al revés, sí.",
+   "git push no sube las etiquetas por defecto."
   ],
   "flashcards": [
    {
@@ -6029,6 +6227,26 @@ window.TAI_TEMARIO.III = [
    {
     "f": "¿Qué significa el principio de simplicidad del Manifiesto Ágil?",
     "b": "«La simplicidad, o el arte de maximizar la cantidad de trabajo NO realizado, es esencial»."
+   },
+   {
+    "f": "reset --soft, --mixed y --hard",
+    "b": "soft: cambios preparados. mixed (por defecto): en disco, sin preparar. hard: se pierden."
+   },
+   {
+    "f": "Estimación PERT",
+    "b": "(optimista + 4 × probable + pesimista) / 6."
+   },
+   {
+    "f": "Valores límite de un campo de 18 a 65",
+    "b": "17, 18, 65 y 66."
+   },
+   {
+    "f": "¿Qué ramas recibe un hotfix en Git Flow?",
+    "b": "main y develop."
+   },
+   {
+    "f": "Complejidad ciclomática",
+    "b": "Aristas − nodos + 2, o decisiones + 1."
    }
   ]
  }
