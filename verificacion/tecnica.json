@@ -2622,6 +2622,36 @@
    "dato": "reset, revert, fetch, merge, rebase, cherry-pick, stash y etiquetas",
    "fuente": "Git ejecutado",
    "fecha": "2026-12-24"
+  },
+  {
+   "tema": "I-6",
+   "dato": "Factura B2B: 6-10-2027 y 6-10-2028 (Orden HAC/1028/2026)",
+   "fuente": "https://sede.agenciatributaria.gob.es/Sede/iva/novedades-iva/novedades-normativa-2026/orden-hac-1028-2026-2-electronica.html",
+   "fecha": "2026-12-25"
+  },
+  {
+   "tema": "I-6",
+   "dato": "VERI*FACTU al 6-10-2028 (RDL 43/2026, convalidado el 22-12-2026)",
+   "fuente": "https://www.iustel.com/diario_del_derecho/noticia.asp?ref_iustel=1272381 y https://esece.es/blog/verifactu-retraso-2028-factura-electronica/",
+   "fecha": "2026-12-25"
+  },
+  {
+   "tema": "I-7",
+   "dato": "RGPD, arts. 4 a 42 y 83",
+   "fuente": "https://www.aepd.es/documento/reglamento-ue-2016-679-consolidado.pdf",
+   "fecha": "2026-12-25"
+  },
+  {
+   "tema": "I-7",
+   "dato": "Arts. 4, 5, 57, 99, 111 y 113 del Reglamento de IA tras el Ómnibus",
+   "fuente": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng/pdf",
+   "fecha": "2026-12-25"
+  },
+  {
+   "tema": "I-7",
+   "dato": "Multas del Reglamento de IA (art. 99)",
+   "fuente": "https://ai-act-service-desk.ec.europa.eu/es/ai-act/article-99",
+   "fecha": "2026-12-25"
   }
  ]
 }

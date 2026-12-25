@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2026-12-25
+- **I.2 corregido**: en Ceuta y Melilla se votan hasta 2 candidatos al Senado (decía 1), y el reparto del Fondo de Compensación y los acuerdos entre comunidades empiezan en el Senado, no en el Congreso (art. 74.2 CE). Cámaras constituidas el 23-12-2026. Apartado nuevo de casos resueltos.
+- **I.6 corregido**: la Ley 56/2007 exige las lenguas oficiales en los formatos de factura; factura B2B obligatoria desde el 6-10-2027 o el 6-10-2028; VERI*FACTU, desde el 6-10-2028. Añadidos los 2 años de validez de los certificados del DNI y los ejes de España Digital 2026.
+- **I.7 corregido**: obstaculizar los derechos y omitir el deber de informar son infracciones muy graves; nuevo art. 4 del Reglamento de IA; AESIA sin designación formal; el RD 817/2023 agotó su vigencia; los tribunales no designan DPD en su función judicial. 19 preguntas nuevas (total: 961).
+
 ## 2026-12-24
 - **III.8, segunda lectura**: RD 1112/2018 contrastado con el BOE; añadidas dos exclusiones que faltaban (intranets anteriores al 23-9-2019 y contenidos de archivo). Auditoría resuelta de código y casos de plazos.
 - **III.9 corregido**: git stash no guarda los ficheros sin seguimiento y una etiqueta no es inmutable. Git, pruebas, PERT y camino crítico resueltos. 14 preguntas nuevas (total: 942).

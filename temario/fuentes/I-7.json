@@ -144,7 +144,7 @@
     "Seguridad del tratamiento (art. 32): medidas adecuadas al riesgo (seudonimización y cifrado, confidencialidad, integridad, disponibilidad y resiliencia, restauración y verificación periódica). En el sector público, se aplican las medidas del Esquema Nacional de Seguridad (DA 1.ª LOPDGDD).",
     "Notificación de violaciones de seguridad (brechas): a la autoridad de control sin dilación indebida y, a ser posible, en 72 horas desde que se tenga constancia, salvo que sea improbable que constituya un riesgo (art. 33). Comunicación a los interesados sin dilación cuando entrañe un alto riesgo para sus derechos (art. 34).",
     "Evaluación de impacto (EIPD, art. 35): obligatoria cuando sea probable un alto riesgo (perfiles con efectos significativos, tratamiento a gran escala de categorías especiales, observación sistemática a gran escala de zonas públicas). Consulta previa a la autoridad si el riesgo sigue siendo alto (art. 36).",
-    "Delegado de Protección de Datos (DPD, arts. 37-39): obligatorio en autoridades y organismos públicos, en entidades cuya actividad principal sea la observación habitual y sistemática a gran escala y en tratamientos a gran escala de categorías especiales; la LOPDGDD (art. 34) amplía la lista (colegios profesionales, centros docentes, proveedores de internet, entidades financieras y aseguradoras, centros sanitarios, etc.). Funciones: informar y asesorar, supervisar el cumplimiento, asesorar sobre la EIPD, cooperar con la autoridad y ser su punto de contacto. Actúa con independencia y no puede ser destituido por desempeñar sus funciones.",
+    "Delegado de Protección de Datos (DPD, arts. 37-39): obligatorio en autoridades y organismos públicos (excepto los tribunales cuando ejercen su función judicial), en entidades cuya actividad principal sea la observación habitual y sistemática a gran escala y en tratamientos a gran escala de categorías especiales; la LOPDGDD (art. 34) amplía la lista (colegios profesionales, centros docentes, proveedores de internet, entidades financieras y aseguradoras, centros sanitarios, etc.). Funciones: informar y asesorar, supervisar el cumplimiento, asesorar sobre la EIPD, cooperar con la autoridad y ser su punto de contacto. Actúa con independencia y no puede ser destituido por desempeñar sus funciones.",
     "Transferencias internacionales (arts. 44-50): permitidas a países con decisión de adecuación de la Comisión o con garantías adecuadas (cláusulas contractuales tipo, normas corporativas vinculantes, códigos de conducta, certificaciones) o excepciones específicas."
    ]
   },
@@ -152,7 +152,7 @@
    "h": "5. Autoridades de control y régimen sancionador",
    "lista": [
     "Agencia Española de Protección de Datos (AEPD): autoridad administrativa independiente, con personalidad jurídica propia; su Presidencia y su Adjunto tienen un mandato de 5 años, renovable por otro periodo igual, y los nombra el Consejo de Ministros por real decreto (art. 48). Existen autoridades autonómicas (Cataluña, País Vasco, Andalucía…). En la UE coordina el Comité Europeo de Protección de Datos (CEPD), con mecanismo de ventanilla única para tratamientos transfronterizos.",
-    "Multas del RGPD (art. 83): hasta 10 millones de euros o el 2 % del volumen de negocio total anual mundial (obligaciones de responsable y encargado), y hasta 20 millones o el 4 % (principios, bases, derechos y transferencias), la cuantía mayor.",
+    "Multas del RGPD (art. 83): hasta 10 millones de euros o el 2 % del volumen de negocio total anual mundial (obligaciones de responsable y encargado, arts. 8, 11, 25 a 39, 42 y 43), y hasta 20 millones o el 4 % (principios, bases, derechos y transferencias), la cuantía mayor.",
     "Prescripción de infracciones según la LOPDGDD: muy graves, 3 años; graves, 2 años; leves, 1 año. De las sanciones: hasta 40.000 €, 1 año; de 40.001 a 300.000 €, 2 años; más de 300.000 €, 3 años.",
     "Administraciones públicas (art. 77 LOPDGDD): no se les imponen multas administrativas; la autoridad dicta una resolución que DECLARA LA INFRACCIÓN y fija las medidas para que cese la conducta o se corrijan sus efectos. También propone actuaciones disciplinarias si hay indicios suficientes, comunica la resolución al Defensor del Pueblo y la publica en su web. El texto original de 2018 hablaba de «apercibimiento»; el vigente ya no."
    ]
@@ -199,12 +199,13 @@
    },
    "lista": [
     "Modelos de IA de uso general (GPAI): documentación técnica, información a los proveedores posteriores, política de respeto a los derechos de autor y resumen de los datos de entrenamiento; si presentan riesgo sistémico, además evaluación de modelos, mitigación de riesgos, notificación de incidentes graves y ciberseguridad.",
-    "Alfabetización en IA (art. 4): proveedores y responsables del despliegue deben garantizar un nivel suficiente de conocimientos de su personal (aplicable desde el 2-2-2025).",
-    "Calendario (actualizado por el Reglamento (UE) 2026/1744, Ómnibus Digital sobre IA, en vigor desde el 27-7-2026): prohibiciones y alfabetización, 2-2-2025; gobernanza, sanciones y modelos de uso general, 2-8-2025; aplicación general, incluidas las obligaciones de transparencia del art. 50, 2-8-2026; sistemas de alto riesgo del anexo III, 2-12-2027 (antes 2-8-2026); alto riesgo vinculado a productos del anexo I, 2-8-2028 (antes 2-8-2027). El Ómnibus NO es una moratoria general: las prohibiciones, la alfabetización, los modelos de uso general y la transparencia ya son exigibles.",
-    "Sanciones: hasta 35 millones de euros o el 7 % del volumen de negocio mundial por prácticas prohibidas; hasta 15 millones o el 3 % por otros incumplimientos; hasta 7,5 millones o el 1 % por información incorrecta.",
-    "Gobernanza: Oficina Europea de IA (en la Comisión), Comité Europeo de IA, foro consultivo y grupo de expertos científicos. En España, la Agencia Española de Supervisión de la Inteligencia Artificial (AESIA), con sede en A Coruña, es la autoridad de vigilancia del mercado; existe un entorno controlado de pruebas (sandbox) regulado por el RD 817/2023.",
-    "Ómnibus Digital sobre IA (Reglamento (UE) 2026/1744, propuesto por la Comisión el 19-11-2025, aprobado por el Consejo el 29-6-2026 y publicado en el DOUE en julio de 2026): además del aplazamiento del alto riesgo, prohíbe expresamente los sistemas de «nudificación» y de generación de material de abuso sexual infantil, aclara el periodo de gracia del art. 111.2 y facilita la coordinación con la legislación sectorial y con la evaluación de impacto del RGPD.",
-    "En España, el Proyecto de Ley Orgánica para el buen uso y la gobernanza de la IA (Consejo de Ministros de 26-5-2026, en el Congreso desde junio de 2026) designaba las autoridades de supervisión, fijaba sanciones de hasta 35 millones de euros, obligaba a etiquetar el contenido generado por IA y regulaba el buen uso de la IA en el sector público estatal. Con la disolución de las Cortes en octubre de 2026 caducan los asuntos pendientes (art. 207 del Reglamento del Congreso), así que no llegó a ser ley y tendría que volver a presentarse. Mientras tanto, el RIA se aplica directamente y la AESIA ejerce sus funciones."
+    "Alfabetización en IA (art. 4, aplicable desde el 2-2-2025): el texto original obligaba a garantizar un nivel suficiente de conocimientos del personal. Desde el Ómnibus, proveedores y responsables del despliegue deben adoptar MEDIDAS para apoyar la alfabetización, sin garantizar un nivel concreto.",
+    "Calendario (actualizado por el Reglamento (UE) 2026/1744, Ómnibus Digital sobre IA, en vigor desde el 27-7-2026): prohibiciones y alfabetización, 2-2-2025; gobernanza, sanciones y modelos de uso general, 2-8-2025; aplicación general, incluidas las obligaciones de transparencia del art. 50, 2-8-2026 (los sistemas generativos comercializados antes de esa fecha tuvieron hasta el 2-12-2026 para marcar el contenido sintético, art. 111.4); sistemas de alto riesgo del anexo III, 2-12-2027 (antes 2-8-2026); alto riesgo vinculado a productos del anexo I, 2-8-2028 (antes 2-8-2027). El Ómnibus NO es una moratoria general: las prohibiciones, la alfabetización, los modelos de uso general y la transparencia ya son exigibles.",
+    "Sanciones: hasta 35 millones de euros o el 7 % del volumen de negocio mundial por prácticas prohibidas; hasta 15 millones o el 3 % por otros incumplimientos; hasta 7,5 millones o el 1 % por información incorrecta. Se aplica la cuantía MAYOR; en las pymes y empresas emergentes, la MENOR (art. 99.6).",
+    "Gobernanza: Oficina Europea de IA (en la Comisión), Comité Europeo de IA, foro consultivo y grupo de expertos científicos. En España, la Agencia Española de Supervisión de la Inteligencia Artificial (AESIA), con sede en A Coruña y Estatuto aprobado por el RD 729/2023, es la agencia estatal creada para supervisar la IA. Su designación formal como autoridad de vigilancia del mercado del Reglamento figuraba en el proyecto de ley que caducó, así que sigue pendiente, igual que el régimen sancionador español. El RD 817/2023 reguló el primer entorno controlado de pruebas (sandbox) con una vigencia máxima de 36 meses, terminada el 10-11-2026; el Reglamento obliga a tener al menos uno nacional en funcionamiento el 2-8-2027.",
+    "Ómnibus Digital sobre IA (Reglamento (UE) 2026/1744, propuesto por la Comisión el 19-11-2025, firmado el 8-7-2026 y publicado en el DOUE el 24-7-2026): además del aplazamiento del alto riesgo, prohíbe expresamente los sistemas de «nudificación» y de generación de material de abuso sexual infantil, aclara el periodo de gracia del art. 111.2 y facilita la coordinación con la legislación sectorial y con la evaluación de impacto del RGPD.",
+    "En España, el Proyecto de Ley Orgánica para el buen uso y la gobernanza de la IA (Consejo de Ministros de 26-5-2026, en el Congreso desde junio de 2026) designaba las autoridades de supervisión, fijaba sanciones de hasta 35 millones de euros, obligaba a etiquetar el contenido generado por IA y regulaba el buen uso de la IA en el sector público estatal. Con la disolución de las Cortes en octubre de 2026 caducan los asuntos pendientes (art. 207 del Reglamento del Congreso), así que no llegó a ser ley y tendría que volver a presentarse. Mientras tanto, el RIA se aplica directamente.",
+    "Ómnibus digital sobre el RGPD: es otra propuesta distinta (Comisión, 19-11-2025) y a diciembre de 2026 NO está aprobada. Propone, entre otros cambios, notificar las brechas en 96 horas; hoy el plazo sigue siendo de 72."
    ]
   },
   {
@@ -241,7 +242,7 @@
      ],
      [
       "22 · Videovigilancia",
-      "Supresión en 1 mes como máximo. La vía pública solo se capta en lo imprescindible. Nunca el interior de un domicilio"
+      "Supresión en 1 mes como máximo, sin bloqueo posterior. Si las imágenes prueban un acto contra personas o bienes, se entregan a la autoridad en 72 horas. La vía pública solo se capta en lo imprescindible. Nunca el interior de un domicilio"
      ],
      [
       "32 · Bloqueo",
@@ -293,9 +294,9 @@
     ]
    },
    "lista": [
-    "Infracciones MUY GRAVES (art. 72, prescriben a los 3 años): vulnerar los principios del art. 5 RGPD, tratar datos sin base de licitud, incumplir los requisitos del consentimiento o usar los datos para una finalidad incompatible.",
-    "Infracciones GRAVES (art. 73, prescriben a los 2 años): tratar datos de un menor sin recabar el consentimiento debido, no acreditar esfuerzos razonables para verificarlo u obstaculizar reiteradamente los derechos.",
-    "Infracciones LEVES (art. 74, prescriben al año): incumplimientos de carácter meramente formal, como no facilitar toda la información exigida.",
+    "Infracciones MUY GRAVES (art. 72, prescriben a los 3 años): vulnerar los principios del art. 5 RGPD, tratar datos sin base de licitud, incumplir los requisitos del consentimiento, usar los datos para una finalidad incompatible, OMITIR el deber de informar, impedir u obstaculizar los derechos de los arts. 15 a 22 o no atenderlos reiteradamente, o incumplir el deber de bloqueo.",
+    "Infracciones GRAVES (art. 73, prescriben a los 2 años): tratar datos de un menor sin recabar el consentimiento debido, no acreditar esfuerzos razonables para verificarlo, no adoptar medidas de seguridad adecuadas, no notificar una brecha a la autoridad, no llevar el registro de actividades o no designar un DPD obligatorio.",
+    "Infracciones LEVES (art. 74, prescriben al año): incumplimientos de carácter meramente formal, como no facilitar TODA la información exigida, no atender una solicitud de derechos aislada o notificar una brecha tarde o de forma incompleta.",
     "La inscripción de ficheros en la AEPD ya no existe desde el RGPD: la sustituye el registro de actividades de tratamiento, que lleva la propia organización (preguntado en examen).",
     "Ámbito material del RGPD (art. 2): tratamiento total o parcialmente automatizado, y tratamiento no automatizado de datos contenidos o destinados a un FICHERO (preguntado en examen)."
    ]
@@ -328,7 +329,7 @@
   "Las autoridades públicas no pueden usar el interés legítimo como base jurídica en el ejercicio de sus funciones.",
   "Portabilidad solo si el tratamiento se basa en consentimiento o contrato y se realiza por medios automatizados.",
   "Las AAPP no reciben multas por infringir la protección de datos: resolución que declara la infracción con medidas correctoras (el «apercibimiento» del art. 77 es la redacción antigua).",
-  "El DPD es obligatorio en TODAS las autoridades y organismos públicos.",
+  "El DPD es obligatorio en TODAS las autoridades y organismos públicos; la única excepción son los tribunales en ejercicio de su función judicial (art. 37.1.a RGPD).",
   "Responsabilidad proactiva = cumplir y poder demostrarlo.",
   "Datos seudonimizados siguen siendo datos personales; los anonimizados no.",
   "Reglamento de IA: los chatbots son de riesgo limitado (transparencia), no de alto riesgo.",
@@ -338,7 +339,8 @@
   "La falta de respuesta de la AEPD en 6 meses en una reclamación de derechos permite considerarla estimada; el procedimiento por infracción caduca a los 12 meses.",
   "El DPD responde a una reclamación previa en 2 meses; el responsable atiende un derecho en 1 mes.",
   "Bloquear no es borrar: los datos se conservan sin tratarlos durante el plazo de prescripción.",
-  "El art. 77 ya no usa «apercibimiento» para las Administraciones, pero el art. 64.3 sí permite a la AEPD dirigir un apercibimiento a otros responsables."
+  "El art. 77 ya no usa «apercibimiento» para las Administraciones, pero el art. 64.3 sí permite a la AEPD dirigir un apercibimiento a otros responsables.",
+  "Omitir el deber de informar es infracción MUY GRAVE; no facilitar TODA la información, leve. Obstaculizar o no atender reiteradamente los derechos es MUY GRAVE; no atender una solicitud aislada, leve."
  ],
  "flashcards": [
   {

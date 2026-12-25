@@ -667,7 +667,7 @@ window.TAI_TEMARIO.I = [
     "url": "https://www.boe.es/eli/es/lo/1980/01/18/2/con"
    }
   ],
-  "resumen": "Segundo tema del Bloque I, con 18 preguntas oficiales de 2018 a 2025, casi todas literales de la Constitución. Cubre las Cortes Generales (naturaleza, bicameralismo imperfecto, composición y elección del Congreso y del Senado, con el sistema electoral de la LOREG); el estatuto de los parlamentarios; la organización y el funcionamiento de las Cámaras (Mesa, Junta de Portavoces, grupos, Comisiones, Diputación Permanente, sesiones y mayorías); las fuentes con rango de ley y el procedimiento legislativo; el referéndum y los tratados internacionales; el Tribunal Constitucional (composición, órganos, competencias, legitimación y efectos de las sentencias) y el Defensor del Pueblo. Incluye la situación institucional a diciembre de 2026: Cortes disueltas por el RD 806/2026, elecciones del 29 de noviembre, constitución de las Cámaras de la XVI legislatura el 23 de diciembre, renovación pendiente del tercio del TC que corresponde al Senado y Defensora del Pueblo en funciones.",
+  "resumen": "Segundo tema del Bloque I, con 18 preguntas oficiales de 2018 a 2025, casi todas literales de la Constitución. Cubre las Cortes Generales (naturaleza, bicameralismo imperfecto, composición y elección del Congreso y del Senado, con el sistema electoral de la LOREG); el estatuto de los parlamentarios; la organización y el funcionamiento de las Cámaras (Mesa, Junta de Portavoces, grupos, Comisiones, Diputación Permanente, sesiones y mayorías); las fuentes con rango de ley y el procedimiento legislativo; el referéndum y los tratados internacionales; el Tribunal Constitucional (composición, órganos, competencias, legitimación y efectos de las sentencias) y el Defensor del Pueblo. Incluye la situación institucional a diciembre de 2026: Cortes disueltas por el RD 806/2026, elecciones del 29 de noviembre, Cámaras de la XVI legislatura constituidas el 23 de diciembre, renovación pendiente del tercio del TC que corresponde al Senado y Defensora del Pueblo en funciones.",
   "clave": [
    "Cortes Generales = Congreso + Senado (art. 66.1). Representan al pueblo español, ejercen la potestad legislativa, aprueban los Presupuestos, controlan al Gobierno y son inviolables.",
    "Congreso: entre 300 y 400 diputados (la LOREG fija 350); circunscripción provincial; Ceuta y Melilla, 1 diputado cada una; representación proporcional (D’Hondt, barrera del 3 % por circunscripción); 4 años.",
@@ -724,12 +724,12 @@ window.TAI_TEMARIO.I = [
     "h": "2. El sistema electoral (art. 68 y 69 CE y LOREG)",
     "lista": [
      "Sufragio universal, libre, igual, directo y secreto (arts. 68.1 y 69.2). Son electores y elegibles todos los españoles en pleno uso de sus derechos políticos (art. 68.5); la ley reconoce y el Estado facilita el voto de los españoles que residen fuera de España. La LO 12/2022 suprimió el «voto rogado» de los residentes en el extranjero.",
-     "Congreso: la LOREG asigna 2 diputados mínimos a cada provincia, 1 a Ceuta y 1 a Melilla (102 en total) y reparte los 248 restantes en proporción a la población. Listas cerradas y bloqueadas, fórmula D’Hondt y barrera del 3 % de los votos válidos en cada circunscripción.",
-     "Senado: sistema mayoritario con listas abiertas y voto limitado: en las provincias de 4 senadores cada elector puede votar hasta 3 candidatos (2 en las islas de 3, 1 en las de 1 y 1 en Ceuta y Melilla). Salen elegidos los más votados.",
+     "Congreso: la LOREG asigna 2 diputados mínimos a cada provincia, 1 a Ceuta y 1 a Melilla (102 en total) y reparte los 248 restantes en proporción a la población. Listas cerradas y bloqueadas, fórmula D’Hondt y barrera del 3 % de los votos válidos en cada circunscripción. En Ceuta y en Melilla, que eligen un solo diputado, gana el candidato más votado (art. 163.2 LOREG).",
+     "Senado: sistema mayoritario con listas abiertas y voto limitado: en las provincias de 4 senadores cada elector puede votar hasta 3 candidatos (2 en Gran Canaria, Mallorca, Tenerife, Ceuta y Melilla, y 1 en las demás islas; art. 166 LOREG). Salen elegidos los más votados.",
      "Senadores autonómicos (art. 69.5): cada comunidad autónoma designa 1 senador y otro más por cada millón de habitantes de su territorio, normalmente a través de su Asamblea legislativa y garantizando la representación proporcional. Su número varía con el censo.",
      "Mandato (arts. 68.4 y 69.6): 4 años desde la elección o hasta el día de la disolución de la Cámara.",
      "Plazos (art. 68.6): las elecciones se celebran entre 30 y 60 días desde la terminación del mandato, y el Congreso electo debe ser convocado dentro de los 25 días siguientes a la celebración de las elecciones.",
-     "Ejemplo real de 2026: el RD 806/2026, de 5 de octubre, disolvió anticipadamente el Congreso y el Senado al amparo del art. 115 y convocó elecciones para el 29 de noviembre de 2026. Las nuevas Cámaras de la XVI legislatura se constituyen el 23 de diciembre de 2026, dentro del plazo de 25 días del art. 68.6."
+     "Ejemplo real de 2026: el RD 806/2026, de 5 de octubre, disolvió anticipadamente el Congreso y el Senado al amparo del art. 115 y convocó elecciones para el 29 de noviembre de 2026. Las nuevas Cámaras de la XVI legislatura se constituyeron el 23 de diciembre de 2026, dentro del plazo de 25 días del art. 68.6: Cayetana Álvarez de Toledo preside el Congreso y Pedro Rollán, el Senado."
     ]
    },
    {
@@ -765,8 +765,8 @@ window.TAI_TEMARIO.I = [
       ],
       [
        "Junta de Portavoces",
-       "Portavoces de los grupos con el Presidente; voto ponderado según el número de miembros de cada grupo; fija el orden del día con la Mesa",
-       "Ídem"
+       "Portavoces de los grupos con el Presidente; voto ponderado según el número de miembros de cada grupo. El orden del día del Pleno lo fija el Presidente de acuerdo con la Junta (art. 67 del Reglamento)",
+       "Portavoces de los grupos con el Presidente. El orden del día del Pleno lo fija el Presidente de acuerdo con la Mesa y OÍDA la Junta (art. 71 del Reglamento)"
       ],
       [
        "Grupos parlamentarios",
@@ -799,7 +799,7 @@ window.TAI_TEMARIO.I = [
      "Comisiones de investigación (art. 76): sobre cualquier asunto de interés público; sus conclusiones no vinculan a los tribunales; es obligatorio comparecer cuando se requiera.",
      "Diputación Permanente (art. 78): una en cada Cámara, con un mínimo de 21 miembros que representan a los grupos en proporción a su importancia numérica, presidida por el Presidente de la Cámara. Funciones: pedir sesiones extraordinarias, asumir las facultades sobre decretos-leyes (art. 86) y estados de alarma, excepción y sitio (art. 116) cuando las Cámaras estén disueltas o haya expirado su mandato, y velar por los poderes de las Cámaras cuando no estén reunidas. Actúa hasta la constitución de las nuevas Cortes.",
      "Acuerdos (art. 79): las Cámaras deben estar reunidas reglamentariamente y con asistencia de la mayoría de sus miembros; los acuerdos se adoptan por mayoría de los miembros presentes, salvo mayorías especiales. El voto es personal e indelegable. Las sesiones plenarias son públicas salvo acuerdo en contrario (art. 80).",
-     "Art. 74: las Cámaras se reúnen en sesión conjunta para ejercer las competencias no legislativas que el Título II atribuye expresamente a las Cortes Generales (por ejemplo, proclamar al Rey o al Príncipe heredero, art. 61). Algunas decisiones se adoptan por mayoría de cada Cámara en procedimiento iniciado en el Congreso (por ejemplo, autorizar tratados del art. 94.1 o distribuir el Fondo de Compensación Interterritorial). Si no hay acuerdo, una Comisión Mixta intenta conciliar y, si no lo consigue, decide el Congreso por mayoría absoluta.",
+     "Art. 74: las Cámaras se reúnen en sesión conjunta para ejercer las competencias no legislativas que el Título II atribuye expresamente a las Cortes Generales (por ejemplo, proclamar al Rey o al Príncipe heredero, art. 61). Tres decisiones se adoptan por mayoría de cada Cámara (art. 74.2): autorizar los tratados del art. 94.1, que empieza en el CONGRESO, y autorizar los acuerdos de cooperación entre comunidades autónomas (art. 145.2) y distribuir el Fondo de Compensación Interterritorial (art. 158.2), que empiezan en el SENADO. Si no hay acuerdo, una Comisión Mixta intenta conciliar y, si no lo consigue, decide el Congreso por mayoría absoluta.",
      "Art. 77: las Cámaras pueden recibir peticiones individuales y colectivas, siempre por escrito; queda prohibida la presentación directa por manifestaciones ciudadanas. Pueden remitirlas al Gobierno, que está obligado a explicarse sobre su contenido cuando las Cámaras lo exijan.",
      "Mayorías que conviene distinguir: simple (más síes que noes entre los presentes), absoluta (más de la mitad de los miembros de derecho: 176 diputados de 350) y cualificadas (3/5 o 2/3 de los miembros)."
     ]
@@ -881,7 +881,7 @@ window.TAI_TEMARIO.I = [
       ],
       [
        "Mandato",
-       "9 años, renovación por terceras partes cada 3 años; no pueden ser reelegidos inmediatamente (salvo si el mandato anterior fue inferior a 3 años)"
+       "9 años, renovación por terceras partes cada 3 años; no pueden ser reelegidos inmediatamente (salvo si ocuparon el cargo por un plazo no superior a 3 años, art. 16.4 LOTC)"
       ],
       [
        "Presidente (art. 160)",
@@ -902,7 +902,7 @@ window.TAI_TEMARIO.I = [
      "Si un tercio no se renueva a tiempo, los magistrados salientes siguen en funciones hasta que toman posesión quienes les sustituyen (art. 17.2 LOTC). Si se renueva con retraso, el mandato de los nuevos se acorta en el tiempo de retraso, para mantener el calendario de tercios (art. 16.5 LOTC).",
      "Situación a diciembre de 2026: el tercio que propone el Senado (cuatro magistrados, entre ellos el Presidente, Cándido Conde-Pumpido) tiene el mandato vencido desde diciembre de 2025 y sigue pendiente de renovación tras varios aplazamientos y la disolución de las Cortes.",
      "El Presidente y el Vicepresidente los elige el Pleno por mayoría absoluta en primera votación (o simple en la segunda) para 3 años, y los nombra el Rey. El Vicepresidente sustituye al Presidente y preside la Sala Segunda.",
-     "Los magistrados son independientes e inamovibles y solo pueden cesar por las causas tasadas del art. 23 LOTC: renuncia, expiración del plazo, incapacidad, incompatibilidad, falta de diligencia, violación de la reserva o condena por delito doloso."
+     "Los magistrados son independientes e inamovibles y solo pueden cesar por las causas tasadas del art. 23 LOTC: renuncia, expiración del plazo, incapacidad, incompatibilidad, falta de diligencia, violación de la reserva, o responsabilidad civil por dolo o condena por delito doloso o por culpa grave."
     ]
    },
    {
@@ -917,7 +917,7 @@ window.TAI_TEMARIO.I = [
       [
        "Recurso de inconstitucionalidad (art. 161.1.a)",
        "Leyes y disposiciones normativas con fuerza de ley",
-       "Presidente del Gobierno, Defensor del Pueblo, 50 diputados, 50 senadores y los órganos colegiados ejecutivos y Asambleas de las CCAA (art. 162.1.a). Plazo: 3 meses desde la publicación (9 meses si hay negociación en la Comisión Bilateral, art. 33.2 LOTC)"
+       "Presidente del Gobierno, Defensor del Pueblo, 50 diputados, 50 senadores y los órganos colegiados ejecutivos y Asambleas de las CCAA (art. 162.1.a). Plazo: 3 meses desde la publicación (9 meses, solo para el Presidente del Gobierno y los ejecutivos autonómicos, si hay negociación en la Comisión Bilateral, art. 33.2 LOTC)"
       ],
       [
        "Cuestión de inconstitucionalidad (art. 163)",
@@ -989,6 +989,15 @@ window.TAI_TEMARIO.I = [
      "Trampas típicas: cambiar «Congreso» por «Cortes Generales» en las mayorías, «mínimo» por «máximo» en la Diputación Permanente, «5 meses» por «3» en el art. 161.2, o atribuir al Senado lo que es del Congreso.",
      "Este tema se completa con el I.3 (Gobierno, investidura, moción de censura y cuestión de confianza) y el I.1 (garantías y amparo)."
     ]
+   },
+   {
+    "h": "13. Casos resueltos: escaños, mayorías y plazos",
+    "lista": [
+     "D’Hondt con barrera. Circunscripción de 5 diputados y 200.000 votos válidos: A 90.000, B 60.000, C 28.000, D 16.000, E 5.000 y 1.000 en blanco. Barrera: 3 % de 200.000 = 6.000 votos, así que E queda fuera. Cocientes de A: 90.000, 45.000, 30.000; de B: 60.000, 30.000; de C: 28.000. Los cinco mayores son 90.000, 60.000, 45.000, 30.000 y 30.000: A obtiene 3 y B, 2. C se queda sin escaño con el 14 % de los votos. Los votos en blanco cuentan como válidos para calcular la barrera; los nulos, no.",
+     "Mayorías en un Congreso de 350: absoluta, 176; tres quintos, 210; dos tercios, 234 (350 × 2/3 = 233,3, y se redondea hacia arriba). Con 340 diputados presentes, 160 síes, 150 noes y 30 abstenciones, se alcanza la mayoría simple, pero no la absoluta.",
+     "Plazos de 2026: el decreto de convocatoria se publicó el 6 de octubre y las elecciones fueron 54 días después, el 29 de noviembre (art. 42.1 LOREG). El Congreso debía convocarse en los 25 días siguientes, es decir, como máximo el 24 de diciembre; se constituyó el 23.",
+     "Veto del Senado a un proyecto de ley: si se interpone el 10 de marzo, el Congreso puede levantarlo ese mismo mes con 176 votos o, desde el 10 de mayo, por mayoría simple."
+    ]
    }
   ],
   "trampas": [
@@ -1009,7 +1018,9 @@ window.TAI_TEMARIO.I = [
    "Los grupos del Senado requieren 10 senadores; los del Congreso, 15 diputados (o 5 con el 15 % en sus circunscripciones o el 5 % nacional).",
    "El TC la componen 12 magistrados y el Senado elige a los suyos entre candidatos de las Asambleas autonómicas, no de los Gobiernos autonómicos.",
    "Las sentencias del TC no admiten recurso y producen efectos frente a todos desde el día siguiente a su publicación en el BOE.",
-   "El Defensor del Pueblo no puede anular actos administrativos ni intervenir en asuntos pendientes de resolución judicial; hace recomendaciones, advertencias y sugerencias."
+   "El Defensor del Pueblo no puede anular actos administrativos ni intervenir en asuntos pendientes de resolución judicial; hace recomendaciones, advertencias y sugerencias.",
+   "Votar al Senado en Ceuta o Melilla: se eligen 2 senadores y cada elector marca hasta 2 candidatos. En las provincias, hasta 3 de 4.",
+   "Art. 74.2: los tratados del 94.1 empiezan en el Congreso; los acuerdos entre comunidades (145.2) y el Fondo de Compensación (158.2), en el Senado."
   ],
   "flashcards": [
    {
@@ -1217,7 +1228,7 @@ window.TAI_TEMARIO.I = [
      "El Presidente en funciones no puede proponer al Rey la disolución de las Cámaras, plantear la cuestión de confianza ni proponer la convocatoria de un referéndum consultivo.",
      "El Gobierno en funciones no puede aprobar el proyecto de Ley de Presupuestos Generales del Estado ni presentar proyectos de ley al Congreso o al Senado. Las delegaciones legislativas otorgadas por las Cortes quedan en suspenso durante todo el tiempo en que el Gobierno esté en funciones como consecuencia de la celebración de elecciones.",
      "El TC (STC 124/2018) aclaró que el Gobierno en funciones sigue sometido al control parlamentario, en la medida compatible con su situación.",
-     "Situación a diciembre de 2026: tras las elecciones generales del 29 de noviembre, convocadas por el RD 806/2026 de disolución anticipada (art. 115), el Gobierno está en funciones. Las nuevas Cámaras se constituyen el 23 de diciembre de 2026; después vendrán la ronda de consultas del Rey y el debate de investidura (art. 99)."
+     "Situación a diciembre de 2026: tras las elecciones generales del 29 de noviembre, convocadas por el RD 806/2026 de disolución anticipada (art. 115), el Gobierno está en funciones. Las nuevas Cámaras se constituyeron el 23 de diciembre de 2026; después vienen la ronda de consultas del Rey y el debate de investidura (art. 99)."
     ]
    },
    {
@@ -2142,7 +2153,7 @@ window.TAI_TEMARIO.I = [
     "url": "https://www.boe.es/eli/es/l/2007/12/28/56/con"
    }
   ],
-  "resumen": "Concepto y regulación de la sociedad de la información (LSSI), identificación electrónica y servicios de confianza (eIDAS y eIDAS 2, cartera europea de identidad digital), firma, sello y certificados electrónicos (Ley 6/2020), identificación y firma en el procedimiento administrativo, el DNI electrónico y las agendas digitales española y europea. Con 22 preguntas oficiales entre 2018 y 2025, está actualizado al RD 255/2025 del DNI (que deroga el RD 1553/2005 y suprime el DNI «permanente»), al DNI digital MiDNI (aceptación obligatoria desde el 2-4-2026), al calendario de la Cartera Europea de Identidad Digital y al RD 238/2026 de factura electrónica B2B.",
+  "resumen": "Concepto y regulación de la sociedad de la información (LSSI), identificación electrónica y servicios de confianza (eIDAS y eIDAS 2, cartera europea de identidad digital), firma, sello y certificados electrónicos (Ley 6/2020), identificación y firma en el procedimiento administrativo, el DNI electrónico y las agendas digitales española y europea. Con 22 preguntas oficiales entre 2018 y 2025, está actualizado al RD 255/2025 del DNI (que deroga el RD 1553/2005 y suprime el DNI «permanente»), al DNI digital MiDNI (aceptación obligatoria desde el 2-4-2026), al calendario de la Cartera Europea de Identidad Digital y a las fechas de la factura electrónica B2B (RD 238/2026 y Orden HAC/1028/2026).",
   "clave": [
    "eIDAS: firma simple, avanzada y cualificada; solo la cualificada equivale a la manuscrita y tiene presunción de validez en toda la UE.",
    "Niveles de seguridad de los medios de identificación electrónica: bajo, sustancial y alto.",
@@ -2158,7 +2169,7 @@ window.TAI_TEMARIO.I = [
     "lista": [
      "Servicio de la sociedad de la información: todo servicio prestado normalmente a título oneroso, a distancia, por vía electrónica y a petición individual del destinatario (comercio electrónico, contratación en línea, alojamiento, buscadores, envío de comunicaciones comerciales…).",
      "Principio de libre prestación sin autorización previa. Obligaciones de información general de los prestadores (denominación, domicilio, NIF, datos de inscripción, precios) accesible de forma permanente, fácil, directa y gratuita.",
-     "Responsabilidad de los intermediarios: los operadores de redes, de copia temporal (caching), de alojamiento y de enlaces o buscadores no responden si no tienen conocimiento efectivo de la ilicitud o actúan con diligencia para retirar los contenidos.",
+     "Responsabilidad de los intermediarios: los operadores de redes y proveedores de acceso no responden de lo que transmiten, salvo que originen la transmisión, modifiquen los datos o los seleccionen (art. 14). Los de alojamiento y los de enlaces o buscadores no responden si no tienen conocimiento efectivo de la ilicitud o, si lo tienen, actúan con diligencia para retirar el contenido o el enlace (arts. 16 y 17).",
      "Comunicaciones comerciales electrónicas: prohibido enviarlas por correo electrónico o medio equivalente sin solicitud o autorización expresa previa del destinatario, salvo relación contractual previa y productos similares (con opción de oposición sencilla y gratuita en cada envío).",
      "Cookies (art. 22.2): exigen información clara y completa y el consentimiento del usuario, salvo las estrictamente necesarias para la transmisión o para prestar un servicio expresamente solicitado.",
      "Contratos electrónicos: válidos cuando concurren consentimiento, objeto y causa; el soporte electrónico equivale al escrito. Normativa conexa: Reglamento de Servicios Digitales (DSA, UE 2022/2065)."
@@ -2192,7 +2203,7 @@ window.TAI_TEMARIO.I = [
      ]
     },
     "lista": [
-     "eIDAS 2 (Reglamento 2024/1183, en vigor desde el 20-5-2024): cada Estado miembro debe ofrecer al menos una Cartera Europea de Identidad Digital, de uso voluntario y gratuito para las personas físicas, en los 24 meses siguientes a la adopción de los actos de ejecución (adoptados a finales de 2024), es decir, a finales de 2026. Las grandes plataformas y los servicios públicos que exijan autenticación fuerte deberán aceptarla. En España, MiDNI y la infraestructura de Cl@ve forman parte de esa evolución.",
+     "eIDAS 2 (Reglamento 2024/1183, en vigor desde el 20-5-2024): cada Estado miembro debe ofrecer al menos una Cartera Europea de Identidad Digital, de uso voluntario y gratuito para las personas físicas, en los 24 meses siguientes a la entrada en vigor de los actos de ejecución (24-12-2024). El plazo terminó el 24-12-2026 y la «Cartera Digital» española seguía en fase beta, sin fecha de lanzamiento; MiDNI y miDGT son aplicaciones nacionales y no forman parte de ella. Los servicios privados obligados a autenticar con seguridad reforzada (banca, energía, telecomunicaciones…) deberán aceptarla desde diciembre de 2027, salvo microempresas y pequeñas empresas.",
      "Anexo III de eIDAS (sello cualificado, preguntado en 2025): los certificados cualificados de sello deben contener, al menos, el nombre del creador del sello y, cuando proceda, su número de registro, además de la indicación de que es un certificado cualificado y la identificación del prestador.",
      "Art. 8 de eIDAS: niveles de seguridad bajo, sustancial y alto (preguntado en 2025)."
     ]
@@ -2249,24 +2260,26 @@ window.TAI_TEMARIO.I = [
      "Validez (RD 255/2025): 2 años si el titular tiene menos de 5 años; 5 años de los 5 a los 30; 10 años de los 30 a los 70; y desde los 70, más de 10 años, con una fecha de caducidad concreta. Ya no existe el DNI «permanente» de nueva expedición, aunque los expedidos antes del 2-4-2025 siguen siendo válidos según la norma con la que se expidieron. Excepcionalmente cabe una validez de 1 año (imposibilidad temporal de tomar las huellas o de aportar documentos).",
      "Atención a las preguntas de exámenes antiguos: con el RD 1553/2005 el DNI era «permanente» desde los 70 años (así se preguntó en LI 2023 y PI 2022). Hoy la respuesta correcta es una validez superior a 10 años con fecha concreta.",
      "Evolución: DNIe (2006, con chip criptográfico), DNI 3.0 (2015, con NFC), DNI 4.0 (2021, formato europeo con código QR y la mención «Documento Nacional de Identidad / Identity Card») y DNI digital en el móvil (2025).",
-     "Chip: datos de filiación, fotografía, imagen de la firma manuscrita, impresiones dactilares y los certificados electrónicos de autenticación y de firma (el antiguo art. 11 hablaba de certificados reconocidos de autenticación y de firma y del certificado de la autoridad emisora). Las claves privadas se generan en el chip y no salen de él. En la zona de seguridad, accesible en lectura por el ciudadano en los Puntos de Actualización, están la fotografía y la imagen de la firma (preguntado en 2025).",
+     "Chip: datos de filiación, fotografía, imagen de la firma manuscrita, dos impresiones dactilares (no se incluyen las de los menores de 6 años) y los certificados electrónicos de autenticación y de firma (el antiguo art. 11 hablaba de certificados reconocidos de autenticación y de firma y del certificado de la autoridad emisora). Las claves privadas se generan en el chip y no salen de él. En la zona de seguridad, accesible en lectura por el ciudadano en los Puntos de Actualización, están la fotografía y la imagen de la firma (preguntado en 2025).",
+     "Validez de los CERTIFICADOS del DNI: 2 años (art. 11.3 del RD 255/2025), aunque la tarjeta dure 5 o 10. No la confundas con el máximo legal de 5 años de cualquier certificado cualificado (art. 4 de la Ley 6/2020). El tribunal ha dado por buenas las dos ideas: «24 meses» para el DNIe 3.0 (convocatoria de 2019) y «no podrá ser superior a cinco años» según la ley (2024). Lee qué norma cita el enunciado.",
+     "Renovación y duplicado: la renovación se puede tramitar en los últimos 180 días de vigencia (art. 8). El duplicado conserva la validez del documento que sustituye, salvo que a este le queden 90 días o menos: entonces se expide como una renovación (art. 9).",
      "La firma realizada con el DNI tiene, respecto de los datos consignados en forma electrónica, el mismo valor que la firma manuscrita. El PIN se cambia o desbloquea en los Puntos de Actualización del DNIe de las comisarías. Los certificados pueden activarse, renovarse o revocarse; su revocación no afecta a la validez del documento como identificación física.",
      "Algoritmos del DNIe 3.0 (preguntado en 2019): RSA, función hash SHA-256 y cifrado simétrico Triple DES y AES. Middleware para Android con NFC: DNIeDroid (preguntado en 2018).",
      "DNI digital (aplicación MiDNI de la Policía Nacional): permite acreditar la identidad de forma presencial con códigos QR firmados y temporales que la Policía genera en el momento (hace falta conexión de datos). Ofrece tres niveles: DNI EDAD (foto, nombre y mayoría de edad), DNI SIMPLE (foto, nombre, apellidos, sexo y validez) y DNI COMPLETO (todos los datos). Para activarlo hay que hacer un registro previo con el DNIe que vincula el teléfono, descargar la app y activarla. Solo se puede asociar un DNI por número de móvil.",
-     "Desde el 2-4-2026 (al terminar el plazo de adaptación de 12 meses de la disposición transitoria tercera), las entidades públicas y privadas están obligadas a aceptar MiDNI. La Junta Electoral Central lo autorizó para identificarse ante la Mesa en las elecciones generales del 29-11-2026. No sirve como documento de viaje. Su uso telemático y para firma electrónica se prevé en una segunda fase."
+     "Desde el 2-4-2026 (al terminar el plazo de adaptación de 12 meses de la disposición transitoria tercera), las entidades públicas y privadas están obligadas a aceptar MiDNI. La Junta Electoral Central lo autorizó para identificarse ante la Mesa en las elecciones generales del 29-11-2026, mostrando el código QR temporal. No sirve como documento de viaje. Su uso telemático y para firma electrónica se prevé en una segunda fase."
     ]
    },
    {
     "h": "6. Agenda Digital: España y Unión Europea",
     "lista": [
-     "España Digital 2026: actualización (2022) de la agenda España Digital 2025 (2020), alineada con el Plan de Recuperación, Transformación y Resiliencia. Se articula en ejes de transformación digital (infraestructuras y conectividad, ciberseguridad, competencias digitales, transformación de la Administración y de las empresas, economía del dato e inteligencia artificial y derechos digitales).",
-     "Planes asociados: Plan Nacional de Competencias Digitales, Plan de Digitalización de las Administraciones Públicas, Plan de Conectividad, Plan de Impulso de la Ciberseguridad y Estrategia Nacional de Inteligencia Artificial. La Agenda España Digital 2025 se articulaba en 10 ejes.",
+     "España Digital 2026: actualización (julio de 2022) de la agenda España Digital 2025 (julio de 2020), alineada con el Plan de Recuperación, Transformación y Resiliencia. Actúa en tres dimensiones (infraestructuras y tecnología, economía y personas). Mantiene los 10 ejes de 2020: conectividad digital; tecnología 5G; ciberseguridad; economía del dato e inteligencia artificial; transformación digital del sector público; de la empresa y emprendimiento digital; España, hub audiovisual; transformación digital sectorial y sostenible; competencias digitales, y derechos digitales. Añade 2 ejes transversales: PERTE y RETECH (redes territoriales de especialización tecnológica).",
+     "Planes asociados: Plan Nacional de Competencias Digitales, Plan de Digitalización de las Administraciones Públicas, Plan de Conectividad, Plan de Impulso de la Ciberseguridad y Estrategia Nacional de Inteligencia Artificial. La Agenda España Digital 2025 se articulaba en 10 ejes. Estrategia de Tecnologías Cuánticas de España 2025-2030: siete prioridades, entre ellas demostrar el impacto de la sensórica y la metrología cuánticas (preguntado en 2025).",
      "Carta de Derechos Digitales (2021): documento no normativo que recoge derechos de libertad, igualdad, participación, en el entorno laboral y empresarial, y garantías en entornos digitales.",
      "Década Digital de la UE (programa «Camino hacia la Década Digital», objetivos 2030): competencias (80 % de adultos con competencias digitales básicas y 20 millones de especialistas TIC), infraestructuras (conectividad gigabit para todos, 5G en zonas pobladas, chips), digitalización de empresas (75 % usando nube, IA o big data) y de los servicios públicos (100 % de los servicios públicos clave en línea, acceso a la historia clínica electrónica y uso de identificación electrónica).",
      "Ley 56/2007, de Medidas de Impulso de la Sociedad de la Información: obliga a determinadas empresas a ofrecer medios electrónicos de relación con sus clientes y regula la factura electrónica en la contratación pública.",
-     "Factura electrónica: es obligatoria para los proveedores de las AAPP (Ley 25/2013), a través del punto general de entrada FACe en la AGE. Entre empresas, la Ley 18/2022 («Crea y Crece») modificó la Ley 56/2007, y el RD 238/2026, de 25 de marzo (BOE de 31-3-2026), desarrolla el sistema español de factura electrónica B2B: formato estructurado, solución pública de la AEAT e información del estado de las facturas (aceptación y fecha de pago). La obligación se aplica 12 meses (empresas que facturan más de 8 millones de euros) o 24 meses (las demás) después de la orden ministerial que regule la solución pública.",
-     "No confundir con VERI*FACTU (RD 1007/2023, sistemas informáticos de facturación de la Ley Antifraude), cuya obligatoriedad se aplazó por el RDL 15/2025 al 1-1-2027 para las sociedades y al 1-7-2027 para el resto.",
-     "Preguntado en 2024 sobre la Ley 56/2007: los formatos estructurados de las facturas electrónicas deben permitir su visualización y emisión en distintos formatos y ser accesibles para las personas con discapacidad."
+     "Factura electrónica: es obligatoria para los proveedores de las AAPP (Ley 25/2013), a través del punto general de entrada FACe en la AGE. Entre empresas, la Ley 18/2022 («Crea y Crece») modificó la Ley 56/2007, y el RD 238/2026, de 25 de marzo (BOE de 31-3-2026), desarrolla el sistema español de factura electrónica B2B: formato estructurado, solución pública de la AEAT e información del estado de las facturas (aceptación y fecha de pago). La Orden HAC/1028/2026, de 2 de octubre (BOE de 5-10-2026), regula la solución pública y entró en vigor el 6-10-2026. Desde esa fecha se cuentan los plazos: 12 meses para quien factura más de 8 millones de euros al año (6-10-2027) y 24 meses para los demás (6-10-2028).",
+     "No confundir con VERI*FACTU (RD 1007/2023, sistemas informáticos de facturación de la Ley Antifraude), cuya obligatoriedad se ha aplazado al 6-10-2028 para todos los obligados por el RDL 43/2026, de 24 de noviembre, convalidado el 22-12-2026. Antes, el RDL 15/2025 la había fijado en el 1-1-2027 (sociedades) y el 1-7-2027 (resto).",
+     "Preguntado en 2024 sobre la Ley 56/2007: los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas LENGUAS OFICIALES existentes, para garantizar los derechos de los usuarios (art. 1.3). La opción que añade «y en inglés» es falsa."
     ]
    },
    {
@@ -2385,12 +2398,13 @@ window.TAI_TEMARIO.I = [
    "La Carta de Derechos Digitales no tiene carácter normativo.",
    "La regulación vigente del DNI es el RD 255/2025; el RD 1553/2005 está derogado desde el 2-4-2025.",
    "MiDNI sirve para identificarse presencialmente, pero no es documento de viaje.",
-   "Factura B2B: el RD 238/2026 ya está aprobado, pero la obligación empieza 12 o 24 meses después de la orden ministerial de la solución pública.",
+   "Factura B2B (RD 238/2026): obligatoria desde el 6-10-2027 (más de 8 millones de euros) y desde el 6-10-2028 (resto). VERI*FACTU es otra obligación: 6-10-2028 para todos.",
    "PAdES es el formato de firma avanzada para PDF (ETSI); no es «propietario».",
    "LSSI: las infracciones LEVES prescriben a los 6 meses, pero las sanciones leves, al año.",
    "Acuse de recibo de la aceptación en la contratación electrónica: 24 horas (art. 28 LSSI).",
    "Los prestadores no cualificados no necesitan autorización, pero comunican su actividad en 3 meses (art. 12 Ley 6/2020).",
-   "AdES-T añade un sello de tiempo; AdES-XL, los certificados y la información de revocación completos."
+   "AdES-T añade un sello de tiempo; AdES-XL, los certificados y la información de revocación completos.",
+   "Los certificados del DNI duran 2 años; la tarjeta, 2, 5, 10 o más de 10 según la edad."
   ],
   "flashcards": [
    {
@@ -2452,6 +2466,18 @@ window.TAI_TEMARIO.I = [
    {
     "f": "¿Qué fue STORK?",
     "b": "El proyecto europeo piloto de interoperabilidad de identidades electrónicas, antecedente de los nodos eIDAS."
+   },
+   {
+    "f": "Validez de los certificados del DNI",
+    "b": "2 años (art. 11.3 del RD 255/2025), aunque la tarjeta dure más."
+   },
+   {
+    "f": "Fechas de la factura electrónica entre empresas",
+    "b": "6-10-2027, si facturan más de 8 millones de euros; 6-10-2028, el resto."
+   },
+   {
+    "f": "Ejes de España Digital 2026",
+    "b": "Los 10 de España Digital 2025 más 2 transversales: PERTE y RETECH."
    }
   ]
  },
@@ -2601,7 +2627,7 @@ window.TAI_TEMARIO.I = [
      "Seguridad del tratamiento (art. 32): medidas adecuadas al riesgo (seudonimización y cifrado, confidencialidad, integridad, disponibilidad y resiliencia, restauración y verificación periódica). En el sector público, se aplican las medidas del Esquema Nacional de Seguridad (DA 1.ª LOPDGDD).",
      "Notificación de violaciones de seguridad (brechas): a la autoridad de control sin dilación indebida y, a ser posible, en 72 horas desde que se tenga constancia, salvo que sea improbable que constituya un riesgo (art. 33). Comunicación a los interesados sin dilación cuando entrañe un alto riesgo para sus derechos (art. 34).",
      "Evaluación de impacto (EIPD, art. 35): obligatoria cuando sea probable un alto riesgo (perfiles con efectos significativos, tratamiento a gran escala de categorías especiales, observación sistemática a gran escala de zonas públicas). Consulta previa a la autoridad si el riesgo sigue siendo alto (art. 36).",
-     "Delegado de Protección de Datos (DPD, arts. 37-39): obligatorio en autoridades y organismos públicos, en entidades cuya actividad principal sea la observación habitual y sistemática a gran escala y en tratamientos a gran escala de categorías especiales; la LOPDGDD (art. 34) amplía la lista (colegios profesionales, centros docentes, proveedores de internet, entidades financieras y aseguradoras, centros sanitarios, etc.). Funciones: informar y asesorar, supervisar el cumplimiento, asesorar sobre la EIPD, cooperar con la autoridad y ser su punto de contacto. Actúa con independencia y no puede ser destituido por desempeñar sus funciones.",
+     "Delegado de Protección de Datos (DPD, arts. 37-39): obligatorio en autoridades y organismos públicos (excepto los tribunales cuando ejercen su función judicial), en entidades cuya actividad principal sea la observación habitual y sistemática a gran escala y en tratamientos a gran escala de categorías especiales; la LOPDGDD (art. 34) amplía la lista (colegios profesionales, centros docentes, proveedores de internet, entidades financieras y aseguradoras, centros sanitarios, etc.). Funciones: informar y asesorar, supervisar el cumplimiento, asesorar sobre la EIPD, cooperar con la autoridad y ser su punto de contacto. Actúa con independencia y no puede ser destituido por desempeñar sus funciones.",
      "Transferencias internacionales (arts. 44-50): permitidas a países con decisión de adecuación de la Comisión o con garantías adecuadas (cláusulas contractuales tipo, normas corporativas vinculantes, códigos de conducta, certificaciones) o excepciones específicas."
     ]
    },
@@ -2609,7 +2635,7 @@ window.TAI_TEMARIO.I = [
     "h": "5. Autoridades de control y régimen sancionador",
     "lista": [
      "Agencia Española de Protección de Datos (AEPD): autoridad administrativa independiente, con personalidad jurídica propia; su Presidencia y su Adjunto tienen un mandato de 5 años, renovable por otro periodo igual, y los nombra el Consejo de Ministros por real decreto (art. 48). Existen autoridades autonómicas (Cataluña, País Vasco, Andalucía…). En la UE coordina el Comité Europeo de Protección de Datos (CEPD), con mecanismo de ventanilla única para tratamientos transfronterizos.",
-     "Multas del RGPD (art. 83): hasta 10 millones de euros o el 2 % del volumen de negocio total anual mundial (obligaciones de responsable y encargado), y hasta 20 millones o el 4 % (principios, bases, derechos y transferencias), la cuantía mayor.",
+     "Multas del RGPD (art. 83): hasta 10 millones de euros o el 2 % del volumen de negocio total anual mundial (obligaciones de responsable y encargado, arts. 8, 11, 25 a 39, 42 y 43), y hasta 20 millones o el 4 % (principios, bases, derechos y transferencias), la cuantía mayor.",
      "Prescripción de infracciones según la LOPDGDD: muy graves, 3 años; graves, 2 años; leves, 1 año. De las sanciones: hasta 40.000 €, 1 año; de 40.001 a 300.000 €, 2 años; más de 300.000 €, 3 años.",
      "Administraciones públicas (art. 77 LOPDGDD): no se les imponen multas administrativas; la autoridad dicta una resolución que DECLARA LA INFRACCIÓN y fija las medidas para que cese la conducta o se corrijan sus efectos. También propone actuaciones disciplinarias si hay indicios suficientes, comunica la resolución al Defensor del Pueblo y la publica en su web. El texto original de 2018 hablaba de «apercibimiento»; el vigente ya no."
     ]
@@ -2656,12 +2682,13 @@ window.TAI_TEMARIO.I = [
     },
     "lista": [
      "Modelos de IA de uso general (GPAI): documentación técnica, información a los proveedores posteriores, política de respeto a los derechos de autor y resumen de los datos de entrenamiento; si presentan riesgo sistémico, además evaluación de modelos, mitigación de riesgos, notificación de incidentes graves y ciberseguridad.",
-     "Alfabetización en IA (art. 4): proveedores y responsables del despliegue deben garantizar un nivel suficiente de conocimientos de su personal (aplicable desde el 2-2-2025).",
-     "Calendario (actualizado por el Reglamento (UE) 2026/1744, Ómnibus Digital sobre IA, en vigor desde el 27-7-2026): prohibiciones y alfabetización, 2-2-2025; gobernanza, sanciones y modelos de uso general, 2-8-2025; aplicación general, incluidas las obligaciones de transparencia del art. 50, 2-8-2026; sistemas de alto riesgo del anexo III, 2-12-2027 (antes 2-8-2026); alto riesgo vinculado a productos del anexo I, 2-8-2028 (antes 2-8-2027). El Ómnibus NO es una moratoria general: las prohibiciones, la alfabetización, los modelos de uso general y la transparencia ya son exigibles.",
-     "Sanciones: hasta 35 millones de euros o el 7 % del volumen de negocio mundial por prácticas prohibidas; hasta 15 millones o el 3 % por otros incumplimientos; hasta 7,5 millones o el 1 % por información incorrecta.",
-     "Gobernanza: Oficina Europea de IA (en la Comisión), Comité Europeo de IA, foro consultivo y grupo de expertos científicos. En España, la Agencia Española de Supervisión de la Inteligencia Artificial (AESIA), con sede en A Coruña, es la autoridad de vigilancia del mercado; existe un entorno controlado de pruebas (sandbox) regulado por el RD 817/2023.",
-     "Ómnibus Digital sobre IA (Reglamento (UE) 2026/1744, propuesto por la Comisión el 19-11-2025, aprobado por el Consejo el 29-6-2026 y publicado en el DOUE en julio de 2026): además del aplazamiento del alto riesgo, prohíbe expresamente los sistemas de «nudificación» y de generación de material de abuso sexual infantil, aclara el periodo de gracia del art. 111.2 y facilita la coordinación con la legislación sectorial y con la evaluación de impacto del RGPD.",
-     "En España, el Proyecto de Ley Orgánica para el buen uso y la gobernanza de la IA (Consejo de Ministros de 26-5-2026, en el Congreso desde junio de 2026) designaba las autoridades de supervisión, fijaba sanciones de hasta 35 millones de euros, obligaba a etiquetar el contenido generado por IA y regulaba el buen uso de la IA en el sector público estatal. Con la disolución de las Cortes en octubre de 2026 caducan los asuntos pendientes (art. 207 del Reglamento del Congreso), así que no llegó a ser ley y tendría que volver a presentarse. Mientras tanto, el RIA se aplica directamente y la AESIA ejerce sus funciones."
+     "Alfabetización en IA (art. 4, aplicable desde el 2-2-2025): el texto original obligaba a garantizar un nivel suficiente de conocimientos del personal. Desde el Ómnibus, proveedores y responsables del despliegue deben adoptar MEDIDAS para apoyar la alfabetización, sin garantizar un nivel concreto.",
+     "Calendario (actualizado por el Reglamento (UE) 2026/1744, Ómnibus Digital sobre IA, en vigor desde el 27-7-2026): prohibiciones y alfabetización, 2-2-2025; gobernanza, sanciones y modelos de uso general, 2-8-2025; aplicación general, incluidas las obligaciones de transparencia del art. 50, 2-8-2026 (los sistemas generativos comercializados antes de esa fecha tuvieron hasta el 2-12-2026 para marcar el contenido sintético, art. 111.4); sistemas de alto riesgo del anexo III, 2-12-2027 (antes 2-8-2026); alto riesgo vinculado a productos del anexo I, 2-8-2028 (antes 2-8-2027). El Ómnibus NO es una moratoria general: las prohibiciones, la alfabetización, los modelos de uso general y la transparencia ya son exigibles.",
+     "Sanciones: hasta 35 millones de euros o el 7 % del volumen de negocio mundial por prácticas prohibidas; hasta 15 millones o el 3 % por otros incumplimientos; hasta 7,5 millones o el 1 % por información incorrecta. Se aplica la cuantía MAYOR; en las pymes y empresas emergentes, la MENOR (art. 99.6).",
+     "Gobernanza: Oficina Europea de IA (en la Comisión), Comité Europeo de IA, foro consultivo y grupo de expertos científicos. En España, la Agencia Española de Supervisión de la Inteligencia Artificial (AESIA), con sede en A Coruña y Estatuto aprobado por el RD 729/2023, es la agencia estatal creada para supervisar la IA. Su designación formal como autoridad de vigilancia del mercado del Reglamento figuraba en el proyecto de ley que caducó, así que sigue pendiente, igual que el régimen sancionador español. El RD 817/2023 reguló el primer entorno controlado de pruebas (sandbox) con una vigencia máxima de 36 meses, terminada el 10-11-2026; el Reglamento obliga a tener al menos uno nacional en funcionamiento el 2-8-2027.",
+     "Ómnibus Digital sobre IA (Reglamento (UE) 2026/1744, propuesto por la Comisión el 19-11-2025, firmado el 8-7-2026 y publicado en el DOUE el 24-7-2026): además del aplazamiento del alto riesgo, prohíbe expresamente los sistemas de «nudificación» y de generación de material de abuso sexual infantil, aclara el periodo de gracia del art. 111.2 y facilita la coordinación con la legislación sectorial y con la evaluación de impacto del RGPD.",
+     "En España, el Proyecto de Ley Orgánica para el buen uso y la gobernanza de la IA (Consejo de Ministros de 26-5-2026, en el Congreso desde junio de 2026) designaba las autoridades de supervisión, fijaba sanciones de hasta 35 millones de euros, obligaba a etiquetar el contenido generado por IA y regulaba el buen uso de la IA en el sector público estatal. Con la disolución de las Cortes en octubre de 2026 caducan los asuntos pendientes (art. 207 del Reglamento del Congreso), así que no llegó a ser ley y tendría que volver a presentarse. Mientras tanto, el RIA se aplica directamente.",
+     "Ómnibus digital sobre el RGPD: es otra propuesta distinta (Comisión, 19-11-2025) y a diciembre de 2026 NO está aprobada. Propone, entre otros cambios, notificar las brechas en 96 horas; hoy el plazo sigue siendo de 72."
     ]
    },
    {
@@ -2698,7 +2725,7 @@ window.TAI_TEMARIO.I = [
       ],
       [
        "22 · Videovigilancia",
-       "Supresión en 1 mes como máximo. La vía pública solo se capta en lo imprescindible. Nunca el interior de un domicilio"
+       "Supresión en 1 mes como máximo, sin bloqueo posterior. Si las imágenes prueban un acto contra personas o bienes, se entregan a la autoridad en 72 horas. La vía pública solo se capta en lo imprescindible. Nunca el interior de un domicilio"
       ],
       [
        "32 · Bloqueo",
@@ -2750,9 +2777,9 @@ window.TAI_TEMARIO.I = [
      ]
     },
     "lista": [
-     "Infracciones MUY GRAVES (art. 72, prescriben a los 3 años): vulnerar los principios del art. 5 RGPD, tratar datos sin base de licitud, incumplir los requisitos del consentimiento o usar los datos para una finalidad incompatible.",
-     "Infracciones GRAVES (art. 73, prescriben a los 2 años): tratar datos de un menor sin recabar el consentimiento debido, no acreditar esfuerzos razonables para verificarlo u obstaculizar reiteradamente los derechos.",
-     "Infracciones LEVES (art. 74, prescriben al año): incumplimientos de carácter meramente formal, como no facilitar toda la información exigida.",
+     "Infracciones MUY GRAVES (art. 72, prescriben a los 3 años): vulnerar los principios del art. 5 RGPD, tratar datos sin base de licitud, incumplir los requisitos del consentimiento, usar los datos para una finalidad incompatible, OMITIR el deber de informar, impedir u obstaculizar los derechos de los arts. 15 a 22 o no atenderlos reiteradamente, o incumplir el deber de bloqueo.",
+     "Infracciones GRAVES (art. 73, prescriben a los 2 años): tratar datos de un menor sin recabar el consentimiento debido, no acreditar esfuerzos razonables para verificarlo, no adoptar medidas de seguridad adecuadas, no notificar una brecha a la autoridad, no llevar el registro de actividades o no designar un DPD obligatorio.",
+     "Infracciones LEVES (art. 74, prescriben al año): incumplimientos de carácter meramente formal, como no facilitar TODA la información exigida, no atender una solicitud de derechos aislada o notificar una brecha tarde o de forma incompleta.",
      "La inscripción de ficheros en la AEPD ya no existe desde el RGPD: la sustituye el registro de actividades de tratamiento, que lleva la propia organización (preguntado en examen).",
      "Ámbito material del RGPD (art. 2): tratamiento total o parcialmente automatizado, y tratamiento no automatizado de datos contenidos o destinados a un FICHERO (preguntado en examen)."
     ]
@@ -2785,7 +2812,7 @@ window.TAI_TEMARIO.I = [
    "Las autoridades públicas no pueden usar el interés legítimo como base jurídica en el ejercicio de sus funciones.",
    "Portabilidad solo si el tratamiento se basa en consentimiento o contrato y se realiza por medios automatizados.",
    "Las AAPP no reciben multas por infringir la protección de datos: resolución que declara la infracción con medidas correctoras (el «apercibimiento» del art. 77 es la redacción antigua).",
-   "El DPD es obligatorio en TODAS las autoridades y organismos públicos.",
+   "El DPD es obligatorio en TODAS las autoridades y organismos públicos; la única excepción son los tribunales en ejercicio de su función judicial (art. 37.1.a RGPD).",
    "Responsabilidad proactiva = cumplir y poder demostrarlo.",
    "Datos seudonimizados siguen siendo datos personales; los anonimizados no.",
    "Reglamento de IA: los chatbots son de riesgo limitado (transparencia), no de alto riesgo.",
@@ -2795,7 +2822,8 @@ window.TAI_TEMARIO.I = [
    "La falta de respuesta de la AEPD en 6 meses en una reclamación de derechos permite considerarla estimada; el procedimiento por infracción caduca a los 12 meses.",
    "El DPD responde a una reclamación previa en 2 meses; el responsable atiende un derecho en 1 mes.",
    "Bloquear no es borrar: los datos se conservan sin tratarlos durante el plazo de prescripción.",
-   "El art. 77 ya no usa «apercibimiento» para las Administraciones, pero el art. 64.3 sí permite a la AEPD dirigir un apercibimiento a otros responsables."
+   "El art. 77 ya no usa «apercibimiento» para las Administraciones, pero el art. 64.3 sí permite a la AEPD dirigir un apercibimiento a otros responsables.",
+   "Omitir el deber de informar es infracción MUY GRAVE; no facilitar TODA la información, leve. Obstaculizar o no atender reiteradamente los derechos es MUY GRAVE; no atender una solicitud aislada, leve."
   ],
   "flashcards": [
    {

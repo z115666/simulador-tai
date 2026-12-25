@@ -36,7 +36,7 @@
    "url": "https://www.boe.es/eli/es/lo/1980/01/18/2/con"
   }
  ],
- "resumen": "Segundo tema del Bloque I, con 18 preguntas oficiales de 2018 a 2025, casi todas literales de la Constitución. Cubre las Cortes Generales (naturaleza, bicameralismo imperfecto, composición y elección del Congreso y del Senado, con el sistema electoral de la LOREG); el estatuto de los parlamentarios; la organización y el funcionamiento de las Cámaras (Mesa, Junta de Portavoces, grupos, Comisiones, Diputación Permanente, sesiones y mayorías); las fuentes con rango de ley y el procedimiento legislativo; el referéndum y los tratados internacionales; el Tribunal Constitucional (composición, órganos, competencias, legitimación y efectos de las sentencias) y el Defensor del Pueblo. Incluye la situación institucional a diciembre de 2026: Cortes disueltas por el RD 806/2026, elecciones del 29 de noviembre, constitución de las Cámaras de la XVI legislatura el 23 de diciembre, renovación pendiente del tercio del TC que corresponde al Senado y Defensora del Pueblo en funciones.",
+ "resumen": "Segundo tema del Bloque I, con 18 preguntas oficiales de 2018 a 2025, casi todas literales de la Constitución. Cubre las Cortes Generales (naturaleza, bicameralismo imperfecto, composición y elección del Congreso y del Senado, con el sistema electoral de la LOREG); el estatuto de los parlamentarios; la organización y el funcionamiento de las Cámaras (Mesa, Junta de Portavoces, grupos, Comisiones, Diputación Permanente, sesiones y mayorías); las fuentes con rango de ley y el procedimiento legislativo; el referéndum y los tratados internacionales; el Tribunal Constitucional (composición, órganos, competencias, legitimación y efectos de las sentencias) y el Defensor del Pueblo. Incluye la situación institucional a diciembre de 2026: Cortes disueltas por el RD 806/2026, elecciones del 29 de noviembre, Cámaras de la XVI legislatura constituidas el 23 de diciembre, renovación pendiente del tercio del TC que corresponde al Senado y Defensora del Pueblo en funciones.",
  "clave": [
   "Cortes Generales = Congreso + Senado (art. 66.1). Representan al pueblo español, ejercen la potestad legislativa, aprueban los Presupuestos, controlan al Gobierno y son inviolables.",
   "Congreso: entre 300 y 400 diputados (la LOREG fija 350); circunscripción provincial; Ceuta y Melilla, 1 diputado cada una; representación proporcional (D’Hondt, barrera del 3 % por circunscripción); 4 años.",
@@ -93,12 +93,12 @@
    "h": "2. El sistema electoral (art. 68 y 69 CE y LOREG)",
    "lista": [
     "Sufragio universal, libre, igual, directo y secreto (arts. 68.1 y 69.2). Son electores y elegibles todos los españoles en pleno uso de sus derechos políticos (art. 68.5); la ley reconoce y el Estado facilita el voto de los españoles que residen fuera de España. La LO 12/2022 suprimió el «voto rogado» de los residentes en el extranjero.",
-    "Congreso: la LOREG asigna 2 diputados mínimos a cada provincia, 1 a Ceuta y 1 a Melilla (102 en total) y reparte los 248 restantes en proporción a la población. Listas cerradas y bloqueadas, fórmula D’Hondt y barrera del 3 % de los votos válidos en cada circunscripción.",
-    "Senado: sistema mayoritario con listas abiertas y voto limitado: en las provincias de 4 senadores cada elector puede votar hasta 3 candidatos (2 en las islas de 3, 1 en las de 1 y 1 en Ceuta y Melilla). Salen elegidos los más votados.",
+    "Congreso: la LOREG asigna 2 diputados mínimos a cada provincia, 1 a Ceuta y 1 a Melilla (102 en total) y reparte los 248 restantes en proporción a la población. Listas cerradas y bloqueadas, fórmula D’Hondt y barrera del 3 % de los votos válidos en cada circunscripción. En Ceuta y en Melilla, que eligen un solo diputado, gana el candidato más votado (art. 163.2 LOREG).",
+    "Senado: sistema mayoritario con listas abiertas y voto limitado: en las provincias de 4 senadores cada elector puede votar hasta 3 candidatos (2 en Gran Canaria, Mallorca, Tenerife, Ceuta y Melilla, y 1 en las demás islas; art. 166 LOREG). Salen elegidos los más votados.",
     "Senadores autonómicos (art. 69.5): cada comunidad autónoma designa 1 senador y otro más por cada millón de habitantes de su territorio, normalmente a través de su Asamblea legislativa y garantizando la representación proporcional. Su número varía con el censo.",
     "Mandato (arts. 68.4 y 69.6): 4 años desde la elección o hasta el día de la disolución de la Cámara.",
     "Plazos (art. 68.6): las elecciones se celebran entre 30 y 60 días desde la terminación del mandato, y el Congreso electo debe ser convocado dentro de los 25 días siguientes a la celebración de las elecciones.",
-    "Ejemplo real de 2026: el RD 806/2026, de 5 de octubre, disolvió anticipadamente el Congreso y el Senado al amparo del art. 115 y convocó elecciones para el 29 de noviembre de 2026. Las nuevas Cámaras de la XVI legislatura se constituyen el 23 de diciembre de 2026, dentro del plazo de 25 días del art. 68.6."
+    "Ejemplo real de 2026: el RD 806/2026, de 5 de octubre, disolvió anticipadamente el Congreso y el Senado al amparo del art. 115 y convocó elecciones para el 29 de noviembre de 2026. Las nuevas Cámaras de la XVI legislatura se constituyeron el 23 de diciembre de 2026, dentro del plazo de 25 días del art. 68.6: Cayetana Álvarez de Toledo preside el Congreso y Pedro Rollán, el Senado."
    ]
   },
   {
@@ -134,8 +134,8 @@
      ],
      [
       "Junta de Portavoces",
-      "Portavoces de los grupos con el Presidente; voto ponderado según el número de miembros de cada grupo; fija el orden del día con la Mesa",
-      "Ídem"
+      "Portavoces de los grupos con el Presidente; voto ponderado según el número de miembros de cada grupo. El orden del día del Pleno lo fija el Presidente de acuerdo con la Junta (art. 67 del Reglamento)",
+      "Portavoces de los grupos con el Presidente. El orden del día del Pleno lo fija el Presidente de acuerdo con la Mesa y OÍDA la Junta (art. 71 del Reglamento)"
      ],
      [
       "Grupos parlamentarios",
@@ -168,7 +168,7 @@
     "Comisiones de investigación (art. 76): sobre cualquier asunto de interés público; sus conclusiones no vinculan a los tribunales; es obligatorio comparecer cuando se requiera.",
     "Diputación Permanente (art. 78): una en cada Cámara, con un mínimo de 21 miembros que representan a los grupos en proporción a su importancia numérica, presidida por el Presidente de la Cámara. Funciones: pedir sesiones extraordinarias, asumir las facultades sobre decretos-leyes (art. 86) y estados de alarma, excepción y sitio (art. 116) cuando las Cámaras estén disueltas o haya expirado su mandato, y velar por los poderes de las Cámaras cuando no estén reunidas. Actúa hasta la constitución de las nuevas Cortes.",
     "Acuerdos (art. 79): las Cámaras deben estar reunidas reglamentariamente y con asistencia de la mayoría de sus miembros; los acuerdos se adoptan por mayoría de los miembros presentes, salvo mayorías especiales. El voto es personal e indelegable. Las sesiones plenarias son públicas salvo acuerdo en contrario (art. 80).",
-    "Art. 74: las Cámaras se reúnen en sesión conjunta para ejercer las competencias no legislativas que el Título II atribuye expresamente a las Cortes Generales (por ejemplo, proclamar al Rey o al Príncipe heredero, art. 61). Algunas decisiones se adoptan por mayoría de cada Cámara en procedimiento iniciado en el Congreso (por ejemplo, autorizar tratados del art. 94.1 o distribuir el Fondo de Compensación Interterritorial). Si no hay acuerdo, una Comisión Mixta intenta conciliar y, si no lo consigue, decide el Congreso por mayoría absoluta.",
+    "Art. 74: las Cámaras se reúnen en sesión conjunta para ejercer las competencias no legislativas que el Título II atribuye expresamente a las Cortes Generales (por ejemplo, proclamar al Rey o al Príncipe heredero, art. 61). Tres decisiones se adoptan por mayoría de cada Cámara (art. 74.2): autorizar los tratados del art. 94.1, que empieza en el CONGRESO, y autorizar los acuerdos de cooperación entre comunidades autónomas (art. 145.2) y distribuir el Fondo de Compensación Interterritorial (art. 158.2), que empiezan en el SENADO. Si no hay acuerdo, una Comisión Mixta intenta conciliar y, si no lo consigue, decide el Congreso por mayoría absoluta.",
     "Art. 77: las Cámaras pueden recibir peticiones individuales y colectivas, siempre por escrito; queda prohibida la presentación directa por manifestaciones ciudadanas. Pueden remitirlas al Gobierno, que está obligado a explicarse sobre su contenido cuando las Cámaras lo exijan.",
     "Mayorías que conviene distinguir: simple (más síes que noes entre los presentes), absoluta (más de la mitad de los miembros de derecho: 176 diputados de 350) y cualificadas (3/5 o 2/3 de los miembros)."
    ]
@@ -250,7 +250,7 @@
      ],
      [
       "Mandato",
-      "9 años, renovación por terceras partes cada 3 años; no pueden ser reelegidos inmediatamente (salvo si el mandato anterior fue inferior a 3 años)"
+      "9 años, renovación por terceras partes cada 3 años; no pueden ser reelegidos inmediatamente (salvo si ocuparon el cargo por un plazo no superior a 3 años, art. 16.4 LOTC)"
      ],
      [
       "Presidente (art. 160)",
@@ -271,7 +271,7 @@
     "Si un tercio no se renueva a tiempo, los magistrados salientes siguen en funciones hasta que toman posesión quienes les sustituyen (art. 17.2 LOTC). Si se renueva con retraso, el mandato de los nuevos se acorta en el tiempo de retraso, para mantener el calendario de tercios (art. 16.5 LOTC).",
     "Situación a diciembre de 2026: el tercio que propone el Senado (cuatro magistrados, entre ellos el Presidente, Cándido Conde-Pumpido) tiene el mandato vencido desde diciembre de 2025 y sigue pendiente de renovación tras varios aplazamientos y la disolución de las Cortes.",
     "El Presidente y el Vicepresidente los elige el Pleno por mayoría absoluta en primera votación (o simple en la segunda) para 3 años, y los nombra el Rey. El Vicepresidente sustituye al Presidente y preside la Sala Segunda.",
-    "Los magistrados son independientes e inamovibles y solo pueden cesar por las causas tasadas del art. 23 LOTC: renuncia, expiración del plazo, incapacidad, incompatibilidad, falta de diligencia, violación de la reserva o condena por delito doloso."
+    "Los magistrados son independientes e inamovibles y solo pueden cesar por las causas tasadas del art. 23 LOTC: renuncia, expiración del plazo, incapacidad, incompatibilidad, falta de diligencia, violación de la reserva, o responsabilidad civil por dolo o condena por delito doloso o por culpa grave."
    ]
   },
   {
@@ -286,7 +286,7 @@
      [
       "Recurso de inconstitucionalidad (art. 161.1.a)",
       "Leyes y disposiciones normativas con fuerza de ley",
-      "Presidente del Gobierno, Defensor del Pueblo, 50 diputados, 50 senadores y los órganos colegiados ejecutivos y Asambleas de las CCAA (art. 162.1.a). Plazo: 3 meses desde la publicación (9 meses si hay negociación en la Comisión Bilateral, art. 33.2 LOTC)"
+      "Presidente del Gobierno, Defensor del Pueblo, 50 diputados, 50 senadores y los órganos colegiados ejecutivos y Asambleas de las CCAA (art. 162.1.a). Plazo: 3 meses desde la publicación (9 meses, solo para el Presidente del Gobierno y los ejecutivos autonómicos, si hay negociación en la Comisión Bilateral, art. 33.2 LOTC)"
      ],
      [
       "Cuestión de inconstitucionalidad (art. 163)",
@@ -358,6 +358,15 @@
     "Trampas típicas: cambiar «Congreso» por «Cortes Generales» en las mayorías, «mínimo» por «máximo» en la Diputación Permanente, «5 meses» por «3» en el art. 161.2, o atribuir al Senado lo que es del Congreso.",
     "Este tema se completa con el I.3 (Gobierno, investidura, moción de censura y cuestión de confianza) y el I.1 (garantías y amparo)."
    ]
+  },
+  {
+   "h": "13. Casos resueltos: escaños, mayorías y plazos",
+   "lista": [
+    "D’Hondt con barrera. Circunscripción de 5 diputados y 200.000 votos válidos: A 90.000, B 60.000, C 28.000, D 16.000, E 5.000 y 1.000 en blanco. Barrera: 3 % de 200.000 = 6.000 votos, así que E queda fuera. Cocientes de A: 90.000, 45.000, 30.000; de B: 60.000, 30.000; de C: 28.000. Los cinco mayores son 90.000, 60.000, 45.000, 30.000 y 30.000: A obtiene 3 y B, 2. C se queda sin escaño con el 14 % de los votos. Los votos en blanco cuentan como válidos para calcular la barrera; los nulos, no.",
+    "Mayorías en un Congreso de 350: absoluta, 176; tres quintos, 210; dos tercios, 234 (350 × 2/3 = 233,3, y se redondea hacia arriba). Con 340 diputados presentes, 160 síes, 150 noes y 30 abstenciones, se alcanza la mayoría simple, pero no la absoluta.",
+    "Plazos de 2026: el decreto de convocatoria se publicó el 6 de octubre y las elecciones fueron 54 días después, el 29 de noviembre (art. 42.1 LOREG). El Congreso debía convocarse en los 25 días siguientes, es decir, como máximo el 24 de diciembre; se constituyó el 23.",
+    "Veto del Senado a un proyecto de ley: si se interpone el 10 de marzo, el Congreso puede levantarlo ese mismo mes con 176 votos o, desde el 10 de mayo, por mayoría simple."
+   ]
   }
  ],
  "trampas": [
@@ -378,7 +387,9 @@
   "Los grupos del Senado requieren 10 senadores; los del Congreso, 15 diputados (o 5 con el 15 % en sus circunscripciones o el 5 % nacional).",
   "El TC la componen 12 magistrados y el Senado elige a los suyos entre candidatos de las Asambleas autonómicas, no de los Gobiernos autonómicos.",
   "Las sentencias del TC no admiten recurso y producen efectos frente a todos desde el día siguiente a su publicación en el BOE.",
-  "El Defensor del Pueblo no puede anular actos administrativos ni intervenir en asuntos pendientes de resolución judicial; hace recomendaciones, advertencias y sugerencias."
+  "El Defensor del Pueblo no puede anular actos administrativos ni intervenir en asuntos pendientes de resolución judicial; hace recomendaciones, advertencias y sugerencias.",
+  "Votar al Senado en Ceuta o Melilla: se eligen 2 senadores y cada elector marca hasta 2 candidatos. En las provincias, hasta 3 de 4.",
+  "Art. 74.2: los tratados del 94.1 empiezan en el Congreso; los acuerdos entre comunidades (145.2) y el Fondo de Compensación (158.2), en el Senado."
  ],
  "flashcards": [
   {

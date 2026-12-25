@@ -100,6 +100,10 @@ def _L(h):
     v=[int(h[i:i+2],16)/255 for i in(0,2,4)]; v=[x/12.92 if x<=.04045 else((x+.055)/1.055)**2.4 for x in v]; return .2126*v[0]+.7152*v[1]+.0722*v[2]
 ok('Contraste III.8',[round(1.05/(_L(h)+.05),2) for h in('000000','767676','777777','ff0000')]==[21.0,4.54,4.48,4.0] and 78+9-1==86)
 ok('Proyecto III.9',(max(3+5+4+2,3+2+4+2,3+2+6+2),(4+28+16)/6,(16-4)/6,9-7+2,120/24)==(14,8,2,4,5))
+def _dh(v,n):
+    q=sorted(((x/k,p) for p,x in v.items() for k in range(1,n+1)),reverse=True)[:n]; return {p:sum(a==p for _,a in q) for p in v}
+import math,datetime as _d
+ok("Bloque I",(_dh({'A':90000,'B':60000,'C':28000,'D':16000},5),350//2+1,350*3//5,math.ceil(700/3),max(20,.04*1000),min(35e6,.07*10e6),1500000+500000,_d.date(2026,10,6)+_d.timedelta(54),_d.date(2026,11,29)+_d.timedelta(25))==({'A':3,'B':2,'C':0,'D':0},176,210,234,40,.07*10e6,2000000,_d.date(2026,11,29),_d.date(2026,12,24)))
 for n,c in r: 
     if not c: print('MAL',n)
 print(len(r),'cálculos;',sum(c for _,c in r),'correctos')

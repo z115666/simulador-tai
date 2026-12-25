@@ -7,8 +7,8 @@ window.TAI_VERIF = {
  },
  "I-2": {
   "n": "ok",
-  "f": "22-12-2026",
-  "d": "Tema leído entero; los datos legales se han contrastado con el texto consolidado del BOE."
+  "f": "25-12-2026",
+  "d": "Tema leído entero por segunda vez; contrastado con el texto consolidado del BOE (Constitución, LOTC, LOREG, Ley Orgánica del Defensor del Pueblo y Reglamentos de las Cámaras). La situación institucional de diciembre de 2026 procede de prensa."
  },
  "I-3": {
   "n": "ok",
@@ -26,14 +26,14 @@ window.TAI_VERIF = {
   "d": "Tema leído entero; los datos legales se han contrastado con el texto consolidado del BOE."
  },
  "I-6": {
-  "n": "ok",
-  "f": "22-12-2026",
-  "d": "Tema leído entero; los datos legales se han contrastado con el texto consolidado del BOE."
+  "n": "parcial",
+  "f": "25-12-2026",
+  "d": "Tema leído entero por segunda vez. LSSI, Ley 6/2020, Ley 39/2015, Ley 56/2007, RD 255/2025 y RD 238/2026, contrastados con el BOE; fechas de la factura electrónica, con la AEAT. Pendiente de cotejar con el texto oficial: articulado de eIDAS, formatos de firma ETSI, características del chip del DNI y objetivos de la Década Digital."
  },
  "I-7": {
-  "n": "ok",
-  "f": "22-12-2026",
-  "d": "Tema leído entero; los datos legales se han contrastado con el texto consolidado del BOE."
+  "n": "parcial",
+  "f": "25-12-2026",
+  "d": "Tema leído entero por segunda vez. LOPDGDD contrastada con el BOE; RGPD, con el texto consolidado de la AEPD; Ómnibus de IA y sanciones, con textos oficiales de la UE. Pendiente de cotejar con el texto oficial: clasificación de riesgos y obligaciones de los modelos de uso general del Reglamento de IA, y vigencia del RD 817/2023 en el BOE."
  },
  "I-8": {
   "n": "ok",

@@ -14136,6 +14136,291 @@
    "c": 3,
    "e": "Es un cambio incompatible: sube MAYOR, y MENOR y PARCHE vuelven a cero.",
    "src": "propia"
+  },
+  {
+   "id": "P943",
+   "b": "I",
+   "t": 2,
+   "q": "En unas elecciones al Senado, ¿a cuántos candidatos puede votar como máximo un elector de Ceuta?",
+   "o": [
+    "A uno",
+    "A dos",
+    "A tres",
+    "A cuatro"
+   ],
+   "c": 1,
+   "e": "Art. 166.1.a LOREG: tres candidatos en las provincias; dos en Gran Canaria, Mallorca, Tenerife, Ceuta y Melilla; uno en las demás islas.",
+   "src": "propia"
+  },
+  {
+   "id": "P944",
+   "b": "I",
+   "t": 2,
+   "q": "Las Cortes deben distribuir el Fondo de Compensación Interterritorial (art. 158.2 CE). ¿En qué Cámara se inicia el procedimiento?",
+   "o": [
+    "En el Senado",
+    "En el Congreso",
+    "En una Comisión Mixta",
+    "En sesión conjunta"
+   ],
+   "c": 0,
+   "e": "Art. 74.2 CE: el procedimiento del art. 94.1 (tratados) se inicia en el Congreso; los de los arts. 145.2 y 158.2, en el Senado. La Comisión Mixta solo actúa si no hay acuerdo.",
+   "src": "propia"
+  },
+  {
+   "id": "P945",
+   "b": "I",
+   "t": 2,
+   "q": "Una provincia elige 5 diputados. Votos válidos: 200.000. A obtiene 90.000; B, 60.000; C, 28.000; D, 16.000; E, 5.000; en blanco, 1.000. ¿Cuál es el reparto?",
+   "o": [
+    "A 2, B 2, C 1",
+    "A 3, B 2",
+    "A 3, B 1, C 1",
+    "A 2, B 1, C 1, D 1"
+   ],
+   "c": 1,
+   "e": "E no llega al 3 % (6.000 votos). Cocientes mayores: 90.000 (A), 60.000 (B), 45.000 (A), 30.000 (A) y 30.000 (B). El siguiente sería C, con 28.000 (art. 163 LOREG).",
+   "src": "propia"
+  },
+  {
+   "id": "P946",
+   "b": "I",
+   "t": 2,
+   "q": "El Senado interpone su veto a un proyecto de ley ordinaria el 10 de marzo. El 25 de marzo, ¿qué mayoría necesita el Congreso para levantarlo?",
+   "o": [
+    "Mayoría de dos tercios",
+    "Mayoría absoluta",
+    "Mayoría de tres quintos",
+    "Mayoría simple"
+   ],
+   "c": 1,
+   "e": "Art. 90.2 CE: el veto se levanta por mayoría absoluta o, transcurridos dos meses desde su interposición, por mayoría simple. El 25 de marzo no han pasado los dos meses.",
+   "src": "propia"
+  },
+  {
+   "id": "P947",
+   "b": "I",
+   "t": 2,
+   "q": "Se publica una ley estatal el 1 de febrero y 50 senadores quieren recurrirla ante el Tribunal Constitucional. ¿De qué plazo disponen?",
+   "o": [
+    "Seis meses desde su publicación",
+    "Treinta días desde su publicación",
+    "Tres meses desde su publicación",
+    "Nueve meses, si media la Comisión Bilateral"
+   ],
+   "c": 2,
+   "e": "Art. 33 LOTC: tres meses. La ampliación a nueve meses solo vale para el Presidente del Gobierno y los órganos ejecutivos de las comunidades autónomas.",
+   "src": "propia"
+  },
+  {
+   "id": "P948",
+   "b": "I",
+   "t": 2,
+   "q": "Un magistrado sustituye a otro en el Tribunal Constitucional y ocupa el cargo dos años y medio, hasta que expira el mandato. ¿Puede ser propuesto para el período inmediato?",
+   "o": [
+    "No, la reelección inmediata está prohibida en todo caso",
+    "No, salvo que lo proponga el Gobierno",
+    "Sí, porque los mandatos son renovables una vez",
+    "Sí, porque lo ocupó por un plazo no superior a tres años"
+   ],
+   "c": 3,
+   "e": "Art. 16.4 LOTC: no cabe otro período inmediato, salvo que se haya ocupado el cargo por un plazo no superior a tres años.",
+   "src": "propia"
+  },
+  {
+   "id": "P949",
+   "b": "I",
+   "t": 6,
+   "q": "Una persona de 40 años renueva hoy su DNI. ¿Cuánto duran la tarjeta y los certificados electrónicos que contiene?",
+   "o": [
+    "10 años tanto la tarjeta como los certificados",
+    "10 años la tarjeta y 5 los certificados",
+    "5 años la tarjeta y 2 los certificados",
+    "10 años la tarjeta y 2 los certificados"
+   ],
+   "c": 3,
+   "e": "Arts. 7.1.c y 11.3 del RD 255/2025: diez años entre los 30 y los 70; los certificados electrónicos del DNI valen dos años.",
+   "src": "propia"
+  },
+  {
+   "id": "P950",
+   "b": "I",
+   "t": 6,
+   "q": "Pierdes un DNI al que le quedan 60 días de vigencia y pides un duplicado. ¿Qué validez tendrá?",
+   "o": [
+    "Un año, por ser expedición excepcional",
+    "La misma que si fuera una renovación",
+    "90 días, el máximo para un duplicado",
+    "Los 60 días que le quedaban al perdido"
+   ],
+   "c": 1,
+   "e": "Art. 9.1 del RD 255/2025: el duplicado conserva la validez del sustituido, salvo que este se halle en los últimos 90 días de vigencia; entonces se expide como una renovación.",
+   "src": "propia"
+  },
+  {
+   "id": "P951",
+   "b": "I",
+   "t": 6,
+   "q": "Una empresa facturó 9 millones de euros el último año natural. ¿Desde cuándo está obligada a la factura electrónica con otras empresas según el RD 238/2026?",
+   "o": [
+    "Desde el 1 de julio de 2027",
+    "Desde el 6 de octubre de 2027",
+    "Desde el 1 de enero de 2027",
+    "Desde el 6 de octubre de 2028"
+   ],
+   "c": 1,
+   "e": "La Orden HAC/1028/2026 entró en vigor el 6-10-2026. La disposición final cuarta del RD 238/2026 da 12 meses a quien supera los 8 millones de euros y 24 a los demás.",
+   "src": "propia"
+  },
+  {
+   "id": "P952",
+   "b": "I",
+   "t": 6,
+   "q": "Una tienda en línea recibe un lunes a las 10:00 la aceptación de un consumidor. Si confirma con un correo de acuse de recibo, ¿cuál es su límite?",
+   "o": [
+    "El martes a las 10:00",
+    "El lunes de la semana siguiente",
+    "El miércoles a las 10:00",
+    "El lunes a las 23:59"
+   ],
+   "c": 0,
+   "e": "Art. 28.1.a LSSI: acuse de recibo en las veinticuatro horas siguientes a la recepción de la aceptación.",
+   "src": "propia"
+  },
+  {
+   "id": "P953",
+   "b": "I",
+   "t": 6,
+   "q": "Un prestador que emite certificados cualificados y sellos de tiempo cualificados (dos tipos de servicio) es una empresa privada. ¿Cuál es el importe mínimo de su seguro de responsabilidad civil?",
+   "o": [
+    "500.000 euros",
+    "3.000.000 de euros",
+    "1.500.000 euros",
+    "2.000.000 de euros"
+   ],
+   "c": 3,
+   "e": "Art. 9.3.b de la Ley 6/2020: 1.500.000 euros, más 500.000 por cada tipo de servicio cualificado adicional. El sector público está exento.",
+   "src": "propia"
+  },
+  {
+   "id": "P954",
+   "b": "I",
+   "t": 6,
+   "q": "Un operador de red se limita a transmitir datos de sus clientes, sin originarlos, modificarlos ni seleccionarlos. Según la LSSI, ¿responde de su contenido?",
+   "o": [
+    "No responde de la información que transmite",
+    "Responde si no revisa antes los contenidos",
+    "Responde siempre de forma solidaria con el cliente",
+    "Responde solo si el cliente es un consumidor"
+   ],
+   "c": 0,
+   "e": "Art. 14 LSSI: los operadores de redes y proveedores de acceso no responden, salvo que originen la transmisión, modifiquen los datos o los seleccionen, a ellos o a sus destinatarios.",
+   "src": "propia"
+  },
+  {
+   "id": "P955",
+   "b": "I",
+   "t": 7,
+   "q": "Una empresa recoge datos en un formulario web y no da al afectado ninguna información sobre el tratamiento. Según la LOPDGDD, la infracción es:",
+   "o": [
+    "Leve, y prescribe al año",
+    "Grave, y prescribe a los dos años",
+    "Muy grave, y prescribe a los tres años",
+    "Leve, y prescribe a los seis meses"
+   ],
+   "c": 2,
+   "e": "Art. 72.1.h LOPDGDD: omitir el deber de informar es muy grave. Solo es leve no facilitar toda la información exigida (art. 74.a).",
+   "src": "propia"
+  },
+  {
+   "id": "P956",
+   "b": "I",
+   "t": 7,
+   "q": "Una empresa detecta una brecha con riesgo para los afectados el viernes a las 9:00. ¿Hasta cuándo puede notificarla a la autoridad sin tener que justificar el retraso?",
+   "o": [
+    "Hasta el martes a las 9:00",
+    "Hasta el sábado a las 9:00",
+    "Hasta el lunes a las 9:00",
+    "Hasta el miércoles a las 9:00"
+   ],
+   "c": 2,
+   "e": "Art. 33.1 RGPD: a más tardar 72 horas después de tener constancia. Son horas naturales: el fin de semana cuenta. Si se notifica más tarde, hay que indicar los motivos.",
+   "src": "propia"
+  },
+  {
+   "id": "P957",
+   "b": "I",
+   "t": 7,
+   "q": "Una gran empresa con un volumen de negocio mundial de 1.000 millones de euros vulnera los principios del art. 5 del RGPD. ¿Cuál es la multa máxima?",
+   "o": [
+    "20 millones de euros",
+    "70 millones de euros",
+    "40 millones de euros",
+    "10 millones de euros"
+   ],
+   "c": 2,
+   "e": "Art. 83.5 RGPD: hasta 20 millones de euros o el 4 % del volumen de negocio mundial, la cuantía mayor. El 4 % de 1.000 millones son 40 millones.",
+   "src": "propia"
+  },
+  {
+   "id": "P958",
+   "b": "I",
+   "t": 7,
+   "q": "Una pyme factura 10 millones de euros al año y usa una práctica de IA prohibida. ¿Cuál es el tope de la multa según el Reglamento de IA?",
+   "o": [
+    "35 millones de euros",
+    "7,5 millones de euros",
+    "700.000 euros",
+    "300.000 euros"
+   ],
+   "c": 2,
+   "e": "Art. 99.3 y 99.6 del Reglamento (UE) 2024/1689: 35 millones o el 7 %. En las pymes se aplica la cuantía menor: el 7 % de 10 millones son 700.000 euros.",
+   "src": "propia"
+  },
+  {
+   "id": "P959",
+   "b": "I",
+   "t": 7,
+   "q": "Tras el Ómnibus Digital de 2026, ¿qué exige el art. 4 del Reglamento de IA sobre la alfabetización del personal?",
+   "o": [
+    "Nada: la obligación se ha suprimido para las empresas",
+    "Adoptar medidas para apoyarla, sin garantizar un nivel concreto",
+    "Garantizar un nivel mínimo, certificado por la AESIA",
+    "Impartir un curso anual obligatorio a toda la plantilla"
+   ],
+   "c": 1,
+   "e": "El Reglamento (UE) 2026/1744 sustituye el art. 4: proveedores y responsables del despliegue adoptan medidas para apoyar la alfabetización, sin garantizar un nivel a ninguna persona.",
+   "src": "propia"
+  },
+  {
+   "id": "P960",
+   "b": "I",
+   "t": 7,
+   "q": "¿Cuál de estos organismos públicos NO está obligado por el RGPD a designar un delegado de protección de datos?",
+   "o": [
+    "Un ayuntamiento de menos de 1.000 habitantes",
+    "Una universidad pública que trata datos de alumnos",
+    "Un tribunal en ejercicio de su función judicial",
+    "Un ministerio que solo trata datos de sus empleados"
+   ],
+   "c": 2,
+   "e": "Art. 37.1.a RGPD: lo designan las autoridades y organismos públicos, excepto los tribunales que actúen en ejercicio de su función judicial.",
+   "src": "propia"
+  },
+  {
+   "id": "P961",
+   "b": "I",
+   "t": 7,
+   "q": "Una cámara de seguridad graba un robo. Según el art. 22 de la LOPDGDD, ¿en qué plazo máximo se ponen las imágenes a disposición de la autoridad?",
+   "o": [
+    "10 días desde que se conoce la grabación",
+    "Un mes desde la captación de las imágenes",
+    "72 horas desde que se conoce la grabación",
+    "24 horas desde que se conoce la grabación"
+   ],
+   "c": 2,
+   "e": "Art. 22.3 LOPDGDD: las imágenes que acreditan esos actos se conservan y se entregan en un máximo de 72 horas. El plazo de un mes es el de supresión ordinaria.",
+   "src": "propia"
   }
  ],
  "supuestos": [
