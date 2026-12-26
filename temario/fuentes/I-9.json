@@ -27,16 +27,16 @@
  "resumen": "Principios y estructura del RD 203/2021; portal de internet, sede electrónica y sede asociada; Punto de Acceso General y Carpeta Ciudadana; canales de asistencia; identificación y firma de interesados y de las Administraciones (sello, CSV, actuación automatizada); Cl@ve y nodo eIDAS; y el catálogo de infraestructuras y servicios comunes (Red SARA, SIR, Notific@, DEHú, PID, @firma, Apodera, Habilit@, INSIDE, ARCHIVE, DIR3, SIA, FACe…).",
  "clave": [
   "Portal de internet (art. 39 Ley 40/2015) ≠ sede electrónica (art. 38): la sede tiene responsabilidad sobre integridad, veracidad y actualización y se identifica con certificado cualificado de autenticación de sitio web.",
-  "Punto de Acceso General electrónico de la AGE: administracion.gob.es, con su sede asociada y la Carpeta Ciudadana.",
+  "Punto de Acceso General electrónico de la AGE: administracion.gob.es, con su propia sede electrónica, donde están la Carpeta Ciudadana y la DEHú.",
   "Actuación administrativa automatizada: sello electrónico de Administración u órgano, o Código Seguro de Verificación (CSV).",
-  "Cl@ve: Cl@ve PIN, Cl@ve Permanente y Cl@ve Firma (certificados en la nube).",
+  "Cl@ve: Cl@ve Móvil (app; ha tomado el relevo de Cl@ve PIN, que queda como PIN por SMS), Cl@ve Permanente y Cl@ve Firma (certificados en la nube).",
   "PID: verificación de datos entre Administraciones (el ciudadano no aporta certificados). SIR: interconexión de registros. DEHú: buzón único de notificaciones."
  ],
  "secciones": [
   {
    "h": "1. El RD 203/2021: objeto y principios",
    "lista": [
-    "Desarrolla la Ley 39/2015 y la Ley 40/2015 en lo relativo a la actuación y el funcionamiento electrónico del sector público. Se aplica a todo el sector público (con matices en las universidades y el sector institucional).",
+    "Desarrolla la Ley 39/2015 y la Ley 40/2015 en lo relativo a la actuación y el funcionamiento electrónico del sector público. Se aplica al sector público definido en el art. 2 de la Ley 39/2015 y en el art. 2 de la Ley 40/2015.",
     "Principios generales de la actuación electrónica (art. 2): neutralidad tecnológica y adaptabilidad al progreso de las tecnologías; accesibilidad; facilidad de uso; interoperabilidad; proporcionalidad (garantías y medidas de seguridad adecuadas a la naturaleza de cada trámite); y personalización y proactividad (servicios precumplimentados y anticipación a las necesidades del usuario).",
     "Canales de asistencia para el acceso a los servicios electrónicos: presencial (oficinas de asistencia en materia de registros), portales de internet y sedes electrónicas, redes sociales, telefónico, correo electrónico y cualquier otro canal que pueda establecerse.",
     "Las AAPP deben garantizar la asistencia en el uso de medios electrónicos, en particular en la identificación, la firma, la presentación en el registro y la obtención de copias auténticas, y mantener un registro de funcionarios habilitados."
@@ -74,14 +74,14 @@
     ]
    },
    "lista": [
-    "Contenido mínimo de la sede (RD 203/2021): identificación del órgano titular y del responsable de la gestión; normativa de creación; información para su correcta utilización (mapa, fecha y hora oficial y calendario de días inhábiles); servicios disponibles y carta de servicios; relación de sistemas de identificación y firma admitidos; acceso al registro electrónico; verificación de los sellos electrónicos y del CSV; notificaciones; acceso al estado de tramitación; formulario de quejas y sugerencias; tablón de anuncios y edictos; y declaración de accesibilidad.",
+    "El art. 11 del RD 203/2021 distingue el CONTENIDO mínimo (información que se publica) de los SERVICIOS mínimos (lo que se puede hacer). Las dos listas completas están en el apartado 9. La carta de servicios y el tablón de anuncios no figuran en ellas.",
     "Sistemas de identificación de las sedes: certificados cualificados de autenticación de sitio web (art. 38.6 Ley 40/2015)."
    ]
   },
   {
    "h": "3. Punto de Acceso General y Carpeta Ciudadana",
    "lista": [
-    "Punto de Acceso General electrónico (PAGe) de la AGE: administracion.gob.es, gestionado por el Ministerio competente en función pública. Facilita el acceso a los servicios, trámites e información de los órganos de la AGE y de su sector público, y dispone de una sede electrónica asociada.",
+    "Punto de Acceso General electrónico (PAGe) de la AGE: administracion.gob.es, gestionado por el Ministerio competente en función pública. Facilita el acceso a los servicios, trámites e información de los órganos de la AGE y de su sector público, y dispone de una SEDE ELECTRÓNICA propia (art. 7.3 RD 203/2021), desde la que se llega a todas las sedes y sedes asociadas de la AGE.",
     "Carpeta Ciudadana del sector público estatal: área personalizada en la sede del PAGe donde, previa identificación, el interesado accede a sus expedientes, notificaciones (DEHú), registros, apoderamientos y datos que obran en poder de las Administraciones. Disponible también como app (Mi Carpeta Ciudadana).",
     "Cada Administración (autonómica, local) dispone de su propio punto de acceso general."
    ]
@@ -89,9 +89,9 @@
   {
    "h": "4. Identificación y firma de los interesados",
    "lista": [
-    "Sistemas de identificación (art. 9 Ley 39/2015): certificados electrónicos cualificados de firma, certificados cualificados de sello y sistemas de clave concertada u otros que las Administraciones consideren válidos, con registro previo de usuario. Para los sistemas distintos de los certificados (como las claves concertadas), la Ley 39/2015 exige desde el 30-6-2022 (Ley 11/2022) una COMUNICACIÓN previa con declaración responsable a la Secretaría General de Administración Digital, y el sistema no produce efectos hasta pasados dos meses. Hasta esa fecha exigía autorización previa, y el RD 203/2021 (arts. 26 a 28) todavía conserva esa redacción: ante la duda prevalece la ley.",
-    "Cl@ve, plataforma común del sector público estatal para la identificación y firma con claves concertadas: Cl@ve PIN (para uso esporádico: código de validez limitada en el tiempo recibido en la app o por SMS), Cl@ve Permanente (usuario y contraseña reforzados con código de un solo uso) y Cl@ve Firma (firma con certificados electrónicos centralizados custodiados en la nube). Permite además el acceso con DNIe y certificado electrónico, y la identificación de ciudadanos de la UE.",
-    "Registro en Cl@ve: presencial en oficinas de registro, por internet con certificado o DNIe, por internet con carta de invitación o mediante videollamada.",
+    "Sistemas de identificación (art. 9 Ley 39/2015): certificados electrónicos cualificados de firma, certificados cualificados de sello y sistemas de clave concertada u otros que las Administraciones consideren válidos, con registro previo de usuario. Para los sistemas distintos de los certificados (como las claves concertadas), la Ley 39/2015 exige desde el 30-6-2022 (Ley 11/2022) una COMUNICACIÓN previa con declaración responsable a la Secretaría General de Administración Digital, y el sistema no produce efectos hasta pasados dos meses. Hasta esa fecha exigía autorización previa, y el RD 203/2021 (arts. 15, 26, 28 y 29) todavía conserva esa redacción: ante la duda prevalece la ley.",
+    "Cl@ve, plataforma común del sector público estatal para la identificación y firma con claves concertadas: Cl@ve Móvil (se confirma la petición en la app Cl@ve, con un código QR o una notificación; ha tomado el relevo de Cl@ve PIN, el sistema para uso esporádico que aún citan muchos test; se mantiene el PIN por SMS para quien no usa la app; la petición y el PIN caducan a los 5 minutos, según la AEAT), Cl@ve Permanente (usuario y contraseña reforzados con código de un solo uso) y Cl@ve Firma (firma con certificados electrónicos centralizados custodiados en la nube). Permite además el acceso con DNIe y certificado electrónico, y la identificación de ciudadanos de la UE.",
+    "Registro en Cl@ve: presencial en oficinas de registro, por internet con certificado o DNIe, por internet con carta de invitación o por videoidentificación (también desde la app).",
     "Nodo eIDAS español: conecta Cl@ve con los nodos de otros Estados miembros para el reconocimiento transfronterizo de la identificación electrónica.",
     "Los interesados pueden ser identificados y firmar a través de funcionario público habilitado cuando no dispongan de medios (art. 12 Ley 39/2015)."
    ]
@@ -123,7 +123,7 @@
      [
       "Firma del personal",
       "Art. 43 Ley 40/2015",
-      "Firma del titular del órgano o empleado público con certificado de empleado público (puede incluir seudónimo en casos justificados)"
+      "Firma electrónica del titular del órgano o empleado público. Por razones de seguridad pública, el certificado puede llevar solo el número de identificación profesional (art. 43.2; art. 23 RD 203/2021)"
      ],
      [
       "Intercambio de datos en entornos cerrados",
@@ -144,7 +144,7 @@
     "rows": [
      [
       "Red SARA",
-      "Red de comunicaciones que interconecta las Administraciones españolas (AGE, CCAA, entidades locales) y las conecta con la red europea sTESTA"
+      "Red de comunicaciones que interconecta las Administraciones españolas (AGE, CCAA, entidades locales) y las conecta con las instituciones europeas a través de la red TESTA (la documentación antigua y los exámenes la llaman sTESTA)"
      ],
      [
       "SIR (Sistema de Interconexión de Registros)",
@@ -226,8 +226,8 @@
    "lista": [
     "Agencia Estatal de Administración Digital (AEAD): Estatuto aprobado por el RD 1118/2024, de 5 de noviembre, y constituida el 21-2-2025. Sustituye a la Secretaría General de Administración Digital (SGAD), que quedó suprimida, y se subroga en sus funciones. Las leyes y reglamentos (Ley 39/2015, RD 203/2021, ENS, ENI) siguen citando a la SGAD: esas menciones se entienden hechas a la Agencia. El RD 1125/2024 regula la organización y los instrumentos operativos de la administración digital de la AGE.",
     "DNI digital (MiDNI, RD 255/2025): desde el 2-4-2026 su aceptación es obligatoria para entidades públicas y privadas en la acreditación presencial. Su uso para trámites en línea y firma se prevé en una segunda fase (ver I.6).",
-    "Cartera Europea de Identidad Digital (eIDAS 2): los Estados deben ofrecerla hacia finales de 2026. Las sedes y servicios públicos que exijan autenticación fuerte deberán aceptarla junto a Cl@ve, el DNIe y los certificados cualificados.",
-    "Factura electrónica: FACe sigue siendo el punto general de entrada para los proveedores de la AGE; el RD 238/2026 regula la factura B2B entre empresas (ver I.6).",
+    "Cartera Europea de Identidad Digital (eIDAS 2): el plazo para que cada Estado la ofrezca terminó el 24-12-2026 y la «Cartera Digital» española seguía en fase beta (ver I.6). Los servicios públicos en línea que exijan identificación electrónica deberán aceptarla, además de Cl@ve, el DNIe y los certificados cualificados.",
+    "Factura electrónica: FACe sigue siendo el punto general de entrada para los proveedores de la AGE; el RD 238/2026 regula la factura entre empresas, obligatoria desde el 6-10-2027 o el 6-10-2028 según la facturación (ver I.6).",
     "Los servicios comunes (Cl@ve, @firma, Notific@, Carpeta Ciudadana, GEISER/ORVE, Inside, Archive, SIR, PID/SCSP…) los presta la Agencia Estatal de Administración Digital (AEAD) y se catalogan en el Portal de Administración Electrónica (PAe)."
    ]
   },
@@ -304,7 +304,7 @@
   {
    "h": "11. CSV, actuación automatizada, documento y expediente",
    "lista": [
-    "CSV (art. 21): garantiza el origen y la integridad mediante el acceso a la sede, es ÚNICO para cada documento y se vincula al documento y, en su caso, al firmante. Si el documento se modifica, se genera uno nuevo con un CSV distinto. La verificación es directa y gratuita.",
+    "CSV (art. 21): garantiza el origen y la integridad mediante el acceso a la sede, es ÚNICO para cada documento y se vincula al documento y, en su caso, al firmante. Si el documento se modifica, se genera uno nuevo con un CSV distinto. La verificación es directa y gratuita. En el ámbito estatal, el documento debe poder verificarse en la sede al menos 5 AÑOS (art. 21.4).",
     "Actuación automatizada estatal (art. 13): se autoriza por resolución del titular del órgano competente, se publica en la sede e indica los recursos que proceden, el órgano y el plazo. También debe fijar medidas para proteger los derechos de los interesados.",
     "Referencia temporal (art. 50): marca de tiempo (asigna fecha y, en su caso, hora) o sello electrónico cualificado de tiempo (interviene un prestador cualificado).",
     "Expediente electrónico (art. 51): el foliado se hace mediante un ÍNDICE electrónico autenticado, firmado por el titular del órgano o sellado si se forma de manera automática. Un documento puede formar parte de varios expedientes.",
@@ -355,16 +355,59 @@
     "Registro electrónico: admite documentos las 24 horas de todos los días del año.",
     "Trampa habitual: mezclar portal, sede y Punto de Acceso General, o Notific@ con la DEHú."
    ]
+  },
+  {
+   "h": "14. Casos resueltos: qué servicio o qué regla se aplica",
+   "tabla": {
+    "cols": [
+     "Situación",
+     "Respuesta"
+    ],
+    "rows": [
+     [
+      "Un ayuntamiento recibe en papel un escrito dirigido a un ministerio",
+      "Lo digitaliza y lo envía por SIR; el destino se identifica con su código DIR3"
+     ],
+     [
+      "Un organismo necesita saber si un ciudadano tiene un título, sin pedírselo",
+      "Consulta la PID. La transmisión vale como certificado administrativo (art. 61)"
+     ],
+     [
+      "Un particular no obligado y sin certificado va a una oficina a presentar una solicitud electrónica",
+      "Un funcionario habilitado firma por él, tras identificarse y dar su consentimiento expreso (art. 30)"
+     ],
+     [
+      "Una sociedad limitada pide lo mismo",
+      "No es posible: está obligada a relacionarse por medios electrónicos. Se le requiere para que subsane en 10 días"
+     ],
+     [
+      "Un organismo estatal notifica en su sede y también en la DEHú",
+      "Cuenta la fecha en que primero se accede o se rechaza en cualquiera de las dos (art. 42.1)"
+     ],
+     [
+      "Un particular decide a mitad del procedimiento pasar a la vía electrónica",
+      "Puede hacerlo; surte efecto desde el quinto día hábil siguiente al de su comunicación (art. 3.2)"
+     ],
+     [
+      "Se corrige una errata en un documento firmado con CSV",
+      "Es un documento nuevo, con un CSV distinto (art. 21.2)"
+     ],
+     [
+      "Un apoderado con poder solo para un trámite quiere entrar en la Carpeta Ciudadana de su poderdante",
+      "No puede: hace falta poder general inscrito o ser representante legal (art. 8.1)"
+     ]
+    ]
+   }
   }
  ],
  "trampas": [
   "Sede y portal se regulan en la Ley 40/2015 (arts. 38 y 39), no en la Ley 39/2015.",
   "Las sedes de la AGE se crean por orden del titular del Departamento o resolución del titular del organismo, publicada en el BOE.",
   "Actuación automatizada: sello electrónico o CSV (no firma de un funcionario concreto).",
-  "Cl@ve PIN es para uso esporádico; Cl@ve Permanente para uso habitual; Cl@ve Firma usa certificados en la nube.",
+  "En los test, Cl@ve PIN es para uso esporádico y Cl@ve Permanente para uso habitual. Hoy la app usa Cl@ve Móvil (QR o notificación) y el PIN queda por SMS. Cl@ve Firma usa certificados en la nube.",
   "La PID sirve para VERIFICAR datos que ya tienen las Administraciones; SIR intercambia ASIENTOS registrales.",
   "DEHú es el buzón único de notificaciones; Notific@ es la plataforma que las envía.",
-  "Red SARA interconecta las AAPP españolas y conecta con la red europea sTESTA.",
+  "Red SARA interconecta las AAPP españolas y conecta con la red europea TESTA (antes, sTESTA).",
   "DIR3 = directorio de unidades; SIA = inventario de procedimientos.",
   "Principio de proactividad del RD 203/2021: servicios precumplimentados y anticiparse a las necesidades.",
   "La aceptación de MiDNI es obligatoria desde el 2-4-2026 solo para la identificación presencial; no sustituye todavía a Cl@ve o al certificado en los trámites en línea.",
@@ -373,12 +416,13 @@
   "Si una sede enlaza a otra, responde del contenido el titular de la sede enlazada.",
   "A la Carpeta Ciudadana acceden también los representantes legales y quien tenga poder general inscrito, no cualquier apoderado.",
   "La «cita previa» no figura entre los canales de asistencia del art. 4 RD 203/2021.",
-  "Las sedes de las entidades locales se publican en el boletín oficial de la provincia."
+  "Las sedes de las entidades locales se publican en el boletín oficial de la provincia.",
+  "El Punto de Acceso General tiene SEDE electrónica, no sede asociada: las asociadas dependen de ella (arts. 7.3 y 10)."
  ],
  "flashcards": [
   {
    "f": "¿Dónde se accede a la Carpeta Ciudadana del sector público estatal?",
-   "b": "En la sede electrónica asociada del Punto de Acceso General de la AGE (administracion.gob.es)."
+   "b": "En la sede electrónica del Punto de Acceso General de la AGE (administracion.gob.es; art. 8.2 RD 203/2021)."
   },
   {
    "f": "Principio de proactividad (art. 2 RD 203/2021)",
@@ -435,6 +479,14 @@
   {
    "f": "¿Quién sustituyó a la SGAD?",
    "b": "La Agencia Estatal de Administración Digital (RD 1118/2024), constituida el 21-2-2025."
+  },
+  {
+   "f": "¿Cuánto tiempo debe poder verificarse en la sede un documento estatal con CSV?",
+   "b": "Al menos 5 años, salvo que una norma especial fije un plazo superior (art. 21.4 RD 203/2021)."
+  },
+  {
+   "f": "¿Qué sistema ha tomado el relevo de Cl@ve PIN?",
+   "b": "Cl@ve Móvil: se confirma en la app con un código QR o una notificación. El PIN se mantiene por SMS."
   }
  ]
 }

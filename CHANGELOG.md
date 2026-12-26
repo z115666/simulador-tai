@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 2026-12-26
+- **I.8 corregido**: la Orden PJC/522/2025 no aprueba una Estrategia Nacional de Ciberseguridad (rige la de 2019); el Reglamento (UE) 2024/903 crea el Comité de la Europa Interoperable; el calendario de días inhábiles lo fijan la AGE y las comunidades autónomas. Añadida la notificación en papel (mayores de 14 años), preguntada dos veces.
+- **I.9 corregido**: contenido y servicios mínimos de la sede según el art. 11 del RD 203/2021; el Punto de Acceso General tiene sede propia, no asociada; Cl@ve Móvil toma el relevo de Cl@ve PIN; cartera europea y factura electrónica al día.
+- **I.3 corregido**: quién asiste al Consejo de Ministros y qué recoge el acta; los Secretarios generales no tienen que ser funcionarios; agencias estatales entre los organismos públicos; ronda de consultas del 28 y 29 de diciembre.
+- Apartados de casos resueltos en los tres temas y 18 preguntas nuevas (total: 979). Los 34 temas están leídos enteros.
+
 ## 2026-12-25
 - **I.2 corregido**: en Ceuta y Melilla se votan hasta 2 candidatos al Senado (decía 1), y el reparto del Fondo de Compensación y los acuerdos entre comunidades empiezan en el Senado, no en el Congreso (art. 74.2 CE). Cámaras constituidas el 23-12-2026. Apartado nuevo de casos resueltos.
 - **I.6 corregido**: la Ley 56/2007 exige las lenguas oficiales en los formatos de factura; factura B2B obligatoria desde el 6-10-2027 o el 6-10-2028; VERI*FACTU, desde el 6-10-2028. Añadidos los 2 años de validez de los certificados del DNI y los ejes de España Digital 2026.

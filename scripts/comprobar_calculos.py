@@ -104,6 +104,10 @@ def _dh(v,n):
     q=sorted(((x/k,p) for p,x in v.items() for k in range(1,n+1)),reverse=True)[:n]; return {p:sum(a==p for _,a in q) for p in v}
 import math,datetime as _d
 ok("Bloque I",(_dh({'A':90000,'B':60000,'C':28000,'D':16000},5),350//2+1,350*3//5,math.ceil(700/3),max(20,.04*1000),min(35e6,.07*10e6),1500000+500000,_d.date(2026,10,6)+_d.timedelta(54),_d.date(2026,11,29)+_d.timedelta(25))==({'A':3,'B':2,'C':0,'D':0},176,210,234,40,.07*10e6,2000000,_d.date(2026,11,29),_d.date(2026,12,24)))
+def _hab(f,n):
+    while n: f+=_d.timedelta(1); n-=f.weekday()<5
+    return f
+ok("Bloque I, 26-12",(_hab(_d.date(2027,1,11),10),_d.date(2027,1,15).weekday(),_d.date(2027,2,15).weekday(),_d.date(2027,2,28).weekday(),_hab(_d.date(2027,2,28),1),350//10,math.ceil(11/2),math.ceil(13/2))==(_d.date(2027,1,25),4,0,6,_d.date(2027,3,1),35,6,7))
 for n,c in r: 
     if not c: print('MAL',n)
 print(len(r),'cálculos;',sum(c for _,c in r),'correctos')

@@ -589,9 +589,9 @@ Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (T
 
 ### 1. El Gobierno: funciones y composición
 - Art. 97 CE: el Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado. Ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con la Constitución y las leyes.
-- Art. 98 CE y Ley 50/1997: se compone del Presidente, del Vicepresidente o Vicepresidentes, en su caso, y de los Ministros. El Presidente dirige la acción del Gobierno y coordina las funciones de los demás miembros, sin perjuicio de la competencia y responsabilidad directa de estos en su gestión.
+- Composición. Art. 98.1 CE: Presidente, Vicepresidentes, en su caso, Ministros «y los demás miembros que establezca la ley» (así lo pregunta el tribunal). La Ley 50/1997 (art. 1.2) no añade ninguno más: Presidente, Vicepresidente o Vicepresidentes, en su caso, y Ministros. Los Secretarios de Estado NO forman parte del Gobierno. El Presidente dirige la acción del Gobierno y coordina las funciones de los demás miembros, sin perjuicio de la competencia y responsabilidad directa de estos en su gestión.
 - Los miembros del Gobierno no pueden ejercer otras funciones representativas que las propias del mandato parlamentario, ni otra función pública que no derive de su cargo, ni actividad profesional o mercantil alguna (art. 98.3).
-- Requisitos de los miembros del Gobierno (Ley 50/1997): ser español, mayor de edad, disfrutar de los derechos de sufragio activo y pasivo y no estar inhabilitado para cargo público por sentencia firme.
+- Requisitos de los miembros del Gobierno (art. 11 Ley 50/1997): ser español, mayor de edad, disfrutar de los derechos de sufragio activo y pasivo, no estar inhabilitado para cargo público por sentencia firme y reunir los requisitos de idoneidad de la Ley 3/2015. Entre Vicepresidencias y Ministerios, cada sexo supone como mínimo el 40 % (art. 12.2 bis).
 - Órganos colegiados: Consejo de Ministros (Presidente, Vicepresidentes y Ministros; actúa como secretario el Ministro de la Presidencia; sus deliberaciones son secretas), Comisiones Delegadas del Gobierno (creadas por real decreto del Consejo de Ministros a propuesta del Presidente) y Comisión General de Secretarios de Estado y Subsecretarios (prepara los asuntos del Consejo; no es órgano del Gobierno ni decide por delegación).
 - Órganos de colaboración y apoyo: Secretariado del Gobierno, Gabinetes y Secretarios de Estado. El Consejo de Estado es el supremo órgano consultivo del Gobierno (art. 107 CE; LO 3/1980).
 
@@ -605,11 +605,11 @@ Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (T
 | Comisiones Delegadas del Gobierno (art. 6) | Las crea, modifica y suprime el Consejo de Ministros por real decreto a propuesta del Presidente. Examinan asuntos que afectan a varios ministerios y resuelven los que no requieren elevarse al Consejo (por ejemplo, Asuntos Económicos) |
 | Secretarios de Estado (art. 7) | Órganos superiores de la AGE y de colaboración con el Gobierno, que dirigen un sector de actividad administrativa. Pueden comparecer ante las Cámaras |
 | Comisión General de Secretarios de Estado y Subsecretarios (art. 8) | La forman los Secretarios de Estado y los Subsecretarios, y la preside un Vicepresidente o, en su defecto, el Ministro de la Presidencia. Prepara las sesiones del Consejo de Ministros; no puede adoptar decisiones o acuerdos por delegación del Gobierno |
-| Secretariado del Gobierno (art. 9) | Órgano de apoyo a la Comisión General y al Consejo de Ministros, integrado en el Ministerio de la Presidencia. Remite las convocatorias, archiva las actas y vela por la publicación de las disposiciones en el BOE |
-| Gabinetes (art. 10) | Órganos de apoyo político y técnico del Presidente, los Vicepresidentes, los Ministros y los Secretarios de Estado; su personal es eventual |
+| Secretariado del Gobierno (art. 9) | Órgano de apoyo al Consejo de Ministros, a las Comisiones Delegadas y a la Comisión General, integrado en el Ministerio de la Presidencia. Remite las convocatorias, archiva las actas y vela por la publicación de las disposiciones en el BOE |
+| Gabinetes (art. 10) | Órganos de apoyo político y técnico del Presidente, los Vicepresidentes, los Ministros y los Secretarios de Estado. Hacen tareas de confianza y asesoramiento especial y no pueden dictar los actos que corresponden a los órganos de la AGE |
 
 - Suplencia (art. 13): al Presidente lo suplen los Vicepresidentes por su orden y, en su defecto, los Ministros según el orden de precedencia de los departamentos. La suplencia de los Ministros la determina un real decreto del Presidente.
-- Funcionamiento del Consejo de Ministros (arts. 17 y 18): lo convoca y preside el Presidente; el Rey puede presidirlo cuando lo estime oportuno, a petición del Presidente (art. 62.g CE). Pueden asistir los Secretarios de Estado y el Secretario General de la Presidencia cuando se les convoque. De las sesiones se levanta acta con las circunstancias de tiempo y lugar, la relación de asistentes y los acuerdos adoptados. Las deliberaciones son secretas.
+- Funcionamiento del Consejo de Ministros (arts. 17 y 18): lo convoca y preside el Presidente; el Rey puede presidirlo cuando lo estime oportuno, a petición del Presidente (art. 62.g CE). Pueden asistir, si se les convoca, los Secretarios de Estado y, excepcionalmente, otros altos cargos (art. 5.2). El acta recoge exclusivamente el tiempo y lugar, los asistentes, los acuerdos adoptados y los informes presentados. Las deliberaciones son secretas.
 
 ### 3. Investidura, nombramiento y cese (arts. 99 a 102)
 - Tras cada renovación del Congreso, el Rey, previa consulta con los representantes designados por los grupos políticos con representación parlamentaria, y a través del Presidente del Congreso, propone un candidato a la Presidencia del Gobierno.
@@ -625,15 +625,15 @@ Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (T
 - El Presidente en funciones no puede proponer al Rey la disolución de las Cámaras, plantear la cuestión de confianza ni proponer la convocatoria de un referéndum consultivo.
 - El Gobierno en funciones no puede aprobar el proyecto de Ley de Presupuestos Generales del Estado ni presentar proyectos de ley al Congreso o al Senado. Las delegaciones legislativas otorgadas por las Cortes quedan en suspenso durante todo el tiempo en que el Gobierno esté en funciones como consecuencia de la celebración de elecciones.
 - El TC (STC 124/2018) aclaró que el Gobierno en funciones sigue sometido al control parlamentario, en la medida compatible con su situación.
-- Situación a diciembre de 2026: tras las elecciones generales del 29 de noviembre, convocadas por el RD 806/2026 de disolución anticipada (art. 115), el Gobierno está en funciones. Las nuevas Cámaras se constituyeron el 23 de diciembre de 2026; después vienen la ronda de consultas del Rey y el debate de investidura (art. 99).
+- Situación a diciembre de 2026: tras las elecciones generales del 29 de noviembre, convocadas por el RD 806/2026 de disolución anticipada (art. 115), el Gobierno está en funciones. Las nuevas Cámaras se constituyeron el 23 de diciembre de 2026; la ronda de consultas del Rey se convocó para el 28 y el 29 de diciembre, y después vendrá el debate de investidura (art. 99).
 
 ### 5. Iniciativa legislativa y potestad reglamentaria (Título V de la Ley 50/1997)
 - Formas de las disposiciones y resoluciones: reales decretos legislativos y reales decretos-leyes; reales decretos del Presidente del Gobierno; reales decretos acordados en Consejo de Ministros; acuerdos del Consejo de Ministros y de las Comisiones Delegadas; y órdenes ministeriales.
 - Jerarquía reglamentaria: primero, las disposiciones aprobadas por real decreto del Presidente o acordadas en Consejo de Ministros; después, las aprobadas por orden ministerial. Ningún reglamento puede vulnerar la Constitución, las leyes ni regular materias reservadas a la ley.
 - Elaboración de normas: plan anual normativo, consulta pública previa, memoria del análisis de impacto normativo (MAIN), audiencia e información pública, informes preceptivos y, en su caso, dictamen del Consejo de Estado.
 - Iniciativa legislativa: el Gobierno la ejerce mediante proyectos de ley que aprueba el Consejo de Ministros, con exposición de motivos y los antecedentes necesarios (art. 88 CE). Es la vía de la gran mayoría de las leyes.
-- Plan Anual Normativo (art. 25): recoge las iniciativas legislativas y reglamentarias que se van a elevar al Consejo de Ministros durante el año siguiente. El Gobierno aprueba también un informe anual de evaluación normativa.
-- Procedimiento de elaboración (art. 26): estudios y consultas, consulta pública previa en el portal web del ministerio, memoria del análisis de impacto normativo (MAIN) con impacto presupuestario, de género, en la infancia y adolescencia, en la familia y otros, audiencia e información pública, informes de la Secretaría General Técnica y de la Oficina de Coordinación y Calidad Normativa, dictamen del Consejo de Estado cuando proceda y aprobación.
+- Plan Anual Normativo (art. 25): recoge las iniciativas legislativas y reglamentarias que se van a elevar al Consejo de Ministros durante el año siguiente. Lo aprueba el Consejo de Ministros antes del 30 de abril, igual que el informe anual de evaluación normativa (art. 28).
+- Procedimiento de elaboración (art. 26): estudios y consultas, consulta pública previa en el portal web del ministerio, memoria del análisis de impacto normativo (MAIN) con impacto presupuestario, de género, en la infancia y adolescencia, en la familia y otros, audiencia e información pública, informes de la Secretaría General Técnica y de la Oficina de Coordinación y Calidad Normativa, dictamen del Consejo de Estado cuando proceda y aprobación. La consulta pública dura al menos 15 días naturales; en la tramitación urgente (art. 27) los plazos se reducen a la mitad, no hay consulta pública previa y la audiencia es de 7 días.
 
 ### 6. Relaciones entre el Gobierno y las Cortes Generales (Título V CE, arts. 108-116)
 | Instrumento | Regulación |
@@ -661,14 +661,14 @@ Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (T
 | Tipo de órgano | Órganos | Nombramiento |
 | --- | --- | --- |
 | Superiores | Ministros y Secretarios de Estado | Ministros: el Rey a propuesta del Presidente. Secretarios de Estado: real decreto del Consejo de Ministros |
-| Directivos | Subsecretarios y Secretarios generales; Secretarios generales técnicos y Directores generales; Subdirectores generales | Subsecretarios, SGT y DG: real decreto del Consejo de Ministros, entre funcionarios de carrera del subgrupo A1 (los DG, salvo excepción motivada en el real decreto de estructura). Subdirectores generales: por el Ministro, el Secretario de Estado o el Subsecretario del que dependan (art. 67.2), entre funcionarios A1 |
+| Directivos | Subsecretarios y Secretarios generales; Secretarios generales técnicos y Directores generales; Subdirectores generales | Subsecretarios, SGT y DG: real decreto del Consejo de Ministros, entre funcionarios de carrera del subgrupo A1 (los DG, salvo excepción motivada en el real decreto de estructura). Secretarios generales: también por real decreto, pero entre personas con cualificación y experiencia en puestos de responsabilidad en la gestión pública o privada; NO se exige ser funcionario (art. 64.3). Subdirectores generales: por el Ministro, el Secretario de Estado o el Subsecretario del que dependan (art. 67.2), entre funcionarios A1 |
 | En el exterior | Embajadores y representantes permanentes ante organizaciones internacionales (órganos directivos) | Real decreto del Consejo de Ministros |
-| Periféricos | Delegados del Gobierno en las CCAA (rango de Subsecretario), Subdelegados del Gobierno en las provincias (nivel de Subdirector general) y Directores insulares | Delegado: real decreto del Consejo de Ministros a propuesta del Presidente del Gobierno. Subdelegado: el Delegado, por libre designación entre funcionarios de carrera A1 |
+| Periféricos | Delegados del Gobierno en las CCAA (rango de Subsecretario), Subdelegados del Gobierno en las provincias (nivel de Subdirector general), ambos órganos directivos (art. 55.4), y Directores insulares | Delegado: real decreto del Consejo de Ministros a propuesta del Presidente del Gobierno. Subdelegado: el Delegado, por libre designación entre funcionarios de carrera A1 |
 
 - Los Ministerios se organizan en uno o varios sectores funcionales de actividad. En todo Ministerio existe una Subsecretaría (y, dentro de ella, una Secretaría General Técnica); pueden existir Secretarías de Estado y Secretarías Generales.
 - Los Delegados del Gobierno representan al Gobierno en la Comunidad Autónoma, dirigen la AGE en su territorio y la coordinan con la Administración autonómica. Dependen orgánicamente del PRESIDENTE DEL GOBIERNO y funcionalmente del ministerio competente por razón de la materia (art. 72.3). No confundir con las Delegaciones del Gobierno como órganos, adscritas orgánicamente al ministerio que cita el art. 69.3 (Hacienda y Administraciones Públicas en el texto de la ley).
 - Servicios comunes de los Ministerios: los dirige el Subsecretario (personal, presupuesto, régimen interior, informática, asesoramiento jurídico).
-- Sector público institucional estatal: organismos públicos (organismos autónomos y entidades públicas empresariales), autoridades administrativas independientes, sociedades mercantiles estatales, consorcios, fundaciones del sector público, fondos sin personalidad jurídica y universidades públicas no transferidas.
+- Sector público institucional estatal: organismos públicos (organismos autónomos, entidades públicas empresariales y agencias estatales), autoridades administrativas independientes, sociedades mercantiles estatales, consorcios, fundaciones del sector público, fondos sin personalidad jurídica y universidades públicas no transferidas.
 - La AGE actúa con personalidad jurídica única (art. 3.4 Ley 40/2015). La estructura de departamentos la fija el Presidente por real decreto. La de cada ministerio, hasta el nivel de subdirección general, se aprueba por real decreto del Consejo de Ministros a iniciativa del ministro y a propuesta del ministro competente en materia de organización administrativa y función pública.
 - Altos cargos (Ley 3/2015): miembros del Gobierno, Secretarios de Estado, Subsecretarios y asimilados, Secretarios generales, Delegados del Gobierno, Secretarios generales técnicos, Directores generales, presidentes y directores de entidades del sector público estatal, entre otros. Los Subdirectores generales y los Subdelegados del Gobierno NO son altos cargos. Deben declarar sus actividades y bienes y someterse al régimen de incompatibilidades y al de conflictos de intereses que supervisa la Oficina de Conflictos de Intereses.
 - Administración General del Estado en el exterior: Misiones Diplomáticas Permanentes (Embajadas), Representaciones Permanentes ante organizaciones internacionales, Oficinas Consulares e instituciones y organismos en el exterior. El Embajador es el jefe de la Misión y de todos los órganos de la AGE en ese país.
@@ -681,7 +681,7 @@ Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (T
 | Avocación (art. 10) | El superior asume el conocimiento de un asunto de un subordinado o delegado | Acuerdo motivado y notificado a los interesados; contra él no cabe recurso, pero sí contra la resolución final |
 | Encomienda de gestión (art. 11) | Encargo de actividades materiales o técnicas a otro órgano o entidad | No supone cesión de la titularidad de la competencia |
 | Delegación de firma (art. 12) | Los titulares delegan la firma de sus resoluciones en titulares de órganos dependientes | No altera la competencia; se indica la autoridad de procedencia |
-| Suplencia (art. 13) | Sustitución temporal del titular en casos de vacante, ausencia o enfermedad | No altera la competencia |
+| Suplencia (art. 13) | Sustitución temporal del titular en casos de vacante, ausencia o enfermedad, o si se ha declarado su abstención o recusación | No altera la competencia |
 
 - La competencia es irrenunciable y se ejerce por los órganos que la tengan atribuida como propia (art. 8).
 - Abstención y recusación (arts. 23 y 24): interés personal, parentesco (consanguinidad hasta el cuarto grado o afinidad hasta el segundo), amistad íntima o enemistad manifiesta, intervención previa como perito o testigo, relación de servicio.
@@ -689,7 +689,7 @@ Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (T
 
 ### 10. El Consejo de Estado y otros órganos consultivos
 - El Consejo de Estado es el supremo órgano consultivo del Gobierno (art. 107 CE) y lo regula la LO 3/1980. En 2026 celebró el V centenario de su creación (1526). Ejerce la función consultiva con autonomía orgánica y funcional para garantizar su objetividad e independencia.
-- Composición: el Presidente (nombrado por real decreto del Consejo de Ministros entre juristas de reconocido prestigio y experiencia en asuntos de Estado), el Pleno (consejeros permanentes, natos y electivos), la Comisión Permanente y la Comisión de Estudios. Los expresidentes del Gobierno pueden ser consejeros natos vitalicios si lo solicitan.
+- Composición: el Presidente (nombrado por real decreto del Consejo de Ministros entre juristas de reconocido prestigio y experiencia en asuntos de Estado), el Pleno (consejeros permanentes, natos y electivos), la Comisión Permanente y la Comisión de Estudios. Los expresidentes del Gobierno adquieren la condición de consejeros natos con carácter vitalicio y pueden incorporarse en cualquier momento (art. 8). Los consejeros electivos son 10, por 4 años.
 - Dictamen preceptivo, entre otros, en los anteproyectos de leyes que ejecuten tratados, en los reglamentos ejecutivos de leyes, en las reclamaciones de responsabilidad patrimonial de 50.000 € o más, en la revisión de oficio de actos nulos y en los conflictos de atribuciones entre ministerios. Por regla general, sus dictámenes no son vinculantes. Las comunidades autónomas pueden tener órganos consultivos propios equivalentes.
 - Otros órganos: el Consejo Económico y Social (CES, de consulta en materia socioeconómica y laboral) y la Abogacía General del Estado (asesoramiento jurídico y defensa en juicio).
 
@@ -697,6 +697,15 @@ Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (T
 - Lo más repetido entre 2018 y 2025: quién es el secretario del Consejo de Ministros (el Ministro de la Presidencia, preguntado dos veces), las causas de cese del art. 101 y cuál NO lo es (la «presentación» de una moción de censura), las funciones del Gobierno en funciones (art. 21), la mayoría de la investidura, la moción de censura (1/10 de los diputados, mayoría absoluta), la composición del art. 98, los principios del art. 103.1 y qué cargos no son altos cargos (el Subdirector general).
 - Trampas típicas: confundir mayorías (absoluta o simple), el cómputo del plazo de 2 meses (desde la primera votación), quién refrenda cada disolución y los órganos superiores y directivos.
 - Relaciones con otros temas: refrendo y funciones del Rey (I.1), Cortes y Diputación Permanente (I.2), estatuto del empleado público y art. 103.3 (I.4), y procedimiento administrativo, Ley 39/2015 (I.8).
+
+### 12. Casos resueltos: votaciones, plazos y órganos
+- Investidura. Congreso de 350 diputados. Primera votación: 172 síes, 170 noes y 8 abstenciones. No hay investidura, porque hacen falta 176 (mayoría absoluta). Mismo resultado 48 horas después: investido, porque basta con más síes que noes.
+- Plazo del art. 99.5. Primera votación fallida el 12 de enero: si nadie logra la confianza, los 2 meses se cumplen el 12 de marzo y el Rey disuelve ambas Cámaras con el refrendo del Presidente del CONGRESO. Las votaciones posteriores no reinician el plazo.
+- Moción de censura. La firman 35 diputados (350 ÷ 10) con un candidato. Resultado: 175 síes, 170 noes y 5 abstenciones. Se rechaza: faltaba 1 voto para 176. Esos firmantes no pueden presentar otra en el mismo período de sesiones.
+- Cuestión de confianza. 160 síes, 150 noes y 40 abstenciones: otorgada, porque basta la mayoría simple.
+- Nueva disolución del art. 115. Si las Cámaras se disolvieron el 5 de octubre de 2026, el Presidente no puede proponer otra hasta que pase 1 año. La disolución automática del art. 99.5 no tiene ese límite.
+- Órgano colegiado de 11 miembros. Para constituirse hacen falta 6 (la mitad, 5,5, «al menos»), contando con el Presidente y el Secretario o sus suplentes (art. 17.2 Ley 40/2015).
+- ¿Delegar o encomendar? Si otro órgano va a RESOLVER en lugar del titular, es delegación de competencias (se publica). Si solo hace un trabajo material o técnico, como digitalizar expedientes, es encomienda de gestión. Si únicamente firma lo que decide su superior, es delegación de firma (no se publica).
 
 ### Trampas típicas del tribunal INAP
 - Cuestión de confianza: mayoría SIMPLE. Moción de censura: mayoría ABSOLUTA. Investidura: absoluta y, a las 48 horas, simple.
@@ -715,6 +724,8 @@ Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (T
 - Los Subdirectores generales y los Subdelegados del Gobierno no son altos cargos; los Directores generales y los Delegados del Gobierno, sí.
 - El Consejo de Estado es el supremo órgano consultivo del GOBIERNO, no de las Cortes, y sus dictámenes en general no son vinculantes.
 - Los Delegados del Gobierno dependen orgánicamente del Presidente del Gobierno, no de un ministro (art. 72.3 Ley 40/2015).
+- Los Secretarios de Estado y el resto de altos cargos pueden asistir al Consejo de Ministros si se les convoca, pero no son miembros del Gobierno (art. 5.2 Ley 50/1997).
+- Secretarios generales: rango de Subsecretario, pero no se exige que sean funcionarios. Subsecretarios y Secretarios generales técnicos: siempre funcionarios A1.
 
 ### Flashcards de memorización rápida
 - **P:** ¿Quién es el secretario del Consejo de Ministros? **R:** El Ministro de la Presidencia.
@@ -727,13 +738,14 @@ Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (T
 - **P:** Órganos superiores de la AGE **R:** Ministros y Secretarios de Estado.
 - **P:** Jerarquía de los reglamentos del Gobierno **R:** 1.º reales decretos del Presidente o acordados en Consejo de Ministros; 2.º órdenes ministeriales.
 - **P:** Supremo órgano consultivo del Gobierno **R:** El Consejo de Estado (art. 107 CE; LO 3/1980).
-- **P:** Requisitos para ser miembro del Gobierno (art. 11 Ley 50/1997) **R:** Ser español, mayor de edad, disfrutar de los derechos de sufragio activo y pasivo y no estar inhabilitado para cargo público por sentencia firme.
+- **P:** Requisitos para ser miembro del Gobierno (art. 11 Ley 50/1997) **R:** Ser español, mayor de edad, disfrutar de los derechos de sufragio activo y pasivo, no estar inhabilitado para cargo público por sentencia firme y reunir los requisitos de idoneidad de la Ley 3/2015.
 - **P:** ¿Qué no puede hacer el Gobierno en funciones? **R:** Aprobar el proyecto de Presupuestos, presentar proyectos de ley, proponer la disolución, plantear la cuestión de confianza ni proponer un referéndum consultivo; las delegaciones legislativas quedan en suspenso.
 - **P:** Suplencia del Presidente del Gobierno **R:** Los Vicepresidentes por su orden y, en su defecto, los Ministros según el orden de precedencia de los departamentos (art. 13 Ley 50/1997).
 - **P:** Formas de las disposiciones del Gobierno (art. 24 Ley 50/1997) **R:** Reales decretos legislativos y reales decretos-leyes; reales decretos del Presidente; reales decretos acordados en Consejo de Ministros; acuerdos del Consejo y de las Comisiones Delegadas; órdenes ministeriales.
 - **P:** Mociones de censura debatidas y prosperadas **R:** Seis debatidas (1980, 1987, 2017, 2018, 2020 y 2023); solo prosperó la de 2018.
 - **P:** Agencias estatales **R:** Reintroducidas como organismo público por la Ley 11/2020 (arts. 108 bis y ss. Ley 40/2015). Ejemplos: AEMET, la Agencia Estatal de Investigación y la AESIA.
 - **P:** Dependencia de los Delegados del Gobierno (art. 72.3 Ley 40/2015) **R:** Orgánica: del Presidente del Gobierno. Funcional: del ministerio competente por razón de la materia.
+- **P:** ¿Qué contiene el acta del Consejo de Ministros? **R:** Exclusivamente tiempo y lugar, asistentes, acuerdos adoptados e informes presentados (art. 18.4 Ley 50/1997). Las deliberaciones son secretas.
 
 ### Preguntas oficiales reales INAP 2019-2025 (12 preguntas)
 1. **[2025]** Conforme al artículo 21 de la Ley 50/1997, de 27 de noviembre, del Gobierno, ¿cuál de las siguientes opciones es una función del Gobierno en funciones?
@@ -1748,18 +1760,18 @@ Derechos de las personas y obligación de relacionarse electrónicamente, repres
 | Plazos en horas | Son hábiles todas las horas del día que formen parte de un día hábil; no pueden tener una duración superior a 24 horas (en ese caso se expresan en días) |
 | Plazos en días | Días hábiles, excluidos sábados, domingos y festivos, salvo que una ley o el Derecho de la UE los declare naturales (y entonces se indica) |
 | Cómputo | Desde el día siguiente a la notificación o publicación (o a la estimación o desestimación por silencio) |
-| Plazos en meses o años | De fecha a fecha; si en el mes del vencimiento no hay día equivalente, expira el último día del mes. Si el último día es inhábil, se prorroga al primer día hábil siguiente |
-| Inhábiles | Si un día es hábil en el municipio del interesado e inhábil en el de la sede del órgano, o a la inversa, se considera inhábil. Cada Administración publica su calendario de días inhábiles antes del inicio de cada año |
-| Ampliación (art. 32) | De oficio o a petición, sin exceder la mitad del plazo inicial, antes de su vencimiento; no es recurrible. Si hay una incidencia técnica en la sede, puede ampliarse el plazo no vencido |
+| Plazos en meses o años | De fecha a fecha: el plazo termina el mismo día del mes en que se notificó (notificado el 15 de enero, un mes vence el 15 de febrero). Si en el mes del vencimiento no hay día equivalente, expira el último día del mes. Si el último día es inhábil, se prorroga al primer día hábil siguiente |
+| Inhábiles | Si un día es hábil en el municipio del interesado e inhábil en el de la sede del órgano, o a la inversa, se considera inhábil. La AGE y las comunidades autónomas fijan el calendario de días inhábiles (el autonómico incluye los de sus entidades locales) y lo publican antes de que empiece cada año |
+| Ampliación (art. 32) | De oficio o a petición, sin exceder la mitad del plazo inicial, antes de su vencimiento; no es recurrible. Si hay una incidencia técnica, puede ampliarse el plazo no vencido (se publica en la sede); si un ciberincidente afecta gravemente a los servicios, cabe una ampliación general de plazos (art. 32.5) |
 | Tramitación de urgencia (art. 33) | Por razones de interés público se reducen los plazos a la MITAD, salvo los de presentación de solicitudes y recursos; no cabe recurso contra el acuerdo |
 
 ### 4. Obligación de resolver, silencio y notificaciones
 - Obligación de resolver (art. 21): la Administración debe dictar resolución expresa y notificarla. El plazo máximo es el que fije la norma reguladora, que no puede exceder de 6 meses salvo que una ley o el Derecho de la UE prevean otro mayor. Si la norma no lo fija, 3 meses. Puede suspenderse en supuestos tasados (art. 22).
-- Silencio en procedimientos a solicitud del interesado (art. 24): regla general, ESTIMATORIO. Es desestimatorio en el derecho de petición, cuando se transfieran facultades relativas al dominio o servicio público, en actividades que puedan dañar el medio ambiente, en la responsabilidad patrimonial y en los procedimientos de impugnación de actos (recursos). Excepción: el recurso de alzada contra una desestimación por silencio se entiende estimado si no se resuelve.
+- Silencio en procedimientos a solicitud del interesado (art. 24): regla general, ESTIMATORIO. Es desestimatorio en el derecho de petición, cuando se transfieran facultades relativas al dominio o servicio público, en actividades que puedan dañar el medio ambiente, en la responsabilidad patrimonial en los procedimientos de impugnación de actos y disposiciones (recursos) y en la revisión de oficio a solicitud del interesado. Excepción: el recurso de alzada contra una desestimación por silencio se entiende estimado si no se resuelve en plazo, salvo en las materias anteriores (petición, dominio o servicio público, medio ambiente y responsabilidad patrimonial).
 - Procedimientos iniciados de oficio (art. 25): si podían producir efectos favorables, el silencio es desestimatorio; si eran sancionadores o de gravamen, se produce la CADUCIDAD.
 - Notificaciones (arts. 40-46): se cursan en el plazo de 10 días desde que se dicta el acto, con el texto íntegro, indicación de si pone fin a la vía administrativa y de los recursos procedentes. Se practican preferentemente por medios electrónicos y, en todo caso, a los obligados.
-- Práctica electrónica (art. 43): por comparecencia en la sede electrónica de la Administración o en la Dirección Electrónica Habilitada única (DEHú), o por ambos medios. Se entiende practicada cuando se accede al contenido y RECHAZADA cuando transcurren 10 días naturales desde su puesta a disposición sin que se acceda. Se envía un aviso al dispositivo o correo electrónico del interesado (su falta no impide que la notificación sea válida).
-- Si el interesado es desconocido, se ignora el lugar o el medio, o el intento resulta infructuoso, la notificación se hace por anuncio en el Boletín Oficial del Estado (Tablón Edictal Único) (art. 44).
+- Práctica electrónica (art. 43): por comparecencia en la sede electrónica de la Administración o en la Dirección Electrónica Habilitada única (DEHú), o por ambos medios. Se entiende practicada cuando se accede al contenido y RECHAZADA cuando transcurren 10 días naturales desde su puesta a disposición sin que se acceda (si la vía electrónica es obligatoria o la eligió el interesado). Se envía un aviso al dispositivo o correo electrónico del interesado (su falta no impide que la notificación sea válida).
+- Si el interesado es desconocido, se ignora el lugar o el medio, o el intento resulta infructuoso, la notificación se hace por anuncio en el Boletín Oficial del Estado (Tablón Edictal Único) (art. 44). En papel y en el domicilio (art. 42.2), si no está el interesado puede recogerla cualquier persona mayor de 14 AÑOS que esté allí y se identifique; si nadie la recoge, se repite una sola vez, a hora distinta y dentro de los 3 días siguientes (preguntado dos veces, con «16 años» y «15 días» como trampas).
 
 ### 5. Fases del procedimiento y recursos administrativos
 | Fase o recurso | Claves |
@@ -1782,11 +1794,11 @@ El ENS, previsto en el art. 156 de la Ley 40/2015, establece la política de seg
 - Categoría del sistema: BÁSICA, MEDIA o ALTA; es la del nivel más alto alcanzado por cualquiera de sus dimensiones.
 - Medidas de seguridad (anexo II), en tres grupos: marco organizativo [org] (política, normativa, procedimientos y proceso de autorización), marco operacional [op] (planificación, control de acceso, explotación, recursos externos, servicios en la nube, continuidad del servicio y monitorización del sistema) y medidas de protección [mp] (instalaciones, personal, equipos, comunicaciones, soportes, aplicaciones, información y servicios). La Declaración de Aplicabilidad recoge las medidas seleccionadas y los refuerzos.
 - Conformidad: los sistemas de categoría BÁSICA requieren una autoevaluación (declaración de conformidad); los de categoría MEDIA y ALTA, una auditoría formal (certificación de conformidad por entidad acreditada). Auditoría ordinaria al menos cada 2 años y extraordinaria ante modificaciones sustanciales.
-- Perfiles de cumplimiento específicos: conjuntos de medidas adaptados a colectivos concretos (entidades locales, universidades…), aprobados por el CCN.
-- Respuesta a incidentes: el CCN-CERT es la capacidad de respuesta de referencia del sector público; los incidentes significativos se notifican. El Informe del Estado de la Seguridad se elabora con la herramienta INES.
+- Perfiles de cumplimiento específicos: conjuntos de medidas adaptados a colectivos concretos (entidades locales, universidades…), validados y publicados por el CCN (art. 30.3).
+- Respuesta a incidentes: el CCN-CERT es la capacidad de respuesta de referencia del sector público; las entidades públicas notifican al CCN los incidentes con impacto significativo, y las empresas que les prestan servicios los notifican al INCIBE-CERT, que avisa al CCN-CERT (art. 33). El Informe del Estado de la Seguridad se elabora con la herramienta INES.
 
 ### 7. El Esquema Nacional de Interoperabilidad (RD 4/2010)
-- Objeto: criterios y recomendaciones de interoperabilidad que deben tener en cuenta las AAPP para tomar decisiones tecnológicas que garanticen la interoperabilidad (art. 156 Ley 40/2015).
+- Definición legal (art. 156.1 Ley 40/2015, preguntada en examen): conjunto de criterios y recomendaciones en materia de seguridad, conservación y normalización de la información, de los formatos y de las aplicaciones que las AAPP deben tener en cuenta para tomar decisiones tecnológicas que garanticen la interoperabilidad.
 - Principios: interoperabilidad como cualidad integral, carácter multidimensional de la interoperabilidad y enfoque de soluciones multilaterales.
 - Dimensiones: organizativa (capacidad de las entidades para colaborar y de los servicios para intercambiar información), semántica (que la información intercambiada se interprete igual; Centro de Interoperabilidad Semántica) y técnica (relación de sistemas y servicios); se añade la interoperabilidad en el tiempo (conservación).
 - Normas Técnicas de Interoperabilidad (NTI): Catálogo de estándares; Documento electrónico; Digitalización de documentos; Expediente electrónico; Política de firma y sello electrónicos y de certificados de la Administración; Protocolos de intermediación de datos; Relación de modelos de datos; Política de gestión de documentos electrónicos; Requisitos de conexión a la Red de comunicaciones de las AAPP (Red SARA); Procedimientos de copiado auténtico y conversión; Modelo de datos para el intercambio de asientos entre entidades registrales (SICRES); Reutilización de recursos de la información.
@@ -1798,10 +1810,10 @@ El ENS, previsto en el art. 156 de la Ley 40/2015, establece la política de seg
 - Otras series: 400 (generales), 500-600 (entornos Windows, Linux y otros), 900 (informes técnicos) y guías de buenas prácticas (BP).
 
 ### 9. Actualidad normativa a diciembre de 2026
-- NIS2 (Directiva (UE) 2022/2555): debía transponerse antes de octubre de 2024. El anteproyecto de Ley de Coordinación y Gobernanza de la Ciberseguridad (Consejo de Ministros de 14-1-2025) crea el Centro Nacional de Ciberseguridad como punto de contacto único con la UE, define las entidades esenciales e importantes y la figura del responsable de la seguridad de la información. A finales de 2026 seguía sin transponerse: no había llegado a tramitarse en las Cortes, y la disolución de octubre de 2026 obliga a reiniciar cualquier iniciativa. Mientras tanto, siguen aplicándose el RD-ley 12/2018 (NIS1) y el ENS al sector público.
-- Estrategia Nacional de Ciberseguridad: aprobada por la Orden PJC/522/2025, de 23 de mayo, que sustituye a la de 2019.
+- NIS2 (Directiva (UE) 2022/2555): el plazo de transposición terminó el 17-10-2024. El anteproyecto de Ley de Coordinación y Gobernanza de la Ciberseguridad (Consejo de Ministros de 14-1-2025) crea el Centro Nacional de Ciberseguridad como punto de contacto único con la UE, define las entidades esenciales e importantes y la figura del responsable de la seguridad de la información. A finales de 2026 seguía sin transponerse: no había llegado a tramitarse en las Cortes, la Comisión Europea llevó a España ante el Tribunal de Justicia de la UE en julio de 2026, y la disolución de octubre de 2026 obliga a reiniciar cualquier iniciativa. Mientras tanto, siguen aplicándose el RD-ley 12/2018 (NIS1) y el ENS al sector público.
+- Estrategia Nacional de Ciberseguridad: la vigente es la de 2019 (Orden PCI/487/2019). La Orden PJC/522/2025, de 23 de mayo, NO aprueba una nueva: publica el procedimiento para elaborarla.
 - ENS (RD 311/2022): sigue vigente sin cambios de rango. Lo completan las guías CCN-STIC de la serie 800 y los perfiles de cumplimiento específicos. La conformidad se acredita con una declaración (categoría BÁSICA) o una certificación (MEDIA y ALTA), y la información se reporta al CCN mediante la herramienta INES.
-- Interoperabilidad: el Reglamento (UE) 2024/903 sobre una Europa Interoperable (Interoperable Europe Act) exige evaluaciones de interoperabilidad de los sistemas transeuropeos y crea el Consejo de la Europa Interoperable. Complementa el ENI (RD 4/2010) y sus NTI.
+- Interoperabilidad: el Reglamento (UE) 2024/903 sobre una Europa Interoperable (Interoperable Europe Act) exige desde el 12-1-2025 una evaluación de interoperabilidad antes de fijar requisitos vinculantes, nuevos o modificados, que afecten a servicios públicos digitales transeuropeos (art. 3), y crea el COMITÉ de la Europa Interoperable (art. 15). Complementa el ENI (RD 4/2010) y sus NTI.
 
 ### 10. Validez de los actos, revisión de oficio y recursos
 | Figura | Régimen | Plazo |
@@ -1828,7 +1840,7 @@ El anexo II del RD 311/2022 contiene 73 medidas: 4 del marco organizativo, 33 de
 | mp · Medidas de protección (36) | mp.if instalaciones (7), mp.per personal (4), mp.eq equipos (4), mp.com comunicaciones (4), mp.si soportes (5), mp.sw aplicaciones (2), mp.info información (6), mp.s servicios (4) |
 
 - Niveles (anexo I): BAJO, perjuicio limitado; MEDIO, perjuicio grave; ALTO, perjuicio muy grave. Una dimensión que no se ve afectada no se adscribe a ningún nivel. La categoría se reevalúa cada año o ante cambios significativos.
-- Medidas ubicadas donde menos se espera: la protección frente a código dañino es op.exp.6 (marco OPERACIONAL, no protección). La criptografía de soportes es mp.si.2. Los sellos de tiempo son mp.info.4 y afectan a la TRAZABILIDAD. El análisis de impacto es op.cont.1 y afecta a la DISPONIBILIDAD (todas preguntadas).
+- Medidas ubicadas donde menos se espera: la protección frente a código dañino es op.exp.6 (marco OPERACIONAL, no protección). La criptografía de soportes es mp.si.2 y afecta a la CONFIDENCIALIDAD y a la integridad. Los sellos de tiempo son mp.info.4, afectan a la TRAZABILIDAD y solo se exigen si esa dimensión es de nivel ALTO. El análisis de impacto es op.cont.1 y afecta a la DISPONIBILIDAD (todas preguntadas).
 - Responsables (art. 13): el de la información fija los requisitos de la información; el del servicio, los de los servicios; el de la SEGURIDAD decide cómo satisfacerlos y supervisa las medidas; el del SISTEMA desarrolla la forma concreta de implantarlas y supervisa la operación diaria. No debe haber dependencia jerárquica entre seguridad y sistema, salvo situaciones excepcionales con medidas compensatorias.
 - Auditoría (art. 31): ordinaria al menos cada 2 años, prorrogable 3 MESES por fuerza mayor. La extraordinaria, por cambios sustanciales, reinicia el cómputo. El informe se presenta al responsable del sistema y al de la seguridad. En categoría ALTA, el responsable del sistema puede suspender temporalmente el servicio si las deficiencias son graves.
 - Principios agrupados (arts. 6 a 11): la vigilancia continua y la reevaluación periódica comparten el art. 10. Las líneas de defensa son de naturaleza organizativa, física y lógica (art. 9).
@@ -1841,11 +1853,11 @@ El anexo II del RD 311/2022 contiene 73 medidas: 4 del marco organizativo, 33 de
 - Red SARA (art. 13): uso preferente para comunicarse entre Administraciones, con conexión a las redes de la UE. Existe un plan de direccionamiento común (art. 14).
 - Hora oficial (art. 15): los sistemas se sincronizan con el Real Instituto y Observatorio de la Armada.
 - Reutilización (arts. 16 y 17): licencias que protegen frente a la apropiación por terceros, y directorio general de aplicaciones en el CTT. El art. 157.3 de la Ley 40/2015 obliga a consultarlo antes de adquirir, desarrollar o mantener una aplicación.
-- NTI de Documento electrónico: el documento se compone de contenido, metadatos mínimos obligatorios y, en su caso, firma. Metadatos: versión de la NTI, identificador, órgano, fecha de captura, origen, estado de elaboración, nombre de formato, tipo documental y tipo de firma.
-- NTI de Expediente electrónico: documentos electrónicos, índice electrónico, firma del índice y metadatos del expediente.
+- NTI de Documento electrónico: el documento se compone de contenido, metadatos mínimos obligatorios y, en su caso, firma. Metadatos: versión de la NTI, identificador, órgano, fecha de captura, origen, estado de elaboración, nombre de formato, tipo documental y tipo de firma. Si la firma es un CSV, se añaden su valor y la definición de su generación; si el documento es una copia, el identificador del documento de origen.
+- NTI de Expediente electrónico: documentos electrónicos, índice electrónico, firma del índice por la Administración y metadatos del expediente (versión de la NTI, identificador, órgano, fecha de apertura, clasificación, estado, interesado y tipo de firma).
 - NTI de Digitalización: resolución mínima de 200 ppp, tanto en blanco y negro como en color o escala de grises. La imagen debe ser fiel al original.
 - NTI de Protocolos de intermediación de datos: los intercambios se pueden implementar mediante servicios web. Base: el protocolo SCSP.
-- El RD 203/2021 amplió la lista de normas de la disposición adicional primera: inventario y codificación de objetos administrativos, transferencia e ingreso, valoración y eliminación, preservación, tratamiento de bases de datos, plan de direccionamiento, reutilización de activos en modo producto y servicio, y registros de funcionarios habilitados y de apoderamientos.
+- El RD 203/2021 amplió la lista de normas de la disposición adicional primera: inventario y codificación de objetos administrativos, transferencia e ingreso, valoración y eliminación, preservación, tratamiento de bases de datos, plan de direccionamiento, reutilización de activos en modo producto y servicio, registros de funcionarios habilitados y de apoderamientos, sistema de referencia de documentos y repositorios de confianza, y política de firma en el ámbito estatal.
 - Distractores usados en examen (NO son NTI): «Plan de Seguridad para gestión de ciberataques», «Protocolo de gestión de recursos de la Administración» y «Política de Reutilización de Formatos utilizados por Gestores Documentales». Tampoco BMP figura como formato de imagen en el catálogo de estándares.
 - La guía de auditoría de cumplimiento del ENI agrupa sus controles en marco organizativo, marco operacional y medidas técnicas (preguntado en examen).
 
@@ -1854,6 +1866,16 @@ El anexo II del RD 311/2022 contiene 73 medidas: 4 del marco organizativo, 33 de
 - ENS: categorías BÁSICA, MEDIA y ALTA; dimensiones de seguridad (confidencialidad, integridad, trazabilidad, autenticidad y disponibilidad); qué dimensión afecta cada medida (por ejemplo, op.cont.1 a la disponibilidad); marco organizativo, operacional y medidas de protección.
 - ENI: dimensiones organizativa, semántica y técnica; NTI; protocolo SCSP v3 de intermediación de datos.
 - Herramientas del CCN: LUCIA (gestión de incidentes), INES (estado de la seguridad), PILAR (análisis de riesgos), CLARA (cumplimiento técnico del ENS), MARIA (análisis de malware), ADA (análisis avanzado de malware), CLAUDIA (amenazas en el puesto), EMMA (visibilidad de la red), ELENA (simulador de cibervigilancia).
+
+### 14. Casos resueltos: plazos, silencio y categoría del ENS
+- Plazo en días. Requerimiento de subsanación notificado el lunes 11 de enero de 2027, sin festivos por medio: se cuenta desde el martes 12 y los 10 días hábiles terminan el lunes 25 de enero.
+- Plazo en meses. Acto expreso notificado el viernes 15 de enero de 2027: la alzada vence el lunes 15 de febrero, no el 16. El cómputo empieza al día siguiente, pero acaba el mismo día del mes en que se notificó.
+- Mes sin día equivalente. Acto notificado el 29 de enero de 2027: febrero no tiene día 29, así que el mes vence el 28; como es domingo, pasa al lunes 1 de marzo.
+- Registro en día inhábil. Dos escritos presentados el sábado a las 10:00 y a las 23:00 se entienden presentados en la primera hora del lunes hábil, en su orden, y ambos antes que cualquiera del propio lunes.
+- Urgencia. El plazo de audiencia de 10 días pasa a 5; el mes para recurrir en alzada NO se reduce.
+- Silencio encadenado. Se pide una licencia, no contestan y una ley fija el silencio negativo. Se recurre en alzada y pasan 3 meses sin respuesta: el recurso se entiende ESTIMADO, salvo que la materia sea de las excluidas (dominio público, medio ambiente, petición o responsabilidad patrimonial).
+- Categoría del ENS. Información con C en MEDIO e I en BAJO; servicio con D en ALTO. El sistema es de categoría ALTA. Las medidas que dependen de la dimensión siguen el nivel de esa dimensión: el plan de continuidad (op.cont.2) se exige porque D es ALTO, pero la confidencialidad se protege según su nivel MEDIO.
+- Auditoría del ENS. Última auditoría ordinaria el 10 de marzo de 2025: la siguiente toca como tarde el 10 de marzo de 2027, o el 10 de junio si hay fuerza mayor. Si en octubre de 2026 se hizo una extraordinaria, los 2 años se cuentan desde ella: octubre de 2028.
 
 ### Trampas típicas del tribunal INAP
 - Las personas FÍSICAS pueden elegir el canal (salvo obligación reglamentaria); los profesionales colegiados solo están obligados en los trámites de su actividad.
@@ -1872,6 +1894,8 @@ El anexo II del RD 311/2022 contiene 73 medidas: 4 del marco organizativo, 33 de
 - Recurrir no suspende la ejecución del acto (art. 117), salvo que se acuerde o que pase 1 mes sin responder a la petición de suspensión.
 - Nulidad por incompetencia: solo por materia o territorio y si es manifiesta. La incompetencia jerárquica es causa de anulabilidad.
 - Lesividad: actos FAVORABLES anulables, 4 años y ante los tribunales. Revisión de oficio: actos NULOS y en cualquier momento.
+- Notificación en papel en el domicilio: la recoge cualquier persona mayor de 14 años, no de 16 ni de 18 (art. 42.2).
+- Estrategia Nacional de Ciberseguridad vigente: la de 2019. En 2025 solo se aprobó el procedimiento para elaborar la siguiente.
 
 ### Flashcards de memorización rápida
 - **P:** Dimensiones de seguridad del ENS **R:** Confidencialidad, Integridad, Trazabilidad, Autenticidad y Disponibilidad [C, I, T, A, D].
@@ -1889,6 +1913,7 @@ El anexo II del RD 311/2022 contiene 73 medidas: 4 del marco organizativo, 33 de
 - **P:** ¿Con qué organismo se sincroniza la hora oficial? **R:** Con el Real Instituto y Observatorio de la Armada (art. 15 ENI).
 - **P:** Obligados a relacionarse electrónicamente (art. 14.2) **R:** Personas jurídicas, entidades sin personalidad, profesionales de colegiación obligatoria (incluidos notarios y registradores), representantes de un obligado y empleados públicos en trámites por su condición.
 - **P:** Vigencia máxima de los poderes inscritos en el registro de apoderamientos **R:** 5 años (art. 6 Ley 39/2015).
+- **P:** ¿A quién notifica sus incidentes una empresa que presta servicios a una entidad pública (ENS)? **R:** Al INCIBE-CERT, que lo comunica de inmediato al CCN-CERT (art. 33.7 RD 311/2022).
 
 ### Preguntas oficiales reales INAP 2019-2025 (28 preguntas)
 1. **[2025]** ¿Cuál de las siguientes opciones NO está considerada una norma técnica de interoperabilidad a desarrollar, de obligado cumplimiento por parte de las Administraciones Públicas, según el Real Decreto 4/2010, de 8 de enero, por el que se regula el Esquema Nacional de Interoperabilidad en el ámbito de la Administración Electrónica?
@@ -1982,9 +2007,9 @@ Principios y estructura del RD 203/2021; portal de internet, sede electrónica y
 
 ### Ideas clave para el examen
 - Portal de internet (art. 39 Ley 40/2015) ≠ sede electrónica (art. 38): la sede tiene responsabilidad sobre integridad, veracidad y actualización y se identifica con certificado cualificado de autenticación de sitio web.
-- Punto de Acceso General electrónico de la AGE: administracion.gob.es, con su sede asociada y la Carpeta Ciudadana.
+- Punto de Acceso General electrónico de la AGE: administracion.gob.es, con su propia sede electrónica, donde están la Carpeta Ciudadana y la DEHú.
 - Actuación administrativa automatizada: sello electrónico de Administración u órgano, o Código Seguro de Verificación (CSV).
-- Cl@ve: Cl@ve PIN, Cl@ve Permanente y Cl@ve Firma (certificados en la nube).
+- Cl@ve: Cl@ve Móvil (app; ha tomado el relevo de Cl@ve PIN, que queda como PIN por SMS), Cl@ve Permanente y Cl@ve Firma (certificados en la nube).
 - PID: verificación de datos entre Administraciones (el ciudadano no aporta certificados). SIR: interconexión de registros. DEHú: buzón único de notificaciones.
 
 ### Normativa y referencias oficiales
@@ -1995,7 +2020,7 @@ Principios y estructura del RD 203/2021; portal de internet, sede electrónica y
 - RD 1118/2024, Estatuto de la Agencia Estatal de Administración Digital (https://www.boe.es/buscar/act.php?id=BOE-A-2024-22929)
 
 ### 1. El RD 203/2021: objeto y principios
-- Desarrolla la Ley 39/2015 y la Ley 40/2015 en lo relativo a la actuación y el funcionamiento electrónico del sector público. Se aplica a todo el sector público (con matices en las universidades y el sector institucional).
+- Desarrolla la Ley 39/2015 y la Ley 40/2015 en lo relativo a la actuación y el funcionamiento electrónico del sector público. Se aplica al sector público definido en el art. 2 de la Ley 39/2015 y en el art. 2 de la Ley 40/2015.
 - Principios generales de la actuación electrónica (art. 2): neutralidad tecnológica y adaptabilidad al progreso de las tecnologías; accesibilidad; facilidad de uso; interoperabilidad; proporcionalidad (garantías y medidas de seguridad adecuadas a la naturaleza de cada trámite); y personalización y proactividad (servicios precumplimentados y anticipación a las necesidades del usuario).
 - Canales de asistencia para el acceso a los servicios electrónicos: presencial (oficinas de asistencia en materia de registros), portales de internet y sedes electrónicas, redes sociales, telefónico, correo electrónico y cualquier otro canal que pueda establecerse.
 - Las AAPP deben garantizar la asistencia en el uso de medios electrónicos, en particular en la identificación, la firma, la presentación en el registro y la obtención de copias auténticas, y mantener un registro de funcionarios habilitados.
@@ -2008,18 +2033,18 @@ Principios y estructura del RD 203/2021; portal de internet, sede electrónica y
 | Sede electrónica asociada | RD 203/2021 | Se crea por razones técnicas y organizativas, vinculada a una sede principal |
 | Creación de sedes en la AGE | RD 203/2021 | Por orden de la persona titular del Departamento o resolución del titular del organismo, publicada en el BOE; se incluyen en el directorio del Punto de Acceso General |
 
-- Contenido mínimo de la sede (RD 203/2021): identificación del órgano titular y del responsable de la gestión; normativa de creación; información para su correcta utilización (mapa, fecha y hora oficial y calendario de días inhábiles); servicios disponibles y carta de servicios; relación de sistemas de identificación y firma admitidos; acceso al registro electrónico; verificación de los sellos electrónicos y del CSV; notificaciones; acceso al estado de tramitación; formulario de quejas y sugerencias; tablón de anuncios y edictos; y declaración de accesibilidad.
+- El art. 11 del RD 203/2021 distingue el CONTENIDO mínimo (información que se publica) de los SERVICIOS mínimos (lo que se puede hacer). Las dos listas completas están en el apartado 9. La carta de servicios y el tablón de anuncios no figuran en ellas.
 - Sistemas de identificación de las sedes: certificados cualificados de autenticación de sitio web (art. 38.6 Ley 40/2015).
 
 ### 3. Punto de Acceso General y Carpeta Ciudadana
-- Punto de Acceso General electrónico (PAGe) de la AGE: administracion.gob.es, gestionado por el Ministerio competente en función pública. Facilita el acceso a los servicios, trámites e información de los órganos de la AGE y de su sector público, y dispone de una sede electrónica asociada.
+- Punto de Acceso General electrónico (PAGe) de la AGE: administracion.gob.es, gestionado por el Ministerio competente en función pública. Facilita el acceso a los servicios, trámites e información de los órganos de la AGE y de su sector público, y dispone de una SEDE ELECTRÓNICA propia (art. 7.3 RD 203/2021), desde la que se llega a todas las sedes y sedes asociadas de la AGE.
 - Carpeta Ciudadana del sector público estatal: área personalizada en la sede del PAGe donde, previa identificación, el interesado accede a sus expedientes, notificaciones (DEHú), registros, apoderamientos y datos que obran en poder de las Administraciones. Disponible también como app (Mi Carpeta Ciudadana).
 - Cada Administración (autonómica, local) dispone de su propio punto de acceso general.
 
 ### 4. Identificación y firma de los interesados
-- Sistemas de identificación (art. 9 Ley 39/2015): certificados electrónicos cualificados de firma, certificados cualificados de sello y sistemas de clave concertada u otros que las Administraciones consideren válidos, con registro previo de usuario. Para los sistemas distintos de los certificados (como las claves concertadas), la Ley 39/2015 exige desde el 30-6-2022 (Ley 11/2022) una COMUNICACIÓN previa con declaración responsable a la Secretaría General de Administración Digital, y el sistema no produce efectos hasta pasados dos meses. Hasta esa fecha exigía autorización previa, y el RD 203/2021 (arts. 26 a 28) todavía conserva esa redacción: ante la duda prevalece la ley.
-- Cl@ve, plataforma común del sector público estatal para la identificación y firma con claves concertadas: Cl@ve PIN (para uso esporádico: código de validez limitada en el tiempo recibido en la app o por SMS), Cl@ve Permanente (usuario y contraseña reforzados con código de un solo uso) y Cl@ve Firma (firma con certificados electrónicos centralizados custodiados en la nube). Permite además el acceso con DNIe y certificado electrónico, y la identificación de ciudadanos de la UE.
-- Registro en Cl@ve: presencial en oficinas de registro, por internet con certificado o DNIe, por internet con carta de invitación o mediante videollamada.
+- Sistemas de identificación (art. 9 Ley 39/2015): certificados electrónicos cualificados de firma, certificados cualificados de sello y sistemas de clave concertada u otros que las Administraciones consideren válidos, con registro previo de usuario. Para los sistemas distintos de los certificados (como las claves concertadas), la Ley 39/2015 exige desde el 30-6-2022 (Ley 11/2022) una COMUNICACIÓN previa con declaración responsable a la Secretaría General de Administración Digital, y el sistema no produce efectos hasta pasados dos meses. Hasta esa fecha exigía autorización previa, y el RD 203/2021 (arts. 15, 26, 28 y 29) todavía conserva esa redacción: ante la duda prevalece la ley.
+- Cl@ve, plataforma común del sector público estatal para la identificación y firma con claves concertadas: Cl@ve Móvil (se confirma la petición en la app Cl@ve, con un código QR o una notificación; ha tomado el relevo de Cl@ve PIN, el sistema para uso esporádico que aún citan muchos test; se mantiene el PIN por SMS para quien no usa la app; la petición y el PIN caducan a los 5 minutos, según la AEAT), Cl@ve Permanente (usuario y contraseña reforzados con código de un solo uso) y Cl@ve Firma (firma con certificados electrónicos centralizados custodiados en la nube). Permite además el acceso con DNIe y certificado electrónico, y la identificación de ciudadanos de la UE.
+- Registro en Cl@ve: presencial en oficinas de registro, por internet con certificado o DNIe, por internet con carta de invitación o por videoidentificación (también desde la app).
 - Nodo eIDAS español: conecta Cl@ve con los nodos de otros Estados miembros para el reconocimiento transfronterizo de la identificación electrónica.
 - Los interesados pueden ser identificados y firmar a través de funcionario público habilitado cuando no dispongan de medios (art. 12 Ley 39/2015).
 
@@ -2029,7 +2054,7 @@ Principios y estructura del RD 203/2021; portal de internet, sede electrónica y
 | Sello electrónico de Administración, órgano u organismo | Art. 40 Ley 40/2015 | Identificación de la Administración y firma de actuaciones automatizadas; basado en certificado cualificado; relación de sellos publicada en la sede |
 | Código Seguro de Verificación (CSV) | Art. 42 Ley 40/2015 | Vincula el documento con su emisor y permite comprobar su integridad accediendo a la sede |
 | Actuación administrativa automatizada | Art. 41 Ley 40/2015 | Actos realizados íntegramente por medios electrónicos sin intervención directa de un empleado público. Debe establecerse previamente el órgano responsable a efectos de impugnación. Se firma con sello electrónico o CSV |
-| Firma del personal | Art. 43 Ley 40/2015 | Firma del titular del órgano o empleado público con certificado de empleado público (puede incluir seudónimo en casos justificados) |
+| Firma del personal | Art. 43 Ley 40/2015 | Firma electrónica del titular del órgano o empleado público. Por razones de seguridad pública, el certificado puede llevar solo el número de identificación profesional (art. 43.2; art. 23 RD 203/2021) |
 | Intercambio de datos en entornos cerrados | Art. 44 Ley 40/2015 | Documentos electrónicos transmitidos en entornos cerrados de comunicación, válidos para identificación y autenticación de emisor y receptor |
 
 ### 6. Infraestructuras y servicios comunes de administración electrónica
@@ -2037,7 +2062,7 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 
 | Servicio | Función |
 | --- | --- |
-| Red SARA | Red de comunicaciones que interconecta las Administraciones españolas (AGE, CCAA, entidades locales) y las conecta con la red europea sTESTA |
+| Red SARA | Red de comunicaciones que interconecta las Administraciones españolas (AGE, CCAA, entidades locales) y las conecta con las instituciones europeas a través de la red TESTA (la documentación antigua y los exámenes la llaman sTESTA) |
 | SIR (Sistema de Interconexión de Registros) | Intercambio electrónico de asientos registrales entre Administraciones conforme a la norma SICRES |
 | GEISER y ORVE | GEISER: aplicación integral de registro en la nube. ORVE: oficina de registro virtual para digitalizar y remitir documentos en papel. Ambas integradas en SIR |
 | REG-AGE / Registro Electrónico General de la AGE | Presentación electrónica de escritos dirigidos a la AGE cuando no existe procedimiento específico |
@@ -2063,8 +2088,8 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 ### 8. Actualidad: identidad digital y servicios comunes en 2026
 - Agencia Estatal de Administración Digital (AEAD): Estatuto aprobado por el RD 1118/2024, de 5 de noviembre, y constituida el 21-2-2025. Sustituye a la Secretaría General de Administración Digital (SGAD), que quedó suprimida, y se subroga en sus funciones. Las leyes y reglamentos (Ley 39/2015, RD 203/2021, ENS, ENI) siguen citando a la SGAD: esas menciones se entienden hechas a la Agencia. El RD 1125/2024 regula la organización y los instrumentos operativos de la administración digital de la AGE.
 - DNI digital (MiDNI, RD 255/2025): desde el 2-4-2026 su aceptación es obligatoria para entidades públicas y privadas en la acreditación presencial. Su uso para trámites en línea y firma se prevé en una segunda fase (ver I.6).
-- Cartera Europea de Identidad Digital (eIDAS 2): los Estados deben ofrecerla hacia finales de 2026. Las sedes y servicios públicos que exijan autenticación fuerte deberán aceptarla junto a Cl@ve, el DNIe y los certificados cualificados.
-- Factura electrónica: FACe sigue siendo el punto general de entrada para los proveedores de la AGE; el RD 238/2026 regula la factura B2B entre empresas (ver I.6).
+- Cartera Europea de Identidad Digital (eIDAS 2): el plazo para que cada Estado la ofrezca terminó el 24-12-2026 y la «Cartera Digital» española seguía en fase beta (ver I.6). Los servicios públicos en línea que exijan identificación electrónica deberán aceptarla, además de Cl@ve, el DNIe y los certificados cualificados.
+- Factura electrónica: FACe sigue siendo el punto general de entrada para los proveedores de la AGE; el RD 238/2026 regula la factura entre empresas, obligatoria desde el 6-10-2027 o el 6-10-2028 según la facturación (ver I.6).
 - Los servicios comunes (Cl@ve, @firma, Notific@, Carpeta Ciudadana, GEISER/ORVE, Inside, Archive, SIR, PID/SCSP…) los presta la Agencia Estatal de Administración Digital (AEAD) y se catalogan en el Portal de Administración Electrónica (PAe).
 
 ### 9. La sede electrónica en detalle (arts. 9 a 12 RD 203/2021)
@@ -2100,7 +2125,7 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 - Aviso de notificación (art. 43): es informativo. Su falta no invalida la notificación.
 
 ### 11. CSV, actuación automatizada, documento y expediente
-- CSV (art. 21): garantiza el origen y la integridad mediante el acceso a la sede, es ÚNICO para cada documento y se vincula al documento y, en su caso, al firmante. Si el documento se modifica, se genera uno nuevo con un CSV distinto. La verificación es directa y gratuita.
+- CSV (art. 21): garantiza el origen y la integridad mediante el acceso a la sede, es ÚNICO para cada documento y se vincula al documento y, en su caso, al firmante. Si el documento se modifica, se genera uno nuevo con un CSV distinto. La verificación es directa y gratuita. En el ámbito estatal, el documento debe poder verificarse en la sede al menos 5 AÑOS (art. 21.4).
 - Actuación automatizada estatal (art. 13): se autoriza por resolución del titular del órgano competente, se publica en la sede e indica los recursos que proceden, el órgano y el plazo. También debe fijar medidas para proteger los derechos de los interesados.
 - Referencia temporal (art. 50): marca de tiempo (asigna fecha y, en su caso, hora) o sello electrónico cualificado de tiempo (interviene un prestador cualificado).
 - Expediente electrónico (art. 51): el foliado se hace mediante un ÍNDICE electrónico autenticado, firmado por el titular del órgano o sellado si se forma de manera automática. Un documento puede formar parte de varios expedientes.
@@ -2123,14 +2148,26 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 - Registro electrónico: admite documentos las 24 horas de todos los días del año.
 - Trampa habitual: mezclar portal, sede y Punto de Acceso General, o Notific@ con la DEHú.
 
+### 14. Casos resueltos: qué servicio o qué regla se aplica
+| Situación | Respuesta |
+| --- | --- |
+| Un ayuntamiento recibe en papel un escrito dirigido a un ministerio | Lo digitaliza y lo envía por SIR; el destino se identifica con su código DIR3 |
+| Un organismo necesita saber si un ciudadano tiene un título, sin pedírselo | Consulta la PID. La transmisión vale como certificado administrativo (art. 61) |
+| Un particular no obligado y sin certificado va a una oficina a presentar una solicitud electrónica | Un funcionario habilitado firma por él, tras identificarse y dar su consentimiento expreso (art. 30) |
+| Una sociedad limitada pide lo mismo | No es posible: está obligada a relacionarse por medios electrónicos. Se le requiere para que subsane en 10 días |
+| Un organismo estatal notifica en su sede y también en la DEHú | Cuenta la fecha en que primero se accede o se rechaza en cualquiera de las dos (art. 42.1) |
+| Un particular decide a mitad del procedimiento pasar a la vía electrónica | Puede hacerlo; surte efecto desde el quinto día hábil siguiente al de su comunicación (art. 3.2) |
+| Se corrige una errata en un documento firmado con CSV | Es un documento nuevo, con un CSV distinto (art. 21.2) |
+| Un apoderado con poder solo para un trámite quiere entrar en la Carpeta Ciudadana de su poderdante | No puede: hace falta poder general inscrito o ser representante legal (art. 8.1) |
+
 ### Trampas típicas del tribunal INAP
 - Sede y portal se regulan en la Ley 40/2015 (arts. 38 y 39), no en la Ley 39/2015.
 - Las sedes de la AGE se crean por orden del titular del Departamento o resolución del titular del organismo, publicada en el BOE.
 - Actuación automatizada: sello electrónico o CSV (no firma de un funcionario concreto).
-- Cl@ve PIN es para uso esporádico; Cl@ve Permanente para uso habitual; Cl@ve Firma usa certificados en la nube.
+- En los test, Cl@ve PIN es para uso esporádico y Cl@ve Permanente para uso habitual. Hoy la app usa Cl@ve Móvil (QR o notificación) y el PIN queda por SMS. Cl@ve Firma usa certificados en la nube.
 - La PID sirve para VERIFICAR datos que ya tienen las Administraciones; SIR intercambia ASIENTOS registrales.
 - DEHú es el buzón único de notificaciones; Notific@ es la plataforma que las envía.
-- Red SARA interconecta las AAPP españolas y conecta con la red europea sTESTA.
+- Red SARA interconecta las AAPP españolas y conecta con la red europea TESTA (antes, sTESTA).
 - DIR3 = directorio de unidades; SIA = inventario de procedimientos.
 - Principio de proactividad del RD 203/2021: servicios precumplimentados y anticiparse a las necesidades.
 - La aceptación de MiDNI es obligatoria desde el 2-4-2026 solo para la identificación presencial; no sustituye todavía a Cl@ve o al certificado en los trámites en línea.
@@ -2140,9 +2177,10 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 - A la Carpeta Ciudadana acceden también los representantes legales y quien tenga poder general inscrito, no cualquier apoderado.
 - La «cita previa» no figura entre los canales de asistencia del art. 4 RD 203/2021.
 - Las sedes de las entidades locales se publican en el boletín oficial de la provincia.
+- El Punto de Acceso General tiene SEDE electrónica, no sede asociada: las asociadas dependen de ella (arts. 7.3 y 10).
 
 ### Flashcards de memorización rápida
-- **P:** ¿Dónde se accede a la Carpeta Ciudadana del sector público estatal? **R:** En la sede electrónica asociada del Punto de Acceso General de la AGE (administracion.gob.es).
+- **P:** ¿Dónde se accede a la Carpeta Ciudadana del sector público estatal? **R:** En la sede electrónica del Punto de Acceso General de la AGE (administracion.gob.es; art. 8.2 RD 203/2021).
 - **P:** Principio de proactividad (art. 2 RD 203/2021) **R:** Proporcionar servicios precumplimentados y anticiparse a las posibles necesidades del usuario.
 - **P:** Sistemas de firma de la actuación administrativa automatizada (art. 42 Ley 40/2015) **R:** Sello electrónico de Administración, órgano u organismo, o Código Seguro de Verificación (CSV).
 - **P:** Canales de asistencia (art. 4 RD 203/2021) **R:** Presencial, portales y sedes, redes sociales, teléfono, correo electrónico y cualquier otro que se establezca.
@@ -2157,6 +2195,8 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 - **P:** ¿Cómo se folia un expediente electrónico? **R:** Con un índice electrónico autenticado, firmado o sellado (art. 51 RD 203/2021).
 - **P:** Estándar de mensajes del nodo eIDAS español **R:** SAML 2.0.
 - **P:** ¿Quién sustituyó a la SGAD? **R:** La Agencia Estatal de Administración Digital (RD 1118/2024), constituida el 21-2-2025.
+- **P:** ¿Cuánto tiempo debe poder verificarse en la sede un documento estatal con CSV? **R:** Al menos 5 años, salvo que una norma especial fije un plazo superior (art. 21.4 RD 203/2021).
+- **P:** ¿Qué sistema ha tomado el relevo de Cl@ve PIN? **R:** Cl@ve Móvil: se confirma en la app con un código QR o una notificación. El PIN se mantiene por SMS.
 
 ### Preguntas oficiales reales INAP 2019-2025 (16 preguntas)
 1. **[2025]** ¿Cuál de los siguientes NO es uno de los servicios de la Plataforma de Intermediación de Datos?

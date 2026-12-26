@@ -604,7 +604,7 @@
     "Un protocolo de cifrado"
    ],
    "c": 2,
-   "e": "Plataforma común de identificación y firma (Cl@ve PIN, Cl@ve permanente, firma en la nube).",
+   "e": "Plataforma común de identificación y firma (Cl@ve Móvil, que ha relevado a Cl@ve PIN; Cl@ve Permanente, y firma en la nube).",
    "src": "propia"
   },
   {
@@ -4016,7 +4016,7 @@
    "id": "P268",
    "b": "I",
    "t": 9,
-   "q": "La modalidad de Cl@ve pensada para un uso esporádico, con un código de validez limitada, es:",
+   "q": "La modalidad clásica de Cl@ve pensada para un uso esporádico, con un código de validez limitada, es:",
    "o": [
     "Cl@ve Móvil Plus",
     "Cl@ve Permanente",
@@ -4024,7 +4024,7 @@
     "Cl@ve Firma"
    ],
    "c": 2,
-   "e": "Cl@ve Permanente es para un uso habitual y Cl@ve Firma permite firmar con certificados en la nube.",
+   "e": "Cl@ve Permanente es para un uso habitual y Cl@ve Firma permite firmar con certificados en la nube. Hoy la app usa Cl@ve Móvil (QR o notificación) y el PIN se mantiene por SMS.",
    "src": "propia"
   },
   {
@@ -4084,7 +4084,7 @@
     "La Red SARA"
    ],
    "c": 3,
-   "e": "Red SARA, conectada a su vez con la red europea sTESTA.",
+   "e": "Red SARA, conectada a su vez con la red europea TESTA (antes, sTESTA).",
    "src": "propia"
   },
   {
@@ -4156,10 +4156,10 @@
     "Un registro exclusivo para empresas",
     "Una red privada propia",
     "Un servicio de pago de nóminas",
-    "Una sede electrónica asociada que da acceso a la Carpeta Ciudadana"
+    "Una sede electrónica que da acceso a la Carpeta Ciudadana"
    ],
    "c": 3,
-   "e": "La Carpeta Ciudadana se encuentra en la sede asociada del Punto de Acceso General.",
+   "e": "Arts. 7.3 y 8.2 del RD 203/2021: el Punto de Acceso General tiene sede electrónica propia y en ella está la Carpeta Ciudadana.",
    "src": "propia"
   },
   {
@@ -14420,6 +14420,276 @@
    ],
    "c": 2,
    "e": "Art. 22.3 LOPDGDD: las imágenes que acreditan esos actos se conservan y se entregan en un máximo de 72 horas. El plazo de un mes es el de supresión ordinaria.",
+   "src": "propia"
+  },
+  {
+   "id": "P962",
+   "b": "I",
+   "t": 3,
+   "q": "Un candidato a la Presidencia obtiene en la primera votación 174 votos a favor, 168 en contra y 8 abstenciones. ¿Qué ocurre?",
+   "o": [
+    "Queda investido, porque ha obtenido más votos a favor que en contra",
+    "No queda investido y el Rey debe disolver las Cámaras de inmediato",
+    "No queda investido y la propuesta se vota de nuevo 48 horas después",
+    "Queda investido si el Presidente del Congreso refrenda la votación"
+   ],
+   "c": 2,
+   "e": "Art. 99.3 CE: en la primera votación hace falta mayoría absoluta (176 de 350). En la segunda basta la simple.",
+   "src": "propia"
+  },
+  {
+   "id": "P963",
+   "b": "I",
+   "t": 3,
+   "q": "El 15 de febrero se celebra la primera votación de investidura, que fracasa. Hay otras votaciones fallidas el 17 de febrero y el 20 de marzo. ¿Cuándo se cumple el plazo del art. 99.5 CE?",
+   "o": [
+    "El 15 de abril",
+    "El 15 de mayo",
+    "El 20 de mayo",
+    "El 17 de abril"
+   ],
+   "c": 0,
+   "e": "Son dos meses desde la PRIMERA votación de investidura; las posteriores no reinician el cómputo.",
+   "src": "propia"
+  },
+  {
+   "id": "P964",
+   "b": "I",
+   "t": 3,
+   "q": "Una moción de censura obtiene 175 votos a favor, 160 en contra y 15 abstenciones en un Congreso de 350 diputados. ¿Cuál es el resultado?",
+   "o": [
+    "Aprobada: hay más votos a favor que en contra",
+    "Aprobada: los síes son la mitad de la Cámara",
+    "Rechazada: falta un voto para la mayoría absoluta",
+    "Rechazada: se exigen tres quintos de la Cámara"
+   ],
+   "c": 2,
+   "e": "Art. 113.1 CE: mayoría absoluta, es decir, 176 de 350.",
+   "src": "propia"
+  },
+  {
+   "id": "P965",
+   "b": "I",
+   "t": 3,
+   "q": "¿Qué cargo de la Administración General del Estado puede recaer en una persona que no sea funcionaria de carrera, sin necesidad de excepción motivada?",
+   "o": [
+    "Secretario general",
+    "Subdirector general",
+    "Subsecretario",
+    "Secretario general técnico"
+   ],
+   "c": 0,
+   "e": "Art. 64.3 Ley 40/2015: basta cualificación y experiencia en la gestión pública o privada. Los otros tres se nombran entre funcionarios del subgrupo A1.",
+   "src": "propia"
+  },
+  {
+   "id": "P966",
+   "b": "I",
+   "t": 3,
+   "q": "Según el art. 18 de la Ley 50/1997, ¿qué dato NO figura en el acta del Consejo de Ministros?",
+   "o": [
+    "Los acuerdos que se han adoptado",
+    "Los informes presentados en la sesión",
+    "El sentido del voto y las deliberaciones",
+    "La relación de asistentes a la sesión"
+   ],
+   "c": 2,
+   "e": "El acta recoge exclusivamente tiempo y lugar, asistentes, acuerdos e informes presentados. Las deliberaciones son secretas (art. 5.3).",
+   "src": "propia"
+  },
+  {
+   "id": "P967",
+   "b": "I",
+   "t": 3,
+   "q": "Un órgano colegiado de la Administración tiene 13 miembros, incluidos Presidente y Secretario. ¿Cuántos deben asistir, como mínimo, para constituirse válidamente?",
+   "o": [
+    "7, entre ellos el Presidente y el Secretario o sus suplentes",
+    "9, que son los dos tercios de los miembros del órgano",
+    "6, entre ellos el Presidente y el Secretario o sus suplentes",
+    "7, sin que sea necesaria la asistencia del Secretario"
+   ],
+   "c": 0,
+   "e": "Art. 17.2 Ley 40/2015: Presidente y Secretario (o suplentes) y la mitad, al menos, de los miembros: 6,5, es decir, 7.",
+   "src": "propia"
+  },
+  {
+   "id": "P968",
+   "b": "I",
+   "t": 8,
+   "q": "Un acto expreso que no pone fin a la vía administrativa se notifica el viernes 15 de enero de 2027. ¿Cuál es el último día para recurrirlo en alzada?",
+   "o": [
+    "El lunes 15 de febrero de 2027",
+    "El martes 16 de febrero de 2027",
+    "El lunes 1 de marzo de 2027",
+    "El viernes 12 de febrero de 2027"
+   ],
+   "c": 0,
+   "e": "Arts. 30.4 y 122.1 Ley 39/2015: el plazo de un mes concluye el mismo día en que se produjo la notificación.",
+   "src": "propia"
+  },
+  {
+   "id": "P969",
+   "b": "I",
+   "t": 8,
+   "q": "Se notifica un acto el 29 de enero de 2027 y el plazo para recurrir es de un mes. El 28 de febrero de 2027 es domingo. ¿Cuándo vence el plazo?",
+   "o": [
+    "El domingo 28 de febrero de 2027",
+    "El lunes 1 de marzo de 2027",
+    "El viernes 26 de febrero de 2027",
+    "El lunes 29 de marzo de 2027"
+   ],
+   "c": 1,
+   "e": "Art. 30.4 y 30.5 Ley 39/2015: sin día equivalente, expira el último día del mes; si es inhábil, se prorroga al primer hábil siguiente.",
+   "src": "propia"
+  },
+  {
+   "id": "P970",
+   "b": "I",
+   "t": 8,
+   "q": "Requerimiento de subsanación notificado el lunes 11 de enero de 2027, con plazo de diez días y sin festivos en el período. ¿Qué día termina?",
+   "o": [
+    "El viernes 22 de enero de 2027",
+    "El jueves 21 de enero de 2027",
+    "El martes 26 de enero de 2027",
+    "El lunes 25 de enero de 2027"
+   ],
+   "c": 3,
+   "e": "Art. 30.2 y 30.3 Ley 39/2015: días hábiles, desde el día siguiente (martes 12), sin sábados ni domingos.",
+   "src": "propia"
+  },
+  {
+   "id": "P971",
+   "b": "I",
+   "t": 8,
+   "q": "En una notificación en papel el interesado no está en su domicilio. ¿Quién puede hacerse cargo de ella?",
+   "o": [
+    "Solo un familiar de primer grado que esté allí y acredite el parentesco",
+    "Cualquier persona mayor de 18 años que conviva de forma habitual con él",
+    "Cualquier persona mayor de 16 años que esté allí y haga constar su identidad",
+    "Cualquier persona mayor de 14 años que esté allí y haga constar su identidad"
+   ],
+   "c": 3,
+   "e": "Art. 42.2 Ley 39/2015. Si nadie la recoge, se intenta una sola vez más dentro de los tres días siguientes y a hora distinta.",
+   "src": "propia"
+  },
+  {
+   "id": "P972",
+   "b": "I",
+   "t": 8,
+   "q": "Un sistema tiene Confidencialidad MEDIO, Integridad BAJO, Trazabilidad BAJO, Autenticidad MEDIO y Disponibilidad BAJO. ¿Qué categoría le corresponde y cómo acredita su conformidad con el ENS?",
+   "o": [
+    "Categoría MEDIA, con auditoría de certificación",
+    "Categoría ALTA, con auditoría de certificación",
+    "Categoría BÁSICA, con autoevaluación y declaración",
+    "Categoría MEDIA, con autoevaluación y declaración"
+   ],
+   "c": 0,
+   "e": "Anexo I y art. 38 RD 311/2022: manda el nivel más alto de las dimensiones, y las categorías MEDIA y ALTA necesitan auditoría.",
+   "src": "propia"
+  },
+  {
+   "id": "P973",
+   "b": "I",
+   "t": 8,
+   "q": "Un sistema pasó su auditoría ordinaria del ENS el 10 de marzo de 2025 y una extraordinaria, por cambios sustanciales, el 1 de octubre de 2026. ¿Cuándo vence el plazo de la siguiente ordinaria, sin fuerza mayor?",
+   "o": [
+    "El 10 de junio de 2027",
+    "El 1 de enero de 2029",
+    "El 1 de octubre de 2028",
+    "El 10 de marzo de 2027"
+   ],
+   "c": 2,
+   "e": "Art. 31.1 RD 311/2022: la auditoría extraordinaria fija la nueva fecha de cómputo de los dos años.",
+   "src": "propia"
+  },
+  {
+   "id": "P974",
+   "b": "I",
+   "t": 8,
+   "q": "Una empresa privada que presta servicios a un ministerio sufre un incidente de seguridad. Según el ENS, ¿a quién lo notifica su equipo de respuesta?",
+   "o": [
+    "Al ESPDEF-CERT, que lo comunica al INCIBE-CERT",
+    "A la AEPD, que lo comunica siempre al CCN-CERT",
+    "Al INCIBE-CERT, que lo comunica al CCN-CERT",
+    "A la Comisión Sectorial de Administración Electrónica"
+   ],
+   "c": 2,
+   "e": "Art. 33.7 RD 311/2022. Las entidades del sector público notifican directamente al CCN (art. 33.2).",
+   "src": "propia"
+  },
+  {
+   "id": "P975",
+   "b": "I",
+   "t": 9,
+   "q": "Una notificación de un organismo estatal está disponible en su sede y en la DEHú. El interesado accede en la sede el día 5 y en la DEHú el día 9. ¿Qué fecha cuenta?",
+   "o": [
+    "El día 9, porque se toma siempre el último acceso",
+    "El día 5, porque es el primer acceso al contenido",
+    "El día 9, porque la DEHú prevalece sobre la sede",
+    "La de puesta a disposición, sea cual sea el acceso"
+   ],
+   "c": 1,
+   "e": "Art. 42.1 RD 203/2021: cuenta el acceso o el rechazo que se produzca en primer lugar.",
+   "src": "propia"
+  },
+  {
+   "id": "P976",
+   "b": "I",
+   "t": 9,
+   "q": "En el ámbito estatal, ¿durante cuánto tiempo, como mínimo, debe poder verificarse en la sede un documento firmado con CSV?",
+   "o": [
+    "Diez años",
+    "Dos años",
+    "Cinco años",
+    "Seis meses"
+   ],
+   "c": 2,
+   "e": "Art. 21.4 RD 203/2021, salvo que la normativa especial prevea un plazo superior.",
+   "src": "propia"
+  },
+  {
+   "id": "P977",
+   "b": "I",
+   "t": 9,
+   "q": "Una persona física no obligada comunica, a mitad de un procedimiento, que desea relacionarse electrónicamente. ¿Desde cuándo produce efectos?",
+   "o": [
+    "Desde el décimo día natural siguiente",
+    "Desde el mismo día de la comunicación",
+    "Desde el quinto día hábil siguiente",
+    "Desde el inicio del siguiente procedimiento"
+   ],
+   "c": 2,
+   "e": "Art. 3.2 RD 203/2021: a partir del quinto día hábil siguiente a aquel en que el órgano competente haya tenido constancia.",
+   "src": "propia"
+  },
+  {
+   "id": "P978",
+   "b": "I",
+   "t": 9,
+   "q": "¿Cuál de los siguientes es un SERVICIO mínimo de la sede electrónica y no un contenido informativo mínimo, según el art. 11 del RD 203/2021?",
+   "o": [
+    "La relación de los sistemas de identificación y firma admitidos",
+    "La comprobación de documentos con código seguro de verificación",
+    "La normativa reguladora del Registro al que se accede por la sede",
+    "La fecha y hora oficial y el calendario de días inhábiles"
+   ],
+   "c": 1,
+   "e": "Art. 11.2.f. Los otros tres son contenido mínimo: letras d), f) y e) del art. 11.1.",
+   "src": "propia"
+  },
+  {
+   "id": "P979",
+   "b": "I",
+   "t": 9,
+   "q": "En una oficina de registros, un funcionario habilitado quiere firmar electrónicamente por el representante de una sociedad anónima que ha acudido en persona. ¿Es posible?",
+   "o": [
+    "No: esta asistencia solo se presta a otras Administraciones públicas",
+    "Sí: siempre que el funcionario esté inscrito en el registro Habilit@",
+    "No: la sociedad está obligada a relacionarse por medios electrónicos",
+    "Sí: basta con que el representante preste su consentimiento expreso"
+   ],
+   "c": 2,
+   "e": "Arts. 12.2 Ley 39/2015 y 30.1 RD 203/2021: la firma por funcionario habilitado es solo para interesados no obligados.",
    "src": "propia"
   }
  ],

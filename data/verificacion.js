@@ -11,9 +11,9 @@ window.TAI_VERIF = {
   "d": "Tema leído entero por segunda vez; contrastado con el texto consolidado del BOE (Constitución, LOTC, LOREG, Ley Orgánica del Defensor del Pueblo y Reglamentos de las Cámaras). La situación institucional de diciembre de 2026 procede de prensa."
  },
  "I-3": {
-  "n": "ok",
-  "f": "22-12-2026",
-  "d": "Tema leído entero; los datos legales se han contrastado con el texto consolidado del BOE."
+  "n": "parcial",
+  "f": "26-12-2026",
+  "d": "Tema leído entero por segunda vez. Constitución, Ley 50/1997, Ley 40/2015, Ley 3/2015 y LO 3/1980, contrastadas con el BOE; mociones de censura, con la web del Congreso (lista de abril de 2023; las posteriores, por prensa). La ronda de consultas de diciembre de 2026 procede de prensa. Pendiente de leer en su texto oficial: STC 124/2018 y V centenario del Consejo de Estado."
  },
  "I-4": {
   "n": "ok",
@@ -36,14 +36,14 @@ window.TAI_VERIF = {
   "d": "Tema leído entero por segunda vez. LOPDGDD contrastada con el BOE; RGPD, con el texto consolidado de la AEPD; Ómnibus de IA y sanciones, con textos oficiales de la UE. Pendiente de cotejar con el texto oficial: clasificación de riesgos y obligaciones de los modelos de uso general del Reglamento de IA, y vigencia del RD 817/2023 en el BOE."
  },
  "I-8": {
-  "n": "ok",
-  "f": "22-12-2026",
-  "d": "Tema leído entero; los datos legales se han contrastado con el texto consolidado del BOE."
+  "n": "parcial",
+  "f": "26-12-2026",
+  "d": "Tema leído entero por segunda vez. Ley 39/2015, Ley 40/2015, ENS con sus anexos y ENI, contrastados con el BOE; normas técnicas de documento, expediente y digitalización y Reglamento (UE) 2024/903, con su texto. Pendiente de cotejar con su fuente: lista de guías CCN-STIC, herramientas del CCN, norma técnica de protocolos de intermediación, catálogo de estándares y guía de auditoría del ENI."
  },
  "I-9": {
-  "n": "ok",
-  "f": "22-12-2026",
-  "d": "Tema leído entero; los datos legales se han contrastado con el texto consolidado del BOE."
+  "n": "parcial",
+  "f": "26-12-2026",
+  "d": "Tema leído entero por segunda vez. RD 203/2021, Ley 39/2015, Ley 40/2015 y RD 1118/2024, contrastados con el BOE; Cl@ve, con clave.gob.es y la AEAT. Pendiente de cotejar con documentación actual: funciones de varios servicios comunes (el catálogo disponible es de 2014), productos SCSP y nombre actual de la red TESTA."
  },
  "III-8": {
   "n": "parcial",
