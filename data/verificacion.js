@@ -1,9 +1,9 @@
 /* Estado de verificación de cada tema contra fuentes oficiales. Lo que no aparece aquí está pendiente. */
 window.TAI_VERIF = {
  "I-1": {
-  "n": "parcial",
+  "n": "ok",
   "f": "27-12-2026",
-  "d": "Tema leído entero por segunda vez. Constitución contrastada con el BOE (arts. 13, 56, 57, 64, 65, 116, 167 y 168, entre otros); reforma del art. 43 y senador de Formentera, con el Congreso y prensa. Pendiente de leer en su texto oficial: SSTC 148/2021 y 183/2021, LO 11/1995 y art. 520 bis LECrim."
+  "d": "Tema leído entero por tercera vez. Constitución, LO 4/1981, LO 6/1984, LOTC y Reglamento del Congreso, contrastados con el BOE; LO 11/1995 y art. 520 bis LECrim (redacción de la LO 4/1988), con su texto; STC 148/2021, con su fallo; STC 183/2021, con sus fundamentos y el resumen oficial del BOE. La reforma del art. 43 y el senador de Formentera, con el Congreso y prensa."
  },
  "I-2": {
   "n": "ok",
@@ -18,12 +18,12 @@ window.TAI_VERIF = {
  "I-4": {
   "n": "parcial",
   "f": "27-12-2026",
-  "d": "Tema leído entero por segunda vez. TREBEP (arts. 10, 47 bis, 48, 49, 57, 59, 60, 67, 87, 89, 90, 95 y 96) y Ley 19/2013 (arts. 30, 36 a 38), contrastados con el texto consolidado del BOE. Pendiente de cotejar con su fuente: Planes de Gobierno Abierto y Acuerdo Marco de 2025."
+  "d": "Tema leído entero por tercera vez. TREBEP (artículo a artículo), Ley 19/2013 y Ley 53/1984, contrastados con el BOE; V Plan de Gobierno Abierto, RD 371/2026 y Acuerdo Marco, con su texto. Pendiente de leer en el BOE: disposición transitoria del RDL 42/2026 (nacimientos desde el 26-11-2026 y solicitud desde el 1-3-2027, vistos en publicaciones de oposiciones). La lista de compromisos del IV Plan procede de una lectura parcial del documento."
  },
  "I-5": {
-  "n": "parcial",
+  "n": "ok",
   "f": "27-12-2026",
-  "d": "Tema leído entero por segunda vez. LO 1/2004, LO 3/2007, Ley 4/2023, RDL 1/2013 y Ley 39/2006, con la redacción de la Ley 4/2026, contrastadas con el BOE. Pendiente de cotejar con su fuente: IV Plan Estratégico, IV Plan de Igualdad de la AGE y RD 606/2026."
+  "d": "Tema leído entero por tercera vez. LO 3/2007, LO 1/2004, Ley 4/2023, RDL 1/2013 y Ley 39/2006, en la redacción vigente tras la Ley 4/2026, contrastadas con el BOE; RD 606/2026 y IV Plan de Igualdad de la AGE, con el BOE; IV Plan Estratégico, con la nota del Ministerio de Igualdad."
  },
  "I-6": {
   "n": "parcial",

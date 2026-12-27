@@ -1,6 +1,9 @@
 # Registro de cambios
 
 ## 2026-12-27
+- **I.5 corregido**: la definición de dependencia era la anterior a la Ley 4/2026 (hoy «actividades de la vida diaria», sin «básicas»); tres niveles de protección, financiación estatal del 50 % en la ley y Grado III+. Se conserva el texto antiguo porque es el que preguntó el tribunal.
+- **I.4 corregido**: la jubilación forzosa a los 65 años no se aplica a los funcionarios del Régimen General (art. 67.4 del TREBEP); excedencia por violencia sexual, suspensión provisional, cursos de hasta 75 horas, planes IV y V de Gobierno Abierto y Acuerdo Marco.
+- **I.1 corregido**: la paralización de servicios esenciales no basta por sí sola para la alarma; precisadas las STC 148/2021 y 183/2021. 18 preguntas nuevas (total: 1015).
 - **I.1 corregido**: el proyecto de reforma del art. 43 caducó con la disolución de octubre de 2026 (decía «en tramitación»); Formentera ya eligió a su senador; la excepción al refrendo es solo el art. 65.2.
 - **I.4 corregido**: faltas muy graves según el texto vigente (la información usada indebidamente no tiene que ser secreta) y cuatro permisos que faltaban.
 - **I.5 corregido**: violencia vicaria (art. 1.4 de la LO 1/2004) y asimilación de la dependencia según el texto literal.

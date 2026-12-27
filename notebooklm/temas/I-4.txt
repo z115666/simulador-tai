@@ -74,7 +74,7 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 - Órganos de selección (art. 60): colegiados, con imparcialidad y profesionalidad, y tendencia a la paridad entre mujer y hombre. No pueden formar parte el personal de elección o designación política, los funcionarios interinos ni el personal eventual. La pertenencia es siempre a título individual.
 - Sistemas selectivos (art. 61): para funcionarios de carrera, oposición y concurso-oposición; el concurso solo con carácter excepcional y en virtud de ley.
 - Adquisición de la condición (art. 62): superación del proceso selectivo, nombramiento por el órgano competente publicado en el diario oficial, acatamiento de la Constitución (y del Estatuto de Autonomía, en su caso) y toma de posesión en el plazo establecido.
-- Pérdida de la condición (art. 63): renuncia, pérdida de la nacionalidad, jubilación total, separación del servicio como sanción firme y pena principal o accesoria de inhabilitación absoluta o especial firme. Jubilación forzosa a los 65 años (con posible prolongación hasta los 70); también voluntaria y por incapacidad permanente.
+- Pérdida de la condición (art. 63): renuncia, pérdida de la nacionalidad, jubilación total, separación del servicio como sanción firme y pena principal o accesoria de inhabilitación absoluta o especial firme. Jubilación (art. 67): voluntaria, forzosa o por incapacidad permanente. La forzosa se declara a los 65 años, con posible prolongación hasta los 70. EXCEPCIÓN: para los funcionarios del Régimen General de la Seguridad Social es la edad ordinaria de ese régimen sin coeficiente reductor (art. 67.4).
 
 ### 5. Grupos, carrera, provisión y retribuciones
 | Grupo (art. 76) | Titulación exigida |
@@ -97,8 +97,8 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 | Servicio activo | Presta servicios como funcionario |
 | Servicios especiales (art. 87) | Miembro del Gobierno, alto cargo, cargo electo, organismos internacionales, etc. Reserva de puesto y cómputo de trienios |
 | Servicio en otras Administraciones públicas (art. 88) | Por transferencia o por provisión de puestos |
-| Excedencia (art. 89) | Voluntaria por interés particular (5 años previos de servicio), voluntaria por agrupación familiar, por cuidado de familiares (hasta 3 años por cada hijo; familiares hasta 2.º grado), por razón de violencia de género (sin tiempo mínimo de servicios; reserva de puesto los 6 primeros meses) y por violencia terrorista |
-| Suspensión de funciones (art. 90) | Provisional (durante el expediente) o firme (sanción, máximo 6 años) |
+| Excedencia (art. 89) | Voluntaria por interés particular (5 años previos de servicio), voluntaria por agrupación familiar, por cuidado de familiares (hasta 3 años por cada hijo; familiares hasta 2.º grado; reserva del puesto al menos 2 años), por razón de violencia de género o SEXUAL (sin tiempo mínimo de servicios; reserva de puesto los 6 primeros meses, prorrogables de 3 en 3 hasta 18; retribución íntegra los 2 primeros) y por violencia terrorista |
+| Suspensión de funciones (art. 90) | Provisional (durante el expediente, máximo 6 meses salvo paralización imputable al interesado; se cobran las retribuciones básicas, art. 98.3) o firme (por sentencia penal o por sanción, esta de 6 años como máximo) |
 
 - Faltas muy graves (art. 95.2): incumplir el deber de respeto a la Constitución; discriminación y acoso; abandono del servicio o no hacerse cargo de las tareas; acuerdos manifiestamente ilegales con perjuicio grave; publicar o usar indebidamente la documentación o información a la que se accede por el cargo (no hace falta que sea secreta); negligencia en la custodia de secretos oficiales; notorio incumplimiento de las funciones esenciales; violar la imparcialidad para influir en elecciones; desobediencia abierta; prevalerse de la condición para obtener un beneficio indebido; obstaculizar libertades públicas y derechos sindicales; coartar el derecho de huelga; no atender los servicios esenciales en caso de huelga; incompatibilidades; no comparecer sin justificación en comisiones de investigación, y acoso laboral.
 - Sanciones (art. 96): separación del servicio (solo por faltas muy graves), despido disciplinario del personal laboral (también solo por muy graves), suspensión firme de funciones o de empleo y sueldo (máximo 6 años), traslado forzoso con o sin cambio de localidad, demérito, apercibimiento y otras que establezca la ley. La suspensión de más de 6 meses hace perder el puesto de trabajo (art. 90.1).
@@ -109,7 +109,7 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 ### 7. Incompatibilidades (Ley 53/1984)
 - Principio general: el personal al servicio de las AAPP no puede compatibilizar un segundo puesto de trabajo, cargo o actividad en el sector público, salvo en los supuestos de la ley (docencia universitaria como profesor asociado a tiempo parcial, sanidad, etc.), y siempre con autorización previa.
 - Actividades privadas: requieren reconocimiento de compatibilidad. No se concede si se percibe un complemento específico superior al 30 % de las retribuciones básicas (excluida la antigüedad), salvo las excepciones legales (art. 16), ni cuando la actividad se relaciona directamente con el puesto público.
-- Actividades exceptuadas (no necesitan compatibilidad, art. 19): administrar el patrimonio personal o familiar, dirigir seminarios o dar cursos o conferencias de carácter no permanente, la producción y creación literaria, artística, científica y técnica, la participación en tribunales de selección, etc.
+- Actividades exceptuadas (no necesitan compatibilidad, art. 19): administrar el patrimonio personal o familiar, dirigir seminarios o dar cursos en centros oficiales de formación de funcionarios, sin carácter permanente y hasta 75 horas al año, la producción y creación literaria, artística, científica y técnica, la participación en tribunales de selección, etc.
 - Art. 18 (preguntado en LI 2023 y LI 2025): las resoluciones de compatibilidad para un segundo puesto o actividad se inscriben en los Registros de Personal correspondientes.
 - El incumplimiento de las normas de incompatibilidad es una falta muy grave cuando da lugar a una situación de incompatibilidad (art. 95.2.n TREBEP).
 
@@ -121,6 +121,7 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 - Causas de inadmisión (art. 18): información en curso de elaboración, información auxiliar o de apoyo (notas, borradores, opiniones, informes internos), que exija una acción previa de reelaboración, dirigida a un órgano que no la posea si se desconoce el competente, y solicitudes manifiestamente repetitivas o abusivas.
 - Procedimiento (art. 20): resolución en el plazo de 1 mes desde la recepción por el órgano competente, ampliable otro mes por el volumen o complejidad; si no se resuelve, la solicitud se entiende DESESTIMADA. El acceso es preferentemente electrónico y gratuito (salvo copias o cambio de formato).
 - Reclamación ante el Consejo de Transparencia y Buen Gobierno (art. 24): potestativa y previa al contencioso-administrativo, en el plazo de 1 mes; el CTBG resuelve en 3 meses (silencio desestimatorio).
+- Plazos cortos que se confunden: 10 días para concretar una solicitud imprecisa y 15 días para las alegaciones de terceros (art. 19); en los dos casos se suspende el plazo para resolver. Si el acceso no se da al notificar, hay 10 días más (art. 22.1).
 
 ### 9. Buen gobierno y Consejo de Transparencia
 - Ámbito del buen gobierno (Título II): miembros del Gobierno, Secretarios de Estado y altos cargos de la AGE y del sector público estatal, y sus equivalentes autonómicos y locales.
@@ -131,8 +132,8 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 
 ### 10. Gobierno abierto y Agenda 2030
 - Gobierno abierto: modelo de relación con la ciudadanía basado en la transparencia y la rendición de cuentas, la participación y la colaboración, apoyado en la integridad pública. España pertenece a la Alianza para el Gobierno Abierto (Open Government Partnership, OGP), creada en 2011, desde sus comienzos. Los tres primeros planes fueron bienales; el IV Plan (2020-2024) terminó el 29 de octubre de 2024 y el V Plan de Gobierno Abierto (2025-2029) lo aprobó el Foro de Gobierno Abierto el 6 de octubre de 2025, con 10 compromisos y 218 iniciativas.
-- Compromisos del IV Plan (preguntados en 2023): reforma del marco regulatorio (reforma de la Ley 19/2013 y huella normativa), ampliación y mejora de los datos abiertos, participación ciudadana, integridad y rendición de cuentas (incluida la protección de los denunciantes) y sensibilización y formación. La «participación de los jóvenes en políticas públicas» NO era uno de ellos.
-- V Plan 2025-2029: sus compromisos incluyen un nuevo portal de transparencia, la reforma de la ley de transparencia (anteproyecto de Ley de Administración Abierta), la participación, la integridad pública y la lucha contra el fraude, y la mejora del Foro de Gobierno Abierto, que se reguló por real decreto aprobado en mayo de 2026.
+- Los 10 compromisos del IV Plan (preguntados en 2023): reforma del marco regulatorio; mejora de la transparencia y la rendición de cuentas (incluye la apertura de datos); mejora de la participación; huella normativa; sistemas preventivos de integridad; protección de denunciantes; educación y formación; comunicación inclusiva; observatorio, e iniciativas de las comunidades y ciudades autónomas y de la FEMP. La «participación de los jóvenes en políticas públicas» NO era uno de ellos.
+- Los 10 compromisos del V Plan: participación y espacio cívico; transparencia y acceso a la información; integridad y rendición de cuentas; administración abierta; gobernanza digital e inteligencia artificial; cuentas claras y abiertas; información veraz; difusión y formación; observatorio, y Estado abierto. Entre sus medidas figuran un nuevo portal de transparencia, la reforma de la ley de transparencia (anteproyecto de Ley de Administración Abierta), la participación, la integridad pública y la lucha contra el fraude, y la mejora del Foro de Gobierno Abierto, creado y regulado por el RD 371/2026, de 6 de mayo: preside la Secretaría de Estado de Función Pública y tiene 64 vocales, 32 de las Administraciones y 32 de la sociedad civil.
 - Ejes del IV Plan de Gobierno Abierto: transparencia y rendición de cuentas, participación, integridad y sensibilización y formación.
 - Agenda 2030 para el Desarrollo Sostenible: aprobada por la Asamblea General de Naciones Unidas el 25 de septiembre de 2015. Contiene 17 Objetivos de Desarrollo Sostenible (ODS) y 169 metas, universales e integrados, organizados en las «5 P»: personas, planeta, prosperidad, paz y alianzas (partnerships).
 - Los 17 ODS: 1 fin de la pobreza; 2 hambre cero; 3 salud y bienestar; 4 educación de calidad; 5 igualdad de género; 6 agua limpia y saneamiento; 7 energía asequible y no contaminante; 8 trabajo decente y crecimiento económico; 9 industria, innovación e infraestructura; 10 reducción de las desigualdades; 11 ciudades y comunidades sostenibles; 12 producción y consumo responsables; 13 acción por el clima; 14 vida submarina; 15 vida de ecosistemas terrestres; 16 paz, justicia e instituciones sólidas; 17 alianzas para lograr los objetivos.
@@ -142,7 +143,7 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 - RDL 42/2026 (BOE de 25-11-2026, vigente desde el 26-11-2026): duelo, eutanasia, cuidados paliativos y nacimiento (ver apartado 3). Convalidado por la Diputación Permanente el 22-12-2026.
 - RDL 9/2025: nacimiento y cuidado de 19 semanas (convalidado en septiembre de 2025).
 - Anteproyecto de Ley de Administración Abierta: el Consejo de Ministros lo aprobó el 7 de octubre de 2025 para sustituir y ampliar la Ley 19/2013 (más publicidad activa, agendas de los altos cargos, transparencia por defecto, reforma del CTBG). A diciembre de 2026 no es ley: la Ley 19/2013 sigue vigente. Además, la disolución de las Cortes hace caducar los proyectos que estuvieran en tramitación.
-- Acuerdo Marco por la mejora del empleo público y el servicio a la ciudadanía (Gobierno, UGT y CSIF, 27 de noviembre de 2025), publicado en el BOE en febrero de 2026: plan de mejora retributiva, planificación de efectivos y modernización.
+- Acuerdo Marco por la mejora del empleo público y el servicio a la ciudadanía (Gobierno, UGT y CSIF, 27 de noviembre de 2025; CCOO se adhirió el 5 de diciembre), publicado en el BOE de 7-2-2026. Subida del 2,5 % en 2025, 2 % en 2026 (1,5 % fijo y 0,5 % según el IPC), 4,5 % en 2027 y 2 % en 2028, además de procesos selectivos más ágiles.
 - Ley 20/2021: estabilización del empleo temporal, límite de 3 años para los interinos en plaza vacante y compensación económica por cese en caso de incumplimiento.
 
 ### 12. Casos resueltos
@@ -156,6 +157,7 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 | Oferta de 1.000 plazas: reserva mínima por discapacidad | 70, y de ellas al menos 20 para discapacidad intelectual | 59 |
 | Interino por acumulación de tareas | 9 meses como máximo en un período de 18 | 10.1.d |
 | Funcionario suspendido en firme 8 meses | Pierde el puesto, porque supera los 6 meses; no pierde la condición de funcionario | 90.1 |
+| Funcionario que ingresó en 2024, en el Régimen General: ¿se jubila de oficio a los 65? | No por esa sola edad: a la edad ordinaria de la Seguridad Social, sin coeficiente reductor | 67.4 |
 
 - Una solicitud de información entra en el órgano competente el lunes 12-4-2027: el plazo para resolver termina el 12-5-2027. Si es voluminosa, puede ampliarse otro mes: hasta el lunes 14-6-2027, porque el 12 es sábado. Si no hay respuesta, se entiende desestimada.
 - Un ciudadano pide un borrador interno: inadmisión por ser información auxiliar (art. 18.1.b). Pide los contratos de un ministerio: son publicidad activa. No explica para qué los quiere: da igual, no tiene que motivarlo.
@@ -191,6 +193,7 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 - La falta de documentación del art. 95.2.e no exige que la información sea secreta: basta usarla o publicarla indebidamente.
 - El suegro es primer grado de AFINIDAD: 3 o 5 días, no 10.
 - El permiso parental de 8 semanas no es retribuido.
+- La jubilación forzosa a los 65 no vale para todos: los funcionarios del Régimen General siguen la edad ordinaria de la Seguridad Social (art. 67.4).
 
 ### Flashcards de memorización rápida
 - **P:** Clases de empleados públicos (art. 8 TREBEP) **R:** Funcionarios de carrera, funcionarios interinos, personal laboral (fijo, indefinido o temporal) y personal eventual.
@@ -211,6 +214,7 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 - **P:** Permiso parental del TREBEP **R:** Hasta 8 semanas, hasta los 8 años del menor, no retribuido (art. 49.c).
 - **P:** ¿Cuándo hace perder el puesto una suspensión? **R:** Cuando supera los 6 meses (art. 90.1).
 - **P:** Acceso de extranjeros con residencia legal **R:** Como personal laboral, en igualdad con los españoles (art. 57.4).
+- **P:** Suspensión provisional por expediente disciplinario **R:** Máximo 6 meses, salvo paralización imputable al interesado; se cobran las retribuciones básicas (art. 98.3).
 
 ### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** Dentro del marco de la Agenda 2030, señale cuál de los siguientes es el Objetivo de Desarrollo Sostenible número 1:

@@ -340,7 +340,8 @@ window.TAI_TEMARIO.I = [
      "Procedimiento preferente y sumario: en la jurisdicción contencioso-administrativa es el procedimiento especial de protección de los derechos fundamentales (arts. 114-122 de la Ley 29/1998); también hay modalidades en el orden civil, el penal y el social.",
      "Habeas corpus (LO 6/1984): procedimiento para que cualquier persona detenida ilegalmente sea puesta de inmediato a disposición del juez, que resuelve en 24 horas.",
      "Art. 54: una ley orgánica regula el Defensor del Pueblo como alto comisionado de las Cortes Generales, designado por ellas para la defensa de los derechos del Título I. Con ese fin puede supervisar la actividad de la Administración y dar cuenta a las Cortes. Lo regula la LO 3/1981 y se estudia en el tema I.2.",
-     "Otras garantías: la jurisdicción ordinaria, el Ministerio Fiscal (art. 124), la responsabilidad patrimonial de la Administración y, en el ámbito internacional, el Tribunal Europeo de Derechos Humanos (Estrasburgo) y el Tribunal de Justicia de la UE en aplicación de la Carta de Derechos Fundamentales."
+     "Otras garantías: la jurisdicción ordinaria, el Ministerio Fiscal (art. 124), la responsabilidad patrimonial de la Administración y, en el ámbito internacional, el Tribunal Europeo de Derechos Humanos (Estrasburgo) y el Tribunal de Justicia de la UE en aplicación de la Carta de Derechos Fundamentales.",
+     "Quién puede pedir el habeas corpus (art. 3 de la LO 6/1984): el detenido, su cónyuge o pareja, ascendientes, descendientes y hermanos, y los representantes de los menores; el Ministerio Fiscal; el Defensor del Pueblo; el abogado del detenido, y el juez de oficio. No es obligatorio abogado ni procurador (art. 4), y las 24 horas se cuentan desde el auto de incoación (art. 7)."
     ]
    },
    {
@@ -356,7 +357,7 @@ window.TAI_TEMARIO.I = [
      "rows": [
       [
        "Alarma",
-       "Catástrofes y calamidades, crisis sanitarias (epidemias), paralización de servicios públicos esenciales y desabastecimiento de productos de primera necesidad",
+       "Catástrofes y calamidades, crisis sanitarias (epidemias), desabastecimiento de productos de primera necesidad y paralización de servicios públicos esenciales, esta última SOLO si concurre alguna de las demás causas (art. 4.c)",
        "Gobierno, por decreto acordado en Consejo de Ministros, dando cuenta al Congreso",
        "Máximo 15 días; la prórroga exige autorización expresa del Congreso, que puede fijar su alcance y condiciones",
        "NO suspende derechos; solo permite limitarlos"
@@ -382,7 +383,9 @@ window.TAI_TEMARIO.I = [
      "Suspensión individual (art. 55.2): una ley orgánica puede determinar, para personas concretas y en relación con investigaciones sobre la actuación de bandas armadas o elementos terroristas, la suspensión de los arts. 17.2 (la detención puede prorrogarse hasta 48 horas más, art. 520 bis LECrim), 18.2 y 18.3. Exige intervención judicial y control parlamentario, y su uso injustificado o abusivo genera responsabilidad penal.",
      "Garantías institucionales (art. 116.5 y 116.6): mientras esté declarado alguno de los estados no puede disolverse el Congreso; si estuviera disuelto, asume sus competencias la Diputación Permanente. Las Cámaras quedan convocadas automáticamente si no están en sesión. La declaración no modifica el principio de responsabilidad del Gobierno y de sus agentes.",
      "No puede iniciarse la reforma constitucional en tiempo de guerra ni durante los estados del art. 116 (art. 169).",
-     "Doctrina sobre la COVID-19: el TC (STC 148/2021) declaró inconstitucionales parte de las restricciones del primer estado de alarma (RD 463/2020), porque la limitación general de la circulación equivalía a una suspensión que solo cabe en el estado de excepción. La STC 183/2021 anuló, entre otros extremos, la delegación en las comunidades autónomas y la prórroga de seis meses del segundo estado de alarma sin control parlamentario efectivo."
+     "Doctrina sobre la COVID-19: el TC (STC 148/2021) anuló los apartados 1, 3 y 5 del art. 7 del RD 463/2020, porque la limitación general de la circulación era, de hecho, una SUSPENSIÓN del derecho, vedada en el estado de alarma. La STC 183/2021, sobre el segundo estado de alarma (RD 926/2020), anuló la designación de autoridades delegadas autonómicas, la prórroga de seis meses y su régimen de rendición de cuentas. Lo censurado en la prórroga no es su duración por sí sola, sino que se acordó sin razones que la justificaran.",
+     "Si la alteración afecta solo a una comunidad autónoma, su Presidente puede SOLICITAR al Gobierno la alarma (art. 5 de la LO 4/1981), pero la declara siempre el Gobierno.",
+     "Prórroga de la detención por terrorismo (art. 520 bis LECrim): se pide de forma motivada en las primeras 48 horas y el juez la autoriza o la deniega en las 24 siguientes. Máximo total: 72 + 48 = 120 horas."
     ]
    },
    {
@@ -551,7 +554,8 @@ window.TAI_TEMARIO.I = [
    "La CE se ha reformado CUATRO veces: 1992, 2011, 2024 y 2026. El proyecto de reforma del art. 43 caducó en octubre de 2026 con la disolución y NO cuenta.",
    "Un tratado contrario a la Constitución no es nulo: exige la revisión constitucional previa (art. 95).",
    "La reforma constitucional que no se aprueba antes de la disolución de las Cortes caduca.",
-   "Dos tercios de 350 son 234 diputados, no 233."
+   "Dos tercios de 350 son 234 diputados, no 233.",
+   "Una huelga que paraliza un servicio esencial no basta por sí sola para declarar la alarma: hace falta otra de las causas del art. 4 de la LO 4/1981."
   ],
   "flashcards": [
    {
@@ -1714,7 +1718,7 @@ window.TAI_TEMARIO.I = [
      "Órganos de selección (art. 60): colegiados, con imparcialidad y profesionalidad, y tendencia a la paridad entre mujer y hombre. No pueden formar parte el personal de elección o designación política, los funcionarios interinos ni el personal eventual. La pertenencia es siempre a título individual.",
      "Sistemas selectivos (art. 61): para funcionarios de carrera, oposición y concurso-oposición; el concurso solo con carácter excepcional y en virtud de ley.",
      "Adquisición de la condición (art. 62): superación del proceso selectivo, nombramiento por el órgano competente publicado en el diario oficial, acatamiento de la Constitución (y del Estatuto de Autonomía, en su caso) y toma de posesión en el plazo establecido.",
-     "Pérdida de la condición (art. 63): renuncia, pérdida de la nacionalidad, jubilación total, separación del servicio como sanción firme y pena principal o accesoria de inhabilitación absoluta o especial firme. Jubilación forzosa a los 65 años (con posible prolongación hasta los 70); también voluntaria y por incapacidad permanente."
+     "Pérdida de la condición (art. 63): renuncia, pérdida de la nacionalidad, jubilación total, separación del servicio como sanción firme y pena principal o accesoria de inhabilitación absoluta o especial firme. Jubilación (art. 67): voluntaria, forzosa o por incapacidad permanente. La forzosa se declara a los 65 años, con posible prolongación hasta los 70. EXCEPCIÓN: para los funcionarios del Régimen General de la Seguridad Social es la edad ordinaria de ese régimen sin coeficiente reductor (art. 67.4)."
     ]
    },
    {
@@ -1777,11 +1781,11 @@ window.TAI_TEMARIO.I = [
       ],
       [
        "Excedencia (art. 89)",
-       "Voluntaria por interés particular (5 años previos de servicio), voluntaria por agrupación familiar, por cuidado de familiares (hasta 3 años por cada hijo; familiares hasta 2.º grado), por razón de violencia de género (sin tiempo mínimo de servicios; reserva de puesto los 6 primeros meses) y por violencia terrorista"
+       "Voluntaria por interés particular (5 años previos de servicio), voluntaria por agrupación familiar, por cuidado de familiares (hasta 3 años por cada hijo; familiares hasta 2.º grado; reserva del puesto al menos 2 años), por razón de violencia de género o SEXUAL (sin tiempo mínimo de servicios; reserva de puesto los 6 primeros meses, prorrogables de 3 en 3 hasta 18; retribución íntegra los 2 primeros) y por violencia terrorista"
       ],
       [
        "Suspensión de funciones (art. 90)",
-       "Provisional (durante el expediente) o firme (sanción, máximo 6 años)"
+       "Provisional (durante el expediente, máximo 6 meses salvo paralización imputable al interesado; se cobran las retribuciones básicas, art. 98.3) o firme (por sentencia penal o por sanción, esta de 6 años como máximo)"
       ]
      ]
     },
@@ -1798,7 +1802,7 @@ window.TAI_TEMARIO.I = [
     "lista": [
      "Principio general: el personal al servicio de las AAPP no puede compatibilizar un segundo puesto de trabajo, cargo o actividad en el sector público, salvo en los supuestos de la ley (docencia universitaria como profesor asociado a tiempo parcial, sanidad, etc.), y siempre con autorización previa.",
      "Actividades privadas: requieren reconocimiento de compatibilidad. No se concede si se percibe un complemento específico superior al 30 % de las retribuciones básicas (excluida la antigüedad), salvo las excepciones legales (art. 16), ni cuando la actividad se relaciona directamente con el puesto público.",
-     "Actividades exceptuadas (no necesitan compatibilidad, art. 19): administrar el patrimonio personal o familiar, dirigir seminarios o dar cursos o conferencias de carácter no permanente, la producción y creación literaria, artística, científica y técnica, la participación en tribunales de selección, etc.",
+     "Actividades exceptuadas (no necesitan compatibilidad, art. 19): administrar el patrimonio personal o familiar, dirigir seminarios o dar cursos en centros oficiales de formación de funcionarios, sin carácter permanente y hasta 75 horas al año, la producción y creación literaria, artística, científica y técnica, la participación en tribunales de selección, etc.",
      "Art. 18 (preguntado en LI 2023 y LI 2025): las resoluciones de compatibilidad para un segundo puesto o actividad se inscriben en los Registros de Personal correspondientes.",
      "El incumplimiento de las normas de incompatibilidad es una falta muy grave cuando da lugar a una situación de incompatibilidad (art. 95.2.n TREBEP)."
     ]
@@ -1812,7 +1816,8 @@ window.TAI_TEMARIO.I = [
      "Límites (art. 14): seguridad nacional, defensa, relaciones exteriores, seguridad pública, prevención de ilícitos, igualdad de las partes en los procesos, funciones de vigilancia e inspección, intereses económicos y comerciales, política económica y monetaria, secreto profesional y propiedad intelectual, confidencialidad en la toma de decisiones y protección del medio ambiente. Aplicación justificada y proporcionada (test de daño y de interés público). Protección de datos personales (art. 15).",
      "Causas de inadmisión (art. 18): información en curso de elaboración, información auxiliar o de apoyo (notas, borradores, opiniones, informes internos), que exija una acción previa de reelaboración, dirigida a un órgano que no la posea si se desconoce el competente, y solicitudes manifiestamente repetitivas o abusivas.",
      "Procedimiento (art. 20): resolución en el plazo de 1 mes desde la recepción por el órgano competente, ampliable otro mes por el volumen o complejidad; si no se resuelve, la solicitud se entiende DESESTIMADA. El acceso es preferentemente electrónico y gratuito (salvo copias o cambio de formato).",
-     "Reclamación ante el Consejo de Transparencia y Buen Gobierno (art. 24): potestativa y previa al contencioso-administrativo, en el plazo de 1 mes; el CTBG resuelve en 3 meses (silencio desestimatorio)."
+     "Reclamación ante el Consejo de Transparencia y Buen Gobierno (art. 24): potestativa y previa al contencioso-administrativo, en el plazo de 1 mes; el CTBG resuelve en 3 meses (silencio desestimatorio).",
+     "Plazos cortos que se confunden: 10 días para concretar una solicitud imprecisa y 15 días para las alegaciones de terceros (art. 19); en los dos casos se suspende el plazo para resolver. Si el acceso no se da al notificar, hay 10 días más (art. 22.1)."
     ]
    },
    {
@@ -1829,8 +1834,8 @@ window.TAI_TEMARIO.I = [
     "h": "10. Gobierno abierto y Agenda 2030",
     "lista": [
      "Gobierno abierto: modelo de relación con la ciudadanía basado en la transparencia y la rendición de cuentas, la participación y la colaboración, apoyado en la integridad pública. España pertenece a la Alianza para el Gobierno Abierto (Open Government Partnership, OGP), creada en 2011, desde sus comienzos. Los tres primeros planes fueron bienales; el IV Plan (2020-2024) terminó el 29 de octubre de 2024 y el V Plan de Gobierno Abierto (2025-2029) lo aprobó el Foro de Gobierno Abierto el 6 de octubre de 2025, con 10 compromisos y 218 iniciativas.",
-     "Compromisos del IV Plan (preguntados en 2023): reforma del marco regulatorio (reforma de la Ley 19/2013 y huella normativa), ampliación y mejora de los datos abiertos, participación ciudadana, integridad y rendición de cuentas (incluida la protección de los denunciantes) y sensibilización y formación. La «participación de los jóvenes en políticas públicas» NO era uno de ellos.",
-     "V Plan 2025-2029: sus compromisos incluyen un nuevo portal de transparencia, la reforma de la ley de transparencia (anteproyecto de Ley de Administración Abierta), la participación, la integridad pública y la lucha contra el fraude, y la mejora del Foro de Gobierno Abierto, que se reguló por real decreto aprobado en mayo de 2026.",
+     "Los 10 compromisos del IV Plan (preguntados en 2023): reforma del marco regulatorio; mejora de la transparencia y la rendición de cuentas (incluye la apertura de datos); mejora de la participación; huella normativa; sistemas preventivos de integridad; protección de denunciantes; educación y formación; comunicación inclusiva; observatorio, e iniciativas de las comunidades y ciudades autónomas y de la FEMP. La «participación de los jóvenes en políticas públicas» NO era uno de ellos.",
+     "Los 10 compromisos del V Plan: participación y espacio cívico; transparencia y acceso a la información; integridad y rendición de cuentas; administración abierta; gobernanza digital e inteligencia artificial; cuentas claras y abiertas; información veraz; difusión y formación; observatorio, y Estado abierto. Entre sus medidas figuran un nuevo portal de transparencia, la reforma de la ley de transparencia (anteproyecto de Ley de Administración Abierta), la participación, la integridad pública y la lucha contra el fraude, y la mejora del Foro de Gobierno Abierto, creado y regulado por el RD 371/2026, de 6 de mayo: preside la Secretaría de Estado de Función Pública y tiene 64 vocales, 32 de las Administraciones y 32 de la sociedad civil.",
      "Ejes del IV Plan de Gobierno Abierto: transparencia y rendición de cuentas, participación, integridad y sensibilización y formación.",
      "Agenda 2030 para el Desarrollo Sostenible: aprobada por la Asamblea General de Naciones Unidas el 25 de septiembre de 2015. Contiene 17 Objetivos de Desarrollo Sostenible (ODS) y 169 metas, universales e integrados, organizados en las «5 P»: personas, planeta, prosperidad, paz y alianzas (partnerships).",
      "Los 17 ODS: 1 fin de la pobreza; 2 hambre cero; 3 salud y bienestar; 4 educación de calidad; 5 igualdad de género; 6 agua limpia y saneamiento; 7 energía asequible y no contaminante; 8 trabajo decente y crecimiento económico; 9 industria, innovación e infraestructura; 10 reducción de las desigualdades; 11 ciudades y comunidades sostenibles; 12 producción y consumo responsables; 13 acción por el clima; 14 vida submarina; 15 vida de ecosistemas terrestres; 16 paz, justicia e instituciones sólidas; 17 alianzas para lograr los objetivos.",
@@ -1843,7 +1848,7 @@ window.TAI_TEMARIO.I = [
      "RDL 42/2026 (BOE de 25-11-2026, vigente desde el 26-11-2026): duelo, eutanasia, cuidados paliativos y nacimiento (ver apartado 3). Convalidado por la Diputación Permanente el 22-12-2026.",
      "RDL 9/2025: nacimiento y cuidado de 19 semanas (convalidado en septiembre de 2025).",
      "Anteproyecto de Ley de Administración Abierta: el Consejo de Ministros lo aprobó el 7 de octubre de 2025 para sustituir y ampliar la Ley 19/2013 (más publicidad activa, agendas de los altos cargos, transparencia por defecto, reforma del CTBG). A diciembre de 2026 no es ley: la Ley 19/2013 sigue vigente. Además, la disolución de las Cortes hace caducar los proyectos que estuvieran en tramitación.",
-     "Acuerdo Marco por la mejora del empleo público y el servicio a la ciudadanía (Gobierno, UGT y CSIF, 27 de noviembre de 2025), publicado en el BOE en febrero de 2026: plan de mejora retributiva, planificación de efectivos y modernización.",
+     "Acuerdo Marco por la mejora del empleo público y el servicio a la ciudadanía (Gobierno, UGT y CSIF, 27 de noviembre de 2025; CCOO se adhirió el 5 de diciembre), publicado en el BOE de 7-2-2026. Subida del 2,5 % en 2025, 2 % en 2026 (1,5 % fijo y 0,5 % según el IPC), 4,5 % en 2027 y 2 % en 2028, además de procesos selectivos más ágiles.",
      "Ley 20/2021: estabilización del empleo temporal, límite de 3 años para los interinos en plaza vacante y compensación económica por cese en caso de incumplimiento."
     ]
    },
@@ -1895,6 +1900,11 @@ window.TAI_TEMARIO.I = [
        "Funcionario suspendido en firme 8 meses",
        "Pierde el puesto, porque supera los 6 meses; no pierde la condición de funcionario",
        "90.1"
+      ],
+      [
+       "Funcionario que ingresó en 2024, en el Régimen General: ¿se jubila de oficio a los 65?",
+       "No por esa sola edad: a la edad ordinaria de la Seguridad Social, sin coeficiente reductor",
+       "67.4"
       ]
      ]
     },
@@ -1937,7 +1947,8 @@ window.TAI_TEMARIO.I = [
    "La Ley de Administración Abierta es un anteproyecto: la norma vigente sigue siendo la Ley 19/2013.",
    "La falta de documentación del art. 95.2.e no exige que la información sea secreta: basta usarla o publicarla indebidamente.",
    "El suegro es primer grado de AFINIDAD: 3 o 5 días, no 10.",
-   "El permiso parental de 8 semanas no es retribuido."
+   "El permiso parental de 8 semanas no es retribuido.",
+   "La jubilación forzosa a los 65 no vale para todos: los funcionarios del Régimen General siguen la edad ordinaria de la Seguridad Social (art. 67.4)."
   ],
   "flashcards": [
    {
@@ -2011,6 +2022,10 @@ window.TAI_TEMARIO.I = [
    {
     "f": "Acceso de extranjeros con residencia legal",
     "b": "Como personal laboral, en igualdad con los españoles (art. 57.4)."
+   },
+   {
+    "f": "Suspensión provisional por expediente disciplinario",
+    "b": "Máximo 6 meses, salvo paralización imputable al interesado; se cobran las retribuciones básicas (art. 98.3)."
    }
   ]
  },
@@ -2072,7 +2087,7 @@ window.TAI_TEMARIO.I = [
     "lista": [
      "Constitución: art. 14 (igualdad ante la ley y prohibición de discriminación por nacimiento, raza, sexo, religión, opinión o cualquier otra circunstancia) y art. 9.2 (los poderes públicos deben promover la igualdad real y efectiva y remover los obstáculos que la impidan).",
      "Derecho internacional y de la UE: Convención sobre la eliminación de todas las formas de discriminación contra la mujer (CEDAW, ONU, 1979), Convenio de Estambul del Consejo de Europa (2011) sobre violencia contra las mujeres, Tratados de la UE (igualdad como valor y objetivo) y directivas de igualdad de trato.",
-     "Ley 15/2022, integral para la igualdad de trato y la no discriminación: protege frente a cualquier discriminación (sexo, origen racial o étnico, religión, edad, discapacidad, orientación o identidad sexual, enfermedad, situación socioeconómica…) y crea la Autoridad Independiente para la Igualdad de Trato y la No Discriminación. Su Estatuto lo aprobó el RD 606/2026, de 22 de julio.",
+     "Ley 15/2022, integral para la igualdad de trato y la no discriminación: protege frente a cualquier discriminación (sexo, origen racial o étnico, religión, edad, discapacidad, orientación o identidad sexual, enfermedad, situación socioeconómica…) y crea la Autoridad Independiente para la Igualdad de Trato y la No Discriminación. Su Estatuto lo aprobó el RD 606/2026, de 22 de julio (BOE del 25): se vincula a la AGE a través del Ministerio de Igualdad y su Presidencia la nombra el Gobierno por real decreto, previa comparecencia en las Cortes, para 5 años no renovables.",
      "Organismos: Ministerio de Igualdad, Instituto de las Mujeres, Delegación del Gobierno contra la Violencia de Género y Dirección General para la Igualdad Real y Efectiva de las Personas LGTBI."
     ]
    },
@@ -2098,7 +2113,7 @@ window.TAI_TEMARIO.I = [
       ],
       [
        "Acoso por razón de sexo",
-       "Comportamiento realizado en función del sexo de una persona con el propósito o efecto de atentar contra su dignidad"
+       "Comportamiento realizado en función del sexo de una persona con el propósito o efecto de atentar contra su dignidad Y de crear un entorno intimidatorio, degradante u ofensivo"
       ],
       [
        "Acciones positivas",
@@ -2113,8 +2128,8 @@ window.TAI_TEMARIO.I = [
     "lista": [
      "Transversalidad del principio de igualdad: debe informar con carácter transversal la actuación de todos los poderes públicos. Informes de impacto de género en los proyectos normativos y planes de especial relevancia.",
      "Arts. 8 y 9: todo trato desfavorable a las mujeres relacionado con el embarazo o la maternidad es discriminación directa por razón de sexo (art. 8). También se considera discriminación por razón de sexo cualquier trato adverso o efecto negativo que sufra una persona como consecuencia de presentar una queja, reclamación, denuncia, demanda o recurso para impedir su discriminación (garantía de indemnidad, art. 9).",
-     "Plan Estratégico de Igualdad de Oportunidades (art. 17): el IV Plan Estratégico para la Igualdad Efectiva de Mujeres y Hombres 2026-2029 lo aprobó el Consejo de Ministros el 10-11-2026: 4 ejes, 16 líneas de intervención, 34 objetivos y más de 750 medidas.",
-     "En el empleo público de la AGE (arts. 51 y siguientes): remoción de obstáculos en el acceso y la carrera, conciliación, formación en igualdad, presencia equilibrada en los órganos de selección y valoración, evaluación periódica y protocolo frente al acoso sexual y por razón de sexo. El Gobierno aprueba al inicio de cada legislatura un Plan para la Igualdad en la AGE (art. 64): el IV Plan para la igualdad de género en la AGE y sus organismos públicos lo aprobó el Consejo de Ministros el 7-10-2025 (BOE de 4-11-2025), tras el III de 2020. Incluye auditorías retributivas para eliminar la brecha salarial.",
+     "Plan Estratégico de Igualdad de Oportunidades (art. 17): el IV Plan Estratégico para la Igualdad Efectiva de Mujeres y Hombres 2026-2029 lo aprobó el Consejo de Ministros el 10-11-2026: 4 ejes (gobernanza y acción política; economía, empleo y cuidados; derechos efectivos, y lucha contra la violencia machista), 16 líneas de intervención, 34 objetivos y más de 750 medidas.",
+     "En el empleo público de la AGE (arts. 51 y siguientes): remoción de obstáculos en el acceso y la carrera, conciliación, formación en igualdad, presencia equilibrada en los órganos de selección y valoración, evaluación periódica y protocolo frente al acoso sexual y por razón de sexo. El Gobierno aprueba al inicio de cada legislatura un Plan para la Igualdad en la AGE (art. 64): el IV Plan para la igualdad de género en la AGE y sus organismos públicos lo aprobó el Consejo de Ministros el 7-10-2025 (BOE de 4-11-2025), tras el III de 2020. Tiene 6 ejes, 20 objetivos y 45 medidas, e impulsa una auditoría salarial.",
      "Empresas: obligación de elaborar y aplicar un plan de igualdad negociado en las de 50 o más personas trabajadoras (tras el RDL 6/2019), con registro y diagnóstico previo.",
      "LO 2/2024, de representación paritaria y presencia equilibrada: extiende la paridad a listas electorales (listas cremallera), Consejo de Ministros, órganos de gobierno de grandes empresas y otras instituciones.",
      "Art. 49 LO 3/2007 (preguntado en 2023 y 2025): para impulsar la adopción voluntaria de planes de igualdad, el Gobierno establece medidas de fomento, especialmente dirigidas a las pequeñas y medianas empresas.",
@@ -2156,20 +2171,22 @@ window.TAI_TEMARIO.I = [
      "Principios: respeto a la dignidad y autonomía individual, vida independiente, no discriminación, accesibilidad universal, diseño universal o diseño para todas las personas, participación e inclusión plenas, igualdad entre mujeres y hombres, normalización y transversalidad.",
      "Ajustes razonables: modificaciones y adaptaciones necesarias y adecuadas del entorno que no impongan una carga desproporcionada. Su denegación injustificada es discriminación.",
      "Empleo: cuota de reserva del 2 % en empresas de 50 o más trabajadores; en el empleo público, cupo no inferior al 7 % (2 % para discapacidad intelectual) y adaptaciones de tiempos y medios en los procesos selectivos.",
-     "Accesibilidad digital: Real Decreto 1112/2018 sobre accesibilidad de sitios web y aplicaciones móviles del sector público (tema III.8)."
+     "Accesibilidad digital: Real Decreto 1112/2018 sobre accesibilidad de sitios web y aplicaciones móviles del sector público (tema III.8).",
+     "Cambio de nombre de la Ley 4/2026: los «centros especiales de empleo» pasan a ser «empresas para la inclusión laboral de las personas con discapacidad» (disposición adicional 4.ª)."
     ]
    },
    {
     "h": "6. Atención a las personas en situación de dependencia (Ley 39/2006)",
     "lista": [
-     "Dependencia: estado de carácter permanente en que se encuentran las personas que, por razones de edad, enfermedad o discapacidad, ligadas a la falta o pérdida de autonomía física, mental, intelectual o sensorial, precisan la atención de otra u otras personas o ayudas importantes para realizar actividades básicas de la vida diaria.",
-     "Grados: Grado I, dependencia moderada (ayuda al menos una vez al día); Grado II, dependencia severa (ayuda dos o tres veces al día, sin apoyo permanente de un cuidador); Grado III, gran dependencia (ayuda varias veces al día y apoyo indispensable y continuo de otra persona).",
-     "Sistema para la Autonomía y Atención a la Dependencia (SAAD): colaboración entre la AGE (nivel mínimo de protección), las CCAA (nivel acordado, gestión y reconocimiento) y, en su caso, las entidades locales. El Consejo Territorial de Servicios Sociales y del SAAD es el órgano de cooperación. El IMSERSO gestiona en el ámbito estatal.",
+     "Dependencia (art. 2.2, texto vigente desde el 23-10-2026): estado de carácter permanente en el que las personas, por dificultades que afectan a su autonomía, precisan cuidados y apoyos de otra u otras personas o ayudas importantes para realizar actividades de la vida diaria. Puede asociarse a la edad, la discapacidad o la enfermedad, y agravarse por factores sociales o del entorno. El texto ANTERIOR, que es el preguntado en 2018, hablaba de la falta o pérdida de autonomía física, mental, intelectual o sensorial y de actividades «BÁSICAS» de la vida diaria.",
+     "Grados (art. 26): Grado I, dependencia moderada (ayuda al menos una vez al día); Grado II, dependencia severa (ayuda dos o tres veces al día, sin apoyo permanente de una persona cuidadora); Grado III, gran dependencia (ayuda varias veces al día y apoyo indispensable y continuo de otra persona). La Ley 3/2024 (ELA) añadió el Grado III+ de dependencia EXTREMA, para personas con grado III y esas enfermedades. No existe un grado IV.",
+     "Sistema para la Autonomía y Atención a la Dependencia (SAAD): tres niveles de protección (art. 7): el MÍNIMO, que fija y paga la AGE; el ACORDADO por convenio entre la AGE y cada comunidad autónoma, y el ADICIONAL, que puede añadir cada comunidad. Las CCAA gestionan los servicios y valoran el grado. El Consejo Territorial de Servicios Sociales y del SAAD es el órgano de cooperación. El IMSERSO gestiona en el ámbito estatal.",
      "Prestaciones de servicios (prioritarias): prevención y promoción de la autonomía personal, teleasistencia, ayuda a domicilio, asistencia personal, centros de día y de noche, cuidados y apoyos en viviendas, atención residencial y provisión de productos de apoyo (art. 15, catálogo ampliado por la Ley 4/2026).",
      "Prestaciones económicas: vinculada al servicio, para cuidados en el entorno familiar (art. 18: cuando la persona lo desee, esté atendida por su entorno y se den condiciones adecuadas; la Ley 4/2026 suprimió su carácter «excepcional») y de asistencia personal.",
      "Procedimiento: solicitud del interesado, valoración del grado mediante el baremo oficial y Programa Individual de Atención (PIA). Los beneficiarios participan en la financiación según su capacidad económica (copago).",
-     "Reforma de la Ley 4/2026 en la dependencia: reconoce la figura de la persona cuidadora principal (identificada en el PIA) junto a la cuidadora no profesional, con apoyos de formación, respiro y conciliación; amplía el catálogo de servicios y crea una ventanilla única del SAAD. En 2026 se reforzó además la financiación estatal del nivel mínimo, hasta cubrir el 50 % del coste público.",
-     "Art. 30 (preguntado en 2022 y 2023): el grado de dependencia es revisable a instancia del interesado, de sus representantes o de oficio por las Administraciones competentes, por mejoría o empeoramiento, o por error de diagnóstico o en la aplicación del baremo. Las prestaciones pueden modificarse o extinguirse según cambie la situación."
+     "Reforma de la Ley 4/2026 en la dependencia: reconoce la figura de la persona cuidadora principal (identificada en el PIA) junto a la cuidadora no profesional, con apoyos de formación, respiro y conciliación; amplía el catálogo de servicios y crea una ventanilla única del SAAD. La AGE paga íntegro el nivel mínimo y garantiza una financiación equivalente al 50 % del gasto total certificado por cada comunidad en el ejercicio anterior (art. 32.2).",
+     "Art. 30 (preguntado en 2022 y 2023): el grado de dependencia es revisable a instancia del interesado, de sus representantes o de oficio por las Administraciones competentes, por mejoría o empeoramiento, o por error de diagnóstico o en la aplicación del baremo. Las prestaciones pueden modificarse o extinguirse según cambie la situación.",
+     "Requisitos (art. 5): estar en situación de dependencia y haber residido en España 5 años, 2 de ellos inmediatamente anteriores a la solicitud. No se piden a los solicitantes o beneficiarios de asilo ni a los de protección temporal."
     ]
    },
    {
@@ -2271,7 +2288,8 @@ window.TAI_TEMARIO.I = [
    "La rectificación registral la resuelve la persona encargada del Registro Civil, no un juez (salvo para los menores de 12 a 14 años, que necesitan autorización judicial).",
    "El IV Plan de Igualdad de la AGE (2025) es distinto del IV Plan Estratégico para la Igualdad Efectiva de Mujeres y Hombres 2026-2029 (el del art. 17 LO 3/2007).",
    "La violencia vicaria, sobre menores para dañar a la mujer, está incluida en la LO 1/2004 (art. 1.4).",
-   "Plan de igualdad: 50 o MÁS. Medidas LGTBI: MÁS de 50."
+   "Plan de igualdad: 50 o MÁS. Medidas LGTBI: MÁS de 50.",
+   "Dependencia: la ley ya no dice actividades «básicas» de la vida diaria, sino «actividades de la vida diaria» (Ley 4/2026). Las preguntas de 2018 y 2019 usan el texto anterior."
   ],
   "flashcards": [
    {
@@ -2333,6 +2351,10 @@ window.TAI_TEMARIO.I = [
    {
     "f": "Umbral del plan de igualdad y de las medidas LGTBI",
     "b": "50 o más personas trabajadoras; más de 50."
+   },
+   {
+    "f": "Los tres niveles de protección del SAAD (art. 7 Ley 39/2006)",
+    "b": "Mínimo (AGE), acordado (AGE y comunidad autónoma, por convenio) y adicional (cada comunidad)."
    }
   ]
  },

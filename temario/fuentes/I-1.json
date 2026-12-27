@@ -336,7 +336,8 @@
     "Procedimiento preferente y sumario: en la jurisdicción contencioso-administrativa es el procedimiento especial de protección de los derechos fundamentales (arts. 114-122 de la Ley 29/1998); también hay modalidades en el orden civil, el penal y el social.",
     "Habeas corpus (LO 6/1984): procedimiento para que cualquier persona detenida ilegalmente sea puesta de inmediato a disposición del juez, que resuelve en 24 horas.",
     "Art. 54: una ley orgánica regula el Defensor del Pueblo como alto comisionado de las Cortes Generales, designado por ellas para la defensa de los derechos del Título I. Con ese fin puede supervisar la actividad de la Administración y dar cuenta a las Cortes. Lo regula la LO 3/1981 y se estudia en el tema I.2.",
-    "Otras garantías: la jurisdicción ordinaria, el Ministerio Fiscal (art. 124), la responsabilidad patrimonial de la Administración y, en el ámbito internacional, el Tribunal Europeo de Derechos Humanos (Estrasburgo) y el Tribunal de Justicia de la UE en aplicación de la Carta de Derechos Fundamentales."
+    "Otras garantías: la jurisdicción ordinaria, el Ministerio Fiscal (art. 124), la responsabilidad patrimonial de la Administración y, en el ámbito internacional, el Tribunal Europeo de Derechos Humanos (Estrasburgo) y el Tribunal de Justicia de la UE en aplicación de la Carta de Derechos Fundamentales.",
+    "Quién puede pedir el habeas corpus (art. 3 de la LO 6/1984): el detenido, su cónyuge o pareja, ascendientes, descendientes y hermanos, y los representantes de los menores; el Ministerio Fiscal; el Defensor del Pueblo; el abogado del detenido, y el juez de oficio. No es obligatorio abogado ni procurador (art. 4), y las 24 horas se cuentan desde el auto de incoación (art. 7)."
    ]
   },
   {
@@ -352,7 +353,7 @@
     "rows": [
      [
       "Alarma",
-      "Catástrofes y calamidades, crisis sanitarias (epidemias), paralización de servicios públicos esenciales y desabastecimiento de productos de primera necesidad",
+      "Catástrofes y calamidades, crisis sanitarias (epidemias), desabastecimiento de productos de primera necesidad y paralización de servicios públicos esenciales, esta última SOLO si concurre alguna de las demás causas (art. 4.c)",
       "Gobierno, por decreto acordado en Consejo de Ministros, dando cuenta al Congreso",
       "Máximo 15 días; la prórroga exige autorización expresa del Congreso, que puede fijar su alcance y condiciones",
       "NO suspende derechos; solo permite limitarlos"
@@ -378,7 +379,9 @@
     "Suspensión individual (art. 55.2): una ley orgánica puede determinar, para personas concretas y en relación con investigaciones sobre la actuación de bandas armadas o elementos terroristas, la suspensión de los arts. 17.2 (la detención puede prorrogarse hasta 48 horas más, art. 520 bis LECrim), 18.2 y 18.3. Exige intervención judicial y control parlamentario, y su uso injustificado o abusivo genera responsabilidad penal.",
     "Garantías institucionales (art. 116.5 y 116.6): mientras esté declarado alguno de los estados no puede disolverse el Congreso; si estuviera disuelto, asume sus competencias la Diputación Permanente. Las Cámaras quedan convocadas automáticamente si no están en sesión. La declaración no modifica el principio de responsabilidad del Gobierno y de sus agentes.",
     "No puede iniciarse la reforma constitucional en tiempo de guerra ni durante los estados del art. 116 (art. 169).",
-    "Doctrina sobre la COVID-19: el TC (STC 148/2021) declaró inconstitucionales parte de las restricciones del primer estado de alarma (RD 463/2020), porque la limitación general de la circulación equivalía a una suspensión que solo cabe en el estado de excepción. La STC 183/2021 anuló, entre otros extremos, la delegación en las comunidades autónomas y la prórroga de seis meses del segundo estado de alarma sin control parlamentario efectivo."
+    "Doctrina sobre la COVID-19: el TC (STC 148/2021) anuló los apartados 1, 3 y 5 del art. 7 del RD 463/2020, porque la limitación general de la circulación era, de hecho, una SUSPENSIÓN del derecho, vedada en el estado de alarma. La STC 183/2021, sobre el segundo estado de alarma (RD 926/2020), anuló la designación de autoridades delegadas autonómicas, la prórroga de seis meses y su régimen de rendición de cuentas. Lo censurado en la prórroga no es su duración por sí sola, sino que se acordó sin razones que la justificaran.",
+    "Si la alteración afecta solo a una comunidad autónoma, su Presidente puede SOLICITAR al Gobierno la alarma (art. 5 de la LO 4/1981), pero la declara siempre el Gobierno.",
+    "Prórroga de la detención por terrorismo (art. 520 bis LECrim): se pide de forma motivada en las primeras 48 horas y el juez la autoriza o la deniega en las 24 siguientes. Máximo total: 72 + 48 = 120 horas."
    ]
   },
   {
@@ -547,7 +550,8 @@
   "La CE se ha reformado CUATRO veces: 1992, 2011, 2024 y 2026. El proyecto de reforma del art. 43 caducó en octubre de 2026 con la disolución y NO cuenta.",
   "Un tratado contrario a la Constitución no es nulo: exige la revisión constitucional previa (art. 95).",
   "La reforma constitucional que no se aprueba antes de la disolución de las Cortes caduca.",
-  "Dos tercios de 350 son 234 diputados, no 233."
+  "Dos tercios de 350 son 234 diputados, no 233.",
+  "Una huelga que paraliza un servicio esencial no basta por sí sola para declarar la alarma: hace falta otra de las causas del art. 4 de la LO 4/1981."
  ],
  "flashcards": [
   {

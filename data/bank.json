@@ -14961,6 +14961,276 @@
    "c": 0,
    "e": "Superar 10^25 operaciones acumuladas hace presumir el riesgo sistémico; el proveedor lo notifica a la Comisión en dos semanas.",
    "src": "propia"
+  },
+  {
+   "id": "P998",
+   "b": "I",
+   "t": 1,
+   "q": "Una inundación afecta solo a una comunidad autónoma. ¿Qué puede hacer su Presidente según la LO 4/1981?",
+   "o": [
+    "Declarar la alarma dando cuenta al Gobierno",
+    "Declarar la alarma por decreto autonómico",
+    "Solicitar al Gobierno que declare la alarma",
+    "Solicitar la alarma al Congreso de los Diputados"
+   ],
+   "c": 2,
+   "e": "Art. 5 de la LO 4/1981: el Presidente de la comunidad puede solicitarla, pero la declara el Gobierno por decreto acordado en Consejo de Ministros.",
+   "src": "propia"
+  },
+  {
+   "id": "P999",
+   "b": "I",
+   "t": 1,
+   "q": "Una huelga paraliza un servicio público esencial sin garantizar los servicios mínimos. ¿Basta para declarar el estado de alarma?",
+   "o": [
+    "No: debe concurrir otra de las causas legales",
+    "Sí: es una causa autónoma de la alarma",
+    "Sí: si lo autoriza antes el Congreso",
+    "No: esa situación exige el estado de sitio"
+   ],
+   "c": 0,
+   "e": "Art. 4.c de la LO 4/1981: la paralización de servicios esenciales solo es causa de alarma si concurre alguna de las demás circunstancias del artículo.",
+   "src": "propia"
+  },
+  {
+   "id": "P1000",
+   "b": "I",
+   "t": 1,
+   "q": "Un detenido por pertenencia a una organización terrorista ve prorrogada su detención al máximo legal. ¿Cuánto puede durar en total?",
+   "o": [
+    "144 horas",
+    "96 horas",
+    "72 horas",
+    "120 horas"
+   ],
+   "c": 3,
+   "e": "72 horas (art. 17.2 CE) más una prórroga de hasta otras 48 autorizada por el juez (art. 55.2 CE y art. 520 bis LECrim): 120 horas.",
+   "src": "propia"
+  },
+  {
+   "id": "P1001",
+   "b": "I",
+   "t": 1,
+   "q": "¿Quién NO puede instar el procedimiento de habeas corpus según la LO 6/1984?",
+   "o": [
+    "El abogado defensor del detenido",
+    "Una asociación de vecinos del detenido",
+    "El Ministerio Fiscal, de propia iniciativa",
+    "El hermano de la persona detenida"
+   ],
+   "c": 1,
+   "e": "Art. 3 de la LO 6/1984: el detenido, su cónyuge o pareja, ascendientes, descendientes, hermanos y representantes; el Ministerio Fiscal; el Defensor del Pueblo; el abogado defensor, y el juez de oficio.",
+   "src": "propia"
+  },
+  {
+   "id": "P1002",
+   "b": "I",
+   "t": 1,
+   "q": "¿Por qué anuló la STC 148/2021 la limitación general de la circulación del primer estado de alarma por la COVID-19?",
+   "o": [
+    "Porque no la había autorizado el Senado",
+    "Porque la dictaron las comunidades autónomas",
+    "Porque suponía de hecho suspender el derecho",
+    "Porque duró más de quince días sin prórroga"
+   ],
+   "c": 2,
+   "e": "La STC 148/2021 declaró inconstitucionales los apartados 1, 3 y 5 del art. 7 del RD 463/2020: era una suspensión del derecho, vedada en el estado de alarma.",
+   "src": "propia"
+  },
+  {
+   "id": "P1003",
+   "b": "I",
+   "t": 1,
+   "q": "En el habeas corpus, ¿desde cuándo se cuentan las 24 horas que tiene el juez para resolver?",
+   "o": [
+    "Desde que se dicta el auto de incoación",
+    "Desde que se presenta la solicitud",
+    "Desde el momento de la detención",
+    "Desde que declara el detenido"
+   ],
+   "c": 0,
+   "e": "Art. 7 de la LO 6/1984: en el plazo de veinticuatro horas, contadas desde que se dicta el auto de incoación.",
+   "src": "propia"
+  },
+  {
+   "id": "P1004",
+   "b": "I",
+   "t": 4,
+   "q": "Un funcionario incluido en el Régimen General de la Seguridad Social, ¿a qué edad se jubila forzosamente según el art. 67.4 del TREBEP?",
+   "o": [
+    "A la edad ordinaria de ese régimen, sin reducción",
+    "A la que fije la relación de puestos de trabajo",
+    "A los 65 años en todo caso, salvo prórroga",
+    "A los 70 años en todo caso, sin posible prórroga"
+   ],
+   "c": 0,
+   "e": "Art. 67.4 del TREBEP: con independencia de los 65 años del apartado 3, se aplica la edad de la pensión contributiva sin coeficiente reductor.",
+   "src": "propia"
+  },
+  {
+   "id": "P1005",
+   "b": "I",
+   "t": 4,
+   "q": "Una solicitud de información pública afecta a derechos de un tercero identificado. ¿Qué plazo de alegaciones se le concede?",
+   "o": [
+    "Un mes",
+    "Quince días",
+    "Cinco días",
+    "Diez días"
+   ],
+   "c": 1,
+   "e": "Art. 19.3 de la Ley 19/2013: quince días, con suspensión del plazo para resolver. Los diez días son para que el solicitante concrete su petición (art. 19.2).",
+   "src": "propia"
+  },
+  {
+   "id": "P1006",
+   "b": "I",
+   "t": 4,
+   "q": "Durante la suspensión provisional por un expediente disciplinario, ¿qué percibe el funcionario según el TREBEP?",
+   "o": [
+    "El sueldo sin los trienios",
+    "Las retribuciones íntegras",
+    "Las retribuciones básicas",
+    "Ninguna retribución"
+   ],
+   "c": 2,
+   "e": "Art. 98.3 del TREBEP: las retribuciones básicas (sueldo y trienios) y, en su caso, las prestaciones familiares por hijo a cargo.",
+   "src": "propia"
+  },
+  {
+   "id": "P1007",
+   "b": "I",
+   "t": 4,
+   "q": "En una excedencia por cuidado de un hijo, ¿durante cuánto tiempo se reserva, como mínimo, el puesto de trabajo que se desempeñaba?",
+   "o": [
+    "Un año",
+    "Dos años",
+    "Tres años",
+    "Seis meses"
+   ],
+   "c": 1,
+   "e": "Art. 89.4 del TREBEP: al menos dos años; después, la reserva es a un puesto en la misma localidad y de igual retribución. La excedencia puede durar tres años.",
+   "src": "propia"
+  },
+  {
+   "id": "P1008",
+   "b": "I",
+   "t": 4,
+   "q": "Una funcionaria víctima de violencia sexual pide la excedencia con un año de servicio. ¿Qué le corresponde durante los dos primeros meses?",
+   "o": [
+    "Percibir solo las retribuciones básicas",
+    "Percibir las retribuciones íntegras",
+    "Nada: necesita cinco años de servicio",
+    "Nada: solo tiene reserva del puesto"
+   ],
+   "c": 1,
+   "e": "Art. 89.5 del TREBEP: no se exige tiempo mínimo de servicios y durante los dos primeros meses se perciben las retribuciones íntegras.",
+   "src": "propia"
+  },
+  {
+   "id": "P1009",
+   "b": "I",
+   "t": 4,
+   "q": "Una resolución concede el acceso a la información, pero no puede darse al notificarla. ¿En qué plazo máximo debe facilitarse?",
+   "o": [
+    "Un mes",
+    "Quince días",
+    "Diez días",
+    "Tres meses"
+   ],
+   "c": 2,
+   "e": "Art. 22.1 de la Ley 19/2013: en un plazo no superior a diez días.",
+   "src": "propia"
+  },
+  {
+   "id": "P1010",
+   "b": "I",
+   "t": 5,
+   "q": "Tras la Ley 4/2026, ¿para qué necesita ayuda la persona en situación de dependencia según el art. 2.2 de la Ley 39/2006?",
+   "o": [
+    "Para actividades de la vida diaria",
+    "Para actividades instrumentales del hogar",
+    "Para actividades básicas de la vida diaria",
+    "Para actividades laborales o formativas"
+   ],
+   "c": 0,
+   "e": "La Ley 4/2026 suprime «básicas»: el art. 2.2 vigente habla de «actividades de la vida diaria». Las preguntas de 2018 y 2019 usan el texto anterior.",
+   "src": "propia"
+  },
+  {
+   "id": "P1011",
+   "b": "I",
+   "t": 5,
+   "q": "Una comunidad autónoma quiere mejorar por su cuenta la protección de la dependencia por encima de lo pactado con el Estado. ¿Qué nivel es ese?",
+   "o": [
+    "Complementario",
+    "Adicional",
+    "Acordado",
+    "Mínimo"
+   ],
+   "c": 1,
+   "e": "Art. 7 de la Ley 39/2006: nivel mínimo (AGE), nivel acordado por convenio y nivel adicional de cada comunidad autónoma.",
+   "src": "propia"
+  },
+  {
+   "id": "P1012",
+   "b": "I",
+   "t": 5,
+   "q": "Una persona española lleva 6 años seguidos residiendo en España y pide la valoración de su dependencia. ¿Cumple el requisito de residencia?",
+   "o": [
+    "No: se exigen 10 años, y 2 inmediatamente antes",
+    "Sí: se exigen 5 años, y 2 inmediatamente antes",
+    "No: se exigen 8 años, y 5 inmediatamente antes",
+    "Sí: se exigen 3 años, y 1 inmediatamente antes"
+   ],
+   "c": 1,
+   "e": "Art. 5.1.c de la Ley 39/2006: cinco años de residencia, dos de ellos inmediatamente anteriores a la solicitud.",
+   "src": "propia"
+  },
+  {
+   "id": "P1013",
+   "b": "I",
+   "t": 5,
+   "q": "Una comunidad autónoma certificó un gasto en dependencia de 800 millones de euros. ¿Qué financiación estatal garantiza el art. 32.2 de la Ley 39/2006 en el ejercicio siguiente?",
+   "o": [
+    "200 millones de euros",
+    "400 millones de euros",
+    "520 millones de euros",
+    "264 millones de euros"
+   ],
+   "c": 1,
+   "e": "La AGE garantiza una financiación equivalente al 50 % del gasto total certificado en el ejercicio precedente, sin contar lo que aportan los beneficiarios: 800 × 0,5 = 400.",
+   "src": "propia"
+  },
+  {
+   "id": "P1014",
+   "b": "I",
+   "t": 5,
+   "q": "En la Ley 39/2006, el Grado III+ se reserva a las personas con:",
+   "o": [
+    "Dependencia moderada",
+    "Dependencia transitoria",
+    "Dependencia extrema",
+    "Dependencia severa"
+   ],
+   "c": 2,
+   "e": "Lo añadió la Ley 3/2024: dependencia extrema de quienes tienen el grado III y padecen ELA u otras enfermedades de alta complejidad y curso irreversible.",
+   "src": "propia"
+  },
+  {
+   "id": "P1015",
+   "b": "I",
+   "t": 5,
+   "q": "Un bar niega la entrada a una pareja por su orientación sexual. Si no es delito, ¿qué infracción comete según la Ley 4/2023?",
+   "o": [
+    "Ninguna: es solo un ilícito civil",
+    "Muy grave",
+    "Grave",
+    "Leve"
+   ],
+   "c": 1,
+   "e": "Art. 79.4.g de la Ley 4/2023: la denegación de acceso a establecimientos, bienes y servicios por esos motivos es muy grave (multa de 10.001 a 150.000 euros, art. 80.3).",
+   "src": "propia"
   }
  ],
  "supuestos": [
