@@ -195,7 +195,8 @@
     "Agentes: sistemas basados en un LLM que planifican y usan herramientas (búsquedas, APIs, ejecución de código) para completar tareas de varios pasos.",
     "Alucinación: respuesta falsa pero verosímil. Se mitiga con RAG, citas a las fuentes, temperatura baja y revisión humana.",
     "Modelos abiertos frente a cerrados: los de pesos abiertos pueden ejecutarse en infraestructura propia (útil para datos sensibles); los cerrados se usan como servicio en la nube."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "5. Ciclo de vida de un modelo y evaluación",
@@ -259,7 +260,8 @@
     "Otros: sistemas de recomendación, detección de anomalías y fraude, mantenimiento predictivo, robótica, optimización y planificación.",
     "En la Administración: asistentes de atención a la ciudadanía, clasificación y extracción de datos de documentos y expedientes, detección de fraude en subvenciones y prestaciones, traducción a lenguas cooficiales, apoyo a la redacción, análisis de grandes volúmenes de datos, ciberseguridad (detección de anomalías en registros) y ayuda a la programación.",
     "Herramientas: Python (scikit-learn, PyTorch, TensorFlow/Keras, pandas), notebooks Jupyter, R. Machine Learning Services de SQL Server ejecuta scripts de Python y R dentro de la propia base de datos, sin sacar los datos (preguntado en 2023). Plataformas en la nube de los grandes proveedores para entrenar y desplegar modelos."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "7. Uso responsable y riesgos de la IA",
@@ -311,7 +313,8 @@
     "Directrices de la Comisión Europea para una IA fiable (2019): debe ser lícita, ética y robusta, con siete requisitos: acción y supervisión humanas; solidez técnica y seguridad; gestión de la privacidad y de los datos; transparencia; diversidad, no discriminación y equidad; bienestar social y ambiental; y rendición de cuentas.",
     "RGPD, artículo 22: derecho a no ser objeto de una decisión basada únicamente en un tratamiento automatizado que produzca efectos jurídicos o afecte significativamente a la persona, salvo excepciones y con garantías (intervención humana, expresar su punto de vista e impugnar la decisión).",
     "Buenas prácticas en la Administración: supervisión humana de las decisiones, evaluación de impacto (también de protección de datos), registro de los sistemas usados, transparencia algorítmica, formación del personal (alfabetización en IA) y cumplimiento del ENS."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "8. Marco normativo y de gobernanza de la IA (diciembre de 2026)",
@@ -364,13 +367,14 @@
     ]
    },
    "lista": [
-    "Enfoque basado en el riesgo: riesgo inaceptable (prácticas prohibidas del art. 5: manipulación subliminal, explotación de vulnerabilidades, puntuación social, predecir delitos solo por el perfil de una persona, crear bases de reconocimiento facial con imágenes captadas masivamente de Internet o de cámaras, inferir emociones en el trabajo o en la escuela, categorizar por biometría para deducir raza o ideología e identificación biométrica remota en tiempo real con fines policiales, salvo excepciones), alto riesgo (gestión de riesgos, calidad de los datos, documentación técnica, registro de actividad, transparencia, supervisión humana, precisión y ciberseguridad, evaluación de la conformidad y, evaluación de impacto en los derechos fundamentales, que hacen los organismos públicos y las entidades privadas que prestan servicios públicos, art. 27), riesgo limitado (transparencia: informar de que se interactúa con una IA y marcar el contenido sintético) y riesgo mínimo (sin obligaciones específicas).",
+    "Enfoque basado en el riesgo: riesgo inaceptable (prácticas prohibidas del art. 5: manipulación subliminal, explotación de vulnerabilidades, puntuación social, predecir delitos solo por el perfil de una persona, crear bases de reconocimiento facial con imágenes captadas masivamente de Internet o de cámaras, inferir emociones en el trabajo o en la escuela, categorizar por biometría para deducir raza o ideología e identificación biométrica remota en tiempo real con fines policiales, salvo excepciones), alto riesgo (gestión de riesgos, calidad de los datos, documentación técnica, registro de actividad, transparencia, supervisión humana, precisión y ciberseguridad, evaluación de la conformidad y evaluación de impacto en los derechos fundamentales, que hacen los organismos públicos y las entidades privadas que prestan servicios públicos, art. 27), riesgo limitado (transparencia: informar de que se interactúa con una IA y marcar el contenido sintético) y riesgo mínimo (sin obligaciones específicas).",
     "Sanciones máximas: hasta 35 millones de euros o el 7 % del volumen de negocios mundial por prácticas prohibidas; hasta 15 millones o el 3 % por otros incumplimientos; hasta 7,5 millones o el 1 % por facilitar información incorrecta. Se aplica la cifra MAYOR; a las pymes, la MENOR (art. 99). A los proveedores de modelos de uso general los multa la Comisión: hasta 15 millones o el 3 % (art. 101).",
     "Agentes: proveedor (desarrolla el sistema y lo comercializa) y responsable del despliegue (lo usa bajo su autoridad, por ejemplo una Administración pública).",
     "España: AESIA (Agencia Española de Supervisión de la Inteligencia Artificial, con sede en A Coruña; Estatuto aprobado por el RD 729/2023) es la agencia estatal creada para supervisar la IA: inspecciona, instruye expedientes y asesora. España no ha aprobado todavía su propio régimen sancionador; la Estrategia de Inteligencia Artificial 2024 orienta las políticas públicas. El proyecto de ley orgánica de IA caducó con la disolución de las Cortes de octubre de 2026.",
     "Normas y marcos: ISO/IEC 42001:2023 (sistema de gestión de la IA, certificable), ISO/IEC 23894 (gestión del riesgo de la IA) y NIST AI RMF 1.0 (2023: funciones gobernar, mapear, medir y gestionar).",
     "El detalle jurídico de protección de datos se estudia en el tema I.7; comprueba siempre el calendario en el texto consolidado del Reglamento."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "9. Inteligencia de negocio y almacén de datos (data warehouse)",
@@ -474,7 +478,8 @@
     "Tipos de medidas: aditivas (se suman por todas las dimensiones: importe), semiaditivas (no se suman en el tiempo: saldos, existencias) y no aditivas (porcentajes, ratios).",
     "Tipos de tablas de hechos: transaccionales (un evento por fila), de instantánea periódica (situación al cierre de cada periodo) e instantánea acumulativa (seguimiento de un proceso con varias fechas, como un expediente) y sin hechos (factless: registra que algo ocurrió, como una asistencia).",
     "Dimensiones lentamente cambiantes (SCD): tipo 0 (no cambia), tipo 1 (sobrescribe: pierde el histórico), tipo 2 (añade una fila nueva con fechas de vigencia y clave subrogada: conserva el histórico), tipo 3 (añade una columna con el valor anterior). Los tipos 4 a 7 combinan los anteriores; el 4 usa una minidimensión para los atributos que cambian muy a menudo. Las claves subrogadas son identificadores propios del DW, independientes de las claves de origen."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "11. ETL, big data y nuevas arquitecturas de datos",
@@ -485,7 +490,8 @@
     "Ecosistema: Hadoop (HDFS como sistema de ficheros distribuido y MapReduce como modelo de procesamiento; YARN gestiona los recursos), Apache Spark (procesamiento en memoria, más rápido que MapReduce), Kafka (flujos de eventos), Hive (SQL sobre Hadoop) y bases NoSQL (tema II.5).",
     "Data lake: almacena datos en bruto de cualquier formato con esquema en lectura (schema-on-read), frente al esquema en escritura (schema-on-write) del DW. Lakehouse: combina el data lake con las capacidades transaccionales y de rendimiento del DW. Data mesh: enfoque organizativo que reparte la propiedad de los datos por dominios.",
     "Minería de datos: descubrir patrones en grandes volúmenes (clasificación, agrupamiento, asociación, detección de anomalías). Metodología CRISP-DM, seis fases: comprensión del negocio, comprensión de los datos, preparación de los datos, modelado, evaluación y despliegue."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "12. OLTP, OLAP y operaciones sobre cubos",
@@ -527,7 +533,8 @@
     "Cubo OLAP: estructura multidimensional con medidas en las celdas y dimensiones como ejes, organizadas en jerarquías (año → trimestre → mes → día).",
     "Operaciones: drill-down (bajar de nivel de detalle, de año a mes), roll-up o drill-up (subir agregando), slice (fijar UN valor de una dimensión: corte), dice (seleccionar un subcubo con condiciones sobre VARIAS dimensiones), pivot (rotar ejes) y drill-across (combinar hechos de varios cubos con dimensiones conformadas).",
     "Implementaciones: MOLAP (cubo multidimensional precalculado: consultas muy rápidas, más almacenamiento), ROLAP (sobre tablas relacionales con SQL: escala mejor, más lento) y HOLAP (híbrido: agregados en MOLAP y detalle en ROLAP). DOLAP: OLAP de escritorio."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "13. Cuadros de mando, indicadores y herramientas",
@@ -537,7 +544,8 @@
     "KPI (indicador clave de rendimiento): debe ser específico, medible, alcanzable, relevante y acotado en el tiempo (SMART), con valor objetivo, umbrales (semáforo) y responsable. Indicadores de resultado (lagging) frente a indicadores de impulso o tendencia (leading).",
     "Herramientas de BI: Microsoft Power BI, Tableau, Qlik, Looker Studio, Oracle Analytics, SAP BusinessObjects; y de código abierto, Apache Superset y Metabase. Informes estáticos, análisis ad hoc y autoservicio (self-service BI).",
     "Visualización: elegir el gráfico según el mensaje (barras para comparar, líneas para tendencias, mapas para territorio), evitar adornos que distorsionen y garantizar la accesibilidad de los informes."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "14. Ejercicios resueltos de métricas, agrupamiento y modelado",
@@ -594,7 +602,8 @@
     "Primera parte: preguntas cortas de definición: tipos de aprendizaje, métricas (precisión frente a recall), qué es RAG o un LLM, niveles de riesgo y fechas del Reglamento de IA, Kimball frente a Inmon, tipos de dimensiones (outrigger, conformada, degenerada), OLTP frente a OLAP y operaciones OLAP. Ya han caído la dimensión outrigger (2025) y Machine Learning Services de SQL Server (2023).",
     "Supuestos: en los de 2025 aparece la IA aplicada a un sistema de la Administración (uso de modelos, protección de datos y supervisión humana). Razona siempre con el Reglamento de IA y el RGPD y desconfía de las opciones que permitan decisiones totalmente automatizadas sin garantías.",
     "Trampas típicas: confundir clasificación y regresión, precisión y exactitud, slice y dice, estrella y copo de nieve, o pensar que RAG reentrena el modelo. En las fechas del RIA, recuerda que el Ómnibus de 2026 aplazó el alto riesgo."
-   ]
+   ],
+   "p": null
   }
  ],
  "trampas": [

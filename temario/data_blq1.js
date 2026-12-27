@@ -382,7 +382,6 @@ window.TAI_TEMARIO.I = [
      "Derechos suspendibles en excepción y sitio (art. 55.1): 17 (libertad personal y plazo de detención), 18.2 (domicilio), 18.3 (comunicaciones), 19 (residencia y circulación), 20.1.a y d (expresión e información veraz), 20.5 (secuestro de publicaciones), 21 (reunión), 28.2 (huelga) y 37.2 (conflicto colectivo). El 17.3 (derechos del detenido y asistencia letrada) solo se suspende en el estado de sitio.",
      "Suspensión individual (art. 55.2): una ley orgánica puede determinar, para personas concretas y en relación con investigaciones sobre la actuación de bandas armadas o elementos terroristas, la suspensión de los arts. 17.2 (la detención puede prorrogarse hasta 48 horas más, art. 520 bis LECrim), 18.2 y 18.3. Exige intervención judicial y control parlamentario, y su uso injustificado o abusivo genera responsabilidad penal.",
      "Garantías institucionales (art. 116.5 y 116.6): mientras esté declarado alguno de los estados no puede disolverse el Congreso; si estuviera disuelto, asume sus competencias la Diputación Permanente. Las Cámaras quedan convocadas automáticamente si no están en sesión. La declaración no modifica el principio de responsabilidad del Gobierno y de sus agentes.",
-     "No puede iniciarse la reforma constitucional en tiempo de guerra ni durante los estados del art. 116 (art. 169).",
      "Doctrina sobre la COVID-19: el TC (STC 148/2021) anuló los apartados 1, 3 y 5 del art. 7 del RD 463/2020, porque la limitación general de la circulación era, de hecho, una SUSPENSIÓN del derecho, vedada en el estado de alarma. La STC 183/2021, sobre el segundo estado de alarma (RD 926/2020), anuló la designación de autoridades delegadas autonómicas, la prórroga de seis meses y su régimen de rendición de cuentas. Lo censurado en la prórroga no es su duración por sí sola, sino que se acordó sin razones que la justificaran.",
      "Si la alteración afecta solo a una comunidad autónoma, su Presidente puede SOLICITAR al Gobierno la alarma (art. 5 de la LO 4/1981), pero la declara siempre el Gobierno.",
      "Prórroga de la detención por terrorismo (art. 520 bis LECrim): se pide de forma motivada en las primeras 48 horas y el juez la autoriza o la deniega en las 24 siguientes. Máximo total: 72 + 48 = 120 horas."
@@ -1250,7 +1249,6 @@ window.TAI_TEMARIO.I = [
    {
     "h": "4. El Gobierno en funciones (art. 101.2 CE y art. 21 Ley 50/1997)",
     "lista": [
-     "El Gobierno cesa tras las elecciones generales, cuando pierde la confianza parlamentaria y por dimisión o fallecimiento del Presidente. Continúa en funciones hasta que toma posesión el nuevo Gobierno.",
      "Facilita el normal desarrollo del proceso de formación del nuevo Gobierno y el traspaso de poderes. Limita su gestión al despacho ordinario de los asuntos públicos y no adopta otras medidas, salvo casos de urgencia debidamente acreditados o razones de interés general cuya acreditación expresa así lo justifique.",
      "El Presidente en funciones no puede proponer al Rey la disolución de las Cámaras, plantear la cuestión de confianza ni proponer la convocatoria de un referéndum consultivo.",
      "El Gobierno en funciones no puede aprobar el proyecto de Ley de Presupuestos Generales del Estado ni presentar proyectos de ley al Congreso o al Senado. Las delegaciones legislativas otorgadas por las Cortes quedan en suspenso durante todo el tiempo en que el Gobierno esté en funciones como consecuencia de la celebración de elecciones.",
@@ -2619,7 +2617,6 @@ window.TAI_TEMARIO.I = [
     "h": "10. Cómo lo pregunta el tribunal",
     "lista": [
      "Firma electrónica: tipos y efectos, formatos AdES (por ejemplo, el formato con certificados y la información de revocación completa, AdES-XL; o que PAdES NO es «propietario», sino el formato para PDF), niveles eIDAS y vigencia máxima de 5 años de los certificados cualificados (art. 4 Ley 6/2020, preguntado tres veces).",
-     "Seudónimos (Ley 6/2020): el prestador debe revelar la identidad real a solicitud de los órganos judiciales y otras autoridades competentes.",
      "DNI: validez, certificados, algoritmos, zona de seguridad del chip y middleware.",
      "Agenda Digital: número de ejes de España Digital 2025 (10), qué no es un eje y prioridades de España Digital 2026 (por ejemplo, la Estrategia de Tecnologías Cuánticas)."
     ]

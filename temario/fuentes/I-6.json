@@ -259,7 +259,6 @@
    "h": "10. Cómo lo pregunta el tribunal",
    "lista": [
     "Firma electrónica: tipos y efectos, formatos AdES (por ejemplo, el formato con certificados y la información de revocación completa, AdES-XL; o que PAdES NO es «propietario», sino el formato para PDF), niveles eIDAS y vigencia máxima de 5 años de los certificados cualificados (art. 4 Ley 6/2020, preguntado tres veces).",
-    "Seudónimos (Ley 6/2020): el prestador debe revelar la identidad real a solicitud de los órganos judiciales y otras autoridades competentes.",
     "DNI: validez, certificados, algoritmos, zona de seguridad del chip y middleware.",
     "Agenda Digital: número de ejes de España Digital 2025 (10), qué no es un eje y prioridades de España Digital 2026 (por ejemplo, la Estrategia de Tecnologías Cuánticas)."
    ]

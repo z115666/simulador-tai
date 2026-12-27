@@ -201,8 +201,6 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 - Escritorio: Electron y Tauri (aplicaciones con tecnologías web) y .NET MAUI o WinUI.
 
 ### 15. JavaScript resuelto línea a línea
-Resultados obtenidos con Node.js 22.
-
 | Expresión | Resultado | Por qué |
 | --- | --- | --- |
 | "5" + 3 · "5" - 3 | "53" · 2 | + concatena si hay un texto; - siempre convierte a número |
@@ -225,8 +223,6 @@ Resultados obtenidos con Node.js 22.
 - JSON.stringify({a: undefined, b: null}) → {"b":null}: las propiedades undefined y las funciones se omiten.
 
 ### 16. CSS, formularios y XML resueltos
-CSS y formularios comprobados en Chromium; XML, con libxml2.
-
 | Caso | Resultado | Por qué |
 | --- | --- | --- |
 | #m a frente a .x.y.z a.k | Gana #m a | (1,0,1) contra (0,4,1): un id gana a cualquier número de clases |

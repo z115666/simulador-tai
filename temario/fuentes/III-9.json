@@ -79,7 +79,7 @@
   {
    "h": "2. Comandos esenciales de Git y estrategias de ramificación",
    "p": [
-    "El tribunal del INAP pregunta con frecuencia qué hace cada comando de Git en situaciones reales de equipo (supuestos de Desarrollo)."
+    "Se pregunta qué hace cada orden en una situación de equipo."
    ],
    "tabla": {
     "cols": [
@@ -136,9 +136,7 @@
   },
   {
    "h": "3. Generación de código, formateo, análisis estático y documentación",
-   "p": [
-    "La calidad mantenible de un proyecto se apoya en herramientas automatizadas de construcción, estilo, documentación viva y análisis de deuda técnica."
-   ],
+   "p": [],
    "tabla": {
     "cols": [
      "Categoría",
@@ -426,7 +424,8 @@
     "Pirámide de pruebas (Mike Cohn): muchas pruebas unitarias en la base, menos de integración y pocas de extremo a extremo en la cima, porque estas son lentas y frágiles.",
     "Verificación («¿construimos el producto correctamente?», frente a la especificación) y validación («¿construimos el producto correcto?», frente a lo que necesita el usuario).",
     "Dobles de prueba: dummy, stub (respuestas preparadas), spy, mock (verifica interacciones) y fake (implementación simplificada, como una base de datos en memoria)."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "11. Estimación, métricas y seguimiento de proyectos",
@@ -436,7 +435,8 @@
     "En ágil: puntos de historia (estimación relativa, a menudo con la serie de Fibonacci y Planning Poker), velocidad (puntos completados por sprint), gráfico de trabajo pendiente (burndown) y de trabajo completado (burnup).",
     "Kanban: tablero visual, límites de trabajo en curso (WIP), sistema de arrastre (pull); métricas de tiempo de entrega (lead time) y de ciclo (cycle time).",
     "Gestión de proyectos clásica: diagramas de Gantt, PERT y método del camino crítico (CPM: la secuencia de tareas sin holgura que fija la duración mínima del proyecto). Métrica v3 incluye estas técnicas en la interfaz de Gestión de Proyectos."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "12. Git resuelto en situaciones reales",
@@ -518,13 +518,12 @@
     "Velocidad: quedan 120 puntos y el equipo completa 24 por sprint de dos semanas → 5 sprints, 10 semanas.",
     "SemVer: desde 2.4.1, corregir un error → 2.4.2; añadir una función compatible → 2.5.0; eliminar un método público → 3.0.0.",
     "Workflow mínimo: on: [push] · jobs: test: runs-on: ubuntu-latest · steps: - uses: actions/checkout@v4 - run: mvn test. Sin checkout, la máquina no tiene el código."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "14. Cómo lo pregunta el tribunal del INAP",
-   "p": [
-    "Este tema aparece con fuerza tanto en la 1.ª parte como en los supuestos prácticos de Desarrollo (donde el equipo configura Git, pruebas unitarias y pipelines):"
-   ],
+   "p": [],
    "lista": [
     "Git práctico: estado Staged, qué hace git commit, git clone, git fetch (descarga sin mezclar), git tag (listar etiquetas), git cherry-pick (traer un commit concreto), estructura interna (Objects, References, Index, Reflogs) y repositorio bare.",
     "CI/CD y plataformas: ruta exacta de workflows de GitHub Actions (.github/workflows/*.yml o *.yaml), qué es una Pull Request, qué es Prettier (formateador), pom.xml (versión en Maven) y TFS/Azure DevOps (Microsoft).",

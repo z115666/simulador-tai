@@ -2252,10 +2252,9 @@ window.TAI_TEMARIO.II = [
      ]
     },
     "lista": [
-     "Niveles de aislamiento de SQL (de menor a mayor): READ UNCOMMITTED (permite lecturas sucias), READ COMMITTED (evita lecturas sucias), REPEATABLE READ (evita además lecturas no repetibles) y SERIALIZABLE (evita también los fantasmas).",
-     "Anomalías: lectura sucia (leer datos no confirmados), lectura no repetible (el mismo dato cambia entre dos lecturas) y fantasma (aparecen o desaparecen filas que cumplen la condición).",
-     "Control de concurrencia: bloqueo en dos fases (2PL), bloqueos compartidos y exclusivos, marcas de tiempo y MVCC (multiversión: PostgreSQL, Oracle). Los interbloqueos se detectan con el grafo de espera."
-    ]
+     "Anomalías: lectura sucia (leer datos no confirmados), lectura no repetible (el mismo dato cambia entre dos lecturas) y fantasma (aparecen o desaparecen filas que cumplen la condición)."
+    ],
+    "p": null
    },
    {
     "h": "3. SGBD relacionales",
@@ -2263,17 +2262,17 @@ window.TAI_TEMARIO.II = [
      "Relación = tabla; tupla = fila; atributo = columna; dominio = conjunto de valores permitidos. Grado = número de atributos (columnas); cardinalidad = número de tuplas (filas). Una tabla de 4 columnas y 7 filas tiene grado 4 y cardinalidad 7.",
      "Claves: superclave (identifica la tupla), clave candidata (superclave mínima), clave primaria (la candidata elegida; única y no nula), claves alternativas y clave ajena o foránea (atributos que referencian la clave primaria de otra tabla: pueden repetirse y, salvo restricción, ser nulos; garantizan la integridad referencial).",
      "Restricciones de integridad: de entidad (la clave primaria no admite nulos), referencial (ON DELETE/UPDATE CASCADE, SET NULL, RESTRICT), de dominio y reglas de negocio (CHECK, disparadores).",
-     "Las 12 reglas de Codd (numeradas de 0 a 12): fundamento, información (todo en tablas), acceso garantizado, tratamiento sistemático de nulos, catálogo dinámico relacional, sublenguaje completo, actualización de vistas, inserción/actualización/borrado de alto nivel, independencia física, independencia lógica, independencia de integridad, independencia de distribución y no subversión.",
      "Productos: Oracle Database, Microsoft SQL Server, PostgreSQL, MySQL, MariaDB, IBM Db2, SQLite (embebida). El diseño relacional y la normalización se estudian en el tema III.1 y SQL en el III.3."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "4. Bases de datos orientadas a objetos y objeto-relacionales",
     "p": "Un SGBD orientado a objetos (SGBDOO) almacena objetos con su estado y comportamiento, eliminando el «desajuste de impedancia» entre el modelo de objetos de la aplicación y las tablas relacionales.",
     "lista": [
-     "Manifiesto de las BDOO (Atkinson y otros, 1989). Características obligatorias: objetos complejos, identidad de objeto, encapsulamiento, tipos o clases, herencia (jerarquías), sobrescritura y sobrecarga con ligadura tardía, completitud computacional, extensibilidad, persistencia, gestión del almacenamiento secundario, concurrencia, recuperación y consultas ad hoc. Opcionales: herencia múltiple, comprobación e inferencia de tipos, distribución, transacciones de diseño y versiones.",
+     "Manifiesto de las BDOO (Atkinson y otros, 1989). 13 características obligatorias: objetos complejos, identidad de objeto, encapsulamiento, tipos o clases, herencia (jerarquías), sobrescritura y sobrecarga con ligadura tardía, completitud computacional, extensibilidad, persistencia, gestión del almacenamiento secundario, concurrencia, recuperación y consultas ad hoc. Opcionales: herencia múltiple, comprobación e inferencia de tipos, distribución, transacciones de diseño y versiones. El conjunto de tipos debe ser EXTENSIBLE: «debe ser fijo» es la opción falsa del examen.",
      "OID (identificador de objeto): lo genera el sistema, es único, inmutable durante toda la vida del objeto, no se reutiliza, es independiente de los valores de sus atributos y normalmente no es visible para el usuario.",
-     "Constructores de tipos: atómicos, tupla o struct (constructor de TIPO ESTRUCTURADO, no de colección) y colecciones: set (conjunto sin duplicados), bag (multiconjunto con duplicados), list (ordenada), array y dictionary (pares clave-valor).",
+     "Constructores de tipos: atómicos, tupla o struct (constructor de TIPO ESTRUCTURADO, no de colección) y colecciones: set (conjunto sin duplicados), bag (multiconjunto con duplicados), list (ordenada), array y dictionary (pares clave-valor). «Columna» no es un constructor de colección (preguntado).",
      "Estándar ODMG 3.0: modelo de objetos, ODL (lenguaje de definición de objetos), OQL (lenguaje de consulta de objetos declarativo, con sintaxis inspirada en SQL) y enlaces con C++, Java y Smalltalk.",
      "Productos: MATISSE (preguntado), ObjectDB, db4o, Versant, Objectivity/DB, O2, ObjectStore, GemStone/S e InterSystems IRIS/Caché (multimodelo).",
      "Objeto-relacionales: extienden el modelo relacional con tipos definidos por el usuario, herencia de tablas, tipos estructurados y colecciones (SQL:1999 y posteriores): PostgreSQL, Oracle, Db2. En la práctica, los ORM (Hibernate/JPA, Entity Framework) hacen la correspondencia objeto-tabla."
@@ -2356,14 +2355,15 @@ window.TAI_TEMARIO.II = [
     },
     "lista": [
      "Bloqueo compartido (S, lectura): compatible con otros compartidos. Exclusivo (X, escritura): incompatible con todos.",
-     "Bloqueo en dos fases (2PL): fase de crecimiento (solo adquiere) y de decrecimiento (solo libera). Garantiza la SERIALIZABILIDAD, pero no evita los interbloqueos. En la variante estricta, los bloqueos exclusivos se mantienen hasta el final.",
+     "Bloqueo en dos fases (2PL): fase de crecimiento (solo adquiere) y de decrecimiento (solo libera). Garantiza la SERIALIZABILIDAD, pero no evita los interbloqueos, que se detectan con el grafo de espera. En la variante estricta, los bloqueos exclusivos se mantienen hasta el final.",
      "Granularidad: fila, página, tabla o base de datos. A menor granularidad, más concurrencia y más coste de gestión.",
      "Control pesimista: bloquea antes de operar. Optimista: trabaja sin bloquear y valida al confirmar; adecuado cuando hay pocos conflictos.",
-     "MVCC: cada escritura crea una versión; los lectores no bloquean a los escritores ni al revés.",
+     "MVCC (multiversión: PostgreSQL, Oracle): cada escritura crea una versión; los lectores no bloquean a los escritores ni al revés. Otra técnica: las marcas de tiempo.",
      "Actualización perdida: dos transacciones leen el mismo valor y la segunda escritura pisa la primera.",
      "Estados de una transacción: activa, parcialmente confirmada, confirmada, fallida y abortada. SAVEPOINT permite deshacer solo una parte.",
      "Transacciones distribuidas: confirmación en dos fases (2PC), con preparación y confirmación. Si cae el coordinador, los participantes pueden quedar bloqueados."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "7. Recuperación ante fallos",
@@ -2373,7 +2373,8 @@ window.TAI_TEMARIO.II = [
      "Punto de control (checkpoint): vuelca los búferes a disco y acota la parte del log que hay que revisar tras un fallo.",
      "Tipos de fallo: de transacción, de sistema (se pierde la memoria) y de soporte (se pierde el disco; exige copia de seguridad y log).",
      "Las copias, el modelo de recuperación y la alta disponibilidad se estudian en el tema IV.2."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "8. Las reglas de Codd y el modelo relacional en detalle",
@@ -2444,19 +2445,19 @@ window.TAI_TEMARIO.II = [
      "Índices: agrupado (clustered, los datos siguen el orden del índice; uno por tabla) y no agrupado. Tipos: árbol B+ (igualdad y rango), hash (solo igualdad), de mapa de bits (pocos valores distintos) y de texto completo.",
      "Vista: consulta con nombre que no almacena datos. Vista MATERIALIZADA: sí guarda el resultado y hay que refrescarla.",
      "Usuarios del SGBD: administrador (ABD o DBA), diseñadores, programadores y usuarios finales. El ABD define esquemas, permisos, copias y rendimiento."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "9. Orientación a objetos: lo que se pregunta",
     "lista": [
-     "Manifiesto de Atkinson: 13 características obligatorias. El conjunto de tipos debe ser EXTENSIBLE; «debe ser fijo» es la opción falsa del examen.",
      "OID lógico (independiente de la ubicación) u OID físico (basado en ella). Siempre lo genera el SISTEMA (preguntado).",
      "Identidad frente a igualdad: dos objetos IDÉNTICOS tienen el mismo OID; dos objetos IGUALES tienen los mismos valores.",
-     "Colecciones de ODMG: set, bag, list, array y dictionary. «Columna» no es un constructor de colección (preguntado).",
      "Persistencia: por clase, por creación, por marcado o por ALCANCE (un objeto es persistente si se llega a él desde una raíz persistente).",
      "Ejemplo de OQL: SELECT e.nombre FROM e IN Empleados WHERE e.departamento.nombre = «TIC». Navega por referencias sin escribir una reunión (join).",
      "Desajuste de impedancia: diferencias entre objetos y tablas en identidad, herencia, asociaciones y navegación. Los ORM lo reducen en bases relacionales."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "10. NoSQL en profundidad",
@@ -2500,7 +2501,8 @@ window.TAI_TEMARIO.II = [
      "Amazon Aurora es RELACIONAL (compatible con MySQL y PostgreSQL): fue la respuesta correcta a «cuál NO es NoSQL». JanusGraph es de grafos (preguntado).",
      "Columnar puede significar dos cosas: familias de columnas (Cassandra, HBase) o almacenamiento por columnas para análisis (ClickHouse, Redshift).",
      "Seguridad: autenticación activada, TLS, no exponer el puerto a internet y cuidado con la inyección NoSQL mediante operadores."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "11. El estándar frente a los productos: aislamiento comprobado",
@@ -2550,7 +2552,8 @@ window.TAI_TEMARIO.II = [
      "Independencia de datos: crear un índice no obliga a tocar las aplicaciones (independencia FÍSICA); añadir una columna que una vista no usa tampoco (independencia LÓGICA).",
      "Elegir familia: carrito de sesión, clave-valor; historia clínica con campos variables, documental; millones de lecturas de sensores, familias de columnas; detectar tramas de fraude, grafos; contabilidad con transacciones, relacional.",
      "Fragmentación por fecha: todas las escrituras de hoy van al mismo nodo y lo saturan. Con hash del identificador se reparten, a costa de que las consultas por rango pregunten a todos los nodos."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "13. Cómo lo pregunta el tribunal",
@@ -2559,7 +2562,8 @@ window.TAI_TEMARIO.II = [
      "Reglas de Codd: se da una lista y se pide la que NO es.",
      "Orientación a objetos: OID, OQL, colecciones, manifiesto y productos (Matisse).",
      "NoSQL: asociar producto y familia, y Cypher con Neo4j."
-    ]
+    ],
+    "p": null
    }
   ],
   "trampas": [
@@ -2870,7 +2874,8 @@ window.TAI_TEMARIO.II = [
      "Agentes: sistemas basados en un LLM que planifican y usan herramientas (búsquedas, APIs, ejecución de código) para completar tareas de varios pasos.",
      "Alucinación: respuesta falsa pero verosímil. Se mitiga con RAG, citas a las fuentes, temperatura baja y revisión humana.",
      "Modelos abiertos frente a cerrados: los de pesos abiertos pueden ejecutarse en infraestructura propia (útil para datos sensibles); los cerrados se usan como servicio en la nube."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "5. Ciclo de vida de un modelo y evaluación",
@@ -2934,7 +2939,8 @@ window.TAI_TEMARIO.II = [
      "Otros: sistemas de recomendación, detección de anomalías y fraude, mantenimiento predictivo, robótica, optimización y planificación.",
      "En la Administración: asistentes de atención a la ciudadanía, clasificación y extracción de datos de documentos y expedientes, detección de fraude en subvenciones y prestaciones, traducción a lenguas cooficiales, apoyo a la redacción, análisis de grandes volúmenes de datos, ciberseguridad (detección de anomalías en registros) y ayuda a la programación.",
      "Herramientas: Python (scikit-learn, PyTorch, TensorFlow/Keras, pandas), notebooks Jupyter, R. Machine Learning Services de SQL Server ejecuta scripts de Python y R dentro de la propia base de datos, sin sacar los datos (preguntado en 2023). Plataformas en la nube de los grandes proveedores para entrenar y desplegar modelos."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "7. Uso responsable y riesgos de la IA",
@@ -2986,7 +2992,8 @@ window.TAI_TEMARIO.II = [
      "Directrices de la Comisión Europea para una IA fiable (2019): debe ser lícita, ética y robusta, con siete requisitos: acción y supervisión humanas; solidez técnica y seguridad; gestión de la privacidad y de los datos; transparencia; diversidad, no discriminación y equidad; bienestar social y ambiental; y rendición de cuentas.",
      "RGPD, artículo 22: derecho a no ser objeto de una decisión basada únicamente en un tratamiento automatizado que produzca efectos jurídicos o afecte significativamente a la persona, salvo excepciones y con garantías (intervención humana, expresar su punto de vista e impugnar la decisión).",
      "Buenas prácticas en la Administración: supervisión humana de las decisiones, evaluación de impacto (también de protección de datos), registro de los sistemas usados, transparencia algorítmica, formación del personal (alfabetización en IA) y cumplimiento del ENS."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "8. Marco normativo y de gobernanza de la IA (diciembre de 2026)",
@@ -3039,13 +3046,14 @@ window.TAI_TEMARIO.II = [
      ]
     },
     "lista": [
-     "Enfoque basado en el riesgo: riesgo inaceptable (prácticas prohibidas del art. 5: manipulación subliminal, explotación de vulnerabilidades, puntuación social, predecir delitos solo por el perfil de una persona, crear bases de reconocimiento facial con imágenes captadas masivamente de Internet o de cámaras, inferir emociones en el trabajo o en la escuela, categorizar por biometría para deducir raza o ideología e identificación biométrica remota en tiempo real con fines policiales, salvo excepciones), alto riesgo (gestión de riesgos, calidad de los datos, documentación técnica, registro de actividad, transparencia, supervisión humana, precisión y ciberseguridad, evaluación de la conformidad y, evaluación de impacto en los derechos fundamentales, que hacen los organismos públicos y las entidades privadas que prestan servicios públicos, art. 27), riesgo limitado (transparencia: informar de que se interactúa con una IA y marcar el contenido sintético) y riesgo mínimo (sin obligaciones específicas).",
+     "Enfoque basado en el riesgo: riesgo inaceptable (prácticas prohibidas del art. 5: manipulación subliminal, explotación de vulnerabilidades, puntuación social, predecir delitos solo por el perfil de una persona, crear bases de reconocimiento facial con imágenes captadas masivamente de Internet o de cámaras, inferir emociones en el trabajo o en la escuela, categorizar por biometría para deducir raza o ideología e identificación biométrica remota en tiempo real con fines policiales, salvo excepciones), alto riesgo (gestión de riesgos, calidad de los datos, documentación técnica, registro de actividad, transparencia, supervisión humana, precisión y ciberseguridad, evaluación de la conformidad y evaluación de impacto en los derechos fundamentales, que hacen los organismos públicos y las entidades privadas que prestan servicios públicos, art. 27), riesgo limitado (transparencia: informar de que se interactúa con una IA y marcar el contenido sintético) y riesgo mínimo (sin obligaciones específicas).",
      "Sanciones máximas: hasta 35 millones de euros o el 7 % del volumen de negocios mundial por prácticas prohibidas; hasta 15 millones o el 3 % por otros incumplimientos; hasta 7,5 millones o el 1 % por facilitar información incorrecta. Se aplica la cifra MAYOR; a las pymes, la MENOR (art. 99). A los proveedores de modelos de uso general los multa la Comisión: hasta 15 millones o el 3 % (art. 101).",
      "Agentes: proveedor (desarrolla el sistema y lo comercializa) y responsable del despliegue (lo usa bajo su autoridad, por ejemplo una Administración pública).",
      "España: AESIA (Agencia Española de Supervisión de la Inteligencia Artificial, con sede en A Coruña; Estatuto aprobado por el RD 729/2023) es la agencia estatal creada para supervisar la IA: inspecciona, instruye expedientes y asesora. España no ha aprobado todavía su propio régimen sancionador; la Estrategia de Inteligencia Artificial 2024 orienta las políticas públicas. El proyecto de ley orgánica de IA caducó con la disolución de las Cortes de octubre de 2026.",
      "Normas y marcos: ISO/IEC 42001:2023 (sistema de gestión de la IA, certificable), ISO/IEC 23894 (gestión del riesgo de la IA) y NIST AI RMF 1.0 (2023: funciones gobernar, mapear, medir y gestionar).",
      "El detalle jurídico de protección de datos se estudia en el tema I.7; comprueba siempre el calendario en el texto consolidado del Reglamento."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "9. Inteligencia de negocio y almacén de datos (data warehouse)",
@@ -3149,7 +3157,8 @@ window.TAI_TEMARIO.II = [
      "Tipos de medidas: aditivas (se suman por todas las dimensiones: importe), semiaditivas (no se suman en el tiempo: saldos, existencias) y no aditivas (porcentajes, ratios).",
      "Tipos de tablas de hechos: transaccionales (un evento por fila), de instantánea periódica (situación al cierre de cada periodo) e instantánea acumulativa (seguimiento de un proceso con varias fechas, como un expediente) y sin hechos (factless: registra que algo ocurrió, como una asistencia).",
      "Dimensiones lentamente cambiantes (SCD): tipo 0 (no cambia), tipo 1 (sobrescribe: pierde el histórico), tipo 2 (añade una fila nueva con fechas de vigencia y clave subrogada: conserva el histórico), tipo 3 (añade una columna con el valor anterior). Los tipos 4 a 7 combinan los anteriores; el 4 usa una minidimensión para los atributos que cambian muy a menudo. Las claves subrogadas son identificadores propios del DW, independientes de las claves de origen."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "11. ETL, big data y nuevas arquitecturas de datos",
@@ -3160,7 +3169,8 @@ window.TAI_TEMARIO.II = [
      "Ecosistema: Hadoop (HDFS como sistema de ficheros distribuido y MapReduce como modelo de procesamiento; YARN gestiona los recursos), Apache Spark (procesamiento en memoria, más rápido que MapReduce), Kafka (flujos de eventos), Hive (SQL sobre Hadoop) y bases NoSQL (tema II.5).",
      "Data lake: almacena datos en bruto de cualquier formato con esquema en lectura (schema-on-read), frente al esquema en escritura (schema-on-write) del DW. Lakehouse: combina el data lake con las capacidades transaccionales y de rendimiento del DW. Data mesh: enfoque organizativo que reparte la propiedad de los datos por dominios.",
      "Minería de datos: descubrir patrones en grandes volúmenes (clasificación, agrupamiento, asociación, detección de anomalías). Metodología CRISP-DM, seis fases: comprensión del negocio, comprensión de los datos, preparación de los datos, modelado, evaluación y despliegue."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "12. OLTP, OLAP y operaciones sobre cubos",
@@ -3202,7 +3212,8 @@ window.TAI_TEMARIO.II = [
      "Cubo OLAP: estructura multidimensional con medidas en las celdas y dimensiones como ejes, organizadas en jerarquías (año → trimestre → mes → día).",
      "Operaciones: drill-down (bajar de nivel de detalle, de año a mes), roll-up o drill-up (subir agregando), slice (fijar UN valor de una dimensión: corte), dice (seleccionar un subcubo con condiciones sobre VARIAS dimensiones), pivot (rotar ejes) y drill-across (combinar hechos de varios cubos con dimensiones conformadas).",
      "Implementaciones: MOLAP (cubo multidimensional precalculado: consultas muy rápidas, más almacenamiento), ROLAP (sobre tablas relacionales con SQL: escala mejor, más lento) y HOLAP (híbrido: agregados en MOLAP y detalle en ROLAP). DOLAP: OLAP de escritorio."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "13. Cuadros de mando, indicadores y herramientas",
@@ -3212,7 +3223,8 @@ window.TAI_TEMARIO.II = [
      "KPI (indicador clave de rendimiento): debe ser específico, medible, alcanzable, relevante y acotado en el tiempo (SMART), con valor objetivo, umbrales (semáforo) y responsable. Indicadores de resultado (lagging) frente a indicadores de impulso o tendencia (leading).",
      "Herramientas de BI: Microsoft Power BI, Tableau, Qlik, Looker Studio, Oracle Analytics, SAP BusinessObjects; y de código abierto, Apache Superset y Metabase. Informes estáticos, análisis ad hoc y autoservicio (self-service BI).",
      "Visualización: elegir el gráfico según el mensaje (barras para comparar, líneas para tendencias, mapas para territorio), evitar adornos que distorsionen y garantizar la accesibilidad de los informes."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "14. Ejercicios resueltos de métricas, agrupamiento y modelado",
@@ -3269,7 +3281,8 @@ window.TAI_TEMARIO.II = [
      "Primera parte: preguntas cortas de definición: tipos de aprendizaje, métricas (precisión frente a recall), qué es RAG o un LLM, niveles de riesgo y fechas del Reglamento de IA, Kimball frente a Inmon, tipos de dimensiones (outrigger, conformada, degenerada), OLTP frente a OLAP y operaciones OLAP. Ya han caído la dimensión outrigger (2025) y Machine Learning Services de SQL Server (2023).",
      "Supuestos: en los de 2025 aparece la IA aplicada a un sistema de la Administración (uso de modelos, protección de datos y supervisión humana). Razona siempre con el Reglamento de IA y el RGPD y desconfía de las opciones que permitan decisiones totalmente automatizadas sin garantías.",
      "Trampas típicas: confundir clasificación y regresión, precisión y exactitud, slice y dice, estrella y copo de nieve, o pensar que RAG reentrena el modelo. En las fechas del RIA, recuerda que el Ómnibus de 2026 aplazó el alto riesgo."
-    ]
+    ],
+    "p": null
    }
   ],
   "trampas": [

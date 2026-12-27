@@ -1272,23 +1272,20 @@ Un sistema gestor de bases de datos (SGBD) es el software que permite definir, c
 | Aislamiento (Isolation) | Las transacciones concurrentes no interfieren entre sí |
 | Durabilidad | Una vez confirmada (COMMIT), el cambio persiste aunque falle el sistema |
 
-- Niveles de aislamiento de SQL (de menor a mayor): READ UNCOMMITTED (permite lecturas sucias), READ COMMITTED (evita lecturas sucias), REPEATABLE READ (evita además lecturas no repetibles) y SERIALIZABLE (evita también los fantasmas).
 - Anomalías: lectura sucia (leer datos no confirmados), lectura no repetible (el mismo dato cambia entre dos lecturas) y fantasma (aparecen o desaparecen filas que cumplen la condición).
-- Control de concurrencia: bloqueo en dos fases (2PL), bloqueos compartidos y exclusivos, marcas de tiempo y MVCC (multiversión: PostgreSQL, Oracle). Los interbloqueos se detectan con el grafo de espera.
 
 ### 3. SGBD relacionales
 - Relación = tabla; tupla = fila; atributo = columna; dominio = conjunto de valores permitidos. Grado = número de atributos (columnas); cardinalidad = número de tuplas (filas). Una tabla de 4 columnas y 7 filas tiene grado 4 y cardinalidad 7.
 - Claves: superclave (identifica la tupla), clave candidata (superclave mínima), clave primaria (la candidata elegida; única y no nula), claves alternativas y clave ajena o foránea (atributos que referencian la clave primaria de otra tabla: pueden repetirse y, salvo restricción, ser nulos; garantizan la integridad referencial).
 - Restricciones de integridad: de entidad (la clave primaria no admite nulos), referencial (ON DELETE/UPDATE CASCADE, SET NULL, RESTRICT), de dominio y reglas de negocio (CHECK, disparadores).
-- Las 12 reglas de Codd (numeradas de 0 a 12): fundamento, información (todo en tablas), acceso garantizado, tratamiento sistemático de nulos, catálogo dinámico relacional, sublenguaje completo, actualización de vistas, inserción/actualización/borrado de alto nivel, independencia física, independencia lógica, independencia de integridad, independencia de distribución y no subversión.
 - Productos: Oracle Database, Microsoft SQL Server, PostgreSQL, MySQL, MariaDB, IBM Db2, SQLite (embebida). El diseño relacional y la normalización se estudian en el tema III.1 y SQL en el III.3.
 
 ### 4. Bases de datos orientadas a objetos y objeto-relacionales
 Un SGBD orientado a objetos (SGBDOO) almacena objetos con su estado y comportamiento, eliminando el «desajuste de impedancia» entre el modelo de objetos de la aplicación y las tablas relacionales.
 
-- Manifiesto de las BDOO (Atkinson y otros, 1989). Características obligatorias: objetos complejos, identidad de objeto, encapsulamiento, tipos o clases, herencia (jerarquías), sobrescritura y sobrecarga con ligadura tardía, completitud computacional, extensibilidad, persistencia, gestión del almacenamiento secundario, concurrencia, recuperación y consultas ad hoc. Opcionales: herencia múltiple, comprobación e inferencia de tipos, distribución, transacciones de diseño y versiones.
+- Manifiesto de las BDOO (Atkinson y otros, 1989). 13 características obligatorias: objetos complejos, identidad de objeto, encapsulamiento, tipos o clases, herencia (jerarquías), sobrescritura y sobrecarga con ligadura tardía, completitud computacional, extensibilidad, persistencia, gestión del almacenamiento secundario, concurrencia, recuperación y consultas ad hoc. Opcionales: herencia múltiple, comprobación e inferencia de tipos, distribución, transacciones de diseño y versiones. El conjunto de tipos debe ser EXTENSIBLE: «debe ser fijo» es la opción falsa del examen.
 - OID (identificador de objeto): lo genera el sistema, es único, inmutable durante toda la vida del objeto, no se reutiliza, es independiente de los valores de sus atributos y normalmente no es visible para el usuario.
-- Constructores de tipos: atómicos, tupla o struct (constructor de TIPO ESTRUCTURADO, no de colección) y colecciones: set (conjunto sin duplicados), bag (multiconjunto con duplicados), list (ordenada), array y dictionary (pares clave-valor).
+- Constructores de tipos: atómicos, tupla o struct (constructor de TIPO ESTRUCTURADO, no de colección) y colecciones: set (conjunto sin duplicados), bag (multiconjunto con duplicados), list (ordenada), array y dictionary (pares clave-valor). «Columna» no es un constructor de colección (preguntado).
 - Estándar ODMG 3.0: modelo de objetos, ODL (lenguaje de definición de objetos), OQL (lenguaje de consulta de objetos declarativo, con sintaxis inspirada en SQL) y enlaces con C++, Java y Smalltalk.
 - Productos: MATISSE (preguntado), ObjectDB, db4o, Versant, Objectivity/DB, O2, ObjectStore, GemStone/S e InterSystems IRIS/Caché (multimodelo).
 - Objeto-relacionales: extienden el modelo relacional con tipos definidos por el usuario, herencia de tablas, tipos estructurados y colecciones (SQL:1999 y posteriores): PostgreSQL, Oracle, Db2. En la práctica, los ORM (Hibernate/JPA, Entity Framework) hacen la correspondencia objeto-tabla.
@@ -1317,10 +1314,10 @@ NoSQL («not only SQL») agrupa SGBD no relacionales pensados para escalar horiz
 | SERIALIZABLE | No | No | No |
 
 - Bloqueo compartido (S, lectura): compatible con otros compartidos. Exclusivo (X, escritura): incompatible con todos.
-- Bloqueo en dos fases (2PL): fase de crecimiento (solo adquiere) y de decrecimiento (solo libera). Garantiza la SERIALIZABILIDAD, pero no evita los interbloqueos. En la variante estricta, los bloqueos exclusivos se mantienen hasta el final.
+- Bloqueo en dos fases (2PL): fase de crecimiento (solo adquiere) y de decrecimiento (solo libera). Garantiza la SERIALIZABILIDAD, pero no evita los interbloqueos, que se detectan con el grafo de espera. En la variante estricta, los bloqueos exclusivos se mantienen hasta el final.
 - Granularidad: fila, página, tabla o base de datos. A menor granularidad, más concurrencia y más coste de gestión.
 - Control pesimista: bloquea antes de operar. Optimista: trabaja sin bloquear y valida al confirmar; adecuado cuando hay pocos conflictos.
-- MVCC: cada escritura crea una versión; los lectores no bloquean a los escritores ni al revés.
+- MVCC (multiversión: PostgreSQL, Oracle): cada escritura crea una versión; los lectores no bloquean a los escritores ni al revés. Otra técnica: las marcas de tiempo.
 - Actualización perdida: dos transacciones leen el mismo valor y la segunda escritura pisa la primera.
 - Estados de una transacción: activa, parcialmente confirmada, confirmada, fallida y abortada. SAVEPOINT permite deshacer solo una parte.
 - Transacciones distribuidas: confirmación en dos fases (2PC), con preparación y confirmación. Si cae el coordinador, los participantes pueden quedar bloqueados.
@@ -1357,10 +1354,8 @@ NoSQL («not only SQL») agrupa SGBD no relacionales pensados para escalar horiz
 - Usuarios del SGBD: administrador (ABD o DBA), diseñadores, programadores y usuarios finales. El ABD define esquemas, permisos, copias y rendimiento.
 
 ### 9. Orientación a objetos: lo que se pregunta
-- Manifiesto de Atkinson: 13 características obligatorias. El conjunto de tipos debe ser EXTENSIBLE; «debe ser fijo» es la opción falsa del examen.
 - OID lógico (independiente de la ubicación) u OID físico (basado en ella). Siempre lo genera el SISTEMA (preguntado).
 - Identidad frente a igualdad: dos objetos IDÉNTICOS tienen el mismo OID; dos objetos IGUALES tienen los mismos valores.
-- Colecciones de ODMG: set, bag, list, array y dictionary. «Columna» no es un constructor de colección (preguntado).
 - Persistencia: por clase, por creación, por marcado o por ALCANCE (un objeto es persistente si se llega a él desde una raíz persistente).
 - Ejemplo de OQL: SELECT e.nombre FROM e IN Empleados WHERE e.departamento.nombre = «TIC». Navega por referencias sin escribir una reunión (join).
 - Desajuste de impedancia: diferencias entre objetos y tablas en identidad, herencia, asociaciones y navegación. Los ORM lo reducen en bases relacionales.
@@ -1626,7 +1621,7 @@ Un proyecto de aprendizaje automático sigue un ciclo: definir el problema, obte
 | 2-8-2028 | Obligaciones de los sistemas de alto riesgo integrados en productos regulados (anexo I) |
 | 2-8-2030 | Límite para adaptar los sistemas de alto riesgo que ya usaban las autoridades públicas (art. 111) |
 
-- Enfoque basado en el riesgo: riesgo inaceptable (prácticas prohibidas del art. 5: manipulación subliminal, explotación de vulnerabilidades, puntuación social, predecir delitos solo por el perfil de una persona, crear bases de reconocimiento facial con imágenes captadas masivamente de Internet o de cámaras, inferir emociones en el trabajo o en la escuela, categorizar por biometría para deducir raza o ideología e identificación biométrica remota en tiempo real con fines policiales, salvo excepciones), alto riesgo (gestión de riesgos, calidad de los datos, documentación técnica, registro de actividad, transparencia, supervisión humana, precisión y ciberseguridad, evaluación de la conformidad y, evaluación de impacto en los derechos fundamentales, que hacen los organismos públicos y las entidades privadas que prestan servicios públicos, art. 27), riesgo limitado (transparencia: informar de que se interactúa con una IA y marcar el contenido sintético) y riesgo mínimo (sin obligaciones específicas).
+- Enfoque basado en el riesgo: riesgo inaceptable (prácticas prohibidas del art. 5: manipulación subliminal, explotación de vulnerabilidades, puntuación social, predecir delitos solo por el perfil de una persona, crear bases de reconocimiento facial con imágenes captadas masivamente de Internet o de cámaras, inferir emociones en el trabajo o en la escuela, categorizar por biometría para deducir raza o ideología e identificación biométrica remota en tiempo real con fines policiales, salvo excepciones), alto riesgo (gestión de riesgos, calidad de los datos, documentación técnica, registro de actividad, transparencia, supervisión humana, precisión y ciberseguridad, evaluación de la conformidad y evaluación de impacto en los derechos fundamentales, que hacen los organismos públicos y las entidades privadas que prestan servicios públicos, art. 27), riesgo limitado (transparencia: informar de que se interactúa con una IA y marcar el contenido sintético) y riesgo mínimo (sin obligaciones específicas).
 - Sanciones máximas: hasta 35 millones de euros o el 7 % del volumen de negocios mundial por prácticas prohibidas; hasta 15 millones o el 3 % por otros incumplimientos; hasta 7,5 millones o el 1 % por facilitar información incorrecta. Se aplica la cifra MAYOR; a las pymes, la MENOR (art. 99). A los proveedores de modelos de uso general los multa la Comisión: hasta 15 millones o el 3 % (art. 101).
 - Agentes: proveedor (desarrolla el sistema y lo comercializa) y responsable del despliegue (lo usa bajo su autoridad, por ejemplo una Administración pública).
 - España: AESIA (Agencia Española de Supervisión de la Inteligencia Artificial, con sede en A Coruña; Estatuto aprobado por el RD 729/2023) es la agencia estatal creada para supervisar la IA: inspecciona, instruye expedientes y asesora. España no ha aprobado todavía su propio régimen sancionador; la Estrategia de Inteligencia Artificial 2024 orienta las políticas públicas. El proyecto de ley orgánica de IA caducó con la disolución de las Cortes de octubre de 2026.

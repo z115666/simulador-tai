@@ -265,7 +265,7 @@
    "h": "6. Plataforma .NET: evolución histórica, código abierto y lenguajes",
    "p": [
     "Microsoft lanzó originalmente .NET Framework (2002) exclusivamente para Windows (su última versión es la 4.8.1, en mantenimiento). Para dar soporte multiplataforma (Windows, Linux y macOS) y código abierto bajo licencia MIT, Microsoft creó .NET Core (2016) y, a partir de .NET 5 (2020), unificó toda la plataforma bajo el nombre único .NET.",
-    "La política de ciclo de vida de Microsoft es muy predecible y preguntable: cada noviembre sale una versión mayor; las versiones PARES son LTS (Long-Term Support, 3 años de soporte: .NET 8 LTS, .NET 10 LTS) y las IMPARES son STS (Standard Term Support, 2 años de soporte: .NET 9 STS, .NET 11 STS). .NET 8 y .NET 9 terminaron su soporte el 10-11-2026: quedan con soporte .NET 10 y .NET 11, ambos hasta noviembre de 2028. Los tres lenguajes oficiales soportados en .NET 10 y .NET 11 son C# (orientado a objetos y predominante), F# (multiparadigma con foco funcional) y Visual Basic."
+    "Ciclo de vida: cada noviembre sale una versión mayor; las versiones PARES son LTS (Long-Term Support, 3 años de soporte: .NET 8 LTS, .NET 10 LTS) y las IMPARES son STS (Standard Term Support, 2 años de soporte: .NET 9 STS, .NET 11 STS). .NET 8 y .NET 9 terminaron su soporte el 10-11-2026: quedan con soporte .NET 10 y .NET 11, ambos hasta noviembre de 2028. Los tres lenguajes oficiales soportados en .NET 10 y .NET 11 son C# (orientado a objetos y predominante), F# (multiparadigma con foco funcional) y Visual Basic."
    ],
    "lista": [
     ".NET es un proyecto de código abierto (open source) liderado por Microsoft y la .NET Foundation.",
@@ -420,7 +420,7 @@
   {
    "h": "11. Comparativa directa Jakarta EE vs. .NET y novedades 2025–2026",
    "p": [
-    "Esta tabla sintetiza las equivalencias funcionales directas entre ambas plataformas, que el tribunal del INAP pregunta con frecuencia cruzando términos de una y otra."
+    "El tribunal cruza a menudo los términos de una y otra plataforma."
    ],
    "tabla": {
     "cols": [
@@ -482,7 +482,7 @@
     ]
    },
    "lista": [
-    "Novedad 2025–2026 en Jakarta EE: Jakarta EE 11 (26/06/2025) incorpora Jakarta Data 1.0 (repositorios de datos estandarizados al estilo Spring Data) exige Java 17 como mínimo y admite Java 21 con hilos virtuales (Project Loom). Elimina las especificaciones opcionales: SOAP with Attachments, XML Binding (JAXB) y XML Web Services (JAX-WS), que siguen existiendo por separado.",
+    "Novedad 2025–2026 en Jakarta EE: Jakarta EE 11 (26/06/2025) incorpora Jakarta Data 1.0 (repositorios de datos estandarizados al estilo Spring Data), exige Java 17 como mínimo y admite Java 21 con hilos virtuales (Project Loom). Elimina las especificaciones opcionales: SOAP with Attachments, XML Binding (JAXB) y XML Web Services (JAX-WS), que siguen existiendo por separado.",
     "Novedad 2025–2026 en .NET: .NET 10 LTS (11/11/2025, soporte hasta nov. 2028) y .NET 11 STS (10/11/2026) consolidan Native AOT, C# 14/15 y .NET Aspire para orquestación local de aplicaciones distribuidas.",
     "Jakarta EE 12 está en preparación, con Java 21 como mínimo. Mientras no se publique la plataforma completa, la versión vigente es la 11."
    ]
@@ -565,7 +565,7 @@
   {
    "h": "14. Cómo lo pregunta el tribunal del INAP",
    "p": [
-    "En las convocatorias 2018–2025 el tema III.5 ha sumado 67 preguntas oficiales (tanto en 1.ª parte como en los supuestos de Desarrollo). El patrón del tribunal es muy claro y repetitivo:"
+    "Son 67 preguntas oficiales entre 2018 y 2025, en la primera parte y en los supuestos. Se repiten:"
    ],
    "lista": [
     "Definiciones de arquitectura interna: qué hace el JIT (compila código intermedio a código máquina en tiempo de ejecución), qué hace el CLR (excepciones, memoria, hilos), cómo cargan los ensamblados (bajo demanda, solo si se necesitan) y qué es .NET (plataforma abierta y multiplataforma de Microsoft).",

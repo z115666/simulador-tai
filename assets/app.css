@@ -648,3 +648,13 @@ button.mm-n::after { content: "+"; font-weight: 800; color: var(--ink-3); margin
   .pm-ramas { columns: 2; column-gap: 8mm; } .pm-r { display: inline-block; width: 100%; box-sizing: border-box; break-inside: avoid; margin: 0 0 4mm; padding-left: 3mm; border-left: 1mm solid var(--bc); }
   .pm-r h2 { font-size: 10.5pt; margin: 0 0 1mm; } .pm-r ul { margin: 0; padding-left: 4mm; } .pm-r li { font-size: 9pt; line-height: 1.35; margin: .4mm 0; }
 }
+
+/* ---------- Apartados con preguntas oficiales y tema impreso sin elementos accesorios (2026-12-28) ---------- */
+.imp { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); font-size: .75rem; font-weight: 700; vertical-align: middle; white-space: nowrap; }
+@media print {
+  #printArea .pt-imp { margin-left: 4pt; font: 700 8.5pt Arial, sans-serif; color: var(--bc); white-space: nowrap; }
+  #printArea .pt-leg { margin: 4pt 0 0 !important; font-size: 8pt; color: #555; text-align: left !important; }
+  #printArea p.pt-norm { font-size: 8.5pt; color: #444; text-align: left; }
+  #printArea .sr-only { display: none; }
+  #printArea .pt p, #printArea .pt-list > li { text-align: left; }
+}

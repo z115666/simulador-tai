@@ -72,28 +72,28 @@ window.TAI_VERIF = {
  },
  "II-5": {
   "n": "parcial",
-  "f": "27-12-2026",
-  "d": "Leído entero, sin errores de concepto. Aislamiento, interbloqueo y valores por defecto ejecutados en PostgreSQL 16 y MariaDB 10.11, y 8 datos contrastados con su documentación. Sin contrastar con su fuente: ODMG 3.0 y algunos productos (manifiesto de Atkinson, con el texto original; reglas de Codd, con varias transcripciones)."
+  "f": "28-12-2026",
+  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero, sin errores de concepto. Aislamiento, interbloqueo y valores por defecto ejecutados en PostgreSQL 16 y MariaDB 10.11, y 8 datos contrastados con su documentación. Sin contrastar con su fuente: ODMG 3.0 y algunos productos (manifiesto de Atkinson, con el texto original; reglas de Codd, con varias transcripciones)."
  },
  "II-6": {
   "n": "parcial",
-  "f": "23-12-2026",
-  "d": "Tema leído entero. Contrastados: Reglamento de IA consolidado y su modificación de 2026, estatuto de la AESIA, técnicas de Kimball, NIST AI RMF, directrices europeas de IA fiable, GROUP BY de Microsoft y los cálculos. Falta contrastar fechas históricas, CRISP-DM y el cuadro de mando integral."
+  "f": "28-12-2026",
+  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Tema leído entero. Contrastados: Reglamento de IA consolidado y su modificación de 2026, estatuto de la AESIA, técnicas de Kimball, NIST AI RMF, directrices europeas de IA fiable, GROUP BY de Microsoft y los cálculos. Falta contrastar fechas históricas, CRISP-DM y el cuadro de mando integral."
  },
  "III-1": {
   "n": "parcial",
-  "f": "27-12-2026",
-  "d": "Leído entero. Modelo E/R extendido, jerarquías, normalización y paso a tablas contrastados con Métrica v3 (Técnicas y Prácticas, pp. 61-77); claves y formas normales comprobadas por ordenador y relación 1:1 en PostgreSQL. Reglas de Codd, con varias transcripciones. Sin contrastar: las reglas de los DFD."
+  "f": "28-12-2026",
+  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. Modelo E/R extendido, jerarquías, normalización y paso a tablas contrastados con Métrica v3 (Técnicas y Prácticas, pp. 61-77); claves y formas normales comprobadas por ordenador y relación 1:1 en PostgreSQL. Reglas de Codd, con varias transcripciones. Sin contrastar: las reglas de los DFD."
  },
  "III-2": {
   "n": "parcial",
-  "f": "27-12-2026",
-  "d": "Leído entero, sin errores de concepto. Trazas ejecutadas en Java, Python, JavaScript, PHP, C y C#; switch de Java contrastado con Oracle. Sin contrastar con su fuente: clasificación por generaciones, y orden de cohesión y acoplamiento (F#, ejecutado en .NET 10)."
+  "f": "28-12-2026",
+  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero, sin errores de concepto. Trazas ejecutadas en Java, Python, JavaScript, PHP, C y C#; switch de Java contrastado con Oracle. Sin contrastar con su fuente: clasificación por generaciones, y orden de cohesión y acoplamiento (F#, ejecutado en .NET 10)."
  },
  "III-3": {
   "n": "parcial",
-  "f": "24-12-2026",
-  "d": "Leído entero. Consultas ejecutadas en PostgreSQL 16 y eventos y concatenación en MariaDB; triggers de SQL Server contrastados con Microsoft. Sin ejecutar: Oracle y SQL Server. Sin contrastar: hitos históricos del estándar SQL."
+  "f": "28-12-2026",
+  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. Consultas ejecutadas en PostgreSQL 16 y eventos y concatenación en MariaDB; triggers de SQL Server contrastados con Microsoft. Sin ejecutar: Oracle y SQL Server. Sin contrastar: hitos históricos del estándar SQL."
  },
  "III-4": {
   "n": "parcial",
@@ -102,23 +102,23 @@ window.TAI_VERIF = {
  },
  "III-5": {
   "n": "parcial",
-  "f": "27-12-2026",
-  "d": "Leído entero. Código ejecutado en Java 21 y .NET 10; soporte de .NET contrastado con Microsoft, versiones de Jakarta EE y MicroProfile con Eclipse y tipos de driver JDBC con Oracle. Sin ejecutar: servidores Jakarta EE, Entity Framework y Spring Boot. Sin contrastar: definiciones de ECMA-335."
+  "f": "28-12-2026",
+  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. Código ejecutado en Java 21 y .NET 10; soporte de .NET contrastado con Microsoft, versiones de Jakarta EE y MicroProfile con Eclipse y tipos de driver JDBC con Oracle. Sin ejecutar: servidores Jakarta EE, Entity Framework y Spring Boot. Sin contrastar: definiciones de ECMA-335."
  },
  "III-6": {
   "n": "parcial",
-  "f": "24-12-2026",
-  "d": "Leído entero. CORS y JWT ejecutados; OAuth contrastado con la RFC 9700; ausencia de wsimport comprobada en Java 21. Sin contrastar con su fuente: descripción de WS-SecureConversation, WSIL y versiones de SCSP; ejemplos SOAP y Spring Boot no ejecutados."
+  "f": "28-12-2026",
+  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. CORS y JWT ejecutados; OAuth contrastado con la RFC 9700; ausencia de wsimport comprobada en Java 21. Sin contrastar con su fuente: descripción de WS-SecureConversation, WSIL y versiones de SCSP; ejemplos SOAP y Spring Boot no ejecutados."
  },
  "III-7": {
   "n": "parcial",
-  "f": "24-12-2026",
-  "d": "Leído entero. JavaScript ejecutado en Node.js 22, CSS, formularios y cookies en Chromium, y XML, DTD, XSD, XPath y XSLT con libxml2; tamaño táctil contrastado con WCAG 2.2 y OWASP Top 10 con OWASP. Sin ejecutar: Angular, React, Vue y los frameworks móviles. Sin contrastar: fechas históricas."
+  "f": "28-12-2026",
+  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. JavaScript ejecutado en Node.js 22, CSS, formularios y cookies en Chromium, y XML, DTD, XSD, XPath y XSLT con libxml2; tamaño táctil contrastado con WCAG 2.2 y OWASP Top 10 con OWASP. Sin ejecutar: Angular, React, Vue y los frameworks móviles. Sin contrastar: fechas históricas."
  },
  "III-9": {
   "n": "parcial",
-  "f": "27-12-2026",
-  "d": "Leído entero. Órdenes de Git ejecutadas; ejercicios de camino crítico, PERT y complejidad calculados; Guía de Scrum 2020 y principio de simplicidad, contrastados con sus webs oficiales. Sin contrastar: participantes de Métrica v3; herramientas de CI no ejecutadas."
+  "f": "28-12-2026",
+  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. Órdenes de Git ejecutadas; ejercicios de camino crítico, PERT y complejidad calculados; Guía de Scrum 2020 y principio de simplicidad, contrastados con sus webs oficiales. Sin contrastar: participantes de Métrica v3; herramientas de CI no ejecutadas."
  },
  "IV-1": {
   "n": "parcial",
@@ -167,7 +167,7 @@ window.TAI_VERIF = {
  },
  "IV-10": {
   "n": "parcial",
-  "f": "23-12-2026",
-  "d": "Tema leído entero; PoE, STP y VLAN contrastados con Ethernet Alliance, Cisco y RFC. Sin contrastar en la norma IEEE: alcances de fibra y formato de trama."
+  "f": "28-12-2026",
+  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Tema leído entero; PoE, STP y VLAN contrastados con Ethernet Alliance, Cisco y RFC. Sin contrastar en la norma IEEE: alcances de fibra y formato de trama."
  }
 };

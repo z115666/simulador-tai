@@ -153,7 +153,7 @@ window.TAI_TEMARIO.III = [
    {
     "h": "4. Diagramas de Flujo de Datos (DFD) en Métrica v3",
     "p": [
-     "Aunque el análisis funcional también se relaciona con el diseño de sistemas, el tribunal del INAP incluye habitualmente preguntas sobre DFD de Métrica v3 dentro del modelado de sistemas y datos."
+     "El tribunal pregunta a menudo por las reglas de los DFD de Métrica v3."
     ],
     "tabla": {
      "cols": [
@@ -235,14 +235,14 @@ window.TAI_TEMARIO.III = [
     "lista": [
      "Tipos de claves: Superclave (conjunto de atributos que identifica unívocamente cada tupla), Clave Candidata (superclave mínima sin atributos sobrantes), Clave Primaria / PK (clave candidata elegida como identificador principal), Clave Alternativa (candidatas no elegidas) y Clave Ajena / Foránea / FK (atributo que referencia a una PK o clave única de otra tabla o de la misma).",
      "Reglas de integridad obligatorias: Integridad de Entidad (ningún atributo de la clave primaria puede tomar valor NULL) e Integridad Referencial (todo valor no nulo de una clave ajena debe existir como valor de la clave primaria referenciada).",
-     "Las 12 Reglas de Codd (numeradas de 0 a 12): Regla 0 (fundación relacional), 1 (información en tablas), 2 (acceso garantizado), 3 (tratamiento sistemático de nulos), 4 (catálogo dinámico en línea), 5 (sublenguaje completo), 6 (actualización de vistas), 7 (inserción, actualización y supresión de ALTO nivel — nunca «de bajo nivel», trampa literal INAP!), 8 (independencia física), 9 (independencia lógica), 10 (independencia de integridad), 11 (independencia de distribución) y 12 (regla de la no subversión).",
+     "Reglas de Codd (12, numeradas de 0 a 12; la tabla completa está en el tema II.5): 0 fundación, 1 información, 2 acceso garantizado, 3 nulos, 4 catálogo dinámico en línea, 5 sublenguaje completo, 6 actualización de vistas, 7 inserción, actualización y supresión de ALTO nivel (el examen puso «de bajo nivel»), 8 independencia física, 9 lógica, 10 de integridad, 11 de distribución y 12 no subversión.",
      "CRUD: acrónimo de las 4 operaciones básicas sobre datos persistentes: Create, Read, Update y Delete."
     ]
    },
    {
     "h": "6. Transformación del Modelo E/R al Modelo Relacional (paso a tablas)",
     "p": [
-     "Reglas deterministas que aplicas directamente en los supuestos prácticos de Desarrollo del INAP:"
+     "Se aplican directamente en los supuestos de Desarrollo:"
     ],
     "tabla": {
      "cols": [
@@ -371,12 +371,13 @@ window.TAI_TEMARIO.III = [
      "Relación reflexiva: Empleado «supervisa a» Empleado, 1:N → una clave ajena en la misma tabla (idSupervisor), que admite nulos para quien no tiene jefe. Si fuera N:M, tabla intermedia con dos claves ajenas a Empleado.",
      "Álgebra: R de grado 3 y 5 tuplas, S de grado 2 y 4 tuplas. R × S tiene grado 5 y 20 tuplas. Si R y S fueran compatibles, R ∪ S tendría como mucho 9.",
      "Anomalías de una tabla sin normalizar: de INSERCIÓN (no puedo dar de alta un producto sin un pedido), de BORRADO (al borrar el último pedido pierdo el producto) y de MODIFICACIÓN (cambiar un nombre obliga a tocar muchas filas)."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "11. Cómo lo pregunta el tribunal del INAP",
     "p": [
-     "Este tema es fijo en la 1.ª parte y abre casi todos los supuestos del Bloque III (interpretando un diagrama E/R real adjunto como figura):"
+     "Tema fijo en la primera parte y arranque de casi todos los supuestos del Bloque III, con un diagrama E/R como figura."
     ],
     "lista": [
      "Conceptos exactos del modelo relacional: grado (columnas) vs. cardinalidad (filas), dominio (conjunto de valores de un atributo), integridad de entidad (PK sin nulos) vs. integridad referencial (FK existente o nula), CRUD y las 12 Reglas de Codd (cuidado con «alto nivel» vs. «bajo nivel»).",
@@ -722,7 +723,8 @@ window.TAI_TEMARIO.III = [
      "Slice (rebanada): subestructura de un array o lista. En Python lista[1:3] devuelve los elementos de índice 1 y 2 (el extremo final no se incluye); lista[::-1] la invierte.",
      "En Java la longitud de un array es el atributo length (v.length) y la de un String el método length(); en Python, len().",
      "Algoritmos clásicos sobre vectores: búsqueda secuencial (O(n)) y búsqueda binaria o dicotómica (O(log n), exige el vector ordenado); ordenación por burbuja, selección e inserción (O(n²)) y quicksort y mergesort (O(n log n) de media)."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "4. Operadores y expresiones",
@@ -776,7 +778,8 @@ window.TAI_TEMARIO.III = [
      "PHP y JavaScript: == compara valores tras convertir tipos (\"5\" == 5 es verdadero); === exige mismo valor y mismo tipo (\"5\" === 5 es falso).",
      "Preincremento y postincremento: con x=5, y = ++x deja y=6, x=6; y = x++ deja y=5, x=6.",
      "Concatenación: + en Java, JavaScript y Python con cadenas; . en PHP. En Python \"Java\"*4+\"Linux\" da JavaJavaJavaJavaLinux."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "5. Estructuras de control (programación estructurada)",
@@ -976,7 +979,8 @@ window.TAI_TEMARIO.III = [
        "Un módulo accede o modifica directamente el interior de otro (el peor)"
       ]
      ]
-    }
+    },
+    "p": null
    },
    {
     "h": "9. Cohesión, gestión de errores y buenas prácticas",
@@ -1021,7 +1025,8 @@ window.TAI_TEMARIO.III = [
      "Bloques try / catch / finally: finally se ejecuta siempre. try-with-resources (Java 7+) cierra automáticamente los recursos. En Python: try / except / else / finally y raise; en C#: try / catch / finally y throw.",
      "Buenas prácticas: nombres significativos, funciones cortas con una única responsabilidad, no repetirse (DRY), mantenerlo simple (KISS), comentarios que expliquen el porqué, pruebas unitarias y análisis estático (tema III.9).",
      "Programación segura: validar todas las entradas, usar consultas parametrizadas, gestionar errores sin revelar información interna y no dejar credenciales en el código (OWASP, tema III.8 y IV.5)."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "10. Lenguajes y frameworks que más pregunta el tribunal",
@@ -1080,7 +1085,8 @@ window.TAI_TEMARIO.III = [
        "Go: de Google, compilado, con concurrencia ligera (goroutines). Rust: seguridad de memoria sin recolector de basura"
       ]
      ]
-    }
+    },
+    "p": null
    },
    {
     "h": "11. Trazas resueltas: qué imprime este código",
@@ -1176,7 +1182,8 @@ window.TAI_TEMARIO.III = [
      "Primera parte: definiciones (compilador, intérprete, transpilador), tipos primitivos de Java, operadores (^, ===, ==), estructuras de control (do…while), paso de parámetros, cohesión y acoplamiento, y qué lenguaje no es orientado a objetos.",
      "Supuestos prácticos: fragmentos de código para trazar a mano (bucles, recursión, listas por comprensión en Python, acceso a diccionarios), detectar errores de compilación (equals sobre int), elegir la clase adecuada (StringBuilder, LocalDateTime, Throwable) o el framework o librería (Django, Keras, TensorFlow).",
      "Método: haz la traza en una tabla con el valor de cada variable en cada vuelta; comprueba el valor final del contador al salir del bucle; fíjate si el enunciado pide la opción INCORRECTA."
-    ]
+    ],
+    "p": null
    }
   ],
   "trampas": [
@@ -1328,7 +1335,7 @@ window.TAI_TEMARIO.III = [
    {
     "h": "2. Clasificación de sentencias SQL: DDL, DML, DCL y TCL",
     "p": [
-     "Distinguir a qué sublenguaje pertenece cada instrucción es una de las preguntas fijas más rentables del tribunal del TAI."
+     "Saber a qué sublenguaje pertenece cada instrucción es pregunta fija."
     ],
     "tabla": {
      "cols": [
@@ -1670,7 +1677,7 @@ window.TAI_TEMARIO.III = [
    {
     "h": "11. Diferencias prácticas entre Oracle, SQL Server, PostgreSQL y MySQL",
     "p": [
-     "En los supuestos de Desarrollo del INAP aparecen sentencias concretas de los cuatro SGBD principales. Tener claras sus diferencias sintácticas evita fallos tontos."
+     "Los supuestos de Desarrollo usan sentencias de los cuatro SGBD."
     ],
     "tabla": {
      "cols": [
@@ -1857,12 +1864,13 @@ window.TAI_TEMARIO.III = [
     "lista": [
      "5 BETWEEN 5 AND 10 es verdadero: entre 1 y 20 hay 6 enteros que cumplen BETWEEN 5 AND 10.",
      "Alias en el WHERE: SELECT nom AS n FROM emp WHERE n = 'Ana' da error, porque el WHERE se evalúa antes que el SELECT."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "14. Cómo lo pregunta el tribunal del INAP",
     "p": [
-     "Con 64 preguntas oficiales (2018–2025), el tema III.3 es el rey práctico del Bloque III. Casi todas sus preguntas se concentran en seis bloques muy reconocibles:"
+     "Son 64 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:"
     ],
     "lista": [
      "Clasificación DDL/DML/DCL/TCL: SELECT es DML; DENY y GRANT son DCL; DROP y TRUNCATE son DDL; ROLLBACK y SAVEPOINT son TCL; DELETE borra datos pero NO la estructura ni otros objetos de la BD.",
@@ -3081,7 +3089,7 @@ window.TAI_TEMARIO.III = [
     "h": "6. Plataforma .NET: evolución histórica, código abierto y lenguajes",
     "p": [
      "Microsoft lanzó originalmente .NET Framework (2002) exclusivamente para Windows (su última versión es la 4.8.1, en mantenimiento). Para dar soporte multiplataforma (Windows, Linux y macOS) y código abierto bajo licencia MIT, Microsoft creó .NET Core (2016) y, a partir de .NET 5 (2020), unificó toda la plataforma bajo el nombre único .NET.",
-     "La política de ciclo de vida de Microsoft es muy predecible y preguntable: cada noviembre sale una versión mayor; las versiones PARES son LTS (Long-Term Support, 3 años de soporte: .NET 8 LTS, .NET 10 LTS) y las IMPARES son STS (Standard Term Support, 2 años de soporte: .NET 9 STS, .NET 11 STS). .NET 8 y .NET 9 terminaron su soporte el 10-11-2026: quedan con soporte .NET 10 y .NET 11, ambos hasta noviembre de 2028. Los tres lenguajes oficiales soportados en .NET 10 y .NET 11 son C# (orientado a objetos y predominante), F# (multiparadigma con foco funcional) y Visual Basic."
+     "Ciclo de vida: cada noviembre sale una versión mayor; las versiones PARES son LTS (Long-Term Support, 3 años de soporte: .NET 8 LTS, .NET 10 LTS) y las IMPARES son STS (Standard Term Support, 2 años de soporte: .NET 9 STS, .NET 11 STS). .NET 8 y .NET 9 terminaron su soporte el 10-11-2026: quedan con soporte .NET 10 y .NET 11, ambos hasta noviembre de 2028. Los tres lenguajes oficiales soportados en .NET 10 y .NET 11 son C# (orientado a objetos y predominante), F# (multiparadigma con foco funcional) y Visual Basic."
     ],
     "lista": [
      ".NET es un proyecto de código abierto (open source) liderado por Microsoft y la .NET Foundation.",
@@ -3236,7 +3244,7 @@ window.TAI_TEMARIO.III = [
    {
     "h": "11. Comparativa directa Jakarta EE vs. .NET y novedades 2025–2026",
     "p": [
-     "Esta tabla sintetiza las equivalencias funcionales directas entre ambas plataformas, que el tribunal del INAP pregunta con frecuencia cruzando términos de una y otra."
+     "El tribunal cruza a menudo los términos de una y otra plataforma."
     ],
     "tabla": {
      "cols": [
@@ -3298,7 +3306,7 @@ window.TAI_TEMARIO.III = [
      ]
     },
     "lista": [
-     "Novedad 2025–2026 en Jakarta EE: Jakarta EE 11 (26/06/2025) incorpora Jakarta Data 1.0 (repositorios de datos estandarizados al estilo Spring Data) exige Java 17 como mínimo y admite Java 21 con hilos virtuales (Project Loom). Elimina las especificaciones opcionales: SOAP with Attachments, XML Binding (JAXB) y XML Web Services (JAX-WS), que siguen existiendo por separado.",
+     "Novedad 2025–2026 en Jakarta EE: Jakarta EE 11 (26/06/2025) incorpora Jakarta Data 1.0 (repositorios de datos estandarizados al estilo Spring Data), exige Java 17 como mínimo y admite Java 21 con hilos virtuales (Project Loom). Elimina las especificaciones opcionales: SOAP with Attachments, XML Binding (JAXB) y XML Web Services (JAX-WS), que siguen existiendo por separado.",
      "Novedad 2025–2026 en .NET: .NET 10 LTS (11/11/2025, soporte hasta nov. 2028) y .NET 11 STS (10/11/2026) consolidan Native AOT, C# 14/15 y .NET Aspire para orquestación local de aplicaciones distribuidas.",
      "Jakarta EE 12 está en preparación, con Java 21 como mínimo. Mientras no se publique la plataforma completa, la versión vigente es la 11."
     ]
@@ -3381,7 +3389,7 @@ window.TAI_TEMARIO.III = [
    {
     "h": "14. Cómo lo pregunta el tribunal del INAP",
     "p": [
-     "En las convocatorias 2018–2025 el tema III.5 ha sumado 67 preguntas oficiales (tanto en 1.ª parte como en los supuestos de Desarrollo). El patrón del tribunal es muy claro y repetitivo:"
+     "Son 67 preguntas oficiales entre 2018 y 2025, en la primera parte y en los supuestos. Se repiten:"
     ],
     "lista": [
      "Definiciones de arquitectura interna: qué hace el JIT (compila código intermedio a código máquina en tiempo de ejecución), qué hace el CLR (excepciones, memoria, hilos), cómo cargan los ensamblados (bajo demanda, solo si se necesitan) y qué es .NET (plataforma abierta y multiplataforma de Microsoft).",
@@ -3612,10 +3620,11 @@ window.TAI_TEMARIO.III = [
     "lista": [
      "Capa (tier) física frente a nivel (layer) lógico: varias capas lógicas pueden residir en la misma máquina.",
      "Componentes típicos: balanceador de carga, servidor web (Apache httpd, Nginx, IIS: contenido estático y proxy inverso), servidor de aplicaciones (Tomcat, WildFly, Kestrel), servidor de bases de datos, caché (Redis) y colas de mensajes.",
-     "Escalabilidad vertical (más recursos a la máquina) y horizontal (más máquinas detrás de un balanceador). Alta disponibilidad mediante redundancia y sesiones sin estado o compartidas.",
+     "Escalabilidad vertical: más recursos en la máquina; tiene techo y no elimina el punto único de fallo. Horizontal: más máquinas tras un balanceador; en los sistemas distribuidos la capacidad crece añadiendo máquinas (preguntado). Alta disponibilidad mediante redundancia y sesiones sin estado o compartidas.",
      "Ventajas de la arquitectura multinivel: modularidad, mantenimiento, reutilización, escalabilidad independiente por capa y seguridad (la base de datos no se expone). Inconvenientes: más saltos de red, más latencia y más complejidad. El examen da como INCORRECTO «menor coste de comunicaciones».",
      "DTO (Data Transfer Object): objeto sin lógica que transporta datos entre capas. DAO: encapsula el acceso a datos. MVC organiza la capa de presentación; no es lo mismo que tres capas."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "3. Middleware, escalabilidad y alta disponibilidad",
@@ -3631,7 +3640,7 @@ window.TAI_TEMARIO.III = [
       ],
       [
        "Llamada a procedimiento remoto",
-       "RPC, Java RMI (solo Java), CORBA (OMG: IDL y ORB, multilenguaje), DCOM (Microsoft), gRPC"
+       "RPC, Java RMI (solo Java), CORBA (OMG: IDL y ORB, multilenguaje), DCOM (Microsoft), XML-RPC, JSON-RPC, gRPC"
       ],
       [
        "Orientado a mensajes (MOM)",
@@ -3654,11 +3663,11 @@ window.TAI_TEMARIO.III = [
     "lista": [
      "RPC: el stub del cliente empaqueta los parámetros (marshalling), los envía y el esqueleto del servidor los desempaqueta.",
      "Mensajería: cola punto a punto (un único consumidor por mensaje) frente a publicación-suscripción (cada suscriptor recibe una copia). Desacopla en el tiempo y absorbe picos de carga.",
-     "Escalado vertical: más recursos en la misma máquina (tiene techo y no elimina el punto único de fallo). Escalado horizontal: más máquinas tras un balanceador; en los sistemas distribuidos la capacidad crece añadiendo máquinas (preguntado).",
      "Balanceo: turno rotatorio (round robin), ponderado, menos conexiones o por IP de origen, con comprobaciones de salud. Problema de la sesión: sesiones pegajosas (sticky), sesión compartida (Redis) o servidor sin estado con token.",
      "Proxy inverso (Nginx, Apache, HAProxy): delante de los servidores; termina TLS, almacena en caché y balancea. Proxy directo (Squid): delante de los clientes.",
      "Alta disponibilidad: redundancia, conmutación por error (failover) y ausencia de puntos únicos de fallo. Un 99,9 % anual equivale a unas 8 horas y 46 minutos de parada."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "4. Sistemas distribuidos, SOA y microservicios",
@@ -3667,7 +3676,6 @@ window.TAI_TEMARIO.III = [
      "SOA (arquitectura orientada a servicios): la funcionalidad se expone como servicios reutilizables, débilmente acoplados y con contratos estándar; suele usar un bus de servicios empresarial (ESB) para orquestar, transformar y enrutar mensajes.",
      "Microservicios: aplicación compuesta por servicios pequeños, desplegables de forma independiente, cada uno con su propia base de datos, comunicados por API ligeras (REST, gRPC) o mensajería. Patrones: API Gateway, descubrimiento de servicios, circuit breaker, configuración centralizada, sagas para transacciones distribuidas. Se despliegan en contenedores (tema IV.3).",
      "Comunicación síncrona (petición-respuesta: REST, gRPC) frente a asíncrona (mensajería y eventos: colas JMS, RabbitMQ con AMQP, Apache Kafka, MQTT para IoT). Orquestación (un coordinador central) frente a coreografía (cada servicio reacciona a eventos).",
-     "RPC (llamada a procedimiento remoto) y sus evoluciones: Java RMI, CORBA (ORB e IDL, del OMG), DCOM, XML-RPC, JSON-RPC y gRPC.",
      "Principios de SOA: contrato normalizado, bajo acoplamiento, abstracción, reutilización, autonomía, ausencia de estado, capacidad de ser descubierto y de componerse. Componentes: servicio, proveedor, consumidor y registro (preguntado con la PID).",
      "Jakarta EE en microservicios: Jakarta RESTful Web Services para REST y MicroProfile para configuración, salud, métricas y tolerancia a fallos."
     ],
@@ -3704,7 +3712,8 @@ window.TAI_TEMARIO.III = [
        "En los propios servicios («extremos inteligentes, tuberías simples»)"
       ]
      ]
-    }
+    },
+    "p": null
    },
    {
     "h": "5. Servicios web SOAP",
@@ -3717,7 +3726,7 @@ window.TAI_TEMARIO.III = [
      "rows": [
       [
        "SOAP (W3C)",
-       "Protocolo de mensajería basado en XML. Mensaje: Envelope (sobre), Header (cabecera opcional: seguridad, transacciones) y Body (cuerpo), con elemento Fault para errores. Transporte habitual HTTP (también SMTP o JMS)"
+       "Protocolo de mensajería basado en XML. Mensaje: Envelope (sobre), Header (cabecera opcional: seguridad, transacciones) y Body (cuerpo), con el elemento opcional Fault, dentro de Body, para los errores. La última versión es SOAP 1.2: no existen 2.0 ni 2.1. Transporte habitual HTTP (también SMTP o JMS)"
       ],
       [
        "WSDL (W3C)",
@@ -3725,7 +3734,7 @@ window.TAI_TEMARIO.III = [
       ],
       [
        "UDDI (OASIS)",
-       "Registro para publicar y descubrir servicios (páginas blancas, amarillas y verdes); hoy en desuso"
+       "Registro para publicar y descubrir servicios (páginas blancas: contacto; amarillas: categoría; verdes: información técnica); hoy en desuso"
       ],
       [
        "WSIL (Web Services Inspection Language)",
@@ -3738,15 +3747,12 @@ window.TAI_TEMARIO.III = [
      ]
     },
     "lista": [
-     "Mensaje SOAP: Envelope (raíz, obligatorio), Header (opcional), Body (obligatorio) y Fault (opcional, dentro de Body, para errores). SOAP 1.2 es la última versión; no existen 2.0 ni 2.1.",
      "WSDL 1.1 frente a 2.0: portType pasa a llamarse interface; port, endpoint; definitions, description; y desaparece message. WSDL 2.0 describe el servicio a partir de un modelo abstracto de lo que ofrece y lo separa de los detalles concretos (binding y service).",
      "Operaciones en WSDL 1.1: one-way (el servicio recibe y no responde), request-response (recibe y responde), solicit-response (envía y espera respuesta) y notification (envía y no espera respuesta).",
-     "UDDI: páginas blancas (contacto), amarillas (categoría) y verdes (información técnica). WSIL: documento de inspección en el propio sitio del proveedor; es un método alternativo de descubrimiento.",
      "Estilos: documento/literal (el recomendado por WS-I) y RPC/encoded. Enfoques de desarrollo: contract-first (primero el WSDL) o code-first.",
      "Pila WS-*: WS-Security (OASIS: firma y cifrado XML de los mensajes y tokens de seguridad: usuario/contraseña, X.509, SAML), WS-Trust (emisión de tokens por un STS), WS-SecureConversation (establecer y compartir contextos de seguridad y derivar claves de sesión), WS-Policy, WS-Addressing, WS-ReliableMessaging, WS-AtomicTransaction y WS-I Basic Profile (interoperabilidad).",
-     "Ejemplos en la Administración: la Plataforma de Intermediación de Datos y los servicios SCSP, SIR, Notific@ y @firma exponen servicios web SOAP firmados con WS-Security (y cada vez más REST).",
      "Java: wsimport genera las clases cliente a partir de un WSDL (-p indica el paquete, -d el directorio de salida, -keep conserva los fuentes): wsimport -p notificaciones notifica.wsdl. wsgen hace lo contrario: genera los artefactos del servicio a partir de la clase. xjc genera clases desde un XSD. Desde Java 11 estas herramientas ya NO vienen en el JDK: se añaden con la implementación de JAX-WS (Metro) y de JAXB.",
-     "En la Administración: Cl@ve, GEISER, Notific@ y la Plataforma de Intermediación (protocolo SCSP, Sustitución de Certificados en Soporte Papel, versión 3) exponen servicios SOAP; las peticiones se firman con WS-Security."
+     "En la Administración: Cl@ve, GEISER, Notific@ y la Plataforma de Intermediación (protocolo SCSP, Sustitución de Certificados en Soporte Papel, versión 3), además de SIR y @firma, exponen servicios SOAP firmados con WS-Security, y cada vez más REST."
     ]
    },
    {
@@ -3888,7 +3894,8 @@ window.TAI_TEMARIO.III = [
      "Pruebas: Postman (para enviar JSON se elige Body → raw → JSON), curl, Insomnia; para SOAP, SoapUI.",
      "Versionado: en la ruta (/v1/), en una cabecera o en un parámetro. Versionado semántico: MAYOR (cambios incompatibles), MENOR (funciones nuevas compatibles) y PARCHE (correcciones).",
      "Formatos: se negocian con Accept (lo que el cliente admite) y Content-Type (lo que se envía). REST puede usar XML: la afirmación contraria es falsa (preguntado)."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "8. SOAP frente a REST",
@@ -3935,7 +3942,8 @@ window.TAI_TEMARIO.III = [
        "API web y móviles, microservicios"
       ]
      ]
-    }
+    },
+    "p": null
    },
    {
     "h": "9. Seguridad e identidad en servicios",
@@ -3982,7 +3990,8 @@ window.TAI_TEMARIO.III = [
        "Token firmado; se envía en Authorization: Bearer"
       ]
      ]
-    }
+    },
+    "p": null
    },
    {
     "h": "10. Otros estilos de comunicación",
@@ -4019,11 +4028,12 @@ window.TAI_TEMARIO.III = [
        "El servidor llama a la dirección del cliente cuando ocurre un evento"
       ]
      ]
-    }
+    },
+    "p": null
    },
    {
     "h": "11. Casos resueltos de servicios y API",
-    "p": "Los códigos siguen la RFC 9110; CORS y JWT se han comprobado ejecutándolos.",
+    "p": "",
     "tabla": {
      "cols": [
       "Situación",
@@ -4090,7 +4100,8 @@ window.TAI_TEMARIO.III = [
      "Primera parte: última versión de SOAP, partes del mensaje, finalidad de WSDL 2.0, operación one-way, WSIL, qué no es característico de REST (UDDI), WS-SecureConversation, API de Java para REST (JAX-RS) y ventaja falsa de la arquitectura multinivel.",
      "Supuestos: integración con Cl@ve, Notific@, GEISER y PID (SOAP, XML, WS-Security, wsimport), componentes de SOA, controlador REST en Spring Boot, código 201 al crear, documentación OpenAPI en YAML o JSON, Postman con cuerpo raw y DTO entre capas.",
      "Pista: si el enunciado habla de sobre, contrato o firma del mensaje, es SOAP; si habla de recursos, URI y verbos HTTP, es REST. HEVC es un códec de vídeo, no un estándar de servicios web (preguntado)."
-    ]
+    ],
+    "p": null
    }
   ],
   "trampas": [
@@ -4339,7 +4350,8 @@ window.TAI_TEMARIO.III = [
      "Cabeceras de seguridad: Content-Security-Policy (de dónde puede cargar recursos la página), Strict-Transport-Security (HSTS, obliga a usar HTTPS), X-Content-Type-Options: nosniff, frame-ancestors o X-Frame-Options (contra el clickjacking) y Referrer-Policy.",
      "CORS: el navegador aplica la política del mismo origen (esquema, host y puerto). Para permitir peticiones de otro origen, el servidor responde con Access-Control-Allow-Origin y, en peticiones no simples, el navegador hace antes una comprobación previa con OPTIONS.",
      "Versiones: HTTP/1.1 (conexiones persistentes, cabecera Host obligatoria), HTTP/2 (binario, multiplexado, compresión de cabeceras) y HTTP/3 (sobre QUIC/UDP). HTTP es sin estado: el estado se mantiene con cookies, tokens o sesiones del servidor."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "3. HTML5: estructura y semántica",
@@ -4351,7 +4363,8 @@ window.TAI_TEMARIO.III = [
      "Tablas: <table>, <caption>, <thead>, <tbody>, <tfoot>, <tr>, <th> (celda de encabezado, en negrita y centrada por defecto, con scope=\"col\" o \"row\") y <td>; colspan y rowspan combinan celdas.",
      "Atributos globales: id, class, style, title, lang, hidden (oculta el elemento), data-* (datos propios), tabindex, contenteditable, draggable, accesskey y los atributos ARIA.",
      "XHTML: es HTML con las reglas de XML: etiquetas en minúscula, todos los elementos cerrados (también los vacíos, <br />), anidamiento correcto, atributos entre comillas y sin minimizar, y <head> obligatorio."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "4. HTML5: formularios, multimedia y APIs",
@@ -4408,7 +4421,8 @@ window.TAI_TEMARIO.III = [
      "Multimedia: <video controls> y <audio controls> con varios <source> (el navegador usa el primer formato que soporta: MP4/H.264, WebM/VP9 o AV1, Ogg) y <track> para subtítulos (WebVTT). El texto dentro del elemento solo se ve si el navegador no lo soporta.",
      "Gráficos: <canvas> (mapa de bits que se dibuja con JavaScript) y SVG (gráficos vectoriales en XML, accesibles y escalables).",
      "APIs del navegador: Web Storage (localStorage, persistente por origen, y sessionStorage, por pestaña; unos 5 MB, solo texto), IndexedDB (base de datos NoSQL en el navegador), Geolocation, History (pushState para las SPA), Fetch, Web Workers (JavaScript en segundo plano), Service Workers (proxy programable para caché y funcionamiento sin conexión), Notifications y Push, Drag and Drop, WebRTC (audio, vídeo y datos entre navegadores) y WebAssembly (código compilado de alto rendimiento)."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "5. CSS3: selectores, especificidad y modelo de caja",
@@ -4419,7 +4433,8 @@ window.TAI_TEMARIO.III = [
      "Modelo de caja: content + padding + border + margin. Con box-sizing: content-box (por defecto) el width solo incluye el contenido; con border-box incluye padding y borde. Los márgenes verticales adyacentes colapsan.",
      "display: block, inline, inline-block, none (no ocupa espacio), flex, grid. visibility: hidden oculta pero mantiene el espacio.",
      "position: static (por defecto), relative (respecto a su posición normal), absolute (respecto al ancestro posicionado más cercano), fixed (respecto a la ventana) y sticky (relativo hasta un umbral de desplazamiento y luego fijo). z-index ordena las capas."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "6. CSS3: maquetación, unidades y diseño adaptable",
@@ -4459,7 +4474,8 @@ window.TAI_TEMARIO.III = [
      "Diseño adaptable (responsive design, Ethan Marcotte, 2010): rejillas fluidas, imágenes flexibles (max-width: 100%, srcset y <picture>) y media queries. El enfoque mobile first diseña primero para el móvil y amplía con min-width.",
      "Preprocesadores: Sass/SCSS, Less y Stylus (variables, anidamiento, mixins) que compilan a CSS. Frameworks: Bootstrap (rejilla de 12 columnas y componentes CSS y JS) y Tailwind (clases de utilidad). Metodología de nombres BEM (bloque__elemento--modificador).",
      "Rendimiento y accesibilidad: contraste mínimo de 4,5:1 para el texto normal (WCAG AA), foco visible y no transmitir información solo con el color (tema III.8)."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "7. JavaScript: el lenguaje",
@@ -4474,7 +4490,8 @@ window.TAI_TEMARIO.III = [
      "Asincronía: un único hilo con bucle de eventos (event loop). Callbacks, promesas (then, catch, Promise.all) y async/await. setTimeout no bloquea.",
      "Estructuras: arrays con map, filter, reduce, forEach, find, some, every, push, pop, slice (no modifica) y splice (modifica); objetos, Map, Set; desestructuración y operador ?. (encadenamiento opcional) y ?? (fusión de nulos).",
      "Errores: try/catch/finally y throw. Modo estricto con \"use strict\" (implícito en las clases y los módulos)."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "8. JavaScript en el navegador, TypeScript y Node.js",
@@ -4486,7 +4503,8 @@ window.TAI_TEMARIO.III = [
      "TypeScript (Microsoft, 2012): superconjunto de JavaScript con tipado estático opcional, interfaces, genéricos y enumeraciones; se transpila a JavaScript (un transpilador traduce de código fuente a código fuente). Babel transpila JavaScript moderno a versiones antiguas.",
      "Node.js (2009): entorno de ejecución de JavaScript en el servidor basado en el motor V8, orientado a eventos y con E/S no bloqueante; gestor de paquetes npm (package.json). Alternativas: Deno y Bun. Frameworks de servidor: Express y NestJS.",
      "Herramientas: Vite y Webpack (empaquetado), ESLint (linter) y Prettier (formato). Pruebas: Jest y Vitest (unitarias), Cypress, Playwright y Selenium WebDriver (de extremo a extremo)."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "9. Frameworks y bibliotecas de front-end",
@@ -4531,7 +4549,8 @@ window.TAI_TEMARIO.III = [
     },
     "lista": [
      "Diseño de interfaces: Material Design (sistema de diseño de Google) y las Human Interface Guidelines de Apple."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "10. Navegadores",
@@ -4564,7 +4583,8 @@ window.TAI_TEMARIO.III = [
      "Herramientas de desarrollo (F12): inspector de elementos, consola, red, rendimiento, almacenamiento y Lighthouse (auditorías de rendimiento, accesibilidad, buenas prácticas y SEO).",
      "Compatibilidad: comprobar el soporte (Can I use), detección de características, polyfills y transpilación. User-Agent como cadena de identificación (no fiable para detectar funciones).",
      "Seguridad del navegador: política del mismo origen, CORS, aislamiento de sitios y gestión de cookies de terceros, que los navegadores restringen cada vez más."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "11. XML y tecnologías asociadas",
@@ -4578,7 +4598,8 @@ window.TAI_TEMARIO.III = [
      "XSLT: transforma XML en otro XML, HTML o texto mediante plantillas (xsl:template match, xsl:value-of select, xsl:for-each, xsl:apply-templates, xsl:if, xsl:choose). XQuery consulta colecciones XML. XSL-FO da formato para impresión.",
      "Procesamiento: DOM (carga el árbol completo en memoria, permite navegar y modificar), SAX (lectura secuencial por eventos, push, poca memoria) y StAX (streaming pull, el programa pide el siguiente evento). En Java, JAXP es la API de procesamiento y JAXB enlaza XML con objetos.",
      "JSON (RFC 8259): objetos {}, arrays [], cadenas entre comillas DOBLES, números, true, false y null; las claves siempre van entre comillas dobles; no admite comentarios ni comas finales. Es más ligero que XML y es el formato habitual de las API REST. JSON Schema valida su estructura. YAML es otro formato de datos legible, basado en la sangría, muy usado en configuración."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "12. Desarrollo de servidor y sesiones",
@@ -4626,7 +4647,8 @@ window.TAI_TEMARIO.III = [
      "Sesiones: HTTP no tiene estado. El servidor crea una sesión con un identificador que viaja en una cookie (por ejemplo, JSESSIONID o PHPSESSID) y guarda los datos en el servidor. Alternativa sin estado: un token JWT firmado (cabecera, carga útil y firma) enviado en la cabecera Authorization.",
      "Buenas prácticas con las cookies de sesión: Secure, HttpOnly y SameSite; regenerar el identificador al iniciar sesión (contra la fijación de sesión) y caducidad por inactividad.",
      "Motores de plantillas: JSP y Thymeleaf (Java), Razor (.NET), Blade (Laravel) y Jinja2 (Python)."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "13. Seguridad básica de las aplicaciones web",
@@ -4666,7 +4688,8 @@ window.TAI_TEMARIO.III = [
     },
     "lista": [
      "Referencias: OWASP Top 10 (los riesgos más críticos de las aplicaciones web; en la edición de 2025, la primera es la pérdida de control de acceso y la inyección, donde está XSS, es la quinta), OWASP ASVS (requisitos de verificación) y las guías del CCN-CERT. Las pruebas SAST analizan el código y las DAST, la aplicación en ejecución (temas III.9 y IV.5)."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "14. Aplicaciones multiplataforma y multidispositivo",
@@ -4703,11 +4726,12 @@ window.TAI_TEMARIO.III = [
      "Multidispositivo: diseño adaptable, puntos de corte, imágenes adaptables (srcset), objetivos táctiles de al menos 24 × 24 px (WCAG 2.2, nivel AA; 44 × 44 px en el nivel AAA) y entrada por teclado, ratón, táctil y voz.",
      "Las notificaciones push nativas usan los servicios de cada plataforma: APNs (Apple) y FCM (Google). Una WebView muestra contenido web dentro de una app nativa.",
      "Escritorio: Electron y Tauri (aplicaciones con tecnologías web) y .NET MAUI o WinUI."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "15. JavaScript resuelto línea a línea",
-    "p": "Resultados obtenidos con Node.js 22.",
+    "p": "",
     "tabla": {
      "cols": [
       "Expresión",
@@ -4783,7 +4807,7 @@ window.TAI_TEMARIO.III = [
    },
    {
     "h": "16. CSS, formularios y XML resueltos",
-    "p": "CSS y formularios comprobados en Chromium; XML, con libxml2.",
+    "p": "",
     "tabla": {
      "cols": [
       "Caso",
@@ -4853,7 +4877,8 @@ window.TAI_TEMARIO.III = [
      "Primera parte: motor de cada navegador (Gecko es de Firefox), qué es jQuery o React, isNaN, === en PHP y JavaScript, requisitos de XHTML, eventos (onmouseover), unidades CSS absolutas y relativas, etiquetas nuevas y eliminadas de HTML5 (la plantilla de PI 2019 sobre <caption> fue discutible), etiquetas de tabla (<th>), atributos de formularios (required, maxlength), JSON frente a XML, PWA y frameworks multiplataforma (Xamarin, .NET MAUI).",
      "Supuesto del Bloque III: código HTML, CSS o JavaScript para completar (selector correcto, especificidad, getElementById(...).firstChild.nodeValue, JSON.parse), XML bien formado, XSD (xs:sequence), JSON válido, cookies seguras (HttpOnly, SameSite) y su relación con XSS y CSRF, $_SESSION, Bootstrap, Django, Jest, <video> con varios <source>, inyección SQL.",
      "Consejo: en las preguntas de código, sigue la ejecución línea a línea en un papel y comprueba mayúsculas, comillas y puntos y comas: el tribunal suele poner opciones con un error mínimo de sintaxis."
-    ]
+    ],
+    "p": null
    }
   ],
   "trampas": [
@@ -5688,7 +5713,7 @@ window.TAI_TEMARIO.III = [
    {
     "h": "2. Comandos esenciales de Git y estrategias de ramificación",
     "p": [
-     "El tribunal del INAP pregunta con frecuencia qué hace cada comando de Git en situaciones reales de equipo (supuestos de Desarrollo)."
+     "Se pregunta qué hace cada orden en una situación de equipo."
     ],
     "tabla": {
      "cols": [
@@ -5745,9 +5770,7 @@ window.TAI_TEMARIO.III = [
    },
    {
     "h": "3. Generación de código, formateo, análisis estático y documentación",
-    "p": [
-     "La calidad mantenible de un proyecto se apoya en herramientas automatizadas de construcción, estilo, documentación viva y análisis de deuda técnica."
-    ],
+    "p": [],
     "tabla": {
      "cols": [
       "Categoría",
@@ -6035,7 +6058,8 @@ window.TAI_TEMARIO.III = [
      "Pirámide de pruebas (Mike Cohn): muchas pruebas unitarias en la base, menos de integración y pocas de extremo a extremo en la cima, porque estas son lentas y frágiles.",
      "Verificación («¿construimos el producto correctamente?», frente a la especificación) y validación («¿construimos el producto correcto?», frente a lo que necesita el usuario).",
      "Dobles de prueba: dummy, stub (respuestas preparadas), spy, mock (verifica interacciones) y fake (implementación simplificada, como una base de datos en memoria)."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "11. Estimación, métricas y seguimiento de proyectos",
@@ -6045,7 +6069,8 @@ window.TAI_TEMARIO.III = [
      "En ágil: puntos de historia (estimación relativa, a menudo con la serie de Fibonacci y Planning Poker), velocidad (puntos completados por sprint), gráfico de trabajo pendiente (burndown) y de trabajo completado (burnup).",
      "Kanban: tablero visual, límites de trabajo en curso (WIP), sistema de arrastre (pull); métricas de tiempo de entrega (lead time) y de ciclo (cycle time).",
      "Gestión de proyectos clásica: diagramas de Gantt, PERT y método del camino crítico (CPM: la secuencia de tareas sin holgura que fija la duración mínima del proyecto). Métrica v3 incluye estas técnicas en la interfaz de Gestión de Proyectos."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "12. Git resuelto en situaciones reales",
@@ -6127,13 +6152,12 @@ window.TAI_TEMARIO.III = [
      "Velocidad: quedan 120 puntos y el equipo completa 24 por sprint de dos semanas → 5 sprints, 10 semanas.",
      "SemVer: desde 2.4.1, corregir un error → 2.4.2; añadir una función compatible → 2.5.0; eliminar un método público → 3.0.0.",
      "Workflow mínimo: on: [push] · jobs: test: runs-on: ubuntu-latest · steps: - uses: actions/checkout@v4 - run: mvn test. Sin checkout, la máquina no tiene el código."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "14. Cómo lo pregunta el tribunal del INAP",
-    "p": [
-     "Este tema aparece con fuerza tanto en la 1.ª parte como en los supuestos prácticos de Desarrollo (donde el equipo configura Git, pruebas unitarias y pipelines):"
-    ],
+    "p": [],
     "lista": [
      "Git práctico: estado Staged, qué hace git commit, git clone, git fetch (descarga sin mezclar), git tag (listar etiquetas), git cherry-pick (traer un commit concreto), estructura interna (Objects, References, Index, Reflogs) y repositorio bare.",
      "CI/CD y plataformas: ruta exacta de workflows de GitHub Actions (.github/workflows/*.yml o *.yaml), qué es una Pull Request, qué es Prettier (formateador), pom.xml (versión en Maven) y TFS/Azure DevOps (Microsoft).",

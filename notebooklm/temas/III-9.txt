@@ -36,7 +36,7 @@ En Git, el directorio oculto .git almacena la estructura interna del repositorio
 | Repositorio bare | Repositorio sin directorio de trabajo (solo contenido .git); sirve como remoto compartido para hacer push/pull | git init --bare |
 
 ### 2. Comandos esenciales de Git y estrategias de ramificación
-El tribunal del INAP pregunta con frecuencia qué hace cada comando de Git en situaciones reales de equipo (supuestos de Desarrollo).
+Se pregunta qué hace cada orden en una situación de equipo.
 
 | Comando Git | Qué hace exactamente | Diferencia clave |
 | --- | --- | --- |
@@ -52,8 +52,6 @@ El tribunal del INAP pregunta con frecuencia qué hace cada comando de Git en si
 - Flujos de ramas: Git Flow (main, develop, feature/*, release/*, hotfix/* — útil para versiones planificadas), GitHub Flow (main siempre desplegable + ramas cortas + Pull Request) y Trunk-Based Development (integración continua diaria sobre main con feature flags).
 
 ### 3. Generación de código, formateo, análisis estático y documentación
-La calidad mantenible de un proyecto se apoya en herramientas automatizadas de construcción, estilo, documentación viva y análisis de deuda técnica.
-
 | Categoría | Herramientas estándar | Función principal |
 | --- | --- | --- |
 | Construcción y dependencias | Maven (pom.xml), Gradle, npm/pnpm (package.json), NuGet (.csproj) | Resolución de dependencias, compilación, empaquetado y versionado |
@@ -196,8 +194,6 @@ Secuencias ejecutadas con Git. Hay un fichero "y" añadido en el último commit.
 - Workflow mínimo: on: [push] · jobs: test: runs-on: ubuntu-latest · steps: - uses: actions/checkout@v4 - run: mvn test. Sin checkout, la máquina no tiene el código.
 
 ### 14. Cómo lo pregunta el tribunal del INAP
-Este tema aparece con fuerza tanto en la 1.ª parte como en los supuestos prácticos de Desarrollo (donde el equipo configura Git, pruebas unitarias y pipelines):
-
 - Git práctico: estado Staged, qué hace git commit, git clone, git fetch (descarga sin mezclar), git tag (listar etiquetas), git cherry-pick (traer un commit concreto), estructura interna (Objects, References, Index, Reflogs) y repositorio bare.
 - CI/CD y plataformas: ruta exacta de workflows de GitHub Actions (.github/workflows/*.yml o *.yaml), qué es una Pull Request, qué es Prettier (formateador), pom.xml (versión en Maven) y TFS/Azure DevOps (Microsoft).
 - Metodologías: 3 roles de Scrum, Sprint Retrospective (mejorar cómo trabaja el equipo), principio del Manifiesto Ágil (simplicidad = maximizar trabajo NO realizado; aceptar cambios tardíos), matriz RACI, procesos/pruebas de Métrica v3 (integración, rendimiento, Equipo de Proyecto en manuales).

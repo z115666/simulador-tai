@@ -224,7 +224,8 @@
     "Slice (rebanada): subestructura de un array o lista. En Python lista[1:3] devuelve los elementos de índice 1 y 2 (el extremo final no se incluye); lista[::-1] la invierte.",
     "En Java la longitud de un array es el atributo length (v.length) y la de un String el método length(); en Python, len().",
     "Algoritmos clásicos sobre vectores: búsqueda secuencial (O(n)) y búsqueda binaria o dicotómica (O(log n), exige el vector ordenado); ordenación por burbuja, selección e inserción (O(n²)) y quicksort y mergesort (O(n log n) de media)."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "4. Operadores y expresiones",
@@ -278,7 +279,8 @@
     "PHP y JavaScript: == compara valores tras convertir tipos (\"5\" == 5 es verdadero); === exige mismo valor y mismo tipo (\"5\" === 5 es falso).",
     "Preincremento y postincremento: con x=5, y = ++x deja y=6, x=6; y = x++ deja y=5, x=6.",
     "Concatenación: + en Java, JavaScript y Python con cadenas; . en PHP. En Python \"Java\"*4+\"Linux\" da JavaJavaJavaJavaLinux."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "5. Estructuras de control (programación estructurada)",
@@ -478,7 +480,8 @@
       "Un módulo accede o modifica directamente el interior de otro (el peor)"
      ]
     ]
-   }
+   },
+   "p": null
   },
   {
    "h": "9. Cohesión, gestión de errores y buenas prácticas",
@@ -523,7 +526,8 @@
     "Bloques try / catch / finally: finally se ejecuta siempre. try-with-resources (Java 7+) cierra automáticamente los recursos. En Python: try / except / else / finally y raise; en C#: try / catch / finally y throw.",
     "Buenas prácticas: nombres significativos, funciones cortas con una única responsabilidad, no repetirse (DRY), mantenerlo simple (KISS), comentarios que expliquen el porqué, pruebas unitarias y análisis estático (tema III.9).",
     "Programación segura: validar todas las entradas, usar consultas parametrizadas, gestionar errores sin revelar información interna y no dejar credenciales en el código (OWASP, tema III.8 y IV.5)."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "10. Lenguajes y frameworks que más pregunta el tribunal",
@@ -582,7 +586,8 @@
       "Go: de Google, compilado, con concurrencia ligera (goroutines). Rust: seguridad de memoria sin recolector de basura"
      ]
     ]
-   }
+   },
+   "p": null
   },
   {
    "h": "11. Trazas resueltas: qué imprime este código",
@@ -678,7 +683,8 @@
     "Primera parte: definiciones (compilador, intérprete, transpilador), tipos primitivos de Java, operadores (^, ===, ==), estructuras de control (do…while), paso de parámetros, cohesión y acoplamiento, y qué lenguaje no es orientado a objetos.",
     "Supuestos prácticos: fragmentos de código para trazar a mano (bucles, recursión, listas por comprensión en Python, acceso a diccionarios), detectar errores de compilación (equals sobre int), elegir la clase adecuada (StringBuilder, LocalDateTime, Throwable) o el framework o librería (Django, Keras, TensorFlow).",
     "Método: haz la traza en una tabla con el valor de cada variable en cada vuelta; comprueba el valor final del contador al salir del bucle; fíjate si el enunciado pide la opción INCORRECTA."
-   ]
+   ],
+   "p": null
   }
  ],
  "trampas": [

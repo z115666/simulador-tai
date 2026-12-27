@@ -6434,7 +6434,8 @@ window.TAI_TEMARIO.IV = [
     "lista": [
      "Topología física (cómo están los cables) frente a lógica (cómo circulan los datos): un hub en estrella física se comporta como un bus lógico.",
      "Diseño jerárquico de Cisco en tres capas: núcleo (core, alta velocidad y redundancia), distribución (políticas, enrutamiento entre VLAN) y acceso (conexión de los usuarios). En centros de datos se usa la arquitectura spine-leaf."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "3. Técnicas de transmisión y medios en las LAN",
@@ -6444,7 +6445,8 @@ window.TAI_TEMARIO.IV = [
      "Semidúplex (con hub, colisiones) frente a dúplex completo (con switch, sin colisiones). La autonegociación ajusta velocidad y dúplex; un desajuste de dúplex provoca errores y lentitud.",
      "Cableado estructurado (ANSI/TIA-568, ISO/IEC 11801, EN 50173): subsistemas de campus o backbone de campus, vertical o troncal de edificio y horizontal; salas de equipos y armarios de telecomunicaciones (racks con paneles de parcheo). Longitud máxima del canal de cobre: 100 m (90 m de enlace permanente más 10 m de latiguillos).",
      "Etiquetado y documentación del cableado según TIA-606; certificación de los enlaces con equipos de medida."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "4. Ethernet (IEEE 802.3)",
@@ -6522,7 +6524,8 @@ window.TAI_TEMARIO.IV = [
      "Formato de la trama Ethernet II: preámbulo (7 bytes) y delimitador de inicio SFD (1), dirección MAC de destino (6), de origen (6), tipo o longitud (2: 0x0800 IPv4, 0x86DD IPv6, 0x0806 ARP), datos (46 a 1500 bytes; se rellena si hay menos) y secuencia de comprobación FCS (4, CRC-32). Tamaño de trama: 64 a 1518 bytes (1522 con etiqueta 802.1Q). MTU estándar: 1500 bytes.",
      "Tramas jumbo: tramas con carga útil de hasta unos 9.000 bytes, no estandarizadas por IEEE; reducen la sobrecarga en redes de almacenamiento (iSCSI) y centros de datos. Todos los equipos del camino deben admitirlas.",
      "Ethernet de energía eficiente (802.3az) reduce el consumo en los periodos de inactividad."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "5. Alimentación a través de Ethernet (PoE)",
@@ -6564,7 +6567,8 @@ window.TAI_TEMARIO.IV = [
      "El último estándar de PoE es el 802.3bt (PoE++), que usa los 4 pares del cable y se subdivide en dos tipos: Tipo 3 y Tipo 4. Es falso que el último sea el 802.3at.",
      "PSE (equipo que suministra la energía: switch PoE o inyector) y PD (dispositivo alimentado: teléfono IP, cámara, punto de acceso). El PSE detecta y clasifica al PD antes de darle energía; la distancia sigue siendo 100 m.",
      "Usos: teléfonos IP, puntos de acceso wifi, cámaras de vigilancia, iluminación y sensores IoT."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "6. Métodos de acceso al medio",
@@ -6605,7 +6609,8 @@ window.TAI_TEMARIO.IV = [
     "lista": [
      "Métodos de contienda (aleatorios): ALOHA, ALOHA ranurado, CSMA, CSMA/CD y CSMA/CA. Métodos deterministas: paso de testigo y sondeo.",
      "Dominio de colisión: conjunto de equipos cuyas transmisiones pueden colisionar (los puertos de un hub). Dominio de difusión: conjunto de equipos que reciben una trama de difusión (todos los de una VLAN o subred; lo delimitan los routers)."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "7. Dispositivos de interconexión",
@@ -6667,7 +6672,8 @@ window.TAI_TEMARIO.IV = [
      "Modos de conmutación de un switch: almacenamiento y reenvío (store-and-forward: recibe la trama completa y comprueba el FCS), corte (cut-through: reenvía al leer la MAC de destino, menor latencia pero propaga errores) y libre de fragmentos (fragment-free: lee los primeros 64 bytes).",
      "Switches gestionables (VLAN, SNMP, QoS, seguridad) frente a no gestionables.",
      "Formatos de transceptor según el estándar: QSFP+ admite velocidades de hasta 40 Gbit/s."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "8. VLAN, árbol de expansión y agregación de enlaces",
@@ -6677,7 +6683,8 @@ window.TAI_TEMARIO.IV = [
      "RSTP (Rapid Spanning Tree, IEEE 802.1w): converge en pocos segundos; puertos raíz, designados, alternativos y de respaldo. MSTP (IEEE 802.1s): varias instancias de árbol para grupos de VLAN. Hoy ambos están integrados en IEEE 802.1Q, y la edición 802.1D-2004 está retirada; el examen los sigue citando por su número original. Cisco tiene PVST+ y Rapid PVST+ (un árbol por VLAN).",
      "Protecciones: PortFast (el puerto de un equipo final pasa directo a reenvío), BPDU Guard (desactiva un puerto de acceso que reciba BPDU), Root Guard.",
      "Agregación de enlaces (IEEE 802.3ad, hoy 802.1AX; protocolo LACP): une varios enlaces físicos en uno lógico para sumar ancho de banda y dar redundancia (EtherChannel en Cisco)."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "9. Seguridad en los conmutadores",
@@ -6685,7 +6692,8 @@ window.TAI_TEMARIO.IV = [
      "Port security: limita el número de direcciones MAC permitidas en un puerto y define la acción ante una violación (protect, restrict o shutdown). Las MAC pueden ser estáticas (configuradas a mano), dinámicas (aprendidas y olvidadas al reiniciar) o «sticky»: aprendidas dinámicamente que se convierten en parte de la configuración en ejecución y pueden guardarse de forma permanente en la de arranque.",
      "Ataques de capa 2 y defensas: desbordamiento de la tabla MAC (port security), suplantación DHCP (DHCP snooping), envenenamiento ARP (inspección ARP dinámica, DAI), salto de VLAN o VLAN hopping (no usar la VLAN nativa para usuarios, desactivar DTP y la negociación automática de troncales), ataques a STP (BPDU Guard, Root Guard).",
      "Buenas prácticas (guías CCN-STIC 641, routers Cisco, y 644, switches Cisco; el CCN las mantiene publicadas como guías sin soporte): apagar los puertos no usados y asignarlos a una VLAN sin uso, administración solo por SSH y desde una VLAN de gestión, 802.1X en los puertos de acceso, copias de la configuración, firmware actualizado y registro en un syslog central."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "10. Diseño resuelto: VLAN y direccionamiento de una sede",
@@ -6747,7 +6755,8 @@ window.TAI_TEMARIO.IV = [
      "Port security: switchport port-security → maximum 2 → mac-address sticky → violation restrict.",
      "Acciones ante una violación: PROTECT descarta sin avisar; RESTRICT descarta, registra y cuenta; SHUTDOWN (por defecto) desactiva el puerto (err-disabled).",
      "Comprobación: show vlan brief, show interfaces trunk, show mac address-table, show spanning-tree, show port-security. Guardar: copy running-config startup-config."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "12. Cómo elige STP los caminos",
@@ -6759,7 +6768,8 @@ window.TAI_TEMARIO.IV = [
      "Fija a mano la prioridad del núcleo: si no, puede salir elegido raíz el switch más antiguo, por tener la MAC más baja.",
      "Estados de RSTP: descarte, aprendizaje y reenvío (tres, frente a los cinco de STP).",
      "Síntomas de un bucle: LED parpadeando a la vez, CPU del switch al máximo, tabla MAC inestable y red caída."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "13. Rendimiento y diagnóstico de la LAN",
@@ -6772,7 +6782,8 @@ window.TAI_TEMARIO.IV = [
      "Herramientas: comprobador y certificador de cableado, reflectómetro (TDR en cobre, OTDR en fibra), puerto espejo (SPAN) con Wireshark, y SNMP para las estadísticas.",
      "Topología en anillo (preguntada): enlaces punto a punto entre equipos vecinos que operan en un solo sentido.",
      "Subcapa LLC (preguntada): sincronización de trama, control de flujo y de errores con independencia del medio."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "14. Averías resueltas en una red local",
@@ -6831,14 +6842,16 @@ window.TAI_TEMARIO.IV = [
      "Un dispositivo de 70 W solo puede alimentarse con 802.3bt de Tipo 4, que entrega 71,3 W en el extremo (preguntado). Con uno de 40 W basta el Tipo 3, que da 51 W.",
      "Clases de PoE: 0 a 3 son del Tipo 1; la 4, del Tipo 2 (30 W); la 5 y la 6, del Tipo 3 (45 y 60 W); la 7 y la 8, del Tipo 4 (75 y 90 W). Potencias en el switch.",
      "Una MAC aprendida en dos puertos que cambia sin parar (MAC flapping) indica un bucle o una agregación mal configurada en un extremo."
-    ]
+    ],
+    "p": null
    },
    {
     "h": "15. Cómo lo pregunta el tribunal",
     "lista": [
      "Primera parte: definiciones de topologías (estrella, función de los terminadores en bus), qué especifica 802.3, CSMA/CD, el campo PCP de 802.1Q, número de estándar de RSTP (802.1w), BPDU, trama jumbo (9.000 bytes), 1000BASE-SX, QSFP+ (40 Gbit/s), PoE (último estándar 802.3bt, PoE++ en Tipos 3 y 4), SOHO, qué dispositivo usa tablas de encaminamiento (router), MAC sticky.",
      "Supuesto: elegir la categoría de cableado para una velocidad y distancia (Cat 6A para 10 Gbit/s a 100 m; Cat 8 para unos 30 Gbit/s), dimensionar PoE para cámaras o puntos de acceso, diseñar VLAN y troncales."
-    ]
+    ],
+    "p": null
    }
   ],
   "trampas": [

@@ -59,3 +59,7 @@ def main(keys):
 
 if __name__ == '__main__':
     main(sys.argv[1:])
+
+# El recuento de preguntas oficiales por apartado depende de la posición de los apartados
+import subprocess, sys as _s
+subprocess.run([_s.executable, 'scripts/importancia.py'], check=True)

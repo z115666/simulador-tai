@@ -46,7 +46,7 @@
   {
    "h": "2. Clasificación de sentencias SQL: DDL, DML, DCL y TCL",
    "p": [
-    "Distinguir a qué sublenguaje pertenece cada instrucción es una de las preguntas fijas más rentables del tribunal del TAI."
+    "Saber a qué sublenguaje pertenece cada instrucción es pregunta fija."
    ],
    "tabla": {
     "cols": [
@@ -388,7 +388,7 @@
   {
    "h": "11. Diferencias prácticas entre Oracle, SQL Server, PostgreSQL y MySQL",
    "p": [
-    "En los supuestos de Desarrollo del INAP aparecen sentencias concretas de los cuatro SGBD principales. Tener claras sus diferencias sintácticas evita fallos tontos."
+    "Los supuestos de Desarrollo usan sentencias de los cuatro SGBD."
    ],
    "tabla": {
     "cols": [
@@ -575,12 +575,13 @@
    "lista": [
     "5 BETWEEN 5 AND 10 es verdadero: entre 1 y 20 hay 6 enteros que cumplen BETWEEN 5 AND 10.",
     "Alias en el WHERE: SELECT nom AS n FROM emp WHERE n = 'Ana' da error, porque el WHERE se evalúa antes que el SELECT."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "14. Cómo lo pregunta el tribunal del INAP",
    "p": [
-    "Con 64 preguntas oficiales (2018–2025), el tema III.3 es el rey práctico del Bloque III. Casi todas sus preguntas se concentran en seis bloques muy reconocibles:"
+    "Son 64 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:"
    ],
    "lista": [
     "Clasificación DDL/DML/DCL/TCL: SELECT es DML; DENY y GRANT son DCL; DROP y TRUNCATE son DDL; ROLLBACK y SAVEPOINT son TCL; DELETE borra datos pero NO la estructura ni otros objetos de la BD.",

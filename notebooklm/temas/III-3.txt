@@ -28,7 +28,7 @@ SQL (Structured Query Language) es el lenguaje declarativo estándar para defini
 Estandarizado por ANSI en 1986 e ISO en 1987 (ISO/IEC 9075), ha evolucionado en hitos clave: SQL-92 (JOIN explícitos y niveles de aislamiento), SQL:1999 (CTEs recursivas, triggers y SQL/PSM), SQL:2003 (funciones de ventana y XML), SQL:2011 (tablas temporales), SQL:2016 (soporte JSON) y la edición vigente ISO/IEC 9075:2023 (SQL:2023, junio de 2023), que añade SQL/PGQ (Property Graph Queries) y amplía el tipo y funciones JSON. En la práctica, cada SGBD añade extensiones procedimentales propias: PL/SQL (Oracle), Transact-SQL o T-SQL (SQL Server), PL/pgSQL (PostgreSQL) y SQL/PSM (MySQL/MariaDB).
 
 ### 2. Clasificación de sentencias SQL: DDL, DML, DCL y TCL
-Distinguir a qué sublenguaje pertenece cada instrucción es una de las preguntas fijas más rentables del tribunal del TAI.
+Saber a qué sublenguaje pertenece cada instrucción es pregunta fija.
 
 | Sublenguaje | Significado | Sentencias principales | Notas de examen |
 | --- | --- | --- | --- |
@@ -148,7 +148,7 @@ Mientras un trigger reacciona a un cambio en los datos (evento de BD), un evento
 - Equivalentes en otros SGBD: en Oracle se utiliza el paquete DBMS_SCHEDULER (sustituto moderno de DBMS_JOB); en SQL Server, el servicio SQL Server Agent (Jobs); en PostgreSQL, extensiones como pg_cron.
 
 ### 11. Diferencias prácticas entre Oracle, SQL Server, PostgreSQL y MySQL
-En los supuestos de Desarrollo del INAP aparecen sentencias concretas de los cuatro SGBD principales. Tener claras sus diferencias sintácticas evita fallos tontos.
+Los supuestos de Desarrollo usan sentencias de los cuatro SGBD.
 
 | Operación | ANSI / PostgreSQL | SQL Server (T-SQL) | Oracle | MySQL |
 | --- | --- | --- | --- | --- |
@@ -203,7 +203,7 @@ Datos: DEP(id, nom) con 1 TIC, 2 RRHH y 3 Legal. EMP(id, nom, sal, dep, jefe) co
 - Alias en el WHERE: SELECT nom AS n FROM emp WHERE n = 'Ana' da error, porque el WHERE se evalúa antes que el SELECT.
 
 ### 14. Cómo lo pregunta el tribunal del INAP
-Con 64 preguntas oficiales (2018–2025), el tema III.3 es el rey práctico del Bloque III. Casi todas sus preguntas se concentran en seis bloques muy reconocibles:
+Son 64 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:
 
 - Clasificación DDL/DML/DCL/TCL: SELECT es DML; DENY y GRANT son DCL; DROP y TRUNCATE son DDL; ROLLBACK y SAVEPOINT son TCL; DELETE borra datos pero NO la estructura ni otros objetos de la BD.
 - Redacción de consultas reales en supuestos: INNER JOIN con clave ajena, GROUP BY + COUNT(*), HAVING sobre grupos, ALTER TABLE ... ADD CONSTRAINT ... UNIQUE, CREATE VIEW, CREATE USER ... IDENTIFIED BY (Oracle), SELECT TOP(10) ... ORDER BY (SQL Server) y DBCC CHECKIDENT.

@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 2026-12-28
+- **Segunda lectura completa de los 10 temas que faltaban** (II.5, II.6, III.1 a III.3, III.5 a III.7, III.9 e IV.10): sin errores de concepto; dos erratas de redacción. Los 34 temas están leídos al menos dos veces.
+- **Importancia por apartado**: cada título muestra cuántas preguntas oficiales de 2018-2025 le corresponden (★ n), en la app y en papel. Lo genera `scripts/importancia.py`; el reparto es automático y orientativo.
+- **Impresión del tema**: sin la nota interna de verificación, sin direcciones web y sin el resumen de presentación. Mantiene índice, ideas clave, todo el contenido, trampas y autoevaluación. El modo Repaso ya no repite las tablas del tema.
+- **Repeticiones**: solo se unifican las que estaban dos veces en el mismo tema (reglas de Codd en II.5, mensaje SOAP en III.6…).
+
 ## 2026-12-27
 - **Segunda lectura completa de 14 temas** (II.1 a II.4, III.4, IV.1 a IV.6, IV.8 y IV.9): sin errores de concepto.
 - **IV.1**: situación de WSUS y de Windows Server 2028. **IV.6**: bandas de wifi en España y nombres oficiales. **IV.3**: espera de docker stop y orden STLS de POP3. **II.3**: normas ISO de la familia PDF. **II.4**: ReFS. **III.2**: ejemplos de F# ejecutados. 7 preguntas nuevas (total: 1022).

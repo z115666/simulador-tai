@@ -139,7 +139,8 @@
     "Cabeceras de seguridad: Content-Security-Policy (de dónde puede cargar recursos la página), Strict-Transport-Security (HSTS, obliga a usar HTTPS), X-Content-Type-Options: nosniff, frame-ancestors o X-Frame-Options (contra el clickjacking) y Referrer-Policy.",
     "CORS: el navegador aplica la política del mismo origen (esquema, host y puerto). Para permitir peticiones de otro origen, el servidor responde con Access-Control-Allow-Origin y, en peticiones no simples, el navegador hace antes una comprobación previa con OPTIONS.",
     "Versiones: HTTP/1.1 (conexiones persistentes, cabecera Host obligatoria), HTTP/2 (binario, multiplexado, compresión de cabeceras) y HTTP/3 (sobre QUIC/UDP). HTTP es sin estado: el estado se mantiene con cookies, tokens o sesiones del servidor."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "3. HTML5: estructura y semántica",
@@ -151,7 +152,8 @@
     "Tablas: <table>, <caption>, <thead>, <tbody>, <tfoot>, <tr>, <th> (celda de encabezado, en negrita y centrada por defecto, con scope=\"col\" o \"row\") y <td>; colspan y rowspan combinan celdas.",
     "Atributos globales: id, class, style, title, lang, hidden (oculta el elemento), data-* (datos propios), tabindex, contenteditable, draggable, accesskey y los atributos ARIA.",
     "XHTML: es HTML con las reglas de XML: etiquetas en minúscula, todos los elementos cerrados (también los vacíos, <br />), anidamiento correcto, atributos entre comillas y sin minimizar, y <head> obligatorio."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "4. HTML5: formularios, multimedia y APIs",
@@ -208,7 +210,8 @@
     "Multimedia: <video controls> y <audio controls> con varios <source> (el navegador usa el primer formato que soporta: MP4/H.264, WebM/VP9 o AV1, Ogg) y <track> para subtítulos (WebVTT). El texto dentro del elemento solo se ve si el navegador no lo soporta.",
     "Gráficos: <canvas> (mapa de bits que se dibuja con JavaScript) y SVG (gráficos vectoriales en XML, accesibles y escalables).",
     "APIs del navegador: Web Storage (localStorage, persistente por origen, y sessionStorage, por pestaña; unos 5 MB, solo texto), IndexedDB (base de datos NoSQL en el navegador), Geolocation, History (pushState para las SPA), Fetch, Web Workers (JavaScript en segundo plano), Service Workers (proxy programable para caché y funcionamiento sin conexión), Notifications y Push, Drag and Drop, WebRTC (audio, vídeo y datos entre navegadores) y WebAssembly (código compilado de alto rendimiento)."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "5. CSS3: selectores, especificidad y modelo de caja",
@@ -219,7 +222,8 @@
     "Modelo de caja: content + padding + border + margin. Con box-sizing: content-box (por defecto) el width solo incluye el contenido; con border-box incluye padding y borde. Los márgenes verticales adyacentes colapsan.",
     "display: block, inline, inline-block, none (no ocupa espacio), flex, grid. visibility: hidden oculta pero mantiene el espacio.",
     "position: static (por defecto), relative (respecto a su posición normal), absolute (respecto al ancestro posicionado más cercano), fixed (respecto a la ventana) y sticky (relativo hasta un umbral de desplazamiento y luego fijo). z-index ordena las capas."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "6. CSS3: maquetación, unidades y diseño adaptable",
@@ -259,7 +263,8 @@
     "Diseño adaptable (responsive design, Ethan Marcotte, 2010): rejillas fluidas, imágenes flexibles (max-width: 100%, srcset y <picture>) y media queries. El enfoque mobile first diseña primero para el móvil y amplía con min-width.",
     "Preprocesadores: Sass/SCSS, Less y Stylus (variables, anidamiento, mixins) que compilan a CSS. Frameworks: Bootstrap (rejilla de 12 columnas y componentes CSS y JS) y Tailwind (clases de utilidad). Metodología de nombres BEM (bloque__elemento--modificador).",
     "Rendimiento y accesibilidad: contraste mínimo de 4,5:1 para el texto normal (WCAG AA), foco visible y no transmitir información solo con el color (tema III.8)."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "7. JavaScript: el lenguaje",
@@ -274,7 +279,8 @@
     "Asincronía: un único hilo con bucle de eventos (event loop). Callbacks, promesas (then, catch, Promise.all) y async/await. setTimeout no bloquea.",
     "Estructuras: arrays con map, filter, reduce, forEach, find, some, every, push, pop, slice (no modifica) y splice (modifica); objetos, Map, Set; desestructuración y operador ?. (encadenamiento opcional) y ?? (fusión de nulos).",
     "Errores: try/catch/finally y throw. Modo estricto con \"use strict\" (implícito en las clases y los módulos)."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "8. JavaScript en el navegador, TypeScript y Node.js",
@@ -286,7 +292,8 @@
     "TypeScript (Microsoft, 2012): superconjunto de JavaScript con tipado estático opcional, interfaces, genéricos y enumeraciones; se transpila a JavaScript (un transpilador traduce de código fuente a código fuente). Babel transpila JavaScript moderno a versiones antiguas.",
     "Node.js (2009): entorno de ejecución de JavaScript en el servidor basado en el motor V8, orientado a eventos y con E/S no bloqueante; gestor de paquetes npm (package.json). Alternativas: Deno y Bun. Frameworks de servidor: Express y NestJS.",
     "Herramientas: Vite y Webpack (empaquetado), ESLint (linter) y Prettier (formato). Pruebas: Jest y Vitest (unitarias), Cypress, Playwright y Selenium WebDriver (de extremo a extremo)."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "9. Frameworks y bibliotecas de front-end",
@@ -331,7 +338,8 @@
    },
    "lista": [
     "Diseño de interfaces: Material Design (sistema de diseño de Google) y las Human Interface Guidelines de Apple."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "10. Navegadores",
@@ -364,7 +372,8 @@
     "Herramientas de desarrollo (F12): inspector de elementos, consola, red, rendimiento, almacenamiento y Lighthouse (auditorías de rendimiento, accesibilidad, buenas prácticas y SEO).",
     "Compatibilidad: comprobar el soporte (Can I use), detección de características, polyfills y transpilación. User-Agent como cadena de identificación (no fiable para detectar funciones).",
     "Seguridad del navegador: política del mismo origen, CORS, aislamiento de sitios y gestión de cookies de terceros, que los navegadores restringen cada vez más."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "11. XML y tecnologías asociadas",
@@ -378,7 +387,8 @@
     "XSLT: transforma XML en otro XML, HTML o texto mediante plantillas (xsl:template match, xsl:value-of select, xsl:for-each, xsl:apply-templates, xsl:if, xsl:choose). XQuery consulta colecciones XML. XSL-FO da formato para impresión.",
     "Procesamiento: DOM (carga el árbol completo en memoria, permite navegar y modificar), SAX (lectura secuencial por eventos, push, poca memoria) y StAX (streaming pull, el programa pide el siguiente evento). En Java, JAXP es la API de procesamiento y JAXB enlaza XML con objetos.",
     "JSON (RFC 8259): objetos {}, arrays [], cadenas entre comillas DOBLES, números, true, false y null; las claves siempre van entre comillas dobles; no admite comentarios ni comas finales. Es más ligero que XML y es el formato habitual de las API REST. JSON Schema valida su estructura. YAML es otro formato de datos legible, basado en la sangría, muy usado en configuración."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "12. Desarrollo de servidor y sesiones",
@@ -426,7 +436,8 @@
     "Sesiones: HTTP no tiene estado. El servidor crea una sesión con un identificador que viaja en una cookie (por ejemplo, JSESSIONID o PHPSESSID) y guarda los datos en el servidor. Alternativa sin estado: un token JWT firmado (cabecera, carga útil y firma) enviado en la cabecera Authorization.",
     "Buenas prácticas con las cookies de sesión: Secure, HttpOnly y SameSite; regenerar el identificador al iniciar sesión (contra la fijación de sesión) y caducidad por inactividad.",
     "Motores de plantillas: JSP y Thymeleaf (Java), Razor (.NET), Blade (Laravel) y Jinja2 (Python)."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "13. Seguridad básica de las aplicaciones web",
@@ -466,7 +477,8 @@
    },
    "lista": [
     "Referencias: OWASP Top 10 (los riesgos más críticos de las aplicaciones web; en la edición de 2025, la primera es la pérdida de control de acceso y la inyección, donde está XSS, es la quinta), OWASP ASVS (requisitos de verificación) y las guías del CCN-CERT. Las pruebas SAST analizan el código y las DAST, la aplicación en ejecución (temas III.9 y IV.5)."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "14. Aplicaciones multiplataforma y multidispositivo",
@@ -503,11 +515,12 @@
     "Multidispositivo: diseño adaptable, puntos de corte, imágenes adaptables (srcset), objetivos táctiles de al menos 24 × 24 px (WCAG 2.2, nivel AA; 44 × 44 px en el nivel AAA) y entrada por teclado, ratón, táctil y voz.",
     "Las notificaciones push nativas usan los servicios de cada plataforma: APNs (Apple) y FCM (Google). Una WebView muestra contenido web dentro de una app nativa.",
     "Escritorio: Electron y Tauri (aplicaciones con tecnologías web) y .NET MAUI o WinUI."
-   ]
+   ],
+   "p": null
   },
   {
    "h": "15. JavaScript resuelto línea a línea",
-   "p": "Resultados obtenidos con Node.js 22.",
+   "p": "",
    "tabla": {
     "cols": [
      "Expresión",
@@ -583,7 +596,7 @@
   },
   {
    "h": "16. CSS, formularios y XML resueltos",
-   "p": "CSS y formularios comprobados en Chromium; XML, con libxml2.",
+   "p": "",
    "tabla": {
     "cols": [
      "Caso",
@@ -653,7 +666,8 @@
     "Primera parte: motor de cada navegador (Gecko es de Firefox), qué es jQuery o React, isNaN, === en PHP y JavaScript, requisitos de XHTML, eventos (onmouseover), unidades CSS absolutas y relativas, etiquetas nuevas y eliminadas de HTML5 (la plantilla de PI 2019 sobre <caption> fue discutible), etiquetas de tabla (<th>), atributos de formularios (required, maxlength), JSON frente a XML, PWA y frameworks multiplataforma (Xamarin, .NET MAUI).",
     "Supuesto del Bloque III: código HTML, CSS o JavaScript para completar (selector correcto, especificidad, getElementById(...).firstChild.nodeValue, JSON.parse), XML bien formado, XSD (xs:sequence), JSON válido, cookies seguras (HttpOnly, SameSite) y su relación con XSS y CSRF, $_SESSION, Bootstrap, Django, Jest, <video> con varios <source>, inyección SQL.",
     "Consejo: en las preguntas de código, sigue la ejecución línea a línea en un papel y comprueba mayúsculas, comillas y puntos y comas: el tribunal suele poner opciones con un error mínimo de sintaxis."
-   ]
+   ],
+   "p": null
   }
  ],
  "trampas": [

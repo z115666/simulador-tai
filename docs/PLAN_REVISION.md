@@ -207,6 +207,12 @@ Prioridad para corregir a mano: en I.5, la definición de dependencia, sus tres 
 - I-9: funciones de los servicios comunes (el único catálogo oficial abierto es de 2014, sin Notific@, Habilit@ ni ARCHIVE con esos nombres) y productos SCSP. La AEAT da 5 minutos de caducidad en su página técnica (24-6-2026) y 10 en sus preguntas frecuentes (29-4-2026): se ha puesto 5, que coincide con clave.gob.es.
 - I-9 e IV-8: la red europea figura hoy como «TESTA» en la Comisión; IV-8 dice «TESTA-ng», sin fuente. Unificar en el repaso final.
 
+## Criterio de contenido (decidido el 28-12-2026)
+- En caso de duda, el contenido se QUEDA: mejor que sobre a que falte.
+- Solo se quita una línea si lo mismo está ya en otro sitio del mismo tema, o si es una frase de relleno sin ningún dato.
+- Antes de quitar algo se comprueba que ningún término de las preguntas oficiales del tema desaparece.
+- Lo importante no se señala recortando el resto, sino con el recuento de preguntas oficiales por apartado (`scripts/importancia.py`).
+
 ## Registro
 - 22-12-2026: 353 datos de los Bloques II, III y IV contrastados. Corregidos: calendario de IA y art. 4 (II-6), copias del ENS (IV-2), nube en el ENS (IV-3), ITIL (IV-4), usuarios de Internet (IV-8) y guías CCN-STIC 641 y 644 (IV-10).
 - 22-12-2026: I-1, I-4 e I-5 leídos enteros contra el BOE. I-1 e I-5, sin errores; I-4, cinco correcciones.
@@ -235,3 +241,4 @@ Prioridad para corregir a mano: en I.5, la definición de dependencia, sus tres 
 - 27-12-2026 (mañana): cierre de sellos de I-1, I-4 e I-5, leídos artículo por artículo contra el BOE. Errores: definición de dependencia, niveles y financiación anteriores a la Ley 4/2026 (I-5); jubilación forzosa sin la regla del Régimen General (I-4); causa de alarma por paralización de servicios (I-1). I-1 e I-5 pasan a «ok»; I-4 sigue «parcial» por un dato del RDL 42/2026. 18 preguntas (total: 1015). 59 llamadas web. Siguiente: IV-10, III-9 y II-6, que son los sellos con menos pendiente. A tres al día quedan 30 sellos y no se cierran todos antes del 5-1: los 34 temas sí están leídos y corregidos.
 - Aviso: www.boe.es rechaza a ratos al lector web. Suelen funcionar boe.es sin «www» y los PDF consolidados.
 - 27-12-2026 (noche): segunda lectura de II-1 a II-4, III-4, IV-1 a IV-6, IV-8 y IV-9, sin errores de concepto. 7 preguntas (total: 1022). Quedan por leer una segunda vez: II-5, II-6, III-1 a III-3, III-5 a III-7, III-9 e IV-10. La tarea diaria sigue por IV-10, III-9 y II-6: además de cerrar el sello, leerlos enteros otra vez.
+- 28-12-2026: segunda lectura de II-5, II-6, III-1 a III-3, III-5 a III-7, III-9 e IV-10. Los 34 temas están leídos dos veces. Desde ahora, lo pendiente es cerrar los sellos «parcial» y el repaso de coherencia del 4 y 5-1. En I-1, I-3 e I-6 solo se quitó una línea repetida en cada uno: no afecta al Bloque I impreso.

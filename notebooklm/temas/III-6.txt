@@ -52,7 +52,7 @@ Arquitectura en la que los clientes solicitan servicios y los servidores los pre
 
 - Capa (tier) física frente a nivel (layer) lógico: varias capas lógicas pueden residir en la misma máquina.
 - Componentes típicos: balanceador de carga, servidor web (Apache httpd, Nginx, IIS: contenido estático y proxy inverso), servidor de aplicaciones (Tomcat, WildFly, Kestrel), servidor de bases de datos, caché (Redis) y colas de mensajes.
-- Escalabilidad vertical (más recursos a la máquina) y horizontal (más máquinas detrás de un balanceador). Alta disponibilidad mediante redundancia y sesiones sin estado o compartidas.
+- Escalabilidad vertical: más recursos en la máquina; tiene techo y no elimina el punto único de fallo. Horizontal: más máquinas tras un balanceador; en los sistemas distribuidos la capacidad crece añadiendo máquinas (preguntado). Alta disponibilidad mediante redundancia y sesiones sin estado o compartidas.
 - Ventajas de la arquitectura multinivel: modularidad, mantenimiento, reutilización, escalabilidad independiente por capa y seguridad (la base de datos no se expone). Inconvenientes: más saltos de red, más latencia y más complejidad. El examen da como INCORRECTO «menor coste de comunicaciones».
 - DTO (Data Transfer Object): objeto sin lógica que transporta datos entre capas. DAO: encapsula el acceso a datos. MVC organiza la capa de presentación; no es lo mismo que tres capas.
 
@@ -60,7 +60,7 @@ Arquitectura en la que los clientes solicitan servicios y los servidores los pre
 | Tipo de middleware | Ejemplos |
 | --- | --- |
 | Acceso a datos | ODBC, JDBC, ADO.NET |
-| Llamada a procedimiento remoto | RPC, Java RMI (solo Java), CORBA (OMG: IDL y ORB, multilenguaje), DCOM (Microsoft), gRPC |
+| Llamada a procedimiento remoto | RPC, Java RMI (solo Java), CORBA (OMG: IDL y ORB, multilenguaje), DCOM (Microsoft), XML-RPC, JSON-RPC, gRPC |
 | Orientado a mensajes (MOM) | JMS, AMQP (RabbitMQ), Apache Kafka, MQTT |
 | Monitor de transacciones | CICS, Tuxedo |
 | Servidor de aplicaciones | Tomcat (contenedor web), WildFly, WebLogic, IIS |
@@ -68,7 +68,6 @@ Arquitectura en la que los clientes solicitan servicios y los servidores los pre
 
 - RPC: el stub del cliente empaqueta los parámetros (marshalling), los envía y el esqueleto del servidor los desempaqueta.
 - Mensajería: cola punto a punto (un único consumidor por mensaje) frente a publicación-suscripción (cada suscriptor recibe una copia). Desacopla en el tiempo y absorbe picos de carga.
-- Escalado vertical: más recursos en la misma máquina (tiene techo y no elimina el punto único de fallo). Escalado horizontal: más máquinas tras un balanceador; en los sistemas distribuidos la capacidad crece añadiendo máquinas (preguntado).
 - Balanceo: turno rotatorio (round robin), ponderado, menos conexiones o por IP de origen, con comprobaciones de salud. Problema de la sesión: sesiones pegajosas (sticky), sesión compartida (Redis) o servidor sin estado con token.
 - Proxy inverso (Nginx, Apache, HAProxy): delante de los servidores; termina TLS, almacena en caché y balancea. Proxy directo (Squid): delante de los clientes.
 - Alta disponibilidad: redundancia, conmutación por error (failover) y ausencia de puntos únicos de fallo. Un 99,9 % anual equivale a unas 8 horas y 46 minutos de parada.
@@ -86,7 +85,6 @@ Arquitectura en la que los clientes solicitan servicios y los servidores los pre
 - SOA (arquitectura orientada a servicios): la funcionalidad se expone como servicios reutilizables, débilmente acoplados y con contratos estándar; suele usar un bus de servicios empresarial (ESB) para orquestar, transformar y enrutar mensajes.
 - Microservicios: aplicación compuesta por servicios pequeños, desplegables de forma independiente, cada uno con su propia base de datos, comunicados por API ligeras (REST, gRPC) o mensajería. Patrones: API Gateway, descubrimiento de servicios, circuit breaker, configuración centralizada, sagas para transacciones distribuidas. Se despliegan en contenedores (tema IV.3).
 - Comunicación síncrona (petición-respuesta: REST, gRPC) frente a asíncrona (mensajería y eventos: colas JMS, RabbitMQ con AMQP, Apache Kafka, MQTT para IoT). Orquestación (un coordinador central) frente a coreografía (cada servicio reacciona a eventos).
-- RPC (llamada a procedimiento remoto) y sus evoluciones: Java RMI, CORBA (ORB e IDL, del OMG), DCOM, XML-RPC, JSON-RPC y gRPC.
 - Principios de SOA: contrato normalizado, bajo acoplamiento, abstracción, reutilización, autonomía, ausencia de estado, capacidad de ser descubierto y de componerse. Componentes: servicio, proveedor, consumidor y registro (preguntado con la PID).
 - Jakarta EE en microservicios: Jakarta RESTful Web Services para REST y MicroProfile para configuración, salud, métricas y tolerancia a fallos.
 
@@ -95,21 +93,18 @@ Un servicio web es un componente software que ofrece funcionalidad a través de 
 
 | Estándar | Función |
 | --- | --- |
-| SOAP (W3C) | Protocolo de mensajería basado en XML. Mensaje: Envelope (sobre), Header (cabecera opcional: seguridad, transacciones) y Body (cuerpo), con elemento Fault para errores. Transporte habitual HTTP (también SMTP o JMS) |
+| SOAP (W3C) | Protocolo de mensajería basado en XML. Mensaje: Envelope (sobre), Header (cabecera opcional: seguridad, transacciones) y Body (cuerpo), con el elemento opcional Fault, dentro de Body, para los errores. La última versión es SOAP 1.2: no existen 2.0 ni 2.1. Transporte habitual HTTP (también SMTP o JMS) |
 | WSDL (W3C) | Lenguaje XML que describe el servicio: tipos, mensajes, operaciones (portType/interface), enlaces (binding) y puntos de acceso (service/port). Es el contrato |
-| UDDI (OASIS) | Registro para publicar y descubrir servicios (páginas blancas, amarillas y verdes); hoy en desuso |
+| UDDI (OASIS) | Registro para publicar y descubrir servicios (páginas blancas: contacto; amarillas: categoría; verdes: información técnica); hoy en desuso |
 | WSIL (Web Services Inspection Language) | Permite inspeccionar un sitio para descubrir los servicios que ofrece, de forma descentralizada |
 | XML Schema (XSD) | Define los tipos de datos de los mensajes |
 
-- Mensaje SOAP: Envelope (raíz, obligatorio), Header (opcional), Body (obligatorio) y Fault (opcional, dentro de Body, para errores). SOAP 1.2 es la última versión; no existen 2.0 ni 2.1.
 - WSDL 1.1 frente a 2.0: portType pasa a llamarse interface; port, endpoint; definitions, description; y desaparece message. WSDL 2.0 describe el servicio a partir de un modelo abstracto de lo que ofrece y lo separa de los detalles concretos (binding y service).
 - Operaciones en WSDL 1.1: one-way (el servicio recibe y no responde), request-response (recibe y responde), solicit-response (envía y espera respuesta) y notification (envía y no espera respuesta).
-- UDDI: páginas blancas (contacto), amarillas (categoría) y verdes (información técnica). WSIL: documento de inspección en el propio sitio del proveedor; es un método alternativo de descubrimiento.
 - Estilos: documento/literal (el recomendado por WS-I) y RPC/encoded. Enfoques de desarrollo: contract-first (primero el WSDL) o code-first.
 - Pila WS-*: WS-Security (OASIS: firma y cifrado XML de los mensajes y tokens de seguridad: usuario/contraseña, X.509, SAML), WS-Trust (emisión de tokens por un STS), WS-SecureConversation (establecer y compartir contextos de seguridad y derivar claves de sesión), WS-Policy, WS-Addressing, WS-ReliableMessaging, WS-AtomicTransaction y WS-I Basic Profile (interoperabilidad).
-- Ejemplos en la Administración: la Plataforma de Intermediación de Datos y los servicios SCSP, SIR, Notific@ y @firma exponen servicios web SOAP firmados con WS-Security (y cada vez más REST).
 - Java: wsimport genera las clases cliente a partir de un WSDL (-p indica el paquete, -d el directorio de salida, -keep conserva los fuentes): wsimport -p notificaciones notifica.wsdl. wsgen hace lo contrario: genera los artefactos del servicio a partir de la clase. xjc genera clases desde un XSD. Desde Java 11 estas herramientas ya NO vienen en el JDK: se añaden con la implementación de JAX-WS (Metro) y de JAXB.
-- En la Administración: Cl@ve, GEISER, Notific@ y la Plataforma de Intermediación (protocolo SCSP, Sustitución de Certificados en Soporte Papel, versión 3) exponen servicios SOAP; las peticiones se firman con WS-Security.
+- En la Administración: Cl@ve, GEISER, Notific@ y la Plataforma de Intermediación (protocolo SCSP, Sustitución de Certificados en Soporte Papel, versión 3), además de SIR y @firma, exponen servicios SOAP firmados con WS-Security, y cada vez más REST.
 
 ### 6. REST y API web
 REST (Representational State Transfer) es un estilo arquitectónico definido por Roy Fielding en su tesis doctoral (2000). Una API REST expone recursos identificados por URI que se manipulan mediante representaciones (JSON, XML) con los métodos de HTTP.
@@ -191,8 +186,6 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 | Webhook | HTTP | El servidor llama a la dirección del cliente cuando ocurre un evento |
 
 ### 11. Casos resueltos de servicios y API
-Los códigos siguen la RFC 9110; CORS y JWT se han comprobado ejecutándolos.
-
 | Situación | Respuesta | Por qué |
 | --- | --- | --- |
 | Se envía dos veces DELETE /alumnos/25 | 204 y después 404 | Sigue siendo idempotente: importa el estado final del servidor, no que el código se repita |

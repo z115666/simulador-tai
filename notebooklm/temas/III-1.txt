@@ -62,7 +62,7 @@ El Modelo E/R Extendido añade relaciones jerárquicas «es-un» entre un supert
 - Dependencia en EXISTENCIA: la débil no puede existir sin la fuerte. En IDENTIFICACIÓN: además, necesita el identificador de la fuerte para identificarse.
 
 ### 4. Diagramas de Flujo de Datos (DFD) en Métrica v3
-Aunque el análisis funcional también se relaciona con el diseño de sistemas, el tribunal del INAP incluye habitualmente preguntas sobre DFD de Métrica v3 dentro del modelado de sistemas y datos.
+El tribunal pregunta a menudo por las reglas de los DFD de Métrica v3.
 
 | Elemento DFD | Qué representa | Reglas de consistencia (preguntadas en INAP) |
 | --- | --- | --- |
@@ -87,11 +87,11 @@ Propuesto por Edgar F. Codd en 1970, fundamenta todos los SGBD relacionales mode
 
 - Tipos de claves: Superclave (conjunto de atributos que identifica unívocamente cada tupla), Clave Candidata (superclave mínima sin atributos sobrantes), Clave Primaria / PK (clave candidata elegida como identificador principal), Clave Alternativa (candidatas no elegidas) y Clave Ajena / Foránea / FK (atributo que referencia a una PK o clave única de otra tabla o de la misma).
 - Reglas de integridad obligatorias: Integridad de Entidad (ningún atributo de la clave primaria puede tomar valor NULL) e Integridad Referencial (todo valor no nulo de una clave ajena debe existir como valor de la clave primaria referenciada).
-- Las 12 Reglas de Codd (numeradas de 0 a 12): Regla 0 (fundación relacional), 1 (información en tablas), 2 (acceso garantizado), 3 (tratamiento sistemático de nulos), 4 (catálogo dinámico en línea), 5 (sublenguaje completo), 6 (actualización de vistas), 7 (inserción, actualización y supresión de ALTO nivel — nunca «de bajo nivel», trampa literal INAP!), 8 (independencia física), 9 (independencia lógica), 10 (independencia de integridad), 11 (independencia de distribución) y 12 (regla de la no subversión).
+- Reglas de Codd (12, numeradas de 0 a 12; la tabla completa está en el tema II.5): 0 fundación, 1 información, 2 acceso garantizado, 3 nulos, 4 catálogo dinámico en línea, 5 sublenguaje completo, 6 actualización de vistas, 7 inserción, actualización y supresión de ALTO nivel (el examen puso «de bajo nivel»), 8 independencia física, 9 lógica, 10 de integridad, 11 de distribución y 12 no subversión.
 - CRUD: acrónimo de las 4 operaciones básicas sobre datos persistentes: Create, Read, Update y Delete.
 
 ### 6. Transformación del Modelo E/R al Modelo Relacional (paso a tablas)
-Reglas deterministas que aplicas directamente en los supuestos prácticos de Desarrollo del INAP:
+Se aplican directamente en los supuestos de Desarrollo:
 
 | Construcción en el E/R | Transformación al Modelo Relacional |
 | --- | --- |
@@ -149,7 +149,7 @@ El álgebra relacional es el lenguaje formal PROCEDIMENTAL (indica cómo obtener
 - Anomalías de una tabla sin normalizar: de INSERCIÓN (no puedo dar de alta un producto sin un pedido), de BORRADO (al borrar el último pedido pierdo el producto) y de MODIFICACIÓN (cambiar un nombre obliga a tocar muchas filas).
 
 ### 11. Cómo lo pregunta el tribunal del INAP
-Este tema es fijo en la 1.ª parte y abre casi todos los supuestos del Bloque III (interpretando un diagrama E/R real adjunto como figura):
+Tema fijo en la primera parte y arranque de casi todos los supuestos del Bloque III, con un diagrama E/R como figura.
 
 - Conceptos exactos del modelo relacional: grado (columnas) vs. cardinalidad (filas), dominio (conjunto de valores de un atributo), integridad de entidad (PK sin nulos) vs. integridad referencial (FK existente o nula), CRUD y las 12 Reglas de Codd (cuidado con «alto nivel» vs. «bajo nivel»).
 - Métrica v3 E/R Extendido: definición de entidad, qué define a una relación (nombre, cardinalidad y tipo de correspondencia), elipse discontinua = atributo derivado, letra «O» en jerarquía = solapamiento (overlapping).

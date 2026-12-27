@@ -62,7 +62,7 @@ El Modelo E/R Extendido añade relaciones jerárquicas «es-un» entre un supert
 - Dependencia en EXISTENCIA: la débil no puede existir sin la fuerte. En IDENTIFICACIÓN: además, necesita el identificador de la fuerte para identificarse.
 
 ### 4. Diagramas de Flujo de Datos (DFD) en Métrica v3
-Aunque el análisis funcional también se relaciona con el diseño de sistemas, el tribunal del INAP incluye habitualmente preguntas sobre DFD de Métrica v3 dentro del modelado de sistemas y datos.
+El tribunal pregunta a menudo por las reglas de los DFD de Métrica v3.
 
 | Elemento DFD | Qué representa | Reglas de consistencia (preguntadas en INAP) |
 | --- | --- | --- |
@@ -87,11 +87,11 @@ Propuesto por Edgar F. Codd en 1970, fundamenta todos los SGBD relacionales mode
 
 - Tipos de claves: Superclave (conjunto de atributos que identifica unívocamente cada tupla), Clave Candidata (superclave mínima sin atributos sobrantes), Clave Primaria / PK (clave candidata elegida como identificador principal), Clave Alternativa (candidatas no elegidas) y Clave Ajena / Foránea / FK (atributo que referencia a una PK o clave única de otra tabla o de la misma).
 - Reglas de integridad obligatorias: Integridad de Entidad (ningún atributo de la clave primaria puede tomar valor NULL) e Integridad Referencial (todo valor no nulo de una clave ajena debe existir como valor de la clave primaria referenciada).
-- Las 12 Reglas de Codd (numeradas de 0 a 12): Regla 0 (fundación relacional), 1 (información en tablas), 2 (acceso garantizado), 3 (tratamiento sistemático de nulos), 4 (catálogo dinámico en línea), 5 (sublenguaje completo), 6 (actualización de vistas), 7 (inserción, actualización y supresión de ALTO nivel — nunca «de bajo nivel», trampa literal INAP!), 8 (independencia física), 9 (independencia lógica), 10 (independencia de integridad), 11 (independencia de distribución) y 12 (regla de la no subversión).
+- Reglas de Codd (12, numeradas de 0 a 12; la tabla completa está en el tema II.5): 0 fundación, 1 información, 2 acceso garantizado, 3 nulos, 4 catálogo dinámico en línea, 5 sublenguaje completo, 6 actualización de vistas, 7 inserción, actualización y supresión de ALTO nivel (el examen puso «de bajo nivel»), 8 independencia física, 9 lógica, 10 de integridad, 11 de distribución y 12 no subversión.
 - CRUD: acrónimo de las 4 operaciones básicas sobre datos persistentes: Create, Read, Update y Delete.
 
 ### 6. Transformación del Modelo E/R al Modelo Relacional (paso a tablas)
-Reglas deterministas que aplicas directamente en los supuestos prácticos de Desarrollo del INAP:
+Se aplican directamente en los supuestos de Desarrollo:
 
 | Construcción en el E/R | Transformación al Modelo Relacional |
 | --- | --- |
@@ -149,7 +149,7 @@ El álgebra relacional es el lenguaje formal PROCEDIMENTAL (indica cómo obtener
 - Anomalías de una tabla sin normalizar: de INSERCIÓN (no puedo dar de alta un producto sin un pedido), de BORRADO (al borrar el último pedido pierdo el producto) y de MODIFICACIÓN (cambiar un nombre obliga a tocar muchas filas).
 
 ### 11. Cómo lo pregunta el tribunal del INAP
-Este tema es fijo en la 1.ª parte y abre casi todos los supuestos del Bloque III (interpretando un diagrama E/R real adjunto como figura):
+Tema fijo en la primera parte y arranque de casi todos los supuestos del Bloque III, con un diagrama E/R como figura.
 
 - Conceptos exactos del modelo relacional: grado (columnas) vs. cardinalidad (filas), dominio (conjunto de valores de un atributo), integridad de entidad (PK sin nulos) vs. integridad referencial (FK existente o nula), CRUD y las 12 Reglas de Codd (cuidado con «alto nivel» vs. «bajo nivel»).
 - Métrica v3 E/R Extendido: definición de entidad, qué define a una relación (nombre, cardinalidad y tipo de correspondencia), elipse discontinua = atributo derivado, letra «O» en jerarquía = solapamiento (overlapping).
@@ -702,7 +702,7 @@ SQL (Structured Query Language) es el lenguaje declarativo estándar para defini
 Estandarizado por ANSI en 1986 e ISO en 1987 (ISO/IEC 9075), ha evolucionado en hitos clave: SQL-92 (JOIN explícitos y niveles de aislamiento), SQL:1999 (CTEs recursivas, triggers y SQL/PSM), SQL:2003 (funciones de ventana y XML), SQL:2011 (tablas temporales), SQL:2016 (soporte JSON) y la edición vigente ISO/IEC 9075:2023 (SQL:2023, junio de 2023), que añade SQL/PGQ (Property Graph Queries) y amplía el tipo y funciones JSON. En la práctica, cada SGBD añade extensiones procedimentales propias: PL/SQL (Oracle), Transact-SQL o T-SQL (SQL Server), PL/pgSQL (PostgreSQL) y SQL/PSM (MySQL/MariaDB).
 
 ### 2. Clasificación de sentencias SQL: DDL, DML, DCL y TCL
-Distinguir a qué sublenguaje pertenece cada instrucción es una de las preguntas fijas más rentables del tribunal del TAI.
+Saber a qué sublenguaje pertenece cada instrucción es pregunta fija.
 
 | Sublenguaje | Significado | Sentencias principales | Notas de examen |
 | --- | --- | --- | --- |
@@ -822,7 +822,7 @@ Mientras un trigger reacciona a un cambio en los datos (evento de BD), un evento
 - Equivalentes en otros SGBD: en Oracle se utiliza el paquete DBMS_SCHEDULER (sustituto moderno de DBMS_JOB); en SQL Server, el servicio SQL Server Agent (Jobs); en PostgreSQL, extensiones como pg_cron.
 
 ### 11. Diferencias prácticas entre Oracle, SQL Server, PostgreSQL y MySQL
-En los supuestos de Desarrollo del INAP aparecen sentencias concretas de los cuatro SGBD principales. Tener claras sus diferencias sintácticas evita fallos tontos.
+Los supuestos de Desarrollo usan sentencias de los cuatro SGBD.
 
 | Operación | ANSI / PostgreSQL | SQL Server (T-SQL) | Oracle | MySQL |
 | --- | --- | --- | --- | --- |
@@ -877,7 +877,7 @@ Datos: DEP(id, nom) con 1 TIC, 2 RRHH y 3 Legal. EMP(id, nom, sal, dep, jefe) co
 - Alias en el WHERE: SELECT nom AS n FROM emp WHERE n = 'Ana' da error, porque el WHERE se evalúa antes que el SELECT.
 
 ### 14. Cómo lo pregunta el tribunal del INAP
-Con 64 preguntas oficiales (2018–2025), el tema III.3 es el rey práctico del Bloque III. Casi todas sus preguntas se concentran en seis bloques muy reconocibles:
+Son 64 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:
 
 - Clasificación DDL/DML/DCL/TCL: SELECT es DML; DENY y GRANT son DCL; DROP y TRUNCATE son DDL; ROLLBACK y SAVEPOINT son TCL; DELETE borra datos pero NO la estructura ni otros objetos de la BD.
 - Redacción de consultas reales en supuestos: INNER JOIN con clave ajena, GROUP BY + COUNT(*), HAVING sobre grupos, ALTER TABLE ... ADD CONSTRAINT ... UNIQUE, CREATE VIEW, CREATE USER ... IDENTIFIED BY (Oracle), SELECT TOP(10) ... ORDER BY (SQL Server) y DBCC CHECKIDENT.
@@ -1478,7 +1478,7 @@ En la Administración del Estado conviven servidores Jakarta EE tradicionales co
 ### 6. Plataforma .NET: evolución histórica, código abierto y lenguajes
 Microsoft lanzó originalmente .NET Framework (2002) exclusivamente para Windows (su última versión es la 4.8.1, en mantenimiento). Para dar soporte multiplataforma (Windows, Linux y macOS) y código abierto bajo licencia MIT, Microsoft creó .NET Core (2016) y, a partir de .NET 5 (2020), unificó toda la plataforma bajo el nombre único .NET.
 
-La política de ciclo de vida de Microsoft es muy predecible y preguntable: cada noviembre sale una versión mayor; las versiones PARES son LTS (Long-Term Support, 3 años de soporte: .NET 8 LTS, .NET 10 LTS) y las IMPARES son STS (Standard Term Support, 2 años de soporte: .NET 9 STS, .NET 11 STS). .NET 8 y .NET 9 terminaron su soporte el 10-11-2026: quedan con soporte .NET 10 y .NET 11, ambos hasta noviembre de 2028. Los tres lenguajes oficiales soportados en .NET 10 y .NET 11 son C# (orientado a objetos y predominante), F# (multiparadigma con foco funcional) y Visual Basic.
+Ciclo de vida: cada noviembre sale una versión mayor; las versiones PARES son LTS (Long-Term Support, 3 años de soporte: .NET 8 LTS, .NET 10 LTS) y las IMPARES son STS (Standard Term Support, 2 años de soporte: .NET 9 STS, .NET 11 STS). .NET 8 y .NET 9 terminaron su soporte el 10-11-2026: quedan con soporte .NET 10 y .NET 11, ambos hasta noviembre de 2028. Los tres lenguajes oficiales soportados en .NET 10 y .NET 11 son C# (orientado a objetos y predominante), F# (multiparadigma con foco funcional) y Visual Basic.
 
 - .NET es un proyecto de código abierto (open source) liderado por Microsoft y la .NET Foundation.
 - Entornos de desarrollo: Microsoft Visual Studio (IDE completo en Windows) y Visual Studio Code (editor ligero multiplataforma con C# Dev Kit).
@@ -1538,7 +1538,7 @@ Ambas plataformas integran la seguridad a nivel de contenedor o middleware, sepa
 - Consultas parametrizadas: obligatorias tanto en JDBC (PreparedStatement) / JPA como en ADO.NET (SqlParameter) / EF Core para prevenir inyección SQL.
 
 ### 11. Comparativa directa Jakarta EE vs. .NET y novedades 2025–2026
-Esta tabla sintetiza las equivalencias funcionales directas entre ambas plataformas, que el tribunal del INAP pregunta con frecuencia cruzando términos de una y otra.
+El tribunal cruza a menudo los términos de una y otra plataforma.
 
 | Concepto | Ecosistema Java / Jakarta EE | Ecosistema .NET |
 | --- | --- | --- |
@@ -1553,7 +1553,7 @@ Esta tabla sintetiza las equivalencias funcionales directas entre ambas platafor
 | Microservicios | Eclipse MicroProfile / Quarkus / Spring Boot | ASP.NET Core + .NET Aspire |
 | Versiones vigentes (dic. 2026) | Java 25 LTS (2025) · Jakarta EE 11 (jun. 2025) | .NET 10 LTS (nov. 2025) · .NET 11 STS (nov. 2026) |
 
-- Novedad 2025–2026 en Jakarta EE: Jakarta EE 11 (26/06/2025) incorpora Jakarta Data 1.0 (repositorios de datos estandarizados al estilo Spring Data) exige Java 17 como mínimo y admite Java 21 con hilos virtuales (Project Loom). Elimina las especificaciones opcionales: SOAP with Attachments, XML Binding (JAXB) y XML Web Services (JAX-WS), que siguen existiendo por separado.
+- Novedad 2025–2026 en Jakarta EE: Jakarta EE 11 (26/06/2025) incorpora Jakarta Data 1.0 (repositorios de datos estandarizados al estilo Spring Data), exige Java 17 como mínimo y admite Java 21 con hilos virtuales (Project Loom). Elimina las especificaciones opcionales: SOAP with Attachments, XML Binding (JAXB) y XML Web Services (JAX-WS), que siguen existiendo por separado.
 - Novedad 2025–2026 en .NET: .NET 10 LTS (11/11/2025, soporte hasta nov. 2028) y .NET 11 STS (10/11/2026) consolidan Native AOT, C# 14/15 y .NET Aspire para orquestación local de aplicaciones distribuidas.
 - Jakarta EE 12 está en preparación, con Java 21 como mínimo. Mientras no se publique la plataforma completa, la versión vigente es la 11.
 
@@ -1591,7 +1591,7 @@ Ejecutado con .NET 10.
 - Ciclo de soporte: un proyecto que empieza en diciembre de 2026 y no quiere migrar cada año elige .NET 10, que es LTS. .NET 11 (STS) termina en la misma fecha, el 14-11-2028.
 
 ### 14. Cómo lo pregunta el tribunal del INAP
-En las convocatorias 2018–2025 el tema III.5 ha sumado 67 preguntas oficiales (tanto en 1.ª parte como en los supuestos de Desarrollo). El patrón del tribunal es muy claro y repetitivo:
+Son 67 preguntas oficiales entre 2018 y 2025, en la primera parte y en los supuestos. Se repiten:
 
 - Definiciones de arquitectura interna: qué hace el JIT (compila código intermedio a código máquina en tiempo de ejecución), qué hace el CLR (excepciones, memoria, hilos), cómo cargan los ensamblados (bajo demanda, solo si se necesitan) y qué es .NET (plataforma abierta y multiplataforma de Microsoft).
 - Versiones y lenguajes vigentes: lenguajes de .NET 10 (C#, F# y Visual Basic), última versión LTS de .NET (en 2024 fue .NET 8; hoy en diciembre de 2026 la última LTS es .NET 10) y qué es .NET MAUI o Razor.
@@ -1780,7 +1780,7 @@ Arquitectura en la que los clientes solicitan servicios y los servidores los pre
 
 - Capa (tier) física frente a nivel (layer) lógico: varias capas lógicas pueden residir en la misma máquina.
 - Componentes típicos: balanceador de carga, servidor web (Apache httpd, Nginx, IIS: contenido estático y proxy inverso), servidor de aplicaciones (Tomcat, WildFly, Kestrel), servidor de bases de datos, caché (Redis) y colas de mensajes.
-- Escalabilidad vertical (más recursos a la máquina) y horizontal (más máquinas detrás de un balanceador). Alta disponibilidad mediante redundancia y sesiones sin estado o compartidas.
+- Escalabilidad vertical: más recursos en la máquina; tiene techo y no elimina el punto único de fallo. Horizontal: más máquinas tras un balanceador; en los sistemas distribuidos la capacidad crece añadiendo máquinas (preguntado). Alta disponibilidad mediante redundancia y sesiones sin estado o compartidas.
 - Ventajas de la arquitectura multinivel: modularidad, mantenimiento, reutilización, escalabilidad independiente por capa y seguridad (la base de datos no se expone). Inconvenientes: más saltos de red, más latencia y más complejidad. El examen da como INCORRECTO «menor coste de comunicaciones».
 - DTO (Data Transfer Object): objeto sin lógica que transporta datos entre capas. DAO: encapsula el acceso a datos. MVC organiza la capa de presentación; no es lo mismo que tres capas.
 
@@ -1788,7 +1788,7 @@ Arquitectura en la que los clientes solicitan servicios y los servidores los pre
 | Tipo de middleware | Ejemplos |
 | --- | --- |
 | Acceso a datos | ODBC, JDBC, ADO.NET |
-| Llamada a procedimiento remoto | RPC, Java RMI (solo Java), CORBA (OMG: IDL y ORB, multilenguaje), DCOM (Microsoft), gRPC |
+| Llamada a procedimiento remoto | RPC, Java RMI (solo Java), CORBA (OMG: IDL y ORB, multilenguaje), DCOM (Microsoft), XML-RPC, JSON-RPC, gRPC |
 | Orientado a mensajes (MOM) | JMS, AMQP (RabbitMQ), Apache Kafka, MQTT |
 | Monitor de transacciones | CICS, Tuxedo |
 | Servidor de aplicaciones | Tomcat (contenedor web), WildFly, WebLogic, IIS |
@@ -1796,7 +1796,6 @@ Arquitectura en la que los clientes solicitan servicios y los servidores los pre
 
 - RPC: el stub del cliente empaqueta los parámetros (marshalling), los envía y el esqueleto del servidor los desempaqueta.
 - Mensajería: cola punto a punto (un único consumidor por mensaje) frente a publicación-suscripción (cada suscriptor recibe una copia). Desacopla en el tiempo y absorbe picos de carga.
-- Escalado vertical: más recursos en la misma máquina (tiene techo y no elimina el punto único de fallo). Escalado horizontal: más máquinas tras un balanceador; en los sistemas distribuidos la capacidad crece añadiendo máquinas (preguntado).
 - Balanceo: turno rotatorio (round robin), ponderado, menos conexiones o por IP de origen, con comprobaciones de salud. Problema de la sesión: sesiones pegajosas (sticky), sesión compartida (Redis) o servidor sin estado con token.
 - Proxy inverso (Nginx, Apache, HAProxy): delante de los servidores; termina TLS, almacena en caché y balancea. Proxy directo (Squid): delante de los clientes.
 - Alta disponibilidad: redundancia, conmutación por error (failover) y ausencia de puntos únicos de fallo. Un 99,9 % anual equivale a unas 8 horas y 46 minutos de parada.
@@ -1814,7 +1813,6 @@ Arquitectura en la que los clientes solicitan servicios y los servidores los pre
 - SOA (arquitectura orientada a servicios): la funcionalidad se expone como servicios reutilizables, débilmente acoplados y con contratos estándar; suele usar un bus de servicios empresarial (ESB) para orquestar, transformar y enrutar mensajes.
 - Microservicios: aplicación compuesta por servicios pequeños, desplegables de forma independiente, cada uno con su propia base de datos, comunicados por API ligeras (REST, gRPC) o mensajería. Patrones: API Gateway, descubrimiento de servicios, circuit breaker, configuración centralizada, sagas para transacciones distribuidas. Se despliegan en contenedores (tema IV.3).
 - Comunicación síncrona (petición-respuesta: REST, gRPC) frente a asíncrona (mensajería y eventos: colas JMS, RabbitMQ con AMQP, Apache Kafka, MQTT para IoT). Orquestación (un coordinador central) frente a coreografía (cada servicio reacciona a eventos).
-- RPC (llamada a procedimiento remoto) y sus evoluciones: Java RMI, CORBA (ORB e IDL, del OMG), DCOM, XML-RPC, JSON-RPC y gRPC.
 - Principios de SOA: contrato normalizado, bajo acoplamiento, abstracción, reutilización, autonomía, ausencia de estado, capacidad de ser descubierto y de componerse. Componentes: servicio, proveedor, consumidor y registro (preguntado con la PID).
 - Jakarta EE en microservicios: Jakarta RESTful Web Services para REST y MicroProfile para configuración, salud, métricas y tolerancia a fallos.
 
@@ -1823,21 +1821,18 @@ Un servicio web es un componente software que ofrece funcionalidad a través de 
 
 | Estándar | Función |
 | --- | --- |
-| SOAP (W3C) | Protocolo de mensajería basado en XML. Mensaje: Envelope (sobre), Header (cabecera opcional: seguridad, transacciones) y Body (cuerpo), con elemento Fault para errores. Transporte habitual HTTP (también SMTP o JMS) |
+| SOAP (W3C) | Protocolo de mensajería basado en XML. Mensaje: Envelope (sobre), Header (cabecera opcional: seguridad, transacciones) y Body (cuerpo), con el elemento opcional Fault, dentro de Body, para los errores. La última versión es SOAP 1.2: no existen 2.0 ni 2.1. Transporte habitual HTTP (también SMTP o JMS) |
 | WSDL (W3C) | Lenguaje XML que describe el servicio: tipos, mensajes, operaciones (portType/interface), enlaces (binding) y puntos de acceso (service/port). Es el contrato |
-| UDDI (OASIS) | Registro para publicar y descubrir servicios (páginas blancas, amarillas y verdes); hoy en desuso |
+| UDDI (OASIS) | Registro para publicar y descubrir servicios (páginas blancas: contacto; amarillas: categoría; verdes: información técnica); hoy en desuso |
 | WSIL (Web Services Inspection Language) | Permite inspeccionar un sitio para descubrir los servicios que ofrece, de forma descentralizada |
 | XML Schema (XSD) | Define los tipos de datos de los mensajes |
 
-- Mensaje SOAP: Envelope (raíz, obligatorio), Header (opcional), Body (obligatorio) y Fault (opcional, dentro de Body, para errores). SOAP 1.2 es la última versión; no existen 2.0 ni 2.1.
 - WSDL 1.1 frente a 2.0: portType pasa a llamarse interface; port, endpoint; definitions, description; y desaparece message. WSDL 2.0 describe el servicio a partir de un modelo abstracto de lo que ofrece y lo separa de los detalles concretos (binding y service).
 - Operaciones en WSDL 1.1: one-way (el servicio recibe y no responde), request-response (recibe y responde), solicit-response (envía y espera respuesta) y notification (envía y no espera respuesta).
-- UDDI: páginas blancas (contacto), amarillas (categoría) y verdes (información técnica). WSIL: documento de inspección en el propio sitio del proveedor; es un método alternativo de descubrimiento.
 - Estilos: documento/literal (el recomendado por WS-I) y RPC/encoded. Enfoques de desarrollo: contract-first (primero el WSDL) o code-first.
 - Pila WS-*: WS-Security (OASIS: firma y cifrado XML de los mensajes y tokens de seguridad: usuario/contraseña, X.509, SAML), WS-Trust (emisión de tokens por un STS), WS-SecureConversation (establecer y compartir contextos de seguridad y derivar claves de sesión), WS-Policy, WS-Addressing, WS-ReliableMessaging, WS-AtomicTransaction y WS-I Basic Profile (interoperabilidad).
-- Ejemplos en la Administración: la Plataforma de Intermediación de Datos y los servicios SCSP, SIR, Notific@ y @firma exponen servicios web SOAP firmados con WS-Security (y cada vez más REST).
 - Java: wsimport genera las clases cliente a partir de un WSDL (-p indica el paquete, -d el directorio de salida, -keep conserva los fuentes): wsimport -p notificaciones notifica.wsdl. wsgen hace lo contrario: genera los artefactos del servicio a partir de la clase. xjc genera clases desde un XSD. Desde Java 11 estas herramientas ya NO vienen en el JDK: se añaden con la implementación de JAX-WS (Metro) y de JAXB.
-- En la Administración: Cl@ve, GEISER, Notific@ y la Plataforma de Intermediación (protocolo SCSP, Sustitución de Certificados en Soporte Papel, versión 3) exponen servicios SOAP; las peticiones se firman con WS-Security.
+- En la Administración: Cl@ve, GEISER, Notific@ y la Plataforma de Intermediación (protocolo SCSP, Sustitución de Certificados en Soporte Papel, versión 3), además de SIR y @firma, exponen servicios SOAP firmados con WS-Security, y cada vez más REST.
 
 ### 6. REST y API web
 REST (Representational State Transfer) es un estilo arquitectónico definido por Roy Fielding en su tesis doctoral (2000). Una API REST expone recursos identificados por URI que se manipulan mediante representaciones (JSON, XML) con los métodos de HTTP.
@@ -1919,8 +1914,6 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 | Webhook | HTTP | El servidor llama a la dirección del cliente cuando ocurre un evento |
 
 ### 11. Casos resueltos de servicios y API
-Los códigos siguen la RFC 9110; CORS y JWT se han comprobado ejecutándolos.
-
 | Situación | Respuesta | Por qué |
 | --- | --- | --- |
 | Se envía dos veces DELETE /alumnos/25 | 204 y después 404 | Sigue siendo idempotente: importa el estado final del servidor, no que el código se repita |
@@ -2246,8 +2239,6 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 - Escritorio: Electron y Tauri (aplicaciones con tecnologías web) y .NET MAUI o WinUI.
 
 ### 15. JavaScript resuelto línea a línea
-Resultados obtenidos con Node.js 22.
-
 | Expresión | Resultado | Por qué |
 | --- | --- | --- |
 | "5" + 3 · "5" - 3 | "53" · 2 | + concatena si hay un texto; - siempre convierte a número |
@@ -2270,8 +2261,6 @@ Resultados obtenidos con Node.js 22.
 - JSON.stringify({a: undefined, b: null}) → {"b":null}: las propiedades undefined y las funciones se omiten.
 
 ### 16. CSS, formularios y XML resueltos
-CSS y formularios comprobados en Chromium; XML, con libxml2.
-
 | Caso | Resultado | Por qué |
 | --- | --- | --- |
 | #m a frente a .x.y.z a.k | Gana #m a | (1,0,1) contra (0,4,1): un id gana a cualquier número de clases |
@@ -2789,7 +2778,7 @@ En Git, el directorio oculto .git almacena la estructura interna del repositorio
 | Repositorio bare | Repositorio sin directorio de trabajo (solo contenido .git); sirve como remoto compartido para hacer push/pull | git init --bare |
 
 ### 2. Comandos esenciales de Git y estrategias de ramificación
-El tribunal del INAP pregunta con frecuencia qué hace cada comando de Git en situaciones reales de equipo (supuestos de Desarrollo).
+Se pregunta qué hace cada orden en una situación de equipo.
 
 | Comando Git | Qué hace exactamente | Diferencia clave |
 | --- | --- | --- |
@@ -2805,8 +2794,6 @@ El tribunal del INAP pregunta con frecuencia qué hace cada comando de Git en si
 - Flujos de ramas: Git Flow (main, develop, feature/*, release/*, hotfix/* — útil para versiones planificadas), GitHub Flow (main siempre desplegable + ramas cortas + Pull Request) y Trunk-Based Development (integración continua diaria sobre main con feature flags).
 
 ### 3. Generación de código, formateo, análisis estático y documentación
-La calidad mantenible de un proyecto se apoya en herramientas automatizadas de construcción, estilo, documentación viva y análisis de deuda técnica.
-
 | Categoría | Herramientas estándar | Función principal |
 | --- | --- | --- |
 | Construcción y dependencias | Maven (pom.xml), Gradle, npm/pnpm (package.json), NuGet (.csproj) | Resolución de dependencias, compilación, empaquetado y versionado |
@@ -2949,8 +2936,6 @@ Secuencias ejecutadas con Git. Hay un fichero "y" añadido en el último commit.
 - Workflow mínimo: on: [push] · jobs: test: runs-on: ubuntu-latest · steps: - uses: actions/checkout@v4 - run: mvn test. Sin checkout, la máquina no tiene el código.
 
 ### 14. Cómo lo pregunta el tribunal del INAP
-Este tema aparece con fuerza tanto en la 1.ª parte como en los supuestos prácticos de Desarrollo (donde el equipo configura Git, pruebas unitarias y pipelines):
-
 - Git práctico: estado Staged, qué hace git commit, git clone, git fetch (descarga sin mezclar), git tag (listar etiquetas), git cherry-pick (traer un commit concreto), estructura interna (Objects, References, Index, Reflogs) y repositorio bare.
 - CI/CD y plataformas: ruta exacta de workflows de GitHub Actions (.github/workflows/*.yml o *.yaml), qué es una Pull Request, qué es Prettier (formateador), pom.xml (versión en Maven) y TFS/Azure DevOps (Microsoft).
 - Metodologías: 3 roles de Scrum, Sprint Retrospective (mejorar cómo trabaja el equipo), principio del Manifiesto Ágil (simplicidad = maximizar trabajo NO realizado; aceptar cambios tardíos), matriz RACI, procesos/pruebas de Métrica v3 (integración, rendimiento, Equipo de Proyecto en manuales).

@@ -474,6 +474,10 @@
   }
 
   const VERIF = window.TAI_VERIF || {};
+  /* Preguntas oficiales por apartado (recuento automático y orientativo): sirve para saber dónde insistir */
+  const IMP = window.TAI_IMPORTANCIA || {};
+  const impDe = (k, i) => Number((IMP[k] || {})[i]) || 0;
+  const estrella = (k, i, cls) => { const n = impDe(k, i); return n ? ` <span class="${cls}" title="Preguntas oficiales de este apartado en 2018-2025 (orientativo)">★ ${n}<span class="sr-only"> preguntas oficiales</span></span>` : ''; };
   function verifHTML(k) {
     const v = VERIF[k];
     if (v && v.n === 'parcial') return `<p class="verif"><b>Contrastado en parte el ${esc(v.f)}.</b> ${esc(v.d)}</p>`;
@@ -492,7 +496,7 @@
         ${verifHTML(k)}
         ${x.clave && x.clave.length ? `<aside class="callout key" id="sec-clave"><h2>${ico('target')} Ideas clave para el examen</h2><ul>${x.clave.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></aside>` : ''}
         ${x.normas && x.normas.length ? `<p class="label" style="margin-top:16px">Normativa y referencias</p><div class="normas">${x.normas.map((n) => safeUrl(n.url) ? `<a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener noreferrer">${esc(n.nombre)} ${print ? '' : ico('ext', 'sm')}</a>` : `<span>${esc(n.nombre)}</span>`).join('')}</div>` : ''}
-        ${(x.secciones || []).map((s, i) => `<section id="sec-${i}"><h2>${esc(s.h)}</h2>${paras(s.p)}
+        ${(x.secciones || []).map((s, i) => `<section id="sec-${i}"><h2>${esc(s.h)}${estrella(k, i, 'imp')}</h2>${paras(s.p)}
           ${s.tabla ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table><thead><tr>${s.tabla.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.tabla.rows.map((r) => `<tr>${r.map((c, j) => j === 0 ? `<th scope="row" style="background:transparent;font-weight:700;color:var(--ink)">${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
           ${s.lista ? `<ul>${s.lista.map((li) => `<li>${esc(li)}</li>`).join('')}</ul>` : ''}</section>`).join('')}
         ${x.trampas && x.trampas.length ? `<aside class="callout trap" id="sec-trampas"><h2>${ico('alert')} Trampas habituales del tribunal</h2><ul>${x.trampas.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></aside>` : ''}
@@ -529,10 +533,8 @@
     const ul = (arr, cls = '') => `<ul class="pt-list ${cls}">${arr.map((li) => `<li>${lead(li)}</li>`).join('')}</ul>`;
     const nInap = inapCount[k] || 0;
     const date = new Date().toLocaleDateString('es-ES');
-    const kind = chuleta ? 'Esquema de repaso' : 'Tema completo';
-    const body = chuleta
-      ? secs.filter((s) => s.tabla).map((s) => { const [n, t] = head(s.h, 0); return `<section class="pt-sec"><h2><span class="pt-n">${esc(n)}</span>${esc(t)}</h2>${table(s.tabla)}</section>`; }).join('')
-      : secs.map((s, i) => { const [n, t] = head(s.h, i); return `<section class="pt-sec"><h2><span class="pt-n">${esc(n)}</span>${esc(t)}</h2>${[].concat(s.p || []).map((p) => `<p>${esc(p)}</p>`).join('')}${s.tabla ? table(s.tabla) : ''}${s.lista ? ul(s.lista) : ''}</section>`; }).join('');
+    const kind = chuleta ? 'Repaso' : 'Tema'; const ver = VERIF[k];
+    const body = chuleta ? '' : secs.map((s, i) => { const [n, t] = head(s.h, i); return `<section class="pt-sec"><h2><span class="pt-n">${esc(n)}</span><span>${esc(t)}${estrella(k, i, 'pt-imp')}</span></h2>${[].concat(s.p || []).map((p) => `<p>${esc(p)}</p>`).join('')}${s.tabla ? table(s.tabla) : ''}${s.lista ? ul(s.lista) : ''}</section>`; }).join('');
     return `<article class="pt blq-${tp.b}">
       <header class="pt-head">
         <p class="pt-band"><span>Oposición TAI · C1 · AGE</span><span>${esc(kind)} · Bloque ${tp.b}</span></p>
@@ -540,16 +542,14 @@
         <p class="pt-meta">Bloque ${tp.b} · ${esc(PRG.bloques[tp.b].nombre)} · ${nInap} preguntas oficiales INAP 2018-2025 · ${esc(pesoLabel(k).t)}</p>
       </header>
       <p class="pt-epi"><b>Epígrafe oficial:</b> ${esc(tp.enun)} <span class="pt-muted">(${esc(PRG.boe)})</span></p>
-      ${verifHTML(k)}
-      ${!chuleta && x.resumen ? `<p class="pt-res">${esc(x.resumen)}</p>` : ''}
-      ${!chuleta && secs.length ? `<nav class="pt-toc"><p class="pt-lbl">Índice del tema</p><ol>${secs.map((s, i) => { const [n, t] = head(s.h, i); return `<li><span>${esc(n)}.</span> ${esc(t)}</li>`; }).join('')}${x.trampas && x.trampas.length ? '<li><span>⚠</span> Trampas del tribunal</li>' : ''}${x.flashcards && x.flashcards.length ? '<li><span>✓</span> Autoevaluación</li>' : ''}</ol></nav>` : ''}
+      ${!chuleta && secs.length ? `<nav class="pt-toc"><p class="pt-lbl">Índice del tema</p><ol>${secs.map((s, i) => { const [n, t] = head(s.h, i); return `<li><span>${esc(n)}.</span> ${esc(t)}${estrella(k, i, 'pt-imp')}</li>`; }).join('')}${x.trampas && x.trampas.length ? '<li><span>⚠</span> Trampas del tribunal</li>' : ''}${x.flashcards && x.flashcards.length ? '<li><span>✓</span> Autoevaluación</li>' : ''}</ol>${IMP[k] ? '<p class="pt-leg">★ n: preguntas oficiales de 2018-2025 sobre ese apartado (recuento orientativo). Empieza por los números más altos.</p>' : ''}</nav>` : ''}
       ${x.clave && x.clave.length ? `<section class="pt-box pt-key"><h2>${chuleta ? 'Lo que tienes que saber el día del examen' : 'Ideas clave para el examen'}</h2><ol>${x.clave.map((t) => `<li>${lead(t)}</li>`).join('')}</ol></section>` : ''}
-      ${!chuleta && x.normas && x.normas.length ? `<section class="pt-norm"><p class="pt-lbl">Normativa y referencias</p><ul>${x.normas.map((n) => `<li>${esc(n.nombre)}${safeUrl(n.url) ? ` <span class="pt-url">${esc(safeUrl(n.url))}</span>` : ''}</li>`).join('')}</ul></section>` : ''}
+${!chuleta && x.normas && x.normas.length ? `<p class="pt-norm"><b>Normas y referencias:</b> ${x.normas.map((n) => esc(n.nombre)).join(' · ')}.</p>` : ''}
       ${body}
       ${x.trampas && x.trampas.length ? `<section class="pt-box pt-trap"><h2>⚠ Trampas habituales del tribunal</h2><ol>${x.trampas.map((t) => `<li>${lead(t)}</li>`).join('')}</ol></section>` : ''}
       ${x.flashcards && x.flashcards.length ? `<section class="pt-sec pt-auto"><h2><span class="pt-n">✓</span>Autoevaluación: tapa la columna derecha y respóndete</h2><table class="pt-tab pt-fc"><thead><tr><th scope="col">N.º</th><th scope="col">Pregunta</th><th scope="col">Respuesta</th></tr></thead><tbody>${x.flashcards.map((c, i) => `<tr><td>${i + 1}</td><th scope="row">${esc(c.f)}</th><td>${esc(c.b)}</td></tr>`).join('')}</tbody></table></section>` : ''}
       ${!chuleta && S.notas[k] ? `<section class="pt-box pt-notes"><h2>Mis apuntes</h2><p>${esc(S.notas[k])}</p></section>` : ''}
-      <p class="pt-foot">TAI Campus · Tema ${tp.b}.${tp.t} · Impreso el ${date} · Contrasta la normativa con el texto consolidado del BOE.</p>
+      <p class="pt-foot">TAI Campus · Tema ${tp.b}.${tp.t} · Impreso el ${date}${ver ? ` · Contenido revisado el ${esc(ver.f)}${ver.n === 'ok' ? '' : ' (en la app se indica qué datos faltan por contrastar)'}` : ''}.</p>
     </article>`;
   }
   function temaOficiales(k, turno = 'all') {
@@ -707,11 +707,11 @@
   function printMenu(k) {
     openSheet('Imprimir o guardar en PDF', `<p class="small muted">Se abre el diálogo de impresión del navegador. Para obtener un PDF elige «Guardar como PDF» como impresora (en el móvil: Compartir → Imprimir → pellizcar la vista previa → Guardar).</p>
       <div class="stack">
-        <button class="btn" type="button" data-print="${k}">${ico('book', 'sm')} Tema completo</button>
-        <button class="btn secondary" type="button" data-print="chuleta:${k}">${ico('target', 'sm')} Chuleta (resumen para repasar)</button>
+        <button class="btn" type="button" data-print="${k}">${ico('book', 'sm')} Tema para estudiar</button>
+        <button class="btn secondary" type="button" data-print="chuleta:${k}">${ico('target', 'sm')} Repaso: ideas clave, trampas y autoevaluación</button>
         ${EST ? `<button class="btn secondary" type="button" data-print="mapa:${k}">${ico('mapa', 'sm')} Mapa mental</button>` : ''}
         <button class="btn secondary" type="button" data-print="exam:${k}">${ico('test', 'sm')} Preguntas oficiales con solución</button>
-        <button class="btn secondary" type="button" data-print="pack:${k}">${ico('print', 'sm')} Todo: tema + chuleta + preguntas</button>
+        <button class="btn secondary" type="button" data-print="pack:${k}">${ico('print', 'sm')} Todo junto: tema y preguntas oficiales</button>
       </div>`);
   }
   function printTemas(scope) {
@@ -719,7 +719,7 @@
     const [kind, k1] = scope.includes(':') ? scope.split(':') : ['tema', scope];
     const keys = k1 === 'ALL' ? TEMAS.map((t) => t.key) : BLQS.includes(k1) ? TEMAS.filter((t) => t.b === k1).map((t) => t.key) : [k1];
     if (!keys.every((k) => TMAP[k])) return;
-    const one = (k) => kind === 'chuleta' ? printTemaHTML(k, { chuleta: true }) : kind === 'exam' ? printExamQsHTML(k) : kind === 'mapa' ? printMapaHTML(k) : kind === 'pack' ? printTemaHTML(k) + printTemaHTML(k, { chuleta: true }) + printExamQsHTML(k) : printTemaHTML(k);
+    const one = (k) => kind === 'chuleta' ? printTemaHTML(k, { chuleta: true }) : kind === 'exam' ? printExamQsHTML(k) : kind === 'mapa' ? printMapaHTML(k) : kind === 'pack' ? printTemaHTML(k) + printExamQsHTML(k) : printTemaHTML(k);
     const pa = $('#printArea');
     pa.innerHTML = `${keys.length > 1 ? `<article class="pt pt-cover"><p class="pt-band"><span>Oposición TAI · C1 · AGE</span><span>${esc(PRG.boe)}</span></p><h1>Temario TAI · ${k1 === 'ALL' ? 'completo' : 'Bloque ' + esc(k1)}</h1><p class="pt-meta">${esc(PRG.convocatoria)}</p><ol class="pt-cover-list">${keys.map((k) => `<li><b>${esc(TMAP[k].b + '.' + TMAP[k].t)}</b> ${esc(TMAP[k].tit)}</li>`).join('')}</ol><p class="pt-foot">Impreso el ${new Date().toLocaleDateString('es-ES')}.</p></article>` : ''}${keys.map(one).join('')}`;
     setTimeout(() => window.print(), 60);
