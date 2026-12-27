@@ -15231,6 +15231,111 @@
    "c": 1,
    "e": "Art. 79.4.g de la Ley 4/2023: la denegación de acceso a establecimientos, bienes y servicios por esos motivos es muy grave (multa de 10.001 a 150.000 euros, art. 80.3).",
    "src": "propia"
+  },
+  {
+   "id": "P1016",
+   "b": "IV",
+   "t": 1,
+   "q": "¿Cuál es la situación de WSUS en diciembre de 2026?",
+   "o": [
+    "En desarrollo activo con nuevas funciones cada año",
+    "Retirado y sin soporte en Windows Server 2025",
+    "En desuso, pero con soporte en Windows Server 2025",
+    "Sustituido por Configuration Manager en Windows Server 2025"
+   ],
+   "c": 2,
+   "e": "Microsoft lo declaró en desuso en septiembre de 2024. Funciona y tiene soporte mientras lo tenga cada versión del servidor, sin nuevas funciones.",
+   "src": "propia"
+  },
+  {
+   "id": "P1017",
+   "b": "IV",
+   "t": 3,
+   "q": "Un contenedor no reacciona a la señal de docker stop. ¿Qué ocurre por defecto?",
+   "o": [
+    "A los 60 segundos recibe SIGHUP",
+    "A los 10 segundos recibe SIGKILL",
+    "Pasa a estado de pausa indefinida",
+    "Sigue en marcha hasta ejecutar docker rm"
+   ],
+   "c": 1,
+   "e": "docker stop envía SIGTERM, espera 10 segundos (opción -t) y después envía SIGKILL. docker kill envía SIGKILL directamente.",
+   "src": "propia"
+  },
+  {
+   "id": "P1018",
+   "b": "IV",
+   "t": 6,
+   "q": "¿Qué rango de la banda de 6 GHz está abierto al uso común de wifi en España?",
+   "o": [
+    "6.425-7.125 MHz",
+    "5.725-5.875 MHz",
+    "5.945-7.125 MHz",
+    "5.945-6.425 MHz"
+   ],
+   "c": 3,
+   "e": "Es la parte baja de los 6 GHz. 5.945-7.125 MHz sería la banda completa de otras regiones y 5.725-5.875 MHz es ISM de 5 GHz.",
+   "src": "propia"
+  },
+  {
+   "id": "P1019",
+   "b": "IV",
+   "t": 6,
+   "q": "¿Cuál es el primer nombre de generación que la Wi-Fi Alliance usa oficialmente?",
+   "o": [
+    "Wi-Fi 5 (802.11ac)",
+    "Wi-Fi 3 (802.11g)",
+    "Wi-Fi 1 (802.11b)",
+    "Wi-Fi 4 (802.11n)"
+   ],
+   "c": 3,
+   "e": "Wi-Fi 1, 2 y 3 son nombres informales, puestos después por deducción.",
+   "src": "propia"
+  },
+  {
+   "id": "P1020",
+   "b": "II",
+   "t": 3,
+   "q": "¿Qué formato de la familia PDF está pensado para el intercambio de documentos de ingeniería?",
+   "o": [
+    "PDF/VT",
+    "PDF/UA",
+    "PDF/E",
+    "PDF/X"
+   ],
+   "c": 2,
+   "e": "PDF/E (ISO 24517). PDF/X es para preimpresión, PDF/VT para impresión variable y PDF/UA para accesibilidad.",
+   "src": "propia"
+  },
+  {
+   "id": "P1021",
+   "b": "II",
+   "t": 4,
+   "q": "¿Qué función ofrece NTFS y NO ofrece ReFS?",
+   "o": [
+    "Las sumas de comprobación de metadatos",
+    "Las listas de control de acceso",
+    "El cifrado de volumen con BitLocker",
+    "El cifrado de ficheros EFS"
+   ],
+   "c": 3,
+   "e": "ReFS admite ACL y BitLocker y añade sumas de comprobación, pero no el cifrado por fichero EFS ni las cuotas.",
+   "src": "propia"
+  },
+  {
+   "id": "P1022",
+   "b": "III",
+   "t": 2,
+   "q": "En F# se escribe let x = 5 y después x <- 6. ¿Qué ocurre?",
+   "o": [
+    "Lanza una excepción durante la ejecución",
+    "x pasa a valer 6 sin ningún aviso",
+    "Crea una segunda variable x que vale 6",
+    "No compila, porque x no es mutable"
+   ],
+   "c": 3,
+   "e": "Los valores son inmutables por defecto (error FS0027). Hay que declarar let mutable x = 5.",
+   "src": "propia"
   }
  ],
  "supuestos": [

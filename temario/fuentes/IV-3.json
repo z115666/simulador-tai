@@ -103,7 +103,7 @@
      ],
      [
       "POP3 (Post Office Protocol v3)",
-      "110 (STARTTLS) · 995 (POP3S sobre TLS)",
+      "110 (con la orden STLS pasa a TLS) · 995 (POP3S sobre TLS)",
       "Descarga el correo al cliente local (por defecto borra del servidor); NO sincroniza carpetas entre dispositivos. Comandos: USER, PASS, STAT (n.º mensajes y tamaño), LIST, RETR, DELE, QUIT"
      ],
      [
@@ -184,7 +184,7 @@
      ],
      [
       "docker stop <id> vs. docker kill <id>",
-      "stop envía SIGTERM (parada ordenada); kill envía SIGKILL (interrupción inmediata forzosa)",
+      "stop envía SIGTERM (parada ordenada) y, si el contenedor no termina en 10 segundos (se cambia con -t), SIGKILL; kill envía SIGKILL (interrupción inmediata forzosa)",
       "En supuesto 2025 A se pide interrumpir inmediatamente → docker kill"
      ],
      [

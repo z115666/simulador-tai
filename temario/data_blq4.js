@@ -442,7 +442,7 @@ window.TAI_TEMARIO.IV = [
     "lista": [
      "Instalar el rol NO convierte el servidor en controlador de dominio: después hay que promoverlo con Install-ADDSDomainController o Install-ADDSForest.",
      "PowerShell 7 (antes PowerShell Core) es de código abierto y funciona en Windows, Linux y macOS. Windows PowerShell 5.1 viene con Windows.",
-     "WSUS distribuye las actualizaciones de Microsoft dentro de la organización."
+     "WSUS distribuye las actualizaciones de Microsoft dentro de la organización. Está en desuso (deprecated) desde septiembre de 2024: funciona y tiene soporte en Windows Server 2025 y anteriores, pero sin novedades. Windows Server 2028, anunciado en noviembre de 2026 y aún en versión preliminar, ya no lo incluye, ni tampoco WMIC, VBScript ni WINS. Microsoft recomienda Intune y Windows Autopatch para puestos y Azure Update Manager para servidores."
     ]
    },
    {
@@ -602,7 +602,8 @@ window.TAI_TEMARIO.IV = [
    "Kerberos falla si la hora difiere más de 5 minutos entre cliente y controlador.",
    "umask no resta aritméticamente: con 033, un fichero nace 644.",
    "uniq solo elimina repetidos contiguos: antes hay que ordenar con sort.",
-   "«> fichero 2>&1» guarda también los errores; al revés, no."
+   "«> fichero 2>&1» guarda también los errores; al revés, no.",
+   "WSUS sigue teniendo soporte en Windows Server 2025, aunque Microsoft ya no lo desarrolla."
   ],
   "flashcards": [
    {
@@ -684,6 +685,10 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "Nodos de Salt",
     "b": "Master (control) y minions (gestionados)."
+   },
+   {
+    "f": "Situación de WSUS",
+    "b": "En desuso desde septiembre de 2024; con soporte en Windows Server 2025 y anteriores; eliminado en Windows Server 2028 (preliminar)."
    }
   ]
  },
@@ -1406,7 +1411,7 @@ window.TAI_TEMARIO.IV = [
       ],
       [
        "POP3 (Post Office Protocol v3)",
-       "110 (STARTTLS) · 995 (POP3S sobre TLS)",
+       "110 (con la orden STLS pasa a TLS) · 995 (POP3S sobre TLS)",
        "Descarga el correo al cliente local (por defecto borra del servidor); NO sincroniza carpetas entre dispositivos. Comandos: USER, PASS, STAT (n.º mensajes y tamaño), LIST, RETR, DELE, QUIT"
       ],
       [
@@ -1487,7 +1492,7 @@ window.TAI_TEMARIO.IV = [
       ],
       [
        "docker stop <id> vs. docker kill <id>",
-       "stop envía SIGTERM (parada ordenada); kill envía SIGKILL (interrupción inmediata forzosa)",
+       "stop envía SIGTERM (parada ordenada) y, si el contenedor no termina en 10 segundos (se cambia con -t), SIGKILL; kill envía SIGKILL (interrupción inmediata forzosa)",
        "En supuesto 2025 A se pide interrumpir inmediatamente → docker kill"
       ],
       [
@@ -2770,7 +2775,7 @@ window.TAI_TEMARIO.IV = [
    {
     "h": "10. Criptografía actual y poscuántica",
     "lista": [
-     "Recomendaciones vigentes (CCN-STIC 807 y guías del NIST): AES-128/256 (modos GCM o CCM, autenticados), SHA-2 (SHA-256 o superior) y SHA-3, RSA de al menos 3072 bits para nuevos sistemas (los prestadores de servicios de confianza solo pueden seguir con RSA de 2048 hasta el 31-12-2026), curvas elípticas (P-256 o superior, Ed25519) y TLS 1.2 como mínimo, mejor TLS 1.3. MD5, SHA-1, DES, 3DES y RC4 se consideran inseguros.",
+     "Recomendaciones vigentes (CCN-STIC 807 y guías del NIST): AES-128/256 (modos GCM o CCM, autenticados), SHA-2 (SHA-256 o superior) y SHA-3, RSA de al menos 3072 bits para nuevos sistemas (el plazo de los prestadores de servicios de confianza para usar RSA de 2048 termina el 31-12-2026), curvas elípticas (P-256 o superior, Ed25519) y TLS 1.2 como mínimo, mejor TLS 1.3. MD5, SHA-1, DES, 3DES y RC4 se consideran inseguros.",
      "Criptografía poscuántica: un ordenador cuántico suficientemente grande rompería RSA y las curvas elípticas (algoritmo de Shor). En agosto de 2024 el NIST publicó los primeros estándares: FIPS 203 (ML-KEM, encapsulado de claves, derivado de CRYSTALS-Kyber), FIPS 204 (ML-DSA, firma, de CRYSTALS-Dilithium) y FIPS 205 (SLH-DSA, firma basada en hash, de SPHINCS+). La transición se hace con esquemas híbridos (clásico + poscuántico) y con agilidad criptográfica; el riesgo «capturar ahora, descifrar después» afecta ya a la información con larga vida de confidencialidad.",
      "Los algoritmos simétricos y los hash resisten mejor: basta con duplicar la longitud de clave (AES-256) frente al algoritmo de Grover."
     ]
@@ -3489,7 +3494,9 @@ window.TAI_TEMARIO.IV = [
      "Seguridad: WEP (RC4, roto, no usar), WPA (TKIP, transitorio), WPA2 (AES-CCMP; Personal con clave compartida PSK o Enterprise con 802.1X), WPA3 (2018): en modo Personal usa SAE (Simultaneous Authentication of Equals), que resiste los ataques de diccionario fuera de línea; en modo Enterprise usa 802.1X con un servidor RADIUS y EAP (EAP-TLS con certificados es el método más seguro, pero no el único) y ofrece un modo de 192 bits con GCMP-256. WPA3 obliga a proteger las tramas de gestión (PMF). Surgió, entre otros motivos, tras el ataque KRACK contra WPA2 (preguntado en 2019).",
      "WPS (Wi-Fi Protected Setup): conexión simplificada con PIN, botón (PBC), NFC o USB. El método PIN es vulnerable a fuerza bruta: debe desactivarse.",
      "Amenazas: punto de acceso falso o gemelo malvado (evil twin), desautenticación, escucha, wardriving. Medidas: WPA3 o WPA2-Enterprise, segmentar invitados, WIPS (sistema de prevención de intrusiones inalámbricas), y la guía CCN-STIC 816 (Seguridad en redes inalámbricas en el ENS).",
-     "Portal cautivo: página web que controla el acceso de los usuarios a una red, normalmente inalámbrica y de invitados."
+     "Portal cautivo: página web que controla el acceso de los usuarios a una red, normalmente inalámbrica y de invitados.",
+     "Los nombres oficiales de la Wi-Fi Alliance empiezan en Wi-Fi 4. «Wi-Fi 1, 2 y 3» son una numeración informal hacia atrás: si preguntan por el nombre oficial de 802.11g, no lo tiene.",
+     "Bandas de uso común en España: 2.400-2.483,5 MHz; 5.150-5.350 y 5.470-5.725 MHz, y, en la parte baja de los 6 GHz, 5.945-6.425 MHz (recogida en el CNAF de 2026). El tramo 5.150-5.250 MHz es para interiores, con un máximo de 200 mW. Entre 5.470 y 5.725 MHz se permite el exterior, con selección dinámica de frecuencia (DFS) para no interferir con los radares."
     ]
    },
    {
@@ -3675,7 +3682,8 @@ window.TAI_TEMARIO.IV = [
    "3 dB es el doble de potencia y 10 dB, diez veces: los decibelios se suman, las veces se multiplican.",
    "En la fórmula de Shannon, S/N va en veces, no en dB: 30 dB son 1.000.",
    "Baudios no es bit/s: hay que multiplicar por los bits de cada símbolo.",
-   "Cat 7 y 7A no usan RJ45 ni dan 25 o 40 Gbit/s: para eso hace falta Cat 8 (hasta 30 m)."
+   "Cat 7 y 7A no usan RJ45 ni dan 25 o 40 Gbit/s: para eso hace falta Cat 8 (hasta 30 m).",
+   "En Europa, Wi-Fi 6E y 7 solo usan la parte baja de los 6 GHz (5.945-6.425 MHz)."
   ],
   "flashcards": [
    {
@@ -3749,6 +3757,10 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "Potencia de 0 dBm, 20 dBm y 30 dBm",
     "b": "1 mW, 100 mW y 1 W."
+   },
+   {
+    "f": "Banda de 6 GHz para wifi en España",
+    "b": "5.945-6.425 MHz."
    }
   ]
  },

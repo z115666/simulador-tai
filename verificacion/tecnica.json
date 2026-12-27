@@ -2778,6 +2778,66 @@
    "dato": "Principio de simplicidad",
    "fuente": "https://agilemanifesto.org/iso/es/principles.html",
    "fecha": "2026-12-27"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "WSUS en desuso desde el 20-9-2024",
+   "fuente": "https://techcommunity.microsoft.com/blog/windows-itpro-blog/windows-server-update-services-wsus-deprecation/4250436",
+   "fecha": "2026-12-27"
+  },
+  {
+   "tema": "IV-1",
+   "dato": "Windows Server 2028 (preliminar) sin WSUS, WMIC, VBScript ni WINS",
+   "fuente": "https://www.bleepingcomputer.com/news/microsoft/microsoft-removes-wsus-server-role-in-windows-server-2028/",
+   "fecha": "2026-12-27"
+  },
+  {
+   "tema": "IV-6",
+   "dato": "Bandas de 5 y 6 GHz de uso común",
+   "fuente": "wireless-regdb 2026.05.30 y nota de URE sobre el CNAF 2026",
+   "fecha": "2026-12-27"
+  },
+  {
+   "tema": "IV-6",
+   "dato": "Nombres oficiales de generación desde Wi-Fi 4",
+   "fuente": "https://www.wi-fi.org/system/files/Generational_Wi-Fi_User_Guide_202304.pdf",
+   "fecha": "2026-12-27"
+  },
+  {
+   "tema": "II-3",
+   "dato": "Normas ISO de la familia PDF",
+   "fuente": "https://www.pdfa.org/index-of-pdf-related-iso-publications/",
+   "fecha": "2026-12-27"
+  },
+  {
+   "tema": "II-4",
+   "dato": "ReFS: integridad y diferencias con NTFS",
+   "fuente": "https://learn.microsoft.com/windows-server/storage/refs/refs-overview",
+   "fecha": "2026-12-27"
+  },
+  {
+   "tema": "II-5",
+   "dato": "Manifiesto de Atkinson: 13 obligatorias y opcionales",
+   "fuente": "https://www.cs.cmu.edu/afs/cs.cmu.edu/user/clamen/OODBMS/Manifesto/htManifesto/node2.html",
+   "fecha": "2026-12-27"
+  },
+  {
+   "tema": "II-2",
+   "dato": "LTO-9 y LTO-10",
+   "fuente": "https://www.lto.org/lto-10/",
+   "fecha": "2026-12-27"
+  },
+  {
+   "tema": "II-1",
+   "dato": "PCI Express 1.0 a 6.0: 2,5 a 64 GT/s",
+   "fuente": "Linux, include/uapi/linux/pci_regs.h",
+   "fecha": "2026-12-27"
+  },
+  {
+   "tema": "III-2",
+   "dato": "F#: inmutabilidad y tuberías",
+   "fuente": ".NET 10 ejecutado",
+   "fecha": "2026-12-27"
   }
  ]
 }

@@ -52,28 +52,28 @@ window.TAI_VERIF = {
  },
  "II-1": {
   "n": "parcial",
-  "f": "23-12-2026",
-  "d": "Leído entero, sin errores de concepto. 4 datos contrastados con RFC y todos los cálculos comprobados por ordenador. Sin contrastar con su fuente: medidas de placas y módulos de memoria, velocidades de PCI Express y fechas históricas."
+  "f": "27-12-2026",
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero, sin errores de concepto. 4 datos contrastados con RFC y todos los cálculos comprobados por ordenador. Sin contrastar con su fuente: medidas de placas y módulos de memoria, PCI Express 7.0 y fechas históricas (de PCIe 1.0 a 6.0, con el código de Linux)."
  },
  "II-2": {
   "n": "parcial",
-  "f": "24-12-2026",
-  "d": "Leído entero, corregido y ampliado con ejercicios; cálculos comprobados por ordenador. Contrastados: NTI de Digitalización (BOE), LTO-10, HDMI 2.2, USB4 a 80 Gbit/s, DisplayPort 2.1, Thunderbolt 4 y 5, tarjetas SD, NVMe, audio y vídeo en H.323 y RFC de impresión, SIP, RTP y WebRTC. Sin contrastar con su fuente: HDMI 2.0, DisplayPort 1.4, USB Power Delivery, FireWire, soportes ópticos, LTO-9, tecnologías de impresión y de panel, y G.114."
+  "f": "27-12-2026",
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero, corregido y ampliado con ejercicios; cálculos comprobados por ordenador. Contrastados: NTI de Digitalización (BOE), LTO-10, HDMI 2.2, USB4 a 80 Gbit/s, DisplayPort 2.1, Thunderbolt 4 y 5, tarjetas SD, NVMe, audio y vídeo en H.323 y RFC de impresión, SIP, RTP y WebRTC. Sin contrastar con su fuente: HDMI 2.0, FireWire, soportes ópticos, tecnologías de impresión y de panel, y G.114 (LTO-9 y LTO-10, con lto.org e IBM; USB PD de 240 W y DisplayPort 1.4, con prensa y documentación técnica)."
  },
  "II-3": {
   "n": "parcial",
-  "f": "24-12-2026",
-  "d": "Leído entero, corregido y ampliado con ejercicios; algoritmos y cálculos ejecutados. Contrastados: CSV y JSON (RFC), familia PDF/A (Biblioteca del Congreso de EE. UU.), AV2 (AOMedia) y situación de ODF 1.3 (ISO). Sin contrastar con su fuente: PDF/X, PDF/E y PDF/VT, normas ISO de JPEG, PNG y OOXML, y propiedades de los árboles 2-3-4 y B."
+  "f": "27-12-2026",
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero, corregido y ampliado con ejercicios; algoritmos y cálculos ejecutados. Contrastados: CSV y JSON (RFC), familia PDF/A (Biblioteca del Congreso de EE. UU.), AV2 (AOMedia) y situación de ODF 1.3 (ISO). Sin contrastar con su fuente: normas ISO de JPEG, PNG y OOXML, y propiedades de los árboles 2-3-4 y B (familia PDF, con la PDF Association)."
  },
  "II-4": {
   "n": "parcial",
-  "f": "24-12-2026",
-  "d": "Leído entero, corregido y ampliado con ejercicios; cálculos ejecutados y órdenes probadas en Linux. Contrastados: manuales de Linux, EEVDF (kernel.org), Windows 11, sistemas de ficheros e interoperabilidad de 32 y 64 bits (Microsoft), HAL de Wi-Fi y versiones de Android (Google) y registro UNIX de macOS 26. La prórroga de ESU y la salida de macOS de la lista UNIX se han visto en prensa. Sin contrastar con su fuente: nombres internos de Android 12 a 16, ReFS y APFS, y fechas históricas de Unix."
+  "f": "27-12-2026",
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero, corregido y ampliado con ejercicios; cálculos ejecutados y órdenes probadas en Linux. Contrastados: manuales de Linux, EEVDF (kernel.org), Windows 11, sistemas de ficheros e interoperabilidad de 32 y 64 bits (Microsoft), HAL de Wi-Fi y versiones de Android (Google) y registro UNIX de macOS 26. La prórroga de ESU y la salida de macOS de la lista UNIX se han visto en prensa. Sin contrastar con su fuente: APFS y fechas históricas de Unix (ReFS, con Microsoft Learn; versiones de Android, con source.android.com, que ya no publica los nombres internos)."
  },
  "II-5": {
   "n": "parcial",
-  "f": "24-12-2026",
-  "d": "Leído entero, sin errores de concepto. Aislamiento, interbloqueo y valores por defecto ejecutados en PostgreSQL 16 y MariaDB 10.11, y 8 datos contrastados con su documentación. Sin contrastar con su fuente: manifiesto de Atkinson, ODMG 3.0, reglas de Codd y algunos productos."
+  "f": "27-12-2026",
+  "d": "Leído entero, sin errores de concepto. Aislamiento, interbloqueo y valores por defecto ejecutados en PostgreSQL 16 y MariaDB 10.11, y 8 datos contrastados con su documentación. Sin contrastar con su fuente: ODMG 3.0 y algunos productos (manifiesto de Atkinson, con el texto original; reglas de Codd, con varias transcripciones)."
  },
  "II-6": {
   "n": "parcial",
@@ -82,13 +82,13 @@ window.TAI_VERIF = {
  },
  "III-1": {
   "n": "parcial",
-  "f": "24-12-2026",
-  "d": "Leído entero. Modelo E/R extendido, jerarquías, normalización y paso a tablas contrastados con Métrica v3 (Técnicas y Prácticas, pp. 61-77); claves y formas normales comprobadas por ordenador y relación 1:1 en PostgreSQL. Sin contrastar: reglas de Codd y las reglas de los DFD."
+  "f": "27-12-2026",
+  "d": "Leído entero. Modelo E/R extendido, jerarquías, normalización y paso a tablas contrastados con Métrica v3 (Técnicas y Prácticas, pp. 61-77); claves y formas normales comprobadas por ordenador y relación 1:1 en PostgreSQL. Reglas de Codd, con varias transcripciones. Sin contrastar: las reglas de los DFD."
  },
  "III-2": {
   "n": "parcial",
-  "f": "24-12-2026",
-  "d": "Leído entero, sin errores de concepto. Trazas ejecutadas en Java, Python, JavaScript, PHP, C y C#; switch de Java contrastado con Oracle. Sin contrastar con su fuente: clasificación por generaciones, orden de cohesión y acoplamiento, y F#, no ejecutado."
+  "f": "27-12-2026",
+  "d": "Leído entero, sin errores de concepto. Trazas ejecutadas en Java, Python, JavaScript, PHP, C y C#; switch de Java contrastado con Oracle. Sin contrastar con su fuente: clasificación por generaciones, y orden de cohesión y acoplamiento (F#, ejecutado en .NET 10)."
  },
  "III-3": {
   "n": "parcial",
@@ -97,8 +97,8 @@ window.TAI_VERIF = {
  },
  "III-4": {
   "n": "parcial",
-  "f": "23-12-2026",
-  "d": "Tema leído entero; todos los ejemplos de Java ejecutados. UML: versión y agregación contrastadas con textos del OMG; diagramas, casos de uso y visibilidad, con una referencia no oficial. Falta leer esa parte en la norma UML 2.5.1 y contrastar GRASP y el catálogo GoF."
+  "f": "27-12-2026",
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; todos los ejemplos de Java ejecutados. UML: versión y agregación contrastadas con textos del OMG; diagramas, casos de uso y visibilidad, con una referencia no oficial. Falta leer esa parte en la norma UML 2.5.1 y contrastar GRASP y el catálogo GoF."
  },
  "III-5": {
   "n": "parcial",
@@ -122,33 +122,33 @@ window.TAI_VERIF = {
  },
  "IV-1": {
   "n": "parcial",
-  "f": "23-12-2026",
-  "d": "Tema leído entero; 34 datos contrastados con manuales de Linux y Microsoft, y órdenes de Linux ejecutadas. Sin ejecutar: órdenes de Windows, SELinux y Salt."
+  "f": "27-12-2026",
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 34 datos contrastados con manuales de Linux y Microsoft, y órdenes de Linux ejecutadas. Sin ejecutar: órdenes de Windows, SELinux y Salt."
  },
  "IV-2": {
   "n": "parcial",
-  "f": "23-12-2026",
-  "d": "Tema leído entero; 20 datos contrastados con fuentes, cálculos comprobados y órdenes de PostgreSQL y MariaDB ejecutadas. Sin contrastar: Oracle, SQL Server y VDI."
+  "f": "27-12-2026",
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 20 datos contrastados con fuentes, cálculos comprobados y órdenes de PostgreSQL y MariaDB ejecutadas. Sin contrastar: Oracle, SQL Server y VDI."
  },
  "IV-3": {
   "n": "parcial",
-  "f": "23-12-2026",
-  "d": "Tema leído entero; 36 datos contrastados con RFC, Docker, Kubernetes y Microsoft. Sin ejecutar: órdenes de Docker, kubectl y Postfix."
+  "f": "27-12-2026",
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 36 datos contrastados con RFC, Docker, Kubernetes y Microsoft. Sin ejecutar: órdenes de Docker, kubectl y Postfix."
  },
  "IV-4": {
   "n": "parcial",
-  "f": "23-12-2026",
-  "d": "Tema leído entero; 27 datos contrastados con RFC y fabricantes, y cálculos comprobados. Sin contrastar: herramientas comerciales de monitorización y órdenes de Cisco."
+  "f": "27-12-2026",
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 27 datos contrastados con RFC y fabricantes, y cálculos comprobados. Sin contrastar: herramientas comerciales de monitorización y órdenes de Cisco."
  },
  "IV-5": {
   "n": "parcial",
-  "f": "23-12-2026",
-  "d": "Tema leído entero; 21 datos contrastados con BOE, TIA, RFC y OWASP, y órdenes de OpenSSL ejecutadas. Sin contrastar: varias herramientas del CCN y los porcentajes de los niveles de CPD."
+  "f": "27-12-2026",
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 21 datos contrastados con BOE, TIA, RFC y OWASP, y órdenes de OpenSSL ejecutadas. Sin contrastar: varias herramientas del CCN y los porcentajes de los niveles de CPD."
  },
  "IV-6": {
   "n": "parcial",
-  "f": "23-12-2026",
-  "d": "Tema leído entero. Contrastados con fuentes: RFC, Bluetooth SIG, Ethernet Alliance, IEEE (802.11be), WPA3, categorías de cable, guía CCN-STIC 816, CNAF y banda de 700 MHz; cálculos comprobados. Falta contrastar las bandas de 5 y 6 GHz en el CNAF, los nombres Wi-Fi 1 a 3, los códecs y las órbitas de satélite."
+  "f": "27-12-2026",
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero. Contrastados con fuentes: RFC, Bluetooth SIG, Ethernet Alliance, IEEE (802.11be), WPA3, categorías de cable, guía CCN-STIC 816, CNAF y banda de 700 MHz; cálculos comprobados. Falta contrastar los códecs y las órbitas de satélite (bandas de 5 y 6 GHz, con la nota de URE sobre el CNAF de 2026 y la base de datos regulatoria de Linux; falta leer la orden en el BOE; nombres de wifi, con la Wi-Fi Alliance)."
  },
  "IV-7": {
   "n": "ok",
@@ -157,13 +157,13 @@ window.TAI_VERIF = {
  },
  "IV-8": {
   "n": "parcial",
-  "f": "23-12-2026",
-  "d": "Leído entero. 40 datos contrastados con fuentes primarias (RFC de HTTP, TLS y DNS, CA/Browser Forum y Let’s Encrypt) y órdenes de OpenSSL y curl ejecutadas. Sin contrastar: tamaños de clave y suites que recomienda el CCN, y parte de las fechas históricas."
+  "f": "27-12-2026",
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero. 40 datos contrastados con fuentes primarias (RFC de HTTP, TLS y DNS, CA/Browser Forum y Let’s Encrypt) y órdenes de OpenSSL y curl ejecutadas. Sin contrastar: tamaños de clave y suites que recomienda el CCN, y parte de las fechas históricas."
  },
  "IV-9": {
   "n": "parcial",
-  "f": "23-12-2026",
-  "d": "Leído entero. Medidas del ENS contrastadas con el BOE, 25 datos con las RFC, y política de cortafuegos, nftables, iptables y SSH ejecutados en laboratorio. Sin contrastar: contenido de la guía CCN-STIC 836 y órdenes de Windows y firewalld, no ejecutadas."
+  "f": "27-12-2026",
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero. Medidas del ENS contrastadas con el BOE, 25 datos con las RFC, y política de cortafuegos, nftables, iptables y SSH ejecutados en laboratorio. Sin contrastar: contenido de la guía CCN-STIC 836 y órdenes de Windows y firewalld, no ejecutadas."
  },
  "IV-10": {
   "n": "parcial",

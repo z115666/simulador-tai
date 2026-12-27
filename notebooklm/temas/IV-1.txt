@@ -179,7 +179,7 @@ Funciones del administrador de sistemas y software de base; administración de L
 
 - Instalar el rol NO convierte el servidor en controlador de dominio: después hay que promoverlo con Install-ADDSDomainController o Install-ADDSForest.
 - PowerShell 7 (antes PowerShell Core) es de código abierto y funciona en Windows, Linux y macOS. Windows PowerShell 5.1 viene con Windows.
-- WSUS distribuye las actualizaciones de Microsoft dentro de la organización.
+- WSUS distribuye las actualizaciones de Microsoft dentro de la organización. Está en desuso (deprecated) desde septiembre de 2024: funciona y tiene soporte en Windows Server 2025 y anteriores, pero sin novedades. Windows Server 2028, anunciado en noviembre de 2026 y aún en versión preliminar, ya no lo incluye, ni tampoco WMIC, VBScript ni WINS. Microsoft recomienda Intune y Windows Autopatch para puestos y Azure Update Manager para servidores.
 
 ### 15. Gestión de configuración, tickets y servicios web
 - Salt: el nodo de control es el MASTER y los gestionados, MINIONS. salt '*' disk.usage muestra el uso de disco de todos; salt-cp '*' fichero.txt /tmp copia un fichero; salt '*' test.ping comprueba que responden.
@@ -257,6 +257,7 @@ Funciones del administrador de sistemas y software de base; administración de L
 - umask no resta aritméticamente: con 033, un fichero nace 644.
 - uniq solo elimina repetidos contiguos: antes hay que ordenar con sort.
 - «> fichero 2>&1» guarda también los errores; al revés, no.
+- WSUS sigue teniendo soporte en Windows Server 2025, aunque Microsoft ya no lo desarrolla.
 
 ### Flashcards de memorización rápida
 - **P:** Arrancar un servicio ahora y dejarlo activo en cada arranque **R:** systemctl enable --now servicio.
@@ -279,6 +280,7 @@ Funciones del administrador de sistemas y software de base; administración de L
 - **P:** Cambiar la contraseña de un usuario local en Windows **R:** net user pepe * (la pide sin mostrarla).
 - **P:** Herramienta para analizar bloqueos de SELinux **R:** sealert.
 - **P:** Nodos de Salt **R:** Master (control) y minions (gestionados).
+- **P:** Situación de WSUS **R:** En desuso desde septiembre de 2024; con soporte en Windows Server 2025 y anteriores; eliminado en Windows Server 2028 (preliminar).
 
 ### Preguntas oficiales reales INAP 2019-2025 (21 preguntas)
 1. **[2025]** En Linux, para ver en tiempo real el contenido de un fichero de registro a medida que crece, se puede usar el comando:

@@ -3070,7 +3070,7 @@ La notación O grande expresa cómo crece el coste con el tamaño n. Orden de me
 - Registros de longitud fija (cálculo directo de la posición) o variable (con delimitadores o campo de longitud).
 
 ### 11. Formatos: lo que diferencia una respuesta de otra
-- Familia PDF: PDF/A (archivo), PDF/X (preimpresión), PDF/E (ingeniería), PDF/UA (accesibilidad) y PDF/VT (impresión variable). «PDF/I» NO existe: es el distractor repetido en examen; lo que describe es PDF/X.
+- Familia PDF: PDF/A (archivo, ISO 19005), PDF/X (preimpresión, ISO 15930), PDF/E (ingeniería, ISO 24517), PDF/UA (accesibilidad, ISO 14289) y PDF/VT (impresión variable, ISO 16612). «PDF/I» NO existe: es el distractor repetido en examen; lo que describe es PDF/X.
 - PDF/A: niveles de conformidad b (básico, aspecto visual), u (texto Unicode) y a (estructura accesible). PDF/A-3 permite adjuntar cualquier tipo de fichero. PDF/A-4 (ISO 19005-4:2020, basada en PDF 2.0) suprime los niveles a, b y u y crea los perfiles 4f (adjuntos de cualquier tipo) y 4e (ingeniería, con 3D); admite conservar JavaScript, pero sin que se ejecute solo.
 - ODF 1.0 es ISO/IEC 26300:2006 (preguntado); ODF 1.2, ISO/IEC 26300:2015. La edición ISO de ODF 1.3 estaba en publicación en diciembre de 2026. OOXML es ISO/IEC 29500.
 - JSON (RFC 8259): un OBJETO es una colección NO ORDENADA de pares nombre/valor; un ARRAY es una secuencia ORDENADA de valores (preguntado).
@@ -3143,6 +3143,7 @@ La notación O grande expresa cómo crece el coste con el tamaño n. Orden de me
 - **P:** Diferencia entre XML bien formado y válido **R:** Bien formado cumple la sintaxis; válido cumple además un DTD o XSD.
 - **P:** Grafo conexo y grafo completo **R:** Conexo: hay camino entre cada par de vértices. Completo: hay arista entre cada par.
 - **P:** Tipo MIME de CSV **R:** text/csv (RFC 4180).
+- **P:** Normas ISO de PDF, PDF/A, PDF/X y PDF/UA **R:** 32000, 19005, 15930 y 14289.
 
 ### Preguntas oficiales reales INAP 2019-2025 (30 preguntas)
 1. **[2025]** En el formato de ficheros CSV, descrito en RFC 4180, ¿qué regla es correcta?
@@ -3288,7 +3289,7 @@ El sistema operativo gestiona los recursos del equipo (CPU, memoria, E/S, ficher
 - Memoria virtual: cada proceso ve un espacio de direcciones propio y mayor que la RAM física; la MMU traduce direcciones lógicas a físicas y la TLB es la caché de esa traducción.
 - Paginación: páginas lógicas de tamaño fijo en marcos físicos; elimina la fragmentación externa (puede haber interna). Segmentación: segmentos de tamaño variable con significado lógico (código, datos, pila).
 - Algoritmos de reemplazo de páginas: FIFO (sufre la anomalía de Belady: más marcos pueden dar más fallos), LRU (la menos usada recientemente), reloj o segunda oportunidad y Óptimo (teórico). Hiperpaginación (thrashing): el sistema pasa más tiempo paginando que ejecutando.
-- Sistemas de ficheros: FAT32 (ficheros de hasta 4 GiB), exFAT (soportes extraíbles grandes, nativo en Windows y macOS), NTFS (journaling, ACL, cifrado EFS, compresión, cuotas), ReFS (servidores Windows), ext4, XFS y Btrfs (Linux), ZFS y APFS (macOS, iOS; instantáneas y cifrado).
+- Sistemas de ficheros: FAT32 (ficheros de hasta 4 GiB), exFAT (soportes extraíbles grandes, nativo en Windows y macOS), NTFS (journaling, ACL, cifrado EFS, compresión, cuotas), ReFS (volúmenes de datos en Windows Server: sumas de comprobación y reparación en línea; no ofrece el cifrado EFS ni las cuotas de NTFS), ext4, XFS y Btrfs (Linux), ZFS y APFS (macOS, iOS; instantáneas y cifrado).
 
 ### 5. Sistemas Windows
 - Familia NT de núcleo híbrido. Cliente: Windows 10 (fin de soporte el 14-10-2025; las actualizaciones de seguridad extendidas, ESU, llegan en equipos particulares hasta el 12-10-2027, tras la prórroga de junio de 2026) y Windows 11 (requiere TPM 2.0, UEFI compatible con arranque seguro, 4 GB de RAM y 64 GB de disco). Servidor: Windows Server 2019, 2022 y 2025.
@@ -4550,7 +4551,7 @@ Un subprograma es un bloque de código con nombre que realiza una tarea y puede 
 - Efecto lateral: un subprograma modifica algo fuera de su ámbito (una variable global). Una función pura no tiene efectos laterales y siempre devuelve lo mismo para los mismos argumentos (base de la programación funcional).
 - Funciones anónimas o lambdas: x -> x * 2 en Java, lambda x: x * 2 en Python, x => x * 2 en C# y JavaScript.
 - Funciones de orden superior: reciben o devuelven funciones (map, filter, reduce).
-- En F#, let enlaza un nombre a un valor o a una función: let suma a b = a + b.
+- En F#, let enlaza un nombre a un valor o a una función: let suma a b = a + b. Asignar después (x <- 6) no compila (error FS0027) si no se declaró con let mutable. [1..5] |> List.filter (fun v -> v % 2 = 0) |> List.map (fun v -> v * v) da [4; 16].
 
 ### 7. Recursividad y algoritmia
 Un subprograma es recursivo cuando se llama a sí mismo, directa o indirectamente (A llama a B y B a A). Toda recursión necesita un caso base, que termina sin llamarse, y un caso recursivo que reduzca el problema hacia el caso base; sin caso base la recursión es infinita y desborda la pila.
@@ -7358,7 +7359,7 @@ Funciones del administrador de sistemas y software de base; administración de L
 
 - Instalar el rol NO convierte el servidor en controlador de dominio: después hay que promoverlo con Install-ADDSDomainController o Install-ADDSForest.
 - PowerShell 7 (antes PowerShell Core) es de código abierto y funciona en Windows, Linux y macOS. Windows PowerShell 5.1 viene con Windows.
-- WSUS distribuye las actualizaciones de Microsoft dentro de la organización.
+- WSUS distribuye las actualizaciones de Microsoft dentro de la organización. Está en desuso (deprecated) desde septiembre de 2024: funciona y tiene soporte en Windows Server 2025 y anteriores, pero sin novedades. Windows Server 2028, anunciado en noviembre de 2026 y aún en versión preliminar, ya no lo incluye, ni tampoco WMIC, VBScript ni WINS. Microsoft recomienda Intune y Windows Autopatch para puestos y Azure Update Manager para servidores.
 
 ### 15. Gestión de configuración, tickets y servicios web
 - Salt: el nodo de control es el MASTER y los gestionados, MINIONS. salt '*' disk.usage muestra el uso de disco de todos; salt-cp '*' fichero.txt /tmp copia un fichero; salt '*' test.ping comprueba que responden.
@@ -7436,6 +7437,7 @@ Funciones del administrador de sistemas y software de base; administración de L
 - umask no resta aritméticamente: con 033, un fichero nace 644.
 - uniq solo elimina repetidos contiguos: antes hay que ordenar con sort.
 - «> fichero 2>&1» guarda también los errores; al revés, no.
+- WSUS sigue teniendo soporte en Windows Server 2025, aunque Microsoft ya no lo desarrolla.
 
 ### Flashcards de memorización rápida
 - **P:** Arrancar un servicio ahora y dejarlo activo en cada arranque **R:** systemctl enable --now servicio.
@@ -7458,6 +7460,7 @@ Funciones del administrador de sistemas y software de base; administración de L
 - **P:** Cambiar la contraseña de un usuario local en Windows **R:** net user pepe * (la pide sin mostrarla).
 - **P:** Herramienta para analizar bloqueos de SELinux **R:** sealert.
 - **P:** Nodos de Salt **R:** Master (control) y minions (gestionados).
+- **P:** Situación de WSUS **R:** En desuso desde septiembre de 2024; con soporte en Windows Server 2025 y anteriores; eliminado en Windows Server 2028 (preliminar).
 
 ### Preguntas oficiales reales INAP 2019-2025 (21 preguntas)
 1. **[2025]** En Linux, para ver en tiempo real el contenido de un fichero de registro a medida que crece, se puede usar el comando:
@@ -7882,7 +7885,7 @@ La comparativa entre SMTP (envío) e IMAP/POP3 (recepción) y sus puertos seguro
 | --- | --- | --- |
 | SMTP (Simple Mail Transfer Protocol) | 25 (MTA↔MTA) · 587 (Submission STARTTLS) · 465 (SMTPS) | Envío y transferencia de correo (nunca para leer el buzón). Comandos: EHLO/HELO, MAIL FROM, RCPT TO, DATA, STARTTLS, QUIT |
 | IMAP (Internet Message Access Protocol) | 143 (STARTTLS) · 993 (IMAPS sobre TLS) | Acceso y gestión remota sincronizada en el servidor: carpetas, flags (leído/respondido) y búsqueda en servidor; ideal para varios dispositivos |
-| POP3 (Post Office Protocol v3) | 110 (STARTTLS) · 995 (POP3S sobre TLS) | Descarga el correo al cliente local (por defecto borra del servidor); NO sincroniza carpetas entre dispositivos. Comandos: USER, PASS, STAT (n.º mensajes y tamaño), LIST, RETR, DELE, QUIT |
+| POP3 (Post Office Protocol v3) | 110 (con la orden STLS pasa a TLS) · 995 (POP3S sobre TLS) | Descarga el correo al cliente local (por defecto borra del servidor); NO sincroniza carpetas entre dispositivos. Comandos: USER, PASS, STAT (n.º mensajes y tamaño), LIST, RETR, DELE, QUIT |
 | Exchange ActiveSync (EAS) | 443 (HTTPS) | Protocolo propietario de Microsoft para sincronizar correo, calendario y contactos en móviles usando WBXML (XML binario sobre HTTP/HTTPS, NO JSON) |
 
 ### 3. Seguridad y autenticación del correo: DNS MX, SPF, DKIM, DMARC y TLS
@@ -7906,7 +7909,7 @@ El estándar abierto OCI (Open Container Initiative) define el formato de imagen
 | docker pull <imagen> | Descarga una imagen desde un registro (Docker Hub u otro privado) sin arrancar contenedor | Preguntado en supuesto 2025 Modelo A |
 | docker run [opts] <imagen> | Crea e inicia un nuevo contenedor (descargando la imagen antes si no existe en local) | -d segundo plano, -p host:cont publicar puerto, -v volumen |
 | docker ps / docker ps -a | docker ps lista solo contenedores en ejecución; docker ps -a lista TODOS (incluidos detenidos) | Preguntado en supuesto 2025 Extraordinario |
-| docker stop <id> vs. docker kill <id> | stop envía SIGTERM (parada ordenada); kill envía SIGKILL (interrupción inmediata forzosa) | En supuesto 2025 A se pide interrumpir inmediatamente → docker kill |
+| docker stop <id> vs. docker kill <id> | stop envía SIGTERM (parada ordenada) y, si el contenedor no termina en 10 segundos (se cambia con -t), SIGKILL; kill envía SIGKILL (interrupción inmediata forzosa) | En supuesto 2025 A se pide interrumpir inmediatamente → docker kill |
 | docker rm <id> / docker rmi <img> | rm elimina un contenedor; rmi elimina una imagen local | docker rm -f fuerza borrado si está corriendo |
 | docker build -t nom:tag . | Construye una imagen inmutable por capas a partir de un Dockerfile (FROM, COPY, RUN, EXPOSE, CMD/ENTRYPOINT) | Docker Compose (compose.yaml) orquesta varios contenedores en un solo host |
 
@@ -8524,7 +8527,7 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - En el ciclo de vida seguro se combinan SAST (código), DAST (aplicación en ejecución), IAST, SCA (dependencias y SBOM) y pruebas de penetración (tema III.9).
 
 ### 10. Criptografía actual y poscuántica
-- Recomendaciones vigentes (CCN-STIC 807 y guías del NIST): AES-128/256 (modos GCM o CCM, autenticados), SHA-2 (SHA-256 o superior) y SHA-3, RSA de al menos 3072 bits para nuevos sistemas (los prestadores de servicios de confianza solo pueden seguir con RSA de 2048 hasta el 31-12-2026), curvas elípticas (P-256 o superior, Ed25519) y TLS 1.2 como mínimo, mejor TLS 1.3. MD5, SHA-1, DES, 3DES y RC4 se consideran inseguros.
+- Recomendaciones vigentes (CCN-STIC 807 y guías del NIST): AES-128/256 (modos GCM o CCM, autenticados), SHA-2 (SHA-256 o superior) y SHA-3, RSA de al menos 3072 bits para nuevos sistemas (el plazo de los prestadores de servicios de confianza para usar RSA de 2048 termina el 31-12-2026), curvas elípticas (P-256 o superior, Ed25519) y TLS 1.2 como mínimo, mejor TLS 1.3. MD5, SHA-1, DES, 3DES y RC4 se consideran inseguros.
 - Criptografía poscuántica: un ordenador cuántico suficientemente grande rompería RSA y las curvas elípticas (algoritmo de Shor). En agosto de 2024 el NIST publicó los primeros estándares: FIPS 203 (ML-KEM, encapsulado de claves, derivado de CRYSTALS-Kyber), FIPS 204 (ML-DSA, firma, de CRYSTALS-Dilithium) y FIPS 205 (SLH-DSA, firma basada en hash, de SPHINCS+). La transición se hace con esquemas híbridos (clásico + poscuántico) y con agilidad criptográfica; el riesgo «capturar ahora, descifrar después» afecta ya a la información con larga vida de confidencialidad.
 - Los algoritmos simétricos y los hash resisten mejor: basta con duplicar la longitud de clave (AES-256) frente al algoritmo de Grover.
 
@@ -8951,6 +8954,8 @@ Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o ca
 - WPS (Wi-Fi Protected Setup): conexión simplificada con PIN, botón (PBC), NFC o USB. El método PIN es vulnerable a fuerza bruta: debe desactivarse.
 - Amenazas: punto de acceso falso o gemelo malvado (evil twin), desautenticación, escucha, wardriving. Medidas: WPA3 o WPA2-Enterprise, segmentar invitados, WIPS (sistema de prevención de intrusiones inalámbricas), y la guía CCN-STIC 816 (Seguridad en redes inalámbricas en el ENS).
 - Portal cautivo: página web que controla el acceso de los usuarios a una red, normalmente inalámbrica y de invitados.
+- Los nombres oficiales de la Wi-Fi Alliance empiezan en Wi-Fi 4. «Wi-Fi 1, 2 y 3» son una numeración informal hacia atrás: si preguntan por el nombre oficial de 802.11g, no lo tiene.
+- Bandas de uso común en España: 2.400-2.483,5 MHz; 5.150-5.350 y 5.470-5.725 MHz, y, en la parte baja de los 6 GHz, 5.945-6.425 MHz (recogida en el CNAF de 2026). El tramo 5.150-5.250 MHz es para interiores, con un máximo de 200 mW. Entre 5.470 y 5.725 MHz se permite el exterior, con selección dinámica de frecuencia (DFS) para no interferir con los radares.
 
 ### 9. Redes inalámbricas personales e IoT
 | Tecnología | Datos clave |
@@ -9027,6 +9032,7 @@ Son pocas fórmulas y se resuelven a mano si dominas las potencias de 2 y los de
 - En la fórmula de Shannon, S/N va en veces, no en dB: 30 dB son 1.000.
 - Baudios no es bit/s: hay que multiplicar por los bits de cada símbolo.
 - Cat 7 y 7A no usan RJ45 ni dan 25 o 40 Gbit/s: para eso hace falta Cat 8 (hasta 30 m).
+- En Europa, Wi-Fi 6E y 7 solo usan la parte baja de los 6 GHz (5.945-6.425 MHz).
 
 ### Flashcards de memorización rápida
 - **P:** Medios guiados y no guiados **R:** Guiados: par trenzado, coaxial y fibra. No guiados: radio, microondas, satélite e infrarrojos (necesitan antenas).
@@ -9047,6 +9053,7 @@ Son pocas fórmulas y se resuelven a mano si dominas las potencias de 2 y los de
 - **P:** S/N de 30 dB, en veces **R:** 1.000 veces (10^(30/10)).
 - **P:** Bits por símbolo de 64-QAM y 256-QAM **R:** 6 y 8 (log₂ del número de estados).
 - **P:** Potencia de 0 dBm, 20 dBm y 30 dBm **R:** 1 mW, 100 mW y 1 W.
+- **P:** Banda de 6 GHz para wifi en España **R:** 5.945-6.425 MHz.
 
 ### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** En el contexto de las redes de comunicaciones, ¿cuál es una característica definitoria de la conmutación de circuitos frente a la conmutación de paquetes?

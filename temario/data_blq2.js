@@ -1473,7 +1473,7 @@ window.TAI_TEMARIO.II = [
    {
     "h": "11. Formatos: lo que diferencia una respuesta de otra",
     "lista": [
-     "Familia PDF: PDF/A (archivo), PDF/X (preimpresión), PDF/E (ingeniería), PDF/UA (accesibilidad) y PDF/VT (impresión variable). «PDF/I» NO existe: es el distractor repetido en examen; lo que describe es PDF/X.",
+     "Familia PDF: PDF/A (archivo, ISO 19005), PDF/X (preimpresión, ISO 15930), PDF/E (ingeniería, ISO 24517), PDF/UA (accesibilidad, ISO 14289) y PDF/VT (impresión variable, ISO 16612). «PDF/I» NO existe: es el distractor repetido en examen; lo que describe es PDF/X.",
      "PDF/A: niveles de conformidad b (básico, aspecto visual), u (texto Unicode) y a (estructura accesible). PDF/A-3 permite adjuntar cualquier tipo de fichero. PDF/A-4 (ISO 19005-4:2020, basada en PDF 2.0) suprime los niveles a, b y u y crea los perfiles 4f (adjuntos de cualquier tipo) y 4e (ingeniería, con 3D); admite conservar JavaScript, pero sin que se ejecute solo.",
      "ODF 1.0 es ISO/IEC 26300:2006 (preguntado); ODF 1.2, ISO/IEC 26300:2015. La edición ISO de ODF 1.3 estaba en publicación en diciembre de 2026. OOXML es ISO/IEC 29500.",
      "JSON (RFC 8259): un OBJETO es una colección NO ORDENADA de pares nombre/valor; un ARRAY es una secuencia ORDENADA de valores (preguntado).",
@@ -1650,6 +1650,10 @@ window.TAI_TEMARIO.II = [
    {
     "f": "Tipo MIME de CSV",
     "b": "text/csv (RFC 4180)."
+   },
+   {
+    "f": "Normas ISO de PDF, PDF/A, PDF/X y PDF/UA",
+    "b": "32000, 19005, 15930 y 14289."
    }
   ]
  },
@@ -1773,7 +1777,7 @@ window.TAI_TEMARIO.II = [
      "Memoria virtual: cada proceso ve un espacio de direcciones propio y mayor que la RAM física; la MMU traduce direcciones lógicas a físicas y la TLB es la caché de esa traducción.",
      "Paginación: páginas lógicas de tamaño fijo en marcos físicos; elimina la fragmentación externa (puede haber interna). Segmentación: segmentos de tamaño variable con significado lógico (código, datos, pila).",
      "Algoritmos de reemplazo de páginas: FIFO (sufre la anomalía de Belady: más marcos pueden dar más fallos), LRU (la menos usada recientemente), reloj o segunda oportunidad y Óptimo (teórico). Hiperpaginación (thrashing): el sistema pasa más tiempo paginando que ejecutando.",
-     "Sistemas de ficheros: FAT32 (ficheros de hasta 4 GiB), exFAT (soportes extraíbles grandes, nativo en Windows y macOS), NTFS (journaling, ACL, cifrado EFS, compresión, cuotas), ReFS (servidores Windows), ext4, XFS y Btrfs (Linux), ZFS y APFS (macOS, iOS; instantáneas y cifrado)."
+     "Sistemas de ficheros: FAT32 (ficheros de hasta 4 GiB), exFAT (soportes extraíbles grandes, nativo en Windows y macOS), NTFS (journaling, ACL, cifrado EFS, compresión, cuotas), ReFS (volúmenes de datos en Windows Server: sumas de comprobación y reparación en línea; no ofrece el cifrado EFS ni las cuotas de NTFS), ext4, XFS y Btrfs (Linux), ZFS y APFS (macOS, iOS; instantáneas y cifrado)."
     ]
    },
    {

@@ -1,6 +1,8 @@
 # Registro de cambios
 
 ## 2026-12-27
+- **Segunda lectura completa de 14 temas** (II.1 a II.4, III.4, IV.1 a IV.6, IV.8 y IV.9): sin errores de concepto.
+- **IV.1**: situación de WSUS y de Windows Server 2028. **IV.6**: bandas de wifi en España y nombres oficiales. **IV.3**: espera de docker stop y orden STLS de POP3. **II.3**: normas ISO de la familia PDF. **II.4**: ReFS. **III.2**: ejemplos de F# ejecutados. 7 preguntas nuevas (total: 1022).
 - **I.5 corregido**: la definición de dependencia era la anterior a la Ley 4/2026 (hoy «actividades de la vida diaria», sin «básicas»); tres niveles de protección, financiación estatal del 50 % en la ley y Grado III+. Se conserva el texto antiguo porque es el que preguntó el tribunal.
 - **I.4 corregido**: la jubilación forzosa a los 65 años no se aplica a los funcionarios del Régimen General (art. 67.4 del TREBEP); excedencia por violencia sexual, suspensión provisional, cursos de hasta 75 horas, planes IV y V de Gobierno Abierto y Acuerdo Marco.
 - **I.1 corregido**: la paralización de servicios esenciales no basta por sí sola para la alarma; precisadas las STC 148/2021 y 183/2021. 18 preguntas nuevas (total: 1015).

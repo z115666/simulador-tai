@@ -383,7 +383,9 @@
     "Seguridad: WEP (RC4, roto, no usar), WPA (TKIP, transitorio), WPA2 (AES-CCMP; Personal con clave compartida PSK o Enterprise con 802.1X), WPA3 (2018): en modo Personal usa SAE (Simultaneous Authentication of Equals), que resiste los ataques de diccionario fuera de línea; en modo Enterprise usa 802.1X con un servidor RADIUS y EAP (EAP-TLS con certificados es el método más seguro, pero no el único) y ofrece un modo de 192 bits con GCMP-256. WPA3 obliga a proteger las tramas de gestión (PMF). Surgió, entre otros motivos, tras el ataque KRACK contra WPA2 (preguntado en 2019).",
     "WPS (Wi-Fi Protected Setup): conexión simplificada con PIN, botón (PBC), NFC o USB. El método PIN es vulnerable a fuerza bruta: debe desactivarse.",
     "Amenazas: punto de acceso falso o gemelo malvado (evil twin), desautenticación, escucha, wardriving. Medidas: WPA3 o WPA2-Enterprise, segmentar invitados, WIPS (sistema de prevención de intrusiones inalámbricas), y la guía CCN-STIC 816 (Seguridad en redes inalámbricas en el ENS).",
-    "Portal cautivo: página web que controla el acceso de los usuarios a una red, normalmente inalámbrica y de invitados."
+    "Portal cautivo: página web que controla el acceso de los usuarios a una red, normalmente inalámbrica y de invitados.",
+    "Los nombres oficiales de la Wi-Fi Alliance empiezan en Wi-Fi 4. «Wi-Fi 1, 2 y 3» son una numeración informal hacia atrás: si preguntan por el nombre oficial de 802.11g, no lo tiene.",
+    "Bandas de uso común en España: 2.400-2.483,5 MHz; 5.150-5.350 y 5.470-5.725 MHz, y, en la parte baja de los 6 GHz, 5.945-6.425 MHz (recogida en el CNAF de 2026). El tramo 5.150-5.250 MHz es para interiores, con un máximo de 200 mW. Entre 5.470 y 5.725 MHz se permite el exterior, con selección dinámica de frecuencia (DFS) para no interferir con los radares."
    ]
   },
   {
@@ -569,7 +571,8 @@
   "3 dB es el doble de potencia y 10 dB, diez veces: los decibelios se suman, las veces se multiplican.",
   "En la fórmula de Shannon, S/N va en veces, no en dB: 30 dB son 1.000.",
   "Baudios no es bit/s: hay que multiplicar por los bits de cada símbolo.",
-  "Cat 7 y 7A no usan RJ45 ni dan 25 o 40 Gbit/s: para eso hace falta Cat 8 (hasta 30 m)."
+  "Cat 7 y 7A no usan RJ45 ni dan 25 o 40 Gbit/s: para eso hace falta Cat 8 (hasta 30 m).",
+  "En Europa, Wi-Fi 6E y 7 solo usan la parte baja de los 6 GHz (5.945-6.425 MHz)."
  ],
  "flashcards": [
   {
@@ -643,6 +646,10 @@
   {
    "f": "Potencia de 0 dBm, 20 dBm y 30 dBm",
    "b": "1 mW, 100 mW y 1 W."
+  },
+  {
+   "f": "Banda de 6 GHz para wifi en España",
+   "b": "5.945-6.425 MHz."
   }
  ]
 }

@@ -453,7 +453,7 @@ Un subprograma es un bloque de código con nombre que realiza una tarea y puede 
 - Efecto lateral: un subprograma modifica algo fuera de su ámbito (una variable global). Una función pura no tiene efectos laterales y siempre devuelve lo mismo para los mismos argumentos (base de la programación funcional).
 - Funciones anónimas o lambdas: x -> x * 2 en Java, lambda x: x * 2 en Python, x => x * 2 en C# y JavaScript.
 - Funciones de orden superior: reciben o devuelven funciones (map, filter, reduce).
-- En F#, let enlaza un nombre a un valor o a una función: let suma a b = a + b.
+- En F#, let enlaza un nombre a un valor o a una función: let suma a b = a + b. Asignar después (x <- 6) no compila (error FS0027) si no se declaró con let mutable. [1..5] |> List.filter (fun v -> v % 2 = 0) |> List.map (fun v -> v * v) da [4; 16].
 
 ### 7. Recursividad y algoritmia
 Un subprograma es recursivo cuando se llama a sí mismo, directa o indirectamente (A llama a B y B a A). Toda recursión necesita un caso base, que termina sin llamarse, y un caso recursivo que reduzca el problema hacia el caso base; sin caso base la recursión es infinita y desborda la pila.

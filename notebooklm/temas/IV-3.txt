@@ -43,7 +43,7 @@ La comparativa entre SMTP (envío) e IMAP/POP3 (recepción) y sus puertos seguro
 | --- | --- | --- |
 | SMTP (Simple Mail Transfer Protocol) | 25 (MTA↔MTA) · 587 (Submission STARTTLS) · 465 (SMTPS) | Envío y transferencia de correo (nunca para leer el buzón). Comandos: EHLO/HELO, MAIL FROM, RCPT TO, DATA, STARTTLS, QUIT |
 | IMAP (Internet Message Access Protocol) | 143 (STARTTLS) · 993 (IMAPS sobre TLS) | Acceso y gestión remota sincronizada en el servidor: carpetas, flags (leído/respondido) y búsqueda en servidor; ideal para varios dispositivos |
-| POP3 (Post Office Protocol v3) | 110 (STARTTLS) · 995 (POP3S sobre TLS) | Descarga el correo al cliente local (por defecto borra del servidor); NO sincroniza carpetas entre dispositivos. Comandos: USER, PASS, STAT (n.º mensajes y tamaño), LIST, RETR, DELE, QUIT |
+| POP3 (Post Office Protocol v3) | 110 (con la orden STLS pasa a TLS) · 995 (POP3S sobre TLS) | Descarga el correo al cliente local (por defecto borra del servidor); NO sincroniza carpetas entre dispositivos. Comandos: USER, PASS, STAT (n.º mensajes y tamaño), LIST, RETR, DELE, QUIT |
 | Exchange ActiveSync (EAS) | 443 (HTTPS) | Protocolo propietario de Microsoft para sincronizar correo, calendario y contactos en móviles usando WBXML (XML binario sobre HTTP/HTTPS, NO JSON) |
 
 ### 3. Seguridad y autenticación del correo: DNS MX, SPF, DKIM, DMARC y TLS
@@ -67,7 +67,7 @@ El estándar abierto OCI (Open Container Initiative) define el formato de imagen
 | docker pull <imagen> | Descarga una imagen desde un registro (Docker Hub u otro privado) sin arrancar contenedor | Preguntado en supuesto 2025 Modelo A |
 | docker run [opts] <imagen> | Crea e inicia un nuevo contenedor (descargando la imagen antes si no existe en local) | -d segundo plano, -p host:cont publicar puerto, -v volumen |
 | docker ps / docker ps -a | docker ps lista solo contenedores en ejecución; docker ps -a lista TODOS (incluidos detenidos) | Preguntado en supuesto 2025 Extraordinario |
-| docker stop <id> vs. docker kill <id> | stop envía SIGTERM (parada ordenada); kill envía SIGKILL (interrupción inmediata forzosa) | En supuesto 2025 A se pide interrumpir inmediatamente → docker kill |
+| docker stop <id> vs. docker kill <id> | stop envía SIGTERM (parada ordenada) y, si el contenedor no termina en 10 segundos (se cambia con -t), SIGKILL; kill envía SIGKILL (interrupción inmediata forzosa) | En supuesto 2025 A se pide interrumpir inmediatamente → docker kill |
 | docker rm <id> / docker rmi <img> | rm elimina un contenedor; rmi elimina una imagen local | docker rm -f fuerza borrado si está corriendo |
 | docker build -t nom:tag . | Construye una imagen inmutable por capas a partir de un Dockerfile (FROM, COPY, RUN, EXPOSE, CMD/ENTRYPOINT) | Docker Compose (compose.yaml) orquesta varios contenedores en un solo host |
 
