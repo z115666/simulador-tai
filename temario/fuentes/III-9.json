@@ -267,7 +267,9 @@
    "lista": [
     "Kanban: método ágil de flujo continuo (sin sprints obligatorios) basado en visualizar el flujo en un tablero, limitar el trabajo en curso (WIP — Work In Progress) y medir Lead Time y Cycle Time.",
     "XP (Extreme Programming): prácticas de ingeniería ágil como programación en parejas (Pair Programming), TDD (Test-Driven Development: rojo → verde → refactor), integración continua y refactorización constante.",
-    "Matriz RACI (asignación de responsabilidades): Responsible (quien ejecuta la tarea), Accountable (único responsable final/aprobador), Consulted (experto consultado bidireccionalmente) e Informed (informado unidireccionalmente)."
+    "Matriz RACI (asignación de responsabilidades): Responsible (quien ejecuta la tarea), Accountable (único responsable final/aprobador), Consulted (experto consultado bidireccionalmente) e Informed (informado unidireccionalmente).",
+    "Duraciones máximas en un Sprint de un mes: Sprint Planning, 8 horas; Sprint Review, 4; Sprint Retrospective, 3; Daily Scrum, siempre 15 minutos. Solo el Product Owner puede cancelar un Sprint. Equipo: normalmente 10 personas o menos.",
+    "Pilares de Scrum: transparencia, inspección y adaptación. Valores: compromiso, foco, franqueza, respeto y coraje."
    ]
   },
   {
@@ -638,6 +640,10 @@
   {
    "f": "Complejidad ciclomática",
    "b": "Aristas − nodos + 2, o decisiones + 1."
+  },
+  {
+   "f": "Duración máxima de los eventos de Scrum en un Sprint de un mes",
+   "b": "Planning 8 h, Review 4 h, Retrospective 3 h y Daily 15 min."
   }
  ]
 }

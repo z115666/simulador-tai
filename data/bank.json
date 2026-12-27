@@ -14691,6 +14691,276 @@
    "c": 2,
    "e": "Arts. 12.2 Ley 39/2015 y 30.1 RD 203/2021: la firma por funcionario habilitado es solo para interesados no obligados.",
    "src": "propia"
+  },
+  {
+   "id": "P980",
+   "b": "I",
+   "t": 1,
+   "q": "¿A qué precepto se remite el art. 56.3 de la Constitución como excepción a la necesidad de refrendo?",
+   "o": [
+    "Al art. 62.i, sobre el ejercicio del derecho de gracia",
+    "Al art. 63.3, sobre la declaración de guerra y paz",
+    "Al art. 65.1, sobre la cantidad para su Familia y Casa",
+    "Al art. 65.2, sobre los miembros de la Casa del Rey"
+   ],
+   "c": 3,
+   "e": "El art. 56.3 exceptúa solo el 65.2: nombrar y relevar libremente a los miembros civiles y militares de su Casa.",
+   "src": "propia"
+  },
+  {
+   "id": "P981",
+   "b": "I",
+   "t": 1,
+   "q": "¿Cuántos votos exige en un Congreso de 350 diputados una mayoría de dos tercios?",
+   "o": [
+    "234",
+    "210",
+    "233",
+    "176"
+   ],
+   "c": 0,
+   "e": "350 × 2/3 = 233,3: hacen falta 234. 210 son tres quintos y 176, la mayoría absoluta.",
+   "src": "propia"
+  },
+  {
+   "id": "P982",
+   "b": "I",
+   "t": 1,
+   "q": "Se quiere reformar el art. 33 de la Constitución (propiedad privada). ¿Qué procedimiento corresponde?",
+   "o": [
+    "El del art. 167, porque está en la Sección 2.ª del Capítulo II",
+    "El del art. 168, porque está en la Sección 1.ª del Capítulo II",
+    "El del art. 168, porque está en el Título I de la Constitución",
+    "El del art. 167, porque está en el Capítulo III del Título I"
+   ],
+   "c": 0,
+   "e": "El art. 168 solo protege el Título Preliminar, la Sección 1.ª del Capítulo II del Título I (arts. 15 a 29) y el Título II.",
+   "src": "propia"
+  },
+  {
+   "id": "P983",
+   "b": "I",
+   "t": 1,
+   "q": "Un proyecto de reforma constitucional está en tramitación cuando se disuelven las Cortes. ¿Qué ocurre con él?",
+   "o": [
+    "Lo continúa tramitando la Diputación Permanente",
+    "Caduca y habría que presentar una iniciativa nueva",
+    "Lo retoman las nuevas Cámaras en el mismo punto",
+    "Queda en suspenso hasta que se forme Gobierno"
+   ],
+   "c": 1,
+   "e": "Con la disolución caducan los asuntos pendientes de la Cámara, salvo los que corresponden a la Diputación Permanente.",
+   "src": "propia"
+  },
+  {
+   "id": "P984",
+   "b": "I",
+   "t": 1,
+   "q": "El Congreso aprueba una reforma por el art. 167 con 240 votos. El Senado, tras la Comisión paritaria, no llega a los tres quintos, pero sí a la mayoría absoluta. ¿Resultado?",
+   "o": [
+    "La reforma exige disolver las Cortes",
+    "La reforma exige una tercera votación",
+    "La reforma se rechaza",
+    "La reforma queda aprobada"
+   ],
+   "c": 3,
+   "e": "Art. 167.2: con mayoría absoluta del Senado, el Congreso puede aprobarla por dos tercios (234). 240 los supera.",
+   "src": "propia"
+  },
+  {
+   "id": "P985",
+   "b": "I",
+   "t": 4,
+   "q": "Fallece en otra localidad el suegro de una funcionaria. ¿Qué permiso le corresponde según el TREBEP vigente en diciembre de 2026?",
+   "o": [
+    "Cuatro días hábiles",
+    "Diez días hábiles",
+    "Tres días hábiles",
+    "Cinco días hábiles"
+   ],
+   "c": 3,
+   "e": "El suegro es primer grado de AFINIDAD: 3 días en la misma localidad y 5 en otra. Los 10 días son para el cónyuge, la pareja de hecho y el primer grado de consanguinidad.",
+   "src": "propia"
+  },
+  {
+   "id": "P986",
+   "b": "I",
+   "t": 4,
+   "q": "¿Cómo es el permiso parental del art. 49.c del TREBEP?",
+   "o": [
+    "De hasta tres semanas y retribuido",
+    "De hasta ocho semanas y no retribuido",
+    "De hasta ocho semanas y retribuido",
+    "De hasta tres semanas y no retribuido"
+   ],
+   "c": 1,
+   "e": "Puede disfrutarse hasta que el menor cumpla 8 años. No se debe confundir con las 3 semanas retribuidas que forman parte del permiso de nacimiento.",
+   "src": "propia"
+  },
+  {
+   "id": "P987",
+   "b": "I",
+   "t": 4,
+   "q": "Un funcionario usa indebidamente información no secreta a la que accede por su cargo. ¿Qué falta comete según el art. 95.2 del TREBEP?",
+   "o": [
+    "Leve",
+    "Grave",
+    "Muy grave",
+    "Ninguna, al no ser información secreta"
+   ],
+   "c": 2,
+   "e": "El art. 95.2.e tipifica la publicación o utilización indebida de documentación o información a la que se tenga acceso por el cargo, sin exigir que sea secreta.",
+   "src": "propia"
+  },
+  {
+   "id": "P988",
+   "b": "I",
+   "t": 4,
+   "q": "Una oferta de empleo público tiene 1.000 plazas. ¿Qué reserva mínima corresponde a personas con discapacidad y, dentro de ella, a discapacidad intelectual?",
+   "o": [
+    "70 y 2 plazas",
+    "70 y 20 plazas",
+    "50 y 20 plazas",
+    "20 y 7 plazas"
+   ],
+   "c": 1,
+   "e": "No inferior al 7 % de las vacantes, con al menos el 2 % de las plazas OFERTADAS para discapacidad intelectual (art. 59).",
+   "src": "propia"
+  },
+  {
+   "id": "P989",
+   "b": "I",
+   "t": 4,
+   "q": "¿Cuándo determina la suspensión de funciones la pérdida del puesto de trabajo?",
+   "o": [
+    "Cuando excede de un año",
+    "Cuando excede de seis meses",
+    "Siempre que sea firme",
+    "Cuando excede de tres meses"
+   ],
+   "c": 1,
+   "e": "Art. 90.1 del TREBEP. Se pierde el puesto, no la condición de funcionario.",
+   "src": "propia"
+  },
+  {
+   "id": "P990",
+   "b": "I",
+   "t": 5,
+   "q": "Un hombre agrede a su hijo menor con el objetivo de causar daño a la madre, su expareja. ¿Está incluido en la LO 1/2004?",
+   "o": [
+    "Sí, como violencia sobre menores para dañar a la mujer",
+    "Sí, pero solo si el agresor convive con la madre",
+    "No, porque ya no existe relación de pareja",
+    "No, porque la víctima directa no es la mujer"
+   ],
+   "c": 0,
+   "e": "Es la violencia vicaria del art. 1.4. La ley incluye a las exparejas, aun sin convivencia.",
+   "src": "propia"
+  },
+  {
+   "id": "P991",
+   "b": "I",
+   "t": 5,
+   "q": "¿Qué composición de un órgano de siete miembros cumple la presencia equilibrada de la LO 3/2007?",
+   "o": [
+    "Cinco mujeres y dos hombres",
+    "Tres mujeres y cuatro hombres",
+    "Dos mujeres y cinco hombres",
+    "Una mujer y seis hombres"
+   ],
+   "c": 1,
+   "e": "3 de 7 es el 42,9 % y 4 de 7, el 57,1 %: dentro del 40-60. Con 2 y 5 sale 28,6 % y 71,4 %.",
+   "src": "propia"
+  },
+  {
+   "id": "P992",
+   "b": "I",
+   "t": 5,
+   "q": "Una empresa tiene exactamente 50 personas trabajadoras. ¿A qué está obligada?",
+   "o": [
+    "A ninguna de las dos, porque solo afectan a las de más de 50",
+    "Al plan de igualdad y a las medidas LGTBI de la Ley 4/2023",
+    "Al plan de igualdad, pero no a las medidas LGTBI de la Ley 4/2023",
+    "A las medidas LGTBI de la Ley 4/2023, pero no al plan de igualdad"
+   ],
+   "c": 2,
+   "e": "El plan de igualdad se exige desde 50 («cincuenta o más»); las medidas de la Ley 4/2023, a las de MÁS de cincuenta.",
+   "src": "propia"
+  },
+  {
+   "id": "P993",
+   "b": "I",
+   "t": 5,
+   "q": "Una persona de 13 años de nacionalidad española quiere rectificar la mención registral de su sexo. ¿Qué necesita?",
+   "o": [
+    "Autorización judicial",
+    "Esperar a cumplir dieciséis años",
+    "Informe médico o psicológico",
+    "Asistencia de sus representantes legales"
+   ],
+   "c": 0,
+   "e": "Entre 12 y 14 años, autorización judicial. Entre 14 y 16, asistencia de los representantes. En ningún caso se exige informe médico.",
+   "src": "propia"
+  },
+  {
+   "id": "P994",
+   "b": "I",
+   "t": 5,
+   "q": "Una persona con dependencia de grado II reconocida, ¿qué grado de discapacidad se considera que presenta según el RDL 1/2013 tras la Ley 4/2026?",
+   "o": [
+    "33 %, también en el ámbito tributario",
+    "65 %, salvo en el ámbito tributario",
+    "33 %, salvo en el ámbito tributario",
+    "65 %, también en el ámbito tributario"
+   ],
+   "c": 1,
+   "e": "Grado I, 33 %; grados II y III, 65 %. La asimilación solo opera donde la norma lo prevea y nunca en el ámbito tributario.",
+   "src": "propia"
+  },
+  {
+   "id": "P995",
+   "b": "III",
+   "t": 9,
+   "q": "En un Sprint de un mes, ¿cuál es la duración máxima de la Sprint Retrospective según la Guía de Scrum 2020?",
+   "o": [
+    "3 horas",
+    "8 horas",
+    "4 horas",
+    "15 minutos"
+   ],
+   "c": 0,
+   "e": "Planning 8 horas, Review 4, Retrospective 3 y Daily Scrum 15 minutos.",
+   "src": "propia"
+  },
+  {
+   "id": "P996",
+   "b": "III",
+   "t": 9,
+   "q": "Según la Guía de Scrum 2020, ¿quién puede cancelar un Sprint?",
+   "o": [
+    "El Scrum Master",
+    "Los Developers",
+    "Los interesados",
+    "El Product Owner"
+   ],
+   "c": 3,
+   "e": "Solo el Product Owner, si el objetivo del Sprint queda obsoleto.",
+   "src": "propia"
+  },
+  {
+   "id": "P997",
+   "b": "I",
+   "t": 7,
+   "q": "Según el art. 51 del Reglamento de IA, ¿cuándo se presume que un modelo de uso general tiene capacidades de gran impacto?",
+   "o": [
+    "Cuando su entrenamiento supera 10^25 operaciones de coma flotante",
+    "Cuando su entrenamiento supera 10^20 operaciones de coma flotante",
+    "Cuando se integra en un sistema de alto riesgo del anexo III",
+    "Cuando tiene más de un millón de usuarios registrados en la Unión"
+   ],
+   "c": 0,
+   "e": "Superar 10^25 operaciones acumuladas hace presumir el riesgo sistémico; el proveedor lo notifica a la Comisión en dos semanas.",
+   "src": "propia"
   }
  ],
  "supuestos": [

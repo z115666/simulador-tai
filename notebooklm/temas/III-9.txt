@@ -95,6 +95,8 @@ Entre sus 12 principios destacan: dar la bienvenida a requisitos cambiantes incl
 - Kanban: método ágil de flujo continuo (sin sprints obligatorios) basado en visualizar el flujo en un tablero, limitar el trabajo en curso (WIP — Work In Progress) y medir Lead Time y Cycle Time.
 - XP (Extreme Programming): prácticas de ingeniería ágil como programación en parejas (Pair Programming), TDD (Test-Driven Development: rojo → verde → refactor), integración continua y refactorización constante.
 - Matriz RACI (asignación de responsabilidades): Responsible (quien ejecuta la tarea), Accountable (único responsable final/aprobador), Consulted (experto consultado bidireccionalmente) e Informed (informado unidireccionalmente).
+- Duraciones máximas en un Sprint de un mes: Sprint Planning, 8 horas; Sprint Review, 4; Sprint Retrospective, 3; Daily Scrum, siempre 15 minutos. Solo el Product Owner puede cancelar un Sprint. Equipo: normalmente 10 personas o menos.
+- Pilares de Scrum: transparencia, inspección y adaptación. Valores: compromiso, foco, franqueza, respeto y coraje.
 
 ### 6. Pruebas de software: niveles, técnicas y herramientas
 Las pruebas verifican que el software cumple sus requisitos y previenen defectos en producción. Se clasifican por nivel (alcance) y por técnica (caja blanca vs. caja negra).
@@ -249,6 +251,7 @@ Este tema aparece con fuerza tanto en la 1.ª parte como en los supuestos práct
 - **P:** Valores límite de un campo de 18 a 65 **R:** 17, 18, 65 y 66.
 - **P:** ¿Qué ramas recibe un hotfix en Git Flow? **R:** main y develop.
 - **P:** Complejidad ciclomática **R:** Aristas − nodos + 2, o decisiones + 1.
+- **P:** Duración máxima de los eventos de Scrum en un Sprint de un mes **R:** Planning 8 h, Review 4 h, Retrospective 3 h y Daily 15 min.
 
 ### Preguntas oficiales reales INAP 2019-2025 (25 preguntas)
 1. **[2025]** ¿Cuál de los siguientes NO es un producto orientado a las pruebas de software?

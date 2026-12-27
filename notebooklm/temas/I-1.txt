@@ -3,7 +3,7 @@ Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
 
 ## Tema I.1: La Constitución Española de 1978: estructura y contenido; derechos y deberes fundamentales, su garantía y suspensión; la Corona
 
-Primer tema del programa y fijo en el examen: 15 preguntas oficiales entre 2018 y 2025, casi siempre literales del articulado. Cubre la elaboración, los caracteres y la estructura de la Constitución (títulos, artículos y disposiciones); el Título Preliminar; el Título I completo, con los derechos fundamentales, los derechos y deberes de los ciudadanos y los principios rectores; el sistema de garantías (arts. 53 y 54, amparo, habeas corpus) y la suspensión de derechos (art. 55 y estados del art. 116 con la LO 4/1981 y la doctrina del TC sobre la COVID-19); la Corona (sucesión, Regencia, tutela, funciones del Rey y refrendo), y la reforma constitucional con las cuatro reformas hechas (la última, la del art. 69.3 de mayo de 2026) y las que están en tramitación.
+Primer tema del programa y fijo en el examen: 15 preguntas oficiales entre 2018 y 2025, casi siempre literales del articulado. Cubre la elaboración, los caracteres y la estructura de la Constitución (títulos, artículos y disposiciones); el Título Preliminar; el Título I completo, con los derechos fundamentales, los derechos y deberes de los ciudadanos y los principios rectores; el sistema de garantías (arts. 53 y 54, amparo, habeas corpus) y la suspensión de derechos (art. 55 y estados del art. 116 con la LO 4/1981 y la doctrina del TC sobre la COVID-19); la Corona (sucesión, Regencia, tutela, funciones del Rey y refrendo), y la reforma constitucional con las cuatro reformas hechas (la última, la del art. 69.3 de mayo de 2026) y el intento de reforma del art. 43, que caducó con la disolución de octubre de 2026.
 
 ### Ideas clave para el examen
 - Calendario: aprobada por las Cortes el 31-10-1978, ratificada en referéndum el 6-12-1978 (Día de la Constitución), sancionada el 27-12-1978 y publicada y en vigor el 29-12-1978.
@@ -179,7 +179,7 @@ El art. 10.1 abre el Título: la dignidad de la persona, los derechos inviolable
 - Art. 64.1: los actos del Rey los refrenda el Presidente del Gobierno y, en su caso, los ministros competentes. La propuesta y el nombramiento del Presidente del Gobierno y la disolución prevista en el art. 99 (cuando ningún candidato obtiene la confianza en dos meses desde la primera votación) los refrenda el Presidente del Congreso.
 - Art. 64.2: de los actos del Rey son responsables las personas que los refrenden. El refrendo traslada la responsabilidad, ya que el Rey es inviolable.
 - Formas de refrendo: expreso (firma junto al Rey), tácito (por ejemplo, la presencia del ministro de Asuntos Exteriores en un viaje oficial) y presunto.
-- Art. 65: el Rey recibe de los Presupuestos del Estado una cantidad global para el sostenimiento de su Familia y Casa y la distribuye libremente. También nombra y releva libremente a los miembros civiles y militares de su Casa. Son los únicos actos que no necesitan refrendo.
+- Art. 65: el Rey recibe de los Presupuestos del Estado una cantidad global para el sostenimiento de su Familia y Casa y la distribuye libremente. También nombra y releva libremente a los miembros civiles y militares de su Casa. La excepción que cita el art. 56.3 es la del art. 65.2, el nombramiento y relevo de los miembros de su Casa; la distribución de la cantidad global es del art. 65.1 y también es libre.
 
 ### 13. La reforma constitucional (Título X, arts. 166-169) y las reformas realizadas
 | Aspecto | Procedimiento ordinario (art. 167) | Procedimiento agravado (art. 168) |
@@ -198,12 +198,22 @@ El art. 10.1 abre el Título: la dignidad de la persona, los derechos inviolable
 | 1.ª · Art. 13.2 | 27-08-1992 (BOE 28-08-1992) | Añade «y pasivo»: los ciudadanos de la UE residentes pueden ser elegidos en las elecciones municipales (Tratado de Maastricht) | Art. 167, sin referéndum |
 | 2.ª · Art. 135 | 27-09-2011 (BOE 27-09-2011) | Estabilidad presupuestaria y prioridad absoluta del pago de la deuda pública; desarrollada por la LO 2/2012 | Art. 167, sin referéndum |
 | 3.ª · Art. 49 | 15-02-2024 (BOE 17-02-2024) | «Personas con discapacidad» en lugar de «disminuidos»; autonomía, inclusión y accesibilidad universal | Art. 167, lectura única, sin referéndum |
-| 4.ª · Art. 69.3 | 19-05-2026 (BOE 20-05-2026) | Ibiza y Formentera dejan de formar una sola circunscripción y cada isla elige su propio senador. Aprobada por el Congreso el 26-03-2026 y por el Senado el 22-04-2026; la LO 2/2026 adaptó la LOREG. Se aplicará en las próximas elecciones al Senado | Art. 167, sin referéndum |
+| 4.ª · Art. 69.3 | 19-05-2026 (BOE 20-05-2026) | Ibiza y Formentera dejan de formar una sola circunscripción y cada isla elige su propio senador. Aprobada por el Congreso el 26-03-2026 y por el Senado el 22-04-2026; la LO 2/2026 adaptó la LOREG. Se aplicó por primera vez en las elecciones del 29-11-2026: Formentera eligió a su propio senador | Art. 167, sin referéndum |
 
-- En tramitación: el Gobierno remitió al Congreso en abril de 2026 un proyecto de reforma del art. 43 para añadir un apartado 4 que garantice el ejercicio del derecho a la interrupción voluntaria del embarazo con las prestaciones necesarias. Va por el art. 167, porque el art. 43 está en el Capítulo III, y superó el debate de totalidad el 30-04-2026. Necesita 3/5 de cada Cámara. A la fecha de esta revisión no consta su aprobación; si se aprobara, sería la 5.ª reforma.
+- Reforma que NO salió adelante: el Gobierno remitió al Congreso en abril de 2026 un proyecto para añadir al art. 43 un apartado 4 sobre la interrupción voluntaria del embarazo. Iba por el art. 167, porque el art. 43 está en el Capítulo III, y superó el debate de totalidad el 30-04-2026. CADUCÓ al disolverse las Cortes en octubre de 2026 (art. 207 del Reglamento del Congreso): para retomarlo hay que presentar una iniciativa nueva.
 - Atención a las preguntas de «¿cuántas reformas?»: en los exámenes de la convocatoria de 2025, celebrados después del 20 de mayo de 2026, ya se contaban cuatro (la del art. 69.3 entró en vigor ese día). En cuestionarios antiguos la respuesta correcta era dos (antes de 2024) o tres (entre febrero de 2024 y mayo de 2026).
 
-### 15. Cómo lo pregunta el tribunal
+### 15. Casos resueltos
+- Mayorías en un Congreso de 350 diputados: absoluta, 176; tres quintos, 210; dos tercios, 234 (233,3 se redondea hacia arriba); una décima parte, 35.
+- Reforma del art. 47 (vivienda): va por el art. 167, porque está en el Capítulo III. Reforma del art. 27 (educación): va por el art. 168, porque está en la Sección 1.ª. Reforma del art. 33 (propiedad): art. 167, porque está en la Sección 2.ª. Reforma del art. 57 (sucesión): art. 168, por ser del Título II.
+- El Congreso aprueba una reforma del art. 167 con 240 votos y el Senado no llega a los 3/5, pero sí a la mayoría absoluta: tras el intento de la Comisión paritaria, queda aprobada, porque 240 supera los 2/3 del Congreso.
+- Sucesión: el Rey tiene una hija mayor y un hijo menor. Hereda el hijo: misma línea y mismo grado, así que se prefiere el varón. Si solo tiene dos hijas, hereda la mayor. Si la primogénita hubiera fallecido dejando un hijo, este la representa y pasa por delante de la hermana de su madre.
+- A un detenido no se le pone a disposición judicial y pasan 72 horas: puede pedir el habeas corpus (LO 6/1984). El juez resuelve en 24 horas.
+- Una universidad vulnera la libertad de cátedra: procedimiento preferente y sumario y, agotada la vía judicial, amparo. Una Administración no garantiza una vivienda digna: no hay amparo, porque el art. 47 es un principio rector (art. 53.3).
+- Una epidemia: estado de alarma, 15 días. Para prorrogarlo hace falta el Congreso. Una insurrección armada: estado de sitio, que declara el Congreso por mayoría absoluta.
+- Extranjero de la UE residente en Madrid: puede votar y ser elegido en las municipales (art. 13.2, desde 1992), pero no en las generales.
+
+### 16. Cómo lo pregunta el tribunal
 - Pregunta casi siempre literal: «según el art. X…». Lo más repetido entre 2018 y 2025: el orden de sucesión (art. 57.1), los principios del art. 9.3, el número de reformas, los derechos suspendibles en el estado de excepción (art. 55.1), qué derecho del Capítulo II no es fundamental (la propiedad), la ubicación de la suspensión (Capítulo V del Título I), las funciones del Rey del art. 62 (con opciones alteradas, como «previa autorización de las Cortes Generales» en el referéndum), el refrendo del art. 64, el art. 30.4 y en qué Título está cada materia (el VIII, Organización Territorial).
 - Trucos para responder: memoriza la tabla de títulos con sus artículos frontera (9, 55, 65, 96, 107, 116, 127, 136, 158, 165 y 169) y los artículos de la Sección 1.ª (15 a 29). Ante «señale la INCORRECTA», busca la palabra cambiada: Cortes por Congreso, previa por posterior, 24 por 72 horas, alarma por excepción.
 - Relación con otros temas: Cortes Generales, TC y Defensor del Pueblo (I.2); Gobierno (I.3); acceso al empleo público, art. 23 y art. 103 (I.4); igualdad, art. 14 (I.5); protección de datos, art. 18.4 (I.7).
@@ -224,11 +234,13 @@ El art. 10.1 abre el Título: la dignidad de la persona, los derechos inviolable
 - El Rey convoca el referéndum, pero la autorización previa la da el Congreso (art. 92.2), no «las Cortes Generales».
 - El derecho de gracia no puede autorizar indultos generales.
 - Refrenda el Presidente del Congreso: la propuesta y el nombramiento del Presidente del Gobierno y la disolución del art. 99.5. La disolución anticipada del art. 115 la refrenda el Presidente del Gobierno.
-- Sin refrendo: solo los actos del art. 65.2 (distribuir la asignación de su Casa y nombrar y relevar a sus miembros).
+- Sin refrendo: el art. 56.3 solo exceptúa el art. 65.2, nombrar y relevar libremente a los miembros civiles y militares de su Casa. Distribuir la asignación está en el art. 65.1.
 - Reforma ordinaria: 3/5 y referéndum solo si lo pide 1/10 de cualquier Cámara en 15 días. Agravada: 2/3, disolución y referéndum obligatorio. La iniciativa popular NO puede proponer una reforma constitucional.
 - Reformar el art. 49 o el 43 va por el art. 167, aunque traten de derechos, porque están en el Capítulo III y no en la Sección 1.ª.
-- La CE se ha reformado CUATRO veces: 1992, 2011, 2024 y 2026. La reforma del art. 43 está en tramitación y NO cuenta.
+- La CE se ha reformado CUATRO veces: 1992, 2011, 2024 y 2026. El proyecto de reforma del art. 43 caducó en octubre de 2026 con la disolución y NO cuenta.
 - Un tratado contrario a la Constitución no es nulo: exige la revisión constitucional previa (art. 95).
+- La reforma constitucional que no se aprueba antes de la disolución de las Cortes caduca.
+- Dos tercios de 350 son 234 diputados, no 233.
 
 ### Flashcards de memorización rápida
 - **P:** Fechas clave de la CE **R:** Aprobada por las Cortes el 31-10-1978; referéndum el 6-12-1978; sanción el 27-12-1978; BOE y entrada en vigor el 29-12-1978.
@@ -247,12 +259,14 @@ El art. 10.1 abre el Título: la dignidad de la persona, los derechos inviolable
 - **P:** Composición de la Regencia nombrada por las Cortes **R:** Una, tres o cinco personas (art. 59.3); el Regente debe ser español y mayor de edad.
 - **P:** ¿Quién expide los decretos acordados en Consejo de Ministros? **R:** El Rey (art. 62.f).
 - **P:** ¿Quién refrenda el nombramiento del Presidente del Gobierno? **R:** El Presidente del Congreso (art. 64.1), igual que la propuesta y la disolución del art. 99.
-- **P:** Actos del Rey sin refrendo **R:** Distribuir la cantidad de los Presupuestos para su Familia y Casa y nombrar y relevar a los miembros de su Casa (art. 65).
+- **P:** Actos del Rey sin refrendo **R:** Nombrar y relevar a los miembros civiles y militares de su Casa (art. 65.2, la excepción que cita el art. 56.3). También distribuye libremente la cantidad global (art. 65.1).
 - **P:** Materias que exigen la reforma agravada (art. 168) **R:** Revisión total, Título Preliminar, Sección 1.ª del Capítulo II del Título I y Título II (Corona).
 - **P:** Referéndum en la reforma ordinaria **R:** Solo si lo pide 1/10 de los miembros de cualquier Cámara en los 15 días siguientes a la aprobación (art. 167.3).
 - **P:** Las cuatro reformas de la CE **R:** Art. 13.2 (1992), art. 135 (2011), art. 49 (2024) y art. 69.3 (2026, Formentera).
 - **P:** Art. 30.4 CE **R:** Mediante ley podrán regularse los deberes de los ciudadanos en los casos de grave riesgo, catástrofe o calamidad pública.
 - **P:** Tratado con estipulaciones contrarias a la CE **R:** Exige la previa revisión constitucional (art. 95.1); el Gobierno o cualquiera de las Cámaras pueden requerir al TC.
+- **P:** ¿Qué pasó con el proyecto de reforma del art. 43 CE de 2026? **R:** Caducó al disolverse las Cortes en octubre de 2026. La CE lleva cuatro reformas.
+- **P:** Mayorías en un Congreso de 350 **R:** Absoluta 176; 3/5, 210; 2/3, 234; 1/10, 35.
 
 ### Preguntas oficiales reales INAP 2019-2025 (15 preguntas)
 1. **[2025]** En la Constitución Española de 1978, en relación con la sucesión al trono se prefiere siempre:

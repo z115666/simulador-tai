@@ -26,7 +26,7 @@ Objetivo: los 34 temas leídos enteros y contrastados con fuentes primarias ante
 | 31-12 | III-8, I-6, I-7 | III-8 hecho el 24-12; I-6 e I-7, hechos el 25-12 en segunda lectura (sello «parcial») |
 | 1-1 | I-2, I-3, I-8 | hechos en segunda lectura: I-2 el 25-12; I-3 e I-8 el 26-12 (sello «parcial») |
 | 2-1 | I-9 | hecho el 26-12 en segunda lectura (sello «parcial») |
-| 27-12 a 3-1 | Cerrar los temas con sello «parcial», tres al día, empezando por los que tienen menos pendiente en el sello; segunda lectura de I-1, I-4 e I-5 | pendiente |
+| 27-12 a 3-1 | Cerrar los temas con sello «parcial», tres al día, empezando por los que tienen menos pendiente en el sello; segunda lectura de I-1, I-4 e I-5 | segunda lectura de I-1, I-4 e I-5, hecha el 27-12; sellos, en curso |
 | 4-1 y 5-1 | Repaso final: coherencia entre temas, «Sin fuente» e informe | pendiente |
 
 Si un día falla, el siguiente empieza por el primer tema pendiente. Los temas del Bloque I ya están impresos: todo cambio se anota en «Correcciones del Bloque I impreso».
@@ -159,6 +159,16 @@ Prioridad para corregir a mano: en I.8, la Estrategia Nacional de Ciberseguridad
 - I-8: lista de guías CCN-STIC citadas, herramientas del CCN, norma técnica de protocolos de intermediación, catálogo de estándares y guía de auditoría del ENI, sin cotejar con su fuente.
 - I-9: funciones de los servicios comunes (el único catálogo oficial abierto es de 2014, sin Notific@, Habilit@ ni ARCHIVE con esos nombres) y productos SCSP. La AEAT da 5 minutos de caducidad en su página técnica (24-6-2026) y 10 en sus preguntas frecuentes (29-4-2026): se ha puesto 5, que coincide con clave.gob.es.
 - I-9 e IV-8: la red europea figura hoy como «TESTA» en la Comisión; IV-8 dice «TESTA-ng», sin fuente. Unificar en el repaso final.
+- 27-12 · I.1, apartados 13 a 15 y trampas: decía que la reforma del art. 43 está «en tramitación». Correcto: CADUCÓ con la disolución de las Cortes en octubre de 2026. Siguen siendo cuatro reformas.
+- 27-12 · I.1, tabla de reformas: el senador propio de Formentera ya se aplicó en las elecciones del 29-11-2026.
+- 27-12 · I.1, refrendo: decía que distribuir la asignación es del art. 65.2. Correcto: la distribución es del art. 65.1; el 65.2 es nombrar y relevar a los miembros de su Casa, y es la única excepción que cita el art. 56.3.
+- 27-12 · I.4, faltas muy graves (art. 95.2): decía «uso indebido de documentación secreta» y «falta de rendimiento». Correcto: cualquier documentación o información a la que se accede por el cargo, y «notorio incumplimiento de las funciones esenciales».
+- 27-12 · I.4, buen gobierno: por infracción grave se impone una o las dos sanciones, no siempre las dos.
+- 27-12 · I.4, permisos que faltaban: matrimonio (15 días), parental (8 semanas, no retribuido), enfermedad muy grave de familiar de primer grado (hasta el 50 % de la jornada, un mes, retribuido) e hijo prematuro u hospitalizado.
+- 27-12 · I.5: la LO 1/2004 incluye la violencia vicaria (art. 1.4).
+- 27-12 · I.5, art. 4.2 del RDL 1/2013: grado I = 33 % y grados II y III = 65 %, sin «como mínimo»; los pensionistas de incapacidad se equiparan al 33 % solo a ciertos efectos.
+- 27-12 · I.7: el riesgo sistémico de un modelo de uso general se presume por encima de 10^25 operaciones.
+- 27-12 · I.1, I.4 e I.5 tienen un apartado nuevo de casos resueltos.
 
 ## Registro
 - 22-12-2026: 353 datos de los Bloques II, III y IV contrastados. Corregidos: calendario de IA y art. 4 (II-6), copias del ENS (IV-2), nube en el ENS (IV-3), ITIL (IV-4), usuarios de Internet (IV-8) y guías CCN-STIC 641 y 644 (IV-10).
@@ -184,3 +194,4 @@ Prioridad para corregir a mano: en I.8, la Estrategia Nacional de Ciberseguridad
 - Vigilar en enero: investidura (I-3), renovación del TC y del Defensor del Pueblo (I-2), lanzamiento de la Cartera Digital (I-6) y Ómnibus del RGPD (I-7).
 - 26-12-2026: segunda lectura de I-3, I-8 e I-9. Con esto, los 34 temas están leídos enteros. Errores que la primera pasada no vio: la Orden PJC/522/2025 no aprueba la Estrategia de Ciberseguridad y el órgano del Reglamento 2024/903 es el Comité, no el Consejo (I-8); contenido mínimo de la sede tomado de la norma anterior, el Punto de Acceso General tiene sede propia y no asociada, y Cl@ve PIN relevado por Cl@ve Móvil (I-9); asistentes al Consejo de Ministros y Secretarios generales (I-3). I-3, I-8 e I-9 pasan de «ok» a «parcial». 18 preguntas nuevas (total: 979) y tres anteriores retocadas. 57 llamadas web. La tarea sigue activa: faltan por cerrar los sellos «parcial» y el repaso de coherencia. Siguiente: empezar por los sellos con menos pendiente.
 - Vigilar: propuesta de candidato tras la ronda del 28 y 29-12 y debate de investidura (I-3).
+- 27-12-2026 (madrugada): segunda lectura de I-1, I-4 e I-5, con errores que la primera pasada no vio. Contrastados además Scrum, JDBC, heurísticas de Nielsen y arts. 51 a 53 del Reglamento de IA. Revisada la coherencia entre temas de fechas y normas (elecciones, NIS2, Estrategia de Ciberseguridad, calendario de IA, TLS y certificados). 18 preguntas.

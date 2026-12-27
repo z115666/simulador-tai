@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 2026-12-27
+- **I.1 corregido**: el proyecto de reforma del art. 43 caducó con la disolución de octubre de 2026 (decía «en tramitación»); Formentera ya eligió a su senador; la excepción al refrendo es solo el art. 65.2.
+- **I.4 corregido**: faltas muy graves según el texto vigente (la información usada indebidamente no tiene que ser secreta) y cuatro permisos que faltaban.
+- **I.5 corregido**: violencia vicaria (art. 1.4 de la LO 1/2004) y asimilación de la dependencia según el texto literal.
+- I.6, I.7 y III.9 completados. Casos resueltos en I.1, I.4 e I.5. 18 preguntas nuevas (total: 997).
+
 ## 2026-12-26
 - **I.8 corregido**: la Orden PJC/522/2025 no aprueba una Estrategia Nacional de Ciberseguridad (rige la de 2019); el Reglamento (UE) 2024/903 crea el Comité de la Europa Interoperable; el calendario de días inhábiles lo fijan la AGE y las comunidades autónomas. Añadida la notificación en papel (mayores de 14 años), preguntada dos veces.
 - **I.9 corregido**: contenido y servicios mínimos de la sede según el art. 11 del RD 203/2021; el Punto de Acceso General tiene sede propia, no asociada; Cl@ve Móvil toma el relevo de Cl@ve PIN; cartera europea y factura electrónica al día.

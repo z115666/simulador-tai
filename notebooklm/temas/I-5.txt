@@ -51,7 +51,7 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 - Art. 51 (criterios de actuación de las AAPP): remover los obstáculos que impliquen la pervivencia de cualquier discriminación en el acceso al empleo público y en la carrera; facilitar la conciliación sin menoscabo de la promoción profesional; fomentar la formación en igualdad; promover la presencia equilibrada en los órganos de selección y valoración; establecer medidas efectivas de protección frente al acoso sexual y por razón de sexo; establecer medidas efectivas para eliminar cualquier discriminación retributiva, directa o indirecta, por razón de sexo, y evaluar periódicamente la efectividad del principio de igualdad.
 
 ### 3. LO 1/2004, de protección integral contra la violencia de género
-- Objeto: actuar contra la violencia que, como manifestación de la discriminación, la situación de desigualdad y las relaciones de poder de los hombres sobre las mujeres, se ejerce sobre estas por parte de quienes sean o hayan sido sus cónyuges o de quienes estén o hayan estado ligados a ellas por relaciones similares de afectividad, aun sin convivencia. Comprende la violencia física y psicológica, incluidas agresiones a la libertad sexual, amenazas, coacciones o privación arbitraria de libertad.
+- Objeto: actuar contra la violencia que, como manifestación de la discriminación, la situación de desigualdad y las relaciones de poder de los hombres sobre las mujeres, se ejerce sobre estas por parte de quienes sean o hayan sido sus cónyuges o de quienes estén o hayan estado ligados a ellas por relaciones similares de afectividad, aun sin convivencia. Comprende la violencia física y psicológica, incluidas agresiones a la libertad sexual, amenazas, coacciones o privación arbitraria de libertad. También la violencia VICARIA: la que se ejerce sobre familiares o allegados menores de edad para causar daño a la mujer (art. 1.4).
 - Art. 4 (ámbito educativo): el sistema educativo incluye en sus fines la formación en el respeto de los derechos y libertades fundamentales y de la igualdad entre hombres y mujeres. Las Universidades incluyen y fomentan en todos los ámbitos académicos la formación, docencia e investigación en igualdad de género y no discriminación de forma transversal (preguntado en 2025).
 - Medidas de sensibilización, prevención y detección en los ámbitos educativo, publicitario y sanitario.
 - Derechos de las mujeres víctimas: información, asistencia social integral, asistencia jurídica gratuita, derechos laborales y de Seguridad Social, y derechos económicos.
@@ -72,8 +72,8 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 - Convención de Naciones Unidas sobre los Derechos de las Personas con Discapacidad (2006), ratificada por España en 2007-2008: modelo social y de derechos humanos.
 - Art. 49 CE (reforma de 2024): las personas con discapacidad ejercen los derechos del Título I en condiciones de libertad e igualdad reales y efectivas; los poderes públicos impulsan su autonomía personal e inclusión social con especial atención a las necesidades de mujeres y menores con discapacidad.
 - Texto refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social (RDL 1/2013). Personas con discapacidad: quienes presentan deficiencias físicas, mentales, intelectuales o sensoriales previsiblemente permanentes que, al interactuar con diversas barreras, pueden impedir su participación plena y efectiva en igualdad de condiciones.
-- Ley 4/2026, de 1 de octubre (BOE de 3-10-2026, vigente desde el 23-10-2026), que desarrolla el nuevo art. 49 CE: consagra la accesibilidad universal como derecho, redefine los ajustes razonables (su denegación es discriminación), incluye la discriminación por asociación en el empleo y amplía el art. 4.2. Las personas con dependencia reconocida se asimilan como mínimo a un grado de discapacidad del 33 % (grado I) o del 65 % (grados II y III) en los ámbitos en que la ley lo prevea, pero no en el tributario.
-- Tienen la consideración de personas con discapacidad las que tengan reconocido un grado de discapacidad igual o superior al 33 %. Se equiparan los pensionistas de incapacidad permanente total, absoluta o gran invalidez y los pensionistas de clases pasivas por incapacidad.
+- Ley 4/2026, de 1 de octubre (BOE de 3-10-2026, vigente desde el 23-10-2026), que desarrolla el nuevo art. 49 CE: consagra la accesibilidad universal como derecho, redefine los ajustes razonables (su denegación es discriminación), incluye la discriminación por asociación en el empleo y amplía el art. 4.2. Las personas con dependencia reconocida se considera que presentan una discapacidad del 33 % (grado I) o del 65 % (grados II y III), aunque pueden pedir la valoración de su discapacidad real, en los ámbitos en que la ley lo prevea, pero no en el tributario.
+- Tienen la consideración de personas con discapacidad las que tengan reconocido un grado de discapacidad igual o superior al 33 %. Los pensionistas de incapacidad permanente total, absoluta o gran invalidez y los de clases pasivas por incapacidad se equiparan al 33 %, pero solo a ciertos efectos de la ley, sobre todo en empleo (art. 4.2).
 - Principios: respeto a la dignidad y autonomía individual, vida independiente, no discriminación, accesibilidad universal, diseño universal o diseño para todas las personas, participación e inclusión plenas, igualdad entre mujeres y hombres, normalización y transversalidad.
 - Ajustes razonables: modificaciones y adaptaciones necesarias y adecuadas del entorno que no impongan una carga desproporcionada. Su denegación injustificada es discriminación.
 - Empleo: cuota de reserva del 2 % en empresas de 50 o más trabajadores; en el empleo público, cupo no inferior al 7 % (2 % para discapacidad intelectual) y adaptaciones de tiempos y medios en los procesos selectivos.
@@ -89,7 +89,26 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 - Reforma de la Ley 4/2026 en la dependencia: reconoce la figura de la persona cuidadora principal (identificada en el PIA) junto a la cuidadora no profesional, con apoyos de formación, respiro y conciliación; amplía el catálogo de servicios y crea una ventanilla única del SAAD. En 2026 se reforzó además la financiación estatal del nivel mínimo, hasta cubrir el 50 % del coste público.
 - Art. 30 (preguntado en 2022 y 2023): el grado de dependencia es revisable a instancia del interesado, de sus representantes o de oficio por las Administraciones competentes, por mejoría o empeoramiento, o por error de diagnóstico o en la aplicación del baremo. Las prestaciones pueden modificarse o extinguirse según cambie la situación.
 
-### 7. Cómo lo pregunta el tribunal
+### 7. Casos resueltos
+| Caso | Respuesta | Norma |
+| --- | --- | --- |
+| Oferta de empleo que exige medir 1,80 m sin justificación | Discriminación INDIRECTA: criterio neutro que perjudica a las mujeres | 6.2 LO 3/2007 |
+| No se renueva a una trabajadora por estar embarazada | Discriminación DIRECTA por razón de sexo | 8 LO 3/2007 |
+| Se cambia de turno a quien denunció un trato discriminatorio | Discriminación por razón de sexo: indemnidad frente a represalias | 9 LO 3/2007 |
+| Órgano de 5 miembros con 2 mujeres y 3 hombres | Equilibrado: 40 % y 60 % | DA 1.ª LO 3/2007 |
+| Órgano de 7 miembros con 2 mujeres y 5 hombres | No equilibrado: 28,6 % y 71,4 %. Harían falta 3 y 4 | DA 1.ª LO 3/2007 |
+| Un exmarido agrede al hijo menor para dañar a la madre | Violencia de género (vicaria) | 1.4 LO 1/2004 |
+| Un hermano agrede a su hermana | NO es violencia de género de la LO 1/2004: falta la relación de pareja | 1.1 LO 1/2004 |
+| Persona de 15 años que pide la rectificación registral | La presenta ella misma, asistida por sus representantes | 43.2 Ley 4/2023 |
+| Persona de 13 años | Necesita autorización judicial | 43.4 Ley 4/2023 |
+| Empresa de 250 trabajadores: cuota de discapacidad | 5 personas (2 %) | 42 RDL 1/2013 |
+| Necesita ayuda tres veces al día, sin cuidador permanente | Grado II, dependencia severa | 26 Ley 39/2006 |
+
+- Dependencia de grado II y ventaja fiscal por discapacidad: la asimilación al 65 % no sirve en el ámbito tributario.
+- Si las representantes legales de una persona de 15 años no se ponen de acuerdo, se nombra un defensor judicial (art. 43.2 de la Ley 4/2023).
+- Una empresa de 50 personas: plan de igualdad obligatorio (LO 3/2007, «cincuenta o más»). Las medidas LGTBI de la Ley 4/2023 se exigen a las de «MÁS de cincuenta»: con 50 justas, no.
+
+### 8. Cómo lo pregunta el tribunal
 - LO 3/2007: definiciones de discriminación directa (art. 6), embarazo y maternidad (art. 8), indemnidad (art. 9), presencia equilibrada (DA 1.ª, 40-60), medidas de fomento para las pymes (art. 49), criterios de actuación de las AAPP (art. 51) y empresas obligadas a tener plan de igualdad (50 o más trabajadores).
 - Discapacidad: el 33 % del art. 4.2 (preguntado en LI y PI 2025) y la definición de discriminación por asociación o de ajustes razonables.
 - Dependencia: los grados del art. 26 y la revisión del art. 30.
@@ -111,6 +130,8 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 - La asimilación de la dependencia a discapacidad de la Ley 4/2026 (33 % y 65 %) no se aplica en el ámbito tributario.
 - La rectificación registral la resuelve la persona encargada del Registro Civil, no un juez (salvo para los menores de 12 a 14 años, que necesitan autorización judicial).
 - El IV Plan de Igualdad de la AGE (2025) es distinto del IV Plan Estratégico para la Igualdad Efectiva de Mujeres y Hombres 2026-2029 (el del art. 17 LO 3/2007).
+- La violencia vicaria, sobre menores para dañar a la mujer, está incluida en la LO 1/2004 (art. 1.4).
+- Plan de igualdad: 50 o MÁS. Medidas LGTBI: MÁS de 50.
 
 ### Flashcards de memorización rápida
 - **P:** Fechas de las leyes del tema **R:** LO 1/2004 (28 de diciembre), Ley 39/2006 (14 de diciembre), LO 3/2007 (22 de marzo), RDL 1/2013 (29 de noviembre), Ley 15/2022, LO 10/2022, Ley 4/2023 (28 de febrero), LO 2/2024 y Ley 4/2026 (1 de octubre).
@@ -125,6 +146,9 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 - **P:** Teléfono de atención a víctimas de violencia de género **R:** 016: gratuito y no deja rastro en la factura.
 - **P:** Cupo de reserva para personas con discapacidad en el empleo público **R:** No inferior al 7 %, del que al menos el 2 % es para discapacidad intelectual.
 - **P:** Planes de igualdad vigentes en 2026 **R:** IV Plan de Igualdad de la AGE (Consejo de Ministros de 7-10-2025) y IV Plan Estratégico para la Igualdad Efectiva de Mujeres y Hombres 2026-2029 (10-11-2026).
+- **P:** Violencia vicaria **R:** La ejercida sobre familiares o allegados menores para causar daño a la mujer; es violencia de género (art. 1.4 LO 1/2004).
+- **P:** Órgano de 7 miembros con presencia equilibrada **R:** 3 y 4: 42,9 % y 57,1 %.
+- **P:** Umbral del plan de igualdad y de las medidas LGTBI **R:** 50 o más personas trabajadoras; más de 50.
 
 ### Preguntas oficiales reales INAP 2019-2025 (22 preguntas)
 1. **[2025]** De conformidad con el artículo 4 de la Ley Orgánica 1/2004, de 28 de diciembre, de Medidas de Protección Integral contra la Violencia de Género, indique cuál de las siguientes opciones es correcta en relación con los principios y valores del sistema educativo:

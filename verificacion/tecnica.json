@@ -2706,6 +2706,78 @@
    "dato": "Ronda de consultas del 28 y 29-12-2026",
    "fuente": "https://www.elespanol.com/espana/politica/20261223/felipe-vi-celebrara-lunes-martes-diciembre-ronda-consultas-partidos-cara-investidura/1003744506034_0.html",
    "fecha": "2026-12-26"
+  },
+  {
+   "tema": "I-1",
+   "dato": "Caducidad del proyecto de reforma del art. 43 CE",
+   "fuente": "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-92-1.PDF y prensa de octubre de 2026",
+   "fecha": "2026-12-27"
+  },
+  {
+   "tema": "I-1",
+   "dato": "Primer senador propio de Formentera, 29-11-2026",
+   "fuente": "Prensa local (Noudiari, 29-11-2026)",
+   "fecha": "2026-12-27"
+  },
+  {
+   "tema": "I-1",
+   "dato": "Excepción al refrendo: solo el art. 65.2",
+   "fuente": "BOE-A-1978-31229, art. 56.3",
+   "fecha": "2026-12-27"
+  },
+  {
+   "tema": "I-4",
+   "dato": "Faltas muy graves, suspensión y permisos",
+   "fuente": "BOE-A-2015-11719",
+   "fecha": "2026-12-27"
+  },
+  {
+   "tema": "I-5",
+   "dato": "Violencia vicaria, art. 1.4",
+   "fuente": "BOE-A-2004-21760",
+   "fecha": "2026-12-27"
+  },
+  {
+   "tema": "I-5",
+   "dato": "Asimilación de la dependencia, art. 4.2",
+   "fuente": "BOE-A-2013-12632",
+   "fecha": "2026-12-27"
+  },
+  {
+   "tema": "I-7",
+   "dato": "Modelos de uso general: arts. 51 a 53",
+   "fuente": "https://ai-act-service-desk.ec.europa.eu/es/ai-act/article-51",
+   "fecha": "2026-12-27"
+  },
+  {
+   "tema": "I-6",
+   "dato": "Década Digital: Decisión (UE) 2022/2481",
+   "fuente": "https://www.boe.es/doue/2022/323/L00004-00026.pdf",
+   "fecha": "2026-12-27"
+  },
+  {
+   "tema": "III-5",
+   "dato": "Tipos de driver JDBC",
+   "fuente": "https://docs.oracle.com/javase/tutorial/jdbc/basics/gettingstarted.html",
+   "fecha": "2026-12-27"
+  },
+  {
+   "tema": "III-8",
+   "dato": "Diez heurísticas de Nielsen",
+   "fuente": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+   "fecha": "2026-12-27"
+  },
+  {
+   "tema": "III-9",
+   "dato": "Roles, eventos, duraciones y artefactos de Scrum",
+   "fuente": "https://scrumguides.org/scrum-guide.html",
+   "fecha": "2026-12-27"
+  },
+  {
+   "tema": "III-9",
+   "dato": "Principio de simplicidad",
+   "fuente": "https://agilemanifesto.org/iso/es/principles.html",
+   "fecha": "2026-12-27"
   }
  ]
 }

@@ -1,9 +1,9 @@
 /* Estado de verificación de cada tema contra fuentes oficiales. Lo que no aparece aquí está pendiente. */
 window.TAI_VERIF = {
  "I-1": {
-  "n": "ok",
-  "f": "22-12-2026",
-  "d": "Tema leído entero; los datos legales se han contrastado con el texto consolidado del BOE."
+  "n": "parcial",
+  "f": "27-12-2026",
+  "d": "Tema leído entero por segunda vez. Constitución contrastada con el BOE (arts. 13, 56, 57, 64, 65, 116, 167 y 168, entre otros); reforma del art. 43 y senador de Formentera, con el Congreso y prensa. Pendiente de leer en su texto oficial: SSTC 148/2021 y 183/2021, LO 11/1995 y art. 520 bis LECrim."
  },
  "I-2": {
   "n": "ok",
@@ -16,14 +16,14 @@ window.TAI_VERIF = {
   "d": "Tema leído entero por segunda vez. Constitución, Ley 50/1997, Ley 40/2015, Ley 3/2015 y LO 3/1980, contrastadas con el BOE; mociones de censura, con la web del Congreso (lista de abril de 2023; las posteriores, por prensa). La ronda de consultas de diciembre de 2026 procede de prensa. Pendiente de leer en su texto oficial: STC 124/2018 y V centenario del Consejo de Estado."
  },
  "I-4": {
-  "n": "ok",
-  "f": "22-12-2026",
-  "d": "Tema leído entero; los datos legales se han contrastado con el texto consolidado del BOE."
+  "n": "parcial",
+  "f": "27-12-2026",
+  "d": "Tema leído entero por segunda vez. TREBEP (arts. 10, 47 bis, 48, 49, 57, 59, 60, 67, 87, 89, 90, 95 y 96) y Ley 19/2013 (arts. 30, 36 a 38), contrastados con el texto consolidado del BOE. Pendiente de cotejar con su fuente: Planes de Gobierno Abierto y Acuerdo Marco de 2025."
  },
  "I-5": {
-  "n": "ok",
-  "f": "22-12-2026",
-  "d": "Tema leído entero; los datos legales se han contrastado con el texto consolidado del BOE."
+  "n": "parcial",
+  "f": "27-12-2026",
+  "d": "Tema leído entero por segunda vez. LO 1/2004, LO 3/2007, Ley 4/2023, RDL 1/2013 y Ley 39/2006, con la redacción de la Ley 4/2026, contrastadas con el BOE. Pendiente de cotejar con su fuente: IV Plan Estratégico, IV Plan de Igualdad de la AGE y RD 606/2026."
  },
  "I-6": {
   "n": "parcial",
@@ -47,8 +47,8 @@ window.TAI_VERIF = {
  },
  "III-8": {
   "n": "parcial",
-  "f": "24-12-2026",
-  "d": "Segunda lectura completa. RD 1112/2018 contrastado con el texto consolidado del BOE (arts. 3, 6, 7, 10, 12, 13, 15 a 19 y disposición final 5.ª). Contrastes calculados y fragmentos de código analizados con axe-core. Sin contrastar en esta lectura: heurísticas de Nielsen, principios del diseño universal e ISO 9241."
+  "f": "27-12-2026",
+  "d": "Segunda lectura completa. RD 1112/2018 contrastado con el BOE (arts. 3, 6, 7, 10, 12, 13, 15 a 19 y disposición final 5.ª); heurísticas, con Nielsen Norman Group. Contrastes calculados y fragmentos de código analizados con axe-core. Sin contrastar: principios del diseño universal e ISO 9241."
  },
  "II-1": {
   "n": "parcial",
@@ -102,8 +102,8 @@ window.TAI_VERIF = {
  },
  "III-5": {
   "n": "parcial",
-  "f": "24-12-2026",
-  "d": "Leído entero. Código ejecutado en Java 21 y .NET 10; soporte de .NET contrastado con Microsoft y versiones de Jakarta EE y MicroProfile con Eclipse. Sin ejecutar: servidores Jakarta EE, Entity Framework y Spring Boot. Sin contrastar: definiciones de ECMA-335 y tipos de driver JDBC."
+  "f": "27-12-2026",
+  "d": "Leído entero. Código ejecutado en Java 21 y .NET 10; soporte de .NET contrastado con Microsoft, versiones de Jakarta EE y MicroProfile con Eclipse y tipos de driver JDBC con Oracle. Sin ejecutar: servidores Jakarta EE, Entity Framework y Spring Boot. Sin contrastar: definiciones de ECMA-335."
  },
  "III-6": {
   "n": "parcial",
@@ -117,8 +117,8 @@ window.TAI_VERIF = {
  },
  "III-9": {
   "n": "parcial",
-  "f": "24-12-2026",
-  "d": "Leído entero. Órdenes de Git ejecutadas; ejercicios de camino crítico, PERT, contraste y complejidad calculados. Sin contrastar con su fuente: Guía de Scrum 2020, Manifiesto Ágil y participantes de Métrica v3; herramientas de CI no ejecutadas."
+  "f": "27-12-2026",
+  "d": "Leído entero. Órdenes de Git ejecutadas; ejercicios de camino crítico, PERT y complejidad calculados; Guía de Scrum 2020 y principio de simplicidad, contrastados con sus webs oficiales. Sin contrastar: participantes de Métrica v3; herramientas de CI no ejecutadas."
  },
  "IV-1": {
   "n": "parcial",

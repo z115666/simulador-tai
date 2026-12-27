@@ -60,12 +60,16 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 | Cuidado de hijo con cáncer u otra enfermedad grave (art. 49.e) | Reducción de jornada de al menos la mitad con retribución íntegra, como máximo hasta los 23 años del hijo (26 si antes acredita una discapacidad igual o superior al 65 %; sin límite de edad, excepcionalmente, en gran discapacidad o dependencia de grado III) |
 | Vacaciones (art. 50) | 22 días hábiles por año completo, o los que correspondan si es menos tiempo, más los días adicionales por antigüedad |
 | Teletrabajo (art. 47 bis, desde el RDL 29/2020) | Voluntario y reversible, salvo en supuestos excepcionales; debe garantizar la atención al público y no puede suponer incumplimiento de la jornada |
+| Matrimonio o constitución de pareja de hecho (art. 48.l) | 15 días |
+| Permiso parental (art. 49.c) | Hasta 8 semanas, continuas o discontinuas, hasta que el menor cumpla 8 años. NO es retribuido. Se avisa con 15 días |
+| Enfermedad muy grave de un familiar de primer grado (art. 48.i) | Reducción de hasta el 50 % de la jornada, RETRIBUIDA, un mes como máximo |
+| Hijo prematuro u hospitalizado tras el parto (art. 48.g) | Ausencia de hasta 2 horas diarias retribuidas; además, reducción de hasta 2 horas con descuento. El permiso de nacimiento se amplía los días de hospitalización, con un máximo de 13 semanas |
 
 - Los dos reales decretos-leyes son de urgencia: el RDL 9/2025 se convalidó en septiembre de 2025. El RDL 42/2026 se dictó con las Cortes ya disueltas, por lo que lo convalidó la Diputación Permanente del Congreso, el 22-12-2026 (arts. 78 y 86 CE; ver I.2). Comprueba la versión consolidada del BOE antes del examen, porque las convocatorias aplican la normativa vigente en la fecha que fijan sus bases.
 
 ### 4. Acceso al empleo público y pérdida de la condición de funcionario
 - Principios (art. 55): igualdad, mérito y capacidad, más publicidad de las convocatorias y sus bases, transparencia, imparcialidad y profesionalidad de los miembros de los órganos de selección, independencia y discrecionalidad técnica, adecuación entre el contenido de las pruebas y las funciones, y agilidad.
-- Requisitos generales (art. 56): nacionalidad española (o la de la UE en los términos del art. 57), capacidad funcional para el desempeño de las tareas, tener 16 años cumplidos y no exceder la edad máxima de jubilación forzosa, no haber sido separado mediante expediente disciplinario ni estar inhabilitado, y tener la titulación exigida.
+- Requisitos generales (art. 56): nacionalidad española (o la de la UE en los términos del art. 57; los extranjeros con residencia legal acceden como personal LABORAL, art. 57.4), capacidad funcional para el desempeño de las tareas, tener 16 años cumplidos y no exceder la edad máxima de jubilación forzosa, no haber sido separado mediante expediente disciplinario ni estar inhabilitado, y tener la titulación exigida.
 - Acceso de personas con discapacidad (art. 59): reserva de un cupo no inferior al 7 % de las vacantes, de forma que al menos el 2 % de las plazas ofertadas lo cubran personas con discapacidad intelectual y el resto, personas con otro tipo de discapacidad. Adaptaciones de tiempos y medios.
 - Órganos de selección (art. 60): colegiados, con imparcialidad y profesionalidad, y tendencia a la paridad entre mujer y hombre. No pueden formar parte el personal de elección o designación política, los funcionarios interinos ni el personal eventual. La pertenencia es siempre a título individual.
 - Sistemas selectivos (art. 61): para funcionarios de carrera, oposición y concurso-oposición; el concurso solo con carácter excepcional y en virtud de ley.
@@ -96,8 +100,8 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 | Excedencia (art. 89) | Voluntaria por interés particular (5 años previos de servicio), voluntaria por agrupación familiar, por cuidado de familiares (hasta 3 años por cada hijo; familiares hasta 2.º grado), por razón de violencia de género (sin tiempo mínimo de servicios; reserva de puesto los 6 primeros meses) y por violencia terrorista |
 | Suspensión de funciones (art. 90) | Provisional (durante el expediente) o firme (sanción, máximo 6 años) |
 
-- Faltas muy graves (art. 95.2): incumplimiento del deber de respeto a la Constitución, discriminación o acoso, abandono del servicio, adopción de acuerdos manifiestamente ilegales con perjuicio grave, publicación o uso indebido de documentación secreta, notoria falta de rendimiento, violación de la imparcialidad, desobediencia abierta a órdenes, prevalerse de la condición para obtener ventajas, obstaculizar las libertades públicas y derechos sindicales, la huelga en servicios esenciales sin respetar los mínimos, el incumplimiento de las normas de incompatibilidades y el acoso laboral, entre otras.
-- Sanciones (art. 96): separación del servicio (solo por faltas muy graves), despido disciplinario del personal laboral, suspensión firme de funciones (máximo 6 años), traslado forzoso, demérito, apercibimiento y otras que establezca la ley.
+- Faltas muy graves (art. 95.2): incumplir el deber de respeto a la Constitución; discriminación y acoso; abandono del servicio o no hacerse cargo de las tareas; acuerdos manifiestamente ilegales con perjuicio grave; publicar o usar indebidamente la documentación o información a la que se accede por el cargo (no hace falta que sea secreta); negligencia en la custodia de secretos oficiales; notorio incumplimiento de las funciones esenciales; violar la imparcialidad para influir en elecciones; desobediencia abierta; prevalerse de la condición para obtener un beneficio indebido; obstaculizar libertades públicas y derechos sindicales; coartar el derecho de huelga; no atender los servicios esenciales en caso de huelga; incompatibilidades; no comparecer sin justificación en comisiones de investigación, y acoso laboral.
+- Sanciones (art. 96): separación del servicio (solo por faltas muy graves), despido disciplinario del personal laboral (también solo por muy graves), suspensión firme de funciones o de empleo y sueldo (máximo 6 años), traslado forzoso con o sin cambio de localidad, demérito, apercibimiento y otras que establezca la ley. La suspensión de más de 6 meses hace perder el puesto de trabajo (art. 90.1).
 - Prescripción (art. 97): faltas muy graves, 3 años; graves, 2 años; leves, 6 meses. Sanciones por faltas muy graves, 3 años; graves, 2 años; leves, 1 año.
 - Procedimiento disciplinario (art. 98): separación entre fase instructora y sancionadora, encomendadas a órganos distintos; medidas provisionales.
 - Incompatibilidades (Ley 53/1984): con carácter general no se puede compatibilizar un segundo puesto en el sector público; las actividades privadas requieren reconocimiento de compatibilidad y no caben con complemento específico elevado.
@@ -121,12 +125,12 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 ### 9. Buen gobierno y Consejo de Transparencia
 - Ámbito del buen gobierno (Título II): miembros del Gobierno, Secretarios de Estado y altos cargos de la AGE y del sector público estatal, y sus equivalentes autonómicos y locales.
 - Principios generales (art. 26): transparencia en la gestión, dedicación al servicio público, imparcialidad, igualdad de trato, diligencia, conducta digna y responsabilidad; y de actuación: desempeño con dedicación plena, secreto, no aceptar regalos ni favores, no valerse de la posición para obtener ventajas, etc.
-- Infracciones: en materia de conflicto de intereses, de gestión económico-presupuestaria y disciplinarias. Sanciones (art. 30): leves, amonestación; graves, declaración del incumplimiento con publicación en el BOE y pérdida de la indemnización por cese; muy graves, además, destitución y prohibición de ocupar un alto cargo entre 5 y 10 años. El régimen de los altos cargos se completa con la Ley 3/2015 (Oficina de Conflictos de Intereses).
+- Infracciones: en materia de conflicto de intereses, de gestión económico-presupuestaria y disciplinarias. Sanciones (art. 30): leves, amonestación; graves, una o las dos de estas: declaración del incumplimiento con publicación en el BOE y pérdida de la indemnización por cese; muy graves, además, destitución y prohibición de ocupar un alto cargo entre 5 y 10 años. El régimen de los altos cargos se completa con la Ley 3/2015 (Oficina de Conflictos de Intereses).
 - Consejo de Transparencia y Buen Gobierno (Título III): autoridad administrativa independiente con personalidad jurídica propia. Su Presidente se nombra por real decreto para 5 años no renovables, a propuesta del Ministro competente, previa comparecencia ante la Comisión del Congreso, que debe refrendarlo por mayoría absoluta.
 - En cada Ministerio existe una Unidad de Información de Transparencia (UIT) que tramita solicitudes y coordina la publicidad activa.
 
 ### 10. Gobierno abierto y Agenda 2030
-- Gobierno abierto: modelo de relación con la ciudadanía basado en la transparencia y la rendición de cuentas, la participación y la colaboración, apoyado en la integridad pública. España pertenece a la Alianza para el Gobierno Abierto (Open Government Partnership, OGP) desde su fundación en 2011. Los tres primeros planes fueron bienales; el IV Plan (2020-2024) terminó el 29 de octubre de 2024 y el V Plan de Gobierno Abierto (2025-2029) lo aprobó el Foro de Gobierno Abierto el 6 de octubre de 2025, con 10 compromisos y 218 iniciativas.
+- Gobierno abierto: modelo de relación con la ciudadanía basado en la transparencia y la rendición de cuentas, la participación y la colaboración, apoyado en la integridad pública. España pertenece a la Alianza para el Gobierno Abierto (Open Government Partnership, OGP), creada en 2011, desde sus comienzos. Los tres primeros planes fueron bienales; el IV Plan (2020-2024) terminó el 29 de octubre de 2024 y el V Plan de Gobierno Abierto (2025-2029) lo aprobó el Foro de Gobierno Abierto el 6 de octubre de 2025, con 10 compromisos y 218 iniciativas.
 - Compromisos del IV Plan (preguntados en 2023): reforma del marco regulatorio (reforma de la Ley 19/2013 y huella normativa), ampliación y mejora de los datos abiertos, participación ciudadana, integridad y rendición de cuentas (incluida la protección de los denunciantes) y sensibilización y formación. La «participación de los jóvenes en políticas públicas» NO era uno de ellos.
 - V Plan 2025-2029: sus compromisos incluyen un nuevo portal de transparencia, la reforma de la ley de transparencia (anteproyecto de Ley de Administración Abierta), la participación, la integridad pública y la lucha contra el fraude, y la mejora del Foro de Gobierno Abierto, que se reguló por real decreto aprobado en mayo de 2026.
 - Ejes del IV Plan de Gobierno Abierto: transparencia y rendición de cuentas, participación, integridad y sensibilización y formación.
@@ -141,7 +145,25 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 - Acuerdo Marco por la mejora del empleo público y el servicio a la ciudadanía (Gobierno, UGT y CSIF, 27 de noviembre de 2025), publicado en el BOE en febrero de 2026: plan de mejora retributiva, planificación de efectivos y modernización.
 - Ley 20/2021: estabilización del empleo temporal, límite de 3 años para los interinos en plaza vacante y compensación económica por cese en caso de incumplimiento.
 
-### 12. Cómo lo pregunta el tribunal
+### 12. Casos resueltos
+| Caso | Respuesta | Norma |
+| --- | --- | --- |
+| Fallece el suegro, en otra localidad | 5 días hábiles: es primer grado de AFINIDAD, no de consanguinidad | 48.a bis |
+| Fallece la madre | 10 días hábiles, en las 4 semanas siguientes | 48.a bis |
+| Operan a un hermano, con hospitalización | 4 días hábiles (segundo grado) | 48.a |
+| Hospitalizan al cónyuge | 5 días hábiles | 48.a |
+| Funcionaria con 8 trienios: días de asuntos particulares | Hasta 9: los 6 generales, hasta 2 por el sexto trienio y 1 por el octavo | 48.k y DA 13.ª |
+| Oferta de 1.000 plazas: reserva mínima por discapacidad | 70, y de ellas al menos 20 para discapacidad intelectual | 59 |
+| Interino por acumulación de tareas | 9 meses como máximo en un período de 18 | 10.1.d |
+| Funcionario suspendido en firme 8 meses | Pierde el puesto, porque supera los 6 meses; no pierde la condición de funcionario | 90.1 |
+
+- Una solicitud de información entra en el órgano competente el lunes 12-4-2027: el plazo para resolver termina el 12-5-2027. Si es voluminosa, puede ampliarse otro mes: hasta el lunes 14-6-2027, porque el 12 es sábado. Si no hay respuesta, se entiende desestimada.
+- Un ciudadano pide un borrador interno: inadmisión por ser información auxiliar (art. 18.1.b). Pide los contratos de un ministerio: son publicidad activa. No explica para qué los quiere: da igual, no tiene que motivarlo.
+- Una funcionaria con 3 años de servicio pide excedencia por interés particular: no puede, exige 5 años inmediatamente anteriores. Si es para cuidar a un hijo o por violencia de género, sí.
+- Un técnico con complemento específico igual al 40 % de sus retribuciones básicas, sin contar la antigüedad, quiere abrir una consultoría: no procede la compatibilidad, porque supera el 30 % (art. 16.4 de la Ley 53/1984). Dar una conferencia ocasional no necesita autorización.
+- Prescripción: una falta grave cometida el 1-2-2025 prescribe el 1-2-2027 si no se inicia el procedimiento.
+
+### 13. Cómo lo pregunta el tribunal
 - TREBEP: clases de personal (art. 8), requisitos de acceso, órganos de selección, grupos y titulaciones, provisión de puestos (art. 78: igualdad, mérito, capacidad y publicidad; el «conocimiento» NO es uno de sus principios, preguntado), carrera horizontal (art. 17: valora la trayectoria, la calidad de los trabajos, los conocimientos adquiridos y la evaluación del desempeño), situaciones, faltas y prescripción.
 - Ley 19/2013: contenido de la solicitud (art. 17.2: identidad, información solicitada, dirección de contacto preferentemente electrónica y modalidad de acceso), a quién se dirige (al titular del órgano que posee la información), los plazos del art. 20 y del art. 24 (3 meses para el CTBG, silencio desestimatorio), la composición de la Comisión del CTBG (art. 36), quién controla la publicidad activa de la AGE (el CTBG) y los principios del Portal (art. 11: accesibilidad, interoperabilidad y reutilización).
 - Agenda 2030: año (2015), número de ODS (17), cuál es el ODS 1 (fin de la pobreza) o cuál no existe (por ejemplo, «aguas residuales»).
@@ -166,6 +188,9 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 - La Agenda 2030 se aprobó en 2015 (Asamblea General de la ONU, 25 de septiembre), no en 2030.
 - El V Plan de Gobierno Abierto abarca 2025-2029 (cuatro años), mientras que los tres primeros planes fueron bienales.
 - La Ley de Administración Abierta es un anteproyecto: la norma vigente sigue siendo la Ley 19/2013.
+- La falta de documentación del art. 95.2.e no exige que la información sea secreta: basta usarla o publicarla indebidamente.
+- El suegro es primer grado de AFINIDAD: 3 o 5 días, no 10.
+- El permiso parental de 8 semanas no es retribuido.
 
 ### Flashcards de memorización rápida
 - **P:** Clases de empleados públicos (art. 8 TREBEP) **R:** Funcionarios de carrera, funcionarios interinos, personal laboral (fijo, indefinido o temporal) y personal eventual.
@@ -183,6 +208,9 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 - **P:** Agenda 2030 **R:** Aprobada por la Asamblea General de la ONU el 25-09-2015: 17 ODS y 169 metas; las «5 P».
 - **P:** Planes de Gobierno Abierto vigente y anterior **R:** IV Plan 2020-2024; V Plan 2025-2029 (aprobado el 6-10-2025, 10 compromisos).
 - **P:** Dónde se inscriben las resoluciones de compatibilidad **R:** En los Registros de Personal correspondientes (art. 18 Ley 53/1984).
+- **P:** Permiso parental del TREBEP **R:** Hasta 8 semanas, hasta los 8 años del menor, no retribuido (art. 49.c).
+- **P:** ¿Cuándo hace perder el puesto una suspensión? **R:** Cuando supera los 6 meses (art. 90.1).
+- **P:** Acceso de extranjeros con residencia legal **R:** Como personal laboral, en igualdad con los españoles (art. 57.4).
 
 ### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** Dentro del marco de la Agenda 2030, señale cuál de los siguientes es el Objetivo de Desarrollo Sostenible número 1:

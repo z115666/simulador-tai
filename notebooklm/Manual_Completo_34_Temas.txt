@@ -3,7 +3,7 @@ Programa oficial Anexo V (Resolución de 24/11/2026, BOE-A-2026-24839). Actualiz
 
 ## Tema I.1: La Constitución Española de 1978: estructura y contenido; derechos y deberes fundamentales, su garantía y suspensión; la Corona
 
-Primer tema del programa y fijo en el examen: 15 preguntas oficiales entre 2018 y 2025, casi siempre literales del articulado. Cubre la elaboración, los caracteres y la estructura de la Constitución (títulos, artículos y disposiciones); el Título Preliminar; el Título I completo, con los derechos fundamentales, los derechos y deberes de los ciudadanos y los principios rectores; el sistema de garantías (arts. 53 y 54, amparo, habeas corpus) y la suspensión de derechos (art. 55 y estados del art. 116 con la LO 4/1981 y la doctrina del TC sobre la COVID-19); la Corona (sucesión, Regencia, tutela, funciones del Rey y refrendo), y la reforma constitucional con las cuatro reformas hechas (la última, la del art. 69.3 de mayo de 2026) y las que están en tramitación.
+Primer tema del programa y fijo en el examen: 15 preguntas oficiales entre 2018 y 2025, casi siempre literales del articulado. Cubre la elaboración, los caracteres y la estructura de la Constitución (títulos, artículos y disposiciones); el Título Preliminar; el Título I completo, con los derechos fundamentales, los derechos y deberes de los ciudadanos y los principios rectores; el sistema de garantías (arts. 53 y 54, amparo, habeas corpus) y la suspensión de derechos (art. 55 y estados del art. 116 con la LO 4/1981 y la doctrina del TC sobre la COVID-19); la Corona (sucesión, Regencia, tutela, funciones del Rey y refrendo), y la reforma constitucional con las cuatro reformas hechas (la última, la del art. 69.3 de mayo de 2026) y el intento de reforma del art. 43, que caducó con la disolución de octubre de 2026.
 
 ### Ideas clave para el examen
 - Calendario: aprobada por las Cortes el 31-10-1978, ratificada en referéndum el 6-12-1978 (Día de la Constitución), sancionada el 27-12-1978 y publicada y en vigor el 29-12-1978.
@@ -179,7 +179,7 @@ El art. 10.1 abre el Título: la dignidad de la persona, los derechos inviolable
 - Art. 64.1: los actos del Rey los refrenda el Presidente del Gobierno y, en su caso, los ministros competentes. La propuesta y el nombramiento del Presidente del Gobierno y la disolución prevista en el art. 99 (cuando ningún candidato obtiene la confianza en dos meses desde la primera votación) los refrenda el Presidente del Congreso.
 - Art. 64.2: de los actos del Rey son responsables las personas que los refrenden. El refrendo traslada la responsabilidad, ya que el Rey es inviolable.
 - Formas de refrendo: expreso (firma junto al Rey), tácito (por ejemplo, la presencia del ministro de Asuntos Exteriores en un viaje oficial) y presunto.
-- Art. 65: el Rey recibe de los Presupuestos del Estado una cantidad global para el sostenimiento de su Familia y Casa y la distribuye libremente. También nombra y releva libremente a los miembros civiles y militares de su Casa. Son los únicos actos que no necesitan refrendo.
+- Art. 65: el Rey recibe de los Presupuestos del Estado una cantidad global para el sostenimiento de su Familia y Casa y la distribuye libremente. También nombra y releva libremente a los miembros civiles y militares de su Casa. La excepción que cita el art. 56.3 es la del art. 65.2, el nombramiento y relevo de los miembros de su Casa; la distribución de la cantidad global es del art. 65.1 y también es libre.
 
 ### 13. La reforma constitucional (Título X, arts. 166-169) y las reformas realizadas
 | Aspecto | Procedimiento ordinario (art. 167) | Procedimiento agravado (art. 168) |
@@ -198,12 +198,22 @@ El art. 10.1 abre el Título: la dignidad de la persona, los derechos inviolable
 | 1.ª · Art. 13.2 | 27-08-1992 (BOE 28-08-1992) | Añade «y pasivo»: los ciudadanos de la UE residentes pueden ser elegidos en las elecciones municipales (Tratado de Maastricht) | Art. 167, sin referéndum |
 | 2.ª · Art. 135 | 27-09-2011 (BOE 27-09-2011) | Estabilidad presupuestaria y prioridad absoluta del pago de la deuda pública; desarrollada por la LO 2/2012 | Art. 167, sin referéndum |
 | 3.ª · Art. 49 | 15-02-2024 (BOE 17-02-2024) | «Personas con discapacidad» en lugar de «disminuidos»; autonomía, inclusión y accesibilidad universal | Art. 167, lectura única, sin referéndum |
-| 4.ª · Art. 69.3 | 19-05-2026 (BOE 20-05-2026) | Ibiza y Formentera dejan de formar una sola circunscripción y cada isla elige su propio senador. Aprobada por el Congreso el 26-03-2026 y por el Senado el 22-04-2026; la LO 2/2026 adaptó la LOREG. Se aplicará en las próximas elecciones al Senado | Art. 167, sin referéndum |
+| 4.ª · Art. 69.3 | 19-05-2026 (BOE 20-05-2026) | Ibiza y Formentera dejan de formar una sola circunscripción y cada isla elige su propio senador. Aprobada por el Congreso el 26-03-2026 y por el Senado el 22-04-2026; la LO 2/2026 adaptó la LOREG. Se aplicó por primera vez en las elecciones del 29-11-2026: Formentera eligió a su propio senador | Art. 167, sin referéndum |
 
-- En tramitación: el Gobierno remitió al Congreso en abril de 2026 un proyecto de reforma del art. 43 para añadir un apartado 4 que garantice el ejercicio del derecho a la interrupción voluntaria del embarazo con las prestaciones necesarias. Va por el art. 167, porque el art. 43 está en el Capítulo III, y superó el debate de totalidad el 30-04-2026. Necesita 3/5 de cada Cámara. A la fecha de esta revisión no consta su aprobación; si se aprobara, sería la 5.ª reforma.
+- Reforma que NO salió adelante: el Gobierno remitió al Congreso en abril de 2026 un proyecto para añadir al art. 43 un apartado 4 sobre la interrupción voluntaria del embarazo. Iba por el art. 167, porque el art. 43 está en el Capítulo III, y superó el debate de totalidad el 30-04-2026. CADUCÓ al disolverse las Cortes en octubre de 2026 (art. 207 del Reglamento del Congreso): para retomarlo hay que presentar una iniciativa nueva.
 - Atención a las preguntas de «¿cuántas reformas?»: en los exámenes de la convocatoria de 2025, celebrados después del 20 de mayo de 2026, ya se contaban cuatro (la del art. 69.3 entró en vigor ese día). En cuestionarios antiguos la respuesta correcta era dos (antes de 2024) o tres (entre febrero de 2024 y mayo de 2026).
 
-### 15. Cómo lo pregunta el tribunal
+### 15. Casos resueltos
+- Mayorías en un Congreso de 350 diputados: absoluta, 176; tres quintos, 210; dos tercios, 234 (233,3 se redondea hacia arriba); una décima parte, 35.
+- Reforma del art. 47 (vivienda): va por el art. 167, porque está en el Capítulo III. Reforma del art. 27 (educación): va por el art. 168, porque está en la Sección 1.ª. Reforma del art. 33 (propiedad): art. 167, porque está en la Sección 2.ª. Reforma del art. 57 (sucesión): art. 168, por ser del Título II.
+- El Congreso aprueba una reforma del art. 167 con 240 votos y el Senado no llega a los 3/5, pero sí a la mayoría absoluta: tras el intento de la Comisión paritaria, queda aprobada, porque 240 supera los 2/3 del Congreso.
+- Sucesión: el Rey tiene una hija mayor y un hijo menor. Hereda el hijo: misma línea y mismo grado, así que se prefiere el varón. Si solo tiene dos hijas, hereda la mayor. Si la primogénita hubiera fallecido dejando un hijo, este la representa y pasa por delante de la hermana de su madre.
+- A un detenido no se le pone a disposición judicial y pasan 72 horas: puede pedir el habeas corpus (LO 6/1984). El juez resuelve en 24 horas.
+- Una universidad vulnera la libertad de cátedra: procedimiento preferente y sumario y, agotada la vía judicial, amparo. Una Administración no garantiza una vivienda digna: no hay amparo, porque el art. 47 es un principio rector (art. 53.3).
+- Una epidemia: estado de alarma, 15 días. Para prorrogarlo hace falta el Congreso. Una insurrección armada: estado de sitio, que declara el Congreso por mayoría absoluta.
+- Extranjero de la UE residente en Madrid: puede votar y ser elegido en las municipales (art. 13.2, desde 1992), pero no en las generales.
+
+### 16. Cómo lo pregunta el tribunal
 - Pregunta casi siempre literal: «según el art. X…». Lo más repetido entre 2018 y 2025: el orden de sucesión (art. 57.1), los principios del art. 9.3, el número de reformas, los derechos suspendibles en el estado de excepción (art. 55.1), qué derecho del Capítulo II no es fundamental (la propiedad), la ubicación de la suspensión (Capítulo V del Título I), las funciones del Rey del art. 62 (con opciones alteradas, como «previa autorización de las Cortes Generales» en el referéndum), el refrendo del art. 64, el art. 30.4 y en qué Título está cada materia (el VIII, Organización Territorial).
 - Trucos para responder: memoriza la tabla de títulos con sus artículos frontera (9, 55, 65, 96, 107, 116, 127, 136, 158, 165 y 169) y los artículos de la Sección 1.ª (15 a 29). Ante «señale la INCORRECTA», busca la palabra cambiada: Cortes por Congreso, previa por posterior, 24 por 72 horas, alarma por excepción.
 - Relación con otros temas: Cortes Generales, TC y Defensor del Pueblo (I.2); Gobierno (I.3); acceso al empleo público, art. 23 y art. 103 (I.4); igualdad, art. 14 (I.5); protección de datos, art. 18.4 (I.7).
@@ -224,11 +234,13 @@ El art. 10.1 abre el Título: la dignidad de la persona, los derechos inviolable
 - El Rey convoca el referéndum, pero la autorización previa la da el Congreso (art. 92.2), no «las Cortes Generales».
 - El derecho de gracia no puede autorizar indultos generales.
 - Refrenda el Presidente del Congreso: la propuesta y el nombramiento del Presidente del Gobierno y la disolución del art. 99.5. La disolución anticipada del art. 115 la refrenda el Presidente del Gobierno.
-- Sin refrendo: solo los actos del art. 65.2 (distribuir la asignación de su Casa y nombrar y relevar a sus miembros).
+- Sin refrendo: el art. 56.3 solo exceptúa el art. 65.2, nombrar y relevar libremente a los miembros civiles y militares de su Casa. Distribuir la asignación está en el art. 65.1.
 - Reforma ordinaria: 3/5 y referéndum solo si lo pide 1/10 de cualquier Cámara en 15 días. Agravada: 2/3, disolución y referéndum obligatorio. La iniciativa popular NO puede proponer una reforma constitucional.
 - Reformar el art. 49 o el 43 va por el art. 167, aunque traten de derechos, porque están en el Capítulo III y no en la Sección 1.ª.
-- La CE se ha reformado CUATRO veces: 1992, 2011, 2024 y 2026. La reforma del art. 43 está en tramitación y NO cuenta.
+- La CE se ha reformado CUATRO veces: 1992, 2011, 2024 y 2026. El proyecto de reforma del art. 43 caducó en octubre de 2026 con la disolución y NO cuenta.
 - Un tratado contrario a la Constitución no es nulo: exige la revisión constitucional previa (art. 95).
+- La reforma constitucional que no se aprueba antes de la disolución de las Cortes caduca.
+- Dos tercios de 350 son 234 diputados, no 233.
 
 ### Flashcards de memorización rápida
 - **P:** Fechas clave de la CE **R:** Aprobada por las Cortes el 31-10-1978; referéndum el 6-12-1978; sanción el 27-12-1978; BOE y entrada en vigor el 29-12-1978.
@@ -247,12 +259,14 @@ El art. 10.1 abre el Título: la dignidad de la persona, los derechos inviolable
 - **P:** Composición de la Regencia nombrada por las Cortes **R:** Una, tres o cinco personas (art. 59.3); el Regente debe ser español y mayor de edad.
 - **P:** ¿Quién expide los decretos acordados en Consejo de Ministros? **R:** El Rey (art. 62.f).
 - **P:** ¿Quién refrenda el nombramiento del Presidente del Gobierno? **R:** El Presidente del Congreso (art. 64.1), igual que la propuesta y la disolución del art. 99.
-- **P:** Actos del Rey sin refrendo **R:** Distribuir la cantidad de los Presupuestos para su Familia y Casa y nombrar y relevar a los miembros de su Casa (art. 65).
+- **P:** Actos del Rey sin refrendo **R:** Nombrar y relevar a los miembros civiles y militares de su Casa (art. 65.2, la excepción que cita el art. 56.3). También distribuye libremente la cantidad global (art. 65.1).
 - **P:** Materias que exigen la reforma agravada (art. 168) **R:** Revisión total, Título Preliminar, Sección 1.ª del Capítulo II del Título I y Título II (Corona).
 - **P:** Referéndum en la reforma ordinaria **R:** Solo si lo pide 1/10 de los miembros de cualquier Cámara en los 15 días siguientes a la aprobación (art. 167.3).
 - **P:** Las cuatro reformas de la CE **R:** Art. 13.2 (1992), art. 135 (2011), art. 49 (2024) y art. 69.3 (2026, Formentera).
 - **P:** Art. 30.4 CE **R:** Mediante ley podrán regularse los deberes de los ciudadanos en los casos de grave riesgo, catástrofe o calamidad pública.
 - **P:** Tratado con estipulaciones contrarias a la CE **R:** Exige la previa revisión constitucional (art. 95.1); el Gobierno o cualquiera de las Cámaras pueden requerir al TC.
+- **P:** ¿Qué pasó con el proyecto de reforma del art. 43 CE de 2026? **R:** Caducó al disolverse las Cortes en octubre de 2026. La CE lleva cuatro reformas.
+- **P:** Mayorías en un Congreso de 350 **R:** Absoluta 176; 3/5, 210; 2/3, 234; 1/10, 35.
 
 ### Preguntas oficiales reales INAP 2019-2025 (15 preguntas)
 1. **[2025]** En la Constitución Española de 1978, en relación con la sucesión al trono se prefiere siempre:
@@ -844,12 +858,16 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 | Cuidado de hijo con cáncer u otra enfermedad grave (art. 49.e) | Reducción de jornada de al menos la mitad con retribución íntegra, como máximo hasta los 23 años del hijo (26 si antes acredita una discapacidad igual o superior al 65 %; sin límite de edad, excepcionalmente, en gran discapacidad o dependencia de grado III) |
 | Vacaciones (art. 50) | 22 días hábiles por año completo, o los que correspondan si es menos tiempo, más los días adicionales por antigüedad |
 | Teletrabajo (art. 47 bis, desde el RDL 29/2020) | Voluntario y reversible, salvo en supuestos excepcionales; debe garantizar la atención al público y no puede suponer incumplimiento de la jornada |
+| Matrimonio o constitución de pareja de hecho (art. 48.l) | 15 días |
+| Permiso parental (art. 49.c) | Hasta 8 semanas, continuas o discontinuas, hasta que el menor cumpla 8 años. NO es retribuido. Se avisa con 15 días |
+| Enfermedad muy grave de un familiar de primer grado (art. 48.i) | Reducción de hasta el 50 % de la jornada, RETRIBUIDA, un mes como máximo |
+| Hijo prematuro u hospitalizado tras el parto (art. 48.g) | Ausencia de hasta 2 horas diarias retribuidas; además, reducción de hasta 2 horas con descuento. El permiso de nacimiento se amplía los días de hospitalización, con un máximo de 13 semanas |
 
 - Los dos reales decretos-leyes son de urgencia: el RDL 9/2025 se convalidó en septiembre de 2025. El RDL 42/2026 se dictó con las Cortes ya disueltas, por lo que lo convalidó la Diputación Permanente del Congreso, el 22-12-2026 (arts. 78 y 86 CE; ver I.2). Comprueba la versión consolidada del BOE antes del examen, porque las convocatorias aplican la normativa vigente en la fecha que fijan sus bases.
 
 ### 4. Acceso al empleo público y pérdida de la condición de funcionario
 - Principios (art. 55): igualdad, mérito y capacidad, más publicidad de las convocatorias y sus bases, transparencia, imparcialidad y profesionalidad de los miembros de los órganos de selección, independencia y discrecionalidad técnica, adecuación entre el contenido de las pruebas y las funciones, y agilidad.
-- Requisitos generales (art. 56): nacionalidad española (o la de la UE en los términos del art. 57), capacidad funcional para el desempeño de las tareas, tener 16 años cumplidos y no exceder la edad máxima de jubilación forzosa, no haber sido separado mediante expediente disciplinario ni estar inhabilitado, y tener la titulación exigida.
+- Requisitos generales (art. 56): nacionalidad española (o la de la UE en los términos del art. 57; los extranjeros con residencia legal acceden como personal LABORAL, art. 57.4), capacidad funcional para el desempeño de las tareas, tener 16 años cumplidos y no exceder la edad máxima de jubilación forzosa, no haber sido separado mediante expediente disciplinario ni estar inhabilitado, y tener la titulación exigida.
 - Acceso de personas con discapacidad (art. 59): reserva de un cupo no inferior al 7 % de las vacantes, de forma que al menos el 2 % de las plazas ofertadas lo cubran personas con discapacidad intelectual y el resto, personas con otro tipo de discapacidad. Adaptaciones de tiempos y medios.
 - Órganos de selección (art. 60): colegiados, con imparcialidad y profesionalidad, y tendencia a la paridad entre mujer y hombre. No pueden formar parte el personal de elección o designación política, los funcionarios interinos ni el personal eventual. La pertenencia es siempre a título individual.
 - Sistemas selectivos (art. 61): para funcionarios de carrera, oposición y concurso-oposición; el concurso solo con carácter excepcional y en virtud de ley.
@@ -880,8 +898,8 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 | Excedencia (art. 89) | Voluntaria por interés particular (5 años previos de servicio), voluntaria por agrupación familiar, por cuidado de familiares (hasta 3 años por cada hijo; familiares hasta 2.º grado), por razón de violencia de género (sin tiempo mínimo de servicios; reserva de puesto los 6 primeros meses) y por violencia terrorista |
 | Suspensión de funciones (art. 90) | Provisional (durante el expediente) o firme (sanción, máximo 6 años) |
 
-- Faltas muy graves (art. 95.2): incumplimiento del deber de respeto a la Constitución, discriminación o acoso, abandono del servicio, adopción de acuerdos manifiestamente ilegales con perjuicio grave, publicación o uso indebido de documentación secreta, notoria falta de rendimiento, violación de la imparcialidad, desobediencia abierta a órdenes, prevalerse de la condición para obtener ventajas, obstaculizar las libertades públicas y derechos sindicales, la huelga en servicios esenciales sin respetar los mínimos, el incumplimiento de las normas de incompatibilidades y el acoso laboral, entre otras.
-- Sanciones (art. 96): separación del servicio (solo por faltas muy graves), despido disciplinario del personal laboral, suspensión firme de funciones (máximo 6 años), traslado forzoso, demérito, apercibimiento y otras que establezca la ley.
+- Faltas muy graves (art. 95.2): incumplir el deber de respeto a la Constitución; discriminación y acoso; abandono del servicio o no hacerse cargo de las tareas; acuerdos manifiestamente ilegales con perjuicio grave; publicar o usar indebidamente la documentación o información a la que se accede por el cargo (no hace falta que sea secreta); negligencia en la custodia de secretos oficiales; notorio incumplimiento de las funciones esenciales; violar la imparcialidad para influir en elecciones; desobediencia abierta; prevalerse de la condición para obtener un beneficio indebido; obstaculizar libertades públicas y derechos sindicales; coartar el derecho de huelga; no atender los servicios esenciales en caso de huelga; incompatibilidades; no comparecer sin justificación en comisiones de investigación, y acoso laboral.
+- Sanciones (art. 96): separación del servicio (solo por faltas muy graves), despido disciplinario del personal laboral (también solo por muy graves), suspensión firme de funciones o de empleo y sueldo (máximo 6 años), traslado forzoso con o sin cambio de localidad, demérito, apercibimiento y otras que establezca la ley. La suspensión de más de 6 meses hace perder el puesto de trabajo (art. 90.1).
 - Prescripción (art. 97): faltas muy graves, 3 años; graves, 2 años; leves, 6 meses. Sanciones por faltas muy graves, 3 años; graves, 2 años; leves, 1 año.
 - Procedimiento disciplinario (art. 98): separación entre fase instructora y sancionadora, encomendadas a órganos distintos; medidas provisionales.
 - Incompatibilidades (Ley 53/1984): con carácter general no se puede compatibilizar un segundo puesto en el sector público; las actividades privadas requieren reconocimiento de compatibilidad y no caben con complemento específico elevado.
@@ -905,12 +923,12 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 ### 9. Buen gobierno y Consejo de Transparencia
 - Ámbito del buen gobierno (Título II): miembros del Gobierno, Secretarios de Estado y altos cargos de la AGE y del sector público estatal, y sus equivalentes autonómicos y locales.
 - Principios generales (art. 26): transparencia en la gestión, dedicación al servicio público, imparcialidad, igualdad de trato, diligencia, conducta digna y responsabilidad; y de actuación: desempeño con dedicación plena, secreto, no aceptar regalos ni favores, no valerse de la posición para obtener ventajas, etc.
-- Infracciones: en materia de conflicto de intereses, de gestión económico-presupuestaria y disciplinarias. Sanciones (art. 30): leves, amonestación; graves, declaración del incumplimiento con publicación en el BOE y pérdida de la indemnización por cese; muy graves, además, destitución y prohibición de ocupar un alto cargo entre 5 y 10 años. El régimen de los altos cargos se completa con la Ley 3/2015 (Oficina de Conflictos de Intereses).
+- Infracciones: en materia de conflicto de intereses, de gestión económico-presupuestaria y disciplinarias. Sanciones (art. 30): leves, amonestación; graves, una o las dos de estas: declaración del incumplimiento con publicación en el BOE y pérdida de la indemnización por cese; muy graves, además, destitución y prohibición de ocupar un alto cargo entre 5 y 10 años. El régimen de los altos cargos se completa con la Ley 3/2015 (Oficina de Conflictos de Intereses).
 - Consejo de Transparencia y Buen Gobierno (Título III): autoridad administrativa independiente con personalidad jurídica propia. Su Presidente se nombra por real decreto para 5 años no renovables, a propuesta del Ministro competente, previa comparecencia ante la Comisión del Congreso, que debe refrendarlo por mayoría absoluta.
 - En cada Ministerio existe una Unidad de Información de Transparencia (UIT) que tramita solicitudes y coordina la publicidad activa.
 
 ### 10. Gobierno abierto y Agenda 2030
-- Gobierno abierto: modelo de relación con la ciudadanía basado en la transparencia y la rendición de cuentas, la participación y la colaboración, apoyado en la integridad pública. España pertenece a la Alianza para el Gobierno Abierto (Open Government Partnership, OGP) desde su fundación en 2011. Los tres primeros planes fueron bienales; el IV Plan (2020-2024) terminó el 29 de octubre de 2024 y el V Plan de Gobierno Abierto (2025-2029) lo aprobó el Foro de Gobierno Abierto el 6 de octubre de 2025, con 10 compromisos y 218 iniciativas.
+- Gobierno abierto: modelo de relación con la ciudadanía basado en la transparencia y la rendición de cuentas, la participación y la colaboración, apoyado en la integridad pública. España pertenece a la Alianza para el Gobierno Abierto (Open Government Partnership, OGP), creada en 2011, desde sus comienzos. Los tres primeros planes fueron bienales; el IV Plan (2020-2024) terminó el 29 de octubre de 2024 y el V Plan de Gobierno Abierto (2025-2029) lo aprobó el Foro de Gobierno Abierto el 6 de octubre de 2025, con 10 compromisos y 218 iniciativas.
 - Compromisos del IV Plan (preguntados en 2023): reforma del marco regulatorio (reforma de la Ley 19/2013 y huella normativa), ampliación y mejora de los datos abiertos, participación ciudadana, integridad y rendición de cuentas (incluida la protección de los denunciantes) y sensibilización y formación. La «participación de los jóvenes en políticas públicas» NO era uno de ellos.
 - V Plan 2025-2029: sus compromisos incluyen un nuevo portal de transparencia, la reforma de la ley de transparencia (anteproyecto de Ley de Administración Abierta), la participación, la integridad pública y la lucha contra el fraude, y la mejora del Foro de Gobierno Abierto, que se reguló por real decreto aprobado en mayo de 2026.
 - Ejes del IV Plan de Gobierno Abierto: transparencia y rendición de cuentas, participación, integridad y sensibilización y formación.
@@ -925,7 +943,25 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 - Acuerdo Marco por la mejora del empleo público y el servicio a la ciudadanía (Gobierno, UGT y CSIF, 27 de noviembre de 2025), publicado en el BOE en febrero de 2026: plan de mejora retributiva, planificación de efectivos y modernización.
 - Ley 20/2021: estabilización del empleo temporal, límite de 3 años para los interinos en plaza vacante y compensación económica por cese en caso de incumplimiento.
 
-### 12. Cómo lo pregunta el tribunal
+### 12. Casos resueltos
+| Caso | Respuesta | Norma |
+| --- | --- | --- |
+| Fallece el suegro, en otra localidad | 5 días hábiles: es primer grado de AFINIDAD, no de consanguinidad | 48.a bis |
+| Fallece la madre | 10 días hábiles, en las 4 semanas siguientes | 48.a bis |
+| Operan a un hermano, con hospitalización | 4 días hábiles (segundo grado) | 48.a |
+| Hospitalizan al cónyuge | 5 días hábiles | 48.a |
+| Funcionaria con 8 trienios: días de asuntos particulares | Hasta 9: los 6 generales, hasta 2 por el sexto trienio y 1 por el octavo | 48.k y DA 13.ª |
+| Oferta de 1.000 plazas: reserva mínima por discapacidad | 70, y de ellas al menos 20 para discapacidad intelectual | 59 |
+| Interino por acumulación de tareas | 9 meses como máximo en un período de 18 | 10.1.d |
+| Funcionario suspendido en firme 8 meses | Pierde el puesto, porque supera los 6 meses; no pierde la condición de funcionario | 90.1 |
+
+- Una solicitud de información entra en el órgano competente el lunes 12-4-2027: el plazo para resolver termina el 12-5-2027. Si es voluminosa, puede ampliarse otro mes: hasta el lunes 14-6-2027, porque el 12 es sábado. Si no hay respuesta, se entiende desestimada.
+- Un ciudadano pide un borrador interno: inadmisión por ser información auxiliar (art. 18.1.b). Pide los contratos de un ministerio: son publicidad activa. No explica para qué los quiere: da igual, no tiene que motivarlo.
+- Una funcionaria con 3 años de servicio pide excedencia por interés particular: no puede, exige 5 años inmediatamente anteriores. Si es para cuidar a un hijo o por violencia de género, sí.
+- Un técnico con complemento específico igual al 40 % de sus retribuciones básicas, sin contar la antigüedad, quiere abrir una consultoría: no procede la compatibilidad, porque supera el 30 % (art. 16.4 de la Ley 53/1984). Dar una conferencia ocasional no necesita autorización.
+- Prescripción: una falta grave cometida el 1-2-2025 prescribe el 1-2-2027 si no se inicia el procedimiento.
+
+### 13. Cómo lo pregunta el tribunal
 - TREBEP: clases de personal (art. 8), requisitos de acceso, órganos de selección, grupos y titulaciones, provisión de puestos (art. 78: igualdad, mérito, capacidad y publicidad; el «conocimiento» NO es uno de sus principios, preguntado), carrera horizontal (art. 17: valora la trayectoria, la calidad de los trabajos, los conocimientos adquiridos y la evaluación del desempeño), situaciones, faltas y prescripción.
 - Ley 19/2013: contenido de la solicitud (art. 17.2: identidad, información solicitada, dirección de contacto preferentemente electrónica y modalidad de acceso), a quién se dirige (al titular del órgano que posee la información), los plazos del art. 20 y del art. 24 (3 meses para el CTBG, silencio desestimatorio), la composición de la Comisión del CTBG (art. 36), quién controla la publicidad activa de la AGE (el CTBG) y los principios del Portal (art. 11: accesibilidad, interoperabilidad y reutilización).
 - Agenda 2030: año (2015), número de ODS (17), cuál es el ODS 1 (fin de la pobreza) o cuál no existe (por ejemplo, «aguas residuales»).
@@ -950,6 +986,9 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 - La Agenda 2030 se aprobó en 2015 (Asamblea General de la ONU, 25 de septiembre), no en 2030.
 - El V Plan de Gobierno Abierto abarca 2025-2029 (cuatro años), mientras que los tres primeros planes fueron bienales.
 - La Ley de Administración Abierta es un anteproyecto: la norma vigente sigue siendo la Ley 19/2013.
+- La falta de documentación del art. 95.2.e no exige que la información sea secreta: basta usarla o publicarla indebidamente.
+- El suegro es primer grado de AFINIDAD: 3 o 5 días, no 10.
+- El permiso parental de 8 semanas no es retribuido.
 
 ### Flashcards de memorización rápida
 - **P:** Clases de empleados públicos (art. 8 TREBEP) **R:** Funcionarios de carrera, funcionarios interinos, personal laboral (fijo, indefinido o temporal) y personal eventual.
@@ -967,6 +1006,9 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 - **P:** Agenda 2030 **R:** Aprobada por la Asamblea General de la ONU el 25-09-2015: 17 ODS y 169 metas; las «5 P».
 - **P:** Planes de Gobierno Abierto vigente y anterior **R:** IV Plan 2020-2024; V Plan 2025-2029 (aprobado el 6-10-2025, 10 compromisos).
 - **P:** Dónde se inscriben las resoluciones de compatibilidad **R:** En los Registros de Personal correspondientes (art. 18 Ley 53/1984).
+- **P:** Permiso parental del TREBEP **R:** Hasta 8 semanas, hasta los 8 años del menor, no retribuido (art. 49.c).
+- **P:** ¿Cuándo hace perder el puesto una suspensión? **R:** Cuando supera los 6 meses (art. 90.1).
+- **P:** Acceso de extranjeros con residencia legal **R:** Como personal laboral, en igualdad con los españoles (art. 57.4).
 
 ### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** Dentro del marco de la Agenda 2030, señale cuál de los siguientes es el Objetivo de Desarrollo Sostenible número 1:
@@ -1092,7 +1134,7 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 - Art. 51 (criterios de actuación de las AAPP): remover los obstáculos que impliquen la pervivencia de cualquier discriminación en el acceso al empleo público y en la carrera; facilitar la conciliación sin menoscabo de la promoción profesional; fomentar la formación en igualdad; promover la presencia equilibrada en los órganos de selección y valoración; establecer medidas efectivas de protección frente al acoso sexual y por razón de sexo; establecer medidas efectivas para eliminar cualquier discriminación retributiva, directa o indirecta, por razón de sexo, y evaluar periódicamente la efectividad del principio de igualdad.
 
 ### 3. LO 1/2004, de protección integral contra la violencia de género
-- Objeto: actuar contra la violencia que, como manifestación de la discriminación, la situación de desigualdad y las relaciones de poder de los hombres sobre las mujeres, se ejerce sobre estas por parte de quienes sean o hayan sido sus cónyuges o de quienes estén o hayan estado ligados a ellas por relaciones similares de afectividad, aun sin convivencia. Comprende la violencia física y psicológica, incluidas agresiones a la libertad sexual, amenazas, coacciones o privación arbitraria de libertad.
+- Objeto: actuar contra la violencia que, como manifestación de la discriminación, la situación de desigualdad y las relaciones de poder de los hombres sobre las mujeres, se ejerce sobre estas por parte de quienes sean o hayan sido sus cónyuges o de quienes estén o hayan estado ligados a ellas por relaciones similares de afectividad, aun sin convivencia. Comprende la violencia física y psicológica, incluidas agresiones a la libertad sexual, amenazas, coacciones o privación arbitraria de libertad. También la violencia VICARIA: la que se ejerce sobre familiares o allegados menores de edad para causar daño a la mujer (art. 1.4).
 - Art. 4 (ámbito educativo): el sistema educativo incluye en sus fines la formación en el respeto de los derechos y libertades fundamentales y de la igualdad entre hombres y mujeres. Las Universidades incluyen y fomentan en todos los ámbitos académicos la formación, docencia e investigación en igualdad de género y no discriminación de forma transversal (preguntado en 2025).
 - Medidas de sensibilización, prevención y detección en los ámbitos educativo, publicitario y sanitario.
 - Derechos de las mujeres víctimas: información, asistencia social integral, asistencia jurídica gratuita, derechos laborales y de Seguridad Social, y derechos económicos.
@@ -1113,8 +1155,8 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 - Convención de Naciones Unidas sobre los Derechos de las Personas con Discapacidad (2006), ratificada por España en 2007-2008: modelo social y de derechos humanos.
 - Art. 49 CE (reforma de 2024): las personas con discapacidad ejercen los derechos del Título I en condiciones de libertad e igualdad reales y efectivas; los poderes públicos impulsan su autonomía personal e inclusión social con especial atención a las necesidades de mujeres y menores con discapacidad.
 - Texto refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social (RDL 1/2013). Personas con discapacidad: quienes presentan deficiencias físicas, mentales, intelectuales o sensoriales previsiblemente permanentes que, al interactuar con diversas barreras, pueden impedir su participación plena y efectiva en igualdad de condiciones.
-- Ley 4/2026, de 1 de octubre (BOE de 3-10-2026, vigente desde el 23-10-2026), que desarrolla el nuevo art. 49 CE: consagra la accesibilidad universal como derecho, redefine los ajustes razonables (su denegación es discriminación), incluye la discriminación por asociación en el empleo y amplía el art. 4.2. Las personas con dependencia reconocida se asimilan como mínimo a un grado de discapacidad del 33 % (grado I) o del 65 % (grados II y III) en los ámbitos en que la ley lo prevea, pero no en el tributario.
-- Tienen la consideración de personas con discapacidad las que tengan reconocido un grado de discapacidad igual o superior al 33 %. Se equiparan los pensionistas de incapacidad permanente total, absoluta o gran invalidez y los pensionistas de clases pasivas por incapacidad.
+- Ley 4/2026, de 1 de octubre (BOE de 3-10-2026, vigente desde el 23-10-2026), que desarrolla el nuevo art. 49 CE: consagra la accesibilidad universal como derecho, redefine los ajustes razonables (su denegación es discriminación), incluye la discriminación por asociación en el empleo y amplía el art. 4.2. Las personas con dependencia reconocida se considera que presentan una discapacidad del 33 % (grado I) o del 65 % (grados II y III), aunque pueden pedir la valoración de su discapacidad real, en los ámbitos en que la ley lo prevea, pero no en el tributario.
+- Tienen la consideración de personas con discapacidad las que tengan reconocido un grado de discapacidad igual o superior al 33 %. Los pensionistas de incapacidad permanente total, absoluta o gran invalidez y los de clases pasivas por incapacidad se equiparan al 33 %, pero solo a ciertos efectos de la ley, sobre todo en empleo (art. 4.2).
 - Principios: respeto a la dignidad y autonomía individual, vida independiente, no discriminación, accesibilidad universal, diseño universal o diseño para todas las personas, participación e inclusión plenas, igualdad entre mujeres y hombres, normalización y transversalidad.
 - Ajustes razonables: modificaciones y adaptaciones necesarias y adecuadas del entorno que no impongan una carga desproporcionada. Su denegación injustificada es discriminación.
 - Empleo: cuota de reserva del 2 % en empresas de 50 o más trabajadores; en el empleo público, cupo no inferior al 7 % (2 % para discapacidad intelectual) y adaptaciones de tiempos y medios en los procesos selectivos.
@@ -1130,7 +1172,26 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 - Reforma de la Ley 4/2026 en la dependencia: reconoce la figura de la persona cuidadora principal (identificada en el PIA) junto a la cuidadora no profesional, con apoyos de formación, respiro y conciliación; amplía el catálogo de servicios y crea una ventanilla única del SAAD. En 2026 se reforzó además la financiación estatal del nivel mínimo, hasta cubrir el 50 % del coste público.
 - Art. 30 (preguntado en 2022 y 2023): el grado de dependencia es revisable a instancia del interesado, de sus representantes o de oficio por las Administraciones competentes, por mejoría o empeoramiento, o por error de diagnóstico o en la aplicación del baremo. Las prestaciones pueden modificarse o extinguirse según cambie la situación.
 
-### 7. Cómo lo pregunta el tribunal
+### 7. Casos resueltos
+| Caso | Respuesta | Norma |
+| --- | --- | --- |
+| Oferta de empleo que exige medir 1,80 m sin justificación | Discriminación INDIRECTA: criterio neutro que perjudica a las mujeres | 6.2 LO 3/2007 |
+| No se renueva a una trabajadora por estar embarazada | Discriminación DIRECTA por razón de sexo | 8 LO 3/2007 |
+| Se cambia de turno a quien denunció un trato discriminatorio | Discriminación por razón de sexo: indemnidad frente a represalias | 9 LO 3/2007 |
+| Órgano de 5 miembros con 2 mujeres y 3 hombres | Equilibrado: 40 % y 60 % | DA 1.ª LO 3/2007 |
+| Órgano de 7 miembros con 2 mujeres y 5 hombres | No equilibrado: 28,6 % y 71,4 %. Harían falta 3 y 4 | DA 1.ª LO 3/2007 |
+| Un exmarido agrede al hijo menor para dañar a la madre | Violencia de género (vicaria) | 1.4 LO 1/2004 |
+| Un hermano agrede a su hermana | NO es violencia de género de la LO 1/2004: falta la relación de pareja | 1.1 LO 1/2004 |
+| Persona de 15 años que pide la rectificación registral | La presenta ella misma, asistida por sus representantes | 43.2 Ley 4/2023 |
+| Persona de 13 años | Necesita autorización judicial | 43.4 Ley 4/2023 |
+| Empresa de 250 trabajadores: cuota de discapacidad | 5 personas (2 %) | 42 RDL 1/2013 |
+| Necesita ayuda tres veces al día, sin cuidador permanente | Grado II, dependencia severa | 26 Ley 39/2006 |
+
+- Dependencia de grado II y ventaja fiscal por discapacidad: la asimilación al 65 % no sirve en el ámbito tributario.
+- Si las representantes legales de una persona de 15 años no se ponen de acuerdo, se nombra un defensor judicial (art. 43.2 de la Ley 4/2023).
+- Una empresa de 50 personas: plan de igualdad obligatorio (LO 3/2007, «cincuenta o más»). Las medidas LGTBI de la Ley 4/2023 se exigen a las de «MÁS de cincuenta»: con 50 justas, no.
+
+### 8. Cómo lo pregunta el tribunal
 - LO 3/2007: definiciones de discriminación directa (art. 6), embarazo y maternidad (art. 8), indemnidad (art. 9), presencia equilibrada (DA 1.ª, 40-60), medidas de fomento para las pymes (art. 49), criterios de actuación de las AAPP (art. 51) y empresas obligadas a tener plan de igualdad (50 o más trabajadores).
 - Discapacidad: el 33 % del art. 4.2 (preguntado en LI y PI 2025) y la definición de discriminación por asociación o de ajustes razonables.
 - Dependencia: los grados del art. 26 y la revisión del art. 30.
@@ -1152,6 +1213,8 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 - La asimilación de la dependencia a discapacidad de la Ley 4/2026 (33 % y 65 %) no se aplica en el ámbito tributario.
 - La rectificación registral la resuelve la persona encargada del Registro Civil, no un juez (salvo para los menores de 12 a 14 años, que necesitan autorización judicial).
 - El IV Plan de Igualdad de la AGE (2025) es distinto del IV Plan Estratégico para la Igualdad Efectiva de Mujeres y Hombres 2026-2029 (el del art. 17 LO 3/2007).
+- La violencia vicaria, sobre menores para dañar a la mujer, está incluida en la LO 1/2004 (art. 1.4).
+- Plan de igualdad: 50 o MÁS. Medidas LGTBI: MÁS de 50.
 
 ### Flashcards de memorización rápida
 - **P:** Fechas de las leyes del tema **R:** LO 1/2004 (28 de diciembre), Ley 39/2006 (14 de diciembre), LO 3/2007 (22 de marzo), RDL 1/2013 (29 de noviembre), Ley 15/2022, LO 10/2022, Ley 4/2023 (28 de febrero), LO 2/2024 y Ley 4/2026 (1 de octubre).
@@ -1166,6 +1229,9 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 - **P:** Teléfono de atención a víctimas de violencia de género **R:** 016: gratuito y no deja rastro en la factura.
 - **P:** Cupo de reserva para personas con discapacidad en el empleo público **R:** No inferior al 7 %, del que al menos el 2 % es para discapacidad intelectual.
 - **P:** Planes de igualdad vigentes en 2026 **R:** IV Plan de Igualdad de la AGE (Consejo de Ministros de 7-10-2025) y IV Plan Estratégico para la Igualdad Efectiva de Mujeres y Hombres 2026-2029 (10-11-2026).
+- **P:** Violencia vicaria **R:** La ejercida sobre familiares o allegados menores para causar daño a la mujer; es violencia de género (art. 1.4 LO 1/2004).
+- **P:** Órgano de 7 miembros con presencia equilibrada **R:** 3 y 4: 42,9 % y 57,1 %.
+- **P:** Umbral del plan de igualdad y de las medidas LGTBI **R:** 50 o más personas trabajadoras; más de 50.
 
 ### Preguntas oficiales reales INAP 2019-2025 (22 preguntas)
 1. **[2025]** De conformidad con el artículo 4 de la Ley Orgánica 1/2004, de 28 de diciembre, de Medidas de Protección Integral contra la Violencia de Género, indique cuál de las siguientes opciones es correcta en relación con los principios y valores del sistema educativo:
@@ -1318,7 +1384,7 @@ El Reglamento (UE) 910/2014 (eIDAS), aplicable desde julio de 2016, establece un
 - España Digital 2026: actualización (julio de 2022) de la agenda España Digital 2025 (julio de 2020), alineada con el Plan de Recuperación, Transformación y Resiliencia. Actúa en tres dimensiones (infraestructuras y tecnología, economía y personas). Mantiene los 10 ejes de 2020: conectividad digital; tecnología 5G; ciberseguridad; economía del dato e inteligencia artificial; transformación digital del sector público; de la empresa y emprendimiento digital; España, hub audiovisual; transformación digital sectorial y sostenible; competencias digitales, y derechos digitales. Añade 2 ejes transversales: PERTE y RETECH (redes territoriales de especialización tecnológica).
 - Planes asociados: Plan Nacional de Competencias Digitales, Plan de Digitalización de las Administraciones Públicas, Plan de Conectividad, Plan de Impulso de la Ciberseguridad y Estrategia Nacional de Inteligencia Artificial. La Agenda España Digital 2025 se articulaba en 10 ejes. Estrategia de Tecnologías Cuánticas de España 2025-2030: siete prioridades, entre ellas demostrar el impacto de la sensórica y la metrología cuánticas (preguntado en 2025).
 - Carta de Derechos Digitales (2021): documento no normativo que recoge derechos de libertad, igualdad, participación, en el entorno laboral y empresarial, y garantías en entornos digitales.
-- Década Digital de la UE (programa «Camino hacia la Década Digital», objetivos 2030): competencias (80 % de adultos con competencias digitales básicas y 20 millones de especialistas TIC), infraestructuras (conectividad gigabit para todos, 5G en zonas pobladas, chips), digitalización de empresas (75 % usando nube, IA o big data) y de los servicios públicos (100 % de los servicios públicos clave en línea, acceso a la historia clínica electrónica y uso de identificación electrónica).
+- Década Digital de la UE (programa estratégico aprobado por la Decisión (UE) 2022/2481, objetivos 2030): competencias (80 % de adultos con competencias digitales básicas y 20 millones de especialistas TIC), infraestructuras (conectividad gigabit para todos, 5G en zonas pobladas, chips), digitalización de empresas (75 % usando nube, IA o big data) y de los servicios públicos (100 % de los servicios públicos clave en línea, acceso a la historia clínica electrónica y uso de identificación electrónica).
 - Ley 56/2007, de Medidas de Impulso de la Sociedad de la Información: obliga a determinadas empresas a ofrecer medios electrónicos de relación con sus clientes y regula la factura electrónica en la contratación pública.
 - Factura electrónica: es obligatoria para los proveedores de las AAPP (Ley 25/2013), a través del punto general de entrada FACe en la AGE. Entre empresas, la Ley 18/2022 («Crea y Crece») modificó la Ley 56/2007, y el RD 238/2026, de 25 de marzo (BOE de 31-3-2026), desarrolla el sistema español de factura electrónica B2B: formato estructurado, solución pública de la AEAT e información del estado de las facturas (aceptación y fecha de pago). La Orden HAC/1028/2026, de 2 de octubre (BOE de 5-10-2026), regula la solución pública y entró en vigor el 6-10-2026. Desde esa fecha se cuentan los plazos: 12 meses para quien factura más de 8 millones de euros al año (6-10-2027) y 24 meses para los demás (6-10-2028).
 - No confundir con VERI*FACTU (RD 1007/2023, sistemas informáticos de facturación de la Ley Antifraude), cuya obligatoriedad se ha aplazado al 6-10-2028 para todos los obligados por el RDL 43/2026, de 24 de noviembre, convalidado el 22-12-2026. Antes, el RDL 15/2025 la había fijado en el 1-1-2027 (sociedades) y el 1-7-2027 (resto).
@@ -1565,7 +1631,7 @@ Es la primera norma integral sobre IA del mundo. Entró en vigor el 1-8-2024 y s
 | Riesgo limitado (art. 50) | Chatbots, ultrasuplantaciones (deepfakes), contenido generado por IA | Obligaciones de TRANSPARENCIA: informar de que se interactúa con una IA y marcar el contenido sintético |
 | Riesgo mínimo | Filtros de spam, videojuegos | Sin obligaciones específicas (códigos de conducta voluntarios) |
 
-- Modelos de IA de uso general (GPAI): documentación técnica, información a los proveedores posteriores, política de respeto a los derechos de autor y resumen de los datos de entrenamiento; si presentan riesgo sistémico, además evaluación de modelos, mitigación de riesgos, notificación de incidentes graves y ciberseguridad.
+- Modelos de IA de uso general (GPAI): documentación técnica, información a los proveedores posteriores, política de respeto a los derechos de autor y resumen público de los datos de entrenamiento (art. 53). El riesgo sistémico se presume cuando el cálculo acumulado del entrenamiento supera 10^25 operaciones de coma flotante (art. 51), y el proveedor lo notifica a la Comisión en 2 semanas (art. 52); en ese caso, además evaluación de modelos, mitigación de riesgos, notificación de incidentes graves y ciberseguridad.
 - Alfabetización en IA (art. 4, aplicable desde el 2-2-2025): el texto original obligaba a garantizar un nivel suficiente de conocimientos del personal. Desde el Ómnibus, proveedores y responsables del despliegue deben adoptar MEDIDAS para apoyar la alfabetización, sin garantizar un nivel concreto.
 - Calendario (actualizado por el Reglamento (UE) 2026/1744, Ómnibus Digital sobre IA, en vigor desde el 27-7-2026): prohibiciones y alfabetización, 2-2-2025; gobernanza, sanciones y modelos de uso general, 2-8-2025; aplicación general, incluidas las obligaciones de transparencia del art. 50, 2-8-2026 (los sistemas generativos comercializados antes de esa fecha tuvieron hasta el 2-12-2026 para marcar el contenido sintético, art. 111.4); sistemas de alto riesgo del anexo III, 2-12-2027 (antes 2-8-2026); alto riesgo vinculado a productos del anexo I, 2-8-2028 (antes 2-8-2027). El Ómnibus NO es una moratoria general: las prohibiciones, la alfabetización, los modelos de uso general y la transparencia ya son exigibles.
 - Sanciones: hasta 35 millones de euros o el 7 % del volumen de negocio mundial por prácticas prohibidas; hasta 15 millones o el 3 % por otros incumplimientos; hasta 7,5 millones o el 1 % por información incorrecta. Se aplica la cuantía MAYOR; en las pymes y empresas emergentes, la MENOR (art. 99.6).
@@ -6867,6 +6933,8 @@ Entre sus 12 principios destacan: dar la bienvenida a requisitos cambiantes incl
 - Kanban: método ágil de flujo continuo (sin sprints obligatorios) basado en visualizar el flujo en un tablero, limitar el trabajo en curso (WIP — Work In Progress) y medir Lead Time y Cycle Time.
 - XP (Extreme Programming): prácticas de ingeniería ágil como programación en parejas (Pair Programming), TDD (Test-Driven Development: rojo → verde → refactor), integración continua y refactorización constante.
 - Matriz RACI (asignación de responsabilidades): Responsible (quien ejecuta la tarea), Accountable (único responsable final/aprobador), Consulted (experto consultado bidireccionalmente) e Informed (informado unidireccionalmente).
+- Duraciones máximas en un Sprint de un mes: Sprint Planning, 8 horas; Sprint Review, 4; Sprint Retrospective, 3; Daily Scrum, siempre 15 minutos. Solo el Product Owner puede cancelar un Sprint. Equipo: normalmente 10 personas o menos.
+- Pilares de Scrum: transparencia, inspección y adaptación. Valores: compromiso, foco, franqueza, respeto y coraje.
 
 ### 6. Pruebas de software: niveles, técnicas y herramientas
 Las pruebas verifican que el software cumple sus requisitos y previenen defectos en producción. Se clasifican por nivel (alcance) y por técnica (caja blanca vs. caja negra).
@@ -7021,6 +7089,7 @@ Este tema aparece con fuerza tanto en la 1.ª parte como en los supuestos práct
 - **P:** Valores límite de un campo de 18 a 65 **R:** 17, 18, 65 y 66.
 - **P:** ¿Qué ramas recibe un hotfix en Git Flow? **R:** main y develop.
 - **P:** Complejidad ciclomática **R:** Aristas − nodos + 2, o decisiones + 1.
+- **P:** Duración máxima de los eventos de Scrum en un Sprint de un mes **R:** Planning 8 h, Review 4 h, Retrospective 3 h y Daily 15 min.
 
 ### Preguntas oficiales reales INAP 2019-2025 (25 preguntas)
 1. **[2025]** ¿Cuál de los siguientes NO es un producto orientado a las pruebas de software?
