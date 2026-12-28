@@ -198,7 +198,11 @@
       "Docker Compose (compose.yaml) orquesta varios contenedores en un solo host"
      ]
     ]
-   }
+   },
+   "lista": [
+    "Códigos de salida: 0, terminó bien; 137 (128 + 9), lo mató SIGKILL, por docker kill, por agotar la espera de docker stop o por falta de memoria; 143 (128 + 15), terminó con SIGTERM. En contenedores Windows, docker stop espera 30 segundos en vez de 10.",
+    "Docker se niega a borrar lo que está en uso: docker rm da error si el contenedor está en ejecución (páralo antes o usa -f) y docker rmi da error si algún contenedor, aunque esté parado, usa la imagen."
+   ]
   },
   {
    "h": "5. Orquestación de contenedores: Kubernetes (arquitectura y objetos)",

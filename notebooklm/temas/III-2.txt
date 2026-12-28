@@ -31,7 +31,7 @@ Un lenguaje de programación es un lenguaje formal, con su léxico, sintaxis y s
 | Criterio | Tipos | Ejemplos y notas |
 | --- | --- | --- |
 | Nivel de abstracción | Bajo nivel (código máquina, ensamblador), nivel medio y alto nivel | C se considera de nivel medio; Java, Python o C# son de alto nivel |
-| Generación | 1GL máquina, 2GL ensamblador, 3GL procedimentales, 4GL orientados a dominio, 5GL declarativos/IA | SQL y herramientas de informes suelen citarse como 4GL; Prolog como 5GL |
+| Generación | 1GL máquina, 2GL ensamblador, 3GL procedimentales, 4GL orientados a dominio, 5GL declarativos/IA | SQL y herramientas de informes suelen citarse como 4GL; Prolog como 5GL. Las tres primeras son claras; en la 4.ª y la 5.ª los autores no coinciden (algunos ponen Python o PHP en 4GL) |
 | Paradigma imperativo | Se indica CÓMO resolver el problema mediante instrucciones que cambian el estado | Procedimental o estructurado (C, Pascal, COBOL, Fortran) y orientado a objetos (Java, C#, C++, Smalltalk) |
 | Paradigma declarativo | Se indica QUÉ se quiere obtener | Funcional (Haskell, Lisp, F#, Erlang), lógico (Prolog) y de consulta (SQL) |
 | Traducción | Compilados, interpretados e híbridos (bytecode + máquina virtual) | C/C++ compilados; Python, PHP o JavaScript interpretados (con JIT en muchos motores); Java y C# híbridos |

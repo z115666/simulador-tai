@@ -110,7 +110,7 @@ window.TAI_TEMARIO.IV = [
       ],
       [
        "PowerShell",
-       "Cmdlets verbo-sustantivo: Get-Service | Where-Object Status -eq Running, Restart-Service, Get-Process, Get-EventLog / Get-WinEvent, Get-NetIPAddress, Test-NetConnection host -Port 443, New-LocalUser, Get-ChildItem, Copy-Item, Invoke-Command (remoto), Get-Help. Comunicación remota con WinRM (Enter-PSSession)"
+       "Cmdlets verbo-sustantivo: Get-Service | Where-Object Status -eq Running, Restart-Service, Get-Process, Get-WinEvent (Get-EventLog solo existe en Windows PowerShell 5.1, no en PowerShell 7), Get-NetIPAddress, Test-NetConnection host -Port 443, New-LocalUser, Get-ChildItem, Copy-Item, Invoke-Command (remoto), Get-Help. Comunicación remota con WinRM (Enter-PSSession)"
       ],
       [
        "Cortafuegos",
@@ -369,7 +369,7 @@ window.TAI_TEMARIO.IV = [
      "Órdenes: crontab -e edita, -l lista y -r borra toda la tabla. Tareas del sistema en /etc/crontab y /etc/cron.d, que añaden un campo con el usuario.",
      "Unidades de systemd: .service (servicios), .socket, .timer (tareas), .mount y .target. Las propias se guardan en /etc/systemd/system; tras cambiarlas, systemctl daemon-reload.",
      "systemctl mask impide arrancar un servicio incluso a mano; unmask lo revierte. systemctl --failed lista las unidades con error. systemd-analyze blame muestra qué retrasa el arranque.",
-     "SELinux: modos enforcing (bloquea), permissive (solo registra) y disabled. getenforce lo muestra; setenforce 0 pasa a permissive hasta el reinicio. ls -Z enseña los contextos; restorecon -Rv /var/www/html los restaura; semanage fcontext los define de forma permanente; setsebool -P cambia un booleano.",
+     "SELinux: modos enforcing (bloquea), permissive (solo registra) y disabled. getenforce lo muestra; setenforce 0 pasa a permissive hasta el reinicio. ls -Z enseña los contextos; restorecon -Rv /var/www/html los restaura; semanage fcontext -a define la regla permanente, pero no toca los ficheros: después hay que pasar restorecon; setsebool cambia un booleano hasta el reinicio y, con -P, de forma permanente.",
      "Caso típico: nginx da «permission denied», pero los permisos rwx son correctos → SELinux en enforcing → sealert o ausearch para ver la causa → restorecon. Desactivar SELinux NO es la solución."
     ]
    },
@@ -440,7 +440,7 @@ window.TAI_TEMARIO.IV = [
      ]
     },
     "lista": [
-     "Instalar el rol NO convierte el servidor en controlador de dominio: después hay que promoverlo con Install-ADDSDomainController o Install-ADDSForest.",
+     "Install-WindowsFeature no instala las consolas de administración si no añades -IncludeManagementTools. Instalar el rol NO convierte el servidor en controlador de dominio: después hay que promoverlo con Install-ADDSDomainController o Install-ADDSForest.",
      "PowerShell 7 (antes PowerShell Core) es de código abierto y funciona en Windows, Linux y macOS. Windows PowerShell 5.1 viene con Windows.",
      "WSUS distribuye las actualizaciones de Microsoft dentro de la organización. Está en desuso (deprecated) desde septiembre de 2024: funciona y tiene soporte en Windows Server 2025 y anteriores, pero sin novedades. Windows Server 2028, anunciado en noviembre de 2026 y aún en versión preliminar, ya no lo incluye, ni tampoco WMIC, VBScript ni WINS. Microsoft recomienda Intune y Windows Autopatch para puestos y Azure Update Manager para servidores."
     ]
@@ -1506,7 +1506,11 @@ window.TAI_TEMARIO.IV = [
        "Docker Compose (compose.yaml) orquesta varios contenedores en un solo host"
       ]
      ]
-    }
+    },
+    "lista": [
+     "Códigos de salida: 0, terminó bien; 137 (128 + 9), lo mató SIGKILL, por docker kill, por agotar la espera de docker stop o por falta de memoria; 143 (128 + 15), terminó con SIGTERM. En contenedores Windows, docker stop espera 30 segundos en vez de 10.",
+     "Docker se niega a borrar lo que está en uso: docker rm da error si el contenedor está en ejecución (páralo antes o usa -f) y docker rmi da error si algún contenedor, aunque esté parado, usa la imagen."
+    ]
    },
    {
     "h": "5. Orquestación de contenedores: Kubernetes (arquitectura y objetos)",
@@ -5999,7 +6003,7 @@ window.TAI_TEMARIO.IV = [
      "Política por defecto: iptables -P INPUT DROP. Antes hay que permitir las conexiones establecidas y la propia sesión SSH, o se pierde el acceso.",
      "Opciones: -A añade al final, -I inserta al principio, -D borra, -L lista, -n no resuelve nombres, -F vacía.",
      "nftables sustituye a iptables: una sola herramienta (nft) para IPv4, IPv6, ARP y puentes.",
-     "firewalld trabaja con ZONAS (public, internal, dmz, trusted, drop, block) asociadas a interfaces u orígenes. firewall-cmd --runtime-to-permanent guarda lo que está en ejecución.",
+     "firewalld trabaja con ZONAS (public, internal, dmz, trusted, drop, block) asociadas a interfaces u orígenes; la zona por defecto es public. Sin --permanent, la regla se aplica al momento, pero se pierde al recargar o reiniciar; con --permanent, al revés: se guarda y no se aplica hasta --reload. firewall-cmd --runtime-to-permanent guarda lo que está en ejecución; --get-zones lista las zonas y --query-service=https responde yes o no.",
      "Windows: tres perfiles, dominio, privado y público. Una regla de BLOQUEO prevalece sobre una de permiso."
     ]
    },

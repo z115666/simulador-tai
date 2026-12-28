@@ -1,5 +1,14 @@
 # Registro de cambios
 
+## 2026-12-29
+- **Practicar un apartado**: al final de cada apartado hay un test solo con sus preguntas (primero las falladas). Al cerrar los resultados se vuelve a ese apartado. No cuenta como test del tema para darlo por estudiado.
+- **Del fallo a su explicación**: «Ver dónde se explica» abre el tema en el apartado exacto, sin salir del test.
+- **Apartados que se te resisten** (Progreso) y fallos pendientes por apartado en el índice del tema.
+- `scripts/importancia.py` guarda ahora a qué apartado va cada pregunta, oficial o propia; la estrella ★ se calcula en la app con ese reparto. Nueva prueba: `scripts/qa_apartados.py`.
+- **III.1 ampliado**: proceso y flujo de control de los DFD (preguntado en 2019), símbolos, niveles, numeración y las cuatro reglas de consistencia, con el texto de Métrica v3.
+- **III.5 precisado**: VES, alcance de la CLS y ensamblados de varios ficheros, con la norma ECMA-335. **IV.3**: códigos de salida 137 y 143. **IV.9**: qué hace firewalld con y sin --permanent. **IV.1**: semanage necesita restorecon; Get-EventLog no existe en PowerShell 7.
+- Sellos cerrados: III.1, III.2, III.5, IV.3 y IV.9 (13 de 34). 9 preguntas nuevas (total: 1054).
+
 ## 2026-12-28 (noche)
 - **I.7**: las dos vías del alto riesgo, la excepción del art. 6.3 y la del código abierto (art. 53.2) del Reglamento de IA. **III.8**: definición de usabilidad de la ISO 9241-11 de 2018. Sellos de I.7 y III.8 cerrados. 3 preguntas nuevas.
 - **I.3**: doctrina de la STC 124/2018 sobre el control al Gobierno en funciones, leída en la sentencia. Sellos de I.3 y II.3 cerrados. 2 preguntas nuevas.

@@ -433,7 +433,7 @@
     "Política por defecto: iptables -P INPUT DROP. Antes hay que permitir las conexiones establecidas y la propia sesión SSH, o se pierde el acceso.",
     "Opciones: -A añade al final, -I inserta al principio, -D borra, -L lista, -n no resuelve nombres, -F vacía.",
     "nftables sustituye a iptables: una sola herramienta (nft) para IPv4, IPv6, ARP y puentes.",
-    "firewalld trabaja con ZONAS (public, internal, dmz, trusted, drop, block) asociadas a interfaces u orígenes. firewall-cmd --runtime-to-permanent guarda lo que está en ejecución.",
+    "firewalld trabaja con ZONAS (public, internal, dmz, trusted, drop, block) asociadas a interfaces u orígenes; la zona por defecto es public. Sin --permanent, la regla se aplica al momento, pero se pierde al recargar o reiniciar; con --permanent, al revés: se guarda y no se aplica hasta --reload. firewall-cmd --runtime-to-permanent guarda lo que está en ejecución; --get-zones lista las zonas y --query-service=https responde yes o no.",
     "Windows: tres perfiles, dominio, privado y público. Una regla de BLOQUEO prevalece sobre una de permiso."
    ]
   },

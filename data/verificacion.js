@@ -81,14 +81,14 @@ window.TAI_VERIF = {
   "d": "Tema leído entero por tercera vez. Reglamento de IA consolidado y su modificación de 2026, estatuto de la AESIA, técnicas de Kimball, NIST AI RMF y directrices europeas, contrastados con su texto; CRISP-DM, con la guía 1.0; Inmon, Laney, Rosenblatt y Dartmouth, con la editorial, el autor, PubMed y Stanford; cuadro de mando integral, con la Universidad de Cambridge; Machine Learning Services, con Microsoft; métricas, k-means y perceptrón, ejecutados. Sin contrastar una a una: definiciones del ecosistema de big data y variantes de OLAP."
  },
  "III-1": {
-  "n": "parcial",
-  "f": "28-12-2026",
-  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. Modelo E/R extendido, jerarquías, normalización y paso a tablas contrastados con Métrica v3 (Técnicas y Prácticas, pp. 61-77); claves y formas normales comprobadas por ordenador y relación 1:1 en PostgreSQL. Reglas de Codd, con varias transcripciones. Sin contrastar: las reglas de los DFD."
+  "n": "ok",
+  "f": "29-12-2026",
+  "d": "Leído entero dos veces. Modelo E/R extendido, jerarquías, normalización y paso a tablas (pp. 61-77) y reglas, símbolos y niveles de los DFD, contrastados con Métrica v3 (Técnicas y Prácticas). Claves y formas normales comprobadas por ordenador y relación 1:1 en PostgreSQL. Reglas de Codd, con varias transcripciones."
  },
  "III-2": {
-  "n": "parcial",
-  "f": "28-12-2026",
-  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero, sin errores de concepto. Trazas ejecutadas en Java, Python, JavaScript, PHP, C y C#; switch de Java contrastado con Oracle. Sin contrastar con su fuente: clasificación por generaciones, y orden de cohesión y acoplamiento (F#, ejecutado en .NET 10)."
+  "n": "ok",
+  "f": "29-12-2026",
+  "d": "Leído entero dos veces. Trazas ejecutadas en Java, Python, JavaScript, PHP, C, C# y F#; switch de Java contrastado con Oracle. Orden de acoplamiento y cohesión, con material docente del MIT y de la Universidad de California en Irvine y con un artículo que recoge los libros originales. Generaciones de lenguajes, con varias publicaciones: no se ha localizado una fuente oficial única."
  },
  "III-3": {
   "n": "parcial",
@@ -101,9 +101,9 @@ window.TAI_VERIF = {
   "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; todos los ejemplos de Java ejecutados. UML: versión y agregación contrastadas con textos del OMG; diagramas, casos de uso y visibilidad, con una referencia no oficial. Falta leer esa parte en la norma UML 2.5.1 y contrastar GRASP y el catálogo GoF."
  },
  "III-5": {
-  "n": "parcial",
-  "f": "28-12-2026",
-  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. Código ejecutado en Java 21 y .NET 10; soporte de .NET contrastado con Microsoft, versiones de Jakarta EE y MicroProfile con Eclipse y tipos de driver JDBC con Oracle. Sin ejecutar: servidores Jakarta EE, Entity Framework y Spring Boot. Sin contrastar: definiciones de ECMA-335."
+  "n": "ok",
+  "f": "29-12-2026",
+  "d": "Leído entero dos veces. Código ejecutado en Java 21 y .NET 10; soporte de .NET contrastado con Microsoft, versiones de Jakarta EE y MicroProfile con Eclipse, tipos de driver JDBC con Oracle y arquitectura de .NET con el texto de la norma ECMA-335. Los ejemplos de servidores Jakarta EE, Entity Framework y Spring Boot no se han ejecutado."
  },
  "III-6": {
   "n": "parcial",
@@ -122,8 +122,8 @@ window.TAI_VERIF = {
  },
  "IV-1": {
   "n": "parcial",
-  "f": "27-12-2026",
-  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 34 datos contrastados con manuales de Linux y Microsoft, y órdenes de Linux ejecutadas. Sin ejecutar: órdenes de Windows, SELinux y Salt."
+  "f": "29-12-2026",
+  "d": "Leído entero dos veces. 34 datos contrastados con manuales de Linux y Microsoft; órdenes de Linux y de Salt ejecutadas. SELinux, con los manuales del proyecto. La mayoría de las órdenes de Windows, con la documentación de Microsoft. Pendiente de cotejar: net localgroup, net accounts, net start e iisreset."
  },
  "IV-2": {
   "n": "parcial",
@@ -131,9 +131,9 @@ window.TAI_VERIF = {
   "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 20 datos contrastados con fuentes, cálculos comprobados y órdenes de PostgreSQL y MariaDB ejecutadas. Sin contrastar: Oracle, SQL Server y VDI."
  },
  "IV-3": {
-  "n": "parcial",
-  "f": "27-12-2026",
-  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 36 datos contrastados con RFC, Docker, Kubernetes y Microsoft. Sin ejecutar: órdenes de Docker, kubectl y Postfix."
+  "n": "ok",
+  "f": "29-12-2026",
+  "d": "Leído entero dos veces. 36 datos contrastados con RFC, Docker, Kubernetes y Microsoft. Órdenes de Docker (29) y Postfix (3.8) ejecutadas en laboratorio; órdenes de kubectl, con la referencia oficial de Kubernetes, sin ejecutar en un clúster."
  },
  "IV-4": {
   "n": "parcial",
@@ -161,9 +161,9 @@ window.TAI_VERIF = {
   "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero. 40 datos contrastados con fuentes primarias (RFC de HTTP, TLS y DNS, CA/Browser Forum y Let’s Encrypt) y órdenes de OpenSSL y curl ejecutadas. Sin contrastar: tamaños de clave y suites que recomienda el CCN, y parte de las fechas históricas."
  },
  "IV-9": {
-  "n": "parcial",
-  "f": "27-12-2026",
-  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero. Medidas del ENS contrastadas con el BOE, 25 datos con las RFC, y política de cortafuegos, nftables, iptables y SSH ejecutados en laboratorio. Sin contrastar: contenido de la guía CCN-STIC 836 y órdenes de Windows y firewalld, no ejecutadas."
+  "n": "ok",
+  "f": "29-12-2026",
+  "d": "Leído entero dos veces. Medidas del ENS contrastadas con el BOE y 25 datos con las RFC. Política de cortafuegos, nftables, iptables, firewalld y SSH ejecutados en laboratorio; órdenes de Windows, con la documentación de Microsoft. De la guía CCN-STIC 836 solo se cita el título y su objeto, comprobados con documentación de la Junta de Andalucía."
  },
  "IV-10": {
   "n": "parcial",

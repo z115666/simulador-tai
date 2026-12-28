@@ -71,6 +71,9 @@ El estándar abierto OCI (Open Container Initiative) define el formato de imagen
 | docker rm <id> / docker rmi <img> | rm elimina un contenedor; rmi elimina una imagen local | docker rm -f fuerza borrado si está corriendo |
 | docker build -t nom:tag . | Construye una imagen inmutable por capas a partir de un Dockerfile (FROM, COPY, RUN, EXPOSE, CMD/ENTRYPOINT) | Docker Compose (compose.yaml) orquesta varios contenedores en un solo host |
 
+- Códigos de salida: 0, terminó bien; 137 (128 + 9), lo mató SIGKILL, por docker kill, por agotar la espera de docker stop o por falta de memoria; 143 (128 + 15), terminó con SIGTERM. En contenedores Windows, docker stop espera 30 segundos en vez de 10.
+- Docker se niega a borrar lo que está en uso: docker rm da error si el contenedor está en ejecución (páralo antes o usa -f) y docker rmi da error si algún contenedor, aunque esté parado, usa la imagen.
+
 ### 5. Orquestación de contenedores: Kubernetes (arquitectura y objetos)
 Kubernetes (K8s) es la plataforma de código abierto (CNCF) de referencia para orquestar contenedores a gran escala: automatiza despliegue, escalado horizontal, balanceo de carga, autorrecuperación (self-healing) y despliegues progresivos (rolling updates). No es una PaaS tradicional ni impone un lenguaje, framework o base de datos concretos.
 

@@ -62,16 +62,22 @@ El Modelo E/R Extendido añade relaciones jerárquicas «es-un» entre un supert
 - Dependencia en EXISTENCIA: la débil no puede existir sin la fuerte. En IDENTIFICACIÓN: además, necesita el identificador de la fuerte para identificarse.
 
 ### 4. Diagramas de Flujo de Datos (DFD) en Métrica v3
-El tribunal pregunta a menudo por las reglas de los DFD de Métrica v3.
+Un DFD muestra qué funciones realiza el sistema y qué datos se mueven entre ellas y su entorno. El tribunal pregunta a menudo por sus reglas en Métrica v3.
 
 | Elemento DFD | Qué representa | Reglas de consistencia (preguntadas en INAP) |
 | --- | --- | --- |
 | Entidad externa | Ente ajeno al sistema que proporciona o recibe información | NUNCA se descompone al explotar niveles del DFD ni se conecta directamente con un almacén. Las relaciones entre entidades externas quedan fuera del modelo. SÍ puede aparecer repetida para mejorar la claridad (se marca con una línea inclinada) |
-| Proceso | Funcionalidad que transforma flujos de entrada en flujos de salida | Todo proceso debe tener al menos una entrada y una salida; los procesos se descomponen en niveles sucesivos |
-| Almacén de datos | Depósito lógico de datos en reposo | SÍ puede aparecer repetido varias veces en el mismo diagrama para evitar cruces de líneas (decir que no puede repetirse es FALSO) |
-| Flujo de datos | Movimiento de datos entre elementos | Siempre debe conectar al menos un proceso (no almacén↔almacén ni entidad externa↔almacén). Entre dos procesos solo es válido si la información es síncrona; con un almacén puede ser de consulta, de actualización o de diálogo |
+| Proceso | Funcionalidad que transforma flujos de entrada en flujos de salida | Genera sus salidas a partir de sus entradas: sin flujo de entrada es una inconsistencia. NUNCA es origen ni final de los datos y siempre hace de intermediario entre una entidad externa y un almacén. Es lo único que se descompone en niveles |
+| Almacén de datos | Información en reposo (fichero, base de datos, archivador) | NO crea, transforma ni destruye datos. SÍ puede aparecer repetido en el mismo diagrama para evitar cruces de líneas (decir que no puede repetirse es FALSO). Aparece por primera vez en el nivel en que lo usan dos o más procesos |
+| Flujo de datos | Movimiento de datos entre elementos | Siempre conecta al menos un proceso (nunca almacén↔almacén ni entidad externa↔almacén). Entre dos procesos solo es válido si la comunicación es síncrona: el destino empieza cuando el origen termina. Con un almacén puede ser de consulta, de actualización o de diálogo (las dos a la vez) |
+| Proceso de control | Coordina y sincroniza las actividades de otros procesos (preguntado en 2019) | No transforma datos. Se dibuja como un proceso, con trazo discontinuo |
+| Flujo de control | Eventos o señales entre un proceso de control y otro proceso | No lleva datos con valor. El que sale del proceso de control activa al otro proceso; el que entra informa de su estado. Flecha discontinua |
 
-- Descomposición en niveles: el Nivel 0 o Diagrama de Contexto es el nivel más alto y delimita el ámbito del sistema (un único proceso central rodeado de las entidades externas); los niveles 1, 2... explotan procesos conservando el balanceo de flujos (mismos flujos de entrada/salida que el proceso padre).
+- Símbolos en Métrica v3: entidad externa, elipse; proceso, rectángulo con tres casillas (identificador, nombre y localización); almacén, dos líneas paralelas cerradas por un extremo; flujo, flecha con nombre.
+- Descomposición de arriba abajo (top-down): el Nivel 0 o Diagrama de Contexto es el más alto y delimita la frontera del sistema (un único proceso con sus entidades externas); el nivel 1 se llama Diagrama 0 y muestra los subsistemas o procesos principales; los siguientes explotan cada proceso hasta llegar a los PROCESOS PRIMITIVOS, que ya no se descomponen y se marcan con un asterisco.
+- Numeración: los procesos del Diagrama 0 son 1, 2, 3…; los hijos del 1 son 1.1, 1.2… El número identifica, NO indica el orden de ejecución.
+- Consistencia al explotar un proceso (balanceo): no falta ningún flujo de entrada o salida del proceso superior; no aparece ninguno nuevo que no estuviera asociado a él; todos los elementos están conectados, directa o indirectamente, con los flujos del proceso origen; y los almacenes se conectan igual que en el nivel anterior.
+- Un proceso primitivo se especifica con lenguaje estructurado o pseudocódigo, tablas de decisión o árboles de decisión.
 
 ### 5. El Modelo Relacional y las 12 Reglas de Codd
 Propuesto por Edgar F. Codd en 1970, fundamenta todos los SGBD relacionales modernos. Representa toda la información mediante relaciones (tablas bidimensionales) compuestas de tuplas (filas) y atributos (columnas).
@@ -178,6 +184,8 @@ Tema fijo en la primera parte y arranque de casi todos los supuestos del Bloque 
 - Agregación compone una entidad a partir de otras y su relación; asociación une entidades de dominios independientes de forma coyuntural.
 - Generalización: de subtipos a supertipo. Especialización: de supertipo a subtipos. El examen las invierte.
 - La proyección elimina duplicados; SELECT sin DISTINCT, no.
+- En un DFD, el proceso de control coordina y sincroniza otros procesos: no transforma datos. Y el flujo de control une un proceso de control con otro proceso, no dos procesos de control entre sí.
+- La descomposición de un DFD es top-down (de lo general al detalle), no bottom-up.
 
 ### Flashcards de memorización rápida
 - **P:** En una tabla con 4 columnas y 7 filas, ¿cuál es su grado, su cardinalidad y qué es el dominio? **R:** Grado = 4 (columnas/atributos) · Cardinalidad = 7 (filas/tuplas) · Dominio = conjunto de valores válidos que puede tomar un atributo.
@@ -201,6 +209,7 @@ Tema fijo en la primera parte y arranque de casi todos los supuestos del Bloque 
 - **P:** Operadores primitivos del álgebra relacional **R:** Selección, proyección, producto cartesiano, unión y diferencia.
 - **P:** Relación en 3FN pero no en BCNF **R:** Un determinante que no es clave candidata determina un atributo primo.
 - **P:** Notación de la relación exclusiva en Métrica v3 **R:** Un arco sobre las líneas de las relaciones.
+- **P:** DFD de Métrica v3: ¿qué se comprueba al explotar un proceso? **R:** Que no falten flujos del proceso superior, que no aparezcan otros nuevos, que todo quede conectado con sus flujos y que los almacenes se conecten igual. Las entidades externas no se descomponen.
 
 ### Preguntas oficiales reales INAP 2019-2025 (37 preguntas)
 1. **[2025]** En una entidad de base de datos con 4 columnas y 7 filas:
@@ -345,7 +354,7 @@ Un lenguaje de programación es un lenguaje formal, con su léxico, sintaxis y s
 | Criterio | Tipos | Ejemplos y notas |
 | --- | --- | --- |
 | Nivel de abstracción | Bajo nivel (código máquina, ensamblador), nivel medio y alto nivel | C se considera de nivel medio; Java, Python o C# son de alto nivel |
-| Generación | 1GL máquina, 2GL ensamblador, 3GL procedimentales, 4GL orientados a dominio, 5GL declarativos/IA | SQL y herramientas de informes suelen citarse como 4GL; Prolog como 5GL |
+| Generación | 1GL máquina, 2GL ensamblador, 3GL procedimentales, 4GL orientados a dominio, 5GL declarativos/IA | SQL y herramientas de informes suelen citarse como 4GL; Prolog como 5GL. Las tres primeras son claras; en la 4.ª y la 5.ª los autores no coinciden (algunos ponen Python o PHP en 4GL) |
 | Paradigma imperativo | Se indica CÓMO resolver el problema mediante instrucciones que cambian el estado | Procedimental o estructurado (C, Pascal, COBOL, Fortran) y orientado a objetos (Java, C#, C++, Smalltalk) |
 | Paradigma declarativo | Se indica QUÉ se quiere obtener | Funcional (Haskell, Lisp, F#, Erlang), lógico (Prolog) y de consulta (SQL) |
 | Traducción | Compilados, interpretados e híbridos (bytecode + máquina virtual) | C/C++ compilados; Python, PHP o JavaScript interpretados (con JIT en muchos motores); Java y C# híbridos |
@@ -1485,7 +1494,7 @@ Ciclo de vida: cada noviembre sale una versión mayor; las versiones PARES son L
 - CLI de .NET (dotnet): herramienta unificada en línea de comandos para crear proyectos (dotnet new), compilar (dotnet build), ejecutar (dotnet run), probar (dotnet test), publicar (dotnet publish) y gestionar paquetes NuGet (dotnet add package <paquete>).
 
 ### 7. Arquitectura interna de .NET: CLI, CLR, CIL, CTS, CLS y ensamblados
-La arquitectura de .NET se apoya en el estándar ECMA-335 (Common Language Infrastructure, CLI). Cuando compilas código C#, F# o VB no se genera código máquina directo (salvo compilación Native AOT), sino un código intermedio independiente de la CPU llamado CIL (Common Intermediate Language, históricamente MSIL) empaquetado junto con metadatos dentro de un ensamblado (.dll o .exe).
+La arquitectura de .NET se apoya en el estándar ECMA-335 (Common Language Infrastructure, CLI), que especifica el formato del código ejecutable y el entorno que lo ejecuta, el VES (Virtual Execution System). El CLR es la implementación de Microsoft de ese entorno. Cuando compilas código C#, F# o VB no se genera código máquina directo (salvo compilación Native AOT), sino un código intermedio independiente de la CPU llamado CIL (Common Intermediate Language, históricamente MSIL) empaquetado junto con metadatos dentro de un ensamblado (.dll o .exe).
 
 En tiempo de ejecución interviene el CLR (Common Language Runtime), la máquina virtual de .NET que gestiona la carga de ensamblados, la verificación de tipos, el manejo de excepciones, la seguridad, la recolección de basura (Garbage Collector) y la compilación JIT (Just-In-Time) del CIL a código máquina nativo.
 
@@ -1494,9 +1503,9 @@ En tiempo de ejecución interviene el CLR (Common Language Runtime), la máquina
 | CLR | Common Language Runtime | Motor de ejecución: JIT, gestión de memoria (GC), hilos, excepciones y seguridad |
 | CIL / MSIL | Common Intermediate Language | Código intermedio independiente de CPU generado por los compiladores C#/F#/VB |
 | CTS | Common Type System | Define cómo se declaran y gestionan los tipos de datos (valor y referencia) en todos los lenguajes .NET |
-| CLS | Common Language Specification | Subconjunto común de reglas del CTS para garantizar interoperabilidad entre distintos lenguajes .NET |
+| CLS | Common Language Specification | Subconjunto del CTS más un conjunto de convenciones de uso, para que las bibliotecas funcionen desde cualquier lenguaje .NET |
 | BCL | Base Class Library | Biblioteca estándar de clases (System.*: colecciones, E/S, red, criptografía, LINQ) |
-| Ensamblado (Assembly) | .dll / .exe | Unidad mínima de despliegue, versionado y carga; contiene manifiesto, metadatos y CIL. Solo se carga en memoria si se necesita |
+| Ensamblado (Assembly) | .dll / .exe | Unidad mínima de despliegue, versionado y carga: uno o varios ficheros (módulos) con UN solo manifiesto, metadatos y CIL. Solo se carga en memoria si se necesita |
 
 - Espacios de nombres (namespaces): mecanismo lógico para organizar clases y evitar colisiones de nombres (no equivalen necesariamente a un único fichero físico).
 - NuGet: gestor de paquetes oficial del ecosistema .NET (equivalente a Maven/npm). Comando para instalar una librería como iText: dotnet add package iText.
@@ -1620,6 +1629,7 @@ Son 67 preguntas oficiales entre 2018 y 2025, en la primera parte y en los supue
 - En C#, == entre string compara el contenido; en Java compara referencias.
 - struct es tipo valor y class tipo referencia: al asignar, el primero se copia.
 - ExecuteNonQuery devuelve filas afectadas; ExecuteScalar, un único valor.
+- CLI tiene dos sentidos en .NET: Common Language Infrastructure (la norma ECMA-335) y Command-Line Interface (la orden dotnet). Y no confundas CTS (todos los tipos) con CLS (solo lo común a todos los lenguajes).
 
 ### Flashcards de memorización rápida
 - **P:** ¿Qué hace el compilador JIT en la JVM y en el CLR? **R:** Compila el código intermedio (bytecode o CIL) a código máquina nativo en tiempo de ejecución.

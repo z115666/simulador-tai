@@ -51,7 +51,7 @@ Funciones del administrador de sistemas y software de base; administración de L
 | Administrador del servidor / Windows Admin Center | Roles y características, gestión centralizada |
 | Consolas MMC | compmgmt.msc (administración de equipos), devmgmt.msc (dispositivos), diskmgmt.msc (discos), services.msc (servicios), eventvwr.msc (Visor de eventos: registros de Aplicación, Seguridad y Sistema), lusrmgr.msc (usuarios y grupos locales), gpedit.msc (directiva local), secpol.msc (directiva de seguridad local), taskschd.msc (tareas programadas), perfmon (rendimiento) |
 | Símbolo del sistema | ipconfig /all, ipconfig /flushdns (vaciar la caché DNS), ipconfig /release /renew, ping, tracert, nslookup, netstat -ano, route print, arp -a / arp -d (borrar la caché ARP), hostname, systeminfo, tasklist, taskkill /PID n /F, net user, net localgroup Administradores (miembros del grupo de administradores locales), net accounts (directivas de cuentas y contraseñas locales), net start (servicios en ejecución), sc query, shutdown /r /t 0, robocopy C:\DirectorioA D:\DirectorioB /E (copia con subdirectorios, también vacíos), xcopy |
-| PowerShell | Cmdlets verbo-sustantivo: Get-Service / Where-Object Status -eq Running, Restart-Service, Get-Process, Get-EventLog / Get-WinEvent, Get-NetIPAddress, Test-NetConnection host -Port 443, New-LocalUser, Get-ChildItem, Copy-Item, Invoke-Command (remoto), Get-Help. Comunicación remota con WinRM (Enter-PSSession) |
+| PowerShell | Cmdlets verbo-sustantivo: Get-Service / Where-Object Status -eq Running, Restart-Service, Get-Process, Get-WinEvent (Get-EventLog solo existe en Windows PowerShell 5.1, no en PowerShell 7), Get-NetIPAddress, Test-NetConnection host -Port 443, New-LocalUser, Get-ChildItem, Copy-Item, Invoke-Command (remoto), Get-Help. Comunicación remota con WinRM (Enter-PSSession) |
 | Cortafuegos | wf.msc; netsh advfirewall show currentprofile / set currentprofile state on; New-NetFirewallRule -DisplayName "Puerto8443" -Direction Inbound -Protocol TCP -LocalPort 8443 -Action Allow |
 | Registro | regedit; ramas HKEY_LOCAL_MACHINE y HKEY_CURRENT_USER; reg query / reg add |
 
@@ -156,7 +156,7 @@ Funciones del administrador de sistemas y software de base; administración de L
 - Órdenes: crontab -e edita, -l lista y -r borra toda la tabla. Tareas del sistema en /etc/crontab y /etc/cron.d, que añaden un campo con el usuario.
 - Unidades de systemd: .service (servicios), .socket, .timer (tareas), .mount y .target. Las propias se guardan en /etc/systemd/system; tras cambiarlas, systemctl daemon-reload.
 - systemctl mask impide arrancar un servicio incluso a mano; unmask lo revierte. systemctl --failed lista las unidades con error. systemd-analyze blame muestra qué retrasa el arranque.
-- SELinux: modos enforcing (bloquea), permissive (solo registra) y disabled. getenforce lo muestra; setenforce 0 pasa a permissive hasta el reinicio. ls -Z enseña los contextos; restorecon -Rv /var/www/html los restaura; semanage fcontext los define de forma permanente; setsebool -P cambia un booleano.
+- SELinux: modos enforcing (bloquea), permissive (solo registra) y disabled. getenforce lo muestra; setenforce 0 pasa a permissive hasta el reinicio. ls -Z enseña los contextos; restorecon -Rv /var/www/html los restaura; semanage fcontext -a define la regla permanente, pero no toca los ficheros: después hay que pasar restorecon; setsebool cambia un booleano hasta el reinicio y, con -P, de forma permanente.
 - Caso típico: nginx da «permission denied», pero los permisos rwx son correctos → SELinux en enforcing → sealert o ausearch para ver la causa → restorecon. Desactivar SELinux NO es la solución.
 
 ### 14. Órdenes de Windows que ya han caído en examen
@@ -177,7 +177,7 @@ Funciones del administrador de sistemas y software de base; administración de L
 | Vaciar la caché DNS del cliente | ipconfig /flushdns |
 | Reiniciar IIS | iisreset |
 
-- Instalar el rol NO convierte el servidor en controlador de dominio: después hay que promoverlo con Install-ADDSDomainController o Install-ADDSForest.
+- Install-WindowsFeature no instala las consolas de administración si no añades -IncludeManagementTools. Instalar el rol NO convierte el servidor en controlador de dominio: después hay que promoverlo con Install-ADDSDomainController o Install-ADDSForest.
 - PowerShell 7 (antes PowerShell Core) es de código abierto y funciona en Windows, Linux y macOS. Windows PowerShell 5.1 viene con Windows.
 - WSUS distribuye las actualizaciones de Microsoft dentro de la organización. Está en desuso (deprecated) desde septiembre de 2024: funciona y tiene soporte en Windows Server 2025 y anteriores, pero sin novedades. Windows Server 2028, anunciado en noviembre de 2026 y aún en versión preliminar, ya no lo incluye, ni tampoco WMIC, VBScript ni WINS. Microsoft recomienda Intune y Windows Autopatch para puestos y Azure Update Manager para servidores.
 
@@ -732,6 +732,9 @@ El estándar abierto OCI (Open Container Initiative) define el formato de imagen
 | docker stop <id> vs. docker kill <id> | stop envía SIGTERM (parada ordenada) y, si el contenedor no termina en 10 segundos (se cambia con -t), SIGKILL; kill envía SIGKILL (interrupción inmediata forzosa) | En supuesto 2025 A se pide interrumpir inmediatamente → docker kill |
 | docker rm <id> / docker rmi <img> | rm elimina un contenedor; rmi elimina una imagen local | docker rm -f fuerza borrado si está corriendo |
 | docker build -t nom:tag . | Construye una imagen inmutable por capas a partir de un Dockerfile (FROM, COPY, RUN, EXPOSE, CMD/ENTRYPOINT) | Docker Compose (compose.yaml) orquesta varios contenedores en un solo host |
+
+- Códigos de salida: 0, terminó bien; 137 (128 + 9), lo mató SIGKILL, por docker kill, por agotar la espera de docker stop o por falta de memoria; 143 (128 + 15), terminó con SIGTERM. En contenedores Windows, docker stop espera 30 segundos en vez de 10.
+- Docker se niega a borrar lo que está en uso: docker rm da error si el contenedor está en ejecución (páralo antes o usa -f) y docker rmi da error si algún contenedor, aunque esté parado, usa la imagen.
 
 ### 5. Orquestación de contenedores: Kubernetes (arquitectura y objetos)
 Kubernetes (K8s) es la plataforma de código abierto (CNCF) de referencia para orquestar contenedores a gran escala: automatiza despliegue, escalado horizontal, balanceo de carga, autorrecuperación (self-healing) y despliegues progresivos (rolling updates). No es una PaaS tradicional ni impone un lenguaje, framework o base de datos concretos.
@@ -2909,7 +2912,7 @@ Escenario: red interna 10.10.0.0/16, DMZ 172.19.50.0/27 con un servidor web (.10
 - Política por defecto: iptables -P INPUT DROP. Antes hay que permitir las conexiones establecidas y la propia sesión SSH, o se pierde el acceso.
 - Opciones: -A añade al final, -I inserta al principio, -D borra, -L lista, -n no resuelve nombres, -F vacía.
 - nftables sustituye a iptables: una sola herramienta (nft) para IPv4, IPv6, ARP y puentes.
-- firewalld trabaja con ZONAS (public, internal, dmz, trusted, drop, block) asociadas a interfaces u orígenes. firewall-cmd --runtime-to-permanent guarda lo que está en ejecución.
+- firewalld trabaja con ZONAS (public, internal, dmz, trusted, drop, block) asociadas a interfaces u orígenes; la zona por defecto es public. Sin --permanent, la regla se aplica al momento, pero se pierde al recargar o reiniciar; con --permanent, al revés: se guarda y no se aplica hasta --reload. firewall-cmd --runtime-to-permanent guarda lo que está en ejecución; --get-zones lista las zonas y --query-service=https responde yes o no.
 - Windows: tres perfiles, dominio, privado y público. Una regla de BLOQUEO prevalece sobre una de permiso.
 
 ### 12. SSH y VPN: configuración y diagnóstico

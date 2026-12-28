@@ -658,3 +658,10 @@ button.mm-n::after { content: "+"; font-weight: 800; color: var(--ink-3); margin
   #printArea .sr-only { display: none; }
   #printArea .pt p, #printArea .pt-list > li { text-align: left; }
 }
+
+/* Practicar un apartado y fallos por apartado */
+.sec-prac { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 10px 0 0 !important; }
+.sec-ko { color: var(--ko); font-weight: 600; white-space: nowrap; }
+.toc-ko { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 999px; background: var(--ko-soft); color: var(--ko); font-size: .75rem; font-weight: 700; text-align: center; }
+.sec-aqui > h2 { border-left: 4px solid var(--brand); padding-left: 10px; }
+.flojos { list-style: none; margin: 0; padding: 0; } .flojos li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 0; border-top: 1px solid var(--line); } .flojos li:first-child { border-top: 0; } .flojos a { flex: 1 1 240px; }

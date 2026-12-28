@@ -65,7 +65,7 @@
      [
       "Generación",
       "1GL máquina, 2GL ensamblador, 3GL procedimentales, 4GL orientados a dominio, 5GL declarativos/IA",
-      "SQL y herramientas de informes suelen citarse como 4GL; Prolog como 5GL"
+      "SQL y herramientas de informes suelen citarse como 4GL; Prolog como 5GL. Las tres primeras son claras; en la 4.ª y la 5.ª los autores no coinciden (algunos ponen Python o PHP en 4GL)"
      ],
      [
       "Paradigma imperativo",

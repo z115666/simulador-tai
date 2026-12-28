@@ -15681,6 +15681,141 @@
    "c": 2,
    "e": "La edición de 2018 amplió la definición original, que hablaba solo de productos. Se mide en eficacia, eficiencia y satisfacción en un contexto de uso.",
    "src": "propia"
+  },
+  {
+   "id": "P1046",
+   "b": "III",
+   "t": 1,
+   "q": "Según Métrica v3, ¿qué elemento de un DFD coordina y sincroniza las actividades de otros procesos?",
+   "o": [
+    "El diagrama de contexto.",
+    "El almacén de datos.",
+    "El proceso de control.",
+    "El proceso primitivo."
+   ],
+   "c": 2,
+   "e": "Métrica v3, Técnicas y Prácticas: el proceso de control representa procesos que coordinan y sincronizan las actividades de otros procesos; se dibuja con trazo discontinuo. El primitivo es el que ya no se descompone.",
+   "src": "propia"
+  },
+  {
+   "id": "P1047",
+   "b": "III",
+   "t": 1,
+   "q": "En la descomposición por niveles de un DFD de Métrica v3, los procesos numerados 1.1, 1.2 y 1.3:",
+   "o": [
+    "Son versiones sucesivas del proceso 1 a lo largo del proyecto.",
+    "Son hijos del proceso 1 y su número no indica el orden de ejecución.",
+    "Son entidades externas asociadas al proceso 1.",
+    "Se ejecutan en ese orden dentro del proceso 1, y el 1.1 es siempre el primero."
+   ],
+   "c": 1,
+   "e": "La numeración añade un número al identificador del proceso padre. Identifica el proceso; no expresa secuencia.",
+   "src": "propia"
+  },
+  {
+   "id": "P1048",
+   "b": "III",
+   "t": 1,
+   "q": "Al explotar un proceso de un DFD, el diagrama hijo contiene un flujo de entrada desde una entidad externa que no figuraba en el proceso padre. ¿Es correcto?",
+   "o": [
+    "Sí: cada nivel puede añadir las entradas externas que necesite para dar más detalle.",
+    "No: en los niveles inferiores al de contexto están prohibidos los flujos de entrada.",
+    "No: el diagrama hijo no puede incorporar flujos que no estuvieran asociados al proceso superior.",
+    "Sí, siempre que el flujo nuevo termine en un almacén de datos que ya aparezca en el nivel superior."
+   ],
+   "c": 2,
+   "e": "Regla de consistencia (balanceo) de Métrica v3: ni faltan flujos del proceso superior ni aparecen otros nuevos.",
+   "src": "propia"
+  },
+  {
+   "id": "P1049",
+   "b": "III",
+   "t": 5,
+   "q": "En la norma ECMA-335, ¿cómo se llama el entorno que carga y ejecuta los programas, del que el CLR es la implementación de Microsoft?",
+   "o": [
+    "BCL (Base Class Library).",
+    "CTS (Common Type System).",
+    "CLS (Common Language Specification).",
+    "VES (Virtual Execution System)."
+   ],
+   "c": 3,
+   "e": "ECMA-335: el VES implementa y hace cumplir el modelo del CTS, y carga y ejecuta los programas escritos para la CLI.",
+   "src": "propia"
+  },
+  {
+   "id": "P1050",
+   "b": "III",
+   "t": 5,
+   "q": "¿Qué define la CLS (Common Language Specification) de .NET?",
+   "o": [
+    "El conjunto completo de instrucciones del código intermedio (CIL) que genera cada compilador de .NET.",
+    "El formato de los ficheros de proyecto y de las dependencias que descarga NuGet.",
+    "El recolector de basura y la compilación a código máquina durante la ejecución.",
+    "Un subconjunto del CTS y unas convenciones de uso que favorecen la interoperabilidad entre lenguajes."
+   ],
+   "c": 3,
+   "e": "ECMA-335, Partición I, apartado 6: la CLS es un acuerdo entre diseñadores de lenguajes y de bibliotecas; especifica un subconjunto del CTS y convenciones de uso.",
+   "src": "propia"
+  },
+  {
+   "id": "P1051",
+   "b": "IV",
+   "t": 3,
+   "q": "Un contenedor Linux ignora SIGTERM. Ejecutas docker stop sin opciones. ¿Qué ocurre?",
+   "o": [
+    "Queda en pausa y se reanuda con docker start.",
+    "Termina al instante con el código de salida 0.",
+    "A los 10 segundos recibe SIGKILL y termina con el código de salida 137.",
+    "Sigue en ejecución de forma indefinida, hasta que se use docker rm sin opciones."
+   ],
+   "c": 2,
+   "e": "docker stop envía SIGTERM y, agotada la espera (10 s en Linux), SIGKILL: 128 + 9 = 137. Comprobado con Docker 29.",
+   "src": "propia"
+  },
+  {
+   "id": "P1052",
+   "b": "IV",
+   "t": 3,
+   "q": "Quieres borrar una imagen con docker rmi y Docker devuelve un error de conflicto. ¿Cuál es la causa más probable?",
+   "o": [
+    "La imagen se descargó de un registro con docker pull en lugar de construirse.",
+    "La imagen no tiene ninguna instrucción EXPOSE en su Dockerfile.",
+    "Existe un contenedor creado a partir de ella, aunque esté parado.",
+    "El contenedor publicó puertos con la opción -p."
+   ],
+   "c": 2,
+   "e": "docker rmi no borra una imagen que usa algún contenedor, también si está detenido (se ve con docker ps -a). Se borra antes el contenedor o se fuerza con -f.",
+   "src": "propia"
+  },
+  {
+   "id": "P1053",
+   "b": "IV",
+   "t": 9,
+   "q": "En RHEL ejecutas firewall-cmd --zone=public --add-port=8443/tcp, sin más opciones. ¿Qué ocurre con esa regla?",
+   "o": [
+    "Se guarda en disco, pero no se aplica hasta hacer --reload o reiniciar.",
+    "Se aplica al momento, pero se pierde al recargar o reiniciar.",
+    "Se aplica al momento y se conserva tras reiniciar.",
+    "No se aplica: la opción --add-port exige una regla enriquecida."
+   ],
+   "c": 1,
+   "e": "Sin --permanent solo cambia la configuración en ejecución. Para conservarla: repetirla con --permanent o usar --runtime-to-permanent.",
+   "src": "propia"
+  },
+  {
+   "id": "P1054",
+   "b": "IV",
+   "t": 1,
+   "q": "Has definido con semanage fcontext -a el contexto SELinux de /web, pero el servidor web sigue sin poder leer sus ficheros. ¿Qué falta?",
+   "o": [
+    "Ejecutar getenforce para volver a cargar la política.",
+    "Ejecutar setsebool -P httpd_web on para activar la regla de forma permanente.",
+    "Ejecutar chmod -R 777 /web para ampliar los permisos.",
+    "Ejecutar restorecon -Rv /web para aplicar el contexto a los ficheros."
+   ],
+   "c": 3,
+   "e": "semanage fcontext guarda la regla, pero no cambia los ficheros que ya existen; restorecon les aplica el contexto que indica la política.",
+   "src": "propia"
   }
  ],
  "supuestos": [

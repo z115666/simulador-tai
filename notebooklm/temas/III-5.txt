@@ -108,7 +108,7 @@ Ciclo de vida: cada noviembre sale una versión mayor; las versiones PARES son L
 - CLI de .NET (dotnet): herramienta unificada en línea de comandos para crear proyectos (dotnet new), compilar (dotnet build), ejecutar (dotnet run), probar (dotnet test), publicar (dotnet publish) y gestionar paquetes NuGet (dotnet add package <paquete>).
 
 ### 7. Arquitectura interna de .NET: CLI, CLR, CIL, CTS, CLS y ensamblados
-La arquitectura de .NET se apoya en el estándar ECMA-335 (Common Language Infrastructure, CLI). Cuando compilas código C#, F# o VB no se genera código máquina directo (salvo compilación Native AOT), sino un código intermedio independiente de la CPU llamado CIL (Common Intermediate Language, históricamente MSIL) empaquetado junto con metadatos dentro de un ensamblado (.dll o .exe).
+La arquitectura de .NET se apoya en el estándar ECMA-335 (Common Language Infrastructure, CLI), que especifica el formato del código ejecutable y el entorno que lo ejecuta, el VES (Virtual Execution System). El CLR es la implementación de Microsoft de ese entorno. Cuando compilas código C#, F# o VB no se genera código máquina directo (salvo compilación Native AOT), sino un código intermedio independiente de la CPU llamado CIL (Common Intermediate Language, históricamente MSIL) empaquetado junto con metadatos dentro de un ensamblado (.dll o .exe).
 
 En tiempo de ejecución interviene el CLR (Common Language Runtime), la máquina virtual de .NET que gestiona la carga de ensamblados, la verificación de tipos, el manejo de excepciones, la seguridad, la recolección de basura (Garbage Collector) y la compilación JIT (Just-In-Time) del CIL a código máquina nativo.
 
@@ -117,9 +117,9 @@ En tiempo de ejecución interviene el CLR (Common Language Runtime), la máquina
 | CLR | Common Language Runtime | Motor de ejecución: JIT, gestión de memoria (GC), hilos, excepciones y seguridad |
 | CIL / MSIL | Common Intermediate Language | Código intermedio independiente de CPU generado por los compiladores C#/F#/VB |
 | CTS | Common Type System | Define cómo se declaran y gestionan los tipos de datos (valor y referencia) en todos los lenguajes .NET |
-| CLS | Common Language Specification | Subconjunto común de reglas del CTS para garantizar interoperabilidad entre distintos lenguajes .NET |
+| CLS | Common Language Specification | Subconjunto del CTS más un conjunto de convenciones de uso, para que las bibliotecas funcionen desde cualquier lenguaje .NET |
 | BCL | Base Class Library | Biblioteca estándar de clases (System.*: colecciones, E/S, red, criptografía, LINQ) |
-| Ensamblado (Assembly) | .dll / .exe | Unidad mínima de despliegue, versionado y carga; contiene manifiesto, metadatos y CIL. Solo se carga en memoria si se necesita |
+| Ensamblado (Assembly) | .dll / .exe | Unidad mínima de despliegue, versionado y carga: uno o varios ficheros (módulos) con UN solo manifiesto, metadatos y CIL. Solo se carga en memoria si se necesita |
 
 - Espacios de nombres (namespaces): mecanismo lógico para organizar clases y evitar colisiones de nombres (no equivalen necesariamente a un único fichero físico).
 - NuGet: gestor de paquetes oficial del ecosistema .NET (equivalente a Maven/npm). Comando para instalar una librería como iText: dotnet add package iText.
@@ -243,6 +243,7 @@ Son 67 preguntas oficiales entre 2018 y 2025, en la primera parte y en los supue
 - En C#, == entre string compara el contenido; en Java compara referencias.
 - struct es tipo valor y class tipo referencia: al asignar, el primero se copia.
 - ExecuteNonQuery devuelve filas afectadas; ExecuteScalar, un único valor.
+- CLI tiene dos sentidos en .NET: Common Language Infrastructure (la norma ECMA-335) y Command-Line Interface (la orden dotnet). Y no confundas CTS (todos los tipos) con CLS (solo lo común a todos los lenguajes).
 
 ### Flashcards de memorización rápida
 - **P:** ¿Qué hace el compilador JIT en la JVM y en el CLR? **R:** Compila el código intermedio (bytecode o CIL) a código máquina nativo en tiempo de ejecución.

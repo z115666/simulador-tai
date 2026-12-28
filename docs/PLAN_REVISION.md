@@ -252,3 +252,6 @@ Prioridad para corregir a mano: en I.5, la definición de dependencia, sus tres 
 - Con sello «ok», 4 de 34. A tres al día no se cierran los 30 restantes antes del 5-1; los 34 temas sí están leídos enteros al menos dos veces y corregidos.
 - 28-12-2026 (noche): sellos de I-3 y II-3 cerrados. I-4: régimen transitorio del RDL 42/2026 leído en su exposición de motivos; falta la lista de compromisos del IV Plan. I-7: art. 51 y vigencia del RD 817/2023 comprobados; falta la clasificación de alto riesgo (arts. 6 y 53). III-6: WS-SecureConversation, con OASIS. IV-5: porcentajes de los niveles de CPD, con dos fuentes; faltan herramientas del CCN.
 - 28-12-2026: sellos de I-7 y III-8 cerrados. 3 preguntas nuevas.
+- 29-12-2026 (madrugada): sellos de III-1, III-2, III-5, IV-3 y IV-9 cerrados: 13 de 34. IV-1 casi: faltan net localgroup, net accounts, net start e iisreset. 9 preguntas nuevas.
+- Herramientas que funcionan en la consola: dockerd (`--storage-driver=vfs --iptables=false --bridge=none`), Postfix, firewalld (con `/usr/bin/python3.12`, dentro de `unshare -n`), Salt (pip) y git clone de MicrosoftDocs/windowsserverdocs, MicrosoftDocs/PowerShell-Docs y stakx/ecma-335.
+- 2-1-2027, 11:00: limpieza del correo en el historial de 9 repositorios, autorizada por el propietario el 28-12. Quien tenga un clon tendrá que actualizarlo.

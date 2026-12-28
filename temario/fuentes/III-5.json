@@ -276,7 +276,7 @@
   {
    "h": "7. Arquitectura interna de .NET: CLI, CLR, CIL, CTS, CLS y ensamblados",
    "p": [
-    "La arquitectura de .NET se apoya en el estándar ECMA-335 (Common Language Infrastructure, CLI). Cuando compilas código C#, F# o VB no se genera código máquina directo (salvo compilación Native AOT), sino un código intermedio independiente de la CPU llamado CIL (Common Intermediate Language, históricamente MSIL) empaquetado junto con metadatos dentro de un ensamblado (.dll o .exe).",
+    "La arquitectura de .NET se apoya en el estándar ECMA-335 (Common Language Infrastructure, CLI), que especifica el formato del código ejecutable y el entorno que lo ejecuta, el VES (Virtual Execution System). El CLR es la implementación de Microsoft de ese entorno. Cuando compilas código C#, F# o VB no se genera código máquina directo (salvo compilación Native AOT), sino un código intermedio independiente de la CPU llamado CIL (Common Intermediate Language, históricamente MSIL) empaquetado junto con metadatos dentro de un ensamblado (.dll o .exe).",
     "En tiempo de ejecución interviene el CLR (Common Language Runtime), la máquina virtual de .NET que gestiona la carga de ensamblados, la verificación de tipos, el manejo de excepciones, la seguridad, la recolección de basura (Garbage Collector) y la compilación JIT (Just-In-Time) del CIL a código máquina nativo."
    ],
    "tabla": {
@@ -304,7 +304,7 @@
      [
       "CLS",
       "Common Language Specification",
-      "Subconjunto común de reglas del CTS para garantizar interoperabilidad entre distintos lenguajes .NET"
+      "Subconjunto del CTS más un conjunto de convenciones de uso, para que las bibliotecas funcionen desde cualquier lenguaje .NET"
      ],
      [
       "BCL",
@@ -314,7 +314,7 @@
      [
       "Ensamblado (Assembly)",
       ".dll / .exe",
-      "Unidad mínima de despliegue, versionado y carga; contiene manifiesto, metadatos y CIL. Solo se carga en memoria si se necesita"
+      "Unidad mínima de despliegue, versionado y carga: uno o varios ficheros (módulos) con UN solo manifiesto, metadatos y CIL. Solo se carga en memoria si se necesita"
      ]
     ]
    },
@@ -596,7 +596,8 @@
   "javax.sql y javax.naming NO pasaron a jakarta: son de Java SE, no de Jakarta EE.",
   "En C#, == entre string compara el contenido; en Java compara referencias.",
   "struct es tipo valor y class tipo referencia: al asignar, el primero se copia.",
-  "ExecuteNonQuery devuelve filas afectadas; ExecuteScalar, un único valor."
+  "ExecuteNonQuery devuelve filas afectadas; ExecuteScalar, un único valor.",
+  "CLI tiene dos sentidos en .NET: Common Language Infrastructure (la norma ECMA-335) y Command-Line Interface (la orden dotnet). Y no confundas CTS (todos los tipos) con CLS (solo lo común a todos los lenguajes)."
  ],
  "flashcards": [
   {
