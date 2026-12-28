@@ -15606,6 +15606,36 @@
    "c": 3,
    "e": "Una sola neurona traza una recta de separación. En XOR ninguna recta separa las dos clases; hace falta al menos una capa oculta. Comprobado: AND, 100 % de acierto; XOR, 75 % como máximo.",
    "src": "propia"
+  },
+  {
+   "id": "P1041",
+   "b": "I",
+   "t": 3,
+   "q": "Según la STC 124/2018, un Gobierno en funciones:",
+   "o": [
+    "Está sujeto al control del Senado, pero no al del Congreso",
+    "No está sujeto al control porque carece de la confianza de la Cámara",
+    "Está sujeto al control del Congreso, adaptado a su situación",
+    "Solo está sujeto al control si lo acepta expresamente"
+   ],
+   "c": 2,
+   "e": "La función de control del art. 66.2 CE no se identifica con la relación de confianza. El Tribunal estimó el conflicto planteado por el Congreso.",
+   "src": "propia"
+  },
+  {
+   "id": "P1042",
+   "b": "II",
+   "t": 3,
+   "q": "En un árbol B de orden 5, ¿cuántos hijos tiene como mínimo un nodo interno que no sea la raíz?",
+   "o": [
+    "2",
+    "5",
+    "3",
+    "4"
+   ],
+   "c": 2,
+   "e": "El mínimo es m/2 redondeado hacia arriba: 5/2 = 2,5 → 3. El máximo son 5 hijos y 4 claves.",
+   "src": "propia"
   }
  ],
  "supuestos": [

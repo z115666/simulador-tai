@@ -2,7 +2,8 @@ import os
 import re
 import json
 
-JSON_DIR = r"D:\Examen_TAI\examenes_json"
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+JSON_DIR = os.path.join(RAIZ, "examenes_json")
 CAT_JSON = os.path.join(JSON_DIR, "catalogo_oficiales.json")
 CAT_JS = os.path.join(JSON_DIR, "catalogo_oficiales.js")
 

@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-29
+- **I.3**: doctrina de la STC 124/2018 sobre el control al Gobierno en funciones, leída en la sentencia. Sellos de I.3 y II.3 cerrados. 2 preguntas nuevas.
+- **scripts/privacidad.py**: comprueba que no haya datos personales en ficheros ni en los commits. Las rutas de los guiones ahora son relativas al repositorio.
+
 ## 2026-12-28
 - **III.9 corregido y ampliado** (tercera lectura): los 4 tipos de datos del modelo de Git (objetos, referencias, índice y reflogs) ya no se llaman «áreas internas»; qué hace git pull si las ramas divergen; participantes, DFD, pruebas y técnicas de gestión según Métrica v3; Vitest en Angular y SonarQube Cloud. Añadido lo que faltaba de preguntas oficiales: pruebas de implantación, README y CODEOWNERS, ramas de Subversion, git log, assertThrows, Avocado y TestLink.
 - **IV.10 ampliado** (tercera lectura): PoE activo y pasivo (preguntado en 2024), alcances de fibra por tipo, Ethernet de 1,6 Tbit/s, bits de grupo y local de la MAC y lectura de una etiqueta 802.1Q.

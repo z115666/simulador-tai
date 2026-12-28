@@ -1,10 +1,10 @@
-# RESUMEN DE TRABAJO — Proyecto TAI 2027 (`D:\Examen_TAI`)
+# RESUMEN DE TRABAJO — Proyecto TAI 2027 (carpeta local del proyecto)
 
 > Nota (2026-12-09): este resumen describe la versión 1. La estructura actual está en README.md y los cambios en CHANGELOG.md.
 
 Fecha: 2026-12-02  
-Carpeta del proyecto: `D:\Examen_TAI`  
-Copia de seguridad previa: `D:\Examen_TAI\versions\2026-12-02\` (`index.html` y `bank.json` originales de Descargas).
+Carpeta del proyecto: carpeta local del proyecto  
+Copia de seguridad previa: `versions\2026-12-02\` (`index.html` y `bank.json` originales de Descargas).
 
 ---
 
@@ -35,15 +35,15 @@ Descargados exclusivamente de la Sede Electrónica del INAP (`sede.inap.gob.es`)
 ---
 
 ## 3. Archivos creados o modificados
-- `D:\Examen_TAI\index.html`: App mejorada (conserva `#bank` original y claves `tai_*`; añade exámenes oficiales 2019–2025, 11 supuestos, práctica por bloque y tema, repetición espaciada `tai_srs`, botón «Dudosa (−1/3)» con cálculo de balance neto, ritmo s/pregunta, gráfica SVG, exportar/importar progreso JSON, deep-link `#tema=`, PWA y responsive a 360 px).
-- `D:\Examen_TAI\temario.html` + `D:\Examen_TAI\temario\data_blq1.js`..`data_blq4.js`: Manual completo desarrollado de los **32 temas** (Anexo V, BOE-A-2026-24839) con tablas comparativas, enlaces directos al texto consolidado del BOE, peso en exámenes INAP 2019–2025, trampas típicas del tribunal, buscador, modo tema-a-tema o completo, modo claro/oscuro sincronizado (`tai_theme`), checklist (`tai_temario_check`), CSP estricta y botones **Imprimir tema** e **Imprimir todo** (`@media print` optimizado).
+- `index.html`: App mejorada (conserva `#bank` original y claves `tai_*`; añade exámenes oficiales 2019–2025, 11 supuestos, práctica por bloque y tema, repetición espaciada `tai_srs`, botón «Dudosa (−1/3)» con cálculo de balance neto, ritmo s/pregunta, gráfica SVG, exportar/importar progreso JSON, deep-link `#tema=`, PWA y responsive a 360 px).
+- `temario.html` + `temario\data_blq1.js`..`data_blq4.js`: Manual completo desarrollado de los **32 temas** (Anexo V, BOE-A-2026-24839) con tablas comparativas, enlaces directos al texto consolidado del BOE, peso en exámenes INAP 2019–2025, trampas típicas del tribunal, buscador, modo tema-a-tema o completo, modo claro/oscuro sincronizado (`tai_theme`), checklist (`tai_temario_check`), CSP estricta y botones **Imprimir tema** e **Imprimir todo** (`@media print` optimizado).
 - **Publicado en GitHub Pages**: `https://z115666.github.io/simulador-tai/` y `https://z115666.github.io/simulador-tai/temario.html` (`github.com/z115666/simulador-tai`).
 - **Cuadernos NotebookLM creados y vinculados en el Hub**:
   - Temario Completo (Bloques I–IV + CE BOE): `https://notebooklm.google.com/notebook/e4db027d-7b3c-4f5e-be12-3445f3c884ee`
   - Supuestos Prácticos INAP (11 casos): `https://notebooklm.google.com/notebook/50214aa6-5e95-4936-b822-d76b7640c15d`
-- `D:\Examen_TAI\manifest.json`, `icon.svg`, `sw.js`, `.nojekyll`: Soporte PWA instalable/offline y GitHub Pages.
-- `D:\Examen_TAI\scripts\download_official_exams.py`, `convert_tai_exams.py`, `qa_validate.py`, `plantillas_2025_verificadas.json`.
-- `D:\Examen_TAI\README.md`: Instrucciones de publicación en GitHub Pages (`github.com/z115666`).
+- `manifest.json`, `icon.svg`, `sw.js`, `.nojekyll`: Soporte PWA instalable/offline y GitHub Pages.
+- `scripts\download_official_exams.py`, `convert_tai_exams.py`, `qa_validate.py`, `plantillas_2025_verificadas.json`.
+- `README.md`: Instrucciones de publicación en GitHub Pages (`github.com/z115666`).
 
 ---
 

@@ -4,7 +4,8 @@ import os
 import json
 import hashlib
 
-OUT_DIR = r"D:\Examen_TAI\Examenes_TAI_oficiales"
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_DIR = os.path.join(RAIZ, "Examenes_TAI_oficiales")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 FILES = [

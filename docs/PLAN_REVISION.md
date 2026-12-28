@@ -207,6 +207,7 @@ Prioridad para corregir a mano: en I.5, la definición de dependencia, sus tres 
 - I-8: lista de guías CCN-STIC citadas, herramientas del CCN, norma técnica de protocolos de intermediación, catálogo de estándares y guía de auditoría del ENI, sin cotejar con su fuente.
 - I-9: funciones de los servicios comunes (el único catálogo oficial abierto es de 2014, sin Notific@, Habilit@ ni ARCHIVE con esos nombres) y productos SCSP. La AEAT da 5 minutos de caducidad en su página técnica (24-6-2026) y 10 en sus preguntas frecuentes (29-4-2026): se ha puesto 5, que coincide con clave.gob.es.
 - I-9 e IV-8: la red europea figura hoy como «TESTA» en la Comisión; IV-8 dice «TESTA-ng», sin fuente. Unificar en el repaso final.
+- I.3. Decía: «El TC (STC 124/2018) aclaró que el Gobierno en funciones sigue sometido al control parlamentario, en la medida compatible con su situación.» Dice: «La STC 124/2018 dio la razón al Congreso: el Gobierno en funciones sigue sometido al control parlamentario del art. 66.2 CE aunque no exista relación de confianza. El control se adapta a su situación: caben preguntas, comparecencias y peticiones de información, pero no la moción de censura ni la cuestión de confianza, que presuponen esa confianza.»
 
 ## Criterio de contenido (decidido el 28-12-2026)
 - En caso de duda, el contenido se QUEDA: mejor que sobre a que falte.
@@ -247,3 +248,4 @@ Prioridad para corregir a mano: en I.5, la definición de dependencia, sus tres 
 - Aprendido: conviene cruzar las OPCIONES de cada pregunta oficial con el texto del tema, no solo la respuesta. Así han salido los huecos de hoy, que dos lecturas no habían visto.
 - raw.githubusercontent.com se abre desde la consola: sirve para la documentación de Git, GitHub, Angular y Linux sin gastar llamadas del lector web.
 - Con sello «ok», 4 de 34. A tres al día no se cierran los 30 restantes antes del 5-1; los 34 temas sí están leídos enteros al menos dos veces y corregidos.
+- 29-12-2026 (madrugada): sellos de I-3 y II-3 cerrados. I-4: régimen transitorio del RDL 42/2026 leído en su exposición de motivos; falta la lista de compromisos del IV Plan. I-7: art. 51 y vigencia del RD 817/2023 comprobados; falta la clasificación de alto riesgo (arts. 6 y 53). III-6: WS-SecureConversation, con OASIS. IV-5: porcentajes de los niveles de CPD, con dos fuentes; faltan herramientas del CCN.

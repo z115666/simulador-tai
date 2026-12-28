@@ -11,14 +11,14 @@ window.TAI_VERIF = {
   "d": "Tema leído entero por segunda vez; contrastado con el texto consolidado del BOE (Constitución, LOTC, LOREG, Ley Orgánica del Defensor del Pueblo y Reglamentos de las Cámaras). La situación institucional de diciembre de 2026 procede de prensa."
  },
  "I-3": {
-  "n": "parcial",
-  "f": "26-12-2026",
-  "d": "Tema leído entero por segunda vez. Constitución, Ley 50/1997, Ley 40/2015, Ley 3/2015 y LO 3/1980, contrastadas con el BOE; mociones de censura, con la web del Congreso (lista de abril de 2023; las posteriores, por prensa). La ronda de consultas de diciembre de 2026 procede de prensa. Pendiente de leer en su texto oficial: STC 124/2018 y V centenario del Consejo de Estado."
+  "n": "ok",
+  "f": "29-12-2026",
+  "d": "Tema leído entero por segunda vez. Constitución, Ley 50/1997, Ley 40/2015, Ley 3/2015 y LO 3/1980, contrastadas con el BOE; mociones de censura, con la web del Congreso (lista de abril de 2023; las posteriores, por prensa). La ronda de consultas de diciembre de 2026 procede de prensa. STC 124/2018, leída en el BOE (fundamentos 7 a 9 y fallo); V centenario del Consejo de Estado, con el Ministerio de la Presidencia y el BOE."
  },
  "I-4": {
   "n": "parcial",
-  "f": "27-12-2026",
-  "d": "Tema leído entero por tercera vez. TREBEP (artículo a artículo), Ley 19/2013 y Ley 53/1984, contrastados con el BOE; V Plan de Gobierno Abierto, RD 371/2026 y Acuerdo Marco, con su texto. Pendiente de leer en el BOE: disposición transitoria del RDL 42/2026 (nacimientos desde el 26-11-2026 y solicitud desde el 1-3-2027, vistos en publicaciones de oposiciones). La lista de compromisos del IV Plan procede de una lectura parcial del documento."
+  "f": "29-12-2026",
+  "d": "Tema leído entero por tercera vez. TREBEP (artículo a artículo), Ley 19/2013 y Ley 53/1984, contrastados con el BOE; V Plan de Gobierno Abierto, RD 371/2026 y Acuerdo Marco, con su texto. Pendiente: régimen transitorio del RDL 42/2026 comprobado en su exposición de motivos, no en la disposición transitoria. La lista de compromisos del IV Plan procede de una lectura parcial del documento."
  },
  "I-5": {
   "n": "ok",
@@ -32,8 +32,8 @@ window.TAI_VERIF = {
  },
  "I-7": {
   "n": "parcial",
-  "f": "25-12-2026",
-  "d": "Tema leído entero por segunda vez. LOPDGDD contrastada con el BOE; RGPD, con el texto consolidado de la AEPD; Ómnibus de IA y sanciones, con textos oficiales de la UE. Pendiente de cotejar con el texto oficial: clasificación de riesgos y obligaciones de los modelos de uso general del Reglamento de IA, y vigencia del RD 817/2023 en el BOE."
+  "f": "29-12-2026",
+  "d": "Tema leído entero por segunda vez. LOPDGDD contrastada con el BOE; RGPD, con el texto consolidado de la AEPD; Ómnibus de IA y sanciones, con textos oficiales de la UE. Pendiente de cotejar con el texto oficial: clasificación de alto riesgo (art. 6) y obligaciones de los modelos de uso general (art. 53) del Reglamento de IA. El riesgo sistémico (art. 51) está contrastado con la Comisión Europea, y la vigencia del RD 817/2023, con dos publicaciones jurídicas."
  },
  "I-8": {
   "n": "parcial",
@@ -61,9 +61,9 @@ window.TAI_VERIF = {
   "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero, corregido y ampliado con ejercicios; cálculos comprobados por ordenador. Contrastados: NTI de Digitalización (BOE), LTO-10, HDMI 2.2, USB4 a 80 Gbit/s, DisplayPort 2.1, Thunderbolt 4 y 5, tarjetas SD, NVMe, audio y vídeo en H.323 y RFC de impresión, SIP, RTP y WebRTC. Sin contrastar con su fuente: HDMI 2.0, FireWire, soportes ópticos, tecnologías de impresión y de panel, y G.114 (LTO-9 y LTO-10, con lto.org e IBM; USB PD de 240 W y DisplayPort 1.4, con prensa y documentación técnica)."
  },
  "II-3": {
-  "n": "parcial",
-  "f": "27-12-2026",
-  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero, corregido y ampliado con ejercicios; algoritmos y cálculos ejecutados. Contrastados: CSV y JSON (RFC), familia PDF/A (Biblioteca del Congreso de EE. UU.), AV2 (AOMedia) y situación de ODF 1.3 (ISO). Sin contrastar con su fuente: normas ISO de JPEG, PNG y OOXML, y propiedades de los árboles 2-3-4 y B (familia PDF, con la PDF Association)."
+  "n": "ok",
+  "f": "29-12-2026",
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero, corregido y ampliado con ejercicios; algoritmos y cálculos ejecutados. Contrastados: CSV y JSON (RFC), familia PDF/A (Biblioteca del Congreso de EE. UU.), AV2 (AOMedia) y situación de ODF 1.3 (ISO). Normas ISO de JPEG, PNG, ODF y OOXML, con la Biblioteca del Congreso de EE. UU.; árboles B y 2-3-4, con el diccionario del NIST y apuntes universitarios; familia PDF, con la PDF Association."
  },
  "II-4": {
   "n": "parcial",
@@ -107,8 +107,8 @@ window.TAI_VERIF = {
  },
  "III-6": {
   "n": "parcial",
-  "f": "28-12-2026",
-  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. CORS y JWT ejecutados; OAuth contrastado con la RFC 9700; ausencia de wsimport comprobada en Java 21. Sin contrastar con su fuente: descripción de WS-SecureConversation, WSIL y versiones de SCSP; ejemplos SOAP y Spring Boot no ejecutados."
+  "f": "29-12-2026",
+  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. CORS y JWT ejecutados; OAuth contrastado con la RFC 9700; ausencia de wsimport comprobada en Java 21. Sin contrastar con su fuente: WSIL y versiones de SCSP (WS-SecureConversation, con la norma de OASIS); ejemplos SOAP y Spring Boot no ejecutados."
  },
  "III-7": {
   "n": "parcial",
@@ -142,8 +142,8 @@ window.TAI_VERIF = {
  },
  "IV-5": {
   "n": "parcial",
-  "f": "27-12-2026",
-  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 21 datos contrastados con BOE, TIA, RFC y OWASP, y órdenes de OpenSSL ejecutadas. Sin contrastar: varias herramientas del CCN y los porcentajes de los niveles de CPD."
+  "f": "29-12-2026",
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 21 datos contrastados con BOE, TIA, RFC y OWASP, y órdenes de OpenSSL ejecutadas. Sin contrastar: varias herramientas del CCN (porcentajes de los niveles de CPD, con HPE y TechTarget)."
  },
  "IV-6": {
   "n": "parcial",

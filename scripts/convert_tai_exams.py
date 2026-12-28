@@ -3,9 +3,10 @@ import re
 import json
 import pdfplumber
 
-PDF_DIR = r"D:\Examen_TAI\Examenes_TAI_oficiales"
-OUT_DIR = r"D:\Examen_TAI\examenes_json"
-VERIFIED_2025 = r"D:\Examen_TAI\scripts\plantillas_2025_verificadas.json"
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PDF_DIR = os.path.join(RAIZ, "Examenes_TAI_oficiales")
+OUT_DIR = os.path.join(RAIZ, "examenes_json")
+VERIFIED_2025 = os.path.join(RAIZ, "scripts", "plantillas_2025_verificadas.json")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 # ---------------------------------------------------------------------------
