@@ -1,6 +1,7 @@
 # Registro de cambios
 
-## 2026-12-29
+## 2026-12-28 (noche)
+- **I.7**: las dos vías del alto riesgo, la excepción del art. 6.3 y la del código abierto (art. 53.2) del Reglamento de IA. **III.8**: definición de usabilidad de la ISO 9241-11 de 2018. Sellos de I.7 y III.8 cerrados. 3 preguntas nuevas.
 - **I.3**: doctrina de la STC 124/2018 sobre el control al Gobierno en funciones, leída en la sentencia. Sellos de I.3 y II.3 cerrados. 2 preguntas nuevas.
 - **scripts/privacidad.py**: comprueba que no haya datos personales en ficheros ni en los commits. Las rutas de los guiones ahora son relativas al repositorio.
 

@@ -15636,6 +15636,51 @@
    "c": 2,
    "e": "El mínimo es m/2 redondeado hacia arriba: 5/2 = 2,5 → 3. El máximo son 5 hijos y 4 claves.",
    "src": "propia"
+  },
+  {
+   "id": "P1043",
+   "b": "I",
+   "t": 7,
+   "q": "Un sistema de IA del anexo III hace una tarea de procedimiento limitada, pero elabora perfiles de personas físicas. Según el art. 6 del Reglamento de IA:",
+   "o": [
+    "Queda exento por hacer una tarea limitada",
+    "Es de riesgo limitado y solo exige transparencia",
+    "Es siempre de alto riesgo",
+    "Está prohibido en todos los casos"
+   ],
+   "c": 2,
+   "e": "La excepción del art. 6.3 no se aplica a los sistemas del anexo III que elaboran perfiles de personas físicas.",
+   "src": "propia"
+  },
+  {
+   "id": "P1044",
+   "b": "I",
+   "t": 7,
+   "q": "¿Qué obligación sigue teniendo el proveedor de un modelo de uso general de código abierto SIN riesgo sistémico?",
+   "o": [
+    "Documentar el modelo para los proveedores que lo integren",
+    "Publicar un resumen del contenido de entrenamiento",
+    "Mantener la documentación técnica para la Oficina de IA",
+    "Notificar el modelo a la Comisión en dos semanas"
+   ],
+   "c": 1,
+   "e": "El art. 53.2 lo exime de las letras a) y b) (documentación), pero no de la política de derechos de autor ni del resumen público.",
+   "src": "propia"
+  },
+  {
+   "id": "P1045",
+   "b": "III",
+   "t": 8,
+   "q": "Según la edición de 2018 de la norma ISO 9241-11, la usabilidad se predica de:",
+   "o": [
+    "Solo productos de software",
+    "Solo interfaces gráficas de usuario",
+    "Sistemas, productos y servicios",
+    "Solo sitios web y aplicaciones móviles"
+   ],
+   "c": 2,
+   "e": "La edición de 2018 amplió la definición original, que hablaba solo de productos. Se mide en eficacia, eficiencia y satisfacción en un contexto de uso.",
+   "src": "propia"
   }
  ],
  "supuestos": [

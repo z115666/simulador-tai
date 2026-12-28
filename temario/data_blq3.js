@@ -5216,7 +5216,7 @@ window.TAI_TEMARIO.III = [
    {
     "h": "5. Usabilidad",
     "lista": [
-     "Definición (ISO 9241-11): grado en que un producto puede ser usado por usuarios específicos para conseguir objetivos específicos con eficacia, eficiencia y satisfacción en un contexto de uso especificado. Jakob Nielsen la descompone en facilidad de aprendizaje, eficiencia, facilidad de recuerdo, pocos errores y satisfacción.",
+     "Definición (ISO 9241-11, edición de 2018): grado en que un sistema, producto o servicio puede ser usado por usuarios específicos para conseguir objetivos específicos con eficacia, eficiencia y satisfacción en un contexto de uso especificado. Jakob Nielsen la descompone en facilidad de aprendizaje, eficiencia, facilidad de recuerdo, pocos errores y satisfacción.",
      "Diseño centrado en las personas (ISO 9241-210): proceso iterativo que entiende el contexto de uso, especifica requisitos de usuario, produce soluciones de diseño y las evalúa con usuarios.",
      "Métodos de evaluación: evaluación heurística por expertos, recorrido cognitivo, pruebas con usuarios (con 5 usuarios se detectan la mayoría de problemas según Nielsen), test A/B, ordenación de tarjetas (card sorting) para la arquitectura de la información, seguimiento ocular (eye tracking), cuestionarios como SUS (System Usability Scale) y analítica web.",
      "Arquitectura de la información, diseño de interacción, prototipado (baja y alta fidelidad, wireframes), guías de estilo y sistemas de diseño (en la AGE, la guía de comunicación digital y las plantillas del PAe).",
