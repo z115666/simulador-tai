@@ -2748,7 +2748,7 @@ Cada fragmento se ha analizado con axe-core en Chromium. La columna «¿Lo detec
 Tema esencial del ciclo de vida del software y muy frecuente tanto en 1.ª parte como en supuestos de Desarrollo. Cubre el control de versiones (centralizado vs. distribuido, estructura interna de Git, estados y comandos clave), la generación de código y documentación (Javadoc, OpenAPI/Swagger, Prettier, SonarQube), las metodologías clásicas (cascada, espiral, RUP y Métrica v3 completa: procesos, interfaces, participantes y DFD), las metodologías ágiles (Manifiesto Ágil, Scrum, Kanban, XP y matriz RACI), las pruebas del software (unitarias, integración, sistema, regresión, rendimiento, JUnit, NUnit, JMeter), la integración y despliegue continuos (CI/CD, GitHub Actions, Jenkins, GitLab CI) y las plataformas colaborativas.
 
 ### Ideas clave para el examen
-- Git (distribuido): 4 áreas internas clave (Objects, References, Index y Reflogs) y 3 estados del archivo (Modified → Staged con git add → Committed con git commit). Un repositorio bare (sin árbol de trabajo) se usa como repositorio remoto central.
+- Git (distribuido): 4 tipos de datos en su modelo (Objects, References, Index y Reflogs) y 3 estados del archivo (Modified → Staged con git add → Committed con git commit). Un repositorio bare (sin árbol de trabajo) se usa como repositorio remoto central.
 - Comandos Git críticos: git clone (copia repo), git fetch (descarga sin mezclar), git pull (fetch + merge), git commit (guarda instantánea local), git tag (lista/crea etiquetas), git cherry-pick (aplica un commit concreto de otra rama).
 - Pull Request / Merge Request: propuesta en una plataforma colaborativa (GitHub, GitLab, Azure DevOps) para revisar y fusionar cambios de una rama a otra.
 - GitHub Actions: los workflows se guardan en el directorio .github/workflows/ con extensión .yml o .yaml.
@@ -2768,7 +2768,7 @@ Tema esencial del ciclo de vida del software y muy frecuente tanto en 1.ª parte
 ### 1. Control de versiones: centralizado vs. distribuido y arquitectura interna de Git
 Un sistema de control de versiones (VCS) registra el historial de cambios de un proyecto, permite revertir errores, trabajar en paralelo mediante ramas y auditar quién modificó cada línea. Existen dos modelos: centralizado (CVCS: Apache Subversion/SVN, antiguo TFS/TFVC, con un servidor único) y distribuido (DVCS: Git, Mercurial, donde cada desarrollador tiene una copia completa del historial y puede hacer commits sin conexión).
 
-En Git, el directorio oculto .git almacena la estructura interna del repositorio: Objects (blobs, trees, commits y tags identificados por hash SHA-1/SHA-256), References (punteros a commits: ramas en refs/heads, etiquetas en refs/tags y HEAD), Index (área de preparación o staging area) y Reflogs (registro local de movimientos de HEAD y ramas).
+El modelo de datos de Git usa 4 tipos de datos, que se guardan en el directorio oculto .git: Objects (de 4 clases: blobs, trees, commits y tags, identificados por un hash SHA-1 o SHA-256), References (punteros a commits: ramas en refs/heads, etiquetas en refs/tags y HEAD), Index (área de preparación o staging area) y Reflogs (registro local de movimientos de HEAD y ramas).
 
 | Estado / Concepto Git | Descripción exacta | Comando asociado |
 | --- | --- | --- |
@@ -2784,21 +2784,25 @@ Se pregunta qué hace cada orden en una situación de equipo.
 | --- | --- | --- |
 | git clone <url> | Descarga el repositorio remoto completo y crea copia de trabajo local | Para incorporar un nuevo puesto o desarrollador |
 | git fetch | Descarga objetos y referencias del remoto SIN tocar tu rama ni directorio de trabajo | Seguro para inspeccionar antes de fusionar |
-| git pull | Equivale a git fetch + git merge (o rebase) | Actualiza directamente tu rama actual |
+| git pull | Hace git fetch y después integra la rama remota en la tuya (con merge o con rebase) | Actualiza directamente tu rama actual. Si las dos ramas han avanzado y no hay nada configurado, las versiones actuales se detienen y piden elegir: --no-rebase, --rebase o --ff-only |
 | git merge / git rebase | merge une ramas preservando historial (commit de fusión); rebase reescribe commits sobre otra base (historial lineal) | Nunca hacer rebase de ramas públicas ya compartidas |
 | git cherry-pick <hash> | Aplica un único commit concreto de otra rama sobre la rama actual | Muy preguntado para llevar un parche puntual sin fusionar toda la rama |
 | git tag | Lista, crea o elimina etiquetas que marcan un commit (habitualmente versiones v1.0.0). No avanzan con los commits nuevos, a diferencia de una rama | git tag lista todas las etiquetas existentes |
 | git stash | Guarda temporalmente cambios sin commitear para limpiar el árbol de trabajo. No incluye los ficheros sin seguimiento, salvo con -u | git stash pop los recupera |
 | git revert vs. git reset | revert crea un nuevo commit inverso (seguro en remoto); reset mueve el puntero hacia atrás | revert no reescribe historial compartido |
+| git log | Muestra la lista de commits anteriores | git status enseña el estado actual, no el historial |
 
 - Flujos de ramas: Git Flow (main, develop, feature/*, release/*, hotfix/* — útil para versiones planificadas), GitHub Flow (main siempre desplegable + ramas cortas + Pull Request) y Trunk-Based Development (integración continua diaria sobre main con feature flags).
+- En Subversion (preguntado en 2018): trunk es la línea principal, branches las ramas y tags las etiquetas. Un evolutivo se aísla en una rama paralela al trunk, que después se mezcla.
+- Etiqueta ligera (git tag v1): solo un nombre para un commit. Etiqueta anotada (git tag -a v1): crea un objeto propio con autor, fecha y mensaje; es la indicada para publicar versiones.
+- Git 3.0 (sin fecha de salida) usará SHA-256 y la rama main por defecto en los repositorios nuevos. Hoy el valor por defecto sigue siendo SHA-1.
 
 ### 3. Generación de código, formateo, análisis estático y documentación
 | Categoría | Herramientas estándar | Función principal |
 | --- | --- | --- |
 | Construcción y dependencias | Maven (pom.xml), Gradle, npm/pnpm (package.json), NuGet (.csproj) | Resolución de dependencias, compilación, empaquetado y versionado |
-| Formateadores y Linters | Prettier (formateo JS/TS/CSS/HTML), ESLint, Checkstyle, SpotBugs | Homogeneizan el estilo de código y detectan malos patrones antes de compilar |
-| Análisis estático y calidad | SonarQube / SonarCloud | Mide bugs, vulnerabilidades, code smells, duplicación y cobertura de pruebas (Quality Gates) |
+| Formateadores y Linters | Prettier (formateo JS/TS/CSS/HTML), ESLint, Checkstyle, PMD, SpotBugs | Homogeneizan el estilo de código y detectan malos patrones antes de compilar |
+| Análisis estático y calidad | SonarQube (en servidor o en la nube: SonarQube Cloud, antes SonarCloud) | Mide bugs, vulnerabilidades, code smells, duplicación y cobertura de pruebas (Quality Gates) |
 | Documentación automática | Javadoc (Java), Doxygen (C/C++), JSDoc/TypeDoc, OpenAPI/Swagger (APIs REST) | Genera documentación técnica actualizada directamente desde comentarios o contratos del código |
 | Generación de código (scaffolding) | OpenAPI Generator, Angular CLI, Yeoman, Spring Initializr, protoc (gRPC) | Genera clientes/servidores, DTOs y esqueletos de proyecto desde especificaciones |
 
@@ -2818,8 +2822,9 @@ Métrica Versión 3 es la metodología oficial de planificación, desarrollo y m
 | Mantenimiento de Sistemas de Información | MSI | Correctivo, evolutivo, adaptativo y perfectivo (Métrica v3 solo incluye correctivo y evolutivo en MSI) |
 | 4 Interfaces transversales | GP · SEG · AC · GC | Gestión de Proyectos, Seguridad, Aseguramiento de la Calidad y Gestión de la Configuración |
 
-- Perfiles de participantes en Métrica v3: Directivo, Jefe de Proyecto, Consultor, Analista y Programador. En la elaboración de manuales de usuario (CSI) participa el Equipo de Proyecto (preguntado en TAI 2023).
-- Diagramas de Flujo de Datos (DFD) en Métrica v3: los procesos de control coordinan y sincronizan otros procesos mediante flujos de control.
+- Perfiles de participantes en Métrica v3 (5): Directivo (incluye a los usuarios expertos y a los directores de usuarios), Jefe de Proyecto (y los responsables de implantación, mantenimiento, operación, sistemas, seguridad y calidad), Consultor, Analista (incluye al Equipo de Proyecto, al de Formación y a los administradores de bases de datos) y Programador. En la elaboración de los manuales de usuario (CSI 6.1) el único participante es el Equipo de Proyecto (preguntado en 2023).
+- Diagramas de Flujo de Datos (DFD) en Métrica v3: PROCESO, transforma datos; PROCESO DE CONTROL, coordina y sincroniza a otros procesos; ALMACÉN, información en REPOSO; ENTIDAD EXTERNA, da o recibe información desde fuera del sistema; FLUJO DE DATOS, información en movimiento, que nunca une dos almacenes entre sí; FLUJO DE CONTROL, une un proceso de control con otro proceso. Entre proceso y almacén, el flujo puede ser de consulta, de actualización o de diálogo.
+- Actividades de IAS que se confunden: IAS 5, pruebas de implantación; IAS 6, pruebas de aceptación; IAS 8, acuerdo de nivel de servicio; IAS 10, paso a producción. Las pruebas unitarias, de integración y del sistema son de CSI.
 
 ### 5. Metodologías ágiles: Manifiesto Ágil, Scrum, Kanban y XP
 El Manifiesto Ágil (2001) prioriza: 1) Individuos e interacciones sobre procesos y herramientas; 2) Software funcionando sobre documentación extensiva; 3) Colaboración con el cliente sobre negociación contractual; 4) Respuesta ante el cambio sobre seguir un plan.
@@ -2837,13 +2842,14 @@ Entre sus 12 principios destacan: dar la bienvenida a requisitos cambiantes incl
 - Matriz RACI (asignación de responsabilidades): Responsible (quien ejecuta la tarea), Accountable (único responsable final/aprobador), Consulted (experto consultado bidireccionalmente) e Informed (informado unidireccionalmente).
 - Duraciones máximas en un Sprint de un mes: Sprint Planning, 8 horas; Sprint Review, 4; Sprint Retrospective, 3; Daily Scrum, siempre 15 minutos. Solo el Product Owner puede cancelar un Sprint. Equipo: normalmente 10 personas o menos.
 - Pilares de Scrum: transparencia, inspección y adaptación. Valores: compromiso, foco, franqueza, respeto y coraje.
+- Otros principios del Manifiesto que se preguntan: el software funcionando es la medida PRINCIPAL de progreso (no la documentación); negocio y desarrolladores trabajan juntos a diario (no en una reunión semanal), y las mejores arquitecturas surgen de equipos AUTOORGANIZADOS (no jerarquizados).
 
 ### 6. Pruebas de software: niveles, técnicas y herramientas
 Las pruebas verifican que el software cumple sus requisitos y previenen defectos en producción. Se clasifican por nivel (alcance) y por técnica (caja blanca vs. caja negra).
 
 | Tipo de prueba | Objetivo exacto | Herramientas típicas |
 | --- | --- | --- |
-| Unitarias | Verifican de forma aislada una función, método o clase usando mocks/stubs | JUnit (Java, @Test), NUnit (.NET, [TestFixture]/[Test]), Jest/Jasmine (Angular: ficheros *.spec.ts), pytest |
+| Unitarias | Verifican de forma aislada una función, método o clase usando mocks/stubs | JUnit (Java, @Test), NUnit (.NET, [TestFixture]/[Test]), Vitest, Jasmine o Jest (Angular: ficheros *.spec.ts; los proyectos nuevos traen Vitest y Karma sigue admitido), pytest |
 | De integración | Verifican el correcto ensamblado e interacción entre distintos componentes/módulos o con la BD | Testcontainers, Spring Boot Test, Postman/RestAssured |
 | De sistema / E2E | Prueban la aplicación completa de extremo a extremo en un entorno equivalente a producción | Playwright, Cypress, Selenium |
 | De regresión | Comprueban que nuevos cambios o correcciones NO han introducido fallos en funcionalidades existentes (MUY automatizables en CI) | Suites automatizadas en pipelines CI/CD |
@@ -2853,6 +2859,10 @@ Las pruebas verifican que el software cumple sus requisitos y previenen defectos
 - Caja blanca (estructural): conoce el código fuente interno; mide cobertura de sentencias, ramas/decisiones, caminos y complejidad ciclomática de McCabe.
 - Caja negra (funcional): ignora el código interno y prueba entradas/salidas mediante particiones de equivalencia, análisis de valores límite y tablas de decisión.
 - Ojo con distractores de examen: Apache JMeter es una herramienta de pruebas de rendimiento/carga (NO de control de versiones); OneTrust es una plataforma de privacidad/cumplimiento (NO de pruebas de software).
+- Pruebas de IMPLANTACIÓN en Métrica v3 (preguntado en 2018): comprueban que hardware y software funcionan integrados en el entorno de operación y permiten al usuario aceptar el sistema desde el punto de vista de la operación. Las hacen los técnicos de sistemas y de operación. Las de ACEPTACIÓN validan que cumple lo que espera el usuario, y las ejecuta y aprueba el usuario.
+- Pruebas del SISTEMA en Métrica v3 (10 tipos): funcionales, de comunicaciones, de rendimiento (tiempos de respuesta), de volumen (muchos datos), de sobrecarga (en el límite de los recursos), de disponibilidad de datos (recuperación ante fallos), de facilidad de uso, de operación, de entorno y de seguridad.
+- Productos de pruebas preguntados: Avocado (marco de pruebas de código abierto), TestLink (gestión de casos de prueba), Cucumber (BDD), Mockito (dobles de prueba en Java), Selenium WebDriver (automatiza el navegador) y JMeter (carga y estrés).
+- JUnit y excepciones (supuesto de 2025): assertThrows(IllegalArgumentException.class, () -> servicio.obtenerMatriculas(-1)). La llamada va dentro de una lambda; assertEquals no sirve para esto.
 
 ### 7. Integración continua (CI), entrega continua (CD) y DevSecOps
 CI/CD automatiza el ciclo desde el commit del desarrollador hasta el despliegue seguro en producción, reduciendo el riesgo de integraciones tardías y errores manuales.
@@ -2873,12 +2883,13 @@ El desarrollo moderno centraliza código, revisiones, incidencias, wikis y autom
 - Pull Request (GitHub/Bitbucket) o Merge Request (GitLab): mecanismo colaborativo que propone fusionar una rama en otra, habilitando revisión de código por pares (code review), ejecución automática de checks CI y aprobación antes del merge.
 - Gestión de proyectos e incidencias (ticketing): Jira, Redmine, GitHub Issues, GitLab Issues, Trello. Documentación colaborativa: Confluence, MediaWiki, Markdown en el propio repositorio.
 - En la Administración General del Estado: el CTT (Centro de Transferencia de Tecnología, administracionelectronica.gob.es) y repositorios públicos de software libre facilitan la reutilización de soluciones entre administraciones (ENI).
+- Ficheros habituales de un repositorio en GitHub: README.md (para qué sirve el proyecto y cómo arrancarlo; preguntado en 2024), CODEOWNERS (quién revisa cada parte: se le pide la revisión automáticamente), LICENSE (condiciones de uso) y CITATION.cff (cómo citarlo).
 
 ### 9. Buenas prácticas de documentación de APIs, versionado semántico y entornos
 Para mantener software a largo plazo en equipos de la AGE se combinan estándares de versionado y segregación de entornos:
 
 - Versionado Semántico (SemVer, MAYOR.MENOR.PARCHE, ej. 2.4.1): MAYOR indica cambios incompatibles hacia atrás, MENOR añade funcionalidad compatible hacia atrás, PARCHE corrige errores compatibles.
-- Segregación de entornos (exigida también por el ENS): Desarrollo (DEV) → Integración / Pruebas (QA / PRE) → Producción (PRO), impidiendo que datos reales de producción se mezclen en desarrollo sin anonimizar.
+- Segregación de entornos (exigida también por el ENS): Desarrollo (DEV) → Integración / Pruebas (QA / PRE) → Producción (PRO), sin datos de producción en desarrollo ni herramientas de desarrollo en producción (mp.sw.1, categorías media y alta). Las pruebas previas se hacen preferiblemente sin datos reales; si hacen falta, con el nivel de seguridad que les corresponda.
 - Conventional Commits (feat:, fix:, docs:, refactor:, test:): convención que permite generar automáticamente CHANGELOGs y calcular la siguiente versión SemVer.
 
 ### 10. Técnicas de diseño de pruebas, TDD y BDD
@@ -2902,7 +2913,7 @@ Para mantener software a largo plazo en equipos de la AGE se combinan estándare
 - COCOMO (Boehm): estima el esfuerzo en función del tamaño en miles de líneas de código; COCOMO II añade modelos para las primeras fases.
 - En ágil: puntos de historia (estimación relativa, a menudo con la serie de Fibonacci y Planning Poker), velocidad (puntos completados por sprint), gráfico de trabajo pendiente (burndown) y de trabajo completado (burnup).
 - Kanban: tablero visual, límites de trabajo en curso (WIP), sistema de arrastre (pull); métricas de tiempo de entrega (lead time) y de ciclo (cycle time).
-- Gestión de proyectos clásica: diagramas de Gantt, PERT y método del camino crítico (CPM: la secuencia de tareas sin holgura que fija la duración mínima del proyecto). Métrica v3 incluye estas técnicas en la interfaz de Gestión de Proyectos.
+- Gestión de proyectos clásica: diagramas de Gantt, PERT y método del camino crítico (CPM: la secuencia de tareas sin holgura que fija la duración mínima del proyecto). Técnicas de gestión de proyectos de Métrica v3: para estimar, puntos función (Albrecht y MARK II) y Staffing Size (orientación a objetos); para planificar, PERT, Gantt, estructura de descomposición de trabajo (WBS) y diagrama de extrapolación.
 
 ### 12. Git resuelto en situaciones reales
 Secuencias ejecutadas con Git. Hay un fichero "y" añadido en el último commit.
@@ -2933,7 +2944,7 @@ Secuencias ejecutadas con Git. Hay un fichero "y" añadido en el último commit.
 - PERT: optimista 4, más probable 7 y pesimista 16 → (4 + 4 × 7 + 16) / 6 = 8 días. Desviación típica: (16 − 4) / 6 = 2.
 - Velocidad: quedan 120 puntos y el equipo completa 24 por sprint de dos semanas → 5 sprints, 10 semanas.
 - SemVer: desde 2.4.1, corregir un error → 2.4.2; añadir una función compatible → 2.5.0; eliminar un método público → 3.0.0.
-- Workflow mínimo: on: [push] · jobs: test: runs-on: ubuntu-latest · steps: - uses: actions/checkout@v4 - run: mvn test. Sin checkout, la máquina no tiene el código.
+- Workflow mínimo: on: [push] · jobs: test: runs-on: ubuntu-latest · steps: - uses: actions/checkout@v7 - run: mvn test. Sin checkout, la máquina no tiene el código.
 
 ### 14. Cómo lo pregunta el tribunal del INAP
 - Git práctico: estado Staged, qué hace git commit, git clone, git fetch (descarga sin mezclar), git tag (listar etiquetas), git cherry-pick (traer un commit concreto), estructura interna (Objects, References, Index, Reflogs) y repositorio bare.
@@ -2949,7 +2960,7 @@ Secuencias ejecutadas con Git. Hay un fichero "y" añadido en el último commit.
 - git fetch descarga objetos y referencias del remoto SIN fusionar ni modificar tu directorio de trabajo; el que fusiona además es git pull.
 - git cherry-pick aplica un único commit concreto de otra rama sobre la rama actual (no fusiona la rama entera).
 - Un repositorio bare de Git carece de directorio de trabajo y se usa como repositorio remoto central compartido.
-- Las 4 áreas internas de Git preguntadas en supuesto INAP son: Objects, References, Index y Reflogs.
+- Los 4 tipos de datos del modelo de Git (supuesto de 2025) son Objects, References, Index y Reflogs. «Commits, trees, blobs y tags» es la opción trampa: son las 4 clases de OBJETOS.
 - Los workflows de GitHub Actions van en .github/workflows/ con extensión .yml o .yaml (NO .json ni en la raíz).
 - En Scrum, las mejoras sobre CÓMO trabaja el equipo y el proceso se tratan en la Sprint Retrospective (en la Sprint Review se inspecciona el producto/incremento).
 - En Scrum los 3 roles son Product Owner, Scrum Master y Developers (NO existe el rol «Project Manager»).
@@ -2967,6 +2978,9 @@ Secuencias ejecutadas con Git. Hay un fichero "y" añadido en el último commit.
 - git stash no guarda los ficheros sin seguimiento, salvo con -u.
 - El 100 % de sentencias no garantiza el 100 % de decisiones; al revés, sí.
 - git push no sube las etiquetas por defecto.
+- En un DFD, el ALMACÉN guarda información en reposo; el FLUJO la mueve. Un flujo de datos no une dos almacenes.
+- Pruebas de IMPLANTACIÓN: hardware y software en el entorno de operación. INTEGRACIÓN: componentes entre sí. ACEPTACIÓN: el usuario.
+- Rendimiento mide tiempos de respuesta; volumen, muchos datos; sobrecarga, el límite de los recursos.
 
 ### Flashcards de memorización rápida
 - **P:** ¿Qué significa el estado «Staged» en Git y qué comando lo pasa al repositorio local? **R:** Staged (Index) indica que los cambios están marcados para incluirse en la próxima instantánea; git commit guarda esa instantánea en el repositorio local.
@@ -2978,7 +2992,7 @@ Secuencias ejecutadas con Git. Hay un fichero "y" añadido en el último commit.
 - **P:** Diferencia entre Sprint Review y Sprint Retrospective en Scrum **R:** Sprint Review inspecciona el Incremento/producto con interesados; Sprint Retrospective inspecciona el proceso y cómo mejorar la forma de trabajar del equipo.
 - **P:** ¿Qué son las pruebas de integración y las pruebas de regresión? **R:** Integración: verifican que distintos componentes interactúan y ensamblan correctamente. Regresión: comprueban que nuevos cambios no rompen funcionalidades previas (muy automatizables).
 - **P:** ¿Para qué sirve Apache JMeter? **R:** Herramienta de software libre para pruebas de rendimiento, carga y estrés (NO es control de versiones).
-- **P:** ¿Qué 4 áreas componen la estructura interna de Git? **R:** Objects, References, Index y Reflogs.
+- **P:** ¿Qué 4 tipos de datos componen el modelo de datos de Git? **R:** Objects, References, Index y Reflogs.
 - **P:** ¿Qué 4 interfaces transversales define Métrica v3? **R:** Gestión de Proyectos (GP), Seguridad (SEG), Aseguramiento de la Calidad (AC) y Gestión de la Configuración (GC).
 - **P:** Diferencia entre Entrega Continua y Despliegue Continuo (CD) **R:** Entrega Continua deja el software listo y validado pero el pase a producción es manual; Despliegue Continuo publica automáticamente en producción si pasan las pruebas.
 - **P:** ¿Qué anotaciones usan JUnit (Java) y NUnit (.NET) para pruebas unitarias, y qué extensión usa Angular? **R:** JUnit: @Test · NUnit: [TestFixture] y [Test] · Angular: *.spec.ts.
@@ -2990,6 +3004,10 @@ Secuencias ejecutadas con Git. Hay un fichero "y" añadido en el último commit.
 - **P:** ¿Qué ramas recibe un hotfix en Git Flow? **R:** main y develop.
 - **P:** Complejidad ciclomática **R:** Aristas − nodos + 2, o decisiones + 1.
 - **P:** Duración máxima de los eventos de Scrum en un Sprint de un mes **R:** Planning 8 h, Review 4 h, Retrospective 3 h y Daily 15 min.
+- **P:** Clases de objetos de Git **R:** Blob (contenido de un fichero), tree (directorio), commit y tag (etiqueta anotada).
+- **P:** Pruebas de implantación en Métrica v3 **R:** Comprueban hardware y software integrados en el entorno de operación (IAS 5).
+- **P:** Fichero con el propósito del proyecto y cómo arrancarlo **R:** README.md. CODEOWNERS indica quién revisa cada parte.
+- **P:** Elementos de un DFD en Métrica v3 **R:** Entidad externa, proceso, proceso de control, almacén de datos, flujo de datos y flujo de control.
 
 ### Preguntas oficiales reales INAP 2019-2025 (25 preguntas)
 1. **[2025]** ¿Cuál de los siguientes NO es un producto orientado a las pruebas de software?

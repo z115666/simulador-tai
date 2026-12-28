@@ -1,6 +1,10 @@
 # Registro de cambios
 
 ## 2026-12-28
+- **III.9 corregido y ampliado** (tercera lectura): los 4 tipos de datos del modelo de Git (objetos, referencias, índice y reflogs) ya no se llaman «áreas internas»; qué hace git pull si las ramas divergen; participantes, DFD, pruebas y técnicas de gestión según Métrica v3; Vitest en Angular y SonarQube Cloud. Añadido lo que faltaba de preguntas oficiales: pruebas de implantación, README y CODEOWNERS, ramas de Subversion, git log, assertThrows, Avocado y TestLink.
+- **IV.10 ampliado** (tercera lectura): PoE activo y pasivo (preguntado en 2024), alcances de fibra por tipo, Ethernet de 1,6 Tbit/s, bits de grupo y local de la MAC y lectura de una etiqueta 802.1Q.
+- **II.6 precisado** (tercera lectura): Looker Studio se llama Data Studio desde abril de 2026; tipos 4 a 7 de dimensiones lentamente cambiantes; CRISP-DM; SQL Server 2022 ya no instala R ni Python; origen de «inteligencia artificial» (1955-1956).
+- 18 preguntas nuevas (total: 1040).
 - **Segunda lectura completa de los 10 temas que faltaban** (II.5, II.6, III.1 a III.3, III.5 a III.7, III.9 e IV.10): sin errores de concepto; dos erratas de redacción. Los 34 temas están leídos al menos dos veces.
 - **Importancia por apartado**: cada título muestra cuántas preguntas oficiales de 2018-2025 le corresponden (★ n), en la app y en papel. Lo genera `scripts/importancia.py`; el reparto es automático y orientativo.
 - **Impresión del tema**: sin la nota interna de verificación, sin direcciones web y sin el resumen de presentación. Mantiene índice, ideas clave, todo el contenido, trampas y autoevaluación. El modo Repaso ya no repite las tablas del tema.

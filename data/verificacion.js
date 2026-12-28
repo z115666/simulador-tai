@@ -78,7 +78,7 @@ window.TAI_VERIF = {
  "II-6": {
   "n": "parcial",
   "f": "28-12-2026",
-  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Tema leído entero. Contrastados: Reglamento de IA consolidado y su modificación de 2026, estatuto de la AESIA, técnicas de Kimball, NIST AI RMF, directrices europeas de IA fiable, GROUP BY de Microsoft y los cálculos. Falta contrastar fechas históricas, CRISP-DM y el cuadro de mando integral."
+  "d": "Tema leído entero por tercera vez. Reglamento de IA consolidado y su modificación de 2026, estatuto de la AESIA, técnicas de Kimball, NIST AI RMF y directrices europeas, contrastados con su texto; CRISP-DM, con la guía 1.0; Inmon, Laney, Rosenblatt y Dartmouth, con la editorial, el autor, PubMed y Stanford; cuadro de mando integral, con la Universidad de Cambridge; Machine Learning Services, con Microsoft; métricas, k-means y perceptrón, ejecutados. Sin contrastar una a una: definiciones del ecosistema de big data y variantes de OLAP."
  },
  "III-1": {
   "n": "parcial",
@@ -118,7 +118,7 @@ window.TAI_VERIF = {
  "III-9": {
   "n": "parcial",
   "f": "28-12-2026",
-  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. Órdenes de Git ejecutadas; ejercicios de camino crítico, PERT y complejidad calculados; Guía de Scrum 2020 y principio de simplicidad, contrastados con sus webs oficiales. Sin contrastar: participantes de Métrica v3; herramientas de CI no ejecutadas."
+  "d": "Tema leído entero por tercera vez. Participantes, tipos de prueba, DFD, actividades de IAS, mantenimiento y técnicas de gestión, contrastados con Métrica v3; modelo de datos y órdenes de Git, con su documentación y ejecutadas; ficheros de GitHub y pruebas de Angular, con su documentación; separación de entornos, con el ENS; Guía de Scrum 2020. Sin contrastar con su fuente: RUP, COCOMO, puntos de función de IFPUG y métricas de Kanban. Sin ejecutar: herramientas de CI y ejemplos de JUnit y NUnit."
  },
  "IV-1": {
   "n": "parcial",
@@ -168,6 +168,6 @@ window.TAI_VERIF = {
  "IV-10": {
   "n": "parcial",
   "f": "28-12-2026",
-  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Tema leído entero; PoE, STP y VLAN contrastados con Ethernet Alliance, Cisco y RFC. Sin contrastar en la norma IEEE: alcances de fibra y formato de trama."
+  "d": "Tema leído entero por tercera vez. PoE, STP y VLAN contrastados con Ethernet Alliance, Cisco y RFC; alcances de fibra de 1, 10, 40 y 100 Gbit/s, con las hojas de datos de Cisco; tamaños de trama, tipos de protocolo, etiqueta 802.1Q y direcciones MAC, con el código de Linux. PoE pasivo, con documentación de TP-Link. Sin contrastar en la norma IEEE: preámbulo y SFD, codificaciones de línea y los 5 km de 1000BASE-LX."
  }
 };

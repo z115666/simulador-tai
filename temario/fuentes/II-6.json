@@ -53,7 +53,7 @@
    "h": "1. Concepto, evolución y enfoques de la inteligencia artificial",
    "p": [
     "La inteligencia artificial (IA) es la rama de la informática que desarrolla sistemas capaces de realizar tareas que asociamos con la inteligencia humana: percibir, razonar, aprender, comprender y generar lenguaje o tomar decisiones. El Reglamento europeo de IA define el sistema de IA como un sistema basado en máquinas que, con distintos niveles de autonomía y, a veces, capacidad de adaptación tras su despliegue, infiere de la información que recibe cómo generar resultados (predicciones, contenidos, recomendaciones o decisiones) que pueden influir en entornos físicos o virtuales.",
-    "Hitos que conviene conocer: Alan Turing propone en 1950 el test que lleva su nombre; el término «inteligencia artificial» nace en la conferencia de Dartmouth (1956); los sistemas expertos dominan los años 70 y 80; el aprendizaje profundo despega hacia 2012 gracias a los datos masivos y a las GPU; en 2017 se publica la arquitectura Transformer, base de los grandes modelos de lenguaje que popularizan la IA generativa desde 2022."
+    "Hitos que conviene conocer: Alan Turing propone en 1950 el test que lleva su nombre; el término «inteligencia artificial» nace en la propuesta (agosto de 1955) de la conferencia de Dartmouth (verano de 1956; McCarthy, Minsky, Rochester y Shannon); los sistemas expertos dominan los años 70 y 80; el aprendizaje profundo despega hacia 2012 gracias a los datos masivos y a las GPU; en 2017 se publica la arquitectura Transformer, base de los grandes modelos de lenguaje que popularizan la IA generativa desde 2022."
    ],
    "tabla": {
     "cols": [
@@ -259,7 +259,7 @@
     "Voz: reconocimiento (voz a texto) y síntesis (texto a voz).",
     "Otros: sistemas de recomendación, detección de anomalías y fraude, mantenimiento predictivo, robótica, optimización y planificación.",
     "En la Administración: asistentes de atención a la ciudadanía, clasificación y extracción de datos de documentos y expedientes, detección de fraude en subvenciones y prestaciones, traducción a lenguas cooficiales, apoyo a la redacción, análisis de grandes volúmenes de datos, ciberseguridad (detección de anomalías en registros) y ayuda a la programación.",
-    "Herramientas: Python (scikit-learn, PyTorch, TensorFlow/Keras, pandas), notebooks Jupyter, R. Machine Learning Services de SQL Server ejecuta scripts de Python y R dentro de la propia base de datos, sin sacar los datos (preguntado en 2023). Plataformas en la nube de los grandes proveedores para entrenar y desplegar modelos."
+    "Herramientas: Python (scikit-learn, PyTorch, TensorFlow/Keras, pandas), notebooks Jupyter, R. Machine Learning Services de SQL Server ejecuta scripts de Python y R dentro de la propia base de datos, sin sacar los datos (preguntado en 2023). Desde SQL Server 2022 el instalador ya no incluye los entornos de R y Python: se instalan aparte. Plataformas en la nube de los grandes proveedores para entrenar y desplegar modelos."
    ],
    "p": null
   },
@@ -477,7 +477,7 @@
    "lista": [
     "Tipos de medidas: aditivas (se suman por todas las dimensiones: importe), semiaditivas (no se suman en el tiempo: saldos, existencias) y no aditivas (porcentajes, ratios).",
     "Tipos de tablas de hechos: transaccionales (un evento por fila), de instantánea periódica (situación al cierre de cada periodo) e instantánea acumulativa (seguimiento de un proceso con varias fechas, como un expediente) y sin hechos (factless: registra que algo ocurrió, como una asistencia).",
-    "Dimensiones lentamente cambiantes (SCD): tipo 0 (no cambia), tipo 1 (sobrescribe: pierde el histórico), tipo 2 (añade una fila nueva con fechas de vigencia y clave subrogada: conserva el histórico), tipo 3 (añade una columna con el valor anterior). Los tipos 4 a 7 combinan los anteriores; el 4 usa una minidimensión para los atributos que cambian muy a menudo. Las claves subrogadas son identificadores propios del DW, independientes de las claves de origen."
+    "Dimensiones lentamente cambiantes (SCD): tipo 0 (no cambia), tipo 1 (sobrescribe: pierde el histórico), tipo 2 (añade una fila nueva con fechas de vigencia y clave subrogada: conserva el histórico), tipo 3 (añade una columna con el valor anterior). El tipo 4 separa en una minidimensión los atributos que cambian muy a menudo; el 5 añade a la dimensión una referencia (outrigger) a la fila actual de esa minidimensión; el 6 combina 1, 2 y 3 (1 + 2 + 3 = 6), y el 7 guarda en los hechos dos claves, para ver el valor histórico y el actual. Las claves subrogadas son identificadores propios del DW, independientes de las claves de origen."
    ],
    "p": null
   },
@@ -486,10 +486,10 @@
    "lista": [
     "ETL: extracción de las fuentes, transformación (limpieza, homogeneización, cálculo, deduplicación) en un área intermedia (staging) y carga en el DW. ELT: se carga primero en bruto y se transforma dentro del destino (habitual en la nube). Carga completa frente a incremental; captura de cambios (CDC).",
     "Calidad de datos: exactitud, completitud, coherencia, actualidad y unicidad. Gobierno del dato: responsables, catálogo, linaje y políticas.",
-    "Big data, las «V»: volumen, velocidad, variedad (las tres originales), veracidad y valor. Procesamiento por lotes (batch) frente a flujo en tiempo real (streaming).",
+    "Big data, las «V»: volumen, velocidad, variedad (las tres originales, de Doug Laney, 2001), veracidad y valor. Procesamiento por lotes (batch) frente a flujo en tiempo real (streaming).",
     "Ecosistema: Hadoop (HDFS como sistema de ficheros distribuido y MapReduce como modelo de procesamiento; YARN gestiona los recursos), Apache Spark (procesamiento en memoria, más rápido que MapReduce), Kafka (flujos de eventos), Hive (SQL sobre Hadoop) y bases NoSQL (tema II.5).",
     "Data lake: almacena datos en bruto de cualquier formato con esquema en lectura (schema-on-read), frente al esquema en escritura (schema-on-write) del DW. Lakehouse: combina el data lake con las capacidades transaccionales y de rendimiento del DW. Data mesh: enfoque organizativo que reparte la propiedad de los datos por dominios.",
-    "Minería de datos: descubrir patrones en grandes volúmenes (clasificación, agrupamiento, asociación, detección de anomalías). Metodología CRISP-DM, seis fases: comprensión del negocio, comprensión de los datos, preparación de los datos, modelado, evaluación y despliegue."
+    "Minería de datos: descubrir patrones en grandes volúmenes (clasificación, agrupamiento, asociación, detección de anomalías). Metodología CRISP-DM, seis fases: comprensión del negocio, comprensión de los datos, preparación de los datos, modelado, evaluación y despliegue. El orden no es rígido: se puede volver atrás. La elección de la técnica y el diseño de las pruebas pertenecen al MODELADO, no a la evaluación."
    ],
    "p": null
   },
@@ -540,9 +540,9 @@
    "h": "13. Cuadros de mando, indicadores y herramientas",
    "lista": [
     "Cuadro de mando (dashboard): presentación visual y resumida de los indicadores clave para seguir el cumplimiento de objetivos. Operativo (día a día), táctico (departamental) o estratégico (dirección).",
-    "Cuadro de mando integral (Balanced Scorecard, Kaplan y Norton, 1992): traduce la estrategia en objetivos e indicadores desde cuatro perspectivas: financiera, clientes, procesos internos, y aprendizaje y crecimiento. En el sector público la perspectiva de clientes suele ser la de la ciudadanía.",
+    "Cuadro de mando integral (Balanced Scorecard, Kaplan y Norton, 1992): traduce la estrategia en objetivos e indicadores desde cuatro perspectivas: financiera, clientes, procesos internos, y aprendizaje y crecimiento (el artículo de 1992 llamaba a esta última «innovación y aprendizaje»). En el sector público la perspectiva de clientes suele ser la de la ciudadanía.",
     "KPI (indicador clave de rendimiento): debe ser específico, medible, alcanzable, relevante y acotado en el tiempo (SMART), con valor objetivo, umbrales (semáforo) y responsable. Indicadores de resultado (lagging) frente a indicadores de impulso o tendencia (leading).",
-    "Herramientas de BI: Microsoft Power BI, Tableau, Qlik, Looker Studio, Oracle Analytics, SAP BusinessObjects; y de código abierto, Apache Superset y Metabase. Informes estáticos, análisis ad hoc y autoservicio (self-service BI).",
+    "Herramientas de BI: Microsoft Power BI, Tableau, Qlik, Data Studio (de Google; se llamó Looker Studio hasta abril de 2026), Oracle Analytics, SAP BusinessObjects; y de código abierto, Apache Superset y Metabase. Informes estáticos, análisis ad hoc y autoservicio (self-service BI).",
     "Visualización: elegir el gráfico según el mensaje (barras para comparar, líneas para tendencias, mapas para territorio), evitar adornos que distorsionen y garantizar la accesibilidad de los informes."
    ],
    "p": null
@@ -593,7 +593,8 @@
     "Grano: «una fila por línea de factura» permite sumar por producto; «una fila por factura» ya no. El grano se decide antes que las dimensiones y los hechos.",
     "OLAP sobre ventas por año, provincia y producto. Fijar año = 2026 es slice; año 2025-2026 y provincia Madrid o Ávila es dice; pasar de año a trimestre es drill-down; de provincia a comunidad autónoma, roll-up; intercambiar filas y columnas, pivot.",
     "En SQL, GROUP BY ROLLUP (anio, mes) añade los subtotales por año y el total general; GROUP BY CUBE (anio, provincia) calcula además los subtotales de todas las combinaciones.",
-    "Caso de la Administración: un sistema puntúa solicitudes de empleo público. Entra en el empleo del anexo III, así que es de ALTO riesgo. Un asistente que solo informa de horarios es de riesgo limitado: debe avisar de que es una IA."
+    "Caso de la Administración: un sistema puntúa solicitudes de empleo público. Entra en el empleo del anexo III, así que es de ALTO riesgo. Un asistente que solo informa de horarios es de riesgo limitado: debe avisar de que es una IA.",
+    "Regresión: valores reales 10, 20 y 30, y predichos 12, 20 y 24. Errores: 2, 0 y 6. MAE = 8 / 3 = 2,67. RMSE = raíz de (4 + 0 + 36) / 3 = 3,65. El RMSE castiga más los errores grandes: por eso es siempre mayor o igual que el MAE."
    ]
   },
   {
@@ -630,7 +631,8 @@
   "k-NN es supervisado (clasificación); k-means es no supervisado (agrupamiento).",
   "Con clases muy desequilibradas, una exactitud alta puede esconder un modelo inútil.",
   "Bajar el umbral de decisión sube la exhaustividad y suele bajar la precisión.",
-  "Las multas del Reglamento de IA toman la cifra MAYOR (importe fijo o porcentaje); para las pymes, la MENOR."
+  "Las multas del Reglamento de IA toman la cifra MAYOR (importe fijo o porcentaje); para las pymes, la MENOR.",
+  "En CRISP-DM, elegir la técnica y diseñar las pruebas es MODELADO; EVALUACIÓN comprueba si el resultado cumple los objetivos del negocio."
  ],
  "flashcards": [
   {
@@ -700,6 +702,14 @@
   {
    "f": "k-NN frente a k-means",
    "b": "k-NN: supervisado, vecinos más próximos. k-means: no supervisado, k grupos."
+  },
+  {
+   "f": "MAE frente a RMSE",
+   "b": "MAE: media de los errores absolutos. RMSE: raíz de la media de los cuadrados; penaliza más los errores grandes."
+  },
+  {
+   "f": "SCD tipos 4 a 7",
+   "b": "4 minidimensión; 5 minidimensión más outrigger de tipo 1; 6 = 1 + 2 + 3; 7, dos claves en los hechos."
   }
  ]
 }

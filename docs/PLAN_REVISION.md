@@ -26,7 +26,7 @@ Objetivo: los 34 temas leídos enteros y contrastados con fuentes primarias ante
 | 31-12 | III-8, I-6, I-7 | III-8 hecho el 24-12; I-6 e I-7, hechos el 25-12 en segunda lectura (sello «parcial») |
 | 1-1 | I-2, I-3, I-8 | hechos en segunda lectura: I-2 el 25-12; I-3 e I-8 el 26-12 (sello «parcial») |
 | 2-1 | I-9 | hecho el 26-12 en segunda lectura (sello «parcial») |
-| 27-12 a 3-1 | Cerrar los temas con sello «parcial», tres al día, empezando por los que tienen menos pendiente en el sello; segunda lectura de I-1, I-4 e I-5 | segunda lectura de I-1, I-4 e I-5, hecha el 27-12; sellos, en curso. Cerrados el 27-12: I-1 e I-5 («ok»). Con sello «ok»: I-1, I-2, I-5 y IV-7 (4 de 34); I-4 solo espera un dato del BOE |
+| 27-12 a 3-1 | Cerrar los temas con sello «parcial», tres al día, empezando por los que tienen menos pendiente en el sello; segunda lectura de I-1, I-4 e I-5 | segunda lectura de I-1, I-4 e I-5, hecha el 27-12; sellos, en curso. Cerrados el 27-12: I-1 e I-5 («ok»). Con sello «ok»: I-1, I-2, I-5 y IV-7 (4 de 34); I-4 solo espera un dato del BOE. El 28-12: IV-10, III-9 y II-6, con tercera lectura y casi todo lo pendiente cerrado; siguen «parcial» por lo que dice su sello |
 | 4-1 y 5-1 | Repaso final: coherencia entre temas, «Sin fuente» e informe | pendiente |
 
 Si un día falla, el siguiente empieza por el primer tema pendiente. Los temas del Bloque I ya están impresos: todo cambio se anota en «Correcciones del Bloque I impreso».
@@ -191,11 +191,12 @@ Prioridad para corregir a mano: en I.5, la definición de dependencia, sus tres 
 - I-6: articulado de eIDAS y eIDAS 2 (EUR-Lex no respondió y el BOE no sirvió el PDF): lista de servicios de confianza, arts. 5 bis, 5 septies, 25, 26 y anexo III. El plazo de la cartera y la situación de la española salen de prensa (Xataka, 21-12-2026) y del texto del Consejo de la UE.
 - I-6: formatos de firma del ETSI, características del chip del DNI y objetivos de la Década Digital, sin cotejar hoy con su fuente.
 - I-2: vencimiento en diciembre de 2025 del mandato del tercio del TC que propone el Senado: la prensa confirma que sigue pendiente, pero no da la fecha.
-- II-6: sin contrastar las fechas históricas (Turing, Dartmouth, Rosenblatt, Transformer), CRISP-DM, el cuadro de mando integral y la definición de Inmon.
+- II-6: definiciones del ecosistema de big data y variantes de OLAP, sin cotejar una a una. El artículo de Kaplan y Norton de 1992 no se pudo abrir: las cuatro perspectivas se han visto en la Universidad de Cambridge. De Turing (1950), el Transformer (2017) y la definición de Kimball solo se han visto las fichas en el buscador.
 - III-4: taxonomía de diagramas, «include» y «extend» y símbolos de visibilidad vistos en uml-diagrams.org, no en la norma UML 2.5.1 del OMG. Sin contrastar GRASP, SOLID y el catálogo GoF.
 - IV-6: potencias y notas UN del CNAF para 5 y 6 GHz (el texto del BOE llega sin esas notas); los nombres Wi-Fi 1, 2 y 3 parecen no oficiales; sin contrastar códecs, órbitas y ventanas de la fibra multimodo.
 - IV-5: descripciones de MARIA, ADA, ELENA, CLAUDIA y EMMA del CCN, y porcentajes de disponibilidad por nivel de CPD, vistos solo en fuentes secundarias.
-- IV-10: alcances de fibra y formato de trama, sin cotejar con IEEE 802.3.
+- IV-10: alcances de fibra vistos en hojas de datos de Cisco, no en IEEE 802.3. Sin fuente: preámbulo y SFD, codificaciones de línea, los 5 km de 1000BASE-LX (Cisco da 10 km) y 802.1aq. La aprobación de 802.3dj (9-12-2026) procede del blog de la IEEE Communications Society; falta verla en standards.ieee.org.
+- III-9: RUP, COCOMO, puntos de función de IFPUG y métricas de Kanban, sin cotejar con su fuente. Los 12 principios del Manifiesto Ágil, vistos en una página de BBVA, no en agilemanifesto.org.
 - IV-2: órdenes de Oracle y SQL Server, sin ejecutar.
 - II-4: The Open Group conserva la ficha de macOS 26 Tahoe (UNIX 03, 29-8-2025), pero la prensa (OSnews, 20-10-2026) dice que macOS ya no está en la lista. Ni Apple ni The Open Group lo han explicado. Volver a mirarlo en el repaso final.
 - II-4 e IV-1: prórroga de ESU de Windows 10 vista en BleepingComputer (25-6-2026), que cita a Microsoft; falta ver la página de Microsoft.
@@ -242,3 +243,7 @@ Prioridad para corregir a mano: en I.5, la definición de dependencia, sus tres 
 - Aviso: www.boe.es rechaza a ratos al lector web. Suelen funcionar boe.es sin «www» y los PDF consolidados.
 - 27-12-2026 (noche): segunda lectura de II-1 a II-4, III-4, IV-1 a IV-6, IV-8 y IV-9, sin errores de concepto. 7 preguntas (total: 1022). Quedan por leer una segunda vez: II-5, II-6, III-1 a III-3, III-5 a III-7, III-9 e IV-10. La tarea diaria sigue por IV-10, III-9 y II-6: además de cerrar el sello, leerlos enteros otra vez.
 - 28-12-2026: segunda lectura de II-5, II-6, III-1 a III-3, III-5 a III-7, III-9 e IV-10. Los 34 temas están leídos dos veces. Desde ahora, lo pendiente es cerrar los sellos «parcial» y el repaso de coherencia del 4 y 5-1. En I-1, I-3 e I-6 solo se quitó una línea repetida en cada uno: no afecta al Bloque I impreso.
+- 28-12-2026 (mañana): tercera lectura de IV-10, III-9 y II-6, los sellos con menos pendiente. Corregidos: «áreas internas» de Git (son los 4 tipos de datos de su modelo), git pull con ramas divergentes, técnicas de gestión de Métrica v3, pruebas de Angular y SonarCloud (III-9); Looker Studio, SCD 4 a 7 y runtimes de SQL Server (II-6). Huecos de preguntas oficiales cubiertos: PoE pasivo (IV-10); pruebas de implantación, README, CODEOWNERS, trunk y branches, git log, assertThrows, Avocado y TestLink (III-9). 18 preguntas (total: 1040). 60 llamadas web. Sin cambios en el Bloque I. Siguiente: III-1, IV-6 y II-5.
+- Aprendido: conviene cruzar las OPCIONES de cada pregunta oficial con el texto del tema, no solo la respuesta. Así han salido los huecos de hoy, que dos lecturas no habían visto.
+- raw.githubusercontent.com se abre desde la consola: sirve para la documentación de Git, GitHub, Angular y Linux sin gastar llamadas del lector web.
+- Con sello «ok», 4 de 34. A tres al día no se cierran los 30 restantes antes del 5-1; los 34 temas sí están leídos enteros al menos dos veces y corregidos.

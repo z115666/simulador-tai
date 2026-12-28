@@ -5664,7 +5664,7 @@ window.TAI_TEMARIO.III = [
   ],
   "resumen": "Tema esencial del ciclo de vida del software y muy frecuente tanto en 1.ª parte como en supuestos de Desarrollo. Cubre el control de versiones (centralizado vs. distribuido, estructura interna de Git, estados y comandos clave), la generación de código y documentación (Javadoc, OpenAPI/Swagger, Prettier, SonarQube), las metodologías clásicas (cascada, espiral, RUP y Métrica v3 completa: procesos, interfaces, participantes y DFD), las metodologías ágiles (Manifiesto Ágil, Scrum, Kanban, XP y matriz RACI), las pruebas del software (unitarias, integración, sistema, regresión, rendimiento, JUnit, NUnit, JMeter), la integración y despliegue continuos (CI/CD, GitHub Actions, Jenkins, GitLab CI) y las plataformas colaborativas.",
   "clave": [
-   "Git (distribuido): 4 áreas internas clave (Objects, References, Index y Reflogs) y 3 estados del archivo (Modified → Staged con git add → Committed con git commit). Un repositorio bare (sin árbol de trabajo) se usa como repositorio remoto central.",
+   "Git (distribuido): 4 tipos de datos en su modelo (Objects, References, Index y Reflogs) y 3 estados del archivo (Modified → Staged con git add → Committed con git commit). Un repositorio bare (sin árbol de trabajo) se usa como repositorio remoto central.",
    "Comandos Git críticos: git clone (copia repo), git fetch (descarga sin mezclar), git pull (fetch + merge), git commit (guarda instantánea local), git tag (lista/crea etiquetas), git cherry-pick (aplica un commit concreto de otra rama).",
    "Pull Request / Merge Request: propuesta en una plataforma colaborativa (GitHub, GitLab, Azure DevOps) para revisar y fusionar cambios de una rama a otra.",
    "GitHub Actions: los workflows se guardan en el directorio .github/workflows/ con extensión .yml o .yaml.",
@@ -5678,7 +5678,7 @@ window.TAI_TEMARIO.III = [
     "h": "1. Control de versiones: centralizado vs. distribuido y arquitectura interna de Git",
     "p": [
      "Un sistema de control de versiones (VCS) registra el historial de cambios de un proyecto, permite revertir errores, trabajar en paralelo mediante ramas y auditar quién modificó cada línea. Existen dos modelos: centralizado (CVCS: Apache Subversion/SVN, antiguo TFS/TFVC, con un servidor único) y distribuido (DVCS: Git, Mercurial, donde cada desarrollador tiene una copia completa del historial y puede hacer commits sin conexión).",
-     "En Git, el directorio oculto .git almacena la estructura interna del repositorio: Objects (blobs, trees, commits y tags identificados por hash SHA-1/SHA-256), References (punteros a commits: ramas en refs/heads, etiquetas en refs/tags y HEAD), Index (área de preparación o staging area) y Reflogs (registro local de movimientos de HEAD y ramas)."
+     "El modelo de datos de Git usa 4 tipos de datos, que se guardan en el directorio oculto .git: Objects (de 4 clases: blobs, trees, commits y tags, identificados por un hash SHA-1 o SHA-256), References (punteros a commits: ramas en refs/heads, etiquetas en refs/tags y HEAD), Index (área de preparación o staging area) y Reflogs (registro local de movimientos de HEAD y ramas)."
     ],
     "tabla": {
      "cols": [
@@ -5734,8 +5734,8 @@ window.TAI_TEMARIO.III = [
       ],
       [
        "git pull",
-       "Equivale a git fetch + git merge (o rebase)",
-       "Actualiza directamente tu rama actual"
+       "Hace git fetch y después integra la rama remota en la tuya (con merge o con rebase)",
+       "Actualiza directamente tu rama actual. Si las dos ramas han avanzado y no hay nada configurado, las versiones actuales se detienen y piden elegir: --no-rebase, --rebase o --ff-only"
       ],
       [
        "git merge / git rebase",
@@ -5761,11 +5761,19 @@ window.TAI_TEMARIO.III = [
        "git revert vs. git reset",
        "revert crea un nuevo commit inverso (seguro en remoto); reset mueve el puntero hacia atrás",
        "revert no reescribe historial compartido"
+      ],
+      [
+       "git log",
+       "Muestra la lista de commits anteriores",
+       "git status enseña el estado actual, no el historial"
       ]
      ]
     },
     "lista": [
-     "Flujos de ramas: Git Flow (main, develop, feature/*, release/*, hotfix/* — útil para versiones planificadas), GitHub Flow (main siempre desplegable + ramas cortas + Pull Request) y Trunk-Based Development (integración continua diaria sobre main con feature flags)."
+     "Flujos de ramas: Git Flow (main, develop, feature/*, release/*, hotfix/* — útil para versiones planificadas), GitHub Flow (main siempre desplegable + ramas cortas + Pull Request) y Trunk-Based Development (integración continua diaria sobre main con feature flags).",
+     "En Subversion (preguntado en 2018): trunk es la línea principal, branches las ramas y tags las etiquetas. Un evolutivo se aísla en una rama paralela al trunk, que después se mezcla.",
+     "Etiqueta ligera (git tag v1): solo un nombre para un commit. Etiqueta anotada (git tag -a v1): crea un objeto propio con autor, fecha y mensaje; es la indicada para publicar versiones.",
+     "Git 3.0 (sin fecha de salida) usará SHA-256 y la rama main por defecto en los repositorios nuevos. Hoy el valor por defecto sigue siendo SHA-1."
     ]
    },
    {
@@ -5785,12 +5793,12 @@ window.TAI_TEMARIO.III = [
       ],
       [
        "Formateadores y Linters",
-       "Prettier (formateo JS/TS/CSS/HTML), ESLint, Checkstyle, SpotBugs",
+       "Prettier (formateo JS/TS/CSS/HTML), ESLint, Checkstyle, PMD, SpotBugs",
        "Homogeneizan el estilo de código y detectan malos patrones antes de compilar"
       ],
       [
        "Análisis estático y calidad",
-       "SonarQube / SonarCloud",
+       "SonarQube (en servidor o en la nube: SonarQube Cloud, antes SonarCloud)",
        "Mide bugs, vulnerabilidades, code smells, duplicación y cobertura de pruebas (Quality Gates)"
       ],
       [
@@ -5862,8 +5870,9 @@ window.TAI_TEMARIO.III = [
      ]
     },
     "lista": [
-     "Perfiles de participantes en Métrica v3: Directivo, Jefe de Proyecto, Consultor, Analista y Programador. En la elaboración de manuales de usuario (CSI) participa el Equipo de Proyecto (preguntado en TAI 2023).",
-     "Diagramas de Flujo de Datos (DFD) en Métrica v3: los procesos de control coordinan y sincronizan otros procesos mediante flujos de control."
+     "Perfiles de participantes en Métrica v3 (5): Directivo (incluye a los usuarios expertos y a los directores de usuarios), Jefe de Proyecto (y los responsables de implantación, mantenimiento, operación, sistemas, seguridad y calidad), Consultor, Analista (incluye al Equipo de Proyecto, al de Formación y a los administradores de bases de datos) y Programador. En la elaboración de los manuales de usuario (CSI 6.1) el único participante es el Equipo de Proyecto (preguntado en 2023).",
+     "Diagramas de Flujo de Datos (DFD) en Métrica v3: PROCESO, transforma datos; PROCESO DE CONTROL, coordina y sincroniza a otros procesos; ALMACÉN, información en REPOSO; ENTIDAD EXTERNA, da o recibe información desde fuera del sistema; FLUJO DE DATOS, información en movimiento, que nunca une dos almacenes entre sí; FLUJO DE CONTROL, une un proceso de control con otro proceso. Entre proceso y almacén, el flujo puede ser de consulta, de actualización o de diálogo.",
+     "Actividades de IAS que se confunden: IAS 5, pruebas de implantación; IAS 6, pruebas de aceptación; IAS 8, acuerdo de nivel de servicio; IAS 10, paso a producción. Las pruebas unitarias, de integración y del sistema son de CSI."
     ]
    },
    {
@@ -5901,7 +5910,8 @@ window.TAI_TEMARIO.III = [
      "XP (Extreme Programming): prácticas de ingeniería ágil como programación en parejas (Pair Programming), TDD (Test-Driven Development: rojo → verde → refactor), integración continua y refactorización constante.",
      "Matriz RACI (asignación de responsabilidades): Responsible (quien ejecuta la tarea), Accountable (único responsable final/aprobador), Consulted (experto consultado bidireccionalmente) e Informed (informado unidireccionalmente).",
      "Duraciones máximas en un Sprint de un mes: Sprint Planning, 8 horas; Sprint Review, 4; Sprint Retrospective, 3; Daily Scrum, siempre 15 minutos. Solo el Product Owner puede cancelar un Sprint. Equipo: normalmente 10 personas o menos.",
-     "Pilares de Scrum: transparencia, inspección y adaptación. Valores: compromiso, foco, franqueza, respeto y coraje."
+     "Pilares de Scrum: transparencia, inspección y adaptación. Valores: compromiso, foco, franqueza, respeto y coraje.",
+     "Otros principios del Manifiesto que se preguntan: el software funcionando es la medida PRINCIPAL de progreso (no la documentación); negocio y desarrolladores trabajan juntos a diario (no en una reunión semanal), y las mejores arquitecturas surgen de equipos AUTOORGANIZADOS (no jerarquizados)."
     ]
    },
    {
@@ -5919,7 +5929,7 @@ window.TAI_TEMARIO.III = [
       [
        "Unitarias",
        "Verifican de forma aislada una función, método o clase usando mocks/stubs",
-       "JUnit (Java, @Test), NUnit (.NET, [TestFixture]/[Test]), Jest/Jasmine (Angular: ficheros *.spec.ts), pytest"
+       "JUnit (Java, @Test), NUnit (.NET, [TestFixture]/[Test]), Vitest, Jasmine o Jest (Angular: ficheros *.spec.ts; los proyectos nuevos traen Vitest y Karma sigue admitido), pytest"
       ],
       [
        "De integración",
@@ -5951,7 +5961,11 @@ window.TAI_TEMARIO.III = [
     "lista": [
      "Caja blanca (estructural): conoce el código fuente interno; mide cobertura de sentencias, ramas/decisiones, caminos y complejidad ciclomática de McCabe.",
      "Caja negra (funcional): ignora el código interno y prueba entradas/salidas mediante particiones de equivalencia, análisis de valores límite y tablas de decisión.",
-     "Ojo con distractores de examen: Apache JMeter es una herramienta de pruebas de rendimiento/carga (NO de control de versiones); OneTrust es una plataforma de privacidad/cumplimiento (NO de pruebas de software)."
+     "Ojo con distractores de examen: Apache JMeter es una herramienta de pruebas de rendimiento/carga (NO de control de versiones); OneTrust es una plataforma de privacidad/cumplimiento (NO de pruebas de software).",
+     "Pruebas de IMPLANTACIÓN en Métrica v3 (preguntado en 2018): comprueban que hardware y software funcionan integrados en el entorno de operación y permiten al usuario aceptar el sistema desde el punto de vista de la operación. Las hacen los técnicos de sistemas y de operación. Las de ACEPTACIÓN validan que cumple lo que espera el usuario, y las ejecuta y aprueba el usuario.",
+     "Pruebas del SISTEMA en Métrica v3 (10 tipos): funcionales, de comunicaciones, de rendimiento (tiempos de respuesta), de volumen (muchos datos), de sobrecarga (en el límite de los recursos), de disponibilidad de datos (recuperación ante fallos), de facilidad de uso, de operación, de entorno y de seguridad.",
+     "Productos de pruebas preguntados: Avocado (marco de pruebas de código abierto), TestLink (gestión de casos de prueba), Cucumber (BDD), Mockito (dobles de prueba en Java), Selenium WebDriver (automatiza el navegador) y JMeter (carga y estrés).",
+     "JUnit y excepciones (supuesto de 2025): assertThrows(IllegalArgumentException.class, () -> servicio.obtenerMatriculas(-1)). La llamada va dentro de una lambda; assertEquals no sirve para esto."
     ]
    },
    {
@@ -5997,7 +6011,8 @@ window.TAI_TEMARIO.III = [
      "Forjas de código y colaboración: GitHub, GitLab, Bitbucket y Azure DevOps (evolución de Microsoft Team Foundation Server / TFS).",
      "Pull Request (GitHub/Bitbucket) o Merge Request (GitLab): mecanismo colaborativo que propone fusionar una rama en otra, habilitando revisión de código por pares (code review), ejecución automática de checks CI y aprobación antes del merge.",
      "Gestión de proyectos e incidencias (ticketing): Jira, Redmine, GitHub Issues, GitLab Issues, Trello. Documentación colaborativa: Confluence, MediaWiki, Markdown en el propio repositorio.",
-     "En la Administración General del Estado: el CTT (Centro de Transferencia de Tecnología, administracionelectronica.gob.es) y repositorios públicos de software libre facilitan la reutilización de soluciones entre administraciones (ENI)."
+     "En la Administración General del Estado: el CTT (Centro de Transferencia de Tecnología, administracionelectronica.gob.es) y repositorios públicos de software libre facilitan la reutilización de soluciones entre administraciones (ENI).",
+     "Ficheros habituales de un repositorio en GitHub: README.md (para qué sirve el proyecto y cómo arrancarlo; preguntado en 2024), CODEOWNERS (quién revisa cada parte: se le pide la revisión automáticamente), LICENSE (condiciones de uso) y CITATION.cff (cómo citarlo)."
     ]
    },
    {
@@ -6007,7 +6022,7 @@ window.TAI_TEMARIO.III = [
     ],
     "lista": [
      "Versionado Semántico (SemVer, MAYOR.MENOR.PARCHE, ej. 2.4.1): MAYOR indica cambios incompatibles hacia atrás, MENOR añade funcionalidad compatible hacia atrás, PARCHE corrige errores compatibles.",
-     "Segregación de entornos (exigida también por el ENS): Desarrollo (DEV) → Integración / Pruebas (QA / PRE) → Producción (PRO), impidiendo que datos reales de producción se mezclen en desarrollo sin anonimizar.",
+     "Segregación de entornos (exigida también por el ENS): Desarrollo (DEV) → Integración / Pruebas (QA / PRE) → Producción (PRO), sin datos de producción en desarrollo ni herramientas de desarrollo en producción (mp.sw.1, categorías media y alta). Las pruebas previas se hacen preferiblemente sin datos reales; si hacen falta, con el nivel de seguridad que les corresponda.",
      "Conventional Commits (feat:, fix:, docs:, refactor:, test:): convención que permite generar automáticamente CHANGELOGs y calcular la siguiente versión SemVer."
     ]
    },
@@ -6068,7 +6083,7 @@ window.TAI_TEMARIO.III = [
      "COCOMO (Boehm): estima el esfuerzo en función del tamaño en miles de líneas de código; COCOMO II añade modelos para las primeras fases.",
      "En ágil: puntos de historia (estimación relativa, a menudo con la serie de Fibonacci y Planning Poker), velocidad (puntos completados por sprint), gráfico de trabajo pendiente (burndown) y de trabajo completado (burnup).",
      "Kanban: tablero visual, límites de trabajo en curso (WIP), sistema de arrastre (pull); métricas de tiempo de entrega (lead time) y de ciclo (cycle time).",
-     "Gestión de proyectos clásica: diagramas de Gantt, PERT y método del camino crítico (CPM: la secuencia de tareas sin holgura que fija la duración mínima del proyecto). Métrica v3 incluye estas técnicas en la interfaz de Gestión de Proyectos."
+     "Gestión de proyectos clásica: diagramas de Gantt, PERT y método del camino crítico (CPM: la secuencia de tareas sin holgura que fija la duración mínima del proyecto). Técnicas de gestión de proyectos de Métrica v3: para estimar, puntos función (Albrecht y MARK II) y Staffing Size (orientación a objetos); para planificar, PERT, Gantt, estructura de descomposición de trabajo (WBS) y diagrama de extrapolación."
     ],
     "p": null
    },
@@ -6151,7 +6166,7 @@ window.TAI_TEMARIO.III = [
      "PERT: optimista 4, más probable 7 y pesimista 16 → (4 + 4 × 7 + 16) / 6 = 8 días. Desviación típica: (16 − 4) / 6 = 2.",
      "Velocidad: quedan 120 puntos y el equipo completa 24 por sprint de dos semanas → 5 sprints, 10 semanas.",
      "SemVer: desde 2.4.1, corregir un error → 2.4.2; añadir una función compatible → 2.5.0; eliminar un método público → 3.0.0.",
-     "Workflow mínimo: on: [push] · jobs: test: runs-on: ubuntu-latest · steps: - uses: actions/checkout@v4 - run: mvn test. Sin checkout, la máquina no tiene el código."
+     "Workflow mínimo: on: [push] · jobs: test: runs-on: ubuntu-latest · steps: - uses: actions/checkout@v7 - run: mvn test. Sin checkout, la máquina no tiene el código."
     ],
     "p": null
    },
@@ -6174,7 +6189,7 @@ window.TAI_TEMARIO.III = [
    "git fetch descarga objetos y referencias del remoto SIN fusionar ni modificar tu directorio de trabajo; el que fusiona además es git pull.",
    "git cherry-pick aplica un único commit concreto de otra rama sobre la rama actual (no fusiona la rama entera).",
    "Un repositorio bare de Git carece de directorio de trabajo y se usa como repositorio remoto central compartido.",
-   "Las 4 áreas internas de Git preguntadas en supuesto INAP son: Objects, References, Index y Reflogs.",
+   "Los 4 tipos de datos del modelo de Git (supuesto de 2025) son Objects, References, Index y Reflogs. «Commits, trees, blobs y tags» es la opción trampa: son las 4 clases de OBJETOS.",
    "Los workflows de GitHub Actions van en .github/workflows/ con extensión .yml o .yaml (NO .json ni en la raíz).",
    "En Scrum, las mejoras sobre CÓMO trabaja el equipo y el proceso se tratan en la Sprint Retrospective (en la Sprint Review se inspecciona el producto/incremento).",
    "En Scrum los 3 roles son Product Owner, Scrum Master y Developers (NO existe el rol «Project Manager»).",
@@ -6191,7 +6206,10 @@ window.TAI_TEMARIO.III = [
    "git reset por defecto es --mixed: conserva los cambios en disco. El que los borra es --hard.",
    "git stash no guarda los ficheros sin seguimiento, salvo con -u.",
    "El 100 % de sentencias no garantiza el 100 % de decisiones; al revés, sí.",
-   "git push no sube las etiquetas por defecto."
+   "git push no sube las etiquetas por defecto.",
+   "En un DFD, el ALMACÉN guarda información en reposo; el FLUJO la mueve. Un flujo de datos no une dos almacenes.",
+   "Pruebas de IMPLANTACIÓN: hardware y software en el entorno de operación. INTEGRACIÓN: componentes entre sí. ACEPTACIÓN: el usuario.",
+   "Rendimiento mide tiempos de respuesta; volumen, muchos datos; sobrecarga, el límite de los recursos."
   ],
   "flashcards": [
    {
@@ -6231,7 +6249,7 @@ window.TAI_TEMARIO.III = [
     "b": "Herramienta de software libre para pruebas de rendimiento, carga y estrés (NO es control de versiones)."
    },
    {
-    "f": "¿Qué 4 áreas componen la estructura interna de Git?",
+    "f": "¿Qué 4 tipos de datos componen el modelo de datos de Git?",
     "b": "Objects, References, Index y Reflogs."
    },
    {
@@ -6277,6 +6295,22 @@ window.TAI_TEMARIO.III = [
    {
     "f": "Duración máxima de los eventos de Scrum en un Sprint de un mes",
     "b": "Planning 8 h, Review 4 h, Retrospective 3 h y Daily 15 min."
+   },
+   {
+    "f": "Clases de objetos de Git",
+    "b": "Blob (contenido de un fichero), tree (directorio), commit y tag (etiqueta anotada)."
+   },
+   {
+    "f": "Pruebas de implantación en Métrica v3",
+    "b": "Comprueban hardware y software integrados en el entorno de operación (IAS 5)."
+   },
+   {
+    "f": "Fichero con el propósito del proyecto y cómo arrancarlo",
+    "b": "README.md. CODEOWNERS indica quién revisa cada parte."
+   },
+   {
+    "f": "Elementos de un DFD en Métrica v3",
+    "b": "Entidad externa, proceso, proceso de control, almacén de datos, flujo de datos y flujo de control."
    }
   ]
  }

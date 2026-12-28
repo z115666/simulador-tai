@@ -15336,6 +15336,276 @@
    "c": 3,
    "e": "Los valores son inmutables por defecto (error FS0027). Hay que declarar let mutable x = 5.",
    "src": "propia"
+  },
+  {
+   "id": "P1023",
+   "b": "IV",
+   "t": 10,
+   "q": "El campo de control de una etiqueta 802.1Q vale 0xA014. ¿Qué prioridad (PCP) y qué VLAN indica?",
+   "o": [
+    "PCP 10 y VLAN 20",
+    "PCP 5 y VLAN 20",
+    "PCP 2 y VLAN 5140",
+    "PCP 5 y VLAN 14"
+   ],
+   "c": 1,
+   "e": "0xA014 = 1010 0000 0001 0100. Los 3 primeros bits (101) son el PCP = 5; el siguiente, el DEI = 0; los 12 últimos, el VID = 20 (IEEE 802.1Q).",
+   "src": "propia"
+  },
+  {
+   "id": "P1024",
+   "b": "IV",
+   "t": 10,
+   "q": "Un switch tiene un presupuesto PoE de 370 W y reserva 15,4 W por cada puerto 802.3af en uso. ¿Cuántos puertos puede alimentar como máximo?",
+   "o": [
+    "23",
+    "28",
+    "24",
+    "12"
+   ],
+   "c": 2,
+   "e": "370 / 15,4 = 24,03, así que alimenta 24 puertos (369,6 W). El límite del Tipo 1 en el equipo de origen es de 15,4 W por puerto (IEEE 802.3af).",
+   "src": "propia"
+  },
+  {
+   "id": "P1025",
+   "b": "IV",
+   "t": 10,
+   "q": "Hay que unir a 10 Gbit/s dos edificios separados 8 km con fibra monomodo. ¿Qué transceptor es el adecuado?",
+   "o": [
+    "10GBASE-T",
+    "10GBASE-LRM",
+    "10GBASE-LR",
+    "10GBASE-SR"
+   ],
+   "c": 2,
+   "e": "10GBASE-LR alcanza 10 km en monomodo a 1310 nm. SR es para multimodo (300-400 m), LRM llega a unos 220-300 m y 10GBASE-T usa cobre hasta 100 m (hoja de datos SFP+ de Cisco).",
+   "src": "propia"
+  },
+  {
+   "id": "P1026",
+   "b": "IV",
+   "t": 10,
+   "q": "¿Qué caracteriza a un inyector PoE pasivo frente a uno activo?",
+   "o": [
+    "Detecta el dispositivo antes de darle energía",
+    "Negocia la potencia según la norma IEEE 802.3bt",
+    "Entrega una tensión fija sin negociar con el dispositivo",
+    "Alimenta el dispositivo solo por los pares de datos"
+   ],
+   "c": 2,
+   "e": "El PoE pasivo no sigue ningún estándar IEEE: da siempre la misma tensión y puede dañar un equipo no compatible. El activo (802.3af, at y bt) detecta y negocia antes.",
+   "src": "propia"
+  },
+  {
+   "id": "P1027",
+   "b": "IV",
+   "t": 10,
+   "q": "Para enviar una trama Ethernet II sin etiqueta VLAN con 28 bytes de datos, ¿cuántos bytes de relleno se añaden?",
+   "o": [
+    "18",
+    "0",
+    "36",
+    "32"
+   ],
+   "c": 0,
+   "e": "El campo de datos tiene un mínimo de 46 bytes: 46 - 28 = 18. Con 14 bytes de cabecera y 4 de FCS se llega a la trama mínima de 64. Es lo que ocurre con un mensaje ARP de IPv4.",
+   "src": "propia"
+  },
+  {
+   "id": "P1028",
+   "b": "IV",
+   "t": 10,
+   "q": "Seis conmutadores se conectan en malla completa. ¿Cuántos enlaces hacen falta?",
+   "o": [
+    "6",
+    "15",
+    "30",
+    "12"
+   ],
+   "c": 1,
+   "e": "n(n - 1) / 2 = 6 × 5 / 2 = 15.",
+   "src": "propia"
+  },
+  {
+   "id": "P1029",
+   "b": "III",
+   "t": 9,
+   "q": "Se ejecuta git pull con cambios nuevos tanto en la rama local como en la remota, sin ninguna preferencia configurada en Git. ¿Qué ocurre en las versiones actuales?",
+   "o": [
+    "Se detiene y pide indicar cómo conciliar las ramas",
+    "Crea una rama nueva con los cambios del remoto",
+    "Sube los commits locales y descarta los remotos",
+    "Sobrescribe la rama local con la versión remota"
+   ],
+   "c": 0,
+   "e": "Comprobado en Git 2.43: «Need to specify how to reconcile divergent branches». Hay que elegir --no-rebase (merge), --rebase o --ff-only, o configurarlo. El fetch sí se ha hecho.",
+   "src": "propia"
+  },
+  {
+   "id": "P1030",
+   "b": "III",
+   "t": 9,
+   "q": "Se prepara un fichero con git add, se vuelve a modificar y se ejecuta git commit sin más opciones. ¿Qué versión del fichero queda en el commit?",
+   "o": [
+    "La que tenía cuando se ejecutó git add",
+    "Las dos, como versiones consecutivas",
+    "La que tiene en el disco al hacer commit",
+    "Ninguna, porque Git rechaza el commit"
+   ],
+   "c": 0,
+   "e": "El commit guarda lo que hay en el índice. La modificación posterior queda en disco sin preparar; git status la muestra como modificada. Comprobado con Git.",
+   "src": "propia"
+  },
+  {
+   "id": "P1031",
+   "b": "III",
+   "t": 9,
+   "q": "En Métrica v3, unas pruebas del sistema comprueban cómo se comporta la aplicación en el umbral límite de sus recursos. ¿De qué tipo son?",
+   "o": [
+    "De rendimiento",
+    "De sobrecarga",
+    "De volumen",
+    "De operación"
+   ],
+   "c": 1,
+   "e": "Métrica v3 (Técnicas y Prácticas): sobrecarga, en el límite de los recursos; volumen, con grandes cantidades de datos; rendimiento, tiempos de respuesta; operación, procedimientos de operación.",
+   "src": "propia"
+  },
+  {
+   "id": "P1032",
+   "b": "III",
+   "t": 9,
+   "q": "En un DFD de Métrica v3, ¿qué elemento representa la información en reposo que utiliza el sistema?",
+   "o": [
+    "El flujo de datos",
+    "El almacén de datos",
+    "El proceso de control",
+    "La entidad externa"
+   ],
+   "c": 1,
+   "e": "Métrica v3: el almacén representa la información en reposo; el flujo, los datos en movimiento; la entidad externa, un ente ajeno al sistema; el proceso de control coordina a otros procesos.",
+   "src": "propia"
+  },
+  {
+   "id": "P1033",
+   "b": "III",
+   "t": 9,
+   "q": "Tareas: A (4 días), B (3, tras A), C (6, tras A), D (2, tras B), E (3, tras C y D) y F (1, tras E). ¿Cuánta holgura tiene la tarea B?",
+   "o": [
+    "0 días",
+    "1 día",
+    "2 días",
+    "3 días"
+   ],
+   "c": 1,
+   "e": "Camino crítico: A-C-E-F = 14 días. El camino A-B-D-E-F dura 13, así que B y D tienen 14 - 13 = 1 día de holgura.",
+   "src": "propia"
+  },
+  {
+   "id": "P1034",
+   "b": "III",
+   "t": 9,
+   "q": "Se quiere que GitHub pida automáticamente la revisión de un equipo cuando una pull request modifique la carpeta /api. ¿Qué fichero se configura?",
+   "o": [
+    "CITATION.cff",
+    "README.md",
+    "LICENSE",
+    "CODEOWNERS"
+   ],
+   "c": 3,
+   "e": "GitHub solicita la revisión a los propietarios definidos en CODEOWNERS (en .github/, la raíz o docs/) cuando se abre una pull request que toca sus ficheros.",
+   "src": "propia"
+  },
+  {
+   "id": "P1035",
+   "b": "II",
+   "t": 6,
+   "q": "Un modelo predice 12, 20 y 24 cuando los valores reales son 10, 20 y 30. ¿Cuál es su error absoluto medio (MAE)?",
+   "o": [
+    "2,67",
+    "8,00",
+    "13,33",
+    "3,65"
+   ],
+   "c": 0,
+   "e": "Errores absolutos: 2, 0 y 6. MAE = 8 / 3 = 2,67. El RMSE sería la raíz de 40 / 3 = 3,65. Comprobado con scikit-learn.",
+   "src": "propia"
+  },
+  {
+   "id": "P1036",
+   "b": "II",
+   "t": 6,
+   "q": "Un clasificador obtiene 90 verdaderos positivos, 30 falsos positivos, 10 falsos negativos y 870 verdaderos negativos. ¿Cuál es su especificidad?",
+   "o": [
+    "96,7 %",
+    "96,0 %",
+    "90,0 %",
+    "75,0 %"
+   ],
+   "c": 0,
+   "e": "Especificidad = VN / (VN + FP) = 870 / 900 = 96,7 %. El 90 % es la exhaustividad, el 75 % la precisión y el 96 % la exactitud.",
+   "src": "propia"
+  },
+  {
+   "id": "P1037",
+   "b": "II",
+   "t": 6,
+   "q": "En CRISP-DM, ¿en qué fase se elige la técnica y se diseña el plan de pruebas del modelo?",
+   "o": [
+    "Comprensión de los datos",
+    "Evaluación",
+    "Preparación de los datos",
+    "Modelado"
+   ],
+   "c": 3,
+   "e": "En la guía CRISP-DM 1.0, «Select modeling technique» y «Generate test design» son tareas del modelado. La evaluación comprueba si el resultado cumple los objetivos del negocio.",
+   "src": "propia"
+  },
+  {
+   "id": "P1038",
+   "b": "II",
+   "t": 6,
+   "q": "Los atributos demográficos de una dimensión Cliente enorme cambian muy a menudo y se separan en una tabla propia, con su clave también en la tabla de hechos. ¿Qué técnica de Kimball es?",
+   "o": [
+    "Dimensión basura (junk)",
+    "Dimensión de rol (SCD tipo 3)",
+    "Copo de nieve (SCD tipo 1)",
+    "Minidimensión (SCD tipo 4)"
+   ],
+   "c": 3,
+   "e": "Kimball Group, Design Tip 152: el tipo 4 lleva a una minidimensión los atributos que cambian rápido; la tabla de hechos guarda la clave de la dimensión y la de la minidimensión.",
+   "src": "propia"
+  },
+  {
+   "id": "P1039",
+   "b": "II",
+   "t": 6,
+   "q": "Se aplica k-means con k = 2 a los datos 1, 3, 8 y 10, con centroides iniciales 1 y 3. ¿Cuáles son los centroides finales?",
+   "o": [
+    "2 y 9",
+    "1 y 7",
+    "3 y 8",
+    "2 y 8"
+   ],
+   "c": 0,
+   "e": "Paso 1: {1} y {3, 8, 10}, centroides 1 y 7. Paso 2: el 3 está más cerca del 1 (distancia 2 frente a 4): {1, 3} y {8, 10}, centroides 2 y 9. Ya no cambia. Comprobado con scikit-learn.",
+   "src": "propia"
+  },
+  {
+   "id": "P1040",
+   "b": "II",
+   "t": 6,
+   "q": "Un perceptrón simple aprende la función AND, pero no la función XOR. ¿Por qué?",
+   "o": [
+    "XOR necesita una salida continua",
+    "XOR exige datos sin etiquetar",
+    "XOR tiene más de dos entradas",
+    "XOR no es linealmente separable"
+   ],
+   "c": 3,
+   "e": "Una sola neurona traza una recta de separación. En XOR ninguna recta separa las dos clases; hace falta al menos una capa oculta. Comprobado: AND, 100 % de acierto; XOR, 75 % como máximo.",
+   "src": "propia"
   }
  ],
  "supuestos": [

@@ -6386,7 +6386,7 @@ window.TAI_TEMARIO.IV = [
      ]
     },
     "lista": [
-     "Dirección MAC: 48 bits en hexadecimal (00:1A:2B:3C:4D:5E); los 24 primeros identifican al fabricante (OUI). FF:FF:FF:FF:FF:FF es la dirección de difusión.",
+     "Dirección MAC: 48 bits en hexadecimal (00:1A:2B:3C:4D:5E); los 24 primeros identifican al fabricante (OUI). FF:FF:FF:FF:FF:FF es la dirección de difusión. En el primer byte, el bit de menor peso indica individual (0) o de grupo, es decir, multidifusión (1); el siguiente, universal (0) o administrada localmente (1).",
      "Grupos de trabajo IEEE 802: 802.1 (puentes, VLAN, seguridad: 802.1Q, 802.1X, 802.1AE), 802.2 (LLC), 802.3 (Ethernet), 802.5 (Token Ring), 802.11 (wifi), 802.15 (redes personales: Bluetooth, Zigbee), 802.16 (WiMAX)."
     ]
    },
@@ -6480,12 +6480,12 @@ window.TAI_TEMARIO.IV = [
       [
        "1000BASE-SX",
        "1 Gbit/s",
-       "SOLO fibra multimodo, 850 nm, hasta unos 550 m"
+       "SOLO fibra multimodo, 850 nm, de 220 a 550 m según la fibra (550 m con OM2)"
       ],
       [
        "1000BASE-LX",
        "1 Gbit/s",
-       "Fibra monomodo (hasta 5-10 km) o multimodo, 1310 nm"
+       "Fibra monomodo (hasta 5-10 km) o multimodo (550 m), 1310 nm"
       ],
       [
        "10GBASE-T",
@@ -6495,7 +6495,7 @@ window.TAI_TEMARIO.IV = [
       [
        "10GBASE-SR / LR / ER",
        "10 Gbit/s",
-       "Multimodo corto alcance / monomodo 10 km / monomodo 40 km"
+       "SR: multimodo, 300 m con OM3 y 400 m con OM4 / LR: monomodo, 10 km / ER: monomodo, 40 km"
       ],
       [
        "25GBASE-T y 40GBASE-T",
@@ -6505,7 +6505,7 @@ window.TAI_TEMARIO.IV = [
       [
        "40GBASE-SR4 (QSFP+)",
        "40 Gbit/s",
-       "Fibra multimodo con conector MPO"
+       "Multimodo con conector MPO: 100 m con OM3 y 150 m con OM4"
       ],
       [
        "100GBASE-SR4 / LR4 (QSFP28)",
@@ -6513,9 +6513,9 @@ window.TAI_TEMARIO.IV = [
        "Multimodo / monomodo"
       ],
       [
-       "200, 400 y 800 GbE",
-       "200 a 800 Gbit/s",
-       "Centros de datos (QSFP-DD, OSFP)"
+       "200, 400 y 800 GbE y 1,6 TbE",
+       "200 Gbit/s a 1,6 Tbit/s",
+       "Centros de datos (QSFP-DD, OSFP). El de 1,6 Tbit/s es el IEEE 802.3dj, aprobado el 9-12-2026"
       ]
      ]
     },
@@ -6523,7 +6523,9 @@ window.TAI_TEMARIO.IV = [
      "Nomenclatura: velocidad + tipo de señal (BASE = banda base) + medio (T = par trenzado; S = short, láser de onda corta en multimodo; L = long, onda larga; F o X = fibra).",
      "Formato de la trama Ethernet II: preámbulo (7 bytes) y delimitador de inicio SFD (1), dirección MAC de destino (6), de origen (6), tipo o longitud (2: 0x0800 IPv4, 0x86DD IPv6, 0x0806 ARP), datos (46 a 1500 bytes; se rellena si hay menos) y secuencia de comprobación FCS (4, CRC-32). Tamaño de trama: 64 a 1518 bytes (1522 con etiqueta 802.1Q). MTU estándar: 1500 bytes.",
      "Tramas jumbo: tramas con carga útil de hasta unos 9.000 bytes, no estandarizadas por IEEE; reducen la sobrecarga en redes de almacenamiento (iSCSI) y centros de datos. Todos los equipos del camino deben admitirlas.",
-     "Ethernet de energía eficiente (802.3az) reduce el consumo en los periodos de inactividad."
+     "Ethernet de energía eficiente (802.3az) reduce el consumo en los periodos de inactividad.",
+     "Otros transceptores de 1 Gbit/s (distractores habituales): 1000BASE-EX, monomodo, 40 km; 1000BASE-ZX, monomodo a 1550 nm, unos 70 km y no normalizado por IEEE.",
+     "100GBASE-SR4 llega a 70 m con OM3 y a 100 m con OM4; 100GBASE-LR4, a 10 km en monomodo."
     ],
     "p": null
    },
@@ -6566,7 +6568,8 @@ window.TAI_TEMARIO.IV = [
     "lista": [
      "El último estándar de PoE es el 802.3bt (PoE++), que usa los 4 pares del cable y se subdivide en dos tipos: Tipo 3 y Tipo 4. Es falso que el último sea el 802.3at.",
      "PSE (equipo que suministra la energía: switch PoE o inyector) y PD (dispositivo alimentado: teléfono IP, cámara, punto de acceso). El PSE detecta y clasifica al PD antes de darle energía; la distancia sigue siendo 100 m.",
-     "Usos: teléfonos IP, puntos de acceso wifi, cámaras de vigilancia, iluminación y sensores IoT."
+     "Usos: teléfonos IP, puntos de acceso wifi, cámaras de vigilancia, iluminación y sensores IoT.",
+     "PoE activo y PoE pasivo (preguntado en 2024): el activo es el normalizado (802.3af, at y bt) y negocia antes de dar energía; el PASIVO no sigue ningún estándar IEEE: entrega una tensión fija (por ejemplo, 24 V) sin comprobar nada y puede dañar un equipo que no sea compatible."
     ],
     "p": null
    },
@@ -6671,7 +6674,8 @@ window.TAI_TEMARIO.IV = [
     "lista": [
      "Modos de conmutación de un switch: almacenamiento y reenvío (store-and-forward: recibe la trama completa y comprueba el FCS), corte (cut-through: reenvía al leer la MAC de destino, menor latencia pero propaga errores) y libre de fragmentos (fragment-free: lee los primeros 64 bytes).",
      "Switches gestionables (VLAN, SNMP, QoS, seguridad) frente a no gestionables.",
-     "Formatos de transceptor según el estándar: QSFP+ admite velocidades de hasta 40 Gbit/s."
+     "Formatos de transceptor según el estándar: QSFP+ admite velocidades de hasta 40 Gbit/s.",
+     "Convertidor de medios (media converter): dispositivo de capa 1 que une dos medios distintos, por ejemplo cobre y fibra. No usa tablas de encaminamiento."
     ],
     "p": null
    },
@@ -6682,7 +6686,9 @@ window.TAI_TEMARIO.IV = [
      "STP (Spanning Tree Protocol, IEEE 802.1D): evita los bucles de capa 2 (que provocan tormentas de difusión) en redes con enlaces redundantes. Los switches intercambian BPDU (Bridge Protocol Data Units), eligen un puente raíz (el de menor identificador de puente: prioridad + MAC) y bloquean los enlaces que formarían bucles. Estados de puerto en STP: bloqueo, escucha, aprendizaje, reenvío y desactivado; la convergencia tarda de 30 a 50 segundos.",
      "RSTP (Rapid Spanning Tree, IEEE 802.1w): converge en pocos segundos; puertos raíz, designados, alternativos y de respaldo. MSTP (IEEE 802.1s): varias instancias de árbol para grupos de VLAN. Hoy ambos están integrados en IEEE 802.1Q, y la edición 802.1D-2004 está retirada; el examen los sigue citando por su número original. Cisco tiene PVST+ y Rapid PVST+ (un árbol por VLAN).",
      "Protecciones: PortFast (el puerto de un equipo final pasa directo a reenvío), BPDU Guard (desactiva un puerto de acceso que reciba BPDU), Root Guard.",
-     "Agregación de enlaces (IEEE 802.3ad, hoy 802.1AX; protocolo LACP): une varios enlaces físicos en uno lógico para sumar ancho de banda y dar redundancia (EtherChannel en Cisco)."
+     "Agregación de enlaces (IEEE 802.3ad, hoy 802.1AX; protocolo LACP): une varios enlaces físicos en uno lógico para sumar ancho de banda y dar redundancia (EtherChannel en Cisco).",
+     "No confundas los números: 802.1w es RSTP; 802.1D, STP; 802.1Q, VLAN; 802.1aq, SPB (Shortest Path Bridging), que aprovecha varios caminos a la vez.",
+     "Leer una etiqueta: el campo de control 0xA014 es 1010 0000 0001 0100 en binario → PCP 101 = 5, DEI 0 y VID 0000 0001 0100 = 20."
     ],
     "p": null
    },
@@ -6777,7 +6783,7 @@ window.TAI_TEMARIO.IV = [
      "Dominios: un switch de 24 puertos con 2 VLAN tiene 24 dominios de COLISIÓN y 2 de DIFUSIÓN. Un hub de 8 puertos, 1 y 1.",
      "Trama mínima de 64 bytes: permite detectar colisiones en semidúplex antes de terminar de transmitir. Tramas menores: runts. Mayores de lo permitido: giants.",
      "Eficiencia con carga de 1.500 bytes: 1.500 / 1.538 = 97,5 %, contando cabecera, FCS, preámbulo y separación entre tramas (38 bytes).",
-     "Presupuesto PoE: 24 cámaras de 12 W necesitan 288 W, más un margen. Un switch de 370 W PoE+ basta; con 24 puntos de acceso de 25 W (600 W), no.",
+     "Presupuesto PoE: 24 cámaras de 12 W necesitan 288 W, más un margen. Un switch de 370 W PoE+ basta, incluso si reserva los 15,4 W completos por puerto (24 × 15,4 = 369,6 W); con 24 puntos de acceso de 25 W (600 W), no.",
      "Errores de FCS o CRC: cable o conector defectuoso, interferencias o desajuste de dúplex. Colisiones tardías: cable demasiado largo o dúplex distinto en cada extremo.",
      "Herramientas: comprobador y certificador de cableado, reflectómetro (TDR en cobre, OTDR en fibra), puerto espejo (SPAN) con Wireshark, y SNMP para las estadísticas.",
      "Topología en anillo (preguntada): enlaces punto a punto entre equipos vecinos que operan en un solo sentido.",
@@ -6876,7 +6882,8 @@ window.TAI_TEMARIO.IV = [
    "PortFast se usa solo en puertos de equipos finales.",
    "LACP es el estándar IEEE; PAgP es de Cisco.",
    "«switchport trunk allowed vlan 20» sustituye la lista; para añadir se usa «add».",
-   "Un equipo de 70 W exige PoE 802.3bt de Tipo 4."
+   "Un equipo de 70 W exige PoE 802.3bt de Tipo 4.",
+   "PoE PASIVO no cumple ningún estándar IEEE y no negocia; el activo (802.3af, at, bt), sí."
   ],
   "flashcards": [
    {
@@ -6958,6 +6965,14 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "¿Qué necesita el DHCP para llegar a otra VLAN?",
     "b": "Un agente de reenvío (DHCP relay)."
+   },
+   {
+    "f": "PoE activo frente a PoE pasivo",
+    "b": "Activo: normalizado por IEEE, detecta y negocia. Pasivo: tensión fija, sin estándar IEEE ni negociación."
+   },
+   {
+    "f": "Alcance de 10GBASE-SR, LR y ER",
+    "b": "SR: 300 m (OM3) o 400 m (OM4). LR: 10 km. ER: 40 km."
    }
   ]
  }
