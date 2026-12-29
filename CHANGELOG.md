@@ -1,6 +1,10 @@
 # Registro de cambios
 
 ## 2026-12-29
+- **Supuesto de Sistemas elegido por defecto** en «Mi plan», en el orden de estudio y en el simulacro. Se puede cambiar.
+- **Nuevo supuesto S4-4, «Operación diaria de un CPD mixto»**: 20 preguntas y 5 de reserva con órdenes concretas de Linux, Windows, Cisco, Docker y PostgreSQL, al estilo de los exámenes de 2025.
+- **Opciones de las preguntas propias**: reescritas 118 de los bloques I, II y III, y 20 del IV con la respuesta más completa. En los 1.260 ítems oficiales medidos, la correcta es la más larga en el 23,2 %; en las propias, ahora en el 22,9 %: la longitud ya no es pista en ningún sentido.
+- **IV.1**: netdom query fsmo, Search-ADAccount y el error 502 de nginx por SELinux. **IV.5**: orden de volatilidad de la RFC 3227.
 - **Prueba «¿Sistemas o Desarrollo?»**: 10 preguntas oficiales de cada supuesto (2023-2025), comparación y elección con un toque.
 - **Ficha de última hora**: una cara por tema con lo más preguntado, ideas clave, trampas, datos y hueco para los fallos. **Margen ancho para anotar**, opcional, al imprimir un tema.
 - **Preguntas de Sistemas y redes**: 45 con las opciones reescritas para que la correcta no se delate por su longitud y 14 nuevas del tipo «señale la INCORRECTA» (total: 1106). Nuevo `scripts/reescribir_opciones.py`.

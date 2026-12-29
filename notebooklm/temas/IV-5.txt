@@ -96,6 +96,7 @@ Conceptos y dimensiones de la seguridad, análisis y gestión de riesgos (MAGERI
 - Notificación: el ENS obliga a notificar al CCN-CERT los incidentes significativos; la NIS2 y su transposición fijan una alerta temprana en 24 horas, una notificación en 72 horas y un informe final en un mes para las entidades obligadas. Si afectan a datos personales, notificación a la AEPD en 72 horas (RGPD).
 - Herramientas del CCN-CERT: LUCIA (gestión de ciberincidentes y ticketing de las entidades del ENS, federada con el CCN), PILAR (análisis de riesgos), INES (informe del estado de la seguridad), CARMEN (detección de amenazas persistentes avanzadas y movimiento lateral en el tráfico de red), EMMA (visibilidad y control de la red), MARTA (análisis avanzado de malware en entorno aislado), CLAUDIA y microCLAUDIA (protección del puesto y vacuna contra ransomware), REYES (ciberinteligencia) y sondas del Sistema de Alerta Temprana (SAT INET en la conexión a internet y SAT SARA en la Red SARA).
 - Centro de operaciones de seguridad (SOC) y SIEM (correlación de eventos: Splunk, Elastic, Microsoft Sentinel, Wazuh); EDR/XDR en los puestos.
+- Orden de volatilidad al recoger evidencias (RFC 3227), de lo que antes se pierde a lo que más dura: registros del procesador y caché → tablas de rutas y ARP, procesos y memoria → ficheros temporales → disco → registros y monitorización remotos → configuración física y topología → soportes de archivo. Por eso no se apaga el equipo antes de volcar la memoria.
 
 ### 8. Control remoto de puestos de usuario
 - Permite al personal de soporte ver y manejar el equipo del usuario a distancia para resolver incidencias, instalar software o formar. Herramientas: Asistencia rápida de Windows, Escritorio remoto (RDP, TCP 3389), Microsoft Intune Remote Help, TeamViewer, AnyDesk, VNC, ConnectWise, y las consolas de Configuration Manager; en Linux, SSH y VNC.
@@ -277,6 +278,7 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - **P:** Convergente e hiperconvergente **R:** Convergente: definida por hardware. Hiperconvergente: definida por software.
 - **P:** IPS de tipo NBA **R:** Analiza el comportamiento de la red para detectar tráfico inusual.
 - **P:** CCN-STIC 807 (2026): ¿qué significa que RSA de 3072 bits sea «L»? **R:** Heredado (legacy): se admite solo a corto plazo, como máximo hasta el 31-12-2033, porque no resiste un ataque cuántico. Lo recomendado (R) para acordar claves es ML-KEM.
+- **P:** ¿Qué se recoge antes en un equipo comprometido? (RFC 3227) **R:** Lo más volátil: registros y caché, y después procesos, tablas de red y memoria. El disco va después.
 
 ### Preguntas oficiales reales INAP 2019-2025 (44 preguntas)
 1. **[2025]** De acuerdo con el CCN-CERT, ¿cuál de los siguientes NO se considera un mecanismo de Autenticación Multi-Factor (MFA)?

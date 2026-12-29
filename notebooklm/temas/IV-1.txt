@@ -58,9 +58,9 @@ Funciones del administrador de sistemas y software de base; administración de L
 ### 5. Active Directory y directivas de grupo
 - Active Directory Domain Services (AD DS): servicio de directorio de Windows Server que almacena información de usuarios, grupos, equipos y otros objetos y proporciona autenticación (Kerberos y NTLM) y autorización centralizadas. Se accede mediante LDAP y depende de DNS.
 - Estructura lógica: bosque (límite de seguridad; uno o varios árboles con esquema y catálogo global comunes) > árbol > dominio (límite de administración y de replicación) > unidades organizativas (UO: contenedores para delegar administración y aplicar GPO). Estructura física: controladores de dominio y sitios (replicación entre sitios).
-- Controladores de dominio (DC): contienen una copia del directorio y replican en modo multimaestro. Cinco roles FSMO: maestro de esquema y de nomenclatura de dominios (uno por bosque) y emulador de PDC, maestro RID y maestro de infraestructura (uno por dominio). Catálogo global: índice parcial de todos los objetos del bosque. DC de solo lectura (RODC) para sedes poco seguras.
+- Controladores de dominio (DC): contienen una copia del directorio y replican en modo multimaestro. Cinco roles FSMO: maestro de esquema y de nomenclatura de dominios (uno por bosque) y emulador de PDC, maestro RID y maestro de infraestructura (uno por dominio). netdom query fsmo muestra qué controlador tiene cada rol. Catálogo global: índice parcial de todos los objetos del bosque. DC de solo lectura (RODC) para sedes poco seguras.
 - Instalación con PowerShell: Install-WindowsFeature AD-Domain-Services; Install-ADDSForest (nuevo bosque) o Install-ADDSDomainController (DC adicional en un dominio existente). Diagnóstico de replicación: repadmin /replsummary, repadmin /showrepl y dcdiag.
-- Grupos: de seguridad o de distribución; ámbitos local de dominio, global y universal. Estrategia AGDLP: cuentas en grupos globales, estos en grupos locales de dominio, que reciben los permisos. Add-ADGroupMember -Identity Profesores -Members usuario; New-ADUser; Get-ADUser.
+- Grupos: de seguridad o de distribución; ámbitos local de dominio, global y universal. Estrategia AGDLP: cuentas en grupos globales, estos en grupos locales de dominio, que reciben los permisos. Add-ADGroupMember -Identity Profesores -Members usuario; New-ADUser; Get-ADUser. Cuentas inactivas: Search-ADAccount -AccountInactive -TimeSpan 90.00:00:00 -UsersOnly.
 - Directivas de grupo (GPO): configuraciones de equipo y de usuario vinculadas a sitios, dominios o UO. Orden de aplicación LSDOU: Local, Sitio, Dominio y UO (la última aplicada prevalece, salvo «forzada» o bloqueo de herencia). Filtrado por grupos de seguridad y WMI. gpupdate /force aplica; gpresult /r o rsop.msc muestran el conjunto resultante de directivas (RSoP).
 - Directiva de contraseñas: la del dominio se define en la Default Domain Policy; para aplicar directivas distintas a usuarios o grupos concretos se usan los objetos de configuración de contraseña (PSO, Password Settings Objects: directivas de contraseña específicas o fine-grained).
 - Microsoft Entra ID (antes Azure AD): servicio de identidad en la nube; se sincroniza con AD local mediante Entra Connect (identidad híbrida).
@@ -158,6 +158,7 @@ Funciones del administrador de sistemas y software de base; administración de L
 - systemctl mask impide arrancar un servicio incluso a mano; unmask lo revierte. systemctl --failed lista las unidades con error. systemd-analyze blame muestra qué retrasa el arranque.
 - SELinux: modos enforcing (bloquea), permissive (solo registra) y disabled. getenforce lo muestra; setenforce 0 pasa a permissive hasta el reinicio. ls -Z enseña los contextos; restorecon -Rv /var/www/html los restaura; semanage fcontext -a define la regla permanente, pero no toca los ficheros: después hay que pasar restorecon; setsebool cambia un booleano hasta el reinicio y, con -P, de forma permanente.
 - Caso típico: nginx da «permission denied», pero los permisos rwx son correctos → SELinux en enforcing → sealert o ausearch para ver la causa → restorecon. Desactivar SELinux NO es la solución.
+- Otro caso típico: nginx hace de proxy inverso, da un error 502 y el registro dice «permission denied» al conectar con la aplicación. No es un problema de ficheros: SELinux impide por defecto que el servidor web abra conexiones de red. Se permite con setsebool -P httpd_can_network_connect on.
 
 ### 14. Órdenes de Windows que ya han caído en examen
 | Lo que te piden | Orden |
@@ -283,6 +284,8 @@ Funciones del administrador de sistemas y software de base; administración de L
 - **P:** Herramienta para analizar bloqueos de SELinux **R:** sealert.
 - **P:** Nodos de Salt **R:** Master (control) y minions (gestionados).
 - **P:** Situación de WSUS **R:** En desuso desde septiembre de 2024; con soporte en Windows Server 2025 y anteriores; eliminado en Windows Server 2028 (preliminar).
+- **P:** Ver qué controlador tiene cada rol FSMO **R:** netdom query fsmo.
+- **P:** nginx como proxy da 502 por SELinux: solución **R:** setsebool -P httpd_can_network_connect on (-P lo hace permanente).
 
 ### Preguntas oficiales reales INAP 2019-2025 (21 preguntas)
 1. **[2025]** En Linux, para ver en tiempo real el contenido de un fichero de registro a medida que crece, se puede usar el comando:

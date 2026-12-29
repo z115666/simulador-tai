@@ -43,10 +43,10 @@
    "t": 1,
    "q": "El recurso de amparo ante el Tribunal Constitucional protege los derechos de los artículos:",
    "o": [
-    "1 a 9",
-    "10 a 38",
+    "10 a 29 y el derecho a la propiedad del 33",
+    "15 a 29, sin incluir la igualdad del 14",
     "14 a 29 y la objeción de conciencia del 30.2",
-    "39 a 52"
+    "14 a 38 y los principios rectores del 39"
    ],
    "c": 2,
    "e": "Art. 53.2 CE: amparo para el art. 14, la Sección 1.ª del Capítulo II (arts. 15-29) y la objeción de conciencia del art. 30.",
@@ -163,10 +163,10 @@
    "t": 3,
    "q": "Para la aprobación de una moción de censura se exige:",
    "o": [
-    "Mayoría de 2/3",
-    "Mayoría de 3/5",
+    "Mayoría simple del Congreso",
+    "Mayoría absoluta de ambas Cámaras",
     "Mayoría absoluta del Congreso",
-    "Mayoría simple"
+    "Mayoría de tres quintos del Congreso"
    ],
    "c": 2,
    "e": "Art. 113.1 CE: mayoría absoluta del Congreso.",
@@ -179,9 +179,9 @@
    "q": "La cuestión de confianza se entiende otorgada cuando vote a favor:",
    "o": [
     "La mayoría simple de los diputados",
-    "La mayoría absoluta",
-    "Tres quintos de la Cámara",
-    "La mayoría del Senado"
+    "La mayoría absoluta de los diputados",
+    "Tres quintos de los diputados",
+    "La mayoría simple de las dos Cámaras"
    ],
    "c": 0,
    "e": "Art. 112 CE: mayoría simple.",
@@ -224,7 +224,7 @@
    "q": "¿Cuál NO es una clase de personal recogida en el art. 8 del TREBEP?",
    "o": [
     "Funcionario interino",
-    "Personal laboral",
+    "Personal laboral por tiempo indefinido",
     "Personal autónomo colaborador",
     "Personal eventual"
    ],
@@ -598,10 +598,10 @@
    "t": 9,
    "q": "Cl@ve es:",
    "o": [
-    "Un certificado cualificado de firma",
-    "Un registro electrónico",
-    "Un sistema de identificación electrónica común para las AAPP",
-    "Un protocolo de cifrado"
+    "Un certificado cualificado que expide la FNMT",
+    "Un registro electrónico común de la AGE",
+    "Un sistema común de identificación y firma",
+    "Un buzón único de notificaciones electrónicas"
    ],
    "c": 2,
    "e": "Plataforma común de identificación y firma (Cl@ve Móvil, que ha relevado a Cl@ve PIN; Cl@ve Permanente, y firma en la nube).",
@@ -613,10 +613,10 @@
    "t": 9,
    "q": "Si se presenta un documento en el registro electrónico en día inhábil, se entiende realizado:",
    "o": [
-    "El mismo día",
+    "En la fecha y hora en que se presentó",
     "A la primera hora del primer día hábil siguiente",
-    "A las 0:00 del día anterior",
-    "No se admite"
+    "A la última hora del último día hábil anterior",
+    "Cuando el órgano competente abre el documento"
    ],
    "c": 1,
    "e": "Art. 31.2.b Ley 39/2015.",
@@ -673,10 +673,10 @@
    "t": 2,
    "q": "NVMe es:",
    "o": [
-    "Un bus de impresoras",
-    "Un estándar de vídeo",
-    "Un protocolo de acceso a almacenamiento sobre PCIe",
-    "Un tipo de memoria RAM"
+    "Un conector de vídeo para portátiles",
+    "Un tipo de memoria RAM no volátil",
+    "Un protocolo de almacenamiento sobre PCIe",
+    "Un bus serie que sustituye a USB"
    ],
    "c": 2,
    "e": "NVMe aprovecha PCIe para SSD con baja latencia y muchas colas.",
@@ -763,10 +763,10 @@
    "t": 3,
    "q": "En una organización de ficheros indexada:",
    "o": [
-    "No existen claves",
-    "Un índice permite acceder directamente a los registros",
-    "Los registros se ordenan aleatoriamente",
-    "Solo se accede secuencialmente"
+    "Una función hash calcula la posición del registro",
+    "Un índice da acceso directo a los registros",
+    "Los registros se leen siempre en orden de llegada",
+    "Cada registro apunta solo al registro siguiente"
    ],
    "c": 1,
    "e": "El índice relaciona claves con posiciones de registros.",
@@ -943,10 +943,10 @@
    "t": 6,
    "q": "Un cuadro de mando integral (balanced scorecard) sirve para:",
    "o": [
-    "Monitorizar indicadores clave de la organización",
-    "Programar servidores",
-    "Normalizar bases de datos",
-    "Cifrar comunicaciones"
+    "Seguir indicadores alineados con la estrategia",
+    "Planificar las tareas y los plazos de un proyecto",
+    "Registrar las transacciones diarias de la empresa",
+    "Extraer y transformar datos de varias fuentes"
    ],
    "c": 0,
    "e": "Muestra KPI alineados con la estrategia.",
@@ -958,10 +958,10 @@
    "t": 1,
    "q": "Una tabla está en 2FN si está en 1FN y:",
    "o": [
-    "No tiene dependencias transitivas",
-    "No tiene claves ajenas",
-    "Todo atributo no clave depende de toda la clave primaria",
-    "Todos los atributos son atómicos"
+    "Ningún atributo no clave depende de otro no clave",
+    "Todo determinante es una clave candidata",
+    "Todo atributo no clave depende de toda la clave",
+    "No hay dependencias multivaluadas"
    ],
    "c": 2,
    "e": "2FN elimina dependencias parciales de la clave.",
@@ -988,10 +988,10 @@
    "t": 1,
    "q": "En el modelo E/R, una relación N:M se transforma en el modelo relacional en:",
    "o": [
-    "Una clave ajena en una de ellas",
-    "Una vista",
-    "Un atributo multivaluado",
-    "Una nueva tabla con las claves de ambas entidades"
+    "Una clave ajena en la tabla de cualquiera de ellas",
+    "Una sola tabla que reúne las dos entidades",
+    "Una clave ajena en las dos tablas a la vez",
+    "Una tabla nueva con las claves de ambas entidades"
    ],
    "c": 3,
    "e": "La relación N:M genera una tabla intermedia.",
@@ -1033,10 +1033,10 @@
    "t": 2,
    "q": "El paso de parámetros por referencia implica que:",
    "o": [
-    "Se copia el valor",
-    "Solo funciona con constantes",
-    "La función puede modificar la variable original",
-    "No se puede pasar objetos"
+    "El subprograma recibe una copia del valor original",
+    "El subprograma solo puede recibir constantes",
+    "El subprograma puede modificar la variable original",
+    "El subprograma no puede devolver ningún valor"
    ],
    "c": 2,
    "e": "Se pasa la dirección de la variable.",
@@ -1108,10 +1108,10 @@
    "t": 3,
    "q": "Un LEFT JOIN devuelve:",
    "o": [
-    "Solo las filas coincidentes",
-    "Todas las filas de la tabla izquierda y las coincidentes de la derecha",
-    "Todas las filas de ambas tablas",
-    "El producto cartesiano"
+    "Todas las filas de la derecha y las coincidentes de la izquierda",
+    "Todas las filas de la izquierda y las coincidentes de la derecha",
+    "Solo las filas que coinciden en las dos tablas",
+    "Todas las filas de las dos tablas, coincidan o no"
    ],
    "c": 1,
    "e": "Las no coincidentes de la derecha aparecen con NULL.",
@@ -1123,10 +1123,10 @@
    "t": 3,
    "q": "Un disparador (trigger) es:",
    "o": [
-    "Un índice",
-    "Una vista materializada",
-    "Código que se ejecuta automáticamente ante un evento",
-    "Un usuario de la BD"
+    "Código que el usuario invoca con CALL o EXEC",
+    "Una consulta guardada que se usa como una tabla",
+    "Código que se ejecuta ante un evento de la base de datos",
+    "Una restricción que valida el valor de una columna"
    ],
    "c": 2,
    "e": "Se activa con INSERT, UPDATE o DELETE.",
@@ -1198,10 +1198,10 @@
    "t": 4,
    "q": "El patrón Observer:",
    "o": [
-    "Convierte una interfaz en otra",
-    "Crea objetos sin indicar su clase",
-    "Garantiza una única instancia",
-    "Notifica a varios objetos cuando otro cambia de estado"
+    "Convierte la interfaz de una clase en otra esperada",
+    "Garantiza que una clase tenga una única instancia",
+    "Encapsula algoritmos intercambiables en clases",
+    "Avisa a varios objetos cuando otro cambia de estado"
    ],
    "c": 3,
    "e": "Patrón de comportamiento publicador-suscriptor.",
@@ -1498,10 +1498,10 @@
    "t": 9,
    "q": "La integración continua consiste en:",
    "o": [
-    "Desplegar una vez al año",
-    "Integrar y verificar automáticamente el código con frecuencia",
-    "Eliminar las pruebas",
-    "Trabajar sin repositorio"
+    "Publicar en producción cada cambio sin intervención",
+    "Integrar y probar el código automáticamente y a menudo",
+    "Unir todas las ramas justo antes de cada entrega",
+    "Probar a mano el producto completo al final"
    ],
    "c": 1,
    "e": "Cada cambio dispara compilación y pruebas automáticas.",
@@ -1605,7 +1605,7 @@
    "o": [
     "Copiar de forma programada los datos de cada equipo",
     "Repartir las direcciones IP entre los equipos del dominio",
-    "Configurar de forma centralizada usuarios y equipos",
+    "Configurar de forma centralizada usuarios y equipos del dominio, por sitio, dominio o unidad organizativa",
     "Publicar aplicaciones web para los usuarios del dominio"
    ],
    "c": 2,
@@ -1650,7 +1650,7 @@
    "o": [
     "Los cambios desde la última copia completa",
     "Todos los datos, aunque no hayan cambiado",
-    "Los cambios desde la última copia de cualquier tipo",
+    "Los cambios desde la última copia de cualquier tipo, completa o incremental",
     "Los bloques repetidos de todas las copias anteriores"
    ],
    "c": 2,
@@ -1738,7 +1738,7 @@
    "t": 3,
    "q": "SPF, DKIM y DMARC sirven para:",
    "o": [
-    "Autenticar el origen del correo frente a la suplantación",
+    "Autenticar el origen del correo y reducir así la suplantación del dominio remitente",
     "Cifrar el contenido del mensaje de extremo a extremo",
     "Sincronizar las carpetas del buzón entre varios clientes",
     "Repartir la carga entre los servidores de correo entrante"
@@ -1920,7 +1920,7 @@
    "o": [
     "Accesos no autorizados a la sala de servidores",
     "Incendios originados en los cuadros eléctricos",
-    "Cortes y fluctuaciones de la corriente eléctrica",
+    "Cortes, microcortes y fluctuaciones de tensión de la corriente eléctrica",
     "Exceso de temperatura en los pasillos calientes"
    ],
    "c": 2,
@@ -2158,7 +2158,7 @@
    "t": 8,
    "q": "HSTS obliga al navegador a:",
    "o": [
-    "Usar siempre HTTPS con ese dominio",
+    "Conectarse siempre por HTTPS a ese dominio durante el plazo que indica la cabecera",
     "Bloquear los marcos que cargan otros dominios",
     "Cifrar las cookies antes de guardarlas en disco",
     "Rechazar los scripts de otros dominios"
@@ -2203,7 +2203,7 @@
    "t": 9,
    "q": "IPsec en modo túnel:",
    "o": [
-    "Encapsula el paquete IP completo en uno nuevo",
+    "Encapsula el paquete IP completo, cabecera incluida, dentro de un paquete nuevo",
     "Protege solo la carga útil y conserva la cabecera IP",
     "Autentica los extremos sin cifrar nunca los datos",
     "Exige que los dos extremos utilicen IPv6"
@@ -2251,7 +2251,7 @@
     "Examina cada paquete sin relacionarlo con los anteriores",
     "Analiza el contenido de la aplicación y termina la conexión",
     "Bloquea los ataques conocidos comparando sus firmas",
-    "Valida los paquetes según el estado de su conexión"
+    "Valida los paquetes según el estado de la conexión a la que pertenecen, que guarda en una tabla"
    ],
    "c": 3,
    "e": "Recuerda el estado de cada sesión.",
@@ -2368,10 +2368,10 @@
    "t": 1,
    "q": "El estado de alarma se declara:",
    "o": [
-    "Por el Gobierno mediante decreto acordado en Consejo de Ministros, dando cuenta al Congreso, por un máximo de 15 días",
-    "Por el Rey a propuesta del Presidente del Gobierno, refrendado por el Presidente del Congreso",
-    "Por el Congreso por mayoría absoluta a propuesta del Gobierno",
-    "Por el Gobierno previa autorización del Congreso, por un máximo de 30 días"
+    "Por el Gobierno, mediante decreto y por un máximo de quince días",
+    "Por el Congreso, por mayoría absoluta y a propuesta del Gobierno",
+    "Por el Gobierno, previa autorización del Congreso y por treinta días",
+    "Por el Rey, a propuesta del Presidente del Gobierno y por quince días"
    ],
    "c": 0,
    "e": "Art. 116.2 CE: el Gobierno lo declara por decreto acordado en Consejo de Ministros por un plazo máximo de 15 días, dando cuenta al Congreso; la prórroga requiere su autorización.",
@@ -2383,9 +2383,9 @@
    "t": 1,
    "q": "En el estado de excepción NO puede suspenderse el derecho reconocido en el artículo:",
    "o": [
-    "19 (libre circulación)",
-    "21 (derecho de reunión)",
-    "17.3 (información de derechos y asistencia de abogado al detenido)",
+    "19 (libre circulación por el territorio)",
+    "21 (reunión pacífica y sin armas)",
+    "17.3 (asistencia de abogado al detenido)",
     "18.2 (inviolabilidad del domicilio)"
    ],
    "c": 2,
@@ -2443,10 +2443,10 @@
    "t": 1,
    "q": "En el procedimiento ordinario de reforma constitucional (art. 167), el referéndum se celebra:",
    "o": [
-    "Siempre, de forma obligatoria",
-    "Si lo solicitan 500.000 ciudadanos",
-    "Si lo solicita una décima parte de los miembros de cualquiera de las Cámaras en los 15 días siguientes a su aprobación",
-    "Nunca, porque solo se exige en la revisión total"
+    "Siempre, una vez que las Cortes Generales aprueban la reforma",
+    "Si lo piden 500.000 ciudadanos con firmas acreditadas",
+    "Si lo pide una décima parte de los miembros de cualquiera de las Cámaras",
+    "Nunca, porque solo existe en el procedimiento agravado"
    ],
    "c": 2,
    "e": "Art. 167.3 CE: referéndum facultativo si lo solicita 1/10 de los miembros de cualquiera de las Cámaras en los 15 días siguientes. En el art. 168 es obligatorio.",
@@ -2488,10 +2488,10 @@
    "t": 1,
    "q": "Los principios rectores de la política social y económica (Capítulo III del Título I):",
    "o": [
-    "Solo pueden alegarse ante la jurisdicción ordinaria de acuerdo con las leyes que los desarrollen",
-    "Vinculan directamente como derechos subjetivos exigibles",
-    "Se desarrollan obligatoriamente por ley orgánica",
-    "Pueden protegerse mediante recurso de amparo"
+    "Se alegan ante los jueces según las leyes que los desarrollan",
+    "Se protegen mediante recurso de amparo ante el Constitucional",
+    "Son derechos subjetivos exigibles sin necesidad de ley",
+    "Se desarrollan siempre y necesariamente por ley orgánica"
    ],
    "c": 0,
    "e": "Art. 53.3 CE: informan la legislación, la práctica judicial y la actuación de los poderes públicos y solo son alegables según las leyes que los desarrollen.",
@@ -2504,12 +2504,12 @@
    "q": "¿Qué acto del Rey NO requiere refrendo?",
    "o": [
     "El nombramiento de los ministros",
-    "La convocatoria de elecciones",
-    "La sanción de las leyes",
-    "El nombramiento y relevo de los miembros civiles y militares de su Casa"
+    "La sanción y promulgación de las leyes",
+    "La convocatoria de elecciones generales",
+    "El relevo de los miembros de su Casa"
    ],
    "c": 3,
-   "e": "Art. 65.2 CE: el Rey nombra y releva libremente a los miembros civiles y militares de su Casa; también distribuye libremente la asignación presupuestaria.",
+   "e": "Art. 65.2 CE: el Rey nombra y releva libremente a los miembros civiles y militares de su Casa.",
    "src": "propia"
   },
   {
@@ -2548,10 +2548,10 @@
    "t": 2,
    "q": "Las Comunidades Autónomas designan:",
    "o": [
-    "Dos senadores cada una",
-    "Un senador y otro más por cada millón de habitantes de su territorio",
-    "Un senador por cada provincia que comprendan",
-    "Cuatro senadores cada una"
+    "Dos senadores y otro más por cada provincia",
+    "Un senador y otro más por cada millón de habitantes",
+    "Cuatro senadores, sea cual sea su población",
+    "Un senador por cada provincia de su territorio"
    ],
    "c": 1,
    "e": "Art. 69.5 CE: un senador y otro más por cada millón de habitantes, designados por la Asamblea legislativa o, en su defecto, por el órgano colegiado superior.",
@@ -2563,10 +2563,10 @@
    "t": 2,
    "q": "Una ley orgánica se aprueba por:",
    "o": [
-    "Mayoría absoluta del Congreso en una votación final sobre el conjunto del proyecto",
-    "Mayoría simple del Congreso y absoluta del Senado",
-    "Mayoría absoluta de ambas Cámaras",
-    "Mayoría de tres quintos del Congreso"
+    "Mayoría absoluta del Congreso en una votación final sobre el conjunto",
+    "Mayoría absoluta de ambas Cámaras en una votación conjunta",
+    "Mayoría de tres quintos del Congreso y del Senado",
+    "Mayoría simple del Congreso y mayoría absoluta del Senado"
    ],
    "c": 0,
    "e": "Art. 81.2 CE.",
@@ -2623,10 +2623,10 @@
    "t": 2,
    "q": "La iniciativa legislativa popular está excluida en materia de:",
    "o": [
-    "Educación y sanidad",
-    "Régimen local",
-    "Leyes orgánicas, tributarias, de carácter internacional y prerrogativa de gracia",
-    "Presupuestos de las Comunidades Autónomas"
+    "Educación, sanidad, vivienda y servicios sociales",
+    "Régimen local, función pública, contratos y procedimiento",
+    "Ley orgánica, tributos, asuntos internacionales y prerrogativa de gracia",
+    "Medio ambiente, urbanismo, transportes y protección civil"
    ],
    "c": 2,
    "e": "Art. 87.3 CE.",
@@ -2653,10 +2653,10 @@
    "t": 2,
    "q": "El Presidente del Tribunal Constitucional es nombrado:",
    "o": [
-    "Por el CGPJ, por cuatro años",
-    "Por el Rey, a propuesta del Pleno del Tribunal, por un periodo de tres años",
-    "Por el Congreso por mayoría de tres quintos, por nueve años",
-    "Por el Gobierno, por cinco años"
+    "Por el Rey, a propuesta del Gobierno, por nueve años",
+    "Por el Rey, a propuesta del Pleno del Tribunal, por tres años",
+    "Por el Congreso, por mayoría de tres quintos, por nueve años",
+    "Por el CGPJ, entre los magistrados del Tribunal, por cinco años"
    ],
    "c": 1,
    "e": "Art. 160 CE.",
@@ -2668,10 +2668,10 @@
    "t": 2,
    "q": "Están legitimados para interponer recurso de amparo:",
    "o": [
-    "Toda persona natural o jurídica que invoque un interés legítimo, el Defensor del Pueblo y el Ministerio Fiscal",
-    "Únicamente los ciudadanos españoles mayores de edad",
-    "Solo el Defensor del Pueblo y 50 diputados",
-    "El Presidente del Gobierno y los órganos ejecutivos autonómicos"
+    "Quien invoque un interés legítimo, el Defensor del Pueblo y el Ministerio Fiscal",
+    "El Presidente del Gobierno, el Defensor del Pueblo y los Parlamentos autonómicos",
+    "Cincuenta diputados, cincuenta senadores y el Defensor del Pueblo",
+    "Solo los españoles mayores de edad que invoquen un interés directo"
    ],
    "c": 0,
    "e": "Art. 162.1.b CE.",
@@ -2683,10 +2683,10 @@
    "t": 2,
    "q": "Las quejas ante el Defensor del Pueblo deben presentarse en el plazo máximo de:",
    "o": [
-    "Seis meses",
-    "Tres meses",
-    "Cinco años",
-    "Un año desde que se tuvo conocimiento de los hechos"
+    "Seis meses desde que ocurrieron los hechos",
+    "Tres meses desde que se agotó la vía administrativa",
+    "Cinco años desde que se conocieron los hechos",
+    "Un año desde que se conocieron los hechos"
    ],
    "c": 3,
    "e": "LO 3/1981: plazo de un año; son gratuitas y no requieren abogado ni procurador.",
@@ -2698,10 +2698,10 @@
    "t": 3,
    "q": "Según el artículo 98 de la Constitución, el Gobierno se compone de:",
    "o": [
-    "El Presidente y los Secretarios de Estado",
+    "El Presidente, los Vicepresidentes, los Ministros y los Secretarios de Estado",
     "El Presidente, los Vicepresidentes, en su caso, los Ministros y los demás miembros que establezca la ley",
-    "El Presidente, los Ministros y los Subsecretarios",
-    "El Rey, el Presidente y los Ministros"
+    "El Rey, el Presidente, los Vicepresidentes y los Ministros",
+    "El Presidente, los Ministros, los Secretarios de Estado y los Subsecretarios"
    ],
    "c": 1,
    "e": "Art. 98.1 CE; la Ley 50/1997 concreta la composición en Presidente, Vicepresidentes y Ministros.",
@@ -2728,10 +2728,10 @@
    "t": 3,
    "q": "Si transcurridos dos meses desde la primera votación de investidura ningún candidato ha obtenido la confianza del Congreso:",
    "o": [
-    "El Senado elige al Presidente del Gobierno",
-    "El Rey disuelve ambas Cámaras y convoca nuevas elecciones con el refrendo del Presidente del Congreso",
-    "Continúa el Gobierno en funciones sin plazo",
-    "Se convoca un referéndum consultivo"
+    "El Rey disuelve solo el Congreso y convoca elecciones",
+    "El Rey disuelve ambas Cámaras y convoca nuevas elecciones",
+    "El Senado elige al Presidente por mayoría absoluta",
+    "El Gobierno en funciones sigue hasta agotar la legislatura"
    ],
    "c": 1,
    "e": "Art. 99.5 CE.",
@@ -2758,10 +2758,10 @@
    "t": 3,
    "q": "El Gobierno cesa:",
    "o": [
-    "Cada cuatro años de forma automática aunque no haya elecciones",
-    "Únicamente por moción de censura",
-    "Tras la celebración de elecciones generales, por pérdida de la confianza parlamentaria y por dimisión o fallecimiento de su Presidente",
-    "Por decisión del Rey"
+    "Tras las elecciones generales, salvo que las gane el partido del Gobierno",
+    "Cuando el Senado rechaza el proyecto de Presupuestos Generales del Estado",
+    "Tras las elecciones generales, al perder la confianza parlamentaria o por dimisión o fallecimiento de su Presidente",
+    "Cuando el Rey retira su confianza al Presidente"
    ],
    "c": 2,
    "e": "Art. 101.1 CE.",
@@ -2788,10 +2788,10 @@
    "t": 3,
    "q": "La cuestión de confianza la plantea:",
    "o": [
-    "Una décima parte de los diputados",
-    "El Presidente del Gobierno, previa deliberación del Consejo de Ministros",
-    "Cualquier ministro ante el Senado",
-    "El Rey a propuesta del Presidente del Congreso"
+    "El Consejo de Ministros, previa autorización del Rey",
+    "El Presidente, previa deliberación del Consejo de Ministros",
+    "La décima parte de los diputados, con un candidato alternativo",
+    "El Presidente del Congreso, previa consulta a los grupos"
    ],
    "c": 1,
    "e": "Art. 112 CE.",
@@ -2818,10 +2818,10 @@
    "t": 3,
    "q": "Si el Congreso aprueba una moción de censura:",
    "o": [
-    "El Gobierno continúa en funciones hasta las elecciones",
-    "Se disuelven las Cortes",
-    "Se abre un nuevo proceso de consultas del Rey",
-    "El candidato incluido en ella se entiende investido de la confianza de la Cámara"
+    "El Rey abre un nuevo turno de consultas",
+    "Las Cortes se disuelven de forma automática",
+    "El candidato se somete a una votación de investidura",
+    "El candidato propuesto en ella queda investido"
    ],
    "c": 3,
    "e": "Art. 114.2 CE.",
@@ -2938,9 +2938,9 @@
    "t": 3,
    "q": "Según la Ley 50/1997, la jerarquía de los reglamentos sitúa en primer lugar:",
    "o": [
-    "Las instrucciones y circulares",
-    "Las disposiciones aprobadas por real decreto del Presidente del Gobierno o acordadas en Consejo de Ministros",
-    "Las órdenes ministeriales",
+    "Las órdenes ministeriales, por su carácter especializado",
+    "Los reales decretos del Presidente o del Consejo de Ministros",
+    "Las órdenes de las Comisiones Delegadas del Gobierno",
     "Las resoluciones de los Secretarios de Estado"
    ],
    "c": 1,
@@ -2953,10 +2953,10 @@
    "t": 4,
    "q": "El texto refundido de la Ley del Estatuto Básico del Empleado Público se aprobó mediante:",
    "o": [
-    "Ley 30/1984",
-    "Ley 7/2007, de 12 de abril",
     "Real Decreto-ley 5/2015",
-    "Real Decreto Legislativo 5/2015, de 30 de octubre"
+    "Ley Orgánica 5/2015",
+    "Ley 7/2007, de 12 de abril",
+    "Real Decreto Legislativo 5/2015"
    ],
    "c": 3,
    "e": "El TREBEP vigente es el RDL 5/2015; la Ley 7/2007 fue el EBEP original.",
@@ -2968,10 +2968,10 @@
    "t": 4,
    "q": "El personal eventual:",
    "o": [
-    "Puede formar parte de los órganos de selección",
-    "Accede mediante oposición",
-    "Tiene un contrato laboral indefinido",
-    "Realiza funciones de confianza o asesoramiento especial y cesa cuando cesa la autoridad a la que asesora"
+    "Accede por oposición y ocupa plazas de forma temporal",
+    "Sustituye a funcionarios de carrera con plaza reservada",
+    "Tiene un contrato laboral por tiempo indefinido",
+    "Realiza funciones de confianza o asesoramiento especial"
    ],
    "c": 3,
    "e": "Art. 12 TREBEP.",
@@ -3014,9 +3014,9 @@
    "q": "Como regla general, los sistemas selectivos de los funcionarios de carrera son:",
    "o": [
     "La oposición y el concurso-oposición",
-    "La libre designación",
-    "La entrevista personal",
-    "El concurso de méritos"
+    "El concurso y la libre designación",
+    "El concurso de méritos y la entrevista",
+    "La libre designación y la oposición"
    ],
    "c": 0,
    "e": "Art. 61.6 TREBEP; el concurso solo con carácter excepcional y en virtud de ley.",
@@ -3028,10 +3028,10 @@
    "t": 4,
    "q": "NO puede formar parte de los órganos de selección:",
    "o": [
-    "El personal funcionario de carrera",
-    "El personal laboral fijo",
-    "El personal de elección o designación política",
-    "El personal de otra Administración"
+    "El personal laboral fijo de la misma Administración",
+    "El personal funcionario de carrera de otro cuerpo",
+    "El personal de elección o de designación política",
+    "El personal funcionario de otra Administración"
    ],
    "c": 2,
    "e": "Art. 60.2 TREBEP: tampoco los funcionarios interinos ni el personal eventual.",
@@ -3073,10 +3073,10 @@
    "t": 4,
    "q": "La excedencia voluntaria por interés particular exige haber prestado servicios efectivos durante:",
    "o": [
-    "Cinco años inmediatamente anteriores",
-    "Tres años",
-    "Un año",
-    "Diez años"
+    "Los cinco años inmediatamente anteriores",
+    "Los tres años inmediatamente anteriores",
+    "Los dos años inmediatamente anteriores",
+    "Los diez años inmediatamente anteriores"
    ],
    "c": 0,
    "e": "Art. 89.2 TREBEP.",
@@ -3088,10 +3088,10 @@
    "t": 4,
    "q": "Las retribuciones básicas de los funcionarios están integradas por:",
    "o": [
-    "El sueldo y los trienios, y sus componentes en las pagas extraordinarias",
-    "El complemento de destino y el específico",
-    "El sueldo y el complemento de destino",
-    "La productividad y las gratificaciones"
+    "El sueldo, los trienios y su parte de las pagas extraordinarias",
+    "El sueldo, el complemento de destino y el complemento específico",
+    "El sueldo, la productividad y las gratificaciones",
+    "El complemento de destino, el específico y los trienios"
    ],
    "c": 0,
    "e": "Art. 23 TREBEP.",
@@ -3133,10 +3133,10 @@
    "t": 4,
    "q": "Es causa de inadmisión de una solicitud de acceso a la información según la Ley 19/2013:",
    "o": [
-    "Que la información tenga más de un año",
-    "Que el solicitante no motive su petición",
-    "Que se refiera a información para cuya divulgación sea necesaria una acción previa de reelaboración",
-    "Que el solicitante no sea español"
+    "Que la información tenga más de cinco años de antigüedad",
+    "Que el solicitante no explique los motivos de su petición",
+    "Que la información exija una acción previa de reelaboración",
+    "Que el solicitante no tenga la nacionalidad española"
    ],
    "c": 2,
    "e": "Art. 18.1.c Ley 19/2013; el acceso no exige motivación (art. 17.3).",
@@ -3223,10 +3223,10 @@
    "t": 5,
    "q": "Según la LO 1/2004, la violencia de género comprende la ejercida sobre las mujeres por:",
    "o": [
-    "Únicamente sus parejas actuales",
-    "Cualquier persona de su entorno familiar",
-    "Solo sus cónyuges con convivencia",
-    "Quienes sean o hayan sido sus cónyuges o estén o hayan estado ligados a ellas por relaciones similares de afectividad, aun sin convivencia"
+    "Cualquier hombre de su entorno familiar, aun sin convivencia",
+    "Sus cónyuges o parejas actuales, siempre que haya convivencia",
+    "Cualquier hombre, exista o no una relación previa",
+    "Quienes sean o hayan sido sus cónyuges o parejas, aun sin convivencia"
    ],
    "c": 3,
    "e": "Art. 1 LO 1/2004.",
@@ -3238,10 +3238,10 @@
    "t": 5,
    "q": "La funcionaria víctima de violencia de género tiene derecho a una excedencia:",
    "o": [
-    "Tras dos años de servicios",
-    "Sin necesidad de haber prestado un tiempo mínimo de servicios",
-    "Solo si tiene hijos menores",
-    "Tras cinco años de servicios"
+    "Tras haber prestado un año de servicios previos",
+    "Sin exigir un tiempo mínimo de servicios previos",
+    "Solo si tiene a su cargo hijos menores de edad",
+    "Tras haber prestado cinco años de servicios previos"
    ],
    "c": 1,
    "e": "Art. 89.5 TREBEP: con reserva del puesto los primeros seis meses, prorrogables.",
@@ -3283,10 +3283,10 @@
    "t": 5,
    "q": "La Ley 4/2023 exige para la rectificación registral de la mención del sexo:",
    "o": [
-    "Un informe médico de disforia de género",
-    "Una sentencia judicial en todo caso",
-    "Haber seguido un tratamiento hormonal durante dos años",
-    "Una solicitud que se ratifica en una segunda comparecencia en un plazo máximo de tres meses"
+    "Un informe médico o psicológico de disforia de género",
+    "Una sentencia judicial firme que autorice el cambio",
+    "Un tratamiento hormonal de al menos dos años",
+    "Una solicitud ratificada en una segunda comparecencia"
    ],
    "c": 3,
    "e": "La ley no exige informes médicos ni tratamientos; la persona ratifica su solicitud en un plazo máximo de tres meses.",
@@ -3300,7 +3300,7 @@
    "o": [
     "La Autoridad Independiente para la Igualdad de Trato y la No Discriminación",
     "La Delegación del Gobierno contra la Violencia de Género",
-    "El Consejo Estatal de las Personas con Discapacidad",
+    "El Consejo Nacional de la Discapacidad",
     "El Instituto de las Mujeres"
    ],
    "c": 0,
@@ -3373,10 +3373,10 @@
    "t": 5,
    "q": "El documento en el que se determinan las modalidades de intervención más adecuadas para la persona dependiente se denomina:",
    "o": [
-    "Baremo de valoración",
-    "Programa Individual de Atención (PIA)",
-    "Plan de Igualdad",
-    "Informe de impacto"
+    "Baremo de Valoración de la Dependencia",
+    "Programa Individual de Atención",
+    "Catálogo de Servicios de Atención",
+    "Plan Personal de Autonomía"
    ],
    "c": 1,
    "e": "Tras la valoración del grado se elabora el PIA.",
@@ -3388,10 +3388,10 @@
    "t": 5,
    "q": "La reforma constitucional de 2024 modificó el artículo 49 para:",
    "o": [
-    "Introducir la paridad electoral",
-    "Regular la dependencia",
-    "Reconocer el derecho a la vivienda",
-    "Sustituir el término «disminuidos» por «personas con discapacidad» y reforzar su autonomía e inclusión"
+    "Reconocer como derecho subjetivo las ayudas a la dependencia",
+    "Exigir la paridad entre mujeres y hombres en las candidaturas",
+    "Elevar al 10 % la reserva de empleo público por discapacidad",
+    "Hablar de «personas con discapacidad» y reforzar su autonomía"
    ],
    "c": 3,
    "e": "Reforma del art. 49 CE publicada en febrero de 2024.",
@@ -3403,10 +3403,10 @@
    "t": 6,
    "q": "Según la LSSI, el envío de comunicaciones comerciales por correo electrónico sin solicitud o autorización previa del destinatario:",
    "o": [
-    "Está permitido si el mensaje incluye la palabra «publicidad»",
-    "Está permitido siempre que el remitente sea una empresa española",
-    "Solo está prohibido para menores de edad",
-    "Está prohibido, salvo que exista una relación contractual previa y se refiera a productos similares"
+    "Está permitido, si el asunto incluye la palabra «publicidad»",
+    "Está permitido, si el remitente es una empresa de la Unión Europea",
+    "Está prohibido en todo caso, aunque exista una relación contractual",
+    "Está prohibido, salvo relación contractual previa y productos similares"
    ],
    "c": 3,
    "e": "Art. 21 Ley 34/2002; además debe ofrecerse en cada envío un medio sencillo y gratuito de oposición.",
@@ -3418,10 +3418,10 @@
    "t": 6,
    "q": "Según la LSSI, NO requieren el consentimiento del usuario las cookies:",
    "o": [
-    "De análisis estadístico de terceros",
-    "Estrictamente necesarias para prestar un servicio expresamente solicitado por el usuario",
-    "De redes sociales",
-    "De publicidad comportamental"
+    "De análisis estadístico instaladas por un tercero",
+    "Imprescindibles para un servicio que el usuario ha pedido",
+    "De personalización de la publicidad según la navegación",
+    "De redes sociales insertadas en la página visitada"
    ],
    "c": 1,
    "e": "Art. 22.2 Ley 34/2002.",
@@ -3448,10 +3448,10 @@
    "t": 6,
    "q": "La firma electrónica cualificada es una firma electrónica avanzada que además:",
    "o": [
-    "Se realiza con usuario y contraseña",
-    "Se incorpora como imagen escaneada de la firma manuscrita",
-    "Se crea mediante un dispositivo cualificado de creación de firma y se basa en un certificado cualificado",
-    "Solo puede usarse en el ámbito nacional"
+    "Usa un certificado cualificado, aunque no un dispositivo cualificado",
+    "Incorpora un sello de tiempo emitido por una Administración",
+    "Usa un dispositivo cualificado y un certificado cualificado",
+    "Solo tiene efectos en el Estado miembro que la reconoce"
    ],
    "c": 2,
    "e": "Art. 3.12 eIDAS; su efecto jurídico es equivalente al de la firma manuscrita.",
@@ -3538,13 +3538,13 @@
    "t": 6,
    "q": "El DNI 4.0, expedido desde 2021, se caracteriza por:",
    "o": [
-    "Ser solo una aplicación móvil",
-    "Carecer de certificados electrónicos",
-    "Adaptarse al Reglamento europeo de documentos de identidad e incluir un código QR",
-    "Ser el primero con chip criptográfico"
+    "Ser el primer DNI que incorpora un chip criptográfico",
+    "Ser una aplicación móvil que sustituye a la tarjeta física",
+    "Adaptarse al Reglamento europeo de documentos de identidad",
+    "Prescindir de los certificados electrónicos de firma"
    ],
    "c": 2,
-   "e": "El DNIe con chip apareció en 2006; el DNI 3.0 (2015) añadió NFC.",
+   "e": "Se adapta al Reglamento (UE) 2019/1157 e incluye un código QR. El DNIe con chip apareció en 2006; el DNI 3.0 (2015) añadió NFC.",
    "src": "propia"
   },
   {
@@ -3568,10 +3568,10 @@
    "t": 6,
    "q": "La Carta de Derechos Digitales adoptada en España en 2021 tiene carácter:",
    "o": [
-    "De real decreto",
-    "De ley orgánica",
+    "De ley ordinaria, aprobada por las Cortes",
+    "De real decreto, aprobado por el Gobierno",
     "No normativo: es un marco de referencia",
-    "De reglamento europeo"
+    "De ley orgánica, por afectar a derechos fundamentales"
    ],
    "c": 2,
    "e": "No crea derechos nuevos ni es una norma jurídica.",
@@ -3583,10 +3583,10 @@
    "t": 6,
    "q": "Según la Ley 6/2020, la identidad del solicitante de un certificado cualificado se verifica:",
    "o": [
-    "Mediante una declaración responsable",
-    "Solo por correo postal",
-    "Por su presencia física o por métodos que aporten una seguridad equivalente reconocidos",
-    "No es necesario verificarla"
+    "Por una declaración responsable que firma el propio solicitante",
+    "Por el envío de una copia del DNI por correo electrónico",
+    "Por su presencia física o por un método de seguridad equivalente",
+    "Por una llamada de comprobación al teléfono que ha facilitado"
    ],
    "c": 2,
    "e": "Ley 6/2020 en relación con el art. 24 del Reglamento eIDAS.",
@@ -3628,9 +3628,9 @@
    "t": 7,
    "q": "La base jurídica del interés legítimo NO puede invocarla:",
    "o": [
-    "Una empresa privada",
-    "Una asociación sin ánimo de lucro",
-    "Un profesional autónomo",
+    "Una empresa que previene el fraude entre sus clientes",
+    "Una asociación que informa a sus propios miembros",
+    "Un grupo empresarial que centraliza su gestión interna",
     "Una autoridad pública en el ejercicio de sus funciones"
    ],
    "c": 3,
@@ -3643,13 +3643,13 @@
    "t": 7,
    "q": "Son categorías especiales de datos según el artículo 9 del RGPD:",
    "o": [
-    "El número de teléfono",
-    "Los datos de salud, genéticos y biométricos dirigidos a identificar de forma unívoca",
-    "El nombre y los apellidos",
-    "La dirección postal"
+    "Los datos económicos, fiscales y de solvencia",
+    "Los datos de salud, genéticos y de afiliación sindical",
+    "Los datos de localización, contacto y navegación",
+    "Los datos laborales, académicos y profesionales"
    ],
    "c": 1,
-   "e": "Art. 9.1 RGPD; su tratamiento está prohibido salvo las excepciones previstas.",
+   "e": "Art. 9.1 RGPD: también origen étnico o racial, opiniones políticas, convicciones religiosas o filosóficas, datos biométricos para identificar de forma unívoca, y vida u orientación sexual. Su tratamiento está prohibido, salvo las excepciones previstas.",
    "src": "propia"
   },
   {
@@ -3673,10 +3673,10 @@
    "t": 7,
    "q": "El plazo para responder al ejercicio de un derecho del interesado es de:",
    "o": [
-    "72 horas",
+    "Quince días, prorrogables un mes más",
     "Un mes, prorrogable dos meses más",
-    "Tres meses",
-    "Diez días hábiles"
+    "Tres meses, sin posibilidad de prórroga",
+    "72 horas, prorrogables un mes más"
    ],
    "c": 1,
    "e": "Art. 12.3 RGPD.",
@@ -3688,10 +3688,10 @@
    "t": 7,
    "q": "La evaluación de impacto relativa a la protección de datos es obligatoria cuando:",
    "o": [
-    "Siempre que se usen ordenadores",
-    "El responsable sea una empresa",
-    "Se traten datos de más de 100 personas",
-    "Sea probable que el tratamiento entrañe un alto riesgo para los derechos y libertades"
+    "Se traten datos de más de cien personas a la vez",
+    "El responsable sea una empresa de más de 250 empleados",
+    "Los datos se conserven durante más de cinco años",
+    "Sea probable un alto riesgo para los derechos y libertades"
    ],
    "c": 3,
    "e": "Art. 35 RGPD.",
@@ -3718,10 +3718,10 @@
    "t": 7,
    "q": "Según la LOPDGDD, cuando una Administración pública infringe la normativa de protección de datos:",
    "o": [
-    "Se le impone una multa de hasta 20 millones de euros",
-    "No hay ninguna consecuencia",
-    "Se dicta una resolución que declara la infracción y fija medidas correctoras, sin imponer multa",
-    "Se suspende a su titular"
+    "Se impone una multa de hasta 20 millones de euros",
+    "Se impone una multa reducida a la mitad de su cuantía",
+    "Se declara la infracción y se fijan medidas, sin imponer multa",
+    "Se archiva, porque la LOPDGDD no se aplica al sector público"
    ],
    "c": 2,
    "e": "Art. 77 LOPDGDD (la redacción de 2018 hablaba de «apercibimiento»).",
@@ -3733,10 +3733,10 @@
    "t": 7,
    "q": "Las imágenes de videovigilancia deben suprimirse, con carácter general, en el plazo máximo de:",
    "o": [
-    "Una semana",
-    "Un año",
+    "Quince días desde su captación",
+    "Tres meses desde su captación",
     "Un mes desde su captación",
-    "Tres meses"
+    "Un año desde su captación"
    ],
    "c": 2,
    "e": "Art. 22.3 LOPDGDD, salvo que se conserven para acreditar actos contra personas, bienes o instalaciones.",
@@ -3808,9 +3808,9 @@
    "t": 7,
    "q": "La sanción máxima del Reglamento de IA por prácticas prohibidas asciende a:",
    "o": [
-    "1 millón de euros",
-    "10 millones de euros o el 2 %",
-    "20 millones de euros o el 4 %",
+    "20 millones de euros o el 4 % del volumen de negocio mundial",
+    "15 millones de euros o el 3 % del volumen de negocio mundial",
+    "7,5 millones de euros o el 1 % del volumen de negocio mundial",
     "35 millones de euros o el 7 % del volumen de negocio mundial"
    ],
    "c": 3,
@@ -3884,9 +3884,9 @@
    "q": "La tramitación de urgencia de un procedimiento reduce los plazos a la mitad, salvo los relativos a:",
    "o": [
     "La presentación de solicitudes y recursos",
-    "Los informes preceptivos",
-    "La audiencia",
-    "La práctica de la prueba"
+    "La emisión de los informes preceptivos",
+    "El trámite de audiencia a los interesados",
+    "La práctica de la prueba admitida"
    ],
    "c": 0,
    "e": "Art. 33.1 Ley 39/2015.",
@@ -3913,10 +3913,10 @@
    "t": 8,
    "q": "Según el ENS, la categoría de seguridad de un sistema se determina:",
    "o": [
-    "Por el nivel más alto alcanzado por cualquiera de sus dimensiones de seguridad",
-    "Por el presupuesto del sistema",
-    "Por el número de usuarios",
-    "Por la media de los niveles de sus dimensiones"
+    "Por el nivel más alto de cualquiera de sus dimensiones",
+    "Por la media de los niveles de sus dimensiones",
+    "Por el nivel de la dimensión de confidencialidad",
+    "Por el número de usuarios y el coste del sistema"
    ],
    "c": 0,
    "e": "Anexo I del RD 311/2022.",
@@ -3958,13 +3958,13 @@
    "t": 8,
    "q": "Las dimensiones de la interoperabilidad que contempla el ENI son:",
    "o": [
-    "Organizativa, semántica y técnica (además de la temporal)",
-    "Básica, media y alta",
+    "Organizativa, semántica y técnica",
+    "Jurídica, económica y social",
     "Física, lógica y de red",
-    "Jurídica, económica y social exclusivamente"
+    "Preventiva, reactiva y correctiva"
    ],
    "c": 0,
-   "e": "RD 4/2010.",
+   "e": "RD 4/2010 (ENI). A estas tres dimensiones se suma la temporal, que garantiza el acceso a la información a lo largo del tiempo.",
    "src": "propia"
   },
   {
@@ -3973,10 +3973,10 @@
    "t": 9,
    "q": "La sede electrónica se identifica mediante:",
    "o": [
-    "Certificados cualificados de autenticación de sitio web o medio equivalente",
-    "Un sello de tiempo",
-    "Un código QR",
-    "El DNI electrónico del titular"
+    "Un certificado cualificado de autenticación de sitio web",
+    "Un sello electrónico del titular de la sede",
+    "Un código seguro de verificación en cada página",
+    "Un sello de tiempo de la autoridad de certificación"
    ],
    "c": 0,
    "e": "Art. 38.6 Ley 40/2015.",
@@ -3988,10 +3988,10 @@
    "t": 9,
    "q": "El principio del RD 203/2021 que supone proporcionar servicios precumplimentados y anticiparse a las necesidades de los usuarios es el de:",
    "o": [
-    "Interoperabilidad",
+    "Neutralidad tecnológica y adaptabilidad",
     "Personalización y proactividad",
-    "Neutralidad tecnológica",
-    "Proporcionalidad"
+    "Facilidad de uso",
+    "Interoperabilidad"
    ],
    "c": 1,
    "e": "Art. 2 RD 203/2021.",
@@ -4003,10 +4003,10 @@
    "t": 9,
    "q": "En la actuación administrativa automatizada, los sistemas de firma utilizables son:",
    "o": [
-    "Cl@ve PIN",
-    "La firma manuscrita digitalizada",
-    "El sello electrónico de Administración, órgano u organismo, o el código seguro de verificación",
-    "La firma del ciudadano interesado"
+    "El certificado del DNI electrónico y el sello de tiempo",
+    "La firma del titular del órgano y Cl@ve Permanente",
+    "El sello electrónico y el código seguro de verificación",
+    "El certificado de empleado público y Cl@ve Firma"
    ],
    "c": 2,
    "e": "Art. 42 Ley 40/2015.",
@@ -4048,10 +4048,10 @@
    "t": 9,
    "q": "El Sistema de Interconexión de Registros (SIR) permite:",
    "o": [
-    "El intercambio electrónico de asientos registrales entre Administraciones",
-    "El pago de tasas",
-    "La firma de documentos en la nube",
-    "La validación de certificados"
+    "Intercambiar asientos registrales entre Administraciones",
+    "Consultar datos de un ciudadano en otra Administración",
+    "Firmar documentos con certificados en la nube",
+    "Enviar notificaciones electrónicas a los ciudadanos"
    ],
    "c": 0,
    "e": "SIR utiliza el estándar SICRES.",
@@ -4063,9 +4063,9 @@
    "t": 9,
    "q": "El punto único en el que el ciudadano puede consultar las notificaciones de las distintas Administraciones es:",
    "o": [
-    "Notific@",
-    "ORVE",
-    "El Tablón Edictal Único",
+    "El Tablón Edictal Único (TEÚ) del BOE",
+    "La Plataforma de Intermediación de Datos (PID)",
+    "El Sistema de Interconexión de Registros (SIR)",
     "La Dirección Electrónica Habilitada única (DEHú)"
    ],
    "c": 3,
@@ -4153,9 +4153,9 @@
    "t": 9,
    "q": "El Punto de Acceso General electrónico de la AGE (administracion.gob.es) dispone de:",
    "o": [
-    "Un registro exclusivo para empresas",
-    "Una red privada propia",
-    "Un servicio de pago de nóminas",
+    "Un registro propio, exclusivo para empresas",
+    "Un tablón de anuncios que sustituye al del BOE",
+    "Una plataforma propia de licitación electrónica",
     "Una sede electrónica que da acceso a la Carpeta Ciudadana"
    ],
    "c": 3,
@@ -4303,10 +4303,10 @@
    "t": 1,
    "q": "Una característica propia de las arquitecturas RISC es:",
    "o": [
-    "Gran número de instrucciones complejas de longitud variable",
-    "Pocos registros internos",
-    "Instrucciones simples de longitud fija y arquitectura de carga y almacenamiento",
-    "Uso intensivo de microcódigo"
+    "Instrucciones complejas de longitud variable",
+    "Pocos registros de propósito general",
+    "Instrucciones simples de longitud fija",
+    "Operaciones aritméticas directas sobre memoria"
    ],
    "c": 2,
    "e": "ARM y RISC-V son RISC; x86 es CISC.",
@@ -4333,10 +4333,10 @@
    "t": 1,
    "q": "La memoria SRAM, frente a la DRAM:",
    "o": [
-    "Es más barata por bit",
-    "Es no volátil",
-    "No necesita refresco y es más rápida, por eso se usa en las cachés",
-    "Necesita refresco periódico"
+    "Necesita refresco y es más lenta",
+    "Es más barata por bit almacenado",
+    "No necesita refresco y es más rápida",
+    "Conserva los datos sin alimentación"
    ],
    "c": 2,
    "e": "La SRAM usa biestables; la DRAM, condensadores que deben refrescarse.",
@@ -4363,10 +4363,10 @@
    "t": 1,
    "q": "Un bus de direcciones de 32 líneas permite direccionar:",
    "o": [
-    "2³² posiciones de memoria (4 Gi posiciones)",
-    "2¹⁶ posiciones",
-    "32 posiciones",
-    "4 MiB"
+    "2³² posiciones de memoria",
+    "2¹⁶ posiciones de memoria",
+    "32² posiciones de memoria",
+    "2³¹ posiciones de memoria"
    ],
    "c": 0,
    "e": "n líneas direccionan 2ⁿ posiciones.",
@@ -4393,13 +4393,13 @@
    "t": 1,
    "q": "La detección de errores mediante un polinomio generador, muy utilizada en Ethernet, es el:",
    "o": [
-    "Código BCD",
+    "Código Hamming",
     "Bit de paridad",
-    "CRC (comprobación de redundancia cíclica)",
-    "Complemento a 1"
+    "CRC",
+    "Suma de comprobación"
    ],
    "c": 2,
-   "e": "Ethernet incluye un CRC de 32 bits en el campo FCS.",
+   "e": "CRC: comprobación de redundancia cíclica. Ethernet incluye uno de 32 bits en el campo FCS.",
    "src": "propia"
   },
   {
@@ -4423,10 +4423,10 @@
    "t": 2,
    "q": "El conector USB-C:",
    "o": [
-    "Implica siempre una velocidad de 40 Gbit/s",
-    "Es exclusivo de Apple",
-    "Solo sirve para carga",
-    "Es un formato de conector reversible que puede transportar distintas velocidades y protocolos"
+    "Indica siempre una velocidad mínima de 40 Gbit/s",
+    "Sirve solo para carga, sin transmisión de datos",
+    "Equivale a USB 3.2 en todos los dispositivos",
+    "Es un formato reversible que admite distintas velocidades y protocolos"
    ],
    "c": 3,
    "e": "Un puerto USB-C puede funcionar a velocidad USB 2.0 o hasta USB4/Thunderbolt.",
@@ -4453,13 +4453,13 @@
    "t": 2,
    "q": "El protocolo estándar de impresión en red basado en HTTP que utiliza CUPS es:",
    "o": [
-    "LPD exclusivamente",
-    "IPP (Internet Printing Protocol)",
+    "LPD",
+    "IPP",
     "SNMP",
-    "SMTP"
+    "SMB"
    ],
    "c": 1,
-   "e": "IPP usa el puerto TCP 631.",
+   "e": "IPP: Internet Printing Protocol. Usa el puerto TCP 631.",
    "src": "propia"
   },
   {
@@ -4513,10 +4513,10 @@
    "t": 2,
    "q": "El comando TRIM en un SSD sirve para:",
    "o": [
-    "Cifrar el contenido",
-    "Aumentar la velocidad de giro",
-    "Desfragmentar el disco",
-    "Informar al SSD de los bloques que ya no están en uso para gestionarlos eficientemente"
+    "Reorganizar los ficheros para que queden contiguos",
+    "Cifrar los bloques libres antes de reutilizarlos",
+    "Trasladar los ficheros poco usados a un disco lento",
+    "Informar al SSD de los bloques que ya no se usan"
    ],
    "c": 3,
    "e": "Mejora el rendimiento y la vida útil del SSD.",
@@ -4618,10 +4618,10 @@
    "t": 3,
    "q": "Un tipo abstracto de datos (TAD) se caracteriza por:",
    "o": [
-    "Definir valores y operaciones con independencia de su implementación",
-    "Almacenarse siempre en un vector",
-    "Depender obligatoriamente de un lenguaje concreto",
-    "No admitir operaciones"
+    "Definir valores y operaciones sin fijar su implementación",
+    "Fijar la representación en memoria de los datos",
+    "Almacenar siempre los datos en posiciones contiguas",
+    "Describir los datos sin indicar sus operaciones"
    ],
    "c": 0,
    "e": "El TAD separa la especificación de la implementación.",
@@ -4708,10 +4708,10 @@
    "t": 3,
    "q": "Un algoritmo de ordenación es estable cuando:",
    "o": [
-    "Tiene siempre complejidad O(n log n)",
-    "No usa memoria adicional",
-    "Funciona con cualquier tipo de dato",
-    "Mantiene el orden relativo de los elementos con claves iguales"
+    "Tarda lo mismo en el mejor y en el peor caso",
+    "No necesita memoria adicional para ordenar",
+    "Reduce las comparaciones si ya están ordenadas",
+    "Mantiene el orden relativo de las claves iguales"
    ],
    "c": 3,
    "e": "Mergesort e inserción son estables; quicksort y heapsort no.",
@@ -4754,12 +4754,12 @@
    "q": "El formato PDF/A está pensado para:",
    "o": [
     "La edición colaborativa en línea",
-    "La animación vectorial",
-    "La compresión de vídeo",
-    "El archivo a largo plazo y prohíbe, entre otros, el cifrado y el JavaScript"
+    "El intercambio previo a la imprenta",
+    "Los formularios con JavaScript",
+    "El archivo a largo plazo"
    ],
    "c": 3,
-   "e": "ISO 19005; exige incrustar las fuentes.",
+   "e": "ISO 19005: exige incrustar las fuentes y prohíbe, entre otros, el cifrado y el JavaScript. El formato para imprenta es PDF/X.",
    "src": "propia"
   },
   {
@@ -4783,10 +4783,10 @@
    "t": 4,
    "q": "El tipo de núcleo de Linux es:",
    "o": [
-    "Microkernel puro",
+    "Microkernel con servidores de usuario",
     "Monolítico con módulos cargables",
-    "Híbrido como Windows NT",
-    "Exokernel"
+    "Híbrido, como Windows NT y XNU",
+    "Exokernel con bibliotecas de sistema"
    ],
    "c": 1,
    "e": "Windows NT y XNU son híbridos; Minix y QNX, microkernels.",
@@ -4813,10 +4813,10 @@
    "t": 4,
    "q": "La anomalía de Belady consiste en que, al aumentar el número de marcos de página:",
    "o": [
-    "Aumentan los fallos de página con el algoritmo FIFO",
-    "Se produce un interbloqueo",
-    "Desaparece la memoria virtual",
-    "Disminuye siempre el rendimiento"
+    "Aumentan los fallos de página con FIFO",
+    "Aumentan los fallos de página con LRU",
+    "Se produce un interbloqueo entre procesos",
+    "Crece la fragmentación interna de las páginas"
    ],
    "c": 0,
    "e": "LRU y el algoritmo óptimo no la sufren.",
@@ -4829,9 +4829,9 @@
    "q": "Una situación en la que el sistema dedica más tiempo a paginar que a ejecutar procesos se denomina:",
    "o": [
     "Hiperpaginación (thrashing)",
-    "Interbloqueo",
-    "Fragmentación interna",
-    "Inanición"
+    "Interbloqueo (deadlock)",
+    "Inanición (starvation)",
+    "Fragmentación interna"
    ],
    "c": 0,
    "e": "Se produce cuando los procesos no disponen de suficientes marcos.",
@@ -4874,12 +4874,12 @@
    "q": "El entorno de ejecución que sustituyó a la máquina virtual Dalvik en Android a partir de la versión 5.0 es:",
    "o": [
     "JVM",
-    "ART (Android Runtime)",
+    "ART",
     "CLR",
     "V8"
    ],
    "c": 1,
-   "e": "Los ejecutables siguen usando el formato .dex.",
+   "e": "ART: Android Runtime. Los ejecutables siguen usando el formato .dex.",
    "src": "propia"
   },
   {
@@ -4918,10 +4918,10 @@
    "t": 5,
    "q": "La independencia física de los datos permite:",
    "o": [
-    "Modificar el almacenamiento físico sin afectar al esquema conceptual",
-    "Eliminar el diccionario de datos",
-    "Prescindir del SGBD",
-    "Cambiar el esquema conceptual sin afectar a las vistas"
+    "Cambiar el almacenamiento sin tocar el esquema conceptual",
+    "Cambiar el esquema conceptual sin tocar las vistas",
+    "Cambiar el SGBD sin tener que migrar los datos",
+    "Cambiar las vistas sin revisar los permisos"
    ],
    "c": 0,
    "e": "La independencia lógica protege las vistas ante cambios del esquema conceptual.",
@@ -4934,7 +4934,7 @@
    "q": "El componente del SGBD que contiene los metadatos (tablas, columnas, usuarios y privilegios) es:",
    "o": [
     "El gestor de bloqueos",
-    "El diccionario de datos o catálogo",
+    "El diccionario de datos",
     "El registro de transacciones",
     "El optimizador de consultas"
    ],
@@ -4993,10 +4993,10 @@
    "t": 5,
    "q": "Una clave ajena:",
    "o": [
-    "No puede ser nula en ningún caso",
+    "No admite valores nulos ni valores repetidos",
     "Referencia la clave primaria de otra relación y puede repetirse",
-    "Es siempre la clave primaria de su propia tabla",
-    "No puede contener valores repetidos"
+    "Identifica de forma única cada fila de su tabla",
+    "Se crea siempre con un índice único asociado"
    ],
    "c": 1,
    "e": "Garantiza la integridad referencial.",
@@ -5011,7 +5011,7 @@
     "Lo asigna el usuario y puede cambiar",
     "Coincide con la clave primaria relacional",
     "Se reutiliza al borrar el objeto",
-    "Lo genera el sistema, es único e inmutable e independiente de los valores de los atributos"
+    "Lo genera el sistema y no cambia nunca"
    ],
    "c": 3,
    "e": "El OID garantiza la identidad del objeto.",
@@ -5053,9 +5053,9 @@
    "t": 5,
    "q": "MongoDB es una base de datos NoSQL de tipo:",
    "o": [
-    "Documental, que almacena documentos BSON",
-    "Orientada a grafos",
-    "Clave-valor pura",
+    "Documental",
+    "De grafos",
+    "Clave-valor",
     "De familias de columnas"
    ],
    "c": 0,
@@ -5099,9 +5099,9 @@
    "q": "Redis es una base de datos NoSQL principalmente de tipo:",
    "o": [
     "De grafos",
-    "Relacional",
     "Documental",
-    "Clave-valor en memoria"
+    "De familias de columnas",
+    "Clave-valor"
    ],
    "c": 3,
    "e": "Muy usada como caché.",
@@ -5158,13 +5158,13 @@
    "t": 5,
    "q": "El mecanismo de control de concurrencia que permite a los lectores ver una versión consistente de los datos sin bloquear a los escritores es:",
    "o": [
-    "La normalización",
-    "El particionamiento",
-    "El bloqueo exclusivo de tabla",
-    "MVCC (control de concurrencia multiversión)"
+    "2PL",
+    "WAL",
+    "ETL",
+    "MVCC"
    ],
    "c": 3,
-   "e": "Lo utilizan PostgreSQL y Oracle, entre otros.",
+   "e": "MVCC: control de concurrencia multiversión. Lo utilizan PostgreSQL y Oracle, entre otros. 2PL es el bloqueo en dos fases y WAL, el registro de escritura anticipada.",
    "src": "propia"
   },
   {
@@ -5173,10 +5173,10 @@
    "t": 5,
    "q": "Una base de datos objeto-relacional:",
    "o": [
-    "Extiende el modelo relacional con tipos definidos por el usuario, herencia y colecciones",
-    "Es una base de datos NoSQL de grafos",
-    "Prescinde de las tablas",
-    "Solo almacena documentos JSON"
+    "Añade tipos de usuario y herencia al modelo relacional",
+    "Sustituye las tablas por objetos persistentes",
+    "Guarda documentos JSON sin un esquema previo",
+    "Representa los datos con nodos y aristas"
    ],
    "c": 0,
    "e": "PostgreSQL y Oracle ofrecen capacidades objeto-relacionales (SQL:1999).",
@@ -5203,10 +5203,10 @@
    "t": 6,
    "q": "El aprendizaje por refuerzo se caracteriza por:",
    "o": [
-    "Reducir la dimensionalidad de los datos",
-    "Un agente que aprende mediante recompensas y penalizaciones al interactuar con un entorno",
-    "Entrenar con datos etiquetados",
-    "Agrupar datos por similitud"
+    "Aprender a partir de ejemplos etiquetados",
+    "Aprender mediante recompensas y penalizaciones",
+    "Agrupar datos por similitud, sin etiquetas",
+    "Reducir el número de variables de los datos"
    ],
    "c": 1,
    "e": "Se usa en robótica y juegos.",
@@ -5248,10 +5248,10 @@
    "t": 6,
    "q": "Las redes neuronales convolucionales (CNN) se utilizan especialmente en:",
    "o": [
-    "Bases de datos relacionales",
-    "Visión artificial y procesamiento de imágenes",
-    "Cifrado simétrico",
-    "Planificación de procesos"
+    "Procesamiento de transacciones",
+    "Procesamiento de imágenes",
+    "Planificación de procesos",
+    "Cifrado de comunicaciones"
    ],
    "c": 1,
    "e": "Las RNN y LSTM se orientan a secuencias.",
@@ -5323,10 +5323,10 @@
    "t": 6,
    "q": "El ataque que consiste en introducir instrucciones maliciosas en la entrada de un modelo de lenguaje para alterar su comportamiento se denomina:",
    "o": [
-    "Envenenamiento de caché DNS",
-    "Inyección de instrucciones (prompt injection)",
-    "Desbordamiento de búfer",
-    "Inyección SQL"
+    "Envenenamiento de datos",
+    "Inyección de instrucciones",
+    "Extracción del modelo",
+    "Inversión del modelo"
    ],
    "c": 1,
    "e": "El envenenamiento de datos, en cambio, manipula los datos de entrenamiento.",
@@ -5398,10 +5398,10 @@
    "t": 6,
    "q": "El enfoque de Ralph Kimball para construir un data warehouse se caracteriza por ser:",
    "o": [
-    "Sin modelado dimensional",
-    "Ascendente (bottom-up), basado en data marts dimensionales integrados con dimensiones conformadas",
-    "Descendente (top-down) con un almacén corporativo normalizado",
-    "Exclusivamente NoSQL"
+    "Descendente, con un almacén corporativo normalizado",
+    "Ascendente, con data marts dimensionales integrados",
+    "Descendente, con data marts que dependen del almacén",
+    "Ascendente, sin modelado dimensional de los datos"
    ],
    "c": 1,
    "e": "Inmon es top-down y normalizado.",
@@ -5428,10 +5428,10 @@
    "t": 6,
    "q": "Una dimensión lentamente cambiante de tipo 2:",
    "o": [
-    "Elimina el registro",
+    "Sobrescribe el valor y pierde el histórico",
     "Añade una columna con el valor anterior",
-    "Sobrescribe el valor anterior",
-    "Inserta una nueva fila con fechas de vigencia y conserva el histórico"
+    "Guarda los cambios en una minidimensión",
+    "Inserta una fila nueva y conserva el histórico"
    ],
    "c": 3,
    "e": "El tipo 1 sobrescribe y el tipo 3 guarda el valor anterior en una columna.",
@@ -5473,10 +5473,10 @@
    "t": 6,
    "q": "Las cuatro perspectivas del Cuadro de Mando Integral de Kaplan y Norton son:",
    "o": [
-    "Ventas, compras, personal y logística",
-    "Estratégica, táctica, operativa y de control",
+    "Estratégica, táctica, operativa y de control interno",
+    "Económica, legal, técnica y social",
     "Financiera, de clientes, de procesos internos y de aprendizaje y crecimiento",
-    "Económica, legal, técnica y social"
+    "Financiera, comercial, logística y de recursos humanos"
    ],
    "c": 2,
    "e": "Balanced Scorecard.",
@@ -5548,9 +5548,9 @@
    "t": 1,
    "q": "La cardinalidad de participación (0,N) de una entidad en una relación indica que su participación es:",
    "o": [
-    "Opcional y puede relacionarse con muchas ocurrencias",
+    "Opcional y múltiple",
     "Obligatoria y múltiple",
-    "Imposible",
+    "Opcional y única",
     "Obligatoria y única"
    ],
    "c": 0,
@@ -5563,10 +5563,10 @@
    "t": 1,
    "q": "En una relación 1:N del modelo E/R, al pasar al modelo relacional:",
    "o": [
-    "Se crea siempre una tabla nueva",
-    "La clave del lado N pasa al lado 1",
-    "Se fusionan ambas tablas",
-    "La clave primaria del lado 1 se propaga como clave ajena a la tabla del lado N"
+    "La clave del lado N pasa como ajena a la tabla del lado 1",
+    "Se crea siempre una tabla nueva con las dos claves",
+    "Las dos entidades se fusionan en una sola tabla",
+    "La clave del lado 1 pasa como ajena a la tabla del lado N"
    ],
    "c": 3,
    "e": "Las relaciones N:M sí generan una tabla nueva.",
@@ -5608,10 +5608,10 @@
    "t": 1,
    "q": "La anomalía por la que hay que modificar el mismo dato en varias filas para mantener la coherencia se denomina anomalía de:",
    "o": [
-    "Integridad referencial",
     "Inserción",
     "Borrado",
-    "Modificación o actualización"
+    "Lectura",
+    "Modificación"
    ],
    "c": 3,
    "e": "La normalización evita las anomalías de inserción, modificación y borrado.",
@@ -5743,10 +5743,10 @@
    "t": 2,
    "q": "En una sentencia switch de Java o C, si un caso no termina con break:",
    "o": [
-    "Se sale del switch automáticamente",
-    "Se repite el mismo caso",
+    "Se sale del switch sin ejecutar nada más",
+    "Se vuelve a evaluar la condición",
     "Se produce un error de compilación",
-    "La ejecución continúa con el caso siguiente"
+    "Se sigue ejecutando el caso siguiente"
    ],
    "c": 3,
    "e": "Comportamiento conocido como fall-through.",
@@ -5758,10 +5758,10 @@
    "t": 2,
    "q": "La recursividad de cola se caracteriza porque:",
    "o": [
-    "No tiene caso base",
-    "La llamada recursiva es la última operación del subprograma",
-    "Solo existe en lenguajes funcionales",
-    "Usa dos llamadas recursivas"
+    "El subprograma se llama a sí mismo dos veces",
+    "La llamada recursiva es la última operación",
+    "El caso base se comprueba después de llamar",
+    "Dos subprogramas se llaman el uno al otro"
    ],
    "c": 1,
    "e": "Algunos compiladores la optimizan como un bucle.",
@@ -5836,7 +5836,7 @@
     "%",
     "?",
     "*",
-    "_ (guion bajo)"
+    "_"
    ],
    "c": 3,
    "e": "% representa cualquier secuencia de caracteres.",
@@ -5849,9 +5849,9 @@
    "q": "Un FULL OUTER JOIN devuelve:",
    "o": [
     "Todas las filas de ambas tablas, con NULL donde no haya coincidencia",
-    "Solo las filas de la tabla izquierda",
-    "El producto cartesiano",
-    "Solo las filas coincidentes"
+    "Todas las filas de la izquierda, con NULL donde falte la derecha",
+    "Solo las filas que coinciden en ambas tablas",
+    "Todas las combinaciones de filas de ambas tablas"
    ],
    "c": 0,
    "e": "LEFT JOIN conserva solo las de la izquierda.",
@@ -5893,10 +5893,10 @@
    "t": 3,
    "q": "Un disparador INSTEAD OF se usa habitualmente sobre:",
    "o": [
-    "Usuarios",
+    "Índices",
     "Secuencias",
-    "Vistas, para sustituir la operación de modificación",
-    "Índices"
+    "Vistas",
+    "Usuarios"
    ],
    "c": 2,
    "e": "Permite actualizar vistas que no son actualizables directamente.",
@@ -5938,10 +5938,10 @@
    "t": 4,
    "q": "En Java, una clase puede:",
    "o": [
-    "Implementar una sola interfaz",
-    "No implementar ninguna interfaz nunca",
+    "Extender varias clases e implementar varias interfaces",
+    "Extender varias clases e implementar una sola interfaz",
     "Extender una sola clase e implementar varias interfaces",
-    "Extender varias clases"
+    "Extender una sola clase e implementar una sola interfaz"
    ],
    "c": 2,
    "e": "Java no admite la herencia múltiple de clases.",
@@ -5998,10 +5998,10 @@
    "t": 4,
    "q": "En un diagrama de casos de uso, la relación «include» indica que:",
    "o": [
-    "El caso base incorpora siempre el comportamiento del caso incluido",
-    "Dos casos de uso son incompatibles",
-    "El caso extendido añade comportamiento opcional",
-    "Un actor hereda de otro"
+    "El caso base incorpora siempre el caso incluido",
+    "El caso incluido añade un comportamiento opcional",
+    "El caso base hereda del caso incluido",
+    "El caso incluido solo se ejecuta si falla el base"
    ],
    "c": 0,
    "e": "«extend» añade comportamiento opcional o condicional.",
@@ -6148,10 +6148,10 @@
    "t": 5,
    "q": "El ORM de Microsoft para .NET es:",
    "o": [
-    "Doctrine",
-    "Entity Framework Core",
     "Hibernate",
-    "SQLAlchemy"
+    "Entity Framework Core",
+    "SQLAlchemy",
+    "Jakarta Persistence"
    ],
    "c": 1,
    "e": "Hibernate es el ORM más extendido en Java.",
@@ -6313,10 +6313,10 @@
    "t": 6,
    "q": "Un JSON Web Token (JWT) firmado:",
    "o": [
-    "Solo se usa en SOAP",
-    "Garantiza la integridad pero su contenido es legible si no se cifra",
-    "No puede contener información del usuario",
-    "Está siempre cifrado"
+    "Es confidencial, porque su contenido va cifrado",
+    "Es íntegro, pero cualquiera puede leer su contenido",
+    "Es confidencial, pero cualquiera puede modificarlo",
+    "Es válido siempre, porque no puede caducar"
    ],
    "c": 1,
    "e": "El cifrado se obtiene con JWE.",
@@ -6328,13 +6328,13 @@
    "t": 7,
    "q": "El estándar que define el lenguaje JavaScript es:",
    "o": [
-    "WCAG",
     "RFC 8259",
-    "ECMAScript (ECMA-262)",
-    "ISO 9075"
+    "ISO 9075",
+    "ECMA-262",
+    "ECMA-335"
    ],
    "c": 2,
-   "e": "ES6 (ES2015) fue una gran revisión.",
+   "e": "ECMAScript es el nombre del lenguaje en la norma; ES6 (ES2015) fue una gran revisión. La RFC 8259 define JSON; ISO 9075, SQL, y ECMA-335, la CLI de .NET.",
    "src": "propia"
   },
   {
@@ -6373,10 +6373,10 @@
    "t": 7,
    "q": "Un documento XML válido es aquel que:",
    "o": [
-    "Está bien formado y se ajusta a su DTD o esquema XSD",
-    "Se abre en un navegador",
-    "Solo usa etiquetas en minúsculas",
-    "No contiene atributos"
+    "Está bien formado y cumple su DTD o su XSD",
+    "Está bien formado, aunque no tenga DTD ni XSD",
+    "Tiene todas las etiquetas en minúsculas",
+    "Se puede mostrar en cualquier navegador"
    ],
    "c": 0,
    "e": "Bien formado significa que cumple la sintaxis de XML.",
@@ -6419,9 +6419,9 @@
    "q": "Una aplicación web progresiva (PWA) requiere, entre otros elementos:",
    "o": [
     "HTTPS, un manifiesto web y un service worker",
-    "Un servidor PHP",
-    "Un plugin de Flash",
-    "Una tienda de aplicaciones"
+    "HTTPS, PHP y una base de datos",
+    "Un paquete APK y una tienda",
+    "Un complemento del navegador"
    ],
    "c": 0,
    "e": "Así puede instalarse y funcionar sin conexión.",
@@ -6508,10 +6508,10 @@
    "t": 8,
    "q": "El modelo de amenazas STRIDE incluye, entre otras, la amenaza de:",
    "o": [
-    "Compilación",
-    "Normalización",
+    "Envenenamiento de la caché",
+    "Ingeniería social",
     "Elevación de privilegios",
-    "Indexación"
+    "Fuerza bruta"
    ],
    "c": 2,
    "e": "Suplantación, manipulación, repudio, revelación de información, denegación de servicio y elevación de privilegios.",
@@ -6523,13 +6523,13 @@
    "t": 8,
    "q": "El análisis de seguridad que detecta vulnerabilidades en las dependencias de terceros de una aplicación se denomina:",
    "o": [
-    "SCA (análisis de composición del software)",
+    "SCA",
+    "SAST",
     "DAST",
-    "Fuzzing",
-    "SAST"
+    "RASP"
    ],
    "c": 0,
-   "e": "SAST analiza el código propio y DAST la aplicación en ejecución.",
+   "e": "SCA: análisis de composición del software. SAST analiza el código propio y DAST, la aplicación en ejecución.",
    "src": "propia"
   },
   {
@@ -6538,10 +6538,10 @@
    "t": 8,
    "q": "Para almacenar contraseñas de forma segura se recomienda:",
    "o": [
-    "Cifrarlas con una clave fija en el código",
-    "MD5 sin sal",
-    "Una función de derivación lenta con sal, como bcrypt o Argon2",
-    "Guardarlas en texto claro en una tabla protegida"
+    "Un resumen rápido con sal, como SHA-1",
+    "Un cifrado con clave fija, como AES",
+    "Una función lenta con sal, como Argon2",
+    "Una codificación reversible, como Base64"
    ],
    "c": 2,
    "e": "Las funciones lentas dificultan los ataques de fuerza bruta.",
@@ -6554,12 +6554,12 @@
    "q": "El ataque que fuerza a un usuario autenticado a ejecutar una acción no deseada en una aplicación web se denomina:",
    "o": [
     "XSS",
-    "Clickjacking",
-    "CSRF (falsificación de petición en sitios cruzados)",
-    "Inyección SQL"
+    "SSRF",
+    "CSRF",
+    "SQLi"
    ],
    "c": 2,
-   "e": "Se mitiga con tokens antifalsificación y el atributo SameSite.",
+   "e": "CSRF: falsificación de petición en sitios cruzados. Se mitiga con tokens antifalsificación y el atributo SameSite.",
    "src": "propia"
   },
   {
@@ -6658,10 +6658,10 @@
    "t": 9,
    "q": "Las pruebas de caja negra:",
    "o": [
-    "Solo se aplican a bases de datos",
-    "Se basan en la especificación funcional sin conocer el código interno",
-    "Miden la cobertura de sentencias",
-    "Requieren conocer el código fuente"
+    "Parten del código, para recorrer todos sus caminos",
+    "Parten de la especificación, sin conocer el código",
+    "Miden la cobertura de sentencias y de ramas",
+    "Analizan el código sin llegar a ejecutarlo"
    ],
    "c": 1,
    "e": "Técnicas: particiones de equivalencia y valores límite.",
@@ -6841,7 +6841,7 @@
     "Reservar todo el espacio físico al crear el volumen",
     "Guardar una sola vez los bloques que están repetidos",
     "Mover a discos lentos los datos que se usan poco",
-    "Asignar el espacio físico a medida que se escribe"
+    "Asignar el espacio físico a medida que se escribe, aunque el volumen anuncie un tamaño mayor"
    ],
    "c": 3,
    "e": "Exige vigilar la ocupación real para evitar quedarse sin espacio.",
@@ -6868,7 +6868,7 @@
    "t": 2,
    "q": "Una instantánea (snapshot) de una máquina virtual:",
    "o": [
-    "No sustituye a una copia, porque depende del disco original",
+    "No sustituye a una copia, porque depende del almacenamiento original y se pierde con él",
     "Sustituye a una copia, porque duplica el disco completo",
     "No se puede hacer con la máquina en marcha",
     "Se guarda siempre en una cabina distinta de la original"
@@ -6988,7 +6988,7 @@
    "t": 3,
    "q": "En el modelo de cloud PaaS, el cliente gestiona:",
    "o": [
-    "Sus aplicaciones y sus datos",
+    "Sus aplicaciones y sus datos, sin administrar los servidores ni el sistema operativo",
     "El sistema operativo y el entorno de ejecución",
     "Los hipervisores y el almacenamiento físico",
     "Solo los usuarios y los ajustes de una aplicación ajena"
@@ -7154,7 +7154,7 @@
    "q": "La función de seguridad de puerto (port security) de un switch permite:",
    "o": [
     "Cifrar el tráfico que entra y sale por un puerto",
-    "Limitar las direcciones MAC que pueden usar un puerto",
+    "Limitar qué direcciones MAC, y cuántas, pueden conectarse a través de un puerto",
     "Bloquear los puertos TCP que no se utilizan",
     "Autenticar al usuario del puerto contra un servidor RADIUS"
    ],
@@ -7201,7 +7201,7 @@
     "Evitar los bucles de capa 2 entre varios conmutadores",
     "Cifrar el tráfico sensible entre dos conmutadores",
     "Sumar varios enlaces físicos en un único enlace lógico",
-    "Dar prioridad a determinados tipos de tráfico, como la voz"
+    "Dar prioridad a determinados tipos de tráfico, como la voz, cuando la red se congestiona"
    ],
    "c": 3,
    "e": "En 802.1Q, el campo PCP permite marcar la prioridad de las tramas.",
@@ -7231,7 +7231,7 @@
     "Tolerante a fallos, con dos rutas activas a la vez",
     "Con componentes redundantes y una sola ruta de distribución",
     "Básico, sin redundancia de componentes ni de rutas",
-    "Mantenible de forma concurrente, sin parar el servicio"
+    "Mantenible de forma concurrente: permite intervenir en los equipos sin parar el servicio"
    ],
    "c": 3,
    "e": "El Tier IV es tolerante a fallos.",
@@ -7694,7 +7694,7 @@
    "q": "En el establecimiento de una conexión TLS, el servidor acredita su identidad ante el cliente mediante:",
    "o": [
     "Una contraseña compartida que se acordó antes",
-    "Un certificado X.509 firmado por una autoridad",
+    "Un certificado X.509 firmado por una autoridad de certificación en la que confía el cliente",
     "Una cookie de sesión firmada por el navegador",
     "Su dirección IP, comprobada con una consulta inversa"
    ],
@@ -8251,7 +8251,7 @@
     "Para recuperar la contraseña original si el usuario la olvida",
     "Para reducir el tiempo que tarda en calcularse el resumen",
     "Para cifrar el resumen con la clave pública del servidor",
-    "Para que dos contraseñas iguales den resúmenes distintos"
+    "Para que dos contraseñas iguales den resúmenes distintos y no sirvan las tablas precalculadas"
    ],
    "c": 3,
    "e": "La sal es un valor aleatorio por usuario, que no necesita ser secreto.",
@@ -8519,7 +8519,7 @@
    "q": "Un puerto con port security en modo restrict recibe una MAC no autorizada. ¿Qué ocurre?",
    "o": [
     "Descarta sus tramas sin registrar la violación",
-    "Descarta sus tramas y registra la violación",
+    "Descarta las tramas no autorizadas, registra la violación y mantiene activo el puerto",
     "Desactiva el puerto y lo pasa a err-disabled",
     "Sustituye la MAC autorizada por la nueva"
    ],
@@ -8533,7 +8533,7 @@
    "t": 10,
    "q": "Los equipos de una VLAN nueva no reciben dirección del servidor DHCP, que está en otra VLAN. ¿Qué falta?",
    "o": [
-    "Un agente de reenvío DHCP en la interfaz de capa 3",
+    "Un agente de reenvío DHCP en la interfaz de capa 3 de esa VLAN, que apunte al servidor",
     "Un enlace agregado con LACP entre los dos conmutadores",
     "Activar PortFast en el puerto troncal de esa VLAN",
     "Declarar la VLAN nueva como VLAN nativa del troncal"
@@ -8581,7 +8581,7 @@
     "En los puertos raíz de cada conmutador",
     "En los puertos troncales entre conmutadores",
     "En los enlaces agregados con LACP",
-    "En los puertos de acceso de equipos finales"
+    "En los puertos de acceso donde se conectan equipos finales, nunca otros conmutadores"
    ],
    "c": 3,
    "e": "Un equipo final no debe enviar BPDU: si llegan, el puerto se desactiva.",
@@ -9028,10 +9028,10 @@
    "t": 5,
    "q": "¿Qué garantiza por sí solo el bloqueo en dos fases (2PL)?",
    "o": [
-    "La durabilidad de los cambios",
-    "La tolerancia a particiones",
-    "La serializabilidad de las transacciones",
-    "La ausencia de interbloqueos"
+    "La durabilidad",
+    "La ausencia de interbloqueos",
+    "La serializabilidad",
+    "La tolerancia a particiones"
    ],
    "c": 2,
    "e": "2PL puede producir interbloqueos, que hay que detectar y resolver.",
@@ -9418,10 +9418,10 @@
    "t": 2,
    "q": "En Java, un método recibe un objeto Alumno, le cambia el nombre y después hace alumno = new Alumno(). ¿Qué ve quien lo llamó?",
    "o": [
-    "El objeto original sin ningún cambio",
+    "El mismo objeto, sin ningún cambio",
     "El objeto nuevo creado en el método",
-    "Una variable con valor nulo",
-    "El nombre cambiado, en el mismo objeto original"
+    "Una referencia nula, sin ningún objeto",
+    "El mismo objeto, con el nombre cambiado"
    ],
    "c": 3,
    "e": "Java pasa por valor una copia de la referencia: se puede modificar el objeto, pero no reasignar la variable del llamador.",
@@ -10993,7 +10993,7 @@
    "t": 2,
    "q": "¿Qué añade el nivel ALTO de disponibilidad en la medida de copias de seguridad del ENS?",
    "o": [
-    "Guardar al menos una copia en un lugar diferente",
+    "Guardar al menos una copia en un lugar diferente, separado de los datos originales",
     "Hacer todas las copias en cinta magnética",
     "Conservar todas las copias durante diez años",
     "Cifrar las copias con un algoritmo simétrico"
@@ -12119,7 +12119,7 @@
    "q": "Un usuario borra por error una tabla de PostgreSQL a las 11:42. ¿Qué permite recuperarla tal como estaba a las 11:41?",
    "o": [
     "El volcado lógico de la noche anterior con pg_dump",
-    "Una copia física y los WAL archivados desde entonces",
+    "Una copia física de la base de datos y todos los WAL archivados desde entonces",
     "Una réplica en tiempo real en otro servidor",
     "El RAID 10 en el que se guardan los datos"
    ],
@@ -18335,6 +18335,369 @@
      ],
      "c": 3,
      "e": "Cambiar el puerto no aporta seguridad real; RDP expuesto es una de las vías de entrada más habituales del ransomware.",
+     "reserva": true
+    }
+   ]
+  },
+  {
+   "id": "S4-4",
+   "b": "IV",
+   "titulo": "Supuesto de Sistemas · Operación diaria de un CPD mixto",
+   "contexto": "La Subdirección General de Tecnologías de la Información de un Ministerio opera su CPD con personal propio.\n\nServidores:\n• web01: Red Hat Enterprise Linux 9, con Nginx como proxy inverso y varios contenedores Docker.\n• db01: Red Hat Enterprise Linux 9, con PostgreSQL 16 y los datos en LVM con XFS.\n• mail01: Red Hat Enterprise Linux 9, con Postfix.\n• dc01 y dc02: Windows Server 2022, controladores del único dominio.\n• iis01: Windows Server 2022, con IIS 10.\n\nRed:\n• Red interna 10.40.32.0/20, para usuarios (VLAN 10) y servidores (VLAN 20).\n• DMZ 172.20.8.64/27, donde está web01.\n• Conmutadores Cisco IOS 15.x.\n\nTodos los servidores Linux tienen SELinux en modo enforcing y firewalld activo. Los sistemas son de categoría MEDIA según el ENS.\n\nUsted forma parte del equipo de Sistemas y Comunicaciones y debe resolver las tareas e incidencias siguientes.",
+   "preguntas": [
+    {
+     "id": "S4-4-1",
+     "b": "IV",
+     "t": 7,
+     "q": "Se quiere dividir la red interna 10.40.32.0/20 en subredes /23. ¿Cuántas se obtienen y cuántos equipos admite cada una?",
+     "o": [
+      "4 subredes de 1022 equipos",
+      "8 subredes de 512 equipos",
+      "16 subredes de 254 equipos",
+      "8 subredes de 510 equipos"
+     ],
+     "c": 3,
+     "e": "De /20 a /23 hay 3 bits: 2³ = 8 subredes. Quedan 9 bits de equipo: 2⁹ − 2 = 510."
+    },
+    {
+     "id": "S4-4-2",
+     "b": "IV",
+     "t": 7,
+     "q": "La puerta de enlace de la DMZ debe ser la última dirección utilizable de la red 172.20.8.64/27. ¿Cuál es?",
+     "o": [
+      "172.20.8.62",
+      "172.20.8.94",
+      "172.20.8.95",
+      "172.20.8.126"
+     ],
+     "c": 1,
+     "e": "Con /27 el bloque es de 32 direcciones: de la .64 a la .95. La .95 es la de difusión, así que la última utilizable es la .94."
+    },
+    {
+     "id": "S4-4-3",
+     "b": "IV",
+     "t": 1,
+     "q": "En web01, el usuario auditor debe poder leer app.log sin cambiar su propietario, su grupo ni los permisos del resto de usuarios. ¿Qué orden lo consigue?",
+     "o": [
+      "chown auditor app.log",
+      "setfacl -m u:auditor:r app.log",
+      "setfacl -x u:auditor app.log",
+      "chmod o+r app.log"
+     ],
+     "c": 1,
+     "e": "Una ACL añade un permiso para un usuario concreto. setfacl -x la elimina, chmod o+r abre la lectura a todos y chown cambia el propietario. Comprobado en Linux."
+    },
+    {
+     "id": "S4-4-4",
+     "b": "IV",
+     "t": 1,
+     "q": "Se necesitan solo los mensajes de error, o más graves, que ha generado el servicio nginx hoy. ¿Qué orden es la adecuada?",
+     "o": [
+      "journalctl -k nginx --since today -p err",
+      "journalctl -u nginx -n today -f err",
+      "journalctl -u nginx --since today -p err",
+      "systemctl status nginx --since today"
+     ],
+     "c": 2,
+     "e": "-u filtra por unidad, --since por fecha y -p por prioridad: err incluye también crit, alert y emerg. -k muestra los mensajes del núcleo."
+    },
+    {
+     "id": "S4-4-5",
+     "b": "IV",
+     "t": 1,
+     "q": "En db01, el guion /opt/copia.sh debe ejecutarse de lunes a viernes a las 23:30. ¿Qué línea hay que poner en el crontab?",
+     "o": [
+      "30 23 * * 1-5 /opt/copia.sh",
+      "30 23 * 1-5 * /opt/copia.sh",
+      "30 23 1-5 * * /opt/copia.sh",
+      "23 30 * * 1-5 /opt/copia.sh"
+     ],
+     "c": 0,
+     "e": "El orden es minuto, hora, día del mes, mes y día de la semana. La tercera forma lo ejecutaría los días 1 a 5 de cada mes y la cuarta, de enero a mayo."
+    },
+    {
+     "id": "S4-4-6",
+     "b": "IV",
+     "t": 1,
+     "q": "El disco de db01 se está llenando. ¿Qué orden localiza en /var/log los ficheros de más de 100 MB que llevan más de 30 días sin modificarse?",
+     "o": [
+      "find /var/log -type f -size +100M -mtime +30",
+      "find /var/log -type f -size +100M -mtime -30",
+      "find /var/log -type d -size +100M -atime +30",
+      "find /var/log -type f -size -100M -mtime +30"
+     ],
+     "c": 0,
+     "e": "El signo + significa «más de» y el −, «menos de». -mtime mira la modificación y -atime, el acceso. Comprobado en Linux."
+    },
+    {
+     "id": "S4-4-7",
+     "b": "IV",
+     "t": 1,
+     "q": "Nginx actúa como proxy inverso en web01 y devuelve un error 502. El registro indica «permission denied» al conectar con la aplicación, que responde bien en local. ¿Cuál es la solución adecuada?",
+     "o": [
+      "setenforce 0 en el arranque del sistema",
+      "setsebool -P httpd_can_network_connect on",
+      "chmod -R 777 /etc/nginx",
+      "restorecon -Rv /var/www/html"
+     ],
+     "c": 1,
+     "e": "SELinux impide por defecto que el servidor web abra conexiones de red. Se activa el booleano, y -P lo hace permanente. restorecon corrige contextos de ficheros, que aquí no son el problema."
+    },
+    {
+     "id": "S4-4-8",
+     "b": "IV",
+     "t": 9,
+     "q": "En db01 se ha añadido una regla con firewall-cmd --permanent, pero todavía no tiene efecto. ¿Qué falta?",
+     "o": [
+      "Ejecutar systemctl enable firewalld",
+      "Ejecutar firewall-cmd --runtime-to-permanent",
+      "Repetir la regla con --zone=trusted",
+      "Ejecutar firewall-cmd --reload"
+     ],
+     "c": 3,
+     "e": "--permanent escribe la configuración, pero no toca la que está en uso: hay que recargarla. --runtime-to-permanent hace lo contrario y guarda la activa."
+    },
+    {
+     "id": "S4-4-9",
+     "b": "IV",
+     "t": 2,
+     "q": "El volumen lógico lv_datos, con XFS, tiene 500 GiB y se quiere dejar en 300 GiB. ¿Cómo se hace?",
+     "o": [
+      "Con xfs_growfs -D, indicando el tamaño nuevo",
+      "Con lvreduce -r -L 300G, sin desmontarlo",
+      "Copiar los datos, crear un volumen menor y restaurarlos",
+      "Con resize2fs, después de desmontarlo"
+     ],
+     "c": 2,
+     "e": "Un volumen con XFS no se reduce con las herramientas habituales: se copian los datos, se crea otro menor y se restauran. resize2fs es de ext4 y xfs_growfs sirve para ampliar."
+    },
+    {
+     "id": "S4-4-10",
+     "b": "IV",
+     "t": 2,
+     "q": "La copia lógica de la base de datos se hizo con pg_dump -Fc gestion > gestion.dump. ¿Con qué orden se restaura?",
+     "o": [
+      "pg_restore -d gestion gestion.dump",
+      "psql -d gestion -f gestion.dump",
+      "pg_dump -d gestion < gestion.dump",
+      "pg_basebackup -D gestion gestion.dump"
+     ],
+     "c": 0,
+     "e": "El formato personalizado (-Fc) no es SQL en texto y solo lo entiende pg_restore. psql sirve para los volcados en texto y pg_basebackup hace copias físicas."
+    },
+    {
+     "id": "S4-4-11",
+     "b": "IV",
+     "t": 3,
+     "q": "¿Qué orden muestra en tiempo real los registros del contenedor portal?",
+     "o": [
+      "docker logs -f portal",
+      "docker events --tail portal",
+      "docker inspect -f portal",
+      "docker exec -f portal logs"
+     ],
+     "c": 0,
+     "e": "-f (follow) mantiene la salida abierta, como tail -f. docker inspect muestra la configuración del contenedor."
+    },
+    {
+     "id": "S4-4-12",
+     "b": "IV",
+     "t": 3,
+     "q": "Hay que arrancar en segundo plano la imagen portal:2.1, que escucha en el puerto 80, para que responda en el 8080 de web01. ¿Qué orden es correcta?",
+     "o": [
+      "docker run -d -p 80:8080 portal:2.1",
+      "docker run -d -p 8080:80 portal:2.1",
+      "docker run -it --expose 8080 portal:2.1",
+      "docker start -d -P 8080:80 portal:2.1"
+     ],
+     "c": 1,
+     "e": "En -p va primero el puerto del anfitrión y después el del contenedor. --expose no publica el puerto y docker start arranca contenedores que ya existen."
+    },
+    {
+     "id": "S4-4-13",
+     "b": "IV",
+     "t": 3,
+     "q": "Varios usuarios avisan de que sus correos no salen. ¿Qué orden de Postfix muestra los mensajes en cola?",
+     "o": [
+      "postconf -n",
+      "postmap -q",
+      "postqueue -p",
+      "postsuper -d ALL"
+     ],
+     "c": 2,
+     "e": "postqueue -p lista la cola, igual que mailq. postsuper -d ALL borraría todos los mensajes; postconf -n muestra los parámetros cambiados y postmap trabaja con tablas."
+    },
+    {
+     "id": "S4-4-14",
+     "b": "IV",
+     "t": 10,
+     "q": "El enlace entre dos conmutadores Cisco debe transportar solo las VLAN 10 y 20, etiquetadas. ¿Qué configuración corresponde a la interfaz?",
+     "o": [
+      "switchport mode access y switchport access vlan 10,20",
+      "switchport mode trunk y switchport trunk native vlan 10,20",
+      "switchport mode access y switchport voice vlan 20",
+      "switchport mode trunk y switchport trunk allowed vlan 10,20"
+     ],
+     "c": 3,
+     "e": "Un enlace troncal transporta varias VLAN etiquetadas con 802.1Q y allowed vlan las limita. La VLAN nativa es una sola y viaja sin etiquetar."
+    },
+    {
+     "id": "S4-4-15",
+     "b": "IV",
+     "t": 1,
+     "q": "Hay que retirar dc01 y se necesita saber qué controlador tiene cada rol FSMO. ¿Qué orden lo muestra?",
+     "o": [
+      "netdom query fsmo",
+      "gpresult /r",
+      "dcdiag /test:dns",
+      "repadmin /showrepl"
+     ],
+     "c": 0,
+     "e": "netdom query fsmo lista los cinco roles con su titular. repadmin muestra la replicación; dcdiag diagnostica el controlador y gpresult, las directivas aplicadas."
+    },
+    {
+     "id": "S4-4-16",
+     "b": "IV",
+     "t": 1,
+     "q": "¿Qué orden de PowerShell obtiene los usuarios del dominio sin actividad en los últimos 90 días?",
+     "o": [
+      "Get-LocalUser -Inactive 90",
+      "Search-ADAccount -AccountInactive -TimeSpan 90.00:00:00 -UsersOnly",
+      "Search-ADAccount -AccountDisabled -TimeSpan 90.00:00:00 -UsersOnly",
+      "Unlock-ADAccount -Identity * -TimeSpan 90"
+     ],
+     "c": 1,
+     "e": "-AccountInactive busca cuentas sin inicios de sesión recientes y -TimeSpan fija el plazo. -AccountDisabled devuelve las deshabilitadas y Get-LocalUser solo ve las cuentas locales."
+    },
+    {
+     "id": "S4-4-17",
+     "b": "IV",
+     "t": 1,
+     "q": "En iis01 falla una sola aplicación web. ¿Cómo se reinicia sin afectar a las demás?",
+     "o": [
+      "iisreset /restart",
+      "net stop W3SVC",
+      "appcmd add backup \"Portal\"",
+      "appcmd recycle apppool /apppool.name:\"Portal\""
+     ],
+     "c": 3,
+     "e": "Reciclar el grupo de aplicaciones reinicia solo el proceso de esa aplicación, si no comparte grupo con otras. iisreset y net stop W3SVC paran todos los sitios."
+    },
+    {
+     "id": "S4-4-18",
+     "b": "IV",
+     "t": 7,
+     "q": "Desde iis01 hay que comprobar si el puerto TCP 5432 de db01 está accesible. ¿Qué orden de PowerShell lo hace?",
+     "o": [
+      "Test-Path db01:5432",
+      "Resolve-DnsName db01 -Port 5432",
+      "Test-NetConnection db01 -Port 5432",
+      "Get-NetTCPConnection -LocalPort 5432"
+     ],
+     "c": 2,
+     "e": "Test-NetConnection intenta abrir la conexión TCP y muestra TcpTestSucceeded. Get-NetTCPConnection solo ve las conexiones del propio equipo."
+    },
+    {
+     "id": "S4-4-19",
+     "b": "IV",
+     "t": 8,
+     "q": "¿Qué orden muestra las fechas de validez del certificado que presenta web01 por HTTPS?",
+     "o": [
+      "openssl s_client -connect web01:443 </dev/null | openssl x509 -noout -dates",
+      "openssl verify -connect web01:443 -dates",
+      "openssl req -in web01:443 -noout -dates",
+      "openssl genrsa -connect web01:443 | openssl x509 -noout -text"
+     ],
+     "c": 0,
+     "e": "s_client abre la conexión y recibe el certificado; x509 -dates muestra notBefore y notAfter. req trabaja con solicitudes de certificado y genrsa genera claves."
+    },
+    {
+     "id": "S4-4-20",
+     "b": "IV",
+     "t": 5,
+     "q": "web01 parece comprometido y sigue encendido. Según la RFC 3227, ¿qué debe recogerse antes?",
+     "o": [
+      "Los registros guardados en otro servidor",
+      "La memoria y los procesos en ejecución",
+      "La imagen completa del disco duro",
+      "Las copias de seguridad de la semana"
+     ],
+     "c": 1,
+     "e": "Se va de lo más volátil a lo menos: registros y caché; tablas de rutas, ARP y procesos, y memoria; ficheros temporales; disco; registros remotos y, al final, los soportes de archivo."
+    },
+    {
+     "id": "S4-4-21",
+     "b": "IV",
+     "t": 7,
+     "q": "Hay que capturar en web01 el tráfico DNS de la interfaz eth0 y guardarlo en un fichero. ¿Qué orden es correcta?",
+     "o": [
+      "tcpdump -i eth0 port 53 -w dns.pcap",
+      "tcpdump -D eth0 port 53 > dns.pcap",
+      "tcpdump -i eth0 port 53 -r dns.pcap",
+      "tcpdump -w eth0 -i dns.pcap port 53"
+     ],
+     "c": 0,
+     "e": "-w escribe la captura en un fichero y -r la lee. -i indica la interfaz y -D solo lista las disponibles.",
+     "reserva": true
+    },
+    {
+     "id": "S4-4-22",
+     "b": "IV",
+     "t": 9,
+     "q": "Se ha cambiado la configuración del servidor SSH de db01. ¿Cómo se comprueba que no tiene errores antes de reiniciarlo?",
+     "o": [
+      "ssh -T db01",
+      "systemctl enable sshd",
+      "ssh-keygen -t",
+      "sshd -t"
+     ],
+     "c": 3,
+     "e": "sshd -t valida el fichero de configuración y las claves sin arrancar el servicio: un error dejaría el servidor sin acceso remoto. Comprobado en Linux.",
+     "reserva": true
+    },
+    {
+     "id": "S4-4-23",
+     "b": "IV",
+     "t": 8,
+     "q": "¿Qué orden devuelve el nombre asociado a la dirección 172.20.8.70?",
+     "o": [
+      "dig -x 172.20.8.70",
+      "dig +trace 172.20.8.70 A",
+      "dig 172.20.8.70 MX",
+      "dig -t NS 172.20.8.70"
+     ],
+     "c": 0,
+     "e": "dig -x hace la consulta inversa: busca el registro PTR en in-addr.arpa.",
+     "reserva": true
+    },
+    {
+     "id": "S4-4-24",
+     "b": "IV",
+     "t": 10,
+     "q": "¿Qué orden de Cisco IOS muestra los enlaces troncales y las VLAN que se permiten en cada uno?",
+     "o": [
+      "show vlan brief",
+      "show interfaces trunk",
+      "show mac address-table",
+      "show ip interface brief"
+     ],
+     "c": 1,
+     "e": "show vlan brief enseña las VLAN y sus puertos de acceso; los troncales no aparecen en ella.",
+     "reserva": true
+    },
+    {
+     "id": "S4-4-25",
+     "b": "I",
+     "t": 8,
+     "q": "Los sistemas son de categoría MEDIA según el ENS. ¿Cada cuánto deben pasar, como mínimo, la auditoría ordinaria?",
+     "o": [
+      "Cada año",
+      "Cada cuatro años",
+      "Cada seis meses",
+      "Cada dos años"
+     ],
+     "c": 3,
+     "e": "Art. 31 del RD 311/2022: al menos cada dos años y, con carácter extraordinario, cuando haya modificaciones sustanciales.",
      "reserva": true
     }
    ]

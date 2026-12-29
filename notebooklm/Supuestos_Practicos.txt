@@ -433,6 +433,102 @@ Usted es técnico de sistemas de la Delegación.
    - **Respuesta correcta:** Acceder a través de la VPN con MFA o de una pasarela de escritorio remoto, sin exponer el puerto 3389 a Internet
    - **Clave:** Cambiar el puerto no aporta seguridad real; RDP expuesto es una de las vías de entrada más habituales del ransomware.
 
+## [IV] Supuesto de Sistemas · Operación diaria de un CPD mixto
+
+**Enunciado / Contexto:** La Subdirección General de Tecnologías de la Información de un Ministerio opera su CPD con personal propio.
+
+Servidores:
+• web01: Red Hat Enterprise Linux 9, con Nginx como proxy inverso y varios contenedores Docker.
+• db01: Red Hat Enterprise Linux 9, con PostgreSQL 16 y los datos en LVM con XFS.
+• mail01: Red Hat Enterprise Linux 9, con Postfix.
+• dc01 y dc02: Windows Server 2022, controladores del único dominio.
+• iis01: Windows Server 2022, con IIS 10.
+
+Red:
+• Red interna 10.40.32.0/20, para usuarios (VLAN 10) y servidores (VLAN 20).
+• DMZ 172.20.8.64/27, donde está web01.
+• Conmutadores Cisco IOS 15.x.
+
+Todos los servidores Linux tienen SELinux en modo enforcing y firewalld activo. Los sistemas son de categoría MEDIA según el ENS.
+
+Usted forma parte del equipo de Sistemas y Comunicaciones y debe resolver las tareas e incidencias siguientes.
+
+1. Se quiere dividir la red interna 10.40.32.0/20 en subredes /23. ¿Cuántas se obtienen y cuántos equipos admite cada una?
+   - **Respuesta correcta:** 8 subredes de 510 equipos
+   - **Clave:** De /20 a /23 hay 3 bits: 2³ = 8 subredes. Quedan 9 bits de equipo: 2⁹ − 2 = 510.
+2. La puerta de enlace de la DMZ debe ser la última dirección utilizable de la red 172.20.8.64/27. ¿Cuál es?
+   - **Respuesta correcta:** 172.20.8.94
+   - **Clave:** Con /27 el bloque es de 32 direcciones: de la .64 a la .95. La .95 es la de difusión, así que la última utilizable es la .94.
+3. En web01, el usuario auditor debe poder leer app.log sin cambiar su propietario, su grupo ni los permisos del resto de usuarios. ¿Qué orden lo consigue?
+   - **Respuesta correcta:** setfacl -m u:auditor:r app.log
+   - **Clave:** Una ACL añade un permiso para un usuario concreto. setfacl -x la elimina, chmod o+r abre la lectura a todos y chown cambia el propietario. Comprobado en Linux.
+4. Se necesitan solo los mensajes de error, o más graves, que ha generado el servicio nginx hoy. ¿Qué orden es la adecuada?
+   - **Respuesta correcta:** journalctl -u nginx --since today -p err
+   - **Clave:** -u filtra por unidad, --since por fecha y -p por prioridad: err incluye también crit, alert y emerg. -k muestra los mensajes del núcleo.
+5. En db01, el guion /opt/copia.sh debe ejecutarse de lunes a viernes a las 23:30. ¿Qué línea hay que poner en el crontab?
+   - **Respuesta correcta:** 30 23 * * 1-5 /opt/copia.sh
+   - **Clave:** El orden es minuto, hora, día del mes, mes y día de la semana. La tercera forma lo ejecutaría los días 1 a 5 de cada mes y la cuarta, de enero a mayo.
+6. El disco de db01 se está llenando. ¿Qué orden localiza en /var/log los ficheros de más de 100 MB que llevan más de 30 días sin modificarse?
+   - **Respuesta correcta:** find /var/log -type f -size +100M -mtime +30
+   - **Clave:** El signo + significa «más de» y el −, «menos de». -mtime mira la modificación y -atime, el acceso. Comprobado en Linux.
+7. Nginx actúa como proxy inverso en web01 y devuelve un error 502. El registro indica «permission denied» al conectar con la aplicación, que responde bien en local. ¿Cuál es la solución adecuada?
+   - **Respuesta correcta:** setsebool -P httpd_can_network_connect on
+   - **Clave:** SELinux impide por defecto que el servidor web abra conexiones de red. Se activa el booleano, y -P lo hace permanente. restorecon corrige contextos de ficheros, que aquí no son el problema.
+8. En db01 se ha añadido una regla con firewall-cmd --permanent, pero todavía no tiene efecto. ¿Qué falta?
+   - **Respuesta correcta:** Ejecutar firewall-cmd --reload
+   - **Clave:** --permanent escribe la configuración, pero no toca la que está en uso: hay que recargarla. --runtime-to-permanent hace lo contrario y guarda la activa.
+9. El volumen lógico lv_datos, con XFS, tiene 500 GiB y se quiere dejar en 300 GiB. ¿Cómo se hace?
+   - **Respuesta correcta:** Copiar los datos, crear un volumen menor y restaurarlos
+   - **Clave:** Un volumen con XFS no se reduce con las herramientas habituales: se copian los datos, se crea otro menor y se restauran. resize2fs es de ext4 y xfs_growfs sirve para ampliar.
+10. La copia lógica de la base de datos se hizo con pg_dump -Fc gestion > gestion.dump. ¿Con qué orden se restaura?
+   - **Respuesta correcta:** pg_restore -d gestion gestion.dump
+   - **Clave:** El formato personalizado (-Fc) no es SQL en texto y solo lo entiende pg_restore. psql sirve para los volcados en texto y pg_basebackup hace copias físicas.
+11. ¿Qué orden muestra en tiempo real los registros del contenedor portal?
+   - **Respuesta correcta:** docker logs -f portal
+   - **Clave:** -f (follow) mantiene la salida abierta, como tail -f. docker inspect muestra la configuración del contenedor.
+12. Hay que arrancar en segundo plano la imagen portal:2.1, que escucha en el puerto 80, para que responda en el 8080 de web01. ¿Qué orden es correcta?
+   - **Respuesta correcta:** docker run -d -p 8080:80 portal:2.1
+   - **Clave:** En -p va primero el puerto del anfitrión y después el del contenedor. --expose no publica el puerto y docker start arranca contenedores que ya existen.
+13. Varios usuarios avisan de que sus correos no salen. ¿Qué orden de Postfix muestra los mensajes en cola?
+   - **Respuesta correcta:** postqueue -p
+   - **Clave:** postqueue -p lista la cola, igual que mailq. postsuper -d ALL borraría todos los mensajes; postconf -n muestra los parámetros cambiados y postmap trabaja con tablas.
+14. El enlace entre dos conmutadores Cisco debe transportar solo las VLAN 10 y 20, etiquetadas. ¿Qué configuración corresponde a la interfaz?
+   - **Respuesta correcta:** switchport mode trunk y switchport trunk allowed vlan 10,20
+   - **Clave:** Un enlace troncal transporta varias VLAN etiquetadas con 802.1Q y allowed vlan las limita. La VLAN nativa es una sola y viaja sin etiquetar.
+15. Hay que retirar dc01 y se necesita saber qué controlador tiene cada rol FSMO. ¿Qué orden lo muestra?
+   - **Respuesta correcta:** netdom query fsmo
+   - **Clave:** netdom query fsmo lista los cinco roles con su titular. repadmin muestra la replicación; dcdiag diagnostica el controlador y gpresult, las directivas aplicadas.
+16. ¿Qué orden de PowerShell obtiene los usuarios del dominio sin actividad en los últimos 90 días?
+   - **Respuesta correcta:** Search-ADAccount -AccountInactive -TimeSpan 90.00:00:00 -UsersOnly
+   - **Clave:** -AccountInactive busca cuentas sin inicios de sesión recientes y -TimeSpan fija el plazo. -AccountDisabled devuelve las deshabilitadas y Get-LocalUser solo ve las cuentas locales.
+17. En iis01 falla una sola aplicación web. ¿Cómo se reinicia sin afectar a las demás?
+   - **Respuesta correcta:** appcmd recycle apppool /apppool.name:"Portal"
+   - **Clave:** Reciclar el grupo de aplicaciones reinicia solo el proceso de esa aplicación, si no comparte grupo con otras. iisreset y net stop W3SVC paran todos los sitios.
+18. Desde iis01 hay que comprobar si el puerto TCP 5432 de db01 está accesible. ¿Qué orden de PowerShell lo hace?
+   - **Respuesta correcta:** Test-NetConnection db01 -Port 5432
+   - **Clave:** Test-NetConnection intenta abrir la conexión TCP y muestra TcpTestSucceeded. Get-NetTCPConnection solo ve las conexiones del propio equipo.
+19. ¿Qué orden muestra las fechas de validez del certificado que presenta web01 por HTTPS?
+   - **Respuesta correcta:** openssl s_client -connect web01:443 </dev/null | openssl x509 -noout -dates
+   - **Clave:** s_client abre la conexión y recibe el certificado; x509 -dates muestra notBefore y notAfter. req trabaja con solicitudes de certificado y genrsa genera claves.
+20. web01 parece comprometido y sigue encendido. Según la RFC 3227, ¿qué debe recogerse antes?
+   - **Respuesta correcta:** La memoria y los procesos en ejecución
+   - **Clave:** Se va de lo más volátil a lo menos: registros y caché; tablas de rutas, ARP y procesos, y memoria; ficheros temporales; disco; registros remotos y, al final, los soportes de archivo.
+21. Hay que capturar en web01 el tráfico DNS de la interfaz eth0 y guardarlo en un fichero. ¿Qué orden es correcta?
+   - **Respuesta correcta:** tcpdump -i eth0 port 53 -w dns.pcap
+   - **Clave:** -w escribe la captura en un fichero y -r la lee. -i indica la interfaz y -D solo lista las disponibles.
+22. Se ha cambiado la configuración del servidor SSH de db01. ¿Cómo se comprueba que no tiene errores antes de reiniciarlo?
+   - **Respuesta correcta:** sshd -t
+   - **Clave:** sshd -t valida el fichero de configuración y las claves sin arrancar el servicio: un error dejaría el servidor sin acceso remoto. Comprobado en Linux.
+23. ¿Qué orden devuelve el nombre asociado a la dirección 172.20.8.70?
+   - **Respuesta correcta:** dig -x 172.20.8.70
+   - **Clave:** dig -x hace la consulta inversa: busca el registro PTR en in-addr.arpa.
+24. ¿Qué orden de Cisco IOS muestra los enlaces troncales y las VLAN que se permiten en cada uno?
+   - **Respuesta correcta:** show interfaces trunk
+   - **Clave:** show vlan brief enseña las VLAN y sus puertos de acceso; los troncales no aparecen en ella.
+25. Los sistemas son de categoría MEDIA según el ENS. ¿Cada cuánto deben pasar, como mínimo, la auditoría ordinaria?
+   - **Respuesta correcta:** Cada dos años
+   - **Clave:** Art. 31 del RD 311/2022: al menos cada dos años y, con carácter extraordinario, cuando haya modificaciones sustanciales.
+
 ## [III] TAI LI 2025 modelo A · Supuesto I (Desarrollo)
 
 **Enunciado / Contexto:** El Ministerio de Educación, Formación Profesional y Deportes ha puesto en marcha el proyecto EDUCA-DATA 2030, cuyo objetivo es diseñar, desarrollar e implantar un sistema integral para el seguimiento, análisis y toma de decisiones estratégicas sobre los diferentes programas educativos.

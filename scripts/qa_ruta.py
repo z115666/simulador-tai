@@ -16,6 +16,8 @@ with sync_playwright() as p:
             ir=lambda h:(g.goto(U+h),g.wait_for_timeout(350))
             ir('#/plan'); g.wait_for_timeout(700); g.evaluate("t=>localStorage.setItem('tai_theme',t)",th); g.reload(); g.wait_for_timeout(400); print('--',w,th)
             orden=lambda:g.evaluate("[...document.querySelectorAll('.cal-list [data-act=plan]')].map(a=>a.dataset.k)")
+            ver('Sistemas es el supuesto por defecto',g.input_value('#plSup')=='IV')
+            g.select_option('#plSup',''); g.reload(); g.wait_for_timeout(500); ver('se respeta «aún no lo sé» si se elige',g.input_value('#plSup')=='')
             g.select_option('#plSup','IV'); s4=orden(); g.select_option('#plSup','III'); s3=orden(); foto('plan')
             ver('el orden sigue al supuesto',s4[0]=='IV-1' and s3[0]=='III-7' and s4!=s3 and cabe(),(s4,s3))
             ver('intercala Bloque I',any(k.startswith('I-') for k in s4[:3]),s4)

@@ -102,7 +102,7 @@
     stats: LS.get('stats', {}), fallos: LS.get('fallos', {}), srs: LS.get('srs', {}), hist: LS.get('hist', []),
     streak: LS.get('streak', { days: 0, last: '' }), check: LS.get('temario_check', {}), notas: LS.get('notas', {}),
     fc: LS.get('fc', {}), fcCustom: LS.get('fc_custom', []), act: LS.get('act', {}), extra: LS.get('extra', []), rec: LS.get('recuerdo', {}),
-    cfg: Object.assign({ examDate: '', goal: 30, newPerDay: 20, fs: 0, inapCards: true, last: '', turno: 'all', nlm: null, sup: '', tt: {}, pos: {} }, LS.get('cfg', {}))
+    cfg: Object.assign({ examDate: '', goal: 30, newPerDay: 20, fs: 0, inapCards: true, last: '', turno: 'all', nlm: null, sup: 'IV', tt: {}, pos: {} }, LS.get('cfg', {}))
   };
   // Cuadernos de NotebookLM (editables en Ajustes). Solo se aceptan direcciones https de notebooklm.google.com.
   const NLM_DEFAULT = [
@@ -1072,6 +1072,8 @@ Estructura: 1) mapa del tema en tres frases y por qué cae en el examen; 2) reco
   };
   // Prioridad de un tema: puntos que da en el examen × debilidad (diagnóstico o acierto real).
   // Puntos esperados de cada tema (sobre 100) con los exámenes de ingreso libre de estructura actual: 50 el cuestionario y 50 el supuesto.
+  // Sistemas es el supuesto por defecto. Quien tuviera guardado «aún no lo sé» sin haberlo elegido pasa también a Sistemas.
+  if (!S.cfg.sup && !S.cfg.supV) S.cfg.sup = 'IV';
   const EX_ACTUAL = ['TAI_LI_2023_modeloUnico', 'TAI_LI_2024_modeloA', 'TAI_LI_2025_modeloA', 'TAI_LI_2025_extraordinario'];
   const SUPN = { '': 'aún no lo sé', IV: 'Sistemas (II + IV)', III: 'Desarrollo (II + III)' };
   const PUNTOS = (() => {
@@ -1278,7 +1280,7 @@ Estructura: 1) mapa del tema en tres frases y por qué cae en el examen; 2) reco
       <div class="grid c2"><a class="card card-link" href="#/metodo"><p class="eyebrow">Guía</p><h3>Cómo afrontar el examen y el supuesto</h3><p class="small muted" style="margin:0">Cuándo arriesgar con −1/3 y −1/4, orden de respuesta y gestión de los 120 minutos.</p></a>
       <a class="card card-link" href="#/ajustes"><p class="eyebrow">IA</p><h3>NotebookLM y Gemini</h3><p class="small muted" style="margin:0">Cuadernos, fuentes actualizadas e instrucciones para tu Gem «Profesor TAI».</p></a></div>`;
     $('#plPer').addEventListener('change', (e) => { PL.perDay = +e.target.value; savePlan(); vPlan(); });
-    $('#plSup').addEventListener('change', (e) => { S.cfg.sup = SUPN[e.target.value] ? e.target.value : ''; save('cfg'); vPlan(); });
+    $('#plSup').addEventListener('change', (e) => { S.cfg.sup = SUPN[e.target.value] ? e.target.value : ''; S.cfg.supV = 1; save('cfg'); vPlan(); });
     $('#plHour').addEventListener('change', (e) => { if (/^\d{2}:\d{2}$/.test(e.target.value)) { PL.hour = e.target.value; savePlan(); } });
   }
   function exportIcs() {
@@ -2218,7 +2220,7 @@ Cómo enseñas:
     else if (a === 'chuleta') { rMode = 'chuleta'; nav('#/temario/' + ac.dataset.k); }
     else if (a === 'diag') startDiag();
     else if (a === 'elige') startElige();
-    else if (a === 'elegir') { const b = ac.dataset.b; if (SUPN[b]) { S.cfg.sup = b; save('cfg'); toast(`Plan ordenado para ${SUPN[b]}.`); $$('[data-act="elegir"]').forEach((x) => x.classList.toggle('secondary', x !== ac)); } }
+    else if (a === 'elegir') { const b = ac.dataset.b; if (SUPN[b]) { S.cfg.sup = b; S.cfg.supV = 1; save('cfg'); toast(`Plan ordenado para ${SUPN[b]}.`); $$('[data-act="elegir"]').forEach((x) => x.classList.toggle('secondary', x !== ac)); } }
     else if (a === 'goSim') { nav('#/tests'); setTimeout(() => { const el = $('#simTit'); el && el.scrollIntoView({ block: 'center' }); }, 60); }
     else if (a === 'goCards') nav('#/tarjetas/hoy');
     else if (a === 'sess') sessStart();
