@@ -2539,7 +2539,8 @@ window.TAI_TEMARIO.III = [
     "lista": [
      "Relaciones en el diagrama de casos de uso: asociación (actor–caso de uso), «include» (el caso base SIEMPRE incluye al otro), «extend» (el caso que EXTIENDE añade comportamiento opcional al caso base bajo una condición, en un punto de extensión) y generalización entre actores o entre casos de uso. Las dos primeras se dibujan con flecha discontinua: en «include» va del caso base al incluido; en «extend», del que extiende al base. Un actor es un rol externo (persona, sistema u organización), por ejemplo ciudadano, ayuntamiento o administrador del sistema.",
      "En Métrica v3 el escenario concreto de un caso de uso se detalla con diagramas de interacción (secuencia o comunicación); el ciclo de vida de los objetos de una clase, con el diagrama de transición de estados.",
-     "Mecanismos de extensión de UML: estereotipos («entity», «boundary», «control»), valores etiquetados y restricciones (OCL, Object Constraint Language)."
+     "Mecanismos de extensión de UML: estereotipos («entity», «boundary», «control»), valores etiquetados y restricciones (OCL, Object Constraint Language).",
+     "Mensajes del diagrama de secuencia: síncrono (el emisor espera; punta de flecha rellena), asíncrono (no espera; punta abierta), respuesta (línea discontinua), creación y destrucción de un objeto (la línea de vida acaba en una X)."
     ]
    },
    {
@@ -2844,6 +2845,10 @@ window.TAI_TEMARIO.III = [
    {
     "f": "Clase que implementa una interfaz y recibe otro objeto de esa misma interfaz para ampliarlo",
     "b": "Decorator."
+   },
+   {
+    "f": "Diagrama de secuencia UML: ¿cómo se distingue un mensaje síncrono de uno asíncrono?",
+    "b": "Síncrono: punta de flecha rellena, el emisor espera. Asíncrono: punta abierta, no espera. La respuesta va en línea discontinua."
    }
   ]
  },
@@ -3788,7 +3793,7 @@ window.TAI_TEMARIO.III = [
      "Estilos: documento/literal (el recomendado por WS-I) y RPC/encoded. Enfoques de desarrollo: contract-first (primero el WSDL) o code-first.",
      "Pila WS-*: WS-Security (OASIS: firma y cifrado XML de los mensajes y tokens de seguridad: usuario/contraseña, X.509, SAML), WS-Trust (emisión de tokens por un STS), WS-SecureConversation (establecer y compartir contextos de seguridad y derivar claves de sesión), WS-Policy, WS-Addressing, WS-ReliableMessaging, WS-AtomicTransaction y WS-I Basic Profile (interoperabilidad).",
      "Java: wsimport genera las clases cliente a partir de un WSDL (-p indica el paquete, -d el directorio de salida, -keep conserva los fuentes): wsimport -p notificaciones notifica.wsdl. wsgen hace lo contrario: genera los artefactos del servicio a partir de la clase. xjc genera clases desde un XSD. Desde Java 11 estas herramientas ya NO vienen en el JDK: se añaden con la implementación de JAX-WS (Metro) y de JAXB.",
-     "En la Administración: Cl@ve, GEISER, Notific@ y la Plataforma de Intermediación (protocolo SCSP, Sustitución de Certificados en Soporte Papel, versión 3), además de SIR y @firma, exponen servicios SOAP firmados con WS-Security, y cada vez más REST.",
+     "En la Administración: Cl@ve, GEISER, Notific@ y la Plataforma de Intermediación (protocolo SCSP, Sustitución de Certificados en Soporte Papel, versión 3), además de SIR y @firma, exponen servicios SOAP firmados con WS-Security, y cada vez más REST. SCSP en concreto: mensajes XML con SOAP sobre HTTPS, por la Red SARA, con petición y respuesta síncronas o asíncronas; la versión 2 firmaba con XML DSig y la 3 firma con WS-Security.",
      "Adjuntos binarios en SOAP: MTOM (mecanismo de transmisión) usa XOP (XML-binary Optimized Packaging), que saca los datos binarios del XML y los envía como partes MIME, sin el aumento de tamaño de base64. El resultado es un «paquete XOP» (XOP Package), preguntado en 2023."
     ]
    },
@@ -4243,6 +4248,10 @@ window.TAI_TEMARIO.III = [
    {
     "f": "Orden de WSDL 1.1",
     "b": "types, message, portType, binding, service (con port)."
+   },
+   {
+    "f": "SCSP v3: ¿qué transporta y cómo se firma?",
+    "b": "Mensajes XML con SOAP sobre HTTPS, por la Red SARA; firma con WS-Security (la versión 2 usaba XML DSig). Es la base de la Plataforma de Intermediación."
    }
   ]
  },

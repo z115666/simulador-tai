@@ -16,9 +16,9 @@ window.TAI_VERIF = {
   "d": "Tema leído entero por segunda vez. Constitución, Ley 50/1997, Ley 40/2015, Ley 3/2015 y LO 3/1980, contrastadas con el BOE; mociones de censura, con la web del Congreso (lista de abril de 2023; las posteriores, por prensa). La ronda de consultas de diciembre de 2026 procede de prensa. STC 124/2018, leída en el BOE (fundamentos 7 a 9 y fallo); V centenario del Consejo de Estado, con el Ministerio de la Presidencia y el BOE."
  },
  "I-4": {
-  "n": "parcial",
-  "f": "28-12-2026",
-  "d": "Tema leído entero por tercera vez. TREBEP (artículo a artículo), Ley 19/2013 y Ley 53/1984, contrastados con el BOE; V Plan de Gobierno Abierto, RD 371/2026 y Acuerdo Marco, con su texto. Pendiente: régimen transitorio del RDL 42/2026 comprobado en su exposición de motivos, no en la disposición transitoria. La lista de compromisos del IV Plan procede de una lectura parcial del documento."
+  "n": "ok",
+  "f": "29-12-2026",
+  "d": "Tema leído entero por tercera vez. TREBEP (artículo a artículo), Ley 19/2013 y Ley 53/1984, contrastados con el BOE; V Plan de Gobierno Abierto, RD 371/2026 y Acuerdo Marco, con su texto. Compromisos del IV Plan, con el Ministerio. Régimen transitorio del RDL 42/2026, con su exposición de motivos (la disposición transitoria no se ha leído)."
  },
  "I-5": {
   "n": "ok",
@@ -28,7 +28,7 @@ window.TAI_VERIF = {
  "I-6": {
   "n": "parcial",
   "f": "29-12-2026",
-  "d": "Tema leído entero por segunda vez. LSSI, Ley 6/2020, Ley 39/2015, Ley 56/2007, RD 255/2025 y RD 238/2026, contrastados con el BOE; fechas de la factura electrónica, con la AEAT. Objetivos de la Década Digital, con EUR-Lex; formatos de firma, con los Reglamentos de Ejecución (UE) 2024/2979 y 2026/248. Pendiente de cotejar con el texto oficial: articulado de eIDAS. Contenido del chip del DNI, con el art. 11 del RD 255/2025; la imagen de la firma manuscrita, con la plantilla oficial de 2025."
+  "d": "Tema leído entero por segunda vez. LSSI, Ley 6/2020, Ley 39/2015, Ley 56/2007, RD 255/2025 y RD 238/2026, contrastados con el BOE; fechas de la factura electrónica, con la AEAT. Objetivos de la Década Digital, con EUR-Lex; formatos de firma, con los Reglamentos de Ejecución (UE) 2024/2979 y 2026/248. Niveles de seguridad y servicios de confianza, con el resumen oficial de EUR-Lex. Pendiente: leer el articulado de eIDAS, que no se ha podido abrir. Contenido del chip del DNI, con el art. 11 del RD 255/2025; la imagen de la firma manuscrita, con la plantilla oficial de 2025."
  },
  "I-7": {
   "n": "ok",
@@ -38,7 +38,7 @@ window.TAI_VERIF = {
  "I-8": {
   "n": "parcial",
   "f": "29-12-2026",
-  "d": "Tema leído entero por segunda vez. Ley 39/2015, Ley 40/2015, ENS con sus anexos y ENI, contrastados con el BOE; normas técnicas de documento, expediente y digitalización y Reglamento (UE) 2024/903, con su texto. Pendiente de cotejar con su fuente: herramientas del CCN, norma técnica de protocolos de intermediación, contenido del catálogo de estándares y guía de auditoría del ENI. Lista completa de normas técnicas, con el BOE; guías CCN-STIC, con el Portal de Administración Electrónica."
+  "d": "Tema leído entero por segunda vez. Ley 39/2015, Ley 40/2015, ENS con sus anexos y ENI, contrastados con el BOE; normas técnicas de documento, expediente y digitalización y Reglamento (UE) 2024/903, con su texto. Pendiente de cotejar con su fuente: herramientas del CCN, contenido del catálogo de estándares y guía de auditoría del ENI. Lista completa de normas técnicas, con el BOE; guías CCN-STIC, con el Portal de Administración Electrónica."
  },
  "I-9": {
   "n": "ok",
@@ -51,14 +51,14 @@ window.TAI_VERIF = {
   "d": "Segunda lectura completa. RD 1112/2018 contrastado con el BOE (arts. 3, 6, 7, 10, 12, 13, 15 a 19 y disposición final 5.ª); heurísticas, con Nielsen Norman Group. Contrastes calculados y fragmentos de código analizados con axe-core. Principios del diseño universal, con la Universidad Carlos III y la Universidad de Jaén; ISO 9241-11, con un artículo de sus redactores, e ISO 9241-210, con el índice de la norma."
  },
  "II-1": {
-  "n": "parcial",
+  "n": "ok",
   "f": "29-12-2026",
-  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero, sin errores de concepto. 4 datos contrastados con RFC y todos los cálculos comprobados por ordenador. PCI Express 7.0, con PCI-SIG; de 1.0 a 6.0, con el código de Linux; medidas de placas, con ASUS. Sin contrastar con su fuente: contactos de los módulos de memoria y fechas históricas."
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero, sin errores de concepto. 4 datos contrastados con RFC y todos los cálculos comprobados por ordenador. PCI Express 7.0, con PCI-SIG; de 1.0 a 6.0, con el código de Linux; medidas de placas, con ASUS. Contactos de los módulos, con Micron y Kingston. Fechas de la ley de Moore, sin contrastar."
  },
  "II-2": {
-  "n": "parcial",
+  "n": "ok",
   "f": "29-12-2026",
-  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero, corregido y ampliado con ejercicios; cálculos comprobados por ordenador. Contrastados: NTI de Digitalización (BOE), LTO-10, HDMI 2.2, USB4 a 80 Gbit/s, DisplayPort 2.1, Thunderbolt 4 y 5, tarjetas SD, NVMe, audio y vídeo en H.323 y RFC de impresión, SIP, RTP y WebRTC. Sin contrastar con su fuente: HDMI 2.0, FireWire, soportes ópticos y tecnologías de impresión y de panel (G.114, a través de RFC que la citan; LTO-9 y LTO-10, con lto.org e IBM; USB PD de 240 W y DisplayPort 1.4, con prensa y documentación técnica)."
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero, corregido y ampliado con ejercicios; cálculos comprobados por ordenador. Contrastados: NTI de Digitalización (BOE), LTO-10, HDMI 2.2, USB4 a 80 Gbit/s, DisplayPort 2.1, Thunderbolt 4 y 5, tarjetas SD, NVMe, audio y vídeo en H.323 y RFC de impresión, SIP, RTP y WebRTC. FireWire, con la RFC 2734 y el código de Linux; proceso láser, con el Rochester Institute of Technology; soportes ópticos, con Samsung; HDMI 2.0, con prensa técnica. Tipos de panel LCD, sin contrastar (G.114, a través de RFC que la citan; LTO-9 y LTO-10, con lto.org e IBM; USB PD de 240 W y DisplayPort 1.4, con prensa y documentación técnica)."
  },
  "II-3": {
   "n": "ok",
@@ -71,9 +71,9 @@ window.TAI_VERIF = {
   "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero, corregido y ampliado con ejercicios; cálculos ejecutados y órdenes probadas en Linux. Contrastados: manuales de Linux, EEVDF (kernel.org), Windows 11, sistemas de ficheros e interoperabilidad de 32 y 64 bits (Microsoft), HAL de Wi-Fi y versiones de Android (Google) y registro UNIX de macOS 26. La prórroga de ESU y la salida de macOS de la lista UNIX se han visto en prensa. APFS, con la guía de seguridad de Apple. Nacimiento de Unix (1969), con el relato de Dennis Ritchie."
  },
  "II-5": {
-  "n": "parcial",
+  "n": "ok",
   "f": "29-12-2026",
-  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero, sin errores de concepto. Aislamiento, interbloqueo y valores por defecto ejecutados en PostgreSQL 16 y MariaDB 10.11, y 8 datos contrastados con su documentación. ODMG 3.0, con el índice del libro del estándar y material universitario; manifiesto de Atkinson, con el texto original; reglas de Codd, con varias transcripciones. Sin contrastar: la lista de productos orientados a objetos."
+  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero, sin errores de concepto. Aislamiento, interbloqueo y valores por defecto ejecutados en PostgreSQL 16 y MariaDB 10.11, y 8 datos contrastados con su documentación. ODMG 3.0, con el índice del libro del estándar y material universitario; manifiesto de Atkinson, con el texto original; reglas de Codd, con varias transcripciones. Productos orientados a objetos, con material de Berkeley, odbms.org y Wikipedia."
  },
  "II-6": {
   "n": "ok",
@@ -91,14 +91,14 @@ window.TAI_VERIF = {
   "d": "Leído entero dos veces. Trazas ejecutadas en Java, Python, JavaScript, PHP, C, C# y F#; switch de Java contrastado con Oracle. Orden de acoplamiento y cohesión, con material docente del MIT y de la Universidad de California en Irvine y con un artículo que recoge los libros originales. Generaciones de lenguajes, con varias publicaciones: no se ha localizado una fuente oficial única."
  },
  "III-3": {
-  "n": "parcial",
+  "n": "ok",
   "f": "29-12-2026",
-  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. Consultas ejecutadas en PostgreSQL 16 y eventos y concatenación en MariaDB; triggers de SQL Server contrastados con Microsoft. Sin ejecutar: Oracle y SQL Server. Hitos del estándar SQL, con la web del comité ISO/IEC JTC 1 y fuentes secundarias."
+  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. Consultas ejecutadas en PostgreSQL 16 y eventos y concatenación en MariaDB; triggers de SQL Server contrastados con Microsoft. SQL Server (TOP, ISNULL, IIF, DBCC CHECKIDENT y división entera) y secuencias de Oracle, con su documentación, sin ejecutarlos. Hitos del estándar SQL, con la web del comité ISO/IEC JTC 1 y fuentes secundarias."
  },
  "III-4": {
-  "n": "parcial",
+  "n": "ok",
   "f": "29-12-2026",
-  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; todos los ejemplos de Java ejecutados. UML: versión y agregación contrastadas con textos del OMG; diagramas, casos de uso y visibilidad, con una referencia no oficial. Falta leer esa parte en la norma UML 2.5.1. GRASP y los 23 patrones del GoF, con material universitario."
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; todos los ejemplos de Java ejecutados. UML: versión y agregación contrastadas con textos del OMG; diagramas, casos de uso y visibilidad, con una referencia no oficial. Visibilidad, agregación, «include», «extend» y tipos de mensaje, con el metamodelo de UML 2.5 que publica Eclipse (el documento de la norma no se ha leído). GRASP y los 23 patrones del GoF, con material universitario."
  },
  "III-5": {
   "n": "ok",
@@ -106,14 +106,14 @@ window.TAI_VERIF = {
   "d": "Leído entero dos veces. Código ejecutado en Java 21 y .NET 10; soporte de .NET contrastado con Microsoft, versiones de Jakarta EE y MicroProfile con Eclipse, tipos de driver JDBC con Oracle y arquitectura de .NET con el texto de la norma ECMA-335. Los ejemplos de servidores Jakarta EE, Entity Framework y Spring Boot no se han ejecutado."
  },
  "III-6": {
-  "n": "parcial",
+  "n": "ok",
   "f": "29-12-2026",
-  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. CORS y JWT ejecutados; OAuth contrastado con la RFC 9700; ausencia de wsimport comprobada en Java 21. WSIL, con la especificación de IBM y Microsoft. Sin contrastar con su fuente: versiones de SCSP (WS-SecureConversation, con la norma de OASIS); ejemplos SOAP y Spring Boot no ejecutados."
+  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. CORS y JWT ejecutados; OAuth contrastado con la RFC 9700; ausencia de wsimport comprobada en Java 21. WSIL, con la especificación de IBM y Microsoft. SCSP, con el Portal de Administración Electrónica; anotaciones de Spring, con su código fuente (WS-SecureConversation, con la norma de OASIS); ejemplos SOAP y Spring Boot no ejecutados."
  },
  "III-7": {
-  "n": "parcial",
+  "n": "ok",
   "f": "29-12-2026",
-  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. JavaScript ejecutado en Node.js 22, CSS, formularios y cookies en Chromium, y XML, DTD, XSD, XPath y XSLT con libxml2; tamaño táctil contrastado con WCAG 2.2 y OWASP Top 10 con OWASP. React y Vue ejecutados y plantillas de Angular 22 compiladas. Fechas de TypeScript (Microsoft), Node.js (su registro de cambios) y JavaScript (MDN); jQuery y diseño adaptable, con fuentes secundarias. Sin ejecutar: Svelte y los frameworks móviles. Sin contrastar: año de Blink."
+  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. JavaScript ejecutado en Node.js 22, CSS, formularios y cookies en Chromium, y XML, DTD, XSD, XPath y XSLT con libxml2; tamaño táctil contrastado con WCAG 2.2 y OWASP Top 10 con OWASP. React y Vue ejecutados y plantillas de Angular 22 compiladas. Fechas de TypeScript (Microsoft), Node.js (su registro de cambios) y JavaScript (MDN); jQuery y diseño adaptable, con fuentes secundarias. Año de Blink, con Google; Svelte, compilado. Sin ejecutar: los frameworks móviles."
  },
  "III-9": {
   "n": "ok",
@@ -141,7 +141,7 @@ window.TAI_VERIF = {
   "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 27 datos contrastados con RFC y fabricantes, y cálculos comprobados. Órdenes de Cisco, con su manual de referencia, sin ejecutarlas; Datadog, con su documentación."
  },
  "IV-5": {
-  "n": "parcial",
+  "n": "ok",
   "f": "29-12-2026",
   "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 21 datos contrastados con BOE, TIA, RFC y OWASP, y órdenes de OpenSSL ejecutadas. Algoritmos y tamaños de clave, con la guía CCN-STIC 807 de noviembre de 2026. Herramientas del CCN, con la web del CCN-CERT y Wikipedia. CARLA y ATENEA, solo con fuentes secundarias."
  },

@@ -171,6 +171,7 @@ UML (Unified Modeling Language) es el lenguaje gráfico estándar para especific
 - Relaciones en el diagrama de casos de uso: asociación (actor–caso de uso), «include» (el caso base SIEMPRE incluye al otro), «extend» (el caso que EXTIENDE añade comportamiento opcional al caso base bajo una condición, en un punto de extensión) y generalización entre actores o entre casos de uso. Las dos primeras se dibujan con flecha discontinua: en «include» va del caso base al incluido; en «extend», del que extiende al base. Un actor es un rol externo (persona, sistema u organización), por ejemplo ciudadano, ayuntamiento o administrador del sistema.
 - En Métrica v3 el escenario concreto de un caso de uso se detalla con diagramas de interacción (secuencia o comunicación); el ciclo de vida de los objetos de una clase, con el diagrama de transición de estados.
 - Mecanismos de extensión de UML: estereotipos («entity», «boundary», «control»), valores etiquetados y restricciones (OCL, Object Constraint Language).
+- Mensajes del diagrama de secuencia: síncrono (el emisor espera; punta de flecha rellena), asíncrono (no espera; punta abierta), respuesta (línea discontinua), creación y destrucción de un objeto (la línea de vida acaba en una X).
 
 ### 9. El diagrama de clases en detalle
 | Relación | Notación | Significado |
@@ -286,6 +287,7 @@ En los supuestos el tribunal enseña un fragmento de código o describe un probl
 - **P:** A a = new B(). ¿Qué versión de un método sobrescrito se ejecuta? **R:** La de B: manda el tipo del objeto (enlace dinámico).
 - **P:** A a = new B(). Si las dos clases declaran el atributo x, ¿cuál da a.x? **R:** El de A: los atributos dependen del tipo de la referencia.
 - **P:** Clase que implementa una interfaz y recibe otro objeto de esa misma interfaz para ampliarlo **R:** Decorator.
+- **P:** Diagrama de secuencia UML: ¿cómo se distingue un mensaje síncrono de uno asíncrono? **R:** Síncrono: punta de flecha rellena, el emisor espera. Asíncrono: punta abierta, no espera. La respuesta va en línea discontinua.
 
 ### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** ¿Qué patrón de diseño de comportamiento se utiliza para notificar automáticamente a múltiples objetos sobre los cambios de estado de un sujeto, manteniendo un acoplamiento débil?

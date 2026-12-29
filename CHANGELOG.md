@@ -1,6 +1,8 @@
 # Registro de cambios
 
 ## 2026-12-29
+- **Sellos cerrados: I.4, II.1, II.2, II.5, III.3, III.4, III.6, III.7 e IV.5 (31 de 34)**. 3 preguntas nuevas (total: 1077).
+- **III.4**: mensajes del diagrama de secuencia (síncrono, asíncrono, respuesta, creación y destrucción), que faltaban. **III.6** e **I.8**: cómo funciona SCSP y con qué se firma cada versión.
 - **Sellos cerrados: II.4, II.6, III.9, IV.1, IV.2, IV.4 e IV.10 (22 de 34)**. 8 preguntas nuevas (total: 1074).
 - **I.8**: las 23 normas técnicas de interoperabilidad del ENI, enlazadas entre los apartados 7 y 12, y lista de guías CCN-STIC ampliada (802, auditoría; 806, plan de adecuación…).
 - **III.7**: *ngIf y *ngFor están obsoletas desde Angular 20; las sustituyen @if y @for (con track). Comprobado con el compilador de Angular 22. **III.9**: preparar y limpiar pruebas en JUnit 5 y NUnit. **III.6**: WSIL frente a UDDI.

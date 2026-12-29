@@ -838,7 +838,7 @@ window.TAI_TEMARIO.II = [
       ],
       [
        "FireWire (IEEE 1394)",
-       "Bus serie para videocámaras digitales y discos externos (preguntado). 400 Mbit/s (1394a) y 800 Mbit/s (1394b)"
+       "Bus serie para videocámaras digitales y discos externos (preguntado). 400 Mbit/s (1394a) y 800 Mbit/s (1394b, que prevé también 1600 y 3200)"
       ],
       [
        "eSATA",

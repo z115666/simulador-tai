@@ -218,6 +218,7 @@ Prioridad para corregir a mano: en I.5, la definición de dependencia, sus tres 
 - I.8, sección 7, normas técnicas de interoperabilidad: se añade que las doce de la lista son las letras a) a l) de la disposición adicional primera del ENI y que el RD 203/2021 añadió otras once, letras m) a v) (sección 12): 23 en total.
 - I.8, sección 8, lista de guías ampliada: CCN-STIC 800 (glosario), 802 (auditoría), 805 (política de seguridad), 806 (plan de adecuación), 807 (criptología), 809 (declaración y certificación de conformidad) y 815 (indicadores y métricas). Una trampa y una tarjeta: 802 audita, 808 verifica, 804 implanta.
 - I.6, chip del DNI, precisión: el art. 11.2 del RD 255/2025 cita los certificados cualificados, la fotografía, los datos personales y las dos impresiones dactilares.
+- I.8, sección 12, norma de Protocolos de intermediación: SCSP va con SOAP sobre HTTPS por la Red SARA y, en su versión 3, firma los mensajes con WS-Security.
 
 ## Criterio de contenido (decidido el 28-12-2026)
 - En caso de duda, el contenido se QUEDA: mejor que sobre a que falte.
@@ -268,3 +269,5 @@ Prioridad para corregir a mano: en I.5, la definición de dependencia, sus tres 
 - Las RFC completas se pueden instalar con apt (doc-rfc-informational, doc-rfc-fyi-bcp…): la 2235 es la cronología de Internet.
 - 29-12-2026 (madrugada, tercera tanda): datos sueltos contrastados en 17 temas. Sellos de II-4, II-6, III-9, IV-1, IV-2, IV-4 e IV-10 cerrados: 22 de 34. JUnit 5, React y Vue ejecutados y plantillas de Angular 22 compiladas (npm funciona en la consola; NuGet, no). 8 preguntas nuevas. El BOE no respondió: queda leer la orden del CNAF (IV-6).
 - Quedan 12 parciales: I-4, I-6, I-8, II-1, II-2, II-5, III-3, III-4, III-6, III-7, IV-5 e IV-6. En data/verificacion.js está lo que falta en cada uno.
+- 29-12-2026 (madrugada, cuarta tanda): sellos de I-4, II-1, II-2, II-5, III-3, III-4, III-6, III-7 e IV-5 cerrados: 31 de 34. Un sello cerrado puede llevar algún dato secundario visto solo en fuentes no oficiales; el propio sello lo dice. Quedan I-6 (articulado de eIDAS), I-8 (herramientas del CCN, catálogo de estándares y guía de auditoría del ENI) e IV-6 (orden del CNAF): textos oficiales que no se han podido abrir.
+- Metamodelo de UML 2.5 legible desde la consola: raw.githubusercontent.com/eclipse-uml2/uml2, UML.ecore. Documentación de T-SQL: git clone parcial de MicrosoftDocs/sql-docs.

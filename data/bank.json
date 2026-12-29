@@ -16116,6 +16116,51 @@
    "c": 1,
    "e": "Siete octetos 10101010 para sincronizar el reloj y uno, 10101011, que marca el inicio de la trama. No cuentan en el tamaño de 64 a 1518 bytes.",
    "src": "propia"
+  },
+  {
+   "id": "P1075",
+   "b": "III",
+   "t": 6,
+   "q": "En la versión 3 del protocolo SCSP, base de la Plataforma de Intermediación, ¿con qué se firman los mensajes?",
+   "o": [
+    "WS-Security",
+    "XML DSig sin cabecera SOAP",
+    "JSON Web Signature (JWS)",
+    "PAdES con sello de tiempo"
+   ],
+   "c": 0,
+   "e": "SCSP v3 firma con WS-Security; la versión 2 usaba XML DSig. Los mensajes son XML con SOAP sobre HTTPS y circulan por la Red SARA. Portal de Administración Electrónica.",
+   "src": "propia"
+  },
+  {
+   "id": "P1076",
+   "b": "III",
+   "t": 4,
+   "q": "En un diagrama de secuencia UML, ¿cómo se representa un mensaje síncrono?",
+   "o": [
+    "Línea continua con punta de flecha abierta",
+    "Línea discontinua con un triángulo hueco",
+    "Línea discontinua con punta de flecha abierta",
+    "Línea continua con punta de flecha rellena"
+   ],
+   "c": 3,
+   "e": "En el síncrono el emisor espera y la punta va rellena. La punta abierta en línea continua es un mensaje asíncrono; la línea discontinua, la respuesta. La línea discontinua con triángulo hueco es la realización en el diagrama de clases.",
+   "src": "propia"
+  },
+  {
+   "id": "P1077",
+   "b": "I",
+   "t": 4,
+   "q": "¿Cuál de los siguientes era uno de los diez compromisos del IV Plan de Gobierno Abierto de España (2020-2024)?",
+   "o": [
+    "Participación de los jóvenes en políticas públicas",
+    "Factura electrónica entre empresas",
+    "Huella normativa",
+    "Voto electrónico en las elecciones generales"
+   ],
+   "c": 2,
+   "e": "Los diez: marco regulatorio, transparencia y rendición de cuentas, participación, huella normativa, integridad pública, protección de denunciantes, educación y formación, comunicación inclusiva, observatorio, e iniciativas de comunidades autónomas y entidades locales.",
+   "src": "propia"
   }
  ],
  "supuestos": [

@@ -99,7 +99,7 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 | USB: topología | Estrella en niveles con un único anfitrión; hasta 127 dispositivos por controlador |
 | USB: transferencias | De control, masivas (bulk: discos), por interrupción (teclado y ratón) e isócronas (audio y vídeo, sin reenvío) |
 | USB-C | CONECTOR reversible de 24 contactos. No implica una velocidad: «USB Type-C es lo mismo que USB 3.1» es falso (preguntado) |
-| FireWire (IEEE 1394) | Bus serie para videocámaras digitales y discos externos (preguntado). 400 Mbit/s (1394a) y 800 Mbit/s (1394b) |
+| FireWire (IEEE 1394) | Bus serie para videocámaras digitales y discos externos (preguntado). 400 Mbit/s (1394a) y 800 Mbit/s (1394b, que prevé también 1600 y 3200) |
 | eSATA | SATA para discos externos |
 | VGA | Vídeo ANALÓGICO, conector de 15 contactos |
 | DVI | Vídeo: DVI-A analógico, DVI-D digital y DVI-I ambos. No sirve para conectar un SSD (preguntado) |

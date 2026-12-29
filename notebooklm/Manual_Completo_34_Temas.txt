@@ -1936,7 +1936,7 @@ El anexo II del RD 311/2022 contiene 73 medidas: 4 del marco organizativo, 33 de
 - NTI de Documento electrónico: el documento se compone de contenido, metadatos mínimos obligatorios y, en su caso, firma. Metadatos: versión de la NTI, identificador, órgano, fecha de captura, origen, estado de elaboración, nombre de formato, tipo documental y tipo de firma. Si la firma es un CSV, se añaden su valor y la definición de su generación; si el documento es una copia, el identificador del documento de origen.
 - NTI de Expediente electrónico: documentos electrónicos, índice electrónico, firma del índice por la Administración y metadatos del expediente (versión de la NTI, identificador, órgano, fecha de apertura, clasificación, estado, interesado y tipo de firma).
 - NTI de Digitalización: resolución mínima de 200 ppp, tanto en blanco y negro como en color o escala de grises. La imagen debe ser fiel al original.
-- NTI de Protocolos de intermediación de datos: los intercambios se pueden implementar mediante servicios web. Base: el protocolo SCSP.
+- NTI de Protocolos de intermediación de datos: los intercambios se pueden implementar mediante servicios web. Base: el protocolo SCSP (Sustitución de Certificados en Soporte Papel), con SOAP sobre HTTPS a través de la Red SARA; en su versión 3 los mensajes se firman con WS-Security.
 - El RD 203/2021 amplió la lista de normas de la disposición adicional primera: inventario y codificación de objetos administrativos, transferencia e ingreso, valoración y eliminación, preservación, tratamiento de bases de datos, plan de direccionamiento, reutilización de activos en modo producto y servicio, registros de funcionarios habilitados, registros electrónicos de apoderamientos, sistema de referencia de documentos y repositorios de confianza, y política de firma y certificados en el ámbito estatal. Son las letras m) a v), once en total (la ñ cuenta); con las doce del apartado 7 suman 23.
 - Distractores usados en examen (NO son NTI): «Plan de Seguridad para gestión de ciberataques», «Protocolo de gestión de recursos de la Administración» y «Política de Reutilización de Formatos utilizados por Gestores Documentales». Tampoco BMP figura como formato de imagen en el catálogo de estándares.
 - La guía de auditoría de cumplimiento del ENI agrupa sus controles en marco organizativo, marco operacional y medidas técnicas (preguntado en examen).
@@ -2740,7 +2740,7 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 | USB: topología | Estrella en niveles con un único anfitrión; hasta 127 dispositivos por controlador |
 | USB: transferencias | De control, masivas (bulk: discos), por interrupción (teclado y ratón) e isócronas (audio y vídeo, sin reenvío) |
 | USB-C | CONECTOR reversible de 24 contactos. No implica una velocidad: «USB Type-C es lo mismo que USB 3.1» es falso (preguntado) |
-| FireWire (IEEE 1394) | Bus serie para videocámaras digitales y discos externos (preguntado). 400 Mbit/s (1394a) y 800 Mbit/s (1394b) |
+| FireWire (IEEE 1394) | Bus serie para videocámaras digitales y discos externos (preguntado). 400 Mbit/s (1394a) y 800 Mbit/s (1394b, que prevé también 1600 y 3200) |
 | eSATA | SATA para discos externos |
 | VGA | Vídeo ANALÓGICO, conector de 15 contactos |
 | DVI | Vídeo: DVI-A analógico, DVI-D digital y DVI-I ambos. No sirve para conectar un SSD (preguntado) |
@@ -5313,6 +5313,7 @@ UML (Unified Modeling Language) es el lenguaje gráfico estándar para especific
 - Relaciones en el diagrama de casos de uso: asociación (actor–caso de uso), «include» (el caso base SIEMPRE incluye al otro), «extend» (el caso que EXTIENDE añade comportamiento opcional al caso base bajo una condición, en un punto de extensión) y generalización entre actores o entre casos de uso. Las dos primeras se dibujan con flecha discontinua: en «include» va del caso base al incluido; en «extend», del que extiende al base. Un actor es un rol externo (persona, sistema u organización), por ejemplo ciudadano, ayuntamiento o administrador del sistema.
 - En Métrica v3 el escenario concreto de un caso de uso se detalla con diagramas de interacción (secuencia o comunicación); el ciclo de vida de los objetos de una clase, con el diagrama de transición de estados.
 - Mecanismos de extensión de UML: estereotipos («entity», «boundary», «control»), valores etiquetados y restricciones (OCL, Object Constraint Language).
+- Mensajes del diagrama de secuencia: síncrono (el emisor espera; punta de flecha rellena), asíncrono (no espera; punta abierta), respuesta (línea discontinua), creación y destrucción de un objeto (la línea de vida acaba en una X).
 
 ### 9. El diagrama de clases en detalle
 | Relación | Notación | Significado |
@@ -5428,6 +5429,7 @@ En los supuestos el tribunal enseña un fragmento de código o describe un probl
 - **P:** A a = new B(). ¿Qué versión de un método sobrescrito se ejecuta? **R:** La de B: manda el tipo del objeto (enlace dinámico).
 - **P:** A a = new B(). Si las dos clases declaran el atributo x, ¿cuál da a.x? **R:** El de A: los atributos dependen del tipo de la referencia.
 - **P:** Clase que implementa una interfaz y recibe otro objeto de esa misma interfaz para ampliarlo **R:** Decorator.
+- **P:** Diagrama de secuencia UML: ¿cómo se distingue un mensaje síncrono de uno asíncrono? **R:** Síncrono: punta de flecha rellena, el emisor espera. Asíncrono: punta abierta, no espera. La respuesta va en línea discontinua.
 
 ### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** ¿Qué patrón de diseño de comportamiento se utiliza para notificar automáticamente a múltiples objetos sobre los cambios de estado de un sujeto, manteniendo un acoplamiento débil?
@@ -5968,7 +5970,7 @@ Un servicio web es un componente software que ofrece funcionalidad a través de 
 - Estilos: documento/literal (el recomendado por WS-I) y RPC/encoded. Enfoques de desarrollo: contract-first (primero el WSDL) o code-first.
 - Pila WS-*: WS-Security (OASIS: firma y cifrado XML de los mensajes y tokens de seguridad: usuario/contraseña, X.509, SAML), WS-Trust (emisión de tokens por un STS), WS-SecureConversation (establecer y compartir contextos de seguridad y derivar claves de sesión), WS-Policy, WS-Addressing, WS-ReliableMessaging, WS-AtomicTransaction y WS-I Basic Profile (interoperabilidad).
 - Java: wsimport genera las clases cliente a partir de un WSDL (-p indica el paquete, -d el directorio de salida, -keep conserva los fuentes): wsimport -p notificaciones notifica.wsdl. wsgen hace lo contrario: genera los artefactos del servicio a partir de la clase. xjc genera clases desde un XSD. Desde Java 11 estas herramientas ya NO vienen en el JDK: se añaden con la implementación de JAX-WS (Metro) y de JAXB.
-- En la Administración: Cl@ve, GEISER, Notific@ y la Plataforma de Intermediación (protocolo SCSP, Sustitución de Certificados en Soporte Papel, versión 3), además de SIR y @firma, exponen servicios SOAP firmados con WS-Security, y cada vez más REST.
+- En la Administración: Cl@ve, GEISER, Notific@ y la Plataforma de Intermediación (protocolo SCSP, Sustitución de Certificados en Soporte Papel, versión 3), además de SIR y @firma, exponen servicios SOAP firmados con WS-Security, y cada vez más REST. SCSP en concreto: mensajes XML con SOAP sobre HTTPS, por la Red SARA, con petición y respuesta síncronas o asíncronas; la versión 2 firmaba con XML DSig y la 3 firma con WS-Security.
 - Adjuntos binarios en SOAP: MTOM (mecanismo de transmisión) usa XOP (XML-binary Optimized Packaging), que saca los datos binarios del XML y los envía como partes MIME, sin el aumento de tamaño de base64. El resultado es un «paquete XOP» (XOP Package), preguntado en 2023.
 
 ### 6. REST y API web
@@ -6119,6 +6121,7 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 - **P:** Tipo de contenido de SOAP 1.1 y 1.2 **R:** text/xml (con SOAPAction) y application/soap+xml.
 - **P:** ¿Qué define el origen en la web? **R:** Esquema, host y puerto. La ruta no cuenta.
 - **P:** Orden de WSDL 1.1 **R:** types, message, portType, binding, service (con port).
+- **P:** SCSP v3: ¿qué transporta y cómo se firma? **R:** Mensajes XML con SOAP sobre HTTPS, por la Red SARA; firma con WS-Security (la versión 2 usaba XML DSig). Es la base de la Plataforma de Intermediación.
 
 ### Preguntas oficiales reales INAP 2019-2025 (19 preguntas)
 1. **[2025]** ¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?

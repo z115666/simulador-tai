@@ -104,7 +104,7 @@ Un servicio web es un componente software que ofrece funcionalidad a través de 
 - Estilos: documento/literal (el recomendado por WS-I) y RPC/encoded. Enfoques de desarrollo: contract-first (primero el WSDL) o code-first.
 - Pila WS-*: WS-Security (OASIS: firma y cifrado XML de los mensajes y tokens de seguridad: usuario/contraseña, X.509, SAML), WS-Trust (emisión de tokens por un STS), WS-SecureConversation (establecer y compartir contextos de seguridad y derivar claves de sesión), WS-Policy, WS-Addressing, WS-ReliableMessaging, WS-AtomicTransaction y WS-I Basic Profile (interoperabilidad).
 - Java: wsimport genera las clases cliente a partir de un WSDL (-p indica el paquete, -d el directorio de salida, -keep conserva los fuentes): wsimport -p notificaciones notifica.wsdl. wsgen hace lo contrario: genera los artefactos del servicio a partir de la clase. xjc genera clases desde un XSD. Desde Java 11 estas herramientas ya NO vienen en el JDK: se añaden con la implementación de JAX-WS (Metro) y de JAXB.
-- En la Administración: Cl@ve, GEISER, Notific@ y la Plataforma de Intermediación (protocolo SCSP, Sustitución de Certificados en Soporte Papel, versión 3), además de SIR y @firma, exponen servicios SOAP firmados con WS-Security, y cada vez más REST.
+- En la Administración: Cl@ve, GEISER, Notific@ y la Plataforma de Intermediación (protocolo SCSP, Sustitución de Certificados en Soporte Papel, versión 3), además de SIR y @firma, exponen servicios SOAP firmados con WS-Security, y cada vez más REST. SCSP en concreto: mensajes XML con SOAP sobre HTTPS, por la Red SARA, con petición y respuesta síncronas o asíncronas; la versión 2 firmaba con XML DSig y la 3 firma con WS-Security.
 - Adjuntos binarios en SOAP: MTOM (mecanismo de transmisión) usa XOP (XML-binary Optimized Packaging), que saca los datos binarios del XML y los envía como partes MIME, sin el aumento de tamaño de base64. El resultado es un «paquete XOP» (XOP Package), preguntado en 2023.
 
 ### 6. REST y API web
@@ -255,6 +255,7 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 - **P:** Tipo de contenido de SOAP 1.1 y 1.2 **R:** text/xml (con SOAPAction) y application/soap+xml.
 - **P:** ¿Qué define el origen en la web? **R:** Esquema, host y puerto. La ruta no cuenta.
 - **P:** Orden de WSDL 1.1 **R:** types, message, portType, binding, service (con port).
+- **P:** SCSP v3: ¿qué transporta y cómo se firma? **R:** Mensajes XML con SOAP sobre HTTPS, por la Red SARA; firma con WS-Security (la versión 2 usaba XML DSig). Es la base de la Plataforma de Intermediación.
 
 ### Preguntas oficiales reales INAP 2019-2025 (19 preguntas)
 1. **[2025]** ¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?
