@@ -861,7 +861,7 @@ Datos: DEP(id, nom) con 1 TIC, 2 RRHH y 3 Legal. EMP(id, nom, sal, dep, jefe) co
 - LEFT JOIN anulado: DEP LEFT JOIN EMP … WHERE EMP.sal > 1800 da 3 filas y pierde Legal, porque el WHERE elimina los NULL. Con la condición en el ON … AND EMP.sal > 1800 da 4 y Legal se conserva.
 - Departamentos con su número de empleados, incluidos los vacíos: LEFT JOIN y COUNT(e.id). Legal da 0. Con COUNT(*) daría 1, porque cuenta la fila de NULL.
 - HAVING: GROUP BY d.nom HAVING SUM(sal) > 2500 → solo TIC (5000). RRHH suma 2000.
-- Ventana ORDER BY sal DESC: Ana, Luis, Eva y Sara → ROW_NUMBER 1, 2, 3, 4; RANK 1, 2, 2, 4; DENSE_RANK 1, 2, 2, 3.
+- Ventana ORDER BY sal DESC con WHERE sal IS NOT NULL: Ana, Luis, Eva y Sara → ROW_NUMBER 1, 2, 3, 4; RANK 1, 2, 2, 4; DENSE_RANK 1, 2, 2, 3. Sin ese WHERE, Juan (NULL) saldría el PRIMERO en PostgreSQL y Oracle, que al ordenar tratan NULL como el valor más alto; en MySQL y SQL Server, el último. PostgreSQL y Oracle permiten elegirlo con NULLS FIRST o NULLS LAST.
 - Jerarquía con WITH RECURSIVE desde quien no tiene jefe: Ana nivel 1; Luis y Eva, nivel 2; Juan y Sara, nivel 3.
 - SAVEPOINT: UPDATE de Ana, SAVEPOINT a, DELETE de Sara, ROLLBACK TO a, COMMIT → el UPDATE se conserva y Sara sigue en la tabla.
 - Trigger BEFORE UPDATE que lanza una excepción si el salario baja: el UPDATE falla y el salario queda como estaba.

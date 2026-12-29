@@ -229,7 +229,7 @@ Funciones del administrador de sistemas y software de base; administración de L
 - Condición en Bash: if systemctl is-active --quiet nginx; then echo activo; else systemctl start nginx; fi. El if evalúa el código de salida: 0 es verdadero.
 
 ### 18. Cómo lo pregunta el tribunal
-- Primera parte (64 preguntas oficiales entre 2018 y 2025): órdenes de Linux (chmod, mkdir -p, kill, hostname -f, apt update, tar, fsck), de Windows (sfc, DISM, chkdsk, ipconfig, net localgroup, robocopy), Active Directory (FSMO, GPO, PSO) y tipos de mantenimiento.
+- De las 64 preguntas oficiales de 2018 a 2025, 47 son de supuestos y 17 de la primera parte: órdenes de Linux (chmod, mkdir -p, kill, hostname -f, apt update, tar, fsck), de Windows (sfc, DISM, chkdsk, ipconfig, net localgroup, robocopy), Active Directory (FSMO, GPO, PSO) y tipos de mantenimiento.
 - Supuesto del Bloque IV: casi siempre hay preguntas de diagnóstico: «el servicio no arranca» (systemctl status y journalctl), «no hay conexión» (ip route, ss, firewall-cmd), «disco lleno» (df -h, du -sh, lvextend -r), «replicación de AD» (repadmin, dcdiag), «copia de seguridad» (tar o robocopy) y versión del sistema (cat /etc/os-release, uname -r).
 - Técnica: lee bien las opciones de cada orden (un solo guion, mayúsculas, el orden de origen y destino) porque las respuestas incorrectas suelen diferir en un detalle.
 
@@ -1465,7 +1465,7 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - Caso 6. Un certificado sigue en fecha, pero la clave privada se ha filtrado: hay que REVOCARLO. El navegador lo sabe por la CRL o por OCSP, no por la fecha.
 
 ### 19. Cómo lo pregunta el tribunal
-- Primera parte (49 preguntas oficiales entre 2018 y 2025): dimensiones y amenazas (phishing, vishing, smishing, tailgating, APT, ransomware, DDoS y Fraggle), herramientas del CCN, criptografía simétrica y asimétrica, firma y formatos AdES, hash, TIA-942 y TIER, RAID y copias de seguridad, honeypot, IDS e IPS.
+- De las 49 preguntas oficiales de 2018 a 2025, 36 son de la primera parte y 13 de supuestos: dimensiones y amenazas (phishing, vishing, smishing, tailgating, APT, ransomware, DDoS y Fraggle), herramientas del CCN, criptografía simétrica y asimétrica, firma y formatos AdES, hash, TIA-942 y TIER, RAID y copias de seguridad, honeypot, IDS e IPS.
 - Supuesto del Bloque IV: decidir qué dimensión afecta un incidente (por ejemplo, disponibilidad e integridad), elegir una medida del ENS, comprobar la integridad de una descarga con un hash, configurar TLS 1.2 como mínimo, aplicar 2FA, y usar comandos de copia y cifrado.
 
 ### Trampas típicas del tribunal INAP
@@ -2258,7 +2258,7 @@ Las rutas pueden ser directamente conectadas, estáticas (configuradas a mano: s
 | --- | --- | --- |
 | Unicast global (GUA) | 2000::/3 | Enrutables en internet; en la práctica empiezan por 2 o 3 |
 | Enlace local (link-local) | fe80::/10 | Obligatoria en toda interfaz IPv6 y no se enruta. NDP y los protocolos de encaminamiento la usan como siguiente salto |
-| Únicas locales (ULA) | fc00::/7 (se usa fd00::/8) | Equivalentes a las privadas de IPv4 y no se enrutan en internet |
+| Locales únicas (ULA) | fc00::/7 (se usa fd00::/8) | Equivalentes a las privadas de IPv4 y no se enrutan en internet |
 | Multicast | ff00::/8 | ff02::1 todos los nodos del enlace; ff02::2 todos los routers; ff02::1:ff00:0/104 nodo solicitado (NDP); ff02::5/6 OSPFv3; ff02::1:2 servidores y agentes DHCPv6 |
 | Anycast | (del espacio unicast) | La misma dirección en varios nodos; se entrega al más cercano (raíces DNS, CDN) |
 | Loopback / no especificada | ::1/128 · ::/128 | Equivalen a 127.0.0.1 y a 0.0.0.0 |
@@ -2307,7 +2307,7 @@ Las rutas pueden ser directamente conectadas, estáticas (configuradas a mano: s
 - 172.16.0.0/12 llega hasta 172.31.255.255: 172.32.x.x ya es pública. 169.254.x.x no es privada RFC 1918, sino APIPA.
 - 127.0.0.0/8 entera es loopback, no solo 127.0.0.1. La 0.0.0.0/0 es la ruta por defecto.
 - IPv6 no tiene difusión (broadcast): usa multicast (ff02::1). El «::» solo puede aparecer una vez en una dirección.
-- fe80::/10 es de enlace local y fc00::/7 son las únicas locales (ULA). Las «site-local» fec0::/10 están obsoletas.
+- fe80::/10 es de enlace local y fc00::/7 son las locales únicas (ULA, Unique Local Address). Las «site-local» fec0::/10 están obsoletas.
 - La cabecera IPv6 es fija de 40 bytes y no tiene suma de comprobación; la IPv4 mínima es de 20 bytes. La de TCP mínima es de 20 bytes y la de UDP, de 8.
 - En IPv6 los routers no fragmentan: solo el origen, con PMTUD. La MTU mínima es 1280 bytes (en IPv4, 576 para el reensamblado).
 - ARP resuelve IP → MAC; RARP, MAC → IP (obsoleto); DNS, nombre → IP. En IPv6 no hay ARP: lo hace NDP.
@@ -2335,7 +2335,7 @@ Las rutas pueden ser directamente conectadas, estáticas (configuradas a mano: s
 - **P:** Establecimiento y cierre de TCP **R:** SYN → SYN+ACK → ACK; cierre FIN → ACK → FIN → ACK (con TIME-WAIT de 2·MSL).
 - **P:** Rangos de puertos de la IANA **R:** 0-1023 bien conocidos, 1024-49151 registrados y 49152-65535 dinámicos o efímeros.
 - **P:** QUIC **R:** Transporte sobre UDP con TLS 1.3 integrado (RFC 9000, 2021); base de HTTP/3 (RFC 9114).
-- **P:** Campos nuevos de la cabecera IPv6 y su tamaño **R:** Traffic Class (8 bits) y Flow Label (20 bits); cabecera fija de 40 bytes.
+- **P:** Campos Traffic Class y Flow Label de IPv6: tamaño y función **R:** Traffic Class: 8 bits, equivale al DSCP + ECN de IPv4. Flow Label: 20 bits, es el campo nuevo e identifica un flujo. La cabecera es fija, de 40 bytes.
 - **P:** Mensajes NDP (ICMPv6) **R:** 133 RS, 134 RA, 135 NS, 136 NA y 137 Redirect.
 - **P:** Prefijos IPv6 de enlace local, ULA, multicast y documentación **R:** fe80::/10, fc00::/7, ff00::/8 y 2001:db8::/32.
 - **P:** MTU mínima de IPv6 **R:** 1280 bytes.

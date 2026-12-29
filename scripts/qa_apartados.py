@@ -31,7 +31,7 @@ with sync_playwright() as p:
             ver('un apartado no marca el tema como estudiado',not g.evaluate("(JSON.parse(localStorage.tai_temario_check||'{}'))['IV-7']"))
             g.locator('.exam-top [data-ex=close]').click(); g.wait_for_timeout(300)
             ver('vuelve al mismo apartado',g.evaluate('location.hash')==f'#/temario/IV-7/sec-{i}' and abs(g.evaluate("i=>document.querySelector('#sec-'+i).getBoundingClientRect().top",i))<150)
-            ver('avisa del fallo pendiente',g.locator('#sec-'+i+' .sec-ko').count()==1 and (w<1100 or g.locator('.toc-ko').count()==1)); foto('vuelta')
+            ver('avisa del fallo pendiente',g.locator('#sec-'+i+' .sec-ko').count()==1 and (w<1100 or g.locator('.reader-toc .toc-ko').count()==1)); foto('vuelta')
             g.goto(U+'#/progreso'); g.wait_for_timeout(300); f=g.locator('.flojos li'); ver('Progreso: apartado que se resiste',f.count()==1 and cabe()); f.first.scroll_into_view_if_needed(); foto('progreso')
             f.locator('[data-act=apartado]').click(); g.wait_for_timeout(200); g.click('[data-corr=now]'); g.wait_for_timeout(200)
             ver('primero la fallada',g.evaluate("Object.keys(JSON.parse(localStorage.tai_fallos))[0]==TAI_APP.EX.qs[0].id"))

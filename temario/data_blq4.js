@@ -573,7 +573,7 @@ window.TAI_TEMARIO.IV = [
    {
     "h": "18. Cómo lo pregunta el tribunal",
     "lista": [
-     "Primera parte (64 preguntas oficiales entre 2018 y 2025): órdenes de Linux (chmod, mkdir -p, kill, hostname -f, apt update, tar, fsck), de Windows (sfc, DISM, chkdsk, ipconfig, net localgroup, robocopy), Active Directory (FSMO, GPO, PSO) y tipos de mantenimiento.",
+     "De las 64 preguntas oficiales de 2018 a 2025, 47 son de supuestos y 17 de la primera parte: órdenes de Linux (chmod, mkdir -p, kill, hostname -f, apt update, tar, fsck), de Windows (sfc, DISM, chkdsk, ipconfig, net localgroup, robocopy), Active Directory (FSMO, GPO, PSO) y tipos de mantenimiento.",
      "Supuesto del Bloque IV: casi siempre hay preguntas de diagnóstico: «el servicio no arranca» (systemctl status y journalctl), «no hay conexión» (ip route, ss, firewall-cmd), «disco lleno» (df -h, du -sh, lvextend -r), «replicación de AD» (repadmin, dcdiag), «copia de seguridad» (tar o robocopy) y versión del sistema (cat /etc/os-release, uname -r).",
      "Técnica: lee bien las opciones de cada orden (un solo guion, mayúsculas, el orden de origen y destino) porque las respuestas incorrectas suelen diferir en un detalle."
     ]
@@ -3051,7 +3051,7 @@ window.TAI_TEMARIO.IV = [
    {
     "h": "19. Cómo lo pregunta el tribunal",
     "lista": [
-     "Primera parte (49 preguntas oficiales entre 2018 y 2025): dimensiones y amenazas (phishing, vishing, smishing, tailgating, APT, ransomware, DDoS y Fraggle), herramientas del CCN, criptografía simétrica y asimétrica, firma y formatos AdES, hash, TIA-942 y TIER, RAID y copias de seguridad, honeypot, IDS e IPS.",
+     "De las 49 preguntas oficiales de 2018 a 2025, 36 son de la primera parte y 13 de supuestos: dimensiones y amenazas (phishing, vishing, smishing, tailgating, APT, ransomware, DDoS y Fraggle), herramientas del CCN, criptografía simétrica y asimétrica, firma y formatos AdES, hash, TIA-942 y TIER, RAID y copias de seguridad, honeypot, IDS e IPS.",
      "Supuesto del Bloque IV: decidir qué dimensión afecta un incidente (por ejemplo, disponibilidad e integridad), elegir una medida del ENS, comprobar la integridad de una descarga con un hash, configurar TLS 1.2 como mínimo, aplicar 2FA, y usar comandos de copia y cifrado."
     ]
    }
@@ -4790,7 +4790,7 @@ window.TAI_TEMARIO.IV = [
        "Obligatoria en toda interfaz IPv6 y no se enruta. NDP y los protocolos de encaminamiento la usan como siguiente salto"
       ],
       [
-       "Únicas locales (ULA)",
+       "Locales únicas (ULA)",
        "fc00::/7 (se usa fd00::/8)",
        "Equivalentes a las privadas de IPv4 y no se enrutan en internet"
       ],
@@ -4904,7 +4904,7 @@ window.TAI_TEMARIO.IV = [
    "172.16.0.0/12 llega hasta 172.31.255.255: 172.32.x.x ya es pública. 169.254.x.x no es privada RFC 1918, sino APIPA.",
    "127.0.0.0/8 entera es loopback, no solo 127.0.0.1. La 0.0.0.0/0 es la ruta por defecto.",
    "IPv6 no tiene difusión (broadcast): usa multicast (ff02::1). El «::» solo puede aparecer una vez en una dirección.",
-   "fe80::/10 es de enlace local y fc00::/7 son las únicas locales (ULA). Las «site-local» fec0::/10 están obsoletas.",
+   "fe80::/10 es de enlace local y fc00::/7 son las locales únicas (ULA, Unique Local Address). Las «site-local» fec0::/10 están obsoletas.",
    "La cabecera IPv6 es fija de 40 bytes y no tiene suma de comprobación; la IPv4 mínima es de 20 bytes. La de TCP mínima es de 20 bytes y la de UDP, de 8.",
    "En IPv6 los routers no fragmentan: solo el origen, con PMTUD. La MTU mínima es 1280 bytes (en IPv4, 576 para el reensamblado).",
    "ARP resuelve IP → MAC; RARP, MAC → IP (obsoleto); DNS, nombre → IP. En IPv6 no hay ARP: lo hace NDP.",
@@ -4981,8 +4981,8 @@ window.TAI_TEMARIO.IV = [
     "b": "Transporte sobre UDP con TLS 1.3 integrado (RFC 9000, 2021); base de HTTP/3 (RFC 9114)."
    },
    {
-    "f": "Campos nuevos de la cabecera IPv6 y su tamaño",
-    "b": "Traffic Class (8 bits) y Flow Label (20 bits); cabecera fija de 40 bytes."
+    "f": "Campos Traffic Class y Flow Label de IPv6: tamaño y función",
+    "b": "Traffic Class: 8 bits, equivale al DSCP + ECN de IPv4. Flow Label: 20 bits, es el campo nuevo e identifica un flujo. La cabecera es fija, de 40 bytes."
    },
    {
     "f": "Mensajes NDP (ICMPv6)",

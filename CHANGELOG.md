@@ -1,6 +1,14 @@
 # Registro de cambios
 
 ## 2026-12-29
+- **Orden de estudio por puntos**: el plan usa los puntos que da cada tema en los exámenes de ingreso libre de 2023 a 2025 (cuestionario, 0,625 por acierto; supuesto, 2,5) y se ajusta al supuesto elegido en «Mi plan».
+- **Simulacro solo con preguntas y supuestos oficiales**, primero los que aún no se han respondido. Antes, unas 50 de las 80 eran propias.
+- **Test del tema en tandas de 20** (hasta 8 falladas, después las no vistas y los apartados con ★); superarlo exige un 70 % en 20 preguntas. «Todas» sigue disponible. El porcentaje se calcula sobre las respondidas.
+- **Terminar lo empezado**: si un tema no se ha superado, Inicio propone releer el apartado más fallado y repetir el test antes de abrir otro.
+- **Tarjetas nuevas** solo de temas ya abiertos, empezando por el que está en curso.
+- **Móvil**: índice plegable con ★ y «Seguir por» el apartado donde se dejó la lectura.
+- **Preguntas oficiales en papel** sin marcar la correcta, con casilla de fallo y soluciones en página aparte.
+- Corregidos: ordenación con NULL en funciones de ventana (III.3), ULA y Traffic Class (IV.7), reparto de preguntas entre partes (IV.1 y IV.5), duración de los exámenes de 2018 y de promoción interna en papel y consejo sobre cuándo arriesgar. Nueva prueba: `scripts/qa_ruta.py`.
 - **Sellos cerrados: I.4, II.1, II.2, II.5, III.3, III.4, III.6, III.7 e IV.5 (31 de 34)**. 3 preguntas nuevas (total: 1077).
 - **III.4**: mensajes del diagrama de secuencia (síncrono, asíncrono, respuesta, creación y destrucción), que faltaban. **III.6** e **I.8**: cómo funciona SCSP y con qué se firma cada versión.
 - **Sellos cerrados: II.4, II.6, III.9, IV.1, IV.2, IV.4 e IV.10 (22 de 34)**. 8 preguntas nuevas (total: 1074).

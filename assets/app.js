@@ -102,7 +102,7 @@
     stats: LS.get('stats', {}), fallos: LS.get('fallos', {}), srs: LS.get('srs', {}), hist: LS.get('hist', []),
     streak: LS.get('streak', { days: 0, last: '' }), check: LS.get('temario_check', {}), notas: LS.get('notas', {}),
     fc: LS.get('fc', {}), fcCustom: LS.get('fc_custom', []), act: LS.get('act', {}), extra: LS.get('extra', []), rec: LS.get('recuerdo', {}),
-    cfg: Object.assign({ examDate: '', goal: 30, newPerDay: 20, fs: 0, inapCards: true, last: '', turno: 'all', nlm: null }, LS.get('cfg', {}))
+    cfg: Object.assign({ examDate: '', goal: 30, newPerDay: 20, fs: 0, inapCards: true, last: '', turno: 'all', nlm: null, sup: '', tt: {}, pos: {} }, LS.get('cfg', {}))
   };
   // Cuadernos de NotebookLM (editables en Ajustes). Solo se aceptan direcciones https de notebooklm.google.com.
   const NLM_DEFAULT = [
@@ -196,6 +196,9 @@
   const allCards = (keys = TEMAS.map((t) => t.key)) => keys.flatMap((k) => cardsFor(k));
   const fcDue = (c, now = Date.now()) => { const s = S.fc[c.id]; return s && s.due <= (s.iv >= 1 ? endToday() : now); };
   const fcNew = (c) => !S.fc[c.id];
+  // Tarjetas nuevas de la sesión diaria: solo de temas que ya has abierto; antes el que tienes en curso y después los estudiados.
+  const abierto = (k) => !!(S.check[k] || (S.cfg.lastRead || {})[k]);
+  const nuevasHoy = (cards) => { const o = (c) => (c.key === S.cfg.last ? 0 : S.check[c.key] ? 1 : 2); return cards.filter((c) => fcNew(c) && abierto(c.key)).sort((x, y) => o(x) - o(y)); };
   const newToday = () => (S.act[dayStr()] || {}).nc || 0;
   function fcSchedule(id, r) {
     const s = S.fc[id] || { ef: 2.5, iv: 0, reps: 0, lapses: 0 };
@@ -310,14 +313,14 @@
     const nextUnread = TMAP[planOrder()[0]];
     const weak = TEMAS.map((x) => ({ k: x.key, pc: mastery(x.key), n: (S.stats[x.key] || {}).n || 0 }))
       .filter((x) => x.pc != null && x.n >= 4 && x.pc < 80)
-      .sort((a, b) => (1 - b.pc / 100) * (inapCount[b.k] + 1) - (1 - a.pc / 100) * (inapCount[a.k] + 1)).slice(0, 3);
+      .sort((a, b) => (1 - b.pc / 100) * (puntosTema(b.k) + 0.5) - (1 - a.pc / 100) * (puntosTema(a.k) + 0.5)).slice(0, 3);
     return { last, nextUnread: nextUnread && nextUnread.key, weak };
   }
   function vHome() {
     const cd = examCountdown();
     const read = TEMAS.filter((x) => S.check[x.key]).length;
     const dq = dueIds().length;
-    const cards = allCards(); const dc = cards.filter((c) => fcDue(c)).length; const nc = Math.min(cards.filter(fcNew).length, Math.max(0, S.cfg.newPerDay - newToday()));
+    const cards = allCards(); const dc = cards.filter((c) => fcDue(c)).length; const nc = Math.min(nuevasHoy(cards).length, Math.max(0, S.cfg.newPerDay - newToday()));
     const today = S.act[dayStr()] || {}; const answered = today.q || 0; const goalPc = Math.min(100, Math.round((answered / Math.max(1, S.cfg.goal)) * 100));
     const rec = recommendations();
     const sims = S.hist.filter((h) => h.tipo === 'sim' || h.tipo === 'oficial');
@@ -345,7 +348,7 @@
             ${cont ? `<a class="today-item" href="#/temario/${cont}"><span class="ic">${ico('book')}</span><span class="grow"><b>${S.cfg.last === cont ? 'Continuar leyendo' : 'Siguiente tema'}</b><span class="small muted">${esc(temaName(cont))}</span></span>${ico('right')}</a>` : `<div class="today-item"><span class="ic">${ico('check')}</span><span class="grow"><b>Has estudiado los ${TEMAS.length} temas</b><span class="small muted">Ahora toca repasar y hacer simulacros.</span></span></div>`}
             <a class="today-item" href="#/tarjetas/hoy"><span class="ic">${ico('cards')}</span><span class="grow"><b>Tarjetas: ${dc} pendientes${nc ? ` + ${nc} nuevas` : ''}</b><span class="small muted">Repetición espaciada (5-10 min)</span></span>${ico('right')}</a>
             <button class="today-item" type="button" data-act="repaso"><span class="ic">${ico('repeat')}</span><span class="grow"><b>Repaso de preguntas: ${dq}</b><span class="small muted">${dq ? 'Fallos y repasos programados para hoy' : 'Al día. Haz un test para alimentar el repaso'}</span></span>${ico('right')}</button>
-            ${rec.weak.length ? `<button class="today-item" type="button" data-act="tema" data-k="${rec.weak[0].k}"><span class="ic">${ico('target')}</span><span class="grow"><b>Refuerza: ${esc(temaName(rec.weak[0].k))}</b><span class="small muted">${rec.weak[0].pc} % de acierto y frecuencia INAP ${inapCount[rec.weak[0].k]} preguntas</span></span>${ico('right')}</button>` : ''}
+            ${rec.weak.length ? `<button class="today-item" type="button" data-act="tema" data-k="${rec.weak[0].k}"><span class="ic">${ico('target')}</span><span class="grow"><b>Refuerza: ${esc(temaName(rec.weak[0].k))}</b><span class="small muted">${rec.weak[0].pc} % de acierto · ${ptsTxt(rec.weak[0].k)}</span></span>${ico('right')}</button>` : ''}
           </div>
         </section>
         <aside class="stack">
@@ -589,15 +592,17 @@ ${!chuleta && x.normas && x.normas.length ? `<p class="pt-norm"><b>Normas y refe
     const nLI = qs.filter((q) => q.turno === 'LI').length, nPI = qs.length - nLI;
     return `<article class="pt pq blq-${tp.b}">
       <header class="pt-head">
-        <p class="pt-band"><span>Oposición TAI · C1 · AGE</span><span>Preguntas oficiales con solución · Bloque ${tp.b}</span></p>
+        <p class="pt-band"><span>Oposición TAI · C1 · AGE</span><span>Preguntas oficiales · Bloque ${tp.b}</span></p>
         <div class="pt-title"><span class="pt-code">${tp.b}.${tp.t}</span><h1>${esc(TEMARIO[k] && TEMARIO[k].tit || tp.tit)}</h1></div>
         <p class="pt-meta">${qs.length} preguntas oficiales INAP 2018-2025 sin repetir · ${nLI} de ingreso libre · ${nPI} de promoción interna</p>
       </header>
-      <p class="pt-epi"><b>Cómo usarlo:</b> tapa la solución de cada pregunta, contesta y comprueba. La opción correcta va marcada en verde con ✓ y la explicación debajo.</p>
-      ${qs.length ? `<ol class="pq-list">${qs.map((q, i) => `<li class="pq-q"><p class="pq-meta"><span class="pq-n">${i + 1}</span><span class="pq-tag">${esc(q.turno || '')}</span>${esc(q.src)}${q.sup ? ' · supuesto práctico' : ''}${pi.has(q.id) ? ' · también en PI' : ''}</p>
+      <p class="pt-epi"><b>Cómo usarlo:</b> rodea tu respuesta y pasa a la siguiente. Al terminar, corrige con las soluciones de las últimas páginas y marca ☐ las que hayas fallado: son las que debes repetir.</p>
+      ${qs.length ? `<ol class="pq-list">${qs.map((q, i) => `<li class="pq-q"><p class="pq-meta"><span class="pq-n">${i + 1}</span><span class="pq-tag">${esc(q.turno || '')}</span>${esc(q.src)}${q.sup ? ' · supuesto práctico' : ''}${pi.has(q.id) ? ' · también en PI' : ''}<span class="pq-fallo">Fallo ☐</span></p>
         <p class="pq-text">${esc(q.q)}</p>
-        <ol class="pq-opts">${q.o.map((o, j) => `<li class="${j === q.c ? 'ok' : ''}"><b>${L[j]})</b> ${esc(o)}${j === q.c ? ' ✓' : ''}</li>`).join('')}</ol>
-        <p class="pq-sol"><b>Solución: ${L[q.c] || '—'}.</b> ${q.e ? esc(q.e) : ''}</p></li>`).join('')}</ol>` : '<p>No hay preguntas oficiales de este tema.</p>'}
+        <ol class="pq-opts">${q.o.map((o, j) => `<li><b>${L[j]})</b> ${esc(o)}</li>`).join('')}</ol></li>`).join('')}</ol>
+      <section class="pq-sols"><h2>Soluciones y explicaciones · Tema ${tp.b}.${tp.t}</h2>
+        <p class="pq-clave">${qs.map((q, i) => `<span><b>${i + 1}</b> ${L[q.c] || '—'}</span>`).join('')}</p>
+        ${qs.map((q, i) => `<p class="pq-sol"><b>${i + 1}. ${L[q.c] || '—'}) ${esc(q.o[q.c] || '')}</b> ${q.e ? esc(q.e) : ''}</p>`).join('')}</section>` : '<p>No hay preguntas oficiales de este tema.</p>'}
       <p class="pt-foot">TAI Campus · Tema ${tp.b}.${tp.t} · Preguntas oficiales INAP · Impreso el ${date}</p>
     </article>`;
   }
@@ -667,6 +672,10 @@ ${!chuleta && x.normas && x.normas.length ? `<p class="pt-norm"><b>Normas y refe
     const body = rMode === 'chuleta' ? chuletaHTML(k) : rMode === 'exam' ? examQsHTML(k) : articleHTML(k, { practica: true });
     const kos = fallosApartado(k);
     const tab = (v, l) => `<button type="button" role="tab" class="seg" data-rmode="${v}" aria-controls="rBody" aria-selected="${rMode === v}">${l}</button>`;
+    const toc = x ? `${x.clave ? `<a href="#/temario/${k}/sec-clave" data-goto="sec-clave">Ideas clave</a>` : ''}
+          ${(x.secciones || []).map((s, i) => `<a href="#/temario/${k}/sec-${i}" data-goto="sec-${i}">${esc(s.h)}${estrella(k, i, 'toc-imp')}${kos[i] ? ` <span class="toc-ko" title="Fallos pendientes">${kos[i]}<span class="sr-only"> fallos pendientes</span></span>` : ''}</a>`).join('')}
+          ${x.trampas ? `<a href="#/temario/${k}/sec-trampas" data-goto="sec-trampas">Trampas del tribunal</a>` : ''}` : '';
+    const pos = rMode === 'full' && !sec ? (S.cfg.pos || {})[k] : null; const seguir = pos != null && x && x.secciones && x.secciones[pos];
     view().innerHTML = `
       <nav class="reader-tools" aria-label="Herramientas de lectura">
         <a class="btn ghost sm" href="#/temario">${ico('left', 'sm')} Temario</a>
@@ -680,14 +689,17 @@ ${!chuleta && x.normas && x.normas.length ? `<p class="pt-norm"><b>Normas y refe
       ${rMode === 'chuleta' && PL.rev[k] ? `<div class="notice info" style="margin-bottom:14px"><b>Repaso espaciado:</b> ${PL.rev[k].due <= endToday() ? 'toca repasar esta chuleta hoy.' : 'próximo repaso el ' + fmtDate(PL.rev[k].due) + '.'} <button class="btn sm" type="button" data-revdone="${k}" style="margin-left:8px">${ico('check', 'sm')} He repasado la chuleta</button></div>` : ''}
       <div class="reader">
         <div>
-          <div id="rBody" role="tabpanel">${body}</div>
+          ${seguir ? `<p class="seguir"><a class="btn secondary" href="#/temario/${k}/sec-${pos}" data-goto="sec-${pos}">${ico('right', 'sm')} Seguir por: ${esc(seguir.h)}</a></p>` : ''}
+          ${rMode === 'full' && toc ? `<details class="toc-m"><summary>Índice del tema (${(x.secciones || []).length} apartados)</summary><nav aria-label="Índice del tema">${toc}</nav></details>` : ''}
+          <div id="rBody" role="tabpanel" data-k="${k}" data-modo="${rMode}">${body}</div>
           ${metodosHTML(k)}
           <section class="card" style="margin-top:16px" aria-labelledby="practTit">
             <h2 id="practTit">${S.check[k] ? 'Practica este tema' : '¿Has terminado de leer? Comprueba lo que sabes'}</h2>
-            ${S.check[k] ? '' : `<p class="small" style="margin:0 0 8px">Haz el test del tema: con un <b>70 % o más</b> se marca como estudiado, entra en el repaso espaciado (7, 21 y 45 días) y pasas al siguiente del plan.</p>`}
+            ${S.check[k] ? '' : `<p class="small" style="margin:0 0 8px">Haz el test del tema, en tandas de 20 que empiezan por tus fallos y las que no has visto: con un <b>70 % o más</b> se marca como estudiado, entra en el repaso espaciado (7, 21 y 45 días) y pasas al siguiente del plan.</p>`}
             <p class="small muted">${pc != null ? `Tu acierto actual: <b>${pc} %</b> en las últimas ${S.stats[k].n} respuestas. ` : ''}${qs.length} preguntas sin repetir (${qof.length} oficiales INAP 2018-2025) y ${cards.length} tarjetas.</p>
             <div class="row">
-              <button class="btn" type="button" data-act="tema" data-k="${k}" ${qs.length ? '' : 'disabled'}>${ico('test', 'sm')} Test del tema</button>
+              <button class="btn" type="button" data-act="tema" data-k="${k}" ${qs.length ? '' : 'disabled'}>${ico('test', 'sm')} Test del tema (${Math.min(TANDA, qs.length)})</button>
+              ${qs.length > TANDA ? `<button class="btn ghost" type="button" data-act="tematodas" data-k="${k}">Todas (${qs.length})</button>` : ''}
               <button class="btn secondary" type="button" data-act="temafallos" data-k="${k}" ${nf ? '' : 'disabled'}>${ico('repeat', 'sm')} Solo mis fallos (${nf})</button>
               <a class="btn secondary" href="#/tarjetas/${k}">${ico('cards', 'sm')} Tarjetas (${cards.length})</a>
               <label class="check" style="margin-left:auto"><input type="checkbox" data-chk="${k}" ${S.check[k] ? 'checked' : ''}> Marcar como estudiado</label>
@@ -706,9 +718,7 @@ ${!chuleta && x.normas && x.normas.length ? `<p class="pt-norm"><b>Normas y refe
         <aside class="reader-toc" aria-label="Índice del tema">
           <div class="card flat" style="margin-bottom:16px;padding:14px"><p class="label" style="margin:0 0 4px">Tu dominio del tema</p><p style="margin:0;font-size:1.6rem;font-weight:800">${pc != null ? pc + ' %' : '—'}</p><p class="small muted" style="margin:4px 0 8px">${pc != null ? `En tus últimas ${S.stats[k].n} respuestas.` : 'Haz el test del tema para medirlo.'}${nf ? ` Tienes ${plural(nf, 'fallo pendiente', 'fallos pendientes')}.` : ''}</p>${nf ? `<button class="btn sm" type="button" data-act="temafallos" data-k="${k}">Test con tus fallos</button>` : ''}</div>
           ${rMode === 'full' ? `<p class="label">En este tema</p>
-          ${x && x.clave ? `<a href="#/temario/${k}/sec-clave" data-goto="sec-clave">Ideas clave</a>` : ''}
-          ${(x && x.secciones || []).map((s, i) => `<a href="#/temario/${k}/sec-${i}" data-goto="sec-${i}">${esc(s.h)}${kos[i] ? ` <span class="toc-ko" title="Fallos pendientes">${kos[i]}<span class="sr-only"> fallos pendientes</span></span>` : ''}</a>`).join('')}
-          ${x && x.trampas ? `<a href="#/temario/${k}/sec-trampas" data-goto="sec-trampas">Trampas del tribunal</a>` : ''}` : ''}
+          ${toc}` : ''}
           <div class="card flat" style="margin-top:16px;padding:14px"><p class="small" style="margin:0 0 8px"><b>${esc(pesoLabel(k).t)}</b></p><p class="small muted" style="margin:0">${inapCount[k]} preguntas oficiales INAP de este tema en 2018-2025 (sin repetidas).</p></div>
         </aside>
       </div>`;
@@ -716,13 +726,25 @@ ${!chuleta && x.normas && x.normas.length ? `<p class="pt-norm"><b>Normas y refe
     if (sec) setTimeout(() => { const el = document.getElementById('sec-' + sec); el && el.scrollIntoView({ block: 'start' }); }, 30);
   }
 
+  // Recuerda por qué apartado vas en cada tema. Se guarda solo en este dispositivo.
+  let posT = 0;
+  window.addEventListener('scroll', () => {
+    clearTimeout(posT); posT = setTimeout(() => {
+      const rb = $('#rBody'); if (!rb || rb.dataset.modo !== 'full' || !TMAP[rb.dataset.k]) return;
+      const ss = $$('section[id^="sec-"]', rb); let i = -1; ss.forEach((el, n) => { if (el.getBoundingClientRect().top < innerHeight * 0.4) i = n; });
+      if (i < 1) return; const k = rb.dataset.k; const pos = Object.assign({}, S.cfg.pos);
+      if (i === ss.length - 1 && ss[i].getBoundingClientRect().bottom < innerHeight) delete pos[k]; else pos[k] = i;
+      if (pos[k] !== (S.cfg.pos || {})[k]) { S.cfg.pos = pos; save('cfg'); }
+    }, 400);
+  }, { passive: true });
+
   function printMenu(k) {
     openSheet('Imprimir o guardar en PDF', `<p class="small muted">Se abre el diálogo de impresión del navegador. Para obtener un PDF elige «Guardar como PDF» como impresora (en el móvil: Compartir → Imprimir → pellizcar la vista previa → Guardar).</p>
       <div class="stack">
         <button class="btn" type="button" data-print="${k}">${ico('book', 'sm')} Tema para estudiar</button>
         <button class="btn secondary" type="button" data-print="chuleta:${k}">${ico('target', 'sm')} Repaso: ideas clave, trampas y autoevaluación</button>
         ${EST ? `<button class="btn secondary" type="button" data-print="mapa:${k}">${ico('mapa', 'sm')} Mapa mental</button>` : ''}
-        <button class="btn secondary" type="button" data-print="exam:${k}">${ico('test', 'sm')} Preguntas oficiales con solución</button>
+        <button class="btn secondary" type="button" data-print="exam:${k}">${ico('test', 'sm')} Preguntas oficiales, con las soluciones aparte</button>
         <button class="btn secondary" type="button" data-print="pack:${k}">${ico('print', 'sm')} Todo junto: tema y preguntas oficiales</button>
       </div>`);
   }
@@ -1028,13 +1050,29 @@ Estructura: 1) mapa del tema en tres frases y por qué cae en el examen; 2) reco
     despiste: 'Lo sabías: lee la pregunta entera, subraya NO, EXCEPTO, INCORRECTA, y revisa antes de pasar.',
     trampa: 'Caes en la trampa del tribunal: repasa el bloque «Trampas habituales» de cada tema antes de los tests.'
   };
-  // Prioridad de un tema: frecuencia en examen × debilidad (diagnóstico o acierto real).
+  // Prioridad de un tema: puntos que da en el examen × debilidad (diagnóstico o acierto real).
+  // Puntos esperados de cada tema (sobre 100) con los exámenes de ingreso libre de estructura actual: 50 el cuestionario y 50 el supuesto.
+  const EX_ACTUAL = ['TAI_LI_2023_modeloUnico', 'TAI_LI_2024_modeloA', 'TAI_LI_2025_modeloA', 'TAI_LI_2025_extraordinario'];
+  const SUPN = { '': 'aún no lo sé', IV: 'Sistemas (II + IV)', III: 'Desarrollo (II + III)' };
+  const PUNTOS = (() => {
+    const o = Object.fromEntries(TEMAS.map((x) => [x.key, { P: 0, III: 0, IV: 0 }]));
+    const n = { P: 0, III: 0, IV: 0 }; const cuota = [];
+    const suma = (parte, qs) => { if (!qs.length) return; n[parte]++; qs.forEach((q) => cuota.push([parte, `${q.b}-${q.t}`, 50 / qs.length])); };
+    EX_ACTUAL.forEach((id) => {
+      const e = EXAMS.find((x) => x.id === id); if (e) suma('P', e.preguntas);
+      ['III', 'IV'].forEach((b) => { const x = SMAP[`OF-${id}-${b}`]; if (x) suma(b, x.preguntas.map((q) => ({ b: q.b || x.b, t: q.t }))); });
+    });
+    cuota.forEach(([parte, k, v]) => { if (o[k]) o[k][parte] += v / n[parte]; });
+    return o;
+  })();
+  const puntosTema = (k) => { const x = PUNTOS[k]; return x.P + (S.cfg.sup === 'III' || S.cfg.sup === 'IV' ? x[S.cfg.sup] : (x.III + x.IV) / 2); };
+  const ptsTxt = (k) => { const v = puntosTema(k); return `≈ ${v.toFixed(1).replace('.', ',')} de 100 puntos`; };
   function temaPriority(k) {
     const b = TMAP[k].b; const pc = mastery(k);
     let weak = 1;
     if (pc != null && (S.stats[k].n || 0) >= 6) weak = 0.4 + (100 - pc) / 100;
     else if (PL.diag && PL.diag.blq && PL.diag.blq[b] != null) weak = 0.5 + (100 - PL.diag.blq[b]) / 100;
-    return (inapCount[k] + 3) * weak;
+    return (puntosTema(k) + 0.5) * weak;
   }
   // Orden de primera vuelta: por prioridad, intercalando Bloque I (normativa) con bloques técnicos.
   function planOrder() {
@@ -1072,6 +1110,8 @@ Estructura: 1) mapa del tema en tres frases y por qué cae en el examen; 2) reco
     PL.rev[k] = { n, due: Date.now() + REV_IV[n] * DAY * (r.n >= REV_IV.length - 1 ? 2 : 1) }; savePlan();
   }
   const lastSim = () => { const s = S.hist.filter((h) => h.tipo === 'sim' || h.tipo === 'oficial'); return s.length ? s[s.length - 1].fecha : 0; };
+  // Tema con test hecho y no superado: el más reciente. Se termina antes de abrir otro.
+  const temaAMedias = () => Object.entries(S.cfg.tt || {}).filter(([k, x]) => TMAP[k] && x && !S.check[k]).sort((a, b) => b[1].f - a[1].f).map(([k]) => k)[0] || null;
   // El paso más rentable ahora mismo, en orden fijo.
   function nextStep() {
     const anyTest = Object.values(S.stats).some((s) => s.n);
@@ -1082,11 +1122,15 @@ Estructura: 1) mapa del tema en tres frases y por qué cae en el examen; 2) reco
     if (rd.length) return { ic: 'book', t: `Repasa la chuleta de ${TMAP[rd[0]].b}.${TMAP[rd[0]].t}`, s: `${temaName(rd[0])}. Toca su repaso espaciado (${REV_IV[(PL.rev[rd[0]].n || 0)]} días).`, act: 'chuleta', k: rd[0], btn: 'Repasar chuleta' };
     const read = TEMAS.filter((x) => S.check[x.key]).length;
     if (read >= 3 && Date.now() - lastSim() > 7 * DAY) return { ic: 'clock', t: 'Toca el simulacro semanal', s: '80 preguntas + supuesto, 120 minutos y penalización real. Mide tu evolución.', act: 'goSim', btn: 'Ir al simulacro' };
+    const med = temaAMedias();
+    if (med) {
+      const it = failItems(temaFallos(med), 1)[0];
+      return { ic: 'target', t: `Termina el tema ${TMAP[med].b}.${TMAP[med].t}`, s: `${temaName(med)}. Último test: ${S.cfg.tt[med].pc} %. ${it && it.i != null ? 'Relee el apartado que más has fallado y repite el test.' : 'Repasa la chuleta y repite el test.'}`, act: 'tema', k: med, btn: 'Repetir el test', href: it && it.i != null ? failHref(it) : '', hrefT: it && it.i != null ? TEMARIO[med].secciones[it.i].h : '' };
+    }
     const order = planOrder(); const k = order[0];
     if (k) {
-      const tested = (S.stats[k] || {}).n || 0;
-      if (S.cfg.last === k && S.cfg.lastRead && S.cfg.lastRead[k] && !tested) return { ic: 'test', t: `Haz el test de ${TMAP[k].b}.${TMAP[k].t}`, s: `${temaName(k)}. Con un 70 % o más se marca como estudiado y pasas al siguiente.`, act: 'tema', k, btn: 'Hacer el test' };
-      return { ic: 'book', t: `Estudia el tema ${TMAP[k].b}.${TMAP[k].t}`, s: `${temaName(k)} · ${inapCount[k]} preguntas oficiales. El siguiente de tu plan.`, act: 'plan', k, btn: 'Estudiar ahora' };
+      if (S.cfg.last === k && S.cfg.lastRead && S.cfg.lastRead[k] && !(S.cfg.tt || {})[k]) return { ic: 'test', t: `Haz el test de ${TMAP[k].b}.${TMAP[k].t}`, s: `${temaName(k)}. Con un 70 % o más se marca como estudiado y pasas al siguiente.`, act: 'tema', k, btn: 'Hacer el test' };
+      return { ic: 'book', t: `Estudia el tema ${TMAP[k].b}.${TMAP[k].t}`, s: `${temaName(k)} · ${ptsTxt(k)}. El siguiente de tu plan.`, act: 'plan', k, btn: 'Estudiar ahora' };
     }
     const dc = allCards().filter((c) => fcDue(c)).length;
     if (dc) return { ic: 'cards', t: `Tarjetas pendientes (${dc})`, s: 'Mantén la memoria a largo plazo.', act: 'goCards', btn: 'Repasar tarjetas' };
@@ -1097,7 +1141,7 @@ Estructura: 1) mapa del tema en tres frases y por qué cae en el examen; 2) reco
     return `<section class="card pad-lg next-step" aria-labelledby="nsTit">
       <p class="eyebrow">Tu siguiente paso</p>
       <div class="row" style="flex-wrap:nowrap;align-items:flex-start;gap:14px"><span class="ns-ic">${ico(n.ic)}</span><div class="grow"><h2 id="nsTit" style="margin:0 0 4px">${esc(n.t)}</h2><p class="small muted" style="margin:0">${esc(n.s)}</p></div></div>
-      <div class="row" style="margin-top:14px"><button class="btn" type="button" data-act="${n.act}"${n.k ? ` data-k="${n.k}"` : ''}>${ico('play', 'sm')} ${esc(n.btn)}</button>${SESS ? '' : `<button class="btn secondary" type="button" data-act="sess">${ico('clock', 'sm')} Sesión guiada de 45 min</button>`}<a class="btn ghost" href="#/plan">${ico('cal', 'sm')} Mi plan</a></div>
+      <div class="row" style="margin-top:14px"><button class="btn" type="button" data-act="${n.act}"${n.k ? ` data-k="${n.k}"` : ''}>${ico('play', 'sm')} ${esc(n.btn)}</button>${n.href ? `<a class="btn secondary" href="${n.href}">${ico('book', 'sm')} Releer: ${esc(n.hrefT.replace(/^\d+\.\s*/, ''))}</a>` : ''}${SESS ? '' : `<button class="btn secondary" type="button" data-act="sess">${ico('clock', 'sm')} Sesión guiada de 45 min</button>`}<a class="btn ghost" href="#/plan">${ico('cal', 'sm')} Mi plan</a></div>
     </section>`;
   }
 
@@ -1105,12 +1149,12 @@ Estructura: 1) mapa del tema en tres frases y por qué cae en el examen; 2) reco
   const SESS_STEPS = [{ id: 'leer', t: 'Lectura del tema', m: 15 }, ...(EST ? [{ id: 'recuerdo', t: 'Recuerdo libre', m: 5 }, { id: 'huecos', t: 'Completar huecos', m: 5 }] : []), { id: 'test', t: 'Test del tema', m: 10 }, { id: 'cards', t: 'Tarjetas del día', m: 5 }, { id: 'rep', t: 'Repaso de fallos', m: 5 }];
   let SESS = LS.get('sesion', null); if (SESS && (Date.now() - SESS.start > 3 * 3600 * 1000 || SESS.n !== SESS_STEPS.length || !TMAP[SESS.k])) { SESS = null; LS.del('sesion'); }
   let sessTick = null;
-  function sessStart() { const k = planOrder()[0] || S.cfg.last || TEMAS[0].key; SESS = { k, i: 0, n: SESS_STEPS.length, start: Date.now(), stepStart: Date.now() }; LS.set('sesion', SESS); sessRun(); }
+  function sessStart() { const k = temaAMedias() || planOrder()[0] || S.cfg.last || TEMAS[0].key; SESS = { k, i: 0, n: SESS_STEPS.length, start: Date.now(), stepStart: Date.now() }; LS.set('sesion', SESS); sessRun(); }
   function sessRun() {
     if (!SESS) return; const st = SESS_STEPS[SESS.i]; drawSessBar();
     if (st.id === 'leer') { rMode = 'full'; nav('#/temario/' + SESS.k); }
     else if (st.id === 'recuerdo' || st.id === 'huecos') nav(`#/${st.id}/${SESS.k}`);
-    else if (st.id === 'test') { const qs = shuffle(byTema[SESS.k] || []).slice(0, 10).map((q) => ({ ...q, parte: undefined, scored: true })); if (qs.length) launch({ tipo: 'tema', k: SESS.k, tit: `Sesión · test de ${TMAP[SESS.k].b}.${TMAP[SESS.k].t}`, qs, inst: true }); else sessNext(); }
+    else if (st.id === 'test') { const qs = tandaTema(SESS.k, 10).map((q) => ({ ...q, parte: undefined, scored: true })); if (qs.length) launch({ tipo: 'tema', k: SESS.k, tit: `Sesión · test de ${TMAP[SESS.k].b}.${TMAP[SESS.k].t}`, qs, inst: true }); else sessNext(); }
     else if (st.id === 'cards') nav('#/tarjetas/hoy');
     else if (st.id === 'rep') { if (dueIds().length) startRepaso(); else sessNext(); }
   }
@@ -1135,7 +1179,7 @@ Estructura: 1) mapa del tema en tres frases y por qué cae en el examen; 2) reco
   function diagResult(ex) {
     const blq = {}; BLQS.forEach((b) => { const idx = ex.qs.map((q, i) => i).filter((i) => ex.qs[i].b === b); const ok = idx.filter((i) => ex.ans[i] === ex.qs[i].c).length; blq[b] = idx.length ? Math.round((ok / idx.length) * 100) : null; });
     PL.diag = { date: Date.now(), blq }; savePlan();
-    return `<div class="card" style="margin-top:16px"><h2>Tu diagnóstico</h2><div class="grid c4">${BLQS.map((b) => `<div class="kpi"><span>${blqPill(b)} ${esc(PRG.bloques[b].corto)}</span><b>${blq[b]} %</b></div>`).join('')}</div><p class="small muted">Tu plan ya está reordenado: primero los temas más preguntados de los bloques donde has sacado menos.</p><a class="btn" href="#/plan" data-ex="close">${ico('cal', 'sm')} Ver mi plan</a></div>`;
+    return `<div class="card" style="margin-top:16px"><h2>Tu diagnóstico</h2><div class="grid c4">${BLQS.map((b) => `<div class="kpi"><span>${blqPill(b)} ${esc(PRG.bloques[b].corto)}</span><b>${blq[b]} %</b></div>`).join('')}</div><p class="small muted">Tu plan ya está reordenado: primero los temas que más puntos dan de los bloques donde has sacado menos.</p><a class="btn" href="#/plan" data-ex="close">${ico('cal', 'sm')} Ver mi plan</a></div>`;
   }
 
   /* ---------- Del fallo al apartado del tema que lo explica */
@@ -1180,17 +1224,19 @@ Estructura: 1) mapa del tema en tres frases y por qué cae en el examen; 2) reco
     const fase = { 1: 'Vuelta 1 · lectura', 2: 'Vuelta 2 · repaso', 3: 'Vuelta 3 · simulacro' };
     const week = P.items.filter((it) => it.date - Date.now() < 7 * DAY);
     view().innerHTML = `
-      <header class="page-head"><p class="eyebrow">Ordenado por frecuencia en examen${PL.diag ? ' y tu diagnóstico' : ''}</p><h1>Mi plan de estudio</h1>
+      <header class="page-head"><p class="eyebrow">Ordenado por los puntos que da cada tema${PL.diag ? ' y tu diagnóstico' : ''}</p><h1>Mi plan de estudio</h1>
         <p>${cd && cd.days > 0 ? `Quedan <b>${cd.days} días</b>. Vuelta 1 (lectura) ≈ 50 % del tiempo, vuelta 2 (repaso de todos los temas) ≈ 30 % y vuelta 3 (simulacros en días alternos) el resto.` : 'Sin fecha de examen: 1 tema al día. <a href="#/ajustes">Fija la fecha</a> para repartir las tres vueltas.'} Se intercala un tema de normativa (Bloque I) cada tres para retener mejor.</p></header>
       ${PL.diag ? '' : `<div class="notice info" style="margin-bottom:16px"><b>Haz antes el diagnóstico</b> (60 preguntas, 60 min, sin penalización) para que el orden se adapte a lo que ya sabes. <button class="btn sm" type="button" data-act="diag" style="margin-left:8px">Empezar</button></div>`}
       <section class="card" style="margin-bottom:16px"><div class="row">
         <label class="field" style="margin:0"><span>Temas nuevos al día</span><select id="plPer">${[1, 2, 3].map((n) => `<option ${PL.perDay === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
         <label class="field" style="margin:0"><span>Hora de estudio (calendario)</span><input type="time" id="plHour" value="${esc(PL.hour)}"></label>
+        <label class="field" style="margin:0"><span>Supuesto que preparo</span><select id="plSup">${Object.entries(SUPN).map(([v, l]) => `<option value="${v}" ${(S.cfg.sup || '') === v ? 'selected' : ''}>${l[0].toUpperCase() + l.slice(1)}</option>`).join('')}</select></label>
         <span class="sp"></span>
         <button class="btn secondary" type="button" data-act="ics">${ico('cal', 'sm')} Añadir a mi calendario (.ics)</button>
         <button class="btn secondary" type="button" data-act="pack">${ico('down', 'sm')} Pack semanal para NotebookLM</button>
         <button class="btn secondary" type="button" data-act="medida">${ico('play', 'sm')} Audio o repaso a medida</button>
-      </div>${P.perDay > (PL.perDay || 1) ? `<p class="small" style="margin:8px 0 0">Para llegar a tiempo, el plan usa <b>${P.perDay} temas al día</b>.</p>` : ''}</section>
+      </div>${P.perDay > (PL.perDay || 1) ? `<p class="small" style="margin:8px 0 0">Para llegar a tiempo, el plan usa <b>${P.perDay} temas al día</b>.</p>` : ''}
+      <p class="small muted" style="margin:10px 0 0">El supuesto vale la mitad del examen: cada acierto suma 2,5 puntos, frente a 0,625 en el cuestionario. ${S.cfg.sup ? `El orden pone antes los temas de <b>${SUPN[S.cfg.sup]}</b>.` : '<b>Elige supuesto</b> cuando lo tengas claro y el orden se ajustará; mientras tanto promedia los dos.'} Cálculo con los cuatro exámenes de ingreso libre de 2023 a 2025. Estudia igualmente todos los temas: la primera parte está muy repartida.</p></section>
       ${rd.length ? `<div class="section-title"><h2>Repasos de tema pendientes (${rd.length})</h2></div><div class="list">${rd.map((k) => `<div class="list-item"><span class="grow"><span class="title">${esc(temaName(k))}</span><br><span class="small muted">Repaso espaciado n.º ${(PL.rev[k].n || 0) + 1} (7, 21 y 45 días)</span></span><button class="btn sm" type="button" data-act="chuleta" data-k="${k}">Repasar chuleta</button></div>`).join('')}</div>` : ''}
       <div class="section-title"><h2>Esta semana</h2></div>
       <ol class="cal-list">${week.map((it) => `<li><span class="cal-d">${fmt(it.date)}</span><span class="grow">${it.fase === 3 ? '<b>Simulacro completo</b> + repaso de fallos' : it.temas.map((k) => `<a href="#/temario/${k}" data-act="plan" data-k="${k}">${esc(temaName(k))}</a>`).join('<br>')}</span><span class="tag ${it.fase === 1 ? 'brand' : it.fase === 2 ? 'info' : 'ok'}">${fase[it.fase]}</span></li>`).join('') || '<li><span class="grow">Has terminado la primera vuelta. Toca repasar y hacer simulacros.</span></li>'}</ol>
@@ -1200,6 +1246,7 @@ Estructura: 1) mapa del tema en tres frases y por qué cae en el examen; 2) reco
       <div class="grid c2"><a class="card card-link" href="#/metodo"><p class="eyebrow">Guía</p><h3>Cómo afrontar el examen y el supuesto</h3><p class="small muted" style="margin:0">Cuándo arriesgar con −1/3 y −1/4, orden de respuesta y gestión de los 120 minutos.</p></a>
       <a class="card card-link" href="#/ajustes"><p class="eyebrow">IA</p><h3>NotebookLM y Gemini</h3><p class="small muted" style="margin:0">Cuadernos, fuentes actualizadas e instrucciones para tu Gem «Profesor TAI».</p></a></div>`;
     $('#plPer').addEventListener('change', (e) => { PL.perDay = +e.target.value; savePlan(); vPlan(); });
+    $('#plSup').addEventListener('change', (e) => { S.cfg.sup = SUPN[e.target.value] ? e.target.value : ''; save('cfg'); vPlan(); });
     $('#plHour').addEventListener('change', (e) => { if (/^\d{2}:\d{2}$/.test(e.target.value)) { PL.hour = e.target.value; savePlan(); } });
   }
   function exportIcs() {
@@ -1340,7 +1387,7 @@ Cómo enseñas:
     if (mode !== 'sol') {
       html += `<article class="article pexam"><header class="p-cover"><p class="p-eyebrow">Técnicos Auxiliares de Informática de la AGE (C1) · ${pi ? 'Promoción interna' : 'Ingreso libre'}</p><h1>${esc(e.titulo)}</h1><p>Examen oficial del INAP · plantilla definitiva</p></header>
         <div class="p-box"><h2>Instrucciones</h2><ul>
-          <li>Tiempo: <b>120 minutos</b> para todo el ejercicio. Ten preparado un cronómetro.</li>
+          <li>Tiempo: ${e.min1 ? `<b>${e.min1} minutos</b> para la primera parte y <b>${(sups[0] || {}).min || 70}</b> para el supuesto, que entonces era un ejercicio aparte` : `<b>${e.minTotal || PRG.examen.minutos} minutos</b> para todo el ejercicio`}. Ten preparado un cronómetro.</li>
           <li>Primera parte: <b>${main.length} preguntas</b>${res.length ? ` y ${res.length} de reserva` : ''}. Segunda parte: elige <b>uno</b> de los dos supuestos.</li>
           <li>Cada respuesta errónea resta <b>1/${pen}</b> de una correcta; en blanco no penaliza.</li>
           <li>Marca tus respuestas en la hoja de respuestas del final. No mires la plantilla de corrección hasta terminar.</li></ul>
@@ -1429,9 +1476,9 @@ Cómo enseñas:
         <section class="card pad-lg" aria-labelledby="simTit">
           <p class="eyebrow">Recomendado cada semana</p>
           <h2 id="simTit">Simulacro completo</h2>
-          <p class="small muted">80 preguntas repartidas como en los últimos exámenes (I: ${PRG.reparto.I} · II: ${PRG.reparto.II} · III: ${PRG.reparto.III} · IV: ${PRG.reparto.IV}) + un supuesto práctico oficial de 20 preguntas. Nota sobre 100 con mínimo de 25 por parte.</p>
+          <p class="small muted">80 preguntas oficiales repartidas como en los últimos exámenes (I: ${PRG.reparto.I} · II: ${PRG.reparto.II} · III: ${PRG.reparto.III} · IV: ${PRG.reparto.IV}) + un supuesto práctico oficial de 20 preguntas. Nota sobre 100 con mínimo de 25 por parte.</p>
           <fieldset style="border:0;padding:0;margin:0 0 12px"><legend class="label" style="margin-bottom:6px">Supuesto de la 2.ª parte</legend>
-            <div class="chips"><label class="chip"><input type="radio" name="simSup" value="IV" checked> Sistemas (II + IV)</label><label class="chip"><input type="radio" name="simSup" value="III"> Desarrollo (II + III)</label></div></fieldset>
+            <div class="chips"><label class="chip"><input type="radio" name="simSup" value="IV" ${S.cfg.sup === 'III' ? '' : 'checked'}> Sistemas (II + IV)</label><label class="chip"><input type="radio" name="simSup" value="III" ${S.cfg.sup === 'III' ? 'checked' : ''}> Desarrollo (II + III)</label></div></fieldset>
           <button class="btn" type="button" data-act="sim">${ico('clock', 'sm')} Empezar simulacro de 120 min</button>
         </section>
         <section class="card pad-lg" aria-labelledby="repTit">
@@ -1677,7 +1724,7 @@ Cómo enseñas:
       if (ex.tipo === 'oficial1' || ex.tipo === 'sup') notaHist = { nota: p.n50 * 2, parcial: ex.tipo };
       head = `<div class="grid c3">
         <div class="card kpi"><span>Nota${!ex.pen ? '' : ` (con −1/${Math.round(1 / ex.pen)})`}</span><b>${big}</b><span>${p.A} aciertos · ${p.E} fallos · ${p.B} en blanco</span></div>
-        <div class="card kpi"><span>Porcentaje de acierto</span><b>${p.n ? Math.round((p.A / p.n) * 100) : 0} %</b><span>Neto: ${p.net.toFixed(2)} de ${p.n}</span></div>
+        <div class="card kpi"><span>Porcentaje de acierto</span><b>${p.A + p.E ? Math.round((p.A / (p.A + p.E)) * 100) : 0} %</b><span>${p.B ? `De las ${p.A + p.E} respondidas · ` : ''}Neto: ${p.net.toFixed(2).replace('.', ',')} de ${p.n}</span></div>
         <div class="card kpi"><span>Tiempo</span><b>${fmtDur(elapsed)}</b><span>${(elapsed / 1000 / Math.max(1, ex.qs.length)).toFixed(0)} s por pregunta</span></div></div>`;
     }
     if (notaHist && ex.inst) head = `<div class="notice info" style="margin:12px 0 16px"><b>Hecho como práctica, con corrección al momento.</b> La nota es orientativa y no se guarda en tu historial ni en tu estimación de plaza. Tus aciertos y fallos sí cuentan para los repasos.</div>${head}`;
@@ -1691,8 +1738,9 @@ Cómo enseñas:
     else if (ex.tipo === 'tema' && ex.k) {
       const answered = ex.ans.filter((x) => x !== null).length; const okN = ex.qs.filter((q, i) => ex.ans[i] === q.c).length; const pc = answered ? Math.round((okN / answered) * 100) : 0;
       const nx = planOrder().filter((x) => x !== ex.k)[0];
-      if (answered >= Math.min(10, ex.qs.length) && pc >= 70) { markStudied(ex.k); flow = `<div class="notice ok" style="margin-top:16px"><b>${pc} % de acierto: tema ${TMAP[ex.k].b}.${TMAP[ex.k].t} superado.</b> Queda marcado como estudiado y su chuleta volverá en 7, 21 y 45 días.${nx ? `<div class="row" style="margin-top:10px"><button class="btn" type="button" data-ex="next-tema" data-k="${nx}">${ico('right', 'sm')} Siguiente tema: ${esc(TMAP[nx].b + '.' + TMAP[nx].t + ' · ' + TMAP[nx].tit)}</button><button class="btn secondary" type="button" data-ex="chuleta" data-k="${ex.k}">Repasar la chuleta</button></div>` : ''}</div>`; }
-      else flow = `<div class="notice warn" style="margin-top:16px"><b>${answered ? pc + ' % de acierto' : 'Sin respuestas suficientes'}.</b> Necesitas un 70 % en al menos ${Math.min(10, ex.qs.length)} preguntas para dar el tema por estudiado. Repasa los apartados de abajo y repite el test.<div class="row" style="margin-top:10px"><button class="btn" type="button" data-ex="redo-tema" data-k="${ex.k}">${ico('repeat', 'sm')} Repetir el test del tema</button><button class="btn secondary" type="button" data-ex="chuleta" data-k="${ex.k}">Ver la chuleta</button></div></div>`;
+      if (answered) { S.cfg.tt = Object.assign({}, S.cfg.tt, { [ex.k]: { pc, n: answered, f: Date.now() } }); save('cfg'); }
+      if (answered >= Math.min(TANDA, ex.qs.length) && pc >= 70) { markStudied(ex.k); flow = `<div class="notice ok" style="margin-top:16px"><b>${pc} % de acierto: tema ${TMAP[ex.k].b}.${TMAP[ex.k].t} superado.</b> Queda marcado como estudiado y su chuleta volverá en 7, 21 y 45 días.${nx ? `<div class="row" style="margin-top:10px"><button class="btn" type="button" data-ex="next-tema" data-k="${nx}">${ico('right', 'sm')} Siguiente tema: ${esc(TMAP[nx].b + '.' + TMAP[nx].t + ' · ' + TMAP[nx].tit)}</button><button class="btn secondary" type="button" data-ex="chuleta" data-k="${ex.k}">Repasar la chuleta</button></div>` : ''}</div>`; }
+      else flow = `<div class="notice warn" style="margin-top:16px"><b>${answered ? pc + ' % de acierto' : 'Sin respuestas suficientes'}.</b> Necesitas un 70 % en al menos ${Math.min(TANDA, ex.qs.length)} preguntas para dar el tema por estudiado. Repasa los apartados de abajo y repite el test.<div class="row" style="margin-top:10px"><button class="btn" type="button" data-ex="redo-tema" data-k="${ex.k}">${ico('repeat', 'sm')} Otra tanda de ${Math.min(TANDA, (byTema[ex.k] || []).length)}</button><button class="btn secondary" type="button" data-ex="chuleta" data-k="${ex.k}">Ver la chuleta</button></div></div>`;
     }
     flow += failLinks(failed);
     el.innerHTML = `
@@ -1701,7 +1749,7 @@ Cómo enseñas:
         <h1>${auto ? 'Tiempo agotado. ' : ''}Resultados del test</h1>
         ${head}
         ${flow}
-        ${dIdx.length ? `<div class="notice ${dNet >= 0 ? 'ok' : 'warn'}" style="margin-top:16px"><b>Estrategia en dudosas:</b> arriesgaste en ${dIdx.length} (${dA} aciertos, ${dE} fallos): balance neto ${dNet >= 0 ? '+' : ''}${dNet.toFixed(2)} puntos. ${dNet >= 0 ? 'Tu criterio para arriesgar está sumando.' : 'Arriesga solo si descartas al menos dos opciones.'}</div>` : ''}
+        ${dIdx.length ? `<div class="notice ${dNet >= 0 ? 'ok' : 'warn'}" style="margin-top:16px"><b>Estrategia en dudosas:</b> arriesgaste en ${dIdx.length} (${dA} aciertos, ${dE} fallos): balance neto ${dNet >= 0 ? '+' : ''}${dNet.toFixed(2)} puntos. ${dNet >= 0 ? 'Tu criterio para arriesgar está sumando.' : 'Con −1/3, arriesgar compensa si descartas de verdad al menos una opción; sin descartar ninguna, sale a cero.'}</div>` : ''}
         ${temaRows.length ? `<h2 style="margin-top:24px">Rendimiento por tema</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table><thead><tr><th>Tema</th><th class="num">Preg.</th><th class="num">Aciertos</th><th class="num">Fallos</th><th class="num">%</th><th></th></tr></thead><tbody>${temaRows.map(({ t, s }) => { const pc = Math.round((s.A / s.n) * 100); return `<tr><td>${blqPill(t.b)} ${t.b}.${t.t} ${esc(t.tit)}</td><td class="num">${s.n}</td><td class="num">${s.A}</td><td class="num">${s.E}</td><td class="num"><b style="color:${pc < 60 ? 'var(--ko)' : pc < 80 ? 'var(--warn)' : 'var(--ok)'}">${pc}</b></td><td><a href="#/temario/${t.key}" data-ex="close">Repasar</a></td></tr>`; }).join('')}</tbody></table></div>` : ''}
         <div class="row" style="margin:20px 0">
           <button class="btn" type="button" data-ex="close">Volver</button>
@@ -1734,13 +1782,16 @@ Cómo enseñas:
 
   // Lanzadores
   function startSim(supB) {
-    const pool = Q.filter((q) => !q.sup && q.b && uniq(q) && !(S.cfg.turno === 'LI' && q.turno === 'PI'));
+    // Solo preguntas oficiales, y antes las que aún no has respondido: así la nota mide de verdad.
+    const pool = Q.filter((q) => q.origen === 'oficial' && !q.sup && q.b && uniq(q) && !(S.cfg.turno === 'LI' && q.turno === 'PI'));
+    const nuevas = (arr) => shuffle(arr).sort((x, y) => (S.srs[x.id] ? 1 : 0) - (S.srs[y.id] ? 1 : 0));
     const used = new Set(); let qs = [];
-    for (const b of BLQS) { const take = shuffle(pool.filter((q) => q.b === b)).slice(0, PRG.reparto[b]); take.forEach((q) => used.add(q.id)); qs = qs.concat(take); }
-    if (qs.length < 80) qs = qs.concat(shuffle(pool.filter((q) => !used.has(q.id))).slice(0, 80 - qs.length));
+    for (const b of BLQS) { const take = nuevas(pool.filter((q) => q.b === b)).slice(0, PRG.reparto[b]); take.forEach((q) => used.add(q.id)); qs = qs.concat(take); }
+    if (qs.length < 80) qs = qs.concat(nuevas(pool.filter((q) => !used.has(q.id))).slice(0, 80 - qs.length));
     qs = shuffle(qs).slice(0, 80).map((q) => ({ ...q, parte: 1, scored: true, reserva: false }));
-    const cand = SUPS.filter((s) => s.b === supB && (s.n || 20) === 20 && s.preguntas.length >= 20);
-    const s = shuffle(cand)[0];
+    const cand = SUPS.filter((s) => s.id.startsWith('OF-') && s.b === supB && (s.n || 20) === 20 && s.preguntas.length >= 20);
+    const vistas = (s) => supQs(s).filter((q) => S.srs[q.id]).length;
+    const s = shuffle(cand).sort((x, y) => vistas(x) - vistas(y))[0];
     launch({ tipo: 'sim', tit: `Simulacro completo · supuesto ${supB === 'IV' ? 'Sistemas' : 'Desarrollo'}`, qs: qs.concat(supQs(s)), secs: PRG.examen.minutos * 60, sups: [s.id] });
   }
   function startOficial(id, supB, onlyP1) {
@@ -1751,7 +1802,15 @@ Cómo enseñas:
     launch({ tipo: 'oficial', tit: `${e.titulo} · examen completo`, pen: e.pen || 1 / 3, qs: p1.concat(s ? supQs(s) : []), secs: (e.minTotal || (e.min1 && s && s.min ? e.min1 + s.min : PRG.examen.minutos)) * 60, sups: s ? [s.id] : [] });
   }
   function startSupuesto(id) { const s = SMAP[id] || SUPS[0]; if (!s) return; launch({ tipo: 'sup', tit: s.titulo, pen: s.pen || 1 / 3, qs: supQs(s), secs: (s.min || Math.round((s.n || 20) * 1.5)) * 60, sups: [s.id] }); }
-  function startTema(k) { const qs = shuffle((byTema[k] || []).map((q) => ({ ...q, parte: undefined, scored: true }))); launch({ tipo: 'tema', k, tit: `Test · ${temaName(k)}`, qs, inst: true }); }
+  const TANDA = 20;
+  // Tanda de un tema: hasta 8 falladas, después las no vistas (oficiales primero y con más peso los apartados con ★) y al final las ya vistas.
+  function tandaTema(k, n = TANDA) {
+    const arr = shuffle(byTema[k] || []); const peso = new Map(arr.map((q) => [q.id, Math.random() * (1 + impDe(k, apartadoDe(q)))]));
+    const fl = arr.filter((q) => S.fallos[q.id] !== undefined).slice(0, 8); const ya = new Set(fl.map((q) => q.id));
+    const cl = (q) => (S.srs[q.id] ? 2 : q.origen === 'oficial' ? 0 : 1);
+    return shuffle(fl.concat(arr.filter((q) => !ya.has(q.id)).sort((x, y) => cl(x) - cl(y) || peso.get(y.id) - peso.get(x.id))).slice(0, n));
+  }
+  function startTema(k, todas) { const qs = (todas ? shuffle(byTema[k] || []) : tandaTema(k)).map((q) => ({ ...q, parte: undefined, scored: true })); launch({ tipo: 'tema', k, tit: `Test · ${temaName(k)}`, qs, inst: true }); }
   function startApartado(k, i) {
     const s = TEMARIO[k] && TEMARIO[k].secciones[i]; if (!s) return;
     // Primero las falladas y después las demás; al cerrar los resultados se vuelve a este apartado.
@@ -1776,13 +1835,13 @@ Cómo enseñas:
     const now = Date.now();
     const rows = TEMAS.map((x) => { const cs = cardsFor(x.key); return { x, n: cs.length, due: cs.filter((c) => fcDue(c, now)).length, nw: cs.filter(fcNew).length }; });
     const totDue = rows.reduce((a, r) => a + r.due, 0), totNew = rows.reduce((a, r) => a + r.nw, 0), tot = rows.reduce((a, r) => a + r.n, 0);
-    const room = Math.max(0, S.cfg.newPerDay - newToday());
+    const room = Math.max(0, S.cfg.newPerDay - newToday()); const nHoy = Math.min(room, nuevasHoy(allCards()).length);
     view().innerHTML = `
       <header class="page-head"><p class="eyebrow">Repetición espaciada (algoritmo tipo SM-2)</p><h1>Tarjetas</h1>
         <p>Cada tarjeta vuelve justo antes de que la olvides. Puntúa con sinceridad: «Otra vez» la repite en 10 minutos; «Fácil» la aleja semanas.</p></header>
       <div class="grid c2">
-        <section class="card pad-lg"><h2>Sesión de hoy</h2><p class="small muted">${totDue} pendientes de repaso · ${Math.min(room, totNew)} nuevas (límite diario ${S.cfg.newPerDay}) · ${tot} tarjetas en total.</p>
-          <button class="btn" type="button" data-act="cards" data-scope="hoy" ${totDue + Math.min(room, totNew) ? '' : 'disabled'}>${ico('play', 'sm')} Empezar sesión</button></section>
+        <section class="card pad-lg"><h2>Sesión de hoy</h2><p class="small muted">${totDue} pendientes de repaso · ${nHoy} nuevas de los temas que ya has abierto (límite diario ${S.cfg.newPerDay}) · ${tot} tarjetas en total.</p>
+          <button class="btn" type="button" data-act="cards" data-scope="hoy" ${totDue + nHoy ? '' : 'disabled'}>${ico('play', 'sm')} Empezar sesión</button></section>
         <section class="card pad-lg"><h2>Fuentes</h2>
           <label class="check"><input type="checkbox" id="inapCards" ${S.cfg.inapCards ? 'checked' : ''}> Incluir las preguntas oficiales INAP como tarjetas</label>
           <p class="small muted" style="margin:0">Además de las tarjetas del temario y las tuyas. Puedes crear tarjetas propias desde cada tema.</p></section>
@@ -1800,7 +1859,7 @@ Cómo enseñas:
     if (!pool.length && scope !== 'hoy') { history.replaceState(null, '', '#/tarjetas'); vCards(); return; }
     const due = shuffle(pool.filter((c) => fcDue(c, now)));
     const room = Math.max(0, S.cfg.newPerDay - newToday());
-    const nw = pool.filter(fcNew).sort((x, y) => (S.check[y.key] ? 1 : 0) - (S.check[x.key] ? 1 : 0)); /* nuevas: primero las de temas ya estudiados */ const ordered = scope === 'hoy' ? nw.slice(0, room) : nw.slice(0, Math.max(room, 10));
+    const nw = scope === 'hoy' ? nuevasHoy(pool) : pool.filter(fcNew); const ordered = scope === 'hoy' ? nw.slice(0, room) : nw.slice(0, Math.max(room, 10));
     let queue = due.concat(ordered);
     if (!queue.length && scope !== 'hoy') queue = shuffle(pool).slice(0, 20); // repaso libre si está al día
     FS = { scope, queue, i: 0, flipped: false, done: 0, again: 0 };
@@ -2118,6 +2177,7 @@ Cómo enseñas:
     else if (a === 'sup') startSupuesto(ac.dataset.id);
     else if (a === 'supread') { const s = SMAP[ac.dataset.id]; openSheet(s.titulo, `<div class="card" style="white-space:pre-line">${esc(s.contexto)}</div>${supImgs(s)}<div class="row" style="margin-top:14px"><button class="btn" type="button" data-act="sup" data-id="${esc(s.id)}">Practicar este supuesto</button></div><details style="margin-top:12px"><summary>Ver las ${s.preguntas.length} preguntas con solución</summary><ol class="small" style="padding-left:1.3em">${s.preguntas.map((q) => `<li style="margin:10px 0">${q.reserva ? '<span class="tiny muted">Reserva · </span>' : ''}${esc(q.q)}<br><b style="color:var(--ok)">${L[q.c]}) ${esc(q.o[q.c])}</b>${q.e ? `<br><span class="muted">${esc(q.e)}</span>` : ''}</li>`).join('')}</ol></details>`); }
     else if (a === 'tema') startTema(ac.dataset.k);
+    else if (a === 'tematodas') startTema(ac.dataset.k, true);
     else if (a === 'temafallos') { const qs = shuffle(temaFallos(ac.dataset.k)).slice(0, 30).map((q) => ({ ...q, parte: undefined, scored: true })); launch({ tipo: 'repaso', tit: `Mis fallos · ${temaName(ac.dataset.k)}`, qs, inst: true }); }
     else if (a === 'apartado') startApartado(ac.dataset.k, +ac.dataset.i);
     else if (a === 'plan') { e.preventDefault(); rMode = 'full'; nav('#/temario/' + ac.dataset.k); }
