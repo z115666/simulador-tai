@@ -1,6 +1,10 @@
 # Registro de cambios
 
 ## 2026-12-29
+- **Prueba «¿Sistemas o Desarrollo?»**: 10 preguntas oficiales de cada supuesto (2023-2025), comparación y elección con un toque.
+- **Ficha de última hora**: una cara por tema con lo más preguntado, ideas clave, trampas, datos y hueco para los fallos. **Margen ancho para anotar**, opcional, al imprimir un tema.
+- **Preguntas de Sistemas y redes**: 45 con las opciones reescritas para que la correcta no se delate por su longitud y 14 nuevas del tipo «señale la INCORRECTA» (total: 1106). Nuevo `scripts/reescribir_opciones.py`.
+- **Tarjetas antiguas** (`data/tarjetas.js`): corregidas tres desfasadas (validez del DNI desde los 70 años, Cl@ve Móvil y OWASP 2025) y retiradas 56 que repetían otra del mismo tema. Dos explicaciones de preguntas citaban el RD 1553/2005, derogado.
 - **I.6 corregido**: el Reglamento eIDAS no da «presunción de validez» a la firma cualificada, sino equivalencia con la manuscrita (art. 25.2); la presunción de integridad y origen es del sello cualificado (art. 35.2). Añadido quién debe aceptar la cartera europea. Sello cerrado.
 - **IV.6 corregido**: desde 2023 el tramo wifi de 5.150-5.250 MHz admite un uso limitado al aire libre. Potencias de 2,4, 5 y 6 GHz con sus normas.
 - **I.8 ampliado**: contenido del catálogo de estándares (ni BMP ni GIF) y los 40 controles de la guía de auditoría del ENI. Sello cerrado (33 de 34). 15 preguntas nuevas (total: 1092).

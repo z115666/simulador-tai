@@ -682,3 +682,19 @@ button.mm-n::after { content: "+"; font-weight: 800; color: var(--ink-3); margin
   #printArea .pq-clave { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2pt; margin: 0 0 8pt !important; padding: 5pt; border: .6pt solid #999; font-size: 9pt; }
   #printArea .pq-sols .pq-sol { margin: 0 0 4pt !important; break-inside: avoid; }
 }
+
+.linkbtn { border: 0; background: none; padding: 0; font: inherit; color: var(--link, var(--brand)); text-decoration: underline; cursor: pointer; min-height: 24px; }
+
+/* Papel: ficha de una cara y margen para anotar */
+@media print {
+  #printArea.con-margen .pt:not(.pt-cover) { padding-right: 38mm; }
+  #printArea .pt-ficha { font-size: 8.6pt; line-height: 1.32; }
+  #printArea .pt-ficha h1 { font-size: 12.5pt; }
+  #printArea .fi-top { margin: 5pt 0 !important; font-size: 8.6pt; }
+  #printArea .fi-cols { column-count: 2; column-gap: 7mm; column-rule: .5pt solid #bbb; }
+  #printArea .fi-cols h2, #printArea .fi-mis h2 { margin: 5pt 0 2pt; font: 800 10pt Arial, sans-serif; color: var(--bc); break-after: avoid; }
+  #printArea .fi-cols h2:first-child { margin-top: 0; }
+  #printArea .fi-cols ul { margin: 0; padding-left: 10pt; } #printArea .fi-cols li { margin: 0 0 2pt; break-inside: avoid; }
+  #printArea .fi-mis { margin-top: 6pt; padding: 2pt 7pt 7pt; border: .8pt solid #888; border-radius: 4pt; break-inside: avoid; }
+  #printArea .fi-mis i { display: block; height: 15pt; border-bottom: .5pt solid #aaa; }
+}

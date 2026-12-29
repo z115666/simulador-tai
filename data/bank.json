@@ -1558,10 +1558,10 @@
    "t": 1,
    "q": "El servicio de directorio de Microsoft para gestionar usuarios y equipos de un dominio es:",
    "o": [
-    "IIS",
-    "DNS",
+    "Internet Information Services",
+    "Windows Deployment Services",
     "Active Directory",
-    "DHCP"
+    "Windows Server Update Services"
    ],
    "c": 2,
    "e": "Active Directory Domain Services.",
@@ -1603,10 +1603,10 @@
    "t": 1,
    "q": "Las directivas de grupo (GPO) en Windows sirven para:",
    "o": [
-    "Hacer copias de seguridad",
-    "Monitorizar la red",
-    "Gestionar la configuración de usuarios y equipos de forma centralizada",
-    "Particionar discos"
+    "Copiar de forma programada los datos de cada equipo",
+    "Repartir las direcciones IP entre los equipos del dominio",
+    "Configurar de forma centralizada usuarios y equipos",
+    "Publicar aplicaciones web para los usuarios del dominio"
    ],
    "c": 2,
    "e": "Group Policy Objects.",
@@ -1648,10 +1648,10 @@
    "t": 2,
    "q": "Una copia incremental guarda:",
    "o": [
-    "Todos los datos",
-    "Solo la configuración",
+    "Los cambios desde la última copia completa",
+    "Todos los datos, aunque no hayan cambiado",
     "Los cambios desde la última copia de cualquier tipo",
-    "Los cambios desde la última copia completa"
+    "Los bloques repetidos de todas las copias anteriores"
    ],
    "c": 2,
    "e": "La diferencial guarda los cambios desde la última completa.",
@@ -1738,10 +1738,10 @@
    "t": 3,
    "q": "SPF, DKIM y DMARC sirven para:",
    "o": [
-    "Autenticar el origen del correo y combatir la suplantación",
-    "Acelerar la entrega",
-    "Comprimir correos",
-    "Cifrar el buzón"
+    "Autenticar el origen del correo frente a la suplantación",
+    "Cifrar el contenido del mensaje de extremo a extremo",
+    "Sincronizar las carpetas del buzón entre varios clientes",
+    "Repartir la carga entre los servidores de correo entrante"
    ],
    "c": 0,
    "e": "Mecanismos de autenticación de correo.",
@@ -1768,10 +1768,10 @@
    "t": 3,
    "q": "En el modelo cloud, IaaS proporciona:",
    "o": [
-    "Únicamente correo",
-    "Aplicaciones listas para usar",
-    "Infraestructura (máquinas, red, almacenamiento)",
-    "Solo plataformas de desarrollo"
+    "Aplicaciones terminadas, listas para el usuario",
+    "Plataforma de desarrollo y ejecución gestionada",
+    "Infraestructura: máquinas, red y almacenamiento",
+    "Funciones que se ejecutan por cada evento"
    ],
    "c": 2,
    "e": "IaaS: infraestructura; PaaS: plataforma; SaaS: software.",
@@ -1918,10 +1918,10 @@
    "t": 5,
    "q": "Un SAI (UPS) en un CPD protege frente a:",
    "o": [
-    "Accesos no autorizados",
-    "Incendios",
-    "Cortes y fluctuaciones de corriente",
-    "Malware"
+    "Accesos no autorizados a la sala de servidores",
+    "Incendios originados en los cuadros eléctricos",
+    "Cortes y fluctuaciones de la corriente eléctrica",
+    "Exceso de temperatura en los pasillos calientes"
    ],
    "c": 2,
    "e": "Sistema de alimentación ininterrumpida.",
@@ -2053,9 +2053,9 @@
    "t": 7,
    "q": "TCP, a diferencia de UDP, es:",
    "o": [
-    "No orientado a conexión",
-    "Sin control de flujo",
-    "Más rápido siempre",
+    "Orientado a conexión, pero sin control de flujo",
+    "Sin conexión y con entrega garantizada",
+    "Sin conexión y con menor cabecera",
     "Orientado a conexión y fiable"
    ],
    "c": 3,
@@ -2159,9 +2159,9 @@
    "q": "HSTS obliga al navegador a:",
    "o": [
     "Usar siempre HTTPS con ese dominio",
-    "Usar HTTP/1.0",
-    "Bloquear JavaScript",
-    "Guardar cookies cifradas"
+    "Bloquear los marcos que cargan otros dominios",
+    "Cifrar las cookies antes de guardarlas en disco",
+    "Rechazar los scripts de otros dominios"
    ],
    "c": 0,
    "e": "HTTP Strict Transport Security.",
@@ -2173,10 +2173,10 @@
    "t": 8,
    "q": "HTTP/3 funciona sobre:",
    "o": [
-    "ICMP",
-    "SCTP",
-    "QUIC (UDP)",
-    "TCP"
+    "TLS, sobre TCP",
+    "SCTP, sobre IP",
+    "QUIC, sobre UDP",
+    "WebSocket, sobre TCP"
    ],
    "c": 2,
    "e": "QUIC sobre UDP.",
@@ -2188,10 +2188,10 @@
    "t": 9,
    "q": "Una DMZ es:",
    "o": [
-    "Una red interna sin restricciones",
-    "Un protocolo VPN",
-    "Un tipo de antivirus",
-    "Una zona perimetral que aloja servicios expuestos a Internet"
+    "Una red interna aislada donde trabajan los administradores",
+    "Un túnel cifrado que une dos sedes a través de Internet",
+    "Un dispositivo que detecta intrusos en la red interna",
+    "Una zona perimetral con los servicios expuestos a Internet"
    ],
    "c": 3,
    "e": "Zona desmilitarizada entre Internet y la red interna.",
@@ -2204,9 +2204,9 @@
    "q": "IPsec en modo túnel:",
    "o": [
     "Encapsula el paquete IP completo en uno nuevo",
-    "Solo funciona con IPv6",
-    "Cifra solo la carga útil",
-    "No cifra"
+    "Protege solo la carga útil y conserva la cabecera IP",
+    "Autentica los extremos sin cifrar nunca los datos",
+    "Exige que los dos extremos utilicen IPv6"
    ],
    "c": 0,
    "e": "Modo túnel: usado en VPN sitio a sitio.",
@@ -2248,10 +2248,10 @@
    "t": 9,
    "q": "Un cortafuegos de inspección de estado (stateful):",
    "o": [
-    "Solo trabaja en capa 7",
-    "Filtra sin tener en cuenta las conexiones",
-    "No usa reglas",
-    "Mantiene una tabla de conexiones y valida los paquetes según su estado"
+    "Examina cada paquete sin relacionarlo con los anteriores",
+    "Analiza el contenido de la aplicación y termina la conexión",
+    "Bloquea los ataques conocidos comparando sus firmas",
+    "Valida los paquetes según el estado de su conexión"
    ],
    "c": 3,
    "e": "Recuerda el estado de cada sesión.",
@@ -3514,7 +3514,7 @@
     "18 años"
    ],
    "c": 1,
-   "e": "RD 1553/2005.",
+   "e": "Art. 4.2 del RD 255/2025: es obligatorio para los mayores de catorce años residentes en España. Este real decreto derogó el RD 1553/2005.",
    "src": "propia"
   },
   {
@@ -3529,7 +3529,7 @@
     "Permanente"
    ],
    "c": 2,
-   "e": "RD 1553/2005: de 30 a 70 años, validez de 10 años.",
+   "e": "Art. 7.1 del RD 255/2025: diez años si el titular tiene entre 30 y 70. Desde los 70 ya no es «permanente»: vale más de diez años, con una fecha concreta.",
    "src": "propia"
   },
   {
@@ -6688,10 +6688,10 @@
    "t": 1,
    "q": "El permiso octal 750 sobre un fichero en Linux concede:",
    "o": [
-    "Solo lectura al propietario",
-    "Todos los permisos a todos",
-    "Lectura, escritura y ejecución al propietario; lectura y ejecución al grupo; nada al resto",
-    "Lectura y escritura al resto"
+    "Control total al propietario; lectura al grupo; ejecución al resto",
+    "Lectura y escritura al propietario; lectura y ejecución al grupo y al resto",
+    "Control total al propietario; lectura y ejecución al grupo; nada al resto",
+    "Control total al propietario y al grupo; lectura y ejecución al resto"
    ],
    "c": 2,
    "e": "7 = rwx, 5 = r-x, 0 = ---.",
@@ -6823,10 +6823,10 @@
    "t": 2,
    "q": "El RPO (objetivo de punto de recuperación) indica:",
    "o": [
-    "El tiempo máximo para restablecer el servicio",
-    "La cantidad máxima de datos, medida en tiempo, que se puede perder",
-    "La capacidad de almacenamiento necesaria",
-    "El número de copias que se conservan"
+    "El tiempo máximo para restablecer el servicio tras una interrupción",
+    "La cantidad máxima de datos que se puede perder, medida en tiempo",
+    "El tiempo máximo que la organización sobrevive sin el servicio",
+    "La cantidad de copias que deben conservarse, medida en días"
    ],
    "c": 1,
    "e": "El RTO es el tiempo máximo de recuperación.",
@@ -6838,10 +6838,10 @@
    "t": 2,
    "q": "El aprovisionamiento ligero (thin provisioning) consiste en:",
    "o": [
-    "Duplicar los datos en dos cabinas",
-    "Comprimir las copias de seguridad",
-    "Reservar desde el principio todo el espacio",
-    "Asignar espacio físico a medida que se escribe, aunque se presente más capacidad lógica"
+    "Reservar todo el espacio físico al crear el volumen",
+    "Guardar una sola vez los bloques que están repetidos",
+    "Mover a discos lentos los datos que se usan poco",
+    "Asignar el espacio físico a medida que se escribe"
    ],
    "c": 3,
    "e": "Exige vigilar la ocupación real para evitar quedarse sin espacio.",
@@ -6853,10 +6853,10 @@
    "t": 2,
    "q": "La tecnología que permite mover una máquina virtual en ejecución de un servidor físico a otro sin interrupción es:",
    "o": [
-    "El clonado en frío",
-    "La desduplicación",
-    "La instantánea",
-    "La migración en caliente (vMotion o Live Migration)"
+    "La clonación en frío",
+    "La replicación asíncrona",
+    "La instantánea con memoria",
+    "La migración en caliente"
    ],
    "c": 3,
    "e": "Requiere almacenamiento compartido o migración de almacenamiento.",
@@ -6868,10 +6868,10 @@
    "t": 2,
    "q": "Una instantánea (snapshot) de una máquina virtual:",
    "o": [
-    "No sustituye a una copia de seguridad, porque depende del disco original",
-    "Elimina la necesidad de copias externas",
-    "Se guarda siempre en otra cabina",
-    "Es una copia de seguridad completa e independiente"
+    "No sustituye a una copia, porque depende del disco original",
+    "Sustituye a una copia, porque duplica el disco completo",
+    "No se puede hacer con la máquina en marcha",
+    "Se guarda siempre en una cabina distinta de la original"
    ],
    "c": 0,
    "e": "Además, mantenerla mucho tiempo degrada el rendimiento.",
@@ -6883,10 +6883,10 @@
    "t": 2,
    "q": "El RTO (objetivo de tiempo de recuperación) indica:",
    "o": [
-    "El tiempo medio entre fallos de un disco",
-    "El periodo de retención de las copias",
-    "El tiempo máximo tolerable para restablecer un servicio tras una interrupción",
-    "La cantidad máxima de datos que se puede perder"
+    "El tiempo medio que transcurre entre dos fallos",
+    "El tiempo durante el que se conservan las copias",
+    "El tiempo máximo para restablecer el servicio",
+    "El tiempo de datos que se admite perder"
    ],
    "c": 2,
    "e": "El RPO mide la pérdida de datos tolerable; el MTBF, el tiempo medio entre fallos.",
@@ -6898,10 +6898,10 @@
    "t": 2,
    "q": "La desduplicación en los sistemas de copia de seguridad consiste en:",
    "o": [
-    "Replicar cada copia en dos centros",
+    "Replicar cada copia de seguridad en dos centros distintos",
     "Almacenar una sola vez los bloques de datos repetidos",
-    "Cifrar las copias con dos claves",
-    "Eliminar las copias más antiguas"
+    "Eliminar las copias de seguridad que superan su retención",
+    "Reducir el tamaño de cada fichero con compresión sin pérdida"
    ],
    "c": 1,
    "e": "Reduce mucho el espacio necesario, sobre todo con copias de muchos equipos similares.",
@@ -6914,12 +6914,12 @@
    "q": "La infraestructura que ejecuta los escritorios de los usuarios como máquinas virtuales en el CPD se denomina:",
    "o": [
     "BYOD",
-    "VDI (infraestructura de escritorios virtuales)",
+    "VDI",
     "SDN",
     "NAS"
    ],
    "c": 1,
-   "e": "El usuario accede desde un cliente ligero o cualquier dispositivo.",
+   "e": "VDI: infraestructura de escritorios virtuales. El usuario accede desde un cliente ligero o cualquier dispositivo. SDN: redes definidas por software; NAS: almacenamiento en red por ficheros; BYOD: usar el dispositivo propio.",
    "src": "propia"
   },
   {
@@ -6988,10 +6988,10 @@
    "t": 3,
    "q": "En el modelo de cloud PaaS, el cliente gestiona:",
    "o": [
-    "Sus aplicaciones y datos, mientras el proveedor gestiona la plataforma y la infraestructura",
-    "Únicamente la red física",
-    "Todo, incluido el hardware",
-    "Solo el uso del software final"
+    "Sus aplicaciones y sus datos",
+    "El sistema operativo y el entorno de ejecución",
+    "Los hipervisores y el almacenamiento físico",
+    "Solo los usuarios y los ajustes de una aplicación ajena"
    ],
    "c": 0,
    "e": "En IaaS el cliente gestiona también el sistema operativo.",
@@ -7153,10 +7153,10 @@
    "t": 4,
    "q": "La función de seguridad de puerto (port security) de un switch permite:",
    "o": [
-    "Cifrar el tráfico del puerto",
-    "Limitar las direcciones MAC que pueden conectarse a un puerto",
-    "Asignar direcciones IP",
-    "Aumentar la velocidad del enlace"
+    "Cifrar el tráfico que entra y sale por un puerto",
+    "Limitar las direcciones MAC que pueden usar un puerto",
+    "Bloquear los puertos TCP que no se utilizan",
+    "Autenticar al usuario del puerto contra un servidor RADIUS"
    ],
    "c": 1,
    "e": "Ante una MAC no autorizada, el puerto puede bloquearse o descartar las tramas.",
@@ -7198,10 +7198,10 @@
    "t": 4,
    "q": "La calidad de servicio (QoS) en una red local permite:",
    "o": [
-    "Asignar direcciones IP automáticamente",
-    "Evitar los bucles de capa 2",
-    "Cifrar todo el tráfico",
-    "Priorizar determinados tipos de tráfico, como la voz, frente a otros"
+    "Evitar los bucles de capa 2 entre varios conmutadores",
+    "Cifrar el tráfico sensible entre dos conmutadores",
+    "Sumar varios enlaces físicos en un único enlace lógico",
+    "Dar prioridad a determinados tipos de tráfico, como la voz"
    ],
    "c": 3,
    "e": "En 802.1Q, el campo PCP permite marcar la prioridad de las tramas.",
@@ -7228,10 +7228,10 @@
    "t": 5,
    "q": "Según la TIA-942, un CPD Tier III se caracteriza por ser:",
    "o": [
-    "Sin redundancia",
-    "Tolerante a fallos con doble ruta activa",
-    "Una sala sin climatización",
-    "Mantenible de forma concurrente, sin parada para mantenimiento"
+    "Tolerante a fallos, con dos rutas activas a la vez",
+    "Con componentes redundantes y una sola ruta de distribución",
+    "Básico, sin redundancia de componentes ni de rutas",
+    "Mantenible de forma concurrente, sin parar el servicio"
    ],
    "c": 3,
    "e": "El Tier IV es tolerante a fallos.",
@@ -7288,10 +7288,10 @@
    "t": 5,
    "q": "El sistema de extinción más habitual en las salas de equipos de un CPD, porque no daña los equipos, es el de:",
    "o": [
-    "Agente gaseoso (gas inerte o agente limpio)",
-    "Espuma",
-    "Arena",
-    "Agua a presión convencional"
+    "Agente gaseoso",
+    "Agua a presión",
+    "Espuma física",
+    "Polvo químico ABC"
    ],
    "c": 0,
    "e": "Se combina con detección temprana por aspiración.",
@@ -7350,8 +7350,8 @@
    "o": [
     "Transmitir en ambos sentidos a la vez",
     "Transmitir en ambos sentidos, pero no a la vez",
-    "Transmitir solo de noche",
-    "Transmitir solo en un sentido"
+    "Transmitir siempre en un único sentido",
+    "Transmitir en un sentido y confirmar por otro medio"
    ],
    "c": 1,
    "e": "Ejemplo: un walkie-talkie.",
@@ -7378,10 +7378,10 @@
    "t": 6,
    "q": "La tecnología de red móvil 5G aporta, entre otras capacidades:",
    "o": [
-    "Exclusivamente mensajes SMS",
-    "Comunicaciones de muy baja latencia y alta fiabilidad (URLLC)",
-    "Velocidades máximas inferiores a 4G",
-    "Solo voz por conmutación de circuitos"
+    "Conmutación de circuitos para todas las llamadas de voz",
+    "Comunicaciones de baja latencia y alta fiabilidad (URLLC)",
+    "Funcionamiento exclusivo en bandas inferiores a 1 GHz",
+    "Compatibilidad de las tarjetas SIM con las redes wifi domésticas"
    ],
    "c": 1,
    "e": "Escenarios: eMBB, URLLC y mMTC.",
@@ -7499,12 +7499,12 @@
    "q": "La orden ping utiliza mensajes del protocolo:",
    "o": [
     "ARP",
-    "TCP",
     "IGMP",
-    "ICMP (solicitud y respuesta de eco)"
+    "UDP",
+    "ICMP"
    ],
    "c": 3,
-   "e": "IGMP gestiona la pertenencia a grupos de multidifusión.",
+   "e": "Envía un ICMP Echo Request y espera un Echo Reply. IGMP gestiona la pertenencia a grupos de multidifusión y ARP resuelve direcciones MAC.",
    "src": "propia"
   },
   {
@@ -7574,9 +7574,9 @@
    "q": "Un socket de red queda identificado por:",
    "o": [
     "Una dirección IP y un número de puerto",
-    "Un nombre de dominio",
-    "Una dirección MAC",
-    "Un identificador de VLAN"
+    "Una dirección MAC y un identificador de VLAN",
+    "Un nombre de dominio y una dirección MAC",
+    "Una dirección IP y una máscara de subred"
    ],
    "c": 0,
    "e": "Una conexión TCP se identifica por los dos sockets y el protocolo.",
@@ -7603,13 +7603,13 @@
    "t": 8,
    "q": "Los documentos que recogen los estándares de Internet que publica el IETF se denominan:",
    "o": [
-    "RFC (Request for Comments)",
+    "RFC",
     "RIR",
     "ISO",
-    "DNSSEC"
+    "W3C"
    ],
    "c": 0,
-   "e": "Por ejemplo, la RFC 9110 define la semántica de HTTP.",
+   "e": "RFC: Request for Comments. Por ejemplo, la RFC 9110 define la semántica de HTTP. RIR: registro regional de direcciones IP; W3C: consorcio que normaliza la web.",
    "src": "propia"
   },
   {
@@ -7693,10 +7693,10 @@
    "t": 8,
    "q": "En el establecimiento de una conexión TLS, el servidor acredita su identidad ante el cliente mediante:",
    "o": [
-    "Una cookie de sesión",
-    "Un certificado X.509 firmado por una autoridad de certificación",
-    "Su dirección IP",
-    "Una contraseña compartida"
+    "Una contraseña compartida que se acordó antes",
+    "Un certificado X.509 firmado por una autoridad",
+    "Una cookie de sesión firmada por el navegador",
+    "Su dirección IP, comprobada con una consulta inversa"
    ],
    "c": 1,
    "e": "El cliente comprueba la cadena de confianza y que el nombre coincida con el del servidor.",
@@ -7723,10 +7723,10 @@
    "t": 9,
    "q": "Una VPN con cifrado TLS que no requiere cliente específico, accesible mediante navegador, es una VPN:",
    "o": [
-    "L2TP sin cifrado",
     "IPsec en modo túnel",
-    "PPTP",
-    "SSL/TLS en modo sin cliente"
+    "IPsec en modo transporte",
+    "L2TP sobre IPsec",
+    "TLS en modo sin cliente"
    ],
    "c": 3,
    "e": "PPTP está obsoleto por inseguro.",
@@ -7798,10 +7798,10 @@
    "t": 9,
    "q": "La autenticación multifactor combina factores de distinta naturaleza, como:",
    "o": [
-    "Algo que se sabe, algo que se tiene y algo que se es",
-    "Un usuario y una contraseña",
-    "Dos contraseñas diferentes",
-    "Una contraseña y una pregunta secreta"
+    "Una contraseña, un token y la huella dactilar",
+    "Una contraseña, un PIN y una pregunta secreta",
+    "Dos contraseñas distintas y un nombre de usuario",
+    "La huella dactilar, el iris y la voz"
    ],
    "c": 0,
    "e": "Dos elementos del mismo tipo (dos cosas que se saben) no constituyen MFA.",
@@ -7858,13 +7858,13 @@
    "t": 10,
    "q": "La agregación de varios enlaces físicos en uno lógico se define en el estándar:",
    "o": [
-    "IEEE 802.3u",
-    "IEEE 802.3ad (LACP)",
+    "IEEE 802.3af",
+    "IEEE 802.3ad",
     "IEEE 802.1X",
-    "IEEE 802.11i"
+    "IEEE 802.1Q"
    ],
    "c": 1,
-   "e": "Aumenta el ancho de banda y la redundancia.",
+   "e": "802.3ad define LACP y hoy está en IEEE 802.1AX. Aumenta el ancho de banda y la redundancia. 802.3af es PoE; 802.1X, control de acceso por puerto; 802.1Q, etiquetado de VLAN.",
    "src": "propia"
   },
   {
@@ -7903,10 +7903,10 @@
    "t": 10,
    "q": "El estándar 1000BASE-T transmite a 1 Gbit/s utilizando:",
    "o": [
-    "Fibra óptica monomodo",
+    "Dos pares de un cable de categoría 5, uno por sentido",
     "Los cuatro pares de un cable de categoría 5e o superior",
-    "Cable coaxial",
-    "Un único par"
+    "Un único par trenzado, con alimentación incluida",
+    "Dos fibras monomodo, una para cada sentido"
    ],
    "c": 1,
    "e": "100BASE-TX usa dos pares.",
@@ -8038,10 +8038,10 @@
    "t": 1,
    "q": "nginx devuelve «permission denied» al leer /var/www/html. Los permisos rwx y el propietario son correctos y getenforce devuelve Enforcing. ¿Cuál es la actuación más adecuada?",
    "o": [
-    "Ejecutar chmod -R 777 /var/www/html",
-    "Desactivar SELinux de forma permanente",
-    "Revisar el bloqueo con sealert y restaurar el contexto con restorecon",
-    "Reinstalar el paquete nginx con dnf"
+    "Dar permisos a todos con chmod -R 777 /var/www/html",
+    "Cambiar SELinux a disabled en /etc/selinux/config",
+    "Restaurar el contexto con restorecon tras consultar sealert",
+    "Cambiar el propietario con chown -R root /var/www/html"
    ],
    "c": 2,
    "e": "Con permisos correctos y SELinux en enforcing, lo probable es un contexto incorrecto.",
@@ -8083,10 +8083,10 @@
    "t": 1,
    "q": "Tras ejecutar Install-WindowsFeature -Name AD-Domain-Services en un servidor, ¿en qué situación queda?",
    "o": [
-    "Queda unido como miembro al dominio más cercano",
-    "Es un controlador de dominio de solo lectura",
-    "Ya es controlador de dominio de un bosque nuevo",
-    "Tiene el rol instalado, pero falta promoverlo a controlador de dominio"
+    "Unido como servidor miembro al dominio más cercano",
+    "Convertido en controlador de dominio de solo lectura",
+    "Convertido en el primer controlador de un bosque nuevo",
+    "Con el rol instalado, pero sin promover a controlador"
    ],
    "c": 3,
    "e": "La promoción se hace con Install-ADDSForest o Install-ADDSDomainController.",
@@ -8144,8 +8144,8 @@
    "q": "Un servidor de 4 núcleos muestra una carga media de 8,00 de forma sostenida. ¿Qué indica?",
    "o": [
     "Que la CPU trabaja al 8 % de su capacidad",
-    "Que hay procesos esperando: la carga duplica la capacidad",
-    "Que el equipo está a la mitad de su capacidad",
+    "Que la carga duplica la capacidad de la CPU",
+    "Que el equipo trabaja a la mitad de su capacidad",
     "Que hay 8 usuarios conectados al sistema"
    ],
    "c": 1,
@@ -8248,10 +8248,10 @@
    "t": 5,
    "q": "¿Para qué se añade una sal a las contraseñas antes de calcular su resumen?",
    "o": [
-    "Para poder recuperar la contraseña original si el usuario la olvida",
-    "Para reducir el tiempo de cálculo del resumen",
+    "Para recuperar la contraseña original si el usuario la olvida",
+    "Para reducir el tiempo que tarda en calcularse el resumen",
     "Para cifrar el resumen con la clave pública del servidor",
-    "Para que dos contraseñas iguales den resúmenes distintos y no sirvan las tablas precalculadas"
+    "Para que dos contraseñas iguales den resúmenes distintos"
    ],
    "c": 3,
    "e": "La sal es un valor aleatorio por usuario, que no necesita ser secreto.",
@@ -8518,10 +8518,10 @@
    "t": 10,
    "q": "Un puerto con port security en modo restrict recibe una MAC no autorizada. ¿Qué ocurre?",
    "o": [
-    "Desactiva el puerto y lo pone en err-disabled",
-    "Descarta sus tramas y registra la violación, sin desactivar el puerto",
-    "Sustituye la MAC autorizada por la nueva",
-    "Descarta sus tramas sin dejar ningún registro"
+    "Descarta sus tramas sin registrar la violación",
+    "Descarta sus tramas y registra la violación",
+    "Desactiva el puerto y lo pasa a err-disabled",
+    "Sustituye la MAC autorizada por la nueva"
    ],
    "c": 1,
    "e": "shutdown desactiva el puerto; protect descarta sin registrar.",
@@ -8534,9 +8534,9 @@
    "q": "Los equipos de una VLAN nueva no reciben dirección del servidor DHCP, que está en otra VLAN. ¿Qué falta?",
    "o": [
     "Un agente de reenvío DHCP en la interfaz de capa 3",
-    "Configurar LACP entre los dos switches",
-    "Activar PortFast en el puerto troncal",
-    "Asignar la VLAN 4095 al servidor"
+    "Un enlace agregado con LACP entre los dos conmutadores",
+    "Activar PortFast en el puerto troncal de esa VLAN",
+    "Declarar la VLAN nueva como VLAN nativa del troncal"
    ],
    "c": 0,
    "e": "Las difusiones de DHCP no atraviesan los routers.",
@@ -8578,9 +8578,9 @@
    "t": 10,
    "q": "¿En qué tipo de puerto debe activarse BPDU Guard?",
    "o": [
+    "En los puertos raíz de cada conmutador",
+    "En los puertos troncales entre conmutadores",
     "En los enlaces agregados con LACP",
-    "En los puertos raíz de cada switch",
-    "En los troncales entre switches",
     "En los puertos de acceso de equipos finales"
    ],
    "c": 3,
@@ -10679,8 +10679,8 @@
    "q": "Los clientes de una VLAN no reciben dirección del servidor DHCP, que está en otra VLAN. ¿Qué falta?",
    "o": [
     "Una ruta estática en cada cliente",
-    "Un agente de retransmisión DHCP en el router",
-    "Un puerto espejo en el switch",
+    "Un agente de retransmisión DHCP",
+    "Un puerto espejo en el conmutador",
     "Un registro PTR en el servidor DNS"
    ],
    "c": 1,
@@ -10993,9 +10993,9 @@
    "t": 2,
    "q": "¿Qué añade el nivel ALTO de disponibilidad en la medida de copias de seguridad del ENS?",
    "o": [
-    "Guardar al menos una copia separada, en un lugar diferente",
+    "Guardar al menos una copia en un lugar diferente",
     "Hacer todas las copias en cinta magnética",
-    "Conservar las copias durante diez años",
+    "Conservar todas las copias durante diez años",
     "Cifrar las copias con un algoritmo simétrico"
    ],
    "c": 0,
@@ -12118,10 +12118,10 @@
    "t": 2,
    "q": "Un usuario borra por error una tabla de PostgreSQL a las 11:42. ¿Qué permite recuperarla tal como estaba a las 11:41?",
    "o": [
-    "Una réplica en tiempo real en otro servidor",
+    "El volcado lógico de la noche anterior con pg_dump",
     "Una copia física y los WAL archivados desde entonces",
-    "El RAID 10 donde se guardan los datos",
-    "El volcado lógico de la noche anterior"
+    "Una réplica en tiempo real en otro servidor",
+    "El RAID 10 en el que se guardan los datos"
    ],
    "c": 1,
    "e": "Es la recuperación a un instante (PITR). El volcado solo vuelve a la noche, y la réplica y el RAID ya habrán copiado el borrado.",
@@ -16385,6 +16385,216 @@
    ],
    "c": 1,
    "e": "La DFS vigila el canal y cambia a otro si detecta un radar. Reducir la potencia es función del TPC; proteger las tramas de gestión, del PMF.",
+   "src": "propia"
+  },
+  {
+   "id": "P1093",
+   "b": "IV",
+   "t": 1,
+   "q": "En RHEL, el fichero copia.sh tiene los permisos rw-r--r--. ¿Cuál de las siguientes órdenes NO lo deja en rwxr-x---?",
+   "o": [
+    "chmod u=rwx,g=rx,o= copia.sh",
+    "chmod u+x,g+x,o-r copia.sh",
+    "chmod 0750 copia.sh",
+    "chmod u+x,g+x copia.sh"
+   ],
+   "c": 3,
+   "e": "Con u+x,g+x el resto conserva la lectura: queda rwxr-xr--. Para llegar a 750 hay que quitársela con o-r u o=. Comprobado en Linux.",
+   "src": "propia"
+  },
+  {
+   "id": "P1094",
+   "b": "IV",
+   "t": 1,
+   "q": "Sobre la gestión de servicios con systemctl, señale la afirmación INCORRECTA:",
+   "o": [
+    "enable arranca el servicio en ese mismo momento",
+    "mask impide arrancarlo, incluso a mano",
+    "enable --now lo activa en el arranque y lo inicia ya",
+    "daemon-reload vuelve a leer los ficheros de unidad"
+   ],
+   "c": 0,
+   "e": "enable solo crea los enlaces para que arranque con el sistema; para iniciarlo ya hace falta start o enable --now.",
+   "src": "propia"
+  },
+  {
+   "id": "P1095",
+   "b": "IV",
+   "t": 1,
+   "q": "¿Cuál de los siguientes NO es un cmdlet del módulo ActiveDirectory de PowerShell?",
+   "o": [
+    "Unlock-ADAccount",
+    "New-ADOrganizationalUnit",
+    "Add-ADGroupMember",
+    "New-ADDomainUser"
+   ],
+   "c": 3,
+   "e": "Para crear un usuario se usa New-ADUser. Los otros tres existen: crean una unidad organizativa, desbloquean una cuenta y añaden miembros a un grupo.",
+   "src": "propia"
+  },
+  {
+   "id": "P1096",
+   "b": "IV",
+   "t": 2,
+   "q": "Sobre los niveles RAID, señale la afirmación INCORRECTA:",
+   "o": [
+    "RAID 1 mantiene los mismos datos en dos discos",
+    "RAID 5 necesita un mínimo de tres discos",
+    "RAID 0 reparte los datos sin ninguna redundancia",
+    "RAID 6 soporta el fallo de un solo disco"
+   ],
+   "c": 3,
+   "e": "RAID 6 lleva doble paridad y soporta el fallo de dos discos; necesita un mínimo de cuatro.",
+   "src": "propia"
+  },
+  {
+   "id": "P1097",
+   "b": "IV",
+   "t": 2,
+   "q": "Se hace una copia completa cada domingo y una diferencial cada día. El servidor falla el jueves, antes de la copia de ese día. Señale la afirmación INCORRECTA:",
+   "o": [
+    "La diferencial del miércoles incluye los cambios del lunes",
+    "Hay que restaurar la completa y las tres diferenciales",
+    "Bastan la completa y la diferencial del miércoles",
+    "Se pierden los cambios posteriores a la copia del miércoles"
+   ],
+   "c": 1,
+   "e": "Cada diferencial guarda todo lo cambiado desde la completa, así que solo se necesita la última. Restaurar toda la cadena es propio de las incrementales.",
+   "src": "propia"
+  },
+  {
+   "id": "P1098",
+   "b": "IV",
+   "t": 3,
+   "q": "¿Cuál de las siguientes relaciones entre protocolo de correo y puerto es INCORRECTA?",
+   "o": [
+    "SMTP con TLS implícito: 587",
+    "IMAP sin cifrar o con STARTTLS: 143",
+    "POP3 con TLS implícito: 995",
+    "IMAP con TLS implícito: 993"
+   ],
+   "c": 0,
+   "e": "El envío con TLS implícito usa el 465. El 587 es el de envío autenticado con STARTTLS. RFC 8314.",
+   "src": "propia"
+  },
+  {
+   "id": "P1099",
+   "b": "IV",
+   "t": 4,
+   "q": "Sobre SNMP, señale la afirmación INCORRECTA:",
+   "o": [
+    "La MIB describe los objetos que se pueden consultar",
+    "SNMPv2c cifra los mensajes con la comunidad",
+    "Las notificaciones se reciben en el puerto UDP 162",
+    "SNMPv3 puede autenticar y cifrar los mensajes"
+   ],
+   "c": 1,
+   "e": "En SNMPv1 y v2c la comunidad viaja en claro y no cifra nada. Las consultas van al UDP 161 y las notificaciones (trap e inform), al 162. La seguridad llega con SNMPv3.",
+   "src": "propia"
+  },
+  {
+   "id": "P1100",
+   "b": "IV",
+   "t": 5,
+   "q": "¿Cuál de los siguientes algoritmos NO es de cifrado simétrico?",
+   "o": [
+    "Blowfish",
+    "ElGamal",
+    "3DES",
+    "ChaCha20"
+   ],
+   "c": 1,
+   "e": "ElGamal es asimétrico y se basa en el logaritmo discreto. ChaCha20 es simétrico de flujo; 3DES y Blowfish, simétricos de bloque.",
+   "src": "propia"
+  },
+  {
+   "id": "P1101",
+   "b": "IV",
+   "t": 7,
+   "q": "¿Cuál de las siguientes direcciones NO pertenece a la subred 172.16.32.0/20?",
+   "o": [
+    "172.16.48.10",
+    "172.16.40.1",
+    "172.16.33.255",
+    "172.16.47.254"
+   ],
+   "c": 0,
+   "e": "Con /20 el tercer octeto avanza de 16 en 16: la subred va de 172.16.32.0 a 172.16.47.255. 172.16.33.255 es una dirección de equipo válida, no la de difusión.",
+   "src": "propia"
+  },
+  {
+   "id": "P1102",
+   "b": "IV",
+   "t": 7,
+   "q": "¿Cuál de las siguientes NO es una forma válida de escribir la dirección 2001:0db8:0000:0000:0008:0000:200c:417a?",
+   "o": [
+    "2001:DB8::0008:0:200C:417A",
+    "2001:db8:0:0:8::200c:417a",
+    "2001:db8::8:0:200c:417a",
+    "2001:db8::8::200c:417a"
+   ],
+   "c": 3,
+   "e": "Los dos puntos dobles solo pueden aparecer una vez, porque si no, no se sabría cuántos grupos sustituye cada uno. Las otras tres son válidas; la forma recomendada por la RFC 5952 es 2001:db8::8:0:200c:417a.",
+   "src": "propia"
+  },
+  {
+   "id": "P1103",
+   "b": "IV",
+   "t": 7,
+   "q": "¿Cuál de las siguientes direcciones NO es privada según la RFC 1918?",
+   "o": [
+    "172.32.10.1",
+    "192.168.250.1",
+    "10.200.0.1",
+    "172.31.255.1"
+   ],
+   "c": 0,
+   "e": "El bloque privado 172.16.0.0/12 termina en 172.31.255.255. Los otros son 10.0.0.0/8 y 192.168.0.0/16.",
+   "src": "propia"
+  },
+  {
+   "id": "P1104",
+   "b": "IV",
+   "t": 8,
+   "q": "¿Cuál de las siguientes relaciones entre código de estado HTTP y significado es INCORRECTA?",
+   "o": [
+    "503: el servicio no está disponible por ahora",
+    "401: faltan credenciales válidas",
+    "403: el servidor no encuentra el recurso",
+    "301: el recurso se ha trasladado para siempre"
+   ],
+   "c": 2,
+   "e": "403 (Forbidden) indica que el servidor entiende la petición y la rechaza. El recurso no encontrado es 404. RFC 9110.",
+   "src": "propia"
+  },
+  {
+   "id": "P1105",
+   "b": "IV",
+   "t": 9,
+   "q": "Sobre los protocolos de VPN, señale la afirmación INCORRECTA:",
+   "o": [
+    "ESP utiliza el puerto TCP 50",
+    "NAT-T encapsula ESP en el puerto UDP 4500",
+    "IKE utiliza el puerto UDP 500",
+    "AH es el protocolo IP número 51"
+   ],
+   "c": 0,
+   "e": "ESP es el protocolo IP número 50: va directamente sobre IP y no tiene puertos. Por eso necesita NAT-T, que lo encapsula en UDP 4500, para atravesar un NAT.",
+   "src": "propia"
+  },
+  {
+   "id": "P1106",
+   "b": "IV",
+   "t": 10,
+   "q": "Sobre el protocolo de árbol de expansión (STP), señale la afirmación INCORRECTA:",
+   "o": [
+    "La prioridad predeterminada es 32768",
+    "Es raíz el conmutador con la prioridad más alta",
+    "A igual prioridad, decide la MAC más baja",
+    "RSTP reduce el tiempo de convergencia"
+   ],
+   "c": 1,
+   "e": "Gana el identificador de puente más BAJO: primero se compara la prioridad y, si empatan, la dirección MAC.",
    "src": "propia"
   }
  ],

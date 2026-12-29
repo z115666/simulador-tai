@@ -556,7 +556,7 @@
         <p class="pt-meta">Bloque ${tp.b} · ${esc(PRG.bloques[tp.b].nombre)} · ${nInap} preguntas oficiales INAP 2018-2025 · ${esc(pesoLabel(k).t)}</p>
       </header>
       <p class="pt-epi"><b>Epígrafe oficial:</b> ${esc(tp.enun)} <span class="pt-muted">(${esc(PRG.boe)})</span></p>
-      ${!chuleta && secs.length ? `<nav class="pt-toc"><p class="pt-lbl">Índice del tema</p><ol>${secs.map((s, i) => { const [n, t] = head(s.h, i); return `<li><span>${esc(n)}.</span> ${esc(t)}${estrella(k, i, 'pt-imp')}</li>`; }).join('')}${x.trampas && x.trampas.length ? '<li><span>⚠</span> Trampas del tribunal</li>' : ''}${x.flashcards && x.flashcards.length ? '<li><span>✓</span> Autoevaluación</li>' : ''}</ol>${IMP[k] ? '<p class="pt-leg">★ n: preguntas oficiales de 2018-2025 sobre ese apartado (recuento orientativo). Empieza por los números más altos.</p>' : ''}</nav>` : ''}
+      ${!chuleta && secs.length ? `<nav class="pt-toc"><p class="pt-lbl">Índice del tema</p><ol>${secs.map((s, i) => { const [n, t] = head(s.h, i); return `<li><span>${esc(n)}.</span> ${esc(t)}${estrella(k, i, 'pt-imp')}</li>`; }).join('')}${x.trampas && x.trampas.length ? '<li><span>⚠</span> Trampas del tribunal</li>' : ''}${x.flashcards && x.flashcards.length ? '<li><span>✓</span> Autoevaluación</li>' : ''}</ol>${IMP[k] ? '<p class="pt-leg">★ n: preguntas oficiales de 2018-2025 sobre ese apartado (recuento orientativo). Empieza por los números más altos. Sin ★ no ha caído en esos años, pero está en el programa y puede caer.</p>' : ''}</nav>` : ''}
       ${x.clave && x.clave.length ? `<section class="pt-box pt-key"><h2>${chuleta ? 'Lo que tienes que saber el día del examen' : 'Ideas clave para el examen'}</h2><ol>${x.clave.map((t) => `<li>${lead(t)}</li>`).join('')}</ol></section>` : ''}
 ${!chuleta && x.normas && x.normas.length ? `<p class="pt-norm"><b>Normas y referencias:</b> ${x.normas.map((n) => esc(n.nombre)).join(' · ')}.</p>` : ''}
       ${body}
@@ -564,6 +564,23 @@ ${!chuleta && x.normas && x.normas.length ? `<p class="pt-norm"><b>Normas y refe
       ${x.flashcards && x.flashcards.length ? `<section class="pt-sec pt-auto"><h2><span class="pt-n">✓</span>Autoevaluación: tapa la columna derecha y respóndete</h2><table class="pt-tab pt-fc"><thead><tr><th scope="col">N.º</th><th scope="col">Pregunta</th><th scope="col">Respuesta</th></tr></thead><tbody>${x.flashcards.map((c, i) => `<tr><td>${i + 1}</td><th scope="row">${esc(c.f)}</th><td>${esc(c.b)}</td></tr>`).join('')}</tbody></table></section>` : ''}
       ${!chuleta && S.notas[k] ? `<section class="pt-box pt-notes"><h2>Mis apuntes</h2><p>${esc(S.notas[k])}</p></section>` : ''}
       <p class="pt-foot">TAI Campus · Tema ${tp.b}.${tp.t} · Impreso el ${date}${ver ? ` · Contenido revisado el ${esc(ver.f)}${ver.n === 'ok' ? '' : ' (en la app se indica qué datos faltan por contrastar)'}` : ''}.</p>
+    </article>`;
+  }
+  // Ficha de última hora: una sola cara. El contenido completo sigue en el tema y en el repaso; aquí solo cabe lo esencial.
+  function printFichaHTML(k) {
+    const x = TEMARIO[k]; const tp = TMAP[k]; if (!x) return printTemaHTML(k);
+    const cabe = (arr, largo, max) => { let n = 0; const o = []; for (const c of arr) { const l = largo(c); if (n + l > max) continue; n += l; o.push(c); } return o; };
+    const clave = cabe(x.clave || [], (t) => t.length + 40, 2300); const tr = cabe(x.trampas || [], (t) => t.length + 40, 1500);
+    const libre = Math.max(700, 4600 - clave.reduce((a, t) => a + t.length + 40, 0) - tr.reduce((a, t) => a + t.length + 40, 0));
+    const fc = cabe((x.flashcards || []).slice().sort((a, b) => (a.f.length + a.b.length) - (b.f.length + b.b.length)), (c) => c.f.length + c.b.length + 45, libre);
+    const top = Object.entries(IMP[k] || {}).filter(([i]) => (x.secciones || [])[i]).sort((a, b) => b[1].of - a[1].of).slice(0, 4).filter((e) => e[1].of);
+    const li = (a) => a.map((t) => `<li>${esc(t)}</li>`).join('');
+    return `<article class="pt pt-ficha blq-${tp.b}">
+      <header class="pt-head"><p class="pt-band"><span>Ficha de última hora · una cara</span><span>Bloque ${tp.b}</span></p><div class="pt-title"><span class="pt-code">${tp.b}.${tp.t}</span><h1>${esc(tp.corto || x.tit || tp.tit)}</h1></div></header>
+      ${top.length ? `<p class="fi-top"><b>Lo más preguntado:</b> ${top.map(([i, v]) => `${esc(x.secciones[i].h.replace(/^\d+\.\s*/, ''))} ★ ${v.of}`).join(' · ')}</p>` : ''}
+      <div class="fi-cols"><h2>Ideas clave</h2><ul>${li(clave)}</ul><h2>Trampas</h2><ul>${li(tr)}</ul><h2>Datos rápidos</h2><ul>${fc.map((c) => `<li><b>${esc(c.f)}</b> ${esc(c.b)}</li>`).join('')}</ul></div>
+      <section class="fi-mis"><h2>Mis fallos en este tema</h2><i></i><i></i><i></i><i></i></section>
+      <p class="pt-foot">TAI Campus · ${tp.b}.${tp.t} · Es una selección: el contenido completo está en el tema.</p>
     </article>`;
   }
   function temaOficiales(k, turno = 'all') {
@@ -743,18 +760,21 @@ ${!chuleta && x.normas && x.normas.length ? `<p class="pt-norm"><b>Normas y refe
       <div class="stack">
         <button class="btn" type="button" data-print="${k}">${ico('book', 'sm')} Tema para estudiar</button>
         <button class="btn secondary" type="button" data-print="chuleta:${k}">${ico('target', 'sm')} Repaso: ideas clave, trampas y autoevaluación</button>
+        <button class="btn secondary" type="button" data-print="ficha:${k}">${ico('note', 'sm')} Ficha de última hora, en una cara</button>
         ${EST ? `<button class="btn secondary" type="button" data-print="mapa:${k}">${ico('mapa', 'sm')} Mapa mental</button>` : ''}
         <button class="btn secondary" type="button" data-print="exam:${k}">${ico('test', 'sm')} Preguntas oficiales, con las soluciones aparte</button>
         <button class="btn secondary" type="button" data-print="pack:${k}">${ico('print', 'sm')} Todo junto: tema y preguntas oficiales</button>
+        <label class="check"><input type="checkbox" id="pMargen" ${S.cfg.margen ? 'checked' : ''}> Dejar un margen ancho para anotar en el tema (usa más papel)</label>
       </div>`);
+    $('#pMargen').addEventListener('change', (e) => { S.cfg.margen = e.target.checked; save('cfg'); });
   }
   function printTemas(scope) {
     closeSheet();
     const [kind, k1] = scope.includes(':') ? scope.split(':') : ['tema', scope];
     const keys = k1 === 'ALL' ? TEMAS.map((t) => t.key) : BLQS.includes(k1) ? TEMAS.filter((t) => t.b === k1).map((t) => t.key) : [k1];
     if (!keys.every((k) => TMAP[k])) return;
-    const one = (k) => kind === 'chuleta' ? printTemaHTML(k, { chuleta: true }) : kind === 'exam' ? printExamQsHTML(k) : kind === 'mapa' ? printMapaHTML(k) : kind === 'pack' ? printTemaHTML(k) + printExamQsHTML(k) : printTemaHTML(k);
-    const pa = $('#printArea');
+    const one = (k) => kind === 'ficha' ? printFichaHTML(k) : kind === 'chuleta' ? printTemaHTML(k, { chuleta: true }) : kind === 'exam' ? printExamQsHTML(k) : kind === 'mapa' ? printMapaHTML(k) : kind === 'pack' ? printTemaHTML(k) + printExamQsHTML(k) : printTemaHTML(k);
+    const pa = $('#printArea'); pa.classList.toggle('con-margen', !!S.cfg.margen && (kind === 'tema' || kind === 'pack'));
     pa.innerHTML = `${keys.length > 1 ? `<article class="pt pt-cover"><p class="pt-band"><span>Oposición TAI · C1 · AGE</span><span>${esc(PRG.boe)}</span></p><h1>Temario TAI · ${k1 === 'ALL' ? 'completo' : 'Bloque ' + esc(k1)}</h1><p class="pt-meta">${esc(PRG.convocatoria)}</p><ol class="pt-cover-list">${keys.map((k) => `<li><b>${esc(TMAP[k].b + '.' + TMAP[k].t)}</b> ${esc(TMAP[k].tit)}</li>`).join('')}</ol><p class="pt-foot">Impreso el ${new Date().toLocaleDateString('es-ES')}.</p></article>` : ''}${keys.map(one).join('')}`;
     setTimeout(() => window.print(), 60);
   }
@@ -1176,6 +1196,18 @@ Estructura: 1) mapa del tema en tres frases y por qué cae en el examen; 2) reco
     const qs = shuffle(BLQS.flatMap((b) => shuffle(pool.filter((q) => q.b === b)).slice(0, 15))).map((q) => ({ ...q, parte: undefined, scored: true }));
     launch({ tipo: 'diag', tit: 'Test de diagnóstico', qs, secs: 60 * 60, pen: 0 });
   }
+  // Prueba para elegir supuesto: 10 preguntas oficiales de Sistemas y 10 de Desarrollo, de los exámenes de 2023 a 2025.
+  function startElige() {
+    const de = (b) => shuffle(EX_ACTUAL.flatMap((id) => { const x = SMAP[`OF-${id}-${b}`]; return x ? supQs(x) : []; })).sort((x, y) => (S.srs[x.id] ? 1 : 0) - (S.srs[y.id] ? 1 : 0)).slice(0, 10).map((q) => ({ ...q, parte: undefined, scored: true, rama: b }));
+    launch({ tipo: 'elige', tit: '¿Sistemas o Desarrollo?', qs: shuffle(de('IV').concat(de('III'))), secs: 30 * 60 });
+  }
+  function eligeResult(ex) {
+    const x = Object.fromEntries(['IV', 'III'].map((b) => [b, score(ex, (q) => q.rama === b)])); const d = x.IV.net - x.III.net;
+    const t = Math.abs(d) < 2 ? 'Empate técnico: elige el que tengas más cerca de tu trabajo.' : `Hoy vas mejor en ${d > 0 ? 'Sistemas' : 'Desarrollo'}.`;
+    return `<div class="card" style="margin-top:16px"><h2>${t}</h2><div class="grid c2">${['IV', 'III'].map((b) => `<div class="kpi"><span>${blqPill(b)} ${SUPN[b]}</span><b>${x[b].net.toFixed(2).replace('.', ',')} <small class="muted" style="font-size:1rem">/ 10</small></b><span>${x[b].A} aciertos · ${x[b].E} fallos · ${x[b].B} en blanco</span></div>`).join('')}</div>
+      <p class="small muted">Son solo 10 preguntas de cada uno: es una pista, no una sentencia. Lo que elijas ordena tu plan y se puede cambiar cuando quieras.</p>
+      <div class="row">${['IV', 'III'].map((b) => `<button class="btn ${(d >= 0) === (b === 'IV') ? '' : 'secondary'}" type="button" data-act="elegir" data-b="${b}">Preparar ${b === 'IV' ? 'Sistemas' : 'Desarrollo'}</button>`).join('')}</div></div>`;
+  }
   function diagResult(ex) {
     const blq = {}; BLQS.forEach((b) => { const idx = ex.qs.map((q, i) => i).filter((i) => ex.qs[i].b === b); const ok = idx.filter((i) => ex.ans[i] === ex.qs[i].c).length; blq[b] = idx.length ? Math.round((ok / idx.length) * 100) : null; });
     PL.diag = { date: Date.now(), blq }; savePlan();
@@ -1236,7 +1268,7 @@ Estructura: 1) mapa del tema en tres frases y por qué cae en el examen; 2) reco
         <button class="btn secondary" type="button" data-act="pack">${ico('down', 'sm')} Pack semanal para NotebookLM</button>
         <button class="btn secondary" type="button" data-act="medida">${ico('play', 'sm')} Audio o repaso a medida</button>
       </div>${P.perDay > (PL.perDay || 1) ? `<p class="small" style="margin:8px 0 0">Para llegar a tiempo, el plan usa <b>${P.perDay} temas al día</b>.</p>` : ''}
-      <p class="small muted" style="margin:10px 0 0">El supuesto vale la mitad del examen: cada acierto suma 2,5 puntos, frente a 0,625 en el cuestionario. ${S.cfg.sup ? `El orden pone antes los temas de <b>${SUPN[S.cfg.sup]}</b>.` : '<b>Elige supuesto</b> cuando lo tengas claro y el orden se ajustará; mientras tanto promedia los dos.'} Cálculo con los cuatro exámenes de ingreso libre de 2023 a 2025. Estudia igualmente todos los temas: la primera parte está muy repartida.</p></section>
+      <p class="small muted" style="margin:10px 0 0">El supuesto vale la mitad del examen: cada acierto suma 2,5 puntos, frente a 0,625 en el cuestionario. ${S.cfg.sup ? `El orden pone antes los temas de <b>${SUPN[S.cfg.sup]}</b>.` : '<b>Elige supuesto</b> cuando lo tengas claro y el orden se ajustará; mientras tanto promedia los dos. <button class="linkbtn" type="button" data-act="elige">Haz la prueba: 10 preguntas de cada uno</button>.'} Cálculo con los cuatro exámenes de ingreso libre de 2023 a 2025. Estudia igualmente todos los temas: la primera parte está muy repartida.</p></section>
       ${rd.length ? `<div class="section-title"><h2>Repasos de tema pendientes (${rd.length})</h2></div><div class="list">${rd.map((k) => `<div class="list-item"><span class="grow"><span class="title">${esc(temaName(k))}</span><br><span class="small muted">Repaso espaciado n.º ${(PL.rev[k].n || 0) + 1} (7, 21 y 45 días)</span></span><button class="btn sm" type="button" data-act="chuleta" data-k="${k}">Repasar chuleta</button></div>`).join('')}</div>` : ''}
       <div class="section-title"><h2>Esta semana</h2></div>
       <ol class="cal-list">${week.map((it) => `<li><span class="cal-d">${fmt(it.date)}</span><span class="grow">${it.fase === 3 ? '<b>Simulacro completo</b> + repaso de fallos' : it.temas.map((k) => `<a href="#/temario/${k}" data-act="plan" data-k="${k}">${esc(temaName(k))}</a>`).join('<br>')}</span><span class="tag ${it.fase === 1 ? 'brand' : it.fase === 2 ? 'info' : 'ok'}">${fase[it.fase]}</span></li>`).join('') || '<li><span class="grow">Has terminado la primera vuelta. Toca repasar y hacer simulacros.</span></li>'}</ol>
@@ -1479,7 +1511,8 @@ Cómo enseñas:
           <p class="small muted">80 preguntas oficiales repartidas como en los últimos exámenes (I: ${PRG.reparto.I} · II: ${PRG.reparto.II} · III: ${PRG.reparto.III} · IV: ${PRG.reparto.IV}) + un supuesto práctico oficial de 20 preguntas. Nota sobre 100 con mínimo de 25 por parte.</p>
           <fieldset style="border:0;padding:0;margin:0 0 12px"><legend class="label" style="margin-bottom:6px">Supuesto de la 2.ª parte</legend>
             <div class="chips"><label class="chip"><input type="radio" name="simSup" value="IV" ${S.cfg.sup === 'III' ? '' : 'checked'}> Sistemas (II + IV)</label><label class="chip"><input type="radio" name="simSup" value="III" ${S.cfg.sup === 'III' ? 'checked' : ''}> Desarrollo (II + III)</label></div></fieldset>
-          <button class="btn" type="button" data-act="sim">${ico('clock', 'sm')} Empezar simulacro de 120 min</button>
+          <div class="row"><button class="btn" type="button" data-act="sim">${ico('clock', 'sm')} Empezar simulacro de 120 min</button>
+          <button class="btn ghost" type="button" data-act="elige">¿Dudas entre los dos? Prueba de 20 preguntas</button></div>
         </section>
         <section class="card pad-lg" aria-labelledby="repTit">
           <p class="eyebrow">Repetición espaciada</p>
@@ -1735,6 +1768,7 @@ Cómo enseñas:
     const failed = ex.qs.filter((q, k) => ex.ans[k] !== null && ex.ans[k] !== q.c);
     let flow = '';
     if (ex.tipo === 'diag') flow = diagResult(ex);
+    else if (ex.tipo === 'elige') flow = eligeResult(ex);
     else if (ex.tipo === 'tema' && ex.k) {
       const answered = ex.ans.filter((x) => x !== null).length; const okN = ex.qs.filter((q, i) => ex.ans[i] === q.c).length; const pc = answered ? Math.round((okN / answered) * 100) : 0;
       const nx = planOrder().filter((x) => x !== ex.k)[0];
@@ -2183,6 +2217,8 @@ Cómo enseñas:
     else if (a === 'plan') { e.preventDefault(); rMode = 'full'; nav('#/temario/' + ac.dataset.k); }
     else if (a === 'chuleta') { rMode = 'chuleta'; nav('#/temario/' + ac.dataset.k); }
     else if (a === 'diag') startDiag();
+    else if (a === 'elige') startElige();
+    else if (a === 'elegir') { const b = ac.dataset.b; if (SUPN[b]) { S.cfg.sup = b; save('cfg'); toast(`Plan ordenado para ${SUPN[b]}.`); $$('[data-act="elegir"]').forEach((x) => x.classList.toggle('secondary', x !== ac)); } }
     else if (a === 'goSim') { nav('#/tests'); setTimeout(() => { const el = $('#simTit'); el && el.scrollIntoView({ block: 'center' }); }, 60); }
     else if (a === 'goCards') nav('#/tarjetas/hoy');
     else if (a === 'sess') sessStart();
