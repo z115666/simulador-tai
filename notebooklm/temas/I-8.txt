@@ -142,8 +142,9 @@ El anexo II del RD 311/2022 contiene 73 medidas: 4 del marco organizativo, 33 de
 - NTI de Digitalización: resolución mínima de 200 ppp, tanto en blanco y negro como en color o escala de grises. La imagen debe ser fiel al original.
 - NTI de Protocolos de intermediación de datos: los intercambios se pueden implementar mediante servicios web. Base: el protocolo SCSP (Sustitución de Certificados en Soporte Papel), con SOAP sobre HTTPS a través de la Red SARA; en su versión 3 los mensajes se firman con WS-Security.
 - El RD 203/2021 amplió la lista de normas de la disposición adicional primera: inventario y codificación de objetos administrativos, transferencia e ingreso, valoración y eliminación, preservación, tratamiento de bases de datos, plan de direccionamiento, reutilización de activos en modo producto y servicio, registros de funcionarios habilitados, registros electrónicos de apoderamientos, sistema de referencia de documentos y repositorios de confianza, y política de firma y certificados en el ámbito estatal. Son las letras m) a v), once en total (la ñ cuenta); con las doce del apartado 7 suman 23.
-- Distractores usados en examen (NO son NTI): «Plan de Seguridad para gestión de ciberataques», «Protocolo de gestión de recursos de la Administración» y «Política de Reutilización de Formatos utilizados por Gestores Documentales». Tampoco BMP figura como formato de imagen en el catálogo de estándares.
-- La guía de auditoría de cumplimiento del ENI agrupa sus controles en marco organizativo, marco operacional y medidas técnicas (preguntado en examen).
+- Distractores usados en examen (NO son NTI): «Plan de Seguridad para gestión de ciberataques», «Protocolo de gestión de recursos de la Administración» y «Política de Reutilización de Formatos utilizados por Gestores Documentales». Tampoco BMP figura en el catálogo de estándares.
+- Catálogo de estándares (Resolución de 3-10-2012): cada estándar es abierto o de uso generalizado, y está admitido o en abandono. En «Formatos ficheros - Imagen y/o texto» están CSV, HTML, CSS, JPEG, MHTML, OpenDocument, Strict Open XML, PDF, PDF/A, PNG, RTF, SVG, TIFF, TXT y XHTML; no están BMP ni GIF (preguntado con CSS como trampa). En abandono: RTF, AVI, PKCS#7 y PDF Signature.
+- La guía de auditoría de cumplimiento del ENI agrupa sus 40 controles en tres categorías (preguntado en examen): marco organizativo [org], con 14 (instrumentos jurídicos, políticas, servicios electrónicos y reutilización); marco operacional [op], con 15 (expediente, documento y firma electrónicos), y medidas técnicas [tec], con 11 (estándares y comunicaciones). No la confundas con los tres grupos del ENS, donde el tercero se llama medidas de PROTECCIÓN.
 
 ### 13. Cómo lo pregunta el tribunal
 - Ley 39/2015: plazos, silencio, notificaciones electrónicas (10 días naturales para acceder a la notificación antes de que se entienda rechazada, art. 43.2), obligados a relacionarse electrónicamente (art. 14) y firma obligatoria (art. 11).
@@ -181,6 +182,7 @@ El anexo II del RD 311/2022 contiene 73 medidas: 4 del marco organizativo, 33 de
 - Notificación en papel en el domicilio: la recoge cualquier persona mayor de 14 años, no de 16 ni de 18 (art. 42.2).
 - Estrategia Nacional de Ciberseguridad vigente: la de 2019. En 2025 solo se aprobó el procedimiento para elaborar la siguiente.
 - CCN-STIC 802 es la guía de AUDITORÍA; la 808 sirve para VERIFICAR que se cumplen las medidas; la 804, para implantarlas.
+- ENI, guía de auditoría: marco organizativo, marco operacional y medidas TÉCNICAS. ENS, anexo II: marco organizativo, marco operacional y medidas de PROTECCIÓN.
 
 ### Flashcards de memorización rápida
 - **P:** Dimensiones de seguridad del ENS **R:** Confidencialidad, Integridad, Trazabilidad, Autenticidad y Disponibilidad [C, I, T, A, D].
@@ -200,6 +202,7 @@ El anexo II del RD 311/2022 contiene 73 medidas: 4 del marco organizativo, 33 de
 - **P:** Vigencia máxima de los poderes inscritos en el registro de apoderamientos **R:** 5 años (art. 6 Ley 39/2015).
 - **P:** ¿A quién notifica sus incidentes una empresa que presta servicios a una entidad pública (ENS)? **R:** Al INCIBE-CERT, que lo comunica de inmediato al CCN-CERT (art. 33.7 RD 311/2022).
 - **P:** Guías CCN-STIC 802, 804, 806 y 808 **R:** 802, auditoría; 804, implantación de las medidas; 806, plan de adecuación; 808, verificación del cumplimiento.
+- **P:** Categorías de controles de la guía de auditoría del ENI **R:** Marco organizativo (14), marco operacional (15) y medidas técnicas (11): 40 controles.
 
 ### Preguntas oficiales reales INAP 2019-2025 (27 preguntas)
 1. **[2025]** ¿Cuál de las siguientes opciones NO está considerada una norma técnica de interoperabilidad a desarrollar, de obligado cumplimiento por parte de las Administraciones Públicas, según el Real Decreto 4/2010, de 8 de enero, por el que se regula el Esquema Nacional de Interoperabilidad en el ámbito de la Administración Electrónica?

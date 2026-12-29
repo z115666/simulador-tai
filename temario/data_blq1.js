@@ -2392,7 +2392,7 @@ window.TAI_TEMARIO.I = [
   ],
   "resumen": "Concepto y regulación de la sociedad de la información (LSSI), identificación electrónica y servicios de confianza (eIDAS y eIDAS 2, cartera europea de identidad digital), firma, sello y certificados electrónicos (Ley 6/2020), identificación y firma en el procedimiento administrativo, el DNI electrónico y las agendas digitales española y europea. Con 17 preguntas oficiales entre 2018 y 2025, está actualizado al RD 255/2025 del DNI (que deroga el RD 1553/2005 y suprime el DNI «permanente»), al DNI digital MiDNI (aceptación obligatoria desde el 2-4-2026), al calendario de la Cartera Europea de Identidad Digital y a las fechas de la factura electrónica B2B (RD 238/2026 y Orden HAC/1028/2026).",
   "clave": [
-   "eIDAS: firma simple, avanzada y cualificada; solo la cualificada equivale a la manuscrita y tiene presunción de validez en toda la UE.",
+   "eIDAS: firma simple, avanzada y cualificada; solo la cualificada equivale a la manuscrita y se reconoce como cualificada en todos los Estados miembros (art. 25).",
    "Niveles de seguridad de los medios de identificación electrónica: bajo, sustancial y alto.",
    "Ley 6/2020: los certificados cualificados tienen una vigencia máxima de 5 años.",
    "DNI (RD 255/2025): menores de 5 años, 2 años de validez; de 5 a 30, 5 años; de 30 a 70, 10 años; desde los 70, más de 10 años con fecha concreta (ya no «permanente»).",
@@ -2427,7 +2427,7 @@ window.TAI_TEMARIO.I = [
       ],
       [
        "Servicios de confianza",
-       "Firma electrónica, sello electrónico, sello de tiempo, servicio de entrega electrónica certificada y autenticación de sitios web. eIDAS 2 añade archivo electrónico, libros mayores electrónicos (ledgers), gestión de dispositivos remotos de creación de firma y declaraciones electrónicas de atributos"
+       "Firma electrónica, sello electrónico, sello de tiempo, servicio de entrega electrónica certificada y autenticación de sitios web. eIDAS 2 añade archivo electrónico, libros mayores electrónicos (ledgers), gestión de dispositivos remotos de creación de firma y de sello, y expedición y validación de declaraciones electrónicas de atributos (art. 3.16)"
       ],
       [
        "Prestadores cualificados",
@@ -2441,6 +2441,7 @@ window.TAI_TEMARIO.I = [
     },
     "lista": [
      "eIDAS 2 (Reglamento 2024/1183, en vigor desde el 20-5-2024): cada Estado miembro debe ofrecer al menos una Cartera Europea de Identidad Digital, de uso voluntario y gratuito para las personas físicas, en los 24 meses siguientes a la entrada en vigor de los actos de ejecución (24-12-2024). El plazo terminó el 24-12-2026 y la «Cartera Digital» española seguía en fase beta, sin fecha de lanzamiento; MiDNI y miDGT son aplicaciones nacionales y no forman parte de ella. Los servicios privados obligados a autenticar con seguridad reforzada (banca, energía, telecomunicaciones…) deberán aceptarla desde diciembre de 2027, salvo microempresas y pequeñas empresas.",
+     "Quién debe aceptar la cartera (art. 5 septies de eIDAS): los organismos públicos que exijan identificación electrónica en un servicio en línea; los servicios privados obligados a autenticar con seguridad reforzada, en 36 meses y salvo microempresas y pequeñas empresas; y las plataformas en línea de muy gran tamaño. En los servicios privados y en las plataformas, solo si el usuario lo pide.",
      "Anexo III de eIDAS (sello cualificado, preguntado en 2025): los certificados cualificados de sello deben contener, al menos, el nombre del creador del sello y, cuando proceda, su número de registro, además de la indicación de que es un certificado cualificado y la identificación del prestador.",
      "Art. 8 de eIDAS: niveles de seguridad bajo, sustancial y alto (preguntado en 2025)."
     ]
@@ -2457,7 +2458,7 @@ window.TAI_TEMARIO.I = [
       [
        "Firma electrónica (simple)",
        "Datos en formato electrónico anejos o asociados a otros datos que utiliza el firmante para firmar",
-       "No se le pueden negar efectos jurídicos solo por ser electrónica, pero no tiene presunción de validez"
+       "No se le pueden negar efectos jurídicos ni admisibilidad como prueba solo por ser electrónica o por no ser cualificada (art. 25.1), pero no equivale por ley a la manuscrita"
       ],
       [
        "Firma electrónica avanzada",
@@ -2473,6 +2474,8 @@ window.TAI_TEMARIO.I = [
     },
     "lista": [
      "Sello electrónico: equivalente de la firma para personas jurídicas (garantiza origen e integridad). La Administración lo usa en la actuación administrativa automatizada.",
+     "Qué PRESUME el Reglamento eIDAS y qué no. Sello cualificado: integridad de los datos y corrección de su origen (art. 35.2). Sello de tiempo cualificado: exactitud de la fecha y la hora e integridad de los datos (art. 41.2). Para la firma cualificada no habla de presunción, sino de EQUIVALENCIA con la manuscrita (art. 25.2).",
+     "Firma avanzada (art. 26) y sello avanzado (art. 36) piden los mismos cuatro requisitos, con un matiz: el firmante usa los datos de creación bajo su control EXCLUSIVO; el creador del sello, bajo su control.",
      "Sello de tiempo: vincula unos datos a una fecha y hora concretas y prueba que existían en ese momento.",
      "Certificado electrónico: documento firmado por un prestador que vincula unos datos de validación de firma a una persona y confirma su identidad. Tipos habituales: de persona física, de representante de persona jurídica, de sello de entidad, de empleado público y de sede electrónica (autenticación de sitio web).",
      "Ley 6/2020, de 11 de noviembre: completa eIDAS. Los certificados cualificados tienen un periodo de vigencia no superior a 5 años. La identidad del solicitante se comprueba por presencia física, por firma legitimada ante notario o por métodos que aporten seguridad equivalente (como la videoidentificación autorizada) (art. 7). Se puede consignar un seudónimo, pero el prestador debe conocer la identidad real y comunicarla si lo piden autoridades judiciales u otras competentes. Regula la revocación, la suspensión y la responsabilidad de los prestadores.",
@@ -2640,7 +2643,8 @@ window.TAI_TEMARIO.I = [
    "Acuse de recibo de la aceptación en la contratación electrónica: 24 horas (art. 28 LSSI).",
    "Los prestadores no cualificados no necesitan autorización, pero comunican su actividad en 3 meses (art. 12 Ley 6/2020).",
    "AdES-T añade un sello de tiempo; AdES-XL, los certificados y la información de revocación completos.",
-   "Los certificados del DNI duran 2 años; la tarjeta, 2, 5, 10 o más de 10 según la edad."
+   "Los certificados del DNI duran 2 años; la tarjeta, 2, 5, 10 o más de 10 según la edad.",
+   "La firma cualificada EQUIVALE a la manuscrita (art. 25.2 eIDAS); la presunción de integridad y origen es del SELLO cualificado (art. 35.2)."
   ],
   "flashcards": [
    {
@@ -2714,6 +2718,10 @@ window.TAI_TEMARIO.I = [
    {
     "f": "Ejes de España Digital 2026",
     "b": "Los 10 de España Digital 2025 más 2 transversales: PERTE y RETECH."
+   },
+   {
+    "f": "¿Qué se presume de un sello electrónico cualificado?",
+    "b": "La integridad de los datos y la corrección de su origen (art. 35.2 eIDAS)."
    }
   ]
  },
@@ -3420,8 +3428,9 @@ window.TAI_TEMARIO.I = [
      "NTI de Digitalización: resolución mínima de 200 ppp, tanto en blanco y negro como en color o escala de grises. La imagen debe ser fiel al original.",
      "NTI de Protocolos de intermediación de datos: los intercambios se pueden implementar mediante servicios web. Base: el protocolo SCSP (Sustitución de Certificados en Soporte Papel), con SOAP sobre HTTPS a través de la Red SARA; en su versión 3 los mensajes se firman con WS-Security.",
      "El RD 203/2021 amplió la lista de normas de la disposición adicional primera: inventario y codificación de objetos administrativos, transferencia e ingreso, valoración y eliminación, preservación, tratamiento de bases de datos, plan de direccionamiento, reutilización de activos en modo producto y servicio, registros de funcionarios habilitados, registros electrónicos de apoderamientos, sistema de referencia de documentos y repositorios de confianza, y política de firma y certificados en el ámbito estatal. Son las letras m) a v), once en total (la ñ cuenta); con las doce del apartado 7 suman 23.",
-     "Distractores usados en examen (NO son NTI): «Plan de Seguridad para gestión de ciberataques», «Protocolo de gestión de recursos de la Administración» y «Política de Reutilización de Formatos utilizados por Gestores Documentales». Tampoco BMP figura como formato de imagen en el catálogo de estándares.",
-     "La guía de auditoría de cumplimiento del ENI agrupa sus controles en marco organizativo, marco operacional y medidas técnicas (preguntado en examen)."
+     "Distractores usados en examen (NO son NTI): «Plan de Seguridad para gestión de ciberataques», «Protocolo de gestión de recursos de la Administración» y «Política de Reutilización de Formatos utilizados por Gestores Documentales». Tampoco BMP figura en el catálogo de estándares.",
+     "Catálogo de estándares (Resolución de 3-10-2012): cada estándar es abierto o de uso generalizado, y está admitido o en abandono. En «Formatos ficheros - Imagen y/o texto» están CSV, HTML, CSS, JPEG, MHTML, OpenDocument, Strict Open XML, PDF, PDF/A, PNG, RTF, SVG, TIFF, TXT y XHTML; no están BMP ni GIF (preguntado con CSS como trampa). En abandono: RTF, AVI, PKCS#7 y PDF Signature.",
+     "La guía de auditoría de cumplimiento del ENI agrupa sus 40 controles en tres categorías (preguntado en examen): marco organizativo [org], con 14 (instrumentos jurídicos, políticas, servicios electrónicos y reutilización); marco operacional [op], con 15 (expediente, documento y firma electrónicos), y medidas técnicas [tec], con 11 (estándares y comunicaciones). No la confundas con los tres grupos del ENS, donde el tercero se llama medidas de PROTECCIÓN."
     ]
    },
    {
@@ -3466,7 +3475,8 @@ window.TAI_TEMARIO.I = [
    "Lesividad: actos FAVORABLES anulables, 4 años y ante los tribunales. Revisión de oficio: actos NULOS y en cualquier momento.",
    "Notificación en papel en el domicilio: la recoge cualquier persona mayor de 14 años, no de 16 ni de 18 (art. 42.2).",
    "Estrategia Nacional de Ciberseguridad vigente: la de 2019. En 2025 solo se aprobó el procedimiento para elaborar la siguiente.",
-   "CCN-STIC 802 es la guía de AUDITORÍA; la 808 sirve para VERIFICAR que se cumplen las medidas; la 804, para implantarlas."
+   "CCN-STIC 802 es la guía de AUDITORÍA; la 808 sirve para VERIFICAR que se cumplen las medidas; la 804, para implantarlas.",
+   "ENI, guía de auditoría: marco organizativo, marco operacional y medidas TÉCNICAS. ENS, anexo II: marco organizativo, marco operacional y medidas de PROTECCIÓN."
   ],
   "flashcards": [
    {
@@ -3536,6 +3546,10 @@ window.TAI_TEMARIO.I = [
    {
     "f": "Guías CCN-STIC 802, 804, 806 y 808",
     "b": "802, auditoría; 804, implantación de las medidas; 806, plan de adecuación; 808, verificación del cumplimiento."
+   },
+   {
+    "f": "Categorías de controles de la guía de auditoría del ENI",
+    "b": "Marco organizativo (14), marco operacional (15) y medidas técnicas (11): 40 controles."
    }
   ]
  },

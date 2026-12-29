@@ -1,6 +1,9 @@
 # Registro de cambios
 
 ## 2026-12-29
+- **I.6 corregido**: el Reglamento eIDAS no da «presunción de validez» a la firma cualificada, sino equivalencia con la manuscrita (art. 25.2); la presunción de integridad y origen es del sello cualificado (art. 35.2). Añadido quién debe aceptar la cartera europea. Sello cerrado.
+- **IV.6 corregido**: desde 2023 el tramo wifi de 5.150-5.250 MHz admite un uso limitado al aire libre. Potencias de 2,4, 5 y 6 GHz con sus normas.
+- **I.8 ampliado**: contenido del catálogo de estándares (ni BMP ni GIF) y los 40 controles de la guía de auditoría del ENI. Sello cerrado (33 de 34). 15 preguntas nuevas (total: 1092).
 - **Orden de estudio por puntos**: el plan usa los puntos que da cada tema en los exámenes de ingreso libre de 2023 a 2025 (cuestionario, 0,625 por acierto; supuesto, 2,5) y se ajusta al supuesto elegido en «Mi plan».
 - **Simulacro solo con preguntas y supuestos oficiales**, primero los que aún no se han respondido. Antes, unas 50 de las 80 eran propias.
 - **Test del tema en tandas de 20** (hasta 8 falladas, después las no vistas y los apartados con ★); superarlo exige un 70 % en 20 preguntas. «Todas» sigue disponible. El porcentaje se calcula sobre las respondidas.

@@ -292,8 +292,9 @@
     "NTI de Digitalización: resolución mínima de 200 ppp, tanto en blanco y negro como en color o escala de grises. La imagen debe ser fiel al original.",
     "NTI de Protocolos de intermediación de datos: los intercambios se pueden implementar mediante servicios web. Base: el protocolo SCSP (Sustitución de Certificados en Soporte Papel), con SOAP sobre HTTPS a través de la Red SARA; en su versión 3 los mensajes se firman con WS-Security.",
     "El RD 203/2021 amplió la lista de normas de la disposición adicional primera: inventario y codificación de objetos administrativos, transferencia e ingreso, valoración y eliminación, preservación, tratamiento de bases de datos, plan de direccionamiento, reutilización de activos en modo producto y servicio, registros de funcionarios habilitados, registros electrónicos de apoderamientos, sistema de referencia de documentos y repositorios de confianza, y política de firma y certificados en el ámbito estatal. Son las letras m) a v), once en total (la ñ cuenta); con las doce del apartado 7 suman 23.",
-    "Distractores usados en examen (NO son NTI): «Plan de Seguridad para gestión de ciberataques», «Protocolo de gestión de recursos de la Administración» y «Política de Reutilización de Formatos utilizados por Gestores Documentales». Tampoco BMP figura como formato de imagen en el catálogo de estándares.",
-    "La guía de auditoría de cumplimiento del ENI agrupa sus controles en marco organizativo, marco operacional y medidas técnicas (preguntado en examen)."
+    "Distractores usados en examen (NO son NTI): «Plan de Seguridad para gestión de ciberataques», «Protocolo de gestión de recursos de la Administración» y «Política de Reutilización de Formatos utilizados por Gestores Documentales». Tampoco BMP figura en el catálogo de estándares.",
+    "Catálogo de estándares (Resolución de 3-10-2012): cada estándar es abierto o de uso generalizado, y está admitido o en abandono. En «Formatos ficheros - Imagen y/o texto» están CSV, HTML, CSS, JPEG, MHTML, OpenDocument, Strict Open XML, PDF, PDF/A, PNG, RTF, SVG, TIFF, TXT y XHTML; no están BMP ni GIF (preguntado con CSS como trampa). En abandono: RTF, AVI, PKCS#7 y PDF Signature.",
+    "La guía de auditoría de cumplimiento del ENI agrupa sus 40 controles en tres categorías (preguntado en examen): marco organizativo [org], con 14 (instrumentos jurídicos, políticas, servicios electrónicos y reutilización); marco operacional [op], con 15 (expediente, documento y firma electrónicos), y medidas técnicas [tec], con 11 (estándares y comunicaciones). No la confundas con los tres grupos del ENS, donde el tercero se llama medidas de PROTECCIÓN."
    ]
   },
   {
@@ -338,7 +339,8 @@
   "Lesividad: actos FAVORABLES anulables, 4 años y ante los tribunales. Revisión de oficio: actos NULOS y en cualquier momento.",
   "Notificación en papel en el domicilio: la recoge cualquier persona mayor de 14 años, no de 16 ni de 18 (art. 42.2).",
   "Estrategia Nacional de Ciberseguridad vigente: la de 2019. En 2025 solo se aprobó el procedimiento para elaborar la siguiente.",
-  "CCN-STIC 802 es la guía de AUDITORÍA; la 808 sirve para VERIFICAR que se cumplen las medidas; la 804, para implantarlas."
+  "CCN-STIC 802 es la guía de AUDITORÍA; la 808 sirve para VERIFICAR que se cumplen las medidas; la 804, para implantarlas.",
+  "ENI, guía de auditoría: marco organizativo, marco operacional y medidas TÉCNICAS. ENS, anexo II: marco organizativo, marco operacional y medidas de PROTECCIÓN."
  ],
  "flashcards": [
   {
@@ -408,6 +410,10 @@
   {
    "f": "Guías CCN-STIC 802, 804, 806 y 808",
    "b": "802, auditoría; 804, implantación de las medidas; 806, plan de adecuación; 808, verificación del cumplimiento."
+  },
+  {
+   "f": "Categorías de controles de la guía de auditoría del ENI",
+   "b": "Marco organizativo (14), marco operacional (15) y medidas técnicas (11): 40 controles."
   }
  ]
 }

@@ -26,9 +26,9 @@ window.TAI_VERIF = {
   "d": "Tema leído entero por tercera vez. LO 3/2007, LO 1/2004, Ley 4/2023, RDL 1/2013 y Ley 39/2006, en la redacción vigente tras la Ley 4/2026, contrastadas con el BOE; RD 606/2026 y IV Plan de Igualdad de la AGE, con el BOE; IV Plan Estratégico, con la nota del Ministerio de Igualdad."
  },
  "I-6": {
-  "n": "parcial",
+  "n": "ok",
   "f": "29-12-2026",
-  "d": "Tema leído entero por segunda vez. LSSI, Ley 6/2020, Ley 39/2015, Ley 56/2007, RD 255/2025 y RD 238/2026, contrastados con el BOE; fechas de la factura electrónica, con la AEAT. Objetivos de la Década Digital, con EUR-Lex; formatos de firma, con los Reglamentos de Ejecución (UE) 2024/2979 y 2026/248. Niveles de seguridad y servicios de confianza, con el resumen oficial de EUR-Lex. Pendiente: leer el articulado de eIDAS, que no se ha podido abrir. Contenido del chip del DNI, con el art. 11 del RD 255/2025; la imagen de la firma manuscrita, con la plantilla oficial de 2025."
+  "d": "Tema leído entero por tercera vez. LSSI, Ley 6/2020, Ley 39/2015, Ley 56/2007, RD 255/2025 y RD 238/2026, contrastados con el BOE; fechas de la factura electrónica, con la AEAT. Reglamento eIDAS: arts. 3, 8, 32, 35, 36, 52 y anexo III, con su texto en español (copia de EUR-Lex); arts. 25 y 26, con la versión oficial en inglés; art. 41, solo en resumen. eIDAS 2: arts. 3, 5 bis y 5 septies, con el texto adoptado que publica el Consejo de la UE, no con el DOUE. Década Digital y niveles, con EUR-Lex; formatos de firma, con los Reglamentos de Ejecución (UE) 2024/2979 y 2026/248. La imagen de la firma en el chip del DNI, con la plantilla oficial de 2025; la situación de la cartera española procede de prensa."
  },
  "I-7": {
   "n": "ok",
@@ -36,9 +36,9 @@ window.TAI_VERIF = {
   "d": "Tema leído entero por segunda vez. LOPDGDD contrastada con el BOE; RGPD, con el texto consolidado de la AEPD; Ómnibus de IA y sanciones, con textos oficiales de la UE. Arts. 6, 51 y 53 y anexo III del Reglamento de IA, con el texto de la Comisión Europea; vigencia del RD 817/2023, con dos publicaciones jurídicas."
  },
  "I-8": {
-  "n": "parcial",
+  "n": "ok",
   "f": "29-12-2026",
-  "d": "Tema leído entero por segunda vez. Ley 39/2015, Ley 40/2015, ENS con sus anexos y ENI, contrastados con el BOE; normas técnicas de documento, expediente y digitalización y Reglamento (UE) 2024/903, con su texto. Pendiente de cotejar con su fuente: herramientas del CCN, contenido del catálogo de estándares y guía de auditoría del ENI. Lista completa de normas técnicas, con el BOE; guías CCN-STIC, con el Portal de Administración Electrónica."
+  "d": "Tema leído entero por tercera vez. Ley 39/2015, Ley 40/2015, ENS con sus anexos y ENI, contrastados con el BOE; normas técnicas de documento, expediente, digitalización y catálogo de estándares (texto original de 2012; el consolidado no se pudo abrir) y Reglamento (UE) 2024/903, con su texto. Guía de auditoría del ENI (2016), con su índice y su introducción. Guías CCN-STIC, con el Portal de Administración Electrónica. Herramientas del CCN: LUCIA, MARIA, ADA, CLAUDIA, EMMA y ELENA, con plantillas oficiales de examen; INES, PILAR y CLARA, con fuentes secundarias. La situación de NIS2 procede de prensa y webs especializadas."
  },
  "I-9": {
   "n": "ok",
@@ -148,7 +148,7 @@ window.TAI_VERIF = {
  "IV-6": {
   "n": "parcial",
   "f": "29-12-2026",
-  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero. Contrastados con fuentes: RFC, Bluetooth SIG, Ethernet Alliance, IEEE (802.11be), WPA3, categorías de cable, guía CCN-STIC 816, CNAF y banda de 700 MHz; cálculos comprobados. Códecs y órbitas de satélite, con RFC. Falta leer en el BOE la orden del CNAF de 2026 (bandas de 5 y 6 GHz, con la nota de URE sobre el CNAF de 2026 y la base de datos regulatoria de Linux; nombres de wifi, con la Wi-Fi Alliance)."
+  "d": "Tema leído entero por tercera vez. Contrastados con fuentes: RFC, Bluetooth SIG, Ethernet Alliance, IEEE (802.11be), WPA3, Wi-Fi Alliance, categorías de cable, guía CCN-STIC 816 y banda de 700 MHz; cálculos comprobados. Potencias del wifi: 2,4 GHz, con el CNAF de 2026 en el BOE; 5 GHz, con la Orden ETD/625/2023 en el BOE; 6 GHz, con la Decisión de Ejecución (UE) 2021/1067. Falta leer la nota UN-128 (5 GHz) en el CNAF de 2026: el BOE se abre, pero el texto llega cortado antes de esa nota."
  },
  "IV-7": {
   "n": "ok",

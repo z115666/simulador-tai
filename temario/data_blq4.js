@@ -3532,7 +3532,10 @@ window.TAI_TEMARIO.IV = [
      "Amenazas: punto de acceso falso o gemelo malvado (evil twin), desautenticación, escucha, wardriving. Medidas: WPA3 o WPA2-Enterprise, segmentar invitados, WIPS (sistema de prevención de intrusiones inalámbricas), y la guía CCN-STIC 816 (Seguridad en redes inalámbricas en el ENS).",
      "Portal cautivo: página web que controla el acceso de los usuarios a una red, normalmente inalámbrica y de invitados.",
      "Los nombres oficiales de la Wi-Fi Alliance empiezan en Wi-Fi 4. «Wi-Fi 1, 2 y 3» son una numeración informal hacia atrás: si preguntan por el nombre oficial de 802.11g, no lo tiene.",
-     "Bandas de uso común en España: 2.400-2.483,5 MHz; 5.150-5.350 y 5.470-5.725 MHz, y, en la parte baja de los 6 GHz, 5.945-6.425 MHz (recogida en el CNAF de 2026). El tramo 5.150-5.250 MHz es para interiores, con un máximo de 200 mW. Entre 5.470 y 5.725 MHz se permite el exterior, con selección dinámica de frecuencia (DFS) para no interferir con los radares."
+     "Bandas de uso común en España: 2.400-2.483,5 MHz; 5.150-5.350 y 5.470-5.725 MHz, y, en la parte baja de los 6 GHz, 5.945-6.425 MHz (recogida en el CNAF de 2026). Las condiciones de cada tramo están en las tres líneas siguientes.",
+     "5 GHz (nota UN-128 del CNAF, redacción de la Orden ETD/625/2023). 5.150-5.250 MHz: interiores, con 200 mW, y desde 2023 también un uso limitado al aire libre, sin antena exterior fija. 5.250-5.350 MHz: solo interiores, 200 mW, con DFS. 5.470-5.725 MHz: interior y exterior, hasta 1 W, con DFS. En los dos últimos tramos, sin control de potencia (TPC) el límite baja a la mitad (3 dB). La DFS (selección dinámica de frecuencia) evita interferir con los radares.",
+     "6 GHz, 5.945-6.425 MHz (Decisión de Ejecución (UE) 2021/1067). Baja potencia en interiores (LPI): 23 dBm (200 mW), solo en interiores. Muy baja potencia (VLP): 14 dBm (25 mW), dispositivos portátiles, en interiores y exteriores, pero no en drones.",
+     "2,4 GHz (nota UN-85 del CNAF de 2026): 100 mW (20 dBm) para las redes de área local. Las potencias son siempre p.i.r.e., es decir, contando la ganancia de la antena."
     ]
    },
    {
@@ -3719,7 +3722,8 @@ window.TAI_TEMARIO.IV = [
    "En la fórmula de Shannon, S/N va en veces, no en dB: 30 dB son 1.000.",
    "Baudios no es bit/s: hay que multiplicar por los bits de cada símbolo.",
    "Cat 7 y 7A no usan RJ45 ni dan 25 o 40 Gbit/s: para eso hace falta Cat 8 (hasta 30 m).",
-   "En Europa, Wi-Fi 6E y 7 solo usan la parte baja de los 6 GHz (5.945-6.425 MHz)."
+   "En Europa, Wi-Fi 6E y 7 solo usan la parte baja de los 6 GHz (5.945-6.425 MHz).",
+   "En 5 GHz, el exterior con más potencia (1 W) está en 5.470-5.725 MHz; 5.250-5.350 MHz es solo para interiores."
   ],
   "flashcards": [
    {
@@ -3797,6 +3801,10 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "Banda de 6 GHz para wifi en España",
     "b": "5.945-6.425 MHz."
+   },
+   {
+    "f": "Potencia máxima del wifi en 2,4 GHz y en 5.470-5.725 MHz",
+    "b": "100 mW en 2,4 GHz y 1 W en 5.470-5.725 MHz (p.i.r.e.)."
    }
   ]
  },

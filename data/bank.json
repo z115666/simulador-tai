@@ -16161,6 +16161,231 @@
    "c": 2,
    "e": "Los diez: marco regulatorio, transparencia y rendición de cuentas, participación, huella normativa, integridad pública, protección de denunciantes, educación y formación, comunicación inclusiva, observatorio, e iniciativas de comunidades autónomas y entidades locales.",
    "src": "propia"
+  },
+  {
+   "id": "P1078",
+   "b": "I",
+   "t": 6,
+   "q": "Una empresa recibe un contrato con el sello electrónico cualificado de un proveedor de otro Estado miembro. Según el Reglamento eIDAS, ¿qué se presume de ese sello?",
+   "o": [
+    "La integridad de los datos y la corrección de su origen",
+    "La veracidad del contenido de todo el documento",
+    "La equivalencia con la firma manuscrita del director",
+    "La exactitud de la fecha y la hora en que se selló"
+   ],
+   "c": 0,
+   "e": "Art. 35.2 de eIDAS. La equivalencia con la firma manuscrita es de la firma cualificada (art. 25.2) y la exactitud de la fecha y la hora, del sello de tiempo cualificado (art. 41.2). Nada de esto acredita que el contenido sea cierto.",
+   "src": "propia"
+  },
+  {
+   "id": "P1079",
+   "b": "I",
+   "t": 6,
+   "q": "En un juicio, la otra parte pide que se rechace como prueba una firma electrónica solo porque no es cualificada. Según el art. 25 del Reglamento eIDAS:",
+   "o": [
+    "Debe rechazarse, porque solo se admiten como prueba las firmas cualificadas",
+    "Solo se admite si la acompaña un sello de tiempo electrónico cualificado",
+    "No cabe rechazarla solo por ese motivo; su valor se examina caso por caso",
+    "Debe admitirse y equivale de forma automática a una firma manuscrita"
+   ],
+   "c": 2,
+   "e": "Art. 25.1 de eIDAS: no se niegan efectos jurídicos ni admisibilidad a una firma por ser electrónica o por no ser cualificada. La equivalencia con la manuscrita sí queda reservada a la cualificada (art. 25.2).",
+   "src": "propia"
+  },
+  {
+   "id": "P1080",
+   "b": "I",
+   "t": 6,
+   "q": "Los actos de ejecución de la Cartera Europea de Identidad Digital entraron en vigor el 24-12-2024. Un banco obligado a la autenticación reforzada, ¿desde cuándo debe aceptarla como tarde?",
+   "o": [
+    "Desde el 24-12-2026, si el usuario lo pide",
+    "Desde el 24-12-2029, si el usuario lo pide",
+    "Desde el 24-12-2027, aunque nadie lo pida",
+    "Desde el 24-12-2027, si el usuario lo pide"
+   ],
+   "c": 3,
+   "e": "Art. 5 septies.2 de eIDAS: 36 meses desde la entrada en vigor de los actos de ejecución y solo a petición voluntaria del usuario. Los 24 meses (24-12-2026) son el plazo de los Estados para ofrecer la cartera (art. 5 bis).",
+   "src": "propia"
+  },
+  {
+   "id": "P1081",
+   "b": "I",
+   "t": 6,
+   "q": "¿Cuál de estos servicios de confianza NO estaba en el Reglamento eIDAS de 2014 y lo añadió el Reglamento (UE) 2024/1183?",
+   "o": [
+    "La creación de sellos de tiempo electrónicos",
+    "La anotación de datos en un libro mayor electrónico",
+    "La validación de sellos electrónicos avanzados",
+    "La entrega electrónica certificada de documentos"
+   ],
+   "c": 1,
+   "e": "El nuevo art. 3.16 añade, entre otros, los libros mayores electrónicos, el archivo electrónico y las declaraciones electrónicas de atributos. Sellos, sellos de tiempo y entrega certificada ya estaban en 2014.",
+   "src": "propia"
+  },
+  {
+   "id": "P1082",
+   "b": "I",
+   "t": 6,
+   "q": "Una comerciante autónoma con 3 empleados (microempresa) debe usar autenticación reforzada en su web. ¿Está obligada a aceptar la Cartera Europea de Identidad Digital?",
+   "o": [
+    "No: el Reglamento exceptúa a las microempresas y pequeñas empresas",
+    "Sí, pero dispone de un plazo doble que las grandes empresas",
+    "Sí: la obligación alcanza a cualquier servicio privado en línea",
+    "No: la cartera solo sirve ante las Administraciones públicas"
+   ],
+   "c": 0,
+   "e": "Art. 5 septies.2 de eIDAS: la obligación de las partes usuarias privadas excluye a las microempresas y pequeñas empresas. Puede aceptarla de forma voluntaria.",
+   "src": "propia"
+  },
+  {
+   "id": "P1083",
+   "b": "I",
+   "t": 8,
+   "q": "Un organismo publica un conjunto de iconos y duda entre cuatro formatos. ¿Cuál NO está en la categoría «Imagen y/o texto» del catálogo de estándares del ENI?",
+   "o": [
+    "SVG",
+    "PNG",
+    "TIFF",
+    "GIF"
+   ],
+   "c": 3,
+   "e": "La norma de 2012 recoge JPEG, PNG, SVG y TIFF, entre otros. No incluye ni GIF ni BMP.",
+   "src": "propia"
+  },
+  {
+   "id": "P1084",
+   "b": "I",
+   "t": 8,
+   "q": "En el catálogo de estándares del ENI, RTF, AVI y PKCS#7 comparten una característica. ¿Cuál?",
+   "o": [
+    "Figuran en estado «en abandono»",
+    "Figuran como formatos de imagen",
+    "Figuran como estándares semánticos",
+    "Figuran en estado «obligatorio»"
+   ],
+   "c": 0,
+   "e": "El catálogo distingue dos estados: admitido y en abandono. RTF, AVI, PKCS#7 y PDF Signature están en abandono.",
+   "src": "propia"
+  },
+  {
+   "id": "P1085",
+   "b": "I",
+   "t": 8,
+   "q": "Un auditor comprueba si los expedientes electrónicos de un ministerio llevan un índice conforme al ENI. ¿En qué categoría de la guía de auditoría del ENI está ese control?",
+   "o": [
+    "Marco organizativo",
+    "Medidas de protección",
+    "Medidas técnicas",
+    "Marco operacional"
+   ],
+   "c": 3,
+   "e": "La guía sitúa el expediente electrónico en el marco operacional (op.expd.1, índice electrónico del expediente). Hay además un control técnico sobre el formato del índice (tec.est.7), pero no sobre su existencia. «Medidas de protección» es un grupo del ENS, no de esta guía.",
+   "src": "propia"
+  },
+  {
+   "id": "P1086",
+   "b": "I",
+   "t": 8,
+   "q": "El ENI obliga a sincronizar los sistemas con la hora oficial. ¿En qué grupo de la guía de auditoría de cumplimiento del ENI se comprueba?",
+   "o": [
+    "Medidas técnicas, en comunicaciones",
+    "Marco operacional, en firma electrónica",
+    "Marco organizativo, en políticas",
+    "Medidas de protección, en servicios"
+   ],
+   "c": 0,
+   "e": "Es el control tec.com.2 (hora oficial). El art. 15 del ENI fija la sincronización con el Real Instituto y Observatorio de la Armada.",
+   "src": "propia"
+  },
+  {
+   "id": "P1087",
+   "b": "I",
+   "t": 8,
+   "q": "Una notificación electrónica obligatoria se pone a disposición el lunes 1 de febrero de 2027 y el interesado no accede. ¿Qué día se cumplen los diez días tras los que se entiende rechazada?",
+   "o": [
+    "El lunes 15 de febrero",
+    "El jueves 11 de febrero",
+    "El miércoles 10 de febrero",
+    "El viernes 12 de febrero"
+   ],
+   "c": 1,
+   "e": "Art. 43.2 de la Ley 39/2015: diez días NATURALES desde la puesta a disposición. Se cuentan desde el día siguiente (martes 2), así que el décimo es el jueves 11. Con días hábiles saldría el lunes 15, que es la trampa.",
+   "src": "propia"
+  },
+  {
+   "id": "P1088",
+   "b": "IV",
+   "t": 6,
+   "q": "Un ayuntamiento quiere dar wifi de 5 GHz en una plaza con un punto de acceso en una farola y la mayor potencia permitida. ¿Qué tramo debe usar en España?",
+   "o": [
+    "5.150-5.250 MHz, hasta 1 W",
+    "5.250-5.350 MHz, hasta 200 mW",
+    "5.150-5.350 MHz, hasta 200 mW",
+    "5.470-5.725 MHz, hasta 1 W"
+   ],
+   "c": 3,
+   "e": "Nota UN-128 del CNAF: 5.470-5.725 MHz admite interior y exterior hasta 1 W de p.i.r.e., con DFS. El tramo 5.250-5.350 es solo de interiores y el 5.150-5.250 no admite antenas exteriores fijas.",
+   "src": "propia"
+  },
+  {
+   "id": "P1089",
+   "b": "IV",
+   "t": 6,
+   "q": "Un punto de acceso Wi-Fi 6E de baja potencia en interiores (LPI) puede emitir en Europa 23 dBm en la banda de 6 GHz. ¿A cuántos milivatios equivale?",
+   "o": [
+    "Unos 100 mW",
+    "Unos 230 mW",
+    "Unos 200 mW",
+    "Unos 23 mW"
+   ],
+   "c": 2,
+   "e": "23 dBm = 20 dBm + 3 dBm: 100 mW por 2, es decir, 200 mW. Límite de la Decisión de Ejecución (UE) 2021/1067.",
+   "src": "propia"
+  },
+  {
+   "id": "P1090",
+   "b": "IV",
+   "t": 6,
+   "q": "En 2,4 GHz el límite es de 20 dBm de p.i.r.e. Si se usa una antena con 6 dBi de ganancia y se desprecian las pérdidas del cable, ¿cuál es la potencia máxima del transmisor?",
+   "o": [
+    "3,3 dBm",
+    "26 dBm",
+    "20 dBm",
+    "14 dBm"
+   ],
+   "c": 3,
+   "e": "La p.i.r.e. es la potencia del transmisor más la ganancia de la antena: 20 − 6 = 14 dBm (unos 25 mW). Los decibelios se restan, no se dividen.",
+   "src": "propia"
+  },
+  {
+   "id": "P1091",
+   "b": "IV",
+   "t": 6,
+   "q": "Un equipo wifi en 5.470-5.725 MHz carece de control de potencia (TPC) y su límite baja 3 dB respecto a 1 W. ¿Qué p.i.r.e. máxima le queda?",
+   "o": [
+    "Unos 500 mW (27 dBm)",
+    "Unos 997 mW (30 dBm)",
+    "Unos 200 mW (23 dBm)",
+    "Unos 333 mW (25 dBm)"
+   ],
+   "c": 0,
+   "e": "1 W son 30 dBm; menos 3 dB, 27 dBm, que es la mitad: 500 mW. Condición de la nota UN-128 del CNAF.",
+   "src": "propia"
+  },
+  {
+   "id": "P1092",
+   "b": "IV",
+   "t": 6,
+   "q": "¿Para qué deben usar los puntos de acceso la selección dinámica de frecuencia (DFS) en 5.250-5.350 y 5.470-5.725 MHz?",
+   "o": [
+    "Para reducir la potencia cerca del cliente",
+    "Para no interferir con los radares de esas bandas",
+    "Para cifrar las tramas de gestión de la red",
+    "Para sumar varios canales y ganar velocidad"
+   ],
+   "c": 1,
+   "e": "La DFS vigila el canal y cambia a otro si detecta un radar. Reducir la potencia es función del TPC; proteger las tramas de gestión, del PMF.",
+   "src": "propia"
   }
  ],
  "supuestos": [
