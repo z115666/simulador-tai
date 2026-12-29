@@ -504,7 +504,90 @@
    ]
   },
   {
-   "h": "13. Cómo lo pregunta el tribunal del INAP",
+   "h": "13. Discos, SAN y recursos compartidos: órdenes de administración",
+   "p": [
+    "Lo que pide el supuesto cuando el almacenamiento falla o hay que presentar un disco nuevo."
+   ],
+   "tabla": {
+    "cols": [
+     "Te piden",
+     "Orden",
+     "En qué te fijas"
+    ],
+    "rows": [
+     [
+      "Ver discos, particiones y puntos de montaje",
+      "lsblk -f; blkid",
+      "Dan el UUID, que es lo recomendable en /etc/fstab: el nombre /dev/sdb puede cambiar al reiniciar"
+     ],
+     [
+      "Comprobar /etc/fstab antes de reiniciar",
+      "findmnt --verify; mount -a",
+      "Un error en fstab puede dejar el servidor en modo de emergencia"
+     ],
+     [
+      "Ver la salud de un disco",
+      "smartctl -H /dev/sda; smartctl -a /dev/sda",
+      "Lee los datos SMART. Avisa antes del fallo, pero no lo garantiza"
+     ],
+     [
+      "Estado de un RAID por software",
+      "cat /proc/mdstat; mdadm --detail /dev/md0",
+      "[UU] está completo; [U_], degradado"
+     ],
+     [
+      "Cambiar un disco averiado del RAID",
+      "mdadm /dev/md0 --fail /dev/sdb1 --remove /dev/sdb1; mdadm /dev/md0 --add /dev/sdc1",
+      "Al añadirlo empieza la reconstrucción. Un disco de reserva (hot spare) entra solo"
+     ],
+     [
+      "Conectar un volumen iSCSI",
+      "iscsiadm -m discovery -t sendtargets -p 10.20.40.5; iscsiadm -m node --login",
+      "El servidor es el INICIADOR; la cabina, el DESTINO (target). Puerto TCP 3260. Los nombres empiezan por iqn."
+     ],
+     [
+      "Ver los caminos hacia la cabina",
+      "multipath -ll",
+      "Un mismo LUN llega por varios caminos y se usa como un único /dev/mapper/mpatha"
+     ],
+     [
+      "Compartir por NFS",
+      "/etc/exports: /srv/datos 10.20.30.0/24(rw,sync,root_squash); exportfs -ra",
+      "exportfs -ra aplica los cambios sin reiniciar. root_squash convierte al root del cliente en un usuario sin privilegios (por defecto)"
+     ],
+     [
+      "Ver y montar un recurso NFS",
+      "showmount -e srv; mount -t nfs srv:/srv/datos /mnt",
+      "NFSv4 solo necesita el puerto 2049; la versión 3 usa además rpcbind (111)"
+     ],
+     [
+      "Comprobar Samba y sus recursos",
+      "testparm; smbclient -L //srv -U ana; smbpasswd -a ana",
+      "testparm valida smb.conf. El usuario de Samba debe existir antes en el sistema"
+     ],
+     [
+      "Limitar el espacio por usuario",
+      "edquota -u ana; repquota -a",
+      "Límite blando (se supera durante un plazo de gracia) y duro (nunca). En XFS, xfs_quota"
+     ],
+     [
+      "Gestionar máquinas virtuales KVM",
+      "virsh list --all; virsh shutdown vm1; virsh destroy vm1",
+      "destroy es cortar la corriente, NO borra la máquina; para quitar su definición, undefine"
+     ]
+    ]
+   },
+   "lista": [
+    "Quién ve cada disco en una SAN: el zoning se configura en los SWITCHES Fibre Channel y decide qué puertos o WWN se comunican; el LUN masking se configura en la CABINA y decide qué servidor ve cada LUN. Se usan los dos.",
+    "Tiempos de recuperación: RTO es el tiempo para que el sistema vuelva a funcionar; WRT (Work Recovery Time), el necesario para comprobar datos y servicios; MTD (Maximum Tolerable Downtime), lo máximo que aguanta la organización. RTO + WRT no debe superar el MTD.",
+    "Copias inmutables: WORM (se escribe una vez y se lee muchas) o bloqueo de objetos (Object Lock) en almacenamiento S3. Durante la retención nadie puede borrarlas ni cifrarlas, ni siquiera un administrador si el modo es el estricto (compliance).",
+    "Acceso a PostgreSQL desde otra máquina: listen_addresses en postgresql.conf y una línea en pg_hba.conf (host expedientes app 10.20.30.0/24 scram-sha-256). pg_hba.conf se lee en orden y vale la PRIMERA línea que coincide; se aplica con pg_reload_conf(), mientras que listen_addresses exige reiniciar.",
+    "Comprobar que se llega a la base de datos: Oracle, tnsping servicio (solo prueba el listener, puerto 1521) y lsnrctl status; SQL Server, sqlcmd -S srv -U usuario; PostgreSQL, pg_isready -h srv.",
+    "Alta disponibilidad: Oracle RAC (varios servidores, una misma base de datos) y Data Guard (copia en espera en otro sitio); SQL Server, grupos de disponibilidad Always On y trasvase de registros (log shipping); PostgreSQL, replicación en flujo del WAL; MySQL, replicación por binlog y Group Replication."
+   ]
+  },
+  {
+   "h": "14. Cómo lo pregunta el tribunal del INAP",
    "p": [
     "Con 45 preguntas oficiales (2018–2025), el tema IV.2 es uno de los pilares fijos tanto de la 1.ª parte como del supuesto de Sistemas:"
    ],
@@ -535,7 +618,9 @@
   "VTL (Virtual Tape Library) emula cintas magnéticas sobre disco para sustituir sistemas de cinta físicos manteniendo compatibilidad con el software de backup.",
   "La capacidad de un RAID se calcula con el disco MÁS PEQUEÑO, y el disco de reserva no suma.",
   "pg_dump hace una copia lógica; pg_basebackup, física. Para volver a un instante hace falta la física más los WAL.",
-  "En MySQL, la cuenta incluye el host desde el que se conecta el usuario."
+  "En MySQL, la cuenta incluye el host desde el que se conecta el usuario.",
+  "El zoning se hace en el switch de fibra; el LUN masking, en la cabina.",
+  "virsh destroy apaga la máquina a la fuerza: no la borra."
  ],
  "flashcards": [
   {
@@ -609,6 +694,18 @@
   {
    "f": "Volver al instante anterior a un DELETE en PostgreSQL",
    "b": "Copia física + WAL archivados + recovery_target_time (PITR)."
+  },
+  {
+   "f": "En iSCSI, ¿quién es el iniciador y quién el destino (target)?",
+   "b": "El iniciador es el servidor que pide el disco; el target, la cabina que lo ofrece. Puerto TCP 3260."
+  },
+  {
+   "f": "¿Qué relación hay entre RTO, WRT y MTD?",
+   "b": "RTO + WRT ≤ MTD: recuperar el sistema más comprobar los datos no puede superar lo máximo que aguanta la organización."
+  },
+  {
+   "f": "/proc/mdstat muestra [U_]. ¿Qué significa?",
+   "b": "Que el RAID está degradado: falta uno de los dos discos."
   }
  ]
 }

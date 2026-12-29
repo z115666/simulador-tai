@@ -26,6 +26,10 @@
   {
    "nombre": "Guías CCN-STIC 641 (routers Cisco) y 644 (switches Cisco): seguridad en equipos de comunicaciones",
    "url": "https://www.ccn-cert.cni.es/es/series-ccn-stic.html"
+  },
+  {
+   "nombre": "RFC 9568: VRRP versión 3 para IPv4 e IPv6 (abril de 2024)",
+   "url": "https://www.rfc-editor.org/rfc/rfc9568.html"
   }
  ],
  "resumen": "Tema de redes de área local con mucho dato técnico memorizable: topologías y sus elementos, la familia IEEE 802 (Ethernet, wifi), formato de la trama Ethernet y tramas jumbo, estándares de velocidad y su medio (1000BASE-SX, QSFP+), categorías de cableado, PoE y sus versiones, métodos de acceso al medio (CSMA/CD, CSMA/CA, paso de testigo), VLAN y la cabecera 802.1Q (campo PCP), protocolo de árbol de expansión (STP, RSTP, BPDU), agregación de enlaces, seguridad de puertos (MAC sticky) y la diferencia entre repetidor, concentrador, puente, conmutador, router y pasarela.",
@@ -534,7 +538,157 @@
    "p": null
   },
   {
-   "h": "15. Cómo lo pregunta el tribunal",
+   "h": "15. Redundancia de la puerta de enlace: HSRP, VRRP y GLBP",
+   "p": [
+    "Los equipos solo conocen UNA puerta de enlace. Si ese router cae, se quedan sin salida aunque haya otro al lado. Estos protocolos (FHRP, de redundancia del primer salto) hacen que varios routers compartan una IP y una MAC virtuales: los equipos usan esa IP virtual y no notan el cambio."
+   ],
+   "tabla": {
+    "cols": [
+     "",
+     "HSRP",
+     "VRRP",
+     "GLBP"
+    ],
+    "rows": [
+     [
+      "Origen",
+      "Cisco (RFC 2281, informativa)",
+      "Estándar: RFC 9568 (sustituye a la 5798)",
+      "Cisco"
+     ],
+     [
+      "Papeles",
+      "Activo y en espera (standby)",
+      "Maestro (la RFC de 2024 lo llama «activo») y respaldo (backup)",
+      "AVG, que reparte, y AVF, que reenvían"
+     ],
+     [
+      "¿Reparten la carga a la vez?",
+      "No: solo reenvía el activo",
+      "No: solo reenvía el maestro",
+      "Sí"
+     ],
+     [
+      "Transporte",
+      "UDP 1985; multidifusión 224.0.0.2 (versión 1) o 224.0.0.102 (versión 2)",
+      "Protocolo IP 112; multidifusión 224.0.0.18",
+      "UDP 3222; multidifusión 224.0.0.102"
+     ],
+     [
+      "MAC virtual",
+      "0000.0c07.acXX (versión 1)",
+      "00-00-5E-00-01-XX",
+      "0007.b400.XXYY"
+     ],
+     [
+      "Prioridad por defecto",
+      "100",
+      "100 (255 si el router es el dueño de la IP)",
+      "100"
+     ],
+     [
+      "¿Recupera el papel al volver? (preempt)",
+      "No, hay que activarlo",
+      "Sí",
+      "No, hay que activarlo"
+     ]
+    ]
+   },
+   "lista": [
+    "En los tres gana la prioridad MÁS ALTA. Es lo contrario que en STP, donde gana el identificador más bajo.",
+    "Configuración de HSRP en Cisco: interface vlan 10 → ip address 10.20.30.2 255.255.255.0 → standby 10 ip 10.20.30.1 → standby 10 priority 110 → standby 10 preempt. El segundo switch usa la .3, la misma IP virtual y la prioridad 100. En los PC, la puerta de enlace es la 10.20.30.1.",
+    "En Linux, VRRP lo da keepalived: vrrp_instance con state, interface, virtual_router_id, priority y virtual_ipaddress. Se comprueba con keepalived -t.",
+    "Repartir sin GLBP: hacer activo a un switch para unas VLAN y al otro para el resto, y que cada uno sea también la raíz de STP de sus VLAN.",
+    "Se comprueba con show standby brief o show vrrp brief."
+   ]
+  },
+  {
+   "h": "16. Más órdenes de Cisco IOS para el supuesto",
+   "p": [
+    "Completa la configuración básica del switch con enrutamiento, agregación, filtrado y administración."
+   ],
+   "tabla": {
+    "cols": [
+     "Te piden",
+     "Orden",
+     "En qué te fijas"
+    ],
+    "rows": [
+     [
+      "Enrutar entre VLAN en un switch de capa 3",
+      "ip routing; interface vlan 10; ip address 10.20.30.1 255.255.255.0; no shutdown",
+      "La IP de la SVI es la puerta de enlace de esa VLAN"
+     ],
+     [
+      "Enrutar entre VLAN con un router (router on a stick)",
+      "interface g0/0.10; encapsulation dot1q 10; ip address 10.20.30.1 255.255.255.0",
+      "Una subinterfaz por VLAN; el puerto del switch va en modo troncal"
+     ],
+     [
+      "Agregar enlaces con LACP",
+      "interface range g0/1-2; channel-group 1 mode active",
+      "active y passive son LACP; desirable y auto, PAgP (de Cisco); on no negocia. Passive con passive no forma el canal"
+     ],
+     [
+      "Puerta de enlace de un switch de capa 2",
+      "ip default-gateway 10.20.99.1",
+      "Solo sirve para administrarlo a distancia; no enruta el tráfico de los usuarios"
+     ],
+     [
+      "Ruta estática y ruta por defecto",
+      "ip route 10.50.0.0 255.255.0.0 10.20.99.2; ip route 0.0.0.0 0.0.0.0 203.0.113.1",
+      "Destino, máscara y siguiente salto"
+     ],
+     [
+      "Permitir solo HTTPS hacia un servidor",
+      "ip access-list extended WEB; permit tcp 10.20.30.0 0.0.0.255 host 10.20.40.10 eq 443; en la interfaz, ip access-group WEB in",
+      "La máscara va INVERTIDA (wildcard): /24 es 0.0.0.255. Al final hay un deny implícito de todo"
+     ],
+     [
+      "Salir a Internet con una sola IP pública (PAT)",
+      "access-list 1 permit 10.20.0.0 0.0.255.255; ip nat inside source list 1 interface g0/1 overload",
+      "overload es lo que permite compartir la IP. Hay que marcar ip nat inside e ip nat outside en las interfaces"
+     ],
+     [
+      "Administrar solo por SSH",
+      "line vty 0 15; transport input ssh; login local",
+      "Antes: hostname, ip domain-name, crypto key generate rsa y un usuario local"
+     ],
+     [
+      "Elegir la raíz de STP",
+      "spanning-tree vlan 10 root primary",
+      "Baja la prioridad del switch en esa VLAN"
+     ],
+     [
+      "Frenar servidores DHCP falsos",
+      "ip dhcp snooping; ip dhcp snooping vlan 10; en el puerto del servidor, ip dhcp snooping trust",
+      "Todos los puertos son no confiables salvo los marcados"
+     ],
+     [
+      "Copiar el tráfico de un puerto a una sonda (SPAN)",
+      "monitor session 1 source interface g0/1; monitor session 1 destination interface g0/24",
+      "Es la réplica de puertos que necesitan un IDS o Wireshark"
+     ],
+     [
+      "Ver interfaces, rutas y vecinos",
+      "show ip interface brief; show ip route; show etherchannel summary; show cdp neighbors; show lldp neighbors",
+      "En show ip route: C conectada, S estática, O OSPF, D EIGRP, B BGP y S* ruta por defecto"
+     ],
+     [
+      "Guardar la configuración",
+      "copy running-config startup-config (o write memory)",
+      "running-config está en la RAM y se pierde al apagar; startup-config, en la NVRAM"
+     ]
+    ]
+   },
+   "lista": [
+    "ACL estándar (1 a 99 y 1300 a 1999): solo mira la IP de ORIGEN; se pone cerca del destino. ACL extendida (100 a 199 y 2000 a 2699): origen, destino, protocolo y puertos; se pone cerca del origen.",
+    "Las reglas se leen en orden y se aplica la PRIMERA que coincide: las más concretas, arriba. Una lista que solo tiene deny lo bloquea todo.",
+    "Máscara inversa: 255.255.255.255 menos la máscara. Para /26 (255.255.255.192) es 0.0.0.63; para /20 (255.255.240.0), 0.0.15.255."
+   ]
+  },
+  {
+   "h": "17. Cómo lo pregunta el tribunal",
    "lista": [
     "Primera parte: definiciones de topologías (estrella, función de los terminadores en bus), qué especifica 802.3, CSMA/CD, el campo PCP de 802.1Q, número de estándar de RSTP (802.1w), BPDU, trama jumbo (9.000 bytes), 1000BASE-SX, QSFP+ (40 Gbit/s), PoE (último estándar 802.3bt, PoE++ en Tipos 3 y 4), SOHO, qué dispositivo usa tablas de encaminamiento (router), MAC sticky.",
     "Supuesto: elegir la categoría de cableado para una velocidad y distancia (Cat 6A para 10 Gbit/s a 100 m; Cat 8 para unos 30 Gbit/s), dimensionar PoE para cámaras o puntos de acceso, diseñar VLAN y troncales."
@@ -565,7 +719,11 @@
   "LACP es el estándar IEEE; PAgP es de Cisco.",
   "«switchport trunk allowed vlan 20» sustituye la lista; para añadir se usa «add».",
   "Un equipo de 70 W exige PoE 802.3bt de Tipo 4.",
-  "PoE PASIVO no cumple ningún estándar IEEE y no negocia; el activo (802.3af, at, bt), sí."
+  "PoE PASIVO no cumple ningún estándar IEEE y no negocia; el activo (802.3af, at, bt), sí.",
+  "En HSRP y VRRP gana la prioridad más ALTA; en STP, el identificador más BAJO.",
+  "LACP: active con active o active con passive. Passive con passive no funciona, porque ninguno empieza.",
+  "Toda ACL de Cisco termina en un deny de todo que no se ve.",
+  "ACL estándar, cerca del destino; ACL extendida, cerca del origen."
  ],
  "flashcards": [
   {
@@ -655,6 +813,26 @@
   {
    "f": "Alcance de 10GBASE-SR, LR y ER",
    "b": "SR: 300 m (OM3) o 400 m (OM4). LR: 10 km. ER: 40 km."
+  },
+  {
+   "f": "¿Para qué sirven HSRP y VRRP? ¿Cuál es el estándar?",
+   "b": "Para que varios routers compartan una puerta de enlace virtual y uno releve a otro. VRRP es el estándar; HSRP es de Cisco."
+  },
+  {
+   "f": "¿Qué protocolo de redundancia de puerta de enlace reparte además la carga?",
+   "b": "GLBP, de Cisco."
+  },
+  {
+   "f": "¿Cuál es la máscara inversa (wildcard) de una /26?",
+   "b": "0.0.0.63"
+  },
+  {
+   "f": "¿Diferencia entre running-config y startup-config?",
+   "b": "running-config: la que está en uso, en RAM. startup-config: la que se carga al arrancar, en NVRAM."
+  },
+  {
+   "f": "¿Dónde se coloca una ACL estándar y dónde una extendida?",
+   "b": "La estándar, cerca del destino (solo mira el origen); la extendida, cerca del origen."
   }
  ]
 }

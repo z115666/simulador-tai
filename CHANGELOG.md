@@ -1,6 +1,11 @@
 # Registro de cambios
 
 ## 2026-12-29
+- **Órdenes de administración para el supuesto de Sistemas**: seis tablas nuevas. IV.1, Linux y Windows Server; IV.2, discos, SAN, NFS, Samba y KVM; IV.3, Docker y Kubernetes; IV.4, hora, DHCP, DNS y dominio; IV.10, Cisco IOS.
+- **IV.10**: redundancia de la puerta de enlace (HSRP, VRRP y GLBP) y listas de control de acceso, que no estaban en el temario.
+- **Supuesto S4-1 rehecho**: 20 preguntas más difíciles, 5 de reserva (no tenía) y explicaciones completas. 27 preguntas nuevas (total: 1133).
+- **Lista de supuestos**: primero los del bloque elegido, del más reciente al más antiguo, con los ya hechos, la mejor nota y el siguiente sin hacer. Aviso de los de promoción interna que repiten preguntas del ingreso libre. Nueva prueba: `scripts/qa_supuestos.py`.
+- **Explicación oficial de 2018** (route add): aviso de que la orden dada por buena hoy produce un error. **S4-3**: el ciclo de incidentes se atribuye a la revisión 2 de la SP 800-61; la 3 es de abril de 2025.
 - **Supuesto de Sistemas elegido por defecto** en «Mi plan», en el orden de estudio y en el simulacro. Se puede cambiar.
 - **Nuevo supuesto S4-4, «Operación diaria de un CPD mixto»**: 20 preguntas y 5 de reserva con órdenes concretas de Linux, Windows, Cisco, Docker y PostgreSQL, al estilo de los exámenes de 2025.
 - **Opciones de las preguntas propias**: reescritas 118 de los bloques I, II y III, y 20 del IV con la respuesta más completa. En los 1.260 ítems oficiales medidos, la correcta es la más larga en el 23,2 %; en las propias, ahora en el 22,9 %: la longitud ya no es pista en ningún sentido.

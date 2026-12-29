@@ -456,7 +456,82 @@
    ]
   },
   {
-   "h": "11. Cómo lo pregunta el tribunal",
+   "h": "11. Hora, DHCP, DNS y dominio: órdenes de administración",
+   "p": [
+    "Cuatro servicios de los que depende todo lo demás. Si falla la hora o el DNS, falla el inicio de sesión del dominio."
+   ],
+   "tabla": {
+    "cols": [
+     "Te piden",
+     "Orden",
+     "En qué te fijas"
+    ],
+    "rows": [
+     [
+      "Ver con qué servidor se sincroniza Linux",
+      "chronyc sources -v; chronyc tracking",
+      "El asterisco (*) marca la fuente elegida. chrony es el cliente NTP de RHEL"
+     ],
+     [
+      "Zona horaria y activación de NTP",
+      "timedatectl; timedatectl set-timezone Europe/Madrid; timedatectl set-ntp true",
+      "Sin parámetros, dice si el reloj está sincronizado"
+     ],
+     [
+      "Ver la fuente de hora en Windows",
+      "w32tm /query /source; w32tm /query /status",
+      "En un dominio, los equipos toman la hora de su controlador, y todos dependen del emulador de PDC"
+     ],
+     [
+      "Forzar la sincronización en Windows",
+      "w32tm /resync",
+      "Hay que hacerlo si Kerberos rechaza el inicio de sesión por desfase"
+     ],
+     [
+      "Unir un Linux al dominio",
+      "realm join dominio.local; id ana@dominio.local",
+      "realmd configura SSSD y Kerberos. id confirma que ve los usuarios del dominio"
+     ],
+     [
+      "Obtener y ver un tique de Kerberos en Linux",
+      "kinit ana; klist",
+      "kdestroy lo borra"
+     ],
+     [
+      "Encontrar un controlador de dominio",
+      "nltest /dsgetdc:dominio.local; nslookup -type=SRV _ldap._tcp.dc._msdcs.dominio.local",
+      "Los equipos localizan los DC mediante registros SRV del DNS"
+     ],
+     [
+      "Buscar en un directorio LDAP",
+      "ldapsearch -x -H ldap://srv -b \"dc=ejemplo,dc=es\" \"(uid=ana)\"",
+      "-b es la base de la búsqueda y lo último, el filtro"
+     ],
+     [
+      "Comprobar la configuración de BIND",
+      "named-checkconf; named-checkzone ejemplo.es fichero; rndc reload",
+      "Al editar una zona hay que SUBIR el número de serie o los secundarios no la copian"
+     ],
+     [
+      "Comprobar la configuración del servidor DHCP",
+      "dhcpd -t",
+      "Una reserva asocia una MAC a una IP fija: host impresora { hardware ethernet …; fixed-address …; }"
+     ],
+     [
+      "Renovar la dirección",
+      "ipconfig /release e ipconfig /renew; en Linux, dhclient -r y dhclient",
+      "Una dirección 169.254.x.x (APIPA) indica que no se llegó a ningún servidor DHCP"
+     ]
+    ]
+   },
+   "lista": [
+    "Estratos de NTP: el estrato 0 son los relojes de referencia (atómicos, GPS); el estrato 1, los servidores conectados directamente a ellos; cada salto suma uno. El 16 significa «sin sincronizar».",
+    "Kerberos admite por defecto un desfase máximo de 5 minutos entre el cliente y el controlador de dominio. Con más, no se puede iniciar sesión.",
+    "Recorrido de la hora en Active Directory: puesto → controlador de su dominio → emulador de PDC del dominio → emulador de PDC del dominio raíz del bosque → fuente NTP externa."
+   ]
+  },
+  {
+   "h": "12. Cómo lo pregunta el tribunal",
    "lista": [
     "Primera parte: áreas FCAPS, protocolos de gestión (SNMP, CMIP), operaciones y versiones de SNMP (GetBulk, Trap, MIB, v3), qué es AD DS y su jerarquía, ITIL, MDM (Jamf solo para Apple, BYOD) y plataformas de monitorización (Datadog).",
     "Supuesto de sistemas: comandos concretos de Cisco IOS (switchport, ip helper-address), Windows Server (dsa.msc, repadmin /replsummary, GPO sobre una OU), Nagios, etiquetado de VLAN (tagged), enrolamiento en MDM y diagnóstico de problemas físicos (LED naranja de la tarjeta).",
@@ -481,7 +556,9 @@
   "CMIP es el protocolo de gestión del modelo OSI, no un protocolo de enrutamiento.",
   "Datadog es una plataforma de monitorización y seguridad en la nube con APM, no un antivirus.",
   "PRI de syslog = categoría · 8 + severidad, y la severidad 0 es la más grave.",
-  "Una GPO forzada en el dominio prevalece sobre la de la OU."
+  "Una GPO forzada en el dominio prevalece sobre la de la OU.",
+  "Kerberos falla si el reloj se desvía más de 5 minutos: ante un «no puedo iniciar sesión en el dominio», mira la hora y el DNS.",
+  "En BIND, si no subes el número de serie de la zona, los servidores secundarios no se actualizan."
  ],
  "flashcards": [
   {
@@ -547,6 +624,18 @@
   {
    "f": "Syslog PRI 165",
    "b": "165 = 20 · 8 + 5: local4, notificación."
+  },
+  {
+   "f": "¿Qué desfase de reloj tolera Kerberos por defecto en Active Directory?",
+   "b": "5 minutos."
+  },
+  {
+   "f": "¿Qué es un servidor NTP de estrato 1?",
+   "b": "El que está conectado directamente a un reloj de referencia (estrato 0). El estrato 16 significa sin sincronizar."
+  },
+  {
+   "f": "¿Cómo encuentra un equipo a su controlador de dominio?",
+   "b": "Con registros SRV del DNS, como _ldap._tcp.dc._msdcs.dominio."
   }
  ]
 }

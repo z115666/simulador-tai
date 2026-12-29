@@ -698,3 +698,5 @@ button.mm-n::after { content: "+"; font-weight: 800; color: var(--ink-3); margin
   #printArea .fi-mis { margin-top: 6pt; padding: 2pt 7pt 7pt; border: .8pt solid #888; border-radius: 4pt; break-inside: avoid; }
   #printArea .fi-mis i { display: block; height: 15pt; border-bottom: .5pt solid #aaa; }
 }
+
+#supuestos { scroll-margin-top: 84px; }

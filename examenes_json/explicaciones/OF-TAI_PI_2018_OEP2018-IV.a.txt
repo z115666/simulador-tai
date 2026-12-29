@@ -1,6 +1,6 @@
 0|useradd -d define el directorio personal y -g el grupo principal (que ya debe existir), y el nombre del usuario va al final. Ojo: -p espera la contraseña ya cifrada (hash), así que en la práctica se usa passwd o chpasswd.
 1|ssh host -l usuario comando ejecuta el comando en el equipo remoto con ese usuario (equivale a ssh usuario@host comando). id muestra el uid, el gid y los grupos.
-2|La sintaxis clásica es route add -net destino netmask máscara gw puerta_de_enlace. En sistemas modernos el equivalente es ip route add 10.254.252.0/24 via 10.253.1.254.
+2|La sintaxis clásica es route add -net destino netmask máscara gw puerta_de_enlace. En sistemas modernos el equivalente es ip route add 10.254.252.0/24 via 10.253.1.254. Ojo: esta orden, tal como la dio por buena el tribunal, hoy da error («netmask doesn't match route address»), porque con -net el destino debe ser la dirección de la red (10.254.252.0). Para un solo equipo sería -host 10.254.252.4.
 3|ip route list (o ip route show, o simplemente ip route) muestra la tabla de rutas; en la herramienta antigua, route -n.
 4|Una /21 son bloques de 8 en el tercer octeto: 10.1.248.0/21 abarca de 10.1.248.0 a 10.1.255.255, así que el broadcast es 10.1.255.255.
 5|arp -a muestra la caché ARP (IP ↔ MAC). Con -d se borra una entrada y en Linux moderno se usa ip neigh.

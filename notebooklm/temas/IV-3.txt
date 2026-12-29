@@ -182,7 +182,30 @@ Tendencias consolidadas a diciembre de 2026 relevantes para el opositor:
 - Tipos de Service: ClusterIP (por defecto, solo interno), NodePort (un puerto en cada nodo, 30000 a 32767), LoadBalancer (balanceador externo) y ExternalName (alias DNS).
 - OpenStack es la plataforma libre para montar una nube IaaS propia (preguntada).
 
-### 13. Cómo lo pregunta el tribunal del INAP
+### 13. Más órdenes de Docker y Kubernetes para el supuesto
+Operación diaria de contenedores: entrar, mirar, limitar, guardar datos y volver atrás.
+
+| Te piden | Orden | En qué te fijas |
+| --- | --- | --- |
+| Ejecutar una orden DENTRO de un contenedor en marcha | docker exec -it web sh | No confundir con docker run, que crea un contenedor nuevo. -it da una consola interactiva |
+| Seguir los registros | docker logs -f --tail 50 web | -f los sigue en vivo; --tail muestra solo las últimas líneas |
+| Ver la IP, los volúmenes y la configuración | docker inspect web | Devuelve JSON. docker info habla de todo el sistema Docker |
+| Copiar un fichero entre el equipo y el contenedor | docker cp web:/etc/nginx/nginx.conf . | Funciona en los dos sentidos y también con el contenedor parado |
+| Ver el consumo en vivo | docker stats | CPU, memoria, red y disco por contenedor |
+| Limitar recursos | docker run --memory 512m --cpus 1.5 imagen; docker update --memory 1g --memory-swap 1g web | update cambia los límites sin volver a crear el contenedor |
+| Que arranque solo tras un fallo o un reinicio | docker run --restart unless-stopped imagen | no (por defecto), on-failure, always y unless-stopped |
+| Guardar datos fuera del contenedor | docker volume create datos; docker run -v datos:/var/lib/mysql imagen | -v nombre:/ruta es un volumen; -v /ruta/del/equipo:/ruta, un montaje de carpeta (bind mount) |
+| Que dos contenedores se vean por su nombre | docker network create red1; docker run --network red1 … | En una red propia hay DNS interno; en la red bridge por defecto, no |
+| Levantar y parar varios servicios | docker compose up -d; docker compose down | down borra contenedores y redes; con -v borra también los volúmenes, es decir, los DATOS |
+| Recuperar espacio | docker system df; docker system prune | prune borra contenedores parados, redes sin uso e imágenes huérfanas; con -a, todas las imágenes sin uso |
+| Entrar en un Pod | kubectl exec -it pod -- sh | Lo que va tras -- se ejecuta dentro |
+| Actualizar la imagen y volver atrás | kubectl set image deployment/web web=web:2.1; kubectl rollout undo deployment/web | rollout status sigue el avance; rollout history lista las revisiones |
+| Sacar un nodo para mantenimiento | kubectl drain nodo1 --ignore-daemonsets; kubectl uncordon nodo1 | cordon solo impide que lleguen Pods nuevos; drain, además, desaloja los que hay |
+
+- Sondas de Kubernetes: liveness (¿sigue vivo?): si falla, el kubelet REINICIA el contenedor. readiness (¿puede atender?): si falla, el Pod deja de recibir tráfico del Service, pero no se reinicia. startup: da tiempo a las aplicaciones que tardan en arrancar; hasta que pasa, las otras dos no actúan.
+- docker run -p 8080:80: primero el puerto del EQUIPO, después el del contenedor. Con -v el orden es el mismo: equipo:contenedor.
+
+### 14. Cómo lo pregunta el tribunal del INAP
 Con 44 preguntas oficiales (2018–2025), es uno de los temas más rentables porque combina preguntas muy directas en 1.ª parte con comandos exactos en el supuesto de Sistemas:
 
 - Correo electrónico: puertos IMAPS (993) y SMTP autenticado (587), siglas SMTP/IMAP, ventaja de IMAP sobre POP3 (sincronización de carpetas en servidor), comando POP3 STAT, registro MX (correo entrante), registro DKIM (firma automática de correos), descartar falsos protocolos (Outlook es cliente, SNTP es tiempo) y Exchange ActiveSync (usa WBXML, NO JSON).
@@ -214,6 +237,8 @@ Con 44 preguntas oficiales (2018–2025), es uno de los temas más rentables por
 - El destino de un registro MX debe tener registro A o AAAA, no un CNAME.
 - docker images lista las imágenes locales; docker search busca en Docker Hub.
 - requests decide en qué nodo cabe el Pod; limits fija el máximo que puede consumir.
+- docker exec entra en un contenedor que ya está en marcha; docker run crea uno nuevo; docker start arranca uno parado.
+- docker compose down -v borra también los volúmenes con los datos.
 
 ### Flashcards de memorización rápida
 - **P:** Puertos TCP de correo: SMTP (envío autenticado y MTA), IMAPS y POP3S **R:** SMTP: 25 (MTA↔MTA), 587 (Submission STARTTLS), 465 (SMTPS) · IMAPS: 993 · POP3S: 995.
@@ -233,6 +258,9 @@ Con 44 preguntas oficiales (2018–2025), es uno de los temas más rentables por
 - **P:** ¿Qué tres tecnologías de contenerización modernas se agrupan habitualmente junto a LXC? **R:** Docker, containerd y Podman.
 - **P:** Tipo de Service por defecto en Kubernetes **R:** ClusterIP: solo accesible desde dentro del clúster.
 - **P:** -all, ~all y ?all en SPF **R:** Rechazo, sospechoso y neutro.
+- **P:** ¿Qué pasa si falla la sonda readiness? ¿Y la liveness? **R:** readiness: el Pod deja de recibir tráfico. liveness: el contenedor se reinicia.
+- **P:** En docker run -p 8080:80, ¿cuál es el puerto del equipo? **R:** El 8080, el primero. El 80 es el del contenedor.
+- **P:** ¿Diferencia entre kubectl cordon y kubectl drain? **R:** cordon: no entran Pods nuevos. drain: además desaloja los que hay. Se deshace con uncordon.
 
 ### Preguntas oficiales reales INAP 2019-2025 (23 preguntas)
 1. **[2025]** ¿Qué comando de Docker permite crear e iniciar un nuevo contenedor, descargando la imagen si es necesario, y ejecutar en el contenedor un comando especificado?

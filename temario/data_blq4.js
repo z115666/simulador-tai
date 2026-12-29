@@ -572,7 +572,177 @@ window.TAI_TEMARIO.IV = [
     ]
    },
    {
-    "h": "18. Cómo lo pregunta el tribunal",
+    "h": "18. Más órdenes de Linux para el supuesto",
+    "p": [
+     "Órdenes de administración diaria que no están en las tablas anteriores. Las del almacenamiento están en el tema IV.2; las de hora, DHCP, DNS y dominio, en el IV.4."
+    ],
+    "tabla": {
+     "cols": [
+      "Te piden",
+      "Orden",
+      "En qué te fijas"
+     ],
+     "rows": [
+      [
+       "Ver y fijar la caducidad de una contraseña",
+       "chage -l ana; chage -M 90 ana",
+       "-M es el máximo de días; -W, los días de aviso; chage -d 0 ana obliga a cambiarla en el próximo inicio de sesión"
+      ],
+      [
+       "Bloquear y desbloquear una cuenta",
+       "passwd -l ana (o usermod -L ana); passwd -u ana",
+       "Solo bloquea la contraseña: con una clave SSH aún se podría entrar. Para impedirlo, caducar la cuenta: usermod -e 1 ana"
+      ],
+      [
+       "Dar permisos de administración con seguridad",
+       "visudo; visudo -c",
+       "Comprueba la sintaxis de /etc/sudoers antes de guardar. Un error en ese fichero deja sin sudo a todos"
+      ],
+      [
+       "Programar algo UNA sola vez",
+       "at 23:00; atq; atrm 3",
+       "cron es para lo repetitivo; atq lista la cola y atrm borra un trabajo"
+      ],
+      [
+       "Aplicar un cambio en un fichero de unidad",
+       "systemctl daemon-reload y después systemctl restart servicio",
+       "Sin daemon-reload, systemd sigue usando la definición antigua"
+      ],
+      [
+       "Impedir que un servicio arranque de ningún modo",
+       "systemctl mask servicio",
+       "disable solo quita el arranque automático; con mask no se puede iniciar ni a mano"
+      ],
+      [
+       "Poner una IP fija en RHEL",
+       "nmcli con mod eth0 ipv4.method manual ipv4.addresses 10.20.30.15/24 ipv4.gateway 10.20.30.1 ipv4.dns 10.20.30.5; nmcli con up eth0",
+       "El cambio se guarda, pero no actúa hasta con up. nmtui es la versión con menús"
+      ],
+      [
+       "Poner una IP fija en Ubuntu Server",
+       "Editar /etc/netplan/*.yaml; netplan try; netplan apply",
+       "try deshace el cambio solo si no lo confirmas: útil cuando trabajas en remoto"
+      ],
+      [
+       "Comprobar Apache y Nginx antes de recargar",
+       "apachectl configtest; nginx -t",
+       "Después, systemctl reload: aplica la configuración sin cortar las conexiones"
+      ],
+      [
+       "Ver por qué SELinux bloquea algo",
+       "ausearch -m AVC -ts recent; ausearch -m AVC | audit2allow -w",
+       "-w explica el motivo. Crear reglas a ciegas con audit2allow -M no es buena práctica: antes, restorecon o setsebool"
+      ],
+      [
+       "Bloquear IP que fallan muchas contraseñas",
+       "fail2ban-client status sshd",
+       "Lee los registros y añade reglas al cortafuegos durante un tiempo"
+      ],
+      [
+       "Ver qué llamadas hace un proceso colgado",
+       "strace -p PID; lsof -p PID",
+       "strace muestra las llamadas al sistema; lsof, los ficheros y conexiones abiertos"
+      ]
+     ]
+    }
+   },
+   {
+    "h": "19. Más órdenes de Windows Server para el supuesto",
+    "p": [
+     "Lo que se usa a diario en un dominio y no aparece en la tabla de órdenes ya preguntadas."
+    ],
+    "tabla": {
+     "cols": [
+      "Te piden",
+      "Orden",
+      "En qué te fijas"
+     ],
+     "rows": [
+      [
+       "Desbloquear una cuenta",
+       "Unlock-ADAccount ana; Search-ADAccount -LockedOut",
+       "Desbloquear no cambia la contraseña: para eso, Set-ADAccountPassword"
+      ],
+      [
+       "Quién está en un grupo, también a través de otros grupos",
+       "Get-ADGroupMember \"Administradores de dominio\" -Recursive",
+       "Sin -Recursive solo salen los miembros directos"
+      ],
+      [
+       "Crear una cuenta de servicio sin contraseña que gestionar",
+       "New-ADServiceAccount (gMSA) y, en cada servidor, Install-ADServiceAccount y Test-ADServiceAccount",
+       "El dominio genera y cambia la contraseña, cada 30 días por defecto. Antes hay que crear una vez la clave raíz: Add-KdsRootKey"
+      ],
+      [
+       "Recuperar un usuario borrado",
+       "Get-ADObject -Filter … -IncludeDeletedObjects | Restore-ADObject",
+       "Exige la papelera de reciclaje de AD, que no viene activada y, una vez activada, no se puede desactivar"
+      ],
+      [
+       "Comprobar la confianza de un equipo con el dominio",
+       "Test-ComputerSecureChannel; con -Repair, la repara",
+       "Soluciona «error en la relación de confianza» sin sacar el equipo del dominio"
+      ],
+      [
+       "Ver y borrar los tiques de Kerberos",
+       "klist; klist purge",
+       "Tras añadir a alguien a un grupo, sus permisos nuevos llegan con un tique nuevo: cerrar sesión o purgar"
+      ],
+      [
+       "Ver y dar permisos NTFS",
+       "icacls D:\\Datos; icacls D:\\Datos /grant \"Profesores:(OI)(CI)M\"",
+       "(OI) y (CI) heredan a ficheros y carpetas; F control total, M modificar, RX leer y ejecutar, R leer, W escribir"
+      ],
+      [
+       "Tomar posesión de una carpeta",
+       "takeown /f D:\\Datos /r",
+       "Después hay que darse permisos con icacls"
+      ],
+      [
+       "Copiar un árbol de carpetas con sus permisos",
+       "robocopy D:\\Datos \\\\srv2\\Datos /MIR /SEC /R:3 /W:5",
+       "/MIR deja el destino idéntico y BORRA lo que sobra en él; /E copia subcarpetas sin borrar; /SEC copia los permisos"
+      ],
+      [
+       "Compartir una carpeta",
+       "New-SmbShare -Name Datos -Path D:\\Datos -ChangeAccess Profesores",
+       "Entre el permiso del recurso compartido y el NTFS se aplica el MÁS restrictivo"
+      ],
+      [
+       "Copia de seguridad integrada en Windows Server",
+       "wbadmin start backup -backupTarget:E: -include:C: -allCritical; wbadmin get versions",
+       "Requiere la característica Copias de seguridad de Windows Server. El estado del sistema de un DC incluye Active Directory"
+      ],
+      [
+       "Reparar ficheros del sistema",
+       "DISM /Online /Cleanup-Image /RestoreHealth y después sfc /scannow",
+       "DISM repara el almacén de componentes, del que sfc toma las copias buenas"
+      ],
+      [
+       "Crear una tarea programada",
+       "schtasks /create /tn Copia /tr C:\\copia.cmd /sc daily /st 22:00",
+       "/tn nombre, /tr qué ejecuta, /sc frecuencia, /st hora"
+      ],
+      [
+       "Buscar inicios de sesión fallidos",
+       "Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625}",
+       "4624 correcto, 4625 fallido, 4740 cuenta bloqueada. wevtutil es la herramienta de cmd"
+      ],
+      [
+       "Estado del cifrado y del arranque",
+       "manage-bde -status; bcdedit",
+       "manage-bde gestiona BitLocker; bcdedit, los datos de arranque"
+      ],
+      [
+       "Preparar un disco desde la consola",
+       "diskpart: list disk, select disk 1, create partition primary, format fs=ntfs quick, assign letter=E",
+       "clean borra TODA la tabla de particiones del disco seleccionado"
+      ]
+     ]
+    }
+   },
+   {
+    "h": "20. Cómo lo pregunta el tribunal",
     "lista": [
      "De las 64 preguntas oficiales de 2018 a 2025, 47 son de supuestos y 17 de la primera parte: órdenes de Linux (chmod, mkdir -p, kill, hostname -f, apt update, tar, fsck), de Windows (sfc, DISM, chkdsk, ipconfig, net localgroup, robocopy), Active Directory (FSMO, GPO, PSO) y tipos de mantenimiento.",
      "Supuesto del Bloque IV: casi siempre hay preguntas de diagnóstico: «el servicio no arranca» (systemctl status y journalctl), «no hay conexión» (ip route, ss, firewall-cmd), «disco lleno» (df -h, du -sh, lvextend -r), «replicación de AD» (repadmin, dcdiag), «copia de seguridad» (tar o robocopy) y versión del sistema (cat /etc/os-release, uname -r).",
@@ -606,7 +776,10 @@ window.TAI_TEMARIO.IV = [
    "umask no resta aritméticamente: con 033, un fichero nace 644.",
    "uniq solo elimina repetidos contiguos: antes hay que ordenar con sort.",
    "«> fichero 2>&1» guarda también los errores; al revés, no.",
-   "WSUS sigue teniendo soporte en Windows Server 2025, aunque Microsoft ya no lo desarrolla."
+   "WSUS sigue teniendo soporte en Windows Server 2025, aunque Microsoft ya no lo desarrolla.",
+   "robocopy /MIR borra en el destino lo que no existe en el origen. Para solo añadir, /E.",
+   "Permiso del recurso compartido y permiso NTFS: gana el más restrictivo. Entre varios permisos NTFS se suman, salvo que haya una denegación.",
+   "systemctl disable permite iniciar el servicio a mano; mask, no."
   ],
   "flashcards": [
    {
@@ -700,6 +873,18 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "nginx como proxy da 502 por SELinux: solución",
     "b": "setsebool -P httpd_can_network_connect on (-P lo hace permanente)."
+   },
+   {
+    "f": "¿Qué es una gMSA?",
+    "b": "Una cuenta de servicio administrada de grupo: el dominio genera y cambia su contraseña (30 días por defecto) y la pueden usar varios servidores."
+   },
+   {
+    "f": "Un usuario tiene Control total en el recurso compartido y Lectura en NTFS. ¿Qué puede hacer por red?",
+    "b": "Solo leer: se aplica el más restrictivo de los dos."
+   },
+   {
+    "f": "¿Orden para que ana cambie su contraseña en el próximo inicio de sesión en Linux?",
+    "b": "chage -d 0 ana"
    }
   ]
  },
@@ -1209,7 +1394,90 @@ window.TAI_TEMARIO.IV = [
     ]
    },
    {
-    "h": "13. Cómo lo pregunta el tribunal del INAP",
+    "h": "13. Discos, SAN y recursos compartidos: órdenes de administración",
+    "p": [
+     "Lo que pide el supuesto cuando el almacenamiento falla o hay que presentar un disco nuevo."
+    ],
+    "tabla": {
+     "cols": [
+      "Te piden",
+      "Orden",
+      "En qué te fijas"
+     ],
+     "rows": [
+      [
+       "Ver discos, particiones y puntos de montaje",
+       "lsblk -f; blkid",
+       "Dan el UUID, que es lo recomendable en /etc/fstab: el nombre /dev/sdb puede cambiar al reiniciar"
+      ],
+      [
+       "Comprobar /etc/fstab antes de reiniciar",
+       "findmnt --verify; mount -a",
+       "Un error en fstab puede dejar el servidor en modo de emergencia"
+      ],
+      [
+       "Ver la salud de un disco",
+       "smartctl -H /dev/sda; smartctl -a /dev/sda",
+       "Lee los datos SMART. Avisa antes del fallo, pero no lo garantiza"
+      ],
+      [
+       "Estado de un RAID por software",
+       "cat /proc/mdstat; mdadm --detail /dev/md0",
+       "[UU] está completo; [U_], degradado"
+      ],
+      [
+       "Cambiar un disco averiado del RAID",
+       "mdadm /dev/md0 --fail /dev/sdb1 --remove /dev/sdb1; mdadm /dev/md0 --add /dev/sdc1",
+       "Al añadirlo empieza la reconstrucción. Un disco de reserva (hot spare) entra solo"
+      ],
+      [
+       "Conectar un volumen iSCSI",
+       "iscsiadm -m discovery -t sendtargets -p 10.20.40.5; iscsiadm -m node --login",
+       "El servidor es el INICIADOR; la cabina, el DESTINO (target). Puerto TCP 3260. Los nombres empiezan por iqn."
+      ],
+      [
+       "Ver los caminos hacia la cabina",
+       "multipath -ll",
+       "Un mismo LUN llega por varios caminos y se usa como un único /dev/mapper/mpatha"
+      ],
+      [
+       "Compartir por NFS",
+       "/etc/exports: /srv/datos 10.20.30.0/24(rw,sync,root_squash); exportfs -ra",
+       "exportfs -ra aplica los cambios sin reiniciar. root_squash convierte al root del cliente en un usuario sin privilegios (por defecto)"
+      ],
+      [
+       "Ver y montar un recurso NFS",
+       "showmount -e srv; mount -t nfs srv:/srv/datos /mnt",
+       "NFSv4 solo necesita el puerto 2049; la versión 3 usa además rpcbind (111)"
+      ],
+      [
+       "Comprobar Samba y sus recursos",
+       "testparm; smbclient -L //srv -U ana; smbpasswd -a ana",
+       "testparm valida smb.conf. El usuario de Samba debe existir antes en el sistema"
+      ],
+      [
+       "Limitar el espacio por usuario",
+       "edquota -u ana; repquota -a",
+       "Límite blando (se supera durante un plazo de gracia) y duro (nunca). En XFS, xfs_quota"
+      ],
+      [
+       "Gestionar máquinas virtuales KVM",
+       "virsh list --all; virsh shutdown vm1; virsh destroy vm1",
+       "destroy es cortar la corriente, NO borra la máquina; para quitar su definición, undefine"
+      ]
+     ]
+    },
+    "lista": [
+     "Quién ve cada disco en una SAN: el zoning se configura en los SWITCHES Fibre Channel y decide qué puertos o WWN se comunican; el LUN masking se configura en la CABINA y decide qué servidor ve cada LUN. Se usan los dos.",
+     "Tiempos de recuperación: RTO es el tiempo para que el sistema vuelva a funcionar; WRT (Work Recovery Time), el necesario para comprobar datos y servicios; MTD (Maximum Tolerable Downtime), lo máximo que aguanta la organización. RTO + WRT no debe superar el MTD.",
+     "Copias inmutables: WORM (se escribe una vez y se lee muchas) o bloqueo de objetos (Object Lock) en almacenamiento S3. Durante la retención nadie puede borrarlas ni cifrarlas, ni siquiera un administrador si el modo es el estricto (compliance).",
+     "Acceso a PostgreSQL desde otra máquina: listen_addresses en postgresql.conf y una línea en pg_hba.conf (host expedientes app 10.20.30.0/24 scram-sha-256). pg_hba.conf se lee en orden y vale la PRIMERA línea que coincide; se aplica con pg_reload_conf(), mientras que listen_addresses exige reiniciar.",
+     "Comprobar que se llega a la base de datos: Oracle, tnsping servicio (solo prueba el listener, puerto 1521) y lsnrctl status; SQL Server, sqlcmd -S srv -U usuario; PostgreSQL, pg_isready -h srv.",
+     "Alta disponibilidad: Oracle RAC (varios servidores, una misma base de datos) y Data Guard (copia en espera en otro sitio); SQL Server, grupos de disponibilidad Always On y trasvase de registros (log shipping); PostgreSQL, replicación en flujo del WAL; MySQL, replicación por binlog y Group Replication."
+    ]
+   },
+   {
+    "h": "14. Cómo lo pregunta el tribunal del INAP",
     "p": [
      "Con 45 preguntas oficiales (2018–2025), el tema IV.2 es uno de los pilares fijos tanto de la 1.ª parte como del supuesto de Sistemas:"
     ],
@@ -1240,7 +1508,9 @@ window.TAI_TEMARIO.IV = [
    "VTL (Virtual Tape Library) emula cintas magnéticas sobre disco para sustituir sistemas de cinta físicos manteniendo compatibilidad con el software de backup.",
    "La capacidad de un RAID se calcula con el disco MÁS PEQUEÑO, y el disco de reserva no suma.",
    "pg_dump hace una copia lógica; pg_basebackup, física. Para volver a un instante hace falta la física más los WAL.",
-   "En MySQL, la cuenta incluye el host desde el que se conecta el usuario."
+   "En MySQL, la cuenta incluye el host desde el que se conecta el usuario.",
+   "El zoning se hace en el switch de fibra; el LUN masking, en la cabina.",
+   "virsh destroy apaga la máquina a la fuerza: no la borra."
   ],
   "flashcards": [
    {
@@ -1314,6 +1584,18 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "Volver al instante anterior a un DELETE en PostgreSQL",
     "b": "Copia física + WAL archivados + recovery_target_time (PITR)."
+   },
+   {
+    "f": "En iSCSI, ¿quién es el iniciador y quién el destino (target)?",
+    "b": "El iniciador es el servidor que pide el disco; el target, la cabina que lo ofrece. Puerto TCP 3260."
+   },
+   {
+    "f": "¿Qué relación hay entre RTO, WRT y MTD?",
+    "b": "RTO + WRT ≤ MTD: recuperar el sistema más comprobar los datos no puede superar lo máximo que aguanta la organización."
+   },
+   {
+    "f": "/proc/mdstat muestra [U_]. ¿Qué significa?",
+    "b": "Que el RAID está degradado: falta uno de los dos discos."
    }
   ]
  },
@@ -1816,7 +2098,96 @@ window.TAI_TEMARIO.IV = [
     ]
    },
    {
-    "h": "13. Cómo lo pregunta el tribunal del INAP",
+    "h": "13. Más órdenes de Docker y Kubernetes para el supuesto",
+    "p": [
+     "Operación diaria de contenedores: entrar, mirar, limitar, guardar datos y volver atrás."
+    ],
+    "tabla": {
+     "cols": [
+      "Te piden",
+      "Orden",
+      "En qué te fijas"
+     ],
+     "rows": [
+      [
+       "Ejecutar una orden DENTRO de un contenedor en marcha",
+       "docker exec -it web sh",
+       "No confundir con docker run, que crea un contenedor nuevo. -it da una consola interactiva"
+      ],
+      [
+       "Seguir los registros",
+       "docker logs -f --tail 50 web",
+       "-f los sigue en vivo; --tail muestra solo las últimas líneas"
+      ],
+      [
+       "Ver la IP, los volúmenes y la configuración",
+       "docker inspect web",
+       "Devuelve JSON. docker info habla de todo el sistema Docker"
+      ],
+      [
+       "Copiar un fichero entre el equipo y el contenedor",
+       "docker cp web:/etc/nginx/nginx.conf .",
+       "Funciona en los dos sentidos y también con el contenedor parado"
+      ],
+      [
+       "Ver el consumo en vivo",
+       "docker stats",
+       "CPU, memoria, red y disco por contenedor"
+      ],
+      [
+       "Limitar recursos",
+       "docker run --memory 512m --cpus 1.5 imagen; docker update --memory 1g --memory-swap 1g web",
+       "update cambia los límites sin volver a crear el contenedor"
+      ],
+      [
+       "Que arranque solo tras un fallo o un reinicio",
+       "docker run --restart unless-stopped imagen",
+       "no (por defecto), on-failure, always y unless-stopped"
+      ],
+      [
+       "Guardar datos fuera del contenedor",
+       "docker volume create datos; docker run -v datos:/var/lib/mysql imagen",
+       "-v nombre:/ruta es un volumen; -v /ruta/del/equipo:/ruta, un montaje de carpeta (bind mount)"
+      ],
+      [
+       "Que dos contenedores se vean por su nombre",
+       "docker network create red1; docker run --network red1 …",
+       "En una red propia hay DNS interno; en la red bridge por defecto, no"
+      ],
+      [
+       "Levantar y parar varios servicios",
+       "docker compose up -d; docker compose down",
+       "down borra contenedores y redes; con -v borra también los volúmenes, es decir, los DATOS"
+      ],
+      [
+       "Recuperar espacio",
+       "docker system df; docker system prune",
+       "prune borra contenedores parados, redes sin uso e imágenes huérfanas; con -a, todas las imágenes sin uso"
+      ],
+      [
+       "Entrar en un Pod",
+       "kubectl exec -it pod -- sh",
+       "Lo que va tras -- se ejecuta dentro"
+      ],
+      [
+       "Actualizar la imagen y volver atrás",
+       "kubectl set image deployment/web web=web:2.1; kubectl rollout undo deployment/web",
+       "rollout status sigue el avance; rollout history lista las revisiones"
+      ],
+      [
+       "Sacar un nodo para mantenimiento",
+       "kubectl drain nodo1 --ignore-daemonsets; kubectl uncordon nodo1",
+       "cordon solo impide que lleguen Pods nuevos; drain, además, desaloja los que hay"
+      ]
+     ]
+    },
+    "lista": [
+     "Sondas de Kubernetes: liveness (¿sigue vivo?): si falla, el kubelet REINICIA el contenedor. readiness (¿puede atender?): si falla, el Pod deja de recibir tráfico del Service, pero no se reinicia. startup: da tiempo a las aplicaciones que tardan en arrancar; hasta que pasa, las otras dos no actúan.",
+     "docker run -p 8080:80: primero el puerto del EQUIPO, después el del contenedor. Con -v el orden es el mismo: equipo:contenedor."
+    ]
+   },
+   {
+    "h": "14. Cómo lo pregunta el tribunal del INAP",
     "p": [
      "Con 44 preguntas oficiales (2018–2025), es uno de los temas más rentables porque combina preguntas muy directas en 1.ª parte con comandos exactos en el supuesto de Sistemas:"
     ],
@@ -1851,7 +2222,9 @@ window.TAI_TEMARIO.IV = [
    "La cabecera Received se lee de abajo arriba para reconstruir el recorrido del mensaje.",
    "El destino de un registro MX debe tener registro A o AAAA, no un CNAME.",
    "docker images lista las imágenes locales; docker search busca en Docker Hub.",
-   "requests decide en qué nodo cabe el Pod; limits fija el máximo que puede consumir."
+   "requests decide en qué nodo cabe el Pod; limits fija el máximo que puede consumir.",
+   "docker exec entra en un contenedor que ya está en marcha; docker run crea uno nuevo; docker start arranca uno parado.",
+   "docker compose down -v borra también los volúmenes con los datos."
   ],
   "flashcards": [
    {
@@ -1921,6 +2294,18 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "-all, ~all y ?all en SPF",
     "b": "Rechazo, sospechoso y neutro."
+   },
+   {
+    "f": "¿Qué pasa si falla la sonda readiness? ¿Y la liveness?",
+    "b": "readiness: el Pod deja de recibir tráfico. liveness: el contenedor se reinicia."
+   },
+   {
+    "f": "En docker run -p 8080:80, ¿cuál es el puerto del equipo?",
+    "b": "El 8080, el primero. El 80 es el del contenedor."
+   },
+   {
+    "f": "¿Diferencia entre kubectl cordon y kubectl drain?",
+    "b": "cordon: no entran Pods nuevos. drain: además desaloja los que hay. Se deshace con uncordon."
    }
   ]
  },
@@ -2382,7 +2767,82 @@ window.TAI_TEMARIO.IV = [
     ]
    },
    {
-    "h": "11. Cómo lo pregunta el tribunal",
+    "h": "11. Hora, DHCP, DNS y dominio: órdenes de administración",
+    "p": [
+     "Cuatro servicios de los que depende todo lo demás. Si falla la hora o el DNS, falla el inicio de sesión del dominio."
+    ],
+    "tabla": {
+     "cols": [
+      "Te piden",
+      "Orden",
+      "En qué te fijas"
+     ],
+     "rows": [
+      [
+       "Ver con qué servidor se sincroniza Linux",
+       "chronyc sources -v; chronyc tracking",
+       "El asterisco (*) marca la fuente elegida. chrony es el cliente NTP de RHEL"
+      ],
+      [
+       "Zona horaria y activación de NTP",
+       "timedatectl; timedatectl set-timezone Europe/Madrid; timedatectl set-ntp true",
+       "Sin parámetros, dice si el reloj está sincronizado"
+      ],
+      [
+       "Ver la fuente de hora en Windows",
+       "w32tm /query /source; w32tm /query /status",
+       "En un dominio, los equipos toman la hora de su controlador, y todos dependen del emulador de PDC"
+      ],
+      [
+       "Forzar la sincronización en Windows",
+       "w32tm /resync",
+       "Hay que hacerlo si Kerberos rechaza el inicio de sesión por desfase"
+      ],
+      [
+       "Unir un Linux al dominio",
+       "realm join dominio.local; id ana@dominio.local",
+       "realmd configura SSSD y Kerberos. id confirma que ve los usuarios del dominio"
+      ],
+      [
+       "Obtener y ver un tique de Kerberos en Linux",
+       "kinit ana; klist",
+       "kdestroy lo borra"
+      ],
+      [
+       "Encontrar un controlador de dominio",
+       "nltest /dsgetdc:dominio.local; nslookup -type=SRV _ldap._tcp.dc._msdcs.dominio.local",
+       "Los equipos localizan los DC mediante registros SRV del DNS"
+      ],
+      [
+       "Buscar en un directorio LDAP",
+       "ldapsearch -x -H ldap://srv -b \"dc=ejemplo,dc=es\" \"(uid=ana)\"",
+       "-b es la base de la búsqueda y lo último, el filtro"
+      ],
+      [
+       "Comprobar la configuración de BIND",
+       "named-checkconf; named-checkzone ejemplo.es fichero; rndc reload",
+       "Al editar una zona hay que SUBIR el número de serie o los secundarios no la copian"
+      ],
+      [
+       "Comprobar la configuración del servidor DHCP",
+       "dhcpd -t",
+       "Una reserva asocia una MAC a una IP fija: host impresora { hardware ethernet …; fixed-address …; }"
+      ],
+      [
+       "Renovar la dirección",
+       "ipconfig /release e ipconfig /renew; en Linux, dhclient -r y dhclient",
+       "Una dirección 169.254.x.x (APIPA) indica que no se llegó a ningún servidor DHCP"
+      ]
+     ]
+    },
+    "lista": [
+     "Estratos de NTP: el estrato 0 son los relojes de referencia (atómicos, GPS); el estrato 1, los servidores conectados directamente a ellos; cada salto suma uno. El 16 significa «sin sincronizar».",
+     "Kerberos admite por defecto un desfase máximo de 5 minutos entre el cliente y el controlador de dominio. Con más, no se puede iniciar sesión.",
+     "Recorrido de la hora en Active Directory: puesto → controlador de su dominio → emulador de PDC del dominio → emulador de PDC del dominio raíz del bosque → fuente NTP externa."
+    ]
+   },
+   {
+    "h": "12. Cómo lo pregunta el tribunal",
     "lista": [
      "Primera parte: áreas FCAPS, protocolos de gestión (SNMP, CMIP), operaciones y versiones de SNMP (GetBulk, Trap, MIB, v3), qué es AD DS y su jerarquía, ITIL, MDM (Jamf solo para Apple, BYOD) y plataformas de monitorización (Datadog).",
      "Supuesto de sistemas: comandos concretos de Cisco IOS (switchport, ip helper-address), Windows Server (dsa.msc, repadmin /replsummary, GPO sobre una OU), Nagios, etiquetado de VLAN (tagged), enrolamiento en MDM y diagnóstico de problemas físicos (LED naranja de la tarjeta).",
@@ -2407,7 +2867,9 @@ window.TAI_TEMARIO.IV = [
    "CMIP es el protocolo de gestión del modelo OSI, no un protocolo de enrutamiento.",
    "Datadog es una plataforma de monitorización y seguridad en la nube con APM, no un antivirus.",
    "PRI de syslog = categoría · 8 + severidad, y la severidad 0 es la más grave.",
-   "Una GPO forzada en el dominio prevalece sobre la de la OU."
+   "Una GPO forzada en el dominio prevalece sobre la de la OU.",
+   "Kerberos falla si el reloj se desvía más de 5 minutos: ante un «no puedo iniciar sesión en el dominio», mira la hora y el DNS.",
+   "En BIND, si no subes el número de serie de la zona, los servidores secundarios no se actualizan."
   ],
   "flashcards": [
    {
@@ -2473,6 +2935,18 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "Syslog PRI 165",
     "b": "165 = 20 · 8 + 5: local4, notificación."
+   },
+   {
+    "f": "¿Qué desfase de reloj tolera Kerberos por defecto en Active Directory?",
+    "b": "5 minutos."
+   },
+   {
+    "f": "¿Qué es un servidor NTP de estrato 1?",
+    "b": "El que está conectado directamente a un reloj de referencia (estrato 0). El estrato 16 significa sin sincronizar."
+   },
+   {
+    "f": "¿Cómo encuentra un equipo a su controlador de dominio?",
+    "b": "Con registros SRV del DNS, como _ldap._tcp.dc._msdcs.dominio."
    }
   ]
  },
@@ -6406,6 +6880,10 @@ window.TAI_TEMARIO.IV = [
    {
     "nombre": "Guías CCN-STIC 641 (routers Cisco) y 644 (switches Cisco): seguridad en equipos de comunicaciones",
     "url": "https://www.ccn-cert.cni.es/es/series-ccn-stic.html"
+   },
+   {
+    "nombre": "RFC 9568: VRRP versión 3 para IPv4 e IPv6 (abril de 2024)",
+    "url": "https://www.rfc-editor.org/rfc/rfc9568.html"
    }
   ],
   "resumen": "Tema de redes de área local con mucho dato técnico memorizable: topologías y sus elementos, la familia IEEE 802 (Ethernet, wifi), formato de la trama Ethernet y tramas jumbo, estándares de velocidad y su medio (1000BASE-SX, QSFP+), categorías de cableado, PoE y sus versiones, métodos de acceso al medio (CSMA/CD, CSMA/CA, paso de testigo), VLAN y la cabecera 802.1Q (campo PCP), protocolo de árbol de expansión (STP, RSTP, BPDU), agregación de enlaces, seguridad de puertos (MAC sticky) y la diferencia entre repetidor, concentrador, puente, conmutador, router y pasarela.",
@@ -6914,7 +7392,157 @@ window.TAI_TEMARIO.IV = [
     "p": null
    },
    {
-    "h": "15. Cómo lo pregunta el tribunal",
+    "h": "15. Redundancia de la puerta de enlace: HSRP, VRRP y GLBP",
+    "p": [
+     "Los equipos solo conocen UNA puerta de enlace. Si ese router cae, se quedan sin salida aunque haya otro al lado. Estos protocolos (FHRP, de redundancia del primer salto) hacen que varios routers compartan una IP y una MAC virtuales: los equipos usan esa IP virtual y no notan el cambio."
+    ],
+    "tabla": {
+     "cols": [
+      "",
+      "HSRP",
+      "VRRP",
+      "GLBP"
+     ],
+     "rows": [
+      [
+       "Origen",
+       "Cisco (RFC 2281, informativa)",
+       "Estándar: RFC 9568 (sustituye a la 5798)",
+       "Cisco"
+      ],
+      [
+       "Papeles",
+       "Activo y en espera (standby)",
+       "Maestro (la RFC de 2024 lo llama «activo») y respaldo (backup)",
+       "AVG, que reparte, y AVF, que reenvían"
+      ],
+      [
+       "¿Reparten la carga a la vez?",
+       "No: solo reenvía el activo",
+       "No: solo reenvía el maestro",
+       "Sí"
+      ],
+      [
+       "Transporte",
+       "UDP 1985; multidifusión 224.0.0.2 (versión 1) o 224.0.0.102 (versión 2)",
+       "Protocolo IP 112; multidifusión 224.0.0.18",
+       "UDP 3222; multidifusión 224.0.0.102"
+      ],
+      [
+       "MAC virtual",
+       "0000.0c07.acXX (versión 1)",
+       "00-00-5E-00-01-XX",
+       "0007.b400.XXYY"
+      ],
+      [
+       "Prioridad por defecto",
+       "100",
+       "100 (255 si el router es el dueño de la IP)",
+       "100"
+      ],
+      [
+       "¿Recupera el papel al volver? (preempt)",
+       "No, hay que activarlo",
+       "Sí",
+       "No, hay que activarlo"
+      ]
+     ]
+    },
+    "lista": [
+     "En los tres gana la prioridad MÁS ALTA. Es lo contrario que en STP, donde gana el identificador más bajo.",
+     "Configuración de HSRP en Cisco: interface vlan 10 → ip address 10.20.30.2 255.255.255.0 → standby 10 ip 10.20.30.1 → standby 10 priority 110 → standby 10 preempt. El segundo switch usa la .3, la misma IP virtual y la prioridad 100. En los PC, la puerta de enlace es la 10.20.30.1.",
+     "En Linux, VRRP lo da keepalived: vrrp_instance con state, interface, virtual_router_id, priority y virtual_ipaddress. Se comprueba con keepalived -t.",
+     "Repartir sin GLBP: hacer activo a un switch para unas VLAN y al otro para el resto, y que cada uno sea también la raíz de STP de sus VLAN.",
+     "Se comprueba con show standby brief o show vrrp brief."
+    ]
+   },
+   {
+    "h": "16. Más órdenes de Cisco IOS para el supuesto",
+    "p": [
+     "Completa la configuración básica del switch con enrutamiento, agregación, filtrado y administración."
+    ],
+    "tabla": {
+     "cols": [
+      "Te piden",
+      "Orden",
+      "En qué te fijas"
+     ],
+     "rows": [
+      [
+       "Enrutar entre VLAN en un switch de capa 3",
+       "ip routing; interface vlan 10; ip address 10.20.30.1 255.255.255.0; no shutdown",
+       "La IP de la SVI es la puerta de enlace de esa VLAN"
+      ],
+      [
+       "Enrutar entre VLAN con un router (router on a stick)",
+       "interface g0/0.10; encapsulation dot1q 10; ip address 10.20.30.1 255.255.255.0",
+       "Una subinterfaz por VLAN; el puerto del switch va en modo troncal"
+      ],
+      [
+       "Agregar enlaces con LACP",
+       "interface range g0/1-2; channel-group 1 mode active",
+       "active y passive son LACP; desirable y auto, PAgP (de Cisco); on no negocia. Passive con passive no forma el canal"
+      ],
+      [
+       "Puerta de enlace de un switch de capa 2",
+       "ip default-gateway 10.20.99.1",
+       "Solo sirve para administrarlo a distancia; no enruta el tráfico de los usuarios"
+      ],
+      [
+       "Ruta estática y ruta por defecto",
+       "ip route 10.50.0.0 255.255.0.0 10.20.99.2; ip route 0.0.0.0 0.0.0.0 203.0.113.1",
+       "Destino, máscara y siguiente salto"
+      ],
+      [
+       "Permitir solo HTTPS hacia un servidor",
+       "ip access-list extended WEB; permit tcp 10.20.30.0 0.0.0.255 host 10.20.40.10 eq 443; en la interfaz, ip access-group WEB in",
+       "La máscara va INVERTIDA (wildcard): /24 es 0.0.0.255. Al final hay un deny implícito de todo"
+      ],
+      [
+       "Salir a Internet con una sola IP pública (PAT)",
+       "access-list 1 permit 10.20.0.0 0.0.255.255; ip nat inside source list 1 interface g0/1 overload",
+       "overload es lo que permite compartir la IP. Hay que marcar ip nat inside e ip nat outside en las interfaces"
+      ],
+      [
+       "Administrar solo por SSH",
+       "line vty 0 15; transport input ssh; login local",
+       "Antes: hostname, ip domain-name, crypto key generate rsa y un usuario local"
+      ],
+      [
+       "Elegir la raíz de STP",
+       "spanning-tree vlan 10 root primary",
+       "Baja la prioridad del switch en esa VLAN"
+      ],
+      [
+       "Frenar servidores DHCP falsos",
+       "ip dhcp snooping; ip dhcp snooping vlan 10; en el puerto del servidor, ip dhcp snooping trust",
+       "Todos los puertos son no confiables salvo los marcados"
+      ],
+      [
+       "Copiar el tráfico de un puerto a una sonda (SPAN)",
+       "monitor session 1 source interface g0/1; monitor session 1 destination interface g0/24",
+       "Es la réplica de puertos que necesitan un IDS o Wireshark"
+      ],
+      [
+       "Ver interfaces, rutas y vecinos",
+       "show ip interface brief; show ip route; show etherchannel summary; show cdp neighbors; show lldp neighbors",
+       "En show ip route: C conectada, S estática, O OSPF, D EIGRP, B BGP y S* ruta por defecto"
+      ],
+      [
+       "Guardar la configuración",
+       "copy running-config startup-config (o write memory)",
+       "running-config está en la RAM y se pierde al apagar; startup-config, en la NVRAM"
+      ]
+     ]
+    },
+    "lista": [
+     "ACL estándar (1 a 99 y 1300 a 1999): solo mira la IP de ORIGEN; se pone cerca del destino. ACL extendida (100 a 199 y 2000 a 2699): origen, destino, protocolo y puertos; se pone cerca del origen.",
+     "Las reglas se leen en orden y se aplica la PRIMERA que coincide: las más concretas, arriba. Una lista que solo tiene deny lo bloquea todo.",
+     "Máscara inversa: 255.255.255.255 menos la máscara. Para /26 (255.255.255.192) es 0.0.0.63; para /20 (255.255.240.0), 0.0.15.255."
+    ]
+   },
+   {
+    "h": "17. Cómo lo pregunta el tribunal",
     "lista": [
      "Primera parte: definiciones de topologías (estrella, función de los terminadores en bus), qué especifica 802.3, CSMA/CD, el campo PCP de 802.1Q, número de estándar de RSTP (802.1w), BPDU, trama jumbo (9.000 bytes), 1000BASE-SX, QSFP+ (40 Gbit/s), PoE (último estándar 802.3bt, PoE++ en Tipos 3 y 4), SOHO, qué dispositivo usa tablas de encaminamiento (router), MAC sticky.",
      "Supuesto: elegir la categoría de cableado para una velocidad y distancia (Cat 6A para 10 Gbit/s a 100 m; Cat 8 para unos 30 Gbit/s), dimensionar PoE para cámaras o puntos de acceso, diseñar VLAN y troncales."
@@ -6945,7 +7573,11 @@ window.TAI_TEMARIO.IV = [
    "LACP es el estándar IEEE; PAgP es de Cisco.",
    "«switchport trunk allowed vlan 20» sustituye la lista; para añadir se usa «add».",
    "Un equipo de 70 W exige PoE 802.3bt de Tipo 4.",
-   "PoE PASIVO no cumple ningún estándar IEEE y no negocia; el activo (802.3af, at, bt), sí."
+   "PoE PASIVO no cumple ningún estándar IEEE y no negocia; el activo (802.3af, at, bt), sí.",
+   "En HSRP y VRRP gana la prioridad más ALTA; en STP, el identificador más BAJO.",
+   "LACP: active con active o active con passive. Passive con passive no funciona, porque ninguno empieza.",
+   "Toda ACL de Cisco termina en un deny de todo que no se ve.",
+   "ACL estándar, cerca del destino; ACL extendida, cerca del origen."
   ],
   "flashcards": [
    {
@@ -7035,6 +7667,26 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "Alcance de 10GBASE-SR, LR y ER",
     "b": "SR: 300 m (OM3) o 400 m (OM4). LR: 10 km. ER: 40 km."
+   },
+   {
+    "f": "¿Para qué sirven HSRP y VRRP? ¿Cuál es el estándar?",
+    "b": "Para que varios routers compartan una puerta de enlace virtual y uno releve a otro. VRRP es el estándar; HSRP es de Cisco."
+   },
+   {
+    "f": "¿Qué protocolo de redundancia de puerta de enlace reparte además la carga?",
+    "b": "GLBP, de Cisco."
+   },
+   {
+    "f": "¿Cuál es la máscara inversa (wildcard) de una /26?",
+    "b": "0.0.0.63"
+   },
+   {
+    "f": "¿Diferencia entre running-config y startup-config?",
+    "b": "running-config: la que está en uso, en RAM. startup-config: la que se carga al arrancar, en NVRAM."
+   },
+   {
+    "f": "¿Dónde se coloca una ACL estándar y dónde una extendida?",
+    "b": "La estándar, cerca del destino (solo mira el origen); la extendida, cerca del origen."
    }
   ]
  }

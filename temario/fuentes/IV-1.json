@@ -568,7 +568,177 @@
    ]
   },
   {
-   "h": "18. Cómo lo pregunta el tribunal",
+   "h": "18. Más órdenes de Linux para el supuesto",
+   "p": [
+    "Órdenes de administración diaria que no están en las tablas anteriores. Las del almacenamiento están en el tema IV.2; las de hora, DHCP, DNS y dominio, en el IV.4."
+   ],
+   "tabla": {
+    "cols": [
+     "Te piden",
+     "Orden",
+     "En qué te fijas"
+    ],
+    "rows": [
+     [
+      "Ver y fijar la caducidad de una contraseña",
+      "chage -l ana; chage -M 90 ana",
+      "-M es el máximo de días; -W, los días de aviso; chage -d 0 ana obliga a cambiarla en el próximo inicio de sesión"
+     ],
+     [
+      "Bloquear y desbloquear una cuenta",
+      "passwd -l ana (o usermod -L ana); passwd -u ana",
+      "Solo bloquea la contraseña: con una clave SSH aún se podría entrar. Para impedirlo, caducar la cuenta: usermod -e 1 ana"
+     ],
+     [
+      "Dar permisos de administración con seguridad",
+      "visudo; visudo -c",
+      "Comprueba la sintaxis de /etc/sudoers antes de guardar. Un error en ese fichero deja sin sudo a todos"
+     ],
+     [
+      "Programar algo UNA sola vez",
+      "at 23:00; atq; atrm 3",
+      "cron es para lo repetitivo; atq lista la cola y atrm borra un trabajo"
+     ],
+     [
+      "Aplicar un cambio en un fichero de unidad",
+      "systemctl daemon-reload y después systemctl restart servicio",
+      "Sin daemon-reload, systemd sigue usando la definición antigua"
+     ],
+     [
+      "Impedir que un servicio arranque de ningún modo",
+      "systemctl mask servicio",
+      "disable solo quita el arranque automático; con mask no se puede iniciar ni a mano"
+     ],
+     [
+      "Poner una IP fija en RHEL",
+      "nmcli con mod eth0 ipv4.method manual ipv4.addresses 10.20.30.15/24 ipv4.gateway 10.20.30.1 ipv4.dns 10.20.30.5; nmcli con up eth0",
+      "El cambio se guarda, pero no actúa hasta con up. nmtui es la versión con menús"
+     ],
+     [
+      "Poner una IP fija en Ubuntu Server",
+      "Editar /etc/netplan/*.yaml; netplan try; netplan apply",
+      "try deshace el cambio solo si no lo confirmas: útil cuando trabajas en remoto"
+     ],
+     [
+      "Comprobar Apache y Nginx antes de recargar",
+      "apachectl configtest; nginx -t",
+      "Después, systemctl reload: aplica la configuración sin cortar las conexiones"
+     ],
+     [
+      "Ver por qué SELinux bloquea algo",
+      "ausearch -m AVC -ts recent; ausearch -m AVC | audit2allow -w",
+      "-w explica el motivo. Crear reglas a ciegas con audit2allow -M no es buena práctica: antes, restorecon o setsebool"
+     ],
+     [
+      "Bloquear IP que fallan muchas contraseñas",
+      "fail2ban-client status sshd",
+      "Lee los registros y añade reglas al cortafuegos durante un tiempo"
+     ],
+     [
+      "Ver qué llamadas hace un proceso colgado",
+      "strace -p PID; lsof -p PID",
+      "strace muestra las llamadas al sistema; lsof, los ficheros y conexiones abiertos"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "19. Más órdenes de Windows Server para el supuesto",
+   "p": [
+    "Lo que se usa a diario en un dominio y no aparece en la tabla de órdenes ya preguntadas."
+   ],
+   "tabla": {
+    "cols": [
+     "Te piden",
+     "Orden",
+     "En qué te fijas"
+    ],
+    "rows": [
+     [
+      "Desbloquear una cuenta",
+      "Unlock-ADAccount ana; Search-ADAccount -LockedOut",
+      "Desbloquear no cambia la contraseña: para eso, Set-ADAccountPassword"
+     ],
+     [
+      "Quién está en un grupo, también a través de otros grupos",
+      "Get-ADGroupMember \"Administradores de dominio\" -Recursive",
+      "Sin -Recursive solo salen los miembros directos"
+     ],
+     [
+      "Crear una cuenta de servicio sin contraseña que gestionar",
+      "New-ADServiceAccount (gMSA) y, en cada servidor, Install-ADServiceAccount y Test-ADServiceAccount",
+      "El dominio genera y cambia la contraseña, cada 30 días por defecto. Antes hay que crear una vez la clave raíz: Add-KdsRootKey"
+     ],
+     [
+      "Recuperar un usuario borrado",
+      "Get-ADObject -Filter … -IncludeDeletedObjects | Restore-ADObject",
+      "Exige la papelera de reciclaje de AD, que no viene activada y, una vez activada, no se puede desactivar"
+     ],
+     [
+      "Comprobar la confianza de un equipo con el dominio",
+      "Test-ComputerSecureChannel; con -Repair, la repara",
+      "Soluciona «error en la relación de confianza» sin sacar el equipo del dominio"
+     ],
+     [
+      "Ver y borrar los tiques de Kerberos",
+      "klist; klist purge",
+      "Tras añadir a alguien a un grupo, sus permisos nuevos llegan con un tique nuevo: cerrar sesión o purgar"
+     ],
+     [
+      "Ver y dar permisos NTFS",
+      "icacls D:\\Datos; icacls D:\\Datos /grant \"Profesores:(OI)(CI)M\"",
+      "(OI) y (CI) heredan a ficheros y carpetas; F control total, M modificar, RX leer y ejecutar, R leer, W escribir"
+     ],
+     [
+      "Tomar posesión de una carpeta",
+      "takeown /f D:\\Datos /r",
+      "Después hay que darse permisos con icacls"
+     ],
+     [
+      "Copiar un árbol de carpetas con sus permisos",
+      "robocopy D:\\Datos \\\\srv2\\Datos /MIR /SEC /R:3 /W:5",
+      "/MIR deja el destino idéntico y BORRA lo que sobra en él; /E copia subcarpetas sin borrar; /SEC copia los permisos"
+     ],
+     [
+      "Compartir una carpeta",
+      "New-SmbShare -Name Datos -Path D:\\Datos -ChangeAccess Profesores",
+      "Entre el permiso del recurso compartido y el NTFS se aplica el MÁS restrictivo"
+     ],
+     [
+      "Copia de seguridad integrada en Windows Server",
+      "wbadmin start backup -backupTarget:E: -include:C: -allCritical; wbadmin get versions",
+      "Requiere la característica Copias de seguridad de Windows Server. El estado del sistema de un DC incluye Active Directory"
+     ],
+     [
+      "Reparar ficheros del sistema",
+      "DISM /Online /Cleanup-Image /RestoreHealth y después sfc /scannow",
+      "DISM repara el almacén de componentes, del que sfc toma las copias buenas"
+     ],
+     [
+      "Crear una tarea programada",
+      "schtasks /create /tn Copia /tr C:\\copia.cmd /sc daily /st 22:00",
+      "/tn nombre, /tr qué ejecuta, /sc frecuencia, /st hora"
+     ],
+     [
+      "Buscar inicios de sesión fallidos",
+      "Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625}",
+      "4624 correcto, 4625 fallido, 4740 cuenta bloqueada. wevtutil es la herramienta de cmd"
+     ],
+     [
+      "Estado del cifrado y del arranque",
+      "manage-bde -status; bcdedit",
+      "manage-bde gestiona BitLocker; bcdedit, los datos de arranque"
+     ],
+     [
+      "Preparar un disco desde la consola",
+      "diskpart: list disk, select disk 1, create partition primary, format fs=ntfs quick, assign letter=E",
+      "clean borra TODA la tabla de particiones del disco seleccionado"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "20. Cómo lo pregunta el tribunal",
    "lista": [
     "De las 64 preguntas oficiales de 2018 a 2025, 47 son de supuestos y 17 de la primera parte: órdenes de Linux (chmod, mkdir -p, kill, hostname -f, apt update, tar, fsck), de Windows (sfc, DISM, chkdsk, ipconfig, net localgroup, robocopy), Active Directory (FSMO, GPO, PSO) y tipos de mantenimiento.",
     "Supuesto del Bloque IV: casi siempre hay preguntas de diagnóstico: «el servicio no arranca» (systemctl status y journalctl), «no hay conexión» (ip route, ss, firewall-cmd), «disco lleno» (df -h, du -sh, lvextend -r), «replicación de AD» (repadmin, dcdiag), «copia de seguridad» (tar o robocopy) y versión del sistema (cat /etc/os-release, uname -r).",
@@ -602,7 +772,10 @@
   "umask no resta aritméticamente: con 033, un fichero nace 644.",
   "uniq solo elimina repetidos contiguos: antes hay que ordenar con sort.",
   "«> fichero 2>&1» guarda también los errores; al revés, no.",
-  "WSUS sigue teniendo soporte en Windows Server 2025, aunque Microsoft ya no lo desarrolla."
+  "WSUS sigue teniendo soporte en Windows Server 2025, aunque Microsoft ya no lo desarrolla.",
+  "robocopy /MIR borra en el destino lo que no existe en el origen. Para solo añadir, /E.",
+  "Permiso del recurso compartido y permiso NTFS: gana el más restrictivo. Entre varios permisos NTFS se suman, salvo que haya una denegación.",
+  "systemctl disable permite iniciar el servicio a mano; mask, no."
  ],
  "flashcards": [
   {
@@ -696,6 +869,18 @@
   {
    "f": "nginx como proxy da 502 por SELinux: solución",
    "b": "setsebool -P httpd_can_network_connect on (-P lo hace permanente)."
+  },
+  {
+   "f": "¿Qué es una gMSA?",
+   "b": "Una cuenta de servicio administrada de grupo: el dominio genera y cambia su contraseña (30 días por defecto) y la pueden usar varios servidores."
+  },
+  {
+   "f": "Un usuario tiene Control total en el recurso compartido y Lectura en NTFS. ¿Qué puede hacer por red?",
+   "b": "Solo leer: se aplica el más restrictivo de los dos."
+  },
+  {
+   "f": "¿Orden para que ana cambie su contraseña en el próximo inicio de sesión en Linux?",
+   "b": "chage -d 0 ana"
   }
  ]
 }

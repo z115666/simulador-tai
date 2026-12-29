@@ -123,22 +123,22 @@ window.TAI_VERIF = {
  "IV-1": {
   "n": "ok",
   "f": "29-12-2026",
-  "d": "Leído entero dos veces. 34 datos contrastados con manuales de Linux y Microsoft; órdenes de Linux y de Salt ejecutadas. SELinux, con los manuales del proyecto. La mayoría de las órdenes de Windows, con la documentación de Microsoft. Servidores virtuales de Apache, ejecutados. iisreset, con Microsoft; net start sin parámetros, solo con fuentes secundarias."
+  "d": "Leído entero dos veces. 34 datos contrastados con manuales de Linux y Microsoft; órdenes de Linux y de Salt ejecutadas. SELinux, con los manuales del proyecto. La mayoría de las órdenes de Windows, con la documentación de Microsoft. Servidores virtuales de Apache, ejecutados. iisreset, con Microsoft; net start sin parámetros, solo con fuentes secundarias. Tablas de órdenes añadidas el 29-12: chage, passwd, at y visudo, ejecutadas; las de Windows, con la documentación de Microsoft o conocimiento técnico general, sin ejecutarlas."
  },
  "IV-2": {
   "n": "ok",
   "f": "29-12-2026",
-  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 20 datos contrastados con fuentes, cálculos comprobados y órdenes de PostgreSQL y MariaDB ejecutadas. Oracle y SQL Server, con su documentación, sin ejecutarlos; VDI, con documentación técnica. RMAN, con la plantilla oficial del examen."
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 20 datos contrastados con fuentes, cálculos comprobados y órdenes de PostgreSQL y MariaDB ejecutadas. Oracle y SQL Server, con su documentación, sin ejecutarlos; VDI, con documentación técnica. RMAN, con la plantilla oficial del examen. Órdenes de discos, SAN y NFS añadidas el 29-12: exportfs y findmnt, ejecutadas; el resto, con la ayuda de cada programa o sin ejecutar."
  },
  "IV-3": {
   "n": "ok",
   "f": "29-12-2026",
-  "d": "Leído entero dos veces. 36 datos contrastados con RFC, Docker, Kubernetes y Microsoft. Órdenes de Docker (29) y Postfix (3.8) ejecutadas en laboratorio; órdenes de kubectl, con la referencia oficial de Kubernetes, sin ejecutar en un clúster."
+  "d": "Leído entero dos veces. 36 datos contrastados con RFC, Docker, Kubernetes y Microsoft. Órdenes de Docker (29) y Postfix (3.8) ejecutadas en laboratorio; órdenes de kubectl, con la referencia oficial de Kubernetes, sin ejecutar en un clúster. Órdenes añadidas el 29-12: Docker, con su ayuda y documentación; kubectl, sin ejecutar."
  },
  "IV-4": {
   "n": "ok",
   "f": "29-12-2026",
-  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 27 datos contrastados con RFC y fabricantes, y cálculos comprobados. Órdenes de Cisco, con su manual de referencia, sin ejecutarlas; Datadog, con su documentación."
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 27 datos contrastados con RFC y fabricantes, y cálculos comprobados. Órdenes de Cisco, con su manual de referencia, sin ejecutarlas; Datadog, con su documentación. Órdenes de hora, DNS y DHCP añadidas el 29-12: named-checkzone y dhcpd, ejecutadas; w32tm y Kerberos, con Microsoft; realm, sin dominio en el que probarla."
  },
  "IV-5": {
   "n": "ok",
@@ -168,6 +168,6 @@ window.TAI_VERIF = {
  "IV-10": {
   "n": "ok",
   "f": "29-12-2026",
-  "d": "Tema leído entero por tercera vez. PoE, STP y VLAN contrastados con Ethernet Alliance, Cisco y RFC; alcances de fibra de 1, 10, 40 y 100 Gbit/s, con las hojas de datos de Cisco; tamaños de trama, tipos de protocolo, etiqueta 802.1Q y direcciones MAC, con el código de Linux. PoE pasivo, con documentación de TP-Link. Los 5 km de 1000BASE-LX, con Cisco; preámbulo, SFD, Manchester, 4B/5B, MLT-3 y PAM-5, con apuntes universitarios basados en la norma IEEE 802.3 (la norma no se ha leído). PAM-16 de 10GBASE-T, sin contrastar."
+  "d": "Tema leído entero por tercera vez. PoE, STP y VLAN contrastados con Ethernet Alliance, Cisco y RFC; alcances de fibra de 1, 10, 40 y 100 Gbit/s, con las hojas de datos de Cisco; tamaños de trama, tipos de protocolo, etiqueta 802.1Q y direcciones MAC, con el código de Linux. PoE pasivo, con documentación de TP-Link. Los 5 km de 1000BASE-LX, con Cisco; preámbulo, SFD, Manchester, 4B/5B, MLT-3 y PAM-5, con apuntes universitarios basados en la norma IEEE 802.3 (la norma no se ha leído). PAM-16 de 10GBASE-T, sin contrastar. HSRP, VRRP y GLBP, con las RFC 2281, 5798 y 9568 y con Cisco; keepalived, comprobado. Órdenes de Cisco añadidas el 29-12, sin ejecutar."
  }
 };

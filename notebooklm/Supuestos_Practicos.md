@@ -187,68 +187,98 @@ Usted forma parte del equipo de desarrollo.
 
 ## [IV] Supuesto de Sistemas · Migración de una sede ministerial
 
-**Enunciado / Contexto:** Una Subdirección General con 180 puestos va a renovar su infraestructura. Dispone de dos servidores físicos con Windows Server que se virtualizarán, un NAS para ficheros, una red plana 192.168.10.0/24 y una conexión a Internet con un único cortafuegos. Se pide segmentar la red, asegurar las copias, publicar una aplicación web interna para ciudadanos y permitir el teletrabajo de 60 personas, cumpliendo el ENS en categoría MEDIA.
+**Enunciado / Contexto:** Una Subdirección General con 180 puestos renueva su infraestructura.
 
-1. Para separar puestos, servidores, impresoras y gestión en la misma infraestructura física se usarán:
-   - **Respuesta correcta:** VLAN 802.1Q
-   - **Clave:** Las VLAN segmentan lógicamente.
-2. Si se divide 192.168.10.0/24 en 4 subredes iguales, la máscara será:
-   - **Respuesta correcta:** /26
-   - **Clave:** 4 subredes = 2 bits más: /26, con 62 hosts cada una.
-3. La dirección de difusión de la subred 192.168.10.64/26 es:
-   - **Respuesta correcta:** 192.168.10.127
-   - **Clave:** Rango .64–.127; difusión .127.
-4. Para que los equipos de distintas VLAN se comuniquen se necesita:
-   - **Respuesta correcta:** Un router o switch de capa 3
-   - **Clave:** Enrutamiento entre VLAN.
-5. El hipervisor adecuado para virtualizar los servidores en producción es de tipo:
-   - **Respuesta correcta:** 1 (bare metal)
-   - **Clave:** Tipo 1: ESXi, Hyper-V, KVM.
-6. La aplicación web para ciudadanos debe ubicarse en:
-   - **Respuesta correcta:** Una DMZ
-   - **Clave:** Servicios expuestos en la DMZ.
-7. La configuración TLS del servidor web público debe ofrecer como mínimo:
-   - **Respuesta correcta:** TLS 1.2 o superior
-   - **Clave:** Protocolos obsoletos deshabilitados.
-8. Para el teletrabajo seguro de 60 personas la solución más adecuada es:
-   - **Respuesta correcta:** Una VPN con autenticación multifactor
-   - **Clave:** VPN + MFA.
-9. La cabecera que obliga a los navegadores a usar siempre HTTPS con el portal es:
-   - **Respuesta correcta:** HSTS
-   - **Clave:** Strict-Transport-Security.
-10. Con copias completas los domingos y diferenciales el resto de días, para restaurar el jueves se necesita:
-   - **Respuesta correcta:** La completa del domingo y la diferencial del jueves
-   - **Clave:** La diferencial acumula desde la completa.
-11. Para proteger las copias frente a ransomware se recomienda:
-   - **Respuesta correcta:** Una copia inmutable o desconectada (offline)
-   - **Clave:** Inmutabilidad o air-gap.
-12. La categoría MEDIA del ENS se determina:
-   - **Respuesta correcta:** Por el nivel más alto de las dimensiones de seguridad de la información y los servicios
-   - **Clave:** Se valora el impacto en cada dimensión.
-13. El registro centralizado de eventos para detectar incidentes se realiza con un:
+Situación de partida:
+• Dos servidores físicos con Windows Server 2022 que se virtualizarán, en un dominio de Active Directory.
+• Un NAS para ficheros y copias de seguridad.
+• Una red plana 192.168.10.0/24, sin segmentar, con switches Cisco gestionables.
+• Una única conexión a Internet con un cortafuegos.
+
+Se pide:
+• Segmentar la red en VLAN y dar redundancia a la puerta de enlace con dos switches de capa 3.
+• Asegurar las copias frente a ransomware.
+• Publicar una aplicación web para la ciudadanía.
+• Permitir el teletrabajo de 60 personas.
+• Cumplir el ENS en categoría MEDIA.
+
+Usted es técnico del área de sistemas y comunicaciones.
+
+1. Un mismo cable une dos switches y debe transportar las VLAN 10, 20 y 99. ¿Cómo se configura el puerto en cada extremo?
+   - **Respuesta correcta:** switchport mode trunk
+   - **Clave:** Un enlace troncal lleva varias VLAN y etiqueta las tramas con 802.1Q. Un puerto de acceso pertenece a una sola VLAN, así que no admite una lista.
+2. Divide 192.168.10.0/24 así: 100 puestos, 50 teléfonos, 25 servidores y 10 equipos de gestión. Asignando las subredes de mayor a menor, ¿cuál corresponde a los servidores?
+   - **Respuesta correcta:** 192.168.10.192/27
+   - **Clave:** VLSM: puestos, /25 (.0 a .127); teléfonos, /26 (.128 a .191); servidores, /27 (.192 a .223, 30 equipos); gestión, /28 (.224 a .239, 14 equipos). Una /28 no llega a 25.
+3. ¿Cuál es la dirección de difusión de la subred de teléfonos, 192.168.10.128/26?
+   - **Respuesta correcta:** 192.168.10.191
+   - **Clave:** Una /26 avanza de 64 en 64: 128 + 64 − 1 = 191. La .190 es el último teléfono posible y la .192, la red siguiente.
+4. Los equipos de la VLAN 10 deben llegar a los de la VLAN 20 a través de un switch de capa 3. ¿Qué hay que configurar en él?
+   - **Respuesta correcta:** ip routing y una interfaz virtual (SVI) con dirección IP en cada VLAN
+   - **Clave:** La IP de cada SVI es la puerta de enlace de su VLAN, e ip routing activa el encaminamiento. ip default-gateway solo sirve para administrar un switch de capa 2.
+5. En los servidores se instalará el rol de Hyper-V. ¿Qué tipo de hipervisor es?
+   - **Respuesta correcta:** De tipo 1
+   - **Clave:** Al activar Hyper-V, el hipervisor queda directamente sobre el hardware y el propio Windows pasa a ejecutarse en la partición principal. Es el error habitual: parece de tipo 2 y es de tipo 1.
+6. La aplicación web para la ciudadanía consulta una base de datos interna. ¿Cuál es la ubicación adecuada?
+   - **Respuesta correcta:** El servidor web en la DMZ y la base de datos en la red interna, abriendo solo el puerto necesario entre los dos
+   - **Clave:** En la DMZ va solo lo expuesto a Internet. Si comprometen el servidor web, el cortafuegos interno todavía protege los datos.
+7. Un análisis del servidor web indica que acepta TLS 1.0, 1.1, 1.2 y 1.3. ¿Qué debe hacer?
+   - **Respuesta correcta:** Desactivar TLS 1.0 y 1.1
+   - **Clave:** El CCN admite TLS 1.2 como mínimo y recomienda TLS 1.3. Dejar activas las versiones antiguas permite forzar una negociación a la baja (downgrade).
+8. 60 personas teletrabajarán con portátiles de la organización. ¿Qué solución cumple mejor los requisitos de seguridad?
+   - **Respuesta correcta:** VPN de acceso remoto con autenticación multifactor
+   - **Clave:** La VPN de sitio a sitio une redes, no personas. Cambiar el puerto de RDP no lo protege y PPTP está roto criptográficamente.
+9. ¿Qué cabecera obliga al navegador a usar siempre HTTPS con el portal durante el tiempo indicado?
+   - **Respuesta correcta:** Strict-Transport-Security
+   - **Clave:** Es HSTS: con max-age, el navegador recuerda que debe usar HTTPS. Content-Security-Policy limita de dónde se cargan los recursos; la de Access-Control es de CORS, y X-Content-Type-Options evita que el navegador adivine el tipo de contenido.
+10. Hay copia completa el domingo por la noche y diferencial cada noche de lunes a sábado. El servidor falla el jueves a mediodía. ¿Qué hay que restaurar?
+   - **Respuesta correcta:** La completa del domingo y la diferencial del miércoles
+   - **Clave:** La del jueves aún no se ha hecho: el fallo es a mediodía. Cada diferencial acumula todo lo cambiado desde la completa, así que basta la última. Con incrementales harían falta las tres.
+11. El ransomware cifró también las copias que estaban en el NAS. ¿Qué medida lo habría evitado?
+   - **Respuesta correcta:** Mantener una copia inmutable o desconectada de la red
+   - **Clave:** Es el «1» añadido en la regla 3-2-1-1-0. RAID protege del fallo de un disco, no del cifrado: replica también los ficheros dañados.
+12. Un sistema tiene confidencialidad en nivel BAJO, integridad en MEDIO, disponibilidad en MEDIO, y autenticidad y trazabilidad en BAJO. ¿Qué categoría le corresponde en el ENS?
+   - **Respuesta correcta:** MEDIA
+   - **Clave:** La categoría es la del nivel más alto alcanzado por cualquiera de sus dimensiones (RD 311/2022, anexo I). Aquí es MEDIO, luego categoría MEDIA.
+13. Se quieren relacionar los registros de los servidores, el cortafuegos y los puestos para detectar ataques. ¿Qué herramienta corresponde?
    - **Respuesta correcta:** SIEM
-   - **Clave:** Security Information and Event Management.
-14. El protocolo para sincronizar la hora de todos los equipos (clave para la trazabilidad) es:
-   - **Respuesta correcta:** NTP
-   - **Clave:** Network Time Protocol.
-15. Para autenticar el acceso de los equipos a los puertos del switch se usa:
-   - **Respuesta correcta:** 802.1X con RADIUS
-   - **Clave:** Control de acceso basado en puerto.
-16. Para alta disponibilidad de la puerta de enlace entre dos routers se emplea:
-   - **Respuesta correcta:** VRRP/HSRP
-   - **Clave:** Redundancia de primer salto.
-17. Las contraseñas de las cuentas de servicio deben:
-   - **Respuesta correcta:** Ser robustas, únicas y gestionadas con un gestor de secretos
-   - **Clave:** Buenas prácticas y ENS.
-18. Para que el NAS ofrezca recursos compartidos a equipos Windows se usa:
-   - **Respuesta correcta:** SMB
-   - **Clave:** SMB/CIFS.
-19. El sistema que distribuye actualizaciones de Windows de forma centralizada en la red local es:
-   - **Respuesta correcta:** WSUS
-   - **Clave:** Windows Server Update Services.
-20. Ante un incidente grave en un sistema del ENS, se debe notificar al:
-   - **Respuesta correcta:** CCN-CERT
-   - **Clave:** El CCN-CERT es el CERT gubernamental para el sector público.
+   - **Clave:** El SIEM centraliza y correlaciona registros de muchas fuentes. El EDR vigila cada puesto, el WAF filtra el tráfico de una aplicación web y el DLP evita fugas de datos.
+14. Desde ayer, varios puestos no pueden iniciar sesión en el dominio y su reloj va 12 minutos adelantado. ¿Cuál es la causa?
+   - **Respuesta correcta:** Kerberos rechaza desfases de más de 5 minutos con el controlador de dominio
+   - **Clave:** 5 minutos es la tolerancia por defecto. Se corrige sincronizando con w32tm /resync y revisando que el emulador de PDC tome la hora de una fuente NTP fiable.
+15. Se quiere que un puerto del switch solo dé acceso a la red cuando el usuario o el equipo se autentique. ¿Qué papel tiene el switch en 802.1X?
+   - **Respuesta correcta:** Autenticador
+   - **Clave:** El suplicante es el equipo que pide acceso; el switch es el autenticador, que abre o cierra el puerto; y el servidor de autenticación, normalmente RADIUS, es quien decide.
+16. Los dos switches de capa 3, uno de Cisco y otro de un fabricante distinto, deben compartir la puerta de enlace virtual de cada VLAN. ¿Qué protocolo se usa?
+   - **Respuesta correcta:** VRRP
+   - **Clave:** VRRP es el estándar abierto (RFC 9568). HSRP y GLBP son de Cisco. LACP agrega enlaces: no da redundancia de puerta de enlace.
+17. Varios servicios del dominio se ejecutan con una cuenta cuya contraseña no se cambia desde hace años. ¿Qué solución ofrece Active Directory?
+   - **Respuesta correcta:** Cuentas de servicio administradas de grupo (gMSA)
+   - **Clave:** Con una gMSA, el dominio genera y cambia la contraseña (cada 30 días por defecto) y nadie tiene que conocerla. LAPS gestiona la del administrador local de cada equipo.
+18. Una carpeta del servidor de ficheros tiene «Control total» para Todos en el recurso compartido y «Lectura» para el grupo Consulta en NTFS. ¿Qué puede hacer por red un miembro de Consulta?
+   - **Respuesta correcta:** Solo leer
+   - **Clave:** Entre el permiso del recurso compartido y el NTFS se aplica el más restrictivo. En local, sin pasar por la red, solo cuenta el NTFS.
+19. WSUS distribuye las actualizaciones de Windows en la red local. ¿Cuál es su situación?
+   - **Respuesta correcta:** En desuso: sigue funcionando y con soporte en Windows Server 2025, pero sin novedades
+   - **Clave:** Microsoft anunció que está en desuso en septiembre de 2024 y recomienda Intune, Windows Autopatch y Azure Update Manager. MECM (antes SCCM) usa WSUS por debajo.
+20. La aplicación sufre un incidente de seguridad con impacto significativo. ¿A quién debe notificarlo la Subdirección General según el ENS?
+   - **Respuesta correcta:** Al Centro Criptológico Nacional, a través del CCN-CERT
+   - **Clave:** Las entidades públicas notifican al CCN (artículo 33). Al INCIBE-CERT notifican las empresas que les prestan servicios. A la AEPD, solo si hay una brecha de datos personales con riesgo.
+21. En el switch principal se ejecuta «standby 10 priority 110», pero al volver de una avería no recupera el papel activo. ¿Qué falta?
+   - **Respuesta correcta:** standby 10 preempt
+   - **Clave:** En HSRP, la prioridad más alta gana, pero no desplaza al router que ya está activo si no se configura preempt. En VRRP ese comportamiento viene activado.
+22. Para volver a un punto anterior se piensa guardar meses de instantáneas (snapshots) de las máquinas virtuales. ¿Por qué no sustituyen a las copias?
+   - **Respuesta correcta:** Porque dependen del disco original y suelen estar en el mismo almacenamiento
+   - **Clave:** Si se pierde el almacenamiento, se pierden también. Además, mantenerlas mucho tiempo ocupa espacio y reduce el rendimiento. Sirven para volver atrás tras un cambio, no como copia.
+23. ¿Qué orden de Cisco permite que la red de puestos, 192.168.10.0/25, acceda solo por HTTPS al servidor 192.168.10.200?
+   - **Respuesta correcta:** permit tcp 192.168.10.0 0.0.0.127 host 192.168.10.200 eq 443
+   - **Clave:** Las ACL usan la máscara invertida: /25 es 0.0.0.127. El orden es protocolo, origen, destino y puerto. Con «ip» no se pueden indicar puertos. El resto queda bloqueado por el deny implícito.
+24. Tras segmentar la red, los puestos de la VLAN 10 reciben direcciones 169.254.x.x. El servidor DHCP está en la VLAN 20. ¿Qué falta?
+   - **Respuesta correcta:** ip helper-address en la interfaz de la VLAN 10
+   - **Clave:** La petición DHCP es una difusión y no pasa de una VLAN a otra. El agente de retransmisión se configura donde están los clientes y la reenvía al servidor como unidifusión.
+25. Se copian los datos al servidor nuevo con «robocopy D:\Datos \\srv2\Datos /MIR». ¿Qué efecto tiene /MIR?
+   - **Respuesta correcta:** Deja el destino idéntico al origen y borra lo que sobre en él
+   - **Clave:** /MIR equivale a /E más /PURGE. Si se ejecuta con el origen y el destino cambiados, se pierden datos. Para copiar los permisos hace falta /SEC, y /COPYALL para todo.
 
 ## [IV] Supuesto de Sistemas · Renovación del CPD de un organismo autónomo
 
@@ -393,9 +423,9 @@ Usted es técnico de sistemas de la Delegación.
 12. La primera medida ante el puesto infectado de Toledo es:
    - **Respuesta correcta:** Aislarlo de la red para contener la propagación, conservando las evidencias
    - **Clave:** Primero se contiene. Formatear destruye evidencias y pagar no garantiza la recuperación.
-13. Según la guía NIST SP 800-61, tras la detección y el análisis de un incidente vienen las fases de:
+13. Tras detectar y analizar el incidente, ¿qué fases siguen en el ciclo clásico de respuesta (NIST SP 800-61, revisión 2)?
    - **Respuesta correcta:** Contención, erradicación y recuperación
-   - **Clave:** Las fases son: preparación; detección y análisis; contención, erradicación y recuperación; y actividad posterior al incidente.
+   - **Clave:** Ciclo clásico: preparación; detección y análisis; contención, erradicación y recuperación; y actividad posterior al incidente. La revisión 3, de abril de 2025, ya no lo presenta así: lo reorganiza con las funciones del marco CSF 2.0 (gobernar, identificar, proteger, detectar, responder y recuperar).
 14. La solución de Microsoft que asigna a cada equipo una contraseña distinta y rotada para la cuenta de administrador local es:
    - **Respuesta correcta:** Windows LAPS
    - **Clave:** Evita que una misma contraseña de administrador local permita moverse lateralmente por toda la red.
@@ -2450,7 +2480,7 @@ Como personal informático se le nombra parte del comité de traslado para la re
    - **Clave:** ssh host -l usuario comando ejecuta el comando en el equipo remoto con ese usuario (equivale a ssh usuario@host comando). id muestra el uid, el gid y los grupos.
 3. Le piden que en el servidor Linux añada una ruta que permita ir al destino 10.254.252.4 a través del gateway 10.253.1.254 que está conectado a un firewall. ¿Cómo lo haría?
    - **Respuesta correcta:** route add -net 10.254.252.4 netmask 255.255.255.0 gw 10.253.1.254
-   - **Clave:** La sintaxis clásica es route add -net destino netmask máscara gw puerta_de_enlace. En sistemas modernos el equivalente es ip route add 10.254.252.0/24 via 10.253.1.254.
+   - **Clave:** La sintaxis clásica es route add -net destino netmask máscara gw puerta_de_enlace. En sistemas modernos el equivalente es ip route add 10.254.252.0/24 via 10.253.1.254. Ojo: esta orden, tal como la dio por buena el tribunal, hoy da error («netmask doesn't match route address»), porque con -net el destino debe ser la dirección de la red (10.254.252.0). Para un solo equipo sería -host 10.254.252.4.
 4. ¿Cómo podría listar las rutas existentes y así cerciorarse de que la ruta anterior está bien añadida?
    - **Respuesta correcta:** ip route list
    - **Clave:** ip route list (o ip route show, o simplemente ip route) muestra la tabla de rutas; en la herramienta antigua, route -n.

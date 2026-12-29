@@ -1496,15 +1496,47 @@ Cómo enseñas:
   let exFilter = 'all';
   const bestFor = (e) => { const h = S.hist.filter((x) => (x.tipo === 'oficial' || x.tipo === 'oficial1') && String(x.tit || '').startsWith(e.titulo + ' ·')); return h.length ? Math.max(...h.map((x) => x.nota / 10)) : null; };
   let bld = { blqs: ['I', 'II', 'III', 'IV'], tema: '', origin: 'all', n: 20, mode: 'study', sups: false };
+  /* Supuestos: primero los del bloque que prepara, con lo que ya ha hecho de cada uno */
+  const supHecho = (s) => {
+    const r = (S.cfg.supH || {})[s.id]; if (r && +r.n > 0) return { n: +r.n, mejor: r.mejor == null || !isFinite(+r.mejor) ? null : +r.mejor };
+    const h = S.hist.filter((x) => x.tipo === 'sup' && x.tit === s.titulo && x.nota); // hechos antes de guardar este registro
+    return h.length ? { n: h.length, mejor: Math.max(...h.map((x) => x.nota / 2)) } : null;
+  };
+  const SUPCLAVE = (q) => String(q.q || '').replace(/\s+/g, ' ').trim().slice(0, 60).toLowerCase();
+  const supRepes = Object.fromEntries(SUPS.filter((s) => /_PI_/.test(s.id)).map((s) => {
+    const mejor = SUPS.filter((o) => /_LI_/.test(o.id) && o.b === s.b).map((o) => { const c = new Set(o.preguntas.map(SUPCLAVE)); return { o, n: s.preguntas.filter((q) => c.has(SUPCLAVE(q))).length }; }).sort((x, y) => y.n - x.n)[0];
+    return [s.id, mejor && mejor.n >= 5 ? mejor : null];
+  }));
+  const supOrden = (s) => (/_LI_/.test(s.id) ? 0 : s.id.startsWith('OF-') ? 2 : 1);
+  function supItem(s) {
+    const h = supHecho(s), of = s.id.startsWith('OF-'), rp = supRepes[s.id];
+    const hecho = h ? `<b>Hecho${h.n > 1 ? ` ${h.n} veces` : ''}</b>${h.mejor != null ? ` · mejor nota ${h.mejor.toFixed(1).replace('.', ',')} de 50` : ''}` : 'Sin hacer';
+    return `<div class="list-item" style="flex-wrap:wrap">${blqPill(s.b)}<span class="grow"><span class="title">${esc(s.titulo)}</span><br><span class="small muted">${s.preguntas.length} preguntas · ${of ? (/_PI_/.test(s.id) ? 'oficial INAP, promoción interna' : 'oficial INAP') : 'elaboración propia'} · ${hecho}${rp ? `<br>${rp.n} de sus ${s.preguntas.length} preguntas ya están en el de ingreso libre de ${esc(rp.o.anio)}.` : ''}</span></span><div class="row"><button class="btn ghost sm" type="button" data-act="supread" data-id="${esc(s.id)}">${ico('eye', 'sm')} Leer enunciado</button><button class="btn ${h ? 'secondary ' : ''}sm" type="button" data-act="sup" data-id="${esc(s.id)}">${h ? 'Repetir' : 'Practicar'} (${s.min || Math.round((s.n || 20) * 1.5)} min)</button></div></div>`;
+  }
+  function supsHTML() {
+    const de = (b) => SUPS.filter((s) => s.b === b).map((s, i) => [s, i]).sort((x, y) => supOrden(x[0]) - supOrden(y[0]) || String(y[0].anio || '').localeCompare(String(x[0].anio || '')) || x[1] - y[1]).map((x) => x[0]);
+    const grupo = (b) => { const l = de(b), n = l.filter(supHecho).length; return { l, n }; };
+    const mio = SUPN[S.cfg.sup] && S.cfg.sup ? S.cfg.sup : '', nom = { IV: 'Sistemas', III: 'Desarrollo' };
+    const cab = (b) => { const g = grupo(b); return `${nom[b]}: ${g.n} de ${g.l.length} hechos`; };
+    const sig = mio ? de(mio).find((s) => !supHecho(s)) : null;
+    const lista = (b) => `<div class="list">${de(b).map(supItem).join('')}</div>`;
+    const [p, q] = mio === 'III' ? ['III', 'IV'] : ['IV', 'III'];
+    return `<div class="section-title" id="supuestos"><h2>Supuestos prácticos</h2><span class="small muted">${cab(p)}</span></div>
+      <p class="small muted">En el examen eliges uno de los dos y vale la mitad de la nota. Puedes repetirlos las veces que quieras.</p>
+      ${sig ? `<div class="notice info" style="margin-bottom:12px"><b>Siguiente sin hacer:</b> ${esc(sig.titulo)}. <button class="btn sm" type="button" data-act="sup" data-id="${esc(sig.id)}">Practicarlo ahora</button></div>` : ''}
+      ${lista(p)}
+      <details class="card" style="margin-top:12px" id="supOtro" ${mio ? '' : 'open'}><summary>${cab(q)}${mio ? ' (no es el que preparas)' : ''}</summary>${lista(q)}</details>
+`;
+  }
   function vTests() {
     const dq = dueIds().length;
-    const ofs = SUPS.filter((s) => s.id.startsWith('OF-'));
     view().innerHTML = `
       <header class="page-head">
         <p class="eyebrow">Ejercicio único · 120 minutos</p>
         <h1>Tests y simulacros</h1>
         <p>${esc(PRG.examen.notas)}</p>
         <p class="small muted">Al empezar cualquier test eliges si se corrige al momento o al final.</p>
+        <button class="btn secondary sm" type="button" data-act="irsup">Ir a los supuestos prácticos</button>
       </header>
       <div class="grid c2">
         <section class="card pad-lg" aria-labelledby="simTit">
@@ -1558,10 +1590,7 @@ Cómo enseñas:
           </div>`; }).join('')}
       </div>
 
-      <div class="section-title"><h2>Supuestos prácticos</h2><span class="small muted">${ofs.length} oficiales + ${SUPS.length - ofs.length} de elaboración propia</span></div>
-      <div class="list">
-        ${SUPS.map((s) => `<div class="list-item" style="flex-wrap:wrap">${blqPill(s.b)}<span class="grow"><span class="title">${esc(s.titulo)}</span><br><span class="small muted">${s.preguntas.length} preguntas · ${s.id.startsWith('OF-') ? 'oficial INAP' : 'elaboración propia'}</span></span><div class="row"><button class="btn ghost sm" type="button" data-act="supread" data-id="${esc(s.id)}">${ico('eye', 'sm')} Leer enunciado</button><button class="btn sm" type="button" data-act="sup" data-id="${esc(s.id)}">Practicar (${s.min || Math.round((s.n || 20) * 1.5)} min)</button></div></div>`).join('')}
-      </div>
+      ${supsHTML()}
 
       <details class="card" style="margin-top:24px"><summary>Importar un examen propio en formato JSON</summary>
         <p class="small muted">Formato: {"titulo":"Mi examen","preguntas":[{"q":"…","o":["…","…","…","…"],"c":0,"b":"IV","t":7,"e":"explicación opcional"}]}. Se guarda solo en este dispositivo.</p>
@@ -1763,6 +1792,10 @@ Cómo enseñas:
         <div class="card kpi"><span>Tiempo</span><b>${fmtDur(elapsed)}</b><span>${(elapsed / 1000 / Math.max(1, ex.qs.length)).toFixed(0)} s por pregunta</span></div></div>`;
     }
     if (notaHist && ex.inst) head = `<div class="notice info" style="margin:12px 0 16px"><b>Hecho como práctica, con corrección al momento.</b> La nota es orientativa y no se guarda en tu historial ni en tu estimación de plaza. Tus aciertos y fallos sí cuentan para los repasos.</div>${head}`;
+    if (hasP2 && (ex.sups || []).length === 1) { // registro de supuestos hechos, también los de corrección al momento
+      const id = ex.sups[0], r = (SMAP[id] && supHecho(SMAP[id])) || { n: 0 }, p2 = score(ex, (q) => q.parte === 2 && scored(q));
+      if (p2.A + p2.E >= p2.n / 2) { S.cfg.supH = { ...(S.cfg.supH || {}), [id]: { n: r.n + 1, mejor: ex.inst ? r.mejor ?? null : Math.max(r.mejor ?? 0, p2.n50) } }; save('cfg'); }
+    }
     if (notaHist && !ex.inst) { S.hist.push({ tipo: ex.tipo, tit: ex.tit, fecha: Date.now(), ...notaHist }); S.hist = S.hist.slice(-100); save('hist'); }
     const dIdx = ex.qs.map((_, k) => k).filter((k) => ex.doubt[k] && ex.ans[k] !== null);
     const dA = dIdx.filter((k) => ex.ans[k] === ex.qs[k].c).length, dE = dIdx.length - dA, dNet = dA - dE * (ex.pen ?? 1 / 3);
@@ -2210,6 +2243,7 @@ Cómo enseñas:
     const a = ac.dataset.act;
     if (a === 'sim') startSim(($('input[name="simSup"]:checked') || {}).value || 'IV');
     else if (a === 'oficial' || a === 'oficial1') startOficial(ac.dataset.id, ($('#sup-' + CSS.escape(ac.dataset.id)) || {}).value || 'IV', a === 'oficial1');
+    else if (a === 'irsup') { const h = $('#supuestos'); h.scrollIntoView({ block: 'start' }); h.tabIndex = -1; h.focus({ preventScroll: true }); }
     else if (a === 'sup') startSupuesto(ac.dataset.id);
     else if (a === 'supread') { const s = SMAP[ac.dataset.id]; openSheet(s.titulo, `<div class="card" style="white-space:pre-line">${esc(s.contexto)}</div>${supImgs(s)}<div class="row" style="margin-top:14px"><button class="btn" type="button" data-act="sup" data-id="${esc(s.id)}">Practicar este supuesto</button></div><details style="margin-top:12px"><summary>Ver las ${s.preguntas.length} preguntas con solución</summary><ol class="small" style="padding-left:1.3em">${s.preguntas.map((q) => `<li style="margin:10px 0">${q.reserva ? '<span class="tiny muted">Reserva · </span>' : ''}${esc(q.q)}<br><b style="color:var(--ok)">${L[q.c]}) ${esc(q.o[q.c])}</b>${q.e ? `<br><span class="muted">${esc(q.e)}</span>` : ''}</li>`).join('')}</ol></details>`); }
     else if (a === 'tema') startTema(ac.dataset.k);
@@ -2242,7 +2276,7 @@ Cómo enseñas:
     else if (a === 'deshacer') deshacerImport();
     else if (a === 'copiano') { S.cfg.copiaNo = Date.now() + 3 * DAY; save('cfg'); const av = $('#copiaAviso'); if (av) av.remove(); }
     else if (a === 'importprog') { const f = $('#progFile'); f.onchange = () => { if (f.files[0]) importProg(f.files[0]); f.value = ''; }; f.click(); }
-    else if (a === 'reset') { if (await confirmDlg('Se borrarán estadísticas, fallos, repasos, historial, recuerdos y progreso de tarjetas. Tus apuntes, temas marcados y tarjetas propias se conservan. ¿Continuar?', 'Borrar')) { S.stats = {}; S.fallos = {}; S.srs = {}; S.hist = []; S.fc = {}; S.rec = {}; S.act = {}; S.streak = { days: 0, last: '' }; save('stats', 'fallos', 'srs', 'hist', 'fc', 'rec', 'act', 'streak'); toast('Estadísticas borradas.'); vProgress(); } }
+    else if (a === 'reset') { if (await confirmDlg('Se borrarán estadísticas, fallos, repasos, historial, recuerdos y progreso de tarjetas. Tus apuntes, temas marcados y tarjetas propias se conservan. ¿Continuar?', 'Borrar')) { S.stats = {}; S.fallos = {}; S.srs = {}; S.hist = []; S.fc = {}; S.rec = {}; S.act = {}; S.streak = { days: 0, last: '' }; delete S.cfg.supH; save('stats', 'fallos', 'srs', 'hist', 'fc', 'rec', 'act', 'streak', 'cfg'); toast('Estadísticas borradas.'); vProgress(); } }
   });
   document.addEventListener('change', (e) => {
     const tr = e.target.closest('[data-ttsrate]'); if (tr) { S.cfg.ttsRate = +tr.value; save('cfg'); if (TTS) { TTS.rate = +tr.value; speechSynthesis.cancel(); if (!TTS.paused) setTimeout(ttsSpeak, 50); } return; }

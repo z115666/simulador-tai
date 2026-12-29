@@ -16596,6 +16596,411 @@
    "c": 1,
    "e": "Gana el identificador de puente más BAJO: primero se compara la prioridad y, si empatan, la dirección MAC.",
    "src": "propia"
+  },
+  {
+   "id": "P1107",
+   "b": "IV",
+   "t": 10,
+   "q": "Dos routers comparten la IP virtual 10.0.0.1 con HSRP. El primero tiene prioridad 120 y el segundo, 100. ¿Cuál reenvía el tráfico?",
+   "o": [
+    "El de prioridad 120",
+    "Los dos, repartiéndose los paquetes",
+    "El que tenga la dirección IP más baja",
+    "El de prioridad 100"
+   ],
+   "c": 0,
+   "e": "En HSRP y VRRP gana la prioridad más alta, al revés que en STP. Solo reenvía el activo; el que reparte la carga es GLBP.",
+   "src": "propia"
+  },
+  {
+   "id": "P1108",
+   "b": "IV",
+   "t": 10,
+   "q": "¿Qué protocolo estándar, no propietario, permite que varios routers ofrezcan una puerta de enlace virtual?",
+   "o": [
+    "VRRP",
+    "HSRP",
+    "PAgP",
+    "GLBP"
+   ],
+   "c": 0,
+   "e": "VRRP está normalizado por el IETF (RFC 9568, que sustituye a la 5798). HSRP y GLBP son de Cisco. PAgP agrega enlaces y también es de Cisco.",
+   "src": "propia"
+  },
+  {
+   "id": "P1109",
+   "b": "IV",
+   "t": 10,
+   "q": "Un extremo de una agregación LACP está en «passive». ¿Cómo debe estar el otro para que se forme el canal?",
+   "o": [
+    "active",
+    "desirable",
+    "on",
+    "passive"
+   ],
+   "c": 0,
+   "e": "active inicia la negociación LACP y passive solo responde: dos passive no negocian nunca. desirable y auto son de PAgP, y on no negocia.",
+   "src": "propia"
+  },
+  {
+   "id": "P1110",
+   "b": "IV",
+   "t": 10,
+   "q": "¿Qué máscara inversa (wildcard) corresponde a la red 172.16.32.0/20 en una ACL de Cisco?",
+   "o": [
+    "0.0.15.255",
+    "0.0.240.255",
+    "255.255.240.0",
+    "0.0.31.255"
+   ],
+   "c": 0,
+   "e": "Se resta cada octeto de 255: 255.255.255.255 − 255.255.240.0 = 0.0.15.255.",
+   "src": "propia"
+  },
+  {
+   "id": "P1111",
+   "b": "IV",
+   "t": 10,
+   "q": "Un administrador crea una ACL con una sola línea, «deny tcp any any eq 23», y la aplica en una interfaz. ¿Qué ocurre?",
+   "o": [
+    "Se bloquea Telnet solo en el sentido de salida",
+    "No tiene efecto hasta añadir una línea permit",
+    "Se bloquea todo el tráfico, no solo Telnet",
+    "Se bloquea Telnet y se permite el resto"
+   ],
+   "c": 2,
+   "e": "Toda ACL termina en un deny implícito. Para bloquear solo Telnet hay que añadir después «permit ip any any».",
+   "src": "propia"
+  },
+  {
+   "id": "P1112",
+   "b": "IV",
+   "t": 10,
+   "q": "En un switch Cisco, tras cambiar la configuración se va la luz y los cambios se pierden. ¿Qué orden faltó?",
+   "o": [
+    "copy running-config startup-config",
+    "show running-config",
+    "copy startup-config running-config",
+    "reload"
+   ],
+   "c": 0,
+   "e": "La configuración en uso está en la RAM; la de arranque, en la NVRAM. La opción inversa carga la de arranque sobre la que está en uso.",
+   "src": "propia"
+  },
+  {
+   "id": "P1113",
+   "b": "IV",
+   "t": 10,
+   "q": "En la configuración «router on a stick», ¿qué orden asocia la subinterfaz g0/0.20 a la VLAN 20?",
+   "o": [
+    "vlan 20",
+    "encapsulation dot1q 20",
+    "switchport access vlan 20",
+    "channel-group 20 mode active"
+   ],
+   "c": 1,
+   "e": "Cada subinterfaz del router atiende una VLAN etiquetada con 802.1Q. switchport es de los puertos de un switch.",
+   "src": "propia"
+  },
+  {
+   "id": "P1114",
+   "b": "IV",
+   "t": 4,
+   "q": "¿Qué indica el estrato 16 en un servidor NTP?",
+   "o": [
+    "Que admite 16 clientes a la vez",
+    "Que su error es de 16 milisegundos",
+    "Que no está sincronizado",
+    "Que está conectado a un reloj atómico"
+   ],
+   "c": 2,
+   "e": "El estrato mide la distancia al reloj de referencia: 0 es el propio reloj, 1 el servidor conectado a él y así sucesivamente. El 16 significa sin sincronizar.",
+   "src": "propia"
+  },
+  {
+   "id": "P1115",
+   "b": "IV",
+   "t": 4,
+   "q": "¿Qué orden de Windows muestra de qué servidor toma la hora un equipo?",
+   "o": [
+    "w32tm /query /source",
+    "net time /set",
+    "w32tm /resync",
+    "time /t"
+   ],
+   "c": 0,
+   "e": "w32tm administra el servicio de hora de Windows. /resync fuerza la sincronización y time /t solo muestra la hora.",
+   "src": "propia"
+  },
+  {
+   "id": "P1116",
+   "b": "IV",
+   "t": 4,
+   "q": "¿Qué tipo de registro DNS usan los equipos para localizar un controlador de dominio?",
+   "o": [
+    "SRV",
+    "CNAME",
+    "PTR",
+    "MX"
+   ],
+   "c": 0,
+   "e": "Los controladores publican registros SRV, como _ldap._tcp.dc._msdcs.dominio. Por eso Active Directory no funciona si el cliente apunta a un DNS externo.",
+   "src": "propia"
+  },
+  {
+   "id": "P1117",
+   "b": "IV",
+   "t": 4,
+   "q": "Se modifica una zona en el servidor DNS primario (BIND), pero los secundarios siguen dando los datos antiguos. ¿Qué se olvidó con más probabilidad?",
+   "o": [
+    "Aumentar el número de serie del registro SOA",
+    "Reiniciar los equipos cliente",
+    "Abrir el puerto UDP 67 entre los servidores",
+    "Bajar el TTL de los registros MX"
+   ],
+   "c": 0,
+   "e": "El secundario compara el número de serie del SOA: si no ha subido, entiende que no hay cambios y no transfiere la zona.",
+   "src": "propia"
+  },
+  {
+   "id": "P1118",
+   "b": "IV",
+   "t": 4,
+   "q": "¿Qué orden une un servidor RHEL a un dominio de Active Directory?",
+   "o": [
+    "ldapsearch -b dominio.local",
+    "kinit dominio.local",
+    "realm join dominio.local",
+    "netdom join dominio.local"
+   ],
+   "c": 2,
+   "e": "realmd descubre el dominio y configura SSSD y Kerberos. kinit solo obtiene un tique, ldapsearch consulta el directorio y netdom es de Windows.",
+   "src": "propia"
+  },
+  {
+   "id": "P1119",
+   "b": "IV",
+   "t": 1,
+   "q": "¿Qué orden de Linux obliga a la usuaria ana a cambiar la contraseña en el siguiente inicio de sesión?",
+   "o": [
+    "chage -M 0 ana",
+    "chage -d 0 ana",
+    "passwd -l ana",
+    "usermod -L ana"
+   ],
+   "c": 1,
+   "e": "-d fija la fecha del último cambio; con 0 se considera caducada. passwd -l y usermod -L bloquean la contraseña.",
+   "src": "propia"
+  },
+  {
+   "id": "P1120",
+   "b": "IV",
+   "t": 1,
+   "q": "Tras modificar el fichero de una unidad de systemd, ¿qué hay que ejecutar antes de reiniciar el servicio?",
+   "o": [
+    "journalctl --flush",
+    "systemctl isolate multi-user.target",
+    "systemctl daemon-reload",
+    "systemctl enable servicio"
+   ],
+   "c": 2,
+   "e": "systemd guarda en memoria la definición de las unidades: sin daemon-reload reiniciaría el servicio con la antigua.",
+   "src": "propia"
+  },
+  {
+   "id": "P1121",
+   "b": "IV",
+   "t": 1,
+   "q": "¿Qué diferencia hay entre «systemctl disable» y «systemctl mask»?",
+   "o": [
+    "Son equivalentes: mask es el nombre antiguo de disable",
+    "mask oculta el servicio en los listados, pero sigue arrancando solo",
+    "disable detiene el servicio al momento; mask espera al siguiente reinicio",
+    "mask impide iniciar el servicio incluso a mano; disable solo quita el arranque automático"
+   ],
+   "c": 3,
+   "e": "mask enlaza la unidad a /dev/null, así que ningún usuario ni servicio puede iniciarla. Ninguna de las dos detiene un servicio en marcha, salvo que se añada --now.",
+   "src": "propia"
+  },
+  {
+   "id": "P1122",
+   "b": "IV",
+   "t": 1,
+   "q": "Se borró por error un usuario de Active Directory y la papelera de reciclaje estaba activada. ¿Qué cmdlet lo recupera?",
+   "o": [
+    "Enable-ADAccount",
+    "Undo-ADUser",
+    "Unlock-ADAccount",
+    "Restore-ADObject"
+   ],
+   "c": 3,
+   "e": "Se busca con Get-ADObject -IncludeDeletedObjects y se pasa a Restore-ADObject. Unlock desbloquea una cuenta y Enable habilita una deshabilitada.",
+   "src": "propia"
+  },
+  {
+   "id": "P1123",
+   "b": "IV",
+   "t": 1,
+   "q": "Un puesto muestra «Error en la relación de confianza entre esta estación de trabajo y el dominio principal». ¿Qué orden lo arregla sin sacarlo del dominio?",
+   "o": [
+    "Restart-Service Netlogon -Force",
+    "Test-ComputerSecureChannel -Repair",
+    "ipconfig /registerdns",
+    "gpupdate /force"
+   ],
+   "c": 1,
+   "e": "La contraseña de la cuenta del equipo ya no coincide con la del dominio. Con -Repair se restablece el canal seguro.",
+   "src": "propia"
+  },
+  {
+   "id": "P1124",
+   "b": "IV",
+   "t": 1,
+   "q": "¿Qué hace «icacls D:\\Datos /grant \"Profesores:(OI)(CI)M\"»?",
+   "o": [
+    "Da permiso de modificación a Profesores y lo hereda todo el contenido",
+    "Convierte a Profesores en propietario de la carpeta y de su contenido",
+    "Quita a Profesores los permisos heredados y deja solo lectura",
+    "Da control total a Profesores solo en la carpeta D:\\Datos"
+   ],
+   "c": 0,
+   "e": "M es modificar; (OI) hereda a los ficheros y (CI), a las subcarpetas. Para cambiar el propietario se usa takeown o icacls /setowner.",
+   "src": "propia"
+  },
+  {
+   "id": "P1125",
+   "b": "IV",
+   "t": 2,
+   "q": "En una SAN Fibre Channel, ¿dónde se configura el zoning?",
+   "o": [
+    "En el sistema operativo de cada servidor",
+    "En el servidor DHCP de la red de almacenamiento",
+    "En los switches de fibra",
+    "En la cabina de almacenamiento"
+   ],
+   "c": 2,
+   "e": "El zoning decide qué puertos o WWN se comunican. En la cabina se configura el LUN masking, que decide qué servidor ve cada LUN.",
+   "src": "propia"
+  },
+  {
+   "id": "P1126",
+   "b": "IV",
+   "t": 2,
+   "q": "El fichero /proc/mdstat de un servidor muestra «md0 : active raid1 … [2/1] [U_]». ¿Qué significa?",
+   "o": [
+    "Que el RAID 1 está completo y sincronizado",
+    "Que los datos se han perdido",
+    "Que hay un disco de reserva sin usar",
+    "Que el RAID 1 funciona con un solo disco"
+   ],
+   "c": 3,
+   "e": "[2/1] indica que debería haber dos discos y hay uno; la «_» señala el que falta. Se añade uno nuevo con mdadm /dev/md0 --add.",
+   "src": "propia"
+  },
+  {
+   "id": "P1127",
+   "b": "IV",
+   "t": 2,
+   "q": "El RTO de un servicio es de 4 horas y comprobar los datos después lleva 2 horas (WRT). ¿Cuál es el MTD mínimo compatible?",
+   "o": [
+    "2 horas",
+    "8 horas",
+    "6 horas",
+    "4 horas"
+   ],
+   "c": 2,
+   "e": "RTO + WRT ≤ MTD: 4 + 2 = 6 horas. El MTD es lo máximo que la organización aguanta sin el servicio.",
+   "src": "propia"
+  },
+  {
+   "id": "P1128",
+   "b": "IV",
+   "t": 2,
+   "q": "¿Qué fichero de PostgreSQL decide desde qué equipos y con qué método de autenticación se puede conectar cada usuario?",
+   "o": [
+    "pg_ident.conf",
+    "postgresql.conf",
+    "pg_hba.conf",
+    "recovery.signal"
+   ],
+   "c": 2,
+   "e": "Se lee en orden y vale la primera línea que coincide. postgresql.conf fija, entre otras cosas, en qué direcciones escucha el servidor (listen_addresses).",
+   "src": "propia"
+  },
+  {
+   "id": "P1129",
+   "b": "IV",
+   "t": 2,
+   "q": "Al compartir una carpeta por NFS con la opción root_squash, ¿qué ocurre con el usuario root del cliente?",
+   "o": [
+    "Se trata como un usuario sin privilegios en el servidor",
+    "Pasa a ser el propietario de todos los ficheros",
+    "No puede montar el recurso compartido",
+    "Conserva los privilegios de root en el servidor"
+   ],
+   "c": 0,
+   "e": "Es el comportamiento por defecto y evita que quien administra un cliente controle los ficheros del servidor. no_root_squash lo desactiva.",
+   "src": "propia"
+  },
+  {
+   "id": "P1130",
+   "b": "IV",
+   "t": 3,
+   "q": "¿Qué orden abre una consola en el contenedor «web», que ya está en ejecución?",
+   "o": [
+    "docker run -it web sh",
+    "docker exec -it web sh",
+    "docker attach --new web sh",
+    "docker start -it web sh"
+   ],
+   "c": 1,
+   "e": "exec ejecuta un proceso nuevo dentro de un contenedor en marcha. run crearía otro contenedor a partir de una imagen llamada «web».",
+   "src": "propia"
+  },
+  {
+   "id": "P1131",
+   "b": "IV",
+   "t": 3,
+   "q": "En Kubernetes, ¿qué ocurre cuando falla la sonda «readiness» de un Pod?",
+   "o": [
+    "El planificador lo mueve a otro nodo",
+    "Deja de recibir tráfico del Service, pero no se reinicia",
+    "El kubelet reinicia el contenedor",
+    "Se elimina y el Deployment vuelve a la versión anterior"
+   ],
+   "c": 1,
+   "e": "La sonda que provoca el reinicio es liveness. readiness solo dice si el Pod puede atender peticiones en ese momento.",
+   "src": "propia"
+  },
+  {
+   "id": "P1132",
+   "b": "IV",
+   "t": 3,
+   "q": "Se ejecuta «docker compose down -v». ¿Qué se pierde que no se perdería sin la -v?",
+   "o": [
+    "El fichero compose.yaml",
+    "Las imágenes descargadas",
+    "Los registros del demonio de Docker",
+    "Los volúmenes, con los datos guardados en ellos"
+   ],
+   "c": 3,
+   "e": "down elimina contenedores y redes. Con -v borra también los volúmenes declarados en el fichero y los anónimos.",
+   "src": "propia"
+  },
+  {
+   "id": "P1133",
+   "b": "IV",
+   "t": 3,
+   "q": "Hay que apagar un nodo de Kubernetes para mantenimiento. ¿Qué orden desaloja antes sus Pods?",
+   "o": [
+    "kubectl drain nodo1 --ignore-daemonsets",
+    "kubectl cordon nodo1",
+    "kubectl delete node nodo1",
+    "kubectl scale node nodo1 --replicas=0"
+   ],
+   "c": 0,
+   "e": "drain marca el nodo como no planificable y desaloja los Pods. cordon solo hace lo primero. Al terminar, kubectl uncordon.",
+   "src": "propia"
   }
  ],
  "supuestos": [
@@ -17329,287 +17734,362 @@
    "id": "S4-1",
    "b": "IV",
    "titulo": "Supuesto de Sistemas · Migración de una sede ministerial",
-   "contexto": "Una Subdirección General con 180 puestos va a renovar su infraestructura. Dispone de dos servidores físicos con Windows Server que se virtualizarán, un NAS para ficheros, una red plana 192.168.10.0/24 y una conexión a Internet con un único cortafuegos. Se pide segmentar la red, asegurar las copias, publicar una aplicación web interna para ciudadanos y permitir el teletrabajo de 60 personas, cumpliendo el ENS en categoría MEDIA.",
+   "contexto": "Una Subdirección General con 180 puestos renueva su infraestructura.\n\nSituación de partida:\n• Dos servidores físicos con Windows Server 2022 que se virtualizarán, en un dominio de Active Directory.\n• Un NAS para ficheros y copias de seguridad.\n• Una red plana 192.168.10.0/24, sin segmentar, con switches Cisco gestionables.\n• Una única conexión a Internet con un cortafuegos.\n\nSe pide:\n• Segmentar la red en VLAN y dar redundancia a la puerta de enlace con dos switches de capa 3.\n• Asegurar las copias frente a ransomware.\n• Publicar una aplicación web para la ciudadanía.\n• Permitir el teletrabajo de 60 personas.\n• Cumplir el ENS en categoría MEDIA.\n\nUsted es técnico del área de sistemas y comunicaciones.",
    "preguntas": [
     {
      "id": "S4-1-1",
-     "q": "Para separar puestos, servidores, impresoras y gestión en la misma infraestructura física se usarán:",
-     "o": [
-      "Hubs",
-      "Repetidores",
-      "Cables cruzados",
-      "VLAN 802.1Q"
-     ],
-     "c": 3,
-     "e": "Las VLAN segmentan lógicamente.",
      "b": "IV",
-     "t": 4
+     "t": 4,
+     "q": "Un mismo cable une dos switches y debe transportar las VLAN 10, 20 y 99. ¿Cómo se configura el puerto en cada extremo?",
+     "o": [
+      "switchport mode trunk",
+      "switchport access vlan 10,20,99",
+      "switchport port-security",
+      "switchport mode access"
+     ],
+     "c": 0,
+     "e": "Un enlace troncal lleva varias VLAN y etiqueta las tramas con 802.1Q. Un puerto de acceso pertenece a una sola VLAN, así que no admite una lista."
     },
     {
      "id": "S4-1-2",
-     "q": "Si se divide 192.168.10.0/24 en 4 subredes iguales, la máscara será:",
-     "o": [
-      "/26",
-      "/28",
-      "/27",
-      "/25"
-     ],
-     "c": 0,
-     "e": "4 subredes = 2 bits más: /26, con 62 hosts cada una.",
      "b": "IV",
-     "t": 7
+     "t": 7,
+     "q": "Divide 192.168.10.0/24 así: 100 puestos, 50 teléfonos, 25 servidores y 10 equipos de gestión. Asignando las subredes de mayor a menor, ¿cuál corresponde a los servidores?",
+     "o": [
+      "192.168.10.128/27",
+      "192.168.10.192/28",
+      "192.168.10.160/27",
+      "192.168.10.192/27"
+     ],
+     "c": 3,
+     "e": "VLSM: puestos, /25 (.0 a .127); teléfonos, /26 (.128 a .191); servidores, /27 (.192 a .223, 30 equipos); gestión, /28 (.224 a .239, 14 equipos). Una /28 no llega a 25."
     },
     {
      "id": "S4-1-3",
-     "q": "La dirección de difusión de la subred 192.168.10.64/26 es:",
+     "b": "IV",
+     "t": 7,
+     "q": "¿Cuál es la dirección de difusión de la subred de teléfonos, 192.168.10.128/26?",
      "o": [
-      "192.168.10.95",
-      "192.168.10.127",
-      "192.168.10.128",
+      "192.168.10.190",
+      "192.168.10.191",
+      "192.168.10.192",
       "192.168.10.255"
      ],
      "c": 1,
-     "e": "Rango .64–.127; difusión .127.",
-     "b": "IV",
-     "t": 7
+     "e": "Una /26 avanza de 64 en 64: 128 + 64 − 1 = 191. La .190 es el último teléfono posible y la .192, la red siguiente."
     },
     {
      "id": "S4-1-4",
-     "q": "Para que los equipos de distintas VLAN se comuniquen se necesita:",
-     "o": [
-      "Un punto de acceso",
-      "Un switch de capa 2 sin más",
-      "Un router o switch de capa 3",
-      "Un SAI"
-     ],
-     "c": 2,
-     "e": "Enrutamiento entre VLAN.",
      "b": "IV",
-     "t": 10
+     "t": 10,
+     "q": "Los equipos de la VLAN 10 deben llegar a los de la VLAN 20 a través de un switch de capa 3. ¿Qué hay que configurar en él?",
+     "o": [
+      "La misma dirección IP en todos los puertos de las dos VLAN",
+      "ip routing y una interfaz virtual (SVI) con dirección IP en cada VLAN",
+      "Un puerto de acceso que pertenezca a la vez a las dos VLAN",
+      "ip default-gateway con la dirección del cortafuegos"
+     ],
+     "c": 1,
+     "e": "La IP de cada SVI es la puerta de enlace de su VLAN, e ip routing activa el encaminamiento. ip default-gateway solo sirve para administrar un switch de capa 2."
     },
     {
      "id": "S4-1-5",
-     "q": "El hipervisor adecuado para virtualizar los servidores en producción es de tipo:",
-     "o": [
-      "Contenedor Docker",
-      "Emulador",
-      "1 (bare metal)",
-      "2, sobre Windows 10"
-     ],
-     "c": 2,
-     "e": "Tipo 1: ESXi, Hyper-V, KVM.",
      "b": "IV",
-     "t": 2
+     "t": 2,
+     "q": "En los servidores se instalará el rol de Hyper-V. ¿Qué tipo de hipervisor es?",
+     "o": [
+      "De tipo 2 solo si las máquinas virtuales son Linux",
+      "Un contenedor de sistema",
+      "De tipo 2, porque antes se instala Windows Server",
+      "De tipo 1"
+     ],
+     "c": 3,
+     "e": "Al activar Hyper-V, el hipervisor queda directamente sobre el hardware y el propio Windows pasa a ejecutarse en la partición principal. Es el error habitual: parece de tipo 2 y es de tipo 1."
     },
     {
      "id": "S4-1-6",
-     "q": "La aplicación web para ciudadanos debe ubicarse en:",
-     "o": [
-      "El NAS",
-      "Una DMZ",
-      "La VLAN de usuarios",
-      "La VLAN de gestión"
-     ],
-     "c": 1,
-     "e": "Servicios expuestos en la DMZ.",
      "b": "IV",
-     "t": 9
+     "t": 9,
+     "q": "La aplicación web para la ciudadanía consulta una base de datos interna. ¿Cuál es la ubicación adecuada?",
+     "o": [
+      "Los dos en la VLAN de usuarios, detrás del mismo cortafuegos",
+      "Los dos servidores en la DMZ, para no abrir ningún puerto hacia la red interna",
+      "El servidor web en la DMZ y la base de datos en la red interna, abriendo solo el puerto necesario entre los dos",
+      "El servidor web en la red interna, con una redirección del puerto 443 desde Internet"
+     ],
+     "c": 2,
+     "e": "En la DMZ va solo lo expuesto a Internet. Si comprometen el servidor web, el cortafuegos interno todavía protege los datos."
     },
     {
      "id": "S4-1-7",
-     "q": "La configuración TLS del servidor web público debe ofrecer como mínimo:",
-     "o": [
-      "TLS 1.2 o superior",
-      "HTTP en el puerto 80",
-      "SSL 3.0",
-      "FTP anónimo"
-     ],
-     "c": 0,
-     "e": "Protocolos obsoletos deshabilitados.",
      "b": "IV",
-     "t": 8
+     "t": 8,
+     "q": "Un análisis del servidor web indica que acepta TLS 1.0, 1.1, 1.2 y 1.3. ¿Qué debe hacer?",
+     "o": [
+      "Desactivar TLS 1.3, porque no es compatible con HTTP/2",
+      "Desactivar TLS 1.0 y 1.1",
+      "Dejar solo TLS 1.1 y 1.2",
+      "Nada: cliente y servidor siempre eligen la versión más alta"
+     ],
+     "c": 1,
+     "e": "El CCN admite TLS 1.2 como mínimo y recomienda TLS 1.3. Dejar activas las versiones antiguas permite forzar una negociación a la baja (downgrade)."
     },
     {
      "id": "S4-1-8",
-     "q": "Para el teletrabajo seguro de 60 personas la solución más adecuada es:",
-     "o": [
-      "Telnet",
-      "Compartir el NAS por HTTP",
-      "Una VPN con autenticación multifactor",
-      "Abrir RDP a Internet"
-     ],
-     "c": 2,
-     "e": "VPN + MFA.",
      "b": "IV",
-     "t": 9
+     "t": 9,
+     "q": "60 personas teletrabajarán con portátiles de la organización. ¿Qué solución cumple mejor los requisitos de seguridad?",
+     "o": [
+      "Escritorio remoto publicado en Internet en un puerto distinto del 3389",
+      "VPN PPTP con contraseñas de 14 caracteres",
+      "VPN de sitio a sitio entre cada domicilio y la sede",
+      "VPN de acceso remoto con autenticación multifactor"
+     ],
+     "c": 3,
+     "e": "La VPN de sitio a sitio une redes, no personas. Cambiar el puerto de RDP no lo protege y PPTP está roto criptográficamente."
     },
     {
      "id": "S4-1-9",
-     "q": "La cabecera que obliga a los navegadores a usar siempre HTTPS con el portal es:",
-     "o": [
-      "ETag",
-      "CORS",
-      "Cache-Control",
-      "HSTS"
-     ],
-     "c": 3,
-     "e": "Strict-Transport-Security.",
      "b": "IV",
-     "t": 8
+     "t": 8,
+     "q": "¿Qué cabecera obliga al navegador a usar siempre HTTPS con el portal durante el tiempo indicado?",
+     "o": [
+      "Access-Control-Allow-Origin",
+      "Strict-Transport-Security",
+      "X-Content-Type-Options",
+      "Content-Security-Policy"
+     ],
+     "c": 1,
+     "e": "Es HSTS: con max-age, el navegador recuerda que debe usar HTTPS. Content-Security-Policy limita de dónde se cargan los recursos; la de Access-Control es de CORS, y X-Content-Type-Options evita que el navegador adivine el tipo de contenido."
     },
     {
      "id": "S4-1-10",
-     "q": "Con copias completas los domingos y diferenciales el resto de días, para restaurar el jueves se necesita:",
+     "b": "IV",
+     "t": 2,
+     "q": "Hay copia completa el domingo por la noche y diferencial cada noche de lunes a sábado. El servidor falla el jueves a mediodía. ¿Qué hay que restaurar?",
      "o": [
       "La completa del domingo y la diferencial del jueves",
-      "La del miércoles",
-      "Todas las diferenciales",
-      "Solo la del jueves"
+      "La completa del domingo y las diferenciales del lunes, martes y miércoles",
+      "Solo la diferencial del miércoles",
+      "La completa del domingo y la diferencial del miércoles"
      ],
-     "c": 0,
-     "e": "La diferencial acumula desde la completa.",
-     "b": "IV",
-     "t": 2
+     "c": 3,
+     "e": "La del jueves aún no se ha hecho: el fallo es a mediodía. Cada diferencial acumula todo lo cambiado desde la completa, así que basta la última. Con incrementales harían falta las tres."
     },
     {
      "id": "S4-1-11",
-     "q": "Para proteger las copias frente a ransomware se recomienda:",
-     "o": [
-      "No cifrarlas",
-      "Borrarlas cada día",
-      "Una copia inmutable o desconectada (offline)",
-      "Guardarlas en el mismo servidor"
-     ],
-     "c": 2,
-     "e": "Inmutabilidad o air-gap.",
      "b": "IV",
-     "t": 2
+     "t": 2,
+     "q": "El ransomware cifró también las copias que estaban en el NAS. ¿Qué medida lo habría evitado?",
+     "o": [
+      "Configurar el NAS en RAID 6",
+      "Hacer las copias en el mismo NAS cada hora, en vez de cada noche",
+      "Comprimir las copias con contraseña",
+      "Mantener una copia inmutable o desconectada de la red"
+     ],
+     "c": 3,
+     "e": "Es el «1» añadido en la regla 3-2-1-1-0. RAID protege del fallo de un disco, no del cifrado: replica también los ficheros dañados."
     },
     {
      "id": "S4-1-12",
-     "q": "La categoría MEDIA del ENS se determina:",
-     "o": [
-      "Por el número de usuarios",
-      "Por el nivel más alto de las dimensiones de seguridad de la información y los servicios",
-      "Libremente",
-      "Por el presupuesto"
-     ],
-     "c": 1,
-     "e": "Se valora el impacto en cada dimensión.",
      "b": "I",
-     "t": 8
+     "t": 8,
+     "q": "Un sistema tiene confidencialidad en nivel BAJO, integridad en MEDIO, disponibilidad en MEDIO, y autenticidad y trazabilidad en BAJO. ¿Qué categoría le corresponde en el ENS?",
+     "o": [
+      "MEDIA",
+      "BÁSICA",
+      "La media ponderada de las cinco dimensiones",
+      "ALTA"
+     ],
+     "c": 0,
+     "e": "La categoría es la del nivel más alto alcanzado por cualquiera de sus dimensiones (RD 311/2022, anexo I). Aquí es MEDIO, luego categoría MEDIA."
     },
     {
      "id": "S4-1-13",
-     "q": "El registro centralizado de eventos para detectar incidentes se realiza con un:",
+     "b": "IV",
+     "t": 5,
+     "q": "Se quieren relacionar los registros de los servidores, el cortafuegos y los puestos para detectar ataques. ¿Qué herramienta corresponde?",
      "o": [
-      "CRM",
-      "ERP",
+      "EDR",
+      "WAF",
       "SIEM",
-      "CMS"
+      "DLP"
      ],
      "c": 2,
-     "e": "Security Information and Event Management.",
-     "b": "IV",
-     "t": 5
+     "e": "El SIEM centraliza y correlaciona registros de muchas fuentes. El EDR vigila cada puesto, el WAF filtra el tráfico de una aplicación web y el DLP evita fugas de datos."
     },
     {
      "id": "S4-1-14",
-     "q": "El protocolo para sincronizar la hora de todos los equipos (clave para la trazabilidad) es:",
+     "b": "IV",
+     "t": 4,
+     "q": "Desde ayer, varios puestos no pueden iniciar sesión en el dominio y su reloj va 12 minutos adelantado. ¿Cuál es la causa?",
      "o": [
-      "NTP",
-      "SNMP",
-      "SMTP",
-      "LDAP"
+      "Kerberos rechaza desfases de más de 5 minutos con el controlador de dominio",
+      "El catálogo global no admite equipos con otra zona horaria",
+      "LDAP cifra las consultas con la hora local",
+      "La directiva de contraseñas caduca al cambiar la hora"
      ],
      "c": 0,
-     "e": "Network Time Protocol.",
-     "b": "IV",
-     "t": 4
+     "e": "5 minutos es la tolerancia por defecto. Se corrige sincronizando con w32tm /resync y revisando que el emulador de PDC tome la hora de una fuente NTP fiable."
     },
     {
      "id": "S4-1-15",
-     "q": "Para autenticar el acceso de los equipos a los puertos del switch se usa:",
+     "b": "IV",
+     "t": 4,
+     "q": "Se quiere que un puerto del switch solo dé acceso a la red cuando el usuario o el equipo se autentique. ¿Qué papel tiene el switch en 802.1X?",
      "o": [
-      "802.1X con RADIUS",
-      "STP",
-      "WEP",
-      "VRRP"
+      "Autenticador",
+      "Servidor de autenticación",
+      "Suplicante",
+      "Entidad de certificación"
      ],
      "c": 0,
-     "e": "Control de acceso basado en puerto.",
-     "b": "IV",
-     "t": 4
+     "e": "El suplicante es el equipo que pide acceso; el switch es el autenticador, que abre o cierra el puerto; y el servidor de autenticación, normalmente RADIUS, es quien decide."
     },
     {
      "id": "S4-1-16",
-     "q": "Para alta disponibilidad de la puerta de enlace entre dos routers se emplea:",
+     "b": "IV",
+     "t": 10,
+     "q": "Los dos switches de capa 3, uno de Cisco y otro de un fabricante distinto, deben compartir la puerta de enlace virtual de cada VLAN. ¿Qué protocolo se usa?",
      "o": [
-      "ARP",
-      "ICMP",
-      "VRRP/HSRP",
-      "RIP v1"
+      "HSRP",
+      "LACP",
+      "VRRP",
+      "GLBP"
      ],
      "c": 2,
-     "e": "Redundancia de primer salto.",
-     "b": "IV",
-     "t": 10
+     "e": "VRRP es el estándar abierto (RFC 9568). HSRP y GLBP son de Cisco. LACP agrega enlaces: no da redundancia de puerta de enlace."
     },
     {
      "id": "S4-1-17",
-     "q": "Las contraseñas de las cuentas de servicio deben:",
-     "o": [
-      "Guardarse en un Excel",
-      "Ser robustas, únicas y gestionadas con un gestor de secretos",
-      "Ser iguales en todos los servidores",
-      "No caducar nunca y compartirse"
-     ],
-     "c": 1,
-     "e": "Buenas prácticas y ENS.",
      "b": "IV",
-     "t": 5
+     "t": 5,
+     "q": "Varios servicios del dominio se ejecutan con una cuenta cuya contraseña no se cambia desde hace años. ¿Qué solución ofrece Active Directory?",
+     "o": [
+      "Windows LAPS en los controladores de dominio",
+      "Una única cuenta de administrador del dominio para todos los servicios",
+      "Cuentas de servicio administradas de grupo (gMSA)",
+      "Marcar «La contraseña nunca caduca» y guardarla en un fichero cifrado"
+     ],
+     "c": 2,
+     "e": "Con una gMSA, el dominio genera y cambia la contraseña (cada 30 días por defecto) y nadie tiene que conocerla. LAPS gestiona la del administrador local de cada equipo."
     },
     {
      "id": "S4-1-18",
-     "q": "Para que el NAS ofrezca recursos compartidos a equipos Windows se usa:",
-     "o": [
-      "SMB",
-      "SNMP",
-      "iSCSI",
-      "NFS exclusivamente"
-     ],
-     "c": 0,
-     "e": "SMB/CIFS.",
      "b": "IV",
-     "t": 2
+     "t": 2,
+     "q": "Una carpeta del servidor de ficheros tiene «Control total» para Todos en el recurso compartido y «Lectura» para el grupo Consulta en NTFS. ¿Qué puede hacer por red un miembro de Consulta?",
+     "o": [
+      "Leer y modificar, pero no borrar",
+      "Nada, porque los permisos se contradicen",
+      "Todo, porque el recurso compartido tiene prioridad",
+      "Solo leer"
+     ],
+     "c": 3,
+     "e": "Entre el permiso del recurso compartido y el NTFS se aplica el más restrictivo. En local, sin pasar por la red, solo cuenta el NTFS."
     },
     {
      "id": "S4-1-19",
-     "q": "El sistema que distribuye actualizaciones de Windows de forma centralizada en la red local es:",
+     "b": "IV",
+     "t": 1,
+     "q": "WSUS distribuye las actualizaciones de Windows en la red local. ¿Cuál es su situación?",
      "o": [
-      "DHCP",
-      "WSUS",
-      "DFS",
-      "IIS"
+      "Se retiró de todas las versiones de Windows Server en 2024",
+      "En desuso: sigue funcionando y con soporte en Windows Server 2025, pero sin novedades",
+      "Lo sustituye MECM, que no necesita WSUS para nada",
+      "Solo funciona si hay una suscripción de Microsoft Intune"
      ],
      "c": 1,
-     "e": "Windows Server Update Services.",
-     "b": "IV",
-     "t": 1
+     "e": "Microsoft anunció que está en desuso en septiembre de 2024 y recomienda Intune, Windows Autopatch y Azure Update Manager. MECM (antes SCCM) usa WSUS por debajo."
     },
     {
      "id": "S4-1-20",
-     "q": "Ante un incidente grave en un sistema del ENS, se debe notificar al:",
-     "o": [
-      "CCN-CERT",
-      "Defensor del Pueblo",
-      "Consejo de Transparencia",
-      "INCIBE-CERT"
-     ],
-     "c": 0,
-     "e": "El CCN-CERT es el CERT gubernamental para el sector público.",
      "b": "I",
-     "t": 8
+     "t": 8,
+     "q": "La aplicación sufre un incidente de seguridad con impacto significativo. ¿A quién debe notificarlo la Subdirección General según el ENS?",
+     "o": [
+      "Al INCIBE-CERT, que atiende a todas las entidades públicas y privadas",
+      "A la Agencia Española de Protección de Datos, en todos los casos",
+      "Al Centro de Operaciones de Red SARA en el plazo de un mes",
+      "Al Centro Criptológico Nacional, a través del CCN-CERT"
+     ],
+     "c": 3,
+     "e": "Las entidades públicas notifican al CCN (artículo 33). Al INCIBE-CERT notifican las empresas que les prestan servicios. A la AEPD, solo si hay una brecha de datos personales con riesgo."
+    },
+    {
+     "id": "S4-1-21",
+     "b": "IV",
+     "t": 10,
+     "q": "En el switch principal se ejecuta «standby 10 priority 110», pero al volver de una avería no recupera el papel activo. ¿Qué falta?",
+     "o": [
+      "spanning-tree portfast",
+      "standby 10 priority 90",
+      "standby 10 preempt",
+      "channel-group 10 mode active"
+     ],
+     "c": 2,
+     "e": "En HSRP, la prioridad más alta gana, pero no desplaza al router que ya está activo si no se configura preempt. En VRRP ese comportamiento viene activado.",
+     "reserva": true
+    },
+    {
+     "id": "S4-1-22",
+     "b": "IV",
+     "t": 2,
+     "q": "Para volver a un punto anterior se piensa guardar meses de instantáneas (snapshots) de las máquinas virtuales. ¿Por qué no sustituyen a las copias?",
+     "o": [
+      "Porque no guardan los cambios hechos en la memoria ni la configuración de la máquina",
+      "Porque dependen del disco original y suelen estar en el mismo almacenamiento",
+      "Porque Hyper-V las borra pasadas 24 horas",
+      "Porque solo se pueden hacer con la máquina apagada"
+     ],
+     "c": 1,
+     "e": "Si se pierde el almacenamiento, se pierden también. Además, mantenerlas mucho tiempo ocupa espacio y reduce el rendimiento. Sirven para volver atrás tras un cambio, no como copia.",
+     "reserva": true
+    },
+    {
+     "id": "S4-1-23",
+     "b": "IV",
+     "t": 9,
+     "q": "¿Qué orden de Cisco permite que la red de puestos, 192.168.10.0/25, acceda solo por HTTPS al servidor 192.168.10.200?",
+     "o": [
+      "permit tcp 192.168.10.0 255.255.255.128 host 192.168.10.200 eq 443",
+      "permit ip 192.168.10.0 0.0.0.127 host 192.168.10.200 eq 443",
+      "permit tcp 192.168.10.0 0.0.0.127 host 192.168.10.200 eq 443",
+      "permit tcp host 192.168.10.200 192.168.10.0 0.0.0.127 eq 443"
+     ],
+     "c": 2,
+     "e": "Las ACL usan la máscara invertida: /25 es 0.0.0.127. El orden es protocolo, origen, destino y puerto. Con «ip» no se pueden indicar puertos. El resto queda bloqueado por el deny implícito.",
+     "reserva": true
+    },
+    {
+     "id": "S4-1-24",
+     "b": "IV",
+     "t": 4,
+     "q": "Tras segmentar la red, los puestos de la VLAN 10 reciben direcciones 169.254.x.x. El servidor DHCP está en la VLAN 20. ¿Qué falta?",
+     "o": [
+      "Una ruta estática en cada puesto hacia la VLAN 20",
+      "ip helper-address en el puerto del servidor DHCP",
+      "ip helper-address en la interfaz de la VLAN 10",
+      "switchport mode trunk en los puertos de los puestos"
+     ],
+     "c": 2,
+     "e": "La petición DHCP es una difusión y no pasa de una VLAN a otra. El agente de retransmisión se configura donde están los clientes y la reenvía al servidor como unidifusión.",
+     "reserva": true
+    },
+    {
+     "id": "S4-1-25",
+     "b": "IV",
+     "t": 1,
+     "q": "Se copian los datos al servidor nuevo con «robocopy D:\\Datos \\\\srv2\\Datos /MIR». ¿Qué efecto tiene /MIR?",
+     "o": [
+      "Copia también los permisos, los propietarios y la auditoría",
+      "Deja el destino idéntico al origen y borra lo que sobre en él",
+      "Crea un espejo RAID 1 entre los dos servidores",
+      "Copia solo los ficheros nuevos y nunca borra"
+     ],
+     "c": 1,
+     "e": "/MIR equivale a /E más /PURGE. Si se ejecuta con el origen y el destino cambiados, se pierden datos. Para copiar los permisos hace falta /SEC, y /COPYALL para todo.",
+     "reserva": true
     }
    ]
   },
@@ -18154,7 +18634,7 @@
      "id": "S4-3-13",
      "b": "IV",
      "t": 5,
-     "q": "Según la guía NIST SP 800-61, tras la detección y el análisis de un incidente vienen las fases de:",
+     "q": "Tras detectar y analizar el incidente, ¿qué fases siguen en el ciclo clásico de respuesta (NIST SP 800-61, revisión 2)?",
      "o": [
       "Diseño, construcción e implantación",
       "Planificación y presupuesto",
@@ -18162,7 +18642,7 @@
       "Contención, erradicación y recuperación"
      ],
      "c": 3,
-     "e": "Las fases son: preparación; detección y análisis; contención, erradicación y recuperación; y actividad posterior al incidente."
+     "e": "Ciclo clásico: preparación; detección y análisis; contención, erradicación y recuperación; y actividad posterior al incidente. La revisión 3, de abril de 2025, ya no lo presenta así: lo reorganiza con las funciones del marco CSF 2.0 (gobernar, identificar, proteger, detectar, responder y recuperar)."
     },
     {
      "id": "S4-3-14",
