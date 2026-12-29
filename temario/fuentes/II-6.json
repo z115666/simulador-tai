@@ -259,7 +259,7 @@
     "Voz: reconocimiento (voz a texto) y síntesis (texto a voz).",
     "Otros: sistemas de recomendación, detección de anomalías y fraude, mantenimiento predictivo, robótica, optimización y planificación.",
     "En la Administración: asistentes de atención a la ciudadanía, clasificación y extracción de datos de documentos y expedientes, detección de fraude en subvenciones y prestaciones, traducción a lenguas cooficiales, apoyo a la redacción, análisis de grandes volúmenes de datos, ciberseguridad (detección de anomalías en registros) y ayuda a la programación.",
-    "Herramientas: Python (scikit-learn, PyTorch, TensorFlow/Keras, pandas), notebooks Jupyter, R. Machine Learning Services de SQL Server ejecuta scripts de Python y R dentro de la propia base de datos, sin sacar los datos (preguntado en 2023). Desde SQL Server 2022 el instalador ya no incluye los entornos de R y Python: se instalan aparte. Plataformas en la nube de los grandes proveedores para entrenar y desplegar modelos."
+    "Herramientas: Python (scikit-learn, PyTorch, TensorFlow/Keras, pandas), notebooks Jupyter, R. Machine Learning Services de SQL Server (con los paquetes de Microsoft RevoScaleR para R, preguntado en 2023, y revoscalepy para Python, que transforman, resumen y modelan grandes volúmenes de datos) ejecuta scripts de Python y R dentro de la propia base de datos, sin sacar los datos (preguntado en 2023). Desde SQL Server 2022 el instalador ya no incluye los entornos de R y Python: se instalan aparte. Plataformas en la nube de los grandes proveedores para entrenar y desplegar modelos."
    ],
    "p": null
   },

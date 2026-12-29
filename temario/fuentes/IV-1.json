@@ -137,7 +137,7 @@
    "lista": [
     "IIS: servidor web de Windows. Administración con inetmgr y con appcmd: appcmd add backup «nombre» crea una copia de la configuración y appcmd list backup lista las copias; appcmd restore backup restaura. iisreset reinicia IIS (iisreset /restart).",
     "Servicios de aplicaciones Java (Tomcat) en Linux: systemctl restart tomcat; en Windows como servicio: net stop/start o Restart-Service.",
-    "Servidores web en Linux: Apache httpd (apachectl configtest) y Nginx (nginx -t comprueba la sintaxis; ficheros en /etc/nginx/)."
+    "Servidores web en Linux: Apache httpd (apachectl configtest; directorio /etc/httpd en RHEL y /etc/apache2 en Debian) y Nginx (nginx -t comprueba la sintaxis; ficheros en /etc/nginx/)."
    ]
   },
   {
@@ -438,7 +438,8 @@
    "lista": [
     "Install-WindowsFeature no instala las consolas de administración si no añades -IncludeManagementTools. Instalar el rol NO convierte el servidor en controlador de dominio: después hay que promoverlo con Install-ADDSDomainController o Install-ADDSForest.",
     "PowerShell 7 (antes PowerShell Core) es de código abierto y funciona en Windows, Linux y macOS. Windows PowerShell 5.1 viene con Windows.",
-    "WSUS distribuye las actualizaciones de Microsoft dentro de la organización. Está en desuso (deprecated) desde septiembre de 2024: funciona y tiene soporte en Windows Server 2025 y anteriores, pero sin novedades. Windows Server 2028, anunciado en noviembre de 2026 y aún en versión preliminar, ya no lo incluye, ni tampoco WMIC, VBScript ni WINS. Microsoft recomienda Intune y Windows Autopatch para puestos y Azure Update Manager para servidores."
+    "WSUS distribuye las actualizaciones de Microsoft dentro de la organización. Está en desuso (deprecated) desde septiembre de 2024: funciona y tiene soporte en Windows Server 2025 y anteriores, pero sin novedades. Windows Server 2028, anunciado en noviembre de 2026 y aún en versión preliminar, ya no lo incluye, ni tampoco WMIC, VBScript ni WINS. Microsoft recomienda Intune y Windows Autopatch para puestos y Azure Update Manager para servidores.",
+    "net accounts también fija la directiva: /minpwlen:12 (longitud mínima), /maxpwage:90 (caducidad en días) y /lockoutthreshold:5 (bloqueo tras 5 fallos). net localgroup sin parámetros lista los grupos locales; con el nombre de uno, sus miembros."
    ]
   },
   {
@@ -451,7 +452,8 @@
     "ITIL: incidencia (interrupción de un servicio; se busca restaurarlo), problema (causa de una o varias incidencias), error conocido (causa identificada con solución provisional), cambio y petición de servicio. CMDB: base de datos de elementos de configuración.",
     "Prioridad = impacto × urgencia. SLA: acuerdo con el cliente; OLA: acuerdo interno; UC: contrato con un proveedor.",
     "Apache: SSLSessionCacheTimeout fija los segundos que se conserva una sesión TLS en la caché (preguntado); Timeout y KeepAliveTimeout regulan las conexiones. apachectl configtest valida la configuración antes de recargar.",
-    "Tomcat: servidor de servlets y JSP. Configuración en server.xml y web.xml; aplicaciones en webapps; puerto 8080 por defecto."
+    "Tomcat: servidor de servlets y JSP. Configuración en server.xml y web.xml; aplicaciones en webapps; puerto 8080 por defecto.",
+    "Varios dominios en un mismo Apache: un bloque <VirtualHost *:80> por sitio, con ServerName, ServerAlias y DocumentRoot (preguntado; «VirtualDomain» no existe). Si la petición no coincide con ningún nombre, responde el PRIMERO definido. apachectl -S los lista. En Nginx el equivalente es el bloque server con server_name; en IIS, el sitio con su enlace (binding) y nombre de host."
    ]
   },
   {
@@ -567,7 +569,7 @@
   {
    "h": "18. Cómo lo pregunta el tribunal",
    "lista": [
-    "Primera parte (75 preguntas oficiales entre 2018 y 2025): órdenes de Linux (chmod, mkdir -p, kill, hostname -f, apt update, tar, fsck), de Windows (sfc, DISM, chkdsk, ipconfig, net localgroup, robocopy), Active Directory (FSMO, GPO, PSO) y tipos de mantenimiento.",
+    "Primera parte (64 preguntas oficiales entre 2018 y 2025): órdenes de Linux (chmod, mkdir -p, kill, hostname -f, apt update, tar, fsck), de Windows (sfc, DISM, chkdsk, ipconfig, net localgroup, robocopy), Active Directory (FSMO, GPO, PSO) y tipos de mantenimiento.",
     "Supuesto del Bloque IV: casi siempre hay preguntas de diagnóstico: «el servicio no arranca» (systemctl status y journalctl), «no hay conexión» (ip route, ss, firewall-cmd), «disco lleno» (df -h, du -sh, lvextend -r), «replicación de AD» (repadmin, dcdiag), «copia de seguridad» (tar o robocopy) y versión del sistema (cat /etc/os-release, uname -r).",
     "Técnica: lee bien las opciones de cada orden (un solo guion, mayúsculas, el orden de origen y destino) porque las respuestas incorrectas suelen diferir en un detalle."
    ]

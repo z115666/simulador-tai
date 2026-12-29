@@ -28,12 +28,12 @@
    "url": "https://docs.spring.io/spring-boot/"
   }
  ],
- "resumen": "Tema troncal del Bloque III con altísima presencia en el test y en el supuesto práctico de Desarrollo (67 preguntas oficiales entre 2018 y 2025). Cubre los dos grandes ecosistemas empresariales utilizados en la Administración General del Estado: la arquitectura Java / Jakarta EE (JVM, compilador JIT, perfiles de Jakarta EE, transición javax.* a jakarta.*, Servlets, Faces, CDI, EJB, JAX-RS, JMS, JPA/Hibernate/EclipseLink, JDBC y sus 4 tipos de drivers, JAXB, StAX, MicroProfile, Spring Boot, Maven y servidores de aplicaciones) y la plataforma .NET de código abierto (CLI, CLR, CIL, CTS, CLS, ensamblados bajo demanda, lenguajes C#/F#/VB, NuGet, ASP.NET Core, Razor, Blazor, ADO.NET, Entity Framework Core, .NET MAUI, POCO, tipos anulables, seguridad y despliegue).",
+ "resumen": "Tema troncal del Bloque III con altísima presencia en el test y en el supuesto práctico de Desarrollo (56 preguntas oficiales entre 2018 y 2025). Cubre los dos grandes ecosistemas empresariales utilizados en la Administración General del Estado: la arquitectura Java / Jakarta EE (JVM, compilador JIT, perfiles de Jakarta EE, transición javax.* a jakarta.*, Servlets, Faces, CDI, EJB, JAX-RS, JMS, JPA/Hibernate/EclipseLink, JDBC y sus 4 tipos de drivers, JAXB, StAX, MicroProfile, Spring Boot, Maven y servidores de aplicaciones) y la plataforma .NET de código abierto (CLI, CLR, CIL, CTS, CLS, ensamblados bajo demanda, lenguajes C#/F#/VB, NuGet, ASP.NET Core, Razor, Blazor, ADO.NET, Entity Framework Core, .NET MAUI, POCO, tipos anulables, seguridad y despliegue).",
  "clave": [
   "Versiones vigentes (diciembre 2026): Java 25 LTS (sept. 2025, tras Java 21 LTS y 17 LTS), Jakarta EE 11 (Platform GA junio 2025), .NET 10 LTS (nov. 2025, soporte hasta nov. 2028) y .NET 11 STS (nov. 2026). En .NET las versiones pares son LTS (3 años) y las impares STS (2 años).",
   "En la JVM y en el CLR, el compilador JIT (Just-In-Time) traduce el bytecode (.class) o el código intermedio (CIL/MSIL) a código máquina nativo en tiempo de ejecución.",
   "Jakarta EE es la evolución de Java EE bajo la Eclipse Foundation. Desde Jakarta EE 9 el espacio de nombres cambió de javax.* a jakarta.* (las preguntas INAP anteriores a 2022 aún citan javax.ejb). OJO: los paquetes de Java SE NO cambiaron: javax.sql, javax.naming y javax.xml.stream siguen siendo javax.",
-  "Equivalencias clave de examen: JVM ↔ CLR · Bytecode ↔ CIL/MSIL · JAR/WAR/EAR ↔ Ensamblado (.dll/.exe) · Maven/Gradle ↔ NuGet (dotnet add package) · Jakarta Persistence (JPA) ↔ Entity Framework Core · JDBC ↔ ADO.NET.",
+  "Equivalencias clave de examen: JVM ↔ CLR · Bytecode ↔ CIL/MSIL · JAR/WAR/EAR ↔ Ensamblado (.dll/.exe) · Maven/Gradle ↔ NuGet (dotnet package add) · Jakarta Persistence (JPA) ↔ Entity Framework Core · JDBC ↔ ADO.NET.",
   "Drivers JDBC: Tipo 1 (puente JDBC-ODBC, obsoleto), Tipo 2 (API nativa del cliente de BD), Tipo 3 (protocolo de red + middleware) y Tipo 4 (100 % puro Java, protocolo nativo directo del SGBD).",
   "Los ensamblados en .NET son la unidad mínima de despliegue, versionado y seguridad, y solo se cargan en memoria cuando son necesarios.",
   "En .NET 10/11 se programa en C#, F# (multiparadigma/funcional) y Visual Basic. ASP.NET Core usa Razor (.cshtml) para vistas y .NET MAUI para aplicaciones multiplataforma de escritorio y móvil.",
@@ -258,7 +258,9 @@
    },
    "lista": [
     "Logging en Java: SLF4J actúa como fachada estándar sobre implementaciones como Logback o Apache Log4j 2 (la Apache Software Foundation mantiene proyectos como Tomcat, Maven, Log4j, Commons, Struts, Kafka o HTTPClient; ojo con distractores inventados en el test como «Mockete» o «Ruby Hibernation»).",
-    "Pruebas unitarias en Java: JUnit (ejecución de tests) y Mockito (creación de mocks)."
+    "Pruebas unitarias en Java: JUnit (ejecución de tests) y Mockito (creación de mocks).",
+    "Clientes de servicios web en Java: Apache CXF genera el cliente SOAP a partir del WSDL (herramienta wsdl2java) y también implementa JAX-RS (preguntado en 2024). No lo confundas con Xerces (analizador de XML), Xalan (transformaciones XSLT) ni Flink (procesamiento de flujos de datos).",
+    "JavaBean y Enterprise JavaBean no son lo mismo: un JavaBean es una clase Java normal, con constructor sin argumentos, propiedades con get y set, y serializable; un EJB es un componente de negocio que gestiona el contenedor (javax.ejb, hoy jakarta.ejb)."
    ]
   },
   {
@@ -270,7 +272,7 @@
    "lista": [
     ".NET es un proyecto de código abierto (open source) liderado por Microsoft y la .NET Foundation.",
     "Entornos de desarrollo: Microsoft Visual Studio (IDE completo en Windows) y Visual Studio Code (editor ligero multiplataforma con C# Dev Kit).",
-    "CLI de .NET (dotnet): herramienta unificada en línea de comandos para crear proyectos (dotnet new), compilar (dotnet build), ejecutar (dotnet run), probar (dotnet test), publicar (dotnet publish) y gestionar paquetes NuGet (dotnet add package <paquete>)."
+    "CLI de .NET (dotnet): herramienta unificada en línea de comandos para crear proyectos (dotnet new), compilar (dotnet build), ejecutar (dotnet run), probar (dotnet test), publicar (dotnet publish) y gestionar paquetes NuGet. Desde .NET 10 la forma principal es dotnet package add <paquete> («sustantivo primero»); la clásica, dotnet add package <paquete>, sigue funcionando."
    ]
   },
   {
@@ -320,7 +322,7 @@
    },
    "lista": [
     "Espacios de nombres (namespaces): mecanismo lógico para organizar clases y evitar colisiones de nombres (no equivalen necesariamente a un único fichero físico).",
-    "NuGet: gestor de paquetes oficial del ecosistema .NET (equivalente a Maven/npm). Comando para instalar una librería como iText: dotnet add package iText.",
+    "NuGet: gestor de paquetes oficial del ecosistema .NET (equivalente a Maven/npm). Comando para instalar una librería como iText: dotnet package add iText (hasta .NET 9, dotnet add package iText).",
     "POCO (Plain Old CLR Object): clase sencilla de dominio sin dependencias de frameworks ni atributos de persistencia acoplados; contiene propiedades y lógica simple (ojo con preguntas sobre limitaciones de POCO en serialización/ORM).",
     "Detalles de C# preguntados en supuestos TAI: tipos valor anulables con «?» (int? Telefono permite almacenar null), liberación determinista de recursos (IDisposable) mediante bloque using (SqlConnection conn = new SqlConnection(cs)) { ... } que garantiza la llamada a Dispose(), conversión de texto a fecha/número con Parse/TryParse (DateTime.Parse), y programación orientada a aspectos (POA) en .NET con herramientas como PostSharp."
    ]
@@ -452,7 +454,7 @@
      [
       "Gestor de paquetes",
       "Maven / Gradle",
-      "NuGet (dotnet add package)"
+      "NuGet (dotnet package add)"
      ],
      [
       "Acceso BD bajo nivel",
@@ -499,7 +501,8 @@
     "Class.forName(\"javax.sql.DataSource\") y javax.naming funcionan en Java 21: son de Java SE. javax.xml.bind (JAXB) ya no está en el JDK desde Java 11: se añade como dependencia jakarta.xml.bind.",
     "Entidad JPA mínima: @Entity public class Libro { @Id @GeneratedValue private Long id; @ManyToOne private Autor autor; }. Necesita @Entity, un @Id y un constructor sin argumentos (público o protegido).",
     "JPQL usa nombres de clases y atributos: SELECT l FROM Libro l WHERE l.autor.nombre = :n. SQL usaría la tabla y la columna.",
-    "Interfaces: class C implements A, B es válido; class C extends A, B no compila si A y B son clases. Una interfaz puede tener métodos default con código desde Java 8."
+    "Interfaces: class C implements A, B es válido; class C extends A, B no compila si A y B son clases. Una interfaz puede tener métodos default con código desde Java 8.",
+    "Streams: asientos.stream().filter(n -> n.getAnio() == 2026).count() cuenta los elementos que cumplen la condición (preguntado). sum() no existe en un Stream de objetos: hay que pasar antes a IntStream con mapToInt. La lista original no cambia y nada se ejecuta hasta la operación terminal (count, collect, forEach)."
    ]
   },
   {
@@ -557,20 +560,23 @@
    "lista": [
     "using (var r = new R()) { … }: al salir del bloque se llama a Dispose(), aunque haya una excepción.",
     "Un case con código y sin break no compila: error CS0163.",
-    "Ciclo con la CLI: dotnet new webapi → dotnet add package → dotnet build → dotnet test → dotnet publish. Equivale en Maven a: archetype:generate → dependencia en pom.xml → compile → test → package.",
+    "Ciclo con la CLI: dotnet new webapi → dotnet package add → dotnet build → dotnet test → dotnet publish. Equivale en Maven a: archetype:generate → dependencia en pom.xml → compile → test → package.",
     "ADO.NET: ExecuteReader para SELECT con filas, ExecuteScalar para un único valor (COUNT) y ExecuteNonQuery para INSERT, UPDATE y DELETE: devuelve el número de filas afectadas.",
-    "Ciclo de soporte: un proyecto que empieza en diciembre de 2026 y no quiere migrar cada año elige .NET 10, que es LTS. .NET 11 (STS) termina en la misma fecha, el 14-11-2028."
+    "Ciclo de soporte: un proyecto que empieza en diciembre de 2026 y no quiere migrar cada año elige .NET 10, que es LTS. .NET 11 (STS) termina en la misma fecha, el 14-11-2028.",
+    "Asincronía: un método asíncrono se declara con async y devuelve Task, o Task<T> si da un valor; dentro se usa await. Correcto: async Task DevolverDato() (preguntado). «async Thread<int>» no existe y await no va en la declaración. await libera el hilo mientras espera; no crea uno nuevo.",
+    "Consulta asíncrona con Entity Framework Core: await context.Usuarios.Where(u => u.Apellido1.Contains(texto)).ToListAsync(); (preguntado). Contains se traduce a LIKE en SQL.",
+    "Trazas: ILogger tiene un método por nivel: LogTrace, LogDebug, LogInformation, LogWarning, LogError y LogCritical. Correcto: logger.LogInformation(\"…\") (preguntado). LogWarn no existe."
    ]
   },
   {
    "h": "14. Cómo lo pregunta el tribunal del INAP",
    "p": [
-    "Son 67 preguntas oficiales entre 2018 y 2025, en la primera parte y en los supuestos. Se repiten:"
+    "Son 56 preguntas oficiales entre 2018 y 2025, en la primera parte y en los supuestos. Se repiten:"
    ],
    "lista": [
     "Definiciones de arquitectura interna: qué hace el JIT (compila código intermedio a código máquina en tiempo de ejecución), qué hace el CLR (excepciones, memoria, hilos), cómo cargan los ensamblados (bajo demanda, solo si se necesitan) y qué es .NET (plataforma abierta y multiplataforma de Microsoft).",
     "Versiones y lenguajes vigentes: lenguajes de .NET 10 (C#, F# y Visual Basic), última versión LTS de .NET (en 2024 fue .NET 8; hoy en diciembre de 2026 la última LTS es .NET 10) y qué es .NET MAUI o Razor.",
-    "Equivalencias y herramientas: homólogo de Entity Framework Core en Jakarta EE (Jakarta Persistence / JPA), implementaciones de JPA (Hibernate, EclipseLink), qué es NuGet y cómo se instala un paquete (dotnet add package), qué es Spring Boot y cómo se ejecuta con Maven (mvn spring-boot:run).",
+    "Equivalencias y herramientas: homólogo de Entity Framework Core en Jakarta EE (Jakarta Persistence / JPA), implementaciones de JPA (Hibernate, EclipseLink), qué es NuGet y cómo se instala un paquete (dotnet package add), qué es Spring Boot y cómo se ejecuta con Maven (mvn spring-boot:run).",
     "Drivers JDBC y acceso a datos: diferenciar los 4 tipos de drivers JDBC (especialmente tipo 3 middleware vs. tipo 4 puro Java), paquetes javax.naming y javax.sql para DataSource/JNDI, y los 4 objetos de ADO.NET (cazando distractores falsos como «Operation»).",
     "Código y XML en el supuesto de Desarrollo: @Entity en JPA, bloques using para IDisposable en C#, tipos anulables (int?), DateTime.Parse, Set sin duplicados en Java, JAXB (XML↔clases) y StAX (streaming XML)."
    ]
@@ -592,7 +598,7 @@
   "En colecciones Java, Set NO admite duplicados (List sí los admite).",
   "StAX es streaming XML tipo pull; SAX es tipo push; DOM carga todo el documento en memoria; JAXB mapea XML a clases Java.",
   "En C#, un tipo de valor como int no acepta null por defecto; para hacerlo anulable se escribe int? (Nullable<int>).",
-  "NuGet es el gestor de paquetes de .NET (no de Java); el comando CLI moderno es dotnet add package <nombre>.",
+  "NuGet es el gestor de paquetes de .NET (no de Java); la orden moderna (.NET 10) es dotnet package add <nombre>, que es la que dio por buena el examen extraordinario de 2025 frente a dotnet add package <nombre>, la clásica, que también funciona.",
   "javax.sql y javax.naming NO pasaron a jakarta: son de Java SE, no de Jakarta EE.",
   "En C#, == entre string compara el contenido; en Java compara referencias.",
   "struct es tipo valor y class tipo referencia: al asignar, el primero se copia.",
@@ -642,7 +648,7 @@
   },
   {
    "f": "¿Qué comando de Maven arranca una aplicación Spring Boot y qué comando .NET añade un paquete NuGet?",
-   "b": "Spring Boot: mvn spring-boot:run · .NET NuGet: dotnet add package <NombrePaquete>."
+   "b": "Spring Boot: mvn spring-boot:run · .NET NuGet: dotnet package add <NombrePaquete> (hasta .NET 9, dotnet add package)."
   },
   {
    "f": "¿Qué paquetes Java se usan para obtener una conexión a BD por JNDI/DataSource?",
@@ -679,6 +685,10 @@
   {
    "f": "¿Qué sustituye a Metrics en MicroProfile 7?",
    "b": "Telemetry (OpenTelemetry)."
+  },
+  {
+   "f": "¿Cómo se declara en C# un método asíncrono que no devuelve ningún valor?",
+   "b": "async Task Metodo(). Si devuelve un entero: async Task<int> Metodo()."
   }
  ]
 }

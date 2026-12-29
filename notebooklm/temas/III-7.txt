@@ -3,7 +3,7 @@ Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
 
 ## Tema III.7: Aplicaciones web de front-end y de servidor, multiplataforma y multidispositivo. HTML, XML, navegadores y lenguajes de script
 
-Es el segundo tema más preguntado del examen (78 preguntas oficiales entre 2018 y 2025, muchas en el supuesto del Bloque III). Cubre la arquitectura de las aplicaciones web (cliente-servidor, SPA, SSR, APIs); HTTP (métodos, códigos y cabeceras); HTML5 (estructura, semántica, formularios, multimedia y APIs); CSS3 (especificidad, modelo de caja, Flexbox, Grid, unidades y diseño adaptable); JavaScript y TypeScript (tipos, ámbito, asincronía, DOM, JSON); los frameworks de front-end (Angular, React, Vue); los navegadores y sus motores; XML con DTD, XSD, XPath y XSLT; el desarrollo de servidor y las sesiones (PHP, Java, .NET, Python, Node.js), la seguridad web básica y las aplicaciones multiplataforma (nativas, híbridas, multiplataforma y PWA).
+Es el tema más preguntado del examen (74 preguntas oficiales entre 2018 y 2025, muchas en el supuesto del Bloque III). Cubre la arquitectura de las aplicaciones web (cliente-servidor, SPA, SSR, APIs); HTTP (métodos, códigos y cabeceras); HTML5 (estructura, semántica, formularios, multimedia y APIs); CSS3 (especificidad, modelo de caja, Flexbox, Grid, unidades y diseño adaptable); JavaScript y TypeScript (tipos, ámbito, asincronía, DOM, JSON); los frameworks de front-end (Angular, React, Vue); los navegadores y sus motores; XML con DTD, XSD, XPath y XSLT; el desarrollo de servidor y las sesiones (PHP, Java, .NET, Python, Node.js), la seguridad web básica y las aplicaciones multiplataforma (nativas, híbridas, multiplataforma y PWA).
 
 ### Ideas clave para el examen
 - Motores de renderizado: Blink (Chrome, Edge, Opera), Gecko (Firefox) y WebKit (Safari). Motores JavaScript: V8, SpiderMonkey y JavaScriptCore.
@@ -83,6 +83,7 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 - Multimedia: <video controls> y <audio controls> con varios <source> (el navegador usa el primer formato que soporta: MP4/H.264, WebM/VP9 o AV1, Ogg) y <track> para subtítulos (WebVTT). El texto dentro del elemento solo se ve si el navegador no lo soporta.
 - Gráficos: <canvas> (mapa de bits que se dibuja con JavaScript) y SVG (gráficos vectoriales en XML, accesibles y escalables).
 - APIs del navegador: Web Storage (localStorage, persistente por origen, y sessionStorage, por pestaña; unos 5 MB, solo texto), IndexedDB (base de datos NoSQL en el navegador), Geolocation, History (pushState para las SPA), Fetch, Web Workers (JavaScript en segundo plano), Service Workers (proxy programable para caché y funcionamiento sin conexión), Notifications y Push, Drag and Drop, WebRTC (audio, vídeo y datos entre navegadores) y WebAssembly (código compilado de alto rendimiento).
+- Más controles preguntados: <input type="color"> muestra un selector de color; <audio controls autoplay><source src="a.mp3" type="audio/mpeg"></audio> reproduce al cargar y deja controles al usuario (muchos navegadores bloquean el inicio automático con sonido).
 
 ### 5. CSS3: selectores, especificidad y modelo de caja
 - Formas de aplicar CSS: en línea (atributo style), interna (<style>) y externa (<link rel="stylesheet">, la recomendada). Cascada: importancia (!important), especificidad y, a igualdad, la última regla declarada.
@@ -91,6 +92,7 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 - Modelo de caja: content + padding + border + margin. Con box-sizing: content-box (por defecto) el width solo incluye el contenido; con border-box incluye padding y borde. Los márgenes verticales adyacentes colapsan.
 - display: block, inline, inline-block, none (no ocupa espacio), flex, grid. visibility: hidden oculta pero mantiene el espacio.
 - position: static (por defecto), relative (respecto a su posición normal), absolute (respecto al ancestro posicionado más cercano), fixed (respecto a la ventana) y sticky (relativo hasta un umbral de desplazamiento y luego fijo). z-index ordena las capas.
+- Propiedades que han caído: text-align (alineación), font-weight: bold (negrita), background-color (fondo), border-radius (esquinas redondeadas), box-shadow (sombra) y list-style-type, el marcador de las listas: disc (el de por defecto en <ul>), decimal, lower-alpha (letras a, b, c), lower-roman (i, ii, iii) o none.
 
 ### 6. CSS3: maquetación, unidades y diseño adaptable
 | Técnica | Claves |
@@ -126,6 +128,7 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 - TypeScript (Microsoft, 2012): superconjunto de JavaScript con tipado estático opcional, interfaces, genéricos y enumeraciones; se transpila a JavaScript (un transpilador traduce de código fuente a código fuente). Babel transpila JavaScript moderno a versiones antiguas.
 - Node.js (2009): entorno de ejecución de JavaScript en el servidor basado en el motor V8, orientado a eventos y con E/S no bloqueante; gestor de paquetes npm (package.json). Alternativas: Deno y Bun. Frameworks de servidor: Express y NestJS.
 - Herramientas: Vite y Webpack (empaquetado), ESLint (linter) y Prettier (formato). Pruebas: Jest y Vitest (unitarias), Cypress, Playwright y Selenium WebDriver (de extremo a extremo).
+- Eventos de formulario: change salta cuando el usuario confirma el cambio (en un <select>, al elegir la opción; preguntado como «onChange», el atributo que lo recoge en HTML), input salta con cada modificación, submit al enviar y focus / blur al entrar y salir del campo. onSelection y onValue no existen.
 
 ### 9. Frameworks y bibliotecas de front-end
 | Tecnología | Origen y tipo | Claves para el examen |
@@ -167,7 +170,7 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 | --- | --- | --- |
 | Jakarta EE / Spring | Java | Servlets, JSP/JSF, JAX-RS, JPA; Spring Boot; servidores Tomcat, WildFly o Payara (tema III.5) |
 | ASP.NET Core | C# | MVC, Razor Pages, Web API y Blazor; servidor Kestrel; IIS como proxy inverso |
-| PHP | PHP | Interpretado y embebido en HTML; superglobales $_GET, $_POST, $_REQUEST, $_COOKIE, $_SESSION (tras session_start()), $_SERVER, $_FILES y $GLOBALS; === igualdad estricta; frameworks Laravel y Symfony |
+| PHP | PHP | Interpretado y embebido en HTML; superglobales $_GET, $_POST, $_REQUEST, $_COOKIE, $_SESSION (tras session_start()), $_SERVER, $_FILES y $GLOBALS; === igualdad estricta; el punto (.) concatena; count($a) da la longitud de un array; frameworks Laravel y Symfony |
 | Python | Python | Django (patrón MTV, ORM y panel de administración), Flask (microframework) y FastAPI (APIs asíncronas con tipado) |
 | Node.js | JavaScript/TypeScript | Express y NestJS; E/S no bloqueante |
 | Ruby on Rails | Ruby | MVC y convención sobre configuración (David Heinemeier Hansson) |
@@ -176,6 +179,8 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 - Sesiones: HTTP no tiene estado. El servidor crea una sesión con un identificador que viaja en una cookie (por ejemplo, JSESSIONID o PHPSESSID) y guarda los datos en el servidor. Alternativa sin estado: un token JWT firmado (cabecera, carga útil y firma) enviado en la cabecera Authorization.
 - Buenas prácticas con las cookies de sesión: Secure, HttpOnly y SameSite; regenerar el identificador al iniciar sesión (contra la fijación de sesión) y caducidad por inactividad.
 - Motores de plantillas: JSP y Thymeleaf (Java), Razor (.NET), Blade (Laravel) y Jinja2 (Python).
+- Laravel: su ORM es Eloquent (cada tabla tiene un modelo) y sus plantillas, Blade. Un proyecto se crea con Composer, el gestor de dependencias de PHP: composer create-project --prefer-dist laravel/laravel agencia; o con su instalador: laravel new agencia. Ambas cosas, preguntadas. ORM de otros entornos: Doctrine (Symfony), SQLAlchemy (Python), Hibernate (Java).
+- PHP que ha caído: echo "Posición " . $i . ": " . $a[$i]; recorre y muestra un array. substr(str_shuffle("0123abcd"), 0, 5) genera una cadena de 5 caracteres SIN repetir, porque str_shuffle solo reordena (para contraseñas reales se usa random_int o random_bytes). La clase Gender, que deduce el género de un nombre, está en una extensión que no viene instalada con PHP.
 
 ### 13. Seguridad básica de las aplicaciones web
 | Ataque | Qué es | Defensa principal |
@@ -294,7 +299,7 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 - **P:** Diferencia entre || y ?? **R:** || descarta todos los falsy; ??, solo null y undefined.
 - **P:** Especificidad de :where() y de :is() **R:** :where() vale 0; :is(), la de su argumento más específico.
 
-### Preguntas oficiales reales INAP 2019-2025 (30 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (29 preguntas)
 1. **[2025]** En JavaScript, siendo a = 10, b = 4 y c = 4, la expresión condicional (a + b) % 2 == 0 ? c + 4 : c - 2 da como resultado:
    - **Respuesta correcta:** 8
    - **Clave:** (10 + 4) % 2 vale 0, así que la condición es verdadera y el operador ternario devuelve c + 4 = 8.
@@ -325,64 +330,61 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 10. **[2023]** ¿Cuál es el motor web desarrollado por The Mozilla Foundation?
    - **Respuesta correcta:** Gecko
    - **Clave:** Gecko es el motor de renderizado de Mozilla, el que usa Firefox. WebKit es el de Safari y Blink, el de Chrome y Edge.
-11. **[2023]** ¿Qué término está relacionado con XML-binary Optimized Packaging (XOP)?
-   - **Respuesta correcta:** XOP Package
-   - **Clave:** XOP empaqueta los datos binarios de un documento XML fuera del infoset, en un «XOP Package» (normalmente MIME multipart, como en MTOM), y los referencia con xop:Include.
-12. **[2023]** ¿Cuál de los siguientes NO es un framework para javascript?
+11. **[2023]** ¿Cuál de los siguientes NO es un framework para javascript?
    - **Respuesta correcta:** JDBC
    - **Clave:** JDBC es la API de Java para conectarse a bases de datos. Angular y React son frameworks o librerías de JavaScript y Bootstrap, un framework de CSS y JS.
-13. **[2023]** ¿Cuál de los siguientes lenguajes está relacionado con el desarrollo en backend?
+12. **[2023]** ¿Cuál de los siguientes lenguajes está relacionado con el desarrollo en backend?
    - **Respuesta correcta:** GO
    - **Clave:** Go es un lenguaje muy usado en el backend (servicios y APIs). Sass es un preprocesador CSS, XML un lenguaje de marcado y Angular, un framework de frontend.
-14. **[2019]** Señale la respuesta correcta en relación a las tecnologías y herramientas de desarrollo front-end:
+13. **[2019]** Señale la respuesta correcta en relación a las tecnologías y herramientas de desarrollo front-end:
    - **Respuesta correcta:** Sass, Less y Stylus, son preprocesadores de CSS.
    - **Clave:** Sass, Less y Stylus son preprocesadores de CSS. Postman sirve para probar APIs REST, Node.js está construido sobre el motor V8 de Chrome y Bootstrap es un framework de interfaz.
-15. **[2019]** En el lenguaje XML, ¿cuál de las siguientes sentencias sería correcta para añadir comentarios?
+14. **[2019]** En el lenguaje XML, ¿cuál de las siguientes sentencias sería correcta para añadir comentarios?
    - **Respuesta correcta:** <!-- Aquí va el comentario -->
    - **Clave:** En XML los comentarios se escriben <!-- comentario --> y no pueden contener la secuencia «--».
-16. **[2019]** Indique cuál de las siguientes característica de JavaScript es INCORRECTA:
+15. **[2019]** Indique cuál de las siguientes característica de JavaScript es INCORRECTA:
    - **Respuesta correcta:** Proporciona funciones de segunda clase.
    - **Clave:** La afirmación incorrecta es la b): en JavaScript las funciones son de primera clase, es decir, se pueden asignar a variables, pasar como argumento y devolver.
-17. **[2018]** Con respecto a JSON, señale la correcta:
+16. **[2018]** Con respecto a JSON, señale la correcta:
    - **Respuesta correcta:** Es un formato de intercambio de datos.
    - **Clave:** JSON (JavaScript Object Notation) es un formato ligero de intercambio de datos, independiente del lenguaje.
-18. **[2018]** Señale cuál NO es una opción a la hora de desarrollar una aplicación móvil:
+17. **[2018]** Señale cuál NO es una opción a la hora de desarrollar una aplicación móvil:
    - **Respuesta correcta:** Desarrollo de aplicaciones web graduales.
    - **Clave:** Las apps móviles pueden ser nativas, híbridas o web progresivas (PWA). «Web graduales» no existe.
-19. **[2018]** ¿Cuál de las siguientes opciones representa una de las nuevas etiquetas introducidas por HTML5?
+18. **[2018]** ¿Cuál de las siguientes opciones representa una de las nuevas etiquetas introducidas por HTML5?
    - **Respuesta correcta:** <progress>
    - **Clave:** <progress> es una etiqueta nueva de HTML5; <socialmedia>, <blog> y <navigation> no existen (la de navegación es <nav>).
-20. **[2018]** Considerando como premisa la existencia del archivo foto.jpg en la misma ubicación que el archivo que contiene el código HTML indicado a continuación, ¿qué mostraría en pantalla el siguiente código?
+19. **[2018]** Considerando como premisa la existencia del archivo foto.jpg en la misma ubicación que el archivo que contiene el código HTML indicado a continuación, ¿qué mostraría en pantalla el siguiente código?
 <a href="https://www.boe.es"><img src="foto.jpg" alt="Acceso al BOE"/></a>
    - **Respuesta correcta:** Mostraría la imagen foto.jpg siendo esta un hipervínculo a la página https://www.boe.es
    - **Clave:** Si la imagen existe se muestra y actúa como enlace; el texto alt solo aparece si la imagen no carga o para tecnologías de apoyo.
-21. **[2025]** Según el HTML Living Standard de WHATWG, ¿en qué posición debe aparecer la declaración DOCTYPE dentro de la estructura de un documento HTML?
+20. **[2025]** Según el HTML Living Standard de WHATWG, ¿en qué posición debe aparecer la declaración DOCTYPE dentro de la estructura de un documento HTML?
    - **Respuesta correcta:** En la primera línea, antes del elemento raíz <html>.
    - **Clave:** La declaración <!DOCTYPE html> va al principio del documento, antes del elemento raíz <html>.
-22. **[2024]** ¿Qué hará el siguiente código de JavaScript console.log(10 === ‘10')?
+21. **[2024]** ¿Qué hará el siguiente código de JavaScript console.log(10 === ‘10')?
    - **Respuesta correcta:** Imprimirá false.
    - **Clave:** === es la igualdad estricta: compara valor y tipo sin convertirlos. 10 es un número y '10' una cadena, así que devuelve false. Con ==, que convierte tipos, daría true.
-23. **[2024]** En CSS3, ¿cuál de las siguientes unidades de medida NO es relativa?
+22. **[2024]** En CSS3, ¿cuál de las siguientes unidades de medida NO es relativa?
    - **Respuesta correcta:** Q
    - **Clave:** Q (cuartos de milímetro) es una unidad absoluta de CSS, como cm, mm, in, pt, pc y px. vw, ex y ch son relativas.
-24. **[2022]** ¿Cuál de estos elementos permiten definir la presentación y estilos de una página web?
+23. **[2022]** ¿Cuál de estos elementos permiten definir la presentación y estilos de una página web?
    - **Respuesta correcta:** CSS
    - **Clave:** CSS (hojas de estilo en cascada) define la presentación de las páginas web. XSS es un ataque (Cross-Site Scripting).
-25. **[2022]** Cuál es una de las restricciones básicas que introduce XHTML referente a la sintaxis de sus etiquetas:
+24. **[2022]** Cuál es una de las restricciones básicas que introduce XHTML referente a la sintaxis de sus etiquetas:
    - **Respuesta correcta:** Para elementos vacíos, se requieren etiquetas finales.
    - **Clave:** XHTML exige cerrar todos los elementos, también los vacíos (<br />). Además, las etiquetas van en minúscula, el anidamiento debe ser correcto y los atributos no se pueden minimizar.
-26. **[2019]** Indique cuáles de las siguientes etiquetas NO fueron introducidas como novedad en HTML5.
+25. **[2019]** Indique cuáles de las siguientes etiquetas NO fueron introducidas como novedad en HTML5.
    - **Respuesta correcta:** <details> y <mark>
    - **Clave:** La plantilla definitiva del INAP da la c), aunque <details> y <mark> sí son etiquetas nuevas de HTML5. Técnicamente, la única etiqueta que no es nueva es <caption> (de la opción d), que ya existía en HTML 4. <footer>, <header> y <nav> también son nuevas. Para el examen, cuenta la plantilla oficial.
-27. **[2019]** Señale la respuesta correcta en relación a las tecnologías y herramientas de desarrollo front-end:
+26. **[2019]** Señale la respuesta correcta en relación a las tecnologías y herramientas de desarrollo front-end:
    - **Respuesta correcta:** Sass, Less y Stylus, son preprocesadores de CSS.
    - **Clave:** Sass, Less y Stylus son preprocesadores de CSS. Postman sirve para probar APIs REST, Node.js está construido sobre el motor V8 de Chrome y Bootstrap es un framework de interfaz.
-28. **[2019]** En el contexto de HTML5, si queremos ocultar una parte de la pantalla hasta que un usuario haya hecho "log in", utilizaremos:
+27. **[2019]** En el contexto de HTML5, si queremos ocultar una parte de la pantalla hasta que un usuario haya hecho "log in", utilizaremos:
    - **Respuesta correcta:** El atributo hidden.
    - **Clave:** El atributo global hidden de HTML5 oculta el elemento, que no se muestra hasta que se quita el atributo, por ejemplo desde JavaScript. Aun así, la información debe protegerse también en el servidor.
-29. **[2018]** Señale cuál de las siguientes es una plataforma para el desarrollo de apps multiplataforma de Microsoft:
+28. **[2018]** Señale cuál de las siguientes es una plataforma para el desarrollo de apps multiplataforma de Microsoft:
    - **Respuesta correcta:** Xamarin
    - **Clave:** Xamarin era la plataforma de Microsoft para crear apps multiplataforma en C#; su sucesora es .NET MAUI (el soporte de Xamarin terminó en mayo de 2024). PhoneGap, Titanium e Ionic no son de Microsoft.
-30. **[2018]** Señale cuál de las siguientes etiquetas ha sido eliminada en HTML5:
+29. **[2018]** Señale cuál de las siguientes etiquetas ha sido eliminada en HTML5:
    - **Respuesta correcta:** <big>
    - **Clave:** HTML5 eliminó etiquetas de presentación como <big>, <center>, <font> y <strike>, porque el estilo se define con CSS. <article> es nueva en HTML5.

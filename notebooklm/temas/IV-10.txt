@@ -152,6 +152,7 @@ Se dispone de 10.20.30.0/24 para cuatro VLAN: usuarios (100 equipos), voz (50 te
 - Puertos de ACCESO: una VLAN, sin etiqueta. Puertos TRONCALES: varias VLAN etiquetadas con 802.1Q. Un teléfono IP usa la VLAN de voz etiquetada y pasa la de datos al PC.
 - Para comunicar VLAN hace falta capa 3: un switch de capa 3 con interfaces SVI o un router con subinterfaces (router-on-a-stick).
 - El DHCP no cruza routers: hace falta un agente de reenvío (DHCP relay, ip helper-address).
+- DHCP entre VLAN: las difusiones no cruzan el router. En un equipo Cisco se configura ip helper-address <IP del servidor DHCP> en la interfaz SVI de la VLAN de los CLIENTES; el equipo reenvía la petición al servidor como unidifusión (agente de retransmisión DHCP, preguntado en 2025).
 
 ### 11. Configuración básica de un switch (estilo Cisco)
 - Crear una VLAN: vlan 10 → name USUARIOS.
@@ -251,7 +252,7 @@ Se dispone de 10.20.30.0/24 para cuatro VLAN: usuarios (100 equipos), voz (50 te
 - **P:** PoE activo frente a PoE pasivo **R:** Activo: normalizado por IEEE, detecta y negocia. Pasivo: tensión fija, sin estándar IEEE ni negociación.
 - **P:** Alcance de 10GBASE-SR, LR y ER **R:** SR: 300 m (OM3) o 400 m (OM4). LR: 10 km. ER: 40 km.
 
-### Preguntas oficiales reales INAP 2019-2025 (15 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (19 preguntas)
 1. **[2025]** Dentro de la administración de seguridad en switches, ¿en qué consiste una dirección MAC de tipo "sticky"?
    - **Respuesta correcta:** Es una dirección aprendida dinámicamente que se convierte en parte de la configuración en ejecución y puede guardarse de forma permanente.
    - **Clave:** Con port security «sticky», las MAC aprendidas dinámicamente pasan a la configuración en ejecución y pueden guardarse en la de inicio para que persistan tras un reinicio. La opción c) describe BPDU Guard y la d), PortFast.
@@ -294,6 +295,18 @@ Se dispone de 10.20.30.0/24 para cuatro VLAN: usuarios (100 equipos), voz (50 te
 14. **[2018]** ¿Cuál de las siguientes opciones representa el nombre de los paquetes que utiliza el protocolo STP para determinar la topología de la red y evitar la aparición de bucles en redes de datos?
    - **Respuesta correcta:** BPDUs (Bridge Protocol Data Units)
    - **Clave:** STP intercambia BPDU (Bridge Protocol Data Units) para elegir el puente raíz y bloquear enlaces redundantes.
-15. **[2024]** Indique la respuesta INCORRECTA respecto a PoE (Power over Ethernet):
+15. **[2025]** Según el modelo de referencia para redes locales de la IEEE, la capa de enlace de datos se divide en dos subcapas. ¿Cuál de ellas se encarga de la sincronización de tramas, control de flujo y la detección de errores de transmisión independientemente del medio físico?
+   - **Respuesta correcta:** Subcapa de Control de Enlace Lógico (LLC).
+   - **Clave:** La subcapa LLC (IEEE 802.2) se encarga de la sincronización de tramas, el control de flujo y la detección de errores con independencia del medio. La subcapa MAC depende del medio y controla el acceso a él.
+16. **[2025]** ¿Qué dispositivo de interconexión de redes es capaz de segmentar los dominios de colisión, pero mantiene un único dominio de difusión?
+   - **Respuesta correcta:** Un switch.
+   - **Clave:** Cada puerto de un switch es un dominio de colisión distinto, pero todos los puertos (sin VLAN) comparten un mismo dominio de difusión. El router separa también los dominios de difusión y el hub no separa ninguno.
+17. **[2024]** Indique la respuesta INCORRECTA respecto a PoE (Power over Ethernet):
    - **Respuesta correcta:** El último estándar de PoE activo es el IEEE 802.3at.
    - **Clave:** El estándar PoE activo más reciente es IEEE 802.3bt (PoE++, hasta 60 o 90 W), posterior a 802.3af (15,4 W) y 802.3at (30 W).
+18. **[2022]** Dentro de la topología de las redes de área local, aquella que se caracteriza por existir un enlace punto a punto directo entre los Equipos Terminal de Datos (DTE) vecinos que operan en un solo sentido, se denomina:
+   - **Respuesta correcta:** Topología de anillo.
+   - **Clave:** En la topología en anillo, cada equipo se conecta punto a punto con sus vecinos y los datos circulan en un solo sentido (por ejemplo, Token Ring o FDDI).
+19. **[2022]** Indique la respuesta correcta respecto a correspondencia entre los grupos de trabajo de la familia IEEE 802 y su nomenclatura:
+   - **Respuesta correcta:** 802.11 – Wireless LAN
+   - **Clave:** 802.11 son las redes de área local inalámbricas. 802.1 son los protocolos de capa superior y de puenteo, 802.3 Ethernet y 802.19 la coexistencia inalámbrica.

@@ -199,7 +199,7 @@ El anexo II del RD 311/2022 contiene 73 medidas: 4 del marco organizativo, 33 de
 - **P:** Vigencia máxima de los poderes inscritos en el registro de apoderamientos **R:** 5 años (art. 6 Ley 39/2015).
 - **P:** ¿A quién notifica sus incidentes una empresa que presta servicios a una entidad pública (ENS)? **R:** Al INCIBE-CERT, que lo comunica de inmediato al CCN-CERT (art. 33.7 RD 311/2022).
 
-### Preguntas oficiales reales INAP 2019-2025 (28 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (27 preguntas)
 1. **[2025]** ¿Cuál de las siguientes opciones NO está considerada una norma técnica de interoperabilidad a desarrollar, de obligado cumplimiento por parte de las Administraciones Públicas, según el Real Decreto 4/2010, de 8 de enero, por el que se regula el Esquema Nacional de Interoperabilidad en el ámbito de la Administración Electrónica?
    - **Respuesta correcta:** Norma Técnica de Interoperabilidad de Plan de Seguridad para gestión de ciberataques.
    - **Clave:** La disposición adicional primera del ENI enumera las NTI (catálogo de estándares, documento y expediente electrónico, digitalización, política de firma, plan de direccionamiento, reutilización de activos, sistema de referencia de documentos y repositorios de confianza, entre otras). No existe una NTI de «Plan de Seguridad para gestión de ciberataques»; la seguridad la regula el ENS.
@@ -275,12 +275,9 @@ El anexo II del RD 311/2022 contiene 73 medidas: 4 del marco organizativo, 33 de
 25. **[2018]** Según el artículo 11 de la ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, ¿para cuál de los siguientes supuestos NO se requiere a los interesados el uso obligatorio de firma?
    - **Respuesta correcta:** Consultar datos fiscales.
    - **Clave:** Según el art. 11.2 de la Ley 39/2015, la firma solo es obligatoria para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir de acciones y renunciar a derechos. Para consultar datos basta con identificarse.
-26. **[2018]** ¿Qué nombre recibe el proyecto europeo que supuso el establecimiento de una plataforma europea de interoperabilidad de identidades electrónicas?
-   - **Respuesta correcta:** STORK.
-   - **Clave:** STORK fue el proyecto piloto europeo que creó una plataforma de interoperabilidad de identidades electrónicas entre Estados miembros, antecedente del nodo eIDAS. sTESTA es la red transeuropea entre administraciones, INSIDE el sistema de gestión de documentos y expedientes electrónicos de la AGE e INSPIRE, la directiva de información geográfica.
-27. **[2018]** La práctica de las notificaciones por medios electrónicos se realizará:
+26. **[2018]** La práctica de las notificaciones por medios electrónicos se realizará:
    - **Respuesta correcta:** Mediante comparecencia en la sede electrónica de la Administración, a través de la dirección electrónica habilitada única o mediante ambos sistemas.
    - **Clave:** Según el art. 43.1 de la Ley 39/2015, las notificaciones electrónicas se practican por comparecencia en la sede electrónica, por la dirección electrónica habilitada única o por ambos sistemas. El dispositivo o el correo que indica el interesado solo sirven para recibir avisos.
-28. **[2018]** Conforme a la Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, las personas físicas que no estén obligadas a relacionarse a través de medios electrónicos con las Administraciones Públicas:
+27. **[2018]** Conforme a la Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, las personas físicas que no estén obligadas a relacionarse a través de medios electrónicos con las Administraciones Públicas:
    - **Respuesta correcta:** Podrán elegir en todo momento si se comunican con las Administraciones Públicas para el ejercicio de sus derechos y obligaciones a través de medios electrónicos o no, y modificar el medio elegido en cualquier momento del procedimiento.
    - **Clave:** Art. 14.1 Ley 39/2015: las personas físicas no obligadas pueden elegir en todo momento si se comunican por medios electrónicos o no, y cambiar el medio en cualquier momento.

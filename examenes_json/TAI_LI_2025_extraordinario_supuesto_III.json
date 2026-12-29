@@ -170,7 +170,7 @@
       "c": 3,
       "e": "«Authorization: Bearer» con un token de tres partes en Base64URL separadas por puntos (cabecera.carga.firma) es un JSON Web Token (JWT).",
       "b": "III",
-      "t": 7
+      "t": 6
     },
     {
       "q": "Revisando el código HTML del apartado de gestión de usuarios de la aplicación ha detectado un problema de accesibilidad web:\n<h1>Gestión de usuarios</h1>\n<span><strong>Seleccione un usuario para ver acciones</strong></span>\n<h3>Administradores</h3>\nIndique cuál es:",

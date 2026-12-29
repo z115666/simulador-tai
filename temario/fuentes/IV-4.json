@@ -364,8 +364,8 @@
       "Monitorización de equipos y servicios con plugins y alertas; nagios -v /usr/local/nagios/etc/nagios.cfg verifica la configuración antes de reiniciar"
      ],
      [
-      "Zabbix",
-      "Monitorización con agentes, SNMP, plantillas y gráficas; código abierto"
+      "Zabbix; Checkmk (Check_MK)",
+      "Monitorización de equipos y servicios con agentes, SNMP, plantillas y gráficas; código abierto (Checkmk, preguntado en 2023; Nagstamon es solo un aviso de escritorio)"
      ],
      [
       "PRTG, SolarWinds, Cacti, LibreNMS, MRTG",

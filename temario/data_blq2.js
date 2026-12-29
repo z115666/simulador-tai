@@ -1777,7 +1777,7 @@ window.TAI_TEMARIO.II = [
      "Memoria virtual: cada proceso ve un espacio de direcciones propio y mayor que la RAM física; la MMU traduce direcciones lógicas a físicas y la TLB es la caché de esa traducción.",
      "Paginación: páginas lógicas de tamaño fijo en marcos físicos; elimina la fragmentación externa (puede haber interna). Segmentación: segmentos de tamaño variable con significado lógico (código, datos, pila).",
      "Algoritmos de reemplazo de páginas: FIFO (sufre la anomalía de Belady: más marcos pueden dar más fallos), LRU (la menos usada recientemente), reloj o segunda oportunidad y Óptimo (teórico). Hiperpaginación (thrashing): el sistema pasa más tiempo paginando que ejecutando.",
-     "Sistemas de ficheros: FAT32 (ficheros de hasta 4 GiB), exFAT (soportes extraíbles grandes, nativo en Windows y macOS), NTFS (journaling, ACL, cifrado EFS, compresión, cuotas), ReFS (volúmenes de datos en Windows Server: sumas de comprobación y reparación en línea; no ofrece el cifrado EFS ni las cuotas de NTFS), ext4, XFS y Btrfs (Linux), ZFS y APFS (macOS, iOS; instantáneas y cifrado)."
+     "Sistemas de ficheros: FAT32 (ficheros de hasta 4 GiB), exFAT (soportes extraíbles grandes, nativo en Windows y macOS), NTFS (journaling, ACL, cifrado EFS, compresión, cuotas), ReFS (volúmenes de datos en Windows Server: sumas de comprobación y reparación en línea; no ofrece el cifrado EFS ni las cuotas de NTFS), ext4, XFS y Btrfs (Linux), ZFS y APFS (macOS, iOS y demás sistemas de Apple; pensado para SSD: copia en escritura, clones, instantáneas, espacio compartido entre volúmenes y cifrado)."
     ]
    },
    {
@@ -1843,7 +1843,8 @@ window.TAI_TEMARIO.II = [
     },
     "lista": [
      "Capas de personalización de Android: One UI (Samsung), HyperOS y antes MIUI (Xiaomi), OxygenOS (OnePlus), ColorOS (Oppo), OriginOS (Vivo), EMUI (Huawei). Pixel UI es la de Google.",
-     "Gestión corporativa de móviles mediante MDM/UEM (Intune, Workspace ONE, Jamf, Apple Business/School Manager) y modelos BYOD, COPE y COBO (tema IV.4)."
+     "Gestión corporativa de móviles mediante MDM/UEM (Intune, Workspace ONE, Jamf, Apple Business/School Manager) y modelos BYOD, COPE y COBO (tema IV.4).",
+     "Términos que aparecen como distractores: jailbreaking (iOS) y rooting (Android) eliminan las restricciones del sistema; sideloading es instalar aplicaciones fuera de la tienda oficial."
     ]
    },
    {
@@ -2938,7 +2939,7 @@ window.TAI_TEMARIO.II = [
      "Voz: reconocimiento (voz a texto) y síntesis (texto a voz).",
      "Otros: sistemas de recomendación, detección de anomalías y fraude, mantenimiento predictivo, robótica, optimización y planificación.",
      "En la Administración: asistentes de atención a la ciudadanía, clasificación y extracción de datos de documentos y expedientes, detección de fraude en subvenciones y prestaciones, traducción a lenguas cooficiales, apoyo a la redacción, análisis de grandes volúmenes de datos, ciberseguridad (detección de anomalías en registros) y ayuda a la programación.",
-     "Herramientas: Python (scikit-learn, PyTorch, TensorFlow/Keras, pandas), notebooks Jupyter, R. Machine Learning Services de SQL Server ejecuta scripts de Python y R dentro de la propia base de datos, sin sacar los datos (preguntado en 2023). Desde SQL Server 2022 el instalador ya no incluye los entornos de R y Python: se instalan aparte. Plataformas en la nube de los grandes proveedores para entrenar y desplegar modelos."
+     "Herramientas: Python (scikit-learn, PyTorch, TensorFlow/Keras, pandas), notebooks Jupyter, R. Machine Learning Services de SQL Server (con los paquetes de Microsoft RevoScaleR para R, preguntado en 2023, y revoscalepy para Python, que transforman, resumen y modelan grandes volúmenes de datos) ejecuta scripts de Python y R dentro de la propia base de datos, sin sacar los datos (preguntado en 2023). Desde SQL Server 2022 el instalador ya no incluye los entornos de R y Python: se instalan aparte. Plataformas en la nube de los grandes proveedores para entrenar y desplegar modelos."
     ],
     "p": null
    },

@@ -3,7 +3,7 @@ Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
 
 ## Tema I.2: Las Cortes Generales: composición y atribuciones del Congreso y del Senado; el Tribunal Constitucional; el Defensor del Pueblo
 
-Segundo tema del Bloque I, con 18 preguntas oficiales de 2018 a 2025, casi todas literales de la Constitución. Cubre las Cortes Generales (naturaleza, bicameralismo imperfecto, composición y elección del Congreso y del Senado, con el sistema electoral de la LOREG); el estatuto de los parlamentarios; la organización y el funcionamiento de las Cámaras (Mesa, Junta de Portavoces, grupos, Comisiones, Diputación Permanente, sesiones y mayorías); las fuentes con rango de ley y el procedimiento legislativo; el referéndum y los tratados internacionales; el Tribunal Constitucional (composición, órganos, competencias, legitimación y efectos de las sentencias) y el Defensor del Pueblo. Incluye la situación institucional a diciembre de 2026: Cortes disueltas por el RD 806/2026, elecciones del 29 de noviembre, Cámaras de la XVI legislatura constituidas el 23 de diciembre, renovación pendiente del tercio del TC que corresponde al Senado y Defensora del Pueblo en funciones.
+Segundo tema del Bloque I, con 17 preguntas oficiales de 2018 a 2025, casi todas literales de la Constitución. Cubre las Cortes Generales (naturaleza, bicameralismo imperfecto, composición y elección del Congreso y del Senado, con el sistema electoral de la LOREG); el estatuto de los parlamentarios; la organización y el funcionamiento de las Cámaras (Mesa, Junta de Portavoces, grupos, Comisiones, Diputación Permanente, sesiones y mayorías); las fuentes con rango de ley y el procedimiento legislativo; el referéndum y los tratados internacionales; el Tribunal Constitucional (composición, órganos, competencias, legitimación y efectos de las sentencias) y el Defensor del Pueblo. Incluye la situación institucional a diciembre de 2026: Cortes disueltas por el RD 806/2026, elecciones del 29 de noviembre, Cámaras de la XVI legislatura constituidas el 23 de diciembre, renovación pendiente del tercio del TC que corresponde al Senado y Defensora del Pueblo en funciones.
 
 ### Ideas clave para el examen
 - Cortes Generales = Congreso + Senado (art. 66.1). Representan al pueblo español, ejercen la potestad legislativa, aprueban los Presupuestos, controlan al Gobierno y son inviolables.
@@ -209,7 +209,7 @@ Es el intérprete supremo de la Constitución, independiente de los demás órga
 - **P:** Elección del Defensor del Pueblo **R:** Congreso por 3/5 y ratificación del Senado por 3/5 en 20 días; si no, Congreso 3/5 y Senado mayoría absoluta. Mandato de 5 años.
 - **P:** Plazo para presentar una queja al Defensor del Pueblo **R:** 1 año desde que se conocieron los hechos; es gratuita y no requiere abogado ni procurador.
 
-### Preguntas oficiales reales INAP 2019-2025 (18 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (17 preguntas)
 1. **[2025]** ¿Cuál de las siguientes afirmaciones sobre la Diputación Permanente es correcta, según el artículo 78 de la Constitución Española de 1978?
    - **Respuesta correcta:** En cada Cámara habrá una Diputación Permanente compuesta de un mínimo de veintiún miembros, que representarán a los grupos parlamentarios en proporción a su importancia numérica.
    - **Clave:** Art. 78 CE: cada Cámara tiene una Diputación Permanente de al menos 21 miembros que representan a los grupos en proporción a su importancia numérica, presidida por el Presidente de la Cámara; actúa también cuando las Cámaras han sido disueltas o ha expirado su mandato.
@@ -261,6 +261,3 @@ Es el intérprete supremo de la Constitución, independiente de los demás órga
 17. **[2018]** Conforme a lo establecido en el artículo 81 de la Constitución, la aprobación, modificación o derogación de las leyes orgánicas exigirá:
    - **Respuesta correcta:** Mayoría absoluta del Congreso, en una votación final sobre el conjunto del proyecto.
    - **Clave:** Art. 81.2 CE: las leyes orgánicas exigen mayoría absoluta del Congreso en una votación final sobre el conjunto del proyecto.
-18. **[2018]** El control de la potestad reglamentaria y la legalidad de la actuación administrativa, así como el sometimiento de ésta a los fines que la justifican, corresponde:
-   - **Respuesta correcta:** A los Tribunales.
-   - **Clave:** Art. 106.1 CE: los Tribunales controlan la potestad reglamentaria y la legalidad de la actuación administrativa.

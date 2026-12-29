@@ -289,8 +289,8 @@
       "reserva": true,
       "c": 0,
       "e": "En MySQL, CREATE TABLE define cada columna con su tipo; id INT NOT NULL PRIMARY KEY AUTO_INCREMENT crea una clave numérica autoincremental. Las demás opciones no son SQL válido.",
-      "b": "IV",
-      "t": 2
+      "b": "III",
+      "t": 3
     },
     {
       "q": "Ha instalado el servicio Nagios para monitorizar los servidores y servicios en su sistema y quiere monitorizar, además, la URL de profesores (https://profesores.es), pero antes quiere comprobar que este servicio está configurado correctamente. Para ello, utilizará el comando:",

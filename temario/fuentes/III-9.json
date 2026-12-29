@@ -74,7 +74,10 @@
       "git init --bare"
      ]
     ]
-   }
+   },
+   "lista": [
+    "Dónde está la versión de un proyecto: pom.xml (Maven), package.json (npm), .csproj (.NET) y composer.json (PHP). package-lock.json no la define: fija las versiones exactas de las dependencias. Otros sistemas de control de versiones que salen como distractores: CVS y ClearCase (IBM)."
+   ]
   },
   {
    "h": "2. Comandos esenciales de Git y estrategias de ramificación",
@@ -446,7 +449,7 @@
    "h": "11. Estimación, métricas y seguimiento de proyectos",
    "lista": [
     "Puntos de función (Albrecht, IFPUG): miden el tamaño funcional desde el punto de vista del usuario contando entradas, salidas, consultas, ficheros lógicos internos y ficheros de interfaz externos, ajustados por complejidad. Son independientes del lenguaje.",
-    "COCOMO (Boehm): estima el esfuerzo en función del tamaño en miles de líneas de código; COCOMO II añade modelos para las primeras fases.",
+    "COCOMO (Boehm): estima el esfuerzo en función del tamaño en miles de líneas de código; COCOMO II tiene tres modelos: composición de aplicaciones (prototipos), diseño inicial y postarquitectura (el más detallado). El tamaño se mide en miles de líneas de código o en puntos de función.",
     "En ágil: puntos de historia (estimación relativa, a menudo con la serie de Fibonacci y Planning Poker), velocidad (puntos completados por sprint), gráfico de trabajo pendiente (burndown) y de trabajo completado (burnup).",
     "Kanban: tablero visual, límites de trabajo en curso (WIP), sistema de arrastre (pull); métricas de tiempo de entrega (lead time) y de ciclo (cycle time).",
     "Gestión de proyectos clásica: diagramas de Gantt, PERT y método del camino crítico (CPM: la secuencia de tareas sin holgura que fija la duración mínima del proyecto). Técnicas de gestión de proyectos de Métrica v3: para estimar, puntos función (Albrecht y MARK II) y Staffing Size (orientación a objetos); para planificar, PERT, Gantt, estructura de descomposición de trabajo (WBS) y diagrama de extrapolación."

@@ -3,7 +3,7 @@ Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
 
 ## Tema I.6: La sociedad de la información. Identidad y firma electrónica: régimen jurídico (eIDAS, Ley 6/2020). El DNI electrónico y digital. La Agenda Digital (España Digital)
 
-Concepto y regulación de la sociedad de la información (LSSI), identificación electrónica y servicios de confianza (eIDAS y eIDAS 2, cartera europea de identidad digital), firma, sello y certificados electrónicos (Ley 6/2020), identificación y firma en el procedimiento administrativo, el DNI electrónico y las agendas digitales española y europea. Con 22 preguntas oficiales entre 2018 y 2025, está actualizado al RD 255/2025 del DNI (que deroga el RD 1553/2005 y suprime el DNI «permanente»), al DNI digital MiDNI (aceptación obligatoria desde el 2-4-2026), al calendario de la Cartera Europea de Identidad Digital y a las fechas de la factura electrónica B2B (RD 238/2026 y Orden HAC/1028/2026).
+Concepto y regulación de la sociedad de la información (LSSI), identificación electrónica y servicios de confianza (eIDAS y eIDAS 2, cartera europea de identidad digital), firma, sello y certificados electrónicos (Ley 6/2020), identificación y firma en el procedimiento administrativo, el DNI electrónico y las agendas digitales española y europea. Con 17 preguntas oficiales entre 2018 y 2025, está actualizado al RD 255/2025 del DNI (que deroga el RD 1553/2005 y suprime el DNI «permanente»), al DNI digital MiDNI (aceptación obligatoria desde el 2-4-2026), al calendario de la Cartera Europea de Identidad Digital y a las fechas de la factura electrónica B2B (RD 238/2026 y Orden HAC/1028/2026).
 
 ### Ideas clave para el examen
 - eIDAS: firma simple, avanzada y cualificada; solo la cualificada equivale a la manuscrita y tiene presunción de validez en toda la UE.
@@ -57,7 +57,7 @@ El Reglamento (UE) 910/2014 (eIDAS), aplicable desde julio de 2016, establece un
 - Sello de tiempo: vincula unos datos a una fecha y hora concretas y prueba que existían en ese momento.
 - Certificado electrónico: documento firmado por un prestador que vincula unos datos de validación de firma a una persona y confirma su identidad. Tipos habituales: de persona física, de representante de persona jurídica, de sello de entidad, de empleado público y de sede electrónica (autenticación de sitio web).
 - Ley 6/2020, de 11 de noviembre: completa eIDAS. Los certificados cualificados tienen un periodo de vigencia no superior a 5 años. La identidad del solicitante se comprueba por presencia física, por firma legitimada ante notario o por métodos que aporten seguridad equivalente (como la videoidentificación autorizada) (art. 7). Se puede consignar un seudónimo, pero el prestador debe conocer la identidad real y comunicarla si lo piden autoridades judiciales u otras competentes. Regula la revocación, la suspensión y la responsabilidad de los prestadores.
-- Formatos de firma avanzada: CAdES (binario, CMS), XAdES (XML), PAdES (PDF) y JAdES (JSON); con sellos de tiempo y datos de validación para la firma longeva (niveles B, T, LT y LTA). La política de firma de la AGE fija los formatos admitidos.
+- Formatos de firma avanzada: CAdES (binario, CMS), XAdES (XML), PAdES (PDF) y JAdES (JSON); con sellos de tiempo y datos de validación para la firma longeva (niveles B, T, LT y LTA). La política de firma de la AGE fija los formatos admitidos. Los formatos que debe reconocer el sector público de toda la UE los fija el Reglamento de Ejecución (UE) 2026/248, de 2 de febrero, que ha derogado la Decisión 2015/1506.
 - Herramientas de la AGE: AutoFirma (cliente de firma), Cl@ve Firma (certificados centralizados en la nube), @firma (validación), VALIDe (validación en línea) y FIRe (integración de firma).
 
 ### 4. Identificación y firma en el procedimiento administrativo (Ley 39/2015)
@@ -172,7 +172,7 @@ El Reglamento (UE) 910/2014 (eIDAS), aplicable desde julio de 2016, establece un
 - **P:** Fechas de la factura electrónica entre empresas **R:** 6-10-2027, si facturan más de 8 millones de euros; 6-10-2028, el resto.
 - **P:** Ejes de España Digital 2026 **R:** Los 10 de España Digital 2025 más 2 transversales: PERTE y RETECH.
 
-### Preguntas oficiales reales INAP 2019-2025 (23 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** ¿Qué información está almacenada en la zona de seguridad del DNI electrónico, accesible en lectura por el ciudadano en los Puntos de Actualización del DNIe?
    - **Respuesta correcta:** La imagen de la fotografía.
    - **Clave:** En la zona de seguridad del DNIe, legible por el ciudadano en los Puntos de Actualización, están los datos de filiación, la imagen de la fotografía y la imagen de la firma manuscrita. Los certificados están en la zona privada, protegida por el PIN.
@@ -242,3 +242,6 @@ El Reglamento (UE) 910/2014 (eIDAS), aplicable desde julio de 2016, establece un
 23. **[2019]** La nueva Agenda Digital "España Digital 2025" recoge un conjunto de medidas, reformas e inversiones. ¿En cuántos ejes se articulan estas medidas?
    - **Respuesta correcta:** 10
    - **Clave:** España Digital 2025 se organizaba en 10 ejes estratégicos: conectividad, 5G, competencias digitales, ciberseguridad, transformación digital de la Administración, etc.
+24. **[2018]** ¿Qué nombre recibe el proyecto europeo que supuso el establecimiento de una plataforma europea de interoperabilidad de identidades electrónicas?
+   - **Respuesta correcta:** STORK.
+   - **Clave:** STORK fue el proyecto piloto europeo que creó una plataforma de interoperabilidad de identidades electrónicas entre Estados miembros, antecedente del nodo eIDAS. sTESTA es la red transeuropea entre administraciones, INSIDE el sistema de gestión de documentos y expedientes electrónicos de la AGE e INSPIRE, la directiva de información geográfica.

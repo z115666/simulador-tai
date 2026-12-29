@@ -3,7 +3,7 @@ Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
 
 ## Tema IV.2: Administración de bases de datos. Sistemas de almacenamiento y su virtualización. Políticas de copias de seguridad y recuperación. Virtualización de sistemas y de puestos
 
-Tema fundamental del Bloque IV y pieza central de prácticamente todos los supuestos prácticos de Sistemas (57 preguntas oficiales entre 2018 y 2025). Cubre la administración diaria de los principales SGBD (Oracle, SQL Server, PostgreSQL y MySQL/MariaDB), las arquitecturas de almacenamiento (DAS, NAS, SAN), todos los niveles RAID (0, 1, 2, 3, 4, 5, 6 y 10), la virtualización del almacenamiento (LVM2, Thin Provisioning, deduplicación, SDS y VTL), las políticas de copias de seguridad y recuperación ante desastres (completa, incremental, diferencial, snapshots, regla 3-2-1-1-0, RPO/RTO y ENS) y la virtualización de servidores (hipervisores tipo 1 y 2) y de puestos de trabajo (VDI persistente y no persistente).
+Tema fundamental del Bloque IV y pieza central de prácticamente todos los supuestos prácticos de Sistemas (45 preguntas oficiales entre 2018 y 2025). Cubre la administración diaria de los principales SGBD (Oracle, SQL Server, PostgreSQL y MySQL/MariaDB), las arquitecturas de almacenamiento (DAS, NAS, SAN), todos los niveles RAID (0, 1, 2, 3, 4, 5, 6 y 10), la virtualización del almacenamiento (LVM2, Thin Provisioning, deduplicación, SDS y VTL), las políticas de copias de seguridad y recuperación ante desastres (completa, incremental, diferencial, snapshots, regla 3-2-1-1-0, RPO/RTO y ENS) y la virtualización de servidores (hipervisores tipo 1 y 2) y de puestos de trabajo (VDI persistente y no persistente).
 
 ### Ideas clave para el examen
 - Puertos por defecto de SGBD: SQL Server TCP 1433 · Oracle TCP 1521 · MySQL/MariaDB TCP 3306 · PostgreSQL TCP 5432.
@@ -177,7 +177,7 @@ El panorama de virtualización y copias de seguridad ha vivido cambios relevante
 - Versiones con soporte en diciembre de 2026: PostgreSQL 15 a 19 (la 19 es de noviembre de 2026; la 14 terminó ese mismo mes) y MySQL 8.4 y 9.7 LTS (la 8.0 terminó en abril de 2026). SQL Server 2025 y Oracle AI Database 26ai son las últimas de cada fabricante.
 
 ### 13. Cómo lo pregunta el tribunal del INAP
-Con 57 preguntas oficiales (2018–2025), el tema IV.2 es uno de los pilares fijos tanto de la 1.ª parte como del supuesto de Sistemas:
+Con 45 preguntas oficiales (2018–2025), el tema IV.2 es uno de los pilares fijos tanto de la 1.ª parte como del supuesto de Sistemas:
 
 - Virtualización (preguntadísimo en 2025): definición exacta de hipervisor Tipo 1 (directo sobre hardware sin SO anfitrión, ej. ESXi, PowerVM) vs. Tipo 2; VDI persistente vs. no persistente (trampa habitual: invertir cuál da imagen propia).
 - Almacenamiento y RAID: NAS (ficheros en LAN) vs. SAN (bloques), Thin Provisioning, VTL (sustituir cintas), RAID 5 (paridad distribuida), RAID 2 (Hamming), RAID 4 (un solo disco de paridad, no dos) y RAID 0 (NO tolera fallos).

@@ -28,7 +28,7 @@
    "url": "https://learn.microsoft.com/es-es/sql/relational-databases/"
   }
  ],
- "resumen": "Tema fundamental del Bloque IV y pieza central de prácticamente todos los supuestos prácticos de Sistemas (57 preguntas oficiales entre 2018 y 2025). Cubre la administración diaria de los principales SGBD (Oracle, SQL Server, PostgreSQL y MySQL/MariaDB), las arquitecturas de almacenamiento (DAS, NAS, SAN), todos los niveles RAID (0, 1, 2, 3, 4, 5, 6 y 10), la virtualización del almacenamiento (LVM2, Thin Provisioning, deduplicación, SDS y VTL), las políticas de copias de seguridad y recuperación ante desastres (completa, incremental, diferencial, snapshots, regla 3-2-1-1-0, RPO/RTO y ENS) y la virtualización de servidores (hipervisores tipo 1 y 2) y de puestos de trabajo (VDI persistente y no persistente).",
+ "resumen": "Tema fundamental del Bloque IV y pieza central de prácticamente todos los supuestos prácticos de Sistemas (45 preguntas oficiales entre 2018 y 2025). Cubre la administración diaria de los principales SGBD (Oracle, SQL Server, PostgreSQL y MySQL/MariaDB), las arquitecturas de almacenamiento (DAS, NAS, SAN), todos los niveles RAID (0, 1, 2, 3, 4, 5, 6 y 10), la virtualización del almacenamiento (LVM2, Thin Provisioning, deduplicación, SDS y VTL), las políticas de copias de seguridad y recuperación ante desastres (completa, incremental, diferencial, snapshots, regla 3-2-1-1-0, RPO/RTO y ENS) y la virtualización de servidores (hipervisores tipo 1 y 2) y de puestos de trabajo (VDI persistente y no persistente).",
  "clave": [
   "Puertos por defecto de SGBD: SQL Server TCP 1433 · Oracle TCP 1521 · MySQL/MariaDB TCP 3306 · PostgreSQL TCP 5432.",
   "Almacenamiento: DAS = conexión directa; NAS = nivel de FICHERO en red LAN (SMB/CIFS, NFS); SAN = nivel de BLOQUE en red dedicada (Fibre Channel, iSCSI, NVMe-oF).",
@@ -506,7 +506,7 @@
   {
    "h": "13. Cómo lo pregunta el tribunal del INAP",
    "p": [
-    "Con 57 preguntas oficiales (2018–2025), el tema IV.2 es uno de los pilares fijos tanto de la 1.ª parte como del supuesto de Sistemas:"
+    "Con 45 preguntas oficiales (2018–2025), el tema IV.2 es uno de los pilares fijos tanto de la 1.ª parte como del supuesto de Sistemas:"
    ],
    "lista": [
     "Virtualización (preguntadísimo en 2025): definición exacta de hipervisor Tipo 1 (directo sobre hardware sin SO anfitrión, ej. ESXi, PowerVM) vs. Tipo 2; VDI persistente vs. no persistente (trampa habitual: invertir cuál da imagen propia).",

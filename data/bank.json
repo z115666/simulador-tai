@@ -15816,6 +15816,186 @@
    "c": 3,
    "e": "semanage fcontext guarda la regla, pero no cambia los ficheros que ya existen; restorecon les aplica el contexto que indica la política.",
    "src": "propia"
+  },
+  {
+   "id": "P1055",
+   "b": "III",
+   "t": 5,
+   "q": "En .NET 10, ¿qué orden añade el paquete Microsoft.EntityFrameworkCore a un proyecto con la sintaxis introducida en esa versión?",
+   "o": [
+    "dotnet nuget install Microsoft.EntityFrameworkCore",
+    "dotnet package add Microsoft.EntityFrameworkCore",
+    "dotnet add package Microsoft.EntityFrameworkCore",
+    "dotnet package Microsoft.EntityFrameworkCore"
+   ],
+   "c": 1,
+   "e": ".NET 10 introduce la forma «sustantivo primero»: dotnet package add. La clásica, dotnet add package, sigue funcionando, pero no es la nueva. El examen extraordinario de 2025 dio por buena la nueva.",
+   "src": "propia"
+  },
+  {
+   "id": "P1056",
+   "b": "III",
+   "t": 5,
+   "q": "En Java, ¿qué expresión cuenta los asientos del año 2026 de una lista de objetos?",
+   "o": [
+    "asientos.stream().filter(a -> a.getAnio() == 2026).count()",
+    "asientos.filter(a -> a.getAnio() == 2026).size()",
+    "asientos.stream().filter(a -> a.getAnio() == 2026).sum()",
+    "asientos.stream().map(a -> a.getAnio() == 2026).count()"
+   ],
+   "c": 0,
+   "e": "count() cuenta lo que deja pasar filter. sum() no existe en un Stream de objetos (no compila); List no tiene filter; y map no filtra: contaría todos.",
+   "src": "propia"
+  },
+  {
+   "id": "P1057",
+   "b": "III",
+   "t": 3,
+   "q": "Una columna «forma» vale 'L', 'P' o NULL. ¿Qué devuelve CASE forma WHEN 'L' THEN 'Libre' WHEN 'P' THEN 'Interna' END cuando la columna es NULL?",
+   "o": [
+    "Una cadena vacía",
+    "NULL",
+    "El valor 'Interna', por ser el último",
+    "Un error de ejecución por falta de ELSE"
+   ],
+   "c": 1,
+   "e": "Sin ELSE, CASE devuelve NULL si ninguna rama coincide. Comprobado en MariaDB 10.11.",
+   "src": "propia"
+  },
+  {
+   "id": "P1058",
+   "b": "III",
+   "t": 3,
+   "q": "En MySQL, al importar un CSV con LOAD DATA LOCAL INFILE, ¿para qué sirve IGNORE 1 ROWS?",
+   "o": [
+    "Para importar solo una fila de prueba sin guardar los cambios.",
+    "Para saltar la primera línea del fichero, que suele ser la cabecera.",
+    "Para dejar vacía la primera columna autoincremental de la tabla.",
+    "Para descartar la primera fila que provoque un error de clave duplicada."
+   ],
+   "c": 1,
+   "e": "IGNORE n ROWS (o LINES) salta las n primeras líneas del fichero. LOCAL indica que el fichero está en el equipo cliente.",
+   "src": "propia"
+  },
+  {
+   "id": "P1059",
+   "b": "III",
+   "t": 7,
+   "q": "¿Qué herramienta crea un proyecto Laravel con la orden create-project y gestiona las dependencias de PHP?",
+   "o": [
+    "Artisan.",
+    "Composer.",
+    "Eloquent.",
+    "Blade."
+   ],
+   "c": 1,
+   "e": "composer create-project laravel/laravel nombre. Eloquent es el ORM de Laravel, Blade su motor de plantillas y Artisan su consola, que se usa dentro de un proyecto ya creado.",
+   "src": "propia"
+  },
+  {
+   "id": "P1060",
+   "b": "III",
+   "t": 7,
+   "q": "Quieres activar un campo de fecha cuando el usuario elija «Sí» en una lista desplegable (<select>). ¿Qué evento recoges?",
+   "o": [
+    "change",
+    "selection",
+    "submit",
+    "load"
+   ],
+   "c": 0,
+   "e": "change salta cuando el usuario elige otra opción del <select>. submit salta al enviar el formulario, load al cargar un recurso y selection no es un evento de formulario.",
+   "src": "propia"
+  },
+  {
+   "id": "P1061",
+   "b": "III",
+   "t": 6,
+   "q": "Un servicio SOAP debe devolver un PDF de 20 MB sin codificarlo en base64 dentro del XML. ¿Qué mecanismo se usa?",
+   "o": [
+    "MTOM, que empaqueta los binarios con XOP.",
+    "WSDL 2.0, que admite tipos binarios en el contrato.",
+    "UDDI, que publica el documento en un registro.",
+    "WS-Policy, que declara el tamaño máximo del mensaje."
+   ],
+   "c": 0,
+   "e": "MTOM y XOP (W3C) extraen el binario del XML y lo envían como una parte MIME. base64 lo aumentaría alrededor de un 33 %.",
+   "src": "propia"
+  },
+  {
+   "id": "P1062",
+   "b": "IV",
+   "t": 1,
+   "q": "Un Apache sirve intranet.ejemplo.es y otra.ejemplo.es con dos bloques VirtualHost, en ese orden. Llega una petición para noexiste.ejemplo.es a la misma IP. ¿Qué responde?",
+   "o": [
+    "El sitio del último VirtualHost definido.",
+    "Nada: Apache cierra la conexión sin responder.",
+    "Un error 404 generado por el servidor principal.",
+    "El sitio del primer VirtualHost definido."
+   ],
+   "c": 3,
+   "e": "Si ningún ServerName ni ServerAlias coincide, Apache usa el primer VirtualHost de esa dirección y puerto. Comprobado en laboratorio con Apache 2.4.",
+   "src": "propia"
+  },
+  {
+   "id": "P1063",
+   "b": "IV",
+   "t": 10,
+   "q": "Los equipos de la VLAN 10 no reciben dirección del servidor DHCP, que está en la VLAN 20 (10.30.20.5). ¿Qué configuras en un equipo Cisco?",
+   "o": [
+    "ip helper-address 10.30.20.5 en la interfaz de la VLAN 20.",
+    "ip helper-address 10.30.20.5 en la interfaz de la VLAN 10.",
+    "switchport access vlan 20 en los puertos de los equipos.",
+    "ip default-gateway 10.30.20.5 en la interfaz de la VLAN 10."
+   ],
+   "c": 1,
+   "e": "El agente de retransmisión se configura donde llegan las difusiones: la interfaz de la VLAN de los clientes. Las reenvía al servidor como unidifusión.",
+   "src": "propia"
+  },
+  {
+   "id": "P1064",
+   "b": "IV",
+   "t": 5,
+   "q": "Según la guía CCN-STIC 807 de noviembre de 2026, ¿cómo se clasifica RSA con claves de 3072 bits?",
+   "o": [
+    "Recomendado (R): seguro a largo plazo y sin fecha límite de uso en el ENS.",
+    "No autorizado: solo se admiten ya algoritmos poscuánticos como ML-KEM.",
+    "Heredado (L): admitido solo a corto plazo, por no resistir la computación cuántica.",
+    "Recomendado (R) para firmar y heredado (L) para el intercambio de claves."
+   ],
+   "c": 2,
+   "e": "La guía marca como L los mecanismos clásicos de clave pública, con validez máxima general hasta el 31-12-2033. Los recomendados para acordar claves son los poscuánticos, como ML-KEM-768 y ML-KEM-1024.",
+   "src": "propia"
+  },
+  {
+   "id": "P1065",
+   "b": "IV",
+   "t": 5,
+   "q": "¿Qué solución del CCN se describe como gestor de logs para responder ante incidentes y amenazas?",
+   "o": [
+    "CARLA.",
+    "GLORIA.",
+    "MONICA.",
+    "LUCIA."
+   ],
+   "c": 1,
+   "e": "GLORIA gestiona registros (logs). MONICA es la gestión de eventos e información de seguridad, CARLA protege y traza el dato y LUCIA gestiona los ciberincidentes.",
+   "src": "propia"
+  },
+  {
+   "id": "P1066",
+   "b": "I",
+   "t": 9,
+   "q": "Un empleado público quiere consultar su nómina en PDF. ¿Qué servicio común usa?",
+   "o": [
+    "SOROLLA2, desde el portal de la IGAE.",
+    "TRAMA, desde el Registro Central de Personal.",
+    "SERVINÓMINA, desde el portal FUNCIONA.",
+    "NEDAES, desde la Carpeta Ciudadana."
+   ],
+   "c": 2,
+   "e": "Catálogo de servicios de administración digital: SERVINÓMINA muestra la nómina; NEDAES la calcula; SOROLLA2 es de gestión económico-presupuestaria y TRAMA tramita permisos e incidencias.",
+   "src": "propia"
   }
  ],
  "supuestos": [

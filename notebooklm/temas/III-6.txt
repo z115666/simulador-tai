@@ -105,6 +105,7 @@ Un servicio web es un componente software que ofrece funcionalidad a través de 
 - Pila WS-*: WS-Security (OASIS: firma y cifrado XML de los mensajes y tokens de seguridad: usuario/contraseña, X.509, SAML), WS-Trust (emisión de tokens por un STS), WS-SecureConversation (establecer y compartir contextos de seguridad y derivar claves de sesión), WS-Policy, WS-Addressing, WS-ReliableMessaging, WS-AtomicTransaction y WS-I Basic Profile (interoperabilidad).
 - Java: wsimport genera las clases cliente a partir de un WSDL (-p indica el paquete, -d el directorio de salida, -keep conserva los fuentes): wsimport -p notificaciones notifica.wsdl. wsgen hace lo contrario: genera los artefactos del servicio a partir de la clase. xjc genera clases desde un XSD. Desde Java 11 estas herramientas ya NO vienen en el JDK: se añaden con la implementación de JAX-WS (Metro) y de JAXB.
 - En la Administración: Cl@ve, GEISER, Notific@ y la Plataforma de Intermediación (protocolo SCSP, Sustitución de Certificados en Soporte Papel, versión 3), además de SIR y @firma, exponen servicios SOAP firmados con WS-Security, y cada vez más REST.
+- Adjuntos binarios en SOAP: MTOM (mecanismo de transmisión) usa XOP (XML-binary Optimized Packaging), que saca los datos binarios del XML y los envía como partes MIME, sin el aumento de tamaño de base64. El resultado es un «paquete XOP» (XOP Package), preguntado en 2023.
 
 ### 6. REST y API web
 REST (Representational State Transfer) es un estilo arquitectónico definido por Roy Fielding en su tesis doctoral (2000). Una API REST expone recursos identificados por URI que se manipulan mediante representaciones (JSON, XML) con los métodos de HTTP.
@@ -255,7 +256,7 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 - **P:** ¿Qué define el origen en la web? **R:** Esquema, host y puerto. La ruta no cuenta.
 - **P:** Orden de WSDL 1.1 **R:** types, message, portType, binding, service (con port).
 
-### Preguntas oficiales reales INAP 2019-2025 (18 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (19 preguntas)
 1. **[2025]** ¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?
    - **Respuesta correcta:** Ser un lenguaje XML para describir servicios web, permitiendo describir el servicio a partir de un modelo abstracto de lo que ofrece.
    - **Clave:** WSDL 2.0 es un lenguaje XML para describir servicios web a partir de un modelo abstracto (interfaces y operaciones) y su vinculación concreta. La opción b) describe SOAP, la c) HTTP/REST y la d) WebSocket.
@@ -277,36 +278,39 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 7. **[2023]** Señale la afirmación correcta con respecto a WSIL:
    - **Respuesta correcta:** Es un método alternativo al descubrimiento de servicios Web.
    - **Clave:** WSIL (WS-Inspection Language) es un método alternativo a UDDI para descubrir servicios web, mediante documentos de inspección publicados en el propio sitio. La c) describe UDDI y la d), la organización WS-I.
-8. **[2019]** ¿Cuál NO es una característica de los servicios REST?
+8. **[2023]** ¿Qué término está relacionado con XML-binary Optimized Packaging (XOP)?
+   - **Respuesta correcta:** XOP Package
+   - **Clave:** XOP empaqueta los datos binarios de un documento XML fuera del infoset, en un «XOP Package» (normalmente MIME multipart, como en MTOM), y los referencia con xop:Include.
+9. **[2019]** ¿Cuál NO es una característica de los servicios REST?
    - **Respuesta correcta:** Usa la especificación UDDI para publicar y encontrar información sobre los servicios web expuestos.
    - **Clave:** UDDI pertenece al mundo SOAP/WSDL, no a REST. REST usa explícitamente los métodos HTTP, no guarda estado en el servidor y admite varios formatos, como JSON y XML.
-9. **[2018]** En un documento WSDL, ¿cómo se denomina la operación que describe un servicio en el que se recibe un mensaje pero no se responde?
+10. **[2018]** En un documento WSDL, ¿cómo se denomina la operación que describe un servicio en el que se recibe un mensaje pero no se responde?
    - **Respuesta correcta:** One-way.
    - **Clave:** En WSDL 1.1 la operación one-way recibe un mensaje sin responder; notification es la inversa (el servicio envía sin recibir).
-10. **[2018]** En cuanto a la tecnología REST utilizada para la construcción de sistemas con arquitectura orientada a servicios, indique la opción INCORRECTA:
+11. **[2018]** En cuanto a la tecnología REST utilizada para la construcción de sistemas con arquitectura orientada a servicios, indique la opción INCORRECTA:
    - **Respuesta correcta:** A pesar de la gran variedad de tipos de datos que podemos mandar con REST, no es posible utilizar el formato XML.
    - **Clave:** REST es independiente del formato: puede usar JSON, XML u otros.
-11. **[2018]** ¿Cuál de los siguientes NO es un elemento en el esqueleto base de un mensaje SOAP 1.2?
+12. **[2018]** ¿Cuál de los siguientes NO es un elemento en el esqueleto base de un mensaje SOAP 1.2?
    - **Respuesta correcta:** Title
    - **Clave:** Un mensaje SOAP tiene Envelope, Header (opcional) y Body (y Fault para errores); no existe Title.
-12. **[2025]** En una arquitectura microservicios con Jakarta EE, ¿qué especificación se utiliza para crear servicios REST?
+13. **[2025]** En una arquitectura microservicios con Jakarta EE, ¿qué especificación se utiliza para crear servicios REST?
    - **Respuesta correcta:** Jakarta RESTful Web Services.
    - **Clave:** Jakarta RESTful Web Services (antes JAX-RS) es la especificación para crear servicios REST con anotaciones como @Path o @GET.
-13. **[2025]** ¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?
+14. **[2025]** ¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?
    - **Respuesta correcta:** Ser un lenguaje XML para describir servicios web, permitiendo describir el servicio a partir de un modelo abstracto de lo que ofrece.
    - **Clave:** WSDL 2.0 es un lenguaje XML para describir servicios web a partir de un modelo abstracto (interfaces y operaciones) y su vinculación concreta. La opción b) describe SOAP, la c) HTTP/REST y la d) WebSocket.
-14. **[2024]** Señale la opción correcta sobre la arquitectura de servicios web REST:
+15. **[2024]** Señale la opción correcta sobre la arquitectura de servicios web REST:
    - **Respuesta correcta:** En la arquitectura REST, el servicio no almacena información sobre el estado del cliente entre peticiones.
    - **Clave:** REST es sin estado: cada petición contiene todo lo necesario y el servidor no guarda el contexto del cliente entre peticiones. Está orientada a recursos identificados por URI y usa HTTP.
-15. **[2022]** En una arquitectura cliente/servidor, cuál de las siguientes afirmaciones es INCORRECTA en el ámbito de las arquitecturas multinivel:
+16. **[2022]** En una arquitectura cliente/servidor, cuál de las siguientes afirmaciones es INCORRECTA en el ámbito de las arquitecturas multinivel:
    - **Respuesta correcta:** Menor coste de comunicaciones ya que consumen menos ancho de banda.
    - **Clave:** La afirmación incorrecta es la d): al haber más niveles hay más comunicación entre ellos, así que el coste de comunicaciones no disminuye. Las ventajas son la flexibilidad, la escalabilidad y la extensibilidad.
-16. **[2022]** Señale la afirmación correcta con respecto a WSIL:
+17. **[2022]** Señale la afirmación correcta con respecto a WSIL:
    - **Respuesta correcta:** Es un método alternativo al descubrimiento de servicios Web.
    - **Clave:** WSIL (WS-Inspection Language) es un método alternativo a UDDI para descubrir servicios web, mediante documentos de inspección publicados en el propio sitio. La c) describe UDDI y la d), la organización WS-I.
-17. **[2018]** La API de Java para la implementación de servicios web RestFul es:
-   - **Respuesta correcta:** JAX-RS
-   - **Clave:** JAX-RS (hoy Jakarta RESTful Web Services) es la API de Java para servicios REST. JTA es para transacciones, JPA para persistencia y JSTL, la librería de etiquetas de JSP.
-18. **[2018]** De la pila de especificaciones de los servicios web, indique cuál de los siguientes lenguajes se utiliza para la descripción de los mismos:
+18. **[2019]** ¿Cuál de los siguientes protocolos está asociado al descubrimiento de servicios web?
+   - **Respuesta correcta:** UDDI (Universal Description Discovery and Integration).
+   - **Clave:** UDDI es el registro para publicar y descubrir servicios web SOAP/WSDL. LLDP descubre vecinos en la capa 2 y SSDP se usa en UPnP.
+19. **[2018]** De la pila de especificaciones de los servicios web, indique cuál de los siguientes lenguajes se utiliza para la descripción de los mismos:
    - **Respuesta correcta:** WSDL
    - **Clave:** WSDL describe un servicio web: sus operaciones, mensajes, tipos y puntos de acceso. SOAP es el protocolo de mensajes y UDDI, el registro de servicios.

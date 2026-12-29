@@ -144,7 +144,7 @@
     "rows": [
      [
       "Red SARA",
-      "Red de comunicaciones que interconecta las Administraciones españolas (AGE, CCAA, entidades locales) y las conecta con las instituciones europeas a través de la red TESTA (la documentación antigua y los exámenes la llaman sTESTA)"
+      "Red de comunicaciones que interconecta las Administraciones españolas (AGE, CCAA, entidades locales) y las conecta con las instituciones europeas a través de la red TESTA (red privada de la Comisión Europea; su generación actual es TESTA-ng y la siguiente se llamará TESTA-EIRIS; los exámenes antiguos la llaman sTESTA)"
      ],
      [
       "SIR (Sistema de Interconexión de Registros)",
@@ -343,6 +343,42 @@
      [
       "PID",
       "Ofrece identidad, residencia, desempleo, títulos o estar al corriente de pago, entre otros. «Datos de patrimonio» fue el distractor"
+     ],
+     [
+      "NEDAES",
+      "Calcula y gestiona la NÓMINA de los empleados públicos"
+     ],
+     [
+      "SERVINÓMINA",
+      "Solo permite VER la nómina en PDF desde el portal FUNCIONA (el examen le atribuyó el cálculo como distractor)"
+     ],
+     [
+      "FUNCIONA",
+      "Portal del empleado público"
+     ],
+     [
+      "SIGP",
+      "Gestión integrada de los procedimientos de recursos humanos"
+     ],
+     [
+      "TRAMA",
+      "Permisos, vacaciones, incidencias y control de presencia"
+     ],
+     [
+      "RCP",
+      "Registro Central de Personal: inscribe los actos de la vida administrativa del empleado"
+     ],
+     [
+      "SOROLLA2",
+      "Gestión económico-presupuestaria de los órganos gestores del gasto (IGAE). No gestiona nóminas"
+     ],
+     [
+      "ALMACÉN",
+      "Envío y recepción de ficheros de gran tamaño"
+     ],
+     [
+      "REÚNETE",
+      "Reuniones virtuales por videoconferencia"
      ]
     ]
    }

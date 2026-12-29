@@ -53,7 +53,7 @@ El sistema operativo gestiona los recursos del equipo (CPU, memoria, E/S, ficher
 - Memoria virtual: cada proceso ve un espacio de direcciones propio y mayor que la RAM física; la MMU traduce direcciones lógicas a físicas y la TLB es la caché de esa traducción.
 - Paginación: páginas lógicas de tamaño fijo en marcos físicos; elimina la fragmentación externa (puede haber interna). Segmentación: segmentos de tamaño variable con significado lógico (código, datos, pila).
 - Algoritmos de reemplazo de páginas: FIFO (sufre la anomalía de Belady: más marcos pueden dar más fallos), LRU (la menos usada recientemente), reloj o segunda oportunidad y Óptimo (teórico). Hiperpaginación (thrashing): el sistema pasa más tiempo paginando que ejecutando.
-- Sistemas de ficheros: FAT32 (ficheros de hasta 4 GiB), exFAT (soportes extraíbles grandes, nativo en Windows y macOS), NTFS (journaling, ACL, cifrado EFS, compresión, cuotas), ReFS (volúmenes de datos en Windows Server: sumas de comprobación y reparación en línea; no ofrece el cifrado EFS ni las cuotas de NTFS), ext4, XFS y Btrfs (Linux), ZFS y APFS (macOS, iOS; instantáneas y cifrado).
+- Sistemas de ficheros: FAT32 (ficheros de hasta 4 GiB), exFAT (soportes extraíbles grandes, nativo en Windows y macOS), NTFS (journaling, ACL, cifrado EFS, compresión, cuotas), ReFS (volúmenes de datos en Windows Server: sumas de comprobación y reparación en línea; no ofrece el cifrado EFS ni las cuotas de NTFS), ext4, XFS y Btrfs (Linux), ZFS y APFS (macOS, iOS y demás sistemas de Apple; pensado para SSD: copia en escritura, clones, instantáneas, espacio compartido entre volúmenes y cifrado).
 
 ### 5. Sistemas Windows
 - Familia NT de núcleo híbrido. Cliente: Windows 10 (fin de soporte el 14-10-2025; las actualizaciones de seguridad extendidas, ESU, llegan en equipos particulares hasta el 12-10-2027, tras la prórroga de junio de 2026) y Windows 11 (requiere TPM 2.0, UEFI compatible con arranque seguro, 4 GB de RAM y 64 GB de disco). Servidor: Windows Server 2019, 2022 y 2025.
@@ -81,6 +81,7 @@ El sistema operativo gestiona los recursos del equipo (CPU, memoria, E/S, ficher
 
 - Capas de personalización de Android: One UI (Samsung), HyperOS y antes MIUI (Xiaomi), OxygenOS (OnePlus), ColorOS (Oppo), OriginOS (Vivo), EMUI (Huawei). Pixel UI es la de Google.
 - Gestión corporativa de móviles mediante MDM/UEM (Intune, Workspace ONE, Jamf, Apple Business/School Manager) y modelos BYOD, COPE y COBO (tema IV.4).
+- Términos que aparecen como distractores: jailbreaking (iOS) y rooting (Android) eliminan las restricciones del sistema; sideloading es instalar aplicaciones fuera de la tienda oficial.
 
 ### 8. Procesos en Unix/Linux
 | Identificador | Qué indica |
@@ -281,27 +282,27 @@ Tres procesos llegan en el instante 0 en este orden: P1 (5 unidades), P2 (3) y P
 17. **[2023]** Dentro de los dispositivos Android, es posible encontrar un gran número de capas de personalización. Señale cuál NO es una de ellas:
    - **Respuesta correcta:** PenPoint OS
    - **Clave:** MIUI (Xiaomi), One UI (Samsung) y OriginOS (vivo) son capas de personalización de Android. PenPoint OS fue un sistema operativo para ordenadores con lápiz de los años 90.
-18. **[2018]** Indique cuál de las siguientes opciones NO corresponde con un identificador vinculado a información sobre un proceso en Linux:
+18. **[2019]** En una distribución Linux, ¿qué directorio contiene, entre otros, los ficheros de configuración tanto a nivel de componentes del sistema operativo en sí, como de los programas y aplicaciones instaladas a posteriori?
+   - **Respuesta correcta:** /etc
+   - **Clave:** /etc contiene los ficheros de configuración del sistema y de las aplicaciones. /root es el directorio personal del superusuario, /bin contiene binarios básicos y /dev, los dispositivos.
+19. **[2018]** Indique cuál de las siguientes opciones NO corresponde con un identificador vinculado a información sobre un proceso en Linux:
    - **Respuesta correcta:** TPID: identificador del hilo (thread) del proceso.
    - **Clave:** Según la plantilla oficial, «TPID» no es un identificador de proceso. Linux usa PID, PPID, UID/GID y TID para los hilos.
-19. **[2018]** En un sistema operativo, indique el scheduler que decide qué proceso entra en el procesador para su ejecución:
+20. **[2018]** En un sistema operativo, indique el scheduler que decide qué proceso entra en el procesador para su ejecución:
    - **Respuesta correcta:** Short term scheduler.
    - **Clave:** El planificador a corto plazo (dispatcher) elige qué proceso listo pasa a la CPU; el de largo plazo admite trabajos y el de medio plazo gestiona la suspensión.
-20. **[2018]** La versión Pie de Android se corresponde con la versión:
+21. **[2018]** La versión Pie de Android se corresponde con la versión:
    - **Respuesta correcta:** 9.0
    - **Clave:** Android 9 se llamó Pie (2018). Android 8 fue Oreo y Android 7, Nougat.
-21. **[2025]** ¿Cuál es el kernel sobre el que se basa Android?
+22. **[2025]** ¿Cuál es el kernel sobre el que se basa Android?
    - **Respuesta correcta:** Kernel de Linux.
    - **Clave:** Android usa un kernel de Linux modificado. Mach (XNU) es la base de macOS e iOS.
-22. **[2025]** En el sistema operativo Linux, ¿cuál es la función principal del comando chmod?
+23. **[2025]** En el sistema operativo Linux, ¿cuál es la función principal del comando chmod?
    - **Respuesta correcta:** Cambiar los permisos de acceso de un archivo o directorio.
    - **Clave:** chmod cambia los permisos (lectura, escritura y ejecución) de ficheros y directorios. chown cambia el propietario, ln -s crea enlaces simbólicos y usermod -g modifica el grupo de un usuario.
-23. **[2024]** Señale la respuesta INCORRECTA. Android NDK:
+24. **[2024]** Señale la respuesta INCORRECTA. Android NDK:
    - **Respuesta correcta:** No permite la reutilización de código, no pudiendo usar bibliotecas de otros desarrolladores.
    - **Clave:** El Android NDK permite escribir partes de la app en C/C++, invocadas mediante JNI, y reutilizar bibliotecas nativas existentes. Por eso es incorrecto que impida reutilizar código.
-24. **[2022]** Cuál de las siguientes afirmaciones NO es correcta:
-   - **Respuesta correcta:** En una lista simple enlazada el primer y el último nodo están unidos juntos.
-   - **Clave:** La afirmación incorrecta es la d): unir el último nodo con el primero es propio de una lista circular, no de una lista simplemente enlazada, cuyo último nodo apunta a null.
 25. **[2022]** Entre las funciones de un Sistema Operativo NO se encuentra:
    - **Respuesta correcta:** Constituir el conjunto de software y hardware necesario para el funcionamiento del ordenador.
    - **Clave:** El sistema operativo es software: gestiona el hardware, pero no lo incluye. Sí son funciones suyas planificar la CPU, controlar los permisos de los usuarios y atender las interrupciones.

@@ -98,7 +98,7 @@ Un proyecto de aprendizaje automático sigue un ciclo: definir el problema, obte
 - Voz: reconocimiento (voz a texto) y síntesis (texto a voz).
 - Otros: sistemas de recomendación, detección de anomalías y fraude, mantenimiento predictivo, robótica, optimización y planificación.
 - En la Administración: asistentes de atención a la ciudadanía, clasificación y extracción de datos de documentos y expedientes, detección de fraude en subvenciones y prestaciones, traducción a lenguas cooficiales, apoyo a la redacción, análisis de grandes volúmenes de datos, ciberseguridad (detección de anomalías en registros) y ayuda a la programación.
-- Herramientas: Python (scikit-learn, PyTorch, TensorFlow/Keras, pandas), notebooks Jupyter, R. Machine Learning Services de SQL Server ejecuta scripts de Python y R dentro de la propia base de datos, sin sacar los datos (preguntado en 2023). Desde SQL Server 2022 el instalador ya no incluye los entornos de R y Python: se instalan aparte. Plataformas en la nube de los grandes proveedores para entrenar y desplegar modelos.
+- Herramientas: Python (scikit-learn, PyTorch, TensorFlow/Keras, pandas), notebooks Jupyter, R. Machine Learning Services de SQL Server (con los paquetes de Microsoft RevoScaleR para R, preguntado en 2023, y revoscalepy para Python, que transforman, resumen y modelan grandes volúmenes de datos) ejecuta scripts de Python y R dentro de la propia base de datos, sin sacar los datos (preguntado en 2023). Desde SQL Server 2022 el instalador ya no incluye los entornos de R y Python: se instalan aparte. Plataformas en la nube de los grandes proveedores para entrenar y desplegar modelos.
 
 ### 7. Uso responsable y riesgos de la IA
 | Riesgo | Descripción | Medidas |
@@ -273,10 +273,13 @@ Un modelo revisa 1.000 solicitudes para detectar fraude. Hay 50 fraudes reales: 
 - **P:** MAE frente a RMSE **R:** MAE: media de los errores absolutos. RMSE: raíz de la media de los cuadrados; penaliza más los errores grandes.
 - **P:** SCD tipos 4 a 7 **R:** 4 minidimensión; 5 minidimensión más outrigger de tipo 1; 6 = 1 + 2 + 3; 7, dos claves en los hechos.
 
-### Preguntas oficiales reales INAP 2019-2025 (2 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (3 preguntas)
 1. **[2025]** En el modelo de datos dimensional de Kimball, una dimensión outrigger es:
    - **Respuesta correcta:** Una tabla de dimensión enlazada en otra tabla de dimensión.
    - **Clave:** En el modelado de Kimball, un outrigger es una dimensión secundaria referenciada desde otra dimensión, no directamente desde la tabla de hechos.
 2. **[2023]** Señale qué es el Machine Learning Services para SQL Server:
    - **Respuesta correcta:** Es una característica de SQL Server que proporciona la capacidad de ejecutar scripts de Python y R con datos relacionales.
    - **Clave:** Machine Learning Services permite ejecutar scripts de Python y R dentro de SQL Server, sobre los datos relacionales. La opción a) describe la replicación y la c), Data Quality Services.
+3. **[2023]** Señale qué paquete R en SQL Server Machine Learning Services permite realizar transformaciones y manipulaciones de datos, resúmenes estadísticos, visualizaciones y muchas formas de modelado:
+   - **Respuesta correcta:** Revoscaler
+   - **Clave:** RevoScaleR es el paquete de R para transformar datos, hacer estadística, visualizar y modelar a escala en SQL Server ML Services. revoscalepy es su equivalente en Python y MicrosoftML aporta algoritmos de machine learning.

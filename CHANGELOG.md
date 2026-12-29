@@ -1,6 +1,11 @@
 # Registro de cambios
 
 ## 2026-12-29
+- **Cruce completo de las preguntas oficiales con el temario**: añadido lo que se había preguntado y no explicaba ningún tema. III.3: CASE, LOAD DATA, secuencias de Oracle. III.5: async/await, ILogger, streams, Apache CXF, JavaBean frente a EJB. III.6: MTOM y XOP. III.7: Eloquent, Composer, evento change, propiedades CSS, input color y audio. IV.1: VirtualHost de Apache. IV.4: Checkmk. IV.7: lsof y rutas de Solaris. IV.10: ip helper-address. IV.5: GLORIA, MONICA, CARLA y otras soluciones del CCN. I.9: SERVINÓMINA, SOROLLA2, TRAMA, RCP y otros servicios.
+- **III.5 corregido**: desde .NET 10 la orden principal es `dotnet package add`, la que dio por buena el examen extraordinario de 2025.
+- **IV.5 e IV.8 actualizados** a la guía CCN-STIC 807 de noviembre de 2026: RSA de 3072 bits, curvas elípticas y TLS 1.2 pasan a «heredado»; lo recomendado para acordar claves es ML-KEM. **I.6**: Reglamento de Ejecución (UE) 2026/248 sobre formatos de firma.
+- **39 preguntas oficiales cambiadas al tema que las explica**; los recuentos escritos en los resúmenes coinciden ahora con los de la app (`scripts/recuentos.py`).
+- Sellos cerrados: I.9 e IV.8 (15 de 34). 12 preguntas nuevas (total: 1066).
 - **Practicar un apartado**: al final de cada apartado hay un test solo con sus preguntas (primero las falladas). Al cerrar los resultados se vuelve a ese apartado. No cuenta como test del tema para darlo por estudiado.
 - **Del fallo a su explicación**: «Ver dónde se explica» abre el tema en el apartado exacto, sin salir del test.
 - **Apartados que se te resisten** (Progreso) y fallos pendientes por apartado en el índice del tema.

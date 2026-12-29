@@ -122,7 +122,7 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - En el ciclo de vida seguro se combinan SAST (código), DAST (aplicación en ejecución), IAST, SCA (dependencias y SBOM) y pruebas de penetración (tema III.9).
 
 ### 10. Criptografía actual y poscuántica
-- Recomendaciones vigentes (CCN-STIC 807 y guías del NIST): AES-128/256 (modos GCM o CCM, autenticados), SHA-2 (SHA-256 o superior) y SHA-3, RSA de al menos 3072 bits para nuevos sistemas (el plazo de los prestadores de servicios de confianza para usar RSA de 2048 termina el 31-12-2026), curvas elípticas (P-256 o superior, Ed25519) y TLS 1.2 como mínimo, mejor TLS 1.3. MD5, SHA-1, DES, 3DES y RC4 se consideran inseguros.
+- Recomendaciones vigentes (CCN-STIC 807, edición de noviembre de 2026, y guías del NIST): AES-128/256 (modos GCM o CCM, autenticados), SHA-2 (SHA-256 o superior) y SHA-3, RSA de al menos 3072 bits (el plazo de los prestadores de servicios de confianza para usar RSA de 2048 termina el 31-12-2026), curvas elípticas (P-256 o superior, Ed25519) y TLS 1.2 como mínimo, mejor TLS 1.3. MD5, SHA-1, DES, 3DES y RC4 se consideran inseguros.
 - Criptografía poscuántica: un ordenador cuántico suficientemente grande rompería RSA y las curvas elípticas (algoritmo de Shor). En agosto de 2024 el NIST publicó los primeros estándares: FIPS 203 (ML-KEM, encapsulado de claves, derivado de CRYSTALS-Kyber), FIPS 204 (ML-DSA, firma, de CRYSTALS-Dilithium) y FIPS 205 (SLH-DSA, firma basada en hash, de SPHINCS+). La transición se hace con esquemas híbridos (clásico + poscuántico) y con agilidad criptográfica; el riesgo «capturar ahora, descifrar después» afecta ya a la información con larga vida de confidencialidad.
 - Los algoritmos simétricos y los hash resisten mejor: basta con duplicar la longitud de clave (AES-256) frente al algoritmo de Grover.
 
@@ -184,10 +184,18 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 | REYES | Intercambio de ciberinteligencia |
 | ELENA | Simulador de técnicas de cibervigilancia |
 | SAT INET | Sonda de alerta temprana. El túnel cifrado se inicia DESDE LA SONDA hacia el sistema central |
+| GLORIA | Gestor de registros (logs) para responder ante incidentes y amenazas, con correlación compleja de eventos |
+| MONICA | Gestión de eventos e información de seguridad (SIEM). Un examen cambió a propósito su descripción por la de GLORIA |
+| CARLA | Protección y trazabilidad del dato. No la confundas con CLARA |
+| ANA | Automatización y normalización de auditorías |
+| ROCIO | Auditoría de la configuración de los dispositivos de red (routers, cortafuegos) |
+| ATENEA | Plataforma de desafíos (retos) de seguridad |
 
 - HIDS (en el equipo): OSSEC, Wazuh, Tripwire. NIDS (en la red): Snort, Suricata, Zeek.
 - Tipos de IPS: de red (NIPS), inalámbrico (WIPS), de host (HIPS) y de análisis del COMPORTAMIENTO de la red (NBA), adecuado para detectar tráfico inusual como un DoS (preguntado).
 - Bases de datos de vulnerabilidades: NVD, CVE. CVSS 3.x: ninguna (0), baja (0,1-3,9), media (4,0-6,9), alta (7,0-8,9) y crítica (9,0-10).
+- CCN-STIC 807 (noviembre de 2026) clasifica cada mecanismo como R (recomendado: seguro a largo plazo y resistente a la computación cuántica) o L (heredado: válido como máximo hasta el 31-12-2033). Son R: AES, ChaCha20-Poly1305, SHA-2, SHA-3, TLS 1.3, SSHv2, IKEv2 y los algoritmos poscuánticos ML-KEM (acuerdo de claves), ML-DSA y SLH-DSA (firma). Son L: RSA de 3072 bits o más, las curvas elípticas, Diffie-Hellman clásico, TLS 1.2 y WireGuard. RSA de 2048 bits queda fuera y SHA-1 solo se admite dentro de HMAC, como L.
+- Otras soluciones del CCN: AMPARO (implantación y conformidad del ENS), ELSA (exposición y superficie de ataque), IRIS (estado de la ciberseguridad), LORETO (almacenamiento en la nube), OLVIDO (borrado seguro), metaOLVIDO (limpieza de metadatos) y VANESA (vídeo en directo).
 
 ### 16. Ataques con nombre propio y cómo reconocerlos
 - Defacement o desfiguración: cambiar la apariencia de una web (preguntado).
@@ -227,7 +235,7 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - Caso 6. Un certificado sigue en fecha, pero la clave privada se ha filtrado: hay que REVOCARLO. El navegador lo sabe por la CRL o por OCSP, no por la fecha.
 
 ### 19. Cómo lo pregunta el tribunal
-- Primera parte (74 preguntas oficiales entre 2018 y 2025): dimensiones y amenazas (phishing, vishing, smishing, tailgating, APT, ransomware, DDoS y Fraggle), herramientas del CCN, criptografía simétrica y asimétrica, firma y formatos AdES, hash, TIA-942 y TIER, RAID y copias de seguridad, honeypot, IDS e IPS.
+- Primera parte (49 preguntas oficiales entre 2018 y 2025): dimensiones y amenazas (phishing, vishing, smishing, tailgating, APT, ransomware, DDoS y Fraggle), herramientas del CCN, criptografía simétrica y asimétrica, firma y formatos AdES, hash, TIA-942 y TIER, RAID y copias de seguridad, honeypot, IDS e IPS.
 - Supuesto del Bloque IV: decidir qué dimensión afecta un incidente (por ejemplo, disponibilidad e integridad), elegir una medida del ENS, comprobar la integridad de una descarga con un hash, configurar TLS 1.2 como mínimo, aplicar 2FA, y usar comandos de copia y cifrado.
 
 ### Trampas típicas del tribunal INAP
@@ -268,8 +276,9 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - **P:** Bell-LaPadula **R:** No leer hacia arriba ni escribir hacia abajo: protege la confidencialidad.
 - **P:** Convergente e hiperconvergente **R:** Convergente: definida por hardware. Hiperconvergente: definida por software.
 - **P:** IPS de tipo NBA **R:** Analiza el comportamiento de la red para detectar tráfico inusual.
+- **P:** CCN-STIC 807 (2026): ¿qué significa que RSA de 3072 bits sea «L»? **R:** Heredado (legacy): se admite solo a corto plazo, como máximo hasta el 31-12-2033, porque no resiste un ataque cuántico. Lo recomendado (R) para acordar claves es ML-KEM.
 
-### Preguntas oficiales reales INAP 2019-2025 (49 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (44 preguntas)
 1. **[2025]** De acuerdo con el CCN-CERT, ¿cuál de los siguientes NO se considera un mecanismo de Autenticación Multi-Factor (MFA)?
    - **Respuesta correcta:** Escáner de Iris + Huella dactilar.
    - **Clave:** La MFA combina factores de distinta naturaleza (algo que se sabe, se tiene o se es). Iris y huella son ambos biométricos, «algo que se es», así que no constituyen MFA.
@@ -285,135 +294,120 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 5. **[2025]** De acuerdo con el CCN-CERT, solo se autorizan los métodos de Key Exchange que proporcionen una fortaleza de seguridad de, al menos:
    - **Respuesta correcta:** 112 bits.
    - **Clave:** Según las recomendaciones criptográficas del CCN, los mecanismos de intercambio de claves deben proporcionar una fortaleza de seguridad de al menos 112 bits.
-6. **[2025]** ¿Cuál de los siguientes es un sistema de gestión de servicios (ITSM)?
-   - **Respuesta correcta:** Remedy/Helix.
-   - **Clave:** BMC Remedy (hoy Helix ITSM) es una herramienta de gestión de servicios de TI (incidencias, problemas y cambios, según ITIL). RabbitMQ es un broker de mensajería, Hibernate un ORM y Snort un IDS.
-7. **[2025]** ¿Cuál de las siguientes metodologías NO se corresponde a una metodología de riesgos?
+6. **[2025]** ¿Cuál de las siguientes metodologías NO se corresponde a una metodología de riesgos?
    - **Respuesta correcta:** PRICE3.
    - **Clave:** OCTAVE, MAGERIT (la metodología de la Administración española, con la herramienta PILAR) y NIST SP 800-30 son metodologías de análisis de riesgos. «PRICE3» no lo es.
-8. **[2025]** ¿Qué es el plenum, de acuerdo con el estándar ANSI/TIA 942-B?
+7. **[2025]** ¿Qué es el plenum, de acuerdo con el estándar ANSI/TIA 942-B?
    - **Respuesta correcta:** Un compartimento donde uno o más conductos de aire están conectados y que forma parte del sistema de distribución del aire.
    - **Clave:** En la TIA-942-B, el plenum es el compartimento conectado a conductos de aire que forma parte del sistema de distribución de aire (por ejemplo, el falso suelo o techo usado para la climatización).
-9. **[2025]** ¿Qué tipo de cifrado es el algoritmo RSA?
+8. **[2025]** ¿Qué tipo de cifrado es el algoritmo RSA?
    - **Respuesta correcta:** Un criptosistema de clave pública.
    - **Clave:** RSA es un criptosistema de clave pública (asimétrico), basado en la dificultad de factorizar números grandes.
-10. **[2024]** ¿Cuál de las siguientes es una herramienta de ticketing para la gestión de incidentes de seguridad en las entidades del ámbito de aplicación del Esquema Nacional de Seguridad?
+9. **[2024]** ¿Cuál de las siguientes es una herramienta de ticketing para la gestión de incidentes de seguridad en las entidades del ámbito de aplicación del Esquema Nacional de Seguridad?
    - **Respuesta correcta:** LUCIA.
    - **Clave:** LUCIA es la herramienta de ticketing del CCN-CERT para gestionar ciberincidentes en las entidades del ámbito del ENS. INES sirve para informar del estado de la seguridad y MONICA y ATENEA son otras herramientas del CCN.
-11. **[2024]** Indique la respuesta correcta sobre el formato de firma digital CAdES:
+10. **[2024]** Indique la respuesta correcta sobre el formato de firma digital CAdES:
    - **Respuesta correcta:** Es apropiado para firmar ficheros grandes, especialmente si la firma contiene el documento original.
    - **Clave:** CAdES es un formato binario (CMS) apropiado para ficheros grandes, también con firma implícita. XAdES produce XML y PAdES es el formato para documentos PDF.
-12. **[2024]** Indique la respuesta correcta sobre tipos de ataque a un sistema de información:
+11. **[2024]** Indique la respuesta correcta sobre tipos de ataque a un sistema de información:
    - **Respuesta correcta:** El barrido ("escaneo") de puertos es un ataque que trata de obtener información básica acerca de qué servicios se ofrecen en un determinado sistema, así como otros detalles técnicos del mismo.
    - **Clave:** El escaneo de puertos busca qué servicios ofrece un sistema y otros detalles técnicos. Las opciones a) y b) tienen intercambiados sniffing y spoofing, y un DDoS ataca un objetivo desde muchos puntos.
-13. **[2024]** ¿Cuál de los siguientes ataques consiste en suplantar a una entidad legítima por medio de llamadas telefónicas?
+12. **[2024]** ¿Cuál de los siguientes ataques consiste en suplantar a una entidad legítima por medio de llamadas telefónicas?
    - **Respuesta correcta:** Vishing.
    - **Clave:** El vishing es la suplantación por llamada telefónica. El smishing usa SMS, el pharming manipula el DNS y el whaling es phishing dirigido a directivos.
-14. **[2024]** La creación de un señuelo atractivo para potenciales atacantes con el objetivo de aprender sus ataques y poder prevenirlos o defenderlos en el futuro se hace mediante un:
+13. **[2024]** La creación de un señuelo atractivo para potenciales atacantes con el objetivo de aprender sus ataques y poder prevenirlos o defenderlos en el futuro se hace mediante un:
    - **Respuesta correcta:** Honeypot.
    - **Clave:** Un honeypot es un sistema señuelo que atrae a los atacantes para estudiar sus técnicas sin riesgo para los sistemas reales.
-15. **[2024]** La herramienta del CCN que proporciona visibilidad y control sobre la red es:
+14. **[2024]** La herramienta del CCN que proporciona visibilidad y control sobre la red es:
    - **Respuesta correcta:** EMMA.
    - **Clave:** EMMA es la herramienta del CCN para tener visibilidad y control sobre la red (control de acceso y detección de dispositivos). CARMEN detecta amenazas persistentes y MONICA y OLVIDO son otras herramientas del CCN.
-16. **[2023]** Señale qué afirmación es correcta con respecto a las soluciones de Ciberseguridad proporcionadas por el Centro Criptológico Nacional (CCN):
+15. **[2023]** Señale qué afirmación es correcta con respecto a las soluciones de Ciberseguridad proporcionadas por el Centro Criptológico Nacional (CCN):
    - **Respuesta correcta:** ELENA, Simulador de Técnicas de Cibervigilancia.
    - **Clave:** ELENA es el simulador de técnicas de cibervigilancia del CCN. Las descripciones de las otras opciones no corresponden a esas herramientas; por ejemplo, CLARA comprueba el cumplimiento técnico del ENS en los equipos.
-17. **[2023]** ¿Qué es ECDSA?
+16. **[2023]** ¿Qué es ECDSA?
    - **Respuesta correcta:** Un algoritmo de firma.
    - **Clave:** ECDSA (Elliptic Curve Digital Signature Algorithm) es un algoritmo de firma digital basado en curvas elípticas.
-18. **[2023]** Seleccione la respuesta INCORRECTA sobre la firma electrónica:
+17. **[2023]** Seleccione la respuesta INCORRECTA sobre la firma electrónica:
    - **Respuesta correcta:** El formato PAdES (Propietario Avanzado) es el formato propio utilizado por Microsoft Office, si bien existe una implementación abierta que se aplica en Open Office.
    - **Clave:** La afirmación incorrecta es la d): PAdES significa PDF Advanced Electronic Signatures y es el formato de firma avanzada para documentos PDF (ETSI). No es un formato propietario de Microsoft Office.
-19. **[2019]** ¿Indique la afirmación FALSA con respecto al proceso de firma digital?
+18. **[2019]** ¿Indique la afirmación FALSA con respecto al proceso de firma digital?
    - **Respuesta correcta:** La aplicación cifra el documento a firmar asegurando la confidencialidad.
    - **Clave:** La afirmación falsa es la b): la firma digital no cifra el documento, así que no aporta confidencialidad. Se calcula el hash del documento y se cifra con la clave privada; aporta integridad, autenticidad y no repudio.
-20. **[2019]** Señale cuál de los siguientes NO es un algoritmo asimétrico:
+19. **[2019]** Señale cuál de los siguientes NO es un algoritmo asimétrico:
    - **Respuesta correcta:** GOST
    - **Clave:** Según la plantilla oficial, GOST se refiere al cifrado simétrico por bloques soviético GOST 28147-89. RSA, ECDSA y ElGamal son algoritmos asimétricos.
-21. **[2019]** La herramienta del CCN-CERT que permite realizar análisis estático de código dañino a través de múltiples motores antivirus y antimalware para plataformas Windows y Linux es:
+20. **[2019]** La herramienta del CCN-CERT que permite realizar análisis estático de código dañino a través de múltiples motores antivirus y antimalware para plataformas Windows y Linux es:
    - **Respuesta correcta:** MARIA
    - **Clave:** MARIA es la plataforma del CCN-CERT para el análisis estático de código dañino con varios motores antivirus. PILAR sirve para el análisis de riesgos y CLARA para comprobar el cumplimiento técnico del ENS.
-22. **[2019]** Para valorar el nivel de disponibilidad y seguridad de un CPD, el estándar ANSI EIA/TIA 942 estableció:
+21. **[2019]** Para valorar el nivel de disponibilidad y seguridad de un CPD, el estándar ANSI EIA/TIA 942 estableció:
    - **Respuesta correcta:** Cuatro niveles, siendo TIER I el de menor disponibilidad y TIER IV el de mayor.
    - **Clave:** La norma TIA-942 define cuatro niveles de CPD: TIER I (básico, el de menor disponibilidad) hasta TIER IV (tolerante a fallos, el de mayor disponibilidad).
-23. **[2018]** Seleccione la respuesta adecuada respecto al uso de Bitlocker en Windows:
+22. **[2018]** Seleccione la respuesta adecuada respecto al uso de Bitlocker en Windows:
    - **Respuesta correcta:** Característica de protección de la información que ayuda a mitigar el acceso no autorizado a datos mejorando las protecciones de archivo y de sistema.
    - **Clave:** BitLocker es la característica de Windows que cifra volúmenes para impedir el acceso no autorizado a los datos.
-24. **[2018]** La herramienta del CCN-CERT dedicada al análisis automatizado de ficheros que puedan tener un comportamiento malicioso se llama:
+23. **[2018]** La herramienta del CCN-CERT dedicada al análisis automatizado de ficheros que puedan tener un comportamiento malicioso se llama:
    - **Respuesta correcta:** MARTA
    - **Clave:** MARTA es la plataforma del CCN-CERT de análisis automatizado de ficheros sospechosos (sandbox).
-25. **[2018]** ¿Cómo se llama la causa potencial de un incidente que puede causar daños a un sistema de información o a una organización?
+24. **[2018]** ¿Cómo se llama la causa potencial de un incidente que puede causar daños a un sistema de información o a una organización?
    - **Respuesta correcta:** Amenaza
    - **Clave:** La amenaza es la causa potencial de un incidente; la vulnerabilidad es la debilidad que la amenaza puede explotar.
-26. **[2025]** De acuerdo con el CCN-CERT, ¿cuál de los siguientes NO se considera un mecanismo de Autenticación Multi-Factor (MFA)?
+25. **[2025]** De acuerdo con el CCN-CERT, ¿cuál de los siguientes NO se considera un mecanismo de Autenticación Multi-Factor (MFA)?
    - **Respuesta correcta:** Escáner de Iris + Huella dactilar.
    - **Clave:** La MFA combina factores de distinta naturaleza (algo que se sabe, se tiene o se es). Iris y huella son ambos biométricos, «algo que se es», así que no constituyen MFA.
-27. **[2025]** Según el modelo de referencia para redes locales de la IEEE, la capa de enlace de datos se divide en dos subcapas. ¿Cuál de ellas se encarga de la sincronización de tramas, control de flujo y la detección de errores de transmisión independientemente del medio físico?
-   - **Respuesta correcta:** Subcapa de Control de Enlace Lógico (LLC).
-   - **Clave:** La subcapa LLC (IEEE 802.2) se encarga de la sincronización de tramas, el control de flujo y la detección de errores con independencia del medio. La subcapa MAC depende del medio y controla el acceso a él.
-28. **[2025]** De acuerdo con las recomendaciones del CCN-CERT, un requisito para una contraseña robusta es:
+26. **[2025]** De acuerdo con las recomendaciones del CCN-CERT, un requisito para una contraseña robusta es:
    - **Respuesta correcta:** Usar frases cortas sin sentido.
    - **Clave:** Según la plantilla oficial, se recomienda usar frases cortas sin sentido, más fáciles de recordar y difíciles de adivinar. Nunca se deben incluir datos personales ni anotar la contraseña.
-29. **[2025]** Según el estándar ANSI/TIA 942-B, la zona de un Centro de Procesamiento de Datos donde se ubican elementos finales, como un servidor o un mainframe, se denomina:
+27. **[2025]** Según el estándar ANSI/TIA 942-B, la zona de un Centro de Procesamiento de Datos donde se ubican elementos finales, como un servidor o un mainframe, se denomina:
    - **Respuesta correcta:** EDA (Equipment Distribution Area).
    - **Clave:** En la TIA-942-B, la EDA (Equipment Distribution Area) aloja los equipos finales: servidores, almacenamiento y mainframes. La MDA es la distribución principal y la HDA, la horizontal.
-30. **[2025]** De acuerdo con el CCN-CERT, solo se autorizan los métodos de Key Exchange que proporcionen una fortaleza de seguridad de, al menos:
+28. **[2025]** De acuerdo con el CCN-CERT, solo se autorizan los métodos de Key Exchange que proporcionen una fortaleza de seguridad de, al menos:
    - **Respuesta correcta:** 112 bits.
    - **Clave:** Según las recomendaciones criptográficas del CCN, los mecanismos de intercambio de claves deben proporcionar una fortaleza de seguridad de al menos 112 bits.
-31. **[2024]** ¿Qué término hace referencia a la realización de un análisis estático del código fuente de una aplicación para identificar vulnerabilidades de seguridad antes de que se implemente en un entorno de producción real?
+29. **[2024]** ¿Qué término hace referencia a la realización de un análisis estático del código fuente de una aplicación para identificar vulnerabilidades de seguridad antes de que se implemente en un entorno de producción real?
    - **Respuesta correcta:** SAST.
    - **Clave:** SAST (Static Application Security Testing) analiza el código fuente sin ejecutarlo. DAST prueba la aplicación en ejecución y OWASP es una fundación, no un tipo de prueba.
-32. **[2024]** ¿Cuál de los siguientes ataques consiste en suplantar a una entidad legítima por medio de llamadas telefónicas?
+30. **[2024]** ¿Cuál de los siguientes ataques consiste en suplantar a una entidad legítima por medio de llamadas telefónicas?
    - **Respuesta correcta:** Vishing.
    - **Clave:** El vishing es la suplantación por llamada telefónica. El smishing usa SMS, el pharming manipula el DNS y el whaling es phishing dirigido a directivos.
-33. **[2024]** Indique la respuesta correcta sobre el formato de firma digital CAdES:
+31. **[2024]** Indique la respuesta correcta sobre el formato de firma digital CAdES:
    - **Respuesta correcta:** Es apropiado para firmar ficheros grandes, especialmente si la firma contiene el documento original porque optimiza el espacio de la información.
    - **Clave:** CAdES (CMS) es binario y adecuado para ficheros grandes. Office usa XMLDSig/XAdES, el formato XML es XAdES y para documentos PDF se usa PAdES.
-34. **[2024]** Indique la respuesta correcta sobre el instrumento para medir la eficiencia de los CPD, conocido como variable PUE (Power Usage Effectiveness):
+32. **[2024]** Indique la respuesta correcta sobre el instrumento para medir la eficiencia de los CPD, conocido como variable PUE (Power Usage Effectiveness):
    - **Respuesta correcta:** Sirve para comparar el total de energía consumida por el CPD con la cantidad de energía que realmente consume el equipamiento de TI (tecnologías de la información).
    - **Clave:** PUE = energía total del CPD / energía de los equipos de TI. El valor ideal es 1; cuanto más cerca de 1, menos energía se va en refrigeración y otros consumos.
-35. **[2024]** La herramienta del CCN que proporciona visibilidad y control sobre la red es:
+33. **[2024]** La herramienta del CCN que proporciona visibilidad y control sobre la red es:
    - **Respuesta correcta:** EMMA.
    - **Clave:** EMMA es la herramienta del CCN para tener visibilidad y control sobre la red (control de acceso y detección de dispositivos). CARMEN detecta amenazas persistentes y MONICA y OLVIDO son otras herramientas del CCN.
-36. **[2024]** Referente a la Infraestructura Convergente (CI), señale la respuesta correcta:
+34. **[2024]** Referente a la Infraestructura Convergente (CI), señale la respuesta correcta:
    - **Respuesta correcta:** Es una solución definida por hardware que combina cómputo, redes, almacenamiento, administración de sistemas y software en un paquete preconfigurado que funciona como un sistema singular.
    - **Clave:** La infraestructura convergente es un paquete preconfigurado de hardware que integra cómputo, red, almacenamiento y gestión, y funciona como un único sistema. Simplifica la gestión y el escalado. La hiperconvergente va más allá y lo define todo por software.
-37. **[2022]** Señale qué afirmación es correcta con respecto a las soluciones de Ciberseguridad proporcionadas por el Centro Criptológico Nacional (CCN):
+35. **[2022]** Señale qué afirmación es correcta con respecto a las soluciones de Ciberseguridad proporcionadas por el Centro Criptológico Nacional (CCN):
    - **Respuesta correcta:** ELENA, Simulador de Técnicas de Cibervigilancia.
    - **Clave:** ELENA es el simulador de técnicas de cibervigilancia del CCN. Las descripciones de las otras opciones no corresponden a esas herramientas; por ejemplo, CLARA comprueba el cumplimiento técnico del ENS en los equipos.
-38. **[2022]** Dentro de la topología de las redes de área local, aquella que se caracteriza por existir un enlace punto a punto directo entre los Equipos Terminal de Datos (DTE) vecinos que operan en un solo sentido, se denomina:
-   - **Respuesta correcta:** Topología de anillo.
-   - **Clave:** En la topología en anillo, cada equipo se conecta punto a punto con sus vecinos y los datos circulan en un solo sentido (por ejemplo, Token Ring o FDDI).
-39. **[2022]** Seleccione la respuesta INCORRECTA sobre la firma electrónica.
+36. **[2022]** Seleccione la respuesta INCORRECTA sobre la firma electrónica.
    - **Respuesta correcta:** El formato PAdES (Propietario Avanzado) es el formato propio utilizado por Microsoft Office, si bien existe una implementación abierta que se aplica en Open Office.
    - **Clave:** La afirmación incorrecta es la d): PAdES significa PDF Advanced Electronic Signatures y es el formato de firma avanzada para documentos PDF (ETSI). No es un formato propietario de Microsoft Office.
-40. **[2022]** Señale la respuesta INCORRECTA con respecto al ataque KRACK:
+37. **[2022]** Señale la respuesta INCORRECTA con respecto al ataque KRACK:
    - **Respuesta correcta:** Distinta clave de cifrado es utilizada con valores NONCE que ya han sido utilizados en pasado.
    - **Clave:** La afirmación incorrecta es la c): KRACK fuerza la reinstalación de la misma clave ya en uso, lo que reinicia los nonces y permite reutilizarlos con esa clave. Ataca el handshake de 4 vías de WPA2.
-41. **[2022]** ¿Cuál de las siguientes herramientas se utiliza para la detección y prevención de intrusiones (HIDS)?
-   - **Respuesta correcta:** OSSEC
-   - **Clave:** OSSEC es un HIDS de código abierto: analiza registros, comprueba la integridad de ficheros, detecta rootkits y puede responder de forma activa. Wazuh deriva de él.
-42. **[2019]** ¿Cuál de los siguientes protocolos está asociado al descubrimiento de servicios web?
-   - **Respuesta correcta:** UDDI (Universal Description Discovery and Integration).
-   - **Clave:** UDDI es el registro para publicar y descubrir servicios web SOAP/WSDL. LLDP descubre vecinos en la capa 2 y SSDP se usa en UPnP.
-43. **[2019]** En relación a los riesgos de seguridad en aplicaciones, según OWASP, ¿qué tipo de fallo ocurre cuando datos no confiables son enviados a un intérprete como parte de un comando o consulta?
+38. **[2019]** En relación a los riesgos de seguridad en aplicaciones, según OWASP, ¿qué tipo de fallo ocurre cuando datos no confiables son enviados a un intérprete como parte de un comando o consulta?
    - **Respuesta correcta:** Inyección.
    - **Clave:** La inyección (SQL, comandos, LDAP…) ocurre cuando datos no confiables llegan a un intérprete dentro de un comando o una consulta. Ocupa el puesto A03 del OWASP Top 10 de 2021.
-44. **[2019]** ¿Qué tipo de ataque lleva a cabo el virus Ryuk?
+39. **[2019]** ¿Qué tipo de ataque lleva a cabo el virus Ryuk?
    - **Respuesta correcta:** Ransomware
    - **Clave:** Ryuk es un ransomware dirigido contra organizaciones; en 2021 afectó, por ejemplo, al SEPE.
-45. **[2019]** ¿Cuál de los siguientes algoritmos de cifrado es de clave pública?
+40. **[2019]** ¿Cuál de los siguientes algoritmos de cifrado es de clave pública?
    - **Respuesta correcta:** RSA
    - **Clave:** RSA es de clave pública (asimétrico). Blowfish, IDEA y Twofish son cifrados simétricos.
-46. **[2019]** ¿Cuál de las siguientes herramientas del CCN-CERT se utiliza para la detección de amenazas complejas en el puesto del usuario?
+41. **[2019]** ¿Cuál de las siguientes herramientas del CCN-CERT se utiliza para la detección de amenazas complejas en el puesto del usuario?
    - **Respuesta correcta:** CLAUDIA
    - **Clave:** CLAUDIA es la herramienta del CCN-CERT para detectar amenazas complejas en el puesto de usuario (basada en microCLAUDIA y en un EDR). MARIA analiza malware de forma estática y GLORIA es un SIEM.
-47. **[2018]** Indique cuál de las siguientes herramientas se utilizaría en caso de querer garantizar la confidencialidad de la información:
+42. **[2018]** Indique cuál de las siguientes herramientas se utilizaría en caso de querer garantizar la confidencialidad de la información:
    - **Respuesta correcta:** Cifrado.
    - **Clave:** El cifrado garantiza la confidencialidad. La firma electrónica aporta autenticidad e integridad, el CSV permite verificar documentos y el hash, la integridad.
-48. **[2018]** ¿Cuál de los siguientes es un algoritmo de cifrado asimétrico?
+43. **[2018]** ¿Cuál de los siguientes es un algoritmo de cifrado asimétrico?
    - **Respuesta correcta:** ElGamal
    - **Clave:** ElGamal es un algoritmo asimétrico basado en el logaritmo discreto. AES, Blowfish y TDES son simétricos.
-49. **[2018]** Según estándar ANSI/TIA 942, ¿a qué TIER debe corresponderse un CPD para cumplir con un grado de disponibilidad del 99,741%?
+44. **[2018]** Según estándar ANSI/TIA 942, ¿a qué TIER debe corresponderse un CPD para cumplir con un grado de disponibilidad del 99,741%?
    - **Respuesta correcta:** TIER 2
    - **Clave:** Disponibilidad según TIA-942: Tier I, 99,671 %; Tier II, 99,741 %; Tier III, 99,982 %; Tier IV, 99,995 %.

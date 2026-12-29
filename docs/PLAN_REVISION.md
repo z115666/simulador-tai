@@ -211,6 +211,11 @@ Prioridad para corregir a mano: en I.5, la definición de dependencia, sus tres 
 - I.7. Se añaden dos líneas al apartado 7: «Alto riesgo, dos vías (art. 6): 1) el sistema es un componente de seguridad de un producto regulado del anexo I, o es ese producto, Y ADEMÁS el producto debe pasar una evaluación de la conformidad por un tercero; 2) figura en alguno de los 8 ámbitos del anexo III.» y «Excepción (art. 6.3): un sistema del anexo III no es de alto riesgo si no plantea un riesgo importante, por ejemplo porque hace una tarea de procedimiento limitada, mejora un trabajo humano ya terminado, detecta desviaciones respecto de decisiones anteriores o prepara una evaluación. Si elabora PERFILES de personas, siempre es de alto riesgo. El proveedor que se acoja a la excepción debe documentarlo y registrar el sistema (art. 6.4).»
 - I.7. Decía: «y resumen público de los datos de entrenamiento (art. 53).» Dice: «y resumen público de los datos de entrenamiento (art. 53). Los modelos de código abierto quedan exentos de las dos primeras obligaciones, no de los derechos de autor ni del resumen, salvo que tengan riesgo sistémico.»
 
+- I.6, formatos de firma, texto nuevo: «Los formatos que debe reconocer el sector público de toda la UE los fija el Reglamento de Ejecución (UE) 2026/248, de 2 de febrero, que ha derogado la Decisión 2015/1506.»
+- I.9, sección 12, filas nuevas: NEDAES (calcula la nómina), SERVINÓMINA (solo la muestra, en el portal FUNCIONA), SIGP (recursos humanos), TRAMA (permisos e incidencias), RCP (Registro Central de Personal), SOROLLA2 (gestión económico-presupuestaria, IGAE), ALMACÉN (ficheros grandes) y REÚNETE (videoconferencia).
+- I.9, Red SARA: la red europea TESTA está en su generación TESTA-ng; la siguiente se llamará TESTA-EIRIS.
+- Recuentos de preguntas oficiales de los resúmenes de I.2 a I.6, corregidos (no afectan al estudio).
+
 ## Criterio de contenido (decidido el 28-12-2026)
 - En caso de duda, el contenido se QUEDA: mejor que sobre a que falte.
 - Solo se quita una línea si lo mismo está ya en otro sitio del mismo tema, o si es una frase de relleno sin ningún dato.
@@ -255,3 +260,6 @@ Prioridad para corregir a mano: en I.5, la definición de dependencia, sus tres 
 - 29-12-2026 (madrugada): sellos de III-1, III-2, III-5, IV-3 y IV-9 cerrados: 13 de 34. IV-1 casi: faltan net localgroup, net accounts, net start e iisreset. 9 preguntas nuevas.
 - Herramientas que funcionan en la consola: dockerd (`--storage-driver=vfs --iptables=false --bridge=none`), Postfix, firewalld (con `/usr/bin/python3.12`, dentro de `unshare -n`), Salt (pip) y git clone de MicrosoftDocs/windowsserverdocs, MicrosoftDocs/PowerShell-Docs y stakx/ecma-335.
 - 2-1-2027, 11:00: limpieza del correo en el historial de 9 repositorios, autorizada por el propietario el 28-12. Quien tenga un clon tendrá que actualizarlo.
+- 29-12-2026 (madrugada, segunda tanda): cruce de TODAS las preguntas oficiales con el texto (respuesta y opciones). Unos 25 conceptos preguntados no estaban en ningún tema; añadidos. 39 preguntas oficiales cambiadas de tema (scripts/mover_preguntas.py). Sellos de I-9 e IV-8 cerrados: 15 de 34. 12 preguntas nuevas.
+- scripts/recuentos.py comprueba los recuentos escritos en los temas; con --corrige los actualiza. Ejecutarlo si se mueven preguntas.
+- Las RFC completas se pueden instalar con apt (doc-rfc-informational, doc-rfc-fyi-bcp…): la 2235 es la cronología de Internet.

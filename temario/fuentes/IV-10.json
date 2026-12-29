@@ -430,7 +430,8 @@
     "Método del salto: 256 menos el valor de la máscara en el octeto que cambia. Con /26 (192), el salto es 64: 0, 64, 128 y 192.",
     "Puertos de ACCESO: una VLAN, sin etiqueta. Puertos TRONCALES: varias VLAN etiquetadas con 802.1Q. Un teléfono IP usa la VLAN de voz etiquetada y pasa la de datos al PC.",
     "Para comunicar VLAN hace falta capa 3: un switch de capa 3 con interfaces SVI o un router con subinterfaces (router-on-a-stick).",
-    "El DHCP no cruza routers: hace falta un agente de reenvío (DHCP relay, ip helper-address)."
+    "El DHCP no cruza routers: hace falta un agente de reenvío (DHCP relay, ip helper-address).",
+    "DHCP entre VLAN: las difusiones no cruzan el router. En un equipo Cisco se configura ip helper-address <IP del servidor DHCP> en la interfaz SVI de la VLAN de los CLIENTES; el equipo reenvía la petición al servidor como unidifusión (agente de retransmisión DHCP, preguntado en 2025)."
    ]
   },
   {

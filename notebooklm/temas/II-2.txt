@@ -222,7 +222,7 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 - **P:** Capacidad nativa de LTO-9 y LTO-10 **R:** LTO-9: 18 TB. LTO-10: 30 y 40 TB, según el cartucho.
 - **P:** ¿Qué es la profundidad de bit? **R:** Los bits por píxel: 1 (blanco y negro), 8 (256 tonos) o 24 (16,7 millones de colores).
 
-### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (25 preguntas)
 1. **[2025]** ¿Cuál de las siguientes características describe correctamente una unidad de estado sólido (SSD)?
    - **Respuesta correcta:** Es un dispositivo para almacenar datos en memoria no volátil sin partes móviles.
    - **Clave:** Un SSD guarda los datos en memoria flash no volátil y no tiene partes móviles.
@@ -268,30 +268,33 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 15. **[2018]** Indique cuál de las siguientes afirmaciones, respecto a los distintos tipos de conexión, es correcta:
    - **Respuesta correcta:** FireWire sirve tanto para conectar videocámaras digitales como para conectar discos duros externos.
    - **Clave:** FireWire (IEEE 1394) se usa para videocámaras digitales y discos externos. HDMI es digital y eSATA conecta almacenamiento externo.
-16. **[2018]** ¿Cuál de las siguientes respuestas NO es una interfaz de conexión válida para discos SSD?
+16. **[2018]** En cuanto al proceso de digitalización de la información, señale la información correcta:
+   - **Respuesta correcta:** En cuanto a la profundidad de color, si tenemos un 1 bit para describir el color de cada pixel podremos elegir 2 colores.
+   - **Clave:** Con 1 bit por píxel se representan 2¹ = 2 colores. HSB es tono, saturación y brillo; CMYK, cian, magenta, amarillo y negro; la resolución es la cantidad de píxeles, no su profundidad de color.
+17. **[2018]** ¿Cuál de las siguientes respuestas NO es una interfaz de conexión válida para discos SSD?
    - **Respuesta correcta:** DVI
    - **Clave:** SAS, SATA y PCIe (NVMe) conectan discos SSD; DVI es una interfaz de vídeo.
-17. **[2018]** La tecnología Thunderbolt 3 permite transferencias de datos de hasta:
+18. **[2018]** La tecnología Thunderbolt 3 permite transferencias de datos de hasta:
    - **Respuesta correcta:** 40 Gbps.
    - **Clave:** Thunderbolt 3 alcanza 40 Gbit/s sobre conector USB-C.
-18. **[2025]** ¿Cuál de las siguientes características describe correctamente una unidad de estado sólido (SSD)?
+19. **[2025]** ¿Cuál de las siguientes características describe correctamente una unidad de estado sólido (SSD)?
    - **Respuesta correcta:** Es un dispositivo para almacenar datos en memoria no volátil sin partes móviles.
    - **Clave:** Un SSD guarda los datos en memoria flash no volátil y no tiene partes móviles.
-19. **[2024]** Señale la respuesta correcta en relación con la digitalización de imágenes:
+20. **[2024]** Señale la respuesta correcta en relación con la digitalización de imágenes:
    - **Respuesta correcta:** La resolución del escáner se mide en puntos por pulgada (ppp) o píxeles por pulgada (ppi).
    - **Clave:** La resolución del escáner se mide en ppp (ppi o dpi). Más píxeles dan más resolución pero ficheros más grandes. La profundidad de bit es el número de bits por píxel (niveles de color o de gris). Para guardar imágenes sirven muchos formatos, como PNG o PDF.
-20. **[2019]** ¿Cuál de los siguientes es un tipo de almacenamiento de datos volátil?
+21. **[2019]** ¿Cuál de los siguientes es un tipo de almacenamiento de datos volátil?
    - **Respuesta correcta:** Memoria de acceso aleatorio dinámico.
    - **Clave:** La DRAM (memoria dinámica de acceso aleatorio) es volátil: pierde los datos sin alimentación. Las memorias USB y flash y los discos ópticos no son volátiles.
-21. **[2019]** Indique la velocidad máxima de transferencia del USB 4.0:
+22. **[2019]** Indique la velocidad máxima de transferencia del USB 4.0:
    - **Respuesta correcta:** Hasta 40 Gbps.
    - **Clave:** USB4 alcanza hasta 40 Gbps; la versión USB4 v2 llega a 80 Gbps.
-22. **[2019]** En tecnologías de almacenamiento, el término SAS se corresponde con:
+23. **[2019]** En tecnologías de almacenamiento, el término SAS se corresponde con:
    - **Respuesta correcta:** Serial Attached SCSI.
    - **Clave:** SAS significa Serial Attached SCSI: SCSI serie, punto a punto, compatible con discos SATA.
-23. **[2018]** La especificación USB 3.2:
+24. **[2018]** La especificación USB 3.2:
    - **Respuesta correcta:** Aumenta la velocidad de transferencia de datos sobre la versión anterior.
    - **Clave:** USB 3.2 (2017) aumenta la velocidad de transferencia: hasta 20 Gbps en el modo Gen 2x2, que usa los dos carriles del conector USB-C. Los 40 Gbps son de USB4/Thunderbolt 3.
-24. **[2018]** Cuál de los siguientes sistemas de archivos, especialmente diseñado para optimizar dispositivos con memorias SSD, es el sucesor de HFS+
+25. **[2018]** Cuál de los siguientes sistemas de archivos, especialmente diseñado para optimizar dispositivos con memorias SSD, es el sucesor de HFS+
    - **Respuesta correcta:** APFS
    - **Clave:** APFS (Apple File System) sustituye a HFS+ desde macOS High Sierra e iOS 10.3 y está optimizado para SSD (copy-on-write, instantáneas, cifrado nativo).

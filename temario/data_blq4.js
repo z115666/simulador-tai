@@ -141,7 +141,7 @@ window.TAI_TEMARIO.IV = [
     "lista": [
      "IIS: servidor web de Windows. Administración con inetmgr y con appcmd: appcmd add backup «nombre» crea una copia de la configuración y appcmd list backup lista las copias; appcmd restore backup restaura. iisreset reinicia IIS (iisreset /restart).",
      "Servicios de aplicaciones Java (Tomcat) en Linux: systemctl restart tomcat; en Windows como servicio: net stop/start o Restart-Service.",
-     "Servidores web en Linux: Apache httpd (apachectl configtest) y Nginx (nginx -t comprueba la sintaxis; ficheros en /etc/nginx/)."
+     "Servidores web en Linux: Apache httpd (apachectl configtest; directorio /etc/httpd en RHEL y /etc/apache2 en Debian) y Nginx (nginx -t comprueba la sintaxis; ficheros en /etc/nginx/)."
     ]
    },
    {
@@ -442,7 +442,8 @@ window.TAI_TEMARIO.IV = [
     "lista": [
      "Install-WindowsFeature no instala las consolas de administración si no añades -IncludeManagementTools. Instalar el rol NO convierte el servidor en controlador de dominio: después hay que promoverlo con Install-ADDSDomainController o Install-ADDSForest.",
      "PowerShell 7 (antes PowerShell Core) es de código abierto y funciona en Windows, Linux y macOS. Windows PowerShell 5.1 viene con Windows.",
-     "WSUS distribuye las actualizaciones de Microsoft dentro de la organización. Está en desuso (deprecated) desde septiembre de 2024: funciona y tiene soporte en Windows Server 2025 y anteriores, pero sin novedades. Windows Server 2028, anunciado en noviembre de 2026 y aún en versión preliminar, ya no lo incluye, ni tampoco WMIC, VBScript ni WINS. Microsoft recomienda Intune y Windows Autopatch para puestos y Azure Update Manager para servidores."
+     "WSUS distribuye las actualizaciones de Microsoft dentro de la organización. Está en desuso (deprecated) desde septiembre de 2024: funciona y tiene soporte en Windows Server 2025 y anteriores, pero sin novedades. Windows Server 2028, anunciado en noviembre de 2026 y aún en versión preliminar, ya no lo incluye, ni tampoco WMIC, VBScript ni WINS. Microsoft recomienda Intune y Windows Autopatch para puestos y Azure Update Manager para servidores.",
+     "net accounts también fija la directiva: /minpwlen:12 (longitud mínima), /maxpwage:90 (caducidad en días) y /lockoutthreshold:5 (bloqueo tras 5 fallos). net localgroup sin parámetros lista los grupos locales; con el nombre de uno, sus miembros."
     ]
    },
    {
@@ -455,7 +456,8 @@ window.TAI_TEMARIO.IV = [
      "ITIL: incidencia (interrupción de un servicio; se busca restaurarlo), problema (causa de una o varias incidencias), error conocido (causa identificada con solución provisional), cambio y petición de servicio. CMDB: base de datos de elementos de configuración.",
      "Prioridad = impacto × urgencia. SLA: acuerdo con el cliente; OLA: acuerdo interno; UC: contrato con un proveedor.",
      "Apache: SSLSessionCacheTimeout fija los segundos que se conserva una sesión TLS en la caché (preguntado); Timeout y KeepAliveTimeout regulan las conexiones. apachectl configtest valida la configuración antes de recargar.",
-     "Tomcat: servidor de servlets y JSP. Configuración en server.xml y web.xml; aplicaciones en webapps; puerto 8080 por defecto."
+     "Tomcat: servidor de servlets y JSP. Configuración en server.xml y web.xml; aplicaciones en webapps; puerto 8080 por defecto.",
+     "Varios dominios en un mismo Apache: un bloque <VirtualHost *:80> por sitio, con ServerName, ServerAlias y DocumentRoot (preguntado; «VirtualDomain» no existe). Si la petición no coincide con ningún nombre, responde el PRIMERO definido. apachectl -S los lista. En Nginx el equivalente es el bloque server con server_name; en IIS, el sitio con su enlace (binding) y nombre de host."
     ]
    },
    {
@@ -571,7 +573,7 @@ window.TAI_TEMARIO.IV = [
    {
     "h": "18. Cómo lo pregunta el tribunal",
     "lista": [
-     "Primera parte (75 preguntas oficiales entre 2018 y 2025): órdenes de Linux (chmod, mkdir -p, kill, hostname -f, apt update, tar, fsck), de Windows (sfc, DISM, chkdsk, ipconfig, net localgroup, robocopy), Active Directory (FSMO, GPO, PSO) y tipos de mantenimiento.",
+     "Primera parte (64 preguntas oficiales entre 2018 y 2025): órdenes de Linux (chmod, mkdir -p, kill, hostname -f, apt update, tar, fsck), de Windows (sfc, DISM, chkdsk, ipconfig, net localgroup, robocopy), Active Directory (FSMO, GPO, PSO) y tipos de mantenimiento.",
      "Supuesto del Bloque IV: casi siempre hay preguntas de diagnóstico: «el servicio no arranca» (systemctl status y journalctl), «no hay conexión» (ip route, ss, firewall-cmd), «disco lleno» (df -h, du -sh, lvextend -r), «replicación de AD» (repadmin, dcdiag), «copia de seguridad» (tar o robocopy) y versión del sistema (cat /etc/os-release, uname -r).",
      "Técnica: lee bien las opciones de cada orden (un solo guion, mayúsculas, el orden de origen y destino) porque las respuestas incorrectas suelen diferir en un detalle."
     ]
@@ -722,7 +724,7 @@ window.TAI_TEMARIO.IV = [
     "url": "https://learn.microsoft.com/es-es/sql/relational-databases/"
    }
   ],
-  "resumen": "Tema fundamental del Bloque IV y pieza central de prácticamente todos los supuestos prácticos de Sistemas (57 preguntas oficiales entre 2018 y 2025). Cubre la administración diaria de los principales SGBD (Oracle, SQL Server, PostgreSQL y MySQL/MariaDB), las arquitecturas de almacenamiento (DAS, NAS, SAN), todos los niveles RAID (0, 1, 2, 3, 4, 5, 6 y 10), la virtualización del almacenamiento (LVM2, Thin Provisioning, deduplicación, SDS y VTL), las políticas de copias de seguridad y recuperación ante desastres (completa, incremental, diferencial, snapshots, regla 3-2-1-1-0, RPO/RTO y ENS) y la virtualización de servidores (hipervisores tipo 1 y 2) y de puestos de trabajo (VDI persistente y no persistente).",
+  "resumen": "Tema fundamental del Bloque IV y pieza central de prácticamente todos los supuestos prácticos de Sistemas (45 preguntas oficiales entre 2018 y 2025). Cubre la administración diaria de los principales SGBD (Oracle, SQL Server, PostgreSQL y MySQL/MariaDB), las arquitecturas de almacenamiento (DAS, NAS, SAN), todos los niveles RAID (0, 1, 2, 3, 4, 5, 6 y 10), la virtualización del almacenamiento (LVM2, Thin Provisioning, deduplicación, SDS y VTL), las políticas de copias de seguridad y recuperación ante desastres (completa, incremental, diferencial, snapshots, regla 3-2-1-1-0, RPO/RTO y ENS) y la virtualización de servidores (hipervisores tipo 1 y 2) y de puestos de trabajo (VDI persistente y no persistente).",
   "clave": [
    "Puertos por defecto de SGBD: SQL Server TCP 1433 · Oracle TCP 1521 · MySQL/MariaDB TCP 3306 · PostgreSQL TCP 5432.",
    "Almacenamiento: DAS = conexión directa; NAS = nivel de FICHERO en red LAN (SMB/CIFS, NFS); SAN = nivel de BLOQUE en red dedicada (Fibre Channel, iSCSI, NVMe-oF).",
@@ -1200,7 +1202,7 @@ window.TAI_TEMARIO.IV = [
    {
     "h": "13. Cómo lo pregunta el tribunal del INAP",
     "p": [
-     "Con 57 preguntas oficiales (2018–2025), el tema IV.2 es uno de los pilares fijos tanto de la 1.ª parte como del supuesto de Sistemas:"
+     "Con 45 preguntas oficiales (2018–2025), el tema IV.2 es uno de los pilares fijos tanto de la 1.ª parte como del supuesto de Sistemas:"
     ],
     "lista": [
      "Virtualización (preguntadísimo en 2025): definición exacta de hipervisor Tipo 1 (directo sobre hardware sin SO anfitrión, ej. ESXi, PowerVM) vs. Tipo 2; VDI persistente vs. no persistente (trampa habitual: invertir cuál da imagen propia).",
@@ -1336,7 +1338,7 @@ window.TAI_TEMARIO.IV = [
     "url": "https://www.ccn-cert.cni.es/es/guias/guias-series-ccn-stic/guias-de-acceso-publico-ccn-stic.html"
    }
   ],
-  "resumen": "Tema de peso muy alto en el Bloque IV y en el supuesto práctico de Sistemas (51 preguntas oficiales entre 2018 y 2025). Reúne tres bloques muy prácticos: la arquitectura y seguridad del correo electrónico (MUA/MTA/MDA, SMTP, IMAP, POP3, puertos seguros, Exchange ActiveSync, MX, SPF, DKIM y DMARC), la contenerización y orquestación (LXC, Docker, containerd, Podman, comandos Docker y arquitectura completa de Kubernetes), las arquitecturas de microservicios (coreografía frente a orquestación) y el cloud computing según NIST SP 800-145 (5 características esenciales, IaaS/PaaS/SaaS/FaaS, 4 modelos de despliegue y cumplimiento ENS en la nube).",
+  "resumen": "Tema de peso muy alto en el Bloque IV y en el supuesto práctico de Sistemas (44 preguntas oficiales entre 2018 y 2025). Reúne tres bloques muy prácticos: la arquitectura y seguridad del correo electrónico (MUA/MTA/MDA, SMTP, IMAP, POP3, puertos seguros, Exchange ActiveSync, MX, SPF, DKIM y DMARC), la contenerización y orquestación (LXC, Docker, containerd, Podman, comandos Docker y arquitectura completa de Kubernetes), las arquitecturas de microservicios (coreografía frente a orquestación) y el cloud computing según NIST SP 800-145 (5 características esenciales, IaaS/PaaS/SaaS/FaaS, 4 modelos de despliegue y cumplimiento ENS en la nube).",
   "clave": [
    "Puertos de correo obligatorios: SMTP 25 (servidor↔servidor), 587 (envío autenticado STARTTLS / Microsoft 365) y 465 (SMTPS); IMAP 143 / IMAPS 993; POP3 110 / POP3S 995.",
    "IMAP mantiene y sincroniza carpetas y mensajes en el servidor (ideal multi-dispositivo); POP3 descarga al cliente sin sincronizar carpetas entre dispositivos (comando POP3 STAT devuelve número de mensajes y tamaño).",
@@ -1807,7 +1809,7 @@ window.TAI_TEMARIO.IV = [
    {
     "h": "13. Cómo lo pregunta el tribunal del INAP",
     "p": [
-     "Con 51 preguntas oficiales (2018–2025), es uno de los temas más rentables porque combina preguntas muy directas en 1.ª parte con comandos exactos en el supuesto de Sistemas:"
+     "Con 44 preguntas oficiales (2018–2025), es uno de los temas más rentables porque combina preguntas muy directas en 1.ª parte con comandos exactos en el supuesto de Sistemas:"
     ],
     "lista": [
      "Correo electrónico: puertos IMAPS (993) y SMTP autenticado (587), siglas SMTP/IMAP, ventaja de IMAP sobre POP3 (sincronización de carpetas en servidor), comando POP3 STAT, registro MX (correo entrante), registro DKIM (firma automática de correos), descartar falsos protocolos (Outlook es cliente, SNTP es tiempo) y Exchange ActiveSync (usa WBXML, NO JSON).",
@@ -2279,8 +2281,8 @@ window.TAI_TEMARIO.IV = [
        "Monitorización de equipos y servicios con plugins y alertas; nagios -v /usr/local/nagios/etc/nagios.cfg verifica la configuración antes de reiniciar"
       ],
       [
-       "Zabbix",
-       "Monitorización con agentes, SNMP, plantillas y gráficas; código abierto"
+       "Zabbix; Checkmk (Check_MK)",
+       "Monitorización de equipos y servicios con agentes, SNMP, plantillas y gráficas; código abierto (Checkmk, preguntado en 2023; Nagstamon es solo un aviso de escritorio)"
       ],
       [
        "PRTG, SolarWinds, Cacti, LibreNMS, MRTG",
@@ -2779,7 +2781,7 @@ window.TAI_TEMARIO.IV = [
    {
     "h": "10. Criptografía actual y poscuántica",
     "lista": [
-     "Recomendaciones vigentes (CCN-STIC 807 y guías del NIST): AES-128/256 (modos GCM o CCM, autenticados), SHA-2 (SHA-256 o superior) y SHA-3, RSA de al menos 3072 bits para nuevos sistemas (el plazo de los prestadores de servicios de confianza para usar RSA de 2048 termina el 31-12-2026), curvas elípticas (P-256 o superior, Ed25519) y TLS 1.2 como mínimo, mejor TLS 1.3. MD5, SHA-1, DES, 3DES y RC4 se consideran inseguros.",
+     "Recomendaciones vigentes (CCN-STIC 807, edición de noviembre de 2026, y guías del NIST): AES-128/256 (modos GCM o CCM, autenticados), SHA-2 (SHA-256 o superior) y SHA-3, RSA de al menos 3072 bits (el plazo de los prestadores de servicios de confianza para usar RSA de 2048 termina el 31-12-2026), curvas elípticas (P-256 o superior, Ed25519) y TLS 1.2 como mínimo, mejor TLS 1.3. MD5, SHA-1, DES, 3DES y RC4 se consideran inseguros.",
      "Criptografía poscuántica: un ordenador cuántico suficientemente grande rompería RSA y las curvas elípticas (algoritmo de Shor). En agosto de 2024 el NIST publicó los primeros estándares: FIPS 203 (ML-KEM, encapsulado de claves, derivado de CRYSTALS-Kyber), FIPS 204 (ML-DSA, firma, de CRYSTALS-Dilithium) y FIPS 205 (SLH-DSA, firma basada en hash, de SPHINCS+). La transición se hace con esquemas híbridos (clásico + poscuántico) y con agilidad criptográfica; el riesgo «capturar ahora, descifrar después» afecta ya a la información con larga vida de confidencialidad.",
      "Los algoritmos simétricos y los hash resisten mejor: basta con duplicar la longitud de clave (AES-256) frente al algoritmo de Grover."
     ]
@@ -2935,13 +2937,39 @@ window.TAI_TEMARIO.IV = [
       [
        "SAT INET",
        "Sonda de alerta temprana. El túnel cifrado se inicia DESDE LA SONDA hacia el sistema central"
+      ],
+      [
+       "GLORIA",
+       "Gestor de registros (logs) para responder ante incidentes y amenazas, con correlación compleja de eventos"
+      ],
+      [
+       "MONICA",
+       "Gestión de eventos e información de seguridad (SIEM). Un examen cambió a propósito su descripción por la de GLORIA"
+      ],
+      [
+       "CARLA",
+       "Protección y trazabilidad del dato. No la confundas con CLARA"
+      ],
+      [
+       "ANA",
+       "Automatización y normalización de auditorías"
+      ],
+      [
+       "ROCIO",
+       "Auditoría de la configuración de los dispositivos de red (routers, cortafuegos)"
+      ],
+      [
+       "ATENEA",
+       "Plataforma de desafíos (retos) de seguridad"
       ]
      ]
     },
     "lista": [
      "HIDS (en el equipo): OSSEC, Wazuh, Tripwire. NIDS (en la red): Snort, Suricata, Zeek.",
      "Tipos de IPS: de red (NIPS), inalámbrico (WIPS), de host (HIPS) y de análisis del COMPORTAMIENTO de la red (NBA), adecuado para detectar tráfico inusual como un DoS (preguntado).",
-     "Bases de datos de vulnerabilidades: NVD, CVE. CVSS 3.x: ninguna (0), baja (0,1-3,9), media (4,0-6,9), alta (7,0-8,9) y crítica (9,0-10)."
+     "Bases de datos de vulnerabilidades: NVD, CVE. CVSS 3.x: ninguna (0), baja (0,1-3,9), media (4,0-6,9), alta (7,0-8,9) y crítica (9,0-10).",
+     "CCN-STIC 807 (noviembre de 2026) clasifica cada mecanismo como R (recomendado: seguro a largo plazo y resistente a la computación cuántica) o L (heredado: válido como máximo hasta el 31-12-2033). Son R: AES, ChaCha20-Poly1305, SHA-2, SHA-3, TLS 1.3, SSHv2, IKEv2 y los algoritmos poscuánticos ML-KEM (acuerdo de claves), ML-DSA y SLH-DSA (firma). Son L: RSA de 3072 bits o más, las curvas elípticas, Diffie-Hellman clásico, TLS 1.2 y WireGuard. RSA de 2048 bits queda fuera y SHA-1 solo se admite dentro de HMAC, como L.",
+     "Otras soluciones del CCN: AMPARO (implantación y conformidad del ENS), ELSA (exposición y superficie de ataque), IRIS (estado de la ciberseguridad), LORETO (almacenamiento en la nube), OLVIDO (borrado seguro), metaOLVIDO (limpieza de metadatos) y VANESA (vídeo en directo)."
     ]
    },
    {
@@ -3023,7 +3051,7 @@ window.TAI_TEMARIO.IV = [
    {
     "h": "19. Cómo lo pregunta el tribunal",
     "lista": [
-     "Primera parte (74 preguntas oficiales entre 2018 y 2025): dimensiones y amenazas (phishing, vishing, smishing, tailgating, APT, ransomware, DDoS y Fraggle), herramientas del CCN, criptografía simétrica y asimétrica, firma y formatos AdES, hash, TIA-942 y TIER, RAID y copias de seguridad, honeypot, IDS e IPS.",
+     "Primera parte (49 preguntas oficiales entre 2018 y 2025): dimensiones y amenazas (phishing, vishing, smishing, tailgating, APT, ransomware, DDoS y Fraggle), herramientas del CCN, criptografía simétrica y asimétrica, firma y formatos AdES, hash, TIA-942 y TIER, RAID y copias de seguridad, honeypot, IDS e IPS.",
      "Supuesto del Bloque IV: decidir qué dimensión afecta un incidente (por ejemplo, disponibilidad e integridad), elegir una medida del ENS, comprobar la integridad de una descarga con un hash, configurar TLS 1.2 como mínimo, aplicar 2FA, y usar comandos de copia y cifrado."
     ]
    }
@@ -3110,6 +3138,10 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "IPS de tipo NBA",
     "b": "Analiza el comportamiento de la red para detectar tráfico inusual."
+   },
+   {
+    "f": "CCN-STIC 807 (2026): ¿qué significa que RSA de 3072 bits sea «L»?",
+    "b": "Heredado (legacy): se admite solo a corto plazo, como máximo hasta el 31-12-2033, porque no resiste un ataque cuántico. Lo recomendado (R) para acordar claves es ML-KEM."
    }
   ]
  },
@@ -3813,7 +3845,7 @@ window.TAI_TEMARIO.IV = [
     "url": "https://www.iana.org/assignments/service-names-port-numbers/"
    }
   ],
-  "resumen": "Es el tema más preguntado del Bloque IV: 83 de las 1.260 preguntas oficiales de 2018 a 2025, entre la primera parte y los supuestos. Cubre los conceptos de las arquitecturas por capas (servicio, protocolo, interfaz, SAP, PDU y primitivas); el modelo OSI capa a capa; la arquitectura TCP/IP y su comparación con OSI; Ethernet y ARP; la cabecera IPv4 y la fragmentación; el direccionamiento IPv4 (clases, direcciones especiales, CIDR, VLSM y agregación) con ejercicios resueltos de subredes para el supuesto; ICMP y las herramientas de diagnóstico; el encaminamiento (RIP, OSPF, EIGRP, IS-IS y BGP) y NAT; TCP en detalle (cabecera, estados, control de flujo y de congestión), UDP, SCTP y QUIC; los puertos imprescindibles; un repaso de los protocolos de aplicación, e IPv6 completo (formato, tipos, cabecera, NDP, SLAAC y transición).",
+  "resumen": "Es el tema más preguntado del Bloque IV: 68 de las 1.072 preguntas oficiales (sin contar las repetidas) de 2018 a 2025, entre la primera parte y los supuestos. Cubre los conceptos de las arquitecturas por capas (servicio, protocolo, interfaz, SAP, PDU y primitivas); el modelo OSI capa a capa; la arquitectura TCP/IP y su comparación con OSI; Ethernet y ARP; la cabecera IPv4 y la fragmentación; el direccionamiento IPv4 (clases, direcciones especiales, CIDR, VLSM y agregación) con ejercicios resueltos de subredes para el supuesto; ICMP y las herramientas de diagnóstico; el encaminamiento (RIP, OSPF, EIGRP, IS-IS y BGP) y NAT; TCP en detalle (cabecera, estados, control de flujo y de congestión), UDP, SCTP y QUIC; los puertos imprescindibles; un repaso de los protocolos de aplicación, e IPv6 completo (formato, tipos, cabecera, NDP, SLAAC y transición).",
   "clave": [
    "OSI, de abajo arriba: 1 física, 2 enlace, 3 red, 4 transporte, 5 sesión, 6 presentación y 7 aplicación. Regla mnemotécnica: «Fíjate En Rojo, Todo Se Pinta Azul».",
    "TCP/IP (RFC 1122) tiene 4 capas: acceso a red (enlace), internet, transporte y aplicación. La aplicación de TCP/IP asume las capas 5, 6 y 7 de OSI.",
@@ -4396,7 +4428,10 @@ window.TAI_TEMARIO.IV = [
        "tcpdump -i eth0 -w captura.pcap · Wireshark/tshark"
       ]
      ]
-    }
+    },
+    "lista": [
+     "Ver si un puerto está a la escucha en Linux: ss -ltnp o lsof -i :777 (preguntado). Ruta persistente en Solaris: route -p add -net 10.0.5.0/24 -gateway 10.0.5.150 (preguntado); en Windows también es -p."
+    ]
    },
    {
     "h": "10. Encaminamiento: estático, dinámico y protocolos",
@@ -5403,7 +5438,7 @@ window.TAI_TEMARIO.IV = [
      "Tipos de validación: DV (solo dominio), OV (organización) y EV (validación extendida). En la Administración española se usan certificados cualificados de sede electrónica (eIDAS). Let's Encrypt emite certificados DV gratuitos automatizados con ACME.",
      "Revocación: CRL (listas de revocación) y OCSP (consulta en línea; con OCSP stapling es el servidor quien adjunta la respuesta). OCSP pierde terreno por privacidad: Let’s Encrypt cerró su servicio el 6-8-2025 y publica solo CRL.",
      "Duración máxima de los certificados TLS públicos (CA/Browser Forum, votación SC-081v3): 398 días hasta el 14-3-2026; 200 días desde el 15-3-2026; 100 desde el 15-3-2027, y 47 desde el 15-3-2029. Consecuencia práctica: hay que automatizar la renovación (ACME).",
-     "Recomendaciones del CCN-CERT y del ENS: TLS 1.2 como mínimo y TLS 1.3 recomendado; suites con secreto hacia adelante y AEAD; claves RSA de 3072 bits o ECDSA P-256 o superior; certificados de CA reconocida; HSTS; mantener el puerto TCP 80 abierto solo para redirigir automáticamente a HTTPS; deshabilitar SSL, TLS 1.0 y 1.1 y los métodos HTTP innecesarios. Comprobar la configuración con herramientas como SSL Labs, testssl.sh o nmap --script ssl-enum-ciphers."
+     "Recomendaciones del CCN-CERT y del ENS: TLS 1.2 como mínimo y TLS 1.3 recomendado; suites con secreto hacia adelante y AEAD; claves RSA de 3072 bits o ECDSA P-256 o superior; en la CCN-STIC 807 de noviembre de 2026, TLS 1.3 es «recomendado» y TLS 1.2, «heredado» (hasta el 31-12-2033 como máximo), y los grupos de claves recomendados son los híbridos con ML-KEM (X25519MLKEM768); certificados de CA reconocida; HSTS; mantener el puerto TCP 80 abierto solo para redirigir automáticamente a HTTPS; deshabilitar SSL, TLS 1.0 y 1.1 y los métodos HTTP innecesarios. Comprobar la configuración con herramientas como SSL Labs, testssl.sh o nmap --script ssl-enum-ciphers."
     ]
    },
    {
@@ -6753,7 +6788,8 @@ window.TAI_TEMARIO.IV = [
      "Método del salto: 256 menos el valor de la máscara en el octeto que cambia. Con /26 (192), el salto es 64: 0, 64, 128 y 192.",
      "Puertos de ACCESO: una VLAN, sin etiqueta. Puertos TRONCALES: varias VLAN etiquetadas con 802.1Q. Un teléfono IP usa la VLAN de voz etiquetada y pasa la de datos al PC.",
      "Para comunicar VLAN hace falta capa 3: un switch de capa 3 con interfaces SVI o un router con subinterfaces (router-on-a-stick).",
-     "El DHCP no cruza routers: hace falta un agente de reenvío (DHCP relay, ip helper-address)."
+     "El DHCP no cruza routers: hace falta un agente de reenvío (DHCP relay, ip helper-address).",
+     "DHCP entre VLAN: las difusiones no cruzan el router. En un equipo Cisco se configura ip helper-address <IP del servidor DHCP> en la interfaz SVI de la VLAN de los CLIENTES; el equipo reenvía la petición al servidor como unidifusión (agente de retransmisión DHCP, preguntado en 2025)."
     ]
    },
    {

@@ -312,7 +312,7 @@
   {
    "h": "10. Criptografía actual y poscuántica",
    "lista": [
-    "Recomendaciones vigentes (CCN-STIC 807 y guías del NIST): AES-128/256 (modos GCM o CCM, autenticados), SHA-2 (SHA-256 o superior) y SHA-3, RSA de al menos 3072 bits para nuevos sistemas (el plazo de los prestadores de servicios de confianza para usar RSA de 2048 termina el 31-12-2026), curvas elípticas (P-256 o superior, Ed25519) y TLS 1.2 como mínimo, mejor TLS 1.3. MD5, SHA-1, DES, 3DES y RC4 se consideran inseguros.",
+    "Recomendaciones vigentes (CCN-STIC 807, edición de noviembre de 2026, y guías del NIST): AES-128/256 (modos GCM o CCM, autenticados), SHA-2 (SHA-256 o superior) y SHA-3, RSA de al menos 3072 bits (el plazo de los prestadores de servicios de confianza para usar RSA de 2048 termina el 31-12-2026), curvas elípticas (P-256 o superior, Ed25519) y TLS 1.2 como mínimo, mejor TLS 1.3. MD5, SHA-1, DES, 3DES y RC4 se consideran inseguros.",
     "Criptografía poscuántica: un ordenador cuántico suficientemente grande rompería RSA y las curvas elípticas (algoritmo de Shor). En agosto de 2024 el NIST publicó los primeros estándares: FIPS 203 (ML-KEM, encapsulado de claves, derivado de CRYSTALS-Kyber), FIPS 204 (ML-DSA, firma, de CRYSTALS-Dilithium) y FIPS 205 (SLH-DSA, firma basada en hash, de SPHINCS+). La transición se hace con esquemas híbridos (clásico + poscuántico) y con agilidad criptográfica; el riesgo «capturar ahora, descifrar después» afecta ya a la información con larga vida de confidencialidad.",
     "Los algoritmos simétricos y los hash resisten mejor: basta con duplicar la longitud de clave (AES-256) frente al algoritmo de Grover."
    ]
@@ -468,13 +468,39 @@
      [
       "SAT INET",
       "Sonda de alerta temprana. El túnel cifrado se inicia DESDE LA SONDA hacia el sistema central"
+     ],
+     [
+      "GLORIA",
+      "Gestor de registros (logs) para responder ante incidentes y amenazas, con correlación compleja de eventos"
+     ],
+     [
+      "MONICA",
+      "Gestión de eventos e información de seguridad (SIEM). Un examen cambió a propósito su descripción por la de GLORIA"
+     ],
+     [
+      "CARLA",
+      "Protección y trazabilidad del dato. No la confundas con CLARA"
+     ],
+     [
+      "ANA",
+      "Automatización y normalización de auditorías"
+     ],
+     [
+      "ROCIO",
+      "Auditoría de la configuración de los dispositivos de red (routers, cortafuegos)"
+     ],
+     [
+      "ATENEA",
+      "Plataforma de desafíos (retos) de seguridad"
      ]
     ]
    },
    "lista": [
     "HIDS (en el equipo): OSSEC, Wazuh, Tripwire. NIDS (en la red): Snort, Suricata, Zeek.",
     "Tipos de IPS: de red (NIPS), inalámbrico (WIPS), de host (HIPS) y de análisis del COMPORTAMIENTO de la red (NBA), adecuado para detectar tráfico inusual como un DoS (preguntado).",
-    "Bases de datos de vulnerabilidades: NVD, CVE. CVSS 3.x: ninguna (0), baja (0,1-3,9), media (4,0-6,9), alta (7,0-8,9) y crítica (9,0-10)."
+    "Bases de datos de vulnerabilidades: NVD, CVE. CVSS 3.x: ninguna (0), baja (0,1-3,9), media (4,0-6,9), alta (7,0-8,9) y crítica (9,0-10).",
+    "CCN-STIC 807 (noviembre de 2026) clasifica cada mecanismo como R (recomendado: seguro a largo plazo y resistente a la computación cuántica) o L (heredado: válido como máximo hasta el 31-12-2033). Son R: AES, ChaCha20-Poly1305, SHA-2, SHA-3, TLS 1.3, SSHv2, IKEv2 y los algoritmos poscuánticos ML-KEM (acuerdo de claves), ML-DSA y SLH-DSA (firma). Son L: RSA de 3072 bits o más, las curvas elípticas, Diffie-Hellman clásico, TLS 1.2 y WireGuard. RSA de 2048 bits queda fuera y SHA-1 solo se admite dentro de HMAC, como L.",
+    "Otras soluciones del CCN: AMPARO (implantación y conformidad del ENS), ELSA (exposición y superficie de ataque), IRIS (estado de la ciberseguridad), LORETO (almacenamiento en la nube), OLVIDO (borrado seguro), metaOLVIDO (limpieza de metadatos) y VANESA (vídeo en directo)."
    ]
   },
   {
@@ -556,7 +582,7 @@
   {
    "h": "19. Cómo lo pregunta el tribunal",
    "lista": [
-    "Primera parte (74 preguntas oficiales entre 2018 y 2025): dimensiones y amenazas (phishing, vishing, smishing, tailgating, APT, ransomware, DDoS y Fraggle), herramientas del CCN, criptografía simétrica y asimétrica, firma y formatos AdES, hash, TIA-942 y TIER, RAID y copias de seguridad, honeypot, IDS e IPS.",
+    "Primera parte (49 preguntas oficiales entre 2018 y 2025): dimensiones y amenazas (phishing, vishing, smishing, tailgating, APT, ransomware, DDoS y Fraggle), herramientas del CCN, criptografía simétrica y asimétrica, firma y formatos AdES, hash, TIA-942 y TIER, RAID y copias de seguridad, honeypot, IDS e IPS.",
     "Supuesto del Bloque IV: decidir qué dimensión afecta un incidente (por ejemplo, disponibilidad e integridad), elegir una medida del ENS, comprobar la integridad de una descarga con un hash, configurar TLS 1.2 como mínimo, aplicar 2FA, y usar comandos de copia y cifrado."
    ]
   }
@@ -643,6 +669,10 @@
   {
    "f": "IPS de tipo NBA",
    "b": "Analiza el comportamiento de la red para detectar tráfico inusual."
+  },
+  {
+   "f": "CCN-STIC 807 (2026): ¿qué significa que RSA de 3072 bits sea «L»?",
+   "b": "Heredado (legacy): se admite solo a corto plazo, como máximo hasta el 31-12-2033, porque no resiste un ataque cuántico. Lo recomendado (R) para acordar claves es ML-KEM."
   }
  ]
 }

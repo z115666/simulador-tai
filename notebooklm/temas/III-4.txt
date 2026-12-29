@@ -3,7 +3,7 @@ Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
 
 ## Tema III.4: Diseño y programación orientada a objetos: elementos, herencia, sobrecarga, ventajas e inconvenientes. Patrones de diseño. Lenguaje de modelado unificado (UML)
 
-Uno de los temas con más preguntas oficiales del Bloque III (más de 40 entre 2018 y 2025) y fijo en los supuestos prácticos de desarrollo. Hay que dominar los conceptos de la orientación a objetos (clase, objeto, encapsulación, herencia, polimorfismo, sobrecarga frente a sobrescritura, clases abstractas e interfaces), los principios de diseño SOLID y GRASP, los 23 patrones del GoF agrupados en creacionales, estructurales y de comportamiento, y UML 2.5: los 14 diagramas, la notación del diagrama de clases (visibilidad, multiplicidad, asociación, agregación, composición, generalización) y los diagramas de casos de uso, secuencia y estados que pide Métrica v3.
+Uno de los temas con más preguntas oficiales del Bloque III (38 preguntas oficiales entre 2018 y 2025) y fijo en los supuestos prácticos de desarrollo. Hay que dominar los conceptos de la orientación a objetos (clase, objeto, encapsulación, herencia, polimorfismo, sobrecarga frente a sobrescritura, clases abstractas e interfaces), los principios de diseño SOLID y GRASP, los 23 patrones del GoF agrupados en creacionales, estructurales y de comportamiento, y UML 2.5: los 14 diagramas, la notación del diagrama de clases (visibilidad, multiplicidad, asociación, agregación, composición, generalización) y los diagramas de casos de uso, secuencia y estados que pide Métrica v3.
 
 ### Ideas clave para el examen
 - Clase = plantilla (atributos y métodos). Objeto o instancia = ejemplar concreto de una clase con su propio estado, comportamiento e identidad.

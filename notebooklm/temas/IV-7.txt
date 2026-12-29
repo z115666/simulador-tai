@@ -3,7 +3,7 @@ Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
 
 ## Tema IV.7: El modelo TCP/IP y el modelo de referencia OSI de ISO; protocolos TCP/IP
 
-Es el tema más preguntado del Bloque IV: 83 de las 1.260 preguntas oficiales de 2018 a 2025, entre la primera parte y los supuestos. Cubre los conceptos de las arquitecturas por capas (servicio, protocolo, interfaz, SAP, PDU y primitivas); el modelo OSI capa a capa; la arquitectura TCP/IP y su comparación con OSI; Ethernet y ARP; la cabecera IPv4 y la fragmentación; el direccionamiento IPv4 (clases, direcciones especiales, CIDR, VLSM y agregación) con ejercicios resueltos de subredes para el supuesto; ICMP y las herramientas de diagnóstico; el encaminamiento (RIP, OSPF, EIGRP, IS-IS y BGP) y NAT; TCP en detalle (cabecera, estados, control de flujo y de congestión), UDP, SCTP y QUIC; los puertos imprescindibles; un repaso de los protocolos de aplicación, e IPv6 completo (formato, tipos, cabecera, NDP, SLAAC y transición).
+Es el tema más preguntado del Bloque IV: 68 de las 1.072 preguntas oficiales (sin contar las repetidas) de 2018 a 2025, entre la primera parte y los supuestos. Cubre los conceptos de las arquitecturas por capas (servicio, protocolo, interfaz, SAP, PDU y primitivas); el modelo OSI capa a capa; la arquitectura TCP/IP y su comparación con OSI; Ethernet y ARP; la cabecera IPv4 y la fragmentación; el direccionamiento IPv4 (clases, direcciones especiales, CIDR, VLSM y agregación) con ejercicios resueltos de subredes para el supuesto; ICMP y las herramientas de diagnóstico; el encaminamiento (RIP, OSPF, EIGRP, IS-IS y BGP) y NAT; TCP en detalle (cabecera, estados, control de flujo y de congestión), UDP, SCTP y QUIC; los puertos imprescindibles; un repaso de los protocolos de aplicación, e IPv6 completo (formato, tipos, cabecera, NDP, SLAAC y transición).
 
 ### Ideas clave para el examen
 - OSI, de abajo arriba: 1 física, 2 enlace, 3 red, 4 transporte, 5 sesión, 6 presentación y 7 aplicación. Regla mnemotécnica: «Fíjate En Rojo, Todo Se Pinta Azul».
@@ -205,6 +205,8 @@ ICMP (RFC 792) transporta mensajes de error y de control de IP. Va encapsulado e
 | Probar un puerto TCP | Test-NetConnection host -Port 443 | nc -zv host 443 · telnet host 443 |
 | Capturar tráfico | Wireshark · pktmon · netsh trace | tcpdump -i eth0 -w captura.pcap · Wireshark/tshark |
 
+- Ver si un puerto está a la escucha en Linux: ss -ltnp o lsof -i :777 (preguntado). Ruta persistente en Solaris: route -p add -net 10.0.5.0/24 -gateway 10.0.5.150 (preguntado); en Windows también es -p.
+
 ### 10. Encaminamiento: estático, dinámico y protocolos
 El router decide el siguiente salto consultando su tabla de rutas y aplica la regla del prefijo más largo (longest prefix match): si hay rutas a 10.0.0.0/8 y a 10.1.2.0/24, un paquete a 10.1.2.7 sigue la /24. La ruta por defecto (0.0.0.0/0) se usa cuando no coincide ninguna otra.
 
@@ -388,7 +390,7 @@ Las rutas pueden ser directamente conectadas, estáticas (configuradas a mano: s
 - **P:** Prefijos IPv6 de enlace local, ULA, multicast y documentación **R:** fe80::/10, fc00::/7, ff00::/8 y 2001:db8::/32.
 - **P:** MTU mínima de IPv6 **R:** 1280 bytes.
 
-### Preguntas oficiales reales INAP 2019-2025 (39 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (37 preguntas)
 1. **[2025]** Dentro del modelo de referencia OSI, ¿qué capa tiene como función principal la negociación de la sintaxis de transferencia y la aplicación de transformaciones de datos tales como el cifrado y la compresión?
    - **Respuesta correcta:** Capa de presentación.
    - **Clave:** La capa de presentación (6) negocia la sintaxis de transferencia y transforma los datos: codificación, cifrado y compresión.
@@ -452,57 +454,51 @@ Las rutas pueden ser directamente conectadas, estáticas (configuradas a mano: s
 21. **[2018]** De entre las siguientes opciones de direcciones IPv4, ¿cuáles son dos direcciones asignables a dos host en distintas redes?
    - **Respuesta correcta:** 213.45.128.8 y 213.45.126.74
    - **Clave:** 213.45.128.8 y 213.45.126.74 son de clase C y pertenecen a redes distintas. 190.11.255.255 es una difusión, 19.x pertenecen a la misma red de clase A y 246.x es de clase E.
-22. **[2025]** ¿Qué dispositivo de interconexión de redes es capaz de segmentar los dominios de colisión, pero mantiene un único dominio de difusión?
-   - **Respuesta correcta:** Un switch.
-   - **Clave:** Cada puerto de un switch es un dominio de colisión distinto, pero todos los puertos (sin VLAN) comparten un mismo dominio de difusión. El router separa también los dominios de difusión y el hub no separa ninguno.
-23. **[2025]** Dentro del modelo de referencia OSI, ¿qué capa tiene como función principal la negociación de la sintaxis de transferencia y la aplicación de transformaciones de datos tales como el cifrado y la compresión?
+22. **[2025]** Dentro del modelo de referencia OSI, ¿qué capa tiene como función principal la negociación de la sintaxis de transferencia y la aplicación de transformaciones de datos tales como el cifrado y la compresión?
    - **Respuesta correcta:** Capa de presentación.
    - **Clave:** La capa de presentación (6) negocia la sintaxis de transferencia y transforma los datos: codificación, cifrado y compresión.
-24. **[2025]** En el saludo de tres vías (Three-way handshake) de TCP, ¿qué flag o flags se activan en el segundo paso?
+23. **[2025]** En el saludo de tres vías (Three-way handshake) de TCP, ¿qué flag o flags se activan en el segundo paso?
    - **Respuesta correcta:** SYN y ACK.
    - **Clave:** Saludo de tres vías: el cliente envía SYN, el servidor responde con SYN+ACK y el cliente confirma con ACK.
-25. **[2025]** Según establece la RFC 8200, ¿cuál es el propósito del campo "Hop Limit" en la cabecera fija de IPv6?
+24. **[2025]** Según establece la RFC 8200, ¿cuál es el propósito del campo "Hop Limit" en la cabecera fija de IPv6?
    - **Respuesta correcta:** Indicar el número máximo de saltos que un paquete puede dar antes de ser descartado.
    - **Clave:** El campo Hop Limit de IPv6 (equivalente al TTL de IPv4) se decrementa en cada salto y el paquete se descarta al llegar a 0.
-26. **[2024]** ¿Qué mecanismo de solución a bucles de enrutamiento consiste en implementar un temporizador para que la distancia al destino deje de ser infinita y, en caso de que expirado el temporizador la distancia siga siendo infinita, eliminar la ruta de la tabla de enrutamiento?
+25. **[2024]** ¿Qué mecanismo de solución a bucles de enrutamiento consiste en implementar un temporizador para que la distancia al destino deje de ser infinita y, en caso de que expirado el temporizador la distancia siga siendo infinita, eliminar la ruta de la tabla de enrutamiento?
    - **Respuesta correcta:** Hold down.
    - **Clave:** El temporizador de retención (hold down) congela durante un tiempo una ruta que se ha marcado como inalcanzable, para que no se acepten actualizaciones antiguas y se eviten bucles. Split horizon, poison reverse y triggered updates son otros mecanismos.
-27. **[2024]** ¿Qué puerto utiliza Telnet?
+26. **[2024]** ¿Qué puerto utiliza Telnet?
    - **Respuesta correcta:** 23
    - **Clave:** Telnet usa el puerto TCP 23. El 21 y el 20 son FTP y el 25, SMTP.
-28. **[2024]** El fenómeno que se produce cuando la señal eléctrica transmitida por un par induce corrientes en otros pares vecinos, se conoce como:
-   - **Respuesta correcta:** Diafonía.
-   - **Clave:** La diafonía (crosstalk) es la interferencia que induce la señal de un par en los pares cercanos; se reduce con el trenzado y el apantallamiento.
-29. **[2024]** Indique la respuesta INCORRECTA:
+27. **[2024]** Indique la respuesta INCORRECTA:
    - **Respuesta correcta:** La capa de acceso de red del modelo TCP/IP se corresponde con la capa de red del modelo OSI.
    - **Clave:** La afirmación incorrecta es la b): la capa de acceso a red de TCP/IP corresponde a las capas física y de enlace de OSI. La capa de red de OSI corresponde a la capa de Internet.
-30. **[2024]** Relativa al direccionamiento IPv4, indique la respuesta INCORRECTA:
+28. **[2024]** Relativa al direccionamiento IPv4, indique la respuesta INCORRECTA:
    - **Respuesta correcta:** Las direcciones 192.168.123.71 y 192.168.123.133 con máscara de subred 255.255.255.192 se encuentran en la misma red.
    - **Clave:** Con máscara 255.255.255.192 (/26), 192.168.123.71 pertenece a la red .64 (64-127) y 192.168.123.133 a la red .128 (128-191). Están en redes distintas.
-31. **[2024]** Sobre el protocolo RSVP, es correcto decir:
+29. **[2024]** Sobre el protocolo RSVP, es correcto decir:
    - **Respuesta correcta:** Desarrollado en la RFC 2205, es un protocolo de configuración de reserva de recursos diseñado para servicios integrados de Internet.
    - **Clave:** RSVP (RFC 2205) reserva recursos de red para el modelo de Servicios Integrados (IntServ). La a) describe SDP, la b) RTSP 2.0 y la d) SAP.
-32. **[2022]** ¿Cuál de los siguientes NO es un protocolo de nivel de Red (OSI nivel 3)?
+30. **[2022]** ¿Cuál de los siguientes NO es un protocolo de nivel de Red (OSI nivel 3)?
    - **Respuesta correcta:** FTP
    - **Clave:** FTP es un protocolo de aplicación (nivel 7). RIP y BGP son protocolos de encaminamiento y ARP se asocia al nivel de red, aunque se sitúa entre el 2 y el 3.
-33. **[2022]** ¿Cuál es la el prefijo de dirección de Multicast en IPv6?
+31. **[2022]** ¿Cuál es la el prefijo de dirección de Multicast en IPv6?
    - **Respuesta correcta:** FF00::/8
    - **Clave:** FF00::/8 son las direcciones multicast de IPv6. ::1/128 es loopback, FC00::/7 las direcciones únicas locales y 224.0.0.0/4 es el multicast de IPv4.
-34. **[2022]** Señale cuál es el valor del campo Tipo del protocolo ICMPv6 cuyo mensaje de error es "Paquete demasiado Grande":
+32. **[2022]** Señale cuál es el valor del campo Tipo del protocolo ICMPv6 cuyo mensaje de error es "Paquete demasiado Grande":
    - **Respuesta correcta:** 2
    - **Clave:** En ICMPv6, el tipo 2 es «Packet Too Big» y es clave para el descubrimiento de la MTU de la ruta. El 1 es destino inalcanzable, el 3 tiempo excedido y el 4, problema de parámetros.
-35. **[2019]** ¿Cuál de los siguientes es un protocolo de nivel de transporte de TCP/IP?
+33. **[2019]** ¿Cuál de los siguientes es un protocolo de nivel de transporte de TCP/IP?
    - **Respuesta correcta:** UDP
    - **Clave:** UDP es un protocolo de transporte, como TCP. SMTP y FTP son de aplicación y ARP, de acceso a red o enlace.
-36. **[2019]** El orden ascendente que siguen las capas del modelo OSI es:
+34. **[2019]** El orden ascendente que siguen las capas del modelo OSI es:
    - **Respuesta correcta:** Física, Enlace, Red, Transporte, Sesión, Presentación y Aplicación.
    - **Clave:** De abajo arriba, las capas OSI son física, enlace, red, transporte, sesión, presentación y aplicación.
-37. **[2018]** En IPv6, el campo "Clase de Tráfico" tiene un tamaño de:
+35. **[2018]** En IPv6, el campo "Clase de Tráfico" tiene un tamaño de:
    - **Respuesta correcta:** 8 bits.
    - **Clave:** En la cabecera IPv6, Traffic Class ocupa 8 bits (DSCP + ECN) y Flow Label, 20 bits.
-38. **[2018]** Según el modelo OSI, ¿en qué capa quedaría encuadrado el protocolo RPC?
+36. **[2018]** Según el modelo OSI, ¿en qué capa quedaría encuadrado el protocolo RPC?
    - **Respuesta correcta:** Capa sesión.
    - **Clave:** RPC (llamada a procedimiento remoto) se encuadra en la capa de sesión del modelo OSI.
-39. **[2018]** Indique cuál de las siguientes direcciones IPv4 es una dirección IP clase B asignable:
+37. **[2018]** Indique cuál de las siguientes direcciones IPv4 es una dirección IP clase B asignable:
    - **Respuesta correcta:** 183.45.33.12
    - **Clave:** La clase B va de 128 a 191 en el primer octeto, así que 183.45.33.12 es clase B y pública. 10.x es clase A, 192.168.x es clase C privada y 172.16.256.22 no es válida porque 256 supera 255.

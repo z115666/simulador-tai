@@ -136,7 +136,7 @@ El protocolo simple de gestión de red (SNMP) es el estándar de facto para supe
 | NetFlow (Cisco), IPFIX (RFC 7011, estándar IETF) y sFlow (muestreo) | Información de flujos: quién habla con quién, por qué puerto y cuánto; útil para detectar consumos anómalos y ataques |
 | Captura de paquetes | Wireshark (gráfica), tcpdump y tshark (línea de comandos); necesitan un puerto espejo (SPAN) o un TAP de red |
 | Nagios / Icinga | Monitorización de equipos y servicios con plugins y alertas; nagios -v /usr/local/nagios/etc/nagios.cfg verifica la configuración antes de reiniciar |
-| Zabbix | Monitorización con agentes, SNMP, plantillas y gráficas; código abierto |
+| Zabbix; Checkmk (Check_MK) | Monitorización de equipos y servicios con agentes, SNMP, plantillas y gráficas; código abierto (Checkmk, preguntado en 2023; Nagstamon es solo un aviso de escritorio) |
 | PRTG, SolarWinds, Cacti, LibreNMS, MRTG | Monitorización de red basada en SNMP y gráficas de tráfico |
 | Prometheus + Grafana | Métricas en series temporales y paneles; habitual en entornos de contenedores |
 | Datadog, Dynatrace, New Relic | Plataformas SaaS de observabilidad: infraestructura, APM (monitorización del rendimiento de aplicaciones), registros y seguridad |

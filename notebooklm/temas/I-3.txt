@@ -3,7 +3,7 @@ Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
 
 ## Tema I.3: El Gobierno: composición, nombramiento y cese, funciones; relaciones entre el Gobierno y las Cortes Generales; la Administración General del Estado
 
-Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (Títulos IV y V) con la Ley 50/1997, del Gobierno, y la Ley 40/2015. Cubre la composición, las funciones y los órganos del Gobierno (Presidente, Vicepresidentes, Ministros, Consejo de Ministros, Comisiones Delegadas, Secretarios de Estado y Comisión General); los requisitos, la investidura, el nombramiento, la suplencia y el cese; la responsabilidad penal; el Gobierno en funciones; la iniciativa legislativa y la potestad reglamentaria; las relaciones con las Cortes (control, cuestión de confianza, moción de censura y disolución) con sus precedentes, y la Administración General del Estado: principios, órganos superiores y directivos, altos cargos, Administración periférica y exterior, sector público institucional, competencia y Consejo de Estado. Incluye la situación de diciembre de 2026: Gobierno en funciones tras las elecciones del 29 de noviembre.
+Con 13 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (Títulos IV y V) con la Ley 50/1997, del Gobierno, y la Ley 40/2015. Cubre la composición, las funciones y los órganos del Gobierno (Presidente, Vicepresidentes, Ministros, Consejo de Ministros, Comisiones Delegadas, Secretarios de Estado y Comisión General); los requisitos, la investidura, el nombramiento, la suplencia y el cese; la responsabilidad penal; el Gobierno en funciones; la iniciativa legislativa y la potestad reglamentaria; las relaciones con las Cortes (control, cuestión de confianza, moción de censura y disolución) con sus precedentes, y la Administración General del Estado: principios, órganos superiores y directivos, altos cargos, Administración periférica y exterior, sector público institucional, competencia y Consejo de Estado. Incluye la situación de diciembre de 2026: Gobierno en funciones tras las elecciones del 29 de noviembre.
 
 ### Ideas clave para el examen
 - El Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado; ejerce la función ejecutiva y la potestad reglamentaria (art. 97).
@@ -182,7 +182,7 @@ Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (T
 - **P:** Dependencia de los Delegados del Gobierno (art. 72.3 Ley 40/2015) **R:** Orgánica: del Presidente del Gobierno. Funcional: del ministerio competente por razón de la materia.
 - **P:** ¿Qué contiene el acta del Consejo de Ministros? **R:** Exclusivamente tiempo y lugar, asistentes, acuerdos adoptados e informes presentados (art. 18.4 Ley 50/1997). Las deliberaciones son secretas.
 
-### Preguntas oficiales reales INAP 2019-2025 (12 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (13 preguntas)
 1. **[2025]** Conforme al artículo 21 de la Ley 50/1997, de 27 de noviembre, del Gobierno, ¿cuál de las siguientes opciones es una función del Gobierno en funciones?
    - **Respuesta correcta:** Limitar su gestión al despacho ordinario de los asuntos públicos.
    - **Clave:** Art. 21 de la Ley 50/1997: el Gobierno en funciones limita su gestión al despacho ordinario de los asuntos públicos. No puede proponer la disolución de las Cámaras, aprobar el proyecto de Presupuestos ni presentar proyectos de ley.
@@ -219,3 +219,6 @@ Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (T
 12. **[2018]** Según la Ley 40/2015, de Régimen Jurídico del Sector Público, ¿cuál de los siguientes NO tiene la condición de alto cargo?
    - **Respuesta correcta:** Un Subdirector general.
    - **Clave:** Los subdirectores generales no son altos cargos (art. 55 Ley 40/2015 y Ley 3/2015). Sí lo son ministros, secretarios de Estado, subsecretarios, secretarios generales técnicos y directores generales.
+13. **[2018]** El control de la potestad reglamentaria y la legalidad de la actuación administrativa, así como el sometimiento de ésta a los fines que la justifican, corresponde:
+   - **Respuesta correcta:** A los Tribunales.
+   - **Clave:** Art. 106.1 CE: los Tribunales controlan la potestad reglamentaria y la legalidad de la actuación administrativa.

@@ -211,7 +211,7 @@ Tema fijo en la primera parte y arranque de casi todos los supuestos del Bloque 
 - **P:** Notación de la relación exclusiva en Métrica v3 **R:** Un arco sobre las líneas de las relaciones.
 - **P:** DFD de Métrica v3: ¿qué se comprueba al explotar un proceso? **R:** Que no falten flujos del proceso superior, que no aparezcan otros nuevos, que todo quede conectado con sus flujos y que los almacenes se conecten igual. Las entidades externas no se descomponen.
 
-### Preguntas oficiales reales INAP 2019-2025 (37 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (35 preguntas)
 1. **[2025]** En una entidad de base de datos con 4 columnas y 7 filas:
    - **Respuesta correcta:** El grado es 4 y la cardinalidad 7.
    - **Clave:** En el modelo relacional, el grado es el número de atributos (columnas) y la cardinalidad, el número de tuplas (filas).
@@ -245,81 +245,75 @@ Tema fijo en la primera parte y arranque de casi todos los supuestos del Bloque 
 11. **[2023]** Señale la respuesta correcta relativa al Modelo Entidad/Relación Extendido según establece METRICA v3:
    - **Respuesta correcta:** La entidad es aquel objeto, real o abstracto, acerca del cual se desea almacenar información en la base de datos.
    - **Clave:** En el modelo E/R extendido de Métrica v3, una entidad es un objeto, real o abstracto, sobre el que se quiere almacenar información. Cada atributo se define sobre un único dominio y el dominio tiene existencia propia.
-12. **[2023]** Señale la respuesta INCORRECTA. Los tipos más corrientes de anomalías de base de datos son:
-   - **Respuesta correcta:** Lecturas hundidas.
-   - **Clave:** Las anomalías de concurrencia son las lecturas sucias, las lecturas no repetibles y las lecturas fantasma. Las «lecturas hundidas» no existen.
-13. **[2019]** Una tabla se encuentra en Tercera Forma Normal (3FN) si:
+12. **[2019]** Una tabla se encuentra en Tercera Forma Normal (3FN) si:
    - **Respuesta correcta:** Está en 2FN y no existe ninguna dependencia transitiva de atributos no principales respecto de las claves.
    - **Clave:** Una tabla está en 3FN si está en 2FN y ningún atributo no principal depende transitivamente de la clave. La a) define la 2FN y la c), la 5FN.
-14. **[2019]** Según Métrica v3, en la teoría de la normalización se define el término de Dependencia Funcional como:
+13. **[2019]** Según Métrica v3, en la teoría de la normalización se define el término de Dependencia Funcional como:
    - **Respuesta correcta:** Un atributo Y se dice que depende funcionalmente de otro X si, y sólo si, a cada valor de X le corresponde un único valor de Y.
    - **Clave:** Y depende funcionalmente de X si a cada valor de X le corresponde un único valor de Y (X → Y). La a) describe la dependencia funcional completa y la c), la transitiva.
-15. **[2018]** Según Métrica v3, en el modelo Entidad/Relación extendido las relaciones se definen por:
+14. **[2018]** Según Métrica v3, en el modelo Entidad/Relación extendido las relaciones se definen por:
    - **Respuesta correcta:** Cardinalidad, nombre, tipo de correspondencia.
    - **Clave:** Según la plantilla oficial, en el modelo E/R extendido de Métrica v3 las relaciones se definen por su cardinalidad, su nombre y su tipo de correspondencia.
-16. **[2018]** En un Diagrama de Flujo de Datos (DFD), indique cuál de las siguientes afirmaciones es FALSA:
+15. **[2018]** En un Diagrama de Flujo de Datos (DFD), indique cuál de las siguientes afirmaciones es FALSA:
    - **Respuesta correcta:** Un almacén no puede aparecer varias veces en el diagrama.
    - **Clave:** En un DFD un almacén sí puede repetirse en el diagrama para mejorar su legibilidad.
-17. **[2018]** Señale la INCORRECTA con respecto a la comprobación de la consistencia de un DFD resultado de una explosión:
+16. **[2018]** Señale la INCORRECTA con respecto a la comprobación de la consistencia de un DFD resultado de una explosión:
    - **Respuesta correcta:** Las entidades externas deben descomponerse en cada explosión del DFD al igual que el resto de los elementos.
    - **Clave:** Las entidades externas no se descomponen en las explosiones; solo se descomponen los procesos.
-18. **[2018]** En la teoría de normalización cuando una relación puede ser reconstruida sin pérdida de información a partir de una combinación de algunas de sus proyecciones se dice que tiene una:
+17. **[2018]** En la teoría de normalización cuando una relación puede ser reconstruida sin pérdida de información a partir de una combinación de algunas de sus proyecciones se dice que tiene una:
    - **Respuesta correcta:** Dependencia de reunión.
    - **Clave:** La dependencia de reunión (base de la 5FN) se da cuando la relación puede reconstruirse sin pérdida a partir de algunas de sus proyecciones.
-19. **[2018]** En el contexto del modelo relacional, ¿qué regla de integridad determina que los atributos de la clave primaria de una relación no puedan tener valores nulos?
+18. **[2018]** En el contexto del modelo relacional, ¿qué regla de integridad determina que los atributos de la clave primaria de una relación no puedan tener valores nulos?
    - **Respuesta correcta:** Integridad de entidad.
    - **Clave:** La integridad de entidad impide valores nulos en la clave primaria; la referencial exige que las claves ajenas apunten a valores existentes.
-20. **[2025]** En una entidad de base de datos con 4 columnas y 7 filas:
+19. **[2025]** En una entidad de base de datos con 4 columnas y 7 filas:
    - **Respuesta correcta:** El grado es 4 y la cardinalidad 7.
    - **Clave:** En el modelo relacional, el grado es el número de atributos (columnas) y la cardinalidad, el número de tuplas (filas).
-21. **[2025]** Un atributo representado con una elipse discontinua en un diagrama entidad-relación significa que es un atributo:
+20. **[2025]** Un atributo representado con una elipse discontinua en un diagrama entidad-relación significa que es un atributo:
    - **Respuesta correcta:** Derivado.
    - **Clave:** En la notación E/R de Chen, la elipse discontinua representa un atributo derivado y la elipse doble, uno multivaluado; el atributo clave va subrayado.
-22. **[2025]** En una base de datos relacional, la regla de integridad referencial establece que:
+21. **[2025]** En una base de datos relacional, la regla de integridad referencial establece que:
    - **Respuesta correcta:** Todo valor no nulo de la clave ajena debe existir en la clave referenciada.
    - **Clave:** La integridad referencial exige que todo valor no nulo de una clave ajena exista como valor de la clave referenciada en la otra tabla.
-23. **[2024]** De acuerdo con Métrica v3, en el Modelo Entidad/Relación Extendido, ¿cuál es el término que representa la participación en la relación de cada una de las entidades afectadas?
+22. **[2024]** De acuerdo con Métrica v3, en el Modelo Entidad/Relación Extendido, ¿cuál es el término que representa la participación en la relación de cada una de las entidades afectadas?
    - **Respuesta correcta:** Cardinalidad.
    - **Clave:** En Métrica v3, la cardinalidad de una entidad en una relación indica su participación (mínima y máxima). El tipo de correspondencia es el número máximo de ocurrencias relacionadas (1:1, 1:N o N:M).
-24. **[2024]** Señale la respuesta correcta sobre la normalización de bases de datos en Métrica v3:
+23. **[2024]** Señale la respuesta correcta sobre la normalización de bases de datos en Métrica v3:
    - **Respuesta correcta:** Una entidad está en 2FN si está en 1FN y todos los atributos que no forman parte de las claves candidatas tienen dependencia funcional completa respecto de éstas.
    - **Clave:** 2FN: estar en 1FN y que los atributos no clave tengan dependencia funcional completa de las claves candidatas. Depender «a través de otro atributo» es una dependencia transitiva, la 1FN prohíbe los grupos repetitivos y toda relación en 3FN está también en 2FN y 1FN.
-25. **[2022]** Según describe METRICA v3 referente al Modelo Entidad/Relación Extendido, el número máximo de ocurrencias de cada tipo de entidad que pueden intervenir en una ocurrencia de la relación que se está tratando se llama:
+24. **[2022]** Según describe METRICA v3 referente al Modelo Entidad/Relación Extendido, el número máximo de ocurrencias de cada tipo de entidad que pueden intervenir en una ocurrencia de la relación que se está tratando se llama:
    - **Respuesta correcta:** Tipo de correspondencia.
    - **Clave:** En el modelo E/R de Métrica v3, el tipo de correspondencia es el número máximo de ocurrencias de cada entidad que pueden intervenir en una ocurrencia de la relación (1:1, 1:N, N:M). La cardinalidad indica el mínimo y el máximo de una entidad respecto a la otra.
-26. **[2022]** Señale la respuesta correcta relativa al Modelo Entidad/Relación Extendido según establece METRICA v3:
+25. **[2022]** Señale la respuesta correcta relativa al Modelo Entidad/Relación Extendido según establece METRICA v3:
    - **Respuesta correcta:** La entidad es aquel objeto, real o abstracto, acerca del cual se desea almacenar información en la base de datos.
    - **Clave:** En el modelo E/R extendido de Métrica v3, una entidad es un objeto, real o abstracto, sobre el que se quiere almacenar información. Cada atributo se define sobre un único dominio y el dominio tiene existencia propia.
-27. **[2022]** Relacionado con las bases de datos, cuál es el significado del término CRUD:
+26. **[2022]** Relacionado con las bases de datos, cuál es el significado del término CRUD:
    - **Respuesta correcta:** Create, Read, Update and Delete.
    - **Clave:** CRUD son las cuatro operaciones básicas sobre datos: Create, Read, Update y Delete. En SQL corresponden a INSERT, SELECT, UPDATE y DELETE.
-28. **[2022]** Señale la respuesta INCORRECTA. Los tipos más corrientes de anomalías de base de datos son:
-   - **Respuesta correcta:** Lecturas hundidas.
-   - **Clave:** Las anomalías de concurrencia son las lecturas sucias, las lecturas no repetibles y las lecturas fantasma. Las «lecturas hundidas» no existen.
-29. **[2019]** Entre las restricciones aplicables al modelo relacional de datos, "la integridad de la entidad" hace referencia a que:
+27. **[2019]** Entre las restricciones aplicables al modelo relacional de datos, "la integridad de la entidad" hace referencia a que:
    - **Respuesta correcta:** Una clave primaria no puede ser nula, ni ninguno de los atributos que la componen.
    - **Clave:** La integridad de entidad exige que ningún atributo de la clave primaria sea nulo. La regla de integridad referencial es la que se refiere a las claves ajenas.
-30. **[2019]** Según Métrica v3, en un diagrama de flujo de datos, ¿qué componente representa una funcionalidad que tiene que llevar a cabo el sistema para transformar o manipular datos?
+28. **[2019]** Según Métrica v3, en un diagrama de flujo de datos, ¿qué componente representa una funcionalidad que tiene que llevar a cabo el sistema para transformar o manipular datos?
    - **Respuesta correcta:** Proceso.
    - **Clave:** En un DFD, el proceso transforma los datos de entrada en datos de salida. Las entidades externas son el origen o el destino de los datos y los almacenes, datos en reposo.
-31. **[2019]** En diseño de bases de datos, al conjunto de valores que puede tomar un atributo se le denomina:
+29. **[2019]** En diseño de bases de datos, al conjunto de valores que puede tomar un atributo se le denomina:
    - **Respuesta correcta:** Dominio
    - **Clave:** El dominio es el conjunto de valores válidos que puede tomar un atributo.
-32. **[2019]** ¿Cuál es uno de los motivos para aplicar la desnormalización en una base de datos?
+30. **[2019]** ¿Cuál es uno de los motivos para aplicar la desnormalización en una base de datos?
    - **Respuesta correcta:** Mejorar el rendimiento.
    - **Clave:** La desnormalización introduce redundancia de forma controlada para mejorar el rendimiento de las consultas, porque evita joins. A cambio aumentan el tamaño y el riesgo de anomalías.
-33. **[2019]** Indique cuál de las siguientes NO es una de las Reglas de Codd:
+31. **[2019]** Indique cuál de las siguientes NO es una de las Reglas de Codd:
    - **Respuesta correcta:** Regla de la inserción, actualización y supresión de bajo nivel.
    - **Clave:** La regla 7 de Codd es la de inserción, actualización y borrado de alto nivel (sobre conjuntos de filas), no de bajo nivel. Las demás opciones sí son reglas de Codd.
-34. **[2018]** Respecto a la descomposición en niveles de un DFD podemos decir que:
+32. **[2018]** Respecto a la descomposición en niveles de un DFD podemos decir que:
    - **Respuesta correcta:** El diagrama de contexto es el nivel más alto y delimita la frontera entre el sistema y el mundo exterior.
    - **Clave:** Los DFD se descomponen de arriba abajo (top-down): el diagrama de contexto (nivel 0) es el más alto y delimita la frontera del sistema con las entidades externas, y cada nivel siguiente detalla los procesos del anterior hasta los procesos primitivos.
-35. **[2018]** Según Métrica v3, en el modelo Entidad/Relación extendido las relaciones se definen por:
+33. **[2018]** Según Métrica v3, en el modelo Entidad/Relación extendido las relaciones se definen por:
    - **Respuesta correcta:** Cardinalidad, nombre, tipo de correspondencia.
    - **Clave:** Según la plantilla oficial, en el modelo E/R extendido de Métrica v3 las relaciones se definen por su cardinalidad, su nombre y su tipo de correspondencia.
-36. **[2018]** En un diagrama de flujo de datos, una entidad externa:
+34. **[2018]** En un diagrama de flujo de datos, una entidad externa:
    - **Respuesta correcta:** Representa un ente ajeno al sistema que proporciona o recibe información del mismo. Puede hacer referencia a departamentos, personas, máquinas, recursos u otros sistemas.
    - **Clave:** Una entidad externa es algo ajeno al sistema (persona, departamento, otro sistema) que envía o recibe información. La a) describe un almacén, la b) un proceso y la c), un proceso de control.
-37. **[2018]** Según Métrica v3, en el diagrama entidad relación extendido, para representar una jerarquía con subtipos que pueden solaparse, en el triángulo invertido hay que incluir el texto:
+35. **[2018]** Según Métrica v3, en el diagrama entidad relación extendido, para representar una jerarquía con subtipos que pueden solaparse, en el triángulo invertido hay que incluir el texto:
    - **Respuesta correcta:** O
    - **Clave:** Según la plantilla oficial, en la notación de Métrica v3 la jerarquía con subtipos que pueden solaparse se indica con una «O» (overlapping, solapada) dentro del triángulo invertido. Los subtipos exclusivos (disjuntos) se marcan de otra forma.

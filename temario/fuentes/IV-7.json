@@ -43,7 +43,7 @@
    "url": "https://www.iana.org/assignments/service-names-port-numbers/"
   }
  ],
- "resumen": "Es el tema más preguntado del Bloque IV: 83 de las 1.260 preguntas oficiales de 2018 a 2025, entre la primera parte y los supuestos. Cubre los conceptos de las arquitecturas por capas (servicio, protocolo, interfaz, SAP, PDU y primitivas); el modelo OSI capa a capa; la arquitectura TCP/IP y su comparación con OSI; Ethernet y ARP; la cabecera IPv4 y la fragmentación; el direccionamiento IPv4 (clases, direcciones especiales, CIDR, VLSM y agregación) con ejercicios resueltos de subredes para el supuesto; ICMP y las herramientas de diagnóstico; el encaminamiento (RIP, OSPF, EIGRP, IS-IS y BGP) y NAT; TCP en detalle (cabecera, estados, control de flujo y de congestión), UDP, SCTP y QUIC; los puertos imprescindibles; un repaso de los protocolos de aplicación, e IPv6 completo (formato, tipos, cabecera, NDP, SLAAC y transición).",
+ "resumen": "Es el tema más preguntado del Bloque IV: 68 de las 1.072 preguntas oficiales (sin contar las repetidas) de 2018 a 2025, entre la primera parte y los supuestos. Cubre los conceptos de las arquitecturas por capas (servicio, protocolo, interfaz, SAP, PDU y primitivas); el modelo OSI capa a capa; la arquitectura TCP/IP y su comparación con OSI; Ethernet y ARP; la cabecera IPv4 y la fragmentación; el direccionamiento IPv4 (clases, direcciones especiales, CIDR, VLSM y agregación) con ejercicios resueltos de subredes para el supuesto; ICMP y las herramientas de diagnóstico; el encaminamiento (RIP, OSPF, EIGRP, IS-IS y BGP) y NAT; TCP en detalle (cabecera, estados, control de flujo y de congestión), UDP, SCTP y QUIC; los puertos imprescindibles; un repaso de los protocolos de aplicación, e IPv6 completo (formato, tipos, cabecera, NDP, SLAAC y transición).",
  "clave": [
   "OSI, de abajo arriba: 1 física, 2 enlace, 3 red, 4 transporte, 5 sesión, 6 presentación y 7 aplicación. Regla mnemotécnica: «Fíjate En Rojo, Todo Se Pinta Azul».",
   "TCP/IP (RFC 1122) tiene 4 capas: acceso a red (enlace), internet, transporte y aplicación. La aplicación de TCP/IP asume las capas 5, 6 y 7 de OSI.",
@@ -626,7 +626,10 @@
       "tcpdump -i eth0 -w captura.pcap · Wireshark/tshark"
      ]
     ]
-   }
+   },
+   "lista": [
+    "Ver si un puerto está a la escucha en Linux: ss -ltnp o lsof -i :777 (preguntado). Ruta persistente en Solaris: route -p add -net 10.0.5.0/24 -gateway 10.0.5.150 (preguntado); en Windows también es -p."
+   ]
   },
   {
    "h": "10. Encaminamiento: estático, dinámico y protocolos",

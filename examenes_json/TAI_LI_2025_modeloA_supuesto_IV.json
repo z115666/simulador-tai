@@ -157,7 +157,7 @@
       "c": 1,
       "e": "nc -vz host puerto (netcat) intenta la conexión TCP y dice si el puerto está abierto, sin enviar datos. ping usa ICMP y no admite puertos.",
       "b": "IV",
-      "t": 7
+      "t": 9
     },
     {
       "q": "Le solicitan listar rápidamente los puertos en escucha del sistema. En RHEL, ¿cuál indicaría que es un comando válido?",
@@ -209,7 +209,7 @@
       "c": 3,
       "e": "auditd es el demonio del sistema de auditoría de Linux: registra según reglas (auditctl, /etc/audit/rules.d) los accesos y cambios a ficheros y las llamadas al sistema; se consultan con ausearch y aureport.",
       "b": "IV",
-      "t": 5
+      "t": 1
     },
     {
       "q": "Se desea reforzar la seguridad en el correo. Para IMAP seguro (IMAPS), ¿qué puerto estándar, indicado por IANA, debe exponerse?",
@@ -289,7 +289,7 @@
       "c": 1,
       "e": "rp_filter=1 activa el filtrado de ruta inversa estricto: descarta los paquetes cuya dirección de origen no sería alcanzable por la interfaz de entrada, lo que mitiga el IP spoofing.",
       "b": "IV",
-      "t": 5
+      "t": 1
     },
     {
       "q": "En un equipo Windows 11 de la red de usuarios, necesita añadir una regla de firewall de Windows Defender llamada \"Puerto8443\" para permitir conexiones entrantes TCP al puerto 8443. ¿Cuál es el comando correcto que ejecutaría desde la línea de comandos con privilegios de administrador?",

@@ -62,7 +62,7 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 
 | Servicio | Función |
 | --- | --- |
-| Red SARA | Red de comunicaciones que interconecta las Administraciones españolas (AGE, CCAA, entidades locales) y las conecta con las instituciones europeas a través de la red TESTA (la documentación antigua y los exámenes la llaman sTESTA) |
+| Red SARA | Red de comunicaciones que interconecta las Administraciones españolas (AGE, CCAA, entidades locales) y las conecta con las instituciones europeas a través de la red TESTA (red privada de la Comisión Europea; su generación actual es TESTA-ng y la siguiente se llamará TESTA-EIRIS; los exámenes antiguos la llaman sTESTA) |
 | SIR (Sistema de Interconexión de Registros) | Intercambio electrónico de asientos registrales entre Administraciones conforme a la norma SICRES |
 | GEISER y ORVE | GEISER: aplicación integral de registro en la nube. ORVE: oficina de registro virtual para digitalizar y remitir documentos en papel. Ambas integradas en SIR |
 | REG-AGE / Registro Electrónico General de la AGE | Presentación electrónica de escritos dirigidos a la AGE cuando no existe procedimiento específico |
@@ -141,6 +141,15 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 | eVisor | Genera copias auténticas en papel de documentos con firma electrónica y justificantes de firma |
 | Cl@ve | Además de identificar, da acceso a la firma con certificados centralizados (Resolución de 14 de diciembre de 2015) |
 | PID | Ofrece identidad, residencia, desempleo, títulos o estar al corriente de pago, entre otros. «Datos de patrimonio» fue el distractor |
+| NEDAES | Calcula y gestiona la NÓMINA de los empleados públicos |
+| SERVINÓMINA | Solo permite VER la nómina en PDF desde el portal FUNCIONA (el examen le atribuyó el cálculo como distractor) |
+| FUNCIONA | Portal del empleado público |
+| SIGP | Gestión integrada de los procedimientos de recursos humanos |
+| TRAMA | Permisos, vacaciones, incidencias y control de presencia |
+| RCP | Registro Central de Personal: inscribe los actos de la vida administrativa del empleado |
+| SOROLLA2 | Gestión económico-presupuestaria de los órganos gestores del gasto (IGAE). No gestiona nóminas |
+| ALMACÉN | Envío y recepción de ficheros de gran tamaño |
+| REÚNETE | Reuniones virtuales por videoconferencia |
 
 ### 13. Cómo lo pregunta el tribunal
 - RD 203/2021: principio de proactividad (art. 2), canales de asistencia (art. 4: la «cita previa» NO es un canal), Carpeta Ciudadana (art. 8), contenido mínimo de la sede (art. 11) y funcionarios habilitados (art. 31).

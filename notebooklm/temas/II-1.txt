@@ -233,7 +233,7 @@ Arquitectura Von Neumann: programa almacenado en una memoria única compartida p
 - **P:** Ciclos de n instrucciones en k etapas **R:** k + n − 1, sin riesgos.
 - **P:** Memoria direccionable con 36 líneas (1 byte por posición) **R:** 2³⁶ bytes = 64 GiB.
 
-### Preguntas oficiales reales INAP 2019-2025 (25 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** ¿Qué nivel de caché está integrado físicamente dentro del núcleo del procesador, es el más rápido y tiene la menor capacidad de almacenamiento?
    - **Respuesta correcta:** Caché L1.
    - **Clave:** La caché L1 está dentro de cada núcleo: es la más rápida y la de menor capacidad. L2 suele ser por núcleo y L3, compartida.
@@ -270,42 +270,39 @@ Arquitectura Von Neumann: programa almacenado en una memoria única compartida p
 12. **[2018]** De entre los siguientes, ¿cuál NO es un componentes de la placa base de un ordenador?
    - **Respuesta correcta:** Chip EAC.
    - **Clave:** Zócalo, chipset y reloj son componentes de la placa base; «Chip EAC» no existe como componente.
-13. **[2018]** En cuanto al proceso de digitalización de la información, señale la información correcta:
-   - **Respuesta correcta:** En cuanto a la profundidad de color, si tenemos un 1 bit para describir el color de cada pixel podremos elegir 2 colores.
-   - **Clave:** Con 1 bit por píxel se representan 2¹ = 2 colores. HSB es tono, saturación y brillo; CMYK, cian, magenta, amarillo y negro; la resolución es la cantidad de píxeles, no su profundidad de color.
-14. **[2018]** En una transmisión se envían secuencialmente dos tramas (A:0111011 ; B:0011100). Para incorporar un mecanismo de detección de errores se va a añadir un bit de paridad impar a cada una. ¿Cuáles serían los bits de paridad impar en cada caso?
+13. **[2018]** En una transmisión se envían secuencialmente dos tramas (A:0111011 ; B:0011100). Para incorporar un mecanismo de detección de errores se va a añadir un bit de paridad impar a cada una. ¿Cuáles serían los bits de paridad impar en cada caso?
    - **Respuesta correcta:** A:0 ; B:0
    - **Clave:** Paridad impar: el total de unos debe ser impar. A tiene cinco unos (bit 0) y B tiene tres (bit 0).
-15. **[2025]** En relación con los componentes de un ordenador, ¿cuál es la función principal del bus del sistema?
+14. **[2025]** En relación con los componentes de un ordenador, ¿cuál es la función principal del bus del sistema?
    - **Respuesta correcta:** Transferir datos, direcciones y señales de control entre la CPU, la memoria y los periféricos.
    - **Clave:** El bus del sistema transporta datos, direcciones y señales de control entre la CPU, la memoria y la E/S. Ejecutar instrucciones es tarea de la CPU.
-16. **[2024]** ¿Qué es la taxonomía de Flynn?
+15. **[2024]** ¿Qué es la taxonomía de Flynn?
    - **Respuesta correcta:** Una clasificación para las computadoras con arquitectura paralela atendiendo al flujo de datos e instrucciones en un sistema.
    - **Clave:** La taxonomía de Flynn clasifica las arquitecturas según los flujos de instrucciones y datos: SISD, SIMD, MISD y MIMD.
-17. **[2024]** Según el estándar IEEE 754-2008, un número en coma flotante de doble precisión es:
+16. **[2024]** Según el estándar IEEE 754-2008, un número en coma flotante de doble precisión es:
    - **Respuesta correcta:** Una aproximación de 64 bits de un número real.
    - **Clave:** En IEEE 754 la doble precisión (binary64) usa 64 bits: 1 de signo, 11 de exponente y 52 de mantisa. La simple precisión usa 32 bits.
-18. **[2024]** En sistemas operativos, cuando hablamos de Registro de Instrucción, ¿a qué nos estamos refiriendo?
+17. **[2024]** En sistemas operativos, cuando hablamos de Registro de Instrucción, ¿a qué nos estamos refiriendo?
    - **Respuesta correcta:** Al registro que contiene la última instrucción leída.
    - **Clave:** El registro de instrucción (IR) contiene la instrucción que se acaba de leer de memoria y que se va a decodificar y ejecutar. El contador de programa (PC) contiene la dirección de la siguiente instrucción.
-19. **[2024]** ¿Cuál de las siguientes respuestas se corresponden con el número 450 estando este representado en base decimal?
+18. **[2024]** ¿Cuál de las siguientes respuestas se corresponden con el número 450 estando este representado en base decimal?
    - **Respuesta correcta:** 111000010 en binario.
    - **Clave:** 450 = 256 + 128 + 64 + 2 = 111000010₂. En octal es 702 y en hexadecimal, 1C2; 1F4 sería 500.
-20. **[2022]** La unidad de medida de la potencia de un microprocesador, FLOPS, indica:
+19. **[2022]** La unidad de medida de la potencia de un microprocesador, FLOPS, indica:
    - **Respuesta correcta:** El número de operaciones de coma flotante por segundo que puede realizar.
    - **Clave:** FLOPS son las operaciones de coma flotante por segundo; los supercomputadores se miden en petaFLOPS o exaFLOPS. Las instrucciones por segundo se miden en MIPS y la frecuencia de reloj, en Hz.
-21. **[2022]** ¿Cómo se denomina a la agrupación de 4 bits?
+20. **[2022]** ¿Cómo se denomina a la agrupación de 4 bits?
    - **Respuesta correcta:** Nibble
    - **Clave:** Un nibble (o cuarteto) son 4 bits, medio byte, y equivale a un dígito hexadecimal.
-22. **[2019]** La arquitectura de ordenadores Harvard:
+21. **[2019]** La arquitectura de ordenadores Harvard:
    - **Respuesta correcta:** Tiene dos espacios de memoria separados, uno para datos y otro para instrucciones.
    - **Clave:** La arquitectura Harvard separa la memoria y los buses de instrucciones y de datos. Von Neumann usa una memoria única para ambos.
-23. **[2018]** Indique qué ordenación es correcta respecto a la velocidad de acceso a los datos en distintos tipos de memoria de más rápida a menos rápida:
+22. **[2018]** Indique qué ordenación es correcta respecto a la velocidad de acceso a los datos en distintos tipos de memoria de más rápida a menos rápida:
    - **Respuesta correcta:** Registros de la CPU, Memoria Caché, Memoria Principal (RAM), Discos magnéticos.
    - **Clave:** Orden de más rápida a más lenta: registros de la CPU, caché (L1, L2, L3), RAM, SSD y discos magnéticos. Cuanto más rápida es la memoria, más cara y de menor capacidad.
-24. **[2018]** En relación con las funciones lógicas básicas. Suponiendo que a=1 y b=1, ¿cuál de las siguientes sentencias es correcta?
+23. **[2018]** En relación con las funciones lógicas básicas. Suponiendo que a=1 y b=1, ¿cuál de las siguientes sentencias es correcta?
    - **Respuesta correcta:** a XNOR b = 1
    - **Clave:** XNOR vale 1 cuando las dos entradas son iguales, así que 1 XNOR 1 = 1. En cambio, 1 XOR 1 = 0, 1 NOR 1 = 0 y 1 NAND 1 = 0.
-25. **[2018]** En una transmisión se envían secuencialmente dos tramas (A:0111011 ; B:0011100). Para incorporar un mecanismo de detección de errores se va a añadir un bit de paridad impar a cada una. ¿Cuáles serían los bits de paridad impar en cada caso?
+24. **[2018]** En una transmisión se envían secuencialmente dos tramas (A:0111011 ; B:0011100). Para incorporar un mecanismo de detección de errores se va a añadir un bit de paridad impar a cada una. ¿Cuáles serían los bits de paridad impar en cada caso?
    - **Respuesta correcta:** A:0 ; B:0
    - **Clave:** Paridad impar: el total de unos debe ser impar. A tiene cinco unos (bit 0) y B tiene tres (bit 0).

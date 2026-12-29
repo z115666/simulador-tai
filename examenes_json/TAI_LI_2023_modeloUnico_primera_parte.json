@@ -532,8 +532,8 @@
       ],
       "c": 1,
       "e": "Las anomalías de concurrencia son las lecturas sucias, las lecturas no repetibles y las lecturas fantasma. Las «lecturas hundidas» no existen.",
-      "b": "III",
-      "t": 1
+      "b": "II",
+      "t": 5
     },
     {
       "q": "En SQL, ¿cómo se pueden eliminar los datos en una tabla, pero no la propia definición de la tabla?",
@@ -663,7 +663,7 @@
       "c": 2,
       "e": "XOP empaqueta los datos binarios de un documento XML fuera del infoset, en un «XOP Package» (normalmente MIME multipart, como en MTOM), y los referencia con xop:Include.",
       "b": "III",
-      "t": 7
+      "t": 6
     },
     {
       "q": "¿Cuál de los siguientes NO es un framework para javascript?",
@@ -1029,8 +1029,8 @@
       "reserva": true,
       "c": 2,
       "e": "RevoScaleR es el paquete de R para transformar datos, hacer estadística, visualizar y modelar a escala en SQL Server ML Services. revoscalepy es su equivalente en Python y MicrosoftML aporta algoritmos de machine learning.",
-      "b": "III",
-      "t": 3
+      "b": "II",
+      "t": 6
     },
     {
       "q": "¿Cuál de los siguientes lenguajes está relacionado con el desarrollo en backend?",

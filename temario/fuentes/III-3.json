@@ -24,7 +24,7 @@
    "url": "https://dev.mysql.com/doc/refman/8.4/en/"
   }
  ],
- "resumen": "Es uno de los temas con mayor peso práctico del Bloque III (64 preguntas oficiales entre 2018 y 2025, clave tanto en la 1.ª parte como en el supuesto de Desarrollo). Abarca el estándar ANSI/ISO SQL (hasta ISO/IEC 9075:2023), la clasificación en DDL, DML, DCL y TCL, el orden lógico de evaluación de consultas, combinaciones (JOIN), agregaciones (GROUP BY y HAVING), subconsultas, CTEs y funciones de ventana, gestión de valores NULL, restricciones, vistas e índices, transacciones ACID con los cuatro niveles de aislamiento ANSI, procedimientos almacenados y funciones, disparadores (triggers DML, DDL y LOGON) y eventos programados en los SGBD más habituales de la AGE (Oracle, SQL Server, PostgreSQL y MySQL).",
+ "resumen": "Es uno de los temas con mayor peso práctico del Bloque III (53 preguntas oficiales entre 2018 y 2025, clave tanto en la 1.ª parte como en el supuesto de Desarrollo). Abarca el estándar ANSI/ISO SQL (hasta ISO/IEC 9075:2023), la clasificación en DDL, DML, DCL y TCL, el orden lógico de evaluación de consultas, combinaciones (JOIN), agregaciones (GROUP BY y HAVING), subconsultas, CTEs y funciones de ventana, gestión de valores NULL, restricciones, vistas e índices, transacciones ACID con los cuatro niveles de aislamiento ANSI, procedimientos almacenados y funciones, disparadores (triggers DML, DDL y LOGON) y eventos programados en los SGBD más habituales de la AGE (Oracle, SQL Server, PostgreSQL y MySQL).",
  "clave": [
   "Sublenguajes SQL: DDL (CREATE, ALTER, DROP, TRUNCATE), DML (SELECT, INSERT, UPDATE, DELETE, MERGE), DCL (GRANT, REVOKE y DENY en T-SQL) y TCL (COMMIT, ROLLBACK, SAVEPOINT).",
   "Orden lógico de ejecución de una consulta: FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT/FETCH/TOP. WHERE filtra filas antes de agrupar; HAVING filtra grupos tras GROUP BY.",
@@ -141,7 +141,8 @@
     "Lógica trivaluada con NULL: NULL representa «valor desconocido o ausente» (no es cero ni cadena vacía). Cualquier comparación con = o <> frente a NULL devuelve UNKNOWN (falso en WHERE). Para comprobar nulos es obligatorio usar IS NULL o IS NOT NULL.",
     "Funciones de manejo de nulos: COALESCE(a, b, c) devuelve el primer argumento NO NULL (estándar ANSI; equivalentes propietarios: NVL en Oracle, ISNULL en SQL Server, IFNULL en MySQL); NULLIF(a, b) devuelve NULL si a = b y a en caso contrario.",
     "Operadores de filtro: LIKE usa % (cero o más caracteres) y _ (exactamente un carácter); BETWEEN x AND y es INCLUSIVO en ambos extremos; IN (lista) equivale a múltiples OR.",
-    "Limitación de filas por SGBD: estándar ANSI y Oracle 12c+ → FETCH FIRST 10 ROWS ONLY; PostgreSQL/MySQL → LIMIT 10 OFFSET 20; SQL Server → SELECT TOP(10) ... ORDER BY ... (preguntado en supuesto 2025 Extraordinario)."
+    "Limitación de filas por SGBD: estándar ANSI y Oracle 12c+ → FETCH FIRST 10 ROWS ONLY; PostgreSQL/MySQL → LIMIT 10 OFFSET 20; SQL Server → SELECT TOP(10) ... ORDER BY ... (preguntado en supuesto 2025 Extraordinario).",
+    "CASE convierte códigos en texto dentro de una consulta. Forma simple: CASE forma WHEN 'L' THEN 'Ingreso Libre' WHEN 'P' THEN 'Promoción Interna' ELSE 'Sin dato' END AS FormaAcceso (preguntado). Forma buscada: CASE WHEN nota >= 5 THEN 'Apto' ELSE 'No apto' END. Termina en END; sin ELSE, lo que no coincide da NULL. Es estándar ANSI; IIF(condición, a, b) es propio de SQL Server."
    ]
   },
   {
@@ -445,7 +446,9 @@
    },
    "lista": [
     "En MySQL y MariaDB, || es por defecto el operador lógico OR: 'a' || 'b' devuelve 0. Para concatenar, CONCAT(). Si un argumento es NULL, CONCAT devuelve NULL.",
-    "5/2 da 2 en PostgreSQL y SQL Server (división entera), y 2.5 en MySQL y Oracle."
+    "5/2 da 2 en PostgreSQL y SQL Server (división entera), y 2.5 en MySQL y Oracle.",
+    "Importar un CSV en MySQL: LOAD DATA LOCAL INFILE 'inscripciones.csv' INTO TABLE Inscripcion FIELDS TERMINATED BY ';' LINES TERMINATED BY '\\n' IGNORE 1 ROWS; (preguntado). LOCAL: el fichero está en el cliente. IGNORE 1 ROWS salta la cabecera. En PostgreSQL se usa COPY (o \\copy en psql); en SQL Server, BULK INSERT o bcp; en Oracle, SQL*Loader.",
+    "Secuencias en Oracle: CREATE SEQUENCE seq_matricula START WITH 1 INCREMENT BY 1; y se usa con seq_matricula.NEXTVAL (preguntado)."
    ]
   },
   {
@@ -513,7 +516,8 @@
     "Ventana ORDER BY sal DESC: Ana, Luis, Eva y Sara → ROW_NUMBER 1, 2, 3, 4; RANK 1, 2, 2, 4; DENSE_RANK 1, 2, 2, 3.",
     "Jerarquía con WITH RECURSIVE desde quien no tiene jefe: Ana nivel 1; Luis y Eva, nivel 2; Juan y Sara, nivel 3.",
     "SAVEPOINT: UPDATE de Ana, SAVEPOINT a, DELETE de Sara, ROLLBACK TO a, COMMIT → el UPDATE se conserva y Sara sigue en la tabla.",
-    "Trigger BEFORE UPDATE que lanza una excepción si el salario baja: el UPDATE falla y el salario queda como estaba."
+    "Trigger BEFORE UPDATE que lanza una excepción si el salario baja: el UPDATE falla y el salario queda como estaba.",
+    "DML que ha caído: INSERT INTO Cuerpo (Codigo, Denominacion) VALUES ('TAI', 'Técnico Auxiliar'); UPDATE Ejercicio SET Duracion = Duracion * 1.1 (sube un 10 % en TODAS las filas si no hay WHERE); DELETE FROM tabla WHERE …. Para eliminar la tabla entera, DROP TABLE; ERASE TABLE no existe."
    ]
   },
   {
@@ -581,7 +585,7 @@
   {
    "h": "14. Cómo lo pregunta el tribunal del INAP",
    "p": [
-    "Son 64 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:"
+    "Son 53 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:"
    ],
    "lista": [
     "Clasificación DDL/DML/DCL/TCL: SELECT es DML; DENY y GRANT son DCL; DROP y TRUNCATE son DDL; ROLLBACK y SAVEPOINT son TCL; DELETE borra datos pero NO la estructura ni otros objetos de la BD.",
@@ -613,7 +617,8 @@
   "NOT IN con una subconsulta que contiene un NULL no devuelve ninguna fila: usa NOT EXISTS.",
   "Una condición sobre la tabla derecha en el WHERE convierte un LEFT JOIN en INNER JOIN.",
   "SQL Server no tiene triggers BEFORE: solo AFTER (o FOR) e INSTEAD OF.",
-  "AVG(columna) divide entre los valores NO nulos."
+  "AVG(columna) divide entre los valores NO nulos.",
+  "UPDATE y DELETE sin WHERE afectan a TODAS las filas. INSERT usa VALUES; UPDATE usa SET."
  ],
  "flashcards": [
   {

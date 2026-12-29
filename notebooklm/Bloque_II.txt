@@ -233,7 +233,7 @@ Arquitectura Von Neumann: programa almacenado en una memoria única compartida p
 - **P:** Ciclos de n instrucciones en k etapas **R:** k + n − 1, sin riesgos.
 - **P:** Memoria direccionable con 36 líneas (1 byte por posición) **R:** 2³⁶ bytes = 64 GiB.
 
-### Preguntas oficiales reales INAP 2019-2025 (25 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** ¿Qué nivel de caché está integrado físicamente dentro del núcleo del procesador, es el más rápido y tiene la menor capacidad de almacenamiento?
    - **Respuesta correcta:** Caché L1.
    - **Clave:** La caché L1 está dentro de cada núcleo: es la más rápida y la de menor capacidad. L2 suele ser por núcleo y L3, compartida.
@@ -270,43 +270,40 @@ Arquitectura Von Neumann: programa almacenado en una memoria única compartida p
 12. **[2018]** De entre los siguientes, ¿cuál NO es un componentes de la placa base de un ordenador?
    - **Respuesta correcta:** Chip EAC.
    - **Clave:** Zócalo, chipset y reloj son componentes de la placa base; «Chip EAC» no existe como componente.
-13. **[2018]** En cuanto al proceso de digitalización de la información, señale la información correcta:
-   - **Respuesta correcta:** En cuanto a la profundidad de color, si tenemos un 1 bit para describir el color de cada pixel podremos elegir 2 colores.
-   - **Clave:** Con 1 bit por píxel se representan 2¹ = 2 colores. HSB es tono, saturación y brillo; CMYK, cian, magenta, amarillo y negro; la resolución es la cantidad de píxeles, no su profundidad de color.
-14. **[2018]** En una transmisión se envían secuencialmente dos tramas (A:0111011 ; B:0011100). Para incorporar un mecanismo de detección de errores se va a añadir un bit de paridad impar a cada una. ¿Cuáles serían los bits de paridad impar en cada caso?
+13. **[2018]** En una transmisión se envían secuencialmente dos tramas (A:0111011 ; B:0011100). Para incorporar un mecanismo de detección de errores se va a añadir un bit de paridad impar a cada una. ¿Cuáles serían los bits de paridad impar en cada caso?
    - **Respuesta correcta:** A:0 ; B:0
    - **Clave:** Paridad impar: el total de unos debe ser impar. A tiene cinco unos (bit 0) y B tiene tres (bit 0).
-15. **[2025]** En relación con los componentes de un ordenador, ¿cuál es la función principal del bus del sistema?
+14. **[2025]** En relación con los componentes de un ordenador, ¿cuál es la función principal del bus del sistema?
    - **Respuesta correcta:** Transferir datos, direcciones y señales de control entre la CPU, la memoria y los periféricos.
    - **Clave:** El bus del sistema transporta datos, direcciones y señales de control entre la CPU, la memoria y la E/S. Ejecutar instrucciones es tarea de la CPU.
-16. **[2024]** ¿Qué es la taxonomía de Flynn?
+15. **[2024]** ¿Qué es la taxonomía de Flynn?
    - **Respuesta correcta:** Una clasificación para las computadoras con arquitectura paralela atendiendo al flujo de datos e instrucciones en un sistema.
    - **Clave:** La taxonomía de Flynn clasifica las arquitecturas según los flujos de instrucciones y datos: SISD, SIMD, MISD y MIMD.
-17. **[2024]** Según el estándar IEEE 754-2008, un número en coma flotante de doble precisión es:
+16. **[2024]** Según el estándar IEEE 754-2008, un número en coma flotante de doble precisión es:
    - **Respuesta correcta:** Una aproximación de 64 bits de un número real.
    - **Clave:** En IEEE 754 la doble precisión (binary64) usa 64 bits: 1 de signo, 11 de exponente y 52 de mantisa. La simple precisión usa 32 bits.
-18. **[2024]** En sistemas operativos, cuando hablamos de Registro de Instrucción, ¿a qué nos estamos refiriendo?
+17. **[2024]** En sistemas operativos, cuando hablamos de Registro de Instrucción, ¿a qué nos estamos refiriendo?
    - **Respuesta correcta:** Al registro que contiene la última instrucción leída.
    - **Clave:** El registro de instrucción (IR) contiene la instrucción que se acaba de leer de memoria y que se va a decodificar y ejecutar. El contador de programa (PC) contiene la dirección de la siguiente instrucción.
-19. **[2024]** ¿Cuál de las siguientes respuestas se corresponden con el número 450 estando este representado en base decimal?
+18. **[2024]** ¿Cuál de las siguientes respuestas se corresponden con el número 450 estando este representado en base decimal?
    - **Respuesta correcta:** 111000010 en binario.
    - **Clave:** 450 = 256 + 128 + 64 + 2 = 111000010₂. En octal es 702 y en hexadecimal, 1C2; 1F4 sería 500.
-20. **[2022]** La unidad de medida de la potencia de un microprocesador, FLOPS, indica:
+19. **[2022]** La unidad de medida de la potencia de un microprocesador, FLOPS, indica:
    - **Respuesta correcta:** El número de operaciones de coma flotante por segundo que puede realizar.
    - **Clave:** FLOPS son las operaciones de coma flotante por segundo; los supercomputadores se miden en petaFLOPS o exaFLOPS. Las instrucciones por segundo se miden en MIPS y la frecuencia de reloj, en Hz.
-21. **[2022]** ¿Cómo se denomina a la agrupación de 4 bits?
+20. **[2022]** ¿Cómo se denomina a la agrupación de 4 bits?
    - **Respuesta correcta:** Nibble
    - **Clave:** Un nibble (o cuarteto) son 4 bits, medio byte, y equivale a un dígito hexadecimal.
-22. **[2019]** La arquitectura de ordenadores Harvard:
+21. **[2019]** La arquitectura de ordenadores Harvard:
    - **Respuesta correcta:** Tiene dos espacios de memoria separados, uno para datos y otro para instrucciones.
    - **Clave:** La arquitectura Harvard separa la memoria y los buses de instrucciones y de datos. Von Neumann usa una memoria única para ambos.
-23. **[2018]** Indique qué ordenación es correcta respecto a la velocidad de acceso a los datos en distintos tipos de memoria de más rápida a menos rápida:
+22. **[2018]** Indique qué ordenación es correcta respecto a la velocidad de acceso a los datos en distintos tipos de memoria de más rápida a menos rápida:
    - **Respuesta correcta:** Registros de la CPU, Memoria Caché, Memoria Principal (RAM), Discos magnéticos.
    - **Clave:** Orden de más rápida a más lenta: registros de la CPU, caché (L1, L2, L3), RAM, SSD y discos magnéticos. Cuanto más rápida es la memoria, más cara y de menor capacidad.
-24. **[2018]** En relación con las funciones lógicas básicas. Suponiendo que a=1 y b=1, ¿cuál de las siguientes sentencias es correcta?
+23. **[2018]** En relación con las funciones lógicas básicas. Suponiendo que a=1 y b=1, ¿cuál de las siguientes sentencias es correcta?
    - **Respuesta correcta:** a XNOR b = 1
    - **Clave:** XNOR vale 1 cuando las dos entradas son iguales, así que 1 XNOR 1 = 1. En cambio, 1 XOR 1 = 0, 1 NOR 1 = 0 y 1 NAND 1 = 0.
-25. **[2018]** En una transmisión se envían secuencialmente dos tramas (A:0111011 ; B:0011100). Para incorporar un mecanismo de detección de errores se va a añadir un bit de paridad impar a cada una. ¿Cuáles serían los bits de paridad impar en cada caso?
+24. **[2018]** En una transmisión se envían secuencialmente dos tramas (A:0111011 ; B:0011100). Para incorporar un mecanismo de detección de errores se va a añadir un bit de paridad impar a cada una. ¿Cuáles serían los bits de paridad impar en cada caso?
    - **Respuesta correcta:** A:0 ; B:0
    - **Clave:** Paridad impar: el total de unos debe ser impar. A tiene cinco unos (bit 0) y B tiene tres (bit 0).
 
@@ -531,7 +528,7 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 - **P:** Capacidad nativa de LTO-9 y LTO-10 **R:** LTO-9: 18 TB. LTO-10: 30 y 40 TB, según el cartucho.
 - **P:** ¿Qué es la profundidad de bit? **R:** Los bits por píxel: 1 (blanco y negro), 8 (256 tonos) o 24 (16,7 millones de colores).
 
-### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (25 preguntas)
 1. **[2025]** ¿Cuál de las siguientes características describe correctamente una unidad de estado sólido (SSD)?
    - **Respuesta correcta:** Es un dispositivo para almacenar datos en memoria no volátil sin partes móviles.
    - **Clave:** Un SSD guarda los datos en memoria flash no volátil y no tiene partes móviles.
@@ -577,31 +574,34 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 15. **[2018]** Indique cuál de las siguientes afirmaciones, respecto a los distintos tipos de conexión, es correcta:
    - **Respuesta correcta:** FireWire sirve tanto para conectar videocámaras digitales como para conectar discos duros externos.
    - **Clave:** FireWire (IEEE 1394) se usa para videocámaras digitales y discos externos. HDMI es digital y eSATA conecta almacenamiento externo.
-16. **[2018]** ¿Cuál de las siguientes respuestas NO es una interfaz de conexión válida para discos SSD?
+16. **[2018]** En cuanto al proceso de digitalización de la información, señale la información correcta:
+   - **Respuesta correcta:** En cuanto a la profundidad de color, si tenemos un 1 bit para describir el color de cada pixel podremos elegir 2 colores.
+   - **Clave:** Con 1 bit por píxel se representan 2¹ = 2 colores. HSB es tono, saturación y brillo; CMYK, cian, magenta, amarillo y negro; la resolución es la cantidad de píxeles, no su profundidad de color.
+17. **[2018]** ¿Cuál de las siguientes respuestas NO es una interfaz de conexión válida para discos SSD?
    - **Respuesta correcta:** DVI
    - **Clave:** SAS, SATA y PCIe (NVMe) conectan discos SSD; DVI es una interfaz de vídeo.
-17. **[2018]** La tecnología Thunderbolt 3 permite transferencias de datos de hasta:
+18. **[2018]** La tecnología Thunderbolt 3 permite transferencias de datos de hasta:
    - **Respuesta correcta:** 40 Gbps.
    - **Clave:** Thunderbolt 3 alcanza 40 Gbit/s sobre conector USB-C.
-18. **[2025]** ¿Cuál de las siguientes características describe correctamente una unidad de estado sólido (SSD)?
+19. **[2025]** ¿Cuál de las siguientes características describe correctamente una unidad de estado sólido (SSD)?
    - **Respuesta correcta:** Es un dispositivo para almacenar datos en memoria no volátil sin partes móviles.
    - **Clave:** Un SSD guarda los datos en memoria flash no volátil y no tiene partes móviles.
-19. **[2024]** Señale la respuesta correcta en relación con la digitalización de imágenes:
+20. **[2024]** Señale la respuesta correcta en relación con la digitalización de imágenes:
    - **Respuesta correcta:** La resolución del escáner se mide en puntos por pulgada (ppp) o píxeles por pulgada (ppi).
    - **Clave:** La resolución del escáner se mide en ppp (ppi o dpi). Más píxeles dan más resolución pero ficheros más grandes. La profundidad de bit es el número de bits por píxel (niveles de color o de gris). Para guardar imágenes sirven muchos formatos, como PNG o PDF.
-20. **[2019]** ¿Cuál de los siguientes es un tipo de almacenamiento de datos volátil?
+21. **[2019]** ¿Cuál de los siguientes es un tipo de almacenamiento de datos volátil?
    - **Respuesta correcta:** Memoria de acceso aleatorio dinámico.
    - **Clave:** La DRAM (memoria dinámica de acceso aleatorio) es volátil: pierde los datos sin alimentación. Las memorias USB y flash y los discos ópticos no son volátiles.
-21. **[2019]** Indique la velocidad máxima de transferencia del USB 4.0:
+22. **[2019]** Indique la velocidad máxima de transferencia del USB 4.0:
    - **Respuesta correcta:** Hasta 40 Gbps.
    - **Clave:** USB4 alcanza hasta 40 Gbps; la versión USB4 v2 llega a 80 Gbps.
-22. **[2019]** En tecnologías de almacenamiento, el término SAS se corresponde con:
+23. **[2019]** En tecnologías de almacenamiento, el término SAS se corresponde con:
    - **Respuesta correcta:** Serial Attached SCSI.
    - **Clave:** SAS significa Serial Attached SCSI: SCSI serie, punto a punto, compatible con discos SATA.
-23. **[2018]** La especificación USB 3.2:
+24. **[2018]** La especificación USB 3.2:
    - **Respuesta correcta:** Aumenta la velocidad de transferencia de datos sobre la versión anterior.
    - **Clave:** USB 3.2 (2017) aumenta la velocidad de transferencia: hasta 20 Gbps en el modo Gen 2x2, que usa los dos carriles del conector USB-C. Los 40 Gbps son de USB4/Thunderbolt 3.
-24. **[2018]** Cuál de los siguientes sistemas de archivos, especialmente diseñado para optimizar dispositivos con memorias SSD, es el sucesor de HFS+
+25. **[2018]** Cuál de los siguientes sistemas de archivos, especialmente diseñado para optimizar dispositivos con memorias SSD, es el sucesor de HFS+
    - **Respuesta correcta:** APFS
    - **Clave:** APFS (Apple File System) sustituye a HFS+ desde macOS High Sierra e iOS 10.3 y está optimizado para SSD (copy-on-write, instantáneas, cifrado nativo).
 
@@ -820,7 +820,7 @@ La notación O grande expresa cómo crece el coste con el tamaño n. Orden de me
 - **P:** Tipo MIME de CSV **R:** text/csv (RFC 4180).
 - **P:** Normas ISO de PDF, PDF/A, PDF/X y PDF/UA **R:** 32000, 19005, 15930 y 14289.
 
-### Preguntas oficiales reales INAP 2019-2025 (30 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (31 preguntas)
 1. **[2025]** En el formato de ficheros CSV, descrito en RFC 4180, ¿qué regla es correcta?
    - **Respuesta correcta:** Cada registro va en una línea separada por CRLF; y los campos que contengan caracteres coma, comillas o saltos de línea deben ir con comillas dobles.
    - **Clave:** RFC 4180: cada registro en una línea terminada en CRLF; los campos con comas, comillas dobles o saltos de línea van entre comillas dobles (las comillas internas se duplican). El tipo MIME es text/csv.
@@ -893,22 +893,25 @@ La notación O grande expresa cómo crece el coste con el tamaño n. Orden de me
 24. **[2022]** Cuál es la respuesta correcta con respecto al formato de imagen JPG:
    - **Respuesta correcta:** Es un estándar internacional.
    - **Clave:** JPEG es un estándar internacional (ISO/IEC 10918) con compresión con pérdida, que genera ficheros ligeros. Cada vez que se vuelve a guardar pierde calidad y no admite transparencias (PNG y GIF sí).
-25. **[2022]** OpenDocument V.1.0 (ODF) fue aprobado por las organizaciones ISO e IEC como estándar internacional:
+25. **[2022]** Cuál de las siguientes afirmaciones NO es correcta:
+   - **Respuesta correcta:** En una lista simple enlazada el primer y el último nodo están unidos juntos.
+   - **Clave:** La afirmación incorrecta es la d): unir el último nodo con el primero es propio de una lista circular, no de una lista simplemente enlazada, cuyo último nodo apunta a null.
+26. **[2022]** OpenDocument V.1.0 (ODF) fue aprobado por las organizaciones ISO e IEC como estándar internacional:
    - **Respuesta correcta:** ISO/IEC 26300:2006
    - **Clave:** OpenDocument (ODF) 1.0 se aprobó como norma ISO/IEC 26300:2006. Más tarde se aprobaron ODF 1.2 (2015) y ODF 1.3.
-26. **[2022]** Con respecto a los estándares PDF, señale qué afirmación NO es correcta:
+27. **[2022]** Con respecto a los estándares PDF, señale qué afirmación NO es correcta:
    - **Respuesta correcta:** PDF/I proporciona especificaciones para crear, ver e imprimir páginas finales listas para imprimir o listas para la prensa.
    - **Clave:** La afirmación incorrecta es la d): el estándar para la preimpresión (artes finales para imprenta) es PDF/X. PDF/UA es para la accesibilidad, PDF/A para el archivo a largo plazo y PDF/E para documentos de ingeniería.
-27. **[2019]** Si un árbol binario lo recorremos siguiendo el orden siguiente: raíz, subárbol izquierdo, subárbol derecho, ¿cuál de los siguientes tipos de recorrido estamos utilizando?
+28. **[2019]** Si un árbol binario lo recorremos siguiendo el orden siguiente: raíz, subárbol izquierdo, subárbol derecho, ¿cuál de los siguientes tipos de recorrido estamos utilizando?
    - **Respuesta correcta:** Preorden
    - **Clave:** El recorrido preorden visita la raíz, luego el subárbol izquierdo y después el derecho. Inorden: izquierdo, raíz, derecho. Postorden: izquierdo, derecho, raíz.
-28. **[2019]** El algoritmo de ordenación que consiste en comparar pares de elementos adyacentes e intercambiarlos entre sí, si no están en orden, hasta que todo el conjunto de elementos se encuentre ordenado, es conocido como:
+29. **[2019]** El algoritmo de ordenación que consiste en comparar pares de elementos adyacentes e intercambiarlos entre sí, si no están en orden, hasta que todo el conjunto de elementos se encuentre ordenado, es conocido como:
    - **Respuesta correcta:** Burbuja
    - **Clave:** El método de la burbuja compara pares de elementos adyacentes y los intercambia si están desordenados. Repite pasadas hasta que no hay intercambios y su coste es O(n²).
-29. **[2018]** En relación a la teoría de grafos, indique la afirmación correcta:
+30. **[2018]** En relación a la teoría de grafos, indique la afirmación correcta:
    - **Respuesta correcta:** El grado de un nodo es el número de aristas que inciden a ese nodo.
    - **Clave:** El grado de un nodo es el número de aristas que inciden en él. Un grafo es completo si cada nodo es adyacente a todos los demás, es conexo si existe un camino entre cada par de nodos y es dirigido si sus aristas son pares ordenados.
-30. **[2018]** Un algoritmo de ordenación cuyo funcionamiento se basa en la elección de un elemento llamado pivote es:
+31. **[2018]** Un algoritmo de ordenación cuyo funcionamiento se basa en la elección de un elemento llamado pivote es:
    - **Respuesta correcta:** Quicksort.
    - **Clave:** Quicksort elige un pivote, coloca a un lado los elementos menores y al otro los mayores, y ordena las dos partes de forma recursiva. Su coste medio es O(n log n).
 
@@ -964,7 +967,7 @@ El sistema operativo gestiona los recursos del equipo (CPU, memoria, E/S, ficher
 - Memoria virtual: cada proceso ve un espacio de direcciones propio y mayor que la RAM física; la MMU traduce direcciones lógicas a físicas y la TLB es la caché de esa traducción.
 - Paginación: páginas lógicas de tamaño fijo en marcos físicos; elimina la fragmentación externa (puede haber interna). Segmentación: segmentos de tamaño variable con significado lógico (código, datos, pila).
 - Algoritmos de reemplazo de páginas: FIFO (sufre la anomalía de Belady: más marcos pueden dar más fallos), LRU (la menos usada recientemente), reloj o segunda oportunidad y Óptimo (teórico). Hiperpaginación (thrashing): el sistema pasa más tiempo paginando que ejecutando.
-- Sistemas de ficheros: FAT32 (ficheros de hasta 4 GiB), exFAT (soportes extraíbles grandes, nativo en Windows y macOS), NTFS (journaling, ACL, cifrado EFS, compresión, cuotas), ReFS (volúmenes de datos en Windows Server: sumas de comprobación y reparación en línea; no ofrece el cifrado EFS ni las cuotas de NTFS), ext4, XFS y Btrfs (Linux), ZFS y APFS (macOS, iOS; instantáneas y cifrado).
+- Sistemas de ficheros: FAT32 (ficheros de hasta 4 GiB), exFAT (soportes extraíbles grandes, nativo en Windows y macOS), NTFS (journaling, ACL, cifrado EFS, compresión, cuotas), ReFS (volúmenes de datos en Windows Server: sumas de comprobación y reparación en línea; no ofrece el cifrado EFS ni las cuotas de NTFS), ext4, XFS y Btrfs (Linux), ZFS y APFS (macOS, iOS y demás sistemas de Apple; pensado para SSD: copia en escritura, clones, instantáneas, espacio compartido entre volúmenes y cifrado).
 
 ### 5. Sistemas Windows
 - Familia NT de núcleo híbrido. Cliente: Windows 10 (fin de soporte el 14-10-2025; las actualizaciones de seguridad extendidas, ESU, llegan en equipos particulares hasta el 12-10-2027, tras la prórroga de junio de 2026) y Windows 11 (requiere TPM 2.0, UEFI compatible con arranque seguro, 4 GB de RAM y 64 GB de disco). Servidor: Windows Server 2019, 2022 y 2025.
@@ -992,6 +995,7 @@ El sistema operativo gestiona los recursos del equipo (CPU, memoria, E/S, ficher
 
 - Capas de personalización de Android: One UI (Samsung), HyperOS y antes MIUI (Xiaomi), OxygenOS (OnePlus), ColorOS (Oppo), OriginOS (Vivo), EMUI (Huawei). Pixel UI es la de Google.
 - Gestión corporativa de móviles mediante MDM/UEM (Intune, Workspace ONE, Jamf, Apple Business/School Manager) y modelos BYOD, COPE y COBO (tema IV.4).
+- Términos que aparecen como distractores: jailbreaking (iOS) y rooting (Android) eliminan las restricciones del sistema; sideloading es instalar aplicaciones fuera de la tienda oficial.
 
 ### 8. Procesos en Unix/Linux
 | Identificador | Qué indica |
@@ -1192,27 +1196,27 @@ Tres procesos llegan en el instante 0 en este orden: P1 (5 unidades), P2 (3) y P
 17. **[2023]** Dentro de los dispositivos Android, es posible encontrar un gran número de capas de personalización. Señale cuál NO es una de ellas:
    - **Respuesta correcta:** PenPoint OS
    - **Clave:** MIUI (Xiaomi), One UI (Samsung) y OriginOS (vivo) son capas de personalización de Android. PenPoint OS fue un sistema operativo para ordenadores con lápiz de los años 90.
-18. **[2018]** Indique cuál de las siguientes opciones NO corresponde con un identificador vinculado a información sobre un proceso en Linux:
+18. **[2019]** En una distribución Linux, ¿qué directorio contiene, entre otros, los ficheros de configuración tanto a nivel de componentes del sistema operativo en sí, como de los programas y aplicaciones instaladas a posteriori?
+   - **Respuesta correcta:** /etc
+   - **Clave:** /etc contiene los ficheros de configuración del sistema y de las aplicaciones. /root es el directorio personal del superusuario, /bin contiene binarios básicos y /dev, los dispositivos.
+19. **[2018]** Indique cuál de las siguientes opciones NO corresponde con un identificador vinculado a información sobre un proceso en Linux:
    - **Respuesta correcta:** TPID: identificador del hilo (thread) del proceso.
    - **Clave:** Según la plantilla oficial, «TPID» no es un identificador de proceso. Linux usa PID, PPID, UID/GID y TID para los hilos.
-19. **[2018]** En un sistema operativo, indique el scheduler que decide qué proceso entra en el procesador para su ejecución:
+20. **[2018]** En un sistema operativo, indique el scheduler que decide qué proceso entra en el procesador para su ejecución:
    - **Respuesta correcta:** Short term scheduler.
    - **Clave:** El planificador a corto plazo (dispatcher) elige qué proceso listo pasa a la CPU; el de largo plazo admite trabajos y el de medio plazo gestiona la suspensión.
-20. **[2018]** La versión Pie de Android se corresponde con la versión:
+21. **[2018]** La versión Pie de Android se corresponde con la versión:
    - **Respuesta correcta:** 9.0
    - **Clave:** Android 9 se llamó Pie (2018). Android 8 fue Oreo y Android 7, Nougat.
-21. **[2025]** ¿Cuál es el kernel sobre el que se basa Android?
+22. **[2025]** ¿Cuál es el kernel sobre el que se basa Android?
    - **Respuesta correcta:** Kernel de Linux.
    - **Clave:** Android usa un kernel de Linux modificado. Mach (XNU) es la base de macOS e iOS.
-22. **[2025]** En el sistema operativo Linux, ¿cuál es la función principal del comando chmod?
+23. **[2025]** En el sistema operativo Linux, ¿cuál es la función principal del comando chmod?
    - **Respuesta correcta:** Cambiar los permisos de acceso de un archivo o directorio.
    - **Clave:** chmod cambia los permisos (lectura, escritura y ejecución) de ficheros y directorios. chown cambia el propietario, ln -s crea enlaces simbólicos y usermod -g modifica el grupo de un usuario.
-23. **[2024]** Señale la respuesta INCORRECTA. Android NDK:
+24. **[2024]** Señale la respuesta INCORRECTA. Android NDK:
    - **Respuesta correcta:** No permite la reutilización de código, no pudiendo usar bibliotecas de otros desarrolladores.
    - **Clave:** El Android NDK permite escribir partes de la app en C/C++, invocadas mediante JNI, y reutilizar bibliotecas nativas existentes. Por eso es incorrecto que impida reutilizar código.
-24. **[2022]** Cuál de las siguientes afirmaciones NO es correcta:
-   - **Respuesta correcta:** En una lista simple enlazada el primer y el último nodo están unidos juntos.
-   - **Clave:** La afirmación incorrecta es la d): unir el último nodo con el primero es propio de una lista circular, no de una lista simplemente enlazada, cuyo último nodo apunta a null.
 25. **[2022]** Entre las funciones de un Sistema Operativo NO se encuentra:
    - **Respuesta correcta:** Constituir el conjunto de software y hardware necesario para el funcionamiento del ordenador.
    - **Clave:** El sistema operativo es software: gestiona el hardware, pero no lo incluye. Sí son funciones suyas planificar la CPU, controlar los permisos de los usuarios y atender las interrupciones.
@@ -1452,7 +1456,7 @@ Dos sesiones a la vez sobre la misma tabla, en PostgreSQL 16 y MariaDB 10.11. La
 - **P:** Tras un fallo, ¿qué se hace con una transacción confirmada y con otra sin confirmar? **R:** La confirmada se rehace (REDO); la otra se deshace (UNDO).
 - **P:** Cómo prevenir interbloqueos **R:** Mismo orden de acceso, transacciones cortas y reintento.
 
-### Preguntas oficiales reales INAP 2019-2025 (13 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (15 preguntas)
 1. **[2025]** ¿Cuál de las siguientes bases de datos utiliza Cypher como lenguaje de consulta de información?
    - **Respuesta correcta:** Neo4j.
    - **Clave:** Cypher es el lenguaje de consulta de Neo4j, base de datos de grafos. MongoDB y CouchDB son documentales y Cassandra, de familias de columnas.
@@ -1480,18 +1484,24 @@ Dos sesiones a la vez sobre la misma tabla, en PostgreSQL 16 y MariaDB 10.11. La
 9. **[2023]** Entre las características obligatorias de un sistema gestor de bases de datos orientadas a objetos, NO se encuentra:
    - **Respuesta correcta:** El conjunto de tipos de datos debe ser fijo, consiguiendo así mayor eficiencia en las búsquedas.
    - **Clave:** El Manifiesto de las BDOO exige un sistema de tipos extensible, en el que el usuario pueda definir nuevos tipos. Un conjunto de tipos fijo no es una característica obligatoria.
-10. **[2019]** ¿Cuál de las siguientes opciones NO se corresponde con una de las 12 Reglas de Codd?
+10. **[2023]** Señale la respuesta INCORRECTA. Los tipos más corrientes de anomalías de base de datos son:
+   - **Respuesta correcta:** Lecturas hundidas.
+   - **Clave:** Las anomalías de concurrencia son las lecturas sucias, las lecturas no repetibles y las lecturas fantasma. Las «lecturas hundidas» no existen.
+11. **[2019]** ¿Cuál de las siguientes opciones NO se corresponde con una de las 12 Reglas de Codd?
    - **Respuesta correcta:** Dependencia de la distribución. Que la base de datos se almacene o gestione de forma distribuida en varios servidores afecta al uso de la misma y a la programación de las aplicaciones de usuario.
    - **Clave:** La regla de Codd es la independencia de la distribución: que la base de datos esté distribuida no debe afectar a los usuarios ni a las aplicaciones. La opción c) dice lo contrario.
-11. **[2018]** ¿Cuál de las siguientes opciones NO es una Base de Datos NoSQL?
+12. **[2018]** ¿Cuál de las siguientes opciones NO es una Base de Datos NoSQL?
    - **Respuesta correcta:** Aurora.
    - **Clave:** Amazon Aurora es una base de datos relacional compatible con MySQL y PostgreSQL. Riak, DynamoDB y Redis son NoSQL.
-12. **[2018]** De entre las siguientes, señale cuál NO es una regla de CODD del modelo relacional de Bases de Datos:
+13. **[2018]** De entre las siguientes, señale cuál NO es una regla de CODD del modelo relacional de Bases de Datos:
    - **Respuesta correcta:** Regla de la cardinalidad de las entidades.
    - **Clave:** Entre las 12 reglas de Codd están el acceso garantizado, el tratamiento sistemático de nulos y la independencia de la distribución; la «cardinalidad de las entidades» no es una de ellas.
-13. **[2025]** En el contexto de las transacciones en bases de datos, la propiedad de aislamiento implica que:
+14. **[2025]** En el contexto de las transacciones en bases de datos, la propiedad de aislamiento implica que:
    - **Respuesta correcta:** Las transacciones concurrentes no deben interferir entre sí de forma que se comprometa la consistencia de los datos.
    - **Clave:** El aislamiento (la I de ACID) impide que las transacciones concurrentes interfieran entre sí. La a) describe la atomicidad, la b) la durabilidad y la d) la consistencia.
+15. **[2022]** Señale la respuesta INCORRECTA. Los tipos más corrientes de anomalías de base de datos son:
+   - **Respuesta correcta:** Lecturas hundidas.
+   - **Clave:** Las anomalías de concurrencia son las lecturas sucias, las lecturas no repetibles y las lecturas fantasma. Las «lecturas hundidas» no existen.
 
 ## Tema II.6: Inteligencia artificial e inteligencia de negocio (cuadros de mando, OLTP y OLAP)
 
@@ -1590,7 +1600,7 @@ Un proyecto de aprendizaje automático sigue un ciclo: definir el problema, obte
 - Voz: reconocimiento (voz a texto) y síntesis (texto a voz).
 - Otros: sistemas de recomendación, detección de anomalías y fraude, mantenimiento predictivo, robótica, optimización y planificación.
 - En la Administración: asistentes de atención a la ciudadanía, clasificación y extracción de datos de documentos y expedientes, detección de fraude en subvenciones y prestaciones, traducción a lenguas cooficiales, apoyo a la redacción, análisis de grandes volúmenes de datos, ciberseguridad (detección de anomalías en registros) y ayuda a la programación.
-- Herramientas: Python (scikit-learn, PyTorch, TensorFlow/Keras, pandas), notebooks Jupyter, R. Machine Learning Services de SQL Server ejecuta scripts de Python y R dentro de la propia base de datos, sin sacar los datos (preguntado en 2023). Desde SQL Server 2022 el instalador ya no incluye los entornos de R y Python: se instalan aparte. Plataformas en la nube de los grandes proveedores para entrenar y desplegar modelos.
+- Herramientas: Python (scikit-learn, PyTorch, TensorFlow/Keras, pandas), notebooks Jupyter, R. Machine Learning Services de SQL Server (con los paquetes de Microsoft RevoScaleR para R, preguntado en 2023, y revoscalepy para Python, que transforman, resumen y modelan grandes volúmenes de datos) ejecuta scripts de Python y R dentro de la propia base de datos, sin sacar los datos (preguntado en 2023). Desde SQL Server 2022 el instalador ya no incluye los entornos de R y Python: se instalan aparte. Plataformas en la nube de los grandes proveedores para entrenar y desplegar modelos.
 
 ### 7. Uso responsable y riesgos de la IA
 | Riesgo | Descripción | Medidas |
@@ -1765,10 +1775,13 @@ Un modelo revisa 1.000 solicitudes para detectar fraude. Hay 50 fraudes reales: 
 - **P:** MAE frente a RMSE **R:** MAE: media de los errores absolutos. RMSE: raíz de la media de los cuadrados; penaliza más los errores grandes.
 - **P:** SCD tipos 4 a 7 **R:** 4 minidimensión; 5 minidimensión más outrigger de tipo 1; 6 = 1 + 2 + 3; 7, dos claves en los hechos.
 
-### Preguntas oficiales reales INAP 2019-2025 (2 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (3 preguntas)
 1. **[2025]** En el modelo de datos dimensional de Kimball, una dimensión outrigger es:
    - **Respuesta correcta:** Una tabla de dimensión enlazada en otra tabla de dimensión.
    - **Clave:** En el modelado de Kimball, un outrigger es una dimensión secundaria referenciada desde otra dimensión, no directamente desde la tabla de hechos.
 2. **[2023]** Señale qué es el Machine Learning Services para SQL Server:
    - **Respuesta correcta:** Es una característica de SQL Server que proporciona la capacidad de ejecutar scripts de Python y R con datos relacionales.
    - **Clave:** Machine Learning Services permite ejecutar scripts de Python y R dentro de SQL Server, sobre los datos relacionales. La opción a) describe la replicación y la c), Data Quality Services.
+3. **[2023]** Señale qué paquete R en SQL Server Machine Learning Services permite realizar transformaciones y manipulaciones de datos, resúmenes estadísticos, visualizaciones y muchas formas de modelado:
+   - **Respuesta correcta:** Revoscaler
+   - **Clave:** RevoScaleR es el paquete de R para transformar datos, hacer estadística, visualizar y modelar a escala en SQL Server ML Services. revoscalepy es su equivalente en Python y MicrosoftML aporta algoritmos de machine learning.

@@ -196,7 +196,7 @@
       "c": 2,
       "e": "Con unos 70 W hace falta PoE++ (IEEE 802.3bt), cuyo Tipo 4 entrega hasta unos 71-90 W al equipo. Gestionando el puerto PoE del switch, la sonda se puede encender y apagar de forma remota. 802.3at solo llega a 25,5 W.",
       "b": "IV",
-      "t": 2
+      "t": 10
     },
     {
       "q": "La DCM le informa que tienen un acuerdo con la Dirección General de Tráfico y alojan en sus instalaciones un medidor de tráfico que requiere una conexión Ethernet de unos 30 Gbps. Según el estándar ANSI/TIA-568, ¿qué categoría de cableado sería necesitaría?",
@@ -275,7 +275,7 @@
       "c": 2,
       "e": "La sintaxis es netsh advfirewall firewall add rule name=\"…\" dir=in action=allow protocol=TCP localport=4433.",
       "b": "IV",
-      "t": 7
+      "t": 9
     },
     {
       "q": "Desde la unidad responsable de la red, le indican que por motivos de seguridad van a realizar la conexión por el puerto 422. ¿Qué comando debería utilizar en sus equipos RHEL para comprobar que la comunicación ya está abierta, si la IP destino es la 10.0.4.22 ?",

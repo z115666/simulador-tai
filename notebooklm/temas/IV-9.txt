@@ -339,6 +339,6 @@ Montada en un laboratorio con un cortafuegos Linux y cinco equipos. Cadena de re
 17. **[2022]** De los siguientes protocolos de seguridad, indique cuál es el más empleado por las VPN de nivel de transporte:
    - **Respuesta correcta:** TLS
    - **Clave:** Las VPN de nivel de transporte (SSL/TLS VPN, como OpenVPN o las de acceso web) usan TLS. IPsec es de nivel de red y MACsec, de enlace.
-18. **[2022]** Indique la respuesta correcta respecto a correspondencia entre los grupos de trabajo de la familia IEEE 802 y su nomenclatura:
-   - **Respuesta correcta:** 802.11 – Wireless LAN
-   - **Clave:** 802.11 son las redes de área local inalámbricas. 802.1 son los protocolos de capa superior y de puenteo, 802.3 Ethernet y 802.19 la coexistencia inalámbrica.
+18. **[2022]** ¿Cuál de las siguientes herramientas se utiliza para la detección y prevención de intrusiones (HIDS)?
+   - **Respuesta correcta:** OSSEC
+   - **Clave:** OSSEC es un HIDS de código abierto: analiza registros, comprueba la integridad de ficheros, detecta rootkits y puede responder de forma activa. Wazuh deriva de él.

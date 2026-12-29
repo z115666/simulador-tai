@@ -216,7 +216,7 @@ La notación O grande expresa cómo crece el coste con el tamaño n. Orden de me
 - **P:** Tipo MIME de CSV **R:** text/csv (RFC 4180).
 - **P:** Normas ISO de PDF, PDF/A, PDF/X y PDF/UA **R:** 32000, 19005, 15930 y 14289.
 
-### Preguntas oficiales reales INAP 2019-2025 (30 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (31 preguntas)
 1. **[2025]** En el formato de ficheros CSV, descrito en RFC 4180, ¿qué regla es correcta?
    - **Respuesta correcta:** Cada registro va en una línea separada por CRLF; y los campos que contengan caracteres coma, comillas o saltos de línea deben ir con comillas dobles.
    - **Clave:** RFC 4180: cada registro en una línea terminada en CRLF; los campos con comas, comillas dobles o saltos de línea van entre comillas dobles (las comillas internas se duplican). El tipo MIME es text/csv.
@@ -289,21 +289,24 @@ La notación O grande expresa cómo crece el coste con el tamaño n. Orden de me
 24. **[2022]** Cuál es la respuesta correcta con respecto al formato de imagen JPG:
    - **Respuesta correcta:** Es un estándar internacional.
    - **Clave:** JPEG es un estándar internacional (ISO/IEC 10918) con compresión con pérdida, que genera ficheros ligeros. Cada vez que se vuelve a guardar pierde calidad y no admite transparencias (PNG y GIF sí).
-25. **[2022]** OpenDocument V.1.0 (ODF) fue aprobado por las organizaciones ISO e IEC como estándar internacional:
+25. **[2022]** Cuál de las siguientes afirmaciones NO es correcta:
+   - **Respuesta correcta:** En una lista simple enlazada el primer y el último nodo están unidos juntos.
+   - **Clave:** La afirmación incorrecta es la d): unir el último nodo con el primero es propio de una lista circular, no de una lista simplemente enlazada, cuyo último nodo apunta a null.
+26. **[2022]** OpenDocument V.1.0 (ODF) fue aprobado por las organizaciones ISO e IEC como estándar internacional:
    - **Respuesta correcta:** ISO/IEC 26300:2006
    - **Clave:** OpenDocument (ODF) 1.0 se aprobó como norma ISO/IEC 26300:2006. Más tarde se aprobaron ODF 1.2 (2015) y ODF 1.3.
-26. **[2022]** Con respecto a los estándares PDF, señale qué afirmación NO es correcta:
+27. **[2022]** Con respecto a los estándares PDF, señale qué afirmación NO es correcta:
    - **Respuesta correcta:** PDF/I proporciona especificaciones para crear, ver e imprimir páginas finales listas para imprimir o listas para la prensa.
    - **Clave:** La afirmación incorrecta es la d): el estándar para la preimpresión (artes finales para imprenta) es PDF/X. PDF/UA es para la accesibilidad, PDF/A para el archivo a largo plazo y PDF/E para documentos de ingeniería.
-27. **[2019]** Si un árbol binario lo recorremos siguiendo el orden siguiente: raíz, subárbol izquierdo, subárbol derecho, ¿cuál de los siguientes tipos de recorrido estamos utilizando?
+28. **[2019]** Si un árbol binario lo recorremos siguiendo el orden siguiente: raíz, subárbol izquierdo, subárbol derecho, ¿cuál de los siguientes tipos de recorrido estamos utilizando?
    - **Respuesta correcta:** Preorden
    - **Clave:** El recorrido preorden visita la raíz, luego el subárbol izquierdo y después el derecho. Inorden: izquierdo, raíz, derecho. Postorden: izquierdo, derecho, raíz.
-28. **[2019]** El algoritmo de ordenación que consiste en comparar pares de elementos adyacentes e intercambiarlos entre sí, si no están en orden, hasta que todo el conjunto de elementos se encuentre ordenado, es conocido como:
+29. **[2019]** El algoritmo de ordenación que consiste en comparar pares de elementos adyacentes e intercambiarlos entre sí, si no están en orden, hasta que todo el conjunto de elementos se encuentre ordenado, es conocido como:
    - **Respuesta correcta:** Burbuja
    - **Clave:** El método de la burbuja compara pares de elementos adyacentes y los intercambia si están desordenados. Repite pasadas hasta que no hay intercambios y su coste es O(n²).
-29. **[2018]** En relación a la teoría de grafos, indique la afirmación correcta:
+30. **[2018]** En relación a la teoría de grafos, indique la afirmación correcta:
    - **Respuesta correcta:** El grado de un nodo es el número de aristas que inciden a ese nodo.
    - **Clave:** El grado de un nodo es el número de aristas que inciden en él. Un grafo es completo si cada nodo es adyacente a todos los demás, es conexo si existe un camino entre cada par de nodos y es dirigido si sus aristas son pares ordenados.
-30. **[2018]** Un algoritmo de ordenación cuyo funcionamiento se basa en la elección de un elemento llamado pivote es:
+31. **[2018]** Un algoritmo de ordenación cuyo funcionamiento se basa en la elección de un elemento llamado pivote es:
    - **Respuesta correcta:** Quicksort.
    - **Clave:** Quicksort elige un pivote, coloca a un lado los elementos menores y al otro los mayores, y ordena las dos partes de forma recursiva. Su coste medio es O(n log n).

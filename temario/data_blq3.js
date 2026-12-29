@@ -1333,7 +1333,7 @@ window.TAI_TEMARIO.III = [
     "url": "https://dev.mysql.com/doc/refman/8.4/en/"
    }
   ],
-  "resumen": "Es uno de los temas con mayor peso práctico del Bloque III (64 preguntas oficiales entre 2018 y 2025, clave tanto en la 1.ª parte como en el supuesto de Desarrollo). Abarca el estándar ANSI/ISO SQL (hasta ISO/IEC 9075:2023), la clasificación en DDL, DML, DCL y TCL, el orden lógico de evaluación de consultas, combinaciones (JOIN), agregaciones (GROUP BY y HAVING), subconsultas, CTEs y funciones de ventana, gestión de valores NULL, restricciones, vistas e índices, transacciones ACID con los cuatro niveles de aislamiento ANSI, procedimientos almacenados y funciones, disparadores (triggers DML, DDL y LOGON) y eventos programados en los SGBD más habituales de la AGE (Oracle, SQL Server, PostgreSQL y MySQL).",
+  "resumen": "Es uno de los temas con mayor peso práctico del Bloque III (53 preguntas oficiales entre 2018 y 2025, clave tanto en la 1.ª parte como en el supuesto de Desarrollo). Abarca el estándar ANSI/ISO SQL (hasta ISO/IEC 9075:2023), la clasificación en DDL, DML, DCL y TCL, el orden lógico de evaluación de consultas, combinaciones (JOIN), agregaciones (GROUP BY y HAVING), subconsultas, CTEs y funciones de ventana, gestión de valores NULL, restricciones, vistas e índices, transacciones ACID con los cuatro niveles de aislamiento ANSI, procedimientos almacenados y funciones, disparadores (triggers DML, DDL y LOGON) y eventos programados en los SGBD más habituales de la AGE (Oracle, SQL Server, PostgreSQL y MySQL).",
   "clave": [
    "Sublenguajes SQL: DDL (CREATE, ALTER, DROP, TRUNCATE), DML (SELECT, INSERT, UPDATE, DELETE, MERGE), DCL (GRANT, REVOKE y DENY en T-SQL) y TCL (COMMIT, ROLLBACK, SAVEPOINT).",
    "Orden lógico de ejecución de una consulta: FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT/FETCH/TOP. WHERE filtra filas antes de agrupar; HAVING filtra grupos tras GROUP BY.",
@@ -1450,7 +1450,8 @@ window.TAI_TEMARIO.III = [
      "Lógica trivaluada con NULL: NULL representa «valor desconocido o ausente» (no es cero ni cadena vacía). Cualquier comparación con = o <> frente a NULL devuelve UNKNOWN (falso en WHERE). Para comprobar nulos es obligatorio usar IS NULL o IS NOT NULL.",
      "Funciones de manejo de nulos: COALESCE(a, b, c) devuelve el primer argumento NO NULL (estándar ANSI; equivalentes propietarios: NVL en Oracle, ISNULL en SQL Server, IFNULL en MySQL); NULLIF(a, b) devuelve NULL si a = b y a en caso contrario.",
      "Operadores de filtro: LIKE usa % (cero o más caracteres) y _ (exactamente un carácter); BETWEEN x AND y es INCLUSIVO en ambos extremos; IN (lista) equivale a múltiples OR.",
-     "Limitación de filas por SGBD: estándar ANSI y Oracle 12c+ → FETCH FIRST 10 ROWS ONLY; PostgreSQL/MySQL → LIMIT 10 OFFSET 20; SQL Server → SELECT TOP(10) ... ORDER BY ... (preguntado en supuesto 2025 Extraordinario)."
+     "Limitación de filas por SGBD: estándar ANSI y Oracle 12c+ → FETCH FIRST 10 ROWS ONLY; PostgreSQL/MySQL → LIMIT 10 OFFSET 20; SQL Server → SELECT TOP(10) ... ORDER BY ... (preguntado en supuesto 2025 Extraordinario).",
+     "CASE convierte códigos en texto dentro de una consulta. Forma simple: CASE forma WHEN 'L' THEN 'Ingreso Libre' WHEN 'P' THEN 'Promoción Interna' ELSE 'Sin dato' END AS FormaAcceso (preguntado). Forma buscada: CASE WHEN nota >= 5 THEN 'Apto' ELSE 'No apto' END. Termina en END; sin ELSE, lo que no coincide da NULL. Es estándar ANSI; IIF(condición, a, b) es propio de SQL Server."
     ]
    },
    {
@@ -1754,7 +1755,9 @@ window.TAI_TEMARIO.III = [
     },
     "lista": [
      "En MySQL y MariaDB, || es por defecto el operador lógico OR: 'a' || 'b' devuelve 0. Para concatenar, CONCAT(). Si un argumento es NULL, CONCAT devuelve NULL.",
-     "5/2 da 2 en PostgreSQL y SQL Server (división entera), y 2.5 en MySQL y Oracle."
+     "5/2 da 2 en PostgreSQL y SQL Server (división entera), y 2.5 en MySQL y Oracle.",
+     "Importar un CSV en MySQL: LOAD DATA LOCAL INFILE 'inscripciones.csv' INTO TABLE Inscripcion FIELDS TERMINATED BY ';' LINES TERMINATED BY '\\n' IGNORE 1 ROWS; (preguntado). LOCAL: el fichero está en el cliente. IGNORE 1 ROWS salta la cabecera. En PostgreSQL se usa COPY (o \\copy en psql); en SQL Server, BULK INSERT o bcp; en Oracle, SQL*Loader.",
+     "Secuencias en Oracle: CREATE SEQUENCE seq_matricula START WITH 1 INCREMENT BY 1; y se usa con seq_matricula.NEXTVAL (preguntado)."
     ]
    },
    {
@@ -1822,7 +1825,8 @@ window.TAI_TEMARIO.III = [
      "Ventana ORDER BY sal DESC: Ana, Luis, Eva y Sara → ROW_NUMBER 1, 2, 3, 4; RANK 1, 2, 2, 4; DENSE_RANK 1, 2, 2, 3.",
      "Jerarquía con WITH RECURSIVE desde quien no tiene jefe: Ana nivel 1; Luis y Eva, nivel 2; Juan y Sara, nivel 3.",
      "SAVEPOINT: UPDATE de Ana, SAVEPOINT a, DELETE de Sara, ROLLBACK TO a, COMMIT → el UPDATE se conserva y Sara sigue en la tabla.",
-     "Trigger BEFORE UPDATE que lanza una excepción si el salario baja: el UPDATE falla y el salario queda como estaba."
+     "Trigger BEFORE UPDATE que lanza una excepción si el salario baja: el UPDATE falla y el salario queda como estaba.",
+     "DML que ha caído: INSERT INTO Cuerpo (Codigo, Denominacion) VALUES ('TAI', 'Técnico Auxiliar'); UPDATE Ejercicio SET Duracion = Duracion * 1.1 (sube un 10 % en TODAS las filas si no hay WHERE); DELETE FROM tabla WHERE …. Para eliminar la tabla entera, DROP TABLE; ERASE TABLE no existe."
     ]
    },
    {
@@ -1890,7 +1894,7 @@ window.TAI_TEMARIO.III = [
    {
     "h": "14. Cómo lo pregunta el tribunal del INAP",
     "p": [
-     "Son 64 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:"
+     "Son 53 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:"
     ],
     "lista": [
      "Clasificación DDL/DML/DCL/TCL: SELECT es DML; DENY y GRANT son DCL; DROP y TRUNCATE son DDL; ROLLBACK y SAVEPOINT son TCL; DELETE borra datos pero NO la estructura ni otros objetos de la BD.",
@@ -1922,7 +1926,8 @@ window.TAI_TEMARIO.III = [
    "NOT IN con una subconsulta que contiene un NULL no devuelve ninguna fila: usa NOT EXISTS.",
    "Una condición sobre la tabla derecha en el WHERE convierte un LEFT JOIN en INNER JOIN.",
    "SQL Server no tiene triggers BEFORE: solo AFTER (o FOR) e INSTEAD OF.",
-   "AVG(columna) divide entre los valores NO nulos."
+   "AVG(columna) divide entre los valores NO nulos.",
+   "UPDATE y DELETE sin WHERE afectan a TODAS las filas. INSERT usa VALUES; UPDATE usa SET."
   ],
   "flashcards": [
    {
@@ -2025,7 +2030,7 @@ window.TAI_TEMARIO.III = [
     "url": "https://docs.junit.org/"
    }
   ],
-  "resumen": "Uno de los temas con más preguntas oficiales del Bloque III (más de 40 entre 2018 y 2025) y fijo en los supuestos prácticos de desarrollo. Hay que dominar los conceptos de la orientación a objetos (clase, objeto, encapsulación, herencia, polimorfismo, sobrecarga frente a sobrescritura, clases abstractas e interfaces), los principios de diseño SOLID y GRASP, los 23 patrones del GoF agrupados en creacionales, estructurales y de comportamiento, y UML 2.5: los 14 diagramas, la notación del diagrama de clases (visibilidad, multiplicidad, asociación, agregación, composición, generalización) y los diagramas de casos de uso, secuencia y estados que pide Métrica v3.",
+  "resumen": "Uno de los temas con más preguntas oficiales del Bloque III (38 preguntas oficiales entre 2018 y 2025) y fijo en los supuestos prácticos de desarrollo. Hay que dominar los conceptos de la orientación a objetos (clase, objeto, encapsulación, herencia, polimorfismo, sobrecarga frente a sobrescritura, clases abstractas e interfaces), los principios de diseño SOLID y GRASP, los 23 patrones del GoF agrupados en creacionales, estructurales y de comportamiento, y UML 2.5: los 14 diagramas, la notación del diagrama de clases (visibilidad, multiplicidad, asociación, agregación, composición, generalización) y los diagramas de casos de uso, secuencia y estados que pide Métrica v3.",
   "clave": [
    "Clase = plantilla (atributos y métodos). Objeto o instancia = ejemplar concreto de una clase con su propio estado, comportamiento e identidad.",
    "Pilares: abstracción, encapsulación (ocultar el estado y exponer una interfaz), herencia (la subclase hereda atributos, métodos y relaciones y puede añadir o especializar) y polimorfismo. Modularidad y jerarquía completan el modelo de Booch. La «durabilidad» NO es una característica de la orientación a objetos.",
@@ -2872,12 +2877,12 @@ window.TAI_TEMARIO.III = [
     "url": "https://docs.spring.io/spring-boot/"
    }
   ],
-  "resumen": "Tema troncal del Bloque III con altísima presencia en el test y en el supuesto práctico de Desarrollo (67 preguntas oficiales entre 2018 y 2025). Cubre los dos grandes ecosistemas empresariales utilizados en la Administración General del Estado: la arquitectura Java / Jakarta EE (JVM, compilador JIT, perfiles de Jakarta EE, transición javax.* a jakarta.*, Servlets, Faces, CDI, EJB, JAX-RS, JMS, JPA/Hibernate/EclipseLink, JDBC y sus 4 tipos de drivers, JAXB, StAX, MicroProfile, Spring Boot, Maven y servidores de aplicaciones) y la plataforma .NET de código abierto (CLI, CLR, CIL, CTS, CLS, ensamblados bajo demanda, lenguajes C#/F#/VB, NuGet, ASP.NET Core, Razor, Blazor, ADO.NET, Entity Framework Core, .NET MAUI, POCO, tipos anulables, seguridad y despliegue).",
+  "resumen": "Tema troncal del Bloque III con altísima presencia en el test y en el supuesto práctico de Desarrollo (56 preguntas oficiales entre 2018 y 2025). Cubre los dos grandes ecosistemas empresariales utilizados en la Administración General del Estado: la arquitectura Java / Jakarta EE (JVM, compilador JIT, perfiles de Jakarta EE, transición javax.* a jakarta.*, Servlets, Faces, CDI, EJB, JAX-RS, JMS, JPA/Hibernate/EclipseLink, JDBC y sus 4 tipos de drivers, JAXB, StAX, MicroProfile, Spring Boot, Maven y servidores de aplicaciones) y la plataforma .NET de código abierto (CLI, CLR, CIL, CTS, CLS, ensamblados bajo demanda, lenguajes C#/F#/VB, NuGet, ASP.NET Core, Razor, Blazor, ADO.NET, Entity Framework Core, .NET MAUI, POCO, tipos anulables, seguridad y despliegue).",
   "clave": [
    "Versiones vigentes (diciembre 2026): Java 25 LTS (sept. 2025, tras Java 21 LTS y 17 LTS), Jakarta EE 11 (Platform GA junio 2025), .NET 10 LTS (nov. 2025, soporte hasta nov. 2028) y .NET 11 STS (nov. 2026). En .NET las versiones pares son LTS (3 años) y las impares STS (2 años).",
    "En la JVM y en el CLR, el compilador JIT (Just-In-Time) traduce el bytecode (.class) o el código intermedio (CIL/MSIL) a código máquina nativo en tiempo de ejecución.",
    "Jakarta EE es la evolución de Java EE bajo la Eclipse Foundation. Desde Jakarta EE 9 el espacio de nombres cambió de javax.* a jakarta.* (las preguntas INAP anteriores a 2022 aún citan javax.ejb). OJO: los paquetes de Java SE NO cambiaron: javax.sql, javax.naming y javax.xml.stream siguen siendo javax.",
-   "Equivalencias clave de examen: JVM ↔ CLR · Bytecode ↔ CIL/MSIL · JAR/WAR/EAR ↔ Ensamblado (.dll/.exe) · Maven/Gradle ↔ NuGet (dotnet add package) · Jakarta Persistence (JPA) ↔ Entity Framework Core · JDBC ↔ ADO.NET.",
+   "Equivalencias clave de examen: JVM ↔ CLR · Bytecode ↔ CIL/MSIL · JAR/WAR/EAR ↔ Ensamblado (.dll/.exe) · Maven/Gradle ↔ NuGet (dotnet package add) · Jakarta Persistence (JPA) ↔ Entity Framework Core · JDBC ↔ ADO.NET.",
    "Drivers JDBC: Tipo 1 (puente JDBC-ODBC, obsoleto), Tipo 2 (API nativa del cliente de BD), Tipo 3 (protocolo de red + middleware) y Tipo 4 (100 % puro Java, protocolo nativo directo del SGBD).",
    "Los ensamblados en .NET son la unidad mínima de despliegue, versionado y seguridad, y solo se cargan en memoria cuando son necesarios.",
    "En .NET 10/11 se programa en C#, F# (multiparadigma/funcional) y Visual Basic. ASP.NET Core usa Razor (.cshtml) para vistas y .NET MAUI para aplicaciones multiplataforma de escritorio y móvil.",
@@ -3102,7 +3107,9 @@ window.TAI_TEMARIO.III = [
     },
     "lista": [
      "Logging en Java: SLF4J actúa como fachada estándar sobre implementaciones como Logback o Apache Log4j 2 (la Apache Software Foundation mantiene proyectos como Tomcat, Maven, Log4j, Commons, Struts, Kafka o HTTPClient; ojo con distractores inventados en el test como «Mockete» o «Ruby Hibernation»).",
-     "Pruebas unitarias en Java: JUnit (ejecución de tests) y Mockito (creación de mocks)."
+     "Pruebas unitarias en Java: JUnit (ejecución de tests) y Mockito (creación de mocks).",
+     "Clientes de servicios web en Java: Apache CXF genera el cliente SOAP a partir del WSDL (herramienta wsdl2java) y también implementa JAX-RS (preguntado en 2024). No lo confundas con Xerces (analizador de XML), Xalan (transformaciones XSLT) ni Flink (procesamiento de flujos de datos).",
+     "JavaBean y Enterprise JavaBean no son lo mismo: un JavaBean es una clase Java normal, con constructor sin argumentos, propiedades con get y set, y serializable; un EJB es un componente de negocio que gestiona el contenedor (javax.ejb, hoy jakarta.ejb)."
     ]
    },
    {
@@ -3114,7 +3121,7 @@ window.TAI_TEMARIO.III = [
     "lista": [
      ".NET es un proyecto de código abierto (open source) liderado por Microsoft y la .NET Foundation.",
      "Entornos de desarrollo: Microsoft Visual Studio (IDE completo en Windows) y Visual Studio Code (editor ligero multiplataforma con C# Dev Kit).",
-     "CLI de .NET (dotnet): herramienta unificada en línea de comandos para crear proyectos (dotnet new), compilar (dotnet build), ejecutar (dotnet run), probar (dotnet test), publicar (dotnet publish) y gestionar paquetes NuGet (dotnet add package <paquete>)."
+     "CLI de .NET (dotnet): herramienta unificada en línea de comandos para crear proyectos (dotnet new), compilar (dotnet build), ejecutar (dotnet run), probar (dotnet test), publicar (dotnet publish) y gestionar paquetes NuGet. Desde .NET 10 la forma principal es dotnet package add <paquete> («sustantivo primero»); la clásica, dotnet add package <paquete>, sigue funcionando."
     ]
    },
    {
@@ -3164,7 +3171,7 @@ window.TAI_TEMARIO.III = [
     },
     "lista": [
      "Espacios de nombres (namespaces): mecanismo lógico para organizar clases y evitar colisiones de nombres (no equivalen necesariamente a un único fichero físico).",
-     "NuGet: gestor de paquetes oficial del ecosistema .NET (equivalente a Maven/npm). Comando para instalar una librería como iText: dotnet add package iText.",
+     "NuGet: gestor de paquetes oficial del ecosistema .NET (equivalente a Maven/npm). Comando para instalar una librería como iText: dotnet package add iText (hasta .NET 9, dotnet add package iText).",
      "POCO (Plain Old CLR Object): clase sencilla de dominio sin dependencias de frameworks ni atributos de persistencia acoplados; contiene propiedades y lógica simple (ojo con preguntas sobre limitaciones de POCO en serialización/ORM).",
      "Detalles de C# preguntados en supuestos TAI: tipos valor anulables con «?» (int? Telefono permite almacenar null), liberación determinista de recursos (IDisposable) mediante bloque using (SqlConnection conn = new SqlConnection(cs)) { ... } que garantiza la llamada a Dispose(), conversión de texto a fecha/número con Parse/TryParse (DateTime.Parse), y programación orientada a aspectos (POA) en .NET con herramientas como PostSharp."
     ]
@@ -3296,7 +3303,7 @@ window.TAI_TEMARIO.III = [
       [
        "Gestor de paquetes",
        "Maven / Gradle",
-       "NuGet (dotnet add package)"
+       "NuGet (dotnet package add)"
       ],
       [
        "Acceso BD bajo nivel",
@@ -3343,7 +3350,8 @@ window.TAI_TEMARIO.III = [
      "Class.forName(\"javax.sql.DataSource\") y javax.naming funcionan en Java 21: son de Java SE. javax.xml.bind (JAXB) ya no está en el JDK desde Java 11: se añade como dependencia jakarta.xml.bind.",
      "Entidad JPA mínima: @Entity public class Libro { @Id @GeneratedValue private Long id; @ManyToOne private Autor autor; }. Necesita @Entity, un @Id y un constructor sin argumentos (público o protegido).",
      "JPQL usa nombres de clases y atributos: SELECT l FROM Libro l WHERE l.autor.nombre = :n. SQL usaría la tabla y la columna.",
-     "Interfaces: class C implements A, B es válido; class C extends A, B no compila si A y B son clases. Una interfaz puede tener métodos default con código desde Java 8."
+     "Interfaces: class C implements A, B es válido; class C extends A, B no compila si A y B son clases. Una interfaz puede tener métodos default con código desde Java 8.",
+     "Streams: asientos.stream().filter(n -> n.getAnio() == 2026).count() cuenta los elementos que cumplen la condición (preguntado). sum() no existe en un Stream de objetos: hay que pasar antes a IntStream con mapToInt. La lista original no cambia y nada se ejecuta hasta la operación terminal (count, collect, forEach)."
     ]
    },
    {
@@ -3401,20 +3409,23 @@ window.TAI_TEMARIO.III = [
     "lista": [
      "using (var r = new R()) { … }: al salir del bloque se llama a Dispose(), aunque haya una excepción.",
      "Un case con código y sin break no compila: error CS0163.",
-     "Ciclo con la CLI: dotnet new webapi → dotnet add package → dotnet build → dotnet test → dotnet publish. Equivale en Maven a: archetype:generate → dependencia en pom.xml → compile → test → package.",
+     "Ciclo con la CLI: dotnet new webapi → dotnet package add → dotnet build → dotnet test → dotnet publish. Equivale en Maven a: archetype:generate → dependencia en pom.xml → compile → test → package.",
      "ADO.NET: ExecuteReader para SELECT con filas, ExecuteScalar para un único valor (COUNT) y ExecuteNonQuery para INSERT, UPDATE y DELETE: devuelve el número de filas afectadas.",
-     "Ciclo de soporte: un proyecto que empieza en diciembre de 2026 y no quiere migrar cada año elige .NET 10, que es LTS. .NET 11 (STS) termina en la misma fecha, el 14-11-2028."
+     "Ciclo de soporte: un proyecto que empieza en diciembre de 2026 y no quiere migrar cada año elige .NET 10, que es LTS. .NET 11 (STS) termina en la misma fecha, el 14-11-2028.",
+     "Asincronía: un método asíncrono se declara con async y devuelve Task, o Task<T> si da un valor; dentro se usa await. Correcto: async Task DevolverDato() (preguntado). «async Thread<int>» no existe y await no va en la declaración. await libera el hilo mientras espera; no crea uno nuevo.",
+     "Consulta asíncrona con Entity Framework Core: await context.Usuarios.Where(u => u.Apellido1.Contains(texto)).ToListAsync(); (preguntado). Contains se traduce a LIKE en SQL.",
+     "Trazas: ILogger tiene un método por nivel: LogTrace, LogDebug, LogInformation, LogWarning, LogError y LogCritical. Correcto: logger.LogInformation(\"…\") (preguntado). LogWarn no existe."
     ]
    },
    {
     "h": "14. Cómo lo pregunta el tribunal del INAP",
     "p": [
-     "Son 67 preguntas oficiales entre 2018 y 2025, en la primera parte y en los supuestos. Se repiten:"
+     "Son 56 preguntas oficiales entre 2018 y 2025, en la primera parte y en los supuestos. Se repiten:"
     ],
     "lista": [
      "Definiciones de arquitectura interna: qué hace el JIT (compila código intermedio a código máquina en tiempo de ejecución), qué hace el CLR (excepciones, memoria, hilos), cómo cargan los ensamblados (bajo demanda, solo si se necesitan) y qué es .NET (plataforma abierta y multiplataforma de Microsoft).",
      "Versiones y lenguajes vigentes: lenguajes de .NET 10 (C#, F# y Visual Basic), última versión LTS de .NET (en 2024 fue .NET 8; hoy en diciembre de 2026 la última LTS es .NET 10) y qué es .NET MAUI o Razor.",
-     "Equivalencias y herramientas: homólogo de Entity Framework Core en Jakarta EE (Jakarta Persistence / JPA), implementaciones de JPA (Hibernate, EclipseLink), qué es NuGet y cómo se instala un paquete (dotnet add package), qué es Spring Boot y cómo se ejecuta con Maven (mvn spring-boot:run).",
+     "Equivalencias y herramientas: homólogo de Entity Framework Core en Jakarta EE (Jakarta Persistence / JPA), implementaciones de JPA (Hibernate, EclipseLink), qué es NuGet y cómo se instala un paquete (dotnet package add), qué es Spring Boot y cómo se ejecuta con Maven (mvn spring-boot:run).",
      "Drivers JDBC y acceso a datos: diferenciar los 4 tipos de drivers JDBC (especialmente tipo 3 middleware vs. tipo 4 puro Java), paquetes javax.naming y javax.sql para DataSource/JNDI, y los 4 objetos de ADO.NET (cazando distractores falsos como «Operation»).",
      "Código y XML en el supuesto de Desarrollo: @Entity en JPA, bloques using para IDisposable en C#, tipos anulables (int?), DateTime.Parse, Set sin duplicados en Java, JAXB (XML↔clases) y StAX (streaming XML)."
     ]
@@ -3436,7 +3447,7 @@ window.TAI_TEMARIO.III = [
    "En colecciones Java, Set NO admite duplicados (List sí los admite).",
    "StAX es streaming XML tipo pull; SAX es tipo push; DOM carga todo el documento en memoria; JAXB mapea XML a clases Java.",
    "En C#, un tipo de valor como int no acepta null por defecto; para hacerlo anulable se escribe int? (Nullable<int>).",
-   "NuGet es el gestor de paquetes de .NET (no de Java); el comando CLI moderno es dotnet add package <nombre>.",
+   "NuGet es el gestor de paquetes de .NET (no de Java); la orden moderna (.NET 10) es dotnet package add <nombre>, que es la que dio por buena el examen extraordinario de 2025 frente a dotnet add package <nombre>, la clásica, que también funciona.",
    "javax.sql y javax.naming NO pasaron a jakarta: son de Java SE, no de Jakarta EE.",
    "En C#, == entre string compara el contenido; en Java compara referencias.",
    "struct es tipo valor y class tipo referencia: al asignar, el primero se copia.",
@@ -3486,7 +3497,7 @@ window.TAI_TEMARIO.III = [
    },
    {
     "f": "¿Qué comando de Maven arranca una aplicación Spring Boot y qué comando .NET añade un paquete NuGet?",
-    "b": "Spring Boot: mvn spring-boot:run · .NET NuGet: dotnet add package <NombrePaquete>."
+    "b": "Spring Boot: mvn spring-boot:run · .NET NuGet: dotnet package add <NombrePaquete> (hasta .NET 9, dotnet add package)."
    },
    {
     "f": "¿Qué paquetes Java se usan para obtener una conexión a BD por JNDI/DataSource?",
@@ -3523,6 +3534,10 @@ window.TAI_TEMARIO.III = [
    {
     "f": "¿Qué sustituye a Metrics en MicroProfile 7?",
     "b": "Telemetry (OpenTelemetry)."
+   },
+   {
+    "f": "¿Cómo se declara en C# un método asíncrono que no devuelve ningún valor?",
+    "b": "async Task Metodo(). Si devuelve un entero: async Task<int> Metodo()."
    }
   ]
  },
@@ -3773,7 +3788,8 @@ window.TAI_TEMARIO.III = [
      "Estilos: documento/literal (el recomendado por WS-I) y RPC/encoded. Enfoques de desarrollo: contract-first (primero el WSDL) o code-first.",
      "Pila WS-*: WS-Security (OASIS: firma y cifrado XML de los mensajes y tokens de seguridad: usuario/contraseña, X.509, SAML), WS-Trust (emisión de tokens por un STS), WS-SecureConversation (establecer y compartir contextos de seguridad y derivar claves de sesión), WS-Policy, WS-Addressing, WS-ReliableMessaging, WS-AtomicTransaction y WS-I Basic Profile (interoperabilidad).",
      "Java: wsimport genera las clases cliente a partir de un WSDL (-p indica el paquete, -d el directorio de salida, -keep conserva los fuentes): wsimport -p notificaciones notifica.wsdl. wsgen hace lo contrario: genera los artefactos del servicio a partir de la clase. xjc genera clases desde un XSD. Desde Java 11 estas herramientas ya NO vienen en el JDK: se añaden con la implementación de JAX-WS (Metro) y de JAXB.",
-     "En la Administración: Cl@ve, GEISER, Notific@ y la Plataforma de Intermediación (protocolo SCSP, Sustitución de Certificados en Soporte Papel, versión 3), además de SIR y @firma, exponen servicios SOAP firmados con WS-Security, y cada vez más REST."
+     "En la Administración: Cl@ve, GEISER, Notific@ y la Plataforma de Intermediación (protocolo SCSP, Sustitución de Certificados en Soporte Papel, versión 3), además de SIR y @firma, exponen servicios SOAP firmados con WS-Security, y cada vez más REST.",
+     "Adjuntos binarios en SOAP: MTOM (mecanismo de transmisión) usa XOP (XML-binary Optimized Packaging), que saca los datos binarios del XML y los envía como partes MIME, sin el aumento de tamaño de base64. El resultado es un «paquete XOP» (XOP Package), preguntado en 2023."
     ]
    },
    {
@@ -4264,7 +4280,7 @@ window.TAI_TEMARIO.III = [
     "url": "https://developer.mozilla.org/es/"
    }
   ],
-  "resumen": "Es el segundo tema más preguntado del examen (78 preguntas oficiales entre 2018 y 2025, muchas en el supuesto del Bloque III). Cubre la arquitectura de las aplicaciones web (cliente-servidor, SPA, SSR, APIs); HTTP (métodos, códigos y cabeceras); HTML5 (estructura, semántica, formularios, multimedia y APIs); CSS3 (especificidad, modelo de caja, Flexbox, Grid, unidades y diseño adaptable); JavaScript y TypeScript (tipos, ámbito, asincronía, DOM, JSON); los frameworks de front-end (Angular, React, Vue); los navegadores y sus motores; XML con DTD, XSD, XPath y XSLT; el desarrollo de servidor y las sesiones (PHP, Java, .NET, Python, Node.js), la seguridad web básica y las aplicaciones multiplataforma (nativas, híbridas, multiplataforma y PWA).",
+  "resumen": "Es el tema más preguntado del examen (74 preguntas oficiales entre 2018 y 2025, muchas en el supuesto del Bloque III). Cubre la arquitectura de las aplicaciones web (cliente-servidor, SPA, SSR, APIs); HTTP (métodos, códigos y cabeceras); HTML5 (estructura, semántica, formularios, multimedia y APIs); CSS3 (especificidad, modelo de caja, Flexbox, Grid, unidades y diseño adaptable); JavaScript y TypeScript (tipos, ámbito, asincronía, DOM, JSON); los frameworks de front-end (Angular, React, Vue); los navegadores y sus motores; XML con DTD, XSD, XPath y XSLT; el desarrollo de servidor y las sesiones (PHP, Java, .NET, Python, Node.js), la seguridad web básica y las aplicaciones multiplataforma (nativas, híbridas, multiplataforma y PWA).",
   "clave": [
    "Motores de renderizado: Blink (Chrome, Edge, Opera), Gecko (Firefox) y WebKit (Safari). Motores JavaScript: V8, SpiderMonkey y JavaScriptCore.",
    "Especificidad CSS (id-clase-tipo): estilo en línea > id (1-0-0) > clase, atributo o pseudoclase (0-1-0) > elemento o pseudoelemento (0-0-1). !important lo anula todo.",
@@ -4441,7 +4457,8 @@ window.TAI_TEMARIO.III = [
      "La validación en el navegador mejora la experiencia, pero NO sustituye a la validación en el servidor, porque el cliente se puede manipular.",
      "Multimedia: <video controls> y <audio controls> con varios <source> (el navegador usa el primer formato que soporta: MP4/H.264, WebM/VP9 o AV1, Ogg) y <track> para subtítulos (WebVTT). El texto dentro del elemento solo se ve si el navegador no lo soporta.",
      "Gráficos: <canvas> (mapa de bits que se dibuja con JavaScript) y SVG (gráficos vectoriales en XML, accesibles y escalables).",
-     "APIs del navegador: Web Storage (localStorage, persistente por origen, y sessionStorage, por pestaña; unos 5 MB, solo texto), IndexedDB (base de datos NoSQL en el navegador), Geolocation, History (pushState para las SPA), Fetch, Web Workers (JavaScript en segundo plano), Service Workers (proxy programable para caché y funcionamiento sin conexión), Notifications y Push, Drag and Drop, WebRTC (audio, vídeo y datos entre navegadores) y WebAssembly (código compilado de alto rendimiento)."
+     "APIs del navegador: Web Storage (localStorage, persistente por origen, y sessionStorage, por pestaña; unos 5 MB, solo texto), IndexedDB (base de datos NoSQL en el navegador), Geolocation, History (pushState para las SPA), Fetch, Web Workers (JavaScript en segundo plano), Service Workers (proxy programable para caché y funcionamiento sin conexión), Notifications y Push, Drag and Drop, WebRTC (audio, vídeo y datos entre navegadores) y WebAssembly (código compilado de alto rendimiento).",
+     "Más controles preguntados: <input type=\"color\"> muestra un selector de color; <audio controls autoplay><source src=\"a.mp3\" type=\"audio/mpeg\"></audio> reproduce al cargar y deja controles al usuario (muchos navegadores bloquean el inicio automático con sonido)."
     ],
     "p": null
    },
@@ -4453,7 +4470,8 @@ window.TAI_TEMARIO.III = [
      "Especificidad como (id, clase, tipo): #menu a = (1,0,1); .btn:hover = (0,2,0); input:required = (0,1,1); ul li a = (0,0,3). El estilo en línea gana a todos y !important gana incluso al en línea.",
      "Modelo de caja: content + padding + border + margin. Con box-sizing: content-box (por defecto) el width solo incluye el contenido; con border-box incluye padding y borde. Los márgenes verticales adyacentes colapsan.",
      "display: block, inline, inline-block, none (no ocupa espacio), flex, grid. visibility: hidden oculta pero mantiene el espacio.",
-     "position: static (por defecto), relative (respecto a su posición normal), absolute (respecto al ancestro posicionado más cercano), fixed (respecto a la ventana) y sticky (relativo hasta un umbral de desplazamiento y luego fijo). z-index ordena las capas."
+     "position: static (por defecto), relative (respecto a su posición normal), absolute (respecto al ancestro posicionado más cercano), fixed (respecto a la ventana) y sticky (relativo hasta un umbral de desplazamiento y luego fijo). z-index ordena las capas.",
+     "Propiedades que han caído: text-align (alineación), font-weight: bold (negrita), background-color (fondo), border-radius (esquinas redondeadas), box-shadow (sombra) y list-style-type, el marcador de las listas: disc (el de por defecto en <ul>), decimal, lower-alpha (letras a, b, c), lower-roman (i, ii, iii) o none."
     ],
     "p": null
    },
@@ -4523,7 +4541,8 @@ window.TAI_TEMARIO.III = [
      "Módulos ES: export e import, y <script type=\"module\">. En el navegador también se usan <script defer> (se ejecuta tras analizar el HTML, en orden) y <script async> (en cuanto se descarga).",
      "TypeScript (Microsoft, 2012): superconjunto de JavaScript con tipado estático opcional, interfaces, genéricos y enumeraciones; se transpila a JavaScript (un transpilador traduce de código fuente a código fuente). Babel transpila JavaScript moderno a versiones antiguas.",
      "Node.js (2009): entorno de ejecución de JavaScript en el servidor basado en el motor V8, orientado a eventos y con E/S no bloqueante; gestor de paquetes npm (package.json). Alternativas: Deno y Bun. Frameworks de servidor: Express y NestJS.",
-     "Herramientas: Vite y Webpack (empaquetado), ESLint (linter) y Prettier (formato). Pruebas: Jest y Vitest (unitarias), Cypress, Playwright y Selenium WebDriver (de extremo a extremo)."
+     "Herramientas: Vite y Webpack (empaquetado), ESLint (linter) y Prettier (formato). Pruebas: Jest y Vitest (unitarias), Cypress, Playwright y Selenium WebDriver (de extremo a extremo).",
+     "Eventos de formulario: change salta cuando el usuario confirma el cambio (en un <select>, al elegir la opción; preguntado como «onChange», el atributo que lo recoge en HTML), input salta con cada modificación, submit al enviar y focus / blur al entrar y salir del campo. onSelection y onValue no existen."
     ],
     "p": null
    },
@@ -4644,7 +4663,7 @@ window.TAI_TEMARIO.III = [
       [
        "PHP",
        "PHP",
-       "Interpretado y embebido en HTML; superglobales $_GET, $_POST, $_REQUEST, $_COOKIE, $_SESSION (tras session_start()), $_SERVER, $_FILES y $GLOBALS; === igualdad estricta; frameworks Laravel y Symfony"
+       "Interpretado y embebido en HTML; superglobales $_GET, $_POST, $_REQUEST, $_COOKIE, $_SESSION (tras session_start()), $_SERVER, $_FILES y $GLOBALS; === igualdad estricta; el punto (.) concatena; count($a) da la longitud de un array; frameworks Laravel y Symfony"
       ],
       [
        "Python",
@@ -4667,7 +4686,9 @@ window.TAI_TEMARIO.III = [
      "Servidores web (Apache HTTP Server, Nginx, IIS) frente a servidores de aplicaciones (Tomcat, WildFly, WebLogic). Nginx se usa mucho como proxy inverso y balanceador.",
      "Sesiones: HTTP no tiene estado. El servidor crea una sesión con un identificador que viaja en una cookie (por ejemplo, JSESSIONID o PHPSESSID) y guarda los datos en el servidor. Alternativa sin estado: un token JWT firmado (cabecera, carga útil y firma) enviado en la cabecera Authorization.",
      "Buenas prácticas con las cookies de sesión: Secure, HttpOnly y SameSite; regenerar el identificador al iniciar sesión (contra la fijación de sesión) y caducidad por inactividad.",
-     "Motores de plantillas: JSP y Thymeleaf (Java), Razor (.NET), Blade (Laravel) y Jinja2 (Python)."
+     "Motores de plantillas: JSP y Thymeleaf (Java), Razor (.NET), Blade (Laravel) y Jinja2 (Python).",
+     "Laravel: su ORM es Eloquent (cada tabla tiene un modelo) y sus plantillas, Blade. Un proyecto se crea con Composer, el gestor de dependencias de PHP: composer create-project --prefer-dist laravel/laravel agencia; o con su instalador: laravel new agencia. Ambas cosas, preguntadas. ORM de otros entornos: Doctrine (Symfony), SQLAlchemy (Python), Hibernate (Java).",
+     "PHP que ha caído: echo \"Posición \" . $i . \": \" . $a[$i]; recorre y muestra un array. substr(str_shuffle(\"0123abcd\"), 0, 5) genera una cadena de 5 caracteres SIN repetir, porque str_shuffle solo reordena (para contraseñas reales se usa random_int o random_bytes). La clase Gender, que deduce el género de un nombre, está en una extensión que no viene instalada con PHP."
     ],
     "p": null
    },
@@ -5729,7 +5750,10 @@ window.TAI_TEMARIO.III = [
        "git init --bare"
       ]
      ]
-    }
+    },
+    "lista": [
+     "Dónde está la versión de un proyecto: pom.xml (Maven), package.json (npm), .csproj (.NET) y composer.json (PHP). package-lock.json no la define: fija las versiones exactas de las dependencias. Otros sistemas de control de versiones que salen como distractores: CVS y ClearCase (IBM)."
+    ]
    },
    {
     "h": "2. Comandos esenciales de Git y estrategias de ramificación",
@@ -6101,7 +6125,7 @@ window.TAI_TEMARIO.III = [
     "h": "11. Estimación, métricas y seguimiento de proyectos",
     "lista": [
      "Puntos de función (Albrecht, IFPUG): miden el tamaño funcional desde el punto de vista del usuario contando entradas, salidas, consultas, ficheros lógicos internos y ficheros de interfaz externos, ajustados por complejidad. Son independientes del lenguaje.",
-     "COCOMO (Boehm): estima el esfuerzo en función del tamaño en miles de líneas de código; COCOMO II añade modelos para las primeras fases.",
+     "COCOMO (Boehm): estima el esfuerzo en función del tamaño en miles de líneas de código; COCOMO II tiene tres modelos: composición de aplicaciones (prototipos), diseño inicial y postarquitectura (el más detallado). El tamaño se mide en miles de líneas de código o en puntos de función.",
      "En ágil: puntos de historia (estimación relativa, a menudo con la serie de Fibonacci y Planning Poker), velocidad (puntos completados por sprint), gráfico de trabajo pendiente (burndown) y de trabajo completado (burnup).",
      "Kanban: tablero visual, límites de trabajo en curso (WIP), sistema de arrastre (pull); métricas de tiempo de entrega (lead time) y de ciclo (cycle time).",
      "Gestión de proyectos clásica: diagramas de Gantt, PERT y método del camino crítico (CPM: la secuencia de tareas sin holgura que fija la duración mínima del proyecto). Técnicas de gestión de proyectos de Métrica v3: para estimar, puntos función (Albrecht y MARK II) y Staffing Size (orientación a objetos); para planificar, PERT, Gantt, estructura de descomposición de trabajo (WBS) y diagrama de extrapolación."

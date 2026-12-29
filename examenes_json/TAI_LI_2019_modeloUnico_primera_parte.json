@@ -402,8 +402,8 @@
       ],
       "c": 3,
       "e": "/etc contiene los ficheros de configuración del sistema y de las aplicaciones. /root es el directorio personal del superusuario, /bin contiene binarios básicos y /dev, los dispositivos.",
-      "b": "IV",
-      "t": 1
+      "b": "II",
+      "t": 4
     },
     {
       "q": "En los sistemas Linux, si se ejecuta el comando chmod 640 para modificar los permisos de un archivo, ¿qué permisos estoy asignando?",

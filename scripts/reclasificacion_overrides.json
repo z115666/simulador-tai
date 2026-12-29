@@ -237,8 +237,8 @@
   2
  ],
  "OF-TAI_LI_2024_modeloA-IV#21": [
-  "IV",
-  2
+  "III",
+  3
  ],
  "OF-TAI_LI_2024_modeloA-IV#22": [
   "IV",
@@ -326,7 +326,7 @@
  ],
  "OF-TAI_LI_2025_modeloA-IV#15": [
   "IV",
-  5
+  1
  ],
  "OF-TAI_LI_2025_modeloA-IV#17": [
   "IV",
@@ -346,7 +346,7 @@
  ],
  "TAI_LI_2025_extraordinario#65": [
   "IV",
-  5
+  1
  ],
  "TAI_LI_2025_extraordinario#70": [
   "IV",
@@ -422,7 +422,7 @@
  ],
  "TAI_PI_2018_OEP2018#1": [
   "I",
-  8
+  6
  ],
  "TAI_PI_2018_OEP2018#3": [
   "I",
@@ -501,8 +501,8 @@
   2
  ],
  "TAI_PI_2022_OEP2020_2022#20": [
-  "III",
-  1
+  "II",
+  5
  ],
  "TAI_PI_2019_OEP2019#24": [
   "III",
@@ -610,7 +610,7 @@
  ],
  "TAI_PI_2022_OEP2020_2022#13": [
   "II",
-  4
+  3
  ],
  "TAI_PI_2022_OEP2020_2022#39": [
   "IV",
@@ -677,8 +677,8 @@
   4
  ],
  "OF-TAI_PI_2024_modeloA-IV#14": [
-  "IV",
-  2
+  "III",
+  3
  ],
  "OF-TAI_PI_2024_modeloA-III#10": [
   "III",
@@ -686,7 +686,7 @@
  ],
  "OF-TAI_PI_2024_modeloA-III#13": [
   "III",
-  7
+  9
  ],
  "OF-TAI_PI_2022_OEP2020_2022-III#13": [
   "III",
@@ -694,7 +694,7 @@
  ],
  "OF-TAI_PI_2022_OEP2020_2022-IV#3": [
   "IV",
-  7
+  4
  ],
  "OF-TAI_PI_2019_OEP2019-III#0": [
   "III",
@@ -739,5 +739,137 @@
  "TAI_PI_2018_OEP2018#11": [
   "II",
   1
+ ],
+ "OF-TAI_PI_2018_OEP2018-IV#5": [
+  "IV",
+  7
+ ],
+ "TAI_PI_2022_OEP2020_2022#38": [
+  "IV",
+  10
+ ],
+ "OF-TAI_PI_2018_OEP2018-IV#2": [
+  "IV",
+  7
+ ],
+ "TAI_PI_2025_modeloA#38": [
+  "IV",
+  10
+ ],
+ "TAI_PI_2019_OEP2019#29": [
+  "III",
+  6
+ ],
+ "OF-TAI_LI_2019_modeloUnico-IV#14": [
+  "IV",
+  10
+ ],
+ "OF-TAI_PI_2018_OEP2018-IV#10": [
+  "IV",
+  8
+ ],
+ "OF-TAI_LI_2019_modeloUnico-IV#20": [
+  "IV",
+  9
+ ],
+ "OF-TAI_PI_2019_OEP2019-IV#12": [
+  "IV",
+  9
+ ],
+ "OF-TAI_PI_2022_OEP2020_2022-III#1": [
+  "II",
+  5
+ ],
+ "TAI_PI_2025_modeloA#42": [
+  "IV",
+  10
+ ],
+ "TAI_LI_2018_OEP2018#103": [
+  "I",
+  3
+ ],
+ "TAI_LI_2023_modeloUnico#40": [
+  "II",
+  5
+ ],
+ "TAI_PI_2024_modeloA#35": [
+  "IV",
+  6
+ ],
+ "OF-TAI_LI_2023_modeloUnico-IV#15": [
+  "IV",
+  1
+ ],
+ "OF-TAI_LI_2023_modeloUnico-IV#3": [
+  "IV",
+  4
+ ],
+ "OF-TAI_LI_2025_modeloA-IV#21": [
+  "IV",
+  1
+ ],
+ "OF-TAI_PI_2025_modeloA-IV#13": [
+  "IV",
+  1
+ ],
+ "TAI_LI_2019_modeloUnico#30": [
+  "II",
+  4
+ ],
+ "TAI_PI_2018_OEP2018#29": [
+  "III",
+  5
+ ],
+ "OF-TAI_LI_2024_modeloA-III#9": [
+  "III",
+  9
+ ],
+ "OF-TAI_PI_2018_OEP2018-IV#4": [
+  "IV",
+  7
+ ],
+ "OF-TAI_PI_2022_OEP2020_2022-IV#6": [
+  "IV",
+  7
+ ],
+ "OF-TAI_LI_2025_modeloA-IV#11": [
+  "IV",
+  9
+ ],
+ "TAI_LI_2023_modeloUnico#50": [
+  "III",
+  6
+ ],
+ "OF-TAI_LI_2025_extraordinario-III#12": [
+  "III",
+  6
+ ],
+ "TAI_LI_2023_modeloUnico#78": [
+  "II",
+  6
+ ],
+ "TAI_PI_2022_OEP2020_2022#52": [
+  "IV",
+  9
+ ],
+ "TAI_LI_2018_OEP2018#25": [
+  "II",
+  2
+ ],
+ "TAI_PI_2022_OEP2020_2022#53": [
+  "IV",
+  10
+ ],
+ "OF-TAI_PI_2018_OEP2018-IV#13": [
+  "IV",
+  7
+ ],
+ "TAI_LI_2023_modeloUnico#31": [
+  "II",
+  4
+ ],
+ "OF-TAI_PI_2025_modeloA-III#4": [
+  "III",
+  9
  ]
 }

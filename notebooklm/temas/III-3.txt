@@ -3,7 +3,7 @@ Fuente de estudio de un solo tema (oposición TAI, C1, AGE).
 
 ## Tema III.3: Lenguajes de interrogación de bases de datos. Estándar ANSI SQL. Procedimientos almacenados. Eventos y disparadores
 
-Es uno de los temas con mayor peso práctico del Bloque III (64 preguntas oficiales entre 2018 y 2025, clave tanto en la 1.ª parte como en el supuesto de Desarrollo). Abarca el estándar ANSI/ISO SQL (hasta ISO/IEC 9075:2023), la clasificación en DDL, DML, DCL y TCL, el orden lógico de evaluación de consultas, combinaciones (JOIN), agregaciones (GROUP BY y HAVING), subconsultas, CTEs y funciones de ventana, gestión de valores NULL, restricciones, vistas e índices, transacciones ACID con los cuatro niveles de aislamiento ANSI, procedimientos almacenados y funciones, disparadores (triggers DML, DDL y LOGON) y eventos programados en los SGBD más habituales de la AGE (Oracle, SQL Server, PostgreSQL y MySQL).
+Es uno de los temas con mayor peso práctico del Bloque III (53 preguntas oficiales entre 2018 y 2025, clave tanto en la 1.ª parte como en el supuesto de Desarrollo). Abarca el estándar ANSI/ISO SQL (hasta ISO/IEC 9075:2023), la clasificación en DDL, DML, DCL y TCL, el orden lógico de evaluación de consultas, combinaciones (JOIN), agregaciones (GROUP BY y HAVING), subconsultas, CTEs y funciones de ventana, gestión de valores NULL, restricciones, vistas e índices, transacciones ACID con los cuatro niveles de aislamiento ANSI, procedimientos almacenados y funciones, disparadores (triggers DML, DDL y LOGON) y eventos programados en los SGBD más habituales de la AGE (Oracle, SQL Server, PostgreSQL y MySQL).
 
 ### Ideas clave para el examen
 - Sublenguajes SQL: DDL (CREATE, ALTER, DROP, TRUNCATE), DML (SELECT, INSERT, UPDATE, DELETE, MERGE), DCL (GRANT, REVOKE y DENY en T-SQL) y TCL (COMMIT, ROLLBACK, SAVEPOINT).
@@ -58,6 +58,7 @@ Aunque la consulta se escribe empezando por SELECT, el motor SQL la evalúa en u
 - Funciones de manejo de nulos: COALESCE(a, b, c) devuelve el primer argumento NO NULL (estándar ANSI; equivalentes propietarios: NVL en Oracle, ISNULL en SQL Server, IFNULL en MySQL); NULLIF(a, b) devuelve NULL si a = b y a en caso contrario.
 - Operadores de filtro: LIKE usa % (cero o más caracteres) y _ (exactamente un carácter); BETWEEN x AND y es INCLUSIVO en ambos extremos; IN (lista) equivale a múltiples OR.
 - Limitación de filas por SGBD: estándar ANSI y Oracle 12c+ → FETCH FIRST 10 ROWS ONLY; PostgreSQL/MySQL → LIMIT 10 OFFSET 20; SQL Server → SELECT TOP(10) ... ORDER BY ... (preguntado en supuesto 2025 Extraordinario).
+- CASE convierte códigos en texto dentro de una consulta. Forma simple: CASE forma WHEN 'L' THEN 'Ingreso Libre' WHEN 'P' THEN 'Promoción Interna' ELSE 'Sin dato' END AS FormaAcceso (preguntado). Forma buscada: CASE WHEN nota >= 5 THEN 'Apto' ELSE 'No apto' END. Termina en END; sin ELSE, lo que no coincide da NULL. Es estándar ANSI; IIF(condición, a, b) es propio de SQL Server.
 
 ### 4. Combinaciones de tablas (JOIN) y operadores de conjuntos
 En el modelo relacional normalizado los datos están repartidos en varias tablas relacionadas por claves primarias y ajenas. Las cláusulas JOIN reconstruyen la información combinando filas.
@@ -161,6 +162,8 @@ Los supuestos de Desarrollo usan sentencias de los cuatro SGBD.
 
 - En MySQL y MariaDB, || es por defecto el operador lógico OR: 'a' || 'b' devuelve 0. Para concatenar, CONCAT(). Si un argumento es NULL, CONCAT devuelve NULL.
 - 5/2 da 2 en PostgreSQL y SQL Server (división entera), y 2.5 en MySQL y Oracle.
+- Importar un CSV en MySQL: LOAD DATA LOCAL INFILE 'inscripciones.csv' INTO TABLE Inscripcion FIELDS TERMINATED BY ';' LINES TERMINATED BY '\n' IGNORE 1 ROWS; (preguntado). LOCAL: el fichero está en el cliente. IGNORE 1 ROWS salta la cabecera. En PostgreSQL se usa COPY (o \copy en psql); en SQL Server, BULK INSERT o bcp; en Oracle, SQL*Loader.
+- Secuencias en Oracle: CREATE SEQUENCE seq_matricula START WITH 1 INCREMENT BY 1; y se usa con seq_matricula.NEXTVAL (preguntado).
 
 ### 12. Consultas resueltas paso a paso
 Datos: DEP(id, nom) con 1 TIC, 2 RRHH y 3 Legal. EMP(id, nom, sal, dep, jefe) con Ana (3000, dep 1, sin jefe), Luis (2000, dep 1, jefe Ana), Eva (2000, dep 2, jefe Ana), Juan (salario NULL, dep 2, jefe Eva) y Sara (1500, dep NULL, jefe Luis). Resultados obtenidos en PostgreSQL 16.
@@ -185,6 +188,7 @@ Datos: DEP(id, nom) con 1 TIC, 2 RRHH y 3 Legal. EMP(id, nom, sal, dep, jefe) co
 - Jerarquía con WITH RECURSIVE desde quien no tiene jefe: Ana nivel 1; Luis y Eva, nivel 2; Juan y Sara, nivel 3.
 - SAVEPOINT: UPDATE de Ana, SAVEPOINT a, DELETE de Sara, ROLLBACK TO a, COMMIT → el UPDATE se conserva y Sara sigue en la tabla.
 - Trigger BEFORE UPDATE que lanza una excepción si el salario baja: el UPDATE falla y el salario queda como estaba.
+- DML que ha caído: INSERT INTO Cuerpo (Codigo, Denominacion) VALUES ('TAI', 'Técnico Auxiliar'); UPDATE Ejercicio SET Duracion = Duracion * 1.1 (sube un 10 % en TODAS las filas si no hay WHERE); DELETE FROM tabla WHERE …. Para eliminar la tabla entera, DROP TABLE; ERASE TABLE no existe.
 
 ### 13. Funciones que se piden calcular
 | Expresión | Resultado | Detalle |
@@ -203,7 +207,7 @@ Datos: DEP(id, nom) con 1 TIC, 2 RRHH y 3 Legal. EMP(id, nom, sal, dep, jefe) co
 - Alias en el WHERE: SELECT nom AS n FROM emp WHERE n = 'Ana' da error, porque el WHERE se evalúa antes que el SELECT.
 
 ### 14. Cómo lo pregunta el tribunal del INAP
-Son 64 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:
+Son 53 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:
 
 - Clasificación DDL/DML/DCL/TCL: SELECT es DML; DENY y GRANT son DCL; DROP y TRUNCATE son DDL; ROLLBACK y SAVEPOINT son TCL; DELETE borra datos pero NO la estructura ni otros objetos de la BD.
 - Redacción de consultas reales en supuestos: INNER JOIN con clave ajena, GROUP BY + COUNT(*), HAVING sobre grupos, ALTER TABLE ... ADD CONSTRAINT ... UNIQUE, CREATE VIEW, CREATE USER ... IDENTIFIED BY (Oracle), SELECT TOP(10) ... ORDER BY (SQL Server) y DBCC CHECKIDENT.
@@ -233,6 +237,7 @@ Son 64 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:
 - Una condición sobre la tabla derecha en el WHERE convierte un LEFT JOIN en INNER JOIN.
 - SQL Server no tiene triggers BEFORE: solo AFTER (o FOR) e INSTEAD OF.
 - AVG(columna) divide entre los valores NO nulos.
+- UPDATE y DELETE sin WHERE afectan a TODAS las filas. INSERT usa VALUES; UPDATE usa SET.
 
 ### Flashcards de memorización rápida
 - **P:** ¿A qué sublenguaje SQL pertenecen SELECT, TRUNCATE, DENY y SAVEPOINT? **R:** SELECT = DML · TRUNCATE = DDL · DENY = DCL (T-SQL) · SAVEPOINT = TCL.
@@ -255,7 +260,7 @@ Son 64 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:
 - **P:** Contar empleados por departamento incluyendo los vacíos **R:** LEFT JOIN y COUNT(e.id), no COUNT(*).
 - **P:** DENY frente a GRANT en SQL Server **R:** DENY prevalece.
 
-### Preguntas oficiales reales INAP 2019-2025 (28 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (27 preguntas)
 1. **[2025]** ¿A qué tipo de comandos SQL pertenece la instrucción DENY en Transact-SQL?
    - **Respuesta correcta:** DCL.
    - **Clave:** En Transact-SQL, DENY pertenece al DCL junto con GRANT y REVOKE: niega explícitamente un permiso.
@@ -293,53 +298,50 @@ SELECT INSTR('Corporate Floor','or', 3, 2) "Prueba" FROM DUAL;
 12. **[2023]** En SQL, ¿cómo se pueden eliminar los datos en una tabla, pero no la propia definición de la tabla?
    - **Respuesta correcta:** DELETE
    - **Clave:** DELETE (sin WHERE) borra todas las filas pero mantiene la tabla; TRUNCATE hace lo mismo de forma más rápida. DROP TABLE elimina también la definición de la tabla.
-13. **[2023]** Señale qué paquete R en SQL Server Machine Learning Services permite realizar transformaciones y manipulaciones de datos, resúmenes estadísticos, visualizaciones y muchas formas de modelado:
-   - **Respuesta correcta:** Revoscaler
-   - **Clave:** RevoScaleR es el paquete de R para transformar datos, hacer estadística, visualizar y modelar a escala en SQL Server ML Services. revoscalepy es su equivalente en Python y MicrosoftML aporta algoritmos de machine learning.
-14. **[2019]** Teniendo una base de datos relacional, con una tabla "Empleados" con campos {Id, Nombre, Puesto, Salario,....}, indique cuál sería una forma válida de comenzar la creación de un Trigger en ANSI SQL, si lo que se quiere validar es un cambio de valor del campo "Salario":
+13. **[2019]** Teniendo una base de datos relacional, con una tabla "Empleados" con campos {Id, Nombre, Puesto, Salario,....}, indique cuál sería una forma válida de comenzar la creación de un Trigger en ANSI SQL, si lo que se quiere validar es un cambio de valor del campo "Salario":
    - **Respuesta correcta:** CREATE TRIGGER Validar_salario BEFORE UPDATE OF Salario ON Empleados
    - **Clave:** La sintaxis es CREATE TRIGGER nombre {BEFORE|AFTER} UPDATE OF columna ON tabla.
-15. **[2019]** Si utilizamos el gestor de base de datos Oracle (v.10g), ¿qué podríamos hacer si dentro de una transacción de la base de datos se quiere establecer un punto de recuperación?
+14. **[2019]** Si utilizamos el gestor de base de datos Oracle (v.10g), ¿qué podríamos hacer si dentro de una transacción de la base de datos se quiere establecer un punto de recuperación?
    - **Respuesta correcta:** Utilizar la sentencia SAVEPOINT y así definir un punto de salvaguarda dentro de una transacción.
    - **Clave:** SAVEPOINT nombre define un punto intermedio dentro de una transacción, y ROLLBACK TO SAVEPOINT nombre deshace los cambios hasta ese punto.
-16. **[2018]** Dada una tabla 'Personal' con una columna 'lugar', se quiere obtener el número de personas en cada lugar, cuando haya más de 10 personas en el mismo. Señale la sentencia SQL correcta:
+15. **[2018]** Dada una tabla 'Personal' con una columna 'lugar', se quiere obtener el número de personas en cada lugar, cuando haya más de 10 personas en el mismo. Señale la sentencia SQL correcta:
    - **Respuesta correcta:** SELECT lugar, Count(*) AS numPersonas FROM Personal GROUP BY lugar HAVING Count(*)>10
    - **Clave:** El filtro sobre un agregado se hace con HAVING tras GROUP BY; WHERE no admite funciones de agregado.
-17. **[2018]** En relación a las sentencias utilizadas en SQL y su tipología, indique la afirmación INCORRECTA:
+16. **[2018]** En relación a las sentencias utilizadas en SQL y su tipología, indique la afirmación INCORRECTA:
    - **Respuesta correcta:** Las sentencias de tipo DCL permiten la definición de estructuras de datos mediante CREATE TABLE o DROP TABLE.
    - **Clave:** CREATE y DROP son DDL (definición de datos); DCL son GRANT y REVOKE.
-18. **[2018]** Dado un procedimiento almacenado en SQL Server con la cabecera
+17. **[2018]** Dado un procedimiento almacenado en SQL Server con la cabecera
 CREATE PROCEDURE getEmployees @LastName varchar(50), @FirstName nvarchar(50)
 ¿Cuál NO sería una instrucción válida para ejecutar dicho procedimiento?
    - **Respuesta correcta:** EXEC getEmployees @LastName = N'Rojas', N'Pilar';
    - **Clave:** En T-SQL, si un parámetro se pasa por nombre (@param = valor), los siguientes también deben pasarse por nombre. Mezclarlos como en d) no es válido.
-19. **[2025]** En relación a SQL, indique cuál de los siguientes comandos permite asignar permisos a las tablas:
+18. **[2025]** En relación a SQL, indique cuál de los siguientes comandos permite asignar permisos a las tablas:
    - **Respuesta correcta:** GRANT
    - **Clave:** GRANT concede permisos (SELECT, INSERT, UPDATE…) sobre tablas y otros objetos y REVOKE los retira. Ambos pertenecen al DCL.
-20. **[2025]** En SQL, si se quiere restituir todas las modificaciones de datos realizadas desde el inicio de una transacción, o desde un punto de retorno, se debe usar la sentencia:
+19. **[2025]** En SQL, si se quiere restituir todas las modificaciones de datos realizadas desde el inicio de una transacción, o desde un punto de retorno, se debe usar la sentencia:
    - **Respuesta correcta:** ROLLBACK
    - **Clave:** ROLLBACK deshace los cambios de la transacción, completa o hasta un SAVEPOINT (ROLLBACK TO SAVEPOINT). SAVEPOINT solo marca el punto.
-21. **[2025]** En una base de datos relacional existe una tabla "Departamento". Si lo que se quiere validar es un cambio antes del evento, indique cuál sería una forma válida de comenzar la creación de un Trigger en el estándar ANSI SQL:
+20. **[2025]** En una base de datos relacional existe una tabla "Departamento". Si lo que se quiere validar es un cambio antes del evento, indique cuál sería una forma válida de comenzar la creación de un Trigger en el estándar ANSI SQL:
    - **Respuesta correcta:** CREATE TRIGGER Validar_cambio BEFORE UPDATE ON Departamento
    - **Clave:** Sintaxis estándar: CREATE TRIGGER nombre {BEFORE | AFTER} {INSERT | UPDATE [OF columnas] | DELETE} ON tabla. La palabra TABLE no va antes del nombre de la tabla y «OF» se usa para listar columnas, no la tabla.
-22. **[2024]** Referente a los comandos DML del lenguaje SQL, señale la respuesta correcta:
+21. **[2024]** Referente a los comandos DML del lenguaje SQL, señale la respuesta correcta:
    - **Respuesta correcta:** El comando SELECT es un comando DML.
    - **Clave:** DML (Data Manipulation Language) incluye SELECT, INSERT, UPDATE y DELETE. TRUNCATE y CREATE son DDL.
-23. **[2024]** Señale la respuesta INCORRECTA referente a los eventos en SQL:
+22. **[2024]** Señale la respuesta INCORRECTA referente a los eventos en SQL:
    - **Respuesta correcta:** Una vez que el evento se ha ejecutado hay que eliminarlo manualmente.
    - **Clave:** La afirmación incorrecta es la d): en MySQL, un evento puntual se elimina solo tras ejecutarse (ON COMPLETION NOT PRESERVE, la opción por defecto). Se crea con CREATE EVENT … ON SCHEDULE … DO ….
-24. **[2022]** La cláusula que se utiliza para especificar el criterio de ordenación de la respuesta a una consulta en SQL es:
+23. **[2022]** La cláusula que se utiliza para especificar el criterio de ordenación de la respuesta a una consulta en SQL es:
    - **Respuesta correcta:** ORDER BY
    - **Clave:** ORDER BY columna [ASC|DESC] ordena el resultado de una consulta y va al final de la sentencia SELECT.
-25. **[2019]** En SQL, ¿cuál es la sentencia correcta para actualizar la columna 'City' de la tabla 'Customers' con el valor 'PARIS'?
+24. **[2019]** En SQL, ¿cuál es la sentencia correcta para actualizar la columna 'City' de la tabla 'Customers' con el valor 'PARIS'?
    - **Respuesta correcta:** UPDATE Customers SET City='PARIS'
    - **Clave:** La sintaxis es UPDATE tabla SET columna = valor [WHERE condición]; sin WHERE afecta a todas las filas.
-26. **[2019]** En relación al lenguaje SQL, ¿cuál de las siguientes afirmaciones es verdadera?
+25. **[2019]** En relación al lenguaje SQL, ¿cuál de las siguientes afirmaciones es verdadera?
    - **Respuesta correcta:** GRANT es una sentencia de Lenguaje de Control de Datos (DCL).
    - **Clave:** GRANT y REVOKE son DCL. CREATE, ALTER y DROP son DDL e INSERT, UPDATE y DELETE son DML.
-27. **[2018]** En el estándar ANSI SQL, la cláusula HAVING:
+26. **[2018]** En el estándar ANSI SQL, la cláusula HAVING:
    - **Respuesta correcta:** Permite incluir condiciones en las consultas a los grupos definidos.
    - **Clave:** HAVING filtra los grupos que forma GROUP BY y puede usar funciones de agregado. DISTINCT elimina duplicados y WHERE filtra filas antes de agrupar.
-28. **[2018]** En ANSI SQL. De entre los siguientes, ¿qué privilegio NO es posible asignar utilizando el comando GRANT?
+27. **[2018]** En ANSI SQL. De entre los siguientes, ¿qué privilegio NO es posible asignar utilizando el comando GRANT?
    - **Respuesta correcta:** RESOURCES
    - **Clave:** Con GRANT se conceden privilegios sobre objetos como SELECT, INSERT, UPDATE, DELETE, REFERENCES o EXECUTE. RESOURCE es un rol predefinido de Oracle, no un privilegio de ANSI SQL.

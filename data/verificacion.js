@@ -27,8 +27,8 @@ window.TAI_VERIF = {
  },
  "I-6": {
   "n": "parcial",
-  "f": "25-12-2026",
-  "d": "Tema leído entero por segunda vez. LSSI, Ley 6/2020, Ley 39/2015, Ley 56/2007, RD 255/2025 y RD 238/2026, contrastados con el BOE; fechas de la factura electrónica, con la AEAT. Pendiente de cotejar con el texto oficial: articulado de eIDAS, formatos de firma ETSI, características del chip del DNI y objetivos de la Década Digital."
+  "f": "29-12-2026",
+  "d": "Tema leído entero por segunda vez. LSSI, Ley 6/2020, Ley 39/2015, Ley 56/2007, RD 255/2025 y RD 238/2026, contrastados con el BOE; fechas de la factura electrónica, con la AEAT. Objetivos de la Década Digital, con EUR-Lex; formatos de firma, con los Reglamentos de Ejecución (UE) 2024/2979 y 2026/248. Pendiente de cotejar con el texto oficial: articulado de eIDAS y características del chip del DNI."
  },
  "I-7": {
   "n": "ok",
@@ -41,9 +41,9 @@ window.TAI_VERIF = {
   "d": "Tema leído entero por segunda vez. Ley 39/2015, Ley 40/2015, ENS con sus anexos y ENI, contrastados con el BOE; normas técnicas de documento, expediente y digitalización y Reglamento (UE) 2024/903, con su texto. Pendiente de cotejar con su fuente: lista de guías CCN-STIC, herramientas del CCN, norma técnica de protocolos de intermediación, catálogo de estándares y guía de auditoría del ENI."
  },
  "I-9": {
-  "n": "parcial",
-  "f": "26-12-2026",
-  "d": "Tema leído entero por segunda vez. RD 203/2021, Ley 39/2015, Ley 40/2015 y RD 1118/2024, contrastados con el BOE; Cl@ve, con clave.gob.es y la AEAT. Pendiente de cotejar con documentación actual: funciones de varios servicios comunes (el catálogo disponible es de 2014), productos SCSP y nombre actual de la red TESTA."
+  "n": "ok",
+  "f": "29-12-2026",
+  "d": "Leído entero dos veces. RD 203/2021, Ley 39/2015, Ley 40/2015 y RD 1118/2024, contrastados con el BOE; Cl@ve, con clave.gob.es y la AEAT. Servicios comunes y portfolio SCSP, con el Catálogo de servicios de administración digital (2.ª edición, 2017, la última localizada); SOROLLA2, con la IGAE y el INAP; red TESTA, con la Comisión Europea."
  },
  "III-8": {
   "n": "ok",
@@ -67,18 +67,18 @@ window.TAI_VERIF = {
  },
  "II-4": {
   "n": "parcial",
-  "f": "27-12-2026",
-  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero, corregido y ampliado con ejercicios; cálculos ejecutados y órdenes probadas en Linux. Contrastados: manuales de Linux, EEVDF (kernel.org), Windows 11, sistemas de ficheros e interoperabilidad de 32 y 64 bits (Microsoft), HAL de Wi-Fi y versiones de Android (Google) y registro UNIX de macOS 26. La prórroga de ESU y la salida de macOS de la lista UNIX se han visto en prensa. Sin contrastar con su fuente: APFS y fechas históricas de Unix (ReFS, con Microsoft Learn; versiones de Android, con source.android.com, que ya no publica los nombres internos)."
+  "f": "29-12-2026",
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero, corregido y ampliado con ejercicios; cálculos ejecutados y órdenes probadas en Linux. Contrastados: manuales de Linux, EEVDF (kernel.org), Windows 11, sistemas de ficheros e interoperabilidad de 32 y 64 bits (Microsoft), HAL de Wi-Fi y versiones de Android (Google) y registro UNIX de macOS 26. La prórroga de ESU y la salida de macOS de la lista UNIX se han visto en prensa. APFS, con la guía de seguridad de Apple. Sin contrastar con su fuente: el año de nacimiento de Unix (1969)."
  },
  "II-5": {
   "n": "parcial",
-  "f": "28-12-2026",
-  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero, sin errores de concepto. Aislamiento, interbloqueo y valores por defecto ejecutados en PostgreSQL 16 y MariaDB 10.11, y 8 datos contrastados con su documentación. Sin contrastar con su fuente: ODMG 3.0 y algunos productos (manifiesto de Atkinson, con el texto original; reglas de Codd, con varias transcripciones)."
+  "f": "29-12-2026",
+  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero, sin errores de concepto. Aislamiento, interbloqueo y valores por defecto ejecutados en PostgreSQL 16 y MariaDB 10.11, y 8 datos contrastados con su documentación. ODMG 3.0, con el índice del libro del estándar y material universitario; manifiesto de Atkinson, con el texto original; reglas de Codd, con varias transcripciones. Sin contrastar: la lista de productos orientados a objetos."
  },
  "II-6": {
   "n": "parcial",
-  "f": "28-12-2026",
-  "d": "Tema leído entero por tercera vez. Reglamento de IA consolidado y su modificación de 2026, estatuto de la AESIA, técnicas de Kimball, NIST AI RMF y directrices europeas, contrastados con su texto; CRISP-DM, con la guía 1.0; Inmon, Laney, Rosenblatt y Dartmouth, con la editorial, el autor, PubMed y Stanford; cuadro de mando integral, con la Universidad de Cambridge; Machine Learning Services, con Microsoft; métricas, k-means y perceptrón, ejecutados. Sin contrastar una a una: definiciones del ecosistema de big data y variantes de OLAP."
+  "f": "29-12-2026",
+  "d": "Tema leído entero por tercera vez. Reglamento de IA consolidado y su modificación de 2026, estatuto de la AESIA, técnicas de Kimball, NIST AI RMF y directrices europeas, contrastados con su texto; CRISP-DM, con la guía 1.0; Inmon, Laney, Rosenblatt y Dartmouth, con la editorial, el autor, PubMed y Stanford; cuadro de mando integral, con la Universidad de Cambridge; Machine Learning Services, con Microsoft; métricas, k-means y perceptrón, ejecutados. Hadoop, YARN, Spark, Kafka y Hive, con la documentación de Apache. Sin contrastar con su fuente: MOLAP, ROLAP, HOLAP y DOLAP."
  },
  "III-1": {
   "n": "ok",
@@ -117,13 +117,13 @@ window.TAI_VERIF = {
  },
  "III-9": {
   "n": "parcial",
-  "f": "28-12-2026",
-  "d": "Tema leído entero por tercera vez. Participantes, tipos de prueba, DFD, actividades de IAS, mantenimiento y técnicas de gestión, contrastados con Métrica v3; modelo de datos y órdenes de Git, con su documentación y ejecutadas; ficheros de GitHub y pruebas de Angular, con su documentación; separación de entornos, con el ENS; Guía de Scrum 2020. Sin contrastar con su fuente: RUP, COCOMO, puntos de función de IFPUG y métricas de Kanban. Sin ejecutar: herramientas de CI y ejemplos de JUnit y NUnit."
+  "f": "29-12-2026",
+  "d": "Tema leído entero por tercera vez. Participantes, tipos de prueba, DFD, actividades de IAS, mantenimiento y técnicas de gestión, contrastados con Métrica v3; modelo de datos y órdenes de Git, con su documentación y ejecutadas; ficheros de GitHub y pruebas de Angular, con su documentación; separación de entornos, con el ENS; Guía de Scrum 2020. COCOMO II, con el manual de la Universidad del Sur de California. Sin contrastar con su fuente: fases de RUP, puntos de función de IFPUG y métricas de Kanban. Sin ejecutar: herramientas de CI y ejemplos de JUnit y NUnit."
  },
  "IV-1": {
   "n": "parcial",
   "f": "29-12-2026",
-  "d": "Leído entero dos veces. 34 datos contrastados con manuales de Linux y Microsoft; órdenes de Linux y de Salt ejecutadas. SELinux, con los manuales del proyecto. La mayoría de las órdenes de Windows, con la documentación de Microsoft. Pendiente de cotejar: net localgroup, net accounts, net start e iisreset."
+  "d": "Leído entero dos veces. 34 datos contrastados con manuales de Linux y Microsoft; órdenes de Linux y de Salt ejecutadas. SELinux, con los manuales del proyecto. La mayoría de las órdenes de Windows, con la documentación de Microsoft. Servidores virtuales de Apache, ejecutados. Pendiente de cotejar con Microsoft: iisreset y net start sin parámetros."
  },
  "IV-2": {
   "n": "parcial",
@@ -142,8 +142,8 @@ window.TAI_VERIF = {
  },
  "IV-5": {
   "n": "parcial",
-  "f": "28-12-2026",
-  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 21 datos contrastados con BOE, TIA, RFC y OWASP, y órdenes de OpenSSL ejecutadas. Sin contrastar: varias herramientas del CCN (porcentajes de los niveles de CPD, con HPE y TechTarget)."
+  "f": "29-12-2026",
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 21 datos contrastados con BOE, TIA, RFC y OWASP, y órdenes de OpenSSL ejecutadas. Algoritmos y tamaños de clave, con la guía CCN-STIC 807 de noviembre de 2026. Herramientas del CCN, con la web del CCN-CERT y Wikipedia. CARLA y ATENEA, solo con fuentes secundarias."
  },
  "IV-6": {
   "n": "parcial",
@@ -156,9 +156,9 @@ window.TAI_VERIF = {
   "d": "Tema leído entero; 75 datos contrastados con RFC, Cisco y APNIC, y ejercicios de subredes recalculados."
  },
  "IV-8": {
-  "n": "parcial",
-  "f": "27-12-2026",
-  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero. 40 datos contrastados con fuentes primarias (RFC de HTTP, TLS y DNS, CA/Browser Forum y Let’s Encrypt) y órdenes de OpenSSL y curl ejecutadas. Sin contrastar: tamaños de clave y suites que recomienda el CCN, y parte de las fechas históricas."
+  "n": "ok",
+  "f": "29-12-2026",
+  "d": "Leído entero dos veces. 40 datos contrastados con fuentes primarias (RFC de HTTP, TLS y DNS, CA/Browser Forum y Let’s Encrypt) y órdenes de OpenSSL y curl ejecutadas. Claves, versiones y suites que admite el CCN, con la guía CCN-STIC 807 de noviembre de 2026. Fechas históricas, con las RFC 2235, 882, 1945, 2068, 6101 y 4949."
  },
  "IV-9": {
   "n": "ok",

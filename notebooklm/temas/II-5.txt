@@ -215,7 +215,7 @@ Dos sesiones a la vez sobre la misma tabla, en PostgreSQL 16 y MariaDB 10.11. La
 - **P:** Tras un fallo, ¿qué se hace con una transacción confirmada y con otra sin confirmar? **R:** La confirmada se rehace (REDO); la otra se deshace (UNDO).
 - **P:** Cómo prevenir interbloqueos **R:** Mismo orden de acceso, transacciones cortas y reintento.
 
-### Preguntas oficiales reales INAP 2019-2025 (13 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (15 preguntas)
 1. **[2025]** ¿Cuál de las siguientes bases de datos utiliza Cypher como lenguaje de consulta de información?
    - **Respuesta correcta:** Neo4j.
    - **Clave:** Cypher es el lenguaje de consulta de Neo4j, base de datos de grafos. MongoDB y CouchDB son documentales y Cassandra, de familias de columnas.
@@ -243,15 +243,21 @@ Dos sesiones a la vez sobre la misma tabla, en PostgreSQL 16 y MariaDB 10.11. La
 9. **[2023]** Entre las características obligatorias de un sistema gestor de bases de datos orientadas a objetos, NO se encuentra:
    - **Respuesta correcta:** El conjunto de tipos de datos debe ser fijo, consiguiendo así mayor eficiencia en las búsquedas.
    - **Clave:** El Manifiesto de las BDOO exige un sistema de tipos extensible, en el que el usuario pueda definir nuevos tipos. Un conjunto de tipos fijo no es una característica obligatoria.
-10. **[2019]** ¿Cuál de las siguientes opciones NO se corresponde con una de las 12 Reglas de Codd?
+10. **[2023]** Señale la respuesta INCORRECTA. Los tipos más corrientes de anomalías de base de datos son:
+   - **Respuesta correcta:** Lecturas hundidas.
+   - **Clave:** Las anomalías de concurrencia son las lecturas sucias, las lecturas no repetibles y las lecturas fantasma. Las «lecturas hundidas» no existen.
+11. **[2019]** ¿Cuál de las siguientes opciones NO se corresponde con una de las 12 Reglas de Codd?
    - **Respuesta correcta:** Dependencia de la distribución. Que la base de datos se almacene o gestione de forma distribuida en varios servidores afecta al uso de la misma y a la programación de las aplicaciones de usuario.
    - **Clave:** La regla de Codd es la independencia de la distribución: que la base de datos esté distribuida no debe afectar a los usuarios ni a las aplicaciones. La opción c) dice lo contrario.
-11. **[2018]** ¿Cuál de las siguientes opciones NO es una Base de Datos NoSQL?
+12. **[2018]** ¿Cuál de las siguientes opciones NO es una Base de Datos NoSQL?
    - **Respuesta correcta:** Aurora.
    - **Clave:** Amazon Aurora es una base de datos relacional compatible con MySQL y PostgreSQL. Riak, DynamoDB y Redis son NoSQL.
-12. **[2018]** De entre las siguientes, señale cuál NO es una regla de CODD del modelo relacional de Bases de Datos:
+13. **[2018]** De entre las siguientes, señale cuál NO es una regla de CODD del modelo relacional de Bases de Datos:
    - **Respuesta correcta:** Regla de la cardinalidad de las entidades.
    - **Clave:** Entre las 12 reglas de Codd están el acceso garantizado, el tratamiento sistemático de nulos y la independencia de la distribución; la «cardinalidad de las entidades» no es una de ellas.
-13. **[2025]** En el contexto de las transacciones en bases de datos, la propiedad de aislamiento implica que:
+14. **[2025]** En el contexto de las transacciones en bases de datos, la propiedad de aislamiento implica que:
    - **Respuesta correcta:** Las transacciones concurrentes no deben interferir entre sí de forma que se comprometa la consistencia de los datos.
    - **Clave:** El aislamiento (la I de ACID) impide que las transacciones concurrentes interfieran entre sí. La a) describe la atomicidad, la b) la durabilidad y la d) la consistencia.
+15. **[2022]** Señale la respuesta INCORRECTA. Los tipos más corrientes de anomalías de base de datos son:
+   - **Respuesta correcta:** Lecturas hundidas.
+   - **Clave:** Las anomalías de concurrencia son las lecturas sucias, las lecturas no repetibles y las lecturas fantasma. Las «lecturas hundidas» no existen.

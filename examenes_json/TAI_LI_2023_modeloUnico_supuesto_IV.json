@@ -53,7 +53,7 @@
       "c": 0,
       "e": "Checkmk (Check_MK) es una solución de monitorización para Linux basada originalmente en Nagios. Nagstamon es solo un monitor de escritorio para consultar el estado de Nagios, Redis es una base de datos en memoria y Jenkins, una herramienta de CI/CD.",
       "b": "IV",
-      "t": 7
+      "t": 4
     },
     {
       "q": "¿Qué máscara deberá tener la red 10.20.30.0 del modelo A para que haya cuatro subredes como en el Modelo B?",
@@ -209,7 +209,7 @@
       "c": 2,
       "e": "En Apache, cada bloque <VirtualHost> define un sitio (ServerName/ServerAlias), de modo que un servidor puede servir varios dominios.",
       "b": "IV",
-      "t": 7
+      "t": 1
     },
     {
       "q": "Se quiere crear una nueva vLAN en el organismo. ¿Qué opción de las vLAN hace que las tramas Ethernet incorporen la etiqueta \"vLAN ID\"?",

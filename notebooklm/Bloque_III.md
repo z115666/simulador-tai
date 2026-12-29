@@ -211,7 +211,7 @@ Tema fijo en la primera parte y arranque de casi todos los supuestos del Bloque 
 - **P:** Notación de la relación exclusiva en Métrica v3 **R:** Un arco sobre las líneas de las relaciones.
 - **P:** DFD de Métrica v3: ¿qué se comprueba al explotar un proceso? **R:** Que no falten flujos del proceso superior, que no aparezcan otros nuevos, que todo quede conectado con sus flujos y que los almacenes se conecten igual. Las entidades externas no se descomponen.
 
-### Preguntas oficiales reales INAP 2019-2025 (37 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (35 preguntas)
 1. **[2025]** En una entidad de base de datos con 4 columnas y 7 filas:
    - **Respuesta correcta:** El grado es 4 y la cardinalidad 7.
    - **Clave:** En el modelo relacional, el grado es el número de atributos (columnas) y la cardinalidad, el número de tuplas (filas).
@@ -245,82 +245,76 @@ Tema fijo en la primera parte y arranque de casi todos los supuestos del Bloque 
 11. **[2023]** Señale la respuesta correcta relativa al Modelo Entidad/Relación Extendido según establece METRICA v3:
    - **Respuesta correcta:** La entidad es aquel objeto, real o abstracto, acerca del cual se desea almacenar información en la base de datos.
    - **Clave:** En el modelo E/R extendido de Métrica v3, una entidad es un objeto, real o abstracto, sobre el que se quiere almacenar información. Cada atributo se define sobre un único dominio y el dominio tiene existencia propia.
-12. **[2023]** Señale la respuesta INCORRECTA. Los tipos más corrientes de anomalías de base de datos son:
-   - **Respuesta correcta:** Lecturas hundidas.
-   - **Clave:** Las anomalías de concurrencia son las lecturas sucias, las lecturas no repetibles y las lecturas fantasma. Las «lecturas hundidas» no existen.
-13. **[2019]** Una tabla se encuentra en Tercera Forma Normal (3FN) si:
+12. **[2019]** Una tabla se encuentra en Tercera Forma Normal (3FN) si:
    - **Respuesta correcta:** Está en 2FN y no existe ninguna dependencia transitiva de atributos no principales respecto de las claves.
    - **Clave:** Una tabla está en 3FN si está en 2FN y ningún atributo no principal depende transitivamente de la clave. La a) define la 2FN y la c), la 5FN.
-14. **[2019]** Según Métrica v3, en la teoría de la normalización se define el término de Dependencia Funcional como:
+13. **[2019]** Según Métrica v3, en la teoría de la normalización se define el término de Dependencia Funcional como:
    - **Respuesta correcta:** Un atributo Y se dice que depende funcionalmente de otro X si, y sólo si, a cada valor de X le corresponde un único valor de Y.
    - **Clave:** Y depende funcionalmente de X si a cada valor de X le corresponde un único valor de Y (X → Y). La a) describe la dependencia funcional completa y la c), la transitiva.
-15. **[2018]** Según Métrica v3, en el modelo Entidad/Relación extendido las relaciones se definen por:
+14. **[2018]** Según Métrica v3, en el modelo Entidad/Relación extendido las relaciones se definen por:
    - **Respuesta correcta:** Cardinalidad, nombre, tipo de correspondencia.
    - **Clave:** Según la plantilla oficial, en el modelo E/R extendido de Métrica v3 las relaciones se definen por su cardinalidad, su nombre y su tipo de correspondencia.
-16. **[2018]** En un Diagrama de Flujo de Datos (DFD), indique cuál de las siguientes afirmaciones es FALSA:
+15. **[2018]** En un Diagrama de Flujo de Datos (DFD), indique cuál de las siguientes afirmaciones es FALSA:
    - **Respuesta correcta:** Un almacén no puede aparecer varias veces en el diagrama.
    - **Clave:** En un DFD un almacén sí puede repetirse en el diagrama para mejorar su legibilidad.
-17. **[2018]** Señale la INCORRECTA con respecto a la comprobación de la consistencia de un DFD resultado de una explosión:
+16. **[2018]** Señale la INCORRECTA con respecto a la comprobación de la consistencia de un DFD resultado de una explosión:
    - **Respuesta correcta:** Las entidades externas deben descomponerse en cada explosión del DFD al igual que el resto de los elementos.
    - **Clave:** Las entidades externas no se descomponen en las explosiones; solo se descomponen los procesos.
-18. **[2018]** En la teoría de normalización cuando una relación puede ser reconstruida sin pérdida de información a partir de una combinación de algunas de sus proyecciones se dice que tiene una:
+17. **[2018]** En la teoría de normalización cuando una relación puede ser reconstruida sin pérdida de información a partir de una combinación de algunas de sus proyecciones se dice que tiene una:
    - **Respuesta correcta:** Dependencia de reunión.
    - **Clave:** La dependencia de reunión (base de la 5FN) se da cuando la relación puede reconstruirse sin pérdida a partir de algunas de sus proyecciones.
-19. **[2018]** En el contexto del modelo relacional, ¿qué regla de integridad determina que los atributos de la clave primaria de una relación no puedan tener valores nulos?
+18. **[2018]** En el contexto del modelo relacional, ¿qué regla de integridad determina que los atributos de la clave primaria de una relación no puedan tener valores nulos?
    - **Respuesta correcta:** Integridad de entidad.
    - **Clave:** La integridad de entidad impide valores nulos en la clave primaria; la referencial exige que las claves ajenas apunten a valores existentes.
-20. **[2025]** En una entidad de base de datos con 4 columnas y 7 filas:
+19. **[2025]** En una entidad de base de datos con 4 columnas y 7 filas:
    - **Respuesta correcta:** El grado es 4 y la cardinalidad 7.
    - **Clave:** En el modelo relacional, el grado es el número de atributos (columnas) y la cardinalidad, el número de tuplas (filas).
-21. **[2025]** Un atributo representado con una elipse discontinua en un diagrama entidad-relación significa que es un atributo:
+20. **[2025]** Un atributo representado con una elipse discontinua en un diagrama entidad-relación significa que es un atributo:
    - **Respuesta correcta:** Derivado.
    - **Clave:** En la notación E/R de Chen, la elipse discontinua representa un atributo derivado y la elipse doble, uno multivaluado; el atributo clave va subrayado.
-22. **[2025]** En una base de datos relacional, la regla de integridad referencial establece que:
+21. **[2025]** En una base de datos relacional, la regla de integridad referencial establece que:
    - **Respuesta correcta:** Todo valor no nulo de la clave ajena debe existir en la clave referenciada.
    - **Clave:** La integridad referencial exige que todo valor no nulo de una clave ajena exista como valor de la clave referenciada en la otra tabla.
-23. **[2024]** De acuerdo con Métrica v3, en el Modelo Entidad/Relación Extendido, ¿cuál es el término que representa la participación en la relación de cada una de las entidades afectadas?
+22. **[2024]** De acuerdo con Métrica v3, en el Modelo Entidad/Relación Extendido, ¿cuál es el término que representa la participación en la relación de cada una de las entidades afectadas?
    - **Respuesta correcta:** Cardinalidad.
    - **Clave:** En Métrica v3, la cardinalidad de una entidad en una relación indica su participación (mínima y máxima). El tipo de correspondencia es el número máximo de ocurrencias relacionadas (1:1, 1:N o N:M).
-24. **[2024]** Señale la respuesta correcta sobre la normalización de bases de datos en Métrica v3:
+23. **[2024]** Señale la respuesta correcta sobre la normalización de bases de datos en Métrica v3:
    - **Respuesta correcta:** Una entidad está en 2FN si está en 1FN y todos los atributos que no forman parte de las claves candidatas tienen dependencia funcional completa respecto de éstas.
    - **Clave:** 2FN: estar en 1FN y que los atributos no clave tengan dependencia funcional completa de las claves candidatas. Depender «a través de otro atributo» es una dependencia transitiva, la 1FN prohíbe los grupos repetitivos y toda relación en 3FN está también en 2FN y 1FN.
-25. **[2022]** Según describe METRICA v3 referente al Modelo Entidad/Relación Extendido, el número máximo de ocurrencias de cada tipo de entidad que pueden intervenir en una ocurrencia de la relación que se está tratando se llama:
+24. **[2022]** Según describe METRICA v3 referente al Modelo Entidad/Relación Extendido, el número máximo de ocurrencias de cada tipo de entidad que pueden intervenir en una ocurrencia de la relación que se está tratando se llama:
    - **Respuesta correcta:** Tipo de correspondencia.
    - **Clave:** En el modelo E/R de Métrica v3, el tipo de correspondencia es el número máximo de ocurrencias de cada entidad que pueden intervenir en una ocurrencia de la relación (1:1, 1:N, N:M). La cardinalidad indica el mínimo y el máximo de una entidad respecto a la otra.
-26. **[2022]** Señale la respuesta correcta relativa al Modelo Entidad/Relación Extendido según establece METRICA v3:
+25. **[2022]** Señale la respuesta correcta relativa al Modelo Entidad/Relación Extendido según establece METRICA v3:
    - **Respuesta correcta:** La entidad es aquel objeto, real o abstracto, acerca del cual se desea almacenar información en la base de datos.
    - **Clave:** En el modelo E/R extendido de Métrica v3, una entidad es un objeto, real o abstracto, sobre el que se quiere almacenar información. Cada atributo se define sobre un único dominio y el dominio tiene existencia propia.
-27. **[2022]** Relacionado con las bases de datos, cuál es el significado del término CRUD:
+26. **[2022]** Relacionado con las bases de datos, cuál es el significado del término CRUD:
    - **Respuesta correcta:** Create, Read, Update and Delete.
    - **Clave:** CRUD son las cuatro operaciones básicas sobre datos: Create, Read, Update y Delete. En SQL corresponden a INSERT, SELECT, UPDATE y DELETE.
-28. **[2022]** Señale la respuesta INCORRECTA. Los tipos más corrientes de anomalías de base de datos son:
-   - **Respuesta correcta:** Lecturas hundidas.
-   - **Clave:** Las anomalías de concurrencia son las lecturas sucias, las lecturas no repetibles y las lecturas fantasma. Las «lecturas hundidas» no existen.
-29. **[2019]** Entre las restricciones aplicables al modelo relacional de datos, "la integridad de la entidad" hace referencia a que:
+27. **[2019]** Entre las restricciones aplicables al modelo relacional de datos, "la integridad de la entidad" hace referencia a que:
    - **Respuesta correcta:** Una clave primaria no puede ser nula, ni ninguno de los atributos que la componen.
    - **Clave:** La integridad de entidad exige que ningún atributo de la clave primaria sea nulo. La regla de integridad referencial es la que se refiere a las claves ajenas.
-30. **[2019]** Según Métrica v3, en un diagrama de flujo de datos, ¿qué componente representa una funcionalidad que tiene que llevar a cabo el sistema para transformar o manipular datos?
+28. **[2019]** Según Métrica v3, en un diagrama de flujo de datos, ¿qué componente representa una funcionalidad que tiene que llevar a cabo el sistema para transformar o manipular datos?
    - **Respuesta correcta:** Proceso.
    - **Clave:** En un DFD, el proceso transforma los datos de entrada en datos de salida. Las entidades externas son el origen o el destino de los datos y los almacenes, datos en reposo.
-31. **[2019]** En diseño de bases de datos, al conjunto de valores que puede tomar un atributo se le denomina:
+29. **[2019]** En diseño de bases de datos, al conjunto de valores que puede tomar un atributo se le denomina:
    - **Respuesta correcta:** Dominio
    - **Clave:** El dominio es el conjunto de valores válidos que puede tomar un atributo.
-32. **[2019]** ¿Cuál es uno de los motivos para aplicar la desnormalización en una base de datos?
+30. **[2019]** ¿Cuál es uno de los motivos para aplicar la desnormalización en una base de datos?
    - **Respuesta correcta:** Mejorar el rendimiento.
    - **Clave:** La desnormalización introduce redundancia de forma controlada para mejorar el rendimiento de las consultas, porque evita joins. A cambio aumentan el tamaño y el riesgo de anomalías.
-33. **[2019]** Indique cuál de las siguientes NO es una de las Reglas de Codd:
+31. **[2019]** Indique cuál de las siguientes NO es una de las Reglas de Codd:
    - **Respuesta correcta:** Regla de la inserción, actualización y supresión de bajo nivel.
    - **Clave:** La regla 7 de Codd es la de inserción, actualización y borrado de alto nivel (sobre conjuntos de filas), no de bajo nivel. Las demás opciones sí son reglas de Codd.
-34. **[2018]** Respecto a la descomposición en niveles de un DFD podemos decir que:
+32. **[2018]** Respecto a la descomposición en niveles de un DFD podemos decir que:
    - **Respuesta correcta:** El diagrama de contexto es el nivel más alto y delimita la frontera entre el sistema y el mundo exterior.
    - **Clave:** Los DFD se descomponen de arriba abajo (top-down): el diagrama de contexto (nivel 0) es el más alto y delimita la frontera del sistema con las entidades externas, y cada nivel siguiente detalla los procesos del anterior hasta los procesos primitivos.
-35. **[2018]** Según Métrica v3, en el modelo Entidad/Relación extendido las relaciones se definen por:
+33. **[2018]** Según Métrica v3, en el modelo Entidad/Relación extendido las relaciones se definen por:
    - **Respuesta correcta:** Cardinalidad, nombre, tipo de correspondencia.
    - **Clave:** Según la plantilla oficial, en el modelo E/R extendido de Métrica v3 las relaciones se definen por su cardinalidad, su nombre y su tipo de correspondencia.
-36. **[2018]** En un diagrama de flujo de datos, una entidad externa:
+34. **[2018]** En un diagrama de flujo de datos, una entidad externa:
    - **Respuesta correcta:** Representa un ente ajeno al sistema que proporciona o recibe información del mismo. Puede hacer referencia a departamentos, personas, máquinas, recursos u otros sistemas.
    - **Clave:** Una entidad externa es algo ajeno al sistema (persona, departamento, otro sistema) que envía o recibe información. La a) describe un almacén, la b) un proceso y la c), un proceso de control.
-37. **[2018]** Según Métrica v3, en el diagrama entidad relación extendido, para representar una jerarquía con subtipos que pueden solaparse, en el triángulo invertido hay que incluir el texto:
+35. **[2018]** Según Métrica v3, en el diagrama entidad relación extendido, para representar una jerarquía con subtipos que pueden solaparse, en el triángulo invertido hay que incluir el texto:
    - **Respuesta correcta:** O
    - **Clave:** Según la plantilla oficial, en la notación de Métrica v3 la jerarquía con subtipos que pueden solaparse se indica con una «O» (overlapping, solapada) dentro del triángulo invertido. Los subtipos exclusivos (disjuntos) se marcan de otra forma.
 
@@ -686,7 +680,7 @@ int n,i,s; s=1;n=5; for (i=1; i<=n; i++) { s=s*i;}
 
 ## Tema III.3: Lenguajes de interrogación de bases de datos. Estándar ANSI SQL. Procedimientos almacenados. Eventos y disparadores
 
-Es uno de los temas con mayor peso práctico del Bloque III (64 preguntas oficiales entre 2018 y 2025, clave tanto en la 1.ª parte como en el supuesto de Desarrollo). Abarca el estándar ANSI/ISO SQL (hasta ISO/IEC 9075:2023), la clasificación en DDL, DML, DCL y TCL, el orden lógico de evaluación de consultas, combinaciones (JOIN), agregaciones (GROUP BY y HAVING), subconsultas, CTEs y funciones de ventana, gestión de valores NULL, restricciones, vistas e índices, transacciones ACID con los cuatro niveles de aislamiento ANSI, procedimientos almacenados y funciones, disparadores (triggers DML, DDL y LOGON) y eventos programados en los SGBD más habituales de la AGE (Oracle, SQL Server, PostgreSQL y MySQL).
+Es uno de los temas con mayor peso práctico del Bloque III (53 preguntas oficiales entre 2018 y 2025, clave tanto en la 1.ª parte como en el supuesto de Desarrollo). Abarca el estándar ANSI/ISO SQL (hasta ISO/IEC 9075:2023), la clasificación en DDL, DML, DCL y TCL, el orden lógico de evaluación de consultas, combinaciones (JOIN), agregaciones (GROUP BY y HAVING), subconsultas, CTEs y funciones de ventana, gestión de valores NULL, restricciones, vistas e índices, transacciones ACID con los cuatro niveles de aislamiento ANSI, procedimientos almacenados y funciones, disparadores (triggers DML, DDL y LOGON) y eventos programados en los SGBD más habituales de la AGE (Oracle, SQL Server, PostgreSQL y MySQL).
 
 ### Ideas clave para el examen
 - Sublenguajes SQL: DDL (CREATE, ALTER, DROP, TRUNCATE), DML (SELECT, INSERT, UPDATE, DELETE, MERGE), DCL (GRANT, REVOKE y DENY en T-SQL) y TCL (COMMIT, ROLLBACK, SAVEPOINT).
@@ -741,6 +735,7 @@ Aunque la consulta se escribe empezando por SELECT, el motor SQL la evalúa en u
 - Funciones de manejo de nulos: COALESCE(a, b, c) devuelve el primer argumento NO NULL (estándar ANSI; equivalentes propietarios: NVL en Oracle, ISNULL en SQL Server, IFNULL en MySQL); NULLIF(a, b) devuelve NULL si a = b y a en caso contrario.
 - Operadores de filtro: LIKE usa % (cero o más caracteres) y _ (exactamente un carácter); BETWEEN x AND y es INCLUSIVO en ambos extremos; IN (lista) equivale a múltiples OR.
 - Limitación de filas por SGBD: estándar ANSI y Oracle 12c+ → FETCH FIRST 10 ROWS ONLY; PostgreSQL/MySQL → LIMIT 10 OFFSET 20; SQL Server → SELECT TOP(10) ... ORDER BY ... (preguntado en supuesto 2025 Extraordinario).
+- CASE convierte códigos en texto dentro de una consulta. Forma simple: CASE forma WHEN 'L' THEN 'Ingreso Libre' WHEN 'P' THEN 'Promoción Interna' ELSE 'Sin dato' END AS FormaAcceso (preguntado). Forma buscada: CASE WHEN nota >= 5 THEN 'Apto' ELSE 'No apto' END. Termina en END; sin ELSE, lo que no coincide da NULL. Es estándar ANSI; IIF(condición, a, b) es propio de SQL Server.
 
 ### 4. Combinaciones de tablas (JOIN) y operadores de conjuntos
 En el modelo relacional normalizado los datos están repartidos en varias tablas relacionadas por claves primarias y ajenas. Las cláusulas JOIN reconstruyen la información combinando filas.
@@ -844,6 +839,8 @@ Los supuestos de Desarrollo usan sentencias de los cuatro SGBD.
 
 - En MySQL y MariaDB, || es por defecto el operador lógico OR: 'a' || 'b' devuelve 0. Para concatenar, CONCAT(). Si un argumento es NULL, CONCAT devuelve NULL.
 - 5/2 da 2 en PostgreSQL y SQL Server (división entera), y 2.5 en MySQL y Oracle.
+- Importar un CSV en MySQL: LOAD DATA LOCAL INFILE 'inscripciones.csv' INTO TABLE Inscripcion FIELDS TERMINATED BY ';' LINES TERMINATED BY '\n' IGNORE 1 ROWS; (preguntado). LOCAL: el fichero está en el cliente. IGNORE 1 ROWS salta la cabecera. En PostgreSQL se usa COPY (o \copy en psql); en SQL Server, BULK INSERT o bcp; en Oracle, SQL*Loader.
+- Secuencias en Oracle: CREATE SEQUENCE seq_matricula START WITH 1 INCREMENT BY 1; y se usa con seq_matricula.NEXTVAL (preguntado).
 
 ### 12. Consultas resueltas paso a paso
 Datos: DEP(id, nom) con 1 TIC, 2 RRHH y 3 Legal. EMP(id, nom, sal, dep, jefe) con Ana (3000, dep 1, sin jefe), Luis (2000, dep 1, jefe Ana), Eva (2000, dep 2, jefe Ana), Juan (salario NULL, dep 2, jefe Eva) y Sara (1500, dep NULL, jefe Luis). Resultados obtenidos en PostgreSQL 16.
@@ -868,6 +865,7 @@ Datos: DEP(id, nom) con 1 TIC, 2 RRHH y 3 Legal. EMP(id, nom, sal, dep, jefe) co
 - Jerarquía con WITH RECURSIVE desde quien no tiene jefe: Ana nivel 1; Luis y Eva, nivel 2; Juan y Sara, nivel 3.
 - SAVEPOINT: UPDATE de Ana, SAVEPOINT a, DELETE de Sara, ROLLBACK TO a, COMMIT → el UPDATE se conserva y Sara sigue en la tabla.
 - Trigger BEFORE UPDATE que lanza una excepción si el salario baja: el UPDATE falla y el salario queda como estaba.
+- DML que ha caído: INSERT INTO Cuerpo (Codigo, Denominacion) VALUES ('TAI', 'Técnico Auxiliar'); UPDATE Ejercicio SET Duracion = Duracion * 1.1 (sube un 10 % en TODAS las filas si no hay WHERE); DELETE FROM tabla WHERE …. Para eliminar la tabla entera, DROP TABLE; ERASE TABLE no existe.
 
 ### 13. Funciones que se piden calcular
 | Expresión | Resultado | Detalle |
@@ -886,7 +884,7 @@ Datos: DEP(id, nom) con 1 TIC, 2 RRHH y 3 Legal. EMP(id, nom, sal, dep, jefe) co
 - Alias en el WHERE: SELECT nom AS n FROM emp WHERE n = 'Ana' da error, porque el WHERE se evalúa antes que el SELECT.
 
 ### 14. Cómo lo pregunta el tribunal del INAP
-Son 64 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:
+Son 53 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:
 
 - Clasificación DDL/DML/DCL/TCL: SELECT es DML; DENY y GRANT son DCL; DROP y TRUNCATE son DDL; ROLLBACK y SAVEPOINT son TCL; DELETE borra datos pero NO la estructura ni otros objetos de la BD.
 - Redacción de consultas reales en supuestos: INNER JOIN con clave ajena, GROUP BY + COUNT(*), HAVING sobre grupos, ALTER TABLE ... ADD CONSTRAINT ... UNIQUE, CREATE VIEW, CREATE USER ... IDENTIFIED BY (Oracle), SELECT TOP(10) ... ORDER BY (SQL Server) y DBCC CHECKIDENT.
@@ -916,6 +914,7 @@ Son 64 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:
 - Una condición sobre la tabla derecha en el WHERE convierte un LEFT JOIN en INNER JOIN.
 - SQL Server no tiene triggers BEFORE: solo AFTER (o FOR) e INSTEAD OF.
 - AVG(columna) divide entre los valores NO nulos.
+- UPDATE y DELETE sin WHERE afectan a TODAS las filas. INSERT usa VALUES; UPDATE usa SET.
 
 ### Flashcards de memorización rápida
 - **P:** ¿A qué sublenguaje SQL pertenecen SELECT, TRUNCATE, DENY y SAVEPOINT? **R:** SELECT = DML · TRUNCATE = DDL · DENY = DCL (T-SQL) · SAVEPOINT = TCL.
@@ -938,7 +937,7 @@ Son 64 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:
 - **P:** Contar empleados por departamento incluyendo los vacíos **R:** LEFT JOIN y COUNT(e.id), no COUNT(*).
 - **P:** DENY frente a GRANT en SQL Server **R:** DENY prevalece.
 
-### Preguntas oficiales reales INAP 2019-2025 (28 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (27 preguntas)
 1. **[2025]** ¿A qué tipo de comandos SQL pertenece la instrucción DENY en Transact-SQL?
    - **Respuesta correcta:** DCL.
    - **Clave:** En Transact-SQL, DENY pertenece al DCL junto con GRANT y REVOKE: niega explícitamente un permiso.
@@ -976,60 +975,57 @@ SELECT INSTR('Corporate Floor','or', 3, 2) "Prueba" FROM DUAL;
 12. **[2023]** En SQL, ¿cómo se pueden eliminar los datos en una tabla, pero no la propia definición de la tabla?
    - **Respuesta correcta:** DELETE
    - **Clave:** DELETE (sin WHERE) borra todas las filas pero mantiene la tabla; TRUNCATE hace lo mismo de forma más rápida. DROP TABLE elimina también la definición de la tabla.
-13. **[2023]** Señale qué paquete R en SQL Server Machine Learning Services permite realizar transformaciones y manipulaciones de datos, resúmenes estadísticos, visualizaciones y muchas formas de modelado:
-   - **Respuesta correcta:** Revoscaler
-   - **Clave:** RevoScaleR es el paquete de R para transformar datos, hacer estadística, visualizar y modelar a escala en SQL Server ML Services. revoscalepy es su equivalente en Python y MicrosoftML aporta algoritmos de machine learning.
-14. **[2019]** Teniendo una base de datos relacional, con una tabla "Empleados" con campos {Id, Nombre, Puesto, Salario,....}, indique cuál sería una forma válida de comenzar la creación de un Trigger en ANSI SQL, si lo que se quiere validar es un cambio de valor del campo "Salario":
+13. **[2019]** Teniendo una base de datos relacional, con una tabla "Empleados" con campos {Id, Nombre, Puesto, Salario,....}, indique cuál sería una forma válida de comenzar la creación de un Trigger en ANSI SQL, si lo que se quiere validar es un cambio de valor del campo "Salario":
    - **Respuesta correcta:** CREATE TRIGGER Validar_salario BEFORE UPDATE OF Salario ON Empleados
    - **Clave:** La sintaxis es CREATE TRIGGER nombre {BEFORE|AFTER} UPDATE OF columna ON tabla.
-15. **[2019]** Si utilizamos el gestor de base de datos Oracle (v.10g), ¿qué podríamos hacer si dentro de una transacción de la base de datos se quiere establecer un punto de recuperación?
+14. **[2019]** Si utilizamos el gestor de base de datos Oracle (v.10g), ¿qué podríamos hacer si dentro de una transacción de la base de datos se quiere establecer un punto de recuperación?
    - **Respuesta correcta:** Utilizar la sentencia SAVEPOINT y así definir un punto de salvaguarda dentro de una transacción.
    - **Clave:** SAVEPOINT nombre define un punto intermedio dentro de una transacción, y ROLLBACK TO SAVEPOINT nombre deshace los cambios hasta ese punto.
-16. **[2018]** Dada una tabla 'Personal' con una columna 'lugar', se quiere obtener el número de personas en cada lugar, cuando haya más de 10 personas en el mismo. Señale la sentencia SQL correcta:
+15. **[2018]** Dada una tabla 'Personal' con una columna 'lugar', se quiere obtener el número de personas en cada lugar, cuando haya más de 10 personas en el mismo. Señale la sentencia SQL correcta:
    - **Respuesta correcta:** SELECT lugar, Count(*) AS numPersonas FROM Personal GROUP BY lugar HAVING Count(*)>10
    - **Clave:** El filtro sobre un agregado se hace con HAVING tras GROUP BY; WHERE no admite funciones de agregado.
-17. **[2018]** En relación a las sentencias utilizadas en SQL y su tipología, indique la afirmación INCORRECTA:
+16. **[2018]** En relación a las sentencias utilizadas en SQL y su tipología, indique la afirmación INCORRECTA:
    - **Respuesta correcta:** Las sentencias de tipo DCL permiten la definición de estructuras de datos mediante CREATE TABLE o DROP TABLE.
    - **Clave:** CREATE y DROP son DDL (definición de datos); DCL son GRANT y REVOKE.
-18. **[2018]** Dado un procedimiento almacenado en SQL Server con la cabecera
+17. **[2018]** Dado un procedimiento almacenado en SQL Server con la cabecera
 CREATE PROCEDURE getEmployees @LastName varchar(50), @FirstName nvarchar(50)
 ¿Cuál NO sería una instrucción válida para ejecutar dicho procedimiento?
    - **Respuesta correcta:** EXEC getEmployees @LastName = N'Rojas', N'Pilar';
    - **Clave:** En T-SQL, si un parámetro se pasa por nombre (@param = valor), los siguientes también deben pasarse por nombre. Mezclarlos como en d) no es válido.
-19. **[2025]** En relación a SQL, indique cuál de los siguientes comandos permite asignar permisos a las tablas:
+18. **[2025]** En relación a SQL, indique cuál de los siguientes comandos permite asignar permisos a las tablas:
    - **Respuesta correcta:** GRANT
    - **Clave:** GRANT concede permisos (SELECT, INSERT, UPDATE…) sobre tablas y otros objetos y REVOKE los retira. Ambos pertenecen al DCL.
-20. **[2025]** En SQL, si se quiere restituir todas las modificaciones de datos realizadas desde el inicio de una transacción, o desde un punto de retorno, se debe usar la sentencia:
+19. **[2025]** En SQL, si se quiere restituir todas las modificaciones de datos realizadas desde el inicio de una transacción, o desde un punto de retorno, se debe usar la sentencia:
    - **Respuesta correcta:** ROLLBACK
    - **Clave:** ROLLBACK deshace los cambios de la transacción, completa o hasta un SAVEPOINT (ROLLBACK TO SAVEPOINT). SAVEPOINT solo marca el punto.
-21. **[2025]** En una base de datos relacional existe una tabla "Departamento". Si lo que se quiere validar es un cambio antes del evento, indique cuál sería una forma válida de comenzar la creación de un Trigger en el estándar ANSI SQL:
+20. **[2025]** En una base de datos relacional existe una tabla "Departamento". Si lo que se quiere validar es un cambio antes del evento, indique cuál sería una forma válida de comenzar la creación de un Trigger en el estándar ANSI SQL:
    - **Respuesta correcta:** CREATE TRIGGER Validar_cambio BEFORE UPDATE ON Departamento
    - **Clave:** Sintaxis estándar: CREATE TRIGGER nombre {BEFORE | AFTER} {INSERT | UPDATE [OF columnas] | DELETE} ON tabla. La palabra TABLE no va antes del nombre de la tabla y «OF» se usa para listar columnas, no la tabla.
-22. **[2024]** Referente a los comandos DML del lenguaje SQL, señale la respuesta correcta:
+21. **[2024]** Referente a los comandos DML del lenguaje SQL, señale la respuesta correcta:
    - **Respuesta correcta:** El comando SELECT es un comando DML.
    - **Clave:** DML (Data Manipulation Language) incluye SELECT, INSERT, UPDATE y DELETE. TRUNCATE y CREATE son DDL.
-23. **[2024]** Señale la respuesta INCORRECTA referente a los eventos en SQL:
+22. **[2024]** Señale la respuesta INCORRECTA referente a los eventos en SQL:
    - **Respuesta correcta:** Una vez que el evento se ha ejecutado hay que eliminarlo manualmente.
    - **Clave:** La afirmación incorrecta es la d): en MySQL, un evento puntual se elimina solo tras ejecutarse (ON COMPLETION NOT PRESERVE, la opción por defecto). Se crea con CREATE EVENT … ON SCHEDULE … DO ….
-24. **[2022]** La cláusula que se utiliza para especificar el criterio de ordenación de la respuesta a una consulta en SQL es:
+23. **[2022]** La cláusula que se utiliza para especificar el criterio de ordenación de la respuesta a una consulta en SQL es:
    - **Respuesta correcta:** ORDER BY
    - **Clave:** ORDER BY columna [ASC|DESC] ordena el resultado de una consulta y va al final de la sentencia SELECT.
-25. **[2019]** En SQL, ¿cuál es la sentencia correcta para actualizar la columna 'City' de la tabla 'Customers' con el valor 'PARIS'?
+24. **[2019]** En SQL, ¿cuál es la sentencia correcta para actualizar la columna 'City' de la tabla 'Customers' con el valor 'PARIS'?
    - **Respuesta correcta:** UPDATE Customers SET City='PARIS'
    - **Clave:** La sintaxis es UPDATE tabla SET columna = valor [WHERE condición]; sin WHERE afecta a todas las filas.
-26. **[2019]** En relación al lenguaje SQL, ¿cuál de las siguientes afirmaciones es verdadera?
+25. **[2019]** En relación al lenguaje SQL, ¿cuál de las siguientes afirmaciones es verdadera?
    - **Respuesta correcta:** GRANT es una sentencia de Lenguaje de Control de Datos (DCL).
    - **Clave:** GRANT y REVOKE son DCL. CREATE, ALTER y DROP son DDL e INSERT, UPDATE y DELETE son DML.
-27. **[2018]** En el estándar ANSI SQL, la cláusula HAVING:
+26. **[2018]** En el estándar ANSI SQL, la cláusula HAVING:
    - **Respuesta correcta:** Permite incluir condiciones en las consultas a los grupos definidos.
    - **Clave:** HAVING filtra los grupos que forma GROUP BY y puede usar funciones de agregado. DISTINCT elimina duplicados y WHERE filtra filas antes de agrupar.
-28. **[2018]** En ANSI SQL. De entre los siguientes, ¿qué privilegio NO es posible asignar utilizando el comando GRANT?
+27. **[2018]** En ANSI SQL. De entre los siguientes, ¿qué privilegio NO es posible asignar utilizando el comando GRANT?
    - **Respuesta correcta:** RESOURCES
    - **Clave:** Con GRANT se conceden privilegios sobre objetos como SELECT, INSERT, UPDATE, DELETE, REFERENCES o EXECUTE. RESOURCE es un rol predefinido de Oracle, no un privilegio de ANSI SQL.
 
 ## Tema III.4: Diseño y programación orientada a objetos: elementos, herencia, sobrecarga, ventajas e inconvenientes. Patrones de diseño. Lenguaje de modelado unificado (UML)
 
-Uno de los temas con más preguntas oficiales del Bloque III (más de 40 entre 2018 y 2025) y fijo en los supuestos prácticos de desarrollo. Hay que dominar los conceptos de la orientación a objetos (clase, objeto, encapsulación, herencia, polimorfismo, sobrecarga frente a sobrescritura, clases abstractas e interfaces), los principios de diseño SOLID y GRASP, los 23 patrones del GoF agrupados en creacionales, estructurales y de comportamiento, y UML 2.5: los 14 diagramas, la notación del diagrama de clases (visibilidad, multiplicidad, asociación, agregación, composición, generalización) y los diagramas de casos de uso, secuencia y estados que pide Métrica v3.
+Uno de los temas con más preguntas oficiales del Bloque III (38 preguntas oficiales entre 2018 y 2025) y fijo en los supuestos prácticos de desarrollo. Hay que dominar los conceptos de la orientación a objetos (clase, objeto, encapsulación, herencia, polimorfismo, sobrecarga frente a sobrescritura, clases abstractas e interfaces), los principios de diseño SOLID y GRASP, los 23 patrones del GoF agrupados en creacionales, estructurales y de comportamiento, y UML 2.5: los 14 diagramas, la notación del diagrama de clases (visibilidad, multiplicidad, asociación, agregación, composición, generalización) y los diagramas de casos de uso, secuencia y estados que pide Métrica v3.
 
 ### Ideas clave para el examen
 - Clase = plantilla (atributos y métodos). Objeto o instancia = ejemplar concreto de una clase con su propio estado, comportamiento e identidad.
@@ -1389,13 +1385,13 @@ En los supuestos el tribunal enseña un fragmento de código o describe un probl
 
 ## Tema III.5: Arquitectura Java EE/Jakarta EE y plataforma .NET: componentes, persistencia, seguridad e interfaces
 
-Tema troncal del Bloque III con altísima presencia en el test y en el supuesto práctico de Desarrollo (67 preguntas oficiales entre 2018 y 2025). Cubre los dos grandes ecosistemas empresariales utilizados en la Administración General del Estado: la arquitectura Java / Jakarta EE (JVM, compilador JIT, perfiles de Jakarta EE, transición javax.* a jakarta.*, Servlets, Faces, CDI, EJB, JAX-RS, JMS, JPA/Hibernate/EclipseLink, JDBC y sus 4 tipos de drivers, JAXB, StAX, MicroProfile, Spring Boot, Maven y servidores de aplicaciones) y la plataforma .NET de código abierto (CLI, CLR, CIL, CTS, CLS, ensamblados bajo demanda, lenguajes C#/F#/VB, NuGet, ASP.NET Core, Razor, Blazor, ADO.NET, Entity Framework Core, .NET MAUI, POCO, tipos anulables, seguridad y despliegue).
+Tema troncal del Bloque III con altísima presencia en el test y en el supuesto práctico de Desarrollo (56 preguntas oficiales entre 2018 y 2025). Cubre los dos grandes ecosistemas empresariales utilizados en la Administración General del Estado: la arquitectura Java / Jakarta EE (JVM, compilador JIT, perfiles de Jakarta EE, transición javax.* a jakarta.*, Servlets, Faces, CDI, EJB, JAX-RS, JMS, JPA/Hibernate/EclipseLink, JDBC y sus 4 tipos de drivers, JAXB, StAX, MicroProfile, Spring Boot, Maven y servidores de aplicaciones) y la plataforma .NET de código abierto (CLI, CLR, CIL, CTS, CLS, ensamblados bajo demanda, lenguajes C#/F#/VB, NuGet, ASP.NET Core, Razor, Blazor, ADO.NET, Entity Framework Core, .NET MAUI, POCO, tipos anulables, seguridad y despliegue).
 
 ### Ideas clave para el examen
 - Versiones vigentes (diciembre 2026): Java 25 LTS (sept. 2025, tras Java 21 LTS y 17 LTS), Jakarta EE 11 (Platform GA junio 2025), .NET 10 LTS (nov. 2025, soporte hasta nov. 2028) y .NET 11 STS (nov. 2026). En .NET las versiones pares son LTS (3 años) y las impares STS (2 años).
 - En la JVM y en el CLR, el compilador JIT (Just-In-Time) traduce el bytecode (.class) o el código intermedio (CIL/MSIL) a código máquina nativo en tiempo de ejecución.
 - Jakarta EE es la evolución de Java EE bajo la Eclipse Foundation. Desde Jakarta EE 9 el espacio de nombres cambió de javax.* a jakarta.* (las preguntas INAP anteriores a 2022 aún citan javax.ejb). OJO: los paquetes de Java SE NO cambiaron: javax.sql, javax.naming y javax.xml.stream siguen siendo javax.
-- Equivalencias clave de examen: JVM ↔ CLR · Bytecode ↔ CIL/MSIL · JAR/WAR/EAR ↔ Ensamblado (.dll/.exe) · Maven/Gradle ↔ NuGet (dotnet add package) · Jakarta Persistence (JPA) ↔ Entity Framework Core · JDBC ↔ ADO.NET.
+- Equivalencias clave de examen: JVM ↔ CLR · Bytecode ↔ CIL/MSIL · JAR/WAR/EAR ↔ Ensamblado (.dll/.exe) · Maven/Gradle ↔ NuGet (dotnet package add) · Jakarta Persistence (JPA) ↔ Entity Framework Core · JDBC ↔ ADO.NET.
 - Drivers JDBC: Tipo 1 (puente JDBC-ODBC, obsoleto), Tipo 2 (API nativa del cliente de BD), Tipo 3 (protocolo de red + middleware) y Tipo 4 (100 % puro Java, protocolo nativo directo del SGBD).
 - Los ensamblados en .NET son la unidad mínima de despliegue, versionado y seguridad, y solo se cargan en memoria cuando son necesarios.
 - En .NET 10/11 se programa en C#, F# (multiparadigma/funcional) y Visual Basic. ASP.NET Core usa Razor (.cshtml) para vistas y .NET MAUI para aplicaciones multiplataforma de escritorio y móvil.
@@ -1483,6 +1479,8 @@ En la Administración del Estado conviven servidores Jakarta EE tradicionales co
 
 - Logging en Java: SLF4J actúa como fachada estándar sobre implementaciones como Logback o Apache Log4j 2 (la Apache Software Foundation mantiene proyectos como Tomcat, Maven, Log4j, Commons, Struts, Kafka o HTTPClient; ojo con distractores inventados en el test como «Mockete» o «Ruby Hibernation»).
 - Pruebas unitarias en Java: JUnit (ejecución de tests) y Mockito (creación de mocks).
+- Clientes de servicios web en Java: Apache CXF genera el cliente SOAP a partir del WSDL (herramienta wsdl2java) y también implementa JAX-RS (preguntado en 2024). No lo confundas con Xerces (analizador de XML), Xalan (transformaciones XSLT) ni Flink (procesamiento de flujos de datos).
+- JavaBean y Enterprise JavaBean no son lo mismo: un JavaBean es una clase Java normal, con constructor sin argumentos, propiedades con get y set, y serializable; un EJB es un componente de negocio que gestiona el contenedor (javax.ejb, hoy jakarta.ejb).
 
 ### 6. Plataforma .NET: evolución histórica, código abierto y lenguajes
 Microsoft lanzó originalmente .NET Framework (2002) exclusivamente para Windows (su última versión es la 4.8.1, en mantenimiento). Para dar soporte multiplataforma (Windows, Linux y macOS) y código abierto bajo licencia MIT, Microsoft creó .NET Core (2016) y, a partir de .NET 5 (2020), unificó toda la plataforma bajo el nombre único .NET.
@@ -1491,7 +1489,7 @@ Ciclo de vida: cada noviembre sale una versión mayor; las versiones PARES son L
 
 - .NET es un proyecto de código abierto (open source) liderado por Microsoft y la .NET Foundation.
 - Entornos de desarrollo: Microsoft Visual Studio (IDE completo en Windows) y Visual Studio Code (editor ligero multiplataforma con C# Dev Kit).
-- CLI de .NET (dotnet): herramienta unificada en línea de comandos para crear proyectos (dotnet new), compilar (dotnet build), ejecutar (dotnet run), probar (dotnet test), publicar (dotnet publish) y gestionar paquetes NuGet (dotnet add package <paquete>).
+- CLI de .NET (dotnet): herramienta unificada en línea de comandos para crear proyectos (dotnet new), compilar (dotnet build), ejecutar (dotnet run), probar (dotnet test), publicar (dotnet publish) y gestionar paquetes NuGet. Desde .NET 10 la forma principal es dotnet package add <paquete> («sustantivo primero»); la clásica, dotnet add package <paquete>, sigue funcionando.
 
 ### 7. Arquitectura interna de .NET: CLI, CLR, CIL, CTS, CLS y ensamblados
 La arquitectura de .NET se apoya en el estándar ECMA-335 (Common Language Infrastructure, CLI), que especifica el formato del código ejecutable y el entorno que lo ejecuta, el VES (Virtual Execution System). El CLR es la implementación de Microsoft de ese entorno. Cuando compilas código C#, F# o VB no se genera código máquina directo (salvo compilación Native AOT), sino un código intermedio independiente de la CPU llamado CIL (Common Intermediate Language, históricamente MSIL) empaquetado junto con metadatos dentro de un ensamblado (.dll o .exe).
@@ -1508,7 +1506,7 @@ En tiempo de ejecución interviene el CLR (Common Language Runtime), la máquina
 | Ensamblado (Assembly) | .dll / .exe | Unidad mínima de despliegue, versionado y carga: uno o varios ficheros (módulos) con UN solo manifiesto, metadatos y CIL. Solo se carga en memoria si se necesita |
 
 - Espacios de nombres (namespaces): mecanismo lógico para organizar clases y evitar colisiones de nombres (no equivalen necesariamente a un único fichero físico).
-- NuGet: gestor de paquetes oficial del ecosistema .NET (equivalente a Maven/npm). Comando para instalar una librería como iText: dotnet add package iText.
+- NuGet: gestor de paquetes oficial del ecosistema .NET (equivalente a Maven/npm). Comando para instalar una librería como iText: dotnet package add iText (hasta .NET 9, dotnet add package iText).
 - POCO (Plain Old CLR Object): clase sencilla de dominio sin dependencias de frameworks ni atributos de persistencia acoplados; contiene propiedades y lógica simple (ojo con preguntas sobre limitaciones de POCO en serialización/ORM).
 - Detalles de C# preguntados en supuestos TAI: tipos valor anulables con «?» (int? Telefono permite almacenar null), liberación determinista de recursos (IDisposable) mediante bloque using (SqlConnection conn = new SqlConnection(cs)) { ... } que garantiza la llamada a Dispose(), conversión de texto a fecha/número con Parse/TryParse (DateTime.Parse), y programación orientada a aspectos (POA) en .NET con herramientas como PostSharp.
 
@@ -1555,7 +1553,7 @@ El tribunal cruza a menudo los términos de una y otra plataforma.
 | Código intermedio | Bytecode (.class) | CIL / MSIL |
 | Compilación en ejecución | JIT Compiler | JIT Compiler (RyuJIT) + opción Native AOT |
 | Unidad de empaquetado | JAR / WAR / EAR | Ensamblado (.dll / .exe) |
-| Gestor de paquetes | Maven / Gradle | NuGet (dotnet add package) |
+| Gestor de paquetes | Maven / Gradle | NuGet (dotnet package add) |
 | Acceso BD bajo nivel | JDBC (Drivers tipos 1–4) | ADO.NET (Connection, Command, DataReader) |
 | ORM estándar | Jakarta Persistence (JPA: Hibernate, EclipseLink) | Entity Framework Core (EF Core) |
 | Web / Vistas / APIs | Servlet, Faces (JSF), JAX-RS, Spring Boot | ASP.NET Core, Razor, Blazor, Minimal APIs |
@@ -1578,6 +1576,7 @@ Ejecutado con Java 21.
 - Entidad JPA mínima: @Entity public class Libro { @Id @GeneratedValue private Long id; @ManyToOne private Autor autor; }. Necesita @Entity, un @Id y un constructor sin argumentos (público o protegido).
 - JPQL usa nombres de clases y atributos: SELECT l FROM Libro l WHERE l.autor.nombre = :n. SQL usaría la tabla y la columna.
 - Interfaces: class C implements A, B es válido; class C extends A, B no compila si A y B son clases. Una interfaz puede tener métodos default con código desde Java 8.
+- Streams: asientos.stream().filter(n -> n.getAnio() == 2026).count() cuenta los elementos que cumplen la condición (preguntado). sum() no existe en un Stream de objetos: hay que pasar antes a IntStream con mapToInt. La lista original no cambia y nada se ejecuta hasta la operación terminal (count, collect, forEach).
 
 ### 13. Código resuelto en C# y .NET
 Ejecutado con .NET 10.
@@ -1595,16 +1594,19 @@ Ejecutado con .NET 10.
 
 - using (var r = new R()) { … }: al salir del bloque se llama a Dispose(), aunque haya una excepción.
 - Un case con código y sin break no compila: error CS0163.
-- Ciclo con la CLI: dotnet new webapi → dotnet add package → dotnet build → dotnet test → dotnet publish. Equivale en Maven a: archetype:generate → dependencia en pom.xml → compile → test → package.
+- Ciclo con la CLI: dotnet new webapi → dotnet package add → dotnet build → dotnet test → dotnet publish. Equivale en Maven a: archetype:generate → dependencia en pom.xml → compile → test → package.
 - ADO.NET: ExecuteReader para SELECT con filas, ExecuteScalar para un único valor (COUNT) y ExecuteNonQuery para INSERT, UPDATE y DELETE: devuelve el número de filas afectadas.
 - Ciclo de soporte: un proyecto que empieza en diciembre de 2026 y no quiere migrar cada año elige .NET 10, que es LTS. .NET 11 (STS) termina en la misma fecha, el 14-11-2028.
+- Asincronía: un método asíncrono se declara con async y devuelve Task, o Task<T> si da un valor; dentro se usa await. Correcto: async Task DevolverDato() (preguntado). «async Thread<int>» no existe y await no va en la declaración. await libera el hilo mientras espera; no crea uno nuevo.
+- Consulta asíncrona con Entity Framework Core: await context.Usuarios.Where(u => u.Apellido1.Contains(texto)).ToListAsync(); (preguntado). Contains se traduce a LIKE en SQL.
+- Trazas: ILogger tiene un método por nivel: LogTrace, LogDebug, LogInformation, LogWarning, LogError y LogCritical. Correcto: logger.LogInformation("…") (preguntado). LogWarn no existe.
 
 ### 14. Cómo lo pregunta el tribunal del INAP
-Son 67 preguntas oficiales entre 2018 y 2025, en la primera parte y en los supuestos. Se repiten:
+Son 56 preguntas oficiales entre 2018 y 2025, en la primera parte y en los supuestos. Se repiten:
 
 - Definiciones de arquitectura interna: qué hace el JIT (compila código intermedio a código máquina en tiempo de ejecución), qué hace el CLR (excepciones, memoria, hilos), cómo cargan los ensamblados (bajo demanda, solo si se necesitan) y qué es .NET (plataforma abierta y multiplataforma de Microsoft).
 - Versiones y lenguajes vigentes: lenguajes de .NET 10 (C#, F# y Visual Basic), última versión LTS de .NET (en 2024 fue .NET 8; hoy en diciembre de 2026 la última LTS es .NET 10) y qué es .NET MAUI o Razor.
-- Equivalencias y herramientas: homólogo de Entity Framework Core en Jakarta EE (Jakarta Persistence / JPA), implementaciones de JPA (Hibernate, EclipseLink), qué es NuGet y cómo se instala un paquete (dotnet add package), qué es Spring Boot y cómo se ejecuta con Maven (mvn spring-boot:run).
+- Equivalencias y herramientas: homólogo de Entity Framework Core en Jakarta EE (Jakarta Persistence / JPA), implementaciones de JPA (Hibernate, EclipseLink), qué es NuGet y cómo se instala un paquete (dotnet package add), qué es Spring Boot y cómo se ejecuta con Maven (mvn spring-boot:run).
 - Drivers JDBC y acceso a datos: diferenciar los 4 tipos de drivers JDBC (especialmente tipo 3 middleware vs. tipo 4 puro Java), paquetes javax.naming y javax.sql para DataSource/JNDI, y los 4 objetos de ADO.NET (cazando distractores falsos como «Operation»).
 - Código y XML en el supuesto de Desarrollo: @Entity en JPA, bloques using para IDisposable en C#, tipos anulables (int?), DateTime.Parse, Set sin duplicados en Java, JAXB (XML↔clases) y StAX (streaming XML).
 
@@ -1624,7 +1626,7 @@ Son 67 preguntas oficiales entre 2018 y 2025, en la primera parte y en los supue
 - En colecciones Java, Set NO admite duplicados (List sí los admite).
 - StAX es streaming XML tipo pull; SAX es tipo push; DOM carga todo el documento en memoria; JAXB mapea XML a clases Java.
 - En C#, un tipo de valor como int no acepta null por defecto; para hacerlo anulable se escribe int? (Nullable<int>).
-- NuGet es el gestor de paquetes de .NET (no de Java); el comando CLI moderno es dotnet add package <nombre>.
+- NuGet es el gestor de paquetes de .NET (no de Java); la orden moderna (.NET 10) es dotnet package add <nombre>, que es la que dio por buena el examen extraordinario de 2025 frente a dotnet add package <nombre>, la clásica, que también funciona.
 - javax.sql y javax.naming NO pasaron a jakarta: son de Java SE, no de Jakarta EE.
 - En C#, == entre string compara el contenido; en Java compara referencias.
 - struct es tipo valor y class tipo referencia: al asignar, el primero se copia.
@@ -1642,7 +1644,7 @@ Son 67 preguntas oficiales entre 2018 y 2025, en la primera parte y en los supue
 - **P:** ¿Qué es .NET MAUI? **R:** Framework multiplataforma de .NET para crear aplicaciones nativas móviles (Android, iOS) y de escritorio (Windows, macOS) desde un único código.
 - **P:** ¿Qué es Razor en ASP.NET Core? **R:** Sintaxis de plantillas (.cshtml/.razor) que mezcla HTML y C# (con @) para generar vistas web dinámicas.
 - **P:** ¿Qué diferencia hay entre WAR, JAR y EAR en Java? **R:** JAR empaqueta bibliotecas/clases o apps autocontenidas; WAR empaqueta una aplicación web; EAR agrupa varios WAR y módulos empresariales.
-- **P:** ¿Qué comando de Maven arranca una aplicación Spring Boot y qué comando .NET añade un paquete NuGet? **R:** Spring Boot: mvn spring-boot:run · .NET NuGet: dotnet add package <NombrePaquete>.
+- **P:** ¿Qué comando de Maven arranca una aplicación Spring Boot y qué comando .NET añade un paquete NuGet? **R:** Spring Boot: mvn spring-boot:run · .NET NuGet: dotnet package add <NombrePaquete> (hasta .NET 9, dotnet add package).
 - **P:** ¿Qué paquetes Java se usan para obtener una conexión a BD por JNDI/DataSource? **R:** javax.naming (JNDI) y javax.sql (DataSource).
 - **P:** ¿Qué especificación complementa a Jakarta EE para microservicios? **R:** Eclipse MicroProfile (Config, Health, Fault Tolerance, JWT, OpenAPI, Telemetry; hasta la 6.1, también Metrics).
 - **P:** Diferencia entre JAXB y StAX en Java **R:** JAXB mapea elementos XML a clases/objetos Java; StAX procesa documentos XML en flujo (streaming) tipo pull.
@@ -1652,8 +1654,9 @@ Son 67 preguntas oficiales entre 2018 y 2025, en la primera parte y en los supue
 - **P:** ExecuteReader, ExecuteScalar y ExecuteNonQuery **R:** Filas; un único valor; número de filas afectadas.
 - **P:** Parse y TryParse en C# **R:** Parse lanza FormatException; TryParse devuelve false.
 - **P:** ¿Qué sustituye a Metrics en MicroProfile 7? **R:** Telemetry (OpenTelemetry).
+- **P:** ¿Cómo se declara en C# un método asíncrono que no devuelve ningún valor? **R:** async Task Metodo(). Si devuelve un entero: async Task<int> Metodo().
 
-### Preguntas oficiales reales INAP 2019-2025 (28 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (29 preguntas)
 1. **[2025]** ¿Cuál es el componente encargado de compilar el código intermedio a código máquina en tiempo de ejecución en la arquitectura Java EE/Jakarta EE?
    - **Respuesta correcta:** El JIT (Just-In-Time Compiler).
    - **Clave:** La JVM compila a código máquina en tiempo de ejecución el bytecode más usado mediante el compilador JIT (Just-In-Time). El recolector de basura libera memoria y el bytecode es el código intermedio.
@@ -1738,6 +1741,9 @@ Son 67 preguntas oficiales entre 2018 y 2025, en la primera parte y en los supue
 28. **[2018]** En la plataforma .NET, ¿cuál es la unidad mínima de ejecución en el CLR?
    - **Respuesta correcta:** Assembly
    - **Clave:** El ensamblado (assembly, .dll o .exe) es la unidad mínima de despliegue, versionado y ejecución del CLR. Contiene el código MSIL y un manifiesto con sus metadatos.
+29. **[2018]** La API de Java para la implementación de servicios web RestFul es:
+   - **Respuesta correcta:** JAX-RS
+   - **Clave:** JAX-RS (hoy Jakarta RESTful Web Services) es la API de Java para servicios REST. JTA es para transacciones, JPA para persistencia y JSTL, la librería de etiquetas de JSP.
 
 ## Tema III.6: Arquitectura cliente/servidor y multicapa; arquitecturas de servicios web y protocolos asociados
 
@@ -1843,6 +1849,7 @@ Un servicio web es un componente software que ofrece funcionalidad a través de 
 - Pila WS-*: WS-Security (OASIS: firma y cifrado XML de los mensajes y tokens de seguridad: usuario/contraseña, X.509, SAML), WS-Trust (emisión de tokens por un STS), WS-SecureConversation (establecer y compartir contextos de seguridad y derivar claves de sesión), WS-Policy, WS-Addressing, WS-ReliableMessaging, WS-AtomicTransaction y WS-I Basic Profile (interoperabilidad).
 - Java: wsimport genera las clases cliente a partir de un WSDL (-p indica el paquete, -d el directorio de salida, -keep conserva los fuentes): wsimport -p notificaciones notifica.wsdl. wsgen hace lo contrario: genera los artefactos del servicio a partir de la clase. xjc genera clases desde un XSD. Desde Java 11 estas herramientas ya NO vienen en el JDK: se añaden con la implementación de JAX-WS (Metro) y de JAXB.
 - En la Administración: Cl@ve, GEISER, Notific@ y la Plataforma de Intermediación (protocolo SCSP, Sustitución de Certificados en Soporte Papel, versión 3), además de SIR y @firma, exponen servicios SOAP firmados con WS-Security, y cada vez más REST.
+- Adjuntos binarios en SOAP: MTOM (mecanismo de transmisión) usa XOP (XML-binary Optimized Packaging), que saca los datos binarios del XML y los envía como partes MIME, sin el aumento de tamaño de base64. El resultado es un «paquete XOP» (XOP Package), preguntado en 2023.
 
 ### 6. REST y API web
 REST (Representational State Transfer) es un estilo arquitectónico definido por Roy Fielding en su tesis doctoral (2000). Una API REST expone recursos identificados por URI que se manipulan mediante representaciones (JSON, XML) con los métodos de HTTP.
@@ -1993,7 +2000,7 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 - **P:** ¿Qué define el origen en la web? **R:** Esquema, host y puerto. La ruta no cuenta.
 - **P:** Orden de WSDL 1.1 **R:** types, message, portType, binding, service (con port).
 
-### Preguntas oficiales reales INAP 2019-2025 (18 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (19 preguntas)
 1. **[2025]** ¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?
    - **Respuesta correcta:** Ser un lenguaje XML para describir servicios web, permitiendo describir el servicio a partir de un modelo abstracto de lo que ofrece.
    - **Clave:** WSDL 2.0 es un lenguaje XML para describir servicios web a partir de un modelo abstracto (interfaces y operaciones) y su vinculación concreta. La opción b) describe SOAP, la c) HTTP/REST y la d) WebSocket.
@@ -2015,43 +2022,46 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 7. **[2023]** Señale la afirmación correcta con respecto a WSIL:
    - **Respuesta correcta:** Es un método alternativo al descubrimiento de servicios Web.
    - **Clave:** WSIL (WS-Inspection Language) es un método alternativo a UDDI para descubrir servicios web, mediante documentos de inspección publicados en el propio sitio. La c) describe UDDI y la d), la organización WS-I.
-8. **[2019]** ¿Cuál NO es una característica de los servicios REST?
+8. **[2023]** ¿Qué término está relacionado con XML-binary Optimized Packaging (XOP)?
+   - **Respuesta correcta:** XOP Package
+   - **Clave:** XOP empaqueta los datos binarios de un documento XML fuera del infoset, en un «XOP Package» (normalmente MIME multipart, como en MTOM), y los referencia con xop:Include.
+9. **[2019]** ¿Cuál NO es una característica de los servicios REST?
    - **Respuesta correcta:** Usa la especificación UDDI para publicar y encontrar información sobre los servicios web expuestos.
    - **Clave:** UDDI pertenece al mundo SOAP/WSDL, no a REST. REST usa explícitamente los métodos HTTP, no guarda estado en el servidor y admite varios formatos, como JSON y XML.
-9. **[2018]** En un documento WSDL, ¿cómo se denomina la operación que describe un servicio en el que se recibe un mensaje pero no se responde?
+10. **[2018]** En un documento WSDL, ¿cómo se denomina la operación que describe un servicio en el que se recibe un mensaje pero no se responde?
    - **Respuesta correcta:** One-way.
    - **Clave:** En WSDL 1.1 la operación one-way recibe un mensaje sin responder; notification es la inversa (el servicio envía sin recibir).
-10. **[2018]** En cuanto a la tecnología REST utilizada para la construcción de sistemas con arquitectura orientada a servicios, indique la opción INCORRECTA:
+11. **[2018]** En cuanto a la tecnología REST utilizada para la construcción de sistemas con arquitectura orientada a servicios, indique la opción INCORRECTA:
    - **Respuesta correcta:** A pesar de la gran variedad de tipos de datos que podemos mandar con REST, no es posible utilizar el formato XML.
    - **Clave:** REST es independiente del formato: puede usar JSON, XML u otros.
-11. **[2018]** ¿Cuál de los siguientes NO es un elemento en el esqueleto base de un mensaje SOAP 1.2?
+12. **[2018]** ¿Cuál de los siguientes NO es un elemento en el esqueleto base de un mensaje SOAP 1.2?
    - **Respuesta correcta:** Title
    - **Clave:** Un mensaje SOAP tiene Envelope, Header (opcional) y Body (y Fault para errores); no existe Title.
-12. **[2025]** En una arquitectura microservicios con Jakarta EE, ¿qué especificación se utiliza para crear servicios REST?
+13. **[2025]** En una arquitectura microservicios con Jakarta EE, ¿qué especificación se utiliza para crear servicios REST?
    - **Respuesta correcta:** Jakarta RESTful Web Services.
    - **Clave:** Jakarta RESTful Web Services (antes JAX-RS) es la especificación para crear servicios REST con anotaciones como @Path o @GET.
-13. **[2025]** ¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?
+14. **[2025]** ¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?
    - **Respuesta correcta:** Ser un lenguaje XML para describir servicios web, permitiendo describir el servicio a partir de un modelo abstracto de lo que ofrece.
    - **Clave:** WSDL 2.0 es un lenguaje XML para describir servicios web a partir de un modelo abstracto (interfaces y operaciones) y su vinculación concreta. La opción b) describe SOAP, la c) HTTP/REST y la d) WebSocket.
-14. **[2024]** Señale la opción correcta sobre la arquitectura de servicios web REST:
+15. **[2024]** Señale la opción correcta sobre la arquitectura de servicios web REST:
    - **Respuesta correcta:** En la arquitectura REST, el servicio no almacena información sobre el estado del cliente entre peticiones.
    - **Clave:** REST es sin estado: cada petición contiene todo lo necesario y el servidor no guarda el contexto del cliente entre peticiones. Está orientada a recursos identificados por URI y usa HTTP.
-15. **[2022]** En una arquitectura cliente/servidor, cuál de las siguientes afirmaciones es INCORRECTA en el ámbito de las arquitecturas multinivel:
+16. **[2022]** En una arquitectura cliente/servidor, cuál de las siguientes afirmaciones es INCORRECTA en el ámbito de las arquitecturas multinivel:
    - **Respuesta correcta:** Menor coste de comunicaciones ya que consumen menos ancho de banda.
    - **Clave:** La afirmación incorrecta es la d): al haber más niveles hay más comunicación entre ellos, así que el coste de comunicaciones no disminuye. Las ventajas son la flexibilidad, la escalabilidad y la extensibilidad.
-16. **[2022]** Señale la afirmación correcta con respecto a WSIL:
+17. **[2022]** Señale la afirmación correcta con respecto a WSIL:
    - **Respuesta correcta:** Es un método alternativo al descubrimiento de servicios Web.
    - **Clave:** WSIL (WS-Inspection Language) es un método alternativo a UDDI para descubrir servicios web, mediante documentos de inspección publicados en el propio sitio. La c) describe UDDI y la d), la organización WS-I.
-17. **[2018]** La API de Java para la implementación de servicios web RestFul es:
-   - **Respuesta correcta:** JAX-RS
-   - **Clave:** JAX-RS (hoy Jakarta RESTful Web Services) es la API de Java para servicios REST. JTA es para transacciones, JPA para persistencia y JSTL, la librería de etiquetas de JSP.
-18. **[2018]** De la pila de especificaciones de los servicios web, indique cuál de los siguientes lenguajes se utiliza para la descripción de los mismos:
+18. **[2019]** ¿Cuál de los siguientes protocolos está asociado al descubrimiento de servicios web?
+   - **Respuesta correcta:** UDDI (Universal Description Discovery and Integration).
+   - **Clave:** UDDI es el registro para publicar y descubrir servicios web SOAP/WSDL. LLDP descubre vecinos en la capa 2 y SSDP se usa en UPnP.
+19. **[2018]** De la pila de especificaciones de los servicios web, indique cuál de los siguientes lenguajes se utiliza para la descripción de los mismos:
    - **Respuesta correcta:** WSDL
    - **Clave:** WSDL describe un servicio web: sus operaciones, mensajes, tipos y puntos de acceso. SOAP es el protocolo de mensajes y UDDI, el registro de servicios.
 
 ## Tema III.7: Aplicaciones web de front-end y de servidor, multiplataforma y multidispositivo. HTML, XML, navegadores y lenguajes de script
 
-Es el segundo tema más preguntado del examen (78 preguntas oficiales entre 2018 y 2025, muchas en el supuesto del Bloque III). Cubre la arquitectura de las aplicaciones web (cliente-servidor, SPA, SSR, APIs); HTTP (métodos, códigos y cabeceras); HTML5 (estructura, semántica, formularios, multimedia y APIs); CSS3 (especificidad, modelo de caja, Flexbox, Grid, unidades y diseño adaptable); JavaScript y TypeScript (tipos, ámbito, asincronía, DOM, JSON); los frameworks de front-end (Angular, React, Vue); los navegadores y sus motores; XML con DTD, XSD, XPath y XSLT; el desarrollo de servidor y las sesiones (PHP, Java, .NET, Python, Node.js), la seguridad web básica y las aplicaciones multiplataforma (nativas, híbridas, multiplataforma y PWA).
+Es el tema más preguntado del examen (74 preguntas oficiales entre 2018 y 2025, muchas en el supuesto del Bloque III). Cubre la arquitectura de las aplicaciones web (cliente-servidor, SPA, SSR, APIs); HTTP (métodos, códigos y cabeceras); HTML5 (estructura, semántica, formularios, multimedia y APIs); CSS3 (especificidad, modelo de caja, Flexbox, Grid, unidades y diseño adaptable); JavaScript y TypeScript (tipos, ámbito, asincronía, DOM, JSON); los frameworks de front-end (Angular, React, Vue); los navegadores y sus motores; XML con DTD, XSD, XPath y XSLT; el desarrollo de servidor y las sesiones (PHP, Java, .NET, Python, Node.js), la seguridad web básica y las aplicaciones multiplataforma (nativas, híbridas, multiplataforma y PWA).
 
 ### Ideas clave para el examen
 - Motores de renderizado: Blink (Chrome, Edge, Opera), Gecko (Firefox) y WebKit (Safari). Motores JavaScript: V8, SpiderMonkey y JavaScriptCore.
@@ -2131,6 +2141,7 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 - Multimedia: <video controls> y <audio controls> con varios <source> (el navegador usa el primer formato que soporta: MP4/H.264, WebM/VP9 o AV1, Ogg) y <track> para subtítulos (WebVTT). El texto dentro del elemento solo se ve si el navegador no lo soporta.
 - Gráficos: <canvas> (mapa de bits que se dibuja con JavaScript) y SVG (gráficos vectoriales en XML, accesibles y escalables).
 - APIs del navegador: Web Storage (localStorage, persistente por origen, y sessionStorage, por pestaña; unos 5 MB, solo texto), IndexedDB (base de datos NoSQL en el navegador), Geolocation, History (pushState para las SPA), Fetch, Web Workers (JavaScript en segundo plano), Service Workers (proxy programable para caché y funcionamiento sin conexión), Notifications y Push, Drag and Drop, WebRTC (audio, vídeo y datos entre navegadores) y WebAssembly (código compilado de alto rendimiento).
+- Más controles preguntados: <input type="color"> muestra un selector de color; <audio controls autoplay><source src="a.mp3" type="audio/mpeg"></audio> reproduce al cargar y deja controles al usuario (muchos navegadores bloquean el inicio automático con sonido).
 
 ### 5. CSS3: selectores, especificidad y modelo de caja
 - Formas de aplicar CSS: en línea (atributo style), interna (<style>) y externa (<link rel="stylesheet">, la recomendada). Cascada: importancia (!important), especificidad y, a igualdad, la última regla declarada.
@@ -2139,6 +2150,7 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 - Modelo de caja: content + padding + border + margin. Con box-sizing: content-box (por defecto) el width solo incluye el contenido; con border-box incluye padding y borde. Los márgenes verticales adyacentes colapsan.
 - display: block, inline, inline-block, none (no ocupa espacio), flex, grid. visibility: hidden oculta pero mantiene el espacio.
 - position: static (por defecto), relative (respecto a su posición normal), absolute (respecto al ancestro posicionado más cercano), fixed (respecto a la ventana) y sticky (relativo hasta un umbral de desplazamiento y luego fijo). z-index ordena las capas.
+- Propiedades que han caído: text-align (alineación), font-weight: bold (negrita), background-color (fondo), border-radius (esquinas redondeadas), box-shadow (sombra) y list-style-type, el marcador de las listas: disc (el de por defecto en <ul>), decimal, lower-alpha (letras a, b, c), lower-roman (i, ii, iii) o none.
 
 ### 6. CSS3: maquetación, unidades y diseño adaptable
 | Técnica | Claves |
@@ -2174,6 +2186,7 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 - TypeScript (Microsoft, 2012): superconjunto de JavaScript con tipado estático opcional, interfaces, genéricos y enumeraciones; se transpila a JavaScript (un transpilador traduce de código fuente a código fuente). Babel transpila JavaScript moderno a versiones antiguas.
 - Node.js (2009): entorno de ejecución de JavaScript en el servidor basado en el motor V8, orientado a eventos y con E/S no bloqueante; gestor de paquetes npm (package.json). Alternativas: Deno y Bun. Frameworks de servidor: Express y NestJS.
 - Herramientas: Vite y Webpack (empaquetado), ESLint (linter) y Prettier (formato). Pruebas: Jest y Vitest (unitarias), Cypress, Playwright y Selenium WebDriver (de extremo a extremo).
+- Eventos de formulario: change salta cuando el usuario confirma el cambio (en un <select>, al elegir la opción; preguntado como «onChange», el atributo que lo recoge en HTML), input salta con cada modificación, submit al enviar y focus / blur al entrar y salir del campo. onSelection y onValue no existen.
 
 ### 9. Frameworks y bibliotecas de front-end
 | Tecnología | Origen y tipo | Claves para el examen |
@@ -2215,7 +2228,7 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 | --- | --- | --- |
 | Jakarta EE / Spring | Java | Servlets, JSP/JSF, JAX-RS, JPA; Spring Boot; servidores Tomcat, WildFly o Payara (tema III.5) |
 | ASP.NET Core | C# | MVC, Razor Pages, Web API y Blazor; servidor Kestrel; IIS como proxy inverso |
-| PHP | PHP | Interpretado y embebido en HTML; superglobales $_GET, $_POST, $_REQUEST, $_COOKIE, $_SESSION (tras session_start()), $_SERVER, $_FILES y $GLOBALS; === igualdad estricta; frameworks Laravel y Symfony |
+| PHP | PHP | Interpretado y embebido en HTML; superglobales $_GET, $_POST, $_REQUEST, $_COOKIE, $_SESSION (tras session_start()), $_SERVER, $_FILES y $GLOBALS; === igualdad estricta; el punto (.) concatena; count($a) da la longitud de un array; frameworks Laravel y Symfony |
 | Python | Python | Django (patrón MTV, ORM y panel de administración), Flask (microframework) y FastAPI (APIs asíncronas con tipado) |
 | Node.js | JavaScript/TypeScript | Express y NestJS; E/S no bloqueante |
 | Ruby on Rails | Ruby | MVC y convención sobre configuración (David Heinemeier Hansson) |
@@ -2224,6 +2237,8 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 - Sesiones: HTTP no tiene estado. El servidor crea una sesión con un identificador que viaja en una cookie (por ejemplo, JSESSIONID o PHPSESSID) y guarda los datos en el servidor. Alternativa sin estado: un token JWT firmado (cabecera, carga útil y firma) enviado en la cabecera Authorization.
 - Buenas prácticas con las cookies de sesión: Secure, HttpOnly y SameSite; regenerar el identificador al iniciar sesión (contra la fijación de sesión) y caducidad por inactividad.
 - Motores de plantillas: JSP y Thymeleaf (Java), Razor (.NET), Blade (Laravel) y Jinja2 (Python).
+- Laravel: su ORM es Eloquent (cada tabla tiene un modelo) y sus plantillas, Blade. Un proyecto se crea con Composer, el gestor de dependencias de PHP: composer create-project --prefer-dist laravel/laravel agencia; o con su instalador: laravel new agencia. Ambas cosas, preguntadas. ORM de otros entornos: Doctrine (Symfony), SQLAlchemy (Python), Hibernate (Java).
+- PHP que ha caído: echo "Posición " . $i . ": " . $a[$i]; recorre y muestra un array. substr(str_shuffle("0123abcd"), 0, 5) genera una cadena de 5 caracteres SIN repetir, porque str_shuffle solo reordena (para contraseñas reales se usa random_int o random_bytes). La clase Gender, que deduce el género de un nombre, está en una extensión que no viene instalada con PHP.
 
 ### 13. Seguridad básica de las aplicaciones web
 | Ataque | Qué es | Defensa principal |
@@ -2342,7 +2357,7 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 - **P:** Diferencia entre || y ?? **R:** || descarta todos los falsy; ??, solo null y undefined.
 - **P:** Especificidad de :where() y de :is() **R:** :where() vale 0; :is(), la de su argumento más específico.
 
-### Preguntas oficiales reales INAP 2019-2025 (30 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (29 preguntas)
 1. **[2025]** En JavaScript, siendo a = 10, b = 4 y c = 4, la expresión condicional (a + b) % 2 == 0 ? c + 4 : c - 2 da como resultado:
    - **Respuesta correcta:** 8
    - **Clave:** (10 + 4) % 2 vale 0, así que la condición es verdadera y el operador ternario devuelve c + 4 = 8.
@@ -2373,65 +2388,62 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 10. **[2023]** ¿Cuál es el motor web desarrollado por The Mozilla Foundation?
    - **Respuesta correcta:** Gecko
    - **Clave:** Gecko es el motor de renderizado de Mozilla, el que usa Firefox. WebKit es el de Safari y Blink, el de Chrome y Edge.
-11. **[2023]** ¿Qué término está relacionado con XML-binary Optimized Packaging (XOP)?
-   - **Respuesta correcta:** XOP Package
-   - **Clave:** XOP empaqueta los datos binarios de un documento XML fuera del infoset, en un «XOP Package» (normalmente MIME multipart, como en MTOM), y los referencia con xop:Include.
-12. **[2023]** ¿Cuál de los siguientes NO es un framework para javascript?
+11. **[2023]** ¿Cuál de los siguientes NO es un framework para javascript?
    - **Respuesta correcta:** JDBC
    - **Clave:** JDBC es la API de Java para conectarse a bases de datos. Angular y React son frameworks o librerías de JavaScript y Bootstrap, un framework de CSS y JS.
-13. **[2023]** ¿Cuál de los siguientes lenguajes está relacionado con el desarrollo en backend?
+12. **[2023]** ¿Cuál de los siguientes lenguajes está relacionado con el desarrollo en backend?
    - **Respuesta correcta:** GO
    - **Clave:** Go es un lenguaje muy usado en el backend (servicios y APIs). Sass es un preprocesador CSS, XML un lenguaje de marcado y Angular, un framework de frontend.
-14. **[2019]** Señale la respuesta correcta en relación a las tecnologías y herramientas de desarrollo front-end:
+13. **[2019]** Señale la respuesta correcta en relación a las tecnologías y herramientas de desarrollo front-end:
    - **Respuesta correcta:** Sass, Less y Stylus, son preprocesadores de CSS.
    - **Clave:** Sass, Less y Stylus son preprocesadores de CSS. Postman sirve para probar APIs REST, Node.js está construido sobre el motor V8 de Chrome y Bootstrap es un framework de interfaz.
-15. **[2019]** En el lenguaje XML, ¿cuál de las siguientes sentencias sería correcta para añadir comentarios?
+14. **[2019]** En el lenguaje XML, ¿cuál de las siguientes sentencias sería correcta para añadir comentarios?
    - **Respuesta correcta:** <!-- Aquí va el comentario -->
    - **Clave:** En XML los comentarios se escriben <!-- comentario --> y no pueden contener la secuencia «--».
-16. **[2019]** Indique cuál de las siguientes característica de JavaScript es INCORRECTA:
+15. **[2019]** Indique cuál de las siguientes característica de JavaScript es INCORRECTA:
    - **Respuesta correcta:** Proporciona funciones de segunda clase.
    - **Clave:** La afirmación incorrecta es la b): en JavaScript las funciones son de primera clase, es decir, se pueden asignar a variables, pasar como argumento y devolver.
-17. **[2018]** Con respecto a JSON, señale la correcta:
+16. **[2018]** Con respecto a JSON, señale la correcta:
    - **Respuesta correcta:** Es un formato de intercambio de datos.
    - **Clave:** JSON (JavaScript Object Notation) es un formato ligero de intercambio de datos, independiente del lenguaje.
-18. **[2018]** Señale cuál NO es una opción a la hora de desarrollar una aplicación móvil:
+17. **[2018]** Señale cuál NO es una opción a la hora de desarrollar una aplicación móvil:
    - **Respuesta correcta:** Desarrollo de aplicaciones web graduales.
    - **Clave:** Las apps móviles pueden ser nativas, híbridas o web progresivas (PWA). «Web graduales» no existe.
-19. **[2018]** ¿Cuál de las siguientes opciones representa una de las nuevas etiquetas introducidas por HTML5?
+18. **[2018]** ¿Cuál de las siguientes opciones representa una de las nuevas etiquetas introducidas por HTML5?
    - **Respuesta correcta:** <progress>
    - **Clave:** <progress> es una etiqueta nueva de HTML5; <socialmedia>, <blog> y <navigation> no existen (la de navegación es <nav>).
-20. **[2018]** Considerando como premisa la existencia del archivo foto.jpg en la misma ubicación que el archivo que contiene el código HTML indicado a continuación, ¿qué mostraría en pantalla el siguiente código?
+19. **[2018]** Considerando como premisa la existencia del archivo foto.jpg en la misma ubicación que el archivo que contiene el código HTML indicado a continuación, ¿qué mostraría en pantalla el siguiente código?
 <a href="https://www.boe.es"><img src="foto.jpg" alt="Acceso al BOE"/></a>
    - **Respuesta correcta:** Mostraría la imagen foto.jpg siendo esta un hipervínculo a la página https://www.boe.es
    - **Clave:** Si la imagen existe se muestra y actúa como enlace; el texto alt solo aparece si la imagen no carga o para tecnologías de apoyo.
-21. **[2025]** Según el HTML Living Standard de WHATWG, ¿en qué posición debe aparecer la declaración DOCTYPE dentro de la estructura de un documento HTML?
+20. **[2025]** Según el HTML Living Standard de WHATWG, ¿en qué posición debe aparecer la declaración DOCTYPE dentro de la estructura de un documento HTML?
    - **Respuesta correcta:** En la primera línea, antes del elemento raíz <html>.
    - **Clave:** La declaración <!DOCTYPE html> va al principio del documento, antes del elemento raíz <html>.
-22. **[2024]** ¿Qué hará el siguiente código de JavaScript console.log(10 === ‘10')?
+21. **[2024]** ¿Qué hará el siguiente código de JavaScript console.log(10 === ‘10')?
    - **Respuesta correcta:** Imprimirá false.
    - **Clave:** === es la igualdad estricta: compara valor y tipo sin convertirlos. 10 es un número y '10' una cadena, así que devuelve false. Con ==, que convierte tipos, daría true.
-23. **[2024]** En CSS3, ¿cuál de las siguientes unidades de medida NO es relativa?
+22. **[2024]** En CSS3, ¿cuál de las siguientes unidades de medida NO es relativa?
    - **Respuesta correcta:** Q
    - **Clave:** Q (cuartos de milímetro) es una unidad absoluta de CSS, como cm, mm, in, pt, pc y px. vw, ex y ch son relativas.
-24. **[2022]** ¿Cuál de estos elementos permiten definir la presentación y estilos de una página web?
+23. **[2022]** ¿Cuál de estos elementos permiten definir la presentación y estilos de una página web?
    - **Respuesta correcta:** CSS
    - **Clave:** CSS (hojas de estilo en cascada) define la presentación de las páginas web. XSS es un ataque (Cross-Site Scripting).
-25. **[2022]** Cuál es una de las restricciones básicas que introduce XHTML referente a la sintaxis de sus etiquetas:
+24. **[2022]** Cuál es una de las restricciones básicas que introduce XHTML referente a la sintaxis de sus etiquetas:
    - **Respuesta correcta:** Para elementos vacíos, se requieren etiquetas finales.
    - **Clave:** XHTML exige cerrar todos los elementos, también los vacíos (<br />). Además, las etiquetas van en minúscula, el anidamiento debe ser correcto y los atributos no se pueden minimizar.
-26. **[2019]** Indique cuáles de las siguientes etiquetas NO fueron introducidas como novedad en HTML5.
+25. **[2019]** Indique cuáles de las siguientes etiquetas NO fueron introducidas como novedad en HTML5.
    - **Respuesta correcta:** <details> y <mark>
    - **Clave:** La plantilla definitiva del INAP da la c), aunque <details> y <mark> sí son etiquetas nuevas de HTML5. Técnicamente, la única etiqueta que no es nueva es <caption> (de la opción d), que ya existía en HTML 4. <footer>, <header> y <nav> también son nuevas. Para el examen, cuenta la plantilla oficial.
-27. **[2019]** Señale la respuesta correcta en relación a las tecnologías y herramientas de desarrollo front-end:
+26. **[2019]** Señale la respuesta correcta en relación a las tecnologías y herramientas de desarrollo front-end:
    - **Respuesta correcta:** Sass, Less y Stylus, son preprocesadores de CSS.
    - **Clave:** Sass, Less y Stylus son preprocesadores de CSS. Postman sirve para probar APIs REST, Node.js está construido sobre el motor V8 de Chrome y Bootstrap es un framework de interfaz.
-28. **[2019]** En el contexto de HTML5, si queremos ocultar una parte de la pantalla hasta que un usuario haya hecho "log in", utilizaremos:
+27. **[2019]** En el contexto de HTML5, si queremos ocultar una parte de la pantalla hasta que un usuario haya hecho "log in", utilizaremos:
    - **Respuesta correcta:** El atributo hidden.
    - **Clave:** El atributo global hidden de HTML5 oculta el elemento, que no se muestra hasta que se quita el atributo, por ejemplo desde JavaScript. Aun así, la información debe protegerse también en el servidor.
-29. **[2018]** Señale cuál de las siguientes es una plataforma para el desarrollo de apps multiplataforma de Microsoft:
+28. **[2018]** Señale cuál de las siguientes es una plataforma para el desarrollo de apps multiplataforma de Microsoft:
    - **Respuesta correcta:** Xamarin
    - **Clave:** Xamarin era la plataforma de Microsoft para crear apps multiplataforma en C#; su sucesora es .NET MAUI (el soporte de Xamarin terminó en mayo de 2024). PhoneGap, Titanium e Ionic no son de Microsoft.
-30. **[2018]** Señale cuál de las siguientes etiquetas ha sido eliminada en HTML5:
+29. **[2018]** Señale cuál de las siguientes etiquetas ha sido eliminada en HTML5:
    - **Respuesta correcta:** <big>
    - **Clave:** HTML5 eliminó etiquetas de presentación como <big>, <center>, <font> y <strike>, porque el estilo se define con CSS. <article> es nueva en HTML5.
 
@@ -2787,6 +2799,8 @@ El modelo de datos de Git usa 4 tipos de datos, que se guardan en el directorio 
 | Repositorio local (Committed) | Instantánea (snapshot) guardada de forma segura en la base de datos local .git | git commit -m "..." |
 | Repositorio bare | Repositorio sin directorio de trabajo (solo contenido .git); sirve como remoto compartido para hacer push/pull | git init --bare |
 
+- Dónde está la versión de un proyecto: pom.xml (Maven), package.json (npm), .csproj (.NET) y composer.json (PHP). package-lock.json no la define: fija las versiones exactas de las dependencias. Otros sistemas de control de versiones que salen como distractores: CVS y ClearCase (IBM).
+
 ### 2. Comandos esenciales de Git y estrategias de ramificación
 Se pregunta qué hace cada orden en una situación de equipo.
 
@@ -2920,7 +2934,7 @@ Para mantener software a largo plazo en equipos de la AGE se combinan estándare
 
 ### 11. Estimación, métricas y seguimiento de proyectos
 - Puntos de función (Albrecht, IFPUG): miden el tamaño funcional desde el punto de vista del usuario contando entradas, salidas, consultas, ficheros lógicos internos y ficheros de interfaz externos, ajustados por complejidad. Son independientes del lenguaje.
-- COCOMO (Boehm): estima el esfuerzo en función del tamaño en miles de líneas de código; COCOMO II añade modelos para las primeras fases.
+- COCOMO (Boehm): estima el esfuerzo en función del tamaño en miles de líneas de código; COCOMO II tiene tres modelos: composición de aplicaciones (prototipos), diseño inicial y postarquitectura (el más detallado). El tamaño se mide en miles de líneas de código o en puntos de función.
 - En ágil: puntos de historia (estimación relativa, a menudo con la serie de Fibonacci y Planning Poker), velocidad (puntos completados por sprint), gráfico de trabajo pendiente (burndown) y de trabajo completado (burnup).
 - Kanban: tablero visual, límites de trabajo en curso (WIP), sistema de arrastre (pull); métricas de tiempo de entrega (lead time) y de ciclo (cycle time).
 - Gestión de proyectos clásica: diagramas de Gantt, PERT y método del camino crítico (CPM: la secuencia de tareas sin holgura que fija la duración mínima del proyecto). Técnicas de gestión de proyectos de Métrica v3: para estimar, puntos función (Albrecht y MARK II) y Staffing Size (orientación a objetos); para planificar, PERT, Gantt, estructura de descomposición de trabajo (WBS) y diagrama de extrapolación.

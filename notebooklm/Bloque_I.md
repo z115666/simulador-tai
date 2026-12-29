@@ -320,7 +320,7 @@ El art. 10.1 abre el Título: la dignidad de la persona, los derechos inviolable
 
 ## Tema I.2: Las Cortes Generales: composición y atribuciones del Congreso y del Senado; el Tribunal Constitucional; el Defensor del Pueblo
 
-Segundo tema del Bloque I, con 18 preguntas oficiales de 2018 a 2025, casi todas literales de la Constitución. Cubre las Cortes Generales (naturaleza, bicameralismo imperfecto, composición y elección del Congreso y del Senado, con el sistema electoral de la LOREG); el estatuto de los parlamentarios; la organización y el funcionamiento de las Cámaras (Mesa, Junta de Portavoces, grupos, Comisiones, Diputación Permanente, sesiones y mayorías); las fuentes con rango de ley y el procedimiento legislativo; el referéndum y los tratados internacionales; el Tribunal Constitucional (composición, órganos, competencias, legitimación y efectos de las sentencias) y el Defensor del Pueblo. Incluye la situación institucional a diciembre de 2026: Cortes disueltas por el RD 806/2026, elecciones del 29 de noviembre, Cámaras de la XVI legislatura constituidas el 23 de diciembre, renovación pendiente del tercio del TC que corresponde al Senado y Defensora del Pueblo en funciones.
+Segundo tema del Bloque I, con 17 preguntas oficiales de 2018 a 2025, casi todas literales de la Constitución. Cubre las Cortes Generales (naturaleza, bicameralismo imperfecto, composición y elección del Congreso y del Senado, con el sistema electoral de la LOREG); el estatuto de los parlamentarios; la organización y el funcionamiento de las Cámaras (Mesa, Junta de Portavoces, grupos, Comisiones, Diputación Permanente, sesiones y mayorías); las fuentes con rango de ley y el procedimiento legislativo; el referéndum y los tratados internacionales; el Tribunal Constitucional (composición, órganos, competencias, legitimación y efectos de las sentencias) y el Defensor del Pueblo. Incluye la situación institucional a diciembre de 2026: Cortes disueltas por el RD 806/2026, elecciones del 29 de noviembre, Cámaras de la XVI legislatura constituidas el 23 de diciembre, renovación pendiente del tercio del TC que corresponde al Senado y Defensora del Pueblo en funciones.
 
 ### Ideas clave para el examen
 - Cortes Generales = Congreso + Senado (art. 66.1). Representan al pueblo español, ejercen la potestad legislativa, aprueban los Presupuestos, controlan al Gobierno y son inviolables.
@@ -526,7 +526,7 @@ Es el intérprete supremo de la Constitución, independiente de los demás órga
 - **P:** Elección del Defensor del Pueblo **R:** Congreso por 3/5 y ratificación del Senado por 3/5 en 20 días; si no, Congreso 3/5 y Senado mayoría absoluta. Mandato de 5 años.
 - **P:** Plazo para presentar una queja al Defensor del Pueblo **R:** 1 año desde que se conocieron los hechos; es gratuita y no requiere abogado ni procurador.
 
-### Preguntas oficiales reales INAP 2019-2025 (18 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (17 preguntas)
 1. **[2025]** ¿Cuál de las siguientes afirmaciones sobre la Diputación Permanente es correcta, según el artículo 78 de la Constitución Española de 1978?
    - **Respuesta correcta:** En cada Cámara habrá una Diputación Permanente compuesta de un mínimo de veintiún miembros, que representarán a los grupos parlamentarios en proporción a su importancia numérica.
    - **Clave:** Art. 78 CE: cada Cámara tiene una Diputación Permanente de al menos 21 miembros que representan a los grupos en proporción a su importancia numérica, presidida por el Presidente de la Cámara; actúa también cuando las Cámaras han sido disueltas o ha expirado su mandato.
@@ -578,13 +578,10 @@ Es el intérprete supremo de la Constitución, independiente de los demás órga
 17. **[2018]** Conforme a lo establecido en el artículo 81 de la Constitución, la aprobación, modificación o derogación de las leyes orgánicas exigirá:
    - **Respuesta correcta:** Mayoría absoluta del Congreso, en una votación final sobre el conjunto del proyecto.
    - **Clave:** Art. 81.2 CE: las leyes orgánicas exigen mayoría absoluta del Congreso en una votación final sobre el conjunto del proyecto.
-18. **[2018]** El control de la potestad reglamentaria y la legalidad de la actuación administrativa, así como el sometimiento de ésta a los fines que la justifican, corresponde:
-   - **Respuesta correcta:** A los Tribunales.
-   - **Clave:** Art. 106.1 CE: los Tribunales controlan la potestad reglamentaria y la legalidad de la actuación administrativa.
 
 ## Tema I.3: El Gobierno: composición, nombramiento y cese, funciones; relaciones entre el Gobierno y las Cortes Generales; la Administración General del Estado
 
-Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (Títulos IV y V) con la Ley 50/1997, del Gobierno, y la Ley 40/2015. Cubre la composición, las funciones y los órganos del Gobierno (Presidente, Vicepresidentes, Ministros, Consejo de Ministros, Comisiones Delegadas, Secretarios de Estado y Comisión General); los requisitos, la investidura, el nombramiento, la suplencia y el cese; la responsabilidad penal; el Gobierno en funciones; la iniciativa legislativa y la potestad reglamentaria; las relaciones con las Cortes (control, cuestión de confianza, moción de censura y disolución) con sus precedentes, y la Administración General del Estado: principios, órganos superiores y directivos, altos cargos, Administración periférica y exterior, sector público institucional, competencia y Consejo de Estado. Incluye la situación de diciembre de 2026: Gobierno en funciones tras las elecciones del 29 de noviembre.
+Con 13 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (Títulos IV y V) con la Ley 50/1997, del Gobierno, y la Ley 40/2015. Cubre la composición, las funciones y los órganos del Gobierno (Presidente, Vicepresidentes, Ministros, Consejo de Ministros, Comisiones Delegadas, Secretarios de Estado y Comisión General); los requisitos, la investidura, el nombramiento, la suplencia y el cese; la responsabilidad penal; el Gobierno en funciones; la iniciativa legislativa y la potestad reglamentaria; las relaciones con las Cortes (control, cuestión de confianza, moción de censura y disolución) con sus precedentes, y la Administración General del Estado: principios, órganos superiores y directivos, altos cargos, Administración periférica y exterior, sector público institucional, competencia y Consejo de Estado. Incluye la situación de diciembre de 2026: Gobierno en funciones tras las elecciones del 29 de noviembre.
 
 ### Ideas clave para el examen
 - El Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado; ejerce la función ejecutiva y la potestad reglamentaria (art. 97).
@@ -763,7 +760,7 @@ Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (T
 - **P:** Dependencia de los Delegados del Gobierno (art. 72.3 Ley 40/2015) **R:** Orgánica: del Presidente del Gobierno. Funcional: del ministerio competente por razón de la materia.
 - **P:** ¿Qué contiene el acta del Consejo de Ministros? **R:** Exclusivamente tiempo y lugar, asistentes, acuerdos adoptados e informes presentados (art. 18.4 Ley 50/1997). Las deliberaciones son secretas.
 
-### Preguntas oficiales reales INAP 2019-2025 (12 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (13 preguntas)
 1. **[2025]** Conforme al artículo 21 de la Ley 50/1997, de 27 de noviembre, del Gobierno, ¿cuál de las siguientes opciones es una función del Gobierno en funciones?
    - **Respuesta correcta:** Limitar su gestión al despacho ordinario de los asuntos públicos.
    - **Clave:** Art. 21 de la Ley 50/1997: el Gobierno en funciones limita su gestión al despacho ordinario de los asuntos públicos. No puede proponer la disolución de las Cámaras, aprobar el proyecto de Presupuestos ni presentar proyectos de ley.
@@ -800,10 +797,13 @@ Con 12 preguntas oficiales de 2018 a 2025, este tema combina la Constitución (T
 12. **[2018]** Según la Ley 40/2015, de Régimen Jurídico del Sector Público, ¿cuál de los siguientes NO tiene la condición de alto cargo?
    - **Respuesta correcta:** Un Subdirector general.
    - **Clave:** Los subdirectores generales no son altos cargos (art. 55 Ley 40/2015 y Ley 3/2015). Sí lo son ministros, secretarios de Estado, subsecretarios, secretarios generales técnicos y directores generales.
+13. **[2018]** El control de la potestad reglamentaria y la legalidad de la actuación administrativa, así como el sometimiento de ésta a los fines que la justifican, corresponde:
+   - **Respuesta correcta:** A los Tribunales.
+   - **Clave:** Art. 106.1 CE: los Tribunales controlan la potestad reglamentaria y la legalidad de la actuación administrativa.
 
 ## Tema I.4: El Estatuto Básico del Empleado Público; la Ley 19/2013 de transparencia, acceso a la información pública y buen gobierno; el Gobierno abierto; la Agenda 2030 y los ODS
 
-Es el tema más preguntado del Bloque I: 23 preguntas oficiales entre 2018 y 2025, de libre y de promoción interna. Cubre el TREBEP completo: clases de personal, derechos (con los permisos actualizados por el RDL 9/2025 y el RDL 42/2026), deberes y código de conducta, acceso (principios, requisitos, cupo de discapacidad y órganos de selección), adquisición y pérdida de la condición de funcionario, grupos y titulaciones, carrera, provisión, retribuciones, situaciones administrativas y régimen disciplinario. También incluye la Ley 53/1984 de incompatibilidades, la Ley 19/2013 (publicidad activa, derecho de acceso, límites, procedimiento, reclamación ante el CTBG y buen gobierno), el Gobierno abierto con los Planes IV y V, y la Agenda 2030 con sus 17 ODS.
+Es uno de los temas más preguntados del Bloque I: 19 preguntas oficiales entre 2018 y 2025, de libre y de promoción interna. Cubre el TREBEP completo: clases de personal, derechos (con los permisos actualizados por el RDL 9/2025 y el RDL 42/2026), deberes y código de conducta, acceso (principios, requisitos, cupo de discapacidad y órganos de selección), adquisición y pérdida de la condición de funcionario, grupos y titulaciones, carrera, provisión, retribuciones, situaciones administrativas y régimen disciplinario. También incluye la Ley 53/1984 de incompatibilidades, la Ley 19/2013 (publicidad activa, derecho de acceso, límites, procedimiento, reclamación ante el CTBG y buen gobierno), el Gobierno abierto con los Planes IV y V, y la Agenda 2030 con sus 17 ODS.
 
 ### Ideas clave para el examen
 - Clases de personal: funcionarios de carrera, interinos, personal laboral y personal eventual (art. 8).
@@ -1092,7 +1092,7 @@ El Estatuto Básico del Empleado Público (texto refundido aprobado por el Real 
 
 ## Tema I.5: Políticas de igualdad de género y contra la violencia de género; igualdad real y efectiva de las personas trans y derechos LGTBI; discapacidad y dependencia
 
-Marco de las políticas públicas de igualdad: principio de igualdad y no discriminación, conceptos clave, medidas en el empleo público y planes de igualdad; protección integral frente a la violencia de género; derechos de las personas trans y LGTBI; derechos de las personas con discapacidad y sistema de atención a la dependencia. Con 22 preguntas oficiales entre 2018 y 2025, es uno de los temas más rentables del Bloque I. Está actualizado con la Ley 4/2026 de discapacidad y dependencia, el IV Plan de Igualdad de la AGE (2025), el IV Plan Estratégico para la Igualdad Efectiva 2026-2029 y el Estatuto de la Autoridad Independiente para la Igualdad de Trato (RD 606/2026).
+Marco de las políticas públicas de igualdad: principio de igualdad y no discriminación, conceptos clave, medidas en el empleo público y planes de igualdad; protección integral frente a la violencia de género; derechos de las personas trans y LGTBI; derechos de las personas con discapacidad y sistema de atención a la dependencia. Con 16 preguntas oficiales entre 2018 y 2025, es uno de los temas más rentables del Bloque I. Está actualizado con la Ley 4/2026 de discapacidad y dependencia, el IV Plan de Igualdad de la AGE (2025), el IV Plan Estratégico para la Igualdad Efectiva 2026-2029 y el Estatuto de la Autoridad Independiente para la Igualdad de Trato (RD 606/2026).
 
 ### Ideas clave para el examen
 - Base constitucional: arts. 9.2 y 14 CE (igualdad real y no discriminación) y art. 49 (personas con discapacidad, reformado en 2024).
@@ -1313,7 +1313,7 @@ Marco de las políticas públicas de igualdad: principio de igualdad y no discri
 
 ## Tema I.6: La sociedad de la información. Identidad y firma electrónica: régimen jurídico (eIDAS, Ley 6/2020). El DNI electrónico y digital. La Agenda Digital (España Digital)
 
-Concepto y regulación de la sociedad de la información (LSSI), identificación electrónica y servicios de confianza (eIDAS y eIDAS 2, cartera europea de identidad digital), firma, sello y certificados electrónicos (Ley 6/2020), identificación y firma en el procedimiento administrativo, el DNI electrónico y las agendas digitales española y europea. Con 22 preguntas oficiales entre 2018 y 2025, está actualizado al RD 255/2025 del DNI (que deroga el RD 1553/2005 y suprime el DNI «permanente»), al DNI digital MiDNI (aceptación obligatoria desde el 2-4-2026), al calendario de la Cartera Europea de Identidad Digital y a las fechas de la factura electrónica B2B (RD 238/2026 y Orden HAC/1028/2026).
+Concepto y regulación de la sociedad de la información (LSSI), identificación electrónica y servicios de confianza (eIDAS y eIDAS 2, cartera europea de identidad digital), firma, sello y certificados electrónicos (Ley 6/2020), identificación y firma en el procedimiento administrativo, el DNI electrónico y las agendas digitales española y europea. Con 17 preguntas oficiales entre 2018 y 2025, está actualizado al RD 255/2025 del DNI (que deroga el RD 1553/2005 y suprime el DNI «permanente»), al DNI digital MiDNI (aceptación obligatoria desde el 2-4-2026), al calendario de la Cartera Europea de Identidad Digital y a las fechas de la factura electrónica B2B (RD 238/2026 y Orden HAC/1028/2026).
 
 ### Ideas clave para el examen
 - eIDAS: firma simple, avanzada y cualificada; solo la cualificada equivale a la manuscrita y tiene presunción de validez en toda la UE.
@@ -1367,7 +1367,7 @@ El Reglamento (UE) 910/2014 (eIDAS), aplicable desde julio de 2016, establece un
 - Sello de tiempo: vincula unos datos a una fecha y hora concretas y prueba que existían en ese momento.
 - Certificado electrónico: documento firmado por un prestador que vincula unos datos de validación de firma a una persona y confirma su identidad. Tipos habituales: de persona física, de representante de persona jurídica, de sello de entidad, de empleado público y de sede electrónica (autenticación de sitio web).
 - Ley 6/2020, de 11 de noviembre: completa eIDAS. Los certificados cualificados tienen un periodo de vigencia no superior a 5 años. La identidad del solicitante se comprueba por presencia física, por firma legitimada ante notario o por métodos que aporten seguridad equivalente (como la videoidentificación autorizada) (art. 7). Se puede consignar un seudónimo, pero el prestador debe conocer la identidad real y comunicarla si lo piden autoridades judiciales u otras competentes. Regula la revocación, la suspensión y la responsabilidad de los prestadores.
-- Formatos de firma avanzada: CAdES (binario, CMS), XAdES (XML), PAdES (PDF) y JAdES (JSON); con sellos de tiempo y datos de validación para la firma longeva (niveles B, T, LT y LTA). La política de firma de la AGE fija los formatos admitidos.
+- Formatos de firma avanzada: CAdES (binario, CMS), XAdES (XML), PAdES (PDF) y JAdES (JSON); con sellos de tiempo y datos de validación para la firma longeva (niveles B, T, LT y LTA). La política de firma de la AGE fija los formatos admitidos. Los formatos que debe reconocer el sector público de toda la UE los fija el Reglamento de Ejecución (UE) 2026/248, de 2 de febrero, que ha derogado la Decisión 2015/1506.
 - Herramientas de la AGE: AutoFirma (cliente de firma), Cl@ve Firma (certificados centralizados en la nube), @firma (validación), VALIDe (validación en línea) y FIRe (integración de firma).
 
 ### 4. Identificación y firma en el procedimiento administrativo (Ley 39/2015)
@@ -1482,7 +1482,7 @@ El Reglamento (UE) 910/2014 (eIDAS), aplicable desde julio de 2016, establece un
 - **P:** Fechas de la factura electrónica entre empresas **R:** 6-10-2027, si facturan más de 8 millones de euros; 6-10-2028, el resto.
 - **P:** Ejes de España Digital 2026 **R:** Los 10 de España Digital 2025 más 2 transversales: PERTE y RETECH.
 
-### Preguntas oficiales reales INAP 2019-2025 (23 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (24 preguntas)
 1. **[2025]** ¿Qué información está almacenada en la zona de seguridad del DNI electrónico, accesible en lectura por el ciudadano en los Puntos de Actualización del DNIe?
    - **Respuesta correcta:** La imagen de la fotografía.
    - **Clave:** En la zona de seguridad del DNIe, legible por el ciudadano en los Puntos de Actualización, están los datos de filiación, la imagen de la fotografía y la imagen de la firma manuscrita. Los certificados están en la zona privada, protegida por el PIN.
@@ -1552,6 +1552,9 @@ El Reglamento (UE) 910/2014 (eIDAS), aplicable desde julio de 2016, establece un
 23. **[2019]** La nueva Agenda Digital "España Digital 2025" recoge un conjunto de medidas, reformas e inversiones. ¿En cuántos ejes se articulan estas medidas?
    - **Respuesta correcta:** 10
    - **Clave:** España Digital 2025 se organizaba en 10 ejes estratégicos: conectividad, 5G, competencias digitales, ciberseguridad, transformación digital de la Administración, etc.
+24. **[2018]** ¿Qué nombre recibe el proyecto europeo que supuso el establecimiento de una plataforma europea de interoperabilidad de identidades electrónicas?
+   - **Respuesta correcta:** STORK.
+   - **Clave:** STORK fue el proyecto piloto europeo que creó una plataforma de interoperabilidad de identidades electrónicas entre Estados miembros, antecedente del nodo eIDAS. sTESTA es la red transeuropea entre administraciones, INSIDE el sistema de gestión de documentos y expedientes electrónicos de la AGE e INSPIRE, la directiva de información geográfica.
 
 ## Tema I.7: Protección de datos personales y garantía de los derechos digitales (RGPD y LO 3/2018). El Reglamento europeo de inteligencia artificial
 
@@ -1992,7 +1995,7 @@ El anexo II del RD 311/2022 contiene 73 medidas: 4 del marco organizativo, 33 de
 - **P:** Vigencia máxima de los poderes inscritos en el registro de apoderamientos **R:** 5 años (art. 6 Ley 39/2015).
 - **P:** ¿A quién notifica sus incidentes una empresa que presta servicios a una entidad pública (ENS)? **R:** Al INCIBE-CERT, que lo comunica de inmediato al CCN-CERT (art. 33.7 RD 311/2022).
 
-### Preguntas oficiales reales INAP 2019-2025 (28 preguntas)
+### Preguntas oficiales reales INAP 2019-2025 (27 preguntas)
 1. **[2025]** ¿Cuál de las siguientes opciones NO está considerada una norma técnica de interoperabilidad a desarrollar, de obligado cumplimiento por parte de las Administraciones Públicas, según el Real Decreto 4/2010, de 8 de enero, por el que se regula el Esquema Nacional de Interoperabilidad en el ámbito de la Administración Electrónica?
    - **Respuesta correcta:** Norma Técnica de Interoperabilidad de Plan de Seguridad para gestión de ciberataques.
    - **Clave:** La disposición adicional primera del ENI enumera las NTI (catálogo de estándares, documento y expediente electrónico, digitalización, política de firma, plan de direccionamiento, reutilización de activos, sistema de referencia de documentos y repositorios de confianza, entre otras). No existe una NTI de «Plan de Seguridad para gestión de ciberataques»; la seguridad la regula el ENS.
@@ -2068,13 +2071,10 @@ El anexo II del RD 311/2022 contiene 73 medidas: 4 del marco organizativo, 33 de
 25. **[2018]** Según el artículo 11 de la ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, ¿para cuál de los siguientes supuestos NO se requiere a los interesados el uso obligatorio de firma?
    - **Respuesta correcta:** Consultar datos fiscales.
    - **Clave:** Según el art. 11.2 de la Ley 39/2015, la firma solo es obligatoria para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir de acciones y renunciar a derechos. Para consultar datos basta con identificarse.
-26. **[2018]** ¿Qué nombre recibe el proyecto europeo que supuso el establecimiento de una plataforma europea de interoperabilidad de identidades electrónicas?
-   - **Respuesta correcta:** STORK.
-   - **Clave:** STORK fue el proyecto piloto europeo que creó una plataforma de interoperabilidad de identidades electrónicas entre Estados miembros, antecedente del nodo eIDAS. sTESTA es la red transeuropea entre administraciones, INSIDE el sistema de gestión de documentos y expedientes electrónicos de la AGE e INSPIRE, la directiva de información geográfica.
-27. **[2018]** La práctica de las notificaciones por medios electrónicos se realizará:
+26. **[2018]** La práctica de las notificaciones por medios electrónicos se realizará:
    - **Respuesta correcta:** Mediante comparecencia en la sede electrónica de la Administración, a través de la dirección electrónica habilitada única o mediante ambos sistemas.
    - **Clave:** Según el art. 43.1 de la Ley 39/2015, las notificaciones electrónicas se practican por comparecencia en la sede electrónica, por la dirección electrónica habilitada única o por ambos sistemas. El dispositivo o el correo que indica el interesado solo sirven para recibir avisos.
-28. **[2018]** Conforme a la Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, las personas físicas que no estén obligadas a relacionarse a través de medios electrónicos con las Administraciones Públicas:
+27. **[2018]** Conforme a la Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, las personas físicas que no estén obligadas a relacionarse a través de medios electrónicos con las Administraciones Públicas:
    - **Respuesta correcta:** Podrán elegir en todo momento si se comunican con las Administraciones Públicas para el ejercicio de sus derechos y obligaciones a través de medios electrónicos o no, y modificar el medio elegido en cualquier momento del procedimiento.
    - **Clave:** Art. 14.1 Ley 39/2015: las personas físicas no obligadas pueden elegir en todo momento si se comunican por medios electrónicos o no, y cambiar el medio en cualquier momento.
 
@@ -2139,7 +2139,7 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 
 | Servicio | Función |
 | --- | --- |
-| Red SARA | Red de comunicaciones que interconecta las Administraciones españolas (AGE, CCAA, entidades locales) y las conecta con las instituciones europeas a través de la red TESTA (la documentación antigua y los exámenes la llaman sTESTA) |
+| Red SARA | Red de comunicaciones que interconecta las Administraciones españolas (AGE, CCAA, entidades locales) y las conecta con las instituciones europeas a través de la red TESTA (red privada de la Comisión Europea; su generación actual es TESTA-ng y la siguiente se llamará TESTA-EIRIS; los exámenes antiguos la llaman sTESTA) |
 | SIR (Sistema de Interconexión de Registros) | Intercambio electrónico de asientos registrales entre Administraciones conforme a la norma SICRES |
 | GEISER y ORVE | GEISER: aplicación integral de registro en la nube. ORVE: oficina de registro virtual para digitalizar y remitir documentos en papel. Ambas integradas en SIR |
 | REG-AGE / Registro Electrónico General de la AGE | Presentación electrónica de escritos dirigidos a la AGE cuando no existe procedimiento específico |
@@ -2218,6 +2218,15 @@ La AGE pone a disposición de todas las Administraciones un catálogo de solucio
 | eVisor | Genera copias auténticas en papel de documentos con firma electrónica y justificantes de firma |
 | Cl@ve | Además de identificar, da acceso a la firma con certificados centralizados (Resolución de 14 de diciembre de 2015) |
 | PID | Ofrece identidad, residencia, desempleo, títulos o estar al corriente de pago, entre otros. «Datos de patrimonio» fue el distractor |
+| NEDAES | Calcula y gestiona la NÓMINA de los empleados públicos |
+| SERVINÓMINA | Solo permite VER la nómina en PDF desde el portal FUNCIONA (el examen le atribuyó el cálculo como distractor) |
+| FUNCIONA | Portal del empleado público |
+| SIGP | Gestión integrada de los procedimientos de recursos humanos |
+| TRAMA | Permisos, vacaciones, incidencias y control de presencia |
+| RCP | Registro Central de Personal: inscribe los actos de la vida administrativa del empleado |
+| SOROLLA2 | Gestión económico-presupuestaria de los órganos gestores del gasto (IGAE). No gestiona nóminas |
+| ALMACÉN | Envío y recepción de ficheros de gran tamaño |
+| REÚNETE | Reuniones virtuales por videoconferencia |
 
 ### 13. Cómo lo pregunta el tribunal
 - RD 203/2021: principio de proactividad (art. 2), canales de asistencia (art. 4: la «cita previa» NO es un canal), Carpeta Ciudadana (art. 8), contenido mínimo de la sede (art. 11) y funcionarios habilitados (art. 31).
