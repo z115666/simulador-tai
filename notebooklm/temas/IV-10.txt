@@ -64,7 +64,7 @@ Una red de área local (LAN) interconecta equipos en un área limitada (un edifi
 | 100BASE-FX | 100 Mbit/s | Fibra multimodo |
 | 1000BASE-T (Gigabit) | 1 Gbit/s | Cat 5e, 100 m, 4 pares |
 | 1000BASE-SX | 1 Gbit/s | SOLO fibra multimodo, 850 nm, de 220 a 550 m según la fibra (550 m con OM2) |
-| 1000BASE-LX | 1 Gbit/s | Fibra monomodo (hasta 5-10 km) o multimodo (550 m), 1310 nm |
+| 1000BASE-LX | 1 Gbit/s | Fibra monomodo (5 km según la norma; 10 km con los transceptores LX/LH) o multimodo (550 m), 1310 nm |
 | 10GBASE-T | 10 Gbit/s | Cat 6A a 100 m (Cat 6 hasta 55 m) |
 | 10GBASE-SR / LR / ER | 10 Gbit/s | SR: multimodo, 300 m con OM3 y 400 m con OM4 / LR: monomodo, 10 km / ER: monomodo, 40 km |
 | 25GBASE-T y 40GBASE-T | 25 y 40 Gbit/s | Cat 8, hasta 30 m |

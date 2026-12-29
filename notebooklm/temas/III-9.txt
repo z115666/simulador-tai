@@ -123,6 +123,8 @@ Las pruebas verifican que el software cumple sus requisitos y previenen defectos
 - Pruebas del SISTEMA en Métrica v3 (10 tipos): funcionales, de comunicaciones, de rendimiento (tiempos de respuesta), de volumen (muchos datos), de sobrecarga (en el límite de los recursos), de disponibilidad de datos (recuperación ante fallos), de facilidad de uso, de operación, de entorno y de seguridad.
 - Productos de pruebas preguntados: Avocado (marco de pruebas de código abierto), TestLink (gestión de casos de prueba), Cucumber (BDD), Mockito (dobles de prueba en Java), Selenium WebDriver (automatiza el navegador) y JMeter (carga y estrés).
 - JUnit y excepciones (supuesto de 2025): assertThrows(IllegalArgumentException.class, () -> servicio.obtenerMatriculas(-1)). La llamada va dentro de una lambda; assertEquals no sirve para esto.
+- Preparar y limpiar las pruebas. JUnit 5: @BeforeEach y @AfterEach se ejecutan antes y después de CADA prueba; @BeforeAll y @AfterAll, una sola vez para toda la clase, en métodos static. En JUnit 4 se llamaban @Before, @After, @BeforeClass y @AfterClass. NUnit: [SetUp] y [TearDown] para cada prueba; [OneTimeSetUp] y [OneTimeTearDown], una vez.
+- La misma prueba con varios datos: @ParameterizedTest en JUnit 5 y [TestCase(…)] en NUnit.
 
 ### 7. Integración continua (CI), entrega continua (CD) y DevSecOps
 CI/CD automatiza el ciclo desde el commit del desarrollador hasta el despliegue seguro en producción, reduciendo el riesgo de integraciones tardías y errores manuales.
@@ -268,6 +270,7 @@ Secuencias ejecutadas con Git. Hay un fichero "y" añadido en el último commit.
 - **P:** Pruebas de implantación en Métrica v3 **R:** Comprueban hardware y software integrados en el entorno de operación (IAS 5).
 - **P:** Fichero con el propósito del proyecto y cómo arrancarlo **R:** README.md. CODEOWNERS indica quién revisa cada parte.
 - **P:** Elementos de un DFD en Métrica v3 **R:** Entidad externa, proceso, proceso de control, almacén de datos, flujo de datos y flujo de control.
+- **P:** JUnit 5: ¿@BeforeEach o @BeforeAll? **R:** @BeforeEach se ejecuta antes de cada prueba; @BeforeAll, una sola vez antes de todas y en un método static. En NUnit: [SetUp] y [OneTimeSetUp].
 
 ### Preguntas oficiales reales INAP 2019-2025 (25 preguntas)
 1. **[2025]** ¿Cuál de los siguientes NO es un producto orientado a las pruebas de software?

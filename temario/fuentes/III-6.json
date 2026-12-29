@@ -230,8 +230,8 @@
       "Registro para publicar y descubrir servicios (páginas blancas: contacto; amarillas: categoría; verdes: información técnica); hoy en desuso"
      ],
      [
-      "WSIL (Web Services Inspection Language)",
-      "Permite inspeccionar un sitio para descubrir los servicios que ofrece, de forma descentralizada"
+      "WSIL (Web Services Inspection Language, IBM y Microsoft, 2001)",
+      "Documento XML que publica el propio proveedor en su sitio web con referencias a sus servicios (a sus WSDL o a entradas UDDI). Es descentralizado y complementa a UDDI, que es un registro central"
      ],
      [
       "XML Schema (XSD)",

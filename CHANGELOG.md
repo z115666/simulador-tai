@@ -1,6 +1,10 @@
 # Registro de cambios
 
 ## 2026-12-29
+- **Sellos cerrados: II.4, II.6, III.9, IV.1, IV.2, IV.4 e IV.10 (22 de 34)**. 8 preguntas nuevas (total: 1074).
+- **I.8**: las 23 normas técnicas de interoperabilidad del ENI, enlazadas entre los apartados 7 y 12, y lista de guías CCN-STIC ampliada (802, auditoría; 806, plan de adecuación…).
+- **III.7**: *ngIf y *ngFor están obsoletas desde Angular 20; las sustituyen @if y @for (con track). Comprobado con el compilador de Angular 22. **III.9**: preparar y limpiar pruebas en JUnit 5 y NUnit. **III.6**: WSIL frente a UDDI.
+- **IV.1**: qué hace exactamente iisreset. **IV.10**: 1000BASE-LX son 5 km según la norma y 10 km con LX/LH. **II.2**: límite de 400 ms de la recomendación G.114.
 - **Cruce completo de las preguntas oficiales con el temario**: añadido lo que se había preguntado y no explicaba ningún tema. III.3: CASE, LOAD DATA, secuencias de Oracle. III.5: async/await, ILogger, streams, Apache CXF, JavaBean frente a EJB. III.6: MTOM y XOP. III.7: Eloquent, Composer, evento change, propiedades CSS, input color y audio. IV.1: VirtualHost de Apache. IV.4: Checkmk. IV.7: lsof y rutas de Solaris. IV.10: ip helper-address. IV.5: GLORIA, MONICA, CARLA y otras soluciones del CCN. I.9: SERVINÓMINA, SOROLLA2, TRAMA, RCP y otros servicios.
 - **III.5 corregido**: desde .NET 10 la orden principal es `dotnet package add`, la que dio por buena el examen extraordinario de 2025.
 - **IV.5 e IV.8 actualizados** a la guía CCN-STIC 807 de noviembre de 2026: RSA de 3072 bits, curvas elípticas y TLS 1.2 pasan a «heredado»; lo recomendado para acordar claves es ML-KEM. **I.6**: Reglamento de Ejecución (UE) 2026/248 sobre formatos de firma.

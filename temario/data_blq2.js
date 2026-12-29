@@ -234,7 +234,7 @@ window.TAI_TEMARIO.II = [
      "Firmware: BIOS (heredado, tablas de particiones MBR) frente a UEFI (discos GPT de más de 2 TiB, arranque seguro Secure Boot, interfaz gráfica). El chip TPM 2.0 guarda claves (BitLocker, arranque medido) y es requisito de Windows 11.",
      "Fuente de alimentación (eficiencia certificada 80 PLUS), refrigeración (disipador, ventiladores, refrigeración líquida), tarjeta gráfica o GPU (dedicada o integrada en la CPU), tarjeta de red (NIC) y controladores de almacenamiento.",
      "Procesadores actuales: x86-64 de Intel y AMD; ARM en móviles, tabletas, Apple Silicon (serie M) y servidores (Graviton, Ampere); RISC-V como juego de instrucciones abierto.",
-     "Medidas de los factores de forma: ATX, 305 × 244 mm; micro-ATX, 244 × 244 mm; mini-ITX, 170 × 170 mm.",
+     "Medidas de los factores de forma: ATX, 305 × 244 mm (12 × 9,6 pulgadas); micro-ATX, 244 × 244 mm; mini-ITX, 170 × 170 mm.",
      "RAM-CMOS: pequeña memoria alimentada por una pila que guardaba la configuración de la BIOS y mantiene el reloj en hora."
     ]
    },
@@ -975,7 +975,7 @@ window.TAI_TEMARIO.II = [
      "SIP: métodos INVITE, ACK, BYE, CANCEL, REGISTER y OPTIONS. Servidores proxy, de registro y de redirección. Puertos 5060 y 5061 (TLS). La sesión se describe con SDP. Respuestas parecidas a HTTP: 180 Ringing, 200 OK, 404 Not Found.",
      "RTP transporta el medio; RTCP informa de la calidad (pérdidas, jitter); SRTP cifra.",
      "MCU frente a SFU: la MCU decodifica, MEZCLA y envía un solo flujo (mucha CPU). La SFU REENVÍA los flujos sin mezclarlos (menos CPU en el servidor y más ancho de banda en el cliente).",
-     "Calidad: la recomendación UIT-T G.114 aconseja un retardo en un sentido de hasta 150 ms. También importan el jitter y la pérdida de paquetes. Se prioriza con QoS (DSCP).",
+     "Calidad: la recomendación UIT-T G.114 aconseja un retardo en un sentido de hasta 150 ms; por encima de 400 ms se considera inaceptable en general. También importan el jitter y la pérdida de paquetes. Se prioriza con QoS (DSCP).",
      "Cancelación de eco, supresión de ruido y ubicación de cámara y micrófono influyen tanto como el códec."
     ]
    },

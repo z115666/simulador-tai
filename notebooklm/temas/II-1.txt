@@ -90,7 +90,7 @@ Arquitectura Von Neumann: programa almacenado en una memoria única compartida p
 - Firmware: BIOS (heredado, tablas de particiones MBR) frente a UEFI (discos GPT de más de 2 TiB, arranque seguro Secure Boot, interfaz gráfica). El chip TPM 2.0 guarda claves (BitLocker, arranque medido) y es requisito de Windows 11.
 - Fuente de alimentación (eficiencia certificada 80 PLUS), refrigeración (disipador, ventiladores, refrigeración líquida), tarjeta gráfica o GPU (dedicada o integrada en la CPU), tarjeta de red (NIC) y controladores de almacenamiento.
 - Procesadores actuales: x86-64 de Intel y AMD; ARM en móviles, tabletas, Apple Silicon (serie M) y servidores (Graviton, Ampere); RISC-V como juego de instrucciones abierto.
-- Medidas de los factores de forma: ATX, 305 × 244 mm; micro-ATX, 244 × 244 mm; mini-ITX, 170 × 170 mm.
+- Medidas de los factores de forma: ATX, 305 × 244 mm (12 × 9,6 pulgadas); micro-ATX, 244 × 244 mm; mini-ITX, 170 × 170 mm.
 - RAM-CMOS: pequeña memoria alimentada por una pila que guardaba la configuración de la BIOS y mantiene el reloj en hora.
 
 ### 7. Aritmética binaria con ejemplos resueltos

@@ -166,7 +166,7 @@
      [
       "1000BASE-LX",
       "1 Gbit/s",
-      "Fibra monomodo (hasta 5-10 km) o multimodo (550 m), 1310 nm"
+      "Fibra monomodo (5 km según la norma; 10 km con los transceptores LX/LH) o multimodo (550 m), 1310 nm"
      ],
      [
       "10GBASE-T",

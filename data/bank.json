@@ -15996,6 +15996,126 @@
    "c": 2,
    "e": "Catálogo de servicios de administración digital: SERVINÓMINA muestra la nómina; NEDAES la calcula; SOROLLA2 es de gestión económico-presupuestaria y TRAMA tramita permisos e incidencias.",
    "src": "propia"
+  },
+  {
+   "id": "P1067",
+   "b": "I",
+   "t": 8,
+   "q": "Según la disposición adicional primera del Esquema Nacional de Interoperabilidad, ¿cuál de las siguientes ES una norma técnica de interoperabilidad prevista?",
+   "o": [
+    "Procedimiento de valoración de activos y análisis de riesgos",
+    "Plan de Seguridad para la gestión de ciberataques en las Administraciones",
+    "Sistema de Referencia de documentos y repositorios de confianza",
+    "Protocolo de adquisición centralizada de equipos y licencias"
+   ],
+   "c": 2,
+   "e": "Es la letra u) de la disposición adicional primera del RD 4/2010, añadida por el RD 203/2021. Las otras tres no figuran entre las normas técnicas previstas; el análisis de riesgos es materia del ENS.",
+   "src": "propia"
+  },
+  {
+   "id": "P1068",
+   "b": "I",
+   "t": 8,
+   "q": "¿Qué guía de la serie 800 del CCN es la guía de auditoría del Esquema Nacional de Seguridad?",
+   "o": [
+    "CCN-STIC 817",
+    "CCN-STIC 802",
+    "CCN-STIC 806",
+    "CCN-STIC 804"
+   ],
+   "c": 1,
+   "e": "CCN-STIC 802 es la guía de auditoría. La 804 trata de la implantación de las medidas; la 806, del plan de adecuación, y la 817, de la gestión de ciberincidentes.",
+   "src": "propia"
+  },
+  {
+   "id": "P1069",
+   "b": "III",
+   "t": 9,
+   "q": "En JUnit 5, ¿qué anotación marca un método que se ejecuta antes de CADA una de las pruebas de la clase?",
+   "o": [
+    "@BeforeAll",
+    "@BeforeClass",
+    "@BeforeEach",
+    "@ParameterizedTest"
+   ],
+   "c": 2,
+   "e": "@BeforeEach se ejecuta antes de cada prueba. @BeforeAll se ejecuta una sola vez y va en un método static; @BeforeClass es su nombre en JUnit 4. @ParameterizedTest repite una prueba con varios datos.",
+   "src": "propia"
+  },
+  {
+   "id": "P1070",
+   "b": "III",
+   "t": 9,
+   "q": "En NUnit, ¿qué atributo permite ejecutar el mismo método de prueba con distintos argumentos?",
+   "o": [
+    "[TestCase]",
+    "[OneTimeSetUp]",
+    "[TestFixture]",
+    "[TearDown]"
+   ],
+   "c": 0,
+   "e": "[TestCase(…)] pasa argumentos al método y se puede repetir. [TestFixture] marca la clase de pruebas; [OneTimeSetUp] prepara una sola vez y [TearDown] limpia después de cada prueba. Documentación de NUnit.",
+   "src": "propia"
+  },
+  {
+   "id": "P1071",
+   "b": "III",
+   "t": 7,
+   "q": "En las versiones recientes de Angular, ¿qué bloque de plantilla sustituye a la directiva *ngFor?",
+   "o": [
+    "@for (x of lista; track x.id) { … }",
+    "{{#for x of lista track x.id}} … {{/for}}",
+    "@each (x in lista; key x.id) { … }",
+    "v-for=\"x of lista\" :key=\"x.id\""
+   ],
+   "c": 0,
+   "e": "El bloque @for exige una expresión track. *ngFor y *ngIf están marcadas como obsoletas desde Angular 20, aunque siguen funcionando. v-for es de Vue.",
+   "src": "propia"
+  },
+  {
+   "id": "P1072",
+   "b": "III",
+   "t": 6,
+   "q": "¿Qué diferencia a WSIL de UDDI en el descubrimiento de servicios web?",
+   "o": [
+    "WSIL lo publica el propio proveedor en su sitio web; UDDI es un registro central",
+    "WSIL sirve para servicios REST; UDDI es el equivalente para servicios SOAP",
+    "WSIL es un registro central; UDDI lo publica cada proveedor en su propio sitio web",
+    "WSIL describe las operaciones y los tipos del servicio; UDDI solo describe su seguridad"
+   ],
+   "c": 0,
+   "e": "WS-Inspection (IBM y Microsoft, 2001) es un documento XML que se consulta en el sitio del proveedor y apunta a sus descripciones, como los WSDL. Es descentralizado y complementa al registro UDDI.",
+   "src": "propia"
+  },
+  {
+   "id": "P1073",
+   "b": "IV",
+   "t": 1,
+   "q": "En un servidor Windows con IIS, ¿qué hace la orden iisreset ejecutada sin parámetros?",
+   "o": [
+    "Detiene y vuelve a arrancar los servicios de IIS",
+    "Recicla solo el grupo de aplicaciones predeterminado de IIS",
+    "Vacía la caché de contenido sin detener ningún servicio",
+    "Restaura la configuración de fábrica de IIS y borra los sitios"
+   ],
+   "c": 0,
+   "e": "Sin parámetros equivale a iisreset /restart y afecta a todos los sitios. Para una sola aplicación basta con reciclar su grupo de aplicaciones. Documentación de Microsoft.",
+   "src": "propia"
+  },
+  {
+   "id": "P1074",
+   "b": "IV",
+   "t": 10,
+   "q": "En una trama Ethernet IEEE 802.3, ¿qué ocupan el preámbulo y el delimitador de inicio de trama (SFD)?",
+   "o": [
+    "6 bytes el preámbulo y 2 bytes el SFD",
+    "7 bytes el preámbulo y 1 byte el SFD",
+    "4 bytes el preámbulo y 1 byte el SFD",
+    "8 bytes el preámbulo y 4 bytes el SFD"
+   ],
+   "c": 1,
+   "e": "Siete octetos 10101010 para sincronizar el reloj y uno, 10101011, que marca el inicio de la trama. No cuentan en el tamaño de 64 a 1518 bytes.",
+   "src": "propia"
   }
  ],
  "supuestos": [

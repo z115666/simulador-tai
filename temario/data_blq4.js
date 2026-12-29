@@ -139,7 +139,7 @@ window.TAI_TEMARIO.IV = [
    {
     "h": "6. Servicios de Internet Information Services (IIS) y otros servicios",
     "lista": [
-     "IIS: servidor web de Windows. Administración con inetmgr y con appcmd: appcmd add backup «nombre» crea una copia de la configuración y appcmd list backup lista las copias; appcmd restore backup restaura. iisreset reinicia IIS (iisreset /restart).",
+     "IIS: servidor web de Windows. Administración con inetmgr y con appcmd: appcmd add backup «nombre» crea una copia de la configuración y appcmd list backup lista las copias; appcmd restore backup restaura. iisreset, sin parámetros, detiene y vuelve a arrancar todos los servicios de IIS (equivale a iisreset /restart); iisreset /stop, /start y /status hacen solo esa parte. Afecta a todos los sitios del servidor: para una aplicación basta con reciclar su grupo de aplicaciones (appcmd recycle apppool). Microsoft aconseja, en las versiones modernas, net stop WAS y net start W3SVC.",
      "Servicios de aplicaciones Java (Tomcat) en Linux: systemctl restart tomcat; en Windows como servicio: net stop/start o Restart-Service.",
      "Servidores web en Linux: Apache httpd (apachectl configtest; directorio /etc/httpd en RHEL y /etc/apache2 en Debian) y Nginx (nginx -t comprueba la sintaxis; ficheros en /etc/nginx/)."
     ]
@@ -6524,7 +6524,7 @@ window.TAI_TEMARIO.IV = [
       [
        "1000BASE-LX",
        "1 Gbit/s",
-       "Fibra monomodo (hasta 5-10 km) o multimodo (550 m), 1310 nm"
+       "Fibra monomodo (5 km según la norma; 10 km con los transceptores LX/LH) o multimodo (550 m), 1310 nm"
       ],
       [
        "10GBASE-T",

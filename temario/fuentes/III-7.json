@@ -310,7 +310,7 @@
      [
       "Angular",
       "Google; framework completo en TypeScript (sucesor de AngularJS)",
-      "Componentes con plantilla, estilos y clase; inyección de dependencias; servicios; enrutador; formularios; RxJS. Enlace: {{ }} interpolación, [propiedad], (evento) y [(ngModel)] doble enlace. Directivas *ngIf y *ngFor, y el control de flujo @if y @for de las versiones recientes. Angular CLI (ng new, ng serve)"
+      "Componentes con plantilla, estilos y clase; inyección de dependencias; servicios; enrutador; formularios; RxJS. Enlace: {{ }} interpolación, [propiedad], (evento) y [(ngModel)] doble enlace. Directivas *ngIf y *ngFor (obsoletas desde Angular 20, aunque siguen funcionando) y el control de flujo que las sustituye: @if / @else y @for, que exige track. Angular CLI (ng new, ng serve)"
      ],
      [
       "React",
@@ -698,7 +698,8 @@
   "slice no modifica el array; splice sí.",
   "Los márgenes verticales colapsan: 30 y 20 separan 30, no 50.",
   "Las promesas se resuelven antes que un setTimeout de 0.",
-  "Las posiciones de XPath empiezan en 1."
+  "Las posiciones de XPath empiezan en 1.",
+  "En Angular, *ngFor recorre y *ngIf muestra u oculta; los bloques modernos equivalentes son @for (x of lista; track x.id) y @if. En Vue son v-for y v-if."
  ],
  "flashcards": [
   {

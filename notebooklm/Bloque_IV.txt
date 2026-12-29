@@ -66,7 +66,7 @@ Funciones del administrador de sistemas y software de base; administración de L
 - Microsoft Entra ID (antes Azure AD): servicio de identidad en la nube; se sincroniza con AD local mediante Entra Connect (identidad híbrida).
 
 ### 6. Servicios de Internet Information Services (IIS) y otros servicios
-- IIS: servidor web de Windows. Administración con inetmgr y con appcmd: appcmd add backup «nombre» crea una copia de la configuración y appcmd list backup lista las copias; appcmd restore backup restaura. iisreset reinicia IIS (iisreset /restart).
+- IIS: servidor web de Windows. Administración con inetmgr y con appcmd: appcmd add backup «nombre» crea una copia de la configuración y appcmd list backup lista las copias; appcmd restore backup restaura. iisreset, sin parámetros, detiene y vuelve a arrancar todos los servicios de IIS (equivale a iisreset /restart); iisreset /stop, /start y /status hacen solo esa parte. Afecta a todos los sitios del servidor: para una aplicación basta con reciclar su grupo de aplicaciones (appcmd recycle apppool). Microsoft aconseja, en las versiones modernas, net stop WAS y net start W3SVC.
 - Servicios de aplicaciones Java (Tomcat) en Linux: systemctl restart tomcat; en Windows como servicio: net stop/start o Restart-Service.
 - Servidores web en Linux: Apache httpd (apachectl configtest; directorio /etc/httpd en RHEL y /etc/apache2 en Debian) y Nginx (nginx -t comprueba la sintaxis; ficheros en /etc/nginx/).
 
@@ -3150,7 +3150,7 @@ Una red de área local (LAN) interconecta equipos en un área limitada (un edifi
 | 100BASE-FX | 100 Mbit/s | Fibra multimodo |
 | 1000BASE-T (Gigabit) | 1 Gbit/s | Cat 5e, 100 m, 4 pares |
 | 1000BASE-SX | 1 Gbit/s | SOLO fibra multimodo, 850 nm, de 220 a 550 m según la fibra (550 m con OM2) |
-| 1000BASE-LX | 1 Gbit/s | Fibra monomodo (hasta 5-10 km) o multimodo (550 m), 1310 nm |
+| 1000BASE-LX | 1 Gbit/s | Fibra monomodo (5 km según la norma; 10 km con los transceptores LX/LH) o multimodo (550 m), 1310 nm |
 | 10GBASE-T | 10 Gbit/s | Cat 6A a 100 m (Cat 6 hasta 55 m) |
 | 10GBASE-SR / LR / ER | 10 Gbit/s | SR: multimodo, 300 m con OM3 y 400 m con OM4 / LR: monomodo, 10 km / ER: monomodo, 40 km |
 | 25GBASE-T y 40GBASE-T | 25 y 40 Gbit/s | Cat 8, hasta 30 m |

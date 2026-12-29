@@ -133,7 +133,7 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 ### 9. Frameworks y bibliotecas de front-end
 | Tecnología | Origen y tipo | Claves para el examen |
 | --- | --- | --- |
-| Angular | Google; framework completo en TypeScript (sucesor de AngularJS) | Componentes con plantilla, estilos y clase; inyección de dependencias; servicios; enrutador; formularios; RxJS. Enlace: {{ }} interpolación, [propiedad], (evento) y [(ngModel)] doble enlace. Directivas *ngIf y *ngFor, y el control de flujo @if y @for de las versiones recientes. Angular CLI (ng new, ng serve) |
+| Angular | Google; framework completo en TypeScript (sucesor de AngularJS) | Componentes con plantilla, estilos y clase; inyección de dependencias; servicios; enrutador; formularios; RxJS. Enlace: {{ }} interpolación, [propiedad], (evento) y [(ngModel)] doble enlace. Directivas *ngIf y *ngFor (obsoletas desde Angular 20, aunque siguen funcionando) y el control de flujo que las sustituye: @if / @else y @for, que exige track. Angular CLI (ng new, ng serve) |
 | React | Meta; biblioteca de código abierto para interfaces | JSX, componentes funcionales, props (de padre a hijo, flujo unidireccional) y estado; hooks (useState, useEffect, useContext); DOM virtual y reconciliación. Frameworks sobre React: Next.js (SSR). React Native para móviles |
 | Vue.js | Evan You; framework progresivo | Plantillas con directivas v-if, v-for, v-bind (:) y v-on (@); v-model para el doble enlace; Single File Components (.vue). Nuxt para SSR |
 | Svelte | Compilador | Genera JavaScript optimizado sin DOM virtual en tiempo de ejecución |
@@ -276,6 +276,7 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 - Los márgenes verticales colapsan: 30 y 20 separan 30, no 50.
 - Las promesas se resuelven antes que un setTimeout de 0.
 - Las posiciones de XPath empiezan en 1.
+- En Angular, *ngFor recorre y *ngIf muestra u oculta; los bloques modernos equivalentes son @for (x of lista; track x.id) y @if. En Vue son v-for y v-if.
 
 ### Flashcards de memorización rápida
 - **P:** Motores de renderizado de los navegadores **R:** Blink (Chrome, Edge, Opera), Gecko (Firefox) y WebKit (Safari).

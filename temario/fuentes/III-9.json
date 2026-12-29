@@ -334,7 +334,9 @@
     "Pruebas de IMPLANTACIÓN en Métrica v3 (preguntado en 2018): comprueban que hardware y software funcionan integrados en el entorno de operación y permiten al usuario aceptar el sistema desde el punto de vista de la operación. Las hacen los técnicos de sistemas y de operación. Las de ACEPTACIÓN validan que cumple lo que espera el usuario, y las ejecuta y aprueba el usuario.",
     "Pruebas del SISTEMA en Métrica v3 (10 tipos): funcionales, de comunicaciones, de rendimiento (tiempos de respuesta), de volumen (muchos datos), de sobrecarga (en el límite de los recursos), de disponibilidad de datos (recuperación ante fallos), de facilidad de uso, de operación, de entorno y de seguridad.",
     "Productos de pruebas preguntados: Avocado (marco de pruebas de código abierto), TestLink (gestión de casos de prueba), Cucumber (BDD), Mockito (dobles de prueba en Java), Selenium WebDriver (automatiza el navegador) y JMeter (carga y estrés).",
-    "JUnit y excepciones (supuesto de 2025): assertThrows(IllegalArgumentException.class, () -> servicio.obtenerMatriculas(-1)). La llamada va dentro de una lambda; assertEquals no sirve para esto."
+    "JUnit y excepciones (supuesto de 2025): assertThrows(IllegalArgumentException.class, () -> servicio.obtenerMatriculas(-1)). La llamada va dentro de una lambda; assertEquals no sirve para esto.",
+    "Preparar y limpiar las pruebas. JUnit 5: @BeforeEach y @AfterEach se ejecutan antes y después de CADA prueba; @BeforeAll y @AfterAll, una sola vez para toda la clase, en métodos static. En JUnit 4 se llamaban @Before, @After, @BeforeClass y @AfterClass. NUnit: [SetUp] y [TearDown] para cada prueba; [OneTimeSetUp] y [OneTimeTearDown], una vez.",
+    "La misma prueba con varios datos: @ParameterizedTest en JUnit 5 y [TestCase(…)] en NUnit."
    ]
   },
   {
@@ -680,6 +682,10 @@
   {
    "f": "Elementos de un DFD en Métrica v3",
    "b": "Entidad externa, proceso, proceso de control, almacén de datos, flujo de datos y flujo de control."
+  },
+  {
+   "f": "JUnit 5: ¿@BeforeEach o @BeforeAll?",
+   "b": "@BeforeEach se ejecuta antes de cada prueba; @BeforeAll, una sola vez antes de todas y en un método static. En NUnit: [SetUp] y [OneTimeSetUp]."
   }
  ]
 }

@@ -3773,8 +3773,8 @@ window.TAI_TEMARIO.III = [
        "Registro para publicar y descubrir servicios (páginas blancas: contacto; amarillas: categoría; verdes: información técnica); hoy en desuso"
       ],
       [
-       "WSIL (Web Services Inspection Language)",
-       "Permite inspeccionar un sitio para descubrir los servicios que ofrece, de forma descentralizada"
+       "WSIL (Web Services Inspection Language, IBM y Microsoft, 2001)",
+       "Documento XML que publica el propio proveedor en su sitio web con referencias a sus servicios (a sus WSDL o a entradas UDDI). Es descentralizado y complementa a UDDI, que es un registro central"
       ],
       [
        "XML Schema (XSD)",
@@ -4558,7 +4558,7 @@ window.TAI_TEMARIO.III = [
       [
        "Angular",
        "Google; framework completo en TypeScript (sucesor de AngularJS)",
-       "Componentes con plantilla, estilos y clase; inyección de dependencias; servicios; enrutador; formularios; RxJS. Enlace: {{ }} interpolación, [propiedad], (evento) y [(ngModel)] doble enlace. Directivas *ngIf y *ngFor, y el control de flujo @if y @for de las versiones recientes. Angular CLI (ng new, ng serve)"
+       "Componentes con plantilla, estilos y clase; inyección de dependencias; servicios; enrutador; formularios; RxJS. Enlace: {{ }} interpolación, [propiedad], (evento) y [(ngModel)] doble enlace. Directivas *ngIf y *ngFor (obsoletas desde Angular 20, aunque siguen funcionando) y el control de flujo que las sustituye: @if / @else y @for, que exige track. Angular CLI (ng new, ng serve)"
       ],
       [
        "React",
@@ -4946,7 +4946,8 @@ window.TAI_TEMARIO.III = [
    "slice no modifica el array; splice sí.",
    "Los márgenes verticales colapsan: 30 y 20 separan 30, no 50.",
    "Las promesas se resuelven antes que un setTimeout de 0.",
-   "Las posiciones de XPath empiezan en 1."
+   "Las posiciones de XPath empiezan en 1.",
+   "En Angular, *ngFor recorre y *ngIf muestra u oculta; los bloques modernos equivalentes son @for (x of lista; track x.id) y @if. En Vue son v-for y v-if."
   ],
   "flashcards": [
    {
@@ -6010,7 +6011,9 @@ window.TAI_TEMARIO.III = [
      "Pruebas de IMPLANTACIÓN en Métrica v3 (preguntado en 2018): comprueban que hardware y software funcionan integrados en el entorno de operación y permiten al usuario aceptar el sistema desde el punto de vista de la operación. Las hacen los técnicos de sistemas y de operación. Las de ACEPTACIÓN validan que cumple lo que espera el usuario, y las ejecuta y aprueba el usuario.",
      "Pruebas del SISTEMA en Métrica v3 (10 tipos): funcionales, de comunicaciones, de rendimiento (tiempos de respuesta), de volumen (muchos datos), de sobrecarga (en el límite de los recursos), de disponibilidad de datos (recuperación ante fallos), de facilidad de uso, de operación, de entorno y de seguridad.",
      "Productos de pruebas preguntados: Avocado (marco de pruebas de código abierto), TestLink (gestión de casos de prueba), Cucumber (BDD), Mockito (dobles de prueba en Java), Selenium WebDriver (automatiza el navegador) y JMeter (carga y estrés).",
-     "JUnit y excepciones (supuesto de 2025): assertThrows(IllegalArgumentException.class, () -> servicio.obtenerMatriculas(-1)). La llamada va dentro de una lambda; assertEquals no sirve para esto."
+     "JUnit y excepciones (supuesto de 2025): assertThrows(IllegalArgumentException.class, () -> servicio.obtenerMatriculas(-1)). La llamada va dentro de una lambda; assertEquals no sirve para esto.",
+     "Preparar y limpiar las pruebas. JUnit 5: @BeforeEach y @AfterEach se ejecutan antes y después de CADA prueba; @BeforeAll y @AfterAll, una sola vez para toda la clase, en métodos static. En JUnit 4 se llamaban @Before, @After, @BeforeClass y @AfterClass. NUnit: [SetUp] y [TearDown] para cada prueba; [OneTimeSetUp] y [OneTimeTearDown], una vez.",
+     "La misma prueba con varios datos: @ParameterizedTest en JUnit 5 y [TestCase(…)] en NUnit."
     ]
    },
    {
@@ -6356,6 +6359,10 @@ window.TAI_TEMARIO.III = [
    {
     "f": "Elementos de un DFD en Métrica v3",
     "b": "Entidad externa, proceso, proceso de control, almacén de datos, flujo de datos y flujo de control."
+   },
+   {
+    "f": "JUnit 5: ¿@BeforeEach o @BeforeAll?",
+    "b": "@BeforeEach se ejecuta antes de cada prueba; @BeforeAll, una sola vez antes de todas y en un método static. En NUnit: [SetUp] y [OneTimeSetUp]."
    }
   ]
  }

@@ -96,7 +96,7 @@ Un servicio web es un componente software que ofrece funcionalidad a través de 
 | SOAP (W3C) | Protocolo de mensajería basado en XML. Mensaje: Envelope (sobre), Header (cabecera opcional: seguridad, transacciones) y Body (cuerpo), con el elemento opcional Fault, dentro de Body, para los errores. La última versión es SOAP 1.2: no existen 2.0 ni 2.1. Transporte habitual HTTP (también SMTP o JMS) |
 | WSDL (W3C) | Lenguaje XML que describe el servicio: tipos, mensajes, operaciones (portType/interface), enlaces (binding) y puntos de acceso (service/port). Es el contrato |
 | UDDI (OASIS) | Registro para publicar y descubrir servicios (páginas blancas: contacto; amarillas: categoría; verdes: información técnica); hoy en desuso |
-| WSIL (Web Services Inspection Language) | Permite inspeccionar un sitio para descubrir los servicios que ofrece, de forma descentralizada |
+| WSIL (Web Services Inspection Language, IBM y Microsoft, 2001) | Documento XML que publica el propio proveedor en su sitio web con referencias a sus servicios (a sus WSDL o a entradas UDDI). Es descentralizado y complementa a UDDI, que es un registro central |
 | XML Schema (XSD) | Define los tipos de datos de los mensajes |
 
 - WSDL 1.1 frente a 2.0: portType pasa a llamarse interface; port, endpoint; definitions, description; y desaparece message. WSDL 2.0 describe el servicio a partir de un modelo abstracto de lo que ofrece y lo separa de los detalles concretos (binding y service).

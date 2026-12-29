@@ -1382,7 +1382,7 @@ El Reglamento (UE) 910/2014 (eIDAS), aplicable desde julio de 2016, establece un
 - Validez (RD 255/2025): 2 años si el titular tiene menos de 5 años; 5 años de los 5 a los 30; 10 años de los 30 a los 70; y desde los 70, más de 10 años, con una fecha de caducidad concreta. Ya no existe el DNI «permanente» de nueva expedición, aunque los expedidos antes del 2-4-2025 siguen siendo válidos según la norma con la que se expidieron. Excepcionalmente cabe una validez de 1 año (imposibilidad temporal de tomar las huellas o de aportar documentos).
 - Atención a las preguntas de exámenes antiguos: con el RD 1553/2005 el DNI era «permanente» desde los 70 años (así se preguntó en LI 2023 y PI 2022). Hoy la respuesta correcta es una validez superior a 10 años con fecha concreta.
 - Evolución: DNIe (2006, con chip criptográfico), DNI 3.0 (2015, con NFC), DNI 4.0 (2021, formato europeo con código QR y la mención «Documento Nacional de Identidad / Identity Card») y DNI digital en el móvil (2025).
-- Chip: datos de filiación, fotografía, imagen de la firma manuscrita, dos impresiones dactilares (no se incluyen las de los menores de 6 años) y los certificados electrónicos de autenticación y de firma (el antiguo art. 11 hablaba de certificados reconocidos de autenticación y de firma y del certificado de la autoridad emisora). Las claves privadas se generan en el chip y no salen de él. En la zona de seguridad, accesible en lectura por el ciudadano en los Puntos de Actualización, están la fotografía y la imagen de la firma (preguntado en 2025).
+- Chip: datos de filiación, fotografía, imagen de la firma manuscrita, dos impresiones dactilares (no se incluyen las de los menores de 6 años) y los certificados electrónicos de autenticación y de firma (el antiguo art. 11 hablaba de certificados reconocidos de autenticación y de firma y del certificado de la autoridad emisora). El RD 255/2025 (art. 11.2) lo resume así: certificados electrónicos cualificados, por un lado, y fotografía, datos personales y las dos impresiones dactilares, por otro. Las claves privadas se generan en el chip y no salen de él. En la zona de seguridad, accesible en lectura por el ciudadano en los Puntos de Actualización, están la fotografía y la imagen de la firma (preguntado en 2025).
 - Validez de los CERTIFICADOS del DNI: 2 años (art. 11.3 del RD 255/2025), aunque la tarjeta dure 5 o 10. No la confundas con el máximo legal de 5 años de cualquier certificado cualificado (art. 4 de la Ley 6/2020). El tribunal ha dado por buenas las dos ideas: «24 meses» para el DNIe 3.0 (convocatoria de 2019) y «no podrá ser superior a cinco años» según la ley (2024). Lee qué norma cita el enunciado.
 - Renovación y duplicado: la renovación se puede tramitar en los últimos 180 días de vigencia (art. 8). El duplicado conserva la validez del documento que sustituye, salvo que a este le queden 90 días o menos: entonces se expide como una renovación (art. 9).
 - La firma realizada con el DNI tiene, respecto de los datos consignados en forma electrónica, el mismo valor que la firma manuscrita. El PIN se cambia o desbloquea en los Puntos de Actualización del DNIe de las comisarías. Los certificados pueden activarse, renovarse o revocarse; su revocación no afecta a la validez del documento como identificación física.
@@ -1881,12 +1881,12 @@ El ENS, previsto en el art. 156 de la Ley 40/2015, establece la política de seg
 - Definición legal (art. 156.1 Ley 40/2015, preguntada en examen): conjunto de criterios y recomendaciones en materia de seguridad, conservación y normalización de la información, de los formatos y de las aplicaciones que las AAPP deben tener en cuenta para tomar decisiones tecnológicas que garanticen la interoperabilidad.
 - Principios: interoperabilidad como cualidad integral, carácter multidimensional de la interoperabilidad y enfoque de soluciones multilaterales.
 - Dimensiones: organizativa (capacidad de las entidades para colaborar y de los servicios para intercambiar información), semántica (que la información intercambiada se interprete igual; Centro de Interoperabilidad Semántica) y técnica (relación de sistemas y servicios); se añade la interoperabilidad en el tiempo (conservación).
-- Normas Técnicas de Interoperabilidad (NTI): Catálogo de estándares; Documento electrónico; Digitalización de documentos; Expediente electrónico; Política de firma y sello electrónicos y de certificados de la Administración; Protocolos de intermediación de datos; Relación de modelos de datos; Política de gestión de documentos electrónicos; Requisitos de conexión a la Red de comunicaciones de las AAPP (Red SARA); Procedimientos de copiado auténtico y conversión; Modelo de datos para el intercambio de asientos entre entidades registrales (SICRES); Reutilización de recursos de la información.
+- Normas Técnicas de Interoperabilidad (NTI), previstas en la disposición adicional primera del ENI. Las doce clásicas, letras a) a l): Catálogo de estándares; Documento electrónico; Digitalización de documentos; Expediente electrónico; Política de firma y sello electrónicos y de certificados de la Administración; Protocolos de intermediación de datos; Relación de modelos de datos; Política de gestión de documentos electrónicos; Requisitos de conexión a la Red de comunicaciones de las AAPP (Red SARA); Procedimientos de copiado auténtico y conversión; Modelo de datos para el intercambio de asientos entre entidades registrales (SICRES); Reutilización de recursos de la información. El RD 203/2021 añadió otras once, letras m) a v): están en el apartado 12.
 - Reutilización y transferencia de tecnología: las AAPP mantienen directorios de aplicaciones para su reutilización (Centro de Transferencia de Tecnología, CTT) y pueden licenciarlas con licencias abiertas como la EUPL.
 
 ### 8. Guías CCN-STIC de la serie 800
 - El Centro Criptológico Nacional (CCN, adscrito al CNI) elabora las guías CCN-STIC. La serie 800 desarrolla e interpreta el ENS: medidas, procedimientos, valoración, auditoría y gestión de incidentes.
-- Ejemplos: CCN-STIC 801 (responsabilidades y funciones), 803 (valoración de los sistemas), 804 (guía de implantación de las medidas), 808 (verificación del cumplimiento / auditoría), 817 (gestión de ciberincidentes) y 824 (informe del estado de la seguridad).
+- Las que conviene reconocer por su número: CCN-STIC 800 (glosario), 801 (responsabilidades y funciones), 802 (guía de auditoría), 803 (valoración de los sistemas), 804 (guía de implantación de las medidas), 805 (política de seguridad), 806 (plan de adecuación), 807 (criptología), 808 (verificación del cumplimiento de las medidas), 809 (declaración y certificación de conformidad), 815 (indicadores y métricas), 817 (gestión de ciberincidentes) y 824 (informe del estado de la seguridad).
 - Otras series: 400 (generales), 500-600 (entornos Windows, Linux y otros), 900 (informes técnicos) y guías de buenas prácticas (BP).
 
 ### 9. Actualidad normativa a diciembre de 2026
@@ -1937,7 +1937,7 @@ El anexo II del RD 311/2022 contiene 73 medidas: 4 del marco organizativo, 33 de
 - NTI de Expediente electrónico: documentos electrónicos, índice electrónico, firma del índice por la Administración y metadatos del expediente (versión de la NTI, identificador, órgano, fecha de apertura, clasificación, estado, interesado y tipo de firma).
 - NTI de Digitalización: resolución mínima de 200 ppp, tanto en blanco y negro como en color o escala de grises. La imagen debe ser fiel al original.
 - NTI de Protocolos de intermediación de datos: los intercambios se pueden implementar mediante servicios web. Base: el protocolo SCSP.
-- El RD 203/2021 amplió la lista de normas de la disposición adicional primera: inventario y codificación de objetos administrativos, transferencia e ingreso, valoración y eliminación, preservación, tratamiento de bases de datos, plan de direccionamiento, reutilización de activos en modo producto y servicio, registros de funcionarios habilitados y de apoderamientos, sistema de referencia de documentos y repositorios de confianza, y política de firma en el ámbito estatal.
+- El RD 203/2021 amplió la lista de normas de la disposición adicional primera: inventario y codificación de objetos administrativos, transferencia e ingreso, valoración y eliminación, preservación, tratamiento de bases de datos, plan de direccionamiento, reutilización de activos en modo producto y servicio, registros de funcionarios habilitados, registros electrónicos de apoderamientos, sistema de referencia de documentos y repositorios de confianza, y política de firma y certificados en el ámbito estatal. Son las letras m) a v), once en total (la ñ cuenta); con las doce del apartado 7 suman 23.
 - Distractores usados en examen (NO son NTI): «Plan de Seguridad para gestión de ciberataques», «Protocolo de gestión de recursos de la Administración» y «Política de Reutilización de Formatos utilizados por Gestores Documentales». Tampoco BMP figura como formato de imagen en el catálogo de estándares.
 - La guía de auditoría de cumplimiento del ENI agrupa sus controles en marco organizativo, marco operacional y medidas técnicas (preguntado en examen).
 
@@ -1976,6 +1976,7 @@ El anexo II del RD 311/2022 contiene 73 medidas: 4 del marco organizativo, 33 de
 - Lesividad: actos FAVORABLES anulables, 4 años y ante los tribunales. Revisión de oficio: actos NULOS y en cualquier momento.
 - Notificación en papel en el domicilio: la recoge cualquier persona mayor de 14 años, no de 16 ni de 18 (art. 42.2).
 - Estrategia Nacional de Ciberseguridad vigente: la de 2019. En 2025 solo se aprobó el procedimiento para elaborar la siguiente.
+- CCN-STIC 802 es la guía de AUDITORÍA; la 808 sirve para VERIFICAR que se cumplen las medidas; la 804, para implantarlas.
 
 ### Flashcards de memorización rápida
 - **P:** Dimensiones de seguridad del ENS **R:** Confidencialidad, Integridad, Trazabilidad, Autenticidad y Disponibilidad [C, I, T, A, D].
@@ -1994,6 +1995,7 @@ El anexo II del RD 311/2022 contiene 73 medidas: 4 del marco organizativo, 33 de
 - **P:** Obligados a relacionarse electrónicamente (art. 14.2) **R:** Personas jurídicas, entidades sin personalidad, profesionales de colegiación obligatoria (incluidos notarios y registradores), representantes de un obligado y empleados públicos en trámites por su condición.
 - **P:** Vigencia máxima de los poderes inscritos en el registro de apoderamientos **R:** 5 años (art. 6 Ley 39/2015).
 - **P:** ¿A quién notifica sus incidentes una empresa que presta servicios a una entidad pública (ENS)? **R:** Al INCIBE-CERT, que lo comunica de inmediato al CCN-CERT (art. 33.7 RD 311/2022).
+- **P:** Guías CCN-STIC 802, 804, 806 y 808 **R:** 802, auditoría; 804, implantación de las medidas; 806, plan de adecuación; 808, verificación del cumplimiento.
 
 ### Preguntas oficiales reales INAP 2019-2025 (27 preguntas)
 1. **[2025]** ¿Cuál de las siguientes opciones NO está considerada una norma técnica de interoperabilidad a desarrollar, de obligado cumplimiento por parte de las Administraciones Públicas, según el Real Decreto 4/2010, de 8 de enero, por el que se regula el Esquema Nacional de Interoperabilidad en el ámbito de la Administración Electrónica?
@@ -2423,7 +2425,7 @@ Arquitectura Von Neumann: programa almacenado en una memoria única compartida p
 - Firmware: BIOS (heredado, tablas de particiones MBR) frente a UEFI (discos GPT de más de 2 TiB, arranque seguro Secure Boot, interfaz gráfica). El chip TPM 2.0 guarda claves (BitLocker, arranque medido) y es requisito de Windows 11.
 - Fuente de alimentación (eficiencia certificada 80 PLUS), refrigeración (disipador, ventiladores, refrigeración líquida), tarjeta gráfica o GPU (dedicada o integrada en la CPU), tarjeta de red (NIC) y controladores de almacenamiento.
 - Procesadores actuales: x86-64 de Intel y AMD; ARM en móviles, tabletas, Apple Silicon (serie M) y servidores (Graviton, Ampere); RISC-V como juego de instrucciones abierto.
-- Medidas de los factores de forma: ATX, 305 × 244 mm; micro-ATX, 244 × 244 mm; mini-ITX, 170 × 170 mm.
+- Medidas de los factores de forma: ATX, 305 × 244 mm (12 × 9,6 pulgadas); micro-ATX, 244 × 244 mm; mini-ITX, 170 × 170 mm.
 - RAM-CMOS: pequeña memoria alimentada por una pila que guardaba la configuración de la BIOS y mantiene el reloj en hora.
 
 ### 7. Aritmética binaria con ejemplos resueltos
@@ -2794,7 +2796,7 @@ Los periféricos se clasifican en dispositivos de entrada (teclado, ratón, esc�
 - SIP: métodos INVITE, ACK, BYE, CANCEL, REGISTER y OPTIONS. Servidores proxy, de registro y de redirección. Puertos 5060 y 5061 (TLS). La sesión se describe con SDP. Respuestas parecidas a HTTP: 180 Ringing, 200 OK, 404 Not Found.
 - RTP transporta el medio; RTCP informa de la calidad (pérdidas, jitter); SRTP cifra.
 - MCU frente a SFU: la MCU decodifica, MEZCLA y envía un solo flujo (mucha CPU). La SFU REENVÍA los flujos sin mezclarlos (menos CPU en el servidor y más ancho de banda en el cliente).
-- Calidad: la recomendación UIT-T G.114 aconseja un retardo en un sentido de hasta 150 ms. También importan el jitter y la pérdida de paquetes. Se prioriza con QoS (DSCP).
+- Calidad: la recomendación UIT-T G.114 aconseja un retardo en un sentido de hasta 150 ms; por encima de 400 ms se considera inaceptable en general. También importan el jitter y la pérdida de paquetes. Se prioriza con QoS (DSCP).
 - Cancelación de eco, supresión de ruido y ubicación de cámara y micrófono influyen tanto como el códec.
 
 ### 11. Ejercicios resueltos
@@ -5958,7 +5960,7 @@ Un servicio web es un componente software que ofrece funcionalidad a través de 
 | SOAP (W3C) | Protocolo de mensajería basado en XML. Mensaje: Envelope (sobre), Header (cabecera opcional: seguridad, transacciones) y Body (cuerpo), con el elemento opcional Fault, dentro de Body, para los errores. La última versión es SOAP 1.2: no existen 2.0 ni 2.1. Transporte habitual HTTP (también SMTP o JMS) |
 | WSDL (W3C) | Lenguaje XML que describe el servicio: tipos, mensajes, operaciones (portType/interface), enlaces (binding) y puntos de acceso (service/port). Es el contrato |
 | UDDI (OASIS) | Registro para publicar y descubrir servicios (páginas blancas: contacto; amarillas: categoría; verdes: información técnica); hoy en desuso |
-| WSIL (Web Services Inspection Language) | Permite inspeccionar un sitio para descubrir los servicios que ofrece, de forma descentralizada |
+| WSIL (Web Services Inspection Language, IBM y Microsoft, 2001) | Documento XML que publica el propio proveedor en su sitio web con referencias a sus servicios (a sus WSDL o a entradas UDDI). Es descentralizado y complementa a UDDI, que es un registro central |
 | XML Schema (XSD) | Define los tipos de datos de los mensajes |
 
 - WSDL 1.1 frente a 2.0: portType pasa a llamarse interface; port, endpoint; definitions, description; y desaparece message. WSDL 2.0 describe el servicio a partir de un modelo abstracto de lo que ofrece y lo separa de los detalles concretos (binding y service).
@@ -6309,7 +6311,7 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 ### 9. Frameworks y bibliotecas de front-end
 | Tecnología | Origen y tipo | Claves para el examen |
 | --- | --- | --- |
-| Angular | Google; framework completo en TypeScript (sucesor de AngularJS) | Componentes con plantilla, estilos y clase; inyección de dependencias; servicios; enrutador; formularios; RxJS. Enlace: {{ }} interpolación, [propiedad], (evento) y [(ngModel)] doble enlace. Directivas *ngIf y *ngFor, y el control de flujo @if y @for de las versiones recientes. Angular CLI (ng new, ng serve) |
+| Angular | Google; framework completo en TypeScript (sucesor de AngularJS) | Componentes con plantilla, estilos y clase; inyección de dependencias; servicios; enrutador; formularios; RxJS. Enlace: {{ }} interpolación, [propiedad], (evento) y [(ngModel)] doble enlace. Directivas *ngIf y *ngFor (obsoletas desde Angular 20, aunque siguen funcionando) y el control de flujo que las sustituye: @if / @else y @for, que exige track. Angular CLI (ng new, ng serve) |
 | React | Meta; biblioteca de código abierto para interfaces | JSX, componentes funcionales, props (de padre a hijo, flujo unidireccional) y estado; hooks (useState, useEffect, useContext); DOM virtual y reconciliación. Frameworks sobre React: Next.js (SSR). React Native para móviles |
 | Vue.js | Evan You; framework progresivo | Plantillas con directivas v-if, v-for, v-bind (:) y v-on (@); v-model para el doble enlace; Single File Components (.vue). Nuxt para SSR |
 | Svelte | Compilador | Genera JavaScript optimizado sin DOM virtual en tiempo de ejecución |
@@ -6452,6 +6454,7 @@ Una aplicación web se ejecuta repartida entre un cliente (el navegador, el fron
 - Los márgenes verticales colapsan: 30 y 20 separan 30, no 50.
 - Las promesas se resuelven antes que un setTimeout de 0.
 - Las posiciones de XPath empiezan en 1.
+- En Angular, *ngFor recorre y *ngIf muestra u oculta; los bloques modernos equivalentes son @for (x of lista; track x.id) y @if. En Vue son v-for y v-if.
 
 ### Flashcards de memorización rápida
 - **P:** Motores de renderizado de los navegadores **R:** Blink (Chrome, Edge, Opera), Gecko (Firefox) y WebKit (Safari).
@@ -7005,6 +7008,8 @@ Las pruebas verifican que el software cumple sus requisitos y previenen defectos
 - Pruebas del SISTEMA en Métrica v3 (10 tipos): funcionales, de comunicaciones, de rendimiento (tiempos de respuesta), de volumen (muchos datos), de sobrecarga (en el límite de los recursos), de disponibilidad de datos (recuperación ante fallos), de facilidad de uso, de operación, de entorno y de seguridad.
 - Productos de pruebas preguntados: Avocado (marco de pruebas de código abierto), TestLink (gestión de casos de prueba), Cucumber (BDD), Mockito (dobles de prueba en Java), Selenium WebDriver (automatiza el navegador) y JMeter (carga y estrés).
 - JUnit y excepciones (supuesto de 2025): assertThrows(IllegalArgumentException.class, () -> servicio.obtenerMatriculas(-1)). La llamada va dentro de una lambda; assertEquals no sirve para esto.
+- Preparar y limpiar las pruebas. JUnit 5: @BeforeEach y @AfterEach se ejecutan antes y después de CADA prueba; @BeforeAll y @AfterAll, una sola vez para toda la clase, en métodos static. En JUnit 4 se llamaban @Before, @After, @BeforeClass y @AfterClass. NUnit: [SetUp] y [TearDown] para cada prueba; [OneTimeSetUp] y [OneTimeTearDown], una vez.
+- La misma prueba con varios datos: @ParameterizedTest en JUnit 5 y [TestCase(…)] en NUnit.
 
 ### 7. Integración continua (CI), entrega continua (CD) y DevSecOps
 CI/CD automatiza el ciclo desde el commit del desarrollador hasta el despliegue seguro en producción, reduciendo el riesgo de integraciones tardías y errores manuales.
@@ -7150,6 +7155,7 @@ Secuencias ejecutadas con Git. Hay un fichero "y" añadido en el último commit.
 - **P:** Pruebas de implantación en Métrica v3 **R:** Comprueban hardware y software integrados en el entorno de operación (IAS 5).
 - **P:** Fichero con el propósito del proyecto y cómo arrancarlo **R:** README.md. CODEOWNERS indica quién revisa cada parte.
 - **P:** Elementos de un DFD en Métrica v3 **R:** Entidad externa, proceso, proceso de control, almacén de datos, flujo de datos y flujo de control.
+- **P:** JUnit 5: ¿@BeforeEach o @BeforeAll? **R:** @BeforeEach se ejecuta antes de cada prueba; @BeforeAll, una sola vez antes de todas y en un método static. En NUnit: [SetUp] y [OneTimeSetUp].
 
 ### Preguntas oficiales reales INAP 2019-2025 (25 preguntas)
 1. **[2025]** ¿Cuál de los siguientes NO es un producto orientado a las pruebas de software?
@@ -7293,7 +7299,7 @@ Funciones del administrador de sistemas y software de base; administración de L
 - Microsoft Entra ID (antes Azure AD): servicio de identidad en la nube; se sincroniza con AD local mediante Entra Connect (identidad híbrida).
 
 ### 6. Servicios de Internet Information Services (IIS) y otros servicios
-- IIS: servidor web de Windows. Administración con inetmgr y con appcmd: appcmd add backup «nombre» crea una copia de la configuración y appcmd list backup lista las copias; appcmd restore backup restaura. iisreset reinicia IIS (iisreset /restart).
+- IIS: servidor web de Windows. Administración con inetmgr y con appcmd: appcmd add backup «nombre» crea una copia de la configuración y appcmd list backup lista las copias; appcmd restore backup restaura. iisreset, sin parámetros, detiene y vuelve a arrancar todos los servicios de IIS (equivale a iisreset /restart); iisreset /stop, /start y /status hacen solo esa parte. Afecta a todos los sitios del servidor: para una aplicación basta con reciclar su grupo de aplicaciones (appcmd recycle apppool). Microsoft aconseja, en las versiones modernas, net stop WAS y net start W3SVC.
 - Servicios de aplicaciones Java (Tomcat) en Linux: systemctl restart tomcat; en Windows como servicio: net stop/start o Restart-Service.
 - Servidores web en Linux: Apache httpd (apachectl configtest; directorio /etc/httpd en RHEL y /etc/apache2 en Debian) y Nginx (nginx -t comprueba la sintaxis; ficheros en /etc/nginx/).
 
@@ -10377,7 +10383,7 @@ Una red de área local (LAN) interconecta equipos en un área limitada (un edifi
 | 100BASE-FX | 100 Mbit/s | Fibra multimodo |
 | 1000BASE-T (Gigabit) | 1 Gbit/s | Cat 5e, 100 m, 4 pares |
 | 1000BASE-SX | 1 Gbit/s | SOLO fibra multimodo, 850 nm, de 220 a 550 m según la fibra (550 m con OM2) |
-| 1000BASE-LX | 1 Gbit/s | Fibra monomodo (hasta 5-10 km) o multimodo (550 m), 1310 nm |
+| 1000BASE-LX | 1 Gbit/s | Fibra monomodo (5 km según la norma; 10 km con los transceptores LX/LH) o multimodo (550 m), 1310 nm |
 | 10GBASE-T | 10 Gbit/s | Cat 6A a 100 m (Cat 6 hasta 55 m) |
 | 10GBASE-SR / LR / ER | 10 Gbit/s | SR: multimodo, 300 m con OM3 y 400 m con OM4 / LR: monomodo, 10 km / ER: monomodo, 40 km |
 | 25GBASE-T y 40GBASE-T | 25 y 40 Gbit/s | Cat 8, hasta 30 m |
