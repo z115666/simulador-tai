@@ -2,6 +2,7 @@
 
 ## 2026-12-31
 - **Contraste de lo añadido el día 30**: Oracle (tabla mutante, WITH ADMIN OPTION), MySQL 8 (ejecutado), W3C (niveles de los criterios 1.2 y 3.3.8), CISA y Microsoft (krbtgt, Kerberoasting), CMMI Institute, ISO, patrones de Microsoft, BPMN y dominios .es. Sin errores; afinados cinco datos (BSSID, Kerberoasting, dominios de tercer nivel, nivel 0 de CMMI y tabla mutante).
+- **Impresión revisada en los 34 temas** (scripts/qa_impresion.py): PDF completo de cada tema con tres maquetas, sin texto fuera del margen ni contenido perdido. Corregido un título que quedaba separado de su número (IV.3) y las tablas que dejaban una fila suelta en la última hoja.
 - Examen a ciegas de las 30 preguntas nuevas: 30 de 30. Dos enunciados afinados.
 
 ## 2026-12-30

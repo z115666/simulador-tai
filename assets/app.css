@@ -702,3 +702,13 @@ button.mm-n::after { content: "+"; font-weight: 800; color: var(--ink-3); margin
 }
 
 #supuestos { scroll-margin-top: 84px; }
+
+/* Papel: título y número siempre juntos, y tablas sin filas sueltas al principio o al final (2026-12-31) */
+@media print {
+  #printArea .pt-sec h2, #printArea .pt-box h2 { break-inside: avoid; page-break-inside: avoid; }
+  #printArea .pt-tab thead { break-inside: avoid; break-after: avoid; }
+  #printArea .pt-tab tbody tr:first-child { break-after: avoid; }
+  #printArea .pt-tab tbody tr:last-child { break-before: avoid; }
+  #printArea .pt-fc tbody tr:nth-last-child(-n+4) { break-before: avoid; }
+  #printArea .pt-foot { break-before: avoid; }
+}

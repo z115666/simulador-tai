@@ -303,3 +303,4 @@ Prioridad para corregir a mano: las dos primeras líneas de I.6.
 - Cuaderno de NotebookLM de supuestos: añadida la fuente ?v=20261230b y comprobada. Retirada la antigua (?v=20261216v2).
 - 31-12-2026: contrastado lo que el día 30 se escribió con conocimiento general (véase CHANGELOG) y examinadas a ciegas las 30 preguntas nuevas: 30 de 30. Sin fuente directa quedan datos menores: ejemplos de productos (Istio, Nexus, Burp…), definiciones de alfa y beta, y deuda técnica. Revisión del temario cerrada para generar los audios.
 - 31-12-2026: audios de NotebookLM regenerados con las fuentes al día: los cuatro bloques y los temas I.1 a I.5. Si un tema cambia, hay que actualizar su fuente y valorar si se rehace su audio.
+- 31-12-2026: temario listo para imprimir. Antes de imprimir tras cambiar un tema o los estilos, ejecutar scripts/qa_impresion.py con y sin --margen y con --letra "Open Sans" (parecida a Segoe UI).
