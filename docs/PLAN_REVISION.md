@@ -300,4 +300,4 @@ Prioridad para corregir a mano: las dos primeras líneas de I.6.
 - Comparadas listas de términos con los Bloques II, III y IV-5 a IV-9; añadido lo que faltaba en 13 temas. Ejecutado: SQL en PostgreSQL 16, Java 21, Git y bash. ISO/IEC 25010:2023, UNE 0077 a 0081, TLP 2.0, Decisión (UE) 2018/1524 y Métrica v3, con sus fuentes o con resúmenes de organismos oficiales. PL/SQL, T-SQL, MySQL, patrones de arquitectura y herramientas de seguridad, con conocimiento técnico general, sin ejecutar: contrastarlos en la próxima revisión.
 - Quedan sin revisar a ciegas las 30 preguntas de esta tanda.
 - 30-12-2026 (noche): fuentes de NotebookLM actualizadas a ?v=20261230b (Bloques I, II, III y IV) y retiradas las anteriores. Hasta el próximo cambio de temas, están al día.
-- Cuaderno de NotebookLM de supuestos: añadida la fuente ?v=20261230b y comprobada. Falta retirar la antigua (?v=20261216v2): autorizado, pero el equipo se desconectó antes.
+- Cuaderno de NotebookLM de supuestos: añadida la fuente ?v=20261230b y comprobada. Retirada la antigua (?v=20261216v2).
