@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-31
+- **Contraste de lo añadido el día 30**: Oracle (tabla mutante, WITH ADMIN OPTION), MySQL 8 (ejecutado), W3C (niveles de los criterios 1.2 y 3.3.8), CISA y Microsoft (krbtgt, Kerberoasting), CMMI Institute, ISO, patrones de Microsoft, BPMN y dominios .es. Sin errores; afinados cinco datos (BSSID, Kerberoasting, dominios de tercer nivel, nivel 0 de CMMI y tabla mutante).
+- Examen a ciegas de las 30 preguntas nuevas: 30 de 30. Dos enunciados afinados.
+
 ## 2026-12-30
 - **Examen a ciegas de las preguntas propias**: tres revisores independientes han contestado las 1.292 (1.142 y los 6 supuestos) sin ver la solución. Coinciden en 1.291; en la otra, el BOE da la razón a la clave. Corregidos 21 enunciados u opciones imprecisos y actualizada la tecnología de los supuestos S3-1 (Spring Boot 4) y S3-2 (.NET 10).
 - **Huecos del temario** en II.3, II.4, II.6, III.1, III.3, III.5, III.6, III.8, III.9, IV.5, IV.6, IV.8 y IV.9. Apartados nuevos: guiones de shell (II.4), subtotales, PL/SQL y permisos (III.3), patrones de arquitectura (III.6) y Git avanzado, calidad y despliegue (III.9). En IV.5: ataques a credenciales de dominio, TLP, SOAR y continuidad.

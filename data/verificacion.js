@@ -48,7 +48,7 @@ window.TAI_VERIF = {
  "III-8": {
   "n": "ok",
   "f": "30-12-2026",
-  "d": "Segunda lectura completa. RD 1112/2018 contrastado con el BOE (arts. 3, 6, 7, 10, 12, 13, 15 a 19 y disposición final 5.ª); heurísticas, con Nielsen Norman Group. Contrastes calculados y fragmentos de código analizados con axe-core. Principios del diseño universal, con la Universidad Carlos III y la Universidad de Jaén; ISO 9241-11, con un artículo de sus redactores, e ISO 9241-210, con el índice de la norma. Añadidos del 30-12 (tarde): métodos de seguimiento, con documentos del Observatorio de Accesibilidad; criterios 1.2 y 3.3.8, con conocimiento de las WCAG."
+  "d": "Segunda lectura completa. RD 1112/2018 contrastado con el BOE (arts. 3, 6, 7, 10, 12, 13, 15 a 19 y disposición final 5.ª); heurísticas, con Nielsen Norman Group. Contrastes calculados y fragmentos de código analizados con axe-core. Principios del diseño universal, con la Universidad Carlos III y la Universidad de Jaén; ISO 9241-11, con un artículo de sus redactores, e ISO 9241-210, con el índice de la norma. Añadidos del 30-12 (tarde): métodos de seguimiento, con documentos del Observatorio de Accesibilidad; criterios 1.2 y 3.3.8, con el texto del W3C."
  },
  "II-1": {
   "n": "ok",
@@ -63,7 +63,7 @@ window.TAI_VERIF = {
  "II-3": {
   "n": "ok",
   "f": "30-12-2026",
-  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero, corregido y ampliado con ejercicios; algoritmos y cálculos ejecutados. Contrastados: CSV y JSON (RFC), familia PDF/A (Biblioteca del Congreso de EE. UU.), AV2 (AOMedia) y situación de ODF 1.3 (ISO). Normas ISO de JPEG, PNG, ODF y OOXML, con la Biblioteca del Congreso de EE. UU.; árboles B y 2-3-4, con el diccionario del NIST y apuntes universitarios; familia PDF, con la PDF Association. Añadidos del 30-12 (tarde): formatos de datos masivos, con conocimiento técnico general."
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero, corregido y ampliado con ejercicios; algoritmos y cálculos ejecutados. Contrastados: CSV y JSON (RFC), familia PDF/A (Biblioteca del Congreso de EE. UU.), AV2 (AOMedia) y situación de ODF 1.3 (ISO). Normas ISO de JPEG, PNG, ODF y OOXML, con la Biblioteca del Congreso de EE. UU.; árboles B y 2-3-4, con el diccionario del NIST y apuntes universitarios; familia PDF, con la PDF Association. Añadidos del 30-12 (tarde): Parquet y ORC, con la documentación de Apache; Avro por filas, con conocimiento general."
  },
  "II-4": {
   "n": "ok",
@@ -93,7 +93,7 @@ window.TAI_VERIF = {
  "III-3": {
   "n": "ok",
   "f": "30-12-2026",
-  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. Consultas ejecutadas en PostgreSQL 16 y eventos y concatenación en MariaDB; triggers de SQL Server contrastados con Microsoft. SQL Server (TOP, ISNULL, IIF, DBCC CHECKIDENT y división entera) y secuencias de Oracle, con su documentación, sin ejecutarlos. Hitos del estándar SQL, con la web del comité ISO/IEC JTC 1 y fuentes secundarias. Añadidos del 30-12 (tarde): SQL de PostgreSQL, ejecutado; PL/SQL, T-SQL y MySQL, sin ejecutar."
+  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. Consultas ejecutadas en PostgreSQL 16 y eventos y concatenación en MariaDB; triggers de SQL Server contrastados con Microsoft. SQL Server (TOP, ISNULL, IIF, DBCC CHECKIDENT y división entera) y secuencias de Oracle, con su documentación, sin ejecutarlos. Hitos del estándar SQL, con la web del comité ISO/IEC JTC 1 y fuentes secundarias. Añadidos del 30-12 (tarde): SQL de PostgreSQL, ejecutado; MySQL 8, ejecutado; PL/SQL y T-SQL, con la documentación de Oracle y Microsoft, sin ejecutar."
  },
  "III-4": {
   "n": "ok",
@@ -108,7 +108,7 @@ window.TAI_VERIF = {
  "III-6": {
   "n": "ok",
   "f": "30-12-2026",
-  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. CORS y JWT ejecutados; OAuth contrastado con la RFC 9700; ausencia de wsimport comprobada en Java 21. WSIL, con la especificación de IBM y Microsoft. SCSP, con el Portal de Administración Electrónica; anotaciones de Spring, con su código fuente (WS-SecureConversation, con la norma de OASIS); ejemplos SOAP y Spring Boot no ejecutados. Añadidos del 30-12 (tarde): patrones de arquitectura, BPMN y BPEL, con conocimiento general."
+  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. CORS y JWT ejecutados; OAuth contrastado con la RFC 9700; ausencia de wsimport comprobada en Java 21. WSIL, con la especificación de IBM y Microsoft. SCSP, con el Portal de Administración Electrónica; anotaciones de Spring, con su código fuente (WS-SecureConversation, con la norma de OASIS); ejemplos SOAP y Spring Boot no ejecutados. Añadidos del 30-12 (tarde): CQRS, saga y migración gradual, con Microsoft; BPMN y BPEL, con IBM y Oracle; hexagonal y malla de servicios, con conocimiento general."
  },
  "III-7": {
   "n": "ok",
@@ -118,7 +118,7 @@ window.TAI_VERIF = {
  "III-9": {
   "n": "ok",
   "f": "30-12-2026",
-  "d": "Tema leído entero por tercera vez. Participantes, tipos de prueba, DFD, actividades de IAS, mantenimiento y técnicas de gestión, contrastados con Métrica v3; modelo de datos y órdenes de Git, con su documentación y ejecutadas; ficheros de GitHub y pruebas de Angular, con su documentación; separación de entornos, con el ENS; Guía de Scrum 2020. COCOMO II, con el manual de la Universidad del Sur de California. Fases de RUP, con textos de IBM y Rational; puntos de función, con artículos de IEEE y manuales técnicos. JUnit 5 ejecutado; NUnit, con su documentación. Métricas de Kanban, solo con fuentes secundarias; herramientas de CI, sin ejecutar. Añadidos del 30-12 (tarde): órdenes de Git, ejecutadas; ISO/IEC 25010:2023, con resúmenes publicados; CMMI y despliegues, con conocimiento general."
+  "d": "Tema leído entero por tercera vez. Participantes, tipos de prueba, DFD, actividades de IAS, mantenimiento y técnicas de gestión, contrastados con Métrica v3; modelo de datos y órdenes de Git, con su documentación y ejecutadas; ficheros de GitHub y pruebas de Angular, con su documentación; separación de entornos, con el ENS; Guía de Scrum 2020. COCOMO II, con el manual de la Universidad del Sur de California. Fases de RUP, con textos de IBM y Rational; puntos de función, con artículos de IEEE y manuales técnicos. JUnit 5 ejecutado; NUnit, con su documentación. Métricas de Kanban, solo con fuentes secundarias; herramientas de CI, sin ejecutar. Añadidos del 30-12 (tarde): órdenes de Git, ejecutadas; ISO/IEC 25010:2023, con resúmenes publicados; CMMI, con el CMMI Institute; despliegues y pruebas alfa y beta, con conocimiento general."
  },
  "IV-1": {
   "n": "ok",
@@ -143,7 +143,7 @@ window.TAI_VERIF = {
  "IV-5": {
   "n": "ok",
   "f": "30-12-2026",
-  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 21 datos contrastados con BOE, TIA, RFC y OWASP, y órdenes de OpenSSL ejecutadas. Algoritmos y tamaños de clave, con la guía CCN-STIC 807 de noviembre de 2026. Herramientas del CCN, con la web del CCN-CERT y Wikipedia. CARLA y ATENEA, solo con fuentes secundarias. Añadidos del 30-12 (tarde): TLP 2.0, con INCIBE y otros CERT; ataques, herramientas y normas de continuidad, con conocimiento general."
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 21 datos contrastados con BOE, TIA, RFC y OWASP, y órdenes de OpenSSL ejecutadas. Algoritmos y tamaños de clave, con la guía CCN-STIC 807 de noviembre de 2026. Herramientas del CCN, con la web del CCN-CERT y Wikipedia. CARLA y ATENEA, solo con fuentes secundarias. Añadidos del 30-12 (tarde): TLP 2.0, con INCIBE y otros CERT; ataques a Kerberos, con Microsoft y CISA; normas ISO, con ISO y AENOR; herramientas, con conocimiento general."
  },
  "IV-6": {
   "n": "ok",
@@ -158,12 +158,12 @@ window.TAI_VERIF = {
  "IV-8": {
   "n": "ok",
   "f": "30-12-2026",
-  "d": "Leído entero dos veces. 40 datos contrastados con fuentes primarias (RFC de HTTP, TLS y DNS, CA/Browser Forum y Let’s Encrypt) y órdenes de OpenSSL y curl ejecutadas. Claves, versiones y suites que admite el CCN, con la guía CCN-STIC 807 de noviembre de 2026. Fechas históricas, con las RFC 2235, 882, 1945, 2068, 6101 y 4949. Añadidos del 30-12 (tarde): Punycode, ejecutado; el resto, con conocimiento general."
+  "d": "Leído entero dos veces. 40 datos contrastados con fuentes primarias (RFC de HTTP, TLS y DNS, CA/Browser Forum y Let’s Encrypt) y órdenes de OpenSSL y curl ejecutadas. Claves, versiones y suites que admite el CCN, con la guía CCN-STIC 807 de noviembre de 2026. Fechas históricas, con las RFC 2235, 882, 1945, 2068, 6101 y 4949. Añadidos del 30-12 (tarde): Punycode, ejecutado; WebDAV, robots.txt y ALPN, con sus RFC; dominios .es, con Red.es; web semántica, con conocimiento general."
  },
  "IV-9": {
   "n": "ok",
   "f": "30-12-2026",
-  "d": "Leído entero dos veces. Medidas del ENS contrastadas con el BOE y 25 datos con las RFC. Política de cortafuegos, nftables, iptables, firewalld y SSH ejecutados en laboratorio; órdenes de Windows, con la documentación de Microsoft. De la guía CCN-STIC 836 solo se cita el título y su objeto, comprobados con documentación de la Junta de Andalucía. Añadidos del 30-12 (tarde): UTM, SASE y medidas contra DDoS, con conocimiento general."
+  "d": "Leído entero dos veces. Medidas del ENS contrastadas con el BOE y 25 datos con las RFC. Política de cortafuegos, nftables, iptables, firewalld y SSH ejecutados en laboratorio; órdenes de Windows, con la documentación de Microsoft. De la guía CCN-STIC 836 solo se cita el título y su objeto, comprobados con documentación de la Junta de Andalucía. Añadidos del 30-12 (tarde): SASE y SSE, con Cisco y Cloud Security Alliance; UTM y medidas contra DDoS, con conocimiento general."
  },
  "IV-10": {
   "n": "ok",

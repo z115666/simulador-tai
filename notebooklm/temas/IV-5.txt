@@ -213,7 +213,7 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - AMENAZA es la causa potencial de un incidente; VULNERABILIDAD, la debilidad que se aprovecha (preguntado).
 - Dimensiones en un caso práctico: base de datos corrupta y usuarios sin acceso → INTEGRIDAD y DISPONIBILIDAD (preguntado). Fuga de datos → confidencialidad. No saber quién lo hizo → trazabilidad.
 - Hash publicado junto a una descarga: garantiza la INTEGRIDAD del fichero (preguntado). Si el atacante controla la web, puede cambiar también el hash: por eso es mejor una firma.
-- Robo de credenciales en un dominio Windows. Pass-the-hash: entrar con el resumen NTLM sin conocer la contraseña. Kerberoasting: pedir tiques de servicio y descifrar fuera de línea la contraseña de la cuenta de servicio (lo evitan las gMSA). Golden ticket: fabricar tiques con la clave de la cuenta krbtgt, lo que da acceso total; se corrige cambiando esa contraseña DOS veces.
+- Robo de credenciales en un dominio Windows. Pass-the-hash: entrar con el resumen NTLM sin conocer la contraseña. Kerberoasting: pedir tiques de servicio y averiguar fuera de línea, por fuerza bruta o diccionario, la contraseña de la cuenta de servicio (lo evitan las gMSA). Golden ticket: fabricar tiques con la clave de la cuenta krbtgt, lo que da acceso total; se corrige cambiando esa contraseña DOS veces, porque la cuenta recuerda las dos últimas.
 - Pruebas de penetración: caja negra (sin información previa), gris (con información parcial) y blanca (con toda). Un análisis de vulnerabilidades solo las localiza; la prueba de penetración, además, las explota.
 - Esteganografía: ocultar que existe el mensaje, por ejemplo dentro de una imagen. La criptografía oculta su contenido, no su existencia.
 

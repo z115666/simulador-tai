@@ -216,7 +216,7 @@
     "Comandos: nslookup y dig para consultar DNS; ipconfig /flushdns (Windows) para vaciar la caché DNS; ipconfig /displaydns para verla; en Linux con systemd, resolvectl flush-caches.",
     "SFTP frente a FTPS: SFTP es un protocolo distinto que funciona sobre SSH por un único puerto (22); FTPS es el FTP de siempre protegido con TLS y usa varios puertos. AMBOS admiten autenticación con usuario y contraseña y con claves o certificados: es falso que SFTP use solo certificados y FTPS solo contraseña.",
     "Servidores raíz del DNS: 13 identidades, de la A a la M (a.root-servers.net…), repartidas por el mundo en muchas copias mediante anycast. Dominios con ñ o tildes (IDN): se traducen a ASCII con Punycode; español.es es xn--espaol-zwa.es.",
-    "Bajo .es existen los de tercer nivel .com.es, .nom.es y .org.es, abiertos, y .gob.es y .edu.es, restringidos.",
+    "Dominios de tercer nivel bajo .es: .com.es (cualquier actividad), .nom.es (solo personas físicas) y .org.es (entidades sin ánimo de lucro) se asignan sin verificación previa; .gob.es (organismos públicos) y .edu.es (enseñanza o investigación) la exigen.",
     "WebDAV: extensión de HTTP para editar ficheros en remoto; añade métodos como PROPFIND, MKCOL, COPY, MOVE y LOCK. RSS y Atom: canales de novedades en XML. robots.txt: indica a los buscadores qué no deben rastrear; no protege nada. sitemap.xml: lista las páginas que sí conviene indexar.",
     "Web semántica: RDF describe datos como tripletas (sujeto, predicado, objeto); OWL define ontologías; SPARQL es el lenguaje de consulta. Es la base de los datos abiertos enlazados."
    ]

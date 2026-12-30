@@ -1576,7 +1576,7 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - AMENAZA es la causa potencial de un incidente; VULNERABILIDAD, la debilidad que se aprovecha (preguntado).
 - Dimensiones en un caso práctico: base de datos corrupta y usuarios sin acceso → INTEGRIDAD y DISPONIBILIDAD (preguntado). Fuga de datos → confidencialidad. No saber quién lo hizo → trazabilidad.
 - Hash publicado junto a una descarga: garantiza la INTEGRIDAD del fichero (preguntado). Si el atacante controla la web, puede cambiar también el hash: por eso es mejor una firma.
-- Robo de credenciales en un dominio Windows. Pass-the-hash: entrar con el resumen NTLM sin conocer la contraseña. Kerberoasting: pedir tiques de servicio y descifrar fuera de línea la contraseña de la cuenta de servicio (lo evitan las gMSA). Golden ticket: fabricar tiques con la clave de la cuenta krbtgt, lo que da acceso total; se corrige cambiando esa contraseña DOS veces.
+- Robo de credenciales en un dominio Windows. Pass-the-hash: entrar con el resumen NTLM sin conocer la contraseña. Kerberoasting: pedir tiques de servicio y averiguar fuera de línea, por fuerza bruta o diccionario, la contraseña de la cuenta de servicio (lo evitan las gMSA). Golden ticket: fabricar tiques con la clave de la cuenta krbtgt, lo que da acceso total; se corrige cambiando esa contraseña DOS veces, porque la cuenta recuerda las dos últimas.
 - Pruebas de penetración: caja negra (sin información previa), gris (con información parcial) y blanca (con toda). Un análisis de vulnerabilidades solo las localiza; la prueba de penetración, además, las explota.
 - Esteganografía: ocultar que existe el mensaje, por ejemplo dentro de una imagen. La criptografía oculta su contenido, no su existencia.
 
@@ -1929,7 +1929,7 @@ Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o ca
 - 5 GHz (Decisión de Ejecución (UE) 2022/179; en España, nota UN-128 del CNAF, leída en la redacción de la Orden ETD/625/2023). 5.150-5.250 MHz: interiores, con 200 mW, y desde 2023 también un uso limitado al aire libre, sin antena exterior fija; se permite dentro de coches y autobuses, con 40 mW. 5.250-5.350 MHz: solo dentro de edificios (tampoco en vehículos), 200 mW, con DFS. 5.470-5.725 MHz: interior y exterior, hasta 1 W, con DFS. En los dos últimos tramos, sin control de potencia (TPC) el límite baja a la mitad (3 dB). La DFS (selección dinámica de frecuencia) evita interferir con los radares.
 - 6 GHz, 5.945-6.425 MHz (Decisión de Ejecución (UE) 2021/1067; la Decisión (UE) 2025/913 sustituyó su anexo y mantiene estas potencias). Baja potencia en interiores (LPI): 23 dBm (200 mW), solo en interiores; vale en aviones y en trenes con ventanas metalizadas, pero no en coches. Muy baja potencia (VLP): 14 dBm (25 mW), dispositivos portátiles, en interiores y exteriores, pero no en drones.
 - 2,4 GHz (nota UN-85 del CNAF de 2026): 100 mW (20 dBm) para las redes de área local. Las potencias son siempre p.i.r.e., es decir, contando la ganancia de la antena.
-- SSID, nombre de la red; BSSID, la MAC de la radio de un punto de acceso; ESS, varios puntos de acceso con el mismo SSID entre los que el equipo se mueve (itinerancia).
+- SSID, nombre de la red; BSSID, la dirección MAC que identifica cada celda (BSS) de un punto de acceso; si el equipo emite varias redes, usa un BSSID para cada una; ESS, varios puntos de acceso con el mismo SSID entre los que el equipo se mueve (itinerancia).
 
 ### 9. Redes inalámbricas personales e IoT
 | Tecnología | Datos clave |
@@ -2031,7 +2031,7 @@ Son pocas fórmulas y se resuelven a mano si dominas las potencias de 2 y los de
 - **P:** Potencia de 0 dBm, 20 dBm y 30 dBm **R:** 1 mW, 100 mW y 1 W.
 - **P:** Banda de 6 GHz para wifi en España **R:** 5.945-6.425 MHz.
 - **P:** Potencia máxima del wifi en 2,4 GHz y en 5.470-5.725 MHz **R:** 100 mW en 2,4 GHz y 1 W en 5.470-5.725 MHz (p.i.r.e.).
-- **P:** ¿Qué son SSID y BSSID? **R:** SSID: el nombre de la red wifi. BSSID: la dirección MAC de la radio de un punto de acceso.
+- **P:** ¿Qué son SSID y BSSID? **R:** SSID: el nombre de la red wifi. BSSID: la dirección MAC que identifica cada celda (BSS) de un punto de acceso.
 
 ### Preguntas oficiales reales INAP 2019-2025 (25 preguntas)
 1. **[2025]** En el contexto de las redes de comunicaciones, ¿cuál es una característica definitoria de la conmutación de circuitos frente a la conmutación de paquetes?
@@ -2690,7 +2690,7 @@ Tema muy preguntado y con respuestas memorizables: códigos de estado HTTP, mét
 - Comandos: nslookup y dig para consultar DNS; ipconfig /flushdns (Windows) para vaciar la caché DNS; ipconfig /displaydns para verla; en Linux con systemd, resolvectl flush-caches.
 - SFTP frente a FTPS: SFTP es un protocolo distinto que funciona sobre SSH por un único puerto (22); FTPS es el FTP de siempre protegido con TLS y usa varios puertos. AMBOS admiten autenticación con usuario y contraseña y con claves o certificados: es falso que SFTP use solo certificados y FTPS solo contraseña.
 - Servidores raíz del DNS: 13 identidades, de la A a la M (a.root-servers.net…), repartidas por el mundo en muchas copias mediante anycast. Dominios con ñ o tildes (IDN): se traducen a ASCII con Punycode; español.es es xn--espaol-zwa.es.
-- Bajo .es existen los de tercer nivel .com.es, .nom.es y .org.es, abiertos, y .gob.es y .edu.es, restringidos.
+- Dominios de tercer nivel bajo .es: .com.es (cualquier actividad), .nom.es (solo personas físicas) y .org.es (entidades sin ánimo de lucro) se asignan sin verificación previa; .gob.es (organismos públicos) y .edu.es (enseñanza o investigación) la exigen.
 - WebDAV: extensión de HTTP para editar ficheros en remoto; añade métodos como PROPFIND, MKCOL, COPY, MOVE y LOCK. RSS y Atom: canales de novedades en XML. robots.txt: indica a los buscadores qué no deben rastrear; no protege nada. sitemap.xml: lista las páginas que sí conviene indexar.
 - Web semántica: RDF describe datos como tripletas (sujeto, predicado, objeto); OWL define ontologías; SPARQL es el lenguaje de consulta. Es la base de los datos abiertos enlazados.
 

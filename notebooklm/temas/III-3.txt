@@ -224,7 +224,7 @@ Sentencias habituales que cambian de nombre según el gestor. Las de PostgreSQL 
 
 - Bloque PL/SQL (Oracle): DECLARE (opcional) … BEGIN … EXCEPTION (opcional) … END;. v_sal emp.sal%TYPE toma el tipo de una columna; r emp%ROWTYPE, el de una fila entera.
 - Excepciones de Oracle: SELECT … INTO sin filas lanza NO_DATA_FOUND; con más de una, TOO_MANY_ROWS. RAISE_APPLICATION_ERROR admite códigos propios de −20000 a −20999. SQL%ROWCOUNT da las filas afectadas.
-- Tabla mutante (ORA-04091): un trigger de fila no puede consultar ni modificar la misma tabla que lo ha disparado. Se resuelve con un trigger de sentencia o compuesto.
+- Tabla mutante (ORA-04091): un trigger de fila no puede consultar ni modificar la misma tabla que lo ha disparado; el error deshace la operación. Se resuelve con un trigger compuesto o con uno de sentencia.
 - Paquete de Oracle: especificación (lo público) y cuerpo (el código y lo privado).
 - SQL Server: BEGIN TRY … END TRY BEGIN CATCH … END CATCH; THROW relanza el error y @@ROWCOUNT da las filas afectadas. En PostgreSQL, las funciones se escriben en PL/pgSQL y las excepciones se capturan con EXCEPTION WHEN.
 

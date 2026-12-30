@@ -17486,7 +17486,7 @@
    "id": "P1166",
    "b": "IV",
    "t": 5,
-   "q": "Un atacante pide tiques de servicio de Kerberos y descifra fuera de línea la contraseña de la cuenta. ¿Qué ataque es?",
+   "q": "Un atacante pide tiques de servicio de Kerberos y averigua fuera de línea, por fuerza bruta, la contraseña de la cuenta. ¿Qué ataque es?",
    "o": [
     "Password spraying",
     "Kerberoasting",
@@ -17535,7 +17535,7 @@
    "o": [
     "El nombre de la red que ve el usuario",
     "El conjunto de puntos de acceso con el mismo nombre",
-    "La radio de un punto de acceso, con una dirección MAC",
+    "Cada celda (BSS) de un punto de acceso, con una dirección MAC",
     "El canal y el ancho de banda en uso"
    ],
    "c": 2,

@@ -902,7 +902,7 @@ Sentencias habituales que cambian de nombre según el gestor. Las de PostgreSQL 
 
 - Bloque PL/SQL (Oracle): DECLARE (opcional) … BEGIN … EXCEPTION (opcional) … END;. v_sal emp.sal%TYPE toma el tipo de una columna; r emp%ROWTYPE, el de una fila entera.
 - Excepciones de Oracle: SELECT … INTO sin filas lanza NO_DATA_FOUND; con más de una, TOO_MANY_ROWS. RAISE_APPLICATION_ERROR admite códigos propios de −20000 a −20999. SQL%ROWCOUNT da las filas afectadas.
-- Tabla mutante (ORA-04091): un trigger de fila no puede consultar ni modificar la misma tabla que lo ha disparado. Se resuelve con un trigger de sentencia o compuesto.
+- Tabla mutante (ORA-04091): un trigger de fila no puede consultar ni modificar la misma tabla que lo ha disparado; el error deshace la operación. Se resuelve con un trigger compuesto o con uno de sentencia.
 - Paquete de Oracle: especificación (lo público) y cuerpo (el código y lo privado).
 - SQL Server: BEGIN TRY … END TRY BEGIN CATCH … END CATCH; THROW relanza el error y @@ROWCOUNT da las filas afectadas. En PostgreSQL, las funciones se escriben en PL/pgSQL y las excepciones se capturan con EXCEPTION WHEN.
 
@@ -3049,7 +3049,7 @@ Las órdenes de Git están ejecutadas.
 
 - Prueba ALFA: la hacen usuarios o personal interno en las instalaciones de quien desarrolla. Prueba BETA: la hacen usuarios reales en su propio entorno, antes de la versión final. Prueba de humo: comprobación rápida de que lo básico arranca, antes de seguir probando.
 - Calidad del producto, ISO/IEC 25010:2023, nueve características: adecuación funcional, eficiencia de desempeño, compatibilidad, capacidad de interacción (antes, usabilidad), fiabilidad, seguridad (security), mantenibilidad, flexibilidad (antes, portabilidad) y protección (safety, nueva). La edición de 2011 tenía ocho.
-- CMMI, madurez de la organización: 1 inicial, 2 gestionado, 3 definido, 4 gestionado cuantitativamente y 5 en optimización.
+- CMMI, madurez de la organización: 0 incompleto (en las versiones actuales), 1 inicial, 2 gestionado, 3 definido, 4 gestionado cuantitativamente y 5 en optimización.
 - Deuda técnica: coste futuro de haber elegido una solución rápida en vez de una buena. Se reduce refactorizando: mejorar el código por dentro sin cambiar lo que hace.
 - Formas de desplegar. Azul-verde (blue-green): dos entornos iguales; se cambia el tráfico de golpe y se puede volver atrás al momento. Canario (canary): la versión nueva llega primero a unos pocos usuarios. Gradual (rolling): se sustituyen los servidores por turnos. Interruptores de funcionalidad (feature flags): el código está desplegado, pero apagado.
 - Repositorio de artefactos (Nexus, Artifactory, GitHub Packages): guarda los binarios y paquetes que genera la compilación. El código fuente va en Git.

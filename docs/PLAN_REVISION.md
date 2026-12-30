@@ -301,3 +301,4 @@ Prioridad para corregir a mano: las dos primeras líneas de I.6.
 - Quedan sin revisar a ciegas las 30 preguntas de esta tanda.
 - 30-12-2026 (noche): fuentes de NotebookLM actualizadas a ?v=20261230b (Bloques I, II, III y IV) y retiradas las anteriores. Hasta el próximo cambio de temas, están al día.
 - Cuaderno de NotebookLM de supuestos: añadida la fuente ?v=20261230b y comprobada. Retirada la antigua (?v=20261216v2).
+- 31-12-2026: contrastado lo que el día 30 se escribió con conocimiento general (véase CHANGELOG) y examinadas a ciegas las 30 preguntas nuevas: 30 de 30. Sin fuente directa quedan datos menores: ejemplos de productos (Istio, Nexus, Burp…), definiciones de alfa y beta, y deuda técnica. Revisión del temario cerrada para generar los audios.
