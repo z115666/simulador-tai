@@ -180,7 +180,7 @@ Funciones del administrador de sistemas y software de base; administración de L
 
 - Install-WindowsFeature no instala las consolas de administración si no añades -IncludeManagementTools. Instalar el rol NO convierte el servidor en controlador de dominio: después hay que promoverlo con Install-ADDSDomainController o Install-ADDSForest.
 - PowerShell 7 (antes PowerShell Core) es de código abierto y funciona en Windows, Linux y macOS. Windows PowerShell 5.1 viene con Windows.
-- WSUS distribuye las actualizaciones de Microsoft dentro de la organización. Está en desuso (deprecated) desde septiembre de 2024: funciona y tiene soporte en Windows Server 2025 y anteriores, pero sin novedades. Windows Server 2028, anunciado en noviembre de 2026 y aún en versión preliminar, ya no lo incluye, ni tampoco WMIC, VBScript ni WINS. Microsoft recomienda Intune y Windows Autopatch para puestos y Azure Update Manager para servidores.
+- WSUS distribuye las actualizaciones de Microsoft dentro de la organización. Está en desuso (deprecated) desde septiembre de 2024: funciona y tiene soporte en Windows Server 2025 y anteriores, pero sin novedades. Windows Server 2028, anunciado en noviembre de 2026 y aún en versión preliminar, ya no lo incluye, ni tampoco WMIC, VBScript, WINS ni DirectAccess (lo sustituye Always On VPN). Microsoft recomienda Intune y Windows Autopatch para puestos y Azure Update Manager para servidores.
 - net accounts también fija la directiva: /minpwlen:12 (longitud mínima), /maxpwage:90 (caducidad en días) y /lockoutthreshold:5 (bloqueo tras 5 fallos). net localgroup sin parámetros lista los grupos locales; con el nombre de uno, sus miembros.
 
 ### 15. Gestión de configuración, tickets y servicios web
@@ -256,7 +256,7 @@ Lo que se usa a diario en un dominio y no aparece en la tabla de órdenes ya pre
 | Quién está en un grupo, también a través de otros grupos | Get-ADGroupMember "Administradores de dominio" -Recursive | Sin -Recursive solo salen los miembros directos |
 | Crear una cuenta de servicio sin contraseña que gestionar | New-ADServiceAccount (gMSA) y, en cada servidor, Install-ADServiceAccount y Test-ADServiceAccount | El dominio genera y cambia la contraseña, cada 30 días por defecto. Antes hay que crear una vez la clave raíz: Add-KdsRootKey |
 | Recuperar un usuario borrado | Get-ADObject -Filter … -IncludeDeletedObjects / Restore-ADObject | Exige la papelera de reciclaje de AD, que no viene activada y, una vez activada, no se puede desactivar |
-| Comprobar la confianza de un equipo con el dominio | Test-ComputerSecureChannel; con -Repair, la repara | Soluciona «error en la relación de confianza» sin sacar el equipo del dominio |
+| Comprobar la confianza de un equipo con el dominio | Test-ComputerSecureChannel; con -Repair, la repara | Soluciona «error en la relación de confianza» sin sacar el equipo del dominio. Solo existe en Windows PowerShell 5.1, no en PowerShell 7 |
 | Ver y borrar los tiques de Kerberos | klist; klist purge | Tras añadir a alguien a un grupo, sus permisos nuevos llegan con un tique nuevo: cerrar sesión o purgar |
 | Ver y dar permisos NTFS | icacls D:\Datos; icacls D:\Datos /grant "Profesores:(OI)(CI)M" | (OI) y (CI) heredan a ficheros y carpetas; F control total, M modificar, RX leer y ejecutar, R leer, W escribir |
 | Tomar posesión de una carpeta | takeown /f D:\Datos /r | Después hay que darse permisos con icacls |
@@ -1263,7 +1263,7 @@ Cuatro servicios de los que depende todo lo demás. Si falla la hora o el DNS, f
 | Encontrar un controlador de dominio | nltest /dsgetdc:dominio.local; nslookup -type=SRV _ldap._tcp.dc._msdcs.dominio.local | Los equipos localizan los DC mediante registros SRV del DNS |
 | Buscar en un directorio LDAP | ldapsearch -x -H ldap://srv -b "dc=ejemplo,dc=es" "(uid=ana)" | -b es la base de la búsqueda y lo último, el filtro |
 | Comprobar la configuración de BIND | named-checkconf; named-checkzone ejemplo.es fichero; rndc reload | Al editar una zona hay que SUBIR el número de serie o los secundarios no la copian |
-| Comprobar la configuración del servidor DHCP | dhcpd -t | Una reserva asocia una MAC a una IP fija: host impresora { hardware ethernet …; fixed-address …; } |
+| Comprobar la configuración del servidor DHCP | dhcpd -t (ISC DHCP); kea-dhcp4 -t /etc/kea/kea-dhcp4.conf (Kea) | ISC DHCP no tiene mantenimiento desde octubre de 2022 y RHEL 10 ya no lo incluye: su sustituto es Kea, del mismo ISC. En dhcpd.conf, una reserva asocia una MAC a una IP fija: host impresora { hardware ethernet …; fixed-address …; } |
 | Renovar la dirección | ipconfig /release e ipconfig /renew; en Linux, dhclient -r y dhclient | Una dirección 169.254.x.x (APIPA) indica que no se llegó a ningún servidor DHCP |
 
 - Estratos de NTP: el estrato 0 son los relojes de referencia (atómicos, GPS); el estrato 1, los servidores conectados directamente a ellos; cada salto suma uno. El 16 significa «sin sincronizar».
@@ -1795,6 +1795,8 @@ Tema amplio de fundamentos de telecomunicaciones que el INAP pregunta con datos 
 ### Normativa y referencias oficiales
 - Ley 11/2022, de 28 de junio, General de Telecomunicaciones (https://www.boe.es/eli/es/l/2022/06/28/11/con)
 - IEEE 802.11-2024: redes inalámbricas de área local (wifi) (https://standards.ieee.org/ieee/802.11/10548/)
+- Decisión de Ejecución (UE) 2022/179: condiciones del wifi en 5 GHz (https://eur-lex.europa.eu/eli/dec_impl/2022/179/oj)
+- Decisión de Ejecución (UE) 2025/913, que modifica la 2021/1067: wifi en 6 GHz (https://eur-lex.europa.eu/eli/dec_impl/2025/913/oj)
 - Bluetooth Core Specification (Bluetooth SIG) (https://www.bluetooth.com/specifications/specs/)
 - RFC 3261: SIP, protocolo de inicio de sesión (https://www.rfc-editor.org/rfc/rfc3261)
 - RFC 3550: RTP, protocolo de transporte en tiempo real (https://www.rfc-editor.org/rfc/rfc3550)
@@ -1901,7 +1903,7 @@ Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o ca
 | 802.11n (2009) | Wi-Fi 4 | 2,4 y 5 GHz | 600 Mbit/s (MIMO) |
 | 802.11ac (2013) | Wi-Fi 5 | 5 GHz | Unos 6,9 Gbit/s (MU-MIMO de bajada) |
 | 802.11ax (2021) | Wi-Fi 6 y Wi-Fi 6E (en 6 GHz) | 2,4, 5 y 6 GHz | Unos 9,6 Gbit/s; OFDMA y TWT (ahorro de energía) |
-| 802.11be (2024) | Wi-Fi 7 | 2,4, 5 y 6 GHz | Unos 46 Gbit/s; canales de 320 MHz, 4096-QAM y MLO (operación multienlace) |
+| 802.11be (2024) | Wi-Fi 7 | 2,4, 5 y 6 GHz | Unos 46 Gbit/s (cifra divulgada, con 16 flujos; con 8 son unos 23); canales de 320 MHz, 4096-QAM y MLO (operación multienlace) |
 
 - Componentes: estaciones (clientes), puntos de acceso (AP), controlador inalámbrico (WLC) en arquitecturas centralizadas, y SSID (nombre de la red). Modos: infraestructura (con AP) y ad hoc (entre clientes). Acceso al medio: CSMA/CA, con RTS/CTS opcional.
 - Seguridad: WEP (RC4, roto, no usar), WPA (TKIP, transitorio), WPA2 (AES-CCMP; Personal con clave compartida PSK o Enterprise con 802.1X), WPA3 (2018): en modo Personal usa SAE (Simultaneous Authentication of Equals), que resiste los ataques de diccionario fuera de línea; en modo Enterprise usa 802.1X con un servidor RADIUS y EAP (EAP-TLS con certificados es el método más seguro, pero no el único) y ofrece un modo de 192 bits con GCMP-256. WPA3 obliga a proteger las tramas de gestión (PMF). Surgió, entre otros motivos, tras el ataque KRACK contra WPA2 (preguntado en 2019).
@@ -1910,8 +1912,8 @@ Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o ca
 - Portal cautivo: página web que controla el acceso de los usuarios a una red, normalmente inalámbrica y de invitados.
 - Los nombres oficiales de la Wi-Fi Alliance empiezan en Wi-Fi 4. «Wi-Fi 1, 2 y 3» son una numeración informal hacia atrás: si preguntan por el nombre oficial de 802.11g, no lo tiene.
 - Bandas de uso común en España: 2.400-2.483,5 MHz; 5.150-5.350 y 5.470-5.725 MHz, y, en la parte baja de los 6 GHz, 5.945-6.425 MHz (recogida en el CNAF de 2026). Las condiciones de cada tramo están en las tres líneas siguientes.
-- 5 GHz (nota UN-128 del CNAF, redacción de la Orden ETD/625/2023). 5.150-5.250 MHz: interiores, con 200 mW, y desde 2023 también un uso limitado al aire libre, sin antena exterior fija. 5.250-5.350 MHz: solo interiores, 200 mW, con DFS. 5.470-5.725 MHz: interior y exterior, hasta 1 W, con DFS. En los dos últimos tramos, sin control de potencia (TPC) el límite baja a la mitad (3 dB). La DFS (selección dinámica de frecuencia) evita interferir con los radares.
-- 6 GHz, 5.945-6.425 MHz (Decisión de Ejecución (UE) 2021/1067). Baja potencia en interiores (LPI): 23 dBm (200 mW), solo en interiores. Muy baja potencia (VLP): 14 dBm (25 mW), dispositivos portátiles, en interiores y exteriores, pero no en drones.
+- 5 GHz (Decisión de Ejecución (UE) 2022/179; en España, nota UN-128 del CNAF, leída en la redacción de la Orden ETD/625/2023). 5.150-5.250 MHz: interiores, con 200 mW, y desde 2023 también un uso limitado al aire libre, sin antena exterior fija; se permite dentro de coches y autobuses, con 40 mW. 5.250-5.350 MHz: solo dentro de edificios (tampoco en vehículos), 200 mW, con DFS. 5.470-5.725 MHz: interior y exterior, hasta 1 W, con DFS. En los dos últimos tramos, sin control de potencia (TPC) el límite baja a la mitad (3 dB). La DFS (selección dinámica de frecuencia) evita interferir con los radares.
+- 6 GHz, 5.945-6.425 MHz (Decisión de Ejecución (UE) 2021/1067; la Decisión (UE) 2025/913 sustituyó su anexo y mantiene estas potencias). Baja potencia en interiores (LPI): 23 dBm (200 mW), solo en interiores; vale en aviones y en trenes con ventanas metalizadas, pero no en coches. Muy baja potencia (VLP): 14 dBm (25 mW), dispositivos portátiles, en interiores y exteriores, pero no en drones.
 - 2,4 GHz (nota UN-85 del CNAF de 2026): 100 mW (20 dBm) para las redes de área local. Las potencias son siempre p.i.r.e., es decir, contando la ganancia de la antena.
 
 ### 9. Redes inalámbricas personales e IoT
@@ -1956,6 +1958,7 @@ Son pocas fórmulas y se resuelven a mano si dominas las potencias de 2 y los de
 | Longitud de onda de 2,4 GHz | λ = c / f = 300.000.000 / 2.400.000.000 | 12,5 cm |
 
 - Decibelios de potencia: dB = 10 · log₁₀(P1/P2). Memoriza: 3 dB es el doble, 10 dB es 10 veces, 20 dB es 100 veces y 30 dB es 1.000 veces; con signo negativo, la mitad, la décima parte…
+- Pérdida en espacio libre: al duplicar la distancia, o la frecuencia, se pierden 6 dB más (la cuarta parte de la potencia). De 2,4 a 5,6 GHz son unos 7,4 dB: por eso los 5 GHz llegan menos lejos.
 - Los decibelios se SUMAN: 23 dB = 10 + 10 + 3, que son 10 · 10 · 2 = 200 veces.
 - dBm es potencia absoluta respecto a 1 mW: 0 dBm = 1 mW, 20 dBm = 100 mW y 30 dBm = 1 W. Ejemplo: 20 dBm emitidos menos 80 dB de pérdidas dan −60 dBm en el receptor.
 - Presupuesto de potencia: si el transmisor emite 0 dBm, se pierden 9,2 dB y el receptor necesita −20 dBm como mínimo, llegan −9,2 dBm y el margen es de 10,8 dB.
@@ -3437,7 +3440,7 @@ Los equipos solo conocen UNA puerta de enlace. Si ese router cae, se quedan sin 
 | Transporte | UDP 1985; multidifusión 224.0.0.2 (versión 1) o 224.0.0.102 (versión 2) | Protocolo IP 112; multidifusión 224.0.0.18 | UDP 3222; multidifusión 224.0.0.102 |
 | MAC virtual | 0000.0c07.acXX (versión 1) | 00-00-5E-00-01-XX | 0007.b400.XXYY |
 | Prioridad por defecto | 100 | 100 (255 si el router es el dueño de la IP) | 100 |
-| ¿Recupera el papel al volver? (preempt) | No, hay que activarlo | Sí | No, hay que activarlo |
+| ¿Recupera el papel al volver? (preempt) | No, hay que activarlo | Sí | El AVG, no: hay que activarlo. Los AVF, sí, a los 30 segundos |
 
 - En los tres gana la prioridad MÁS ALTA. Es lo contrario que en STP, donde gana el identificador más bajo.
 - Configuración de HSRP en Cisco: interface vlan 10 → ip address 10.20.30.2 255.255.255.0 → standby 10 ip 10.20.30.1 → standby 10 priority 110 → standby 10 preempt. El segundo switch usa la .3, la misma IP virtual y la prioridad 100. En los PC, la puerta de enlace es la 10.20.30.1.

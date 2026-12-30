@@ -514,8 +514,8 @@
      ],
      [
       "Comprobar la configuración del servidor DHCP",
-      "dhcpd -t",
-      "Una reserva asocia una MAC a una IP fija: host impresora { hardware ethernet …; fixed-address …; }"
+      "dhcpd -t (ISC DHCP); kea-dhcp4 -t /etc/kea/kea-dhcp4.conf (Kea)",
+      "ISC DHCP no tiene mantenimiento desde octubre de 2022 y RHEL 10 ya no lo incluye: su sustituto es Kea, del mismo ISC. En dhcpd.conf, una reserva asocia una MAC a una IP fija: host impresora { hardware ethernet …; fixed-address …; }"
      ],
      [
       "Renovar la dirección",

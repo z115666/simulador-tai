@@ -211,7 +211,7 @@ Los equipos solo conocen UNA puerta de enlace. Si ese router cae, se quedan sin 
 | Transporte | UDP 1985; multidifusión 224.0.0.2 (versión 1) o 224.0.0.102 (versión 2) | Protocolo IP 112; multidifusión 224.0.0.18 | UDP 3222; multidifusión 224.0.0.102 |
 | MAC virtual | 0000.0c07.acXX (versión 1) | 00-00-5E-00-01-XX | 0007.b400.XXYY |
 | Prioridad por defecto | 100 | 100 (255 si el router es el dueño de la IP) | 100 |
-| ¿Recupera el papel al volver? (preempt) | No, hay que activarlo | Sí | No, hay que activarlo |
+| ¿Recupera el papel al volver? (preempt) | No, hay que activarlo | Sí | El AVG, no: hay que activarlo. Los AVF, sí, a los 30 segundos |
 
 - En los tres gana la prioridad MÁS ALTA. Es lo contrario que en STP, donde gana el identificador más bajo.
 - Configuración de HSRP en Cisco: interface vlan 10 → ip address 10.20.30.2 255.255.255.0 → standby 10 ip 10.20.30.1 → standby 10 priority 110 → standby 10 preempt. El segundo switch usa la .3, la misma IP virtual y la prioridad 100. En los PC, la puerta de enlace es la 10.20.30.1.

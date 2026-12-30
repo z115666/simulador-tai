@@ -188,7 +188,7 @@ Cuatro servicios de los que depende todo lo demás. Si falla la hora o el DNS, f
 | Encontrar un controlador de dominio | nltest /dsgetdc:dominio.local; nslookup -type=SRV _ldap._tcp.dc._msdcs.dominio.local | Los equipos localizan los DC mediante registros SRV del DNS |
 | Buscar en un directorio LDAP | ldapsearch -x -H ldap://srv -b "dc=ejemplo,dc=es" "(uid=ana)" | -b es la base de la búsqueda y lo último, el filtro |
 | Comprobar la configuración de BIND | named-checkconf; named-checkzone ejemplo.es fichero; rndc reload | Al editar una zona hay que SUBIR el número de serie o los secundarios no la copian |
-| Comprobar la configuración del servidor DHCP | dhcpd -t | Una reserva asocia una MAC a una IP fija: host impresora { hardware ethernet …; fixed-address …; } |
+| Comprobar la configuración del servidor DHCP | dhcpd -t (ISC DHCP); kea-dhcp4 -t /etc/kea/kea-dhcp4.conf (Kea) | ISC DHCP no tiene mantenimiento desde octubre de 2022 y RHEL 10 ya no lo incluye: su sustituto es Kea, del mismo ISC. En dhcpd.conf, una reserva asocia una MAC a una IP fija: host impresora { hardware ethernet …; fixed-address …; } |
 | Renovar la dirección | ipconfig /release e ipconfig /renew; en Linux, dhclient -r y dhclient | Una dirección 169.254.x.x (APIPA) indica que no se llegó a ningún servidor DHCP |
 
 - Estratos de NTP: el estrato 0 son los relojes de referencia (atómicos, GPS); el estrato 1, los servidores conectados directamente a ellos; cada salto suma uno. El 16 significa «sin sincronizar».

@@ -439,7 +439,7 @@
    "lista": [
     "Install-WindowsFeature no instala las consolas de administración si no añades -IncludeManagementTools. Instalar el rol NO convierte el servidor en controlador de dominio: después hay que promoverlo con Install-ADDSDomainController o Install-ADDSForest.",
     "PowerShell 7 (antes PowerShell Core) es de código abierto y funciona en Windows, Linux y macOS. Windows PowerShell 5.1 viene con Windows.",
-    "WSUS distribuye las actualizaciones de Microsoft dentro de la organización. Está en desuso (deprecated) desde septiembre de 2024: funciona y tiene soporte en Windows Server 2025 y anteriores, pero sin novedades. Windows Server 2028, anunciado en noviembre de 2026 y aún en versión preliminar, ya no lo incluye, ni tampoco WMIC, VBScript ni WINS. Microsoft recomienda Intune y Windows Autopatch para puestos y Azure Update Manager para servidores.",
+    "WSUS distribuye las actualizaciones de Microsoft dentro de la organización. Está en desuso (deprecated) desde septiembre de 2024: funciona y tiene soporte en Windows Server 2025 y anteriores, pero sin novedades. Windows Server 2028, anunciado en noviembre de 2026 y aún en versión preliminar, ya no lo incluye, ni tampoco WMIC, VBScript, WINS ni DirectAccess (lo sustituye Always On VPN). Microsoft recomienda Intune y Windows Autopatch para puestos y Azure Update Manager para servidores.",
     "net accounts también fija la directiva: /minpwlen:12 (longitud mínima), /maxpwage:90 (caducidad en días) y /lockoutthreshold:5 (bloqueo tras 5 fallos). net localgroup sin parámetros lista los grupos locales; con el nombre de uno, sus miembros."
    ]
   },
@@ -677,7 +677,7 @@
      [
       "Comprobar la confianza de un equipo con el dominio",
       "Test-ComputerSecureChannel; con -Repair, la repara",
-      "Soluciona «error en la relación de confianza» sin sacar el equipo del dominio"
+      "Soluciona «error en la relación de confianza» sin sacar el equipo del dominio. Solo existe en Windows PowerShell 5.1, no en PowerShell 7"
      ],
      [
       "Ver y borrar los tiques de Kerberos",

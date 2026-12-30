@@ -443,7 +443,7 @@ window.TAI_TEMARIO.IV = [
     "lista": [
      "Install-WindowsFeature no instala las consolas de administración si no añades -IncludeManagementTools. Instalar el rol NO convierte el servidor en controlador de dominio: después hay que promoverlo con Install-ADDSDomainController o Install-ADDSForest.",
      "PowerShell 7 (antes PowerShell Core) es de código abierto y funciona en Windows, Linux y macOS. Windows PowerShell 5.1 viene con Windows.",
-     "WSUS distribuye las actualizaciones de Microsoft dentro de la organización. Está en desuso (deprecated) desde septiembre de 2024: funciona y tiene soporte en Windows Server 2025 y anteriores, pero sin novedades. Windows Server 2028, anunciado en noviembre de 2026 y aún en versión preliminar, ya no lo incluye, ni tampoco WMIC, VBScript ni WINS. Microsoft recomienda Intune y Windows Autopatch para puestos y Azure Update Manager para servidores.",
+     "WSUS distribuye las actualizaciones de Microsoft dentro de la organización. Está en desuso (deprecated) desde septiembre de 2024: funciona y tiene soporte en Windows Server 2025 y anteriores, pero sin novedades. Windows Server 2028, anunciado en noviembre de 2026 y aún en versión preliminar, ya no lo incluye, ni tampoco WMIC, VBScript, WINS ni DirectAccess (lo sustituye Always On VPN). Microsoft recomienda Intune y Windows Autopatch para puestos y Azure Update Manager para servidores.",
      "net accounts también fija la directiva: /minpwlen:12 (longitud mínima), /maxpwage:90 (caducidad en días) y /lockoutthreshold:5 (bloqueo tras 5 fallos). net localgroup sin parámetros lista los grupos locales; con el nombre de uno, sus miembros."
     ]
    },
@@ -681,7 +681,7 @@ window.TAI_TEMARIO.IV = [
       [
        "Comprobar la confianza de un equipo con el dominio",
        "Test-ComputerSecureChannel; con -Repair, la repara",
-       "Soluciona «error en la relación de confianza» sin sacar el equipo del dominio"
+       "Soluciona «error en la relación de confianza» sin sacar el equipo del dominio. Solo existe en Windows PowerShell 5.1, no en PowerShell 7"
       ],
       [
        "Ver y borrar los tiques de Kerberos",
@@ -2825,8 +2825,8 @@ window.TAI_TEMARIO.IV = [
       ],
       [
        "Comprobar la configuración del servidor DHCP",
-       "dhcpd -t",
-       "Una reserva asocia una MAC a una IP fija: host impresora { hardware ethernet …; fixed-address …; }"
+       "dhcpd -t (ISC DHCP); kea-dhcp4 -t /etc/kea/kea-dhcp4.conf (Kea)",
+       "ISC DHCP no tiene mantenimiento desde octubre de 2022 y RHEL 10 ya no lo incluye: su sustituto es Kea, del mismo ISC. En dhcpd.conf, una reserva asocia una MAC a una IP fija: host impresora { hardware ethernet …; fixed-address …; }"
       ],
       [
        "Renovar la dirección",
@@ -3647,6 +3647,14 @@ window.TAI_TEMARIO.IV = [
     "url": "https://standards.ieee.org/ieee/802.11/10548/"
    },
    {
+    "nombre": "Decisión de Ejecución (UE) 2022/179: condiciones del wifi en 5 GHz",
+    "url": "https://eur-lex.europa.eu/eli/dec_impl/2022/179/oj"
+   },
+   {
+    "nombre": "Decisión de Ejecución (UE) 2025/913, que modifica la 2021/1067: wifi en 6 GHz",
+    "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/913/oj"
+   },
+   {
     "nombre": "Bluetooth Core Specification (Bluetooth SIG)",
     "url": "https://www.bluetooth.com/specifications/specs/"
    },
@@ -4009,7 +4017,7 @@ window.TAI_TEMARIO.IV = [
        "802.11be (2024)",
        "Wi-Fi 7",
        "2,4, 5 y 6 GHz",
-       "Unos 46 Gbit/s; canales de 320 MHz, 4096-QAM y MLO (operación multienlace)"
+       "Unos 46 Gbit/s (cifra divulgada, con 16 flujos; con 8 son unos 23); canales de 320 MHz, 4096-QAM y MLO (operación multienlace)"
       ]
      ]
     },
@@ -4021,8 +4029,8 @@ window.TAI_TEMARIO.IV = [
      "Portal cautivo: página web que controla el acceso de los usuarios a una red, normalmente inalámbrica y de invitados.",
      "Los nombres oficiales de la Wi-Fi Alliance empiezan en Wi-Fi 4. «Wi-Fi 1, 2 y 3» son una numeración informal hacia atrás: si preguntan por el nombre oficial de 802.11g, no lo tiene.",
      "Bandas de uso común en España: 2.400-2.483,5 MHz; 5.150-5.350 y 5.470-5.725 MHz, y, en la parte baja de los 6 GHz, 5.945-6.425 MHz (recogida en el CNAF de 2026). Las condiciones de cada tramo están en las tres líneas siguientes.",
-     "5 GHz (nota UN-128 del CNAF, redacción de la Orden ETD/625/2023). 5.150-5.250 MHz: interiores, con 200 mW, y desde 2023 también un uso limitado al aire libre, sin antena exterior fija. 5.250-5.350 MHz: solo interiores, 200 mW, con DFS. 5.470-5.725 MHz: interior y exterior, hasta 1 W, con DFS. En los dos últimos tramos, sin control de potencia (TPC) el límite baja a la mitad (3 dB). La DFS (selección dinámica de frecuencia) evita interferir con los radares.",
-     "6 GHz, 5.945-6.425 MHz (Decisión de Ejecución (UE) 2021/1067). Baja potencia en interiores (LPI): 23 dBm (200 mW), solo en interiores. Muy baja potencia (VLP): 14 dBm (25 mW), dispositivos portátiles, en interiores y exteriores, pero no en drones.",
+     "5 GHz (Decisión de Ejecución (UE) 2022/179; en España, nota UN-128 del CNAF, leída en la redacción de la Orden ETD/625/2023). 5.150-5.250 MHz: interiores, con 200 mW, y desde 2023 también un uso limitado al aire libre, sin antena exterior fija; se permite dentro de coches y autobuses, con 40 mW. 5.250-5.350 MHz: solo dentro de edificios (tampoco en vehículos), 200 mW, con DFS. 5.470-5.725 MHz: interior y exterior, hasta 1 W, con DFS. En los dos últimos tramos, sin control de potencia (TPC) el límite baja a la mitad (3 dB). La DFS (selección dinámica de frecuencia) evita interferir con los radares.",
+     "6 GHz, 5.945-6.425 MHz (Decisión de Ejecución (UE) 2021/1067; la Decisión (UE) 2025/913 sustituyó su anexo y mantiene estas potencias). Baja potencia en interiores (LPI): 23 dBm (200 mW), solo en interiores; vale en aviones y en trenes con ventanas metalizadas, pero no en coches. Muy baja potencia (VLP): 14 dBm (25 mW), dispositivos portátiles, en interiores y exteriores, pero no en drones.",
      "2,4 GHz (nota UN-85 del CNAF de 2026): 100 mW (20 dBm) para las redes de área local. Las potencias son siempre p.i.r.e., es decir, contando la ganancia de la antena."
     ]
    },
@@ -4172,6 +4180,7 @@ window.TAI_TEMARIO.IV = [
     },
     "lista": [
      "Decibelios de potencia: dB = 10 · log₁₀(P1/P2). Memoriza: 3 dB es el doble, 10 dB es 10 veces, 20 dB es 100 veces y 30 dB es 1.000 veces; con signo negativo, la mitad, la décima parte…",
+     "Pérdida en espacio libre: al duplicar la distancia, o la frecuencia, se pierden 6 dB más (la cuarta parte de la potencia). De 2,4 a 5,6 GHz son unos 7,4 dB: por eso los 5 GHz llegan menos lejos.",
      "Los decibelios se SUMAN: 23 dB = 10 + 10 + 3, que son 10 · 10 · 2 = 200 veces.",
      "dBm es potencia absoluta respecto a 1 mW: 0 dBm = 1 mW, 20 dBm = 100 mW y 30 dBm = 1 W. Ejemplo: 20 dBm emitidos menos 80 dB de pérdidas dan −60 dBm en el receptor.",
      "Presupuesto de potencia: si el transmisor emite 0 dBm, se pierden 9,2 dB y el receptor necesita −20 dBm como mínimo, llegan −9,2 dBm y el margen es de 10,8 dB.",
@@ -7444,7 +7453,7 @@ window.TAI_TEMARIO.IV = [
        "¿Recupera el papel al volver? (preempt)",
        "No, hay que activarlo",
        "Sí",
-       "No, hay que activarlo"
+       "El AVG, no: hay que activarlo. Los AVF, sí, a los 30 segundos"
       ]
      ]
     },

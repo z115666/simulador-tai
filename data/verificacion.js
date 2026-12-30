@@ -123,7 +123,7 @@ window.TAI_VERIF = {
  "IV-1": {
   "n": "ok",
   "f": "29-12-2026",
-  "d": "Leído entero dos veces. 34 datos contrastados con manuales de Linux y Microsoft; órdenes de Linux y de Salt ejecutadas. SELinux, con los manuales del proyecto. La mayoría de las órdenes de Windows, con la documentación de Microsoft. Servidores virtuales de Apache, ejecutados. iisreset, con Microsoft; net start sin parámetros, solo con fuentes secundarias. Tablas de órdenes añadidas el 29-12: chage, passwd, at y visudo, ejecutadas; las de Windows, con la documentación de Microsoft o conocimiento técnico general, sin ejecutarlas."
+  "d": "Leído entero dos veces. 34 datos contrastados con manuales de Linux y Microsoft; órdenes de Linux y de Salt ejecutadas. SELinux, con los manuales del proyecto. La mayoría de las órdenes de Windows, con la documentación de Microsoft. Servidores virtuales de Apache, ejecutados. iisreset, con Microsoft; net start sin parámetros, solo con fuentes secundarias. Tablas de órdenes añadidas el 29-12: chage, passwd, at y visudo, ejecutadas; las de Windows, con la documentación de Microsoft o conocimiento técnico general, sin ejecutarlas. El 30-12, cotejadas con la documentación de Microsoft: robocopy, icacls, takeown, klist, wbadmin, sfc, schtasks, netdom, w32tm, papelera de reciclaje, gMSA y funciones retiradas en Windows Server 2028."
  },
  "IV-2": {
   "n": "ok",
@@ -138,7 +138,7 @@ window.TAI_VERIF = {
  "IV-4": {
   "n": "ok",
   "f": "29-12-2026",
-  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 27 datos contrastados con RFC y fabricantes, y cálculos comprobados. Órdenes de Cisco, con su manual de referencia, sin ejecutarlas; Datadog, con su documentación. Órdenes de hora, DNS y DHCP añadidas el 29-12: named-checkzone y dhcpd, ejecutadas; w32tm y Kerberos, con Microsoft; realm, sin dominio en el que probarla."
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 27 datos contrastados con RFC y fabricantes, y cálculos comprobados. Órdenes de Cisco, con su manual de referencia, sin ejecutarlas; Datadog, con su documentación. Órdenes de hora, DNS y DHCP añadidas el 29-12: named-checkzone y dhcpd, ejecutadas; w32tm y Kerberos, con Microsoft; realm, sin dominio en el que probarla. Sustitución de ISC DHCP por Kea, con ISC y Red Hat (30-12)."
  },
  "IV-5": {
   "n": "ok",
@@ -146,9 +146,9 @@ window.TAI_VERIF = {
   "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 21 datos contrastados con BOE, TIA, RFC y OWASP, y órdenes de OpenSSL ejecutadas. Algoritmos y tamaños de clave, con la guía CCN-STIC 807 de noviembre de 2026. Herramientas del CCN, con la web del CCN-CERT y Wikipedia. CARLA y ATENEA, solo con fuentes secundarias."
  },
  "IV-6": {
-  "n": "parcial",
-  "f": "29-12-2026",
-  "d": "Tema leído entero por tercera vez. Contrastados con fuentes: RFC, Bluetooth SIG, Ethernet Alliance, IEEE (802.11be), WPA3, Wi-Fi Alliance, categorías de cable, guía CCN-STIC 816 y banda de 700 MHz; cálculos comprobados. Potencias del wifi: 2,4 GHz, con el CNAF de 2026 en el BOE; 5 GHz, con la Orden ETD/625/2023 en el BOE; 6 GHz, con la Decisión de Ejecución (UE) 2021/1067. Falta leer la nota UN-128 (5 GHz) en el CNAF de 2026: el BOE se abre, pero el texto llega cortado antes de esa nota."
+  "n": "ok",
+  "f": "30-12-2026",
+  "d": "Tema leído entero por cuarta vez. Contrastados con fuentes: RFC, Bluetooth SIG, Ethernet Alliance, IEEE (802.11be), WPA3, Wi-Fi Alliance, categorías de cable, guía CCN-STIC 816 y banda de 700 MHz; cálculos comprobados. Wifi en 2,4 GHz, con el CNAF de 2026 en el BOE. En 5 GHz, con la Orden ETD/625/2023 en el BOE y la Decisión (UE) 2022/179, leída en una reproducción no oficial; la nota UN-128 del CNAF de 2026 no se ha podido leer. En 6 GHz, con la Decisión (UE) 2025/913 en EUR-Lex. Los 23 Gbit/s de Wi-Fi 7 con 8 flujos, calculados."
  },
  "IV-7": {
   "n": "ok",
@@ -168,6 +168,6 @@ window.TAI_VERIF = {
  "IV-10": {
   "n": "ok",
   "f": "29-12-2026",
-  "d": "Tema leído entero por tercera vez. PoE, STP y VLAN contrastados con Ethernet Alliance, Cisco y RFC; alcances de fibra de 1, 10, 40 y 100 Gbit/s, con las hojas de datos de Cisco; tamaños de trama, tipos de protocolo, etiqueta 802.1Q y direcciones MAC, con el código de Linux. PoE pasivo, con documentación de TP-Link. Los 5 km de 1000BASE-LX, con Cisco; preámbulo, SFD, Manchester, 4B/5B, MLT-3 y PAM-5, con apuntes universitarios basados en la norma IEEE 802.3 (la norma no se ha leído). PAM-16 de 10GBASE-T, sin contrastar. HSRP, VRRP y GLBP, con las RFC 2281, 5798 y 9568 y con Cisco; keepalived, comprobado. Órdenes de Cisco añadidas el 29-12, sin ejecutar."
+  "d": "Tema leído entero por tercera vez. PoE, STP y VLAN contrastados con Ethernet Alliance, Cisco y RFC; alcances de fibra de 1, 10, 40 y 100 Gbit/s, con las hojas de datos de Cisco; tamaños de trama, tipos de protocolo, etiqueta 802.1Q y direcciones MAC, con el código de Linux. PoE pasivo, con documentación de TP-Link. Los 5 km de 1000BASE-LX, con Cisco; preámbulo, SFD, Manchester, 4B/5B, MLT-3 y PAM-5, con apuntes universitarios basados en la norma IEEE 802.3 (la norma no se ha leído). PAM-16 de 10GBASE-T, sin contrastar. HSRP, VRRP y GLBP, con las RFC 2281, 5798 y 9568 y con Cisco; keepalived, comprobado. Órdenes de Cisco añadidas el 29-12, sin ejecutar. Valores por defecto de GLBP, con la guía de Cisco (30-12)."
  }
 };

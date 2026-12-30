@@ -180,7 +180,7 @@ Funciones del administrador de sistemas y software de base; administración de L
 
 - Install-WindowsFeature no instala las consolas de administración si no añades -IncludeManagementTools. Instalar el rol NO convierte el servidor en controlador de dominio: después hay que promoverlo con Install-ADDSDomainController o Install-ADDSForest.
 - PowerShell 7 (antes PowerShell Core) es de código abierto y funciona en Windows, Linux y macOS. Windows PowerShell 5.1 viene con Windows.
-- WSUS distribuye las actualizaciones de Microsoft dentro de la organización. Está en desuso (deprecated) desde septiembre de 2024: funciona y tiene soporte en Windows Server 2025 y anteriores, pero sin novedades. Windows Server 2028, anunciado en noviembre de 2026 y aún en versión preliminar, ya no lo incluye, ni tampoco WMIC, VBScript ni WINS. Microsoft recomienda Intune y Windows Autopatch para puestos y Azure Update Manager para servidores.
+- WSUS distribuye las actualizaciones de Microsoft dentro de la organización. Está en desuso (deprecated) desde septiembre de 2024: funciona y tiene soporte en Windows Server 2025 y anteriores, pero sin novedades. Windows Server 2028, anunciado en noviembre de 2026 y aún en versión preliminar, ya no lo incluye, ni tampoco WMIC, VBScript, WINS ni DirectAccess (lo sustituye Always On VPN). Microsoft recomienda Intune y Windows Autopatch para puestos y Azure Update Manager para servidores.
 - net accounts también fija la directiva: /minpwlen:12 (longitud mínima), /maxpwage:90 (caducidad en días) y /lockoutthreshold:5 (bloqueo tras 5 fallos). net localgroup sin parámetros lista los grupos locales; con el nombre de uno, sus miembros.
 
 ### 15. Gestión de configuración, tickets y servicios web
@@ -256,7 +256,7 @@ Lo que se usa a diario en un dominio y no aparece en la tabla de órdenes ya pre
 | Quién está en un grupo, también a través de otros grupos | Get-ADGroupMember "Administradores de dominio" -Recursive | Sin -Recursive solo salen los miembros directos |
 | Crear una cuenta de servicio sin contraseña que gestionar | New-ADServiceAccount (gMSA) y, en cada servidor, Install-ADServiceAccount y Test-ADServiceAccount | El dominio genera y cambia la contraseña, cada 30 días por defecto. Antes hay que crear una vez la clave raíz: Add-KdsRootKey |
 | Recuperar un usuario borrado | Get-ADObject -Filter … -IncludeDeletedObjects / Restore-ADObject | Exige la papelera de reciclaje de AD, que no viene activada y, una vez activada, no se puede desactivar |
-| Comprobar la confianza de un equipo con el dominio | Test-ComputerSecureChannel; con -Repair, la repara | Soluciona «error en la relación de confianza» sin sacar el equipo del dominio |
+| Comprobar la confianza de un equipo con el dominio | Test-ComputerSecureChannel; con -Repair, la repara | Soluciona «error en la relación de confianza» sin sacar el equipo del dominio. Solo existe en Windows PowerShell 5.1, no en PowerShell 7 |
 | Ver y borrar los tiques de Kerberos | klist; klist purge | Tras añadir a alguien a un grupo, sus permisos nuevos llegan con un tique nuevo: cerrar sesión o purgar |
 | Ver y dar permisos NTFS | icacls D:\Datos; icacls D:\Datos /grant "Profesores:(OI)(CI)M" | (OI) y (CI) heredan a ficheros y carpetas; F control total, M modificar, RX leer y ejecutar, R leer, W escribir |
 | Tomar posesión de una carpeta | takeown /f D:\Datos /r | Después hay que darse permisos con icacls |

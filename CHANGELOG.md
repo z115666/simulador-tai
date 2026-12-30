@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 2026-12-30
+- **Sello de IV.6 cerrado: 34 de 34 temas revisados.** 5 GHz: qué tramos se permiten en vehículos (Decisión (UE) 2022/179). 6 GHz: la Decisión (UE) 2025/913 sustituyó en 2025 el anexo de la 2021/1067. Wi-Fi 7: los 46 Gbit/s suponen 16 flujos; con 8 son unos 23. Pérdida en espacio libre.
+- **IV.10 corregido**: en GLBP, el AVG no recupera su papel si no se configura, pero los reenviadores (AVF) sí, a los 30 segundos. Decía que no en los dos casos.
+- **IV.4 corregido**: dhcpd es de ISC DHCP, sin mantenimiento desde octubre de 2022 y fuera de RHEL 10; su sustituto es Kea.
+- **IV.1**: Test-ComputerSecureChannel no existe en PowerShell 7; Windows Server 2028 tampoco incluye DirectAccess.
+- **II.6**: la AESIA, con el mismo matiz que en I.7 (sin designación formal como autoridad de vigilancia del mercado). **I.3**: propuesta de candidato a la investidura del 29-12.
+- Repaso de coherencia entre los 34 temas. 9 preguntas nuevas (total: 1142).
+
 ## 2026-12-29
 - **Órdenes de administración para el supuesto de Sistemas**: seis tablas nuevas. IV.1, Linux y Windows Server; IV.2, discos, SAN, NFS, Samba y KVM; IV.3, Docker y Kubernetes; IV.4, hora, DHCP, DNS y dominio; IV.10, Cisco IOS.
 - **IV.10**: redundancia de la puerta de enlace (HSRP, VRRP y GLBP) y listas de control de acceso, que no estaban en el temario.

@@ -17001,6 +17001,141 @@
    "c": 0,
    "e": "drain marca el nodo como no planificable y desaloja los Pods. cordon solo hace lo primero. Al terminar, kubectl uncordon.",
    "src": "propia"
+  },
+  {
+   "id": "P1134",
+   "b": "IV",
+   "t": 6,
+   "q": "Se quiere montar un punto de acceso wifi dentro de un autobús urbano. ¿Cuál de estos tramos lo permite en la Unión Europea?",
+   "o": [
+    "5.250-5.350 MHz, hasta 200 mW",
+    "5.945-6.425 MHz, LPI a 200 mW",
+    "5.150-5.250 MHz, hasta 40 mW",
+    "5.250-5.350 MHz, hasta 100 mW"
+   ],
+   "c": 2,
+   "e": "Decisión (UE) 2022/179: 5.150-5.250 MHz se admite dentro de vehículos de carretera con 40 mW; 5.250-5.350 MHz es solo para edificios. En 6 GHz, la modalidad LPI no se permite en vehículos de carretera (Decisión (UE) 2025/913).",
+   "src": "propia"
+  },
+  {
+   "id": "P1135",
+   "b": "IV",
+   "t": 6,
+   "q": "Con canal de 320 MHz y 4096-QAM, cada flujo espacial de Wi-Fi 7 da unos 2,88 Gbit/s. ¿Qué velocidad teórica tiene un punto de acceso con 8 flujos?",
+   "o": [
+    "Unos 46 Gbit/s",
+    "Unos 23 Gbit/s",
+    "Unos 11,5 Gbit/s",
+    "Unos 9,6 Gbit/s"
+   ],
+   "c": 1,
+   "e": "8 · 2,88 ≈ 23 Gbit/s. Los 46 Gbit/s que se suelen citar suponen 16 flujos; 9,6 Gbit/s es el máximo de Wi-Fi 6.",
+   "src": "propia"
+  },
+  {
+   "id": "P1136",
+   "b": "IV",
+   "t": 6,
+   "q": "Un canal wifi de 20 MHz tiene una relación señal/ruido de 30 dB. ¿Cuál es, aproximadamente, su capacidad máxima según Shannon?",
+   "o": [
+    "100 Mbit/s",
+    "200 Mbit/s",
+    "600 Mbit/s",
+    "400 Mbit/s"
+   ],
+   "c": 1,
+   "e": "30 dB son 1.000 veces; C = 20 · log₂(1.001) ≈ 20 · 9,97 ≈ 199 Mbit/s.",
+   "src": "propia"
+  },
+  {
+   "id": "P1137",
+   "b": "IV",
+   "t": 6,
+   "q": "Un equipo hace ping a otro a través de un satélite geoestacionario (35.786 km). Contando solo la propagación, ¿cuánto tarda en volver la respuesta?",
+   "o": [
+    "Unos 240 ms",
+    "Unos 480 ms",
+    "Unos 960 ms",
+    "Unos 120 ms"
+   ],
+   "c": 1,
+   "e": "La petición sube y baja, y la respuesta también: 4 · 35.786 km / 300.000 km/s ≈ 477 ms.",
+   "src": "propia"
+  },
+  {
+   "id": "P1138",
+   "b": "IV",
+   "t": 6,
+   "q": "En espacio libre, un receptor pasa de 50 a 200 metros del emisor. ¿Cuánto baja la señal que recibe?",
+   "o": [
+    "4 dB",
+    "12 dB",
+    "16 dB",
+    "6 dB"
+   ],
+   "c": 1,
+   "e": "Cada vez que se duplica la distancia se pierden 6 dB. De 50 a 200 m se duplica dos veces: 12 dB, es decir, 16 veces menos potencia.",
+   "src": "propia"
+  },
+  {
+   "id": "P1139",
+   "b": "IV",
+   "t": 6,
+   "q": "Por un enlace dedicado de 2.048 kbit/s se quieren cursar llamadas G.729 que ocupan 31 kbit/s por sentido con cabeceras. ¿Cuántas caben a la vez?",
+   "o": [
+    "256",
+    "30",
+    "66",
+    "23"
+   ],
+   "c": 2,
+   "e": "2.048 / 31 ≈ 66,06: caben 66. Con G.711 (unos 87 kbit/s) cabrían 23, y 256 saldría de olvidar las cabeceras (2.048 / 8).",
+   "src": "propia"
+  },
+  {
+   "id": "P1140",
+   "b": "IV",
+   "t": 10,
+   "q": "En GLBP con los valores por defecto cae el AVG, otro router ocupa su lugar y el primero, con más prioridad, vuelve. ¿Qué papel recupera sin configurar nada más?",
+   "o": [
+    "El de AVG y el de reenviador, a los 3 segundos",
+    "Ninguno de los dos, hasta que se reinicie el otro",
+    "Solo el de reenviador (AVF), pasados 30 segundos",
+    "El de AVG, en cuanto envía el primer saludo"
+   ],
+   "c": 2,
+   "e": "Guía de GLBP de Cisco: la recuperación del papel de AVG viene desactivada (glbp preempt la activa); la de los reenviadores viene activada, con un retardo de 30 segundos.",
+   "src": "propia"
+  },
+  {
+   "id": "P1141",
+   "b": "IV",
+   "t": 4,
+   "q": "Hay que instalar un servidor DHCP nuevo en RHEL 10. ¿Qué software corresponde?",
+   "o": [
+    "ISC DHCP, con el paquete dhcp-server",
+    "Kea, el sucesor de ISC DHCP",
+    "chrony, con la opción de asignación",
+    "BIND, con el módulo dhcpd integrado"
+   ],
+   "c": 1,
+   "e": "RHEL 10 ya no incluye ISC DHCP, sin mantenimiento desde octubre de 2022; lo sustituye Kea. BIND es DNS y chrony, NTP.",
+   "src": "propia"
+  },
+  {
+   "id": "P1142",
+   "b": "IV",
+   "t": 1,
+   "q": "Al ejecutar Test-ComputerSecureChannel en PowerShell 7, la consola responde que no reconoce la orden. ¿Qué se debe hacer?",
+   "o": [
+    "Ejecutarla en Windows PowerShell 5.1",
+    "Activar antes la ejecución remota con WinRM",
+    "Promover el equipo a controlador de dominio",
+    "Instalar antes el módulo ActiveDirectory"
+   ],
+   "c": 0,
+   "e": "La orden no existe en PowerShell 7; Microsoft solo la documenta para Windows PowerShell 5.1. Alternativas válidas en cmd: nltest y netdom.",
+   "src": "propia"
   }
  ],
  "supuestos": [
