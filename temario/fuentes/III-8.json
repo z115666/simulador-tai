@@ -146,7 +146,9 @@
     "Conformidad: se declara para páginas completas y procesos completos. El nivel AA exige cumplir todos los criterios A y AA. El W3C no recomienda exigir AAA para sitios enteros.",
     "ATAG (Authoring Tool Accessibility Guidelines): normas para que las herramientas de autor (gestores de contenidos, editores) sean accesibles y ayuden a generar contenido accesible. UAAG: para navegadores y reproductores.",
     "Evaluación: herramientas automáticas (WAVE, axe, Lighthouse, TAW, QualWeb, y el Rastreador del Observatorio) que solo detectan una parte de los problemas; por eso el RD exige además revisión manual experta. Conviene añadir pruebas con usuarios de productos de apoyo.",
-    "Productos de apoyo: lectores de pantalla (JAWS, NVDA, VoiceOver, TalkBack, Orca), ampliadores, líneas braille, conmutadores, reconocimiento de voz."
+    "Productos de apoyo: lectores de pantalla (JAWS, NVDA, VoiceOver, TalkBack, Orca), ampliadores, líneas braille, conmutadores, reconocimiento de voz.",
+    "Vídeo y audio (pauta 1.2): subtítulos en lo grabado (1.2.2, A); audiodescripción o alternativa en texto (1.2.3, A); subtítulos en directo (1.2.4, AA); audiodescripción (1.2.5, AA); lengua de signos (1.2.6, AAA). Es decir, el nivel AA que exige el RD 1112/2018 NO incluye la lengua de signos.",
+    "CAPTCHA: el criterio 3.3.8 (AA, nuevo en WCAG 2.2) prohíbe obligar a una prueba cognitiva, como recordar o transcribir, para identificarse si no hay alternativa o ayuda. Permitir pegar la contraseña o usar un gestor de contraseñas ayuda a cumplirlo."
    ]
   },
   {
@@ -230,7 +232,8 @@
     "Métodos de evaluación: evaluación heurística por expertos, recorrido cognitivo, pruebas con usuarios (con 5 usuarios se detectan la mayoría de problemas según Nielsen), test A/B, ordenación de tarjetas (card sorting) para la arquitectura de la información, seguimiento ocular (eye tracking), cuestionarios como SUS (System Usability Scale) y analítica web.",
     "Arquitectura de la información, diseño de interacción, prototipado (baja y alta fidelidad, wireframes), guías de estilo y sistemas de diseño (en la AGE, la guía de comunicación digital y las plantillas del PAe).",
     "UI (User Interface) es la interfaz de usuario; UX (User eXperience), la experiencia completa de la persona con el producto. Material Design es el sistema de diseño de Google; Human Interface Guidelines, el de Apple; Fluent, el de Microsoft.",
-    "ISO 9241-210, cuatro actividades del diseño centrado en las personas: comprender y especificar el contexto de uso; especificar los requisitos de usuario; producir soluciones de diseño; y evaluar los diseños frente a los requisitos. Se repiten hasta cumplirlos."
+    "ISO 9241-210, cuatro actividades del diseño centrado en las personas: comprender y especificar el contexto de uso; especificar los requisitos de usuario; producir soluciones de diseño; y evaluar los diseños frente a los requisitos. Se repiten hasta cumplirlos.",
+    "Prueba de árbol (tree testing): los usuarios buscan contenidos en un menú que solo tiene texto; comprueba una estructura ya hecha. La ordenación de tarjetas sirve para crearla. Mapa de calor: zonas donde más se pulsa o se mira."
    ],
    "tabla": {
     "cols": [
@@ -528,7 +531,8 @@
     "Un ayuntamiento alega que no tuvo tiempo: no es carga desproporcionada (art. 7.3). Sí se valoran su tamaño, sus recursos y la relación entre costes y beneficios (art. 7.4).",
     "Un PDF de 2015 con el formulario de una ayuda todavía abierta: SÍ debe ser accesible, porque es necesario para una tarea administrativa activa (art. 3.4.a).",
     "El streaming de un pleno: el directo está excluido. La grabación publicada después NO: es multimedia pregrabado y necesita subtítulos.",
-    "Primer informe a la Comisión el 23-12-2021 y después cada tres años: el segundo tocaba el 23-12-2024 y el siguiente, el 23-12-2027."
+    "Primer informe a la Comisión el 23-12-2021 y después cada tres años: el segundo tocaba el 23-12-2024 y el siguiente, el 23-12-2027.",
+    "Seguimiento que hace la Administración (Decisión de Ejecución (UE) 2018/1524): simplificado, con herramientas automáticas y muchos sitios web, detecta incumplimientos; en profundidad, con revisión de una muestra más pequeña, comprueba todos los requisitos. El simplificado es solo para sitios web; el de profundidad, también para aplicaciones móviles."
    ]
   },
   {
@@ -638,6 +642,10 @@
   {
    "f": "Relación de contraste de negro sobre blanco",
    "b": "21:1, la máxima."
+  },
+  {
+   "f": "¿Qué nivel WCAG tiene la lengua de signos? ¿Y la audiodescripción?",
+   "b": "Lengua de signos: AAA (1.2.6). Audiodescripción: AA (1.2.5)."
   }
  ]
 }

@@ -769,7 +769,11 @@ La notación O grande expresa cómo crece el coste con el tamaño n. Orden de me
 | Byte inicial del registro número 250 (el primero es el 1) con registros fijos de 80 bytes | (250 − 1) × 80 = 19.920 |
 | Tamaño en Base64 de un fichero de 1.000 bytes | 4 × ⌈1.000 / 3⌉ = 4 × 334 = 1.336 caracteres, sin contar saltos de línea |
 
-### 13. Cómo lo pregunta el tribunal
+### 13. Formatos de datos masivos
+- Por filas: CSV, JSON y Avro (binario, con el esquema incluido en el fichero; bueno para escribir y enviar mensajes). Por COLUMNAS: Parquet y ORC (binarios; comprimen mejor y leen solo las columnas que pide la consulta: buenos para análisis).
+- JSON Lines (.jsonl): un objeto JSON por línea. Se puede leer sin cargar el fichero entero, a diferencia de un único JSON.
+
+### 14. Cómo lo pregunta el tribunal
 - Recorridos de árboles, nodos máximos por niveles, propiedades de los árboles rojo-negro (la raíz es negra) y 2-3-4.
 - Identificar un algoritmo por su descripción: burbuja, quicksort, Dijkstra o voraz («siempre toma la decisión que parece mejor en el momento»).
 - TAD: pila y cola pueden implementarse con vectores o con estructuras dinámicas. En Java, el TAD se corresponde con la INTERFACE y la estructura que lo implementa, con la CLASS: el examen los intercambió para crear la opción incorrecta.
@@ -1094,7 +1098,28 @@ Tres procesos llegan en el instante 0 en este orden: P1 (5 unidades), P2 (3) y P
 - uniq solo elimina repetidas CONTIGUAS: con las líneas a, a, b, a deja tres. Para quitar todas, sort | uniq o sort -u.
 - tail sin opciones muestra las 10 últimas líneas; tail -n 3, las 3 últimas.
 
-### 15. Cómo lo pregunta el tribunal
+### 15. Guiones de shell y niveles de arranque
+Leer un guion corto de bash y saber qué escribe. Los ejemplos están ejecutados.
+
+| Elemento | Qué es | Ejemplo |
+| --- | --- | --- |
+| #!/bin/bash | Primera línea: qué intérprete ejecuta el guion | Hace falta permiso de ejecución: chmod +x s.sh y ./s.sh |
+| $0, $1, $2… | Nombre del guion y argumentos | ./s.sh uno dos: $1 es uno |
+| $#, "$@" | Número de argumentos; todos los argumentos | if [ $# -eq 0 ]; then echo "Falta el fichero" >&2; exit 1; fi |
+| $? | Código de salida de la última orden | 0 es correcto; cualquier otro valor, error |
+| $(orden) | Sustituye por la salida de la orden | hoy=$(date +%F) |
+| [ … ] (test) | Comprueba una condición | -f existe y es fichero, -d directorio; números: -eq, -ne, -gt, -lt; textos: = y != |
+| for y while | Bucles | for f in *.log; do gzip "$f"; done |
+| && y // | Encadenar según el resultado | make && ./app ejecuta app solo si make acaba bien; con //, solo si falla |
+| /dev/null | Descarta lo que se le envía | orden > /dev/null 2>&1 no muestra ni salida ni errores |
+| xargs | Convierte la entrada en argumentos de otra orden | find . -name "*.tmp" / xargs rm. Equivale a find . -name "*.tmp" -exec rm {} \; |
+
+- Niveles de ejecución de SysV y objetivos de systemd: 0, poweroff.target; 1, rescue.target (un solo usuario); 2, 3 y 4, multi-user.target (sin entorno gráfico); 5, graphical.target; 6, reboot.target. Se consulta con systemctl get-default.
+- Entre [ y la condición hay que dejar un espacio, y en una asignación NO puede haberlos: n=5 es correcto; n = 5, un error.
+- Entorno gráfico de Linux: X11 es el protocolo clásico y Wayland, el actual; GNOME y KDE Plasma son escritorios que funcionan encima.
+- WSL 2 ejecuta un núcleo Linux real dentro de Windows, en una máquina virtual ligera. WSL 1 traducía las llamadas al sistema.
+
+### 16. Cómo lo pregunta el tribunal
 - Definiciones: PCB, kernel, hilo, proceso zombie, quantum y planificador a corto plazo.
 - Órdenes y directorios de Linux: mv, chmod, tail, /etc y /boot.
 - Lectura de permisos: separa siempre en tres ternas y localiza a quién se refiere el enunciado (propietario, grupo u otros).
@@ -1120,6 +1145,7 @@ Tres procesos llegan en el instante 0 en este orden: P1 (5 unidades), P2 (3) y P
 - El sticky bit en /tmp impide borrar ficheros ajenos.
 - umask no es una resta aritmética: con 033, un fichero nace con 644.
 - Borrar el fichero original no rompe un enlace duro; sí rompe uno simbólico.
+- En un guion, el código de salida 0 significa que TODO ha ido bien.
 
 ### Flashcards de memorización rápida
 - **P:** ¿Qué es el PCB? **R:** Bloque de control de proceso: estructura con PID, estado, contador de programa, registros, memoria y E/S de un proceso.
@@ -1143,6 +1169,8 @@ Tres procesos llegan en el instante 0 en este orden: P1 (5 unidades), P2 (3) y P
 - **P:** Capas de la arquitectura de Android **R:** Núcleo Linux, HAL, bibliotecas nativas y ART, framework y aplicaciones.
 - **P:** Recursos mínimos para que n procesos que piden k unidades no se interbloqueen **R:** n × (k − 1) + 1.
 - **P:** SRTF **R:** Versión expulsiva de SJF: ejecuta siempre el proceso con menor tiempo restante.
+- **P:** En bash, ¿qué contienen $#, $? y "$@"? **R:** $#: número de argumentos. $?: código de salida de la última orden (0, correcto). "$@": todos los argumentos.
+- **P:** ¿A qué objetivos de systemd equivalen los niveles 3 y 5? **R:** El 3, a multi-user.target (sin gráficos); el 5, a graphical.target.
 
 ### Preguntas oficiales reales INAP 2019-2025 (32 preguntas)
 1. **[2025]** ¿Cuál es el kernel sobre el que se basa Android?
@@ -1576,6 +1604,7 @@ Una red neuronal artificial está formada por neuronas organizadas en capas (ent
 - Agentes: sistemas basados en un LLM que planifican y usan herramientas (búsquedas, APIs, ejecución de código) para completar tareas de varios pasos.
 - Alucinación: respuesta falsa pero verosímil. Se mitiga con RAG, citas a las fuentes, temperatura baja y revisión humana.
 - Modelos abiertos frente a cerrados: los de pesos abiertos pueden ejecutarse en infraestructura propia (útil para datos sensibles); los cerrados se usan como servicio en la nube.
+- MCP (Model Context Protocol): protocolo abierto para conectar modelos de lenguaje y agentes con herramientas y datos externos.
 
 ### 5. Ciclo de vida de un modelo y evaluación
 Un proyecto de aprendizaje automático sigue un ciclo: definir el problema, obtener y preparar los datos, entrenar, evaluar, desplegar y monitorizar. MLOps aplica las prácticas DevOps a este ciclo (versionado de datos y modelos, despliegue automatizado y vigilancia de la degradación o «deriva» del modelo).
@@ -1593,6 +1622,7 @@ Un proyecto de aprendizaje automático sigue un ciclo: definir el problema, obte
 - Datos de entrenamiento, validación (ajustar hiperparámetros) y prueba (evaluación final, nunca vista en el entrenamiento). La validación cruzada (k-fold) divide los datos en k partes y rota la de prueba.
 - Sobreajuste (overfitting): el modelo memoriza el entrenamiento y falla con datos nuevos (error bajo en entrenamiento y alto en prueba). Subajuste (underfitting): demasiado simple, falla en ambos. Remedios del sobreajuste: más datos, regularización, simplificar el modelo, parada temprana (early stopping) y dropout en redes.
 - Sesgo y varianza: un modelo simple tiene mucho sesgo; uno muy complejo, mucha varianza.
+- Matriz de confusión: tabla que cruza la clase real con la que predice el modelo. De ella salen VP (acierto en positivo), VN (acierto en negativo), FP (falsa alarma, error de tipo I) y FN (positivo que se escapa, error de tipo II), y todas las métricas de clasificación.
 
 ### 6. Tecnologías asociadas y áreas de aplicación
 - Procesamiento del lenguaje natural (PLN): traducción automática, resumen, clasificación de textos, análisis de sentimiento, extracción de entidades, asistentes conversacionales.
@@ -1679,6 +1709,8 @@ Bill Inmon define el data warehouse como una colección de datos orientada a tem
 - Ecosistema: Hadoop (HDFS como sistema de ficheros distribuido y MapReduce como modelo de procesamiento; YARN gestiona los recursos), Apache Spark (procesamiento en memoria, más rápido que MapReduce), Kafka (flujos de eventos), Hive (SQL sobre Hadoop) y bases NoSQL (tema II.5).
 - Data lake: almacena datos en bruto de cualquier formato con esquema en lectura (schema-on-read), frente al esquema en escritura (schema-on-write) del DW. Lakehouse: combina el data lake con las capacidades transaccionales y de rendimiento del DW. Data mesh: enfoque organizativo que reparte la propiedad de los datos por dominios.
 - Minería de datos: descubrir patrones en grandes volúmenes (clasificación, agrupamiento, asociación, detección de anomalías). Metodología CRISP-DM, seis fases: comprensión del negocio, comprensión de los datos, preparación de los datos, modelado, evaluación y despliegue. El orden no es rígido: se puede volver atrás. La elección de la técnica y el diseño de las pruebas pertenecen al MODELADO, no a la evaluación.
+- Gobierno del dato: quién decide y con qué reglas se usan los datos. Especificaciones UNE promovidas por la Oficina del Dato (2023): 0077, gobierno; 0078, gestión; 0079, gestión de la calidad; 0080, guía para evaluar la madurez de los tres anteriores; 0081, evaluación de la calidad de un conjunto de datos.
+- Datos maestros: los que comparten muchos sistemas (personas, órganos, municipios); se mantiene una única versión buena. Metadatos: datos sobre los datos (origen, formato, responsable). Linaje: el recorrido de un dato desde su origen hasta el informe.
 
 ### 12. OLTP, OLAP y operaciones sobre cubos
 | Característica | OLTP (transaccional) | OLAP (analítico) |
@@ -1774,6 +1806,8 @@ Un modelo revisa 1.000 solicitudes para detectar fraude. Hay 50 fraudes reales: 
 - **P:** k-NN frente a k-means **R:** k-NN: supervisado, vecinos más próximos. k-means: no supervisado, k grupos.
 - **P:** MAE frente a RMSE **R:** MAE: media de los errores absolutos. RMSE: raíz de la media de los cuadrados; penaliza más los errores grandes.
 - **P:** SCD tipos 4 a 7 **R:** 4 minidimensión; 5 minidimensión más outrigger de tipo 1; 6 = 1 + 2 + 3; 7, dos claves en los hechos.
+- **P:** En una matriz de confusión, ¿qué es un falso negativo? **R:** Un caso positivo que el modelo marca como negativo: por ejemplo, un fraude que no detecta. Baja la exhaustividad (recall).
+- **P:** ¿Qué cubren las especificaciones UNE 0077, 0078 y 0079? **R:** Gobierno del dato, gestión del dato y gestión de la calidad del dato.
 
 ### Preguntas oficiales reales INAP 2019-2025 (3 preguntas)
 1. **[2025]** En el modelo de datos dimensional de Kimball, una dimensión outrigger es:

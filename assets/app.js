@@ -8,6 +8,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // Texto de un tema: resalta los avisos «(preguntado…)», que señalan lo que ya ha caído en un examen oficial
+  const escT = (s) => esc(s).replace(/\(([^()]*\bpreguntad[oa]s?\b[^()]*)\)/gi, '<span class="preg">$1</span>');
   const safeUrl = (u) => (typeof u === 'string' && /^https:\/\//i.test(u) ? u : '');
   const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const pad = (n) => String(n).padStart(2, '0');
@@ -499,7 +501,7 @@
   function articleHTML(k, { print = false, practica = false } = {}) {
     const x = TEMARIO[k]; const tp = TMAP[k];
     if (!x) return `<article class="article"><h1>${esc(temaName(k))}</h1><p class="muted">Contenido en preparación.</p></article>`;
-    const paras = (p) => [].concat(p || []).map((t) => `<p>${esc(t)}</p>`).join('');
+    const paras = (p) => [].concat(p || []).map((t) => `<p>${escT(t)}</p>`).join('');
     const kos = practica ? fallosApartado(k) : {};
     return `<article class="article blq-${tp.b}">
       <p class="eyebrow">${blqPill(tp.b)} Bloque ${tp.b} · Tema ${tp.t}</p>
@@ -511,9 +513,9 @@
         ${x.clave && x.clave.length ? `<aside class="callout key" id="sec-clave"><h2>${ico('target')} Ideas clave para el examen</h2><ul>${x.clave.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></aside>` : ''}
         ${x.normas && x.normas.length ? `<p class="label" style="margin-top:16px">Normativa y referencias</p><div class="normas">${x.normas.map((n) => safeUrl(n.url) ? `<a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener noreferrer">${esc(n.nombre)} ${print ? '' : ico('ext', 'sm')}</a>` : `<span>${esc(n.nombre)}</span>`).join('')}</div>` : ''}
         ${(x.secciones || []).map((s, i) => `<section id="sec-${i}"><h2>${esc(s.h)}${estrella(k, i, 'imp')}</h2>${paras(s.p)}
-          ${s.tabla ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table><thead><tr>${s.tabla.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.tabla.rows.map((r) => `<tr>${r.map((c, j) => j === 0 ? `<th scope="row" style="background:transparent;font-weight:700;color:var(--ink)">${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
-          ${s.lista ? `<ul>${s.lista.map((li) => `<li>${esc(li)}</li>`).join('')}</ul>` : ''}${practica ? practicaHTML(k, i, kos[i]) : ''}</section>`).join('')}
-        ${x.trampas && x.trampas.length ? `<aside class="callout trap" id="sec-trampas"><h2>${ico('alert')} Trampas habituales del tribunal</h2><ul>${x.trampas.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></aside>` : ''}
+          ${s.tabla ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table><thead><tr>${s.tabla.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.tabla.rows.map((r) => `<tr>${r.map((c, j) => j === 0 ? `<th scope="row" style="background:transparent;font-weight:700;color:var(--ink)">${escT(c)}</th>` : `<td>${escT(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+          ${s.lista ? `<ul>${s.lista.map((li) => `<li>${escT(li)}</li>`).join('')}</ul>` : ''}${practica ? practicaHTML(k, i, kos[i]) : ''}</section>`).join('')}
+        ${x.trampas && x.trampas.length ? `<aside class="callout trap" id="sec-trampas"><h2>${ico('alert')} Trampas habituales del tribunal</h2><ul>${x.trampas.map((t) => `<li>${escT(t)}</li>`).join('')}</ul></aside>` : ''}
       </div>
     </article>`;
   }
@@ -540,15 +542,15 @@
     const x = TEMARIO[k]; const tp = TMAP[k];
     if (!x) return `<article class="pt"><h1>${esc(temaName(k))}</h1><p>Contenido en preparación.</p></article>`;
     // «Concepto: explicación» -> concepto en negrita (solo si el prefijo es corto y no es una frase)
-    const lead = (t) => { const s = String(t); const m = /^([^:]{2,70}?):\s+([\s\S]+)$/.exec(s); return m && !/;\s|[.?!]\s+[A-ZÁÉÍÓÚÑ¿«][a-záéíóúñ]/.test(m[1]) ? `<b>${esc(m[1])}:</b> ${esc(m[2])}` : esc(s); };
+    const lead = (t) => { const s = String(t); const m = /^([^:]{2,70}?):\s+([\s\S]+)$/.exec(s); return m && !/;\s|[.?!]\s+[A-ZÁÉÍÓÚÑ¿«][a-záéíóúñ]/.test(m[1]) ? `<b>${escT(m[1])}:</b> ${escT(m[2])}` : escT(s); };
     const secs = x.secciones || [];
     const head = (h, i) => { const m = /^(\d+)\.\s*([\s\S]*)$/.exec(String(h)); return m ? [m[1], m[2]] : [String(i + 1), String(h)]; };
-    const table = (tb) => `<table class="pt-tab"><thead><tr>${tb.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${tb.rows.map((r) => `<tr>${r.map((c, j) => j === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    const table = (tb) => `<table class="pt-tab"><thead><tr>${tb.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${tb.rows.map((r) => `<tr>${r.map((c, j) => j === 0 ? `<th scope="row">${escT(c)}</th>` : `<td>${escT(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     const ul = (arr, cls = '') => `<ul class="pt-list ${cls}">${arr.map((li) => `<li>${lead(li)}</li>`).join('')}</ul>`;
     const nInap = inapCount[k] || 0;
     const date = new Date().toLocaleDateString('es-ES');
     const kind = chuleta ? 'Repaso' : 'Tema'; const ver = VERIF[k];
-    const body = chuleta ? '' : secs.map((s, i) => { const [n, t] = head(s.h, i); return `<section class="pt-sec"><h2><span class="pt-n">${esc(n)}</span><span>${esc(t)}${estrella(k, i, 'pt-imp')}</span></h2>${[].concat(s.p || []).map((p) => `<p>${esc(p)}</p>`).join('')}${s.tabla ? table(s.tabla) : ''}${s.lista ? ul(s.lista) : ''}</section>`; }).join('');
+    const body = chuleta ? '' : secs.map((s, i) => { const [n, t] = head(s.h, i); return `<section class="pt-sec"><h2><span class="pt-n">${esc(n)}</span><span>${esc(t)}${estrella(k, i, 'pt-imp')}</span></h2>${[].concat(s.p || []).map((p) => `<p>${escT(p)}</p>`).join('')}${s.tabla ? table(s.tabla) : ''}${s.lista ? ul(s.lista) : ''}</section>`; }).join('');
     return `<article class="pt blq-${tp.b}">
       <header class="pt-head">
         <p class="pt-band"><span>Oposición TAI · C1 · AGE</span><span>${esc(kind)} · Bloque ${tp.b}</span></p>

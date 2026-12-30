@@ -394,7 +394,14 @@
    }
   },
   {
-   "h": "13. Cómo lo pregunta el tribunal",
+   "h": "13. Formatos de datos masivos",
+   "lista": [
+    "Por filas: CSV, JSON y Avro (binario, con el esquema incluido en el fichero; bueno para escribir y enviar mensajes). Por COLUMNAS: Parquet y ORC (binarios; comprimen mejor y leen solo las columnas que pide la consulta: buenos para análisis).",
+    "JSON Lines (.jsonl): un objeto JSON por línea. Se puede leer sin cargar el fichero entero, a diferencia de un único JSON."
+   ]
+  },
+  {
+   "h": "14. Cómo lo pregunta el tribunal",
    "lista": [
     "Recorridos de árboles, nodos máximos por niveles, propiedades de los árboles rojo-negro (la raíz es negra) y 2-3-4.",
     "Identificar un algoritmo por su descripción: burbuja, quicksort, Dijkstra o voraz («siempre toma la decisión que parece mejor en el momento»).",

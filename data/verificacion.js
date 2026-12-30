@@ -47,8 +47,8 @@ window.TAI_VERIF = {
  },
  "III-8": {
   "n": "ok",
-  "f": "28-12-2026",
-  "d": "Segunda lectura completa. RD 1112/2018 contrastado con el BOE (arts. 3, 6, 7, 10, 12, 13, 15 a 19 y disposición final 5.ª); heurísticas, con Nielsen Norman Group. Contrastes calculados y fragmentos de código analizados con axe-core. Principios del diseño universal, con la Universidad Carlos III y la Universidad de Jaén; ISO 9241-11, con un artículo de sus redactores, e ISO 9241-210, con el índice de la norma."
+  "f": "30-12-2026",
+  "d": "Segunda lectura completa. RD 1112/2018 contrastado con el BOE (arts. 3, 6, 7, 10, 12, 13, 15 a 19 y disposición final 5.ª); heurísticas, con Nielsen Norman Group. Contrastes calculados y fragmentos de código analizados con axe-core. Principios del diseño universal, con la Universidad Carlos III y la Universidad de Jaén; ISO 9241-11, con un artículo de sus redactores, e ISO 9241-210, con el índice de la norma. Añadidos del 30-12 (tarde): métodos de seguimiento, con documentos del Observatorio de Accesibilidad; criterios 1.2 y 3.3.8, con conocimiento de las WCAG."
  },
  "II-1": {
   "n": "ok",
@@ -62,13 +62,13 @@ window.TAI_VERIF = {
  },
  "II-3": {
   "n": "ok",
-  "f": "28-12-2026",
-  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero, corregido y ampliado con ejercicios; algoritmos y cálculos ejecutados. Contrastados: CSV y JSON (RFC), familia PDF/A (Biblioteca del Congreso de EE. UU.), AV2 (AOMedia) y situación de ODF 1.3 (ISO). Normas ISO de JPEG, PNG, ODF y OOXML, con la Biblioteca del Congreso de EE. UU.; árboles B y 2-3-4, con el diccionario del NIST y apuntes universitarios; familia PDF, con la PDF Association."
+  "f": "30-12-2026",
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero, corregido y ampliado con ejercicios; algoritmos y cálculos ejecutados. Contrastados: CSV y JSON (RFC), familia PDF/A (Biblioteca del Congreso de EE. UU.), AV2 (AOMedia) y situación de ODF 1.3 (ISO). Normas ISO de JPEG, PNG, ODF y OOXML, con la Biblioteca del Congreso de EE. UU.; árboles B y 2-3-4, con el diccionario del NIST y apuntes universitarios; familia PDF, con la PDF Association. Añadidos del 30-12 (tarde): formatos de datos masivos, con conocimiento técnico general."
  },
  "II-4": {
   "n": "ok",
-  "f": "29-12-2026",
-  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero, corregido y ampliado con ejercicios; cálculos ejecutados y órdenes probadas en Linux. Contrastados: manuales de Linux, EEVDF (kernel.org), Windows 11, sistemas de ficheros e interoperabilidad de 32 y 64 bits (Microsoft), HAL de Wi-Fi y versiones de Android (Google) y registro UNIX de macOS 26. La prórroga de ESU y la salida de macOS de la lista UNIX se han visto en prensa. APFS, con la guía de seguridad de Apple. Nacimiento de Unix (1969), con el relato de Dennis Ritchie."
+  "f": "30-12-2026",
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Leído entero, corregido y ampliado con ejercicios; cálculos ejecutados y órdenes probadas en Linux. Contrastados: manuales de Linux, EEVDF (kernel.org), Windows 11, sistemas de ficheros e interoperabilidad de 32 y 64 bits (Microsoft), HAL de Wi-Fi y versiones de Android (Google) y registro UNIX de macOS 26. La prórroga de ESU y la salida de macOS de la lista UNIX se han visto en prensa. APFS, con la guía de seguridad de Apple. Nacimiento de Unix (1969), con el relato de Dennis Ritchie. Añadidos del 30-12 (tarde): guiones de bash y niveles de arranque, ejecutados; WSL y Wayland, con conocimiento general."
  },
  "II-5": {
   "n": "ok",
@@ -77,13 +77,13 @@ window.TAI_VERIF = {
  },
  "II-6": {
   "n": "ok",
-  "f": "29-12-2026",
-  "d": "Tema leído entero por tercera vez. Reglamento de IA consolidado y su modificación de 2026, estatuto de la AESIA, técnicas de Kimball, NIST AI RMF y directrices europeas, contrastados con su texto; CRISP-DM, con la guía 1.0; Inmon, Laney, Rosenblatt y Dartmouth, con la editorial, el autor, PubMed y Stanford; cuadro de mando integral, con la Universidad de Cambridge; Machine Learning Services, con Microsoft; métricas, k-means y perceptrón, ejecutados. Hadoop, YARN, Spark, Kafka y Hive, con la documentación de Apache. MOLAP, ROLAP y HOLAP, con Microsoft; DOLAP, solo con fuentes secundarias."
+  "f": "30-12-2026",
+  "d": "Tema leído entero por tercera vez. Reglamento de IA consolidado y su modificación de 2026, estatuto de la AESIA, técnicas de Kimball, NIST AI RMF y directrices europeas, contrastados con su texto; CRISP-DM, con la guía 1.0; Inmon, Laney, Rosenblatt y Dartmouth, con la editorial, el autor, PubMed y Stanford; cuadro de mando integral, con la Universidad de Cambridge; Machine Learning Services, con Microsoft; métricas, k-means y perceptrón, ejecutados. Hadoop, YARN, Spark, Kafka y Hive, con la documentación de Apache. MOLAP, ROLAP y HOLAP, con Microsoft; DOLAP, solo con fuentes secundarias. Añadidos del 30-12 (tarde): especificaciones UNE del dato, con datos.gob.es; MCP y matriz de confusión, con conocimiento general."
  },
  "III-1": {
   "n": "ok",
-  "f": "29-12-2026",
-  "d": "Leído entero dos veces. Modelo E/R extendido, jerarquías, normalización y paso a tablas (pp. 61-77) y reglas, símbolos y niveles de los DFD, contrastados con Métrica v3 (Técnicas y Prácticas). Claves y formas normales comprobadas por ordenador y relación 1:1 en PostgreSQL. Reglas de Codd, con varias transcripciones."
+  "f": "30-12-2026",
+  "d": "Leído entero dos veces. Modelo E/R extendido, jerarquías, normalización y paso a tablas (pp. 61-77) y reglas, símbolos y niveles de los DFD, contrastados con Métrica v3 (Técnicas y Prácticas). Claves y formas normales comprobadas por ordenador y relación 1:1 en PostgreSQL. Reglas de Codd, con varias transcripciones. Añadidos del 30-12 (tarde): notación de pata de gallo, con conocimiento general; reglas del DFD, releídas en Métrica v3."
  },
  "III-2": {
   "n": "ok",
@@ -92,8 +92,8 @@ window.TAI_VERIF = {
  },
  "III-3": {
   "n": "ok",
-  "f": "29-12-2026",
-  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. Consultas ejecutadas en PostgreSQL 16 y eventos y concatenación en MariaDB; triggers de SQL Server contrastados con Microsoft. SQL Server (TOP, ISNULL, IIF, DBCC CHECKIDENT y división entera) y secuencias de Oracle, con su documentación, sin ejecutarlos. Hitos del estándar SQL, con la web del comité ISO/IEC JTC 1 y fuentes secundarias."
+  "f": "30-12-2026",
+  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. Consultas ejecutadas en PostgreSQL 16 y eventos y concatenación en MariaDB; triggers de SQL Server contrastados con Microsoft. SQL Server (TOP, ISNULL, IIF, DBCC CHECKIDENT y división entera) y secuencias de Oracle, con su documentación, sin ejecutarlos. Hitos del estándar SQL, con la web del comité ISO/IEC JTC 1 y fuentes secundarias. Añadidos del 30-12 (tarde): SQL de PostgreSQL, ejecutado; PL/SQL, T-SQL y MySQL, sin ejecutar."
  },
  "III-4": {
   "n": "ok",
@@ -102,13 +102,13 @@ window.TAI_VERIF = {
  },
  "III-5": {
   "n": "ok",
-  "f": "29-12-2026",
-  "d": "Leído entero dos veces. Código ejecutado en Java 21 y .NET 10; soporte de .NET contrastado con Microsoft, versiones de Jakarta EE y MicroProfile con Eclipse, tipos de driver JDBC con Oracle y arquitectura de .NET con el texto de la norma ECMA-335. Los ejemplos de servidores Jakarta EE, Entity Framework y Spring Boot no se han ejecutado."
+  "f": "30-12-2026",
+  "d": "Leído entero dos veces. Código ejecutado en Java 21 y .NET 10; soporte de .NET contrastado con Microsoft, versiones de Jakarta EE y MicroProfile con Eclipse, tipos de driver JDBC con Oracle y arquitectura de .NET con el texto de la norma ECMA-335. Los ejemplos de servidores Jakarta EE, Entity Framework y Spring Boot no se han ejecutado. Añadidos del 30-12 (tarde): concurrencia, records, colecciones y Optional, ejecutados en Java 21; Spring, sin ejecutar."
  },
  "III-6": {
   "n": "ok",
-  "f": "29-12-2026",
-  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. CORS y JWT ejecutados; OAuth contrastado con la RFC 9700; ausencia de wsimport comprobada en Java 21. WSIL, con la especificación de IBM y Microsoft. SCSP, con el Portal de Administración Electrónica; anotaciones de Spring, con su código fuente (WS-SecureConversation, con la norma de OASIS); ejemplos SOAP y Spring Boot no ejecutados."
+  "f": "30-12-2026",
+  "d": "Segunda lectura completa el 28-12-2026, sin errores de concepto. Leído entero. CORS y JWT ejecutados; OAuth contrastado con la RFC 9700; ausencia de wsimport comprobada en Java 21. WSIL, con la especificación de IBM y Microsoft. SCSP, con el Portal de Administración Electrónica; anotaciones de Spring, con su código fuente (WS-SecureConversation, con la norma de OASIS); ejemplos SOAP y Spring Boot no ejecutados. Añadidos del 30-12 (tarde): patrones de arquitectura, BPMN y BPEL, con conocimiento general."
  },
  "III-7": {
   "n": "ok",
@@ -117,8 +117,8 @@ window.TAI_VERIF = {
  },
  "III-9": {
   "n": "ok",
-  "f": "29-12-2026",
-  "d": "Tema leído entero por tercera vez. Participantes, tipos de prueba, DFD, actividades de IAS, mantenimiento y técnicas de gestión, contrastados con Métrica v3; modelo de datos y órdenes de Git, con su documentación y ejecutadas; ficheros de GitHub y pruebas de Angular, con su documentación; separación de entornos, con el ENS; Guía de Scrum 2020. COCOMO II, con el manual de la Universidad del Sur de California. Fases de RUP, con textos de IBM y Rational; puntos de función, con artículos de IEEE y manuales técnicos. JUnit 5 ejecutado; NUnit, con su documentación. Métricas de Kanban, solo con fuentes secundarias; herramientas de CI, sin ejecutar."
+  "f": "30-12-2026",
+  "d": "Tema leído entero por tercera vez. Participantes, tipos de prueba, DFD, actividades de IAS, mantenimiento y técnicas de gestión, contrastados con Métrica v3; modelo de datos y órdenes de Git, con su documentación y ejecutadas; ficheros de GitHub y pruebas de Angular, con su documentación; separación de entornos, con el ENS; Guía de Scrum 2020. COCOMO II, con el manual de la Universidad del Sur de California. Fases de RUP, con textos de IBM y Rational; puntos de función, con artículos de IEEE y manuales técnicos. JUnit 5 ejecutado; NUnit, con su documentación. Métricas de Kanban, solo con fuentes secundarias; herramientas de CI, sin ejecutar. Añadidos del 30-12 (tarde): órdenes de Git, ejecutadas; ISO/IEC 25010:2023, con resúmenes publicados; CMMI y despliegues, con conocimiento general."
  },
  "IV-1": {
   "n": "ok",
@@ -142,13 +142,13 @@ window.TAI_VERIF = {
  },
  "IV-5": {
   "n": "ok",
-  "f": "29-12-2026",
-  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 21 datos contrastados con BOE, TIA, RFC y OWASP, y órdenes de OpenSSL ejecutadas. Algoritmos y tamaños de clave, con la guía CCN-STIC 807 de noviembre de 2026. Herramientas del CCN, con la web del CCN-CERT y Wikipedia. CARLA y ATENEA, solo con fuentes secundarias."
+  "f": "30-12-2026",
+  "d": "Segunda lectura completa el 27-12-2026, sin errores de concepto. Tema leído entero; 21 datos contrastados con BOE, TIA, RFC y OWASP, y órdenes de OpenSSL ejecutadas. Algoritmos y tamaños de clave, con la guía CCN-STIC 807 de noviembre de 2026. Herramientas del CCN, con la web del CCN-CERT y Wikipedia. CARLA y ATENEA, solo con fuentes secundarias. Añadidos del 30-12 (tarde): TLP 2.0, con INCIBE y otros CERT; ataques, herramientas y normas de continuidad, con conocimiento general."
  },
  "IV-6": {
   "n": "ok",
   "f": "30-12-2026",
-  "d": "Tema leído entero por cuarta vez. Contrastados con fuentes: RFC, Bluetooth SIG, Ethernet Alliance, IEEE (802.11be), WPA3, Wi-Fi Alliance, categorías de cable, guía CCN-STIC 816 y banda de 700 MHz; cálculos comprobados. Wifi en 2,4 GHz, con el CNAF de 2026 en el BOE. En 5 GHz, con la Orden ETD/625/2023 en el BOE y la Decisión (UE) 2022/179, leída en una reproducción no oficial; la nota UN-128 del CNAF de 2026 no se ha podido leer. En 6 GHz, con la Decisión (UE) 2025/913 en EUR-Lex. Los 23 Gbit/s de Wi-Fi 7 con 8 flujos, calculados."
+  "d": "Tema leído entero por cuarta vez. Contrastados con fuentes: RFC, Bluetooth SIG, Ethernet Alliance, IEEE (802.11be), WPA3, Wi-Fi Alliance, categorías de cable, guía CCN-STIC 816 y banda de 700 MHz; cálculos comprobados. Wifi en 2,4 GHz, con el CNAF de 2026 en el BOE. En 5 GHz, con la Orden ETD/625/2023 en el BOE y la Decisión (UE) 2022/179, leída en una reproducción no oficial; la nota UN-128 del CNAF de 2026 no se ha podido leer. En 6 GHz, con la Decisión (UE) 2025/913 en EUR-Lex. Los 23 Gbit/s de Wi-Fi 7 con 8 flujos, calculados. Añadidos del 30-12 (tarde): T568A y T568B y SSID, con conocimiento general."
  },
  "IV-7": {
   "n": "ok",
@@ -157,13 +157,13 @@ window.TAI_VERIF = {
  },
  "IV-8": {
   "n": "ok",
-  "f": "29-12-2026",
-  "d": "Leído entero dos veces. 40 datos contrastados con fuentes primarias (RFC de HTTP, TLS y DNS, CA/Browser Forum y Let’s Encrypt) y órdenes de OpenSSL y curl ejecutadas. Claves, versiones y suites que admite el CCN, con la guía CCN-STIC 807 de noviembre de 2026. Fechas históricas, con las RFC 2235, 882, 1945, 2068, 6101 y 4949."
+  "f": "30-12-2026",
+  "d": "Leído entero dos veces. 40 datos contrastados con fuentes primarias (RFC de HTTP, TLS y DNS, CA/Browser Forum y Let’s Encrypt) y órdenes de OpenSSL y curl ejecutadas. Claves, versiones y suites que admite el CCN, con la guía CCN-STIC 807 de noviembre de 2026. Fechas históricas, con las RFC 2235, 882, 1945, 2068, 6101 y 4949. Añadidos del 30-12 (tarde): Punycode, ejecutado; el resto, con conocimiento general."
  },
  "IV-9": {
   "n": "ok",
-  "f": "29-12-2026",
-  "d": "Leído entero dos veces. Medidas del ENS contrastadas con el BOE y 25 datos con las RFC. Política de cortafuegos, nftables, iptables, firewalld y SSH ejecutados en laboratorio; órdenes de Windows, con la documentación de Microsoft. De la guía CCN-STIC 836 solo se cita el título y su objeto, comprobados con documentación de la Junta de Andalucía."
+  "f": "30-12-2026",
+  "d": "Leído entero dos veces. Medidas del ENS contrastadas con el BOE y 25 datos con las RFC. Política de cortafuegos, nftables, iptables, firewalld y SSH ejecutados en laboratorio; órdenes de Windows, con la documentación de Microsoft. De la guía CCN-STIC 836 solo se cita el título y su objeto, comprobados con documentación de la Junta de Andalucía. Añadidos del 30-12 (tarde): UTM, SASE y medidas contra DDoS, con conocimiento general."
  },
  "IV-10": {
   "n": "ok",

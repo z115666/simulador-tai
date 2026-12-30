@@ -78,6 +78,10 @@ Tema muy preguntado y con respuestas memorizables: códigos de estado HTTP, mét
 - Registros DNS: A (IPv4), AAAA (IPv6), CNAME (alias), MX (servidor de correo), NS (servidores de nombres de la zona), PTR (resolución inversa), SOA (inicio de autoridad: información básica de la zona, servidor primario, correo del responsable, número de serie y temporizadores), TXT (texto; SPF, DKIM, DMARC), SRV (servicios), CAA (qué CA puede emitir certificados para el dominio).
 - Comandos: nslookup y dig para consultar DNS; ipconfig /flushdns (Windows) para vaciar la caché DNS; ipconfig /displaydns para verla; en Linux con systemd, resolvectl flush-caches.
 - SFTP frente a FTPS: SFTP es un protocolo distinto que funciona sobre SSH por un único puerto (22); FTPS es el FTP de siempre protegido con TLS y usa varios puertos. AMBOS admiten autenticación con usuario y contraseña y con claves o certificados: es falso que SFTP use solo certificados y FTPS solo contraseña.
+- Servidores raíz del DNS: 13 identidades, de la A a la M (a.root-servers.net…), repartidas por el mundo en muchas copias mediante anycast. Dominios con ñ o tildes (IDN): se traducen a ASCII con Punycode; español.es es xn--espaol-zwa.es.
+- Bajo .es existen los de tercer nivel .com.es, .nom.es y .org.es, abiertos, y .gob.es y .edu.es, restringidos.
+- WebDAV: extensión de HTTP para editar ficheros en remoto; añade métodos como PROPFIND, MKCOL, COPY, MOVE y LOCK. RSS y Atom: canales de novedades en XML. robots.txt: indica a los buscadores qué no deben rastrear; no protege nada. sitemap.xml: lista las páginas que sí conviene indexar.
+- Web semántica: RDF describe datos como tripletas (sujeto, predicado, objeto); OWL define ontologías; SPARQL es el lenguaje de consulta. Es la base de los datos abiertos enlazados.
 
 ### 5. El protocolo HTTP
 HTTP (Hypertext Transfer Protocol) es el protocolo de aplicación de la web: cliente-servidor, basado en petición y respuesta y SIN ESTADO (cada petición es independiente; el estado se mantiene con cookies, sesiones o tokens). Una petición tiene línea de petición (método, URI, versión), cabeceras y cuerpo opcional; la respuesta, línea de estado (versión, código y frase), cabeceras y cuerpo.
@@ -146,6 +150,7 @@ TLS (Transport Layer Security) proporciona confidencialidad (cifrado simétrico)
 - SNI (Server Name Indication): el cliente indica el nombre del sitio en el ClientHello para que un mismo servidor aloje varios certificados. ECH (Encrypted Client Hello) lo cifra (RFC 9849, marzo de 2026).
 - Otras capas seguras: DTLS (TLS sobre UDP), STARTTLS (eleva a TLS una conexión en claro en SMTP, IMAP, LDAP), mTLS (autenticación mutua con certificado de cliente).
 - Qué cambia con la RFC 9846 (julio de 2026): sustituye a la RFC 8446 sin cambiar de versión y es compatible con ella; aclara textos y corrige erratas. El protocolo sigue siendo TLS 1.3. Las preguntas ya publicadas citan la RFC 8446: la respuesta es la misma.
+- ALPN: extensión de TLS con la que cliente y servidor acuerdan el protocolo de aplicación (h2, http/1.1, h3) durante la propia negociación.
 
 ### 9. Certificados y despliegue seguro de HTTPS
 - Certificado X.509 v3: número de serie, algoritmo de firma, emisor (CA), periodo de validez, sujeto (con el nombre de dominio en el campo SAN), clave PÚBLICA del sujeto, extensiones (uso de clave, restricciones) y firma de la CA. NUNCA contiene la clave privada, que se queda en el servidor.
@@ -227,6 +232,8 @@ Salidas obtenidas con OpenSSL 3 y curl contra un servidor de pruebas.
 - **P:** RTT hasta la primera respuesta: TLS 1.2, TLS 1.3 y HTTP/3 **R:** 4, 3 y 2 en una conexión nueva, sin contar el DNS.
 - **P:** Duración máxima de un certificado TLS público **R:** 200 días desde el 15-3-2026; 100 desde el 15-3-2027; 47 desde el 15-3-2029.
 - **P:** 502 frente a 504 **R:** 502: el servidor de detrás responde mal. 504: no responde a tiempo.
+- **P:** ¿Qué acuerda ALPN y qué indica SNI? **R:** ALPN, el protocolo de aplicación (h2, h3…). SNI, el nombre del sitio, para elegir el certificado.
+- **P:** ¿Qué son RDF y SPARQL? **R:** RDF: modelo de tripletas para describir datos. SPARQL: el lenguaje para consultarlos.
 
 ### Preguntas oficiales reales INAP 2019-2025 (21 preguntas)
 1. **[2025]** Según la categorización habitual de métodos HTTP, ¿cuál de los siguientes métodos es idempotente pero NO seguro?

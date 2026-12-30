@@ -195,6 +195,13 @@ Ejecutado con Java 21.
 - JPQL usa nombres de clases y atributos: SELECT l FROM Libro l WHERE l.autor.nombre = :n. SQL usaría la tabla y la columna.
 - Interfaces: class C implements A, B es válido; class C extends A, B no compila si A y B son clases. Una interfaz puede tener métodos default con código desde Java 8.
 - Streams: asientos.stream().filter(n -> n.getAnio() == 2026).count() cuenta los elementos que cumplen la condición (preguntado). sum() no existe en un Stream de objetos: hay que pasar antes a IntStream con mapToInt. La lista original no cambia y nada se ejecuta hasta la operación terminal (count, collect, forEach).
+- Concurrencia: synchronized hace que solo un hilo a la vez ejecute un método o bloque. ExecutorService reparte tareas entre un grupo de hilos: submit() devuelve un Future y get() espera el resultado. Los hilos virtuales (definitivos en Java 21) son muy ligeros y los gestiona la JVM, no el sistema operativo: sirven para miles de tareas que esperan entrada y salida.
+- record Punto(int x, int y) {} crea una clase inmutable con constructor, equals, hashCode y toString. Imprime Punto[x=1, y=2]. sealed limita qué clases pueden heredar: sealed interface Figura permits Circulo, Cuadrado.
+- Orden en los Map: HashMap no garantiza ninguno; LinkedHashMap conserva el de inserción; TreeMap ordena por clave. Con z y después a: LinkedHashMap da {z=1, a=2} y TreeMap, {a=2, z=1}.
+- Comparar textos: == compara referencias y equals(), el contenido. new String("a") == "a" es false.
+- Optional.ofNullable(nombre).orElse("vacío") evita un NullPointerException.
+- Recolector de basura por defecto en un servidor: G1. ZGC busca pausas mínimas. No se puede forzar: System.gc() es solo una sugerencia.
+- Spring: @Autowired inyecta una dependencia (hoy se prefiere el constructor); @Component, @Service y @Repository marcan las clases que gestiona el contenedor; @RestController es @Controller más @ResponseBody. En Jakarta EE, @Inject, y @Stateless, @Stateful y @Singleton para los EJB.
 
 ### 13. Código resuelto en C# y .NET
 Ejecutado con .NET 10.
@@ -273,6 +280,8 @@ Son 56 preguntas oficiales entre 2018 y 2025, en la primera parte y en los supue
 - **P:** Parse y TryParse en C# **R:** Parse lanza FormatException; TryParse devuelve false.
 - **P:** ¿Qué sustituye a Metrics en MicroProfile 7? **R:** Telemetry (OpenTelemetry).
 - **P:** ¿Cómo se declara en C# un método asíncrono que no devuelve ningún valor? **R:** async Task Metodo(). Si devuelve un entero: async Task<int> Metodo().
+- **P:** ¿Qué Map de Java conserva el orden de inserción? **R:** LinkedHashMap. TreeMap ordena por clave y HashMap no garantiza orden.
+- **P:** ¿Qué son los hilos virtuales de Java 21? **R:** Hilos ligeros gestionados por la JVM, pensados para miles de tareas que esperan entrada y salida.
 
 ### Preguntas oficiales reales INAP 2019-2025 (29 preguntas)
 1. **[2025]** ¿Cuál es el componente encargado de compilar el código intermedio a código máquina en tiempo de ejecución en la arquitectura Java EE/Jakarta EE?

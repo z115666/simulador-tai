@@ -412,7 +412,78 @@
    ]
   },
   {
-   "h": "15. Cómo lo pregunta el tribunal",
+   "h": "15. Guiones de shell y niveles de arranque",
+   "p": [
+    "Leer un guion corto de bash y saber qué escribe. Los ejemplos están ejecutados."
+   ],
+   "tabla": {
+    "cols": [
+     "Elemento",
+     "Qué es",
+     "Ejemplo"
+    ],
+    "rows": [
+     [
+      "#!/bin/bash",
+      "Primera línea: qué intérprete ejecuta el guion",
+      "Hace falta permiso de ejecución: chmod +x s.sh y ./s.sh"
+     ],
+     [
+      "$0, $1, $2…",
+      "Nombre del guion y argumentos",
+      "./s.sh uno dos: $1 es uno"
+     ],
+     [
+      "$#, \"$@\"",
+      "Número de argumentos; todos los argumentos",
+      "if [ $# -eq 0 ]; then echo \"Falta el fichero\" >&2; exit 1; fi"
+     ],
+     [
+      "$?",
+      "Código de salida de la última orden",
+      "0 es correcto; cualquier otro valor, error"
+     ],
+     [
+      "$(orden)",
+      "Sustituye por la salida de la orden",
+      "hoy=$(date +%F)"
+     ],
+     [
+      "[ … ] (test)",
+      "Comprueba una condición",
+      "-f existe y es fichero, -d directorio; números: -eq, -ne, -gt, -lt; textos: = y !="
+     ],
+     [
+      "for y while",
+      "Bucles",
+      "for f in *.log; do gzip \"$f\"; done"
+     ],
+     [
+      "&& y ||",
+      "Encadenar según el resultado",
+      "make && ./app ejecuta app solo si make acaba bien; con ||, solo si falla"
+     ],
+     [
+      "/dev/null",
+      "Descarta lo que se le envía",
+      "orden > /dev/null 2>&1 no muestra ni salida ni errores"
+     ],
+     [
+      "xargs",
+      "Convierte la entrada en argumentos de otra orden",
+      "find . -name \"*.tmp\" | xargs rm. Equivale a find . -name \"*.tmp\" -exec rm {} \\;"
+     ]
+    ]
+   },
+   "lista": [
+    "Niveles de ejecución de SysV y objetivos de systemd: 0, poweroff.target; 1, rescue.target (un solo usuario); 2, 3 y 4, multi-user.target (sin entorno gráfico); 5, graphical.target; 6, reboot.target. Se consulta con systemctl get-default.",
+    "Entre [ y la condición hay que dejar un espacio, y en una asignación NO puede haberlos: n=5 es correcto; n = 5, un error.",
+    "Entorno gráfico de Linux: X11 es el protocolo clásico y Wayland, el actual; GNOME y KDE Plasma son escritorios que funcionan encima.",
+    "WSL 2 ejecuta un núcleo Linux real dentro de Windows, en una máquina virtual ligera. WSL 1 traducía las llamadas al sistema."
+   ]
+  },
+  {
+   "h": "16. Cómo lo pregunta el tribunal",
    "lista": [
     "Definiciones: PCB, kernel, hilo, proceso zombie, quantum y planificador a corto plazo.",
     "Órdenes y directorios de Linux: mv, chmod, tail, /etc y /boot.",
@@ -440,7 +511,8 @@
   "Un valor de nice más bajo da más prioridad.",
   "El sticky bit en /tmp impide borrar ficheros ajenos.",
   "umask no es una resta aritmética: con 033, un fichero nace con 644.",
-  "Borrar el fichero original no rompe un enlace duro; sí rompe uno simbólico."
+  "Borrar el fichero original no rompe un enlace duro; sí rompe uno simbólico.",
+  "En un guion, el código de salida 0 significa que TODO ha ido bien."
  ],
  "flashcards": [
   {
@@ -526,6 +598,14 @@
   {
    "f": "SRTF",
    "b": "Versión expulsiva de SJF: ejecuta siempre el proceso con menor tiempo restante."
+  },
+  {
+   "f": "En bash, ¿qué contienen $#, $? y \"$@\"?",
+   "b": "$#: número de argumentos. $?: código de salida de la última orden (0, correcto). \"$@\": todos los argumentos."
+  },
+  {
+   "f": "¿A qué objetivos de systemd equivalen los niveles 3 y 5?",
+   "b": "El 3, a multi-user.target (sin gráficos); el 5, a graphical.target."
   }
  ]
 }

@@ -1,6 +1,10 @@
 # Registro de cambios
 
 ## 2026-12-30
+- **Examen a ciegas de las preguntas propias**: tres revisores independientes han contestado las 1.292 (1.142 y los 6 supuestos) sin ver la solución. Coinciden en 1.291; en la otra, el BOE da la razón a la clave. Corregidos 21 enunciados u opciones imprecisos y actualizada la tecnología de los supuestos S3-1 (Spring Boot 4) y S3-2 (.NET 10).
+- **Huecos del temario** en II.3, II.4, II.6, III.1, III.3, III.5, III.6, III.8, III.9, IV.5, IV.6, IV.8 y IV.9. Apartados nuevos: guiones de shell (II.4), subtotales, PL/SQL y permisos (III.3), patrones de arquitectura (III.6) y Git avanzado, calidad y despliegue (III.9). En IV.5: ataques a credenciales de dominio, TLP, SOAR y continuidad.
+- **«Preguntado» a la vista**: los avisos de lo que ya ha caído en examen salen resaltados en los temas y subrayados en papel.
+- 30 preguntas nuevas (total: 1172).
 - **Sello de IV.6 cerrado: 34 de 34 temas revisados.** 5 GHz: qué tramos se permiten en vehículos (Decisión (UE) 2022/179). 6 GHz: la Decisión (UE) 2025/913 sustituyó en 2025 el anexo de la 2021/1067. Wi-Fi 7: los 46 Gbit/s suponen 16 flujos; con 8 son unos 23. Pérdida en espacio libre.
 - **IV.10 corregido**: en GLBP, el AVG no recupera su papel si no se configura, pero los reenviadores (AVF) sí, a los 30 segundos. Decía que no en los dos casos.
 - **IV.4 corregido**: dhcpd es de ISC DHCP, sin mantenimiento desde octubre de 2022 y fuera de RHEL 10; su sustituto es Kea.

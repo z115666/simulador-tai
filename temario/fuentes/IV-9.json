@@ -152,7 +152,10 @@
     "En la DMZ van los servidores expuestos (web, correo, DNS externo, proxy inverso); desde la DMZ no se permiten conexiones iniciadas hacia la red interna salvo las imprescindibles.",
     "Filtrado de salida (egress), además del de entrada: evita que equipos comprometidos se comuniquen con el exterior.",
     "Alta disponibilidad: clúster de cortafuegos en activo-pasivo o activo-activo.",
-    "Otros elementos perimetrales: proxy directo con filtrado de contenidos, proxy inverso, pasarela de correo antispam, protección anti-DDoS, diodo de datos (comunicación en un solo sentido entre redes clasificadas)."
+    "Otros elementos perimetrales: proxy directo con filtrado de contenidos, proxy inverso, pasarela de correo antispam, protección anti-DDoS, diodo de datos (comunicación en un solo sentido entre redes clasificadas).",
+    "UTM (gestión unificada de amenazas): un solo equipo con cortafuegos, antivirus, IPS, VPN y filtrado web. Es sencillo, pero también un único punto de fallo. El NGFW se centra en identificar aplicaciones y usuarios.",
+    "Contra direcciones de origen falsas (antispoofing): descartar en la entrada paquetes con origen interno o privado y, en la salida, los que no sean de la red propia (BCP 38). uRPF lo automatiza en los routers.",
+    "Contra DDoS: limpieza del tráfico en un centro especializado (scrubbing), reparto con anycast o CDN y, como último recurso, descartar todo lo dirigido a la víctima (blackhole)."
    ]
   },
   {
@@ -216,7 +219,8 @@
     "SSH (Secure Shell, TCP 22): acceso remoto cifrado a la línea de comandos, transferencia de ficheros (SCP, SFTP) y túneles. Autenticación con contraseña o, mejor, con claves públicas (ssh-keygen, ssh-copy-id). Ejecutar un comando remoto: ssh u@s1 'who' o ssh servidor -l usuario id. Buenas prácticas: deshabilitar el acceso directo de root (PermitRootLogin no), solo claves, cambiar o filtrar el puerto y limitar con AllowUsers.",
     "Comprobar si un puerto está abierto: nc -v 10.0.4.22 422 (netcat), telnet IP puerto, Test-NetConnection -Port en PowerShell, nmap -p. Ver la configuración de una interfaz: ifconfig eth0 o, en sistemas modernos, ip addr show eth0.",
     "Recomendaciones para el teletrabajo (CCN-CERT): equipos corporativos bastionados y actualizados, VPN con doble factor, privilegios de acceso remoto MÍNIMOS (nunca los mismos que en local por defecto), cifrado del disco, bloqueo de sesión, no usar redes públicas sin VPN, separar el uso personal y el profesional, y registro de las conexiones.",
-    "No exponer nunca directamente a Internet RDP (3389), SMB ni las interfaces de administración."
+    "No exponer nunca directamente a Internet RDP (3389), SMB ni las interfaces de administración.",
+    "SASE: une en la nube la red (SD-WAN) y la seguridad: ZTNA (acceso solo a cada aplicación, no a toda la red), CASB (control del uso de aplicaciones en la nube) y SWG (navegación filtrada). La parte de seguridad, sin la red, se llama SSE."
    ]
   },
   {
@@ -748,6 +752,10 @@
   {
    "f": "nc responde «timed out» o «refused»",
    "b": "Timed out: DROP o sin ruta. Refused: puerto cerrado o REJECT."
+  },
+  {
+   "f": "¿En qué se diferencia ZTNA de una VPN clásica?",
+   "b": "ZTNA da acceso solo a la aplicación autorizada y vuelve a comprobar usuario y equipo; la VPN clásica conecta el equipo a la red."
   }
  ]
 }

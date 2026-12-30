@@ -5,7 +5,7 @@ Incluye los supuestos prácticos de Bloque IV (Sistemas) y Bloque III (Desarroll
 
 **Enunciado / Contexto:** Una Dirección General va a desarrollar AYUDA-NET, un sistema para que los ciudadanos presenten solicitudes a las convocatorias de ayudas y para que el personal las tramite.
 
-Tecnología: PostgreSQL 16, Java 21 con Spring Boot 3 y JPA/Hibernate, servidor Apache Tomcat 10.1, API REST con JSON, frontend en HTML5, CSS3 y JavaScript, control de versiones con Git siguiendo GitFlow, construcción con Apache Maven e integración continua con Jenkins. Los ciudadanos se identifican con Cl@ve.
+Tecnología: PostgreSQL 16, Java 21 con Spring Boot 4 y JPA/Hibernate, servidor Apache Tomcat 11, API REST con JSON, frontend en HTML5, CSS3 y JavaScript, control de versiones con Git siguiendo GitFlow, construcción con Apache Maven e integración continua con Jenkins. Los ciudadanos se identifican con Cl@ve.
 
 Modelo de datos:
 • SOLICITANTE (nif PK, nombre, email, provincia)
@@ -97,7 +97,7 @@ Usted forma parte del equipo técnico del proyecto.
 
 **Enunciado / Contexto:** Un organismo con 120 oficinas de atención al público va a sustituir su sistema de cita previa por CITA-WEB.
 
-Tecnología: base de datos Microsoft SQL Server 2022, backend en C# con .NET 8 y ASP.NET Core Web API, acceso a datos con Entity Framework Core, frontend en HTML5, CSS3 y JavaScript, repositorio Git y pipelines en Azure DevOps. El equipo trabaja con Scrum en sprints de dos semanas.
+Tecnología: base de datos Microsoft SQL Server 2022, backend en C# con .NET 10 y ASP.NET Core Web API, acceso a datos con Entity Framework Core, frontend en HTML5, CSS3 y JavaScript, repositorio Git y pipelines en Azure DevOps. El equipo trabaja con Scrum en sprints de dos semanas.
 
 Modelo de datos:
 • OFICINA (cod_oficina PK, nombre, provincia, aforo_diario)
@@ -353,7 +353,7 @@ Usted es técnico del área de sistemas y comunicaciones.
    - **Respuesta correcta:** Certificados cualificados de autenticación de sitio web
    - **Clave:** El sello electrónico se usa para firmar en la actuación administrativa automatizada, no para identificar la sede.
 20. Para aumentar el ancho de banda y la redundancia entre los switches de núcleo y de planta se configura:
-   - **Respuesta correcta:** Una agregación de varios enlaces con LACP (IEEE 802.3ad)
+   - **Respuesta correcta:** Una agregación de varios enlaces con LACP (IEEE 802.1AX, antes 802.3ad)
    - **Clave:** LACP une varios enlaces físicos en uno lógico; si cae uno, el resto sigue funcionando.
 21. En los servidores web del portal se deben permitir únicamente las versiones del protocolo:
    - **Respuesta correcta:** TLS 1.2 y TLS 1.3

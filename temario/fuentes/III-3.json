@@ -583,7 +583,79 @@
    "p": null
   },
   {
-   "h": "14. Cómo lo pregunta el tribunal del INAP",
+   "h": "14. Subtotales, insertar o actualizar, fechas y permisos: lo que faltaba",
+   "p": [
+    "Sentencias habituales que cambian de nombre según el gestor. Las de PostgreSQL están ejecutadas."
+   ],
+   "tabla": {
+    "cols": [
+     "Te piden",
+     "Orden",
+     "En qué te fijas"
+    ],
+    "rows": [
+     [
+      "Subtotales por provincia y total general",
+      "GROUP BY ROLLUP (prov, anio)",
+      "ROLLUP sube por la jerarquía: (prov, anio), (prov) y total. CUBE da todas las combinaciones. En las filas de subtotal, la columna sale NULL"
+     ],
+     [
+      "Solo las agrupaciones que se indiquen",
+      "GROUP BY GROUPING SETS ((prov), (anio), ())",
+      "El paréntesis vacío es el total general"
+     ],
+     [
+      "Insertar y, si la clave ya existe, actualizar",
+      "PostgreSQL: INSERT … ON CONFLICT (id) DO UPDATE SET stock = p.stock + EXCLUDED.stock. MySQL: INSERT … ON DUPLICATE KEY UPDATE",
+      "EXCLUDED es la fila que se intentaba insertar. En el estándar, Oracle y SQL Server se usa MERGE"
+     ],
+     [
+      "Unir varios valores en un solo texto",
+      "STRING_AGG(nom, ', ') en PostgreSQL y SQL Server; LISTAGG en Oracle; GROUP_CONCAT en MySQL",
+      "Es una función de agregación: una fila por grupo"
+     ],
+     [
+      "Dar formato a una fecha",
+      "TO_CHAR(f, 'DD/MM/YYYY') en Oracle y PostgreSQL; DATE_FORMAT en MySQL; FORMAT o CONVERT en SQL Server",
+      "TO_DATE hace lo contrario: de texto a fecha"
+     ],
+     [
+      "Sacar el año de una fecha",
+      "EXTRACT(YEAR FROM f)",
+      "Es la forma estándar. YEAR(f) existe en MySQL y SQL Server"
+     ],
+     [
+      "Traducir códigos a textos",
+      "DECODE(est, 'A', 'Alta', 'B', 'Baja', 'Otro')",
+      "Solo en Oracle. Lo portable es CASE"
+     ],
+     [
+      "Buscar con una expresión regular",
+      "REGEXP_LIKE(cod, '^[A-Z][0-9]+$') en Oracle y MySQL; cod ~ '^[A-Z][0-9]+$' en PostgreSQL",
+      "LIKE solo entiende % y _"
+     ],
+     [
+      "Recorrer una jerarquía en Oracle",
+      "START WITH jefe IS NULL CONNECT BY PRIOR id = jefe",
+      "En el estándar, WITH RECURSIVE. LEVEL da la profundidad"
+     ],
+     [
+      "Que un usuario pueda pasar su permiso a otros",
+      "GRANT SELECT ON emp TO ana WITH GRANT OPTION",
+      "Para roles y privilegios de sistema se dice WITH ADMIN OPTION. REVOKE … CASCADE lo retira también a quienes lo recibieron de ana"
+     ]
+    ]
+   },
+   "lista": [
+    "Bloque PL/SQL (Oracle): DECLARE (opcional) … BEGIN … EXCEPTION (opcional) … END;. v_sal emp.sal%TYPE toma el tipo de una columna; r emp%ROWTYPE, el de una fila entera.",
+    "Excepciones de Oracle: SELECT … INTO sin filas lanza NO_DATA_FOUND; con más de una, TOO_MANY_ROWS. RAISE_APPLICATION_ERROR admite códigos propios de −20000 a −20999. SQL%ROWCOUNT da las filas afectadas.",
+    "Tabla mutante (ORA-04091): un trigger de fila no puede consultar ni modificar la misma tabla que lo ha disparado. Se resuelve con un trigger de sentencia o compuesto.",
+    "Paquete de Oracle: especificación (lo público) y cuerpo (el código y lo privado).",
+    "SQL Server: BEGIN TRY … END TRY BEGIN CATCH … END CATCH; THROW relanza el error y @@ROWCOUNT da las filas afectadas. En PostgreSQL, las funciones se escriben en PL/pgSQL y las excepciones se capturan con EXCEPTION WHEN."
+   ]
+  },
+  {
+   "h": "15. Cómo lo pregunta el tribunal del INAP",
    "p": [
     "Son 53 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:"
    ],
@@ -618,7 +690,9 @@
   "Una condición sobre la tabla derecha en el WHERE convierte un LEFT JOIN en INNER JOIN.",
   "SQL Server no tiene triggers BEFORE: solo AFTER (o FOR) e INSTEAD OF.",
   "AVG(columna) divide entre los valores NO nulos.",
-  "UPDATE y DELETE sin WHERE afectan a TODAS las filas. INSERT usa VALUES; UPDATE usa SET."
+  "UPDATE y DELETE sin WHERE afectan a TODAS las filas. INSERT usa VALUES; UPDATE usa SET.",
+  "ROLLUP (a, b) no da el subtotal de b solo; CUBE (a, b), sí.",
+  "SELECT INTO sin resultados en PL/SQL no devuelve NULL: lanza NO_DATA_FOUND."
  ],
  "flashcards": [
   {
@@ -696,6 +770,18 @@
   {
    "f": "DENY frente a GRANT en SQL Server",
    "b": "DENY prevalece."
+  },
+  {
+   "f": "¿Qué diferencia hay entre ROLLUP y CUBE?",
+   "b": "ROLLUP (a, b): grupos (a, b), (a) y total. CUBE (a, b): además, el subtotal de b."
+  },
+  {
+   "f": "¿Cómo se inserta o actualiza en una sola orden en PostgreSQL?",
+   "b": "INSERT … ON CONFLICT (clave) DO UPDATE. En MySQL, ON DUPLICATE KEY UPDATE; en Oracle y SQL Server, MERGE."
+  },
+  {
+   "f": "¿Qué es una tabla mutante en Oracle?",
+   "b": "La tabla que un trigger de fila intenta leer o modificar mientras se está cambiando: error ORA-04091."
   }
  ]
 }

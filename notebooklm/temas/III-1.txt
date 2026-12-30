@@ -44,6 +44,7 @@ En Métrica v3, una entidad es «aquel objeto, real o abstracto, acerca del cual
 - Grado de una relación: número de entidades que participan (unaria/reflexiva = 1, binaria = 2, ternaria = 3).
 - Tipo de correspondencia (Métrica v3): número máximo de ocurrencias de cada entidad que pueden intervenir en la relación (1:1, 1:N, N:M).
 - Cardinalidad (Métrica v3): par (mínimo, máximo) de ocurrencias de una entidad que participan en la relación — por ejemplo (0,1), (1,1), (0,N), (1,N). Mínimo 0 = participación opcional; mínimo 1 = obligatoria.
+- Otras notaciones. Pata de gallo (crow's foot, de Martin): la línea termina en tres trazos para «muchos», en una barra para «uno» y en un círculo para «cero». Se leen los dos símbolos juntos: círculo y tres trazos es (0,N); barra y tres trazos, (1,N); círculo y barra, (0,1). IDEF1X distingue relaciones identificativas (línea continua) y no identificativas (discontinua).
 
 ### 3. Jerarquías (generalización/especialización) en Métrica v3
 El Modelo E/R Extendido añade relaciones jerárquicas «es-un» entre un supertipo (entidad genérica, ej. AccionFormativa o Empleado) y sus subtipos (entidades especializadas que heredan los atributos y relaciones del supertipo y añaden atributos propios).

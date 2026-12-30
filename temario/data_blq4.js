@@ -3184,7 +3184,9 @@ window.TAI_TEMARIO.IV = [
      "Notificación: el ENS obliga a notificar al CCN-CERT los incidentes significativos; la NIS2 y su transposición fijan una alerta temprana en 24 horas, una notificación en 72 horas y un informe final en un mes para las entidades obligadas. Si afectan a datos personales, notificación a la AEPD en 72 horas (RGPD).",
      "Herramientas del CCN-CERT: LUCIA (gestión de ciberincidentes y ticketing de las entidades del ENS, federada con el CCN), PILAR (análisis de riesgos), INES (informe del estado de la seguridad), CARMEN (detección de amenazas persistentes avanzadas y movimiento lateral en el tráfico de red), EMMA (visibilidad y control de la red), MARTA (análisis avanzado de malware en entorno aislado), CLAUDIA y microCLAUDIA (protección del puesto y vacuna contra ransomware), REYES (ciberinteligencia) y sondas del Sistema de Alerta Temprana (SAT INET en la conexión a internet y SAT SARA en la Red SARA).",
      "Centro de operaciones de seguridad (SOC) y SIEM (correlación de eventos: Splunk, Elastic, Microsoft Sentinel, Wazuh); EDR/XDR en los puestos.",
-     "Orden de volatilidad al recoger evidencias (RFC 3227), de lo que antes se pierde a lo que más dura: registros del procesador y caché → tablas de rutas y ARP, procesos y memoria → ficheros temporales → disco → registros y monitorización remotos → configuración física y topología → soportes de archivo. Por eso no se apaga el equipo antes de volcar la memoria."
+     "Orden de volatilidad al recoger evidencias (RFC 3227), de lo que antes se pierde a lo que más dura: registros del procesador y caché → tablas de rutas y ARP, procesos y memoria → ficheros temporales → disco → registros y monitorización remotos → configuración física y topología → soportes de archivo. Por eso no se apaga el equipo antes de volcar la memoria.",
+     "Compartir información de amenazas. TLP 2.0 (semáforo): RED, solo las personas que la reciben; AMBER+STRICT, solo su organización; AMBER, su organización y sus clientes; GREEN, su comunidad; CLEAR, sin límite (antes se llamaba WHITE). IOC (indicador de compromiso): IP, dominio o resumen de un fichero que delata un ataque. STIX es el formato para describir amenazas y TAXII, el protocolo para intercambiarlas. YARA: reglas para reconocer malware.",
+     "Continuidad. BIA (análisis de impacto): qué procesos son críticos y cuánto pueden estar parados; de él salen el RTO y el RPO. Plan de continuidad (BCP): mantener la actividad de la organización. Plan de recuperación ante desastres (DRP): recuperar los sistemas informáticos; es una parte del anterior. Norma de continuidad: ISO 22301."
     ]
    },
    {
@@ -3298,7 +3300,8 @@ window.TAI_TEMARIO.IV = [
      "Análisis CUANTITATIVO: SLE (pérdida por incidente) = valor del activo × factor de exposición. ALE (pérdida anual esperada) = SLE × ARO (frecuencia anual).",
      "Ejemplo: activo de 100.000 €, exposición del 40 % y un incidente cada 5 años → SLE = 40.000 €; ARO = 0,2; ALE = 8.000 € al año. Una salvaguarda de 3.000 € al año que reduzca el ARO a 0,05 deja el ALE en 2.000 €: ahorra 6.000 €, 3.000 € netos.",
      "Tratamiento: mitigar, transferir o compartir, evitar y aceptar. El riesgo residual lo acepta la DIRECCIÓN.",
-     "Distractores usados en examen como metodología de riesgos: PRICE3 y PRINCE2."
+     "Distractores usados en examen como metodología de riesgos: PRICE3 y PRINCE2.",
+     "Otras normas de la familia ISO/IEC 27000, además de la 27001 y la 27002: 27005, gestión de riesgos de seguridad de la información; 27017, controles para servicios en la nube; 27701, gestión de la privacidad."
     ]
    },
    {
@@ -3453,7 +3456,9 @@ window.TAI_TEMARIO.IV = [
      "Tipos de IPS: de red (NIPS), inalámbrico (WIPS), de host (HIPS) y de análisis del COMPORTAMIENTO de la red (NBA), adecuado para detectar tráfico inusual como un DoS (preguntado).",
      "Bases de datos de vulnerabilidades: NVD, CVE. CVSS 3.x: ninguna (0), baja (0,1-3,9), media (4,0-6,9), alta (7,0-8,9) y crítica (9,0-10).",
      "CCN-STIC 807 (noviembre de 2026) clasifica cada mecanismo como R (recomendado: seguro a largo plazo y resistente a la computación cuántica) o L (heredado: válido como máximo hasta el 31-12-2033). Son R: AES, ChaCha20-Poly1305, SHA-2, SHA-3, TLS 1.3, SSHv2, IKEv2 y los algoritmos poscuánticos ML-KEM (acuerdo de claves), ML-DSA y SLH-DSA (firma). Son L: RSA de 3072 bits o más, las curvas elípticas, Diffie-Hellman clásico, TLS 1.2 y WireGuard. RSA de 2048 bits queda fuera y SHA-1 solo se admite dentro de HMAC, como L.",
-     "Otras soluciones del CCN: AMPARO (implantación y conformidad del ENS), ELSA (exposición y superficie de ataque), IRIS (estado de la ciberseguridad), LORETO (almacenamiento en la nube), OLVIDO (borrado seguro), metaOLVIDO (limpieza de metadatos) y VANESA (vídeo en directo)."
+     "Otras soluciones del CCN: AMPARO (implantación y conformidad del ENS), ELSA (exposición y superficie de ataque), IRIS (estado de la ciberseguridad), LORETO (almacenamiento en la nube), OLVIDO (borrado seguro), metaOLVIDO (limpieza de metadatos) y VANESA (vídeo en directo).",
+     "Herramientas que salen como opciones. Nessus y OpenVAS (Greenbone): análisis de vulnerabilidades. Nmap: descubrimiento de equipos y puertos. Metasploit: explotación. Burp Suite y OWASP ZAP: aplicaciones web. Wireshark y tcpdump: captura de tráfico. John the Ripper y Hashcat: descifrado de contraseñas.",
+     "SOAR: automatiza la respuesta con guías de actuación (playbooks). El SIEM detecta y avisa; el SOAR actúa. EDR vigila el puesto; XDR une puesto, red, correo y nube."
     ]
    },
    {
@@ -3467,7 +3472,10 @@ window.TAI_TEMARIO.IV = [
      "APT: ataque selectivo de ciberespionaje o cibersabotaje bajo la dirección de un país u organización adversaria (preguntado).",
      "AMENAZA es la causa potencial de un incidente; VULNERABILIDAD, la debilidad que se aprovecha (preguntado).",
      "Dimensiones en un caso práctico: base de datos corrupta y usuarios sin acceso → INTEGRIDAD y DISPONIBILIDAD (preguntado). Fuga de datos → confidencialidad. No saber quién lo hizo → trazabilidad.",
-     "Hash publicado junto a una descarga: garantiza la INTEGRIDAD del fichero (preguntado). Si el atacante controla la web, puede cambiar también el hash: por eso es mejor una firma."
+     "Hash publicado junto a una descarga: garantiza la INTEGRIDAD del fichero (preguntado). Si el atacante controla la web, puede cambiar también el hash: por eso es mejor una firma.",
+     "Robo de credenciales en un dominio Windows. Pass-the-hash: entrar con el resumen NTLM sin conocer la contraseña. Kerberoasting: pedir tiques de servicio y descifrar fuera de línea la contraseña de la cuenta de servicio (lo evitan las gMSA). Golden ticket: fabricar tiques con la clave de la cuenta krbtgt, lo que da acceso total; se corrige cambiando esa contraseña DOS veces.",
+     "Pruebas de penetración: caja negra (sin información previa), gris (con información parcial) y blanca (con toda). Un análisis de vulnerabilidades solo las localiza; la prueba de penetración, además, las explota.",
+     "Esteganografía: ocultar que existe el mensaje, por ejemplo dentro de una imagen. La criptografía oculta su contenido, no su existencia."
     ]
    },
    {
@@ -3560,7 +3568,9 @@ window.TAI_TEMARIO.IV = [
    "CLAUDIA vigila el puesto; CARMEN, la red.",
    "MARIA hace análisis estático con varios antivirus; MARTA ejecuta en entorno aislado.",
    "GOST es simétrico; ElGamal, asimétrico.",
-   "La Estrategia Nacional de Ciberseguridad vigente es la de 2019; en 2025 solo se aprobó el procedimiento para elaborar la siguiente."
+   "La Estrategia Nacional de Ciberseguridad vigente es la de 2019; en 2025 solo se aprobó el procedimiento para elaborar la siguiente.",
+   "ISO/IEC 27001 se certifica; la 27002 es una guía y no se certifica.",
+   "DRP: recuperar los sistemas. BCP: mantener el negocio; incluye al DRP."
   ],
   "flashcards": [
    {
@@ -3630,6 +3640,18 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "¿Qué se recoge antes en un equipo comprometido? (RFC 3227)",
     "b": "Lo más volátil: registros y caché, y después procesos, tablas de red y memoria. El disco va después."
+   },
+   {
+    "f": "En TLP 2.0, ¿con quién se puede compartir algo marcado AMBER? ¿Y AMBER+STRICT?",
+    "b": "AMBER: la propia organización y sus clientes que lo necesiten. AMBER+STRICT: solo la propia organización."
+   },
+   {
+    "f": "¿Diferencia entre SIEM y SOAR?",
+    "b": "El SIEM recoge, relaciona y avisa. El SOAR automatiza la respuesta con guías de actuación."
+   },
+   {
+    "f": "¿De qué análisis salen el RTO y el RPO?",
+    "b": "Del análisis de impacto en el negocio (BIA)."
    }
   ]
  },
@@ -3820,7 +3842,8 @@ window.TAI_TEMARIO.IV = [
     "lista": [
      "Ventajas de la fibra: enorme ancho de banda, baja atenuación, inmunidad a interferencias electromagnéticas, no radia (más segura), ligera. Inconvenientes: conectorización y empalmes más delicados y caros.",
      "Conectores de fibra: LC (el más habitual en centros de datos), SC, ST, MPO/MTP (multifibra para 40 y 100 Gbit/s). Transceptores enchufables: SFP (1 Gbit/s), SFP+ (10 Gbit/s), SFP28 (25 Gbit/s), QSFP+ (40 Gbit/s), QSFP28 (100 Gbit/s).",
-     "FTTH (fibra hasta el hogar) con redes GPON y XGS-PON: un único hilo de fibra se reparte mediante divisores ópticos pasivos entre varios usuarios."
+     "FTTH (fibra hasta el hogar) con redes GPON y XGS-PON: un único hilo de fibra se reparte mediante divisores ópticos pasivos entre varios usuarios.",
+     "Orden de los hilos en un RJ45. T568B: blanco-naranja, naranja, blanco-verde, azul, blanco-azul, verde, blanco-marrón, marrón. T568A: igual, pero intercambiando las parejas verde y naranja. Los dos extremos iguales: cable directo; uno de cada: cable cruzado, que hoy casi no hace falta porque los equipos lo detectan solos (Auto MDI-X)."
     ]
    },
    {
@@ -4031,7 +4054,8 @@ window.TAI_TEMARIO.IV = [
      "Bandas de uso común en España: 2.400-2.483,5 MHz; 5.150-5.350 y 5.470-5.725 MHz, y, en la parte baja de los 6 GHz, 5.945-6.425 MHz (recogida en el CNAF de 2026). Las condiciones de cada tramo están en las tres líneas siguientes.",
      "5 GHz (Decisión de Ejecución (UE) 2022/179; en España, nota UN-128 del CNAF, leída en la redacción de la Orden ETD/625/2023). 5.150-5.250 MHz: interiores, con 200 mW, y desde 2023 también un uso limitado al aire libre, sin antena exterior fija; se permite dentro de coches y autobuses, con 40 mW. 5.250-5.350 MHz: solo dentro de edificios (tampoco en vehículos), 200 mW, con DFS. 5.470-5.725 MHz: interior y exterior, hasta 1 W, con DFS. En los dos últimos tramos, sin control de potencia (TPC) el límite baja a la mitad (3 dB). La DFS (selección dinámica de frecuencia) evita interferir con los radares.",
      "6 GHz, 5.945-6.425 MHz (Decisión de Ejecución (UE) 2021/1067; la Decisión (UE) 2025/913 sustituyó su anexo y mantiene estas potencias). Baja potencia en interiores (LPI): 23 dBm (200 mW), solo en interiores; vale en aviones y en trenes con ventanas metalizadas, pero no en coches. Muy baja potencia (VLP): 14 dBm (25 mW), dispositivos portátiles, en interiores y exteriores, pero no en drones.",
-     "2,4 GHz (nota UN-85 del CNAF de 2026): 100 mW (20 dBm) para las redes de área local. Las potencias son siempre p.i.r.e., es decir, contando la ganancia de la antena."
+     "2,4 GHz (nota UN-85 del CNAF de 2026): 100 mW (20 dBm) para las redes de área local. Las potencias son siempre p.i.r.e., es decir, contando la ganancia de la antena.",
+     "SSID, nombre de la red; BSSID, la MAC de la radio de un punto de acceso; ESS, varios puntos de acceso con el mismo SSID entre los que el equipo se mueve (itinerancia)."
     ]
    },
    {
@@ -4302,6 +4326,10 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "Potencia máxima del wifi en 2,4 GHz y en 5.470-5.725 MHz",
     "b": "100 mW en 2,4 GHz y 1 W en 5.470-5.725 MHz (p.i.r.e.)."
+   },
+   {
+    "f": "¿Qué son SSID y BSSID?",
+    "b": "SSID: el nombre de la red wifi. BSSID: la dirección MAC de la radio de un punto de acceso."
    }
   ]
  },
@@ -5719,7 +5747,11 @@ window.TAI_TEMARIO.IV = [
     "lista": [
      "Registros DNS: A (IPv4), AAAA (IPv6), CNAME (alias), MX (servidor de correo), NS (servidores de nombres de la zona), PTR (resolución inversa), SOA (inicio de autoridad: información básica de la zona, servidor primario, correo del responsable, número de serie y temporizadores), TXT (texto; SPF, DKIM, DMARC), SRV (servicios), CAA (qué CA puede emitir certificados para el dominio).",
      "Comandos: nslookup y dig para consultar DNS; ipconfig /flushdns (Windows) para vaciar la caché DNS; ipconfig /displaydns para verla; en Linux con systemd, resolvectl flush-caches.",
-     "SFTP frente a FTPS: SFTP es un protocolo distinto que funciona sobre SSH por un único puerto (22); FTPS es el FTP de siempre protegido con TLS y usa varios puertos. AMBOS admiten autenticación con usuario y contraseña y con claves o certificados: es falso que SFTP use solo certificados y FTPS solo contraseña."
+     "SFTP frente a FTPS: SFTP es un protocolo distinto que funciona sobre SSH por un único puerto (22); FTPS es el FTP de siempre protegido con TLS y usa varios puertos. AMBOS admiten autenticación con usuario y contraseña y con claves o certificados: es falso que SFTP use solo certificados y FTPS solo contraseña.",
+     "Servidores raíz del DNS: 13 identidades, de la A a la M (a.root-servers.net…), repartidas por el mundo en muchas copias mediante anycast. Dominios con ñ o tildes (IDN): se traducen a ASCII con Punycode; español.es es xn--espaol-zwa.es.",
+     "Bajo .es existen los de tercer nivel .com.es, .nom.es y .org.es, abiertos, y .gob.es y .edu.es, restringidos.",
+     "WebDAV: extensión de HTTP para editar ficheros en remoto; añade métodos como PROPFIND, MKCOL, COPY, MOVE y LOCK. RSS y Atom: canales de novedades en XML. robots.txt: indica a los buscadores qué no deben rastrear; no protege nada. sitemap.xml: lista las páginas que sí conviene indexar.",
+     "Web semántica: RDF describe datos como tripletas (sujeto, predicado, objeto); OWL define ontologías; SPARQL es el lenguaje de consulta. Es la base de los datos abiertos enlazados."
     ]
    },
    {
@@ -5932,7 +5964,8 @@ window.TAI_TEMARIO.IV = [
      "TLS 1.2: el handshake necesita 2-RTT; el intercambio de claves puede ser RSA (sin secreto hacia adelante) o (EC)DHE.",
      "SNI (Server Name Indication): el cliente indica el nombre del sitio en el ClientHello para que un mismo servidor aloje varios certificados. ECH (Encrypted Client Hello) lo cifra (RFC 9849, marzo de 2026).",
      "Otras capas seguras: DTLS (TLS sobre UDP), STARTTLS (eleva a TLS una conexión en claro en SMTP, IMAP, LDAP), mTLS (autenticación mutua con certificado de cliente).",
-     "Qué cambia con la RFC 9846 (julio de 2026): sustituye a la RFC 8446 sin cambiar de versión y es compatible con ella; aclara textos y corrige erratas. El protocolo sigue siendo TLS 1.3. Las preguntas ya publicadas citan la RFC 8446: la respuesta es la misma."
+     "Qué cambia con la RFC 9846 (julio de 2026): sustituye a la RFC 8446 sin cambiar de versión y es compatible con ella; aclara textos y corrige erratas. El protocolo sigue siendo TLS 1.3. Las preguntas ya publicadas citan la RFC 8446: la respuesta es la misma.",
+     "ALPN: extensión de TLS con la que cliente y servidor acuerdan el protocolo de aplicación (h2, http/1.1, h3) durante la propia negociación."
     ]
    },
    {
@@ -6105,6 +6138,14 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "502 frente a 504",
     "b": "502: el servidor de detrás responde mal. 504: no responde a tiempo."
+   },
+   {
+    "f": "¿Qué acuerda ALPN y qué indica SNI?",
+    "b": "ALPN, el protocolo de aplicación (h2, h3…). SNI, el nombre del sitio, para elegir el certificado."
+   },
+   {
+    "f": "¿Qué son RDF y SPARQL?",
+    "b": "RDF: modelo de tripletas para describir datos. SPARQL: el lenguaje para consultarlos."
    }
   ]
  },
@@ -6262,7 +6303,10 @@ window.TAI_TEMARIO.IV = [
      "En la DMZ van los servidores expuestos (web, correo, DNS externo, proxy inverso); desde la DMZ no se permiten conexiones iniciadas hacia la red interna salvo las imprescindibles.",
      "Filtrado de salida (egress), además del de entrada: evita que equipos comprometidos se comuniquen con el exterior.",
      "Alta disponibilidad: clúster de cortafuegos en activo-pasivo o activo-activo.",
-     "Otros elementos perimetrales: proxy directo con filtrado de contenidos, proxy inverso, pasarela de correo antispam, protección anti-DDoS, diodo de datos (comunicación en un solo sentido entre redes clasificadas)."
+     "Otros elementos perimetrales: proxy directo con filtrado de contenidos, proxy inverso, pasarela de correo antispam, protección anti-DDoS, diodo de datos (comunicación en un solo sentido entre redes clasificadas).",
+     "UTM (gestión unificada de amenazas): un solo equipo con cortafuegos, antivirus, IPS, VPN y filtrado web. Es sencillo, pero también un único punto de fallo. El NGFW se centra en identificar aplicaciones y usuarios.",
+     "Contra direcciones de origen falsas (antispoofing): descartar en la entrada paquetes con origen interno o privado y, en la salida, los que no sean de la red propia (BCP 38). uRPF lo automatiza en los routers.",
+     "Contra DDoS: limpieza del tráfico en un centro especializado (scrubbing), reparto con anycast o CDN y, como último recurso, descartar todo lo dirigido a la víctima (blackhole)."
     ]
    },
    {
@@ -6326,7 +6370,8 @@ window.TAI_TEMARIO.IV = [
      "SSH (Secure Shell, TCP 22): acceso remoto cifrado a la línea de comandos, transferencia de ficheros (SCP, SFTP) y túneles. Autenticación con contraseña o, mejor, con claves públicas (ssh-keygen, ssh-copy-id). Ejecutar un comando remoto: ssh u@s1 'who' o ssh servidor -l usuario id. Buenas prácticas: deshabilitar el acceso directo de root (PermitRootLogin no), solo claves, cambiar o filtrar el puerto y limitar con AllowUsers.",
      "Comprobar si un puerto está abierto: nc -v 10.0.4.22 422 (netcat), telnet IP puerto, Test-NetConnection -Port en PowerShell, nmap -p. Ver la configuración de una interfaz: ifconfig eth0 o, en sistemas modernos, ip addr show eth0.",
      "Recomendaciones para el teletrabajo (CCN-CERT): equipos corporativos bastionados y actualizados, VPN con doble factor, privilegios de acceso remoto MÍNIMOS (nunca los mismos que en local por defecto), cifrado del disco, bloqueo de sesión, no usar redes públicas sin VPN, separar el uso personal y el profesional, y registro de las conexiones.",
-     "No exponer nunca directamente a Internet RDP (3389), SMB ni las interfaces de administración."
+     "No exponer nunca directamente a Internet RDP (3389), SMB ni las interfaces de administración.",
+     "SASE: une en la nube la red (SD-WAN) y la seguridad: ZTNA (acceso solo a cada aplicación, no a toda la red), CASB (control del uso de aplicaciones en la nube) y SWG (navegación filtrada). La parte de seguridad, sin la red, se llama SSE."
     ]
    },
    {
@@ -6858,6 +6903,10 @@ window.TAI_TEMARIO.IV = [
    {
     "f": "nc responde «timed out» o «refused»",
     "b": "Timed out: DROP o sin ruta. Refused: puerto cerrado o REJECT."
+   },
+   {
+    "f": "¿En qué se diferencia ZTNA de una VPN clásica?",
+    "b": "ZTNA da acceso solo a la aplicación autorizada y vuelve a comprobar usuario y equipo; la VPN clásica conecta el equipo a la red."
    }
   ]
  },

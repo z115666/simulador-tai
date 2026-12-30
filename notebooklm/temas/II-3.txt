@@ -165,7 +165,11 @@ La notación O grande expresa cómo crece el coste con el tamaño n. Orden de me
 | Byte inicial del registro número 250 (el primero es el 1) con registros fijos de 80 bytes | (250 − 1) × 80 = 19.920 |
 | Tamaño en Base64 de un fichero de 1.000 bytes | 4 × ⌈1.000 / 3⌉ = 4 × 334 = 1.336 caracteres, sin contar saltos de línea |
 
-### 13. Cómo lo pregunta el tribunal
+### 13. Formatos de datos masivos
+- Por filas: CSV, JSON y Avro (binario, con el esquema incluido en el fichero; bueno para escribir y enviar mensajes). Por COLUMNAS: Parquet y ORC (binarios; comprimen mejor y leen solo las columnas que pide la consulta: buenos para análisis).
+- JSON Lines (.jsonl): un objeto JSON por línea. Se puede leer sin cargar el fichero entero, a diferencia de un único JSON.
+
+### 14. Cómo lo pregunta el tribunal
 - Recorridos de árboles, nodos máximos por niveles, propiedades de los árboles rojo-negro (la raíz es negra) y 2-3-4.
 - Identificar un algoritmo por su descripción: burbuja, quicksort, Dijkstra o voraz («siempre toma la decisión que parece mejor en el momento»).
 - TAD: pila y cola pueden implementarse con vectores o con estructuras dinámicas. En Java, el TAD se corresponde con la INTERFACE y la estructura que lo implementa, con la CLASS: el examen los intercambió para crear la opción incorrecta.

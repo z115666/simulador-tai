@@ -63,6 +63,8 @@ Las Pautas de Accesibilidad para el Contenido Web (WCAG) las elabora la Iniciati
 - ATAG (Authoring Tool Accessibility Guidelines): normas para que las herramientas de autor (gestores de contenidos, editores) sean accesibles y ayuden a generar contenido accesible. UAAG: para navegadores y reproductores.
 - Evaluación: herramientas automáticas (WAVE, axe, Lighthouse, TAW, QualWeb, y el Rastreador del Observatorio) que solo detectan una parte de los problemas; por eso el RD exige además revisión manual experta. Conviene añadir pruebas con usuarios de productos de apoyo.
 - Productos de apoyo: lectores de pantalla (JAWS, NVDA, VoiceOver, TalkBack, Orca), ampliadores, líneas braille, conmutadores, reconocimiento de voz.
+- Vídeo y audio (pauta 1.2): subtítulos en lo grabado (1.2.2, A); audiodescripción o alternativa en texto (1.2.3, A); subtítulos en directo (1.2.4, AA); audiodescripción (1.2.5, AA); lengua de signos (1.2.6, AAA). Es decir, el nivel AA que exige el RD 1112/2018 NO incluye la lengua de signos.
+- CAPTCHA: el criterio 3.3.8 (AA, nuevo en WCAG 2.2) prohíbe obligar a una prueba cognitiva, como recordar o transcribir, para identificarse si no hay alternativa o ayuda. Permitir pegar la contraseña o usar un gestor de contraseñas ayuda a cumplirlo.
 
 ### 3. Accesibilidad en el código: HTML semántico y WAI-ARIA
 Los supuestos prácticos piden localizar errores de accesibilidad en fragmentos de HTML. La primera regla de ARIA es no usarla si existe un elemento HTML nativo que haga lo mismo.
@@ -111,6 +113,7 @@ Los supuestos prácticos piden localizar errores de accesibilidad en fragmentos 
 - Arquitectura de la información, diseño de interacción, prototipado (baja y alta fidelidad, wireframes), guías de estilo y sistemas de diseño (en la AGE, la guía de comunicación digital y las plantillas del PAe).
 - UI (User Interface) es la interfaz de usuario; UX (User eXperience), la experiencia completa de la persona con el producto. Material Design es el sistema de diseño de Google; Human Interface Guidelines, el de Apple; Fluent, el de Microsoft.
 - ISO 9241-210, cuatro actividades del diseño centrado en las personas: comprender y especificar el contexto de uso; especificar los requisitos de usuario; producir soluciones de diseño; y evaluar los diseños frente a los requisitos. Se repiten hasta cumplirlos.
+- Prueba de árbol (tree testing): los usuarios buscan contenidos en un menú que solo tiene texto; comprueba una estructura ya hecha. La ordenación de tarjetas sirve para crearla. Mapa de calor: zonas donde más se pulsa o se mira.
 
 ### 6. Confidencialidad y disponibilidad en el puesto de usuario
 | Objetivo | Medidas |
@@ -202,6 +205,7 @@ Cada fragmento se ha analizado con axe-core en Chromium. La columna «¿Lo detec
 - Un PDF de 2015 con el formulario de una ayuda todavía abierta: SÍ debe ser accesible, porque es necesario para una tarea administrativa activa (art. 3.4.a).
 - El streaming de un pleno: el directo está excluido. La grabación publicada después NO: es multimedia pregrabado y necesita subtítulos.
 - Primer informe a la Comisión el 23-12-2021 y después cada tres años: el segundo tocaba el 23-12-2024 y el siguiente, el 23-12-2027.
+- Seguimiento que hace la Administración (Decisión de Ejecución (UE) 2018/1524): simplificado, con herramientas automáticas y muchos sitios web, detecta incumplimientos; en profundidad, con revisión de una muestra más pequeña, comprueba todos los requisitos. El simplificado es solo para sitios web; el de profundidad, también para aplicaciones móviles.
 
 ### 12. Cómo lo pregunta el tribunal
 - Primera parte: artículos y plazos del RD 1112/2018 (contenido accesible del art. 3, 20 días hábiles del art. 12), a qué principio pertenece cada pauta, qué es ATAG, número y enunciado de las heurísticas de Nielsen, norma UNE-EN 301 549, SonarQube, clickjacking y validación de entradas.
@@ -250,6 +254,7 @@ Cada fragmento se ha analizado con axe-core en Chromium. La columna «¿Lo detec
 - **P:** Texto grande en WCAG **R:** 18 puntos, o 14 puntos en negrita. Contraste mínimo de 3:1 en AA.
 - **P:** Número de criterios de WCAG 2.1 y 2.2 **R:** 78 y 86.
 - **P:** Relación de contraste de negro sobre blanco **R:** 21:1, la máxima.
+- **P:** ¿Qué nivel WCAG tiene la lengua de signos? ¿Y la audiodescripción? **R:** Lengua de signos: AAA (1.2.6). Audiodescripción: AA (1.2.5).
 
 ### Preguntas oficiales reales INAP 2019-2025 (22 preguntas)
 1. **[2025]** De acuerdo con el artículo 3 del Real Decreto 1112/2018, de 7 de septiembre, sobre accesibilidad de los sitios web y aplicaciones para dispositivos móviles del sector público, indique la opción correcta acerca del contenido accesible de sitios web y apps móviles:

@@ -589,7 +589,59 @@
    ]
   },
   {
-   "h": "12. Cómo lo pregunta el tribunal",
+   "h": "12. Patrones de arquitectura y procesos de negocio",
+   "tabla": {
+    "cols": [
+     "Patrón",
+     "Idea",
+     "Cómo reconocerlo"
+    ],
+    "rows": [
+     [
+      "Hexagonal (puertos y adaptadores)",
+      "El negocio en el centro, sin depender de la base de datos ni de la web",
+      "Los puertos son interfaces; los adaptadores las implementan"
+     ],
+     [
+      "Dirigida por eventos",
+      "Un servicio publica un hecho y otros reaccionan",
+      "Publicación y suscripción: quien publica no conoce a quien escucha"
+     ],
+     [
+      "CQRS",
+      "Separar el modelo que escribe (órdenes) del que lee (consultas)",
+      "Puede haber una base de datos para cada uno, con consistencia eventual"
+     ],
+     [
+      "Event sourcing",
+      "Guardar todos los cambios como una secuencia de eventos",
+      "El estado actual se obtiene reproduciéndolos. Suele ir con CQRS, pero son cosas distintas"
+     ],
+     [
+      "Saga",
+      "Transacción larga entre servicios, con una acción de compensación por paso",
+      "Sustituye a la confirmación en dos fases (2PC) cuando cada servicio tiene su base de datos"
+     ],
+     [
+      "Malla de servicios (service mesh)",
+      "Un proxy junto a cada servicio (sidecar) da cifrado, reintentos y trazas",
+      "Istio, Linkerd. La pasarela de API controla la entrada desde fuera; la malla, el tráfico interno"
+     ],
+     [
+      "Estrangulador (strangler)",
+      "Sustituir un sistema antiguo pieza a pieza",
+      "El tráfico se va desviando a lo nuevo hasta retirar lo viejo"
+     ]
+    ]
+   },
+   "lista": [
+    "BPMN es la notación GRÁFICA para dibujar procesos de negocio (eventos en círculos, tareas en rectángulos redondeados y puertas en rombos; calles o lanes para cada participante). BPEL es un lenguaje XML EJECUTABLE para orquestar servicios web.",
+    "OpenAPI describe API REST; AsyncAPI, las de mensajería y eventos; WSDL, los servicios SOAP.",
+    "Entrega de mensajes: como mucho una vez, al menos una vez (puede duplicar: el receptor debe ser idempotente) y exactamente una vez. Cola: cada mensaje lo procesa un solo consumidor; tema (topic): lo reciben todos los suscriptores."
+   ]
+  },
+  {
+   "h": "13. Cómo lo pregunta el tribunal",
    "lista": [
     "Primera parte: última versión de SOAP, partes del mensaje, finalidad de WSDL 2.0, operación one-way, WSIL, qué no es característico de REST (UDDI), WS-SecureConversation, API de Java para REST (JAX-RS) y ventaja falsa de la arquitectura multinivel.",
     "Supuestos: integración con Cl@ve, Notific@, GEISER y PID (SOAP, XML, WS-Security, wsimport), componentes de SOA, controlador REST en Spring Boot, código 201 al crear, documentación OpenAPI en YAML o JSON, Postman con cuerpo raw y DTO entre capas.",
@@ -704,6 +756,14 @@
   {
    "f": "SCSP v3: ¿qué transporta y cómo se firma?",
    "b": "Mensajes XML con SOAP sobre HTTPS, por la Red SARA; firma con WS-Security (la versión 2 usaba XML DSig). Es la base de la Plataforma de Intermediación."
+  },
+  {
+   "f": "¿Diferencia entre BPMN y BPEL?",
+   "b": "BPMN es una notación gráfica de procesos; BPEL, un lenguaje XML ejecutable que orquesta servicios web."
+  },
+  {
+   "f": "¿Qué separa CQRS?",
+   "b": "El modelo de escritura (órdenes) del modelo de lectura (consultas)."
   }
  ]
 }

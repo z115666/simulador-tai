@@ -1536,7 +1536,14 @@ window.TAI_TEMARIO.II = [
     }
    },
    {
-    "h": "13. Cómo lo pregunta el tribunal",
+    "h": "13. Formatos de datos masivos",
+    "lista": [
+     "Por filas: CSV, JSON y Avro (binario, con el esquema incluido en el fichero; bueno para escribir y enviar mensajes). Por COLUMNAS: Parquet y ORC (binarios; comprimen mejor y leen solo las columnas que pide la consulta: buenos para análisis).",
+     "JSON Lines (.jsonl): un objeto JSON por línea. Se puede leer sin cargar el fichero entero, a diferencia de un único JSON."
+    ]
+   },
+   {
+    "h": "14. Cómo lo pregunta el tribunal",
     "lista": [
      "Recorridos de árboles, nodos máximos por niveles, propiedades de los árboles rojo-negro (la raíz es negra) y 2-3-4.",
      "Identificar un algoritmo por su descripción: burbuja, quicksort, Dijkstra o voraz («siempre toma la decisión que parece mejor en el momento»).",
@@ -2071,7 +2078,78 @@ window.TAI_TEMARIO.II = [
     ]
    },
    {
-    "h": "15. Cómo lo pregunta el tribunal",
+    "h": "15. Guiones de shell y niveles de arranque",
+    "p": [
+     "Leer un guion corto de bash y saber qué escribe. Los ejemplos están ejecutados."
+    ],
+    "tabla": {
+     "cols": [
+      "Elemento",
+      "Qué es",
+      "Ejemplo"
+     ],
+     "rows": [
+      [
+       "#!/bin/bash",
+       "Primera línea: qué intérprete ejecuta el guion",
+       "Hace falta permiso de ejecución: chmod +x s.sh y ./s.sh"
+      ],
+      [
+       "$0, $1, $2…",
+       "Nombre del guion y argumentos",
+       "./s.sh uno dos: $1 es uno"
+      ],
+      [
+       "$#, \"$@\"",
+       "Número de argumentos; todos los argumentos",
+       "if [ $# -eq 0 ]; then echo \"Falta el fichero\" >&2; exit 1; fi"
+      ],
+      [
+       "$?",
+       "Código de salida de la última orden",
+       "0 es correcto; cualquier otro valor, error"
+      ],
+      [
+       "$(orden)",
+       "Sustituye por la salida de la orden",
+       "hoy=$(date +%F)"
+      ],
+      [
+       "[ … ] (test)",
+       "Comprueba una condición",
+       "-f existe y es fichero, -d directorio; números: -eq, -ne, -gt, -lt; textos: = y !="
+      ],
+      [
+       "for y while",
+       "Bucles",
+       "for f in *.log; do gzip \"$f\"; done"
+      ],
+      [
+       "&& y ||",
+       "Encadenar según el resultado",
+       "make && ./app ejecuta app solo si make acaba bien; con ||, solo si falla"
+      ],
+      [
+       "/dev/null",
+       "Descarta lo que se le envía",
+       "orden > /dev/null 2>&1 no muestra ni salida ni errores"
+      ],
+      [
+       "xargs",
+       "Convierte la entrada en argumentos de otra orden",
+       "find . -name \"*.tmp\" | xargs rm. Equivale a find . -name \"*.tmp\" -exec rm {} \\;"
+      ]
+     ]
+    },
+    "lista": [
+     "Niveles de ejecución de SysV y objetivos de systemd: 0, poweroff.target; 1, rescue.target (un solo usuario); 2, 3 y 4, multi-user.target (sin entorno gráfico); 5, graphical.target; 6, reboot.target. Se consulta con systemctl get-default.",
+     "Entre [ y la condición hay que dejar un espacio, y en una asignación NO puede haberlos: n=5 es correcto; n = 5, un error.",
+     "Entorno gráfico de Linux: X11 es el protocolo clásico y Wayland, el actual; GNOME y KDE Plasma son escritorios que funcionan encima.",
+     "WSL 2 ejecuta un núcleo Linux real dentro de Windows, en una máquina virtual ligera. WSL 1 traducía las llamadas al sistema."
+    ]
+   },
+   {
+    "h": "16. Cómo lo pregunta el tribunal",
     "lista": [
      "Definiciones: PCB, kernel, hilo, proceso zombie, quantum y planificador a corto plazo.",
      "Órdenes y directorios de Linux: mv, chmod, tail, /etc y /boot.",
@@ -2099,7 +2177,8 @@ window.TAI_TEMARIO.II = [
    "Un valor de nice más bajo da más prioridad.",
    "El sticky bit en /tmp impide borrar ficheros ajenos.",
    "umask no es una resta aritmética: con 033, un fichero nace con 644.",
-   "Borrar el fichero original no rompe un enlace duro; sí rompe uno simbólico."
+   "Borrar el fichero original no rompe un enlace duro; sí rompe uno simbólico.",
+   "En un guion, el código de salida 0 significa que TODO ha ido bien."
   ],
   "flashcards": [
    {
@@ -2185,6 +2264,14 @@ window.TAI_TEMARIO.II = [
    {
     "f": "SRTF",
     "b": "Versión expulsiva de SJF: ejecuta siempre el proceso con menor tiempo restante."
+   },
+   {
+    "f": "En bash, ¿qué contienen $#, $? y \"$@\"?",
+    "b": "$#: número de argumentos. $?: código de salida de la última orden (0, correcto). \"$@\": todos los argumentos."
+   },
+   {
+    "f": "¿A qué objetivos de systemd equivalen los niveles 3 y 5?",
+    "b": "El 3, a multi-user.target (sin gráficos); el 5, a graphical.target."
    }
   ]
  },
@@ -2874,7 +2961,8 @@ window.TAI_TEMARIO.II = [
      "Formas de adaptar un modelo: ingeniería de prompts (instrucciones claras, ejemplos o few-shot, pedir razonamiento paso a paso), RAG (Retrieval-Augmented Generation: busca documentos relevantes en una base propia y los añade al prompt para responder con fuentes y reducir alucinaciones; NO reentrena el modelo) y ajuste fino (fine-tuning: reentrena parte de los pesos con datos propios).",
      "Agentes: sistemas basados en un LLM que planifican y usan herramientas (búsquedas, APIs, ejecución de código) para completar tareas de varios pasos.",
      "Alucinación: respuesta falsa pero verosímil. Se mitiga con RAG, citas a las fuentes, temperatura baja y revisión humana.",
-     "Modelos abiertos frente a cerrados: los de pesos abiertos pueden ejecutarse en infraestructura propia (útil para datos sensibles); los cerrados se usan como servicio en la nube."
+     "Modelos abiertos frente a cerrados: los de pesos abiertos pueden ejecutarse en infraestructura propia (útil para datos sensibles); los cerrados se usan como servicio en la nube.",
+     "MCP (Model Context Protocol): protocolo abierto para conectar modelos de lenguaje y agentes con herramientas y datos externos."
     ],
     "p": null
    },
@@ -2928,7 +3016,8 @@ window.TAI_TEMARIO.II = [
     "lista": [
      "Datos de entrenamiento, validación (ajustar hiperparámetros) y prueba (evaluación final, nunca vista en el entrenamiento). La validación cruzada (k-fold) divide los datos en k partes y rota la de prueba.",
      "Sobreajuste (overfitting): el modelo memoriza el entrenamiento y falla con datos nuevos (error bajo en entrenamiento y alto en prueba). Subajuste (underfitting): demasiado simple, falla en ambos. Remedios del sobreajuste: más datos, regularización, simplificar el modelo, parada temprana (early stopping) y dropout en redes.",
-     "Sesgo y varianza: un modelo simple tiene mucho sesgo; uno muy complejo, mucha varianza."
+     "Sesgo y varianza: un modelo simple tiene mucho sesgo; uno muy complejo, mucha varianza.",
+     "Matriz de confusión: tabla que cruza la clase real con la que predice el modelo. De ella salen VP (acierto en positivo), VN (acierto en negativo), FP (falsa alarma, error de tipo I) y FN (positivo que se escapa, error de tipo II), y todas las métricas de clasificación."
     ]
    },
    {
@@ -3169,7 +3258,9 @@ window.TAI_TEMARIO.II = [
      "Big data, las «V»: volumen, velocidad, variedad (las tres originales, de Doug Laney, 2001), veracidad y valor. Procesamiento por lotes (batch) frente a flujo en tiempo real (streaming).",
      "Ecosistema: Hadoop (HDFS como sistema de ficheros distribuido y MapReduce como modelo de procesamiento; YARN gestiona los recursos), Apache Spark (procesamiento en memoria, más rápido que MapReduce), Kafka (flujos de eventos), Hive (SQL sobre Hadoop) y bases NoSQL (tema II.5).",
      "Data lake: almacena datos en bruto de cualquier formato con esquema en lectura (schema-on-read), frente al esquema en escritura (schema-on-write) del DW. Lakehouse: combina el data lake con las capacidades transaccionales y de rendimiento del DW. Data mesh: enfoque organizativo que reparte la propiedad de los datos por dominios.",
-     "Minería de datos: descubrir patrones en grandes volúmenes (clasificación, agrupamiento, asociación, detección de anomalías). Metodología CRISP-DM, seis fases: comprensión del negocio, comprensión de los datos, preparación de los datos, modelado, evaluación y despliegue. El orden no es rígido: se puede volver atrás. La elección de la técnica y el diseño de las pruebas pertenecen al MODELADO, no a la evaluación."
+     "Minería de datos: descubrir patrones en grandes volúmenes (clasificación, agrupamiento, asociación, detección de anomalías). Metodología CRISP-DM, seis fases: comprensión del negocio, comprensión de los datos, preparación de los datos, modelado, evaluación y despliegue. El orden no es rígido: se puede volver atrás. La elección de la técnica y el diseño de las pruebas pertenecen al MODELADO, no a la evaluación.",
+     "Gobierno del dato: quién decide y con qué reglas se usan los datos. Especificaciones UNE promovidas por la Oficina del Dato (2023): 0077, gobierno; 0078, gestión; 0079, gestión de la calidad; 0080, guía para evaluar la madurez de los tres anteriores; 0081, evaluación de la calidad de un conjunto de datos.",
+     "Datos maestros: los que comparten muchos sistemas (personas, órganos, municipios); se mantiene una única versión buena. Metadatos: datos sobre los datos (origen, formato, responsable). Linaje: el recorrido de un dato desde su origen hasta el informe."
     ],
     "p": null
    },
@@ -3390,6 +3481,14 @@ window.TAI_TEMARIO.II = [
    {
     "f": "SCD tipos 4 a 7",
     "b": "4 minidimensión; 5 minidimensión más outrigger de tipo 1; 6 = 1 + 2 + 3; 7, dos claves en los hechos."
+   },
+   {
+    "f": "En una matriz de confusión, ¿qué es un falso negativo?",
+    "b": "Un caso positivo que el modelo marca como negativo: por ejemplo, un fraude que no detecta. Baja la exhaustividad (recall)."
+   },
+   {
+    "f": "¿Qué cubren las especificaciones UNE 0077, 0078 y 0079?",
+    "b": "Gobierno del dato, gestión del dato y gestión de la calidad del dato."
    }
   ]
  }

@@ -44,6 +44,7 @@ En Métrica v3, una entidad es «aquel objeto, real o abstracto, acerca del cual
 - Grado de una relación: número de entidades que participan (unaria/reflexiva = 1, binaria = 2, ternaria = 3).
 - Tipo de correspondencia (Métrica v3): número máximo de ocurrencias de cada entidad que pueden intervenir en la relación (1:1, 1:N, N:M).
 - Cardinalidad (Métrica v3): par (mínimo, máximo) de ocurrencias de una entidad que participan en la relación — por ejemplo (0,1), (1,1), (0,N), (1,N). Mínimo 0 = participación opcional; mínimo 1 = obligatoria.
+- Otras notaciones. Pata de gallo (crow's foot, de Martin): la línea termina en tres trazos para «muchos», en una barra para «uno» y en un círculo para «cero». Se leen los dos símbolos juntos: círculo y tres trazos es (0,N); barra y tres trazos, (1,N); círculo y barra, (0,1). IDEF1X distingue relaciones identificativas (línea continua) y no identificativas (discontinua).
 
 ### 3. Jerarquías (generalización/especialización) en Métrica v3
 El Modelo E/R Extendido añade relaciones jerárquicas «es-un» entre un supertipo (entidad genérica, ej. AccionFormativa o Empleado) y sus subtipos (entidades especializadas que heredan los atributos y relaciones del supertipo y añaden atributos propios).
@@ -883,7 +884,29 @@ Datos: DEP(id, nom) con 1 TIC, 2 RRHH y 3 Legal. EMP(id, nom, sal, dep, jefe) co
 - 5 BETWEEN 5 AND 10 es verdadero: entre 1 y 20 hay 6 enteros que cumplen BETWEEN 5 AND 10.
 - Alias en el WHERE: SELECT nom AS n FROM emp WHERE n = 'Ana' da error, porque el WHERE se evalúa antes que el SELECT.
 
-### 14. Cómo lo pregunta el tribunal del INAP
+### 14. Subtotales, insertar o actualizar, fechas y permisos: lo que faltaba
+Sentencias habituales que cambian de nombre según el gestor. Las de PostgreSQL están ejecutadas.
+
+| Te piden | Orden | En qué te fijas |
+| --- | --- | --- |
+| Subtotales por provincia y total general | GROUP BY ROLLUP (prov, anio) | ROLLUP sube por la jerarquía: (prov, anio), (prov) y total. CUBE da todas las combinaciones. En las filas de subtotal, la columna sale NULL |
+| Solo las agrupaciones que se indiquen | GROUP BY GROUPING SETS ((prov), (anio), ()) | El paréntesis vacío es el total general |
+| Insertar y, si la clave ya existe, actualizar | PostgreSQL: INSERT … ON CONFLICT (id) DO UPDATE SET stock = p.stock + EXCLUDED.stock. MySQL: INSERT … ON DUPLICATE KEY UPDATE | EXCLUDED es la fila que se intentaba insertar. En el estándar, Oracle y SQL Server se usa MERGE |
+| Unir varios valores en un solo texto | STRING_AGG(nom, ', ') en PostgreSQL y SQL Server; LISTAGG en Oracle; GROUP_CONCAT en MySQL | Es una función de agregación: una fila por grupo |
+| Dar formato a una fecha | TO_CHAR(f, 'DD/MM/YYYY') en Oracle y PostgreSQL; DATE_FORMAT en MySQL; FORMAT o CONVERT en SQL Server | TO_DATE hace lo contrario: de texto a fecha |
+| Sacar el año de una fecha | EXTRACT(YEAR FROM f) | Es la forma estándar. YEAR(f) existe en MySQL y SQL Server |
+| Traducir códigos a textos | DECODE(est, 'A', 'Alta', 'B', 'Baja', 'Otro') | Solo en Oracle. Lo portable es CASE |
+| Buscar con una expresión regular | REGEXP_LIKE(cod, '^[A-Z][0-9]+$') en Oracle y MySQL; cod ~ '^[A-Z][0-9]+$' en PostgreSQL | LIKE solo entiende % y _ |
+| Recorrer una jerarquía en Oracle | START WITH jefe IS NULL CONNECT BY PRIOR id = jefe | En el estándar, WITH RECURSIVE. LEVEL da la profundidad |
+| Que un usuario pueda pasar su permiso a otros | GRANT SELECT ON emp TO ana WITH GRANT OPTION | Para roles y privilegios de sistema se dice WITH ADMIN OPTION. REVOKE … CASCADE lo retira también a quienes lo recibieron de ana |
+
+- Bloque PL/SQL (Oracle): DECLARE (opcional) … BEGIN … EXCEPTION (opcional) … END;. v_sal emp.sal%TYPE toma el tipo de una columna; r emp%ROWTYPE, el de una fila entera.
+- Excepciones de Oracle: SELECT … INTO sin filas lanza NO_DATA_FOUND; con más de una, TOO_MANY_ROWS. RAISE_APPLICATION_ERROR admite códigos propios de −20000 a −20999. SQL%ROWCOUNT da las filas afectadas.
+- Tabla mutante (ORA-04091): un trigger de fila no puede consultar ni modificar la misma tabla que lo ha disparado. Se resuelve con un trigger de sentencia o compuesto.
+- Paquete de Oracle: especificación (lo público) y cuerpo (el código y lo privado).
+- SQL Server: BEGIN TRY … END TRY BEGIN CATCH … END CATCH; THROW relanza el error y @@ROWCOUNT da las filas afectadas. En PostgreSQL, las funciones se escriben en PL/pgSQL y las excepciones se capturan con EXCEPTION WHEN.
+
+### 15. Cómo lo pregunta el tribunal del INAP
 Son 53 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:
 
 - Clasificación DDL/DML/DCL/TCL: SELECT es DML; DENY y GRANT son DCL; DROP y TRUNCATE son DDL; ROLLBACK y SAVEPOINT son TCL; DELETE borra datos pero NO la estructura ni otros objetos de la BD.
@@ -915,6 +938,8 @@ Son 53 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:
 - SQL Server no tiene triggers BEFORE: solo AFTER (o FOR) e INSTEAD OF.
 - AVG(columna) divide entre los valores NO nulos.
 - UPDATE y DELETE sin WHERE afectan a TODAS las filas. INSERT usa VALUES; UPDATE usa SET.
+- ROLLUP (a, b) no da el subtotal de b solo; CUBE (a, b), sí.
+- SELECT INTO sin resultados en PL/SQL no devuelve NULL: lanza NO_DATA_FOUND.
 
 ### Flashcards de memorización rápida
 - **P:** ¿A qué sublenguaje SQL pertenecen SELECT, TRUNCATE, DENY y SAVEPOINT? **R:** SELECT = DML · TRUNCATE = DDL · DENY = DCL (T-SQL) · SAVEPOINT = TCL.
@@ -936,6 +961,9 @@ Son 53 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:
 - **P:** Momentos de disparo de un trigger DML en SQL Server **R:** AFTER (o FOR) e INSTEAD OF. No existe BEFORE.
 - **P:** Contar empleados por departamento incluyendo los vacíos **R:** LEFT JOIN y COUNT(e.id), no COUNT(*).
 - **P:** DENY frente a GRANT en SQL Server **R:** DENY prevalece.
+- **P:** ¿Qué diferencia hay entre ROLLUP y CUBE? **R:** ROLLUP (a, b): grupos (a, b), (a) y total. CUBE (a, b): además, el subtotal de b.
+- **P:** ¿Cómo se inserta o actualiza en una sola orden en PostgreSQL? **R:** INSERT … ON CONFLICT (clave) DO UPDATE. En MySQL, ON DUPLICATE KEY UPDATE; en Oracle y SQL Server, MERGE.
+- **P:** ¿Qué es una tabla mutante en Oracle? **R:** La tabla que un trigger de fila intenta leer o modificar mientras se está cambiando: error ORA-04091.
 
 ### Preguntas oficiales reales INAP 2019-2025 (27 preguntas)
 1. **[2025]** ¿A qué tipo de comandos SQL pertenece la instrucción DENY en Transact-SQL?
@@ -1579,6 +1607,13 @@ Ejecutado con Java 21.
 - JPQL usa nombres de clases y atributos: SELECT l FROM Libro l WHERE l.autor.nombre = :n. SQL usaría la tabla y la columna.
 - Interfaces: class C implements A, B es válido; class C extends A, B no compila si A y B son clases. Una interfaz puede tener métodos default con código desde Java 8.
 - Streams: asientos.stream().filter(n -> n.getAnio() == 2026).count() cuenta los elementos que cumplen la condición (preguntado). sum() no existe en un Stream de objetos: hay que pasar antes a IntStream con mapToInt. La lista original no cambia y nada se ejecuta hasta la operación terminal (count, collect, forEach).
+- Concurrencia: synchronized hace que solo un hilo a la vez ejecute un método o bloque. ExecutorService reparte tareas entre un grupo de hilos: submit() devuelve un Future y get() espera el resultado. Los hilos virtuales (definitivos en Java 21) son muy ligeros y los gestiona la JVM, no el sistema operativo: sirven para miles de tareas que esperan entrada y salida.
+- record Punto(int x, int y) {} crea una clase inmutable con constructor, equals, hashCode y toString. Imprime Punto[x=1, y=2]. sealed limita qué clases pueden heredar: sealed interface Figura permits Circulo, Cuadrado.
+- Orden en los Map: HashMap no garantiza ninguno; LinkedHashMap conserva el de inserción; TreeMap ordena por clave. Con z y después a: LinkedHashMap da {z=1, a=2} y TreeMap, {a=2, z=1}.
+- Comparar textos: == compara referencias y equals(), el contenido. new String("a") == "a" es false.
+- Optional.ofNullable(nombre).orElse("vacío") evita un NullPointerException.
+- Recolector de basura por defecto en un servidor: G1. ZGC busca pausas mínimas. No se puede forzar: System.gc() es solo una sugerencia.
+- Spring: @Autowired inyecta una dependencia (hoy se prefiere el constructor); @Component, @Service y @Repository marcan las clases que gestiona el contenedor; @RestController es @Controller más @ResponseBody. En Jakarta EE, @Inject, y @Stateless, @Stateful y @Singleton para los EJB.
 
 ### 13. Código resuelto en C# y .NET
 Ejecutado con .NET 10.
@@ -1657,6 +1692,8 @@ Son 56 preguntas oficiales entre 2018 y 2025, en la primera parte y en los supue
 - **P:** Parse y TryParse en C# **R:** Parse lanza FormatException; TryParse devuelve false.
 - **P:** ¿Qué sustituye a Metrics en MicroProfile 7? **R:** Telemetry (OpenTelemetry).
 - **P:** ¿Cómo se declara en C# un método asíncrono que no devuelve ningún valor? **R:** async Task Metodo(). Si devuelve un entero: async Task<int> Metodo().
+- **P:** ¿Qué Map de Java conserva el orden de inserción? **R:** LinkedHashMap. TreeMap ordena por clave y HashMap no garantiza orden.
+- **P:** ¿Qué son los hilos virtuales de Java 21? **R:** Hilos ligeros gestionados por la JVM, pensados para miles de tareas que esperan entrada y salida.
 
 ### Preguntas oficiales reales INAP 2019-2025 (29 preguntas)
 1. **[2025]** ¿Cuál es el componente encargado de compilar el código intermedio a código máquina en tiempo de ejecución en la arquitectura Java EE/Jakarta EE?
@@ -1953,7 +1990,22 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 - Disponibilidad anual: 99 % son 87,6 horas de parada; 99,9 %, 8,76 horas; 99,99 %, unos 52,6 minutos.
 - Elegir estilo: firma del mensaje con valor probatorio entre organismos → SOAP con WS-Security; API pública para móviles → REST; llamadas internas de muy baja latencia → gRPC; avisos del servidor al navegador → SSE; chat → WebSocket.
 
-### 12. Cómo lo pregunta el tribunal
+### 12. Patrones de arquitectura y procesos de negocio
+| Patrón | Idea | Cómo reconocerlo |
+| --- | --- | --- |
+| Hexagonal (puertos y adaptadores) | El negocio en el centro, sin depender de la base de datos ni de la web | Los puertos son interfaces; los adaptadores las implementan |
+| Dirigida por eventos | Un servicio publica un hecho y otros reaccionan | Publicación y suscripción: quien publica no conoce a quien escucha |
+| CQRS | Separar el modelo que escribe (órdenes) del que lee (consultas) | Puede haber una base de datos para cada uno, con consistencia eventual |
+| Event sourcing | Guardar todos los cambios como una secuencia de eventos | El estado actual se obtiene reproduciéndolos. Suele ir con CQRS, pero son cosas distintas |
+| Saga | Transacción larga entre servicios, con una acción de compensación por paso | Sustituye a la confirmación en dos fases (2PC) cuando cada servicio tiene su base de datos |
+| Malla de servicios (service mesh) | Un proxy junto a cada servicio (sidecar) da cifrado, reintentos y trazas | Istio, Linkerd. La pasarela de API controla la entrada desde fuera; la malla, el tráfico interno |
+| Estrangulador (strangler) | Sustituir un sistema antiguo pieza a pieza | El tráfico se va desviando a lo nuevo hasta retirar lo viejo |
+
+- BPMN es la notación GRÁFICA para dibujar procesos de negocio (eventos en círculos, tareas en rectángulos redondeados y puertas en rombos; calles o lanes para cada participante). BPEL es un lenguaje XML EJECUTABLE para orquestar servicios web.
+- OpenAPI describe API REST; AsyncAPI, las de mensajería y eventos; WSDL, los servicios SOAP.
+- Entrega de mensajes: como mucho una vez, al menos una vez (puede duplicar: el receptor debe ser idempotente) y exactamente una vez. Cola: cada mensaje lo procesa un solo consumidor; tema (topic): lo reciben todos los suscriptores.
+
+### 13. Cómo lo pregunta el tribunal
 - Primera parte: última versión de SOAP, partes del mensaje, finalidad de WSDL 2.0, operación one-way, WSIL, qué no es característico de REST (UDDI), WS-SecureConversation, API de Java para REST (JAX-RS) y ventaja falsa de la arquitectura multinivel.
 - Supuestos: integración con Cl@ve, Notific@, GEISER y PID (SOAP, XML, WS-Security, wsimport), componentes de SOA, controlador REST en Spring Boot, código 201 al crear, documentación OpenAPI en YAML o JSON, Postman con cuerpo raw y DTO entre capas.
 - Pista: si el enunciado habla de sobre, contrato o firma del mensaje, es SOAP; si habla de recursos, URI y verbos HTTP, es REST. HEVC es un códec de vídeo, no un estándar de servicios web (preguntado).
@@ -2002,6 +2054,8 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 - **P:** ¿Qué define el origen en la web? **R:** Esquema, host y puerto. La ruta no cuenta.
 - **P:** Orden de WSDL 1.1 **R:** types, message, portType, binding, service (con port).
 - **P:** SCSP v3: ¿qué transporta y cómo se firma? **R:** Mensajes XML con SOAP sobre HTTPS, por la Red SARA; firma con WS-Security (la versión 2 usaba XML DSig). Es la base de la Plataforma de Intermediación.
+- **P:** ¿Diferencia entre BPMN y BPEL? **R:** BPMN es una notación gráfica de procesos; BPEL, un lenguaje XML ejecutable que orquesta servicios web.
+- **P:** ¿Qué separa CQRS? **R:** El modelo de escritura (órdenes) del modelo de lectura (consultas).
 
 ### Preguntas oficiales reales INAP 2019-2025 (19 preguntas)
 1. **[2025]** ¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?
@@ -2513,6 +2567,8 @@ Las Pautas de Accesibilidad para el Contenido Web (WCAG) las elabora la Iniciati
 - ATAG (Authoring Tool Accessibility Guidelines): normas para que las herramientas de autor (gestores de contenidos, editores) sean accesibles y ayuden a generar contenido accesible. UAAG: para navegadores y reproductores.
 - Evaluación: herramientas automáticas (WAVE, axe, Lighthouse, TAW, QualWeb, y el Rastreador del Observatorio) que solo detectan una parte de los problemas; por eso el RD exige además revisión manual experta. Conviene añadir pruebas con usuarios de productos de apoyo.
 - Productos de apoyo: lectores de pantalla (JAWS, NVDA, VoiceOver, TalkBack, Orca), ampliadores, líneas braille, conmutadores, reconocimiento de voz.
+- Vídeo y audio (pauta 1.2): subtítulos en lo grabado (1.2.2, A); audiodescripción o alternativa en texto (1.2.3, A); subtítulos en directo (1.2.4, AA); audiodescripción (1.2.5, AA); lengua de signos (1.2.6, AAA). Es decir, el nivel AA que exige el RD 1112/2018 NO incluye la lengua de signos.
+- CAPTCHA: el criterio 3.3.8 (AA, nuevo en WCAG 2.2) prohíbe obligar a una prueba cognitiva, como recordar o transcribir, para identificarse si no hay alternativa o ayuda. Permitir pegar la contraseña o usar un gestor de contraseñas ayuda a cumplirlo.
 
 ### 3. Accesibilidad en el código: HTML semántico y WAI-ARIA
 Los supuestos prácticos piden localizar errores de accesibilidad en fragmentos de HTML. La primera regla de ARIA es no usarla si existe un elemento HTML nativo que haga lo mismo.
@@ -2561,6 +2617,7 @@ Los supuestos prácticos piden localizar errores de accesibilidad en fragmentos 
 - Arquitectura de la información, diseño de interacción, prototipado (baja y alta fidelidad, wireframes), guías de estilo y sistemas de diseño (en la AGE, la guía de comunicación digital y las plantillas del PAe).
 - UI (User Interface) es la interfaz de usuario; UX (User eXperience), la experiencia completa de la persona con el producto. Material Design es el sistema de diseño de Google; Human Interface Guidelines, el de Apple; Fluent, el de Microsoft.
 - ISO 9241-210, cuatro actividades del diseño centrado en las personas: comprender y especificar el contexto de uso; especificar los requisitos de usuario; producir soluciones de diseño; y evaluar los diseños frente a los requisitos. Se repiten hasta cumplirlos.
+- Prueba de árbol (tree testing): los usuarios buscan contenidos en un menú que solo tiene texto; comprueba una estructura ya hecha. La ordenación de tarjetas sirve para crearla. Mapa de calor: zonas donde más se pulsa o se mira.
 
 ### 6. Confidencialidad y disponibilidad en el puesto de usuario
 | Objetivo | Medidas |
@@ -2652,6 +2709,7 @@ Cada fragmento se ha analizado con axe-core en Chromium. La columna «¿Lo detec
 - Un PDF de 2015 con el formulario de una ayuda todavía abierta: SÍ debe ser accesible, porque es necesario para una tarea administrativa activa (art. 3.4.a).
 - El streaming de un pleno: el directo está excluido. La grabación publicada después NO: es multimedia pregrabado y necesita subtítulos.
 - Primer informe a la Comisión el 23-12-2021 y después cada tres años: el segundo tocaba el 23-12-2024 y el siguiente, el 23-12-2027.
+- Seguimiento que hace la Administración (Decisión de Ejecución (UE) 2018/1524): simplificado, con herramientas automáticas y muchos sitios web, detecta incumplimientos; en profundidad, con revisión de una muestra más pequeña, comprueba todos los requisitos. El simplificado es solo para sitios web; el de profundidad, también para aplicaciones móviles.
 
 ### 12. Cómo lo pregunta el tribunal
 - Primera parte: artículos y plazos del RD 1112/2018 (contenido accesible del art. 3, 20 días hábiles del art. 12), a qué principio pertenece cada pauta, qué es ATAG, número y enunciado de las heurísticas de Nielsen, norma UNE-EN 301 549, SonarQube, clickjacking y validación de entradas.
@@ -2700,6 +2758,7 @@ Cada fragmento se ha analizado con axe-core en Chromium. La columna «¿Lo detec
 - **P:** Texto grande en WCAG **R:** 18 puntos, o 14 puntos en negrita. Contraste mínimo de 3:1 en AA.
 - **P:** Número de criterios de WCAG 2.1 y 2.2 **R:** 78 y 86.
 - **P:** Relación de contraste de negro sobre blanco **R:** 21:1, la máxima.
+- **P:** ¿Qué nivel WCAG tiene la lengua de signos? ¿Y la audiodescripción? **R:** Lengua de signos: AAA (1.2.6). Audiodescripción: AA (1.2.5).
 
 ### Preguntas oficiales reales INAP 2019-2025 (22 preguntas)
 1. **[2025]** De acuerdo con el artículo 3 del Real Decreto 1112/2018, de 7 de septiembre, sobre accesibilidad de los sitios web y aplicaciones para dispositivos móviles del sector público, indique la opción correcta acerca del contenido accesible de sitios web y apps móviles:
@@ -2976,7 +3035,27 @@ Secuencias ejecutadas con Git. Hay un fichero "y" añadido en el último commit.
 - SemVer: desde 2.4.1, corregir un error → 2.4.2; añadir una función compatible → 2.5.0; eliminar un método público → 3.0.0.
 - Workflow mínimo: on: [push] · jobs: test: runs-on: ubuntu-latest · steps: - uses: actions/checkout@v7 - run: mvn test. Sin checkout, la máquina no tiene el código.
 
-### 14. Cómo lo pregunta el tribunal del INAP
+### 14. Git avanzado, calidad del software y formas de desplegar
+Las órdenes de Git están ejecutadas.
+
+| Te piden | Orden | En qué te fijas |
+| --- | --- | --- |
+| Fusionar una rama cuando la de destino no ha avanzado | git merge rama | Git hace un avance rápido (fast-forward): mueve el puntero, sin commit de fusión. Con --no-ff se fuerza ese commit |
+| Llevar todos los cambios de una rama en UN solo commit | git merge --squash rama; git commit | Deja los cambios preparados: el commit lo haces tú. No queda registrado como fusión |
+| Encontrar qué commit introdujo un fallo | git bisect start MALO BUENO; git bisect run prueba.sh | Búsqueda binaria en el historial. Se termina con git bisect reset |
+| Saber quién cambió cada línea | git blame fichero | Muestra commit, autor y fecha de cada línea |
+| Recuperar un commit que parece perdido | git reflog; git reset --hard HEAD@{1} | El reflog es local y guarda por dónde ha pasado HEAD |
+| Incluir otro repositorio dentro del tuyo | git submodule add URL; git clone --recurse-submodules | Guarda un commit concreto del otro repositorio, no su última versión |
+
+- Prueba ALFA: la hacen usuarios o personal interno en las instalaciones de quien desarrolla. Prueba BETA: la hacen usuarios reales en su propio entorno, antes de la versión final. Prueba de humo: comprobación rápida de que lo básico arranca, antes de seguir probando.
+- Calidad del producto, ISO/IEC 25010:2023, nueve características: adecuación funcional, eficiencia de desempeño, compatibilidad, capacidad de interacción (antes, usabilidad), fiabilidad, seguridad (security), mantenibilidad, flexibilidad (antes, portabilidad) y protección (safety, nueva). La edición de 2011 tenía ocho.
+- CMMI, madurez de la organización: 1 inicial, 2 gestionado, 3 definido, 4 gestionado cuantitativamente y 5 en optimización.
+- Deuda técnica: coste futuro de haber elegido una solución rápida en vez de una buena. Se reduce refactorizando: mejorar el código por dentro sin cambiar lo que hace.
+- Formas de desplegar. Azul-verde (blue-green): dos entornos iguales; se cambia el tráfico de golpe y se puede volver atrás al momento. Canario (canary): la versión nueva llega primero a unos pocos usuarios. Gradual (rolling): se sustituyen los servidores por turnos. Interruptores de funcionalidad (feature flags): el código está desplegado, pero apagado.
+- Repositorio de artefactos (Nexus, Artifactory, GitHub Packages): guarda los binarios y paquetes que genera la compilación. El código fuente va en Git.
+- Agilidad a gran escala: SAFe, LeSS y Scrum of Scrums coordinan varios equipos.
+
+### 15. Cómo lo pregunta el tribunal del INAP
 - Git práctico: estado Staged, qué hace git commit, git clone, git fetch (descarga sin mezclar), git tag (listar etiquetas), git cherry-pick (traer un commit concreto), estructura interna (Objects, References, Index, Reflogs) y repositorio bare.
 - CI/CD y plataformas: ruta exacta de workflows de GitHub Actions (.github/workflows/*.yml o *.yaml), qué es una Pull Request, qué es Prettier (formateador), pom.xml (versión en Maven) y TFS/Azure DevOps (Microsoft).
 - Metodologías: 3 roles de Scrum, Sprint Retrospective (mejorar cómo trabaja el equipo), principio del Manifiesto Ágil (simplicidad = maximizar trabajo NO realizado; aceptar cambios tardíos), matriz RACI, procesos/pruebas de Métrica v3 (integración, rendimiento, Equipo de Proyecto en manuales).
@@ -3011,6 +3090,8 @@ Secuencias ejecutadas con Git. Hay un fichero "y" añadido en el último commit.
 - En un DFD, el ALMACÉN guarda información en reposo; el FLUJO la mueve. Un flujo de datos no une dos almacenes.
 - Pruebas de IMPLANTACIÓN: hardware y software en el entorno de operación. INTEGRACIÓN: componentes entre sí. ACEPTACIÓN: el usuario.
 - Rendimiento mide tiempos de respuesta; volumen, muchos datos; sobrecarga, el límite de los recursos.
+- git merge --squash no crea el commit: hay que hacerlo después.
+- Alfa, en casa del desarrollador; beta, en la del usuario.
 
 ### Flashcards de memorización rápida
 - **P:** ¿Qué significa el estado «Staged» en Git y qué comando lo pasa al repositorio local? **R:** Staged (Index) indica que los cambios están marcados para incluirse en la próxima instantánea; git commit guarda esa instantánea en el repositorio local.
@@ -3039,6 +3120,9 @@ Secuencias ejecutadas con Git. Hay un fichero "y" añadido en el último commit.
 - **P:** Fichero con el propósito del proyecto y cómo arrancarlo **R:** README.md. CODEOWNERS indica quién revisa cada parte.
 - **P:** Elementos de un DFD en Métrica v3 **R:** Entidad externa, proceso, proceso de control, almacén de datos, flujo de datos y flujo de control.
 - **P:** JUnit 5: ¿@BeforeEach o @BeforeAll? **R:** @BeforeEach se ejecuta antes de cada prueba; @BeforeAll, una sola vez antes de todas y en un método static. En NUnit: [SetUp] y [OneTimeSetUp].
+- **P:** ¿Qué hace git bisect? **R:** Busca con búsqueda binaria el commit que introdujo un fallo.
+- **P:** ¿Qué diferencia hay entre un despliegue azul-verde y uno canario? **R:** Azul-verde: dos entornos y cambio de todo el tráfico de golpe. Canario: primero un pequeño porcentaje de usuarios.
+- **P:** ¿Qué característica añadió ISO/IEC 25010:2023? **R:** La protección (safety). Además, usabilidad pasó a «capacidad de interacción» y portabilidad a «flexibilidad». Son nueve.
 
 ### Preguntas oficiales reales INAP 2019-2025 (25 preguntas)
 1. **[2025]** ¿Cuál de los siguientes NO es un producto orientado a las pruebas de software?

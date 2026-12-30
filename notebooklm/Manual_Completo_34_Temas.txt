@@ -3112,7 +3112,11 @@ La notación O grande expresa cómo crece el coste con el tamaño n. Orden de me
 | Byte inicial del registro número 250 (el primero es el 1) con registros fijos de 80 bytes | (250 − 1) × 80 = 19.920 |
 | Tamaño en Base64 de un fichero de 1.000 bytes | 4 × ⌈1.000 / 3⌉ = 4 × 334 = 1.336 caracteres, sin contar saltos de línea |
 
-### 13. Cómo lo pregunta el tribunal
+### 13. Formatos de datos masivos
+- Por filas: CSV, JSON y Avro (binario, con el esquema incluido en el fichero; bueno para escribir y enviar mensajes). Por COLUMNAS: Parquet y ORC (binarios; comprimen mejor y leen solo las columnas que pide la consulta: buenos para análisis).
+- JSON Lines (.jsonl): un objeto JSON por línea. Se puede leer sin cargar el fichero entero, a diferencia de un único JSON.
+
+### 14. Cómo lo pregunta el tribunal
 - Recorridos de árboles, nodos máximos por niveles, propiedades de los árboles rojo-negro (la raíz es negra) y 2-3-4.
 - Identificar un algoritmo por su descripción: burbuja, quicksort, Dijkstra o voraz («siempre toma la decisión que parece mejor en el momento»).
 - TAD: pila y cola pueden implementarse con vectores o con estructuras dinámicas. En Java, el TAD se corresponde con la INTERFACE y la estructura que lo implementa, con la CLASS: el examen los intercambió para crear la opción incorrecta.
@@ -3437,7 +3441,28 @@ Tres procesos llegan en el instante 0 en este orden: P1 (5 unidades), P2 (3) y P
 - uniq solo elimina repetidas CONTIGUAS: con las líneas a, a, b, a deja tres. Para quitar todas, sort | uniq o sort -u.
 - tail sin opciones muestra las 10 últimas líneas; tail -n 3, las 3 últimas.
 
-### 15. Cómo lo pregunta el tribunal
+### 15. Guiones de shell y niveles de arranque
+Leer un guion corto de bash y saber qué escribe. Los ejemplos están ejecutados.
+
+| Elemento | Qué es | Ejemplo |
+| --- | --- | --- |
+| #!/bin/bash | Primera línea: qué intérprete ejecuta el guion | Hace falta permiso de ejecución: chmod +x s.sh y ./s.sh |
+| $0, $1, $2… | Nombre del guion y argumentos | ./s.sh uno dos: $1 es uno |
+| $#, "$@" | Número de argumentos; todos los argumentos | if [ $# -eq 0 ]; then echo "Falta el fichero" >&2; exit 1; fi |
+| $? | Código de salida de la última orden | 0 es correcto; cualquier otro valor, error |
+| $(orden) | Sustituye por la salida de la orden | hoy=$(date +%F) |
+| [ … ] (test) | Comprueba una condición | -f existe y es fichero, -d directorio; números: -eq, -ne, -gt, -lt; textos: = y != |
+| for y while | Bucles | for f in *.log; do gzip "$f"; done |
+| && y // | Encadenar según el resultado | make && ./app ejecuta app solo si make acaba bien; con //, solo si falla |
+| /dev/null | Descarta lo que se le envía | orden > /dev/null 2>&1 no muestra ni salida ni errores |
+| xargs | Convierte la entrada en argumentos de otra orden | find . -name "*.tmp" / xargs rm. Equivale a find . -name "*.tmp" -exec rm {} \; |
+
+- Niveles de ejecución de SysV y objetivos de systemd: 0, poweroff.target; 1, rescue.target (un solo usuario); 2, 3 y 4, multi-user.target (sin entorno gráfico); 5, graphical.target; 6, reboot.target. Se consulta con systemctl get-default.
+- Entre [ y la condición hay que dejar un espacio, y en una asignación NO puede haberlos: n=5 es correcto; n = 5, un error.
+- Entorno gráfico de Linux: X11 es el protocolo clásico y Wayland, el actual; GNOME y KDE Plasma son escritorios que funcionan encima.
+- WSL 2 ejecuta un núcleo Linux real dentro de Windows, en una máquina virtual ligera. WSL 1 traducía las llamadas al sistema.
+
+### 16. Cómo lo pregunta el tribunal
 - Definiciones: PCB, kernel, hilo, proceso zombie, quantum y planificador a corto plazo.
 - Órdenes y directorios de Linux: mv, chmod, tail, /etc y /boot.
 - Lectura de permisos: separa siempre en tres ternas y localiza a quién se refiere el enunciado (propietario, grupo u otros).
@@ -3463,6 +3488,7 @@ Tres procesos llegan en el instante 0 en este orden: P1 (5 unidades), P2 (3) y P
 - El sticky bit en /tmp impide borrar ficheros ajenos.
 - umask no es una resta aritmética: con 033, un fichero nace con 644.
 - Borrar el fichero original no rompe un enlace duro; sí rompe uno simbólico.
+- En un guion, el código de salida 0 significa que TODO ha ido bien.
 
 ### Flashcards de memorización rápida
 - **P:** ¿Qué es el PCB? **R:** Bloque de control de proceso: estructura con PID, estado, contador de programa, registros, memoria y E/S de un proceso.
@@ -3486,6 +3512,8 @@ Tres procesos llegan en el instante 0 en este orden: P1 (5 unidades), P2 (3) y P
 - **P:** Capas de la arquitectura de Android **R:** Núcleo Linux, HAL, bibliotecas nativas y ART, framework y aplicaciones.
 - **P:** Recursos mínimos para que n procesos que piden k unidades no se interbloqueen **R:** n × (k − 1) + 1.
 - **P:** SRTF **R:** Versión expulsiva de SJF: ejecuta siempre el proceso con menor tiempo restante.
+- **P:** En bash, ¿qué contienen $#, $? y "$@"? **R:** $#: número de argumentos. $?: código de salida de la última orden (0, correcto). "$@": todos los argumentos.
+- **P:** ¿A qué objetivos de systemd equivalen los niveles 3 y 5? **R:** El 3, a multi-user.target (sin gráficos); el 5, a graphical.target.
 
 ### Preguntas oficiales reales INAP 2019-2025 (32 preguntas)
 1. **[2025]** ¿Cuál es el kernel sobre el que se basa Android?
@@ -3919,6 +3947,7 @@ Una red neuronal artificial está formada por neuronas organizadas en capas (ent
 - Agentes: sistemas basados en un LLM que planifican y usan herramientas (búsquedas, APIs, ejecución de código) para completar tareas de varios pasos.
 - Alucinación: respuesta falsa pero verosímil. Se mitiga con RAG, citas a las fuentes, temperatura baja y revisión humana.
 - Modelos abiertos frente a cerrados: los de pesos abiertos pueden ejecutarse en infraestructura propia (útil para datos sensibles); los cerrados se usan como servicio en la nube.
+- MCP (Model Context Protocol): protocolo abierto para conectar modelos de lenguaje y agentes con herramientas y datos externos.
 
 ### 5. Ciclo de vida de un modelo y evaluación
 Un proyecto de aprendizaje automático sigue un ciclo: definir el problema, obtener y preparar los datos, entrenar, evaluar, desplegar y monitorizar. MLOps aplica las prácticas DevOps a este ciclo (versionado de datos y modelos, despliegue automatizado y vigilancia de la degradación o «deriva» del modelo).
@@ -3936,6 +3965,7 @@ Un proyecto de aprendizaje automático sigue un ciclo: definir el problema, obte
 - Datos de entrenamiento, validación (ajustar hiperparámetros) y prueba (evaluación final, nunca vista en el entrenamiento). La validación cruzada (k-fold) divide los datos en k partes y rota la de prueba.
 - Sobreajuste (overfitting): el modelo memoriza el entrenamiento y falla con datos nuevos (error bajo en entrenamiento y alto en prueba). Subajuste (underfitting): demasiado simple, falla en ambos. Remedios del sobreajuste: más datos, regularización, simplificar el modelo, parada temprana (early stopping) y dropout en redes.
 - Sesgo y varianza: un modelo simple tiene mucho sesgo; uno muy complejo, mucha varianza.
+- Matriz de confusión: tabla que cruza la clase real con la que predice el modelo. De ella salen VP (acierto en positivo), VN (acierto en negativo), FP (falsa alarma, error de tipo I) y FN (positivo que se escapa, error de tipo II), y todas las métricas de clasificación.
 
 ### 6. Tecnologías asociadas y áreas de aplicación
 - Procesamiento del lenguaje natural (PLN): traducción automática, resumen, clasificación de textos, análisis de sentimiento, extracción de entidades, asistentes conversacionales.
@@ -4022,6 +4052,8 @@ Bill Inmon define el data warehouse como una colección de datos orientada a tem
 - Ecosistema: Hadoop (HDFS como sistema de ficheros distribuido y MapReduce como modelo de procesamiento; YARN gestiona los recursos), Apache Spark (procesamiento en memoria, más rápido que MapReduce), Kafka (flujos de eventos), Hive (SQL sobre Hadoop) y bases NoSQL (tema II.5).
 - Data lake: almacena datos en bruto de cualquier formato con esquema en lectura (schema-on-read), frente al esquema en escritura (schema-on-write) del DW. Lakehouse: combina el data lake con las capacidades transaccionales y de rendimiento del DW. Data mesh: enfoque organizativo que reparte la propiedad de los datos por dominios.
 - Minería de datos: descubrir patrones en grandes volúmenes (clasificación, agrupamiento, asociación, detección de anomalías). Metodología CRISP-DM, seis fases: comprensión del negocio, comprensión de los datos, preparación de los datos, modelado, evaluación y despliegue. El orden no es rígido: se puede volver atrás. La elección de la técnica y el diseño de las pruebas pertenecen al MODELADO, no a la evaluación.
+- Gobierno del dato: quién decide y con qué reglas se usan los datos. Especificaciones UNE promovidas por la Oficina del Dato (2023): 0077, gobierno; 0078, gestión; 0079, gestión de la calidad; 0080, guía para evaluar la madurez de los tres anteriores; 0081, evaluación de la calidad de un conjunto de datos.
+- Datos maestros: los que comparten muchos sistemas (personas, órganos, municipios); se mantiene una única versión buena. Metadatos: datos sobre los datos (origen, formato, responsable). Linaje: el recorrido de un dato desde su origen hasta el informe.
 
 ### 12. OLTP, OLAP y operaciones sobre cubos
 | Característica | OLTP (transaccional) | OLAP (analítico) |
@@ -4117,6 +4149,8 @@ Un modelo revisa 1.000 solicitudes para detectar fraude. Hay 50 fraudes reales: 
 - **P:** k-NN frente a k-means **R:** k-NN: supervisado, vecinos más próximos. k-means: no supervisado, k grupos.
 - **P:** MAE frente a RMSE **R:** MAE: media de los errores absolutos. RMSE: raíz de la media de los cuadrados; penaliza más los errores grandes.
 - **P:** SCD tipos 4 a 7 **R:** 4 minidimensión; 5 minidimensión más outrigger de tipo 1; 6 = 1 + 2 + 3; 7, dos claves en los hechos.
+- **P:** En una matriz de confusión, ¿qué es un falso negativo? **R:** Un caso positivo que el modelo marca como negativo: por ejemplo, un fraude que no detecta. Baja la exhaustividad (recall).
+- **P:** ¿Qué cubren las especificaciones UNE 0077, 0078 y 0079? **R:** Gobierno del dato, gestión del dato y gestión de la calidad del dato.
 
 ### Preguntas oficiales reales INAP 2019-2025 (3 preguntas)
 1. **[2025]** En el modelo de datos dimensional de Kimball, una dimensión outrigger es:
@@ -4172,6 +4206,7 @@ En Métrica v3, una entidad es «aquel objeto, real o abstracto, acerca del cual
 - Grado de una relación: número de entidades que participan (unaria/reflexiva = 1, binaria = 2, ternaria = 3).
 - Tipo de correspondencia (Métrica v3): número máximo de ocurrencias de cada entidad que pueden intervenir en la relación (1:1, 1:N, N:M).
 - Cardinalidad (Métrica v3): par (mínimo, máximo) de ocurrencias de una entidad que participan en la relación — por ejemplo (0,1), (1,1), (0,N), (1,N). Mínimo 0 = participación opcional; mínimo 1 = obligatoria.
+- Otras notaciones. Pata de gallo (crow's foot, de Martin): la línea termina en tres trazos para «muchos», en una barra para «uno» y en un círculo para «cero». Se leen los dos símbolos juntos: círculo y tres trazos es (0,N); barra y tres trazos, (1,N); círculo y barra, (0,1). IDEF1X distingue relaciones identificativas (línea continua) y no identificativas (discontinua).
 
 ### 3. Jerarquías (generalización/especialización) en Métrica v3
 El Modelo E/R Extendido añade relaciones jerárquicas «es-un» entre un supertipo (entidad genérica, ej. AccionFormativa o Empleado) y sus subtipos (entidades especializadas que heredan los atributos y relaciones del supertipo y añaden atributos propios).
@@ -5011,7 +5046,29 @@ Datos: DEP(id, nom) con 1 TIC, 2 RRHH y 3 Legal. EMP(id, nom, sal, dep, jefe) co
 - 5 BETWEEN 5 AND 10 es verdadero: entre 1 y 20 hay 6 enteros que cumplen BETWEEN 5 AND 10.
 - Alias en el WHERE: SELECT nom AS n FROM emp WHERE n = 'Ana' da error, porque el WHERE se evalúa antes que el SELECT.
 
-### 14. Cómo lo pregunta el tribunal del INAP
+### 14. Subtotales, insertar o actualizar, fechas y permisos: lo que faltaba
+Sentencias habituales que cambian de nombre según el gestor. Las de PostgreSQL están ejecutadas.
+
+| Te piden | Orden | En qué te fijas |
+| --- | --- | --- |
+| Subtotales por provincia y total general | GROUP BY ROLLUP (prov, anio) | ROLLUP sube por la jerarquía: (prov, anio), (prov) y total. CUBE da todas las combinaciones. En las filas de subtotal, la columna sale NULL |
+| Solo las agrupaciones que se indiquen | GROUP BY GROUPING SETS ((prov), (anio), ()) | El paréntesis vacío es el total general |
+| Insertar y, si la clave ya existe, actualizar | PostgreSQL: INSERT … ON CONFLICT (id) DO UPDATE SET stock = p.stock + EXCLUDED.stock. MySQL: INSERT … ON DUPLICATE KEY UPDATE | EXCLUDED es la fila que se intentaba insertar. En el estándar, Oracle y SQL Server se usa MERGE |
+| Unir varios valores en un solo texto | STRING_AGG(nom, ', ') en PostgreSQL y SQL Server; LISTAGG en Oracle; GROUP_CONCAT en MySQL | Es una función de agregación: una fila por grupo |
+| Dar formato a una fecha | TO_CHAR(f, 'DD/MM/YYYY') en Oracle y PostgreSQL; DATE_FORMAT en MySQL; FORMAT o CONVERT en SQL Server | TO_DATE hace lo contrario: de texto a fecha |
+| Sacar el año de una fecha | EXTRACT(YEAR FROM f) | Es la forma estándar. YEAR(f) existe en MySQL y SQL Server |
+| Traducir códigos a textos | DECODE(est, 'A', 'Alta', 'B', 'Baja', 'Otro') | Solo en Oracle. Lo portable es CASE |
+| Buscar con una expresión regular | REGEXP_LIKE(cod, '^[A-Z][0-9]+$') en Oracle y MySQL; cod ~ '^[A-Z][0-9]+$' en PostgreSQL | LIKE solo entiende % y _ |
+| Recorrer una jerarquía en Oracle | START WITH jefe IS NULL CONNECT BY PRIOR id = jefe | En el estándar, WITH RECURSIVE. LEVEL da la profundidad |
+| Que un usuario pueda pasar su permiso a otros | GRANT SELECT ON emp TO ana WITH GRANT OPTION | Para roles y privilegios de sistema se dice WITH ADMIN OPTION. REVOKE … CASCADE lo retira también a quienes lo recibieron de ana |
+
+- Bloque PL/SQL (Oracle): DECLARE (opcional) … BEGIN … EXCEPTION (opcional) … END;. v_sal emp.sal%TYPE toma el tipo de una columna; r emp%ROWTYPE, el de una fila entera.
+- Excepciones de Oracle: SELECT … INTO sin filas lanza NO_DATA_FOUND; con más de una, TOO_MANY_ROWS. RAISE_APPLICATION_ERROR admite códigos propios de −20000 a −20999. SQL%ROWCOUNT da las filas afectadas.
+- Tabla mutante (ORA-04091): un trigger de fila no puede consultar ni modificar la misma tabla que lo ha disparado. Se resuelve con un trigger de sentencia o compuesto.
+- Paquete de Oracle: especificación (lo público) y cuerpo (el código y lo privado).
+- SQL Server: BEGIN TRY … END TRY BEGIN CATCH … END CATCH; THROW relanza el error y @@ROWCOUNT da las filas afectadas. En PostgreSQL, las funciones se escriben en PL/pgSQL y las excepciones se capturan con EXCEPTION WHEN.
+
+### 15. Cómo lo pregunta el tribunal del INAP
 Son 53 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:
 
 - Clasificación DDL/DML/DCL/TCL: SELECT es DML; DENY y GRANT son DCL; DROP y TRUNCATE son DDL; ROLLBACK y SAVEPOINT son TCL; DELETE borra datos pero NO la estructura ni otros objetos de la BD.
@@ -5043,6 +5100,8 @@ Son 53 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:
 - SQL Server no tiene triggers BEFORE: solo AFTER (o FOR) e INSTEAD OF.
 - AVG(columna) divide entre los valores NO nulos.
 - UPDATE y DELETE sin WHERE afectan a TODAS las filas. INSERT usa VALUES; UPDATE usa SET.
+- ROLLUP (a, b) no da el subtotal de b solo; CUBE (a, b), sí.
+- SELECT INTO sin resultados en PL/SQL no devuelve NULL: lanza NO_DATA_FOUND.
 
 ### Flashcards de memorización rápida
 - **P:** ¿A qué sublenguaje SQL pertenecen SELECT, TRUNCATE, DENY y SAVEPOINT? **R:** SELECT = DML · TRUNCATE = DDL · DENY = DCL (T-SQL) · SAVEPOINT = TCL.
@@ -5064,6 +5123,9 @@ Son 53 preguntas oficiales entre 2018 y 2025, casi todas de estos bloques:
 - **P:** Momentos de disparo de un trigger DML en SQL Server **R:** AFTER (o FOR) e INSTEAD OF. No existe BEFORE.
 - **P:** Contar empleados por departamento incluyendo los vacíos **R:** LEFT JOIN y COUNT(e.id), no COUNT(*).
 - **P:** DENY frente a GRANT en SQL Server **R:** DENY prevalece.
+- **P:** ¿Qué diferencia hay entre ROLLUP y CUBE? **R:** ROLLUP (a, b): grupos (a, b), (a) y total. CUBE (a, b): además, el subtotal de b.
+- **P:** ¿Cómo se inserta o actualiza en una sola orden en PostgreSQL? **R:** INSERT … ON CONFLICT (clave) DO UPDATE. En MySQL, ON DUPLICATE KEY UPDATE; en Oracle y SQL Server, MERGE.
+- **P:** ¿Qué es una tabla mutante en Oracle? **R:** La tabla que un trigger de fila intenta leer o modificar mientras se está cambiando: error ORA-04091.
 
 ### Preguntas oficiales reales INAP 2019-2025 (27 preguntas)
 1. **[2025]** ¿A qué tipo de comandos SQL pertenece la instrucción DENY en Transact-SQL?
@@ -5707,6 +5769,13 @@ Ejecutado con Java 21.
 - JPQL usa nombres de clases y atributos: SELECT l FROM Libro l WHERE l.autor.nombre = :n. SQL usaría la tabla y la columna.
 - Interfaces: class C implements A, B es válido; class C extends A, B no compila si A y B son clases. Una interfaz puede tener métodos default con código desde Java 8.
 - Streams: asientos.stream().filter(n -> n.getAnio() == 2026).count() cuenta los elementos que cumplen la condición (preguntado). sum() no existe en un Stream de objetos: hay que pasar antes a IntStream con mapToInt. La lista original no cambia y nada se ejecuta hasta la operación terminal (count, collect, forEach).
+- Concurrencia: synchronized hace que solo un hilo a la vez ejecute un método o bloque. ExecutorService reparte tareas entre un grupo de hilos: submit() devuelve un Future y get() espera el resultado. Los hilos virtuales (definitivos en Java 21) son muy ligeros y los gestiona la JVM, no el sistema operativo: sirven para miles de tareas que esperan entrada y salida.
+- record Punto(int x, int y) {} crea una clase inmutable con constructor, equals, hashCode y toString. Imprime Punto[x=1, y=2]. sealed limita qué clases pueden heredar: sealed interface Figura permits Circulo, Cuadrado.
+- Orden en los Map: HashMap no garantiza ninguno; LinkedHashMap conserva el de inserción; TreeMap ordena por clave. Con z y después a: LinkedHashMap da {z=1, a=2} y TreeMap, {a=2, z=1}.
+- Comparar textos: == compara referencias y equals(), el contenido. new String("a") == "a" es false.
+- Optional.ofNullable(nombre).orElse("vacío") evita un NullPointerException.
+- Recolector de basura por defecto en un servidor: G1. ZGC busca pausas mínimas. No se puede forzar: System.gc() es solo una sugerencia.
+- Spring: @Autowired inyecta una dependencia (hoy se prefiere el constructor); @Component, @Service y @Repository marcan las clases que gestiona el contenedor; @RestController es @Controller más @ResponseBody. En Jakarta EE, @Inject, y @Stateless, @Stateful y @Singleton para los EJB.
 
 ### 13. Código resuelto en C# y .NET
 Ejecutado con .NET 10.
@@ -5785,6 +5854,8 @@ Son 56 preguntas oficiales entre 2018 y 2025, en la primera parte y en los supue
 - **P:** Parse y TryParse en C# **R:** Parse lanza FormatException; TryParse devuelve false.
 - **P:** ¿Qué sustituye a Metrics en MicroProfile 7? **R:** Telemetry (OpenTelemetry).
 - **P:** ¿Cómo se declara en C# un método asíncrono que no devuelve ningún valor? **R:** async Task Metodo(). Si devuelve un entero: async Task<int> Metodo().
+- **P:** ¿Qué Map de Java conserva el orden de inserción? **R:** LinkedHashMap. TreeMap ordena por clave y HashMap no garantiza orden.
+- **P:** ¿Qué son los hilos virtuales de Java 21? **R:** Hilos ligeros gestionados por la JVM, pensados para miles de tareas que esperan entrada y salida.
 
 ### Preguntas oficiales reales INAP 2019-2025 (29 preguntas)
 1. **[2025]** ¿Cuál es el componente encargado de compilar el código intermedio a código máquina en tiempo de ejecución en la arquitectura Java EE/Jakarta EE?
@@ -6081,7 +6152,22 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 - Disponibilidad anual: 99 % son 87,6 horas de parada; 99,9 %, 8,76 horas; 99,99 %, unos 52,6 minutos.
 - Elegir estilo: firma del mensaje con valor probatorio entre organismos → SOAP con WS-Security; API pública para móviles → REST; llamadas internas de muy baja latencia → gRPC; avisos del servidor al navegador → SSE; chat → WebSocket.
 
-### 12. Cómo lo pregunta el tribunal
+### 12. Patrones de arquitectura y procesos de negocio
+| Patrón | Idea | Cómo reconocerlo |
+| --- | --- | --- |
+| Hexagonal (puertos y adaptadores) | El negocio en el centro, sin depender de la base de datos ni de la web | Los puertos son interfaces; los adaptadores las implementan |
+| Dirigida por eventos | Un servicio publica un hecho y otros reaccionan | Publicación y suscripción: quien publica no conoce a quien escucha |
+| CQRS | Separar el modelo que escribe (órdenes) del que lee (consultas) | Puede haber una base de datos para cada uno, con consistencia eventual |
+| Event sourcing | Guardar todos los cambios como una secuencia de eventos | El estado actual se obtiene reproduciéndolos. Suele ir con CQRS, pero son cosas distintas |
+| Saga | Transacción larga entre servicios, con una acción de compensación por paso | Sustituye a la confirmación en dos fases (2PC) cuando cada servicio tiene su base de datos |
+| Malla de servicios (service mesh) | Un proxy junto a cada servicio (sidecar) da cifrado, reintentos y trazas | Istio, Linkerd. La pasarela de API controla la entrada desde fuera; la malla, el tráfico interno |
+| Estrangulador (strangler) | Sustituir un sistema antiguo pieza a pieza | El tráfico se va desviando a lo nuevo hasta retirar lo viejo |
+
+- BPMN es la notación GRÁFICA para dibujar procesos de negocio (eventos en círculos, tareas en rectángulos redondeados y puertas en rombos; calles o lanes para cada participante). BPEL es un lenguaje XML EJECUTABLE para orquestar servicios web.
+- OpenAPI describe API REST; AsyncAPI, las de mensajería y eventos; WSDL, los servicios SOAP.
+- Entrega de mensajes: como mucho una vez, al menos una vez (puede duplicar: el receptor debe ser idempotente) y exactamente una vez. Cola: cada mensaje lo procesa un solo consumidor; tema (topic): lo reciben todos los suscriptores.
+
+### 13. Cómo lo pregunta el tribunal
 - Primera parte: última versión de SOAP, partes del mensaje, finalidad de WSDL 2.0, operación one-way, WSIL, qué no es característico de REST (UDDI), WS-SecureConversation, API de Java para REST (JAX-RS) y ventaja falsa de la arquitectura multinivel.
 - Supuestos: integración con Cl@ve, Notific@, GEISER y PID (SOAP, XML, WS-Security, wsimport), componentes de SOA, controlador REST en Spring Boot, código 201 al crear, documentación OpenAPI en YAML o JSON, Postman con cuerpo raw y DTO entre capas.
 - Pista: si el enunciado habla de sobre, contrato o firma del mensaje, es SOAP; si habla de recursos, URI y verbos HTTP, es REST. HEVC es un códec de vídeo, no un estándar de servicios web (preguntado).
@@ -6130,6 +6216,8 @@ REST (Representational State Transfer) es un estilo arquitectónico definido por
 - **P:** ¿Qué define el origen en la web? **R:** Esquema, host y puerto. La ruta no cuenta.
 - **P:** Orden de WSDL 1.1 **R:** types, message, portType, binding, service (con port).
 - **P:** SCSP v3: ¿qué transporta y cómo se firma? **R:** Mensajes XML con SOAP sobre HTTPS, por la Red SARA; firma con WS-Security (la versión 2 usaba XML DSig). Es la base de la Plataforma de Intermediación.
+- **P:** ¿Diferencia entre BPMN y BPEL? **R:** BPMN es una notación gráfica de procesos; BPEL, un lenguaje XML ejecutable que orquesta servicios web.
+- **P:** ¿Qué separa CQRS? **R:** El modelo de escritura (órdenes) del modelo de lectura (consultas).
 
 ### Preguntas oficiales reales INAP 2019-2025 (19 preguntas)
 1. **[2025]** ¿Cuál es la finalidad de WSDL 2.0, según la especificación del W3C?
@@ -6641,6 +6729,8 @@ Las Pautas de Accesibilidad para el Contenido Web (WCAG) las elabora la Iniciati
 - ATAG (Authoring Tool Accessibility Guidelines): normas para que las herramientas de autor (gestores de contenidos, editores) sean accesibles y ayuden a generar contenido accesible. UAAG: para navegadores y reproductores.
 - Evaluación: herramientas automáticas (WAVE, axe, Lighthouse, TAW, QualWeb, y el Rastreador del Observatorio) que solo detectan una parte de los problemas; por eso el RD exige además revisión manual experta. Conviene añadir pruebas con usuarios de productos de apoyo.
 - Productos de apoyo: lectores de pantalla (JAWS, NVDA, VoiceOver, TalkBack, Orca), ampliadores, líneas braille, conmutadores, reconocimiento de voz.
+- Vídeo y audio (pauta 1.2): subtítulos en lo grabado (1.2.2, A); audiodescripción o alternativa en texto (1.2.3, A); subtítulos en directo (1.2.4, AA); audiodescripción (1.2.5, AA); lengua de signos (1.2.6, AAA). Es decir, el nivel AA que exige el RD 1112/2018 NO incluye la lengua de signos.
+- CAPTCHA: el criterio 3.3.8 (AA, nuevo en WCAG 2.2) prohíbe obligar a una prueba cognitiva, como recordar o transcribir, para identificarse si no hay alternativa o ayuda. Permitir pegar la contraseña o usar un gestor de contraseñas ayuda a cumplirlo.
 
 ### 3. Accesibilidad en el código: HTML semántico y WAI-ARIA
 Los supuestos prácticos piden localizar errores de accesibilidad en fragmentos de HTML. La primera regla de ARIA es no usarla si existe un elemento HTML nativo que haga lo mismo.
@@ -6689,6 +6779,7 @@ Los supuestos prácticos piden localizar errores de accesibilidad en fragmentos 
 - Arquitectura de la información, diseño de interacción, prototipado (baja y alta fidelidad, wireframes), guías de estilo y sistemas de diseño (en la AGE, la guía de comunicación digital y las plantillas del PAe).
 - UI (User Interface) es la interfaz de usuario; UX (User eXperience), la experiencia completa de la persona con el producto. Material Design es el sistema de diseño de Google; Human Interface Guidelines, el de Apple; Fluent, el de Microsoft.
 - ISO 9241-210, cuatro actividades del diseño centrado en las personas: comprender y especificar el contexto de uso; especificar los requisitos de usuario; producir soluciones de diseño; y evaluar los diseños frente a los requisitos. Se repiten hasta cumplirlos.
+- Prueba de árbol (tree testing): los usuarios buscan contenidos en un menú que solo tiene texto; comprueba una estructura ya hecha. La ordenación de tarjetas sirve para crearla. Mapa de calor: zonas donde más se pulsa o se mira.
 
 ### 6. Confidencialidad y disponibilidad en el puesto de usuario
 | Objetivo | Medidas |
@@ -6780,6 +6871,7 @@ Cada fragmento se ha analizado con axe-core en Chromium. La columna «¿Lo detec
 - Un PDF de 2015 con el formulario de una ayuda todavía abierta: SÍ debe ser accesible, porque es necesario para una tarea administrativa activa (art. 3.4.a).
 - El streaming de un pleno: el directo está excluido. La grabación publicada después NO: es multimedia pregrabado y necesita subtítulos.
 - Primer informe a la Comisión el 23-12-2021 y después cada tres años: el segundo tocaba el 23-12-2024 y el siguiente, el 23-12-2027.
+- Seguimiento que hace la Administración (Decisión de Ejecución (UE) 2018/1524): simplificado, con herramientas automáticas y muchos sitios web, detecta incumplimientos; en profundidad, con revisión de una muestra más pequeña, comprueba todos los requisitos. El simplificado es solo para sitios web; el de profundidad, también para aplicaciones móviles.
 
 ### 12. Cómo lo pregunta el tribunal
 - Primera parte: artículos y plazos del RD 1112/2018 (contenido accesible del art. 3, 20 días hábiles del art. 12), a qué principio pertenece cada pauta, qué es ATAG, número y enunciado de las heurísticas de Nielsen, norma UNE-EN 301 549, SonarQube, clickjacking y validación de entradas.
@@ -6828,6 +6920,7 @@ Cada fragmento se ha analizado con axe-core en Chromium. La columna «¿Lo detec
 - **P:** Texto grande en WCAG **R:** 18 puntos, o 14 puntos en negrita. Contraste mínimo de 3:1 en AA.
 - **P:** Número de criterios de WCAG 2.1 y 2.2 **R:** 78 y 86.
 - **P:** Relación de contraste de negro sobre blanco **R:** 21:1, la máxima.
+- **P:** ¿Qué nivel WCAG tiene la lengua de signos? ¿Y la audiodescripción? **R:** Lengua de signos: AAA (1.2.6). Audiodescripción: AA (1.2.5).
 
 ### Preguntas oficiales reales INAP 2019-2025 (22 preguntas)
 1. **[2025]** De acuerdo con el artículo 3 del Real Decreto 1112/2018, de 7 de septiembre, sobre accesibilidad de los sitios web y aplicaciones para dispositivos móviles del sector público, indique la opción correcta acerca del contenido accesible de sitios web y apps móviles:
@@ -7104,7 +7197,27 @@ Secuencias ejecutadas con Git. Hay un fichero "y" añadido en el último commit.
 - SemVer: desde 2.4.1, corregir un error → 2.4.2; añadir una función compatible → 2.5.0; eliminar un método público → 3.0.0.
 - Workflow mínimo: on: [push] · jobs: test: runs-on: ubuntu-latest · steps: - uses: actions/checkout@v7 - run: mvn test. Sin checkout, la máquina no tiene el código.
 
-### 14. Cómo lo pregunta el tribunal del INAP
+### 14. Git avanzado, calidad del software y formas de desplegar
+Las órdenes de Git están ejecutadas.
+
+| Te piden | Orden | En qué te fijas |
+| --- | --- | --- |
+| Fusionar una rama cuando la de destino no ha avanzado | git merge rama | Git hace un avance rápido (fast-forward): mueve el puntero, sin commit de fusión. Con --no-ff se fuerza ese commit |
+| Llevar todos los cambios de una rama en UN solo commit | git merge --squash rama; git commit | Deja los cambios preparados: el commit lo haces tú. No queda registrado como fusión |
+| Encontrar qué commit introdujo un fallo | git bisect start MALO BUENO; git bisect run prueba.sh | Búsqueda binaria en el historial. Se termina con git bisect reset |
+| Saber quién cambió cada línea | git blame fichero | Muestra commit, autor y fecha de cada línea |
+| Recuperar un commit que parece perdido | git reflog; git reset --hard HEAD@{1} | El reflog es local y guarda por dónde ha pasado HEAD |
+| Incluir otro repositorio dentro del tuyo | git submodule add URL; git clone --recurse-submodules | Guarda un commit concreto del otro repositorio, no su última versión |
+
+- Prueba ALFA: la hacen usuarios o personal interno en las instalaciones de quien desarrolla. Prueba BETA: la hacen usuarios reales en su propio entorno, antes de la versión final. Prueba de humo: comprobación rápida de que lo básico arranca, antes de seguir probando.
+- Calidad del producto, ISO/IEC 25010:2023, nueve características: adecuación funcional, eficiencia de desempeño, compatibilidad, capacidad de interacción (antes, usabilidad), fiabilidad, seguridad (security), mantenibilidad, flexibilidad (antes, portabilidad) y protección (safety, nueva). La edición de 2011 tenía ocho.
+- CMMI, madurez de la organización: 1 inicial, 2 gestionado, 3 definido, 4 gestionado cuantitativamente y 5 en optimización.
+- Deuda técnica: coste futuro de haber elegido una solución rápida en vez de una buena. Se reduce refactorizando: mejorar el código por dentro sin cambiar lo que hace.
+- Formas de desplegar. Azul-verde (blue-green): dos entornos iguales; se cambia el tráfico de golpe y se puede volver atrás al momento. Canario (canary): la versión nueva llega primero a unos pocos usuarios. Gradual (rolling): se sustituyen los servidores por turnos. Interruptores de funcionalidad (feature flags): el código está desplegado, pero apagado.
+- Repositorio de artefactos (Nexus, Artifactory, GitHub Packages): guarda los binarios y paquetes que genera la compilación. El código fuente va en Git.
+- Agilidad a gran escala: SAFe, LeSS y Scrum of Scrums coordinan varios equipos.
+
+### 15. Cómo lo pregunta el tribunal del INAP
 - Git práctico: estado Staged, qué hace git commit, git clone, git fetch (descarga sin mezclar), git tag (listar etiquetas), git cherry-pick (traer un commit concreto), estructura interna (Objects, References, Index, Reflogs) y repositorio bare.
 - CI/CD y plataformas: ruta exacta de workflows de GitHub Actions (.github/workflows/*.yml o *.yaml), qué es una Pull Request, qué es Prettier (formateador), pom.xml (versión en Maven) y TFS/Azure DevOps (Microsoft).
 - Metodologías: 3 roles de Scrum, Sprint Retrospective (mejorar cómo trabaja el equipo), principio del Manifiesto Ágil (simplicidad = maximizar trabajo NO realizado; aceptar cambios tardíos), matriz RACI, procesos/pruebas de Métrica v3 (integración, rendimiento, Equipo de Proyecto en manuales).
@@ -7139,6 +7252,8 @@ Secuencias ejecutadas con Git. Hay un fichero "y" añadido en el último commit.
 - En un DFD, el ALMACÉN guarda información en reposo; el FLUJO la mueve. Un flujo de datos no une dos almacenes.
 - Pruebas de IMPLANTACIÓN: hardware y software en el entorno de operación. INTEGRACIÓN: componentes entre sí. ACEPTACIÓN: el usuario.
 - Rendimiento mide tiempos de respuesta; volumen, muchos datos; sobrecarga, el límite de los recursos.
+- git merge --squash no crea el commit: hay que hacerlo después.
+- Alfa, en casa del desarrollador; beta, en la del usuario.
 
 ### Flashcards de memorización rápida
 - **P:** ¿Qué significa el estado «Staged» en Git y qué comando lo pasa al repositorio local? **R:** Staged (Index) indica que los cambios están marcados para incluirse en la próxima instantánea; git commit guarda esa instantánea en el repositorio local.
@@ -7167,6 +7282,9 @@ Secuencias ejecutadas con Git. Hay un fichero "y" añadido en el último commit.
 - **P:** Fichero con el propósito del proyecto y cómo arrancarlo **R:** README.md. CODEOWNERS indica quién revisa cada parte.
 - **P:** Elementos de un DFD en Métrica v3 **R:** Entidad externa, proceso, proceso de control, almacén de datos, flujo de datos y flujo de control.
 - **P:** JUnit 5: ¿@BeforeEach o @BeforeAll? **R:** @BeforeEach se ejecuta antes de cada prueba; @BeforeAll, una sola vez antes de todas y en un método static. En NUnit: [SetUp] y [OneTimeSetUp].
+- **P:** ¿Qué hace git bisect? **R:** Busca con búsqueda binaria el commit que introdujo un fallo.
+- **P:** ¿Qué diferencia hay entre un despliegue azul-verde y uno canario? **R:** Azul-verde: dos entornos y cambio de todo el tráfico de golpe. Canario: primero un pequeño porcentaje de usuarios.
+- **P:** ¿Qué característica añadió ISO/IEC 25010:2023? **R:** La protección (safety). Además, usabilidad pasó a «capacidad de interacción» y portabilidad a «flexibilidad». Son nueve.
 
 ### Preguntas oficiales reales INAP 2019-2025 (25 preguntas)
 1. **[2025]** ¿Cuál de los siguientes NO es un producto orientado a las pruebas de software?
@@ -8704,6 +8822,8 @@ Conceptos y dimensiones de la seguridad, análisis y gestión de riesgos (MAGERI
 - Herramientas del CCN-CERT: LUCIA (gestión de ciberincidentes y ticketing de las entidades del ENS, federada con el CCN), PILAR (análisis de riesgos), INES (informe del estado de la seguridad), CARMEN (detección de amenazas persistentes avanzadas y movimiento lateral en el tráfico de red), EMMA (visibilidad y control de la red), MARTA (análisis avanzado de malware en entorno aislado), CLAUDIA y microCLAUDIA (protección del puesto y vacuna contra ransomware), REYES (ciberinteligencia) y sondas del Sistema de Alerta Temprana (SAT INET en la conexión a internet y SAT SARA en la Red SARA).
 - Centro de operaciones de seguridad (SOC) y SIEM (correlación de eventos: Splunk, Elastic, Microsoft Sentinel, Wazuh); EDR/XDR en los puestos.
 - Orden de volatilidad al recoger evidencias (RFC 3227), de lo que antes se pierde a lo que más dura: registros del procesador y caché → tablas de rutas y ARP, procesos y memoria → ficheros temporales → disco → registros y monitorización remotos → configuración física y topología → soportes de archivo. Por eso no se apaga el equipo antes de volcar la memoria.
+- Compartir información de amenazas. TLP 2.0 (semáforo): RED, solo las personas que la reciben; AMBER+STRICT, solo su organización; AMBER, su organización y sus clientes; GREEN, su comunidad; CLEAR, sin límite (antes se llamaba WHITE). IOC (indicador de compromiso): IP, dominio o resumen de un fichero que delata un ataque. STIX es el formato para describir amenazas y TAXII, el protocolo para intercambiarlas. YARA: reglas para reconocer malware.
+- Continuidad. BIA (análisis de impacto): qué procesos son críticos y cuánto pueden estar parados; de él salen el RTO y el RPO. Plan de continuidad (BCP): mantener la actividad de la organización. Plan de recuperación ante desastres (DRP): recuperar los sistemas informáticos; es una parte del anterior. Norma de continuidad: ISO 22301.
 
 ### 8. Control remoto de puestos de usuario
 - Permite al personal de soporte ver y manejar el equipo del usuario a distancia para resolver incidencias, instalar software o formar. Herramientas: Asistencia rápida de Windows, Escritorio remoto (RDP, TCP 3389), Microsoft Intune Remote Help, TeamViewer, AnyDesk, VNC, ConnectWise, y las consolas de Configuration Manager; en Linux, SSH y VNC.
@@ -8755,6 +8875,7 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - Ejemplo: activo de 100.000 €, exposición del 40 % y un incidente cada 5 años → SLE = 40.000 €; ARO = 0,2; ALE = 8.000 € al año. Una salvaguarda de 3.000 € al año que reduzca el ARO a 0,05 deja el ALE en 2.000 €: ahorra 6.000 €, 3.000 € netos.
 - Tratamiento: mitigar, transferir o compartir, evitar y aceptar. El riesgo residual lo acepta la DIRECCIÓN.
 - Distractores usados en examen como metodología de riesgos: PRICE3 y PRINCE2.
+- Otras normas de la familia ISO/IEC 27000, además de la 27001 y la 27002: 27005, gestión de riesgos de seguridad de la información; 27017, controles para servicios en la nube; 27701, gestión de la privacidad.
 
 ### 14. Criptografía: lo que se pregunta y lo que se confunde
 | Algoritmo | Tipo | Nota de examen |
@@ -8804,6 +8925,8 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - Bases de datos de vulnerabilidades: NVD, CVE. CVSS 3.x: ninguna (0), baja (0,1-3,9), media (4,0-6,9), alta (7,0-8,9) y crítica (9,0-10).
 - CCN-STIC 807 (noviembre de 2026) clasifica cada mecanismo como R (recomendado: seguro a largo plazo y resistente a la computación cuántica) o L (heredado: válido como máximo hasta el 31-12-2033). Son R: AES, ChaCha20-Poly1305, SHA-2, SHA-3, TLS 1.3, SSHv2, IKEv2 y los algoritmos poscuánticos ML-KEM (acuerdo de claves), ML-DSA y SLH-DSA (firma). Son L: RSA de 3072 bits o más, las curvas elípticas, Diffie-Hellman clásico, TLS 1.2 y WireGuard. RSA de 2048 bits queda fuera y SHA-1 solo se admite dentro de HMAC, como L.
 - Otras soluciones del CCN: AMPARO (implantación y conformidad del ENS), ELSA (exposición y superficie de ataque), IRIS (estado de la ciberseguridad), LORETO (almacenamiento en la nube), OLVIDO (borrado seguro), metaOLVIDO (limpieza de metadatos) y VANESA (vídeo en directo).
+- Herramientas que salen como opciones. Nessus y OpenVAS (Greenbone): análisis de vulnerabilidades. Nmap: descubrimiento de equipos y puertos. Metasploit: explotación. Burp Suite y OWASP ZAP: aplicaciones web. Wireshark y tcpdump: captura de tráfico. John the Ripper y Hashcat: descifrado de contraseñas.
+- SOAR: automatiza la respuesta con guías de actuación (playbooks). El SIEM detecta y avisa; el SOAR actúa. EDR vigila el puesto; XDR une puesto, red, correo y nube.
 
 ### 16. Ataques con nombre propio y cómo reconocerlos
 - Defacement o desfiguración: cambiar la apariencia de una web (preguntado).
@@ -8815,6 +8938,9 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - AMENAZA es la causa potencial de un incidente; VULNERABILIDAD, la debilidad que se aprovecha (preguntado).
 - Dimensiones en un caso práctico: base de datos corrupta y usuarios sin acceso → INTEGRIDAD y DISPONIBILIDAD (preguntado). Fuga de datos → confidencialidad. No saber quién lo hizo → trazabilidad.
 - Hash publicado junto a una descarga: garantiza la INTEGRIDAD del fichero (preguntado). Si el atacante controla la web, puede cambiar también el hash: por eso es mejor una firma.
+- Robo de credenciales en un dominio Windows. Pass-the-hash: entrar con el resumen NTLM sin conocer la contraseña. Kerberoasting: pedir tiques de servicio y descifrar fuera de línea la contraseña de la cuenta de servicio (lo evitan las gMSA). Golden ticket: fabricar tiques con la clave de la cuenta krbtgt, lo que da acceso total; se corrige cambiando esa contraseña DOS veces.
+- Pruebas de penetración: caja negra (sin información previa), gris (con información parcial) y blanca (con toda). Un análisis de vulnerabilidades solo las localiza; la prueba de penetración, además, las explota.
+- Esteganografía: ocultar que existe el mensaje, por ejemplo dentro de una imagen. La criptografía oculta su contenido, no su existencia.
 
 ### 17. CPD: cálculos y arquitecturas
 - Disponibilidad = MTBF / (MTBF + MTTR). Con 990 horas entre fallos y 10 de reparación: 99 %.
@@ -8867,6 +8993,8 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - MARIA hace análisis estático con varios antivirus; MARTA ejecuta en entorno aislado.
 - GOST es simétrico; ElGamal, asimétrico.
 - La Estrategia Nacional de Ciberseguridad vigente es la de 2019; en 2025 solo se aprobó el procedimiento para elaborar la siguiente.
+- ISO/IEC 27001 se certifica; la 27002 es una guía y no se certifica.
+- DRP: recuperar los sistemas. BCP: mantener el negocio; incluye al DRP.
 
 ### Flashcards de memorización rápida
 - **P:** OWASP Top 10:2025 (A01 a A10) **R:** Control de acceso, configuración incorrecta, cadena de suministro, fallos criptográficos, inyección, diseño inseguro, autenticación, integridad, registro y alerta, y condiciones excepcionales.
@@ -8886,6 +9014,9 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - **P:** IPS de tipo NBA **R:** Analiza el comportamiento de la red para detectar tráfico inusual.
 - **P:** CCN-STIC 807 (2026): ¿qué significa que RSA de 3072 bits sea «L»? **R:** Heredado (legacy): se admite solo a corto plazo, como máximo hasta el 31-12-2033, porque no resiste un ataque cuántico. Lo recomendado (R) para acordar claves es ML-KEM.
 - **P:** ¿Qué se recoge antes en un equipo comprometido? (RFC 3227) **R:** Lo más volátil: registros y caché, y después procesos, tablas de red y memoria. El disco va después.
+- **P:** En TLP 2.0, ¿con quién se puede compartir algo marcado AMBER? ¿Y AMBER+STRICT? **R:** AMBER: la propia organización y sus clientes que lo necesiten. AMBER+STRICT: solo la propia organización.
+- **P:** ¿Diferencia entre SIEM y SOAR? **R:** El SIEM recoge, relaciona y avisa. El SOAR automatiza la respuesta con guías de actuación.
+- **P:** ¿De qué análisis salen el RTO y el RPO? **R:** Del análisis de impacto en el negocio (BIA).
 
 ### Preguntas oficiales reales INAP 2019-2025 (44 preguntas)
 1. **[2025]** De acuerdo con el CCN-CERT, ¿cuál de los siguientes NO se considera un mecanismo de Autenticación Multi-Factor (MFA)?
@@ -9087,6 +9218,7 @@ Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o ca
 - Ventajas de la fibra: enorme ancho de banda, baja atenuación, inmunidad a interferencias electromagnéticas, no radia (más segura), ligera. Inconvenientes: conectorización y empalmes más delicados y caros.
 - Conectores de fibra: LC (el más habitual en centros de datos), SC, ST, MPO/MTP (multifibra para 40 y 100 Gbit/s). Transceptores enchufables: SFP (1 Gbit/s), SFP+ (10 Gbit/s), SFP28 (25 Gbit/s), QSFP+ (40 Gbit/s), QSFP28 (100 Gbit/s).
 - FTTH (fibra hasta el hogar) con redes GPON y XGS-PON: un único hilo de fibra se reparte mediante divisores ópticos pasivos entre varios usuarios.
+- Orden de los hilos en un RJ45. T568B: blanco-naranja, naranja, blanco-verde, azul, blanco-azul, verde, blanco-marrón, marrón. T568A: igual, pero intercambiando las parejas verde y naranja. Los dos extremos iguales: cable directo; uno de cada: cable cruzado, que hoy casi no hace falta porque los equipos lo detectan solos (Auto MDI-X).
 
 ### 4. Medios no guiados
 - En los medios no guiados (inalámbricos) la señal se propaga por el aire o el vacío y hacen falta antenas para emitirla y captarla. Las antenas pueden ser omnidireccionales o direccionales.
@@ -9159,6 +9291,7 @@ Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o ca
 - 5 GHz (Decisión de Ejecución (UE) 2022/179; en España, nota UN-128 del CNAF, leída en la redacción de la Orden ETD/625/2023). 5.150-5.250 MHz: interiores, con 200 mW, y desde 2023 también un uso limitado al aire libre, sin antena exterior fija; se permite dentro de coches y autobuses, con 40 mW. 5.250-5.350 MHz: solo dentro de edificios (tampoco en vehículos), 200 mW, con DFS. 5.470-5.725 MHz: interior y exterior, hasta 1 W, con DFS. En los dos últimos tramos, sin control de potencia (TPC) el límite baja a la mitad (3 dB). La DFS (selección dinámica de frecuencia) evita interferir con los radares.
 - 6 GHz, 5.945-6.425 MHz (Decisión de Ejecución (UE) 2021/1067; la Decisión (UE) 2025/913 sustituyó su anexo y mantiene estas potencias). Baja potencia en interiores (LPI): 23 dBm (200 mW), solo en interiores; vale en aviones y en trenes con ventanas metalizadas, pero no en coches. Muy baja potencia (VLP): 14 dBm (25 mW), dispositivos portátiles, en interiores y exteriores, pero no en drones.
 - 2,4 GHz (nota UN-85 del CNAF de 2026): 100 mW (20 dBm) para las redes de área local. Las potencias son siempre p.i.r.e., es decir, contando la ganancia de la antena.
+- SSID, nombre de la red; BSSID, la MAC de la radio de un punto de acceso; ESS, varios puntos de acceso con el mismo SSID entre los que el equipo se mueve (itinerancia).
 
 ### 9. Redes inalámbricas personales e IoT
 | Tecnología | Datos clave |
@@ -9260,6 +9393,7 @@ Son pocas fórmulas y se resuelven a mano si dominas las potencias de 2 y los de
 - **P:** Potencia de 0 dBm, 20 dBm y 30 dBm **R:** 1 mW, 100 mW y 1 W.
 - **P:** Banda de 6 GHz para wifi en España **R:** 5.945-6.425 MHz.
 - **P:** Potencia máxima del wifi en 2,4 GHz y en 5.470-5.725 MHz **R:** 100 mW en 2,4 GHz y 1 W en 5.470-5.725 MHz (p.i.r.e.).
+- **P:** ¿Qué son SSID y BSSID? **R:** SSID: el nombre de la red wifi. BSSID: la dirección MAC de la radio de un punto de acceso.
 
 ### Preguntas oficiales reales INAP 2019-2025 (25 preguntas)
 1. **[2025]** En el contexto de las redes de comunicaciones, ¿cuál es una característica definitoria de la conmutación de circuitos frente a la conmutación de paquetes?
@@ -9917,6 +10051,10 @@ Tema muy preguntado y con respuestas memorizables: códigos de estado HTTP, mét
 - Registros DNS: A (IPv4), AAAA (IPv6), CNAME (alias), MX (servidor de correo), NS (servidores de nombres de la zona), PTR (resolución inversa), SOA (inicio de autoridad: información básica de la zona, servidor primario, correo del responsable, número de serie y temporizadores), TXT (texto; SPF, DKIM, DMARC), SRV (servicios), CAA (qué CA puede emitir certificados para el dominio).
 - Comandos: nslookup y dig para consultar DNS; ipconfig /flushdns (Windows) para vaciar la caché DNS; ipconfig /displaydns para verla; en Linux con systemd, resolvectl flush-caches.
 - SFTP frente a FTPS: SFTP es un protocolo distinto que funciona sobre SSH por un único puerto (22); FTPS es el FTP de siempre protegido con TLS y usa varios puertos. AMBOS admiten autenticación con usuario y contraseña y con claves o certificados: es falso que SFTP use solo certificados y FTPS solo contraseña.
+- Servidores raíz del DNS: 13 identidades, de la A a la M (a.root-servers.net…), repartidas por el mundo en muchas copias mediante anycast. Dominios con ñ o tildes (IDN): se traducen a ASCII con Punycode; español.es es xn--espaol-zwa.es.
+- Bajo .es existen los de tercer nivel .com.es, .nom.es y .org.es, abiertos, y .gob.es y .edu.es, restringidos.
+- WebDAV: extensión de HTTP para editar ficheros en remoto; añade métodos como PROPFIND, MKCOL, COPY, MOVE y LOCK. RSS y Atom: canales de novedades en XML. robots.txt: indica a los buscadores qué no deben rastrear; no protege nada. sitemap.xml: lista las páginas que sí conviene indexar.
+- Web semántica: RDF describe datos como tripletas (sujeto, predicado, objeto); OWL define ontologías; SPARQL es el lenguaje de consulta. Es la base de los datos abiertos enlazados.
 
 ### 5. El protocolo HTTP
 HTTP (Hypertext Transfer Protocol) es el protocolo de aplicación de la web: cliente-servidor, basado en petición y respuesta y SIN ESTADO (cada petición es independiente; el estado se mantiene con cookies, sesiones o tokens). Una petición tiene línea de petición (método, URI, versión), cabeceras y cuerpo opcional; la respuesta, línea de estado (versión, código y frase), cabeceras y cuerpo.
@@ -9985,6 +10123,7 @@ TLS (Transport Layer Security) proporciona confidencialidad (cifrado simétrico)
 - SNI (Server Name Indication): el cliente indica el nombre del sitio en el ClientHello para que un mismo servidor aloje varios certificados. ECH (Encrypted Client Hello) lo cifra (RFC 9849, marzo de 2026).
 - Otras capas seguras: DTLS (TLS sobre UDP), STARTTLS (eleva a TLS una conexión en claro en SMTP, IMAP, LDAP), mTLS (autenticación mutua con certificado de cliente).
 - Qué cambia con la RFC 9846 (julio de 2026): sustituye a la RFC 8446 sin cambiar de versión y es compatible con ella; aclara textos y corrige erratas. El protocolo sigue siendo TLS 1.3. Las preguntas ya publicadas citan la RFC 8446: la respuesta es la misma.
+- ALPN: extensión de TLS con la que cliente y servidor acuerdan el protocolo de aplicación (h2, http/1.1, h3) durante la propia negociación.
 
 ### 9. Certificados y despliegue seguro de HTTPS
 - Certificado X.509 v3: número de serie, algoritmo de firma, emisor (CA), periodo de validez, sujeto (con el nombre de dominio en el campo SAN), clave PÚBLICA del sujeto, extensiones (uso de clave, restricciones) y firma de la CA. NUNCA contiene la clave privada, que se queda en el servidor.
@@ -10066,6 +10205,8 @@ Salidas obtenidas con OpenSSL 3 y curl contra un servidor de pruebas.
 - **P:** RTT hasta la primera respuesta: TLS 1.2, TLS 1.3 y HTTP/3 **R:** 4, 3 y 2 en una conexión nueva, sin contar el DNS.
 - **P:** Duración máxima de un certificado TLS público **R:** 200 días desde el 15-3-2026; 100 desde el 15-3-2027; 47 desde el 15-3-2029.
 - **P:** 502 frente a 504 **R:** 502: el servidor de detrás responde mal. 504: no responde a tiempo.
+- **P:** ¿Qué acuerda ALPN y qué indica SNI? **R:** ALPN, el protocolo de aplicación (h2, h3…). SNI, el nombre del sitio, para elegir el certificado.
+- **P:** ¿Qué son RDF y SPARQL? **R:** RDF: modelo de tripletas para describir datos. SPARQL: el lenguaje para consultarlos.
 
 ### Preguntas oficiales reales INAP 2019-2025 (21 preguntas)
 1. **[2025]** Según la categorización habitual de métodos HTTP, ¿cuál de los siguientes métodos es idempotente pero NO seguro?
@@ -10192,6 +10333,9 @@ El perímetro es la frontera entre la red de la organización y redes no confiab
 - Filtrado de salida (egress), además del de entrada: evita que equipos comprometidos se comuniquen con el exterior.
 - Alta disponibilidad: clúster de cortafuegos en activo-pasivo o activo-activo.
 - Otros elementos perimetrales: proxy directo con filtrado de contenidos, proxy inverso, pasarela de correo antispam, protección anti-DDoS, diodo de datos (comunicación en un solo sentido entre redes clasificadas).
+- UTM (gestión unificada de amenazas): un solo equipo con cortafuegos, antivirus, IPS, VPN y filtrado web. Es sencillo, pero también un único punto de fallo. El NGFW se centra en identificar aplicaciones y usuarios.
+- Contra direcciones de origen falsas (antispoofing): descartar en la entrada paquetes con origen interno o privado y, en la salida, los que no sean de la red propia (BCP 38). uRPF lo automatiza en los routers.
+- Contra DDoS: limpieza del tráfico en un centro especializado (scrubbing), reparto con anycast o CDN y, como último recurso, descartar todo lo dirigido a la víctima (blackhole).
 
 ### 3. Detección y prevención de intrusiones y vigilancia
 | Sistema | Qué hace |
@@ -10219,6 +10363,7 @@ El perímetro es la frontera entre la red de la organización y redes no confiab
 - Comprobar si un puerto está abierto: nc -v 10.0.4.22 422 (netcat), telnet IP puerto, Test-NetConnection -Port en PowerShell, nmap -p. Ver la configuración de una interfaz: ifconfig eth0 o, en sistemas modernos, ip addr show eth0.
 - Recomendaciones para el teletrabajo (CCN-CERT): equipos corporativos bastionados y actualizados, VPN con doble factor, privilegios de acceso remoto MÍNIMOS (nunca los mismos que en local por defecto), cifrado del disco, bloqueo de sesión, no usar redes públicas sin VPN, separar el uso personal y el profesional, y registro de las conexiones.
 - No exponer nunca directamente a Internet RDP (3389), SMB ni las interfaces de administración.
+- SASE: une en la nube la red (SD-WAN) y la seguridad: ZTNA (acceso solo a cada aplicación, no a toda la red), CASB (control del uso de aplicaciones en la nube) y SWG (navegación filtrada). La parte de seguridad, sin la red, se llama SSE.
 
 ### 6. Redes privadas virtuales (VPN)
 Una VPN crea un túnel cifrado sobre una red pública (Internet) para comunicar de forma segura una sede con otra (sitio a sitio) o un usuario con la red de la organización (acceso remoto). Aporta confidencialidad (cifrado simétrico como AES), integridad (HMAC o AEAD) y autenticación de los extremos (certificados, claves precompartidas, usuario con doble factor).
@@ -10417,6 +10562,7 @@ Montada en un laboratorio con un cortafuegos Linux y cinco equipos. Cadena de re
 - **P:** Ataques activos según mp.com.3 **R:** Alterar la información en tránsito, inyectar información espuria y secuestrar la sesión.
 - **P:** ¿Pasa por el cortafuegos el tráfico entre dos equipos de la misma subred? **R:** No: va directo por el conmutador. Hace falta cortafuegos de host o separar los segmentos.
 - **P:** nc responde «timed out» o «refused» **R:** Timed out: DROP o sin ruta. Refused: puerto cerrado o REJECT.
+- **P:** ¿En qué se diferencia ZTNA de una VPN clásica? **R:** ZTNA da acceso solo a la aplicación autorizada y vuelve a comprobar usuario y equipo; la VPN clásica conecta el equipo a la red.
 
 ### Preguntas oficiales reales INAP 2019-2025 (18 preguntas)
 1. **[2025]** Dentro de las amenazas dirigidas al puesto del usuario, ¿en qué consiste la técnica de "Pharming" para la obtención ilícita de credenciales?

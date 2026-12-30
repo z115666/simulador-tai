@@ -180,7 +180,28 @@ Tres procesos llegan en el instante 0 en este orden: P1 (5 unidades), P2 (3) y P
 - uniq solo elimina repetidas CONTIGUAS: con las líneas a, a, b, a deja tres. Para quitar todas, sort | uniq o sort -u.
 - tail sin opciones muestra las 10 últimas líneas; tail -n 3, las 3 últimas.
 
-### 15. Cómo lo pregunta el tribunal
+### 15. Guiones de shell y niveles de arranque
+Leer un guion corto de bash y saber qué escribe. Los ejemplos están ejecutados.
+
+| Elemento | Qué es | Ejemplo |
+| --- | --- | --- |
+| #!/bin/bash | Primera línea: qué intérprete ejecuta el guion | Hace falta permiso de ejecución: chmod +x s.sh y ./s.sh |
+| $0, $1, $2… | Nombre del guion y argumentos | ./s.sh uno dos: $1 es uno |
+| $#, "$@" | Número de argumentos; todos los argumentos | if [ $# -eq 0 ]; then echo "Falta el fichero" >&2; exit 1; fi |
+| $? | Código de salida de la última orden | 0 es correcto; cualquier otro valor, error |
+| $(orden) | Sustituye por la salida de la orden | hoy=$(date +%F) |
+| [ … ] (test) | Comprueba una condición | -f existe y es fichero, -d directorio; números: -eq, -ne, -gt, -lt; textos: = y != |
+| for y while | Bucles | for f in *.log; do gzip "$f"; done |
+| && y // | Encadenar según el resultado | make && ./app ejecuta app solo si make acaba bien; con //, solo si falla |
+| /dev/null | Descarta lo que se le envía | orden > /dev/null 2>&1 no muestra ni salida ni errores |
+| xargs | Convierte la entrada en argumentos de otra orden | find . -name "*.tmp" / xargs rm. Equivale a find . -name "*.tmp" -exec rm {} \; |
+
+- Niveles de ejecución de SysV y objetivos de systemd: 0, poweroff.target; 1, rescue.target (un solo usuario); 2, 3 y 4, multi-user.target (sin entorno gráfico); 5, graphical.target; 6, reboot.target. Se consulta con systemctl get-default.
+- Entre [ y la condición hay que dejar un espacio, y en una asignación NO puede haberlos: n=5 es correcto; n = 5, un error.
+- Entorno gráfico de Linux: X11 es el protocolo clásico y Wayland, el actual; GNOME y KDE Plasma son escritorios que funcionan encima.
+- WSL 2 ejecuta un núcleo Linux real dentro de Windows, en una máquina virtual ligera. WSL 1 traducía las llamadas al sistema.
+
+### 16. Cómo lo pregunta el tribunal
 - Definiciones: PCB, kernel, hilo, proceso zombie, quantum y planificador a corto plazo.
 - Órdenes y directorios de Linux: mv, chmod, tail, /etc y /boot.
 - Lectura de permisos: separa siempre en tres ternas y localiza a quién se refiere el enunciado (propietario, grupo u otros).
@@ -206,6 +227,7 @@ Tres procesos llegan en el instante 0 en este orden: P1 (5 unidades), P2 (3) y P
 - El sticky bit en /tmp impide borrar ficheros ajenos.
 - umask no es una resta aritmética: con 033, un fichero nace con 644.
 - Borrar el fichero original no rompe un enlace duro; sí rompe uno simbólico.
+- En un guion, el código de salida 0 significa que TODO ha ido bien.
 
 ### Flashcards de memorización rápida
 - **P:** ¿Qué es el PCB? **R:** Bloque de control de proceso: estructura con PID, estado, contador de programa, registros, memoria y E/S de un proceso.
@@ -229,6 +251,8 @@ Tres procesos llegan en el instante 0 en este orden: P1 (5 unidades), P2 (3) y P
 - **P:** Capas de la arquitectura de Android **R:** Núcleo Linux, HAL, bibliotecas nativas y ART, framework y aplicaciones.
 - **P:** Recursos mínimos para que n procesos que piden k unidades no se interbloqueen **R:** n × (k − 1) + 1.
 - **P:** SRTF **R:** Versión expulsiva de SJF: ejecuta siempre el proceso con menor tiempo restante.
+- **P:** En bash, ¿qué contienen $#, $? y "$@"? **R:** $#: número de argumentos. $?: código de salida de la última orden (0, correcto). "$@": todos los argumentos.
+- **P:** ¿A qué objetivos de systemd equivalen los niveles 3 y 5? **R:** El 3, a multi-user.target (sin gráficos); el 5, a graphical.target.
 
 ### Preguntas oficiales reales INAP 2019-2025 (32 preguntas)
 1. **[2025]** ¿Cuál es el kernel sobre el que se basa Android?

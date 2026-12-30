@@ -61,6 +61,9 @@ El perímetro es la frontera entre la red de la organización y redes no confiab
 - Filtrado de salida (egress), además del de entrada: evita que equipos comprometidos se comuniquen con el exterior.
 - Alta disponibilidad: clúster de cortafuegos en activo-pasivo o activo-activo.
 - Otros elementos perimetrales: proxy directo con filtrado de contenidos, proxy inverso, pasarela de correo antispam, protección anti-DDoS, diodo de datos (comunicación en un solo sentido entre redes clasificadas).
+- UTM (gestión unificada de amenazas): un solo equipo con cortafuegos, antivirus, IPS, VPN y filtrado web. Es sencillo, pero también un único punto de fallo. El NGFW se centra en identificar aplicaciones y usuarios.
+- Contra direcciones de origen falsas (antispoofing): descartar en la entrada paquetes con origen interno o privado y, en la salida, los que no sean de la red propia (BCP 38). uRPF lo automatiza en los routers.
+- Contra DDoS: limpieza del tráfico en un centro especializado (scrubbing), reparto con anycast o CDN y, como último recurso, descartar todo lo dirigido a la víctima (blackhole).
 
 ### 3. Detección y prevención de intrusiones y vigilancia
 | Sistema | Qué hace |
@@ -88,6 +91,7 @@ El perímetro es la frontera entre la red de la organización y redes no confiab
 - Comprobar si un puerto está abierto: nc -v 10.0.4.22 422 (netcat), telnet IP puerto, Test-NetConnection -Port en PowerShell, nmap -p. Ver la configuración de una interfaz: ifconfig eth0 o, en sistemas modernos, ip addr show eth0.
 - Recomendaciones para el teletrabajo (CCN-CERT): equipos corporativos bastionados y actualizados, VPN con doble factor, privilegios de acceso remoto MÍNIMOS (nunca los mismos que en local por defecto), cifrado del disco, bloqueo de sesión, no usar redes públicas sin VPN, separar el uso personal y el profesional, y registro de las conexiones.
 - No exponer nunca directamente a Internet RDP (3389), SMB ni las interfaces de administración.
+- SASE: une en la nube la red (SD-WAN) y la seguridad: ZTNA (acceso solo a cada aplicación, no a toda la red), CASB (control del uso de aplicaciones en la nube) y SWG (navegación filtrada). La parte de seguridad, sin la red, se llama SSE.
 
 ### 6. Redes privadas virtuales (VPN)
 Una VPN crea un túnel cifrado sobre una red pública (Internet) para comunicar de forma segura una sede con otra (sitio a sitio) o un usuario con la red de la organización (acceso remoto). Aporta confidencialidad (cifrado simétrico como AES), integridad (HMAC o AEAD) y autenticación de los extremos (certificados, claves precompartidas, usuario con doble factor).
@@ -286,6 +290,7 @@ Montada en un laboratorio con un cortafuegos Linux y cinco equipos. Cadena de re
 - **P:** Ataques activos según mp.com.3 **R:** Alterar la información en tránsito, inyectar información espuria y secuestrar la sesión.
 - **P:** ¿Pasa por el cortafuegos el tráfico entre dos equipos de la misma subred? **R:** No: va directo por el conmutador. Hace falta cortafuegos de host o separar los segmentos.
 - **P:** nc responde «timed out» o «refused» **R:** Timed out: DROP o sin ruta. Refused: puerto cerrado o REJECT.
+- **P:** ¿En qué se diferencia ZTNA de una VPN clásica? **R:** ZTNA da acceso solo a la aplicación autorizada y vuelve a comprobar usuario y equipo; la VPN clásica conecta el equipo a la red.
 
 ### Preguntas oficiales reales INAP 2019-2025 (18 preguntas)
 1. **[2025]** Dentro de las amenazas dirigidas al puesto del usuario, ¿en qué consiste la técnica de "Pharming" para la obtención ilícita de credenciales?

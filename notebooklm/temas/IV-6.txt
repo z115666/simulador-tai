@@ -67,6 +67,7 @@ Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o ca
 - Ventajas de la fibra: enorme ancho de banda, baja atenuación, inmunidad a interferencias electromagnéticas, no radia (más segura), ligera. Inconvenientes: conectorización y empalmes más delicados y caros.
 - Conectores de fibra: LC (el más habitual en centros de datos), SC, ST, MPO/MTP (multifibra para 40 y 100 Gbit/s). Transceptores enchufables: SFP (1 Gbit/s), SFP+ (10 Gbit/s), SFP28 (25 Gbit/s), QSFP+ (40 Gbit/s), QSFP28 (100 Gbit/s).
 - FTTH (fibra hasta el hogar) con redes GPON y XGS-PON: un único hilo de fibra se reparte mediante divisores ópticos pasivos entre varios usuarios.
+- Orden de los hilos en un RJ45. T568B: blanco-naranja, naranja, blanco-verde, azul, blanco-azul, verde, blanco-marrón, marrón. T568A: igual, pero intercambiando las parejas verde y naranja. Los dos extremos iguales: cable directo; uno de cada: cable cruzado, que hoy casi no hace falta porque los equipos lo detectan solos (Auto MDI-X).
 
 ### 4. Medios no guiados
 - En los medios no guiados (inalámbricos) la señal se propaga por el aire o el vacío y hacen falta antenas para emitirla y captarla. Las antenas pueden ser omnidireccionales o direccionales.
@@ -139,6 +140,7 @@ Un sistema de comunicación tiene un emisor (fuente y transmisor), un medio o ca
 - 5 GHz (Decisión de Ejecución (UE) 2022/179; en España, nota UN-128 del CNAF, leída en la redacción de la Orden ETD/625/2023). 5.150-5.250 MHz: interiores, con 200 mW, y desde 2023 también un uso limitado al aire libre, sin antena exterior fija; se permite dentro de coches y autobuses, con 40 mW. 5.250-5.350 MHz: solo dentro de edificios (tampoco en vehículos), 200 mW, con DFS. 5.470-5.725 MHz: interior y exterior, hasta 1 W, con DFS. En los dos últimos tramos, sin control de potencia (TPC) el límite baja a la mitad (3 dB). La DFS (selección dinámica de frecuencia) evita interferir con los radares.
 - 6 GHz, 5.945-6.425 MHz (Decisión de Ejecución (UE) 2021/1067; la Decisión (UE) 2025/913 sustituyó su anexo y mantiene estas potencias). Baja potencia en interiores (LPI): 23 dBm (200 mW), solo en interiores; vale en aviones y en trenes con ventanas metalizadas, pero no en coches. Muy baja potencia (VLP): 14 dBm (25 mW), dispositivos portátiles, en interiores y exteriores, pero no en drones.
 - 2,4 GHz (nota UN-85 del CNAF de 2026): 100 mW (20 dBm) para las redes de área local. Las potencias son siempre p.i.r.e., es decir, contando la ganancia de la antena.
+- SSID, nombre de la red; BSSID, la MAC de la radio de un punto de acceso; ESS, varios puntos de acceso con el mismo SSID entre los que el equipo se mueve (itinerancia).
 
 ### 9. Redes inalámbricas personales e IoT
 | Tecnología | Datos clave |
@@ -240,6 +242,7 @@ Son pocas fórmulas y se resuelven a mano si dominas las potencias de 2 y los de
 - **P:** Potencia de 0 dBm, 20 dBm y 30 dBm **R:** 1 mW, 100 mW y 1 W.
 - **P:** Banda de 6 GHz para wifi en España **R:** 5.945-6.425 MHz.
 - **P:** Potencia máxima del wifi en 2,4 GHz y en 5.470-5.725 MHz **R:** 100 mW en 2,4 GHz y 1 W en 5.470-5.725 MHz (p.i.r.e.).
+- **P:** ¿Qué son SSID y BSSID? **R:** SSID: el nombre de la red wifi. BSSID: la dirección MAC de la radio de un punto de acceso.
 
 ### Preguntas oficiales reales INAP 2019-2025 (25 preguntas)
 1. **[2025]** En el contexto de las redes de comunicaciones, ¿cuál es una característica definitoria de la conmutación de circuitos frente a la conmutación de paquetes?

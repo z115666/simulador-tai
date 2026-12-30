@@ -74,6 +74,7 @@ Una red neuronal artificial está formada por neuronas organizadas en capas (ent
 - Agentes: sistemas basados en un LLM que planifican y usan herramientas (búsquedas, APIs, ejecución de código) para completar tareas de varios pasos.
 - Alucinación: respuesta falsa pero verosímil. Se mitiga con RAG, citas a las fuentes, temperatura baja y revisión humana.
 - Modelos abiertos frente a cerrados: los de pesos abiertos pueden ejecutarse en infraestructura propia (útil para datos sensibles); los cerrados se usan como servicio en la nube.
+- MCP (Model Context Protocol): protocolo abierto para conectar modelos de lenguaje y agentes con herramientas y datos externos.
 
 ### 5. Ciclo de vida de un modelo y evaluación
 Un proyecto de aprendizaje automático sigue un ciclo: definir el problema, obtener y preparar los datos, entrenar, evaluar, desplegar y monitorizar. MLOps aplica las prácticas DevOps a este ciclo (versionado de datos y modelos, despliegue automatizado y vigilancia de la degradación o «deriva» del modelo).
@@ -91,6 +92,7 @@ Un proyecto de aprendizaje automático sigue un ciclo: definir el problema, obte
 - Datos de entrenamiento, validación (ajustar hiperparámetros) y prueba (evaluación final, nunca vista en el entrenamiento). La validación cruzada (k-fold) divide los datos en k partes y rota la de prueba.
 - Sobreajuste (overfitting): el modelo memoriza el entrenamiento y falla con datos nuevos (error bajo en entrenamiento y alto en prueba). Subajuste (underfitting): demasiado simple, falla en ambos. Remedios del sobreajuste: más datos, regularización, simplificar el modelo, parada temprana (early stopping) y dropout en redes.
 - Sesgo y varianza: un modelo simple tiene mucho sesgo; uno muy complejo, mucha varianza.
+- Matriz de confusión: tabla que cruza la clase real con la que predice el modelo. De ella salen VP (acierto en positivo), VN (acierto en negativo), FP (falsa alarma, error de tipo I) y FN (positivo que se escapa, error de tipo II), y todas las métricas de clasificación.
 
 ### 6. Tecnologías asociadas y áreas de aplicación
 - Procesamiento del lenguaje natural (PLN): traducción automática, resumen, clasificación de textos, análisis de sentimiento, extracción de entidades, asistentes conversacionales.
@@ -177,6 +179,8 @@ Bill Inmon define el data warehouse como una colección de datos orientada a tem
 - Ecosistema: Hadoop (HDFS como sistema de ficheros distribuido y MapReduce como modelo de procesamiento; YARN gestiona los recursos), Apache Spark (procesamiento en memoria, más rápido que MapReduce), Kafka (flujos de eventos), Hive (SQL sobre Hadoop) y bases NoSQL (tema II.5).
 - Data lake: almacena datos en bruto de cualquier formato con esquema en lectura (schema-on-read), frente al esquema en escritura (schema-on-write) del DW. Lakehouse: combina el data lake con las capacidades transaccionales y de rendimiento del DW. Data mesh: enfoque organizativo que reparte la propiedad de los datos por dominios.
 - Minería de datos: descubrir patrones en grandes volúmenes (clasificación, agrupamiento, asociación, detección de anomalías). Metodología CRISP-DM, seis fases: comprensión del negocio, comprensión de los datos, preparación de los datos, modelado, evaluación y despliegue. El orden no es rígido: se puede volver atrás. La elección de la técnica y el diseño de las pruebas pertenecen al MODELADO, no a la evaluación.
+- Gobierno del dato: quién decide y con qué reglas se usan los datos. Especificaciones UNE promovidas por la Oficina del Dato (2023): 0077, gobierno; 0078, gestión; 0079, gestión de la calidad; 0080, guía para evaluar la madurez de los tres anteriores; 0081, evaluación de la calidad de un conjunto de datos.
+- Datos maestros: los que comparten muchos sistemas (personas, órganos, municipios); se mantiene una única versión buena. Metadatos: datos sobre los datos (origen, formato, responsable). Linaje: el recorrido de un dato desde su origen hasta el informe.
 
 ### 12. OLTP, OLAP y operaciones sobre cubos
 | Característica | OLTP (transaccional) | OLAP (analítico) |
@@ -272,6 +276,8 @@ Un modelo revisa 1.000 solicitudes para detectar fraude. Hay 50 fraudes reales: 
 - **P:** k-NN frente a k-means **R:** k-NN: supervisado, vecinos más próximos. k-means: no supervisado, k grupos.
 - **P:** MAE frente a RMSE **R:** MAE: media de los errores absolutos. RMSE: raíz de la media de los cuadrados; penaliza más los errores grandes.
 - **P:** SCD tipos 4 a 7 **R:** 4 minidimensión; 5 minidimensión más outrigger de tipo 1; 6 = 1 + 2 + 3; 7, dos claves en los hechos.
+- **P:** En una matriz de confusión, ¿qué es un falso negativo? **R:** Un caso positivo que el modelo marca como negativo: por ejemplo, un fraude que no detecta. Baja la exhaustividad (recall).
+- **P:** ¿Qué cubren las especificaciones UNE 0077, 0078 y 0079? **R:** Gobierno del dato, gestión del dato y gestión de la calidad del dato.
 
 ### Preguntas oficiales reales INAP 2019-2025 (3 preguntas)
 1. **[2025]** En el modelo de datos dimensional de Kimball, una dimensión outrigger es:

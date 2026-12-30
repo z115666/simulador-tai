@@ -97,6 +97,8 @@ Conceptos y dimensiones de la seguridad, análisis y gestión de riesgos (MAGERI
 - Herramientas del CCN-CERT: LUCIA (gestión de ciberincidentes y ticketing de las entidades del ENS, federada con el CCN), PILAR (análisis de riesgos), INES (informe del estado de la seguridad), CARMEN (detección de amenazas persistentes avanzadas y movimiento lateral en el tráfico de red), EMMA (visibilidad y control de la red), MARTA (análisis avanzado de malware en entorno aislado), CLAUDIA y microCLAUDIA (protección del puesto y vacuna contra ransomware), REYES (ciberinteligencia) y sondas del Sistema de Alerta Temprana (SAT INET en la conexión a internet y SAT SARA en la Red SARA).
 - Centro de operaciones de seguridad (SOC) y SIEM (correlación de eventos: Splunk, Elastic, Microsoft Sentinel, Wazuh); EDR/XDR en los puestos.
 - Orden de volatilidad al recoger evidencias (RFC 3227), de lo que antes se pierde a lo que más dura: registros del procesador y caché → tablas de rutas y ARP, procesos y memoria → ficheros temporales → disco → registros y monitorización remotos → configuración física y topología → soportes de archivo. Por eso no se apaga el equipo antes de volcar la memoria.
+- Compartir información de amenazas. TLP 2.0 (semáforo): RED, solo las personas que la reciben; AMBER+STRICT, solo su organización; AMBER, su organización y sus clientes; GREEN, su comunidad; CLEAR, sin límite (antes se llamaba WHITE). IOC (indicador de compromiso): IP, dominio o resumen de un fichero que delata un ataque. STIX es el formato para describir amenazas y TAXII, el protocolo para intercambiarlas. YARA: reglas para reconocer malware.
+- Continuidad. BIA (análisis de impacto): qué procesos son críticos y cuánto pueden estar parados; de él salen el RTO y el RPO. Plan de continuidad (BCP): mantener la actividad de la organización. Plan de recuperación ante desastres (DRP): recuperar los sistemas informáticos; es una parte del anterior. Norma de continuidad: ISO 22301.
 
 ### 8. Control remoto de puestos de usuario
 - Permite al personal de soporte ver y manejar el equipo del usuario a distancia para resolver incidencias, instalar software o formar. Herramientas: Asistencia rápida de Windows, Escritorio remoto (RDP, TCP 3389), Microsoft Intune Remote Help, TeamViewer, AnyDesk, VNC, ConnectWise, y las consolas de Configuration Manager; en Linux, SSH y VNC.
@@ -148,6 +150,7 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - Ejemplo: activo de 100.000 €, exposición del 40 % y un incidente cada 5 años → SLE = 40.000 €; ARO = 0,2; ALE = 8.000 € al año. Una salvaguarda de 3.000 € al año que reduzca el ARO a 0,05 deja el ALE en 2.000 €: ahorra 6.000 €, 3.000 € netos.
 - Tratamiento: mitigar, transferir o compartir, evitar y aceptar. El riesgo residual lo acepta la DIRECCIÓN.
 - Distractores usados en examen como metodología de riesgos: PRICE3 y PRINCE2.
+- Otras normas de la familia ISO/IEC 27000, además de la 27001 y la 27002: 27005, gestión de riesgos de seguridad de la información; 27017, controles para servicios en la nube; 27701, gestión de la privacidad.
 
 ### 14. Criptografía: lo que se pregunta y lo que se confunde
 | Algoritmo | Tipo | Nota de examen |
@@ -197,6 +200,8 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - Bases de datos de vulnerabilidades: NVD, CVE. CVSS 3.x: ninguna (0), baja (0,1-3,9), media (4,0-6,9), alta (7,0-8,9) y crítica (9,0-10).
 - CCN-STIC 807 (noviembre de 2026) clasifica cada mecanismo como R (recomendado: seguro a largo plazo y resistente a la computación cuántica) o L (heredado: válido como máximo hasta el 31-12-2033). Son R: AES, ChaCha20-Poly1305, SHA-2, SHA-3, TLS 1.3, SSHv2, IKEv2 y los algoritmos poscuánticos ML-KEM (acuerdo de claves), ML-DSA y SLH-DSA (firma). Son L: RSA de 3072 bits o más, las curvas elípticas, Diffie-Hellman clásico, TLS 1.2 y WireGuard. RSA de 2048 bits queda fuera y SHA-1 solo se admite dentro de HMAC, como L.
 - Otras soluciones del CCN: AMPARO (implantación y conformidad del ENS), ELSA (exposición y superficie de ataque), IRIS (estado de la ciberseguridad), LORETO (almacenamiento en la nube), OLVIDO (borrado seguro), metaOLVIDO (limpieza de metadatos) y VANESA (vídeo en directo).
+- Herramientas que salen como opciones. Nessus y OpenVAS (Greenbone): análisis de vulnerabilidades. Nmap: descubrimiento de equipos y puertos. Metasploit: explotación. Burp Suite y OWASP ZAP: aplicaciones web. Wireshark y tcpdump: captura de tráfico. John the Ripper y Hashcat: descifrado de contraseñas.
+- SOAR: automatiza la respuesta con guías de actuación (playbooks). El SIEM detecta y avisa; el SOAR actúa. EDR vigila el puesto; XDR une puesto, red, correo y nube.
 
 ### 16. Ataques con nombre propio y cómo reconocerlos
 - Defacement o desfiguración: cambiar la apariencia de una web (preguntado).
@@ -208,6 +213,9 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - AMENAZA es la causa potencial de un incidente; VULNERABILIDAD, la debilidad que se aprovecha (preguntado).
 - Dimensiones en un caso práctico: base de datos corrupta y usuarios sin acceso → INTEGRIDAD y DISPONIBILIDAD (preguntado). Fuga de datos → confidencialidad. No saber quién lo hizo → trazabilidad.
 - Hash publicado junto a una descarga: garantiza la INTEGRIDAD del fichero (preguntado). Si el atacante controla la web, puede cambiar también el hash: por eso es mejor una firma.
+- Robo de credenciales en un dominio Windows. Pass-the-hash: entrar con el resumen NTLM sin conocer la contraseña. Kerberoasting: pedir tiques de servicio y descifrar fuera de línea la contraseña de la cuenta de servicio (lo evitan las gMSA). Golden ticket: fabricar tiques con la clave de la cuenta krbtgt, lo que da acceso total; se corrige cambiando esa contraseña DOS veces.
+- Pruebas de penetración: caja negra (sin información previa), gris (con información parcial) y blanca (con toda). Un análisis de vulnerabilidades solo las localiza; la prueba de penetración, además, las explota.
+- Esteganografía: ocultar que existe el mensaje, por ejemplo dentro de una imagen. La criptografía oculta su contenido, no su existencia.
 
 ### 17. CPD: cálculos y arquitecturas
 - Disponibilidad = MTBF / (MTBF + MTTR). Con 990 horas entre fallos y 10 de reparación: 99 %.
@@ -260,6 +268,8 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - MARIA hace análisis estático con varios antivirus; MARTA ejecuta en entorno aislado.
 - GOST es simétrico; ElGamal, asimétrico.
 - La Estrategia Nacional de Ciberseguridad vigente es la de 2019; en 2025 solo se aprobó el procedimiento para elaborar la siguiente.
+- ISO/IEC 27001 se certifica; la 27002 es una guía y no se certifica.
+- DRP: recuperar los sistemas. BCP: mantener el negocio; incluye al DRP.
 
 ### Flashcards de memorización rápida
 - **P:** OWASP Top 10:2025 (A01 a A10) **R:** Control de acceso, configuración incorrecta, cadena de suministro, fallos criptográficos, inyección, diseño inseguro, autenticación, integridad, registro y alerta, y condiciones excepcionales.
@@ -279,6 +289,9 @@ OWASP (Open Worldwide Application Security Project) publicó la octava edición 
 - **P:** IPS de tipo NBA **R:** Analiza el comportamiento de la red para detectar tráfico inusual.
 - **P:** CCN-STIC 807 (2026): ¿qué significa que RSA de 3072 bits sea «L»? **R:** Heredado (legacy): se admite solo a corto plazo, como máximo hasta el 31-12-2033, porque no resiste un ataque cuántico. Lo recomendado (R) para acordar claves es ML-KEM.
 - **P:** ¿Qué se recoge antes en un equipo comprometido? (RFC 3227) **R:** Lo más volátil: registros y caché, y después procesos, tablas de red y memoria. El disco va después.
+- **P:** En TLP 2.0, ¿con quién se puede compartir algo marcado AMBER? ¿Y AMBER+STRICT? **R:** AMBER: la propia organización y sus clientes que lo necesiten. AMBER+STRICT: solo la propia organización.
+- **P:** ¿Diferencia entre SIEM y SOAR? **R:** El SIEM recoge, relaciona y avisa. El SOAR automatiza la respuesta con guías de actuación.
+- **P:** ¿De qué análisis salen el RTO y el RPO? **R:** Del análisis de impacto en el negocio (BIA).
 
 ### Preguntas oficiales reales INAP 2019-2025 (44 preguntas)
 1. **[2025]** De acuerdo con el CCN-CERT, ¿cuál de los siguientes NO se considera un mecanismo de Autenticación Multi-Factor (MFA)?

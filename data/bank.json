@@ -1376,7 +1376,7 @@
    "id": "P092",
    "b": "III",
    "t": 7,
-   "q": "La política del navegador que impide por defecto peticiones entre orígenes distintos se flexibiliza mediante:",
+   "q": "La política del mismo origen impide por defecto que un script lea la respuesta de otro origen. ¿Qué mecanismo permite al servidor autorizarlo?",
    "o": [
     "CSRF",
     "CORS",
@@ -1384,7 +1384,7 @@
     "XSS"
    ],
    "c": 1,
-   "e": "Cross-Origin Resource Sharing.",
+   "e": "Cross-Origin Resource Sharing: el servidor responde con Access-Control-Allow-Origin. CSRF y XSS son ataques; SSO, inicio de sesión único.",
    "src": "propia"
   },
   {
@@ -3371,7 +3371,7 @@
    "id": "P225",
    "b": "I",
    "t": 5,
-   "q": "El documento en el que se determinan las modalidades de intervención más adecuadas para la persona dependiente se denomina:",
+   "q": "El documento en el que se determinan las modalidades de cuidados y apoyos acordes a la voluntad y las preferencias de la persona en situación de dependencia se denomina:",
    "o": [
     "Baremo de Valoración de la Dependencia",
     "Programa Individual de Atención",
@@ -3379,7 +3379,7 @@
     "Plan Personal de Autonomía"
    ],
    "c": 1,
-   "e": "Tras la valoración del grado se elabora el PIA.",
+   "e": "Art. 29 de la Ley 39/2006, redactado por la Ley 4/2026. Lo establecen los servicios sociales de acuerdo con la persona y a propuesta de esta, tras reconocer el grado.",
    "src": "propia"
   },
   {
@@ -3703,8 +3703,8 @@
    "t": 7,
    "q": "La designación de un Delegado de Protección de Datos es obligatoria:",
    "o": [
-    "En todas las autoridades y organismos públicos",
-    "Solo en empresas de más de 250 trabajadores",
+    "En todas las autoridades y organismos públicos, salvo los tribunales en su función judicial",
+    "Solo en empresas de más de 250 trabajadores y en las que traten datos de menores",
     "Únicamente si lo exige la AEPD",
     "Solo en el sector sanitario"
    ],
@@ -4541,7 +4541,7 @@
    "id": "P303",
    "b": "II",
    "t": 2,
-   "q": "La resolución QHD o 2K (1440p) corresponde a:",
+   "q": "La resolución QHD (1440p) corresponde a:",
    "o": [
     "1280 × 720 píxeles",
     "1920 × 1080 píxeles",
@@ -6416,7 +6416,7 @@
    "id": "P428",
    "b": "III",
    "t": 7,
-   "q": "Una aplicación web progresiva (PWA) requiere, entre otros elementos:",
+   "q": "¿Qué elementos caracterizan a una aplicación web progresiva (PWA)?",
    "o": [
     "HTTPS, un manifiesto web y un service worker",
     "HTTPS, PHP y una base de datos",
@@ -6424,7 +6424,7 @@
     "Un complemento del navegador"
    ],
    "c": 0,
-   "e": "Así puede instalarse y funcionar sin conexión.",
+   "e": "Así puede instalarse y funcionar sin conexión. El service worker es lo que da el funcionamiento sin conexión; Chrome ya no lo exige para instalarla.",
    "src": "propia"
   },
   {
@@ -7226,7 +7226,7 @@
    "id": "P482",
    "b": "IV",
    "t": 5,
-   "q": "Según la TIA-942, un CPD Tier III se caracteriza por ser:",
+   "q": "Según la clasificación del Uptime Institute, un CPD Tier III se caracteriza por ser:",
    "o": [
     "Tolerante a fallos, con dos rutas activas a la vez",
     "Con componentes redundantes y una sola ruta de distribución",
@@ -7234,7 +7234,7 @@
     "Mantenible de forma concurrente: permite intervenir en los equipos sin parar el servicio"
    ],
    "c": 3,
-   "e": "El Tier IV es tolerante a fallos.",
+   "e": "El Tier IV es tolerante a fallos. La TIA-942 usa cuatro niveles parecidos, que desde 2014 llama Rated-1 a Rated-4 en lugar de Tier.",
    "src": "propia"
   },
   {
@@ -7856,7 +7856,7 @@
    "id": "P524",
    "b": "IV",
    "t": 10,
-   "q": "La agregación de varios enlaces físicos en uno lógico se define en el estándar:",
+   "q": "La agregación de varios enlaces físicos en uno lógico se definió por primera vez en el estándar:",
    "o": [
     "IEEE 802.3af",
     "IEEE 802.3ad",
@@ -7864,7 +7864,7 @@
     "IEEE 802.1Q"
    ],
    "c": 1,
-   "e": "802.3ad define LACP y hoy está en IEEE 802.1AX. Aumenta el ancho de banda y la redundancia. 802.3af es PoE; 802.1X, control de acceso por puerto; 802.1Q, etiquetado de VLAN.",
+   "e": "802.3ad (2000) definió LACP; desde 2008 está en IEEE 802.1AX, que es el vigente. 802.3af es PoE; 802.1X, control de acceso por puerto; 802.1Q, etiquetado de VLAN.",
    "src": "propia"
   },
   {
@@ -8144,12 +8144,12 @@
    "q": "Un servidor de 4 núcleos muestra una carga media de 8,00 de forma sostenida. ¿Qué indica?",
    "o": [
     "Que la CPU trabaja al 8 % de su capacidad",
-    "Que la carga duplica la capacidad de la CPU",
+    "Que hay, de media, el doble de procesos activos o en espera que núcleos",
     "Que el equipo trabaja a la mitad de su capacidad",
     "Que hay 8 usuarios conectados al sistema"
    ],
    "c": 1,
-   "e": "La carga media se compara con el número de núcleos. En Linux incluye también procesos en espera de E/S.",
+   "e": "La carga media se compara con el número de núcleos: 8 entre 4 es 2. En Linux incluye también procesos en espera de disco, así que hay que mirar vmstat o iostat antes de culpar a la CPU.",
    "src": "propia"
   },
   {
@@ -8636,7 +8636,7 @@
    "id": "P576",
    "b": "II",
    "t": 1,
-   "q": "¿Cuántos bits de control necesita un código Hamming para 8 bits de datos?",
+   "q": "¿Cuántos bits de control necesita un código Hamming para corregir un error en 8 bits de datos?",
    "o": [
     "8",
     "5",
@@ -8644,7 +8644,7 @@
     "3"
    ],
    "c": 2,
-   "e": "2 elevado a r debe ser mayor o igual que 8 + r + 1: con r = 4, 16 ≥ 13.",
+   "e": "2 elevado a r debe ser mayor o igual que 8 + r + 1: con r = 4, 16 ≥ 13. Para detectar además errores dobles se añade un bit de paridad: 5.",
    "src": "propia"
   },
   {
@@ -10181,7 +10181,7 @@
    "id": "P679",
    "b": "III",
    "t": 8,
-   "q": "Un botón gris claro sobre blanco tiene un contraste de 3,2:1, con texto de tamaño normal. ¿Cumple el nivel AA de las WCAG?",
+   "q": "El texto de un botón, de tamaño normal, es gris claro y tiene un contraste de 3,2:1 con el fondo del botón. ¿Cumple el nivel AA de las WCAG?",
    "o": [
     "Sí, porque los botones están exentos",
     "Sí, porque supera 3:1",
@@ -10189,7 +10189,7 @@
     "No, porque necesita al menos 7:1"
    ],
    "c": 2,
-   "e": "3:1 basta solo para el texto grande. 7:1 es el nivel AAA.",
+   "e": "3:1 basta solo para el texto grande (1.4.3) y para los elementos gráficos y bordes de los controles (1.4.11). 7:1 es el nivel AAA.",
    "src": "propia"
   },
   {
@@ -10933,13 +10933,13 @@
    "t": 8,
    "q": "En la URL https://sede.ejemplo.es:8443/tramites?id=7#paso2, ¿qué parte no se envía al servidor?",
    "o": [
-    "La cabecera Host",
+    "sede.ejemplo.es",
     "#paso2",
     "/tramites",
     "?id=7"
    ],
    "c": 1,
-   "e": "El fragmento lo interpreta el navegador.",
+   "e": "El fragmento lo interpreta el navegador. El nombre sí se envía, en la cabecera Host; la ruta y los parámetros van en la primera línea de la petición.",
    "src": "propia"
   },
   {
@@ -12176,7 +12176,7 @@
    "id": "P812",
    "b": "IV",
    "t": 2,
-   "q": "Una organización guarda la copia de seguridad en otra carpeta de la misma cabina. ¿Qué parte de la regla 3-2-1 incumple?",
+   "q": "Una organización guarda dos copias de seguridad en otra carpeta de la misma cabina que los datos. ¿Qué parte de la regla 3-2-1 incumple?",
    "o": [
     "El segundo medio y la copia fuera de la sede",
     "Solo el número de copias de los datos",
@@ -12184,7 +12184,7 @@
     "Solo la frecuencia con que se hacen"
    ],
    "c": 0,
-   "e": "Si falla la cabina se pierden los datos y la copia. Hacen falta tres copias, en dos medios y una fuera.",
+   "e": "Hay tres ejemplares (los datos y dos copias), pero todos en el mismo equipo: si falla la cabina se pierde todo. La regla pide tres ejemplares, en dos medios y uno fuera.",
    "src": "propia"
   },
   {
@@ -12315,7 +12315,7 @@
    "o": [
     "Cambiar la contraseña del almacén de claves",
     "Esperar a su caducidad y no renovarlo",
-    "Revocarlo, para que conste en la CRL y en OCSP",
+    "Revocarlo, para que conste en la CRL o en OCSP",
     "Volver a firmarlo con la misma clave pública"
    ],
    "c": 2,
@@ -12476,7 +12476,7 @@
    "id": "P832",
    "b": "IV",
    "t": 3,
-   "q": "Un Pod aparece en estado Pending. ¿Qué significa?",
+   "q": "kubectl get pods muestra un Pod en estado Pending y su evento es FailedScheduling. ¿Qué significa?",
    "o": [
     "El Service no tiene dirección IP asignada",
     "La imagen no existe en el registro",
@@ -12484,7 +12484,7 @@
     "Ningún nodo puede alojarlo todavía"
    ],
    "c": 3,
-   "e": "El planificador no encuentra un nodo que cumpla sus requisitos. kubectl describe pod indica el motivo.",
+   "e": "El planificador no encuentra un nodo que cumpla sus requisitos; kubectl describe pod indica el motivo. Si fallara la imagen, se vería ErrImagePull o ImagePullBackOff; si el contenedor cayera una y otra vez, CrashLoopBackOff.",
    "src": "propia"
   },
   {
@@ -12716,15 +12716,15 @@
    "id": "P848",
    "b": "IV",
    "t": 8,
-   "q": "Se ejecuta openssl s_client -connect www.ejemplo.es:443 -tls1_1 y termina con «Cipher is (NONE)». ¿Cómo se interpreta?",
+   "q": "Con un cliente que sí tiene habilitado TLS 1.1 se ejecuta openssl s_client -connect www.ejemplo.es:443 -tls1_1 y termina con «Cipher is (NONE)». ¿Cómo se interpreta?",
    "o": [
     "El certificado del servidor ha caducado o es autofirmado",
-    "No se ha negociado TLS 1.1, que es lo deseable",
+    "El servidor ha rechazado TLS 1.1, que es lo deseable",
     "El servidor ofrece HTTPS sin cifrar las comunicaciones",
     "El servidor solo admite TLS 1.1 y falta indicar la suite"
    ],
    "c": 1,
-   "e": "TLS 1.1 está retirado por la RFC 8996. Que no se pueda negociar es el resultado correcto.",
+   "e": "TLS 1.1 está retirado por la RFC 8996. Ojo: un OpenSSL reciente bloquea por sí mismo TLS 1.1 y da el mismo resultado aunque el servidor lo acepte. Para probar de verdad el servidor se añade -cipher 'ALL:@SECLEVEL=0'.",
    "src": "propia"
   },
   {
@@ -14010,7 +14010,7 @@
    "o": [
     "Se continúa con la tramitación",
     "Se le tiene por desistido",
-    "Se archiva la queja sin más trámite",
+    "Se reinicia el plazo de respuesta",
     "Se amplía el plazo a veinte días hábiles"
    ],
    "c": 0,
@@ -14756,7 +14756,7 @@
    "id": "P984",
    "b": "I",
    "t": 1,
-   "q": "El Congreso aprueba una reforma por el art. 167 con 240 votos. El Senado, tras la Comisión paritaria, no llega a los tres quintos, pero sí a la mayoría absoluta. ¿Resultado?",
+   "q": "Una reforma se tramita por el art. 167. Tras la Comisión paritaria, el Senado no llega a los tres quintos, pero sí a la mayoría absoluta. El Congreso vota entonces el texto y obtiene 240 votos a favor. ¿Resultado?",
    "o": [
     "La reforma exige disolver las Cortes",
     "La reforma exige una tercera votación",
@@ -15491,7 +15491,7 @@
    "id": "P1033",
    "b": "III",
    "t": 9,
-   "q": "Tareas: A (4 días), B (3, tras A), C (6, tras A), D (2, tras B), E (3, tras C y D) y F (1, tras E). ¿Cuánta holgura tiene la tarea B?",
+   "q": "Tareas: A (4 días), B (3, tras A), C (6, tras A), D (2, tras B), E (3, tras C y D) y F (1, tras E). ¿Cuánta holgura TOTAL tiene la tarea B?",
    "o": [
     "0 días",
     "1 día",
@@ -15499,7 +15499,7 @@
     "3 días"
    ],
    "c": 1,
-   "e": "Camino crítico: A-C-E-F = 14 días. El camino A-B-D-E-F dura 13, así que B y D tienen 14 - 13 = 1 día de holgura.",
+   "e": "Camino crítico: A-C-E-F = 14 días. El camino A-B-D-E-F dura 13, así que B y D tienen 14 - 13 = 1 día de holgura. La holgura libre de B, lo que puede retrasarse sin mover a D, es 0.",
    "src": "propia"
   },
   {
@@ -15626,7 +15626,7 @@
    "id": "P1042",
    "b": "II",
    "t": 3,
-   "q": "En un árbol B de orden 5, ¿cuántos hijos tiene como mínimo un nodo interno que no sea la raíz?",
+   "q": "En un árbol B de orden 5 (máximo, 5 hijos por nodo), ¿cuántos hijos tiene como mínimo un nodo interno que no sea la raíz?",
    "o": [
     "2",
     "5",
@@ -16601,7 +16601,7 @@
    "id": "P1107",
    "b": "IV",
    "t": 10,
-   "q": "Dos routers comparten la IP virtual 10.0.0.1 con HSRP. El primero tiene prioridad 120 y el segundo, 100. ¿Cuál reenvía el tráfico?",
+   "q": "Dos routers arrancan a la vez y comparten la IP virtual 10.0.0.1 con HSRP. El primero tiene prioridad 120 y el segundo, 100. ¿Cuál reenvía el tráfico?",
    "o": [
     "El de prioridad 120",
     "Los dos, repartiéndose los paquetes",
@@ -16609,7 +16609,7 @@
     "El de prioridad 100"
    ],
    "c": 0,
-   "e": "En HSRP y VRRP gana la prioridad más alta, al revés que en STP. Solo reenvía el activo; el que reparte la carga es GLBP.",
+   "e": "En HSRP y VRRP gana la prioridad más alta, al revés que en STP. Solo reenvía el activo; el que reparte la carga es GLBP. Si el de 100 ya estuviera activo, seguiría siéndolo salvo que el otro tenga preempt.",
    "src": "propia"
   },
   {
@@ -17136,6 +17136,456 @@
    "c": 0,
    "e": "La orden no existe en PowerShell 7; Microsoft solo la documenta para Windows PowerShell 5.1. Alternativas válidas en cmd: nltest y netdom.",
    "src": "propia"
+  },
+  {
+   "id": "P1143",
+   "b": "III",
+   "t": 3,
+   "q": "Una consulta agrupa por GROUP BY ROLLUP (provincia, anio). ¿Qué subtotal NO aparece en el resultado?",
+   "o": [
+    "El de cada provincia, sumando todos los años",
+    "El total general",
+    "El de cada pareja de provincia y año",
+    "El de cada año, sumando todas las provincias"
+   ],
+   "c": 3,
+   "e": "ROLLUP va quitando columnas por la derecha: (provincia, anio), (provincia) y total. Para tener también el subtotal por año hace falta CUBE.",
+   "src": "propia"
+  },
+  {
+   "id": "P1144",
+   "b": "III",
+   "t": 3,
+   "q": "En PostgreSQL, ¿qué cláusula permite insertar una fila y, si la clave ya existe, actualizarla?",
+   "o": [
+    "ON CONFLICT … DO UPDATE",
+    "INSERT OR REPLACE",
+    "WHEN NOT MATCHED THEN UPDATE",
+    "ON DUPLICATE KEY UPDATE"
+   ],
+   "c": 0,
+   "e": "ON DUPLICATE KEY UPDATE es de MySQL; INSERT OR REPLACE, de SQLite. En MERGE, la fila que no coincide (NOT MATCHED) se inserta, no se actualiza.",
+   "src": "propia"
+  },
+  {
+   "id": "P1145",
+   "b": "III",
+   "t": 3,
+   "q": "En PL/SQL, un SELECT … INTO no encuentra ninguna fila. ¿Qué ocurre?",
+   "o": [
+    "La variable toma el valor NULL y el bloque continúa",
+    "Se lanza la excepción TOO_MANY_ROWS",
+    "Se lanza la excepción NO_DATA_FOUND",
+    "La variable conserva su valor y SQL%ROWCOUNT vale −1"
+   ],
+   "c": 2,
+   "e": "TOO_MANY_ROWS se lanza en el caso contrario, cuando hay más de una fila.",
+   "src": "propia"
+  },
+  {
+   "id": "P1146",
+   "b": "III",
+   "t": 3,
+   "q": "Un trigger de fila de Oracle consulta la misma tabla que lo ha disparado. ¿Qué error es el habitual?",
+   "o": [
+    "Interbloqueo (ORA-00060)",
+    "Nombre de columna no válido (ORA-00904)",
+    "Clave única duplicada (ORA-00001)",
+    "Tabla mutante (ORA-04091)"
+   ],
+   "c": 3,
+   "e": "La tabla está a medio cambiar y Oracle impide leerla desde un trigger de fila. Se resuelve con un trigger de sentencia o compuesto.",
+   "src": "propia"
+  },
+  {
+   "id": "P1147",
+   "b": "III",
+   "t": 3,
+   "q": "¿Qué hace WITH GRANT OPTION en una sentencia GRANT?",
+   "o": [
+    "Concede el privilegio también sobre las tablas que se creen después",
+    "Limita el privilegio a la sesión en curso",
+    "Obliga a que el administrador confirme cada concesión posterior",
+    "Permite a quien recibe el privilegio concederlo a otros usuarios"
+   ],
+   "c": 3,
+   "e": "Para retirarlo también a quienes lo recibieron en cadena se usa REVOKE … CASCADE.",
+   "src": "propia"
+  },
+  {
+   "id": "P1148",
+   "b": "III",
+   "t": 9,
+   "q": "Quieres llevar a main los 12 commits de una rama como uno solo. ¿Qué secuencia es correcta?",
+   "o": [
+    "git merge --no-ff rama y después git push",
+    "git cherry-pick rama y después git merge",
+    "git rebase --hard main y después git commit",
+    "git merge --squash rama y después git commit"
+   ],
+   "c": 3,
+   "e": "--squash prepara los cambios, pero no crea el commit. --no-ff crea un commit de fusión y conserva los 12.",
+   "src": "propia"
+  },
+  {
+   "id": "P1149",
+   "b": "III",
+   "t": 9,
+   "q": "Una prueba que pasaba hace 200 commits ahora falla. ¿Qué orden de Git localiza antes el commit culpable?",
+   "o": [
+    "git blame",
+    "git log --oneline",
+    "git bisect",
+    "git diff HEAD~200"
+   ],
+   "c": 2,
+   "e": "Hace una búsqueda binaria: con 200 commits bastan unas 8 comprobaciones. git blame dice quién cambió cada línea, pero no qué rompió la prueba.",
+   "src": "propia"
+  },
+  {
+   "id": "P1150",
+   "b": "III",
+   "t": 9,
+   "q": "La nueva versión se ofrece primero al 5 % de los usuarios y, si no hay errores, se amplía. ¿Qué tipo de despliegue es?",
+   "o": [
+    "Canario",
+    "En caliente",
+    "Azul-verde",
+    "De humo"
+   ],
+   "c": 0,
+   "e": "En el azul-verde hay dos entornos completos y el tráfico se cambia de golpe. «De humo» es un tipo de prueba, no de despliegue.",
+   "src": "propia"
+  },
+  {
+   "id": "P1151",
+   "b": "III",
+   "t": 9,
+   "q": "Según ISO/IEC 25010:2023, ¿cuál de estas NO es una característica de la calidad del producto?",
+   "o": [
+    "Mantenibilidad",
+    "Flexibilidad",
+    "Compatibilidad",
+    "Rentabilidad"
+   ],
+   "c": 3,
+   "e": "Las nueve son: adecuación funcional, eficiencia de desempeño, compatibilidad, capacidad de interacción, fiabilidad, seguridad, mantenibilidad, flexibilidad y protección.",
+   "src": "propia"
+  },
+  {
+   "id": "P1152",
+   "b": "III",
+   "t": 9,
+   "q": "¿Dónde y quién realiza las pruebas beta?",
+   "o": [
+    "El equipo de operación, en preproducción",
+    "Usuarios reales, en las instalaciones del desarrollador",
+    "Usuarios reales, en su propio entorno",
+    "El equipo de desarrollo, en el entorno de integración"
+   ],
+   "c": 2,
+   "e": "Las que se hacen en las instalaciones del desarrollador son las pruebas alfa.",
+   "src": "propia"
+  },
+  {
+   "id": "P1153",
+   "b": "III",
+   "t": 6,
+   "q": "¿Qué afirmación sobre BPMN y BPEL es correcta?",
+   "o": [
+    "Los dos son notaciones gráficas del OMG para diseñar bases de datos",
+    "BPMN es una notación gráfica; BPEL, un lenguaje ejecutable basado en XML",
+    "BPMN es un lenguaje XML; BPEL, una notación gráfica",
+    "BPEL sustituyó a BPMN como notación de UML 2.5"
+   ],
+   "c": 1,
+   "e": "BPMN la mantiene el OMG y sirve para dibujar procesos. BPEL, de OASIS, orquesta servicios web.",
+   "src": "propia"
+  },
+  {
+   "id": "P1154",
+   "b": "III",
+   "t": 6,
+   "q": "En una arquitectura de microservicios, cada paso de una operación larga tiene una acción que lo deshace si falla otro posterior. ¿Qué patrón es?",
+   "o": [
+    "Circuit breaker",
+    "Event sourcing",
+    "CQRS",
+    "Saga"
+   ],
+   "c": 3,
+   "e": "Evita la confirmación en dos fases entre bases de datos distintas. Circuit breaker corta las llamadas a un servicio que falla.",
+   "src": "propia"
+  },
+  {
+   "id": "P1155",
+   "b": "III",
+   "t": 5,
+   "q": "En Java, se insertan las claves «z» y «a», por ese orden, en un LinkedHashMap. ¿En qué orden se recorren?",
+   "o": [
+    "Por el valor asociado, de menor a mayor",
+    "En un orden que no está garantizado",
+    "a, z",
+    "z, a"
+   ],
+   "c": 3,
+   "e": "LinkedHashMap conserva el orden de inserción. TreeMap daría a, z, y HashMap no garantiza ninguno.",
+   "src": "propia"
+  },
+  {
+   "id": "P1156",
+   "b": "III",
+   "t": 5,
+   "q": "¿Qué característica de Java 21 permite tener miles de hilos que esperan entrada y salida con muy poco coste?",
+   "o": [
+    "El recolector G1",
+    "Los métodos synchronized",
+    "Los hilos virtuales",
+    "Las clases sealed"
+   ],
+   "c": 2,
+   "e": "Los gestiona la JVM y se reparten entre pocos hilos del sistema operativo. Se crean, por ejemplo, con Executors.newVirtualThreadPerTaskExecutor().",
+   "src": "propia"
+  },
+  {
+   "id": "P1157",
+   "b": "III",
+   "t": 8,
+   "q": "Un portal público cumple el nivel AA de las WCAG 2.1. ¿Qué elemento de sus vídeos grabados NO le exige ese nivel?",
+   "o": [
+    "Subtítulos",
+    "Que el reproductor se maneje con el teclado",
+    "Interpretación en lengua de signos",
+    "Audiodescripción"
+   ],
+   "c": 2,
+   "e": "La lengua de signos es el criterio 1.2.6, de nivel AAA. Subtítulos: 1.2.2, A. Audiodescripción: 1.2.5, AA. Teclado: 2.1.1, A.",
+   "src": "propia"
+  },
+  {
+   "id": "P1158",
+   "b": "III",
+   "t": 8,
+   "q": "¿Qué dos métodos de seguimiento de la accesibilidad establece la Decisión de Ejecución (UE) 2018/1524?",
+   "o": [
+    "Simplificado y en profundidad",
+    "Previo y posterior a la publicación",
+    "Interno y externo",
+    "Automático y voluntario"
+   ],
+   "c": 0,
+   "e": "El simplificado se hace con herramientas automáticas sobre muchos sitios web; el de profundidad, sobre una muestra menor y con todos los requisitos.",
+   "src": "propia"
+  },
+  {
+   "id": "P1159",
+   "b": "III",
+   "t": 1,
+   "q": "En la notación de pata de gallo, ¿qué cardinalidad indican un círculo y tres trazos juntos en un extremo?",
+   "o": [
+    "Cero o muchos",
+    "Uno o muchos",
+    "Cero o uno",
+    "Exactamente uno"
+   ],
+   "c": 0,
+   "e": "El círculo es el mínimo cero y los tres trazos, el máximo muchos. Con una barra en lugar del círculo sería uno o muchos.",
+   "src": "propia"
+  },
+  {
+   "id": "P1160",
+   "b": "II",
+   "t": 3,
+   "q": "¿Qué formato de datos masivos guarda la información por columnas?",
+   "o": [
+    "CSV",
+    "JSON Lines",
+    "Parquet",
+    "Avro"
+   ],
+   "c": 2,
+   "e": "Parquet y ORC son de columnas: comprimen bien y permiten leer solo las que pide la consulta. Avro es binario, pero por filas.",
+   "src": "propia"
+  },
+  {
+   "id": "P1161",
+   "b": "II",
+   "t": 4,
+   "q": "Un guion de bash termina con el código de salida 0. ¿Qué significa?",
+   "o": [
+    "Que sigue ejecutándose en segundo plano",
+    "Que ha terminado correctamente",
+    "Que ha fallado sin dar detalles",
+    "Que no ha recibido ningún argumento"
+   ],
+   "c": 1,
+   "e": "0 es éxito y cualquier otro valor, error. Se consulta en $? justo después. El número de argumentos está en $#.",
+   "src": "propia"
+  },
+  {
+   "id": "P1162",
+   "b": "II",
+   "t": 4,
+   "q": "¿A qué nivel de ejecución de SysV equivale multi-user.target de systemd?",
+   "o": [
+    "Al 3",
+    "Al 6",
+    "Al 1",
+    "Al 5"
+   ],
+   "c": 0,
+   "e": "Multiusuario sin entorno gráfico. El 5 es graphical.target; el 1, rescue.target, y el 6, reboot.target.",
+   "src": "propia"
+  },
+  {
+   "id": "P1163",
+   "b": "II",
+   "t": 6,
+   "q": "Un modelo que detecta fraudes deja pasar uno real como legítimo. ¿Cómo se llama ese caso en la matriz de confusión?",
+   "o": [
+    "Error de tipo I",
+    "Falso negativo",
+    "Falso positivo",
+    "Verdadero negativo"
+   ],
+   "c": 1,
+   "e": "Predijo negativo y era positivo: es un falso negativo, o error de tipo II. El falso positivo (tipo I) es la falsa alarma.",
+   "src": "propia"
+  },
+  {
+   "id": "P1164",
+   "b": "II",
+   "t": 6,
+   "q": "¿Qué especificación UNE trata el gobierno del dato?",
+   "o": [
+    "UNE 0078",
+    "UNE 0077",
+    "UNE 0081",
+    "UNE 0079"
+   ],
+   "c": 1,
+   "e": "0077, gobierno; 0078, gestión; 0079, gestión de la calidad; 0080, evaluación de la madurez; 0081, evaluación de la calidad de un conjunto de datos.",
+   "src": "propia"
+  },
+  {
+   "id": "P1165",
+   "b": "IV",
+   "t": 5,
+   "q": "Recibes un aviso marcado como TLP:AMBER+STRICT. ¿Con quién puedes compartirlo?",
+   "o": [
+    "Con nadie: es solo para quien lo recibe",
+    "Solo con personas de tu organización que lo necesiten",
+    "Con toda tu comunidad o sector",
+    "Con tu organización y con sus clientes"
+   ],
+   "c": 1,
+   "e": "Sin «STRICT», AMBER incluye también a los clientes. GREEN es la comunidad y RED, solo quien lo recibe.",
+   "src": "propia"
+  },
+  {
+   "id": "P1166",
+   "b": "IV",
+   "t": 5,
+   "q": "Un atacante pide tiques de servicio de Kerberos y descifra fuera de línea la contraseña de la cuenta. ¿Qué ataque es?",
+   "o": [
+    "Password spraying",
+    "Kerberoasting",
+    "Pass-the-hash",
+    "Golden ticket"
+   ],
+   "c": 1,
+   "e": "Afecta a cuentas de servicio con contraseñas débiles; se evita con gMSA o con contraseñas largas y AES. Pass-the-hash reutiliza el resumen NTLM y golden ticket falsifica tiques con la clave de krbtgt.",
+   "src": "propia"
+  },
+  {
+   "id": "P1167",
+   "b": "IV",
+   "t": 5,
+   "q": "¿Qué herramienta automatiza la respuesta a un incidente mediante guías de actuación (playbooks)?",
+   "o": [
+    "SIEM",
+    "HIDS",
+    "DLP",
+    "SOAR"
+   ],
+   "c": 3,
+   "e": "El SIEM reúne y relaciona registros para avisar. El SOAR ejecuta acciones: aislar un equipo, bloquear una IP o abrir un caso.",
+   "src": "propia"
+  },
+  {
+   "id": "P1168",
+   "b": "IV",
+   "t": 5,
+   "q": "¿Qué relación hay entre el plan de continuidad (BCP) y el de recuperación ante desastres (DRP)?",
+   "o": [
+    "El DRP recupera los sistemas informáticos y forma parte del BCP",
+    "El BCP recupera los sistemas informáticos y forma parte del DRP",
+    "Son el mismo plan: DRP es el nombre que le da la ISO 22301",
+    "El DRP previene los desastres y el BCP los asegura económicamente"
+   ],
+   "c": 0,
+   "e": "El BCP mantiene la actividad de toda la organización. Los dos parten del análisis de impacto (BIA).",
+   "src": "propia"
+  },
+  {
+   "id": "P1169",
+   "b": "IV",
+   "t": 6,
+   "q": "¿Qué identifica el BSSID en una red wifi?",
+   "o": [
+    "El nombre de la red que ve el usuario",
+    "El conjunto de puntos de acceso con el mismo nombre",
+    "La radio de un punto de acceso, con una dirección MAC",
+    "El canal y el ancho de banda en uso"
+   ],
+   "c": 2,
+   "e": "El nombre es el SSID, y el conjunto de puntos de acceso que lo comparten, el ESS.",
+   "src": "propia"
+  },
+  {
+   "id": "P1170",
+   "b": "IV",
+   "t": 8,
+   "q": "¿Qué extensión de TLS permite acordar durante la negociación que se usará HTTP/2?",
+   "o": [
+    "SNI",
+    "OCSP stapling",
+    "HSTS",
+    "ALPN"
+   ],
+   "c": 3,
+   "e": "ALPN negocia el protocolo de aplicación. SNI indica el nombre del sitio. HSTS es una cabecera HTTP, no una extensión de TLS.",
+   "src": "propia"
+  },
+  {
+   "id": "P1171",
+   "b": "IV",
+   "t": 8,
+   "q": "¿Con qué lenguaje se consultan los datos descritos en RDF?",
+   "o": [
+    "OWL",
+    "SPARQL",
+    "XPath",
+    "GraphQL"
+   ],
+   "c": 1,
+   "e": "RDF describe tripletas (sujeto, predicado, objeto); OWL define ontologías. XPath recorre documentos XML.",
+   "src": "propia"
+  },
+  {
+   "id": "P1172",
+   "b": "IV",
+   "t": 9,
+   "q": "¿Qué solución da a un teletrabajador acceso a una sola aplicación autorizada, sin conectarlo a la red de la organización?",
+   "o": [
+    "NAC con 802.1X",
+    "UTM",
+    "VPN de acceso remoto con túnel completo",
+    "ZTNA"
+   ],
+   "c": 3,
+   "e": "ZTNA aplica la confianza cero: comprueba usuario y equipo y publica solo la aplicación. La VPN clásica mete el equipo en la red.",
+   "src": "propia"
   }
  ],
  "supuestos": [
@@ -17143,7 +17593,7 @@
    "id": "S3-1",
    "b": "III",
    "titulo": "Supuesto de Desarrollo · Gestión de ayudas y subvenciones",
-   "contexto": "Una Dirección General va a desarrollar AYUDA-NET, un sistema para que los ciudadanos presenten solicitudes a las convocatorias de ayudas y para que el personal las tramite.\n\nTecnología: PostgreSQL 16, Java 21 con Spring Boot 3 y JPA/Hibernate, servidor Apache Tomcat 10.1, API REST con JSON, frontend en HTML5, CSS3 y JavaScript, control de versiones con Git siguiendo GitFlow, construcción con Apache Maven e integración continua con Jenkins. Los ciudadanos se identifican con Cl@ve.\n\nModelo de datos:\n• SOLICITANTE (nif PK, nombre, email, provincia)\n• CONVOCATORIA (id_conv PK, titulo, fecha_inicio, fecha_fin, importe_total)\n• SOLICITUD (id_sol PK, nif FK → SOLICITANTE, id_conv FK → CONVOCATORIA, fecha, importe_solicitado, estado)\n• DOCUMENTO (id_doc PK, id_sol FK → SOLICITUD, tipo, hash_sha256, fecha_alta)\n\nReglas de negocio: un solicitante solo puede presentar una solicitud por convocatoria; el estado de una solicitud solo puede ser PRESENTADA, SUBSANACION, CONCEDIDA o DENEGADA; cada documento pertenece a una única solicitud.\n\nUsted forma parte del equipo técnico del proyecto.",
+   "contexto": "Una Dirección General va a desarrollar AYUDA-NET, un sistema para que los ciudadanos presenten solicitudes a las convocatorias de ayudas y para que el personal las tramite.\n\nTecnología: PostgreSQL 16, Java 21 con Spring Boot 4 y JPA/Hibernate, servidor Apache Tomcat 11, API REST con JSON, frontend en HTML5, CSS3 y JavaScript, control de versiones con Git siguiendo GitFlow, construcción con Apache Maven e integración continua con Jenkins. Los ciudadanos se identifican con Cl@ve.\n\nModelo de datos:\n• SOLICITANTE (nif PK, nombre, email, provincia)\n• CONVOCATORIA (id_conv PK, titulo, fecha_inicio, fecha_fin, importe_total)\n• SOLICITUD (id_sol PK, nif FK → SOLICITANTE, id_conv FK → CONVOCATORIA, fecha, importe_solicitado, estado)\n• DOCUMENTO (id_doc PK, id_sol FK → SOLICITUD, tipo, hash_sha256, fecha_alta)\n\nReglas de negocio: un solicitante solo puede presentar una solicitud por convocatoria; el estado de una solicitud solo puede ser PRESENTADA, SUBSANACION, CONCEDIDA o DENEGADA; cada documento pertenece a una única solicitud.\n\nUsted forma parte del equipo técnico del proyecto.",
    "preguntas": [
     {
      "id": "S3-1-1",
@@ -17506,7 +17956,7 @@
    "id": "S3-2",
    "b": "III",
    "titulo": "Supuesto de Desarrollo · Cita previa en oficinas de atención",
-   "contexto": "Un organismo con 120 oficinas de atención al público va a sustituir su sistema de cita previa por CITA-WEB.\n\nTecnología: base de datos Microsoft SQL Server 2022, backend en C# con .NET 8 y ASP.NET Core Web API, acceso a datos con Entity Framework Core, frontend en HTML5, CSS3 y JavaScript, repositorio Git y pipelines en Azure DevOps. El equipo trabaja con Scrum en sprints de dos semanas.\n\nModelo de datos:\n• OFICINA (cod_oficina PK, nombre, provincia, aforo_diario)\n• SERVICIO (cod_servicio PK, descripcion, duracion_min)\n• CITA (id_cita PK, dni, cod_oficina FK → OFICINA, cod_servicio FK → SERVICIO, fecha_hora, estado)\n• EMPLEADO (id_emp PK, nombre, cod_oficina FK → OFICINA, id_jefe FK → EMPLEADO)\n\nReglas de negocio: un ciudadano no puede tener dos citas a la misma hora; ninguna oficina puede superar su aforo diario; cada oficina ofrece varios servicios y cada servicio se presta en varias oficinas.\n\nUsted forma parte del equipo de desarrollo.",
+   "contexto": "Un organismo con 120 oficinas de atención al público va a sustituir su sistema de cita previa por CITA-WEB.\n\nTecnología: base de datos Microsoft SQL Server 2022, backend en C# con .NET 10 y ASP.NET Core Web API, acceso a datos con Entity Framework Core, frontend en HTML5, CSS3 y JavaScript, repositorio Git y pipelines en Azure DevOps. El equipo trabaja con Scrum en sprints de dos semanas.\n\nModelo de datos:\n• OFICINA (cod_oficina PK, nombre, provincia, aforo_diario)\n• SERVICIO (cod_servicio PK, descripcion, duracion_min)\n• CITA (id_cita PK, dni, cod_oficina FK → OFICINA, cod_servicio FK → SERVICIO, fecha_hora, estado)\n• EMPLEADO (id_emp PK, nombre, cod_oficina FK → OFICINA, id_jefe FK → EMPLEADO)\n\nReglas de negocio: un ciudadano no puede tener dos citas a la misma hora; ninguna oficina puede superar su aforo diario; cada oficina ofrece varios servicios y cada servicio se presta en varias oficinas.\n\nUsted forma parte del equipo de desarrollo.",
    "preguntas": [
     {
      "id": "S3-2-1",
@@ -18506,7 +18956,7 @@
      "t": 10,
      "q": "Para aumentar el ancho de banda y la redundancia entre los switches de núcleo y de planta se configura:",
      "o": [
-      "Una agregación de varios enlaces con LACP (IEEE 802.3ad)",
+      "Una agregación de varios enlaces con LACP (IEEE 802.1AX, antes 802.3ad)",
       "Un hub entre ambos",
       "Un único enlace de 100 Mbit/s",
       "La desactivación de STP"
